@@ -35,6 +35,9 @@ export default class LayerService extends EventEmitter<LayerServiceEvent> implem
   private get mapService() {
     return this.container.mapService;
   }
+  private get cameraService() {
+    return this.container.cameraService;
+  }
   private get debugService() {
     return this.container.debugService;
   }
@@ -145,6 +148,11 @@ export default class LayerService extends EventEmitter<LayerServiceEvent> implem
       layer.prerender();
     }
 
+    // 多世界副本渲染需要遍历的视口，单主视口时为空数组，走原有单 pass 路径
+    const renderViewports = this.cameraService.getRenderViewports
+      ? this.cameraService.getRenderViewports()
+      : [];
+
     // The main render pass, all layers in a whole.
     this.renderService.beginFrame();
     for (const layer of this.layerList) {
@@ -153,11 +161,23 @@ export default class LayerService extends EventEmitter<LayerServiceEvent> implem
         // 清除上一次的模版缓存
         this.renderMask(layer.masks);
       }
-      if (layer.getLayerConfig().enableMultiPassRenderer) {
-        // multiPassRender 不是同步渲染完成的
-        await layer.renderMultiPass();
+      if (renderViewports.length > 0) {
+        for (let i = 0; i < renderViewports.length; i++) {
+          this.cameraService.setViewport?.(renderViewports[i]);
+          if (layer.getLayerConfig().enableMultiPassRenderer) {
+            await layer.renderMultiPass();
+          } else {
+            layer.render();
+          }
+        }
+        this.cameraService.resetViewport?.();
       } else {
-        layer.render();
+        if (layer.getLayerConfig().enableMultiPassRenderer) {
+          // multiPassRender 不是同步渲染完成的
+          await layer.renderMultiPass();
+        } else {
+          layer.render();
+        }
       }
     }
     this.renderService.endFrame();

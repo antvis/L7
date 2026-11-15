@@ -16,9 +16,25 @@ export default class BaseLayerPickService implements ILayerPickService {
     // 渲染瓦片图层的拾取
     layer.hooks.beforePickingEncode.call();
     layerService.renderTileLayerMask(layer);
-    layer.renderModels({
-      ispick: true,
-    });
+
+    const cameraService = container.cameraService;
+    // 多世界副本渲染需要遍历的视口，单主视口时为空数组，走原有单 pass 路径
+    const renderViewports = cameraService?.getRenderViewports
+      ? cameraService.getRenderViewports()
+      : [];
+    if (renderViewports.length > 0) {
+      for (const viewport of renderViewports) {
+        cameraService.setViewport?.(viewport);
+        layer.renderModels({
+          ispick: true,
+        });
+      }
+      cameraService.resetViewport?.();
+    } else {
+      layer.renderModels({
+        ispick: true,
+      });
+    }
     layer.hooks.afterPickingEncode.call();
   }
 
