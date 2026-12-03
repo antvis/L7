@@ -5,10 +5,10 @@ import ScatterTdtDemo from './demos/scatter-tdt.jsx';
 import LineFillDemo from './demos/line-fill.jsx';
 
 const DEMOS = [
-  { hash: '#/scatter-maplibre', label: 'scatter × maplibre', Component: ScatterMaplibreDemo },
-  { hash: '#/scatter-gaode', label: 'scatter × 高德', Component: ScatterGaodeDemo },
-  { hash: '#/scatter-tdt', label: 'scatter × 天地图', Component: ScatterTdtDemo },
-  { hash: '#/line-fill', label: 'line + fill', Component: LineFillDemo },
+  { hash: '#/scatter-maplibre', label: 'maplibre', group: '底图', Component: ScatterMaplibreDemo },
+  { hash: '#/scatter-gaode', label: '高德', group: '底图', Component: ScatterGaodeDemo },
+  { hash: '#/scatter-tdt', label: '天地图', group: '底图', Component: ScatterTdtDemo },
+  { hash: '#/line-fill', label: 'line + fill', group: '图层', Component: LineFillDemo },
 ];
 
 export default function App() {
@@ -22,16 +22,21 @@ export default function App() {
   const { Component } = DEMOS.find((d) => d.hash === hash) ?? DEMOS[0];
   return (
     <div className="flex h-screen flex-col">
-      <nav className="flex h-8 flex-none items-center gap-3 border-b border-neutral-200 bg-neutral-50 px-3 text-xs">
+      <nav className="flex h-8 flex-none items-center gap-4 border-b border-neutral-200 bg-neutral-50 px-3 text-xs">
         <strong>L7 3.0</strong>
-        {DEMOS.map((d) => (
-          <a
-            key={d.hash}
-            href={d.hash}
-            className={d.hash === hash ? 'font-semibold text-neutral-900' : 'text-blue-600'}
-          >
-            {d.label}
-          </a>
+        {['底图', '图层'].map((group) => (
+          <span key={group} className="flex items-center gap-2">
+            <span className="text-neutral-400">{group}</span>
+            {DEMOS.filter((d) => d.group === group).map((d) => (
+              <a
+                key={d.hash}
+                href={d.hash}
+                className={d.hash === hash ? 'font-semibold text-neutral-900' : 'text-blue-600'}
+              >
+                {d.label}
+              </a>
+            ))}
+          </span>
         ))}
       </nav>
       <main className="min-h-0 flex-1">
