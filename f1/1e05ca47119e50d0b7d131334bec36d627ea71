@@ -1,0 +1,91 @@
+src/layer/factory.ts
+  s_53bae524e017b8::t_88632ff950a1be 39-50,57-59,75-78
+  s_53bae524e017b8::t_431bb7f9b9d6a1 6-7
+src/layer/fill/fill-layer.ts
+  s_53bae524e017b8::t_00a23dd6427dc4 10-12
+test/layer/hexagon/hexagon-layer.test.ts
+  s_53bae524e017b8::t_c3ccaa852d6346 1-38
+src/layer/utils/geometry.ts
+  s_53bae524e017b8::t_f4d79d195e62d8 2
+test/layer/utils/aggregate.test.ts
+  s_53bae524e017b8::t_015e26e9f68825 1-9,11-74
+  s_53bae524e017b8::t_5223a7e6ceffff 10
+src/layer/grid/grid-layer.ts
+  s_53bae524e017b8::t_c28db8527c92da 1-10,13-17,20-131
+  s_53bae524e017b8::t_00a23dd6427dc4 11-12,18-19
+test/layer/hexagon/hex.test.ts
+  s_53bae524e017b8::t_096930c04ef5ba 1-23
+src/layer/hexagon/hex.ts
+  s_53bae524e017b8::t_63ecdcd8d46f62 1-11,13-17,20-37
+  s_53bae524e017b8::t_3fee9be05b33e7 12
+  s_53bae524e017b8::t_699973d1abb247 18-19
+src/layer/hexagon/hexagon-layer.ts
+  s_53bae524e017b8::t_96eae25fdfd6c5 1-10,13-17,20-127
+  s_53bae524e017b8::t_00a23dd6427dc4 11-12,18-19
+examples/src/App.jsx
+  s_53bae524e017b8::t_6e2a3ab5a3dea4 7-8,16-17
+docs/L7-3.0-内容路线图.md
+  s_53bae524e017b8::t_d3d4727ec4f06e 31
+src/layer/line/arc.ts
+  s_53bae524e017b8::t_00a23dd6427dc4 1
+src/layer/grid/index.ts
+  s_53bae524e017b8::t_dbe47250367886 1-2
+test/layer/utils/attributes.test.ts
+  s_53bae524e017b8::t_e48152db75c8ca 2
+  s_53bae524e017b8::t_5223a7e6ceffff 3
+src/layer/hexagon/index.ts
+  s_53bae524e017b8::t_447f714b5b74e3 1-2
+test/layer/grid/grid-layer.test.ts
+  s_53bae524e017b8::t_709a753c4f053a 1-49
+examples/src/demos/hexagon.jsx
+  s_53bae524e017b8::t_29d7a56257549d 24
+  s_53bae524e017b8::t_ecd1baa3b9734b 4,6-8,16,21,25,27
+  s_53bae524e017b8::t_a377b3ac1a200a 1-3,5,9-15,17-20,22-23,26,28-35
+src/layer/utils/index.ts
+  s_53bae524e017b8::t_d85b7b7ce3197e 1-19
+examples/src/demos/grid.jsx
+  s_53bae524e017b8::t_29d7a56257549d 24
+  s_53bae524e017b8::t_54e38e196f5b0d 1-3,5,9-15,17-20,22-23,26,28-35
+  s_53bae524e017b8::t_ae8361cb7fca9d 4,6-8,16,21,25,27
+src/layer/heatmap/heatmap-layer.ts
+  s_53bae524e017b8::t_00a23dd6427dc4 6-8
+src/layer/layer.ts
+  s_53bae524e017b8::t_7a641e295c0858 38-42
+src/map.ts
+  s_53bae524e017b8::t_eed732a0cf5d53 136-137,140,144-146
+src/layer/index.ts
+  s_53bae524e017b8::t_28f0f6a0a66484 6-7
+src/layer/utils/shader.ts
+  s_53bae524e017b8::t_f4d79d195e62d8 1
+src/layer/line/line-layer.ts
+  s_53bae524e017b8::t_00a23dd6427dc4 11-13
+examples/src/data.js
+  s_53bae524e017b8::t_da7c12b6daa2aa 35-78
+src/layer/utils/aggregate.ts
+  s_53bae524e017b8::t_f4d79d195e62d8 1-110
+src/layer/point/point-layer.ts
+  s_53bae524e017b8::t_00a23dd6427dc4 11-13
+src/layer/utils/attributes.ts
+  s_53bae524e017b8::t_d006577da994d1 3
+  s_53bae524e017b8::t_f4d79d195e62d8 1-2,36-52
+src/index.ts
+  s_53bae524e017b8::t_d9c00868aa7ee9 26-27,30
+src/layer/fill/triangulate.ts
+  s_53bae524e017b8::t_00a23dd6427dc4 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "f11e05ca47119e50d0b7d131334bec36d627ea71",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
