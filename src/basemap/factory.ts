@@ -1,6 +1,7 @@
 import type { CameraState } from '../engine';
 import type { CameraProvider } from './camera-provider';
-import { MapLibreCameraProvider, type BasemapInstance } from './maplibre';
+import { MapLibreCameraProvider, type MapLibreInstance } from './maplibre';
+import { GaodeCameraProvider, type GaodeInstance } from './gaode';
 import { NullCameraProvider } from './null-provider';
 
 const DEFAULT_CAMERA: CameraState = {
@@ -26,6 +27,9 @@ export interface NoneBasemap {
   zoom?: number;
 }
 
+/** 受支持的外置底图实例：maplibre 形状（含 mapbox-gl 同族）或高德形状。 */
+export type BasemapInstance = MapLibreInstance | GaodeInstance;
+
 /** Map 的 map 字段输入。 */
 export type MapInput = BasemapFactory | BasemapInstance | CameraProvider | NoneBasemap;
 
@@ -37,8 +41,8 @@ export interface ResolvedBasemap {
   ownsProvider: boolean;
 }
 
-/** maplibre 形状底图实例的完整方法面（与 BasemapInstance 声明一致，适配器全部消费项）。 */
-const INSTANCE_METHODS = [
+/** maplibre 形状的完整方法面（与 MapLibreInstance 声明一致，适配器全部消费项）。 */
+const MAPLIBRE_METHODS = [
   'getCenter',
   'getZoom',
   'getBearing',
@@ -48,10 +52,34 @@ const INSTANCE_METHODS = [
   'off',
 ] as const;
 
-export function isBasemapInstance(value: unknown): value is BasemapInstance {
+/** 高德形状的完整方法面（旋转为 getRotation，事件为 mapmove 系）。 */
+const GAODE_METHODS = [
+  'getCenter',
+  'getZoom',
+  'getRotation',
+  'getPitch',
+  'getContainer',
+  'on',
+  'off',
+] as const;
+
+function hasMethods(value: unknown, methods: readonly string[]): boolean {
   if (typeof value !== 'object' || value === null) return false;
   const v = value as Record<string, unknown>;
-  return INSTANCE_METHODS.every((m) => typeof v[m] === 'function');
+  return methods.every((m) => typeof v[m] === 'function');
+}
+
+export function isMapLibreInstance(value: unknown): value is MapLibreInstance {
+  return hasMethods(value, MAPLIBRE_METHODS);
+}
+
+export function isGaodeInstance(value: unknown): value is GaodeInstance {
+  return hasMethods(value, GAODE_METHODS);
+}
+
+/** 受支持的底图实例（maplibre 形状或高德形状），完整方法面校验——构造期拒绝而非运行期静默半坏。 */
+export function isBasemapInstance(value: unknown): value is BasemapInstance {
+  return isMapLibreInstance(value) || isGaodeInstance(value);
 }
 
 function isCameraProvider(value: unknown): value is CameraProvider {
@@ -61,9 +89,12 @@ function isCameraProvider(value: unknown): value is CameraProvider {
   );
 }
 
-/** 包装底图实例为 Provider（v0 按 maplibre 形状；高德以 GaodeCameraProvider/实例判别接入，轴 A）。 */
+/** 包装底图实例：按形状分发给对应 Provider。 */
 function wrapInstance(instance: BasemapInstance): ResolvedBasemap {
-  return { provider: new MapLibreCameraProvider(instance), instance, ownsProvider: true };
+  if (isMapLibreInstance(instance)) {
+    return { provider: new MapLibreCameraProvider(instance), instance, ownsProvider: true };
+  }
+  return { provider: new GaodeCameraProvider(instance), instance, ownsProvider: true };
 }
 
 /** 底图解析：L7 不实例化底图 SDK——工厂由用户提供，实例归用户所有。 */
@@ -87,7 +118,7 @@ export async function resolveBasemap(
   if (typeof map === 'function') {
     const instance = await map(container);
     if (!isBasemapInstance(instance)) {
-      throw new Error('[l7] 底图工厂返回值不是合法的底图实例');
+      throw new Error('[l7] 底图工厂返回值不是受支持的底图实例（maplibre 形状或高德形状）');
     }
     return wrapInstance(instance);
   }
@@ -105,6 +136,6 @@ export async function resolveBasemap(
     };
   }
   throw new Error(
-    '[l7] 不支持的 map 输入：需为底图工厂、maplibre 形状的底图实例、CameraProvider 或 { type: \'none\' } 配置（高德实例请用 GaodeCameraProvider 包装，轴 A）',
+    "[l7] 不支持的 map 输入：需为底图工厂、底图实例（maplibre 形状或高德形状）、CameraProvider 或 { type: 'none' } 配置",
   );
 }

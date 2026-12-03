@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isBasemapInstance } from '../../src/basemap/factory';
+import { isBasemapInstance, isGaodeInstance, isMapLibreInstance } from '../../src/basemap/factory';
 
 const maplibreLike = () => ({
   getCenter: () => ({ lng: 0, lat: 0 }),
@@ -11,7 +11,7 @@ const maplibreLike = () => ({
   off: () => {},
 });
 
-// 高德形状：getCenter/getZoom/getPitch/getContainer/on/off 都有，但旋转是 getRotation 而非 getBearing
+// 高德形状：旋转是 getRotation 而非 getBearing，事件为 mapmove 系
 const amapLike = () => ({
   getCenter: () => ({ lng: 0, lat: 0 }),
   getZoom: () => 3,
@@ -22,13 +22,17 @@ const amapLike = () => ({
   off: () => {},
 });
 
-describe('isBasemapInstance', () => {
+describe('底图实例形状判别', () => {
   it('maplibre 形状通过', () => {
     expect(isBasemapInstance(maplibreLike())).toBe(true);
+    expect(isMapLibreInstance(maplibreLike())).toBe(true);
+    expect(isGaodeInstance(maplibreLike())).toBe(false);
   });
 
-  it('高德形状（无 getBearing）不通过——构造期拒绝而非运行期静默半坏', () => {
-    expect(isBasemapInstance(amapLike())).toBe(false);
+  it('高德形状通过（getRotation 判别）', () => {
+    expect(isBasemapInstance(amapLike())).toBe(true);
+    expect(isGaodeInstance(amapLike())).toBe(true);
+    expect(isMapLibreInstance(amapLike())).toBe(false);
   });
 
   it('CameraProvider 形状不通过', () => {

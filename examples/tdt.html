@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>L7 3.0 · scatter × 天地图（maplibre 合规栈）</title>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    #map { height: 100%; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script type="module">
+    import { Map as MapLibreMap } from 'maplibre-gl';
+    import 'maplibre-gl/dist/maplibre-gl.css';
+    import { Map, tdtStyle } from '@antv/l7';
+
+    const map = new Map({
+      container: 'map',
+      map: (container) =>
+        new MapLibreMap({
+          container,
+          // 天地图矢量底图 + 注记（球面墨卡托 _w 系列）；tk 为你的密钥
+          style: tdtStyle('YOUR_TDT_TOKEN'),
+          center: [116.39, 39.9],
+          zoom: 3,
+        }),
+    });
+
+    const points = Array.from({ length: 500 }, () => ({
+      type: 'Feature',
+      geometry: {
+        type: 'Point',
+        coordinates: [100 + Math.random() * 32, 22 + Math.random() * 20],
+      },
+    }));
+
+    map.addLayer({
+      type: 'scatter',
+      data: { type: 'FeatureCollection', features: points },
+      size: 10,
+      color: '#d93421',
+      onHover: (info) => console.log(info ? `要素 ${info.featureIndex}` : '未命中'),
+    });
+  </script>
+</body>
+</html>

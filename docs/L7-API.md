@@ -82,11 +82,26 @@ type MapInput = BasemapFactory | BasemapInstance | CameraProvider | NoneBasemap;
 // 各家构造签名差异（maplibre options 式 / 高德首参式）留在 lambda 内
 type BasemapFactory = (container: HTMLElement) => BasemapInstance | Promise<BasemapInstance>;
 
-// 外置底图实例（鸭子类型，maplibre Map / AMap.Map 结构满足；高德判别见轴 A）
-interface BasemapInstance {
+// 受支持的底图实例（完整方法面校验，构造期拒绝而非运行期静默半坏）
+type BasemapInstance = MapLibreInstance | GaodeInstance;
+
+// maplibre 形状（mapbox-gl 同族免费兼容）；旋转为 getBearing，事件 'move'
+interface MapLibreInstance {
   getCenter(): { lng: number; lat: number };
   getZoom(): number;
   getBearing(): number;
+  getPitch(): number;
+  getContainer(): HTMLElement;
+  on(event: string, listener: () => void): unknown;
+  off(event: string, listener: () => void): unknown;
+}
+
+// 高德形状（AMap.Map）；旋转为 getRotation，事件 mapmove/zoomchange/rotatechange；
+// zoom 与 maplibre 有 1 级像素口径差，由 GaodeCameraProvider 自动校准（-1）
+interface GaodeInstance {
+  getCenter(): { lng: number; lat: number };
+  getZoom(): number;
+  getRotation(): number;
   getPitch(): number;
   getContainer(): HTMLElement;
   on(event: string, listener: () => void): unknown;
@@ -97,11 +112,12 @@ interface BasemapInstance {
 interface NoneBasemap { type: 'none'; center?: [number, number]; zoom?: number }
 ```
 
-- 底图工厂：L7 解析容器后调用工厂，同步包装实例为 `MapLibreCameraProvider`，`map.instance` 可达
+- 底图工厂：L7 解析容器后调用工厂，按实例形状自动分发（maplibre / 高德），`map.instance` 可达
 - 已挂载实例直传：存量地图场景，容器从 `instance.getContainer()` 派生
 - 自带 `CameraProvider`：高级出口，直接使用
 - `{ type: 'none' }`：无底图，恒定相机
-- 轴 A（高德）：`map: (container) => AMapLoader.load({ key, ... }).then((AMap) => new AMap.Map(container, {...}))`——SDK 加载与密钥仪式全在用户 lambda 内
+- **高德**：`map: (container) => new AMap.Map(container, {...})`——SDK 加载与密钥仪式全在用户侧；底图为 GCJ02，数据需同坐标系（WGS84 转换待坐标系决策）
+- **天地图**：`style: tdtStyle(tk)`——矢量 + 注记的 maplibre style preset（"maplibre + 天地图"纯开源合规栈）
 
 ### `CameraProvider`（自定义出口）
 
@@ -196,7 +212,8 @@ export const version: string;
 
 export { Map };                                  // 顶级入口
 export type { MapOptions };
-export type { MapInput, BasemapFactory, NoneBasemap, BasemapInstance };  // 底图输入
+export type { MapInput, BasemapFactory, NoneBasemap, BasemapInstance, MapLibreInstance, GaodeInstance };  // 底图输入
+export { tdtStyle };                               // 天地图 maplibre style preset
 export type { CameraProvider };                  // 自定义相机出口
 export type { CameraState, Viewport };           // 被公开类型签名引用
 export type { DataTable, PointCollection, DataInput };  // 数据管道
@@ -209,5 +226,5 @@ export { ScatterLayer };
 
 ## 附录 B：规划导出 🚧📌
 
-- 📌 `GaodeCameraProvider` + 高德实例判别（轴 A）；MVT/PMTiles/COG Loader + Worker 化；encoding/scale/legend（轴 C）；`renderScene()` + JSON Schema（轴 B）；widgets、`@antv/l7/react`
+- 📌 MVT/PMTiles/COG Loader + Worker 化；encoding/scale/legend（轴 C）；`renderScene()` + JSON Schema（轴 B）；widgets、`@antv/l7/react`；百度/腾讯等其余底图
 - 🚧 resize 处理（v0 仅初始化时读取容器尺寸）；pick 性能（CPU → GPU）

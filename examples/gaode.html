@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>L7 3.0 · scatter × 高德</title>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    #map { height: 100%; }
+  </style>
+  <!-- 替换为你的高德 key 与安全密钥（https://console.amap.com） -->
+  <script>
+    window._AMapSecurityConfig = { securityJsCode: 'YOUR_SECURITY_CODE' };
+  </script>
+  <script src="https://webapi.amap.com/maps?v=2.0&key=YOUR_AMAP_KEY"></script>
+</head>
+<body>
+  <div id="map"></div>
+  <script type="module">
+    import { Map } from '@antv/l7';
+
+    const map = new Map({
+      container: 'map',
+      // L7 把容器递给底图实例化过程；zoom 口径差异（-1）由 GaodeCameraProvider 自动校准
+      map: (container) =>
+        new AMap.Map(container, {
+          zooms: [3, 20],
+          center: [116.39, 39.9],
+          zoom: 10,
+        }),
+    });
+
+    // 注意：高德底图为 GCJ02 坐标系，数据需同坐标系（WGS84 转换待坐标系决策）
+    const points = Array.from({ length: 500 }, () => ({
+      type: 'Feature',
+      geometry: {
+        type: 'Point',
+        coordinates: [100 + Math.random() * 32, 22 + Math.random() * 20],
+      },
+    }));
+
+    map.addLayer({
+      type: 'scatter',
+      data: { type: 'FeatureCollection', features: points },
+      size: 10,
+      color: '#d93421',
+      onHover: (info) => console.log(info ? `要素 ${info.featureIndex}` : '未命中'),
+    });
+  </script>
+</body>
+</html>

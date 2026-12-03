@@ -2,11 +2,11 @@ import type { CameraState } from '../engine';
 import type { CameraProvider } from './camera-provider';
 
 /**
- * 外置底图实例的结构类型（maplibre Map / AMap.Map 均满足此形状）。
+ * 外置 maplibre 实例的结构类型（mapbox-gl 同族形状同样满足）。
  * 用鸭子类型而非 SDK 自己的类型声明，
  * 使 @antv/l7 的产物（含 d.ts）完全不依赖任何底图 SDK，保住 optional peer。
  */
-export interface BasemapInstance {
+export interface MapLibreInstance {
   getCenter(): { lng: number; lat: number };
   getZoom(): number;
   getBearing(): number;
@@ -16,7 +16,7 @@ export interface BasemapInstance {
   off(event: string, listener: () => void): unknown;
 }
 
-/** maplibre-gl 底图实例的 CameraProvider 实现。 */
+/** maplibre 形状底图实例的 CameraProvider 实现。 */
 export class MapLibreCameraProvider implements CameraProvider {
   private readonly listeners = new Set<(state: CameraState) => void>();
   private readonly onMove = (): void => {
@@ -24,7 +24,7 @@ export class MapLibreCameraProvider implements CameraProvider {
     for (const listener of this.listeners) listener(state);
   };
 
-  constructor(readonly map: BasemapInstance) {
+  constructor(readonly map: MapLibreInstance) {
     this.map.on('move', this.onMove);
   }
 
