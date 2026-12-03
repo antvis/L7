@@ -7,11 +7,11 @@
     html, body { margin: 0; height: 100%; }
     #map { height: 100%; }
   </style>
-  <!-- 替换为你的高德 key 与安全密钥（https://console.amap.com） -->
+  <!-- 高德 key 与安全密钥（https://console.amap.com） -->
   <script>
-    window._AMapSecurityConfig = { securityJsCode: 'YOUR_SECURITY_CODE' };
+    window._AMapSecurityConfig = { securityJsCode: '2653011adeb04230b3a26cc9a780a800' };
   </script>
-  <script src="https://webapi.amap.com/maps?v=2.0&key=YOUR_AMAP_KEY"></script>
+  <script src="https://webapi.amap.com/maps?v=2.0&key=f59bcf249433f8b05caaee19f349b3d7"></script>
 </head>
 <body>
   <div id="map"></div>
@@ -21,12 +21,15 @@
     const map = new Map({
       container: 'map',
       // L7 把容器递给底图实例化过程；zoom 口径差异（-1）由 GaodeCameraProvider 自动校准
-      map: (container) =>
-        new AMap.Map(container, {
+      map: (container) => {
+        const amap = new AMap.Map(container, {
           zooms: [3, 20],
-          center: [116.39, 39.9],
-          zoom: 10,
-        }),
+          center: [116, 32],
+          zoom: 4,
+        });
+        window.__amap = amap; // 调试用：便于验证 L7 对高德相机的跟随
+        return amap;
+      },
     });
 
     // 注意：高德底图为 GCJ02 坐标系，数据需同坐标系（WGS84 转换待坐标系决策）
