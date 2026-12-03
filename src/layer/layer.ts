@@ -25,13 +25,15 @@ export interface CommonLayerOptions {
 
 /** 运行时图层接口：Map 负责在 draw/pick 之前完成 build。 */
 export interface Layer {
-  readonly data: DataTable;
+  /** 要素数据；无要素概念的图层（如图片叠加）可缺省 */
+  readonly data?: DataTable;
   /** 不可见时 Map 跳过渲染与拾取 */
   readonly visible: boolean;
   /** 图层事件回调（由 Map 在容器上代理后分发） */
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
-  build(device: Device): void;
+  /** 异构资源（如图片纹理）的图层可为异步；Map 会 await。 */
+  build(device: Device): void | Promise<void>;
   draw(renderPass: RenderPass, viewport: Viewport): void;
   /** 返回命中要素索引；未命中返回 null */
   pick(pixel: [number, number], viewport: Viewport): number | null;

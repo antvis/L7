@@ -5,9 +5,12 @@ import { FillLayer, type FillOptions } from './fill';
 import { HeatmapLayer, type HeatmapOptions } from './heatmap';
 import { GridLayer, type GridOptions } from './grid';
 import { HexagonLayer, type HexagonOptions } from './hexagon';
+import { ClusterLayer, type ClusterOptions } from './cluster';
+import { ImageLayer, type ImageOptions } from './image';
+import { IconLayer, type IconOptions } from './icon';
 import { resolveData, type DataInput } from '../source';
 
-/** 配置式点图层（addLayer({...})）。 */
+/** 配置式点图层。 */
 export interface PointLayerConfig extends PointOptions {
   type: 'point';
   data: DataInput;
@@ -48,6 +51,23 @@ export interface HexagonLayerConfig extends HexagonOptions {
   data: DataInput;
 }
 
+/** 配置式聚合点图层。 */
+export interface ClusterLayerConfig extends ClusterOptions {
+  type: 'cluster';
+  data: DataInput;
+}
+
+/** 配置式图片叠加图层（无 data 字段，url/coordinates 即内容）。 */
+export interface ImageLayerConfig extends ImageOptions {
+  type: 'image';
+}
+
+/** 配置式图标点图层。 */
+export interface IconLayerConfig extends IconOptions {
+  type: 'icon';
+  data: DataInput;
+}
+
 /** 图层配置联合。 */
 export type LayerConfig =
   | PointLayerConfig
@@ -56,25 +76,48 @@ export type LayerConfig =
   | FillLayerConfig
   | HeatmapLayerConfig
   | GridLayerConfig
-  | HexagonLayerConfig;
+  | HexagonLayerConfig
+  | ClusterLayerConfig
+  | ImageLayerConfig
+  | IconLayerConfig;
 
 /** 配置 → 图层实例：type 分发，数据在此解析。 */
 export async function createLayer(config: LayerConfig): Promise<Layer> {
-  const { type, data, ...options } = config;
-  const table = await resolveData(data);
-  switch (type) {
+  switch (config.type) {
     case 'point':
-    case 'scatter':
-      return new PointLayer(table, options as PointOptions);
-    case 'line':
-      return new LineLayer(table, options as LineOptions);
-    case 'fill':
-      return new FillLayer(table, options as FillOptions);
-    case 'heat':
-      return new HeatmapLayer(table, options as HeatmapOptions);
-    case 'grid':
-      return new GridLayer(table, options as GridOptions);
-    case 'hexagon':
-      return new HexagonLayer(table, options as HexagonOptions);
+    case 'scatter': {
+      const { data, ...options } = config;
+      return new PointLayer(await resolveData(data), options as PointOptions);
+    }
+    case 'line': {
+      const { data, ...options } = config;
+      return new LineLayer(await resolveData(data), options as LineOptions);
+    }
+    case 'fill': {
+      const { data, ...options } = config;
+      return new FillLayer(await resolveData(data), options as FillOptions);
+    }
+    case 'heat': {
+      const { data, ...options } = config;
+      return new HeatmapLayer(await resolveData(data), options as HeatmapOptions);
+    }
+    case 'grid': {
+      const { data, ...options } = config;
+      return new GridLayer(await resolveData(data), options as GridOptions);
+    }
+    case 'hexagon': {
+      const { data, ...options } = config;
+      return new HexagonLayer(await resolveData(data), options as HexagonOptions);
+    }
+    case 'cluster': {
+      const { data, ...options } = config;
+      return new ClusterLayer(await resolveData(data), options as ClusterOptions);
+    }
+    case 'image':
+      return new ImageLayer(config);
+    case 'icon': {
+      const { data, ...options } = config;
+      return new IconLayer(await resolveData(data), options as IconOptions);
+    }
   }
 }

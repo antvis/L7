@@ -65,3 +65,19 @@ export function resolveFloats(
 ): Float32Array {
   return Float32Array.from(resolveAccessor(data, value));
 }
+
+/** 数值求值（任意属性源，如聚合单元格统计）→ 逐项 Float32Array。 */
+export function resolveFloatsFrom(
+  propertiesOf: (index: number) => Record<string, unknown> | null,
+  length: number,
+  value: ValueOrAccessor<number>,
+): Float32Array {
+  const out = new Float32Array(length);
+  for (let i = 0; i < length; i++) {
+    out[i] =
+      typeof value === 'function'
+        ? (value as Accessor<number>)({ properties: propertiesOf(i) }, i)
+        : value;
+  }
+  return out;
+}

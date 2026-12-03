@@ -121,7 +121,7 @@ export class Map {
       .then(async () => {
         const layer =
           'type' in layerOrConfig ? await createLayer(layerOrConfig) : layerOrConfig;
-        layer.build(this.renderer!.device);
+        await layer.build(this.renderer!.device);
         this.layers.push(layer);
         this.render();
       })
@@ -143,7 +143,9 @@ export class Map {
           y: pixel[1],
           properties: layer.getFeatureProperties
             ? layer.getFeatureProperties(featureIndex)
-            : getProperties(layer.data, featureIndex),
+            : layer.data
+              ? getProperties(layer.data, featureIndex)
+              : null,
         };
       }
     }

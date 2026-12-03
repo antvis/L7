@@ -25,6 +25,19 @@ export type {
   HeatmapOptions,
   GridOptions,
   HexagonOptions,
+  ClusterOptions,
+  ImageOptions,
+  IconOptions,
   LayerConfig,
 } from './layer';
-export { PointLayer, LineLayer, FillLayer, HeatmapLayer, GridLayer, HexagonLayer } from './layer';
+export {
+  PointLayer,
+  LineLayer,
+  FillLayer,
+  HeatmapLayer,
+  GridLayer,
+  HexagonLayer,
+  ClusterLayer,
+  ImageLayer,
+  IconLayer,
+} from './layer';

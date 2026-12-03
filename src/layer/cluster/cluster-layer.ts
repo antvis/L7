@@ -1,0 +1,165 @@
+import { Model } from '@luma.gl/engine';
+import type { Device, RenderPass } from '@luma.gl/core';
+import Supercluster from 'supercluster';
+import type { Viewport, WebMercatorViewport } from '../../engine';
+import type { DataTable } from '../../source';
+import type { Layer, PickInfo, CommonLayerOptions } from '../layer';
+import {
+  extractPositions,
+  projectionUniforms,
+  resolveColorsFrom,
+  resolveFloatsFrom,
+  SPRITE_FRAGMENT,
+  SPRITE_VERTEX,
+  type ColorValue,
+  type ValueOrAccessor,
+} from '../utils';
+import { getProperties } from '../../utils';
+import { pickNearest } from '../point/pick';
+
+// supercluster 簇/叶子特征的最小读取面
+interface Feature {
+  geometry: { coordinates: [number, number] };
+  properties: Record<string, unknown> | null;
+}
+
+const WORLD_BBOX: [number, number, number, number] = [-180, -85, 180, 85];
+
+export interface ClusterOptions extends CommonLayerOptions {
+  /** 聚类半径（屏幕像素 @512 世界网格，supercluster 语义），默认 40 */
+  radius?: number;
+  /** 聚类的最大 zoom（超过则逐点渲染），默认 16 */
+  maxZoom?: number;
+  /** 点直径（px），默认 10；簇要素收到 point_count，叶子收到原始属性 */
+  size?: ValueOrAccessor<number>;
+  /** CSS 颜色或 RGBA 0-1 元组，默认 #3873d9；同上按要素映射 */
+  color?: ValueOrAccessor<ColorValue>;
+}
+
+/**
+ * 聚合点图层：supercluster 分层聚类，缩放时簇自动分裂/合并
+ * （整数 zoom 变更时重聚 + 重建 GPU 缓冲）。
+ */
+export class ClusterLayer implements Layer {
+  readonly data: DataTable;
+  readonly visible: boolean;
+  onHover?: (info: PickInfo | null) => void;
+  onClick?: (info: PickInfo) => void;
+  private readonly index: Supercluster;
+  private readonly maxZoom: number;
+  private readonly sizeOption: ValueOrAccessor<number>;
+  private readonly colorOption: ValueOrAccessor<ColorValue>;
+  private readonly opacity: number;
+  private features: Feature[] = [];
+  private positions: Float32Array = new Float32Array(0);
+  private sizes: Float32Array = new Float32Array(0);
+  private colors: Float32Array = new Float32Array(0);
+  private clusteredZoom = -1;
+  private device: Device | null = null;
+  private model: Model | null = null;
+
+  constructor(data: DataTable, options: ClusterOptions = {}) {
+    this.data = data;
+    this.visible = options.visible ?? true;
+    this.onHover = options.onHover;
+    this.onClick = options.onClick;
+    this.maxZoom = options.maxZoom ?? 16;
+    this.sizeOption = options.size ?? 10;
+    this.colorOption = options.color ?? '#3873d9';
+    this.opacity = options.opacity ?? 1;
+
+    // DataTable → GeoJSON features 喂给 supercluster
+    const positions = extractPositions(data);
+    const features: unknown[] = [];
+    for (let i = 0; i < data.length; i++) {
+      features.push({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [positions[i * 2], positions[i * 2 + 1]] },
+        properties: getProperties(data, i) ?? {},
+      });
+    }
+    this.index = new Supercluster({
+      radius: options.radius ?? 40,
+      maxZoom: this.maxZoom,
+    });
+    this.index.load(features as never[]);
+
+    // 构造期先按 zoom 0 聚合（首帧 draw 会按实际 zoom 重聚）
+    this.applyClusters(0);
+  }
+
+  build(device: Device): void {
+    this.device = device;
+    this.model = this.createModel(device);
+  }
+
+  draw(renderPass: RenderPass, viewport: Viewport): void {
+    const vp = viewport as WebMercatorViewport;
+    const zoom = Math.max(0, Math.min(this.maxZoom, Math.floor(vp.zoom)));
+    if (zoom !== this.clusteredZoom) this.applyClusters(zoom);
+    const model = this.model;
+    if (!model) return;
+    (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
+      projectionUniforms(vp);
+    model.draw(renderPass);
+  }
+
+  pick(pixel: [number, number], viewport: Viewport): number | null {
+    return pickNearest(this.positions, pixel, viewport, this.sizes);
+  }
+
+  getFeatureProperties(index: number): Record<string, unknown> | null {
+    return this.features[index].properties;
+  }
+
+  destroy(): void {
+    this.model?.destroy();
+    this.model = null;
+    this.device = null;
+  }
+
+  /** 取指定 zoom 的簇并重建渲染数据。 */
+  private applyClusters(zoom: number): void {
+    this.clusteredZoom = zoom;
+    this.features = this.index.getClusters(WORLD_BBOX, zoom) as unknown as Feature[];
+    const n = this.features.length;
+    this.positions = new Float32Array(n * 2);
+    for (let i = 0; i < n; i++) {
+      const [lng, lat] = this.features[i].geometry.coordinates;
+      this.positions[i * 2] = lng;
+      this.positions[i * 2 + 1] = lat;
+    }
+    this.sizes = resolveFloatsFrom((i) => this.features[i].properties, n, this.sizeOption);
+    this.colors = resolveColorsFrom(
+      (i) => this.features[i].properties,
+      n,
+      this.colorOption,
+      this.opacity,
+    );
+    // 整数 zoom 变更 → GPU 缓冲重建
+    this.model?.destroy();
+    this.model = null;
+    if (this.device) this.model = this.createModel(this.device);
+  }
+
+  private createModel(device: Device): Model | null {
+    if (this.positions.length === 0) return null;
+    return new Model(device, {
+      id: 'cluster-layer',
+      vs: SPRITE_VERTEX,
+      fs: SPRITE_FRAGMENT,
+      topology: 'point-list',
+      bufferLayout: [
+        { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
+        { name: 'a_size', stepMode: 'vertex', format: 'float32' },
+        { name: 'a_color', stepMode: 'vertex', format: 'float32x4' },
+      ],
+      vertexCount: this.positions.length / 2,
+      attributes: {
+        a_pos: device.createBuffer({ data: this.positions }),
+        a_size: device.createBuffer({ data: this.sizes }),
+        a_color: device.createBuffer({ data: this.colors }),
+      },
+    });
+  }
+}

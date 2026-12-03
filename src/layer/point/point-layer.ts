@@ -9,32 +9,8 @@ import {
   type ColorValue,
   type ValueOrAccessor,
 } from '../utils';
-import { extractPositions } from '../utils';
-import { PROJECT_GLSL, projectionUniforms } from '../utils';
+import { extractPositions, projectionUniforms, SPRITE_VERTEX, SPRITE_FRAGMENT } from '../utils';
 import { pickNearest } from './pick';
-
-const VERTEX = `#version 300 es
-in vec2 a_pos;
-in float a_size;
-in vec4 a_color;
-out vec4 v_color;
-${PROJECT_GLSL}
-void main(void) {
-  gl_Position = screenToNdc(mercatorToScreen(a_pos));
-  gl_PointSize = a_size * u_dpr;
-  v_color = a_color;
-}
-`;
-
-const FRAGMENT = `#version 300 es
-precision highp float;
-in vec4 v_color;
-out vec4 fragColor;
-void main(void) {
-  if (length(gl_PointCoord - 0.5) > 0.5) discard;
-  fragColor = v_color;
-}
-`;
 
 export interface PointOptions extends CommonLayerOptions {
   /** 点直径（px），默认 10；支持按要素映射 */
@@ -67,8 +43,8 @@ export class PointLayer implements Layer {
   build(device: Device): void {
     this.model = new Model(device, {
       id: 'point-layer',
-      vs: VERTEX,
-      fs: FRAGMENT,
+      vs: SPRITE_VERTEX,
+      fs: SPRITE_FRAGMENT,
       topology: 'point-list',
       // v10 要求显式声明 buffer 内存布局，否则属性绑定静默失败（读到默认值 0）
       bufferLayout: [

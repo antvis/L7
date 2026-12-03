@@ -5,5 +5,8 @@ export { FillLayer, type FillOptions } from './fill';
 export { HeatmapLayer, type HeatmapOptions } from './heatmap';
 export { GridLayer, type GridOptions } from './grid';
 export { HexagonLayer, type HexagonOptions } from './hexagon';
+export { ClusterLayer, type ClusterOptions } from './cluster';
+export { ImageLayer, type ImageOptions } from './image';
+export { IconLayer, type IconOptions } from './icon';
 export type { LayerConfig } from './factory';
 export { createLayer } from './factory';

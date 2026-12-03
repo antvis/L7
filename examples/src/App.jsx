@@ -6,6 +6,9 @@ import LineFillDemo from './demos/line-fill.jsx';
 import HeatmapDemo from './demos/heatmap.jsx';
 import GridDemo from './demos/grid.jsx';
 import HexagonDemo from './demos/hexagon.jsx';
+import ClusterDemo from './demos/cluster.jsx';
+import ImageDemo from './demos/image.jsx';
+import IconDemo from './demos/icon.jsx';
 
 const DEMOS = [
   { hash: '#/scatter-maplibre', label: 'maplibre', group: '底图', Component: ScatterMaplibreDemo },
@@ -15,6 +18,9 @@ const DEMOS = [
   { hash: '#/heatmap', label: 'heatmap', group: '图层', Component: HeatmapDemo },
   { hash: '#/grid', label: 'grid', group: '图层', Component: GridDemo },
   { hash: '#/hexagon', label: 'hexagon', group: '图层', Component: HexagonDemo },
+  { hash: '#/cluster', label: 'cluster', group: '图层', Component: ClusterDemo },
+  { hash: '#/image', label: 'image', group: '图层', Component: ImageDemo },
+  { hash: '#/icon', label: 'icon', group: '图层', Component: IconDemo },
 ];
 
 export default function App() {
