@@ -66,6 +66,8 @@ export class ScatterLayer implements Layer {
       vs: VERTEX,
       fs: FRAGMENT,
       topology: 'point-list',
+      // v10 要求显式声明 buffer 内存布局，否则属性绑定静默失败（读到默认值 0）
+      bufferLayout: [{ name: 'a_pos', stepMode: 'vertex', format: 'float32x2' }],
       vertexCount: this.positions.length / 2,
       attributes: { a_pos: buffer },
       uniforms: {
