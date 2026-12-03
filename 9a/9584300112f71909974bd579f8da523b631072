@@ -1,0 +1,85 @@
+test/layer/line/line-layer.test.ts
+  s_53bae524e017b8::t_923241553931f8 2-4,77-83
+src/layer/fill/fill-layer.ts
+  s_53bae524e017b8::t_bbe78087ccd1a3 3-5,10-13
+test/layer/fill/fill-layer.test.ts
+  s_53bae524e017b8::t_82b13323f6d791 2-4,15
+src/layer/index.ts
+  s_53bae524e017b8::t_920000a4bf3858 2-4
+  s_53bae524e017b8::t_27882968ae6c1d 5
+test/layer/point/pick.test.ts
+  s_53bae524e017b8::t_b27f7ed0b30d0c 2-3,29-34
+examples/src/App.jsx
+  s_53bae524e017b8::t_e0205c47677e56 6,13
+test/layer/fill/triangulate.test.ts
+  s_53bae524e017b8::t_d56efbdc162604 1-27
+src/layer/fill/index.ts
+  s_53bae524e017b8::t_283429ecdd6943 1-2
+src/layer/point/pick.ts
+  s_53bae524e017b8::t_7773e78bf3df60 1-29
+src/layer/point/index.ts
+  s_53bae524e017b8::t_1abb293c3e3a4f 1-2
+src/layer/line/line-layer.ts
+  s_53bae524e017b8::t_fcaaa29ecad716 3-5,11-15
+test/layer/line/distance.test.ts
+  s_53bae524e017b8::t_02e3a21ef7b6d5 1-13
+examples/src/demos/heatmap.jsx
+  s_53bae524e017b8::t_f8af4b30db8451 1-2,4-11,14-28,31-38
+  s_53bae524e017b8::t_fbc0bbecd8906d 3,12
+  s_53bae524e017b8::t_72910955c4b7e5 30
+  s_53bae524e017b8::t_d9e66998afa8c3 29
+  s_53bae524e017b8::t_0d2b5c9f16445e 13
+examples/src/data.js
+  s_53bae524e017b8::t_3b2350c45b96bd 14-34
+docs/L7-3.0-内容路线图.md
+  s_53bae524e017b8::t_55df52ad5e83db 26
+  s_53bae524e017b8::t_d1f5e2203f9760 30-31
+src/layer/line/arc.ts
+  s_53bae524e017b8::t_5a249d6de5630d 1-49
+src/layer/geometry.ts
+  s_53bae524e017b8::t_8d60b0b6539c7b 82-94
+test/layer/heatmap/ramp.test.ts
+  s_53bae524e017b8::t_b7d7add11bed2d 2
+  s_53bae524e017b8::t_ee013164c15614 1
+  s_53bae524e017b8::t_1277eded75245b 3-5
+test/layer/line/arc.test.ts
+  s_53bae524e017b8::t_33839905dde7e9 1-22
+src/index.ts
+  s_53bae524e017b8::t_e0a2efa00b3dfb 25,28
+  s_53bae524e017b8::t_63fcf9165ee0fb 22
+src/layer/line/distance.ts
+  s_53bae524e017b8::t_33019a861b1faf 1-16
+src/layer/fill/triangulate.ts
+  s_53bae524e017b8::t_53bad097e86d3d 1-24
+src/layer/line/index.ts
+  s_53bae524e017b8::t_ec82f65bcc36fd 1-2
+test/layer/heatmap/heatmap-layer.test.ts
+  s_53bae524e017b8::t_4d5a359621a16d 2
+  s_53bae524e017b8::t_9fca7c79379203 1
+  s_53bae524e017b8::t_43eb0131285750 3-5
+src/layer/factory.ts
+  s_53bae524e017b8::t_cd120915ab5b53 17,31-36,42-43,57-58
+  s_53bae524e017b8::t_3c737a4772baad 5
+  s_53bae524e017b8::t_2702fbb0122150 15
+  s_53bae524e017b8::t_8e825dd0ab8fb9 8-10,14,16,38-41,50,52
+  s_53bae524e017b8::t_05f1bf37ef9d3e 2-4
+  s_53bae524e017b8::t_bbfa55e43b30ac 18
+src/layer/point/point-layer.ts
+  s_53bae524e017b8::t_70b5367f570bf5 3-5,11-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "9a9584300112f71909974bd579f8da523b631072",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
