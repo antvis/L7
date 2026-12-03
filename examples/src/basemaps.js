@@ -1,0 +1,39 @@
+import { Map as MapLibreMap } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import { tdtStyle } from '@antv/l7';
+
+// 2.x 仓库公开示例所用的天地图公共 key（浏览器端权限）
+const TDT_KEY = 'b72aa81ac2b3cae941d1eb213499e15e';
+
+/** maplibre 底图工厂：L7 把容器递进来，SDK 加载、样式、密钥仪式全在用户侧。 */
+export function maplibreBasemap({ style, center, zoom }) {
+  return (container) => new MapLibreMap({ container, style, center, zoom });
+}
+
+/** 天地图底图工厂（maplibre 合规栈：vec_w + cva_w）。 */
+export function tdtBasemap({ center, zoom }) {
+  return maplibreBasemap({ style: tdtStyle(TDT_KEY), center, zoom });
+}
+
+// 高德 dev/prod 双 key（https://console.amap.com）
+const amapCredentials = import.meta.env.DEV
+  ? { key: '6f025e700cbacbb0bb866712d20bb35c', securityJsCode: '290ddc4b0d33be7bc9b354bc6a4ca614' }
+  : { key: 'f59bcf249433f8b05caaee19f349b3d7', securityJsCode: '2653011adeb04230b3a26cc9a780a800' };
+
+let amapPromise = null;
+
+/** 高德 JS API 按需加载一次（L7 工厂允许返回 Promise）。 */
+export function gaodeBasemap({ center, zoom }) {
+  return async (container) => {
+    amapPromise ??= new Promise((resolve, reject) => {
+      window._AMapSecurityConfig = { securityJsCode: amapCredentials.securityJsCode };
+      const s = document.createElement('script');
+      s.src = `https://webapi.amap.com/maps?v=2.0&key=${amapCredentials.key}`;
+      s.onload = () => resolve(window.AMap);
+      s.onerror = () => reject(new Error('AMap JS API 加载失败'));
+      document.head.appendChild(s);
+    });
+    const AMap = await amapPromise;
+    return new AMap.Map(container, { zooms: [3, 20], center, zoom });
+  };
+}
