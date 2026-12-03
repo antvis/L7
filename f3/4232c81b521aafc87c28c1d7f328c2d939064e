@@ -1,0 +1,37 @@
+docs/L7-API.md
+  s_53bae524e017b8::t_22914cc963455b 48-49
+  s_53bae524e017b8::t_a12073fc241f1e 19,21-28
+  s_53bae524e017b8::t_7bb4f530d55001 78-83,100-101,104
+  s_53bae524e017b8::t_a64c7fa5ae5bae 184
+  s_53bae524e017b8::t_2631322c89a152 7
+  s_53bae524e017b8::t_6e4c7fcc41fed4 201
+examples/main.js
+  s_53bae524e017b8::t_b94d46d5a6660d 5,7-14
+src/map.ts
+  s_53bae524e017b8::t_b1fb01b99550e4 35
+  s_53bae524e017b8::t_b161fbb71ba34a 2,11-12,15-20,25,33-34,36,44-56,58,82,88-89,91-92,105,150,152,199
+  s_53bae524e017b8::t_3dc5b349fce6b7 70
+  s_53bae524e017b8::t_cf937b001aeead 90
+src/basemap/index.ts
+  s_53bae524e017b8::t_32b749a84ba6ed 2-3
+src/index.ts
+  s_53bae524e017b8::t_04283ed8c92419 7
+src/basemap/factory.ts
+  s_53bae524e017b8::t_101a3179962f6f 14-21,29-30,34,40-48,56-58,61-65,74,77-84,100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "f34232c81b521aafc87c28c1d7f328c2d939064e",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
