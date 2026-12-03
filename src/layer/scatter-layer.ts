@@ -1,9 +1,8 @@
 import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
-import type { Viewport } from '../engine/camera';
-import { WebMercatorViewport } from '../engine/web-mercator';
-import { parseColor } from '../utils/color';
-import type { DataTable } from '../source/table';
+import { WebMercatorViewport, type Viewport } from '../engine';
+import type { DataTable } from '../source';
+import { parseColor } from '../utils';
 import type { Layer, PickInfo } from './layer';
 
 const TWO_PI = 6.283185307179586;

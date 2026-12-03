@@ -1,4 +1,4 @@
-import type { CameraState } from '../engine/camera';
+import type { CameraState } from '../engine';
 import type { CameraProvider } from './camera-provider';
 
 /**

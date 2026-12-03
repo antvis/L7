@@ -1,4 +1,4 @@
-import type { CameraState } from '../engine/camera';
+import type { CameraState } from '../engine';
 import type { CameraProvider } from './camera-provider';
 
 /** 无底图相机：状态恒定（type: 'none'，引擎裸跑）。 */

@@ -1,10 +1,12 @@
-import type { CameraProvider, MapInput } from './basemap';
-import { isBasemapInstance, resolveBasemap } from './basemap/factory';
-import { WebGLRenderer } from './engine/renderer';
-import { WebMercatorViewport } from './engine/web-mercator';
-import { createLayer, type LayerConfig } from './layer/factory';
-import type { Layer, PickInfo } from './layer/layer';
-import type { DataTable } from './source/table';
+import {
+  isBasemapInstance,
+  resolveBasemap,
+  type CameraProvider,
+  type MapInput,
+} from './basemap';
+import { WebGLRenderer, WebMercatorViewport } from './engine';
+import { createLayer, type LayerConfig, type Layer, type PickInfo } from './layer';
+import type { DataTable } from './source';
 
 export interface MapOptions {
   /**

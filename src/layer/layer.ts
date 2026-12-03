@@ -1,6 +1,6 @@
 import type { Device, RenderPass } from '@luma.gl/core';
-import type { Viewport } from '../engine/camera';
-import type { DataTable } from '../source/table';
+import type { Viewport } from '../engine';
+import type { DataTable } from '../source';
 
 /** 拾取信息。 */
 export interface PickInfo {

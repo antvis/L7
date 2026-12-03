@@ -1,6 +1,6 @@
 import type { Layer } from './layer';
 import { ScatterLayer, type ScatterOptions } from './scatter-layer';
-import { resolveData, type DataInput } from '../source/resolve';
+import { resolveData, type DataInput } from '../source';
 
 /** 配置式散点图层（addLayer({...})）。 */
 export interface ScatterLayerConfig extends ScatterOptions {
