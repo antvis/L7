@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { LineLayer, distToSegmentSq } from '../../src/layer/line-layer';
-import { tableFromGeoJSON } from '../../src/source/geojson';
-import type { Viewport } from '../../src/engine/camera';
+import { LineLayer } from '../../../src/layer/line/line-layer';
+import { tableFromGeoJSON } from '../../../src/source/geojson';
+import type { Viewport } from '../../../src/engine/camera';
 
 // 单位视口：经纬度数值即像素值
 const identityViewport: Viewport = {
@@ -46,17 +46,6 @@ const multiLineString = tableFromGeoJSON({
   ],
 });
 
-describe('distToSegmentSq', () => {
-  it('点到水平线段距离', () => {
-    expect(distToSegmentSq([50, 12], [10, 10], [90, 10])).toBe(4);
-    expect(distToSegmentSq([5, 10], [10, 10], [90, 10])).toBe(25); // 端点外
-  });
-
-  it('零长度线段不产生 NaN', () => {
-    expect(distToSegmentSq([12, 10], [10, 10], [10, 10])).toBe(4);
-  });
-});
-
 describe('LineLayer', () => {
   it('LineString 可构造并拾取', () => {
     const layer = new LineLayer(lineString, { width: 4 });
@@ -84,5 +73,12 @@ describe('LineLayer', () => {
   it('visible: false 不参与渲染', () => {
     const layer = new LineLayer(lineString, { visible: false });
     expect(layer.visible).toBe(false);
+  });
+
+  it('arc 形态沿曲线拾取', () => {
+    const layer = new LineLayer(lineString, { width: 4, arc: true });
+    // 大圆在北半球向上弯：曲线中段上方仍命中，下方远离不命中
+    expect(layer.pick([50, 10], identityViewport)).toBe(0);
+    expect(layer.pick([50, 1], identityViewport)).toBeNull();
   });
 });

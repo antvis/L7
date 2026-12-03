@@ -1,16 +1,18 @@
 import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
-import type { Viewport, WebMercatorViewport } from '../engine';
-import type { DataTable } from '../source';
-import type { Layer, PickInfo, CommonLayerOptions } from './layer';
+import type { Viewport, WebMercatorViewport } from '../../engine';
+import type { DataTable } from '../../source';
+import type { Layer, PickInfo, CommonLayerOptions } from '../layer';
 import {
   resolveColors,
   resolveFloats,
   type ColorValue,
   type ValueOrAccessor,
-} from './attributes';
-import { readPaths, type Point } from './geometry';
-import { PROJECT_GLSL, projectionUniforms } from './shader';
+} from '../attributes';
+import { readPaths, type Point } from '../geometry';
+import { PROJECT_GLSL, projectionUniforms } from '../shader';
+import { distToSegmentSq } from './distance';
+import { densifyPath } from './arc';
 
 // 每段 6 顶点（2 个三角形），角点编码 [端点 0/1, 侧向 ±1]
 const SEG_CORNERS = [0, -1, 1, -1, 0, 1, 1, -1, 1, 1, 0, 1];
@@ -49,6 +51,8 @@ export interface LineOptions extends CommonLayerOptions {
   width?: ValueOrAccessor<number>;
   /** CSS 颜色或 RGBA 0-1 元组；支持按要素映射 */
   color?: ValueOrAccessor<ColorValue>;
+  /** 弧线形态：两点间按大圆航线加密（2.x 弧线同款），默认 false */
+  arc?: boolean;
 }
 
 /** 线图层：LineString / MultiLineString → 屏幕空间等宽 quad（无 join，v1 从简）。 */
@@ -73,7 +77,8 @@ export class LineLayer implements Layer {
     this.visible = options.visible ?? true;
     this.onHover = options.onHover;
     this.onClick = options.onClick;
-    this.paths = readPaths(data);
+    const paths = readPaths(data);
+    this.paths = options.arc ? paths.map((ps) => ps.map(densifyPath)) : paths;
     this.widths = resolveFloats(data, options.width ?? 1);
     this.colors = resolveColors(data, options.color ?? '#1890ff', options.opacity ?? 1);
 
@@ -170,21 +175,4 @@ export class LineLayer implements Layer {
     this.model?.destroy();
     this.model = null;
   }
-}
-
-/** 点到线段的距离平方（屏幕空间）。 */
-export function distToSegmentSq(
-  p: [number, number],
-  a: [number, number],
-  b: [number, number],
-): number {
-  const abx = b[0] - a[0];
-  const aby = b[1] - a[1];
-  const apx = p[0] - a[0];
-  const apy = p[1] - a[1];
-  const lenSq = abx * abx + aby * aby;
-  const t = lenSq === 0 ? 0 : Math.max(0, Math.min(1, (apx * abx + apy * aby) / lenSq));
-  const dx = apx - t * abx;
-  const dy = apy - t * aby;
-  return dx * dx + dy * dy;
 }

@@ -19,9 +19,10 @@ export type {
   Layer,
   PickInfo,
   CommonLayerOptions,
-  ScatterOptions,
+  PointOptions,
   LineOptions,
   FillOptions,
+  HeatmapOptions,
   LayerConfig,
 } from './layer';
-export { ScatterLayer, LineLayer, FillLayer } from './layer';
+export { PointLayer, LineLayer, FillLayer, HeatmapLayer } from './layer';

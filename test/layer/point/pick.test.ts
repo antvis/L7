@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { pickNearest } from '../../src/layer/scatter-layer';
-import type { Viewport } from '../../src/engine/camera';
+import { pickNearest } from '../../../src/layer/point/pick';
+import type { Viewport } from '../../../src/engine/camera';
 
 // 单位视口：经纬度数值即像素值
 const identityViewport: Viewport = {
@@ -25,5 +25,11 @@ describe('pickNearest', () => {
 
   it('空数据未命中', () => {
     expect(pickNearest(new Float32Array(0), [0, 0], identityViewport, 5)).toBeNull();
+  });
+
+  it('逐要素尺寸参与半径', () => {
+    const sizes = new Float32Array([2, 20]);
+    expect(pickNearest(positions, [52, 48], identityViewport, sizes)).toBe(1);
+    expect(pickNearest(positions, [15, 5], identityViewport, sizes)).toBeNull();
   });
 });

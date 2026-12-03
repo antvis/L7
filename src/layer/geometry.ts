@@ -79,3 +79,16 @@ export function readPolygons(data: DataTable): Point[][][][] {
   }
   return out;
 }
+
+/** 从 GeoArrow Point 列提取平面坐标（仅支持 Point）。 */
+export function extractPositions(data: DataTable): Float32Array {
+  const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
+  const out = new Float32Array(data.length * 2);
+  if (!geometry) return out;
+  // FixedSizeList 的唯一子列是交织的平面坐标
+  const coords = geometry.getChildAt(0)!;
+  for (let i = 0; i < data.length * 2; i++) {
+    out[i] = coords.get(i);
+  }
+  return out;
+}

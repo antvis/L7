@@ -1,15 +1,17 @@
 import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
-import type { Viewport, WebMercatorViewport } from '../engine';
-import type { DataTable } from '../source';
-import type { Layer, PickInfo, CommonLayerOptions } from './layer';
+import type { Viewport, WebMercatorViewport } from '../../engine';
+import type { DataTable } from '../../source';
+import type { Layer, PickInfo, CommonLayerOptions } from '../layer';
 import {
   resolveColors,
   resolveFloats,
   type ColorValue,
   type ValueOrAccessor,
-} from './attributes';
-import { PROJECT_GLSL, projectionUniforms } from './shader';
+} from '../attributes';
+import { extractPositions } from '../geometry';
+import { PROJECT_GLSL, projectionUniforms } from '../shader';
+import { pickNearest } from './pick';
 
 const VERTEX = `#version 300 es
 in vec2 a_pos;
@@ -34,15 +36,15 @@ void main(void) {
 }
 `;
 
-export interface ScatterOptions extends CommonLayerOptions {
+export interface PointOptions extends CommonLayerOptions {
   /** 点直径（px），默认 10；支持按要素映射 */
   size?: ValueOrAccessor<number>;
   /** CSS 颜色或 RGBA 0-1 元组；支持按要素映射 */
   color?: ValueOrAccessor<ColorValue>;
 }
 
-/** 散点图层：GeoArrow Point → gl.POINTS，尺寸/颜色支持逐要素映射。 */
-export class ScatterLayer implements Layer {
+/** 点图层：GeoArrow Point → gl.POINTS，尺寸/颜色支持逐要素映射。 */
+export class PointLayer implements Layer {
   readonly data: DataTable;
   readonly visible: boolean;
   onHover?: (info: PickInfo | null) => void;
@@ -52,7 +54,7 @@ export class ScatterLayer implements Layer {
   private readonly colors: Float32Array;
   private model: Model | null = null;
 
-  constructor(data: DataTable, options: ScatterOptions = {}) {
+  constructor(data: DataTable, options: PointOptions = {}) {
     this.data = data;
     this.positions = extractPositions(data);
     this.sizes = resolveFloats(data, options.size ?? 10);
@@ -64,7 +66,7 @@ export class ScatterLayer implements Layer {
 
   build(device: Device): void {
     this.model = new Model(device, {
-      id: 'scatter-layer',
+      id: 'point-layer',
       vs: VERTEX,
       fs: FRAGMENT,
       topology: 'point-list',
@@ -99,45 +101,4 @@ export class ScatterLayer implements Layer {
     this.model?.destroy();
     this.model = null;
   }
-}
-
-/**
- * CPU 拾取：返回距离 pixel 最近的要素索引，超出半径未命中返回 null。
- * radius 传数值为统一半径（物理像素），传 Float32Array 为逐要素尺寸（px）。
- * v0 O(n)，GPU 拾取留待迭代。
- */
-export function pickNearest(
-  positions: Float32Array,
-  pixel: [number, number],
-  viewport: Viewport,
-  radius: number | Float32Array,
-): number | null {
-  let best = -1;
-  let bestDist = Infinity;
-  for (let i = 0; i < positions.length; i += 2) {
-    const r =
-      (typeof radius === 'number' ? radius : radius[i / 2] / 2 + 2) * viewport.dpr;
-    const [x, y] = viewport.project([positions[i], positions[i + 1]]);
-    const dx = x - pixel[0];
-    const dy = y - pixel[1];
-    const dist = dx * dx + dy * dy;
-    if (dist <= r * r && dist < bestDist) {
-      best = i / 2;
-      bestDist = dist;
-    }
-  }
-  return best >= 0 ? best : null;
-}
-
-/** 从 GeoArrow Point 列提取平面坐标（仅支持 Point）。 */
-export function extractPositions(data: DataTable): Float32Array {
-  const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
-  const out = new Float32Array(data.length * 2);
-  if (!geometry) return out;
-  // FixedSizeList 的唯一子列是交织的平面坐标
-  const coords = geometry.getChildAt(0)!;
-  for (let i = 0; i < data.length * 2; i++) {
-    out[i] = coords.get(i);
-  }
-  return out;
 }

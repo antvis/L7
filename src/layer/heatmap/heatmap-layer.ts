@@ -1,0 +1,182 @@
+import { Model } from '@luma.gl/engine';
+import type { Device, Framebuffer, RenderPass } from '@luma.gl/core';
+import type { Viewport, WebMercatorViewport } from '../../engine';
+import type { DataTable } from '../../source';
+import type { Layer, CommonLayerOptions } from '../layer';
+import { resolveFloats, type ValueOrAccessor } from '../attributes';
+import { extractPositions } from '../geometry';
+import { PROJECT_GLSL, projectionUniforms } from '../shader';
+import { DEFAULT_RAMP, buildColorizeFragment } from './ramp';
+
+// 密度累积：高斯样点相加写入离屏 fbo 的 R 通道
+const SPLAT_VERTEX = `#version 300 es
+in vec2 a_pos;
+in float a_weight;
+uniform float u_radius;
+out float v_weight;
+${PROJECT_GLSL}
+void main(void) {
+  gl_Position = screenToNdc(mercatorToScreen(a_pos));
+  gl_PointSize = u_radius * u_dpr * 2.0;
+  v_weight = a_weight;
+}
+`;
+
+const SPLAT_FRAGMENT = `#version 300 es
+precision highp float;
+uniform float u_intensity;
+in float v_weight;
+out vec4 fragColor;
+void main(void) {
+  float d = length(gl_PointCoord - 0.5) * 2.0;
+  if (d > 1.0) discard;
+  float f = 1.0 - d;
+  fragColor = vec4(f * f * u_intensity * v_weight, 0.0, 0.0, 1.0);
+}
+`;
+
+// 全屏三角形（无属性），采样密度纹理着色
+const COLORIZE_VERTEX = `#version 300 es
+out vec2 v_uv;
+void main(void) {
+  vec2 pos = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);
+  v_uv = (pos + 1.0) * 0.5;
+  gl_Position = vec4(pos, 0.0, 1.0);
+}
+`;
+
+export interface HeatmapOptions extends CommonLayerOptions {
+  /** 热力点半径（px），默认 30 */
+  radius?: number;
+  /** 热力强度（密度归一化缩放），默认 0.05；点密集时调低 */
+  intensity?: number;
+  /** 按要素的热力权重，默认 1 */
+  weight?: ValueOrAccessor<number>;
+  /** 色带（低→高的颜色序列），默认 deck.gl 风格透明渐入蓝→青→绿→黄→红 */
+  ramp?: string[];
+}
+
+/**
+ * 经典热力图：离屏高斯累积 → 色带着色（deck.gl HeatmapLayer 同款两段式）。
+ * 屏空间连续场，不参与拾取。
+ */
+export class HeatmapLayer implements Layer {
+  readonly data: DataTable;
+  readonly visible: boolean;
+  onHover?: never;
+  onClick?: never;
+  private readonly positions: Float32Array;
+  private readonly weights: Float32Array;
+  private readonly radius: number;
+  private readonly intensity: number;
+  private readonly opacity: number;
+  private readonly colorizeFragment: string;
+  private device: Device | null = null;
+  private fbo: Framebuffer | null = null;
+  private splatModel: Model | null = null;
+  private colorizeModel: Model | null = null;
+
+  constructor(data: DataTable, options: HeatmapOptions = {}) {
+    this.data = data;
+    this.positions = extractPositions(data);
+    this.weights = resolveFloats(data, options.weight ?? 1);
+    this.radius = options.radius ?? 30;
+    this.intensity = options.intensity ?? 0.05;
+    this.opacity = options.opacity ?? 1;
+    this.visible = options.visible ?? true;
+    this.colorizeFragment = buildColorizeFragment(options.ramp ?? DEFAULT_RAMP);
+  }
+
+  build(device: Device): void {
+    this.device = device;
+    if (this.positions.length === 0) return;
+    this.splatModel = new Model(device, {
+      id: 'heatmap-splat',
+      vs: SPLAT_VERTEX,
+      fs: SPLAT_FRAGMENT,
+      topology: 'point-list',
+      bufferLayout: [
+        { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
+        { name: 'a_weight', stepMode: 'vertex', format: 'float32' },
+      ],
+      vertexCount: this.positions.length / 2,
+      attributes: {
+        a_pos: device.createBuffer({ data: this.positions }),
+        a_weight: device.createBuffer({ data: this.weights }),
+      },
+      // 累积通道：加法混合。luma 只有显式传 operation 才会设置 blendFunc，
+      // 缺省时落在 WebGL 默认 (SRC_ALPHA, 1-SRC_ALPHA) 上，alpha=1 的样点会整体覆盖
+      parameters: {
+        blend: true,
+        blendColorOperation: 'add',
+        blendColorSrcFactor: 'one',
+        blendColorDstFactor: 'one',
+        blendAlphaOperation: 'add',
+        blendAlphaSrcFactor: 'one',
+        blendAlphaDstFactor: 'one',
+      },
+    });
+  }
+
+  draw(renderPass: RenderPass, viewport: Viewport): void {
+    const device = this.device;
+    const splat = this.splatModel;
+    if (!device || !splat) return;
+    const vp = viewport as WebMercatorViewport;
+
+    // 画布尺寸变化时重建离屏目标（v0 无 resize，尺寸实际恒定）
+    if (!this.fbo || this.fbo.width !== vp.width || this.fbo.height !== vp.height) {
+      this.rebuildTargets(device, vp.width, vp.height);
+    }
+
+    // pass 1：密度累积（离屏）
+    const accPass = device.beginRenderPass({ framebuffer: this.fbo, clearColor: [0, 0, 0, 0] });
+    (splat as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
+      ...projectionUniforms(vp),
+      u_radius: this.radius,
+      u_intensity: this.intensity,
+    };
+    splat.draw(accPass);
+    accPass.end();
+
+    // pass 2：色带着色（主 pass）
+    const colorize = this.colorizeModel!;
+    (colorize as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
+      u_opacity: this.opacity,
+    };
+    colorize.draw(renderPass);
+  }
+
+  /** 热力为屏空间连续场，无要素可拾取。 */
+  pick(): number | null {
+    return null;
+  }
+
+  private rebuildTargets(device: Device, width: number, height: number): void {
+    this.colorizeModel?.destroy();
+    this.fbo?.destroy();
+    this.fbo = device.createFramebuffer({
+      width,
+      height,
+      colorAttachments: ['rgba8unorm'],
+    });
+    this.colorizeModel = new Model(device, {
+      id: 'heatmap-colorize',
+      vs: COLORIZE_VERTEX,
+      fs: this.colorizeFragment,
+      topology: 'triangle-list',
+      vertexCount: 3,
+      bindings: { u_density: this.fbo.colorAttachments[0] },
+    });
+  }
+
+  destroy(): void {
+    this.colorizeModel?.destroy();
+    this.colorizeModel = null;
+    this.splatModel?.destroy();
+    this.splatModel = null;
+    this.fbo?.destroy();
+    this.fbo = null;
+    this.device = null;
+  }
+}
