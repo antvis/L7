@@ -9,7 +9,7 @@ const map = new Map({
     new MapLibreMap({
       container,
       style: 'https://demotiles.maplibre.org/style.json',
-      center: [121.47, 31.23],
+      center: [-98, 39], // 北美大陆中心
       zoom: 3,
     }),
 });
@@ -18,7 +18,7 @@ const points = Array.from({ length: 500 }, () => ({
   type: 'Feature',
   geometry: {
     type: 'Point',
-    coordinates: [75 + Math.random() * 70, 18 + Math.random() * 30],
+    coordinates: [-125 + Math.random() * 59, 25 + Math.random() * 24],
   },
 }));
 
