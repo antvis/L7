@@ -28,6 +28,8 @@ export type {
   ClusterOptions,
   ImageOptions,
   IconOptions,
+  TextOptions,
+  MaskOptions,
   LayerConfig,
 } from './layer';
 export {
@@ -40,4 +42,6 @@ export {
   ClusterLayer,
   ImageLayer,
   IconLayer,
+  TextLayer,
+  MaskLayer,
 } from './layer';

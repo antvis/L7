@@ -39,6 +39,7 @@
     "@luma.gl/engine": "^10.0.0",
     "apache-arrow": "^21.2.0",
     "earcut": "^3.2.4",
-    "supercluster": "^9.1.0"
+    "supercluster": "^9.1.0",
+    "tiny-sdf": "^1.0.2"
   }
 }

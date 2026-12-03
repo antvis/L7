@@ -8,5 +8,7 @@ export { HexagonLayer, type HexagonOptions } from './hexagon';
 export { ClusterLayer, type ClusterOptions } from './cluster';
 export { ImageLayer, type ImageOptions } from './image';
 export { IconLayer, type IconOptions } from './icon';
+export { TextLayer, type TextOptions } from './text';
+export { MaskLayer, type MaskOptions } from './mask';
 export type { LayerConfig } from './factory';
 export { createLayer } from './factory';

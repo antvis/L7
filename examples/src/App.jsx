@@ -9,6 +9,8 @@ import HexagonDemo from './demos/hexagon.jsx';
 import ClusterDemo from './demos/cluster.jsx';
 import ImageDemo from './demos/image.jsx';
 import IconDemo from './demos/icon.jsx';
+import TextDemo from './demos/text.jsx';
+import MaskDemo from './demos/mask.jsx';
 
 const DEMOS = [
   { hash: '#/scatter-maplibre', label: 'maplibre', group: '底图', Component: ScatterMaplibreDemo },
@@ -21,6 +23,8 @@ const DEMOS = [
   { hash: '#/cluster', label: 'cluster', group: '图层', Component: ClusterDemo },
   { hash: '#/image', label: 'image', group: '图层', Component: ImageDemo },
   { hash: '#/icon', label: 'icon', group: '图层', Component: IconDemo },
+  { hash: '#/text', label: 'text', group: '图层', Component: TextDemo },
+  { hash: '#/mask', label: 'mask', group: '图层', Component: MaskDemo },
 ];
 
 export default function App() {

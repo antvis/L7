@@ -8,6 +8,8 @@ import { HexagonLayer, type HexagonOptions } from './hexagon';
 import { ClusterLayer, type ClusterOptions } from './cluster';
 import { ImageLayer, type ImageOptions } from './image';
 import { IconLayer, type IconOptions } from './icon';
+import { TextLayer, type TextOptions } from './text';
+import { MaskLayer, type MaskOptions } from './mask';
 import { resolveData, type DataInput } from '../source';
 
 /** 配置式点图层。 */
@@ -68,6 +70,18 @@ export interface IconLayerConfig extends IconOptions {
   data: DataInput;
 }
 
+/** 配置式文字图层。 */
+export interface TextLayerConfig extends TextOptions {
+  type: 'text';
+  data: DataInput;
+}
+
+/** 配置式聚光遮罩图层。 */
+export interface MaskLayerConfig extends MaskOptions {
+  type: 'mask';
+  data: DataInput;
+}
+
 /** 图层配置联合。 */
 export type LayerConfig =
   | PointLayerConfig
@@ -79,7 +93,9 @@ export type LayerConfig =
   | HexagonLayerConfig
   | ClusterLayerConfig
   | ImageLayerConfig
-  | IconLayerConfig;
+  | IconLayerConfig
+  | TextLayerConfig
+  | MaskLayerConfig;
 
 /** 配置 → 图层实例：type 分发，数据在此解析。 */
 export async function createLayer(config: LayerConfig): Promise<Layer> {
@@ -118,6 +134,14 @@ export async function createLayer(config: LayerConfig): Promise<Layer> {
     case 'icon': {
       const { data, ...options } = config;
       return new IconLayer(await resolveData(data), options as IconOptions);
+    }
+    case 'text': {
+      const { data, ...options } = config;
+      return new TextLayer(await resolveData(data), options as TextOptions);
+    }
+    case 'mask': {
+      const { data, ...options } = config;
+      return new MaskLayer(await resolveData(data), options as MaskOptions);
     }
   }
 }
