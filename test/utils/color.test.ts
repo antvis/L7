@@ -15,11 +15,16 @@ describe('parseColor', () => {
   });
 
   it('RGBA 元组原样返回', () => {
-    expect(parseColor([0.5, 0.5, 0.5, 1])).toEqual([0.5, 0.5, 0.5, 1]);
+    const input: [number, number, number, number] = [0.5, 0.5, 0.5, 1];
+    const parsed = parseColor(input);
+    expect(parsed).toEqual(input);
+    expect(parsed).not.toBe(input);
   });
 
   it('非法格式抛错', () => {
     expect(() => parseColor('red')).toThrow();
     expect(() => parseColor('#12345')).toThrow();
+    expect(() => parseColor('#zzzzzz')).toThrow();
+    expect(() => parseColor([255, 0, 0, 1])).toThrow();
   });
 });

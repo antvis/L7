@@ -22,6 +22,15 @@ export interface MapOptions {
   map?: MapInput;
 }
 
+function isLayer(value: Layer | LayerConfig): value is Layer {
+  return (
+    typeof (value as Layer).build === 'function' &&
+    typeof (value as Layer).draw === 'function' &&
+    typeof (value as Layer).pick === 'function' &&
+    typeof (value as Layer).destroy === 'function'
+  );
+}
+
 /**
  * L7 顶级入口：虚拟地图容器。
  * 同步构造，内部异步初始化（底图工厂 / GPU 设备创建），就绪前 addLayer 自动入队。
@@ -39,8 +48,10 @@ export class Map {
   private renderer: WebGLRenderer | null = null;
   private viewport: WebMercatorViewport | null = null;
   private hovered: PickInfo | null = null;
+  private destroyed = false;
   private dpr = 1;
   private readonly readyPromise: Promise<void>;
+  private layerQueue: Promise<void> = Promise.resolve();
 
   constructor(options: MapOptions) {
     this.mapInput = options.map;
@@ -88,15 +99,29 @@ export class Map {
 
   private async init(): Promise<void> {
     const basemap = await resolveBasemap(this.container, this.mapInput);
-    this.provider = basemap.provider;
-    this.ownsProvider = basemap.ownsProvider;
-    this.basemapInstance = basemap.instance;
+    if (this.destroyed) {
+      if (basemap.ownsProvider) {
+        (basemap.provider as unknown as { destroy?: () => void }).destroy?.();
+      }
+      return;
+    }
 
     // buffer 尺寸 = CSS 尺寸 × dpr，由 L7 完全拥有（v0 不处理 resize）
     this.dpr = window.devicePixelRatio || 1;
     this.canvas.width = this.canvas.clientWidth * this.dpr;
     this.canvas.height = this.canvas.clientHeight * this.dpr;
-    this.renderer = await WebGLRenderer.create(this.canvas);
+    const renderer = await WebGLRenderer.create(this.canvas);
+    if (this.destroyed) {
+      renderer.device.destroy();
+      if (basemap.ownsProvider) {
+        (basemap.provider as unknown as { destroy?: () => void }).destroy?.();
+      }
+      return;
+    }
+    this.provider = basemap.provider;
+    this.ownsProvider = basemap.ownsProvider;
+    this.basemapInstance = basemap.instance;
+    this.renderer = renderer;
     this.provider.onCameraChange(this.onCameraChange);
     this.render();
     this.frameId = requestAnimationFrame(this.loop);
@@ -143,24 +168,60 @@ export class Map {
     this.render();
   };
 
-  /** 添加图层：配置对象（type 判别）或图层实例。就绪前自动入队。 */
-  addLayer(layerOrConfig: Layer | LayerConfig): void {
-    void this.readyPromise
-      .then(async () => {
-        const layer =
-          'type' in layerOrConfig ? await createLayer(layerOrConfig) : layerOrConfig;
-        await layer.build(this.renderer!.device);
-        this.layers.push(layer);
-        this.dirty = true;
-      })
-      .catch((e) => console.error('[l7] addLayer failed:', e));
+  /** 添加图层：按调用顺序串行构建，返回图层实例并向调用者传播错误。 */
+  addLayer(layerOrConfig: Layer | LayerConfig): Promise<Layer> {
+    const task = this.layerQueue.then(async () => {
+      await this.readyPromise;
+      if (this.destroyed) throw new Error('[l7] Map 已销毁，不能添加图层');
+      if (!isLayer(layerOrConfig) && this.layers.some((layer) => layer.id === layerOrConfig.id)) {
+        throw new Error(`[l7] layer.id 重复：${layerOrConfig.id}`);
+      }
+      const layer = isLayer(layerOrConfig) ? layerOrConfig : await createLayer(layerOrConfig);
+      if (this.layers.some((current) => current.id === layer.id)) {
+        throw new Error(`[l7] layer.id 重复：${layer.id}`);
+      }
+      if (this.destroyed) {
+        layer.destroy();
+        throw new Error('[l7] Map 已销毁，不能添加图层');
+      }
+      await layer.build(this.renderer!.device);
+      if (this.destroyed) {
+        layer.destroy();
+        throw new Error('[l7] Map 已销毁，不能添加图层');
+      }
+      this.layers.push(layer);
+      this.dirty = true;
+      return layer;
+    });
+    this.layerQueue = task.then(
+      () => undefined,
+      () => undefined,
+    );
+    return task;
+  }
+
+  getLayer(id: string): Layer | undefined {
+    return this.layers.find((layer) => layer.id === id);
+  }
+
+  removeLayer(id: string): boolean {
+    const index = this.layers.findIndex((layer) => layer.id === id);
+    if (index < 0) return false;
+    const [layer] = this.layers.splice(index, 1);
+    if (this.hovered?.layer === layer) {
+      layer.onHover?.(null);
+      this.hovered = null;
+    }
+    layer.destroy();
+    this.dirty = true;
+    return true;
   }
 
   /** 命中检测：自顶层向下，返回首个命中要素的信息。 */
   pick(pixel: [number, number]): PickInfo | null {
     if (!this.viewport) return null;
     for (let i = this.layers.length - 1; i >= 0; i--) {
-      if (!this.layers[i].visible) continue;
+      if (!this.layers[i].visible || !this.layers[i].pickable) continue;
       const layer = this.layers[i];
       const featureIndex = layer.pick(pixel, this.viewport);
       if (featureIndex !== null) {
@@ -181,6 +242,8 @@ export class Map {
   }
 
   destroy(): void {
+    if (this.destroyed) return;
+    this.destroyed = true;
     cancelAnimationFrame(this.frameId);
     for (const fn of this.detach) fn();
     this.detach.length = 0;

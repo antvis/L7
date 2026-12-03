@@ -1,34 +1,46 @@
 import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
-import type { Layer, CommonLayerOptions } from '../layer';
+import type { BaseLayerOptions, Layer } from '../layer';
 import {
   buildImageQuad,
+  integerOption,
   loadImage,
   OVER_BLEND,
   projectionUniforms,
   QUAD_FRAGMENT,
   QUAD_VERTEX,
+  resolveLayerId,
+  resolveOpacity,
+  resolveVisible,
 } from '../utils';
 import { tileCorners, visibleTiles, type Tile } from './tile';
 
-export interface RasterOptions extends CommonLayerOptions {
+export interface RasterTileOptions extends BaseLayerOptions {
   /** XYZ 瓦片 URL 模板（支持 {z}/{x}/{y} 占位），多模板轮询实现子域负载均衡 */
-  tiles: string[];
+  data: string | string[];
+  /** 瓦片源最小层级，默认 0 */
+  minZoom?: number;
   /** 瓦片源最大层级，默认 20 */
   maxZoom?: number;
   /** 瓦片缓存上限（张），默认 128 */
-  cacheSize?: number;
+  maxCacheSize?: number;
 }
+
+/** @deprecated 使用 RasterTileOptions。 */
+export type RasterOptions = RasterTileOptions;
 
 /**
  * 栅格瓦片图层：按视口计算可见 XYZ 瓦片、按需异步加载（插入序 LRU 缓存）、
  * 每瓦片一个四角纹理 quad。瓦片就绪时置 needsRedraw 由渲染循环消费。
  */
 export class RasterLayer implements Layer {
+  readonly id: string;
   readonly visible: boolean;
+  readonly pickable = false;
   needsRedraw?: boolean;
   private readonly templates: string[];
+  private readonly minZoom: number;
   private readonly maxZoom: number;
   private readonly cacheSize: number;
   private readonly opacity: number;
@@ -41,15 +53,26 @@ export class RasterLayer implements Layer {
   private device: Device | null = null;
   private lastKey = '';
 
-  constructor(options: RasterOptions) {
-    this.visible = options.visible ?? true;
-    if (options.tiles.length === 0) {
-      throw new Error('[l7] raster 图层需要 tiles URL 模板');
+  constructor(options: RasterTileOptions) {
+    this.id = resolveLayerId(options, 'raster-tile-layer');
+    this.visible = resolveVisible(options);
+    this.templates = Array.isArray(options.data) ? options.data : [options.data];
+    if (
+      this.templates.length === 0 ||
+      this.templates.some(
+        (template) =>
+          typeof template !== 'string' ||
+          template.trim().length === 0 ||
+          !['{z}', '{x}', '{y}'].every((token) => template.includes(token)),
+      )
+    ) {
+      throw new Error('[l7] raster-tile.data 需要非空 XYZ URL 模板');
     }
-    this.templates = options.tiles;
-    this.maxZoom = options.maxZoom ?? 20;
-    this.cacheSize = options.cacheSize ?? 128;
-    this.opacity = options.opacity ?? 1;
+    this.minZoom = integerOption('minZoom', options.minZoom ?? 0);
+    this.maxZoom = integerOption('maxZoom', options.maxZoom ?? 20);
+    if (this.maxZoom < this.minZoom) throw new Error('[l7] maxZoom 不能小于 minZoom');
+    this.cacheSize = integerOption('maxCacheSize', options.maxCacheSize ?? 128, 1);
+    this.opacity = resolveOpacity(options);
   }
 
   build(device: Device): void {
@@ -60,7 +83,7 @@ export class RasterLayer implements Layer {
     const device = this.device;
     if (!device) return;
     const vp = viewport as WebMercatorViewport;
-    const tiles = visibleTiles(vp, this.maxZoom);
+    const tiles = vp.zoom < this.minZoom ? [] : visibleTiles(vp, this.maxZoom);
     // 未加载瓦片异步拉取；就绪后置 needsRedraw 由渲染循环重绘
     for (const tile of tiles) this.ensureTile(tile);
     // 可见集合或其加载状态变化时同步模型集
@@ -141,7 +164,7 @@ export class RasterLayer implements Layer {
 
   private createModel(device: Device, tile: Tile, img: HTMLImageElement, id: string): Model {
     const texture = device.createTexture({
-      id: `raster-tile-${id}`,
+      id: `${this.id}-texture-${id}`,
       data: img,
       width: img.width,
       height: img.height,
@@ -149,7 +172,7 @@ export class RasterLayer implements Layer {
     });
     const quad = buildImageQuad(tileCorners(tile.z, tile.x, tile.y));
     return new Model(device, {
-      id: `raster-tile-${id}`,
+      id: `${this.id}-${id}`,
       vs: QUAD_VERTEX,
       fs: QUAD_FRAGMENT,
       topology: 'triangle-list',

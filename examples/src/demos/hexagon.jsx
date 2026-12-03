@@ -16,17 +16,20 @@ export default function HexagonDemo() {
       map: gaodeBasemap({ center: [104, 35], zoom: 4 }),
     });
 
-    map.addLayer({
+    void map.addLayer({
+      id: 'hotspot-hexagons',
       type: 'hexagon',
       data: hotspotPoints(CHINA_CITIES),
-      radius: 100000, // 100km 半径蜂窝
-      color: (d) => {
-        const t = Math.min(1, Math.sqrt((d.properties.count ?? 0) / 150));
-        return RAMP[Math.round(t * (RAMP.length - 1))];
+      radiusMeters: 100000,
+      getFillColor: {
+        field: 'count',
+        scale: { type: 'sqrt', domain: [0, 150], range: RAMP, clamp: true },
+        fallback: RAMP[0],
       },
       opacity: 0.85,
+      pickable: true,
       onHover: (info) => console.log(info ? `蜂窝 count=${info.properties.count}` : '未命中'),
-    });
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);

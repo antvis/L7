@@ -3,17 +3,23 @@ import type { Device, RenderPass } from '@luma.gl/core';
 import Supercluster from 'supercluster';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { Layer, PickInfo, CommonLayerOptions } from '../layer';
+import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
 import {
   extractPositions,
+  integerOption,
   OVER_BLEND,
+  positiveOption,
   projectionUniforms,
   resolveColorsFrom,
   resolveFloatsFrom,
+  resolveLayerId,
+  resolveOpacity,
+  resolvePickable,
+  resolveVisible,
   SPRITE_FRAGMENT,
   SPRITE_VERTEX,
+  type AccessorValue,
   type ColorValue,
-  type ValueOrAccessor,
 } from '../utils';
 import { getProperties } from '../../utils';
 import { pickNearest } from '../point/pick';
@@ -26,15 +32,17 @@ interface Feature {
 
 const WORLD_BBOX: [number, number, number, number] = [-180, -85, 180, 85];
 
-export interface ClusterOptions extends CommonLayerOptions {
+export interface ClusterOptions extends PickableLayerOptions {
   /** 聚类半径（屏幕像素 @512 世界网格，supercluster 语义），默认 40 */
-  radius?: number;
+  clusterRadiusPixels?: number;
   /** 聚类的最大 zoom（超过则逐点渲染），默认 16 */
   maxZoom?: number;
-  /** 点直径（px），默认 10；簇要素收到 point_count，叶子收到原始属性 */
-  size?: ValueOrAccessor<number>;
-  /** CSS 颜色或 RGBA 0-1 元组，默认 #3873d9；同上按要素映射 */
-  color?: ValueOrAccessor<ColorValue>;
+  /** 形成聚类所需的最少点数，默认 2 */
+  minPoints?: number;
+  /** 点半径（px），默认 5；簇要素收到 isCluster / pointCount，叶子收到原始属性 */
+  getRadius?: AccessorValue<number>;
+  /** 十六进制颜色或 RGBA 0-1 元组，默认 #3873d9；同上按要素映射 */
+  getFillColor?: AccessorValue<ColorValue>;
 }
 
 /**
@@ -42,14 +50,16 @@ export interface ClusterOptions extends CommonLayerOptions {
  * （整数 zoom 变更时重聚 + 重建 GPU 缓冲）。
  */
 export class ClusterLayer implements Layer {
+  readonly id: string;
   readonly data: DataTable;
   readonly visible: boolean;
+  readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   private readonly index: Supercluster;
   private readonly maxZoom: number;
-  private readonly sizeOption: ValueOrAccessor<number>;
-  private readonly colorOption: ValueOrAccessor<ColorValue>;
+  private readonly radiusOption: AccessorValue<number>;
+  private readonly colorOption: AccessorValue<ColorValue>;
   private readonly opacity: number;
   private features: Feature[] = [];
   private positions: Float32Array = new Float32Array(0);
@@ -60,14 +70,16 @@ export class ClusterLayer implements Layer {
   private model: Model | null = null;
 
   constructor(data: DataTable, options: ClusterOptions = {}) {
+    this.id = resolveLayerId(options, 'cluster-layer');
     this.data = data;
-    this.visible = options.visible ?? true;
+    this.visible = resolveVisible(options);
+    this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
-    this.maxZoom = options.maxZoom ?? 16;
-    this.sizeOption = options.size ?? 10;
-    this.colorOption = options.color ?? '#3873d9';
-    this.opacity = options.opacity ?? 1;
+    this.maxZoom = integerOption('maxZoom', options.maxZoom ?? 16);
+    this.radiusOption = options.getRadius ?? 5;
+    this.colorOption = options.getFillColor ?? '#3873d9';
+    this.opacity = resolveOpacity(options);
 
     // DataTable → GeoJSON features 喂给 supercluster
     const positions = extractPositions(data);
@@ -80,8 +92,9 @@ export class ClusterLayer implements Layer {
       });
     }
     this.index = new Supercluster({
-      radius: options.radius ?? 40,
+      radius: positiveOption('clusterRadiusPixels', options.clusterRadiusPixels ?? 40),
       maxZoom: this.maxZoom,
+      minPoints: integerOption('minPoints', options.minPoints ?? 2, 2),
     });
     this.index.load(features as never[]);
 
@@ -122,7 +135,25 @@ export class ClusterLayer implements Layer {
   /** 取指定 zoom 的簇并重建渲染数据。 */
   private applyClusters(zoom: number): void {
     this.clusteredZoom = zoom;
-    this.features = this.index.getClusters(WORLD_BBOX, zoom) as unknown as Feature[];
+    this.features = (this.index.getClusters(WORLD_BBOX, zoom) as unknown as Feature[]).map(
+      (feature) => {
+        const properties = feature.properties ?? {};
+        const rest = { ...properties };
+        const cluster = rest.cluster;
+        const clusterId = rest.cluster_id;
+        const pointCount = rest.point_count;
+        delete rest.cluster;
+        delete rest.cluster_id;
+        delete rest.point_count;
+        delete rest.point_count_abbreviated;
+        return {
+          ...feature,
+          properties: cluster
+            ? { ...rest, isCluster: true, clusterId, pointCount }
+            : { ...rest, isCluster: false },
+        };
+      },
+    );
     const n = this.features.length;
     this.positions = new Float32Array(n * 2);
     for (let i = 0; i < n; i++) {
@@ -130,7 +161,11 @@ export class ClusterLayer implements Layer {
       this.positions[i * 2] = lng;
       this.positions[i * 2 + 1] = lat;
     }
-    this.sizes = resolveFloatsFrom((i) => this.features[i].properties, n, this.sizeOption);
+    const radii = resolveFloatsFrom((i) => this.features[i].properties, n, this.radiusOption);
+    for (let index = 0; index < radii.length; index++) {
+      radii[index] = positiveOption('getRadius', radii[index]) * 2;
+    }
+    this.sizes = radii;
     this.colors = resolveColorsFrom(
       (i) => this.features[i].properties,
       n,
@@ -146,7 +181,7 @@ export class ClusterLayer implements Layer {
   private createModel(device: Device): Model | null {
     if (this.positions.length === 0) return null;
     return new Model(device, {
-      id: 'cluster-layer',
+      id: this.id,
       vs: SPRITE_VERTEX,
       fs: SPRITE_FRAGMENT,
       topology: 'point-list',

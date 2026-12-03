@@ -2,14 +2,22 @@ import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { Layer, PickInfo, CommonLayerOptions } from '../layer';
+import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
 import {
   resolveColors,
   type ColorValue,
-  type ValueOrAccessor,
+  type AccessorValue,
 } from '../utils';
 import { readPolygons, type Point } from '../utils';
-import { OVER_BLEND, PROJECT_GLSL, projectionUniforms } from '../utils';
+import {
+  OVER_BLEND,
+  PROJECT_GLSL,
+  projectionUniforms,
+  resolveLayerId,
+  resolveOpacity,
+  resolvePickable,
+  resolveVisible,
+} from '../utils';
 import { triangulate } from './triangulate';
 
 const VERTEX = `#version 300 es
@@ -32,15 +40,20 @@ void main(void) {
 }
 `;
 
-export interface FillOptions extends CommonLayerOptions {
-  /** CSS 颜色或 RGBA 0-1 元组；支持按要素映射 */
-  color?: ValueOrAccessor<ColorValue>;
+export interface PolygonOptions extends PickableLayerOptions {
+  /** 十六进制颜色或 RGBA 0-1 元组；支持按要素映射 */
+  getFillColor?: AccessorValue<ColorValue>;
 }
+
+/** @deprecated 使用 PolygonOptions。 */
+export type FillOptions = PolygonOptions;
 
 /** 面图层：Polygon / MultiPolygon → earcut 三角剖分填充（deck.gl SolidPolygonLayer 同款方案）。 */
 export class FillLayer implements Layer {
+  readonly id: string;
   readonly data: DataTable;
   readonly visible: boolean;
+  readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   /** 逐要素多边形（经纬度），CPU 拾取复用 */
@@ -49,13 +62,19 @@ export class FillLayer implements Layer {
   private readonly vertColors: Float32Array;
   private model: Model | null = null;
 
-  constructor(data: DataTable, options: FillOptions = {}) {
+  constructor(data: DataTable, options: PolygonOptions = {}) {
+    this.id = resolveLayerId(options, 'polygon-layer');
     this.data = data;
-    this.visible = options.visible ?? true;
+    this.visible = resolveVisible(options);
+    this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
     this.polygons = readPolygons(data);
-    const colors = resolveColors(data, options.color ?? '#1890ff', options.opacity ?? 1);
+    const colors = resolveColors(
+      data,
+      options.getFillColor ?? '#1890ff',
+      resolveOpacity(options),
+    );
 
     // 三角剖分（构造期完成，无需 GPU）→ 展开为独立三角形顶点
     const pos: number[] = [];
@@ -78,7 +97,7 @@ export class FillLayer implements Layer {
   build(device: Device): void {
     if (this.positions.length === 0) return;
     this.model = new Model(device, {
-      id: 'fill-layer',
+      id: this.id,
       vs: VERTEX,
       fs: FRAGMENT,
       topology: 'triangle-list',

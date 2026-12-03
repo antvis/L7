@@ -30,7 +30,8 @@ export default function MaskDemo() {
     });
 
     // 遮罩放图层栈前部：压暗多边形外的底图，聚光区内明亮
-    map.addLayer({
+    void map.addLayer({
+      id: 'region-mask',
       type: 'mask',
       data: {
         type: 'FeatureCollection',
@@ -39,9 +40,10 @@ export default function MaskDemo() {
         ],
       },
       color: '#00000080', // 50% 暗幕
-    });
+    }).catch(console.error);
 
-    map.addLayer({
+    void map.addLayer({
+      id: 'region-labels',
       type: 'text',
       data: {
         type: 'FeatureCollection',
@@ -51,11 +53,11 @@ export default function MaskDemo() {
           properties: { name },
         })),
       },
-      text: (d) => d.properties.name,
-      size: 15,
-      color: '#e8684a',
+      getText: { field: 'name', fallback: '' },
+      getSize: 15,
+      getColor: '#e8684a',
       fontWeight: '500',
-    });
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);

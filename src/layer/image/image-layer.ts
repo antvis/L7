@@ -1,27 +1,37 @@
 import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
-import type { Layer, CommonLayerOptions } from '../layer';
+import type { BaseLayerOptions, Layer } from '../layer';
 import {
+  boundsToCoordinates,
   loadImage,
+  nonEmptyStringOption,
   OVER_BLEND,
   projectionUniforms,
   buildImageQuad,
   QUAD_VERTEX,
   QUAD_FRAGMENT,
-  type Point,
+  resolveLayerId,
+  resolveOpacity,
+  resolveVisible,
+  type BitmapBounds,
 } from '../utils';
 
-export interface ImageOptions extends CommonLayerOptions {
+export interface BitmapOptions extends BaseLayerOptions {
   /** 图片 URL（支持 data: URL） */
-  url: string;
-  /** 四角经纬度：左上、右上、右下、左下 */
-  coordinates: [Point, Point, Point, Point];
+  image: string;
+  /** [west, south, east, north] 或具名四角。 */
+  bounds: BitmapBounds;
 }
+
+/** @deprecated 使用 BitmapOptions。 */
+export type ImageOptions = BitmapOptions;
 
 /** 图片叠加图层：单张图片钉在四角经纬度之间（deck.gl BitmapLayer 同款）。 */
 export class ImageLayer implements Layer {
+  readonly id: string;
   readonly visible: boolean;
+  readonly pickable = false;
   onHover?: never;
   onClick?: never;
   private readonly url: string;
@@ -29,25 +39,26 @@ export class ImageLayer implements Layer {
   private readonly quad: { positions: Float32Array; uvs: Float32Array };
   private model: Model | null = null;
 
-  constructor(options: ImageOptions) {
-    this.visible = options.visible ?? true;
-    this.url = options.url;
-    this.opacity = options.opacity ?? 1;
-    this.quad = buildImageQuad(options.coordinates);
+  constructor(options: BitmapOptions) {
+    this.id = resolveLayerId(options, 'bitmap-layer');
+    this.visible = resolveVisible(options);
+    this.url = nonEmptyStringOption('bitmap.image', options.image);
+    this.opacity = resolveOpacity(options);
+    this.quad = buildImageQuad(boundsToCoordinates(options.bounds));
   }
 
   /** 图片纹理异步加载，故 build 为异步（Map 会 await）。 */
   async build(device: Device): Promise<void> {
     const img = await loadImage(this.url);
     const texture = device.createTexture({
-      id: 'image-layer-texture',
+      id: `${this.id}-texture`,
       data: img,
       width: img.width,
       height: img.height,
       sampler: { magFilter: 'linear', minFilter: 'linear' },
     });
     this.model = new Model(device, {
-      id: 'image-layer',
+      id: this.id,
       vs: QUAD_VERTEX,
       fs: QUAD_FRAGMENT,
       topology: 'triangle-list',

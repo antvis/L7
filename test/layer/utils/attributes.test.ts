@@ -16,9 +16,84 @@ describe('值映射（deck.gl accessor 模式）', () => {
   });
 
   it('函数 → 逐要素求值，可读 properties 与 index', () => {
-    const fn = (d: { properties: Record<string, unknown> | null }, i: number) =>
-      (d.properties!.v as number) + i;
+    const fn = (d: { properties: Record<string, unknown> }, i: number) =>
+      (d.properties.v as number) + i;
     expect(resolveAccessor(data, fn)).toEqual([5, 11]);
+  });
+
+  it('AI 常量通道 { value } 可序列化求值', () => {
+    expect(resolveAccessor(data, { value: 7 })).toEqual([7, 7]);
+  });
+
+  it('AI 字段通道读取 properties，支持显式 properties. 前缀', () => {
+    expect(resolveAccessor<number>(data, { field: 'v' })).toEqual([5, 10]);
+    expect(resolveAccessor<number>(data, { field: 'properties.v' })).toEqual([5, 10]);
+  });
+
+  it('线性比例尺默认允许外推', () => {
+    expect(
+      resolveAccessor<number>(data, {
+        field: 'v',
+        scale: { type: 'linear', domain: [0, 5], range: [0, 10] },
+      }),
+    ).toEqual([10, 20]);
+  });
+
+  it('线性比例尺可显式 clamp', () => {
+    expect(
+      resolveAccessor<number>(data, {
+        field: 'v',
+        scale: { type: 'linear', domain: [0, 5], range: [0, 10], clamp: true },
+      }),
+    ).toEqual([10, 10]);
+  });
+
+  it('ordinal 比例尺稳定映射分类颜色', () => {
+    const colors = resolveColors(data, {
+      field: 'v',
+      scale: { type: 'ordinal', domain: [5, 10], range: ['#ff0000', '#00ff00'] },
+    });
+    expect([...colors.slice(0, 4)]).toEqual([1, 0, 0, 1]);
+    expect([...colors.slice(4, 8)]).toEqual([0, 1, 0, 1]);
+  });
+
+  it('字段缺失且无 fallback 时给出确定错误', () => {
+    expect(() => resolveAccessor(data, { field: 'missing' })).toThrow('fallback');
+  });
+
+  it('拒绝会被静默忽略的 identity domain/range', () => {
+    expect(() =>
+      resolveAccessor(data, {
+        field: 'v',
+        scale: { range: [0, 1] },
+      }),
+    ).toThrow('scale.type');
+  });
+
+  it('threshold domain 必须严格递增', () => {
+    expect(() =>
+      resolveAccessor(data, {
+        field: 'v',
+        scale: { type: 'threshold', domain: [10, 5], range: [0, 1, 2] },
+      }),
+    ).toThrow('严格递增');
+  });
+
+  it('拒绝空字段、歧义通道和重复 ordinal domain', () => {
+    expect(() => resolveAccessor(data, { field: '' })).toThrow('非空点路径');
+    expect(() =>
+      resolveAccessor(data, { value: 1, field: 'v' } as never),
+    ).toThrow('同时配置');
+    expect(() =>
+      resolveAccessor(data, {
+        field: 'v',
+        scale: { type: 'ordinal', domain: [5, 5], range: [0, 1] },
+      }),
+    ).toThrow('重复值');
+  });
+
+  it('数值通道拒绝非数字结果，避免静默生成 NaN', () => {
+    expect(() => resolveFloats(data, { value: 'not-a-number' } as never)).toThrow('有限数字');
   });
 
   it('颜色常量 → RGBA，alpha 乘 opacity', () => {

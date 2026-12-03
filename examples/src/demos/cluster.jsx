@@ -16,20 +16,27 @@ export default function ClusterDemo() {
       map: gaodeBasemap({ center: [104, 35], zoom: 4 }),
     });
 
-    map.addLayer({
+    void map.addLayer({
+      id: 'city-clusters',
       type: 'cluster',
       data: hotspotPoints(CHINA_CITIES),
       // supercluster 语义：半径 40px @512 世界网格，缩放时簇自动分裂/合并
-      radius: 40,
-      size: (d) => 6 + Math.sqrt(d.properties.point_count ?? 1) * 1.5,
-      color: (d) => {
-        const t = Math.min(1, Math.sqrt((d.properties.point_count ?? 1) / 600));
-        return RAMP[Math.round(t * (RAMP.length - 1))];
+      clusterRadiusPixels: 40,
+      getRadius: {
+        field: 'pointCount',
+        scale: { type: 'sqrt', domain: [1, 600], range: [4, 24], clamp: true },
+        fallback: 4,
+      },
+      getFillColor: {
+        field: 'pointCount',
+        scale: { type: 'sqrt', domain: [1, 600], range: RAMP, clamp: true },
+        fallback: RAMP[0],
       },
       opacity: 0.9,
+      pickable: true,
       onHover: (info) =>
-        console.log(info ? `簇 point_count=${info.properties.point_count}` : '未命中'),
-    });
+        console.log(info ? `簇 pointCount=${info.properties.pointCount}` : '未命中'),
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);

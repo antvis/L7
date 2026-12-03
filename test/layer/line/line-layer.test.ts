@@ -48,24 +48,24 @@ const multiLineString = tableFromGeoJSON({
 
 describe('LineLayer', () => {
   it('LineString 可构造并拾取', () => {
-    const layer = new LineLayer(lineString, { width: 4 });
+    const layer = new LineLayer(lineString, { getWidth: 4 });
     expect(layer.pick([50, 12], identityViewport)).toBe(0);
     expect(layer.pick([50, 8], identityViewport)).toBe(0);
   });
 
   it('MultiLineString 可构造并拾取', () => {
-    const layer = new LineLayer(multiLineString, { width: 4 });
+    const layer = new LineLayer(multiLineString, { getWidth: 4 });
     expect(layer.pick([50, 78], identityViewport)).toBe(0);
   });
 
   it('超出容差未命中', () => {
-    const layer = new LineLayer(lineString, { width: 4 });
+    const layer = new LineLayer(lineString, { getWidth: 4 });
     expect(layer.pick([50, 30], identityViewport)).toBeNull();
   });
 
   it('线宽参与容差：粗线更易命中', () => {
-    const thin = new LineLayer(lineString, { width: 1 });
-    const thick = new LineLayer(lineString, { width: 20 });
+    const thin = new LineLayer(lineString, { getWidth: 1 });
+    const thick = new LineLayer(lineString, { getWidth: 20 });
     expect(thin.pick([50, 15], identityViewport)).toBeNull();
     expect(thick.pick([50, 15], identityViewport)).toBe(0);
   });
@@ -76,7 +76,7 @@ describe('LineLayer', () => {
   });
 
   it('arc 形态沿曲线拾取', () => {
-    const layer = new LineLayer(lineString, { width: 4, arc: true });
+    const layer = new LineLayer(lineString, { getWidth: 4, curve: 'great-circle' });
     // 大圆在北半球向上弯：曲线中段上方仍命中，下方远离不命中
     expect(layer.pick([50, 10], identityViewport)).toBe(0);
     expect(layer.pick([50, 1], identityViewport)).toBeNull();

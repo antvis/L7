@@ -7,7 +7,8 @@
 > - **底图外置实例化（工厂形态）**：L7 持有容器，把容器递给用户定义的实例化过程。L7 不 import、不实例化、不销毁任何底图 SDK，也不声明 peerDependencies——`@antv/l7` 产物零底图依赖，用户按需自行安装底图 SDK
 > - **配置对象式 API，不提供链式调用**（若未来提供链式，仅作为配置对象的语法糖）
 > - **Overlay 模型**：引擎自带相机与画布，底图是 CameraProvider 协议背后的背景
-> - **GeoArrow 列存为唯一内部数据表示**；`size`/`color` 等用户尺寸均为 CSS 像素语义
+> - **GeoArrow 列存为唯一内部数据表示**；视觉属性采用 deck.gl 风格 `get*` accessor
+> - **AI 友好**：canonical `type`、必填 `id`、可序列化 `LayerSpec` 与字段/比例尺通道
 
 ## 1. 快速开始
 
@@ -29,10 +30,12 @@ const map = new Map({
 });
 
 map.addLayer({
-  type: 'scatter',
+  id: 'cities',
+  type: 'point',
   data: './cities.geojson',
-  size: 10,
-  color: '#d93421',
+  getRadius: 5,
+  getFillColor: '#d93421',
+  pickable: true,
   onHover: (info) => console.log(info),
 });
 ```
@@ -52,13 +55,15 @@ map.addLayer({
 
 | 成员 | 状态 | 说明 |
 | --- | --- | --- |
-| `addLayer(layerOrConfig): void` | ✅ | 图层配置对象（`{ type, data, ... }`）或图层实例；未就绪时入队。内部数据解析是异步的，"已返回"不等于"已渲染" |
+| `addLayer(layerOrConfig): Promise<Layer>` | ✅ | 按调用顺序串行解析与构建；重复 `id`、解析或资源错误通过 Promise 传播 |
+| `getLayer(id): Layer \| undefined` | ✅ | 按稳定 `id` 查询已构建图层 |
+| `removeLayer(id): boolean` | ✅ | 销毁并移除图层；不存在时返回 `false` |
 | `pick(pixel): PickInfo \| null` | ✅ | 命中检测（自顶层向下）。`pixel` 为画布物理像素坐标 |
 | `ready: Promise<void>` | ✅ | 内部初始化完成信号；仅等待 init，不包含 addLayer 队列 |
 | `instance: unknown` | ✅ | 传入的外置底图实例（原样返回）；裸跑或自带 Provider 时为 `null` |
 | `destroy(): void` | ✅ | 解绑事件与相机监听、销毁图层与设备。**不销毁底图实例**（归用户所有） |
 
-**DPR 处理** ✅：overlay buffer 尺寸 = CSS 尺寸 × `devicePixelRatio`（引擎拥有 buffer，物理像素渲染保证清晰度）；`size` 等 API 尺寸按 CSS 像素语义自动换算。**resize 处理待迭代**（v0 仅初始化时读取容器尺寸）。
+**DPR 处理** ✅：overlay buffer 尺寸 = CSS 尺寸 × `devicePixelRatio`（引擎拥有 buffer，物理像素渲染保证清晰度）；`getRadius` / `getSize` / `getWidth` 按 CSS 像素语义自动换算。**resize 处理待迭代**（v0 仅初始化时读取容器尺寸）。
 
 ## 3. Basemap —— 底图
 
@@ -138,26 +143,40 @@ interface NoneBasemap { type: 'none'; center?: [number, number]; zoom?: number }
 
 ## 5. Layers —— 图层
 
+完整规范与逐图层配置表见 [`L7-Layer-Config.md`](./L7-Layer-Config.md)。
+
 ### 配置式图层（主形态）✅
 
 ```ts
-map.addLayer({
-  type: 'scatter',
-  data: DataInput,
-  size?: number,                              // 直径，CSS 像素
-  color?: string | [r, g, b, a],              // CSS 字符串或 0-1 元组
-  onHover?: (info: PickInfo | null) => void,  // 命中变化时触发，离开为 null
-  onClick?: (info: PickInfo) => void,
+const layer = await map.addLayer({
+  id: 'earthquakes',
+  type: 'point',
+  data: './earthquakes.geojson',
+  getRadius: {
+    field: 'magnitude',
+    scale: { type: 'sqrt', domain: [0, 10], range: [2, 20], clamp: true },
+    fallback: 2,
+  },
+  getFillColor: '#d93421',
+  pickable: true,
 });
 ```
 
-`type` 分发到图层工厂；后续图层并入 `LayerConfig` 联合与注册表。
+`LayerConfig` 服务运行时，允许 accessor 函数、事件回调、`DataTable` 和 `Uint8Array`。`LayerSpec` 是其 JSON-safe 子集，供 AI / MCP / 持久化使用，不允许任意函数和非 JSON 数据。
+
+Canonical `type`：`point`、`line`、`arc`、`polygon`、`heatmap`、`grid`、`hexagon`、`cluster`、`bitmap`、`icon`、`text`、`mask`、`raster-tile`。
 
 ### 类式图层（等价形态）✅
 
 ```ts
-map.addLayer(new ScatterLayer(dataTable, { size, color, onHover, onClick }));
+map.addLayer(new PointLayer(dataTable, {
+  id: 'runtime-points',
+  getRadius: (datum) => Number(datum.properties.radius),
+  getFillColor: '#1677ff',
+}));
 ```
+
+推荐类名为 `PointLayer`、`PolygonLayer`、`BitmapLayer`、`RasterTileLayer`；`FillLayer`、`ImageLayer`、`RasterLayer` 作为类式 API 的兼容名称保留。
 
 ### PickInfo ✅
 
@@ -174,24 +193,30 @@ interface PickInfo {
 
 overlay canvas 为 `pointer-events: none` 且 `z-index: 2`（盖在底图 canvas 之上），鼠标事件由 `Map` 在容器上监听后经 `pick` 分发到命中图层的 `onHover`/`onClick`。
 
-### 图层路线 📌
+### 拾取与事件 ✅
 
-point / line / polygon / heatmap / raster 按方案 4.2 批次；拾取 GPU 化（当前 CPU O(n)）。
+`pickable` 默认 `false`；类式 API 提供 `onHover` / `onClick` 时自动视为可拾取，显式 `pickable: false` 可关闭。`Map.pick()` 从顶层向下跳过不可见或不可拾取图层。当前 CPU 拾取复杂度仍为 O(n)，GPU picking 为后续优化。
 
-## 6. Encoding —— 视觉映射 📌（轴 C）
+## 6. Channel / Scale —— 视觉映射 ✅（轴 C 基座）
 
-`encoding` 是映射唯一真源（类型随轴 C 实现落地，当前代码中不预定义）：
+每个 `get*` 属性接受常量、运行时 accessor 或可序列化 `ChannelSpec`：
 
 ```ts
-encoding?: Partial<Record<'color' | 'size' | 'opacity' | 'shape', Scale>>;
-interface Scale { field: string; values: unknown[] | ((datum) => unknown); }
+getRadius: 5
+getRadius: (datum, index) => Number(datum.properties.value) + index
+getRadius: { value: 5 }
+getRadius: {
+  field: 'metrics.population',
+  scale: { type: 'sqrt', domain: [0, 100], range: [2, 20], clamp: true },
+  fallback: 2,
+}
 ```
 
-对应 2.x 体验：`.color('mag', ['#5B8FF9', '#5CCEA1'])` → `encoding: { color: { field: 'mag', values: ['#5B8FF9', '#5CCEA1'] } }`；scale 求值与 legend 自动派生由引擎完成。
+比例尺支持 `identity`、`linear`、`log`、`sqrt`、`quantize`、`threshold`、`ordinal`。缺失或不可映射值必须配置 `fallback` / `scale.unknown`，否则抛错，避免静默生成无效顶点。图例自动派生仍待后续实现。
 
-## 7. Spec —— 声明式场景 📌（轴 B）
+## 7. Spec —— 声明式场景 🚧（轴 B）
 
-`{ basemap?, layers: [...] }`（设计示意，类型随轴 B 实现落地）；`renderScene(spec)` 经 JSON Schema 校验后驱动渲染，可直接注册为 MCP tool。spec 的 layers 与 `addLayer(config)` 参数形状一致。
+图层级 `LayerSpec` 已落地：只允许 URL / JSON-safe GeoJSON、常量和声明式通道，不允许 accessor、事件回调、`DataTable` 或 `Uint8Array`。场景级 `{ basemap?, layers: LayerSpec[] }`、运行时 JSON Schema 校验与 `renderScene()` 仍待实现。
 
 ## 8. 与 2.x 的 API 对照
 
@@ -200,8 +225,8 @@ interface Scale { field: string; values: unknown[] | ((datum) => unknown); }
 | `new Scene({ id, map: new GaodeMap({...}) })` | `new Map({ container, map: (container) => new AMap.Map(container, {...}) })` | 容器给 L7、由 L7 递给底图，秩序与 2.x 一致（2.x 的 wrapper 内部就是这么做的） |
 | 底图包装类转发 SDK 配置面 | 用户直接用 SDK 原生构造参数 | L7 零底图依赖 |
 | `.source(data)` 数据进图层 | `data:` 字段进配置 | URL / GeoJSON / DataTable |
-| `.color(field, values)` 链式 | `encoding` 配置对象（轴 C） | 图形语法保留，链式不做 |
-| `layer.on('click')` / `.active()` | `onClick` / `onHover` 回调 | 容器级事件代理 |
+| `.color(field, values)` 链式 | `getFillColor: { field, scale }` | accessor 命名对齐 deck.gl，声明式通道服务 AI / JSON |
+| `layer.on('click')` / `.active()` | `pickable` + `onClick` / `onHover` | 容器级事件代理 |
 | Popup / Marker / Control 全家桶 | 📌 widgets 模块 | 方案 4.2 第 6 批 |
 
 ## 附录 A：当前导出清单 ✅（3.0.0-alpha.0）
@@ -216,15 +241,18 @@ export type { MapInput, BasemapFactory, NoneBasemap, BasemapInstance, MapLibreIn
 export { tdtStyle };                               // 天地图 maplibre style preset
 export type { CameraProvider };                  // 自定义相机出口
 export type { CameraState, Viewport };           // 被公开类型签名引用
-export type { DataTable, PointCollection, DataInput };  // 数据管道
+export type { DataTable, FeatureCollection, DataInput };  // 数据管道
 export { tableFromGeoJSON };
-export type { Layer, PickInfo, ScatterOptions, LayerConfig };  // 图层
-export { ScatterLayer };
+export type { Layer, PickInfo, LayerType, LayerConfig, LayerSpec };  // 图层
+export type { AccessorValue, ChannelSpec, ScaleSpec, ColorValue };
+export { LAYER_TYPES };                              // canonical type 运行时清单
+export { PointLayer, LineLayer, PolygonLayer, HeatmapLayer, GridLayer, HexagonLayer };
+export { ClusterLayer, BitmapLayer, IconLayer, TextLayer, MaskLayer, RasterTileLayer };
 ```
 
 曾清理收回的内部成员（需要时再导出）：`WebGLRenderer`、`WebMercatorViewport`、`Renderer`、`pickNearest`、`parseColor`、`NullCameraProvider`、`MapLibreCameraProvider`、`geojsonLoader`、`Loader`、`SceneSpec`、`BasemapType`、`LayerData`、`EncodingChannel`、`Scale`、`LegendItem`。
 
 ## 附录 B：规划导出 🚧📌
 
-- 📌 MVT/PMTiles/COG Loader + Worker 化；encoding/scale/legend（轴 C）；`renderScene()` + JSON Schema（轴 B）；widgets、`@antv/l7/react`；百度/腾讯等其余底图
+- 📌 MVT/PMTiles/COG Loader + Worker 化；legend 自动派生（轴 C）；`renderScene()` + JSON Schema（轴 B）；widgets、`@antv/l7/react`；百度/腾讯等其余底图
 - 🚧 resize 处理（v0 仅初始化时读取容器尺寸）；pick 性能（CPU → GPU）

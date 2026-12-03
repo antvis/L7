@@ -21,17 +21,17 @@ const data = tableFromGeoJSON({
 
 describe('TextLayer', () => {
   it('文本 accessor 求值与字符集收集（构造期纯 CPU，可脱离浏览器测试）', () => {
-    const layer = new TextLayer(data, { text: (d) => d.properties.name as string });
+    const layer = new TextLayer(data, { getText: { field: 'name' } });
     expect(layer.charSet).toEqual([...new Set('北京上海')]);
   });
 
   it('标注点可拾取', () => {
-    const layer = new TextLayer(data, { text: (d) => d.properties.name as string, size: 14 });
+    const layer = new TextLayer(data, { getText: { field: 'name' }, getSize: 14 });
     expect(layer.pick([116, 39], identityViewport)).toBe(0);
     expect(layer.pick([130, 45], identityViewport)).toBeNull();
   });
 
   it('visible: false 不参与渲染', () => {
-    expect(new TextLayer(data, { text: 'x', visible: false }).visible).toBe(false);
+    expect(new TextLayer(data, { getText: 'x', visible: false }).visible).toBe(false);
   });
 });

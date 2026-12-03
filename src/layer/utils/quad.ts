@@ -1,13 +1,61 @@
 import type { Point } from './geometry';
 import { PROJECT_GLSL } from './shader';
 
+export type QuadCoordinates = [Point, Point, Point, Point];
+
+/** deck.gl BitmapLayer 风格 bounds：轴对齐盒或具名四角。 */
+export type BitmapBounds =
+  | [west: number, south: number, east: number, north: number]
+  | {
+      topLeft: Point;
+      topRight: Point;
+      bottomRight: Point;
+      bottomLeft: Point;
+    };
+
+function validPoint(value: unknown): value is Point {
+  return (
+    Array.isArray(value) &&
+    value.length === 2 &&
+    value.every((coordinate) => typeof coordinate === 'number' && Number.isFinite(coordinate))
+  );
+}
+
+export function boundsToCoordinates(bounds: BitmapBounds): QuadCoordinates {
+  if (Array.isArray(bounds)) {
+    if (
+      bounds.length !== 4 ||
+      bounds.some((coordinate) => typeof coordinate !== 'number' || !Number.isFinite(coordinate))
+    ) {
+      throw new Error('[l7] bitmap.bounds 必须是四个有限数字');
+    }
+    const [west, south, east, north] = bounds;
+    return [
+      [west, north],
+      [east, north],
+      [east, south],
+      [west, south],
+    ];
+  }
+  if (
+    !bounds ||
+    !validPoint(bounds.topLeft) ||
+    !validPoint(bounds.topRight) ||
+    !validPoint(bounds.bottomRight) ||
+    !validPoint(bounds.bottomLeft)
+  ) {
+    throw new Error('[l7] bitmap.bounds 具名四角必须都是有限经纬度坐标');
+  }
+  return [bounds.topLeft, bounds.topRight, bounds.bottomRight, bounds.bottomLeft];
+}
+
 /**
  * 四角经纬度（左上、右上、右下、左下，deck.gl BitmapLayer 约定）
  * → 两个三角形的顶点与 UV。WebGL 纹理上传后图片首行对应 v=0，
  * 故左上角取 (0,0)，图像正立。
  */
 export function buildImageQuad(
-  coordinates: [Point, Point, Point, Point],
+  coordinates: QuadCoordinates,
 ): { positions: Float32Array; uvs: Float32Array } {
   const [tl, tr, br, bl] = coordinates;
   // 每项为 [角点经纬度, 角点 UV]

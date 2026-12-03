@@ -1,2 +1,2 @@
-export { RasterLayer } from './raster-layer';
-export type { RasterOptions } from './raster-layer';
+export { RasterLayer, RasterLayer as RasterTileLayer } from './raster-layer';
+export type { RasterTileOptions, RasterOptions } from './raster-layer';

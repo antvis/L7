@@ -2,17 +2,23 @@ import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { Layer, PickInfo, CommonLayerOptions } from '../layer';
+import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
 import {
   extractPositions,
   OVER_BLEND,
   loadImage,
+  nonEmptyStringOption,
+  positiveOption,
   projectionUniforms,
   PROJECT_GLSL,
   resolveColors,
   resolveFloats,
+  resolveLayerId,
+  resolveOpacity,
+  resolvePickable,
+  resolveVisible,
+  type AccessorValue,
   type ColorValue,
-  type ValueOrAccessor,
 } from '../utils';
 import { pickNearest } from '../point/pick';
 
@@ -48,19 +54,21 @@ void main(void) {
 }
 `;
 
-export interface IconOptions extends CommonLayerOptions {
+export interface IconOptions extends PickableLayerOptions {
   /** 图标图片 URL（支持 data: URL）；v1 全要素共用一张图标 */
-  icon: string;
+  iconUrl: string;
   /** 图标边长（px），默认 16；支持按要素映射 */
-  size?: ValueOrAccessor<number>;
+  getSize?: AccessorValue<number>;
   /** 图标染色（乘法混合），默认白色不染；支持按要素映射 */
-  color?: ValueOrAccessor<ColorValue>;
+  getColor?: AccessorValue<ColorValue>;
 }
 
 /** 图标点图层：Point → 屏幕空间纹理 quad，逐要素尺寸/染色。 */
 export class IconLayer implements Layer {
+  readonly id: string;
   readonly data: DataTable;
   readonly visible: boolean;
+  readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   private readonly icon: string;
@@ -73,15 +81,20 @@ export class IconLayer implements Layer {
   private model: Model | null = null;
 
   constructor(data: DataTable, options: IconOptions) {
+    this.id = resolveLayerId(options, 'icon-layer');
     this.data = data;
-    this.icon = options.icon;
-    this.visible = options.visible ?? true;
+    this.icon = nonEmptyStringOption('icon.iconUrl', options.iconUrl);
+    this.visible = resolveVisible(options);
+    this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
     this.positions = extractPositions(data);
     const n = data.length;
-    this.sizes = resolveFloats(data, options.size ?? 16);
-    const colors = resolveColors(data, options.color ?? '#ffffff', options.opacity ?? 1);
+    this.sizes = resolveFloats(data, options.getSize ?? 16);
+    for (let index = 0; index < this.sizes.length; index++) {
+      this.sizes[index] = positiveOption('getSize', this.sizes[index]);
+    }
+    const colors = resolveColors(data, options.getColor ?? '#ffffff', resolveOpacity(options));
 
     // 每要素展开 6 顶点
     this.vertPositions = new Float32Array(n * 6 * 2);
@@ -111,14 +124,14 @@ export class IconLayer implements Layer {
     if (this.positions.length === 0) return;
     const img = await loadImage(this.icon);
     const texture = device.createTexture({
-      id: 'icon-layer-texture',
+      id: `${this.id}-texture`,
       data: img,
       width: img.width,
       height: img.height,
       sampler: { magFilter: 'linear', minFilter: 'linear' },
     });
     this.model = new Model(device, {
-      id: 'icon-layer',
+      id: this.id,
       vs: VERTEX,
       fs: FRAGMENT,
       topology: 'triangle-list',

@@ -1,2 +1,2 @@
-export { ImageLayer } from './image-layer';
-export type { ImageOptions } from './image-layer';
+export { ImageLayer, ImageLayer as BitmapLayer } from './image-layer';
+export type { BitmapOptions, ImageOptions } from './image-layer';

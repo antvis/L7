@@ -2,17 +2,23 @@ import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { Layer, PickInfo, CommonLayerOptions } from '../layer';
+import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
 import {
   extractPositions,
+  nonEmptyStringOption,
   OVER_BLEND,
+  positiveOption,
   projectionUniforms,
   PROJECT_GLSL,
   resolveAccessor,
   resolveColors,
   resolveFloats,
+  resolveLayerId,
+  resolveOpacity,
+  resolvePickable,
+  resolveVisible,
+  type AccessorValue,
   type ColorValue,
-  type ValueOrAccessor,
 } from '../utils';
 import { parseColor } from '../../utils/color';
 import { pickNearest } from '../point/pick';
@@ -62,25 +68,27 @@ void main(void) {
 }
 `;
 
-export interface TextOptions extends CommonLayerOptions {
+export interface TextOptions extends PickableLayerOptions {
   /** 文本内容；支持按要素映射 */
-  text: ValueOrAccessor<string>;
+  getText: AccessorValue<string>;
   /** 字号（px），默认 14；支持按要素映射 */
-  size?: ValueOrAccessor<number>;
+  getSize?: AccessorValue<number>;
   /** 字体族，默认 sans-serif */
   fontFamily?: string;
   /** 字重，默认 normal */
   fontWeight?: string;
-  /** CSS 颜色或 RGBA 0-1 元组，默认 #333333；支持按要素映射 */
-  color?: ValueOrAccessor<ColorValue>;
+  /** 十六进制颜色或 RGBA 0-1 元组，默认 #333333；支持按要素映射 */
+  getColor?: AccessorValue<ColorValue>;
   /** 描边颜色（halo，深色描边保证文字在影像/热力背景上可读），默认无描边；v1 图层级常量 */
   outlineColor?: ColorValue;
 }
 
 /** 文字图层：tiny-sdf 生成 SDF 图集，逐字符屏幕空间 quad（deck.gl TextLayer 同款方案）。 */
 export class TextLayer implements Layer {
+  readonly id: string;
   readonly data: DataTable;
   readonly visible: boolean;
+  readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   private readonly texts: string[];
@@ -95,16 +103,24 @@ export class TextLayer implements Layer {
   private model: Model | null = null;
 
   constructor(data: DataTable, options: TextOptions) {
+    this.id = resolveLayerId(options, 'text-layer');
     this.data = data;
-    this.visible = options.visible ?? true;
+    this.visible = resolveVisible(options);
+    this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
-    this.fontFamily = options.fontFamily ?? 'sans-serif';
-    this.fontWeight = options.fontWeight ?? 'normal';
-    this.texts = resolveAccessor<string>(data, options.text);
+    this.fontFamily = nonEmptyStringOption('text.fontFamily', options.fontFamily ?? 'sans-serif');
+    this.fontWeight = nonEmptyStringOption('text.fontWeight', options.fontWeight ?? 'normal');
+    this.texts = resolveAccessor<string>(data, options.getText);
+    if (this.texts.some((text) => typeof text !== 'string')) {
+      throw new Error('[l7] text.getText 只能产生字符串');
+    }
     this.positions = extractPositions(data);
-    this.sizes = resolveFloats(data, options.size ?? 14);
-    this.colors = resolveColors(data, options.color ?? '#333333', options.opacity ?? 1);
+    this.sizes = resolveFloats(data, options.getSize ?? 14);
+    for (let index = 0; index < this.sizes.length; index++) {
+      this.sizes[index] = positiveOption('getSize', this.sizes[index]);
+    }
+    this.colors = resolveColors(data, options.getColor ?? '#333333', resolveOpacity(options));
     this.outline = parseColor(options.outlineColor ?? '#00000000');
     // 文本涉及的全部字符（图集按需生成）
     this.charSet = [...new Set(this.texts.join(''))];
@@ -119,7 +135,7 @@ export class TextLayer implements Layer {
       fontWeight: this.fontWeight,
     });
     const texture = device.createTexture({
-      id: 'text-atlas',
+      id: `${this.id}-atlas`,
       data: atlas.texture,
       width: atlas.width,
       height: atlas.height,
@@ -167,7 +183,7 @@ export class TextLayer implements Layer {
     }
 
     this.model = new Model(device, {
-      id: 'text-layer',
+      id: this.id,
       vs: VERTEX,
       fs: FRAGMENT,
       topology: 'triangle-list',

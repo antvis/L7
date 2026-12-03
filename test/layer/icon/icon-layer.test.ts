@@ -22,19 +22,19 @@ const data = tableFromGeoJSON({
 
 describe('IconLayer', () => {
   it('每要素展开 6 顶点（2 三角形）', () => {
-    const layer = new IconLayer(data, { icon: 'x' });
+    const layer = new IconLayer(data, { iconUrl: 'x' });
     expect(layer.vertPositions.length).toBe(3 * 6 * 2);
     expect(layer.vertUvs.length).toBe(3 * 6 * 2);
     expect(layer.vertColors.length).toBe(3 * 6 * 4);
   });
 
   it('图标范围内命中、范围外未命中', () => {
-    const layer = new IconLayer(data, { icon: 'x', size: 12 });
+    const layer = new IconLayer(data, { iconUrl: 'x', getSize: 12 });
     expect(layer.pick([100, 0], identityViewport)).toBe(0);
     expect(layer.pick([100, 10], identityViewport)).toBeNull();
   });
 
   it('visible: false 不参与渲染', () => {
-    expect(new IconLayer(data, { icon: 'x', visible: false }).visible).toBe(false);
+    expect(new IconLayer(data, { iconUrl: 'x', visible: false }).visible).toBe(false);
   });
 });

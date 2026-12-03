@@ -42,10 +42,11 @@ export default function IconDemo() {
       map: gaodeBasemap({ center: [104, 35], zoom: 4 }),
     });
 
-    map.addLayer({
+    void map.addLayer({
+      id: 'city-icons',
       type: 'icon',
-      icon: makePinIcon(),
-      size: 18,
+      iconUrl: makePinIcon(),
+      getSize: 18,
       data: {
         type: 'FeatureCollection',
         features: CHINA_CITIES.map(([lng, lat]) => ({
@@ -53,8 +54,9 @@ export default function IconDemo() {
           geometry: { type: 'Point', coordinates: [lng, lat] },
         })),
       },
+      pickable: true,
       onHover: (info) => console.log(info ? `图标 ${info.featureIndex}` : '未命中'),
-    });
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);

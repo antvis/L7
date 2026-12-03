@@ -36,8 +36,9 @@ export default function LineFillDemo() {
       map: tdtBasemap({ center: [112, 32], zoom: 3.5 }),
     });
 
-    map.addLayer({
-      type: 'fill',
+    void map.addLayer({
+      id: 'city-regions',
+      type: 'polygon',
       data: {
         type: 'FeatureCollection',
         features: cities.map((c) => ({
@@ -46,12 +47,18 @@ export default function LineFillDemo() {
           properties: { name: c.name, pop: c.pop },
         })),
       },
-      color: (d) => ((d.properties.pop ?? 0) > 350 ? '#e8684a' : '#5b8ff9'),
+      getFillColor: {
+        field: 'pop',
+        scale: { type: 'threshold', domain: [350], range: ['#5b8ff9', '#e8684a'] },
+        fallback: '#5b8ff9',
+      },
       opacity: 0.6,
+      pickable: true,
       onHover: (info) => console.log(info ? `${info.properties?.name} pop=${info.properties?.pop}` : '未命中面'),
-    });
+    }).catch(console.error);
 
-    map.addLayer({
+    void map.addLayer({
+      id: 'city-routes',
       type: 'line',
       data: {
         type: 'FeatureCollection',
@@ -61,10 +68,15 @@ export default function LineFillDemo() {
           properties: { from, to, rank },
         })),
       },
-      width: (d) => (d.properties.rank ?? 1) * 2,
-      color: '#333',
+      getWidth: {
+        field: 'rank',
+        scale: { type: 'linear', domain: [1, 3], range: [2, 6], clamp: true },
+        fallback: 2,
+      },
+      getColor: '#333',
+      pickable: true,
       onHover: (info) => console.log(info ? `${info.properties?.from} → ${info.properties?.to}` : '未命中线'),
-    });
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);

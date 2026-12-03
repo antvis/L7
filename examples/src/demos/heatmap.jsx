@@ -13,8 +13,9 @@ export default function HeatmapDemo() {
       map: gaodeBasemap({ center: [116, 34], zoom: 6 }),
     });
 
-    map.addLayer({
-      type: 'heat',
+    void map.addLayer({
+      id: 'city-density',
+      type: 'heatmap',
       data: clusterPoints(
         [
           [116.4, 39.9],   // 京津冀
@@ -26,10 +27,10 @@ export default function HeatmapDemo() {
         400,
         1.5,
       ),
-      radius: 25,
+      radiusPixels: 25,
       intensity: 0.01,
-      weight: (d) => d.properties.weight,
-    });
+      getWeight: { field: 'weight', fallback: 1 },
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);

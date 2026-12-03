@@ -2,27 +2,40 @@ import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { Layer, PickInfo, CommonLayerOptions } from '../layer';
+import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
 import {
   resolveColors,
   resolveFloats,
   type ColorValue,
-  type ValueOrAccessor,
+  type AccessorValue,
 } from '../utils';
-import { extractPositions, OVER_BLEND, projectionUniforms, SPRITE_VERTEX, SPRITE_FRAGMENT } from '../utils';
+import {
+  extractPositions,
+  OVER_BLEND,
+  positiveOption,
+  projectionUniforms,
+  resolveLayerId,
+  resolveOpacity,
+  resolvePickable,
+  resolveVisible,
+  SPRITE_FRAGMENT,
+  SPRITE_VERTEX,
+} from '../utils';
 import { pickNearest } from './pick';
 
-export interface PointOptions extends CommonLayerOptions {
-  /** 点直径（px），默认 10；支持按要素映射 */
-  size?: ValueOrAccessor<number>;
-  /** CSS 颜色或 RGBA 0-1 元组；支持按要素映射 */
-  color?: ValueOrAccessor<ColorValue>;
+export interface PointOptions extends PickableLayerOptions {
+  /** 点半径（CSS px），默认 5；支持常量、accessor 或可序列化 ChannelSpec。 */
+  getRadius?: AccessorValue<number>;
+  /** #rgb/#rrggbb/#rrggbbaa 或 RGBA 0-1 元组；支持 accessor / ChannelSpec。 */
+  getFillColor?: AccessorValue<ColorValue>;
 }
 
 /** 点图层：GeoArrow Point → gl.POINTS，尺寸/颜色支持逐要素映射。 */
 export class PointLayer implements Layer {
+  readonly id: string;
   readonly data: DataTable;
   readonly visible: boolean;
+  readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   private readonly positions: Float32Array;
@@ -31,18 +44,28 @@ export class PointLayer implements Layer {
   private model: Model | null = null;
 
   constructor(data: DataTable, options: PointOptions = {}) {
+    this.id = resolveLayerId(options, 'point-layer');
     this.data = data;
     this.positions = extractPositions(data);
-    this.sizes = resolveFloats(data, options.size ?? 10);
-    this.colors = resolveColors(data, options.color ?? '#3873d9', options.opacity ?? 1);
-    this.visible = options.visible ?? true;
+    const radii = resolveFloats(data, options.getRadius ?? 5);
+    for (let index = 0; index < radii.length; index++) {
+      radii[index] = positiveOption('getRadius', radii[index]) * 2;
+    }
+    this.sizes = radii;
+    this.colors = resolveColors(
+      data,
+      options.getFillColor ?? '#3873d9',
+      resolveOpacity(options),
+    );
+    this.visible = resolveVisible(options);
+    this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
   }
 
   build(device: Device): void {
     this.model = new Model(device, {
-      id: 'point-layer',
+      id: this.id,
       vs: SPRITE_VERTEX,
       fs: SPRITE_FRAGMENT,
       topology: 'point-list',

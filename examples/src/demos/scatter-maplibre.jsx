@@ -17,13 +17,15 @@ export default function ScatterMaplibreDemo() {
       }),
     });
 
-    map.addLayer({
-      type: 'scatter',
+    void map.addLayer({
+      id: 'maplibre-points',
+      type: 'point',
       data: randomPoints(500, [-125, 25], [59, 24]),
-      size: 10,
-      color: '#d93421',
+      getRadius: 5,
+      getFillColor: '#d93421',
+      pickable: true,
       onHover: (info) => console.log(info ? `要素 ${info.featureIndex} @ (${info.x}, ${info.y})` : '未命中'),
-    });
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);

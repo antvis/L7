@@ -29,12 +29,14 @@ export default function RasterDemo() {
     });
 
     // 卫星影像瓦片叠在矢量底图之上（多模板轮询 = 子域负载均衡）
-    map.addLayer({
-      type: 'raster',
-      tiles: TILES,
-    });
+    void map.addLayer({
+      id: 'satellite-tiles',
+      type: 'raster-tile',
+      data: TILES,
+    }).catch(console.error);
 
-    map.addLayer({
+    void map.addLayer({
+      id: 'raster-labels',
       type: 'text',
       data: {
         type: 'FeatureCollection',
@@ -44,11 +46,11 @@ export default function RasterDemo() {
           properties: { name },
         })),
       },
-      text: (d) => d.properties.name,
-      size: 12,
-      // color: '#ffffff',
+      getText: { field: 'name', fallback: '' },
+      getSize: 12,
+      // getColor: '#ffffff',
       // outlineColor: '#1f2937',
-    });
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);

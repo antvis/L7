@@ -13,22 +13,37 @@ export interface PickInfo {
   properties: Record<string, unknown> | null;
 }
 
-/** 通用图层选项：所有图层共享（deck.gl Layer 通用 prop 思路）。 */
-export interface CommonLayerOptions {
+/** 所有图层共享的基础配置。 */
+export interface BaseLayerOptions {
+  /** 图层唯一标识。配置式 API 必填；类式 API 未提供时使用图层默认名。 */
+  id?: string;
   /** 图层透明度 0-1，默认 1 */
   opacity?: number;
   /** 是否可见，默认 true（不可见图层不参与渲染与拾取） */
   visible?: boolean;
+}
+
+/** 支持要素拾取的图层配置（deck.gl pickable 语义）。 */
+export interface PickableLayerOptions extends BaseLayerOptions {
+  /** 是否参与拾取，默认 false；提供事件回调时自动视为 true。 */
+  pickable?: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
 }
 
+/** @deprecated 使用 BaseLayerOptions 或 PickableLayerOptions。 */
+export type CommonLayerOptions = PickableLayerOptions;
+
 /** 运行时图层接口：Map 负责在 draw/pick 之前完成 build。 */
 export interface Layer {
+  /** 场景内稳定标识。 */
+  readonly id: string;
   /** 要素数据；无要素概念的图层（如图片叠加）可缺省 */
   readonly data?: DataTable;
   /** 不可见时 Map 跳过渲染与拾取 */
   readonly visible: boolean;
+  /** false 时 Map 跳过该图层的拾取。 */
+  readonly pickable: boolean;
   /** 图层事件回调（由 Map 在容器上代理后分发） */
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;

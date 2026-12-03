@@ -27,7 +27,8 @@ export default function TextDemo() {
       map: gaodeBasemap({ center: [104, 35], zoom: 4 }),
     });
 
-    map.addLayer({
+    void map.addLayer({
+      id: 'city-labels',
       type: 'text',
       data: {
         type: 'FeatureCollection',
@@ -37,12 +38,13 @@ export default function TextDemo() {
           properties: { name },
         })),
       },
-      text: (d) => d.properties.name,
-      size: 14,
-      color: '#24c77e',
+      getText: { field: 'name', fallback: '' },
+      getSize: 14,
+      getColor: '#24c77e',
       fontWeight: '800',
+      pickable: true,
       onHover: (info) => console.log(info ? `标注 ${info.properties.name}` : '未命中'),
-    });
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildImageQuad } from '../../../src/layer/utils/quad';
+import { boundsToCoordinates, buildImageQuad } from '../../../src/layer/utils/quad';
 
 describe('buildImageQuad', () => {
   it('两个三角形共 6 顶点', () => {
@@ -29,5 +29,9 @@ describe('buildImageQuad', () => {
     // 末顶点 = 左下角 + uv(0,1)
     expect([...positions.slice(10, 12)]).toEqual([0, 0]);
     expect([...uvs.slice(10, 12)]).toEqual([0, 1]);
+  });
+
+  it('拒绝非有限 bounds', () => {
+    expect(() => boundsToCoordinates([0, 0, Number.NaN, 1])).toThrow('有限数字');
   });
 });

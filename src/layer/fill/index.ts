@@ -1,2 +1,2 @@
-export { FillLayer } from './fill-layer';
-export type { FillOptions } from './fill-layer';
+export { FillLayer, FillLayer as PolygonLayer } from './fill-layer';
+export type { PolygonOptions, FillOptions } from './fill-layer';

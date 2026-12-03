@@ -32,18 +32,13 @@ export default function ImageDemo() {
       map: gaodeBasemap({ center: [112, 36], zoom: 4 }),
     });
 
-    map.addLayer({
-      type: 'image',
-      url: makeRadarImage(),
-      // 四角：左上、右上、右下、左下
-      coordinates: [
-        [100, 42],
-        [125, 42],
-        [125, 30],
-        [100, 30],
-      ],
+    void map.addLayer({
+      id: 'radar-bitmap',
+      type: 'bitmap',
+      image: makeRadarImage(),
+      bounds: [100, 30, 125, 42],
       opacity: 0.65,
-    });
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);

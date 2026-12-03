@@ -12,13 +12,15 @@ export default function ScatterTdtDemo() {
       map: tdtBasemap({ center: [116.39, 39.9], zoom: 3 }),
     });
 
-    map.addLayer({
-      type: 'scatter',
+    void map.addLayer({
+      id: 'tdt-points',
+      type: 'point',
       data: randomPoints(500, [100, 22], [32, 20]),
-      size: 10,
-      color: '#d93421',
+      getRadius: 5,
+      getFillColor: '#d93421',
+      pickable: true,
       onHover: (info) => console.log(info ? `要素 ${info.featureIndex}` : '未命中'),
-    });
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);

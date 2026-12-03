@@ -1,8 +1,28 @@
 /** 图层共享纯函数 API：值映射、共享投影、几何读取、单元格聚合。 */
 
-export type { RGBA, ColorValue, Accessor, ValueOrAccessor } from './attributes';
+export type {
+  RGBA,
+  HexColor,
+  ColorValue,
+  AccessorDatum,
+  Accessor,
+  ScaleType,
+  ScaleSpec,
+  IdentityScaleSpec,
+  ContinuousScaleSpec,
+  QuantizeScaleSpec,
+  ThresholdScaleSpec,
+  OrdinalScaleSpec,
+  ConstantChannel,
+  FieldChannel,
+  ChannelSpec,
+  AccessorValue,
+  SerializableAccessorValue,
+  ValueOrAccessor,
+} from './attributes';
 export {
   resolveAccessor,
+  resolveValuesFrom,
   resolveColors,
   resolveColorsFrom,
   resolveFloats,
@@ -30,4 +50,16 @@ export { SPRITE_VERTEX, SPRITE_FRAGMENT } from './point-sprite';
 
 export { loadImage } from './image';
 
-export { buildImageQuad, QUAD_VERTEX, QUAD_FRAGMENT } from './quad';
+export type { QuadCoordinates, BitmapBounds } from './quad';
+export { boundsToCoordinates, buildImageQuad, QUAD_VERTEX, QUAD_FRAGMENT } from './quad';
+
+export {
+  resolveLayerId,
+  resolveVisible,
+  resolveOpacity,
+  resolvePickable,
+  positiveOption,
+  nonNegativeOption,
+  integerOption,
+  nonEmptyStringOption,
+} from './options';

@@ -2,15 +2,24 @@ import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { Layer, PickInfo, CommonLayerOptions } from '../layer';
+import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
 import {
   resolveColors,
   resolveFloats,
   type ColorValue,
-  type ValueOrAccessor,
+  type AccessorValue,
 } from '../utils';
 import { readPaths, type Point } from '../utils';
-import { OVER_BLEND, PROJECT_GLSL, projectionUniforms } from '../utils';
+import {
+  OVER_BLEND,
+  positiveOption,
+  PROJECT_GLSL,
+  projectionUniforms,
+  resolveLayerId,
+  resolveOpacity,
+  resolvePickable,
+  resolveVisible,
+} from '../utils';
 import { distToSegmentSq } from './distance';
 import { densifyPath } from './arc';
 
@@ -46,19 +55,21 @@ void main(void) {
 }
 `;
 
-export interface LineOptions extends CommonLayerOptions {
+export interface LineOptions extends PickableLayerOptions {
   /** 线宽（px），默认 1；支持按要素映射 */
-  width?: ValueOrAccessor<number>;
-  /** CSS 颜色或 RGBA 0-1 元组；支持按要素映射 */
-  color?: ValueOrAccessor<ColorValue>;
-  /** 弧线形态：两点间按大圆航线加密（2.x 弧线同款），默认 false */
-  arc?: boolean;
+  getWidth?: AccessorValue<number>;
+  /** 十六进制颜色或 RGBA 0-1 元组；支持按要素映射 */
+  getColor?: AccessorValue<ColorValue>;
+  /** 类式 API 的路径插值方式；配置式 API 使用独立的 type: 'arc'。 */
+  curve?: 'linear' | 'great-circle';
 }
 
 /** 线图层：LineString / MultiLineString → 屏幕空间等宽 quad（无 join，v1 从简）。 */
 export class LineLayer implements Layer {
+  readonly id: string;
   readonly data: DataTable;
   readonly visible: boolean;
+  readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   /** 逐要素路径（经纬度），CPU 拾取复用 */
@@ -73,14 +84,20 @@ export class LineLayer implements Layer {
   private model: Model | null = null;
 
   constructor(data: DataTable, options: LineOptions = {}) {
+    this.id = resolveLayerId(options, 'line-layer');
     this.data = data;
-    this.visible = options.visible ?? true;
+    this.visible = resolveVisible(options);
+    this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
     const paths = readPaths(data);
-    this.paths = options.arc ? paths.map((ps) => ps.map(densifyPath)) : paths;
-    this.widths = resolveFloats(data, options.width ?? 1);
-    this.colors = resolveColors(data, options.color ?? '#1890ff', options.opacity ?? 1);
+    this.paths =
+      options.curve === 'great-circle' ? paths.map((paths) => paths.map(densifyPath)) : paths;
+    this.widths = resolveFloats(data, options.getWidth ?? 1);
+    for (let index = 0; index < this.widths.length; index++) {
+      this.widths[index] = positiveOption('getWidth', this.widths[index]);
+    }
+    this.colors = resolveColors(data, options.getColor ?? '#1890ff', resolveOpacity(options));
 
     let segCount = 0;
     for (const paths of this.paths) {
@@ -125,7 +142,7 @@ export class LineLayer implements Layer {
   build(device: Device): void {
     if (this.starts.length === 0) return;
     this.model = new Model(device, {
-      id: 'line-layer',
+      id: this.id,
       vs: VERTEX,
       fs: FRAGMENT,
       topology: 'triangle-list',

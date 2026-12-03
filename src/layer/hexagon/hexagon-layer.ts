@@ -2,12 +2,12 @@ import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { Layer, PickInfo, CommonLayerOptions } from '../layer';
+import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
 import {
   resolveColorsFrom,
   resolveFloats,
   type ColorValue,
-  type ValueOrAccessor,
+  type AccessorValue,
 } from '../utils';
 import { extractPositions } from '../utils';
 import {
@@ -16,7 +16,16 @@ import {
   pickCell,
   type AggregatedCell,
 } from '../utils';
-import { OVER_BLEND, PROJECT_GLSL, projectionUniforms } from '../utils';
+import {
+  OVER_BLEND,
+  positiveOption,
+  PROJECT_GLSL,
+  projectionUniforms,
+  resolveLayerId,
+  resolveOpacity,
+  resolvePickable,
+  resolveVisible,
+} from '../utils';
 import { hexKey, hexCenter, hexCorners } from './hex';
 
 const VERTEX = `#version 300 es
@@ -39,19 +48,21 @@ void main(void) {
 }
 `;
 
-export interface HexagonOptions extends CommonLayerOptions {
+export interface HexagonOptions extends PickableLayerOptions {
   /** 六边形外接圆半径（墨卡托米），默认 50000 */
-  radius?: number;
-  /** CSS 颜色或 RGBA 0-1 元组；函数收到聚合单元格统计（count / weightSum） */
-  color?: ValueOrAccessor<ColorValue>;
+  radiusMeters?: number;
+  /** 十六进制颜色或 RGBA 0-1 元组；函数收到聚合统计（count / weightSum） */
+  getFillColor?: AccessorValue<ColorValue>;
   /** 聚合权重，默认 1 */
-  weight?: ValueOrAccessor<number>;
+  getWeight?: AccessorValue<number>;
 }
 
 /** 蜂窝聚合图层：点集按尖顶六边形网格分箱，单元格随地图缩放。 */
 export class HexagonLayer implements Layer {
+  readonly id: string;
   readonly data: DataTable;
   readonly visible: boolean;
+  readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   private readonly cells: AggregatedCell[];
@@ -60,14 +71,16 @@ export class HexagonLayer implements Layer {
   private model: Model | null = null;
 
   constructor(data: DataTable, options: HexagonOptions = {}) {
+    this.id = resolveLayerId(options, 'hexagon-layer');
     this.data = data;
-    this.visible = options.visible ?? true;
+    this.visible = resolveVisible(options);
+    this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
-    const radius = options.radius ?? 50000;
+    const radius = positiveOption('radiusMeters', options.radiusMeters ?? 50000);
     this.cells = aggregateCells(
       extractPositions(data),
-      resolveFloats(data, options.weight ?? 1),
+      resolveFloats(data, options.getWeight ?? 1),
       (x, y) => hexKey(x, y, radius),
       (key) => {
         const [cx, cy] = hexCenter(key, radius);
@@ -77,8 +90,8 @@ export class HexagonLayer implements Layer {
     const colors = resolveColorsFrom(
       (i) => this.cells[i].stats,
       this.cells.length,
-      options.color ?? '#1890ff',
-      options.opacity ?? 1,
+      options.getFillColor ?? '#1890ff',
+      resolveOpacity(options),
     );
     const vertices = buildCellVertices(this.cells, colors);
     this.positions = vertices.positions;
@@ -88,7 +101,7 @@ export class HexagonLayer implements Layer {
   build(device: Device): void {
     if (this.positions.length === 0) return;
     this.model = new Model(device, {
-      id: 'hexagon-layer',
+      id: this.id,
       vs: VERTEX,
       fs: FRAGMENT,
       topology: 'triangle-list',

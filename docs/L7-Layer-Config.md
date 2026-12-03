@@ -1,0 +1,144 @@
+# L7 3.0 Layer 配置规范
+
+本文档定义 L7 3.0 图层配置的 canonical API。命名优先参考 deck.gl，并针对 JSON、MCP、低代码与 AI 生成做了收敛：每个概念只有一种推荐写法，所有配置都有稳定 `id`，视觉通道既支持 deck.gl 风格 accessor，也支持无函数的声明式字段映射。
+
+## 1. 两种配置边界
+
+| 类型 | 用途 | 允许的数据 | 允许函数 |
+| --- | --- | --- | --- |
+| `LayerConfig` | TypeScript / JavaScript 运行时 | URL、GeoJSON、`Uint8Array`、`DataTable` | 是，`get*` accessor 与事件回调均可 |
+| `LayerSpec` | AI、JSON、MCP、持久化 | URL、JSON-safe GeoJSON | 否，只允许常量和 `ChannelSpec` |
+
+配置式 API 的 `id` 必填且必须非空。`type` 只接受下表中的 canonical 值；旧值如 `scatter`、`fill`、`heat`、`image`、`raster` 不再进入 `LayerConfig`，避免模型或用户在多个别名之间摇摆。
+
+运行时可读取 `LAYER_TYPES` 获取唯一类型清单，供表单、Schema 生成器或 AI tool definition 使用；`LayerType` 直接由该常量推导，避免运行时清单与 TypeScript 联合漂移。
+
+```ts
+import type { LayerSpec } from '@antv/l7';
+
+const layer: LayerSpec = {
+  id: 'city-population',
+  type: 'point',
+  data: './cities.geojson',
+  pickable: true,
+  getRadius: {
+    field: 'population',
+    scale: {
+      type: 'sqrt',
+      domain: [0, 30_000_000],
+      range: [2, 24],
+      clamp: true,
+    },
+    fallback: 2,
+  },
+  getFillColor: {
+    field: 'region',
+    scale: {
+      type: 'ordinal',
+      domain: ['east', 'west'],
+      range: ['#1677ff', '#52c41a'],
+      unknown: '#8c8c8c',
+    },
+  },
+};
+
+await map.addLayer(layer);
+```
+
+## 2. 通用配置
+
+| 配置 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | 配置式 API 必填 | 场景内唯一标识，用于查询、移除、事件关联和未来更新 |
+| `type` | `LayerType` | 必填 | 图层判别字段，使用 canonical 名称 |
+| `opacity` | `number` | `1` | 图层透明度，必须位于 `0-1` |
+| `visible` | `boolean` | `true` | `false` 时跳过绘制和拾取 |
+| `pickable` | `boolean` | `false` | 仅可拾取图层支持；运行时提供回调时会自动开启 |
+| `onHover` | `(info \| null) => void` | — | 仅 `LayerConfig`；移出或图层被移除时收到 `null` |
+| `onClick` | `(info) => void` | — | 仅 `LayerConfig` |
+
+`map.addLayer()` 返回 `Promise<Layer>`，并按调用顺序串行构建。重复 `id`、数据解析失败或资源加载失败都会通过 Promise 抛给调用方。可通过 `map.getLayer(id)` 查询，通过 `map.removeLayer(id)` 销毁并移除。
+
+## 3. Canonical 图层表
+
+| `type` | deck.gl 主要参考 | 数据 / 必填项 | 核心配置 | 拾取 |
+| --- | --- | --- | --- | --- |
+| `point` | `ScatterplotLayer` | `data`（Point） | `getRadius`、`getFillColor` | 支持 |
+| `line` | `PathLayer` | `data`（LineString） | `getWidth`、`getColor` | 支持 |
+| `arc` | `ArcLayer` | `data`（LineString） | `getWidth`、`getColor`；固定大圆插值 | 支持 |
+| `polygon` | `PolygonLayer` / `SolidPolygonLayer` | `data`（Polygon） | `getFillColor` | 支持 |
+| `heatmap` | `HeatmapLayer` | `data`（Point） | `getWeight`、`radiusPixels`、`intensity`、`colorRange` | 不支持 |
+| `grid` | `GridLayer` | `data`（Point） | `cellSizeMeters`、`getWeight`、`getFillColor` | 支持 |
+| `hexagon` | `HexagonLayer` | `data`（Point） | `radiusMeters`、`getWeight`、`getFillColor` | 支持 |
+| `cluster` | `GeoJsonLayer` + clustering | `data`（Point） | `clusterRadiusPixels`、`minPoints`、`maxZoom`、`getRadius`、`getFillColor` | 支持 |
+| `bitmap` | `BitmapLayer` | `image`、`bounds` | `bounds: [west, south, east, north]` 或具名四角 | 不支持 |
+| `icon` | `IconLayer` | `data`（Point）、`iconUrl` | `getSize`、`getColor` | 支持 |
+| `text` | `TextLayer` | `data`（Point）、`getText` | `getSize`、`getColor`、`fontFamily`、`fontWeight`、`outlineColor` | 支持 |
+| `mask` | `MaskExtension` | `data`（Polygon） | `color` | 不支持 |
+| `raster-tile` | `TileLayer` + `BitmapLayer` | `data`（XYZ URL 模板或模板数组） | `minZoom`、`maxZoom`、`maxCacheSize` | 不支持 |
+
+尺寸名称显式携带单位：`radiusPixels`、`cellSizeMeters`、`radiusMeters`、`clusterRadiusPixels`。`getRadius`、`getSize`、`getWidth` 当前均为 CSS 像素语义。
+
+颜色接受 `#rgb`、`#rrggbb`、`#rrggbbaa`，或 `[r, g, b, a]` 的 `0-1` RGBA 元组。L7 当前不把任意 CSS 颜色名或 `rgb(...)` 字符串当作合法配置。
+
+## 4. Accessor 与声明式通道
+
+所有 `get*` 视觉属性共用同一套形态：
+
+| 形态 | 示例 | `LayerConfig` | `LayerSpec` |
+| --- | --- | --- | --- |
+| 常量 | `getRadius: 5` | ✅ | ✅ |
+| 规范化常量 | `getRadius: { value: 5 }` | ✅ | ✅ |
+| 运行时 accessor | `getRadius: (datum) => Number(datum.properties.value)` | ✅ | ❌ |
+| 字段直取 | `getRadius: { field: 'value' }` | ✅ | ✅ |
+| 字段 + scale | `getRadius: { field: 'value', scale: {...} }` | ✅ | ✅ |
+
+`field` 默认从 `feature.properties` 读取，支持 `metrics.population` 点路径；`properties.metrics.population` 也可接受，但推荐省略 `properties.` 前缀。
+
+```ts
+type FieldChannel<T> = {
+  field: string;
+  scale?: ScaleSpec<T>;
+  fallback?: T;
+};
+```
+
+字段缺失、类型不合法或无法映射时，优先使用通道级 `fallback`，其次使用 `scale.unknown`；两者均未配置时抛出确定错误，不静默产生 `NaN` 或不可见图形。
+
+聚合图层的 `getFillColor` 不读取原始点属性，而读取聚合后的 `{ count, weightSum }`。Cluster 的通道读取规范化属性：`isCluster`、`clusterId`、`pointCount`；叶子点保留原始 properties，并带 `isCluster: false`。
+
+## 5. Scale 规范
+
+| `type` | `domain` | `range` | 行为 |
+| --- | --- | --- | --- |
+| `identity`（默认） | 不允许 | 不允许 | 直接返回字段值 |
+| `linear` | 两个有限数字；可省略后从数据推断 | 非空 | 连续线性插值 |
+| `log` | 两个大于 0 的数字；可省略 | 非空 | 对数插值；非正值走 fallback/unknown |
+| `sqrt` | 两个有限数字；可省略 | 非空 | 保留符号的平方根插值 |
+| `quantize` | 两个有限数字；可省略 | 非空离散数组 | 把连续区间均分为离散桶 |
+| `threshold` | 严格递增数字数组 | 长度必须为 `domain.length + 1` | 按阈值分桶 |
+| `ordinal` | 字符串/数字数组；可省略后按出现顺序推断 | 非空离散数组 | 类别按下标映射，range 可循环 |
+
+连续比例尺默认允许 domain 外推；设置 `clamp: true` 后截断到 domain。多值连续 `range` 会在归一化区间上等距插值。数字与颜色支持连续插值，其他值在相邻区间中择一。
+
+为了避免 AI 生成“看似有效、实际被忽略”的配置，`identity` 携带 `domain` 或 `range` 会直接报错；连续比例尺的显式 `domain` 必须恰好为两个有限数字。
+
+## 6. 迁移表
+
+| 旧配置 | Canonical 配置 |
+| --- | --- |
+| `type: 'scatter'` | `type: 'point'` |
+| `type: 'fill'` | `type: 'polygon'` |
+| `type: 'heat'` | `type: 'heatmap'` |
+| `type: 'image'` | `type: 'bitmap'` |
+| `type: 'raster'` | `type: 'raster-tile'` |
+| `size` | `getRadius` / `getSize`（按图层语义） |
+| `color` | `getFillColor` / `getColor` |
+| `weight` | `getWeight` |
+| `radius` | `radiusPixels` / `radiusMeters` / `clusterRadiusPixels` |
+| `cellSize` | `cellSizeMeters` |
+| `ramp` | `colorRange` |
+| `url` + `coordinates` | `image` + `bounds` |
+| `tiles` + `cacheSize` | `data` + `maxCacheSize` |
+
+类式 API 保留 `FillLayer`、`ImageLayer`、`RasterLayer` 兼容名称，同时公开推荐名称 `PolygonLayer`、`BitmapLayer`、`RasterTileLayer`。配置式 API 只使用 canonical `type`。
