@@ -11,6 +11,8 @@ export {
 
 export { PROJECT_GLSL, projectionUniforms } from './shader';
 
+export { OVER_BLEND } from './blend';
+
 export type { Point } from './geometry';
 export { extractPositions, readPaths, readPolygons } from './geometry';
 
@@ -27,3 +29,5 @@ export {
 export { SPRITE_VERTEX, SPRITE_FRAGMENT } from './point-sprite';
 
 export { loadImage } from './image';
+
+export { buildImageQuad, QUAD_VERTEX, QUAD_FRAGMENT } from './quad';

@@ -5,6 +5,7 @@ import type { DataTable } from '../../source';
 import type { Layer, PickInfo, CommonLayerOptions } from '../layer';
 import {
   extractPositions,
+  OVER_BLEND,
   loadImage,
   projectionUniforms,
   PROJECT_GLSL,
@@ -135,6 +136,7 @@ export class IconLayer implements Layer {
         a_color: device.createBuffer({ data: this.vertColors }),
       },
       bindings: { u_icon: texture },
+      parameters: OVER_BLEND,
     });
   }
 

@@ -38,6 +38,10 @@ export interface Layer {
   /** 返回命中要素索引；未命中返回 null */
   pick(pixel: [number, number], viewport: Viewport): number | null;
   /**
+   * 请求重绘：异步资源（瓦片等）就绪时置位，Map 渲染循环消费后复位。
+   */
+  needsRedraw?: boolean;
+  /**
    * 拾取要素的属性（PickInfo.properties 的来源）。
    * 聚合图层返回单元格统计；默认从 data 行取非几何属性。
    */

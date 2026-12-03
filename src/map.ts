@@ -97,9 +97,21 @@ export class Map {
     this.canvas.width = this.canvas.clientWidth * this.dpr;
     this.canvas.height = this.canvas.clientHeight * this.dpr;
     this.renderer = await WebGLRenderer.create(this.canvas);
-    this.provider.onCameraChange(this.render);
+    this.provider.onCameraChange(this.onCameraChange);
     this.render();
+    this.frameId = requestAnimationFrame(this.loop);
   }
+
+  private dirty = true;
+  private frameId = 0;
+  private readonly onCameraChange = (): void => {
+    // 相机事件同步渲染（mapbox beforeRender 同款思路）：底图事件触发时
+    // 相机状态已是新值，立即重绘让 overlay 与底图同帧上屏——
+    // 置 dirty 走 rAF 会落后底图一帧，快速拖拽时表现为图层错位。
+    this.dirty = false;
+    if (!this.renderer || !this.provider) return;
+    this.render();
+  };
 
   private readonly render = (): void => {
     const renderer = this.renderer!;
@@ -115,6 +127,22 @@ export class Map {
     });
   };
 
+  /** rAF 渲染循环：仅脏标记（相机/图层变化、瓦片等异步资源就绪）时重绘。 */
+  private readonly loop = (): void => {
+    this.frameId = requestAnimationFrame(this.loop);
+    if (!this.renderer || !this.provider) return;
+    let layerDirty = false;
+    for (const layer of this.layers) {
+      if (layer.needsRedraw) {
+        layer.needsRedraw = false;
+        layerDirty = true;
+      }
+    }
+    if (!this.dirty && !layerDirty) return;
+    this.dirty = false;
+    this.render();
+  };
+
   /** 添加图层：配置对象（type 判别）或图层实例。就绪前自动入队。 */
   addLayer(layerOrConfig: Layer | LayerConfig): void {
     void this.readyPromise
@@ -123,7 +151,7 @@ export class Map {
           'type' in layerOrConfig ? await createLayer(layerOrConfig) : layerOrConfig;
         await layer.build(this.renderer!.device);
         this.layers.push(layer);
-        this.render();
+        this.dirty = true;
       })
       .catch((e) => console.error('[l7] addLayer failed:', e));
   }
@@ -153,9 +181,10 @@ export class Map {
   }
 
   destroy(): void {
+    cancelAnimationFrame(this.frameId);
     for (const fn of this.detach) fn();
     this.detach.length = 0;
-    this.provider?.offCameraChange(this.render);
+    this.provider?.offCameraChange(this.onCameraChange);
     if (this.ownsProvider) {
       (this.provider as unknown as { destroy?: () => void })?.destroy?.();
     }

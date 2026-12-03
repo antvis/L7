@@ -30,6 +30,7 @@ export type {
   IconOptions,
   TextOptions,
   MaskOptions,
+  RasterOptions,
   LayerConfig,
 } from './layer';
 export {
@@ -44,4 +45,5 @@ export {
   IconLayer,
   TextLayer,
   MaskLayer,
+  RasterLayer,
 } from './layer';

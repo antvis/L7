@@ -6,6 +6,7 @@ import type { DataTable } from '../../source';
 import type { Layer, PickInfo, CommonLayerOptions } from '../layer';
 import {
   extractPositions,
+  OVER_BLEND,
   projectionUniforms,
   resolveColorsFrom,
   resolveFloatsFrom,
@@ -160,6 +161,7 @@ export class ClusterLayer implements Layer {
         a_size: device.createBuffer({ data: this.sizes }),
         a_color: device.createBuffer({ data: this.colors }),
       },
+      parameters: OVER_BLEND,
     });
   }
 }

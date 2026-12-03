@@ -9,7 +9,7 @@ import {
   type ColorValue,
   type ValueOrAccessor,
 } from '../utils';
-import { extractPositions, projectionUniforms, SPRITE_VERTEX, SPRITE_FRAGMENT } from '../utils';
+import { extractPositions, OVER_BLEND, projectionUniforms, SPRITE_VERTEX, SPRITE_FRAGMENT } from '../utils';
 import { pickNearest } from './pick';
 
 export interface PointOptions extends CommonLayerOptions {
@@ -58,6 +58,7 @@ export class PointLayer implements Layer {
         a_size: device.createBuffer({ data: this.sizes }),
         a_color: device.createBuffer({ data: this.colors }),
       },
+      parameters: OVER_BLEND,
     });
   }
 

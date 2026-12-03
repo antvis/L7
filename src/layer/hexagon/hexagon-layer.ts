@@ -16,7 +16,7 @@ import {
   pickCell,
   type AggregatedCell,
 } from '../utils';
-import { PROJECT_GLSL, projectionUniforms } from '../utils';
+import { OVER_BLEND, PROJECT_GLSL, projectionUniforms } from '../utils';
 import { hexKey, hexCenter, hexCorners } from './hex';
 
 const VERTEX = `#version 300 es
@@ -101,6 +101,7 @@ export class HexagonLayer implements Layer {
         a_pos: device.createBuffer({ data: this.positions }),
         a_color: device.createBuffer({ data: this.vertColors }),
       },
+      parameters: OVER_BLEND,
     });
   }
 

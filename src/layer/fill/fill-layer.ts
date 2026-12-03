@@ -9,7 +9,7 @@ import {
   type ValueOrAccessor,
 } from '../utils';
 import { readPolygons, type Point } from '../utils';
-import { PROJECT_GLSL, projectionUniforms } from '../utils';
+import { OVER_BLEND, PROJECT_GLSL, projectionUniforms } from '../utils';
 import { triangulate } from './triangulate';
 
 const VERTEX = `#version 300 es
@@ -91,6 +91,7 @@ export class FillLayer implements Layer {
         a_pos: device.createBuffer({ data: this.positions }),
         a_color: device.createBuffer({ data: this.vertColors }),
       },
+      parameters: OVER_BLEND,
     });
   }
 

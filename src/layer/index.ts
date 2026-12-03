@@ -10,5 +10,6 @@ export { ImageLayer, type ImageOptions } from './image';
 export { IconLayer, type IconOptions } from './icon';
 export { TextLayer, type TextOptions } from './text';
 export { MaskLayer, type MaskOptions } from './mask';
+export { RasterLayer, type RasterOptions } from './raster';
 export type { LayerConfig } from './factory';
 export { createLayer } from './factory';

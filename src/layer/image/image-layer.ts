@@ -2,31 +2,15 @@ import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { Layer, CommonLayerOptions } from '../layer';
-import { loadImage, projectionUniforms, PROJECT_GLSL, type Point } from '../utils';
-import { buildImageQuad } from './quad';
-
-const VERTEX = `#version 300 es
-in vec2 a_pos;
-in vec2 a_uv;
-out vec2 v_uv;
-${PROJECT_GLSL}
-void main(void) {
-  gl_Position = screenToNdc(mercatorToScreen(a_pos));
-  v_uv = a_uv;
-}
-`;
-
-const FRAGMENT = `#version 300 es
-precision highp float;
-in vec2 v_uv;
-uniform sampler2D u_image;
-uniform float u_opacity;
-out vec4 fragColor;
-void main(void) {
-  vec4 c = texture(u_image, v_uv);
-  fragColor = vec4(c.rgb, c.a * u_opacity);
-}
-`;
+import {
+  loadImage,
+  OVER_BLEND,
+  projectionUniforms,
+  buildImageQuad,
+  QUAD_VERTEX,
+  QUAD_FRAGMENT,
+  type Point,
+} from '../utils';
 
 export interface ImageOptions extends CommonLayerOptions {
   /** 图片 URL（支持 data: URL） */
@@ -64,8 +48,8 @@ export class ImageLayer implements Layer {
     });
     this.model = new Model(device, {
       id: 'image-layer',
-      vs: VERTEX,
-      fs: FRAGMENT,
+      vs: QUAD_VERTEX,
+      fs: QUAD_FRAGMENT,
       topology: 'triangle-list',
       bufferLayout: [
         { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
@@ -76,7 +60,8 @@ export class ImageLayer implements Layer {
         a_pos: device.createBuffer({ data: this.quad.positions }),
         a_uv: device.createBuffer({ data: this.quad.uvs }),
       },
-      bindings: { u_image: texture },
+      bindings: { u_texture: texture },
+      parameters: OVER_BLEND,
     });
   }
 

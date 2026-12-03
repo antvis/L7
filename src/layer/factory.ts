@@ -10,6 +10,7 @@ import { ImageLayer, type ImageOptions } from './image';
 import { IconLayer, type IconOptions } from './icon';
 import { TextLayer, type TextOptions } from './text';
 import { MaskLayer, type MaskOptions } from './mask';
+import { RasterLayer, type RasterOptions } from './raster';
 import { resolveData, type DataInput } from '../source';
 
 /** 配置式点图层。 */
@@ -82,6 +83,11 @@ export interface MaskLayerConfig extends MaskOptions {
   data: DataInput;
 }
 
+/** 配置式栅格瓦片图层（无 data 字段，tiles 模板即内容）。 */
+export interface RasterLayerConfig extends RasterOptions {
+  type: 'raster';
+}
+
 /** 图层配置联合。 */
 export type LayerConfig =
   | PointLayerConfig
@@ -95,7 +101,8 @@ export type LayerConfig =
   | ImageLayerConfig
   | IconLayerConfig
   | TextLayerConfig
-  | MaskLayerConfig;
+  | MaskLayerConfig
+  | RasterLayerConfig;
 
 /** 配置 → 图层实例：type 分发，数据在此解析。 */
 export async function createLayer(config: LayerConfig): Promise<Layer> {
@@ -143,5 +150,7 @@ export async function createLayer(config: LayerConfig): Promise<Layer> {
       const { data, ...options } = config;
       return new MaskLayer(await resolveData(data), options as MaskOptions);
     }
+    case 'raster':
+      return new RasterLayer(config);
   }
 }

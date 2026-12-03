@@ -5,6 +5,7 @@ import type { DataTable } from '../../source';
 import type { Layer, PickInfo, CommonLayerOptions } from '../layer';
 import {
   extractPositions,
+  OVER_BLEND,
   projectionUniforms,
   PROJECT_GLSL,
   resolveAccessor,
@@ -13,6 +14,7 @@ import {
   type ColorValue,
   type ValueOrAccessor,
 } from '../utils';
+import { parseColor } from '../../utils/color';
 import { pickNearest } from '../point/pick';
 import { buildTextAtlas, type GlyphCell } from './atlas';
 
@@ -45,12 +47,18 @@ precision highp float;
 in vec2 v_uv;
 in vec4 v_color;
 uniform sampler2D u_atlas;
+uniform vec4 u_outline;
 out vec4 fragColor;
 void main(void) {
   float d = texture(u_atlas, v_uv).r;
   // tiny-sdf 1.x 编码：字形内值高，边缘在 255 × (1 - cutoff) / 255 = 0.75
-  float alpha = smoothstep(0.65, 0.85, d);
-  fragColor = vec4(v_color.rgb, v_color.a * alpha);
+  float fill = smoothstep(0.65, 0.85, d);
+  // 描边环：边缘外一圈（≈2px @atlas 字号），u_outline.a = 0 时退化为纯字面
+  float ring = smoothstep(0.45, 0.75, d);
+  float hasOutline = step(0.001, u_outline.a);
+  float alpha = mix(fill, max(fill, ring), hasOutline);
+  vec4 col = mix(u_outline, v_color, fill);
+  fragColor = vec4(col.rgb, col.a * alpha);
 }
 `;
 
@@ -65,6 +73,8 @@ export interface TextOptions extends CommonLayerOptions {
   fontWeight?: string;
   /** CSS 颜色或 RGBA 0-1 元组，默认 #333333；支持按要素映射 */
   color?: ValueOrAccessor<ColorValue>;
+  /** 描边颜色（halo，深色描边保证文字在影像/热力背景上可读），默认无描边；v1 图层级常量 */
+  outlineColor?: ColorValue;
 }
 
 /** 文字图层：tiny-sdf 生成 SDF 图集，逐字符屏幕空间 quad（deck.gl TextLayer 同款方案）。 */
@@ -80,6 +90,8 @@ export class TextLayer implements Layer {
   private readonly positions: Float32Array;
   private readonly sizes: Float32Array;
   private readonly colors: Float32Array;
+  /** 描边色（halo），[0,0,0,0] 表示无描边 */
+  private readonly outline: [number, number, number, number];
   private model: Model | null = null;
 
   constructor(data: DataTable, options: TextOptions) {
@@ -93,6 +105,7 @@ export class TextLayer implements Layer {
     this.positions = extractPositions(data);
     this.sizes = resolveFloats(data, options.size ?? 14);
     this.colors = resolveColors(data, options.color ?? '#333333', options.opacity ?? 1);
+    this.outline = parseColor(options.outlineColor ?? '#00000000');
     // 文本涉及的全部字符（图集按需生成）
     this.charSet = [...new Set(this.texts.join(''))];
   }
@@ -176,14 +189,17 @@ export class TextLayer implements Layer {
         a_color: device.createBuffer({ data: Float32Array.from(color) }),
       },
       bindings: { u_atlas: texture },
+      parameters: OVER_BLEND,
     });
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
     const model = this.model;
     if (!model) return;
-    (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
-      projectionUniforms(viewport as WebMercatorViewport);
+    (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
+      ...projectionUniforms(viewport as WebMercatorViewport),
+      u_outline: this.outline,
+    };
     model.draw(renderPass);
   }
 

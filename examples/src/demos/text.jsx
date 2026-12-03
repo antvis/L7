@@ -39,8 +39,8 @@ export default function TextDemo() {
       },
       text: (d) => d.properties.name,
       size: 14,
-      color: '#1f2937',
-      fontWeight: '500',
+      color: '#24c77e',
+      fontWeight: '800',
       onHover: (info) => console.log(info ? `标注 ${info.properties.name}` : '未命中'),
     });
 

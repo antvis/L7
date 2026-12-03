@@ -11,6 +11,7 @@ import ImageDemo from './demos/image.jsx';
 import IconDemo from './demos/icon.jsx';
 import TextDemo from './demos/text.jsx';
 import MaskDemo from './demos/mask.jsx';
+import RasterDemo from './demos/raster.jsx';
 
 const DEMOS = [
   { hash: '#/scatter-maplibre', label: 'maplibre', group: '底图', Component: ScatterMaplibreDemo },
@@ -25,6 +26,7 @@ const DEMOS = [
   { hash: '#/icon', label: 'icon', group: '图层', Component: IconDemo },
   { hash: '#/text', label: 'text', group: '图层', Component: TextDemo },
   { hash: '#/mask', label: 'mask', group: '图层', Component: MaskDemo },
+  { hash: '#/raster', label: 'raster', group: '图层', Component: RasterDemo },
 ];
 
 export default function App() {

@@ -10,7 +10,7 @@ import {
   type ValueOrAccessor,
 } from '../utils';
 import { readPaths, type Point } from '../utils';
-import { PROJECT_GLSL, projectionUniforms } from '../utils';
+import { OVER_BLEND, PROJECT_GLSL, projectionUniforms } from '../utils';
 import { distToSegmentSq } from './distance';
 import { densifyPath } from './arc';
 
@@ -144,6 +144,7 @@ export class LineLayer implements Layer {
         a_color: device.createBuffer({ data: this.vertColors }),
         a_width: device.createBuffer({ data: this.vertWidths }),
       },
+      parameters: OVER_BLEND,
     });
   }
 

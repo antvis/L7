@@ -1,4 +1,5 @@
-import type { Point } from '../utils';
+import type { Point } from './geometry';
+import { PROJECT_GLSL } from './shader';
 
 /**
  * 四角经纬度（左上、右上、右下、左下，deck.gl BitmapLayer 约定）
@@ -27,3 +28,27 @@ export function buildImageQuad(
   });
   return { positions, uvs };
 }
+
+/** 四角地理钉定的纹理 quad 着色器（image / raster 共用）。 */
+export const QUAD_VERTEX = `#version 300 es
+in vec2 a_pos;
+in vec2 a_uv;
+out vec2 v_uv;
+${PROJECT_GLSL}
+void main(void) {
+  gl_Position = screenToNdc(mercatorToScreen(a_pos));
+  v_uv = a_uv;
+}
+`;
+
+export const QUAD_FRAGMENT = `#version 300 es
+precision highp float;
+in vec2 v_uv;
+uniform sampler2D u_texture;
+uniform float u_opacity;
+out vec4 fragColor;
+void main(void) {
+  vec4 c = texture(u_texture, v_uv);
+  fragColor = vec4(c.rgb, c.a * u_opacity);
+}
+`;

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildImageQuad } from '../../../src/layer/image/quad';
+import { buildImageQuad } from '../../../src/layer/utils/quad';
 
 describe('buildImageQuad', () => {
   it('两个三角形共 6 顶点', () => {
