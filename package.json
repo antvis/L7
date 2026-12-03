@@ -24,25 +24,15 @@
     "test:watch": "vitest",
     "lint": "eslint src test"
   },
-  "peerDependencies": {
-    "maplibre-gl": ">=3"
-  },
-  "peerDependenciesMeta": {
-    "maplibre-gl": {
-      "optional": true
-    }
-  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.16.0",
-    "maplibre-gl": "^6.20.0",
     "tsup": "^8.0.0",
     "typescript": "^5.0.0",
     "typescript-eslint": "^8.74.0",
     "vitest": "^3.0.0"
   },
   "dependencies": {
-    "@geoarrow/geoarrow-js": "^0.3.3",
     "@luma.gl/core": "^10.0.0",
     "@luma.gl/engine": "^10.0.0",
     "apache-arrow": "^21.2.0"
