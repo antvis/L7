@@ -37,13 +37,21 @@ export interface ResolvedBasemap {
   ownsProvider: boolean;
 }
 
+/** maplibre 形状底图实例的完整方法面（与 BasemapInstance 声明一致，适配器全部消费项）。 */
+const INSTANCE_METHODS = [
+  'getCenter',
+  'getZoom',
+  'getBearing',
+  'getPitch',
+  'getContainer',
+  'on',
+  'off',
+] as const;
+
 export function isBasemapInstance(value: unknown): value is BasemapInstance {
-  const v = value as BasemapInstance | null;
-  return (
-    typeof v?.getCenter === 'function' &&
-    typeof v?.getZoom === 'function' &&
-    typeof v?.getContainer === 'function'
-  );
+  if (typeof value !== 'object' || value === null) return false;
+  const v = value as Record<string, unknown>;
+  return INSTANCE_METHODS.every((m) => typeof v[m] === 'function');
 }
 
 function isCameraProvider(value: unknown): value is CameraProvider {
@@ -97,6 +105,6 @@ export async function resolveBasemap(
     };
   }
   throw new Error(
-    '[l7] 不支持的 map 输入：需为底图工厂、底图实例、CameraProvider 或 { type: \'none\' } 配置',
+    '[l7] 不支持的 map 输入：需为底图工厂、maplibre 形状的底图实例、CameraProvider 或 { type: \'none\' } 配置（高德实例请用 GaodeCameraProvider 包装，轴 A）',
   );
 }
