@@ -1,16 +1,16 @@
-import { Map } from '@antv/l7';
-// maplibre 控件样式（attribution 等），底图本身由 L7 内部加载
+import { Map as MapLibreMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { Map } from '@antv/l7';
 
-const map = new Map({
+// 底图由用户实例化（L7 不加载任何底图 SDK），实例传入 L7
+const basemap = new MapLibreMap({
   container: 'map',
-  map: {
-    type: 'maplibre',
-    style: 'https://demotiles.maplibre.org/style.json',
-    center: [121.47, 31.23],
-    zoom: 3,
-  },
+  style: 'https://demotiles.maplibre.org/style.json',
+  center: [121.47, 31.23],
+  zoom: 3,
 });
+
+const map = new Map({ map: basemap });
 
 const points = Array.from({ length: 500 }, () => ({
   type: 'Feature',

@@ -1,4 +1,4 @@
-import type { CameraProvider, MapConfig } from './basemap';
+import type { CameraProvider, MapInput } from './basemap';
 import { resolveBasemap } from './basemap/factory';
 import { WebGLRenderer } from './engine/renderer';
 import { WebMercatorViewport } from './engine/web-mercator';
@@ -7,53 +7,55 @@ import type { Layer, PickInfo } from './layer/layer';
 import type { DataTable } from './source/table';
 
 export interface MapOptions {
-  /** 容器：id 字符串或 DOM 元素 */
-  container: string | HTMLElement;
-  /** 底图：声明式配置或 CameraProvider 实例；省略则无底图裸跑 */
-  map?: MapConfig | CameraProvider;
+  /**
+   * 底图：外置实例（用户自行实例化的 maplibre Map / AMap.Map）、
+   * CameraProvider 或 { type: 'none' } 裸跑配置。
+   * 传入实例时容器自动从实例派生；裸跑时须提供 container。
+   */
+  map?: MapInput;
+  container?: string | HTMLElement;
 }
 
 /**
  * L7 顶级入口：虚拟地图容器。
- * 同步构造，内部异步初始化（底图 SDK 加载 / GPU 设备创建），就绪前 addLayer 自动入队。
+ * 同步构造，内部异步初始化（GPU 设备创建），就绪前 addLayer 自动入队。
+ * L7 不实例化、不销毁任何底图 SDK——实例归用户所有。
  */
 export class Map {
   private readonly container: HTMLElement;
   private readonly canvas: HTMLCanvasElement;
   private readonly layers: Layer[] = [];
   private readonly detach: (() => void)[] = [];
+  private readonly provider: CameraProvider;
+  private readonly ownsProvider: boolean;
+  private readonly basemapInstance: unknown;
   private renderer: WebGLRenderer | null = null;
-  private provider: CameraProvider | null = null;
-  private basemapInstance: unknown = null;
-  private ownsBasemap = false;
   private viewport: WebMercatorViewport | null = null;
   private hovered: PickInfo | null = null;
   private dpr = 1;
   private readonly readyPromise: Promise<void>;
 
   constructor(options: MapOptions) {
-    const container =
-      typeof options.container === 'string'
-        ? (document.getElementById(options.container) ??
-          (document.querySelector<HTMLElement>(options.container) as HTMLElement | null))
-        : options.container;
-    if (!(container instanceof HTMLElement)) {
-      throw new Error(`[l7] container not found: ${options.container}`);
-    }
+    const basemap = resolveBasemap(options.map);
+    this.provider = basemap.provider;
+    this.ownsProvider = basemap.ownsProvider;
+    this.basemapInstance = basemap.instance;
+
+    const container = basemap.container ?? resolveContainer(options.container);
     this.container = container;
     // overlay canvas 需要容器作为定位基准
-    if (getComputedStyle(this.container).position === 'static') {
-      this.container.style.position = 'relative';
+    if (getComputedStyle(container).position === 'static') {
+      container.style.position = 'relative';
     }
     const canvas = document.createElement('canvas');
     // z-index 保证 overlay 盖在底图 canvas 之上（底图后插入 DOM，默认叠在上面）
     canvas.style.cssText =
       'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;';
-    this.container.appendChild(canvas);
+    container.appendChild(canvas);
     this.canvas = canvas;
 
     this.attachEvents();
-    const ready = this.init(options.map);
+    const ready = this.init();
     // 无人 await ready 时不产生 unhandled rejection
     ready.catch((e) => console.error('[l7] Map init failed:', e));
     this.readyPromise = ready;
@@ -63,16 +65,12 @@ export class Map {
     return this.readyPromise;
   }
 
-  /** 真实底图实例（maplibre Map / AMap.Map），无底图或自带 Provider 时为 null */
+  /** 外置底图实例（maplibre Map / AMap.Map），无底图或自带 Provider 时为 null */
   get instance(): unknown {
     return this.basemapInstance;
   }
 
-  private async init(map?: MapConfig | CameraProvider): Promise<void> {
-    const basemap = await resolveBasemap(this.container, map);
-    this.provider = basemap.provider;
-    this.basemapInstance = basemap.instance;
-    this.ownsBasemap = basemap.owns;
+  private async init(): Promise<void> {
     // buffer 尺寸 = CSS 尺寸 × dpr，由 L7 完全拥有（v0 不处理 resize）
     this.dpr = window.devicePixelRatio || 1;
     this.canvas.width = this.canvas.clientWidth * this.dpr;
@@ -83,10 +81,9 @@ export class Map {
   }
 
   private readonly render = (): void => {
-    const provider = this.provider!;
     const renderer = this.renderer!;
     const viewport = new WebMercatorViewport(
-      provider.getCameraState(),
+      this.provider.getCameraState(),
       this.canvas.width,
       this.canvas.height,
       this.dpr,
@@ -131,12 +128,14 @@ export class Map {
   destroy(): void {
     for (const fn of this.detach) fn();
     this.detach.length = 0;
-    this.provider?.offCameraChange(this.render);
+    this.provider.offCameraChange(this.render);
+    if (this.ownsProvider) {
+      (this.provider as { destroy?: () => void }).destroy?.();
+    }
     for (const layer of this.layers) layer.destroy();
     this.layers.length = 0;
     this.renderer?.device.destroy();
-    const instance = this.basemapInstance as { remove?: () => void } | null;
-    if (this.ownsBasemap && instance?.remove) instance.remove();
+    // 底图实例归用户所有，L7 不销毁
     this.canvas.remove();
   }
 
@@ -169,6 +168,18 @@ export class Map {
     this.detach.push(() => this.container.removeEventListener('click', onClick));
     this.detach.push(() => this.container.removeEventListener('mouseleave', onLeave));
   }
+}
+
+function resolveContainer(container: string | HTMLElement | undefined): HTMLElement {
+  const el =
+    typeof container === 'string'
+      ? (document.getElementById(container) ??
+        (document.querySelector<HTMLElement>(container) as HTMLElement | null))
+      : container;
+  if (!(el instanceof HTMLElement)) {
+    throw new Error('[l7] container not found：传入底图实例或显式提供 container');
+  }
+  return el;
 }
 
 /** 事件坐标：CSS 像素 → 画布物理像素。 */

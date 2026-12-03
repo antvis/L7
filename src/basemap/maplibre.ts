@@ -1,8 +1,22 @@
-import type { Map as MapLibreMap } from 'maplibre-gl';
 import type { CameraState } from '../engine/camera';
 import type { CameraProvider } from './camera-provider';
 
-/** maplibre-gl 底图的 CameraProvider 实现。 */
+/**
+ * 外置 maplibre 实例的结构类型。
+ * 用鸭子类型而非 `import type { Map } from 'maplibre-gl'`，
+ * 使 @antv/l7 的产物（含 d.ts）完全不依赖 maplibre-gl，保住 optional peer。
+ */
+export interface MapLibreInstance {
+  getCenter(): { lng: number; lat: number };
+  getZoom(): number;
+  getBearing(): number;
+  getPitch(): number;
+  getContainer(): HTMLElement;
+  on(event: string, listener: () => void): unknown;
+  off(event: string, listener: () => void): unknown;
+}
+
+/** maplibre-gl 底图实例的 CameraProvider 实现。 */
 export class MapLibreCameraProvider implements CameraProvider {
   private readonly listeners = new Set<(state: CameraState) => void>();
   private readonly onMove = (): void => {
@@ -10,7 +24,7 @@ export class MapLibreCameraProvider implements CameraProvider {
     for (const listener of this.listeners) listener(state);
   };
 
-  constructor(readonly map: MapLibreMap) {
+  constructor(readonly map: MapLibreInstance) {
     this.map.on('move', this.onMove);
   }
 
