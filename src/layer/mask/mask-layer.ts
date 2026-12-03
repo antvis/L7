@@ -3,7 +3,7 @@ import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../../engine';
 import type { DataTable } from '../../source';
 import type { Layer, CommonLayerOptions } from '../layer';
-import { readPolygons, type Point } from '../utils';
+import { OVER_BLEND, readPolygons, type Point } from '../utils';
 import { parseColor } from '../../utils/color';
 
 // 屏幕空间偶奇测试的最大环顶点数（uniform 数组上限）
@@ -28,7 +28,9 @@ uniform vec2 u_screen;
 uniform vec4 u_color;
 out vec4 fragColor;
 void main(void) {
-  vec2 p = v_uv * u_screen;
+  // v_uv 由 NDC 推导（y=1 为屏幕顶），u_ring 为屏幕 CSS 方向（y 向下），
+  // 翻转 v_uv.y 统一到 CSS 方向后再做偶奇测试
+  vec2 p = vec2(v_uv.x, 1.0 - v_uv.y) * u_screen;
   bool inside = false;
   for (int i = 0; i < ${MAX_RING}; i++) {
     if (i >= u_ringLen) break;
@@ -85,6 +87,7 @@ export class MaskLayer implements Layer {
       topology: 'triangle-list',
       vertexCount: 3,
       bindings: undefined,
+      parameters: OVER_BLEND,
     });
   }
 
