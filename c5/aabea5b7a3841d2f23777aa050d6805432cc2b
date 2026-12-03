@@ -1,0 +1,21 @@
+src/layer/mask/mask-layer.ts
+  s_53bae524e017b8::t_20017e501499b5 90
+  s_53bae524e017b8::t_c74f84dc978dd3 6
+  s_53bae524e017b8::t_21cd588146c211 31-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "c5aabea5b7a3841d2f23777aa050d6805432cc2b",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
