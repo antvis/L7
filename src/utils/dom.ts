@@ -1,0 +1,27 @@
+/** 解析容器：id 字符串或选择器 / DOM 元素 → HTMLElement，找不到抛错。 */
+export function resolveContainer(
+  container: string | HTMLElement | undefined,
+): HTMLElement {
+  const el =
+    typeof container === 'string'
+      ? (document.getElementById(container) ??
+        (document.querySelector<HTMLElement>(container) as HTMLElement | null))
+      : container;
+  if (!(el instanceof HTMLElement)) {
+    throw new Error('[l7] container 必填：除实例直传外，工厂/裸跑/Provider 形态都需提供容器');
+  }
+  return el;
+}
+
+/** 事件坐标：CSS 像素 → 画布物理像素。 */
+export function eventPixel(
+  e: MouseEvent,
+  container: HTMLElement,
+  canvas: HTMLCanvasElement,
+): [number, number] {
+  const rect = container.getBoundingClientRect();
+  return [
+    (e.clientX - rect.left) * (canvas.width / rect.width),
+    (e.clientY - rect.top) * (canvas.height / rect.height),
+  ];
+}

@@ -6,7 +6,7 @@ import {
 } from './basemap';
 import { WebGLRenderer, WebMercatorViewport } from './engine';
 import { createLayer, type LayerConfig, type Layer, type PickInfo } from './layer';
-import type { DataTable } from './source';
+import { eventPixel, getProperties, resolveContainer } from './utils';
 
 export interface MapOptions {
   /**
@@ -189,41 +189,4 @@ export class Map {
     this.detach.push(() => this.container.removeEventListener('click', onClick));
     this.detach.push(() => this.container.removeEventListener('mouseleave', onLeave));
   }
-}
-
-function resolveContainer(container: string | HTMLElement | undefined): HTMLElement {
-  const el =
-    typeof container === 'string'
-      ? (document.getElementById(container) ??
-        (document.querySelector<HTMLElement>(container) as HTMLElement | null))
-      : container;
-  if (!(el instanceof HTMLElement)) {
-    throw new Error('[l7] container 必填：除实例直传外，工厂/裸跑/Provider 形态都需提供容器');
-  }
-  return el;
-}
-
-/** 事件坐标：CSS 像素 → 画布物理像素。 */
-function eventPixel(
-  e: MouseEvent,
-  container: HTMLElement,
-  canvas: HTMLCanvasElement,
-): [number, number] {
-  const rect = container.getBoundingClientRect();
-  return [
-    (e.clientX - rect.left) * (canvas.width / rect.width),
-    (e.clientY - rect.top) * (canvas.height / rect.height),
-  ];
-}
-
-/** 提取要素的非几何属性。 */
-function getProperties(data: DataTable, index: number): Record<string, unknown> | null {
-  const geometry = data.geometryColumn ?? 'geometry';
-  const out: Record<string, unknown> = {};
-  for (const field of data.arrow.schema.fields) {
-    if (field.name === geometry) continue;
-    const value = data.arrow.getChild(field.name)?.get(index);
-    if (value !== null) out[field.name] = value;
-  }
-  return Object.keys(out).length > 0 ? out : null;
 }
