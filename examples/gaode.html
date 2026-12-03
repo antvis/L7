@@ -5,10 +5,18 @@
   <title>L7 3.0 · scatter × 高德</title>
   <style>
     html, body { margin: 0; height: 100%; }
-    #map { height: 100%; }
+    body { display: flex; flex-direction: column; }
+    nav { flex: none; display: flex; gap: 12px; align-items: center; height: 32px; padding: 0 12px; font: 12px/1 system-ui, sans-serif; background: #fafafa; border-bottom: 1px solid #e8e8e8; }
+    #map { flex: 1; min-height: 0; }
   </style>
 </head>
 <body>
+  <nav>
+    <strong>L7 3.0</strong>
+    <a href="./index.html">scatter × maplibre</a>
+    <a href="./gaode.html">scatter × 高德</a>
+    <a href="./tdt.html">scatter × 天地图</a>
+  </nav>
   <div id="map"></div>
   <script type="module">
     import { Map } from '@antv/l7';
