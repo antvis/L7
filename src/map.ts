@@ -46,8 +46,9 @@ export class Map {
       this.container.style.position = 'relative';
     }
     const canvas = document.createElement('canvas');
+    // z-index 保证 overlay 盖在底图 canvas 之上（底图后插入 DOM，默认叠在上面）
     canvas.style.cssText =
-      'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;';
+      'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;';
     this.container.appendChild(canvas);
     this.canvas = canvas;
 
