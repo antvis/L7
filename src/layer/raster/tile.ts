@@ -66,3 +66,7 @@ function latToRow(lat: number, n: number): number {
   const latR = (lat * Math.PI) / 180;
   return ((1 - Math.asinh(Math.tan(latR)) / Math.PI) / 2) * n;
 }
+
+export function tileId(tile: Tile): string {
+  return `${tile.z}/${tile.x}/${tile.y}`;
+}

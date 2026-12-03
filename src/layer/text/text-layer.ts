@@ -22,7 +22,7 @@ import {
 } from '../utils';
 import { parseColor } from '../../utils/color';
 import { pickNearest } from '../point/pick';
-import { buildTextAtlas, type GlyphCell } from './atlas';
+import { buildTextAtlas, totalAdvance } from './atlas';
 
 // 每字符 6 顶点（2 三角形）的 UV 角序列
 const CHAR_UVS = [0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1];
@@ -227,13 +227,4 @@ export class TextLayer implements Layer {
     this.model?.destroy();
     this.model = null;
   }
-}
-
-/** 文本在 atlas 字号系下的总推进宽。 */
-function totalAdvance(text: string, cells: Map<string, GlyphCell>): number {
-  let width = 0;
-  for (const ch of text) {
-    width += cells.get(ch)?.advance ?? 0;
-  }
-  return width;
 }

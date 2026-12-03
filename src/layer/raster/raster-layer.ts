@@ -14,7 +14,7 @@ import {
   resolveOpacity,
   resolveVisible,
 } from '../utils';
-import { tileCorners, visibleTiles, type Tile } from './tile';
+import { tileCorners, tileId, visibleTiles, type Tile } from './tile';
 
 export interface RasterTileOptions extends BaseLayerOptions {
   /** XYZ 瓦片 URL 模板（支持 {z}/{x}/{y} 占位），多模板轮询实现子域负载均衡 */
@@ -189,8 +189,4 @@ export class RasterLayer implements Layer {
       parameters: OVER_BLEND,
     });
   }
-}
-
-function tileId(tile: Tile): string {
-  return `${tile.z}/${tile.x}/${tile.y}`;
 }

@@ -6,7 +6,7 @@ import {
 } from './basemap';
 import { WebGLRenderer, WebMercatorViewport } from './engine';
 import { createLayer, type LayerConfig, type Layer, type PickInfo } from './layer';
-import { eventPixel, getProperties, resolveContainer } from './utils';
+import { eventPixel, getProperties, isLayer, resolveContainer } from './utils';
 
 export interface MapOptions {
   /**
@@ -20,15 +20,6 @@ export interface MapOptions {
    * 亦接受已挂载的实例、CameraProvider 或 { type: 'none' } 裸跑配置。
    */
   map?: MapInput;
-}
-
-function isLayer(value: Layer | LayerConfig): value is Layer {
-  return (
-    typeof (value as Layer).build === 'function' &&
-    typeof (value as Layer).draw === 'function' &&
-    typeof (value as Layer).pick === 'function' &&
-    typeof (value as Layer).destroy === 'function'
-  );
 }
 
 /**

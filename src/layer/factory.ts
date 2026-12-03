@@ -279,9 +279,6 @@ function rejectNonCanonicalOptions(config: LayerConfig): void {
 
 /** 配置 → 图层实例：只接受 canonical type，避免 AI 在别名之间摇摆。 */
 export async function createLayer(config: LayerConfig): Promise<Layer> {
-  if (!config || typeof config !== 'object') {
-    throw new Error('[l7] 图层配置必须是对象');
-  }
   if (typeof config.id !== 'string' || config.id.trim().length === 0) {
     throw new Error('[l7] 配置式图层必须提供非空 id');
   }
