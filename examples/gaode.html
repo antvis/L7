@@ -7,16 +7,25 @@
     html, body { margin: 0; height: 100%; }
     #map { height: 100%; }
   </style>
-  <!-- 高德 key 与安全密钥（https://console.amap.com） -->
-  <script>
-    window._AMapSecurityConfig = { securityJsCode: '2653011adeb04230b3a26cc9a780a800' };
-  </script>
-  <script src="https://webapi.amap.com/maps?v=2.0&key=f59bcf249433f8b05caaee19f349b3d7"></script>
 </head>
 <body>
   <div id="map"></div>
   <script type="module">
     import { Map } from '@antv/l7';
+
+    // dev/prod 双 key（https://console.amap.com）
+    const credentials = import.meta.env.DEV
+      ? { key: '6f025e700cbacbb0bb866712d20bb35c', securityJsCode: '290ddc4b0d33be7bc9b354bc6a4ca614' }
+      : { key: 'f59bcf249433f8b05caaee19f349b3d7', securityJsCode: '2653011adeb04230b3a26cc9a780a800' };
+
+    window._AMapSecurityConfig = { securityJsCode: credentials.securityJsCode };
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = `https://webapi.amap.com/maps?v=2.0&key=${credentials.key}`;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error('AMap JS API 加载失败'));
+      document.head.appendChild(s);
+    });
 
     const map = new Map({
       container: 'map',
