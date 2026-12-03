@@ -1,0 +1,41 @@
+src/layer/factory.ts
+  s_53bae524e017b8::t_6216ea3453b3e5 3
+src/map.ts
+  s_53bae524e017b8::t_d6f2fcb2839be9 1-9
+src/basemap/null-provider.ts
+  s_53bae524e017b8::t_b2f813209c2434 1
+src/engine/index.ts
+  s_53bae524e017b8::t_c88ea6c498c84e 2-3
+src/basemap/maplibre.ts
+  s_53bae524e017b8::t_e86a0e86e6eb79 1
+src/layer/index.ts
+  s_53bae524e017b8::t_4560231bc2d4c2 5
+src/utils/index.ts
+  s_53bae524e017b8::t_8a88bd68790aa1 1
+src/layer/scatter-layer.ts
+  s_53bae524e017b8::t_202dd6165bd8a9 3-5
+src/basemap/index.ts
+  s_53bae524e017b8::t_e96adebad67946 3
+src/layer/layer.ts
+  s_53bae524e017b8::t_51eb60f31ead95 2-3
+src/source/index.ts
+  s_53bae524e017b8::t_986f4aa51c5020 3,5
+src/basemap/factory.ts
+  s_53bae524e017b8::t_b07df1d24c5b10 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "beb0968a0a0e79d7881e86eb869cfd8c0ad1e2b3",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
