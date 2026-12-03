@@ -1,0 +1,86 @@
+src/source/geojson.ts
+  s_53bae524e017b8::t_3795256ee81dc5 54-59,62
+  s_53bae524e017b8::t_7a9103c0b70c0d 1,5-18,21,23,26-53,61,64,67-68,77
+  s_53bae524e017b8::t_1cc4a25e29b936 65-66
+src/layer/attributes.ts
+  s_53bae524e017b8::t_cc1a17907b6275 9-12
+  s_53bae524e017b8::t_c9d301df28c7e5 1-8,13-54
+test/layer/fill-layer.test.ts
+  s_53bae524e017b8::t_856087fd3777b1 1-34,36-86
+  s_53bae524e017b8::t_013e34be01f718 35
+src/source/resolve.ts
+  s_53bae524e017b8::t_598781fdd9bd9c 1,5
+src/layer/shader.ts
+  s_53bae524e017b8::t_49d7e0ed804e0f 1-45
+src/source/index.ts
+  s_53bae524e017b8::t_7150f15ec32b20 2
+src/layer/layer.ts
+  s_53bae524e017b8::t_d91348b50ec64e 16-25,29-30
+src/layer/index.ts
+  s_53bae524e017b8::t_0c2e2882649369 1,4-7
+src/layer/scatter-layer.ts
+  s_53bae524e017b8::t_ff48acd4a4f1c3 3,5-12,16-19,21-23,29,33,37-41,44,47,51-52,58-60,72-76,78-81,89-90,95,104-108,113,116,118-119
+  s_53bae524e017b8::t_67d908b04c4430 124
+src/layer/line-layer.ts
+  s_53bae524e017b8::t_8dadd1da0edd86 1-11,13-60,62-190
+  s_53bae524e017b8::t_3219d94ec533f2 12
+  s_53bae524e017b8::t_25ff270ea5ad06 61
+package.json
+  s_53bae524e017b8::t_c5fdaac9d7e8e1 29,39-40
+src/map.ts
+  s_53bae524e017b8::t_e6b2eda48b9431 114
+  s_53bae524e017b8::t_be31f1cb8b481d 135
+src/utils/data.ts
+  s_53bae524e017b8::t_b6e355f87ebbf1 1,4,14-21
+src/layer/fill-layer.ts
+  s_53bae524e017b8::t_91fed51969478b 12
+  s_53bae524e017b8::t_5735afeca06f42 148,154
+  s_53bae524e017b8::t_6ad0828e5be8e3 47
+  s_53bae524e017b8::t_548c5e53de3819 1-11,13-46,48-137,139-147,149-153,155-157
+  s_53bae524e017b8::t_da45c2c7e9c9bc 138
+src/index.ts
+  s_53bae524e017b8::t_1cebc9cf626aab 16,18-27
+test/layer/attributes.test.ts
+  s_53bae524e017b8::t_c68356414005dc 1-38
+test/source/geojson.test.ts
+  s_53bae524e017b8::t_5623b78f69c9f0 37-55,58-90,92-105,107-108
+  s_53bae524e017b8::t_3ea204d35512fb 56-57
+  s_53bae524e017b8::t_ae34d4af7f6177 91
+  s_53bae524e017b8::t_7a55fc6d6ebc5f 106
+examples/line-fill.html
+  s_53bae524e017b8::t_87f86e1ee37b05 1-94
+examples/gaode.html
+  s_53bae524e017b8::t_856a1ee5035bda 19
+examples/index.html
+  s_53bae524e017b8::t_856a1ee5035bda 19
+src/layer/geometry.ts
+  s_53bae524e017b8::t_b6147f2e247453 8,15-16,25-26,36
+  s_53bae524e017b8::t_b8c8de1b49b8a2 1-5,7,9-14,17-24,27-35,37-42,44-53,65,67-73,75-77,79-81
+  s_53bae524e017b8::t_2444071bc8fb24 55-56,66,74
+  s_53bae524e017b8::t_bbd93d607b2c9f 43
+  s_53bae524e017b8::t_e4d605c046311f 6
+  s_53bae524e017b8::t_493d12cb4a9cd0 54,57-64,78
+examples/tdt.html
+  s_53bae524e017b8::t_856a1ee5035bda 19
+src/layer/factory.ts
+  s_53bae524e017b8::t_fc7f175df6d069 3-4,13-26,30-38
+test/layer/line-layer.test.ts
+  s_53bae524e017b8::t_f6e90309165012 1-14,16-27,34-60,63,70-72,74-77,80-84,86-88
+  s_53bae524e017b8::t_ac9dda9ffda401 15,28-33,61-62,64-69,73,78-79,85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "a1fbadfed59bef11a074444acd87552600d7f172",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
