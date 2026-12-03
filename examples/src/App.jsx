@@ -23,7 +23,6 @@ export default function App() {
   return (
     <div className="flex h-screen flex-col">
       <nav className="flex h-8 flex-none items-center gap-4 border-b border-neutral-200 bg-neutral-50 px-3 text-xs">
-        <strong>L7 3.0</strong>
         {['底图', '图层'].map((group) => (
           <span key={group} className="flex items-center gap-2">
             <span className="text-neutral-400">{group}</span>
