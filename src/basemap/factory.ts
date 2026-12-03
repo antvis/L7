@@ -11,6 +11,14 @@ const DEFAULT_CAMERA: CameraState = {
   pitch: 0,
 };
 
+/**
+ * 底图工厂：L7 把容器递给实例化过程（推荐形态）。
+ * 允许返回 Promise 以覆盖高德等需异步加载 SDK 的场景。
+ */
+export type BasemapFactory = (
+  container: HTMLElement,
+) => MapLibreInstance | Promise<MapLibreInstance>;
+
 /** 无底图裸跑配置（引擎自持恒定相机）。 */
 export interface NoneBasemap {
   type: 'none';
@@ -18,17 +26,24 @@ export interface NoneBasemap {
   zoom?: number;
 }
 
-/** Map 的 map 字段输入：外置底图实例（用户自行实例化）/ CameraProvider / 裸跑配置。 */
-export type MapInput = MapLibreInstance | CameraProvider | NoneBasemap;
+/** Map 的 map 字段输入。 */
+export type MapInput = BasemapFactory | MapLibreInstance | CameraProvider | NoneBasemap;
 
 export interface ResolvedBasemap {
   provider: CameraProvider;
-  /** 外置底图实例（原样返回）；无底图或自带 Provider 时为 null */
+  /** 外置底图实例；无底图或自带 Provider 时为 null */
   instance: unknown;
-  /** 底图容器（从实例派生）；无底图时为 null（由 MapOptions.container 提供） */
-  container: HTMLElement | null;
   /** provider 是否由 L7 创建（destroy 时一并销毁） */
   ownsProvider: boolean;
+}
+
+export function isBasemapInstance(value: unknown): value is MapLibreInstance {
+  const v = value as MapLibreInstance | null;
+  return (
+    typeof v?.getCenter === 'function' &&
+    typeof v?.getZoom === 'function' &&
+    typeof v?.getContainer === 'function'
+  );
 }
 
 function isCameraProvider(value: unknown): value is CameraProvider {
@@ -38,36 +53,35 @@ function isCameraProvider(value: unknown): value is CameraProvider {
   );
 }
 
-function isBasemapInstance(value: unknown): value is MapLibreInstance {
-  const v = value as MapLibreInstance | null;
-  return (
-    typeof v?.getCenter === 'function' &&
-    typeof v?.getZoom === 'function' &&
-    typeof v?.getContainer === 'function'
-  );
+/** 包装底图实例为 Provider（v0 按 maplibre 形状；高德以 GaodeCameraProvider/实例判别接入，轴 A）。 */
+function wrapInstance(instance: MapLibreInstance): ResolvedBasemap {
+  return { provider: new MapLibreCameraProvider(instance), instance, ownsProvider: true };
 }
 
-/** 底图解析：同步、零 SDK 依赖。L7 不实例化任何底图 SDK。 */
-export function resolveBasemap(map?: MapInput): ResolvedBasemap {
+/** 底图解析：L7 不实例化底图 SDK——工厂由用户提供，实例归用户所有。 */
+export async function resolveBasemap(
+  container: HTMLElement,
+  map?: MapInput,
+): Promise<ResolvedBasemap> {
   if (!map) {
     return {
       provider: new NullCameraProvider(DEFAULT_CAMERA),
       instance: null,
-      container: null,
       ownsProvider: true,
     };
   }
   if (isCameraProvider(map)) {
-    return { provider: map, instance: null, container: null, ownsProvider: false };
+    return { provider: map, instance: null, ownsProvider: false };
   }
   if (isBasemapInstance(map)) {
-    // v0：底图实例按 maplibre 形状包装；高德（轴 A）以 GaodeCameraProvider/实例判别接入
-    return {
-      provider: new MapLibreCameraProvider(map),
-      instance: map,
-      container: map.getContainer(),
-      ownsProvider: true,
-    };
+    return wrapInstance(map);
+  }
+  if (typeof map === 'function') {
+    const instance = await map(container);
+    if (!isBasemapInstance(instance)) {
+      throw new Error('[l7] 底图工厂返回值不是合法的底图实例');
+    }
+    return wrapInstance(instance);
   }
   if (map.type === 'none') {
     return {
@@ -79,11 +93,10 @@ export function resolveBasemap(map?: MapInput): ResolvedBasemap {
         pitch: 0,
       }),
       instance: null,
-      container: null,
       ownsProvider: true,
     };
   }
   throw new Error(
-    "[l7] 不支持的 map 输入：需为底图实例、CameraProvider 或 { type: 'none' } 配置",
+    '[l7] 不支持的 map 输入：需为底图工厂、底图实例、CameraProvider 或 { type: \'none\' } 配置',
   );
 }

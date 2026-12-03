@@ -2,15 +2,17 @@ import { Map as MapLibreMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Map } from '@antv/l7';
 
-// 底图由用户实例化（L7 不加载任何底图 SDK），实例传入 L7
-const basemap = new MapLibreMap({
+const map = new Map({
   container: 'map',
-  style: 'https://demotiles.maplibre.org/style.json',
-  center: [121.47, 31.23],
-  zoom: 3,
+  // L7 把容器递给底图实例化过程；SDK 加载、样式、密钥仪式全在用户侧
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      style: 'https://demotiles.maplibre.org/style.json',
+      center: [121.47, 31.23],
+      zoom: 3,
+    }),
 });
-
-const map = new Map({ map: basemap });
 
 const points = Array.from({ length: 500 }, () => ({
   type: 'Feature',

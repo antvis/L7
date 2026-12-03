@@ -4,7 +4,7 @@
 >
 > 设计原则：
 > - **一个顶级入口**：`Map` 是虚拟地图容器，Scene 从公开 API 移除（退化为内部编排）
-> - **底图外置实例化**：用户在自己的工程里 `new MapLibreMap()` / `new AMap.Map()`，实例传入 L7。L7 不 import、不实例化、不销毁任何底图 SDK——`@antv/l7` 产物零底图依赖，maplibre-gl 等保持真 optional peer
+> - **底图外置实例化（工厂形态）**：L7 持有容器，把容器递给用户定义的实例化过程。L7 不 import、不实例化、不销毁任何底图 SDK——`@antv/l7` 产物零底图依赖，maplibre-gl 等保持真 optional peer
 > - **配置对象式 API，不提供链式调用**（若未来提供链式，仅作为配置对象的语法糖）
 > - **Overlay 模型**：引擎自带相机与画布，底图是 CameraProvider 协议背后的背景
 > - **GeoArrow 列存为唯一内部数据表示**；`size`/`color` 等用户尺寸均为 CSS 像素语义
@@ -16,15 +16,17 @@ import { Map as MapLibreMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { Map } from '@antv/l7';
 
-// 底图由用户实例化（SDK 加载、密钥等仪式归用户），实例传入 L7
-const basemap = new MapLibreMap({
+const map = new Map({
   container: 'map',
-  style: 'https://demotiles.maplibre.org/style.json',
-  center: [121.47, 31.23],
-  zoom: 3,
+  // L7 把容器递给底图实例化过程；SDK 加载、样式、密钥仪式全在用户侧
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      style: 'https://demotiles.maplibre.org/style.json',
+      center: [121.47, 31.23],
+      zoom: 3,
+    }),
 });
-
-const map = new Map({ map: basemap });
 
 map.addLayer({
   type: 'scatter',
@@ -43,8 +45,8 @@ map.addLayer({
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |
-| `map` | `MapInput` | 外置底图实例 / `CameraProvider` / `{ type: 'none' }` 裸跑配置；省略亦为裸跑 |
-| `container` | `string \| HTMLElement` | 可选；传入底图实例时容器自动从实例派生（`instance.getContainer()`），裸跑时必填 |
+| `container` | `string \| HTMLElement` | 容器。底图工厂 / 裸跑 / Provider 形态必填；实例直传时从实例派生（本字段被忽略） |
+| `map` | `MapInput` | 底图：推荐工厂 `(container) => instance`（容器归 L7）；亦接受已挂载实例（存量地图场景）、`CameraProvider`、`{ type: 'none' }` |
 
 ### 实例成员
 
@@ -73,7 +75,12 @@ interface CameraProvider {
 ### MapInput ✅（map 字段的接受类型）
 
 ```ts
-type MapInput = MapLibreInstance | CameraProvider | NoneBasemap;
+type MapInput = BasemapFactory | MapLibreInstance | CameraProvider | NoneBasemap;
+
+// 底图工厂（推荐形态）：L7 持有容器并递给实例化过程。
+// 返回值允许 Promise——覆盖高德等需异步加载 SDK 的场景；
+// 各家构造签名差异（maplibre options 式 / 高德首参式）留在 lambda 内
+type BasemapFactory = (container: HTMLElement) => MapLibreInstance | Promise<MapLibreInstance>;
 
 // 外置底图实例（鸭子类型，maplibre Map / AMap.Map 结构满足；高德判别见轴 A）
 interface MapLibreInstance {
@@ -90,10 +97,11 @@ interface MapLibreInstance {
 interface NoneBasemap { type: 'none'; center?: [number, number]; zoom?: number }
 ```
 
-- 底图实例：同步包装为 `MapLibreCameraProvider`（`move` 事件 → 相机状态转发），`map.instance` 可达
+- 底图工厂：L7 解析容器后调用工厂，同步包装实例为 `MapLibreCameraProvider`，`map.instance` 可达
+- 已挂载实例直传：存量地图场景，容器从 `instance.getContainer()` 派生
 - 自带 `CameraProvider`：高级出口，直接使用
 - `{ type: 'none' }`：无底图，恒定相机
-- 轴 A（高德）：用户自行 `new AMap.Map()`（含 key/安全码仪式）后传实例，或显式包 `GaodeCameraProvider`
+- 轴 A（高德）：`map: (container) => AMapLoader.load({ key, ... }).then((AMap) => new AMap.Map(container, {...}))`——SDK 加载与密钥仪式全在用户 lambda 内
 
 ### `MapLibreCameraProvider(instance)` ✅
 
@@ -173,7 +181,7 @@ interface Scale { field: string; values: unknown[] | ((datum) => unknown); }
 
 | 2.x | 3.0 | 说明 |
 | --- | --- | --- |
-| `new Scene({ id, map: new GaodeMap({...}) })` | `new Map({ map: amapInstance })` | **形态几乎一致**：用户创建地图对象、传入；容器自动从实例派生 |
+| `new Scene({ id, map: new GaodeMap({...}) })` | `new Map({ container, map: (container) => new AMap.Map(container, {...}) })` | 容器给 L7、由 L7 递给底图，秩序与 2.x 一致（2.x 的 wrapper 内部就是这么做的） |
 | 底图包装类转发 SDK 配置面 | 用户直接用 SDK 原生构造参数 | L7 零底图依赖 |
 | `.source(data)` 数据进图层 | `data:` 字段进配置 | URL / GeoJSON / DataTable |
 | `.color(field, values)` 链式 | `encoding` 配置对象（轴 C） | 图形语法保留，链式不做 |
@@ -190,7 +198,7 @@ export { Map };                                       // 顶级入口
 export type { MapOptions };
 export type { CameraState, Viewport, Renderer };      // engine
 export { WebMercatorViewport, WebGLRenderer };
-export type { CameraProvider, MapInput, NoneBasemap, MapLibreInstance };  // basemap
+export type { CameraProvider, MapInput, BasemapFactory, NoneBasemap, MapLibreInstance };  // basemap
 export { MapLibreCameraProvider, NullCameraProvider };
 export type { DataTable, Loader, PointCollection, DataInput };  // source
 export { geojsonLoader, tableFromGeoJSON };

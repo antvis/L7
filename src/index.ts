@@ -4,7 +4,7 @@ export { Map } from './map';
 export type { MapOptions } from './map';
 export type { CameraState, Viewport, Renderer } from './engine';
 export { WebMercatorViewport, WebGLRenderer } from './engine';
-export type { CameraProvider, MapInput, NoneBasemap, MapLibreInstance } from './basemap';
+export type { CameraProvider, MapInput, BasemapFactory, NoneBasemap, MapLibreInstance } from './basemap';
 export { MapLibreCameraProvider, NullCameraProvider } from './basemap';
 export type { DataTable, Loader, PointCollection, DataInput } from './source';
 export { geojsonLoader, tableFromGeoJSON } from './source';
