@@ -1,0 +1,26 @@
+.gitignore
+  s_53bae524e017b8::t_8489cb02811aa9 27-29
+package.json
+  s_53bae524e017b8::t_d180c042afbc50 23
+examples/scatter-maplibre.html
+  s_53bae524e017b8::t_08c72b28caa11f 20,22
+  s_53bae524e017b8::t_136105b4fd15dd 2-4,19,21,25
+  s_53bae524e017b8::t_87207adf79d816 24,27
+  s_53bae524e017b8::t_aacae0412bbad4 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "b931d5e36c45acd66e8e907e8fc14697348d74b1",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
