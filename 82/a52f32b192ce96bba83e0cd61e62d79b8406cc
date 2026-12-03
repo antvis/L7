@@ -1,0 +1,35 @@
+docs/L7-3.0-重构方案.md
+  s_53bae524e017b8::t_9e38a57e9f170c 100-118
+src/index.test.ts
+  s_53bae524e017b8::t_7df05060abcb06 1-8
+tsconfig.json
+  s_53bae524e017b8::t_3f4b7d439e6247 1-14
+package.json
+  s_53bae524e017b8::t_bf333e64147b0a 1-10,14-16,19-21,25-26,30-31
+  s_53bae524e017b8::t_f63c681ac5f2b1 11-13,17-18,22-24,27-29
+.gitignore
+  s_53bae524e017b8::t_6a014b461b6b9d 1-4
+  s_53bae524e017b8::t_43b0beffa32993 5-7
+src/index.ts
+  s_53bae524e017b8::t_81c4bd0a5f0ecc 1
+tsup.config.ts
+  s_53bae524e017b8::t_d5694b87e070b8 1-10
+vitest.config.ts
+  s_53bae524e017b8::t_da42051339ba94 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "82a52f32b192ce96bba83e0cd61e62d79b8406cc",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  }
+}
