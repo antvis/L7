@@ -1,0 +1,28 @@
+examples/main.js
+  s_53bae524e017b8::t_ff75db85cb597f 1-37
+examples/index.html
+  s_53bae524e017b8::t_42c3005c022616 1-17
+examples/vite.config.js
+  s_53bae524e017b8::t_c4faf31b996abe 1-9
+examples/package.json
+  s_53bae524e017b8::t_ad93fadd4d7956 1-11,15-16
+  s_53bae524e017b8::t_05acffac0d91fd 12-14
+.gitignore
+  s_53bae524e017b8::t_5c6061c0ff982c 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "76b22ead6066aed707568ea740f0550113cb83f5",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
