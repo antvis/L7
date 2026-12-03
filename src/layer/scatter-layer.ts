@@ -23,7 +23,12 @@ void main(void) {
     d.x * cos(b) + d.y * sin(b),
     -d.x * sin(b) + d.y * cos(b)
   ) + u_viewport * 0.5;
-  gl_Position = vec4(screen / u_viewport * 2.0 - 1.0, 0.0, 1.0);
+  // screen 为 CSS 像素方向（y 向下），转 NDC 需翻转 y 轴（GL 的 NDC y 向上）
+  vec2 ndc = vec2(
+    screen.x / u_viewport.x * 2.0 - 1.0,
+    1.0 - screen.y / u_viewport.y * 2.0
+  );
+  gl_Position = vec4(ndc, 0.0, 1.0);
   gl_PointSize = u_size;
 }
 `;
