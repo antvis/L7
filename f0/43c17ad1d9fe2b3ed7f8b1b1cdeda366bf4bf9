@@ -1,0 +1,20 @@
+examples/gaode.html
+  s_53bae524e017b8::t_40912f415121f0 16-28
+  s_53bae524e017b8::t_ac92ba43b1f30d 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "f043c17ad1d9fe2b3ed7f8b1b1cdeda366bf4bf9",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
