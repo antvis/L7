@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { tableFromGeoJSON } from '../../src/source/geojson';
-import { resolveAccessor, resolveColors, resolveFloats } from '../../src/layer/attributes';
+import { tableFromGeoJSON } from '../../../src/source/geojson';
+import { resolveAccessor, resolveColors, resolveFloats } from '../../../src/layer/utils/attributes';
 
 const data = tableFromGeoJSON({
   type: 'FeatureCollection',

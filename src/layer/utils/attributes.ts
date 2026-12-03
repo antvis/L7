@@ -1,6 +1,6 @@
-import type { DataTable } from '../source';
-import { getProperties } from '../utils';
-import { parseColor } from '../utils/color';
+import type { DataTable } from '../../source';
+import { getProperties } from '../../utils';
+import { parseColor } from '../../utils/color';
 
 export type RGBA = [number, number, number, number];
 export type ColorValue = string | RGBA;
@@ -33,10 +33,23 @@ export function resolveColors(
   value: ValueOrAccessor<ColorValue>,
   opacity = 1,
 ): Float32Array {
-  const values = resolveAccessor(data, value);
-  const out = new Float32Array(values.length * 4);
-  for (let i = 0; i < values.length; i++) {
-    const [r, g, b, a] = parseColor(values[i]);
+  return resolveColorsFrom((i) => getProperties(data, i), data.length, value, opacity);
+}
+
+/** 颜色求值（任意属性源，如聚合单元格统计）→ 逐项 RGBA 展平数组。 */
+export function resolveColorsFrom(
+  propertiesOf: (index: number) => Record<string, unknown> | null,
+  length: number,
+  value: ValueOrAccessor<ColorValue>,
+  opacity = 1,
+): Float32Array {
+  const out = new Float32Array(length * 4);
+  for (let i = 0; i < length; i++) {
+    const v =
+      typeof value === 'function'
+        ? (value as Accessor<ColorValue>)({ properties: propertiesOf(i) }, i)
+        : value;
+    const [r, g, b, a] = parseColor(v);
     out[i * 4] = r;
     out[i * 4 + 1] = g;
     out[i * 4 + 2] = b;

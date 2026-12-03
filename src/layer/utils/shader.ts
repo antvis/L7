@@ -1,4 +1,4 @@
-import type { Viewport, WebMercatorViewport } from '../engine';
+import type { Viewport, WebMercatorViewport } from '../../engine';
 
 /**
  * 共享投影 GLSL（deck.gl project module 思路）：

@@ -133,14 +133,17 @@ export class Map {
     if (!this.viewport) return null;
     for (let i = this.layers.length - 1; i >= 0; i--) {
       if (!this.layers[i].visible) continue;
-      const featureIndex = this.layers[i].pick(pixel, this.viewport);
+      const layer = this.layers[i];
+      const featureIndex = layer.pick(pixel, this.viewport);
       if (featureIndex !== null) {
         return {
-          layer: this.layers[i],
+          layer,
           featureIndex,
           x: pixel[0],
           y: pixel[1],
-          properties: getProperties(this.layers[i].data, featureIndex),
+          properties: layer.getFeatureProperties
+            ? layer.getFeatureProperties(featureIndex)
+            : getProperties(layer.data, featureIndex),
         };
       }
     }

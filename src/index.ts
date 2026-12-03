@@ -23,6 +23,8 @@ export type {
   LineOptions,
   FillOptions,
   HeatmapOptions,
+  GridOptions,
+  HexagonOptions,
   LayerConfig,
 } from './layer';
-export { PointLayer, LineLayer, FillLayer, HeatmapLayer } from './layer';
+export { PointLayer, LineLayer, FillLayer, HeatmapLayer, GridLayer, HexagonLayer } from './layer';

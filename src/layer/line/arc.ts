@@ -1,4 +1,4 @@
-import type { Point } from '../geometry';
+import type { Point } from '../utils';
 
 /**
  * 大圆插值：两点间按球面最短路径加密（2.x 弧线同款）。

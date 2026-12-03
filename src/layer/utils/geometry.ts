@@ -1,5 +1,5 @@
 import { FixedSizeList, List } from 'apache-arrow';
-import type { DataTable } from '../source';
+import type { DataTable } from '../../source';
 
 /** arrow 行视图的最小读取面 */
 type Row = { readonly length: number; get(i: number): unknown };

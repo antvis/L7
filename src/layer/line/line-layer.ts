@@ -8,9 +8,9 @@ import {
   resolveFloats,
   type ColorValue,
   type ValueOrAccessor,
-} from '../attributes';
-import { readPaths, type Point } from '../geometry';
-import { PROJECT_GLSL, projectionUniforms } from '../shader';
+} from '../utils';
+import { readPaths, type Point } from '../utils';
+import { PROJECT_GLSL, projectionUniforms } from '../utils';
 import { distToSegmentSq } from './distance';
 import { densifyPath } from './arc';
 

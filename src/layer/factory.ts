@@ -3,6 +3,8 @@ import { PointLayer, type PointOptions } from './point';
 import { LineLayer, type LineOptions } from './line';
 import { FillLayer, type FillOptions } from './fill';
 import { HeatmapLayer, type HeatmapOptions } from './heatmap';
+import { GridLayer, type GridOptions } from './grid';
+import { HexagonLayer, type HexagonOptions } from './hexagon';
 import { resolveData, type DataInput } from '../source';
 
 /** 配置式点图层（addLayer({...})）。 */
@@ -34,13 +36,27 @@ export interface HeatmapLayerConfig extends HeatmapOptions {
   data: DataInput;
 }
 
+/** 配置式方格聚合图层。 */
+export interface GridLayerConfig extends GridOptions {
+  type: 'grid';
+  data: DataInput;
+}
+
+/** 配置式蜂窝聚合图层。 */
+export interface HexagonLayerConfig extends HexagonOptions {
+  type: 'hexagon';
+  data: DataInput;
+}
+
 /** 图层配置联合。 */
 export type LayerConfig =
   | PointLayerConfig
   | ScatterLayerConfig
   | LineLayerConfig
   | FillLayerConfig
-  | HeatmapLayerConfig;
+  | HeatmapLayerConfig
+  | GridLayerConfig
+  | HexagonLayerConfig;
 
 /** 配置 → 图层实例：type 分发，数据在此解析。 */
 export async function createLayer(config: LayerConfig): Promise<Layer> {
@@ -56,5 +72,9 @@ export async function createLayer(config: LayerConfig): Promise<Layer> {
       return new FillLayer(table, options as FillOptions);
     case 'heat':
       return new HeatmapLayer(table, options as HeatmapOptions);
+    case 'grid':
+      return new GridLayer(table, options as GridOptions);
+    case 'hexagon':
+      return new HexagonLayer(table, options as HexagonOptions);
   }
 }

@@ -1,5 +1,5 @@
 import earcut from 'earcut';
-import type { Point } from '../geometry';
+import type { Point } from '../utils';
 
 /** 单个多边形（含洞）→ 三角形顶点序列 [环点, 环点, 环点] × N。 */
 export function triangulate(rings: Point[][]): Point[][] {

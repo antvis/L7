@@ -8,9 +8,9 @@ import {
   resolveFloats,
   type ColorValue,
   type ValueOrAccessor,
-} from '../attributes';
-import { extractPositions } from '../geometry';
-import { PROJECT_GLSL, projectionUniforms } from '../shader';
+} from '../utils';
+import { extractPositions } from '../utils';
+import { PROJECT_GLSL, projectionUniforms } from '../utils';
 import { pickNearest } from './pick';
 
 const VERTEX = `#version 300 es

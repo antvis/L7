@@ -7,9 +7,9 @@ import {
   resolveColors,
   type ColorValue,
   type ValueOrAccessor,
-} from '../attributes';
-import { readPolygons, type Point } from '../geometry';
-import { PROJECT_GLSL, projectionUniforms } from '../shader';
+} from '../utils';
+import { readPolygons, type Point } from '../utils';
+import { PROJECT_GLSL, projectionUniforms } from '../utils';
 import { triangulate } from './triangulate';
 
 const VERTEX = `#version 300 es

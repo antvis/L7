@@ -1,0 +1,127 @@
+import { Model } from '@luma.gl/engine';
+import type { Device, RenderPass } from '@luma.gl/core';
+import type { Viewport, WebMercatorViewport } from '../../engine';
+import type { DataTable } from '../../source';
+import type { Layer, PickInfo, CommonLayerOptions } from '../layer';
+import {
+  resolveColorsFrom,
+  resolveFloats,
+  type ColorValue,
+  type ValueOrAccessor,
+} from '../utils';
+import { extractPositions } from '../utils';
+import {
+  aggregateCells,
+  buildCellVertices,
+  pickCell,
+  type AggregatedCell,
+} from '../utils';
+import { PROJECT_GLSL, projectionUniforms } from '../utils';
+import { hexKey, hexCenter, hexCorners } from './hex';
+
+const VERTEX = `#version 300 es
+in vec2 a_pos;
+in vec4 a_color;
+out vec4 v_color;
+${PROJECT_GLSL}
+void main(void) {
+  gl_Position = screenToNdc(mercatorToScreen(a_pos));
+  v_color = a_color;
+}
+`;
+
+const FRAGMENT = `#version 300 es
+precision highp float;
+in vec4 v_color;
+out vec4 fragColor;
+void main(void) {
+  fragColor = v_color;
+}
+`;
+
+export interface HexagonOptions extends CommonLayerOptions {
+  /** 六边形外接圆半径（墨卡托米），默认 50000 */
+  radius?: number;
+  /** CSS 颜色或 RGBA 0-1 元组；函数收到聚合单元格统计（count / weightSum） */
+  color?: ValueOrAccessor<ColorValue>;
+  /** 聚合权重，默认 1 */
+  weight?: ValueOrAccessor<number>;
+}
+
+/** 蜂窝聚合图层：点集按尖顶六边形网格分箱，单元格随地图缩放。 */
+export class HexagonLayer implements Layer {
+  readonly data: DataTable;
+  readonly visible: boolean;
+  onHover?: (info: PickInfo | null) => void;
+  onClick?: (info: PickInfo) => void;
+  private readonly cells: AggregatedCell[];
+  private readonly positions: Float32Array;
+  private readonly vertColors: Float32Array;
+  private model: Model | null = null;
+
+  constructor(data: DataTable, options: HexagonOptions = {}) {
+    this.data = data;
+    this.visible = options.visible ?? true;
+    this.onHover = options.onHover;
+    this.onClick = options.onClick;
+    const radius = options.radius ?? 50000;
+    this.cells = aggregateCells(
+      extractPositions(data),
+      resolveFloats(data, options.weight ?? 1),
+      (x, y) => hexKey(x, y, radius),
+      (key) => {
+        const [cx, cy] = hexCenter(key, radius);
+        return hexCorners(cx, cy, radius);
+      },
+    );
+    const colors = resolveColorsFrom(
+      (i) => this.cells[i].stats,
+      this.cells.length,
+      options.color ?? '#1890ff',
+      options.opacity ?? 1,
+    );
+    const vertices = buildCellVertices(this.cells, colors);
+    this.positions = vertices.positions;
+    this.vertColors = vertices.vertColors;
+  }
+
+  build(device: Device): void {
+    if (this.positions.length === 0) return;
+    this.model = new Model(device, {
+      id: 'hexagon-layer',
+      vs: VERTEX,
+      fs: FRAGMENT,
+      topology: 'triangle-list',
+      bufferLayout: [
+        { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
+        { name: 'a_color', stepMode: 'vertex', format: 'float32x4' },
+      ],
+      vertexCount: this.positions.length / 2,
+      attributes: {
+        a_pos: device.createBuffer({ data: this.positions }),
+        a_color: device.createBuffer({ data: this.vertColors }),
+      },
+    });
+  }
+
+  draw(renderPass: RenderPass, viewport: Viewport): void {
+    const model = this.model;
+    if (!model) return;
+    (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
+      projectionUniforms(viewport as WebMercatorViewport);
+    model.draw(renderPass);
+  }
+
+  pick(pixel: [number, number], viewport: Viewport): number | null {
+    return pickCell(this.cells, pixel, viewport);
+  }
+
+  getFeatureProperties(index: number): Record<string, unknown> | null {
+    return this.cells[index].stats;
+  }
+
+  destroy(): void {
+    this.model?.destroy();
+    this.model = null;
+  }
+}

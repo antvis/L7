@@ -3,9 +3,9 @@ import type { Device, Framebuffer, RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
 import type { Layer, CommonLayerOptions } from '../layer';
-import { resolveFloats, type ValueOrAccessor } from '../attributes';
-import { extractPositions } from '../geometry';
-import { PROJECT_GLSL, projectionUniforms } from '../shader';
+import { resolveFloats, type ValueOrAccessor } from '../utils';
+import { extractPositions } from '../utils';
+import { PROJECT_GLSL, projectionUniforms } from '../utils';
 import { DEFAULT_RAMP, buildColorizeFragment } from './ramp';
 
 // 密度累积：高斯样点相加写入离屏 fbo 的 R 通道

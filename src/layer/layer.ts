@@ -35,5 +35,10 @@ export interface Layer {
   draw(renderPass: RenderPass, viewport: Viewport): void;
   /** 返回命中要素索引；未命中返回 null */
   pick(pixel: [number, number], viewport: Viewport): number | null;
+  /**
+   * 拾取要素的属性（PickInfo.properties 的来源）。
+   * 聚合图层返回单元格统计；默认从 data 行取非几何属性。
+   */
+  getFeatureProperties?(index: number): Record<string, unknown> | null;
   destroy(): void;
 }

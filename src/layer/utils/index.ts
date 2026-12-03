@@ -1,0 +1,19 @@
+/** 图层共享纯函数 API：值映射、共享投影、几何读取、单元格聚合。 */
+
+export type { RGBA, ColorValue, Accessor, ValueOrAccessor } from './attributes';
+export { resolveAccessor, resolveColors, resolveColorsFrom, resolveFloats } from './attributes';
+
+export { PROJECT_GLSL, projectionUniforms } from './shader';
+
+export type { Point } from './geometry';
+export { extractPositions, readPaths, readPolygons } from './geometry';
+
+export type { CellStats, AggregatedCell } from './aggregate';
+export {
+  EARTH_WIDTH,
+  toMercatorMeters,
+  fromMercatorMeters,
+  aggregateCells,
+  buildCellVertices,
+  pickCell,
+} from './aggregate';

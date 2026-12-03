@@ -4,6 +4,8 @@ import ScatterGaodeDemo from './demos/scatter-gaode.jsx';
 import ScatterTdtDemo from './demos/scatter-tdt.jsx';
 import LineFillDemo from './demos/line-fill.jsx';
 import HeatmapDemo from './demos/heatmap.jsx';
+import GridDemo from './demos/grid.jsx';
+import HexagonDemo from './demos/hexagon.jsx';
 
 const DEMOS = [
   { hash: '#/scatter-maplibre', label: 'maplibre', group: '底图', Component: ScatterMaplibreDemo },
@@ -11,6 +13,8 @@ const DEMOS = [
   { hash: '#/scatter-tdt', label: '天地图', group: '底图', Component: ScatterTdtDemo },
   { hash: '#/line-fill', label: 'line + fill', group: '图层', Component: LineFillDemo },
   { hash: '#/heatmap', label: 'heatmap', group: '图层', Component: HeatmapDemo },
+  { hash: '#/grid', label: 'grid', group: '图层', Component: GridDemo },
+  { hash: '#/hexagon', label: 'hexagon', group: '图层', Component: HexagonDemo },
 ];
 
 export default function App() {
