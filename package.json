@@ -22,7 +22,7 @@
     "build": "tsup",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint src"
+    "lint": "eslint src test"
   },
   "peerDependencies": {
     "maplibre-gl": ">=3"
