@@ -1,0 +1,66 @@
+src/layer/text/text-layer.ts
+  s_53bae524e017b8::t_41c06d7af74d27 201,204
+  s_53bae524e017b8::t_f12a0804e1caa6 1-16,18-50,53-115,117-132,135,144-145,147-151,153-200,202-203,205-207
+  s_53bae524e017b8::t_e3cacecd0efe6b 116,133-134,136-139,142-143,146,152
+  s_53bae524e017b8::t_e0681248263d22 51-52
+  s_53bae524e017b8::t_62bdea127c09ee 140-141
+  s_53bae524e017b8::t_1b9842aea7b7d8 17
+src/layer/mask/index.ts
+  s_53bae524e017b8::t_e687f251d3bdaf 1-2
+test/layer/text/atlas.test.ts
+  s_53bae524e017b8::t_d80809a13224ef 1-11,13,15-26
+  s_53bae524e017b8::t_02e5be7878331a 12,14
+src/types/tiny-sdf.d.ts
+  s_53bae524e017b8::t_a15cbeb9ebbc6a 2-3,15-16
+  s_53bae524e017b8::t_886267a79cbf31 1,4-14
+examples/src/App.jsx
+  s_53bae524e017b8::t_03a2ceb34a3274 12-13,26-27
+package.json
+  s_53bae524e017b8::t_5bff9e8fe64e06 42-43
+test/layer/mask/mask-layer.test.ts
+  s_53bae524e017b8::t_5da756902f281a 1-45
+src/layer/factory.ts
+  s_53bae524e017b8::t_f9c5e48d37f29b 73-84
+  s_53bae524e017b8::t_c7464c43b8aa22 96-98
+  s_53bae524e017b8::t_7a7a7bf49f7b60 138-145
+  s_53bae524e017b8::t_1cc0ef694a5e86 11-12
+docs/L7-3.0-内容路线图.md
+  s_53bae524e017b8::t_8eed1b45f732bf 32,34
+src/layer/mask/mask-layer.ts
+  s_53bae524e017b8::t_41a8e2e67394a9 1-61,63-73,75-119
+  s_53bae524e017b8::t_941a666cdd95ab 62
+  s_53bae524e017b8::t_3967bbf401985e 74
+src/layer/text/index.ts
+  s_53bae524e017b8::t_3c5dd2ce1c3ae7 1-2
+src/index.ts
+  s_53bae524e017b8::t_09c557a6bf74d7 31-32,45-46
+examples/src/demos/mask.jsx
+  s_53bae524e017b8::t_1c77ec0444c4a9 1-64
+src/layer/index.ts
+  s_53bae524e017b8::t_a6ad98ae7c41a6 11-12
+src/layer/text/atlas.ts
+  s_53bae524e017b8::t_42542d27f99564 2,5-6,11-35,39-44,70-73,87
+  s_53bae524e017b8::t_f967f69b4cfcb5 86
+  s_53bae524e017b8::t_f357524c0db566 45-52
+  s_53bae524e017b8::t_8b4f744b633f09 1,3-4,7-10,36-38,53-69,74-85
+test/layer/text/text-layer.test.ts
+  s_53bae524e017b8::t_18ee122a27e80e 1-37
+examples/src/demos/text.jsx
+  s_53bae524e017b8::t_94cf4c05c2c21d 1-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "299f8088569a285a2dc5ecf59ef5161ae8442f34",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
