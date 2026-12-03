@@ -1,0 +1,110 @@
+import type { CameraState } from '../engine';
+import type { CameraProvider } from './camera-provider';
+import { MapLibreCameraProvider, type BasemapInstance } from './maplibre';
+import { NullCameraProvider } from './null-provider';
+
+const DEFAULT_CAMERA: CameraState = {
+  longitude: 0,
+  latitude: 0,
+  zoom: 3,
+  bearing: 0,
+  pitch: 0,
+};
+
+/**
+ * 底图工厂：L7 把容器递给实例化过程（推荐形态）。
+ * 允许返回 Promise 以覆盖高德等需异步加载 SDK 的场景。
+ */
+export type BasemapFactory = (
+  container: HTMLElement,
+) => BasemapInstance | Promise<BasemapInstance>;
+
+/** 无底图裸跑配置（引擎自持恒定相机）。 */
+export interface NoneBasemap {
+  type: 'none';
+  center?: [number, number];
+  zoom?: number;
+}
+
+/** Map 的 map 字段输入。 */
+export type MapInput = BasemapFactory | BasemapInstance | CameraProvider | NoneBasemap;
+
+export interface ResolvedBasemap {
+  provider: CameraProvider;
+  /** 外置底图实例；无底图或自带 Provider 时为 null */
+  instance: unknown;
+  /** provider 是否由 L7 创建（destroy 时一并销毁） */
+  ownsProvider: boolean;
+}
+
+/** maplibre 形状底图实例的完整方法面（与 BasemapInstance 声明一致，适配器全部消费项）。 */
+const INSTANCE_METHODS = [
+  'getCenter',
+  'getZoom',
+  'getBearing',
+  'getPitch',
+  'getContainer',
+  'on',
+  'off',
+] as const;
+
+export function isBasemapInstance(value: unknown): value is BasemapInstance {
+  if (typeof value !== 'object' || value === null) return false;
+  const v = value as Record<string, unknown>;
+  return INSTANCE_METHODS.every((m) => typeof v[m] === 'function');
+}
+
+function isCameraProvider(value: unknown): value is CameraProvider {
+  const v = value as CameraProvider | null;
+  return (
+    typeof v?.getCameraState === 'function' && typeof v?.onCameraChange === 'function'
+  );
+}
+
+/** 包装底图实例为 Provider（v0 按 maplibre 形状；高德以 GaodeCameraProvider/实例判别接入，轴 A）。 */
+function wrapInstance(instance: BasemapInstance): ResolvedBasemap {
+  return { provider: new MapLibreCameraProvider(instance), instance, ownsProvider: true };
+}
+
+/** 底图解析：L7 不实例化底图 SDK——工厂由用户提供，实例归用户所有。 */
+export async function resolveBasemap(
+  container: HTMLElement,
+  map?: MapInput,
+): Promise<ResolvedBasemap> {
+  if (!map) {
+    return {
+      provider: new NullCameraProvider(DEFAULT_CAMERA),
+      instance: null,
+      ownsProvider: true,
+    };
+  }
+  if (isCameraProvider(map)) {
+    return { provider: map, instance: null, ownsProvider: false };
+  }
+  if (isBasemapInstance(map)) {
+    return wrapInstance(map);
+  }
+  if (typeof map === 'function') {
+    const instance = await map(container);
+    if (!isBasemapInstance(instance)) {
+      throw new Error('[l7] 底图工厂返回值不是合法的底图实例');
+    }
+    return wrapInstance(instance);
+  }
+  if (map.type === 'none') {
+    return {
+      provider: new NullCameraProvider({
+        longitude: map.center?.[0] ?? DEFAULT_CAMERA.longitude,
+        latitude: map.center?.[1] ?? DEFAULT_CAMERA.latitude,
+        zoom: map.zoom ?? DEFAULT_CAMERA.zoom,
+        bearing: 0,
+        pitch: 0,
+      }),
+      instance: null,
+      ownsProvider: true,
+    };
+  }
+  throw new Error(
+    '[l7] 不支持的 map 输入：需为底图工厂、maplibre 形状的底图实例、CameraProvider 或 { type: \'none\' } 配置（高德实例请用 GaodeCameraProvider 包装，轴 A）',
+  );
+}
