@@ -1,0 +1,27 @@
+examples/src/demos/scatter-tdt.jsx
+  s_53bae524e017b8::t_f01453c438e665 1-2,7-25
+examples/src/demos/scatter-gaode.jsx
+  s_53bae524e017b8::t_d6f916299b21ab 1-2,7-26
+examples/src/demos/scatter-maplibre.jsx
+  s_53bae524e017b8::t_7f588919b16ba5 1-2,7-30
+examples/src/App.jsx
+  s_53bae524e017b8::t_2d7eec434f4b0f 8-11,25,27-39
+examples/src/demos/line-fill.jsx
+  s_53bae524e017b8::t_5b3bf3ce980f9e 1-2,31-47,49-62,64-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "f7870ade9e874fe32e017cad6c826aaca310abfa",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
