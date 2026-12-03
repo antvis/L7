@@ -13,9 +13,21 @@ export interface PickInfo {
   properties: Record<string, unknown> | null;
 }
 
+/** 通用图层选项：所有图层共享（deck.gl Layer 通用 prop 思路）。 */
+export interface CommonLayerOptions {
+  /** 图层透明度 0-1，默认 1 */
+  opacity?: number;
+  /** 是否可见，默认 true（不可见图层不参与渲染与拾取） */
+  visible?: boolean;
+  onHover?: (info: PickInfo | null) => void;
+  onClick?: (info: PickInfo) => void;
+}
+
 /** 运行时图层接口：Map 负责在 draw/pick 之前完成 build。 */
 export interface Layer {
   readonly data: DataTable;
+  /** 不可见时 Map 跳过渲染与拾取 */
+  readonly visible: boolean;
   /** 图层事件回调（由 Map 在容器上代理后分发） */
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>L7 3.0 · line + fill</title>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body { display: flex; flex-direction: column; }
+    nav { flex: none; display: flex; gap: 12px; align-items: center; height: 32px; padding: 0 12px; font: 12px/1 system-ui, sans-serif; background: #fafafa; border-bottom: 1px solid #e8e8e8; }
+    #map { flex: 1; min-height: 0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>L7 3.0</strong>
+    <a href="./index.html">scatter × maplibre</a>
+    <a href="./gaode.html">scatter × 高德</a>
+    <a href="./tdt.html">scatter × 天地图</a>
+    <a href="./line-fill.html">line + fill</a>
+  </nav>
+  <div id="map"></div>
+  <script type="module">
+    import { Map as MapLibreMap } from 'maplibre-gl';
+    import 'maplibre-gl/dist/maplibre-gl.css';
+    import { Map, tdtStyle } from '@antv/l7';
+
+    const map = new Map({
+      container: 'map',
+      map: (container) =>
+        new MapLibreMap({
+          container,
+          // 2.x 仓库公开示例所用的天地图公共 key（浏览器端权限）
+          style: tdtStyle('b72aa81ac2b3cae941d1eb213499e15e'),
+          center: [112, 32],
+          zoom: 3.5,
+        }),
+    });
+
+    // 四大城市群多边形，pop 属性驱动颜色（accessor）
+    const square = (cx, cy, r) => [
+      [cx - r, cy - r * 1.2],
+      [cx + r, cy - r],
+      [cx + r, cy + r * 1.2],
+      [cx - r, cy + r],
+      [cx - r, cy - r * 1.2],
+    ];
+    const cities = [
+      { name: '京津冀', center: [116.4, 39.9], pop: 500 },
+      { name: '长三角', center: [121.47, 31.23], pop: 420 },
+      { name: '珠三角', center: [113.26, 23.13], pop: 300 },
+      { name: '成渝', center: [104.06, 30.67], pop: 250 },
+    ];
+
+    map.addLayer({
+      type: 'fill',
+      data: {
+        type: 'FeatureCollection',
+        features: cities.map((c) => ({
+          type: 'Feature',
+          geometry: { type: 'Polygon', coordinates: [square(c.center[0], c.center[1], 1.2)] },
+          properties: { name: c.name, pop: c.pop },
+        })),
+      },
+      color: (d) => ((d.properties.pop ?? 0) > 350 ? '#e8684a' : '#5b8ff9'),
+      opacity: 0.6,
+      onHover: (info) => console.log(info ? `${info.properties?.name} pop=${info.properties?.pop}` : '未命中面'),
+    });
+
+    // 城市间连线，rank 属性驱动线宽（accessor）
+    const routes = [
+      ['京津冀', '长三角', 3],
+      ['长三角', '珠三角', 2],
+      ['珠三角', '成渝', 1],
+      ['成渝', '京津冀', 1],
+    ];
+    const centerOf = (name) => cities.find((c) => c.name === name).center;
+
+    map.addLayer({
+      type: 'line',
+      data: {
+        type: 'FeatureCollection',
+        features: routes.map(([from, to, rank]) => ({
+          type: 'Feature',
+          geometry: { type: 'LineString', coordinates: [centerOf(from), centerOf(to)] },
+          properties: { from, to, rank },
+        })),
+      },
+      width: (d) => (d.properties.rank ?? 1) * 2,
+      color: '#333',
+      onHover: (info) => console.log(info ? `${info.properties?.from} → ${info.properties?.to}` : '未命中线'),
+    });
+  </script>
+</body>
+</html>

@@ -111,7 +111,7 @@ export class Map {
     );
     this.viewport = viewport;
     renderer.render((renderPass) => {
-      for (const layer of this.layers) layer.draw(renderPass, viewport);
+      for (const layer of this.layers) if (layer.visible) layer.draw(renderPass, viewport);
     });
   };
 
@@ -132,6 +132,7 @@ export class Map {
   pick(pixel: [number, number]): PickInfo | null {
     if (!this.viewport) return null;
     for (let i = this.layers.length - 1; i >= 0; i--) {
+      if (!this.layers[i].visible) continue;
       const featureIndex = this.layers[i].pick(pixel, this.viewport);
       if (featureIndex !== null) {
         return {

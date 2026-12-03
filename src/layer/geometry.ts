@@ -1,0 +1,81 @@
+import { FixedSizeList, List } from 'apache-arrow';
+import type { DataTable } from '../source';
+
+/** arrow 行视图的最小读取面 */
+type Row = { readonly length: number; get(i: number): unknown };
+export type Point = [number, number];
+
+function readPoint(p: unknown): Point | null {
+  const v = p as { get(i: number): unknown } | null;
+  if (!v) return null;
+  return [v.get(0) as number, v.get(1) as number];
+}
+
+/** List<FS2> 行 → [[lng,lat],...] */
+function readPathRow(row: Row): Point[] {
+  const out: Point[] = [];
+  for (let j = 0; j < row.length; j++) {
+    const point = readPoint(row.get(j));
+    if (point) out.push(point);
+  }
+  return out;
+}
+
+/** List<List<FS2>> 行 → 路径列表（多路径 / 多环通用） */
+function readPathsRow(row: Row): Point[][] {
+  const out: Point[][] = [];
+  for (let r = 0; r < row.length; r++) {
+    const sub = row.get(r) as Row | null;
+    if (!sub) continue;
+    out.push(readPathRow(sub));
+  }
+  return out;
+}
+
+/** 读取每要素的路径列表：LineString → 单路径；MultiLineString → 多路径。 */
+export function readPaths(data: DataTable): Point[][][] {
+  const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
+  if (!geometry) throw new Error('[l7] 图层需要含几何列的数据');
+  const childType = geometry.type.children[0].type;
+  if (!(childType instanceof FixedSizeList) && !(childType instanceof List)) {
+    throw new Error('[l7] line 图层需要 LineString / MultiLineString 几何');
+  }
+  const out: Point[][][] = [];
+  for (let i = 0; i < data.length; i++) {
+    const row = geometry.get(i) as Row | null;
+    if (!row) continue;
+    out.push(
+      childType instanceof FixedSizeList ? [readPathRow(row)] : readPathsRow(row),
+    );
+  }
+  return out;
+}
+
+/** List<List<List<FS2>>> 行 → 多边形列表（MultiPolygon 行） */
+function readPolygonsRow(row: Row): Point[][][] {
+  const out: Point[][][] = [];
+  for (let p = 0; p < row.length; p++) {
+    const sub = row.get(p) as Row | null;
+    if (!sub) continue;
+    out.push(readPathsRow(sub));
+  }
+  return out;
+}
+
+/** 读取每要素的多边形列表：Polygon → 单多边形；MultiPolygon → 多多边形。 */
+export function readPolygons(data: DataTable): Point[][][][] {
+  const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
+  if (!geometry) throw new Error('[l7] 图层需要含几何列的数据');
+  const childType = geometry.type.children[0].type;
+  if (!(childType instanceof List)) {
+    throw new Error('[l7] fill 图层需要 Polygon / MultiPolygon 几何');
+  }
+  const isPolygon = childType.children[0].type instanceof FixedSizeList;
+  const out: Point[][][][] = [];
+  for (let i = 0; i < data.length; i++) {
+    const row = geometry.get(i) as Row | null;
+    if (!row) continue;
+    out.push(isPolygon ? [readPathsRow(row)] : readPolygonsRow(row));
+  }
+  return out;
+}
