@@ -1,0 +1,25 @@
+src/utils/data.ts
+  s_53bae524e017b8::t_9ce86a274eb3b1 1-16
+src/map.ts
+  s_53bae524e017b8::t_641c8cacb155ed 9
+src/utils/index.ts
+  s_53bae524e017b8::t_3ce80b88cf2f04 2-3
+src/utils/dom.ts
+  s_53bae524e017b8::t_4f40ea22686c88 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "0dea62f75c4a820fd6e58d6c4c08c8ea8ca117ec",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
