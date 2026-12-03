@@ -1,0 +1,29 @@
+src/source/index.ts
+  s_53bae524e017b8::t_ef75d308314d54 1-2
+src/layer/index.ts
+  s_53bae524e017b8::t_f9a3ac0c17f59b 1
+src/engine/index.ts
+  s_53bae524e017b8::t_87692850ca8432 1-2
+src/spec/index.ts
+  s_53bae524e017b8::t_46b8ee92ee847b 1
+src/basemap/index.ts
+  s_53bae524e017b8::t_a7c61373107150 1
+src/index.ts
+  s_53bae524e017b8::t_8ec67edd7b5553 3-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "87169b8e6313fd10f69f334ef9dad65dfa7beb94",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
