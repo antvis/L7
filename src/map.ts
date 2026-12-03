@@ -97,9 +97,21 @@ export class Map {
     this.canvas.width = this.canvas.clientWidth * this.dpr;
     this.canvas.height = this.canvas.clientHeight * this.dpr;
     this.renderer = await WebGLRenderer.create(this.canvas);
-    this.provider.onCameraChange(this.render);
+    this.provider.onCameraChange(this.onCameraChange);
     this.render();
+    this.frameId = requestAnimationFrame(this.loop);
   }
+
+  private dirty = true;
+  private frameId = 0;
+  private readonly onCameraChange = (): void => {
+    // 相机事件同步渲染（mapbox beforeRender 同款思路）：底图事件触发时
+    // 相机状态已是新值，立即重绘让 overlay 与底图同帧上屏——
+    // 置 dirty 走 rAF 会落后底图一帧，快速拖拽时表现为图层错位。
+    this.dirty = false;
+    if (!this.renderer || !this.provider) return;
+    this.render();
+  };
 
   private readonly render = (): void => {
     const renderer = this.renderer!;
@@ -111,8 +123,24 @@ export class Map {
     );
     this.viewport = viewport;
     renderer.render((renderPass) => {
-      for (const layer of this.layers) layer.draw(renderPass, viewport);
+      for (const layer of this.layers) if (layer.visible) layer.draw(renderPass, viewport);
     });
+  };
+
+  /** rAF 渲染循环：仅脏标记（相机/图层变化、瓦片等异步资源就绪）时重绘。 */
+  private readonly loop = (): void => {
+    this.frameId = requestAnimationFrame(this.loop);
+    if (!this.renderer || !this.provider) return;
+    let layerDirty = false;
+    for (const layer of this.layers) {
+      if (layer.needsRedraw) {
+        layer.needsRedraw = false;
+        layerDirty = true;
+      }
+    }
+    if (!this.dirty && !layerDirty) return;
+    this.dirty = false;
+    this.render();
   };
 
   /** 添加图层：配置对象（type 判别）或图层实例。就绪前自动入队。 */
@@ -121,9 +149,9 @@ export class Map {
       .then(async () => {
         const layer =
           'type' in layerOrConfig ? await createLayer(layerOrConfig) : layerOrConfig;
-        layer.build(this.renderer!.device);
+        await layer.build(this.renderer!.device);
         this.layers.push(layer);
-        this.render();
+        this.dirty = true;
       })
       .catch((e) => console.error('[l7] addLayer failed:', e));
   }
@@ -132,14 +160,20 @@ export class Map {
   pick(pixel: [number, number]): PickInfo | null {
     if (!this.viewport) return null;
     for (let i = this.layers.length - 1; i >= 0; i--) {
-      const featureIndex = this.layers[i].pick(pixel, this.viewport);
+      if (!this.layers[i].visible) continue;
+      const layer = this.layers[i];
+      const featureIndex = layer.pick(pixel, this.viewport);
       if (featureIndex !== null) {
         return {
-          layer: this.layers[i],
+          layer,
           featureIndex,
           x: pixel[0],
           y: pixel[1],
-          properties: getProperties(this.layers[i].data, featureIndex),
+          properties: layer.getFeatureProperties
+            ? layer.getFeatureProperties(featureIndex)
+            : layer.data
+              ? getProperties(layer.data, featureIndex)
+              : null,
         };
       }
     }
@@ -147,9 +181,10 @@ export class Map {
   }
 
   destroy(): void {
+    cancelAnimationFrame(this.frameId);
     for (const fn of this.detach) fn();
     this.detach.length = 0;
-    this.provider?.offCameraChange(this.render);
+    this.provider?.offCameraChange(this.onCameraChange);
     if (this.ownsProvider) {
       (this.provider as unknown as { destroy?: () => void })?.destroy?.();
     }

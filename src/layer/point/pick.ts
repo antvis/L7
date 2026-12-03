@@ -1,0 +1,29 @@
+import type { Viewport } from '../../engine';
+
+/**
+ * CPU 拾取：返回距离 pixel 最近的要素索引，超出半径未命中返回 null。
+ * radius 传数值为统一半径（物理像素），传 Float32Array 为逐要素尺寸（px）。
+ * v0 O(n)，GPU 拾取留待迭代。
+ */
+export function pickNearest(
+  positions: Float32Array,
+  pixel: [number, number],
+  viewport: Viewport,
+  radius: number | Float32Array,
+): number | null {
+  let best = -1;
+  let bestDist = Infinity;
+  for (let i = 0; i < positions.length; i += 2) {
+    const r =
+      (typeof radius === 'number' ? radius : radius[i / 2] / 2 + 2) * viewport.dpr;
+    const [x, y] = viewport.project([positions[i], positions[i + 1]]);
+    const dx = x - pixel[0];
+    const dy = y - pixel[1];
+    const dist = dx * dx + dy * dy;
+    if (dist <= r * r && dist < bestDist) {
+      best = i / 2;
+      bestDist = dist;
+    }
+  }
+  return best >= 0 ? best : null;
+}

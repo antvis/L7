@@ -34,6 +34,10 @@ export class WebMercatorViewport {
     return this.camera.bearing;
   }
 
+  get zoom(): number {
+    return this.camera.zoom;
+  }
+
   project(lngLat: [number, number]): [number, number] {
     const [x, y] = this.worldProject(lngLat[0], lngLat[1]);
     const [cx, cy] = this.centerPixels;

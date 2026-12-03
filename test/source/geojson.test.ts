@@ -34,3 +34,75 @@ describe('geojsonLoader', () => {
     expect(coords.get(3)).toBe(39.9);
   });
 });
+
+describe('线/面几何解析', () => {
+  it('LineString → 嵌套 List 行可原样读回', () => {
+    const data = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          geometry: {
+            type: 'LineString',
+            coordinates: [
+              [100, 30],
+              [110, 32],
+            ],
+          },
+        },
+      ],
+    });
+    const geometry = data.arrow.getChild('geometry')!;
+    // Vector 叶子带 toJSON，JSON 往返后是纯数组
+    expect(JSON.parse(JSON.stringify(geometry.get(0)!.toArray()))).toEqual([
+      [100, 30],
+      [110, 32],
+    ]);
+  });
+
+  it('Polygon → 环结构可原样读回，properties 入列', () => {
+    const data = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          geometry: {
+            type: 'Polygon',
+            coordinates: [
+              [
+                [0, 0],
+                [10, 0],
+                [10, 10],
+                [0, 0],
+              ],
+              [
+                [2, 2],
+                [4, 2],
+                [4, 4],
+                [2, 2],
+              ],
+            ],
+          },
+          properties: { name: '测试面' },
+        },
+      ],
+    });
+    const geometry = data.arrow.getChild('geometry')!;
+    expect(JSON.parse(JSON.stringify(geometry.get(0)!.toArray()))).toEqual([
+      [
+        [0, 0],
+        [10, 0],
+        [10, 10],
+        [0, 0],
+      ],
+      [
+        [2, 2],
+        [4, 2],
+        [4, 4],
+        [2, 2],
+      ],
+    ]);
+    const props = data.arrow.getChild('properties')!;
+    expect(JSON.parse(JSON.stringify(props.get(0)))).toEqual({ name: '测试面' });
+  });
+});

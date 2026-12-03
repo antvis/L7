@@ -13,7 +13,37 @@ export type {
 export { tdtStyle } from './basemap';
 export type { CameraProvider } from './basemap';
 export type { CameraState, Viewport } from './engine';
-export type { DataTable, PointCollection, DataInput } from './source';
+export type { DataTable, FeatureCollection, Feature, Geometry, DataInput } from './source';
 export { tableFromGeoJSON } from './source';
-export type { Layer, PickInfo, ScatterOptions, LayerConfig } from './layer';
-export { ScatterLayer } from './layer';
+export type {
+  Layer,
+  PickInfo,
+  CommonLayerOptions,
+  PointOptions,
+  LineOptions,
+  FillOptions,
+  HeatmapOptions,
+  GridOptions,
+  HexagonOptions,
+  ClusterOptions,
+  ImageOptions,
+  IconOptions,
+  TextOptions,
+  MaskOptions,
+  RasterOptions,
+  LayerConfig,
+} from './layer';
+export {
+  PointLayer,
+  LineLayer,
+  FillLayer,
+  HeatmapLayer,
+  GridLayer,
+  HexagonLayer,
+  ClusterLayer,
+  ImageLayer,
+  IconLayer,
+  TextLayer,
+  MaskLayer,
+  RasterLayer,
+} from './layer';

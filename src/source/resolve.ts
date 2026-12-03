@@ -1,8 +1,8 @@
-import { geojsonLoader, tableFromGeoJSON, type PointCollection } from './geojson';
+import { geojsonLoader, tableFromGeoJSON, type FeatureCollection } from './geojson';
 import type { DataTable } from './table';
 
 /** addLayer 配置里 data 字段的接受类型。 */
-export type DataInput = string | Uint8Array | DataTable | PointCollection;
+export type DataInput = string | Uint8Array | DataTable | FeatureCollection;
 
 function isDataTable(data: unknown): data is DataTable {
   return typeof data === 'object' && data !== null && 'arrow' in data && 'length' in data;
