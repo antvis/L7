@@ -20,9 +20,9 @@ export class WebMercatorViewport {
     this.dpr = dpr;
   }
 
-  /** 世界像素宽度：512 * 2^zoom */
+  /** 世界像素宽度（物理像素）：512 * 2^zoom × dpr，与物理画布对齐 */
   get worldSize(): number {
-    return TILE_SIZE * 2 ** this.camera.zoom;
+    return TILE_SIZE * 2 ** this.camera.zoom * this.dpr;
   }
 
   /** 相机中心的世界像素坐标 */

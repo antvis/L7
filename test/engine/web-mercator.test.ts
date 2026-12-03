@@ -28,6 +28,16 @@ describe('WebMercatorViewport', () => {
     }
   });
 
+  it('dpr 缩放：物理像素偏移 = CSS 偏移 × dpr（回归：曾缺失导致 overlay 与底图错位）', () => {
+    const vp1 = new WebMercatorViewport(camera(), 800, 600);
+    const vp2 = new WebMercatorViewport(camera(), 1600, 1200, 2);
+    const [x1, y1] = vp1.project([122, 32]);
+    const [x2, y2] = vp2.project([122, 32]);
+    // dpr=2 时，点到中心的物理偏移应是世界像素偏移的 2 倍
+    expect(x2 - 800).toBeCloseTo((x1 - 400) * 2, 6);
+    expect(y2 - 600).toBeCloseTo((y1 - 300) * 2, 6);
+  });
+
   it('zoom 增大时同一点在屏幕上移动距离增大', () => {
     const near = new WebMercatorViewport(camera({ zoom: 3 }), 800, 600);
     const far = new WebMercatorViewport(camera({ zoom: 8 }), 800, 600);
