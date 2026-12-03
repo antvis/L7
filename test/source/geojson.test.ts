@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { geojsonLoader } from '../../src/source/geojson';
+import { geojsonLoader, tableFromGeoJSON } from '../../src/source/geojson';
 
 const collection = {
   type: 'FeatureCollection',
@@ -10,6 +10,14 @@ const collection = {
 };
 
 describe('geojsonLoader', () => {
+  it('tableFromGeoJSON 直接接受 GeoJSON 对象', () => {
+    const data = tableFromGeoJSON(collection);
+    expect(data.length).toBe(2);
+    const coords = data.arrow.getChild('geometry')!.getChildAt(0)!;
+    expect(coords.get(0)).toBe(121.47);
+    expect(coords.get(3)).toBe(39.9);
+  });
+
   it('GeoJSON Point → GeoArrow 列存', async () => {
     const input = new TextEncoder().encode(JSON.stringify(collection));
     const data = await geojsonLoader(input);

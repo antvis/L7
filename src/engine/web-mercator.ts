@@ -10,12 +10,14 @@ const TWO_PI = Math.PI * 2;
 export class WebMercatorViewport {
   readonly width: number;
   readonly height: number;
+  readonly dpr: number;
   private readonly camera: CameraState;
 
-  constructor(camera: CameraState, width: number, height: number) {
+  constructor(camera: CameraState, width: number, height: number, dpr = 1) {
     this.camera = camera;
     this.width = width;
     this.height = height;
+    this.dpr = dpr;
   }
 
   /** 世界像素宽度：512 * 2^zoom */

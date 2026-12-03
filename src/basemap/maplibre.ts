@@ -10,7 +10,7 @@ export class MapLibreCameraProvider implements CameraProvider {
     for (const listener of this.listeners) listener(state);
   };
 
-  constructor(private readonly map: MapLibreMap) {
+  constructor(readonly map: MapLibreMap) {
     this.map.on('move', this.onMove);
   }
 

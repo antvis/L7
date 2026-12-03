@@ -3,18 +3,19 @@
 > 状态标注：✅ 已实现 ｜ 🚧 本轮迭代规划 ｜ 📌 远期（对应 `docs/L7-3.0-重构方案.md` 4.2 批次）
 >
 > 设计原则：
-> - **配置对象式 API，不提供链式调用**（2.x 的 `.color()/.size()/.shape()` 链式以 `encoding`/`style` 配置对象替代；若未来提供链式，仅作为配置对象的语法糖）
-> - **Overlay 模型**：引擎自带相机与画布，底图只是 CameraProvider 协议背后的背景
-> - **GeoArrow 列存为唯一内部数据表示**，数据加载显式、Loader 纯函数
+> - **一个顶级入口**：`Map` 是虚拟地图容器，Scene 从公开 API 移除（退化为内部编排）
+> - **配置对象式 API，不提供链式调用**（若未来提供链式，仅作为配置对象的语法糖）
+> - **Overlay 模型**：引擎自带相机与画布，底图是 CameraProvider 协议背后的背景
+> - **GeoArrow 列存为唯一内部数据表示**；`size`/`color` 等用户尺寸均为 CSS 像素语义
 
 ## 1. 快速开始
 
 ```js
-import { Scene, ScatterLayer, geojsonLoader } from '@antv/l7';
+import { Map } from '@antv/l7';
 
-const scene = await Scene.create({
-  container: 'map',
-  basemap: {
+const map = new Map({
+  container: 'map',   // id 或 DOM 元素
+  map: {              // 底图配置；省略则无底图裸跑
     type: 'maplibre',
     style: 'https://demotiles.maplibre.org/style.json',
     center: [121.47, 31.23],
@@ -22,41 +23,43 @@ const scene = await Scene.create({
   },
 });
 
-const data = await geojsonLoader('./cities.geojson');
-scene.addLayer(new ScatterLayer(data, {
+map.addLayer({
+  type: 'scatter',
+  data: './cities.geojson',
   size: 10,
   color: '#d93421',
   onHover: (info) => console.log(info),
-}));
+});
 ```
 
-## 2. Scene —— 场景
+无需 import 任何底图 SDK；底图脚本加载、GPU 初始化全部被 `Map` 内部吸收。
 
-场景是唯一入口，负责 overlay 画布管理、相机同步与图层编排。
+## 2. Map —— 顶级入口 ✅
 
-### `Scene.create(options): Promise<Scene>` 🚧
+虚拟地图容器：编排底图、overlay 渲染与图层。**同步构造**，内部异步初始化，就绪前 `addLayer` 自动入队。
+
+### `new Map(options)`
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |
-| `container` | `string \| HTMLElement` | 地图容器（对齐 2.x 的 `id` 用法）🚧；当前实现为 `canvas: HTMLCanvasElement` |
-| `basemap` | `BasemapSpec \| CameraProvider` | 声明式底图配置 🚧，或协议实例 ✅ |
+| `container` | `string \| HTMLElement` | 容器（兼容 2.x 的 id 习惯，无需 `#`） |
+| `map` | `MapConfig \| CameraProvider` | 声明式底图配置，或自带 Provider 实例（高级用法） |
 
-异步静态工厂（GPU 设备创建天然异步）；Scene 自建 overlay canvas 并插入容器。
+### 实例成员
 
-### 实例方法
-
-| 方法 | 状态 | 说明 |
+| 成员 | 状态 | 说明 |
 | --- | --- | --- |
-| `addLayer(layer: Layer): void` | ✅ | 构建并渲染图层 |
-| `pick(pixel: [number, number]): { layer, featureIndex } \| null` | ✅ | 屏幕坐标命中检测，自顶层向下；返回值是否携带要素属性数据（Arrow row）**待定** |
-| `destroy(): void` | ✅ | 解绑相机监听、销毁图层与设备 |
-| `removeLayer(layer)` | 📌 | |
+| `addLayer(layerOrConfig): void` | ✅ | 图层配置对象（`{ type, data, ... }`）或图层实例；未就绪时入队。内部数据解析（URL / GeoJSON 对象 / DataTable）是异步的，"已返回"不等于"已渲染" |
+| `pick(pixel): PickInfo \| null` | ✅ | 命中检测（自顶层向下）。`pixel` 为画布物理像素坐标 |
+| `ready: Promise<void>` | ✅ | 内部初始化完成信号；仅等待 init，不包含 addLayer 队列 |
+| `instance: unknown` | ✅ | 真实底图实例（maplibre `Map` / `AMap.Map`）；无底图或自带 Provider 时为 `null` |
+| `destroy(): void` | ✅ | 解绑事件与相机监听、销毁图层与设备；工厂创建的底图实例一并销毁 |
+
+**DPR 处理** ✅：overlay buffer 尺寸 = CSS 尺寸 × `devicePixelRatio`（引擎拥有 buffer，渲染为物理像素保证清晰度）；`size` 等 API 尺寸按 CSS 像素语义自动换算。**resize 处理待迭代**（v0 仅在初始化时读取容器尺寸）。
 
 ## 3. Basemap —— 底图
 
-### CameraProvider 协议 ✅
-
-任何底图实现以下三方法即可接入引擎（引擎不 import 任何底图 SDK）：
+### CameraProvider 协议 ✅（内部唯一契约）
 
 ```ts
 interface CameraProvider {
@@ -66,148 +69,123 @@ interface CameraProvider {
 }
 ```
 
-### 声明式 BasemapSpec 🚧
+引擎不 import 任何底图 SDK；`map` 字段直接传 Provider 实例 = 高级用法出口。
+
+### MapConfig 声明式底图 ✅
 
 ```ts
-type BasemapSpec =
-  | { type: 'maplibre'; style: string | object; center?: [number, number]; zoom?: number }
-  | { type: 'gaode'; /* 轴 A：高德配置面 */ }
-  | { type: 'none' };  // 无底图裸跑，引擎自持相机
+type MapConfig =
+  | { type: 'maplibre'; style: string | object; center?; zoom?; bearing?; pitch?; maxZoom?; minZoom? }
+  | { type: 'gaode'; /* 轴 A */ }      // 📌 运行时抛错"尚未实现"
+  | { type: 'none'; center?; zoom? };  // ✅ 引擎自持相机裸跑
 ```
 
-- `type: 'maplibre'`：内部经 `createMapLibreBasemap()` 工厂创建 maplibre Map 并包装为 Provider，maplibre-gl 以 **dynamic import** 引入，保持 optional peer 语义
-- 底图实例必须可达：`provider.map` 公开 🚧（用户挂 maplibre 原生控件时使用）
+- `maplibre`：内部 dynamic import（保持 optional peer），构造 maplibre `Map` 并包装 Provider
+- `none`：无底图，相机恒定（deck standalone 模式的对应物）
+- `gaode`：轴 A 落地（SDK script 加载、key/安全码仪式全部吸收进工厂）
 
-### `MapLibreCameraProvider(map)` ✅
+## 4. Source —— 数据 ✅
 
-maplibre-gl `Map` 实例的协议实现。单监听器转发（内部维护 listener 集合，`move` 事件统一分发），`destroy()` 解绑。
+`DataTable`（GeoArrow 列存）仍是内部唯一数据表示。图层配置的 `data` 字段接受：
 
-## 4. Source —— 数据
+| 输入 | 解析 |
+| --- | --- |
+| URL 字符串 | `geojsonLoader` fetch + 解析 |
+| `Uint8Array` | `geojsonLoader` 直接解析 |
+| GeoJSON 对象 | `tableFromGeoJSON` 直转（零拷贝路径）|
+| `DataTable` | 直接使用 |
 
-### `DataTable` ✅
-
-引擎内部统一数据表示，基于 apache-arrow：
-
-```ts
-interface DataTable {
-  readonly arrow: Table;            // GeoArrow 列存
-  readonly geometryColumn?: string;  // 几何列名，非空间数据为 undefined
-  readonly length: number;
-}
-```
-
-### `geojsonLoader: Loader` ✅
-
-```ts
-(input: string | Uint8Array) => Promise<DataTable>
-```
-
-GeoJSON FeatureCollection（Point）→ GeoArrow 列存。字符串输入按 URL fetch，二进制输入直接解析。
-
-### `Loader<TOptions>` 类型 ✅
-
-纯函数签名 `(input: string | Uint8Array, options?) => Promise<DataTable>`，为 Worker 化与后续格式预留。
-
-### 数据格式路线 📌
-
-MVT / PMTiles / COG / FlatGeobuf 各自一个 Loader（复用 loaders.gl 生态，禁止自研解析器）；Loader 进 Web Worker 池，主线程零解析。
+`geojsonLoader` / `tableFromGeoJSON` 保留导出（纯数据处理场景）。数据格式路线 📌：MVT / PMTiles / COG / FlatGeobuf + Worker 池。
 
 ## 5. Layers —— 图层
 
-### 图层契约（内部接口）✅
+### 配置式图层（主形态）✅
 
 ```ts
-interface Layer {
-  build(device): void;                     // Scene.addLayer 时调用
-  draw(renderPass, viewport): void;        // 每帧由 Scene 编排
-  pick(pixel, viewport): number | null;    // 返回命中要素索引
-  destroy(): void;
+map.addLayer({
+  type: 'scatter',
+  data: DataInput,
+  size?: number,                              // 直径，CSS 像素
+  color?: string | [r, g, b, a],              // CSS 字符串或 0-1 元组
+  onHover?: (info: PickInfo | null) => void,  // 命中变化时触发，离开为 null
+  onClick?: (info: PickInfo) => void,
+});
+```
+
+`type` 分发到图层工厂；后续图层并入 `LayerConfig` 联合与注册表。
+
+### 类式图层（等价形态）✅
+
+```ts
+map.addLayer(new ScatterLayer(dataTable, { size, color, onHover, onClick }));
+```
+
+### PickInfo ✅
+
+```ts
+interface PickInfo {
+  layer: Layer;
+  featureIndex: number;
+  x: number; y: number;                 // 画布物理像素坐标
+  properties: Record<string, unknown> | null;  // 命中要素的非几何属性
 }
 ```
 
-### `ScatterLayer(data: DataTable, options?)` ✅
+### 事件代理 ✅
 
-```ts
-interface ScatterOptions {
-  size?: number;                             // 点直径（px），默认 10
-  color?: [number, number, number, number];  // RGBA 0-1
-  color?: string;                           // CSS 字符串（'#d93421'）🚧
-  onHover?: (info) => void;                 // 🚧
-  onClick?: (info) => void;                 // 🚧
-}
-```
-
-渲染：GeoArrow Point 列 → `gl.POINTS`，世界像素投影在 vertex shader 中完成（WebGL2，经 luma.gl v10）。
+overlay canvas 为 `pointer-events: none`，鼠标事件由 `Map` 在容器上监听后经 `pick` 分发到命中图层的 `onHover`/`onClick`（hover 状态变化时才触发，未命中回调 `null`）。
 
 ### 图层路线 📌
 
-按方案 4.2 批次：point / line / polygon / heatmap / raster，每批 3-5 个；picking 路线为 GPU 化（当前为 CPU O(n) 拾取）。
+point / line / polygon / heatmap / raster 按方案 4.2 批次；拾取 GPU 化（当前 CPU O(n)）。
 
 ## 6. Encoding —— 视觉映射 📌（轴 C）
 
-图层视觉通道从常量升级为字段映射，`encoding` 是唯一的映射真源：
+`encoding` 是映射唯一真源（类型已定，实现待轴 C）：
 
 ```ts
-interface LayerData {
-  data: DataTable;
-  encoding?: Partial<Record<EncodingChannel, Scale>>;  // 'color' | 'size' | 'opacity' | 'shape'
-  style?: Record<string, unknown>;
-}
-
-interface Scale {
-  field: string;
-  values: unknown[] | ((datum) => unknown);
-}
+encoding?: Partial<Record<'color' | 'size' | 'opacity' | 'shape', Scale>>;
+interface Scale { field: string; values: unknown[] | ((datum) => unknown); }
 ```
 
-- scale 求值与 legend 自动派生（`LegendItem`）由引擎完成
-- 对应 2.x 体验：`.color('mag', ['#5B8FF9', '#5CCEA1'])` → `encoding: { color: { field: 'mag', values: ['#5B8FF9', '#5CCEA1'] } }`
+对应 2.x 体验：`.color('mag', ['#5B8FF9', '#5CCEA1'])` → `encoding: { color: { field: 'mag', values: ['#5B8FF9', '#5CCEA1'] } }`；scale 求值与 legend 自动派生由引擎完成。
 
 ## 7. Spec —— 声明式场景 📌（轴 B）
 
-```ts
-interface SceneSpec {
-  basemap?: { type: BasemapType };        // BasemapType = 'maplibre' | 'gaode' | 'tdt' | 'none'
-  layers: LayerData[];                     // data 支持 URL（Loader 自动解析）
-}
-```
-
-`renderScene(spec)`：spec 经 JSON Schema 校验后驱动渲染，可直接注册为 MCP tool（Agent 场景）；spec 与 `Scene.create` 的 options 同形。
+`SceneSpec { basemap?, layers: LayerData[] }`；`renderScene(spec)` 经 JSON Schema 校验后驱动渲染，可直接注册为 MCP tool。spec 与 `new Map(options)` + `addLayer(config)` 的参数形状一致，实现趋近于零成本。
 
 ## 8. 与 2.x 的 API 对照
 
 | 2.x | 3.0 | 说明 |
 | --- | --- | --- |
-| `new Scene({ id, map: new Mapbox({...}) })` | `await Scene.create({ container, basemap: { type: 'maplibre', ... } })` | 异步化；id 习惯保留（`string \| HTMLElement`）|
-| 底图包装类（l7-maps 六类） | `BasemapSpec` + `CameraProvider` 协议 | 不再包装 SDK API 面，实例经 `provider.map` 可达 |
-| `.source(data)` 数据进图层 | 显式 `loader` → `DataTable` → 图层 | spec 渲染（§7）回归"URL 自动加载"体验 |
-| `.color(field, values)` 链式 | `encoding` 配置对象（§6） | 图形语法保留，链式不做 |
-| `layer.on('click')` / `.active()` | `onClick` / `onHover` 回调 | 事件由 Scene 在 container 上代理 |
+| `new Scene({ id, map: new GaodeMap({...}) })` | `new Map({ container, map: { type: 'gaode', ... } })` | 少一个 `new`，多一个 `type` |
+| 底图包装类持有实例 | 工厂 + `map.instance` 可达 | 不包装 SDK API 面 |
+| `.source(data)` 数据进图层 | `data:` 字段进配置 | URL / GeoJSON / DataTable |
+| `.color(field, values)` 链式 | `encoding` 配置对象（轴 C）| 图形语法保留，链式不做 |
+| `layer.on('click')` / `.active()` | `onClick` / `onHover` 回调 | 容器级事件代理 |
 | Popup / Marker / Control 全家桶 | 📌 widgets 模块 | 方案 4.2 第 6 批 |
 
-## 附录 A：当前导出清单 ✅
+## 附录 A：当前导出清单 ✅（3.0.0-alpha.0）
 
 ```ts
-// @antv/l7（3.0.0-alpha.0）
+// @antv/l7
 export const version: string;
 
-// engine
-export type { CameraState, Viewport, Renderer, SceneOptions };
-export { WebMercatorViewport, WebGLRenderer, Scene };
-// basemap
-export type { CameraProvider };
-export { MapLibreCameraProvider };
-// source
-export type { DataTable, Loader };
-export { geojsonLoader };
-// layer
-export type { EncodingChannel, Scale, LayerData, LegendItem, Layer, ScatterOptions };
+export { Map };                                     // 顶级入口
+export type { MapOptions };
+export type { CameraState, Viewport, Renderer };    // engine
+export { WebMercatorViewport, WebGLRenderer };
+export type { CameraProvider, MapConfig };          // basemap
+export { MapLibreCameraProvider, NullCameraProvider };
+export type { DataTable, Loader, PointCollection, DataInput };  // source
+export { geojsonLoader, tableFromGeoJSON };
+export type { Layer, PickInfo, LayerConfig, ScatterOptions, ... };  // layer
 export { ScatterLayer, pickNearest };
-// spec
-export type { SceneSpec, BasemapType };
+export type { SceneSpec, BasemapType };             // spec（形状已定）
+export { parseColor };                              // utils
 ```
 
 ## 附录 B：规划导出 🚧📌
 
-- 🚧 `createMapLibreBasemap()`、`pick` 返回值属性形状、`color: string`
-- 📌 `renderScene()`、`@antv/l7-spec`（JSON Schema）、`@antv/l7-react`、widgets、后续 Loader（MVT/PMTiles/COG）、GaodeCameraProvider（轴 A）
+- 📌 `GaodeCameraProvider` + gaode 配置面（轴 A）；MVT/PMTiles/COG Loader + Worker 化；encoding/scale/legend（轴 C）；`renderScene()` + JSON Schema（轴 B）；widgets、`@antv/l7/react`
+- 🚧 resize 处理（v0 仅初始化时读取容器尺寸）；pick 性能（CPU → GPU）

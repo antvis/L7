@@ -19,7 +19,8 @@ export class WebGLRenderer implements Renderer {
     const device = await luma.createDevice({
       type: 'webgl',
       adapters: [webgl2Adapter],
-      createCanvasContext: { canvas },
+      // buffer 尺寸由调用方完全拥有（clientWidth × dpr），luma 不自动缩放
+      createCanvasContext: { canvas, useDevicePixels: false, autoResize: false },
     });
     return new WebGLRenderer(device);
   }

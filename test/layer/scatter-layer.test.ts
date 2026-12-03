@@ -6,6 +6,7 @@ import type { Viewport } from '../../src/engine/camera';
 const identityViewport: Viewport = {
   width: 100,
   height: 100,
+  dpr: 1,
   project: (lngLat) => [lngLat[0], lngLat[1]],
   unproject: (pixel) => [pixel[0], pixel[1]],
 };

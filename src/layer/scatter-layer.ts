@@ -2,8 +2,9 @@ import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../engine/camera';
 import { WebMercatorViewport } from '../engine/web-mercator';
+import { parseColor } from '../utils/color';
 import type { DataTable } from '../source/table';
-import type { Layer } from './layer';
+import type { Layer, PickInfo } from './layer';
 
 const TWO_PI = 6.283185307179586;
 
@@ -39,24 +40,31 @@ void main(void) {
 `;
 
 export interface ScatterOptions {
-  /** 点直径（px） */
+  /** 点直径（px），默认 10 */
   size?: number;
-  color?: [number, number, number, number];
+  /** CSS 颜色字符串（#rgb/#rrggbb/#rrggbbaa）或 RGBA 0-1 元组 */
+  color?: string | [number, number, number, number];
+  onHover?: (info: PickInfo | null) => void;
+  onClick?: (info: PickInfo) => void;
 }
 
 /** 散点图层：GeoArrow Point → gl.POINTS。 */
 export class ScatterLayer implements Layer {
+  readonly data: DataTable;
+  readonly size: number;
+  readonly color: [number, number, number, number];
+  onHover?: (info: PickInfo | null) => void;
+  onClick?: (info: PickInfo) => void;
   private readonly positions: Float32Array;
-  private readonly options: Required<ScatterOptions>;
   private model: Model | null = null;
 
-  constructor(readonly data: DataTable, options: ScatterOptions = {}) {
+  constructor(data: DataTable, options: ScatterOptions = {}) {
+    this.data = data;
     this.positions = extractPositions(data);
-    this.options = {
-      size: 10,
-      color: [0.22, 0.45, 0.85, 1],
-      ...options,
-    };
+    this.size = options.size ?? 10;
+    this.color = parseColor(options.color ?? '#3873d9');
+    this.onHover = options.onHover;
+    this.onClick = options.onClick;
   }
 
   build(device: Device): void {
@@ -71,8 +79,8 @@ export class ScatterLayer implements Layer {
       vertexCount: this.positions.length / 2,
       attributes: { a_pos: buffer },
       uniforms: {
-        u_size: this.options.size,
-        u_color: this.options.color,
+        u_size: this.size,
+        u_color: this.color,
       },
     });
   }
@@ -86,8 +94,8 @@ export class ScatterLayer implements Layer {
       u_worldSize: vp.worldSize,
       u_viewport: [vp.width, vp.height],
       u_bearing: vp.bearing,
-      u_size: this.options.size,
-      u_color: this.options.color,
+      u_size: this.size * vp.dpr,
+      u_color: this.color,
     };
     model.draw(renderPass);
   }
@@ -97,7 +105,7 @@ export class ScatterLayer implements Layer {
       this.positions,
       pixel,
       viewport,
-      this.options.size / 2 + 2,
+      (this.size / 2 + 2) * viewport.dpr,
     );
   }
 
