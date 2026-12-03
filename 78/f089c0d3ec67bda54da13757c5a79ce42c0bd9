@@ -1,0 +1,21 @@
+docs/L7-3.0-重构方案.md
+  s_53bae524e017b8::t_adca27b0a69317 81
+docs/L7-API.md
+  s_53bae524e017b8::t_79973cc60cb3e2 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "78f089c0d3ec67bda54da13757c5a79ce42c0bd9",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
