@@ -24,6 +24,9 @@ pnpm-lock.yaml
 /build
 /dist
 
+# examples build artifact
+/examples/l7.bundle.js
+
 # misc
 .DS_Store
 *.pem

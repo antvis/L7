@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<!-- 纵向切片验收页：ScatterLayer × maplibre overlay。启动：npx serve . 后访问 examples/scatter-maplibre.html -->
+<!-- 纵向切片验收页：ScatterLayer × maplibre overlay
+     准备：npm run build:example
+     启动：npx serve .（或 python3 -m http.server 8000），访问 examples/scatter-maplibre.html -->
 <html>
 <head>
   <meta charset="utf-8" />
   <title>L7 3.0 · scatter × maplibre overlay</title>
-  <link href="https://unpkg.com/maplibre-gl/dist/maplibre-gl.css" rel="stylesheet" />
+  <link href="../node_modules/maplibre-gl/dist/maplibre-gl.css" rel="stylesheet" />
   <style>
     body { margin: 0; }
     #map { position: absolute; inset: 0; }
@@ -14,11 +16,15 @@
 <body>
   <div id="map"></div>
   <canvas id="l7-canvas"></canvas>
-  <script src="https://unpkg.com/maplibre-gl/dist/maplibre-gl.js"></script>
+  <!-- maplibre-gl v6 为纯 ESM 且无 UMD，经 import map 从本地 node_modules 引入 -->
+  <script type="importmap">
+    { "imports": { "maplibre-gl": "/node_modules/maplibre-gl/dist/maplibre-gl.mjs" } }
+  </script>
   <script type="module">
-    import { Scene, ScatterLayer, MapLibreCameraProvider, geojsonLoader } from '../dist/index.js';
+    import { Map } from 'maplibre-gl';
+    import { Scene, ScatterLayer, MapLibreCameraProvider, geojsonLoader } from './l7.bundle.js';
 
-    const map = new maplibregl.Map({
+    const map = new Map({
       container: 'map',
       style: 'https://demotiles.maplibre.org/style.json',
       center: [121.47, 31.23],
