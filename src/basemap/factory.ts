@@ -1,6 +1,6 @@
 import type { CameraState } from '../engine/camera';
 import type { CameraProvider } from './camera-provider';
-import { MapLibreCameraProvider, type MapLibreInstance } from './maplibre';
+import { MapLibreCameraProvider, type BasemapInstance } from './maplibre';
 import { NullCameraProvider } from './null-provider';
 
 const DEFAULT_CAMERA: CameraState = {
@@ -17,7 +17,7 @@ const DEFAULT_CAMERA: CameraState = {
  */
 export type BasemapFactory = (
   container: HTMLElement,
-) => MapLibreInstance | Promise<MapLibreInstance>;
+) => BasemapInstance | Promise<BasemapInstance>;
 
 /** 无底图裸跑配置（引擎自持恒定相机）。 */
 export interface NoneBasemap {
@@ -27,7 +27,7 @@ export interface NoneBasemap {
 }
 
 /** Map 的 map 字段输入。 */
-export type MapInput = BasemapFactory | MapLibreInstance | CameraProvider | NoneBasemap;
+export type MapInput = BasemapFactory | BasemapInstance | CameraProvider | NoneBasemap;
 
 export interface ResolvedBasemap {
   provider: CameraProvider;
@@ -37,8 +37,8 @@ export interface ResolvedBasemap {
   ownsProvider: boolean;
 }
 
-export function isBasemapInstance(value: unknown): value is MapLibreInstance {
-  const v = value as MapLibreInstance | null;
+export function isBasemapInstance(value: unknown): value is BasemapInstance {
+  const v = value as BasemapInstance | null;
   return (
     typeof v?.getCenter === 'function' &&
     typeof v?.getZoom === 'function' &&
@@ -54,7 +54,7 @@ function isCameraProvider(value: unknown): value is CameraProvider {
 }
 
 /** 包装底图实例为 Provider（v0 按 maplibre 形状；高德以 GaodeCameraProvider/实例判别接入，轴 A）。 */
-function wrapInstance(instance: MapLibreInstance): ResolvedBasemap {
+function wrapInstance(instance: BasemapInstance): ResolvedBasemap {
   return { provider: new MapLibreCameraProvider(instance), instance, ownsProvider: true };
 }
 

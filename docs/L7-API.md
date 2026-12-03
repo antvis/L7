@@ -75,15 +75,15 @@ interface CameraProvider {
 ### MapInput ✅（map 字段的接受类型）
 
 ```ts
-type MapInput = BasemapFactory | MapLibreInstance | CameraProvider | NoneBasemap;
+type MapInput = BasemapFactory | BasemapInstance | CameraProvider | NoneBasemap;
 
 // 底图工厂（推荐形态）：L7 持有容器并递给实例化过程。
 // 返回值允许 Promise——覆盖高德等需异步加载 SDK 的场景；
 // 各家构造签名差异（maplibre options 式 / 高德首参式）留在 lambda 内
-type BasemapFactory = (container: HTMLElement) => MapLibreInstance | Promise<MapLibreInstance>;
+type BasemapFactory = (container: HTMLElement) => BasemapInstance | Promise<BasemapInstance>;
 
 // 外置底图实例（鸭子类型，maplibre Map / AMap.Map 结构满足；高德判别见轴 A）
-interface MapLibreInstance {
+interface BasemapInstance {
   getCenter(): { lng: number; lat: number };
   getZoom(): number;
   getBearing(): number;
@@ -103,9 +103,9 @@ interface NoneBasemap { type: 'none'; center?: [number, number]; zoom?: number }
 - `{ type: 'none' }`：无底图，恒定相机
 - 轴 A（高德）：`map: (container) => AMapLoader.load({ key, ... }).then((AMap) => new AMap.Map(container, {...}))`——SDK 加载与密钥仪式全在用户 lambda 内
 
-### `MapLibreCameraProvider(instance)` ✅
+### `CameraProvider`（自定义出口）
 
-外置 maplibre 实例的协议实现，亦可单独使用。构造参数为结构类型 `MapLibreInstance`——L7 的产物（含 d.ts）不依赖 maplibre-gl。
+想接入非 maplibre 形状的底图或自定义相机（动画、联动），实现 3 个方法即可：`getCameraState` / `onCameraChange` / `offCameraChange`。`MapLibreCameraProvider` 是 L7 内部对 maplibre 形状实例的包装实现，不公开导出。
 
 ## 4. Source —— 数据 ✅
 
@@ -118,7 +118,7 @@ interface NoneBasemap { type: 'none'; center?: [number, number]; zoom?: number }
 | GeoJSON 对象 | `tableFromGeoJSON` 直转 |
 | `DataTable` | 直接使用 |
 
-`geojsonLoader` / `tableFromGeoJSON` 保留导出（纯数据处理场景）。数据格式路线 📌：MVT / PMTiles / COG / FlatGeobuf + Worker 池。
+`tableFromGeoJSON` 公开导出（纯数据场景构造 `DataTable`）；`geojsonLoader` 为内部实现，不导出。数据格式路线 📌：MVT / PMTiles / COG / FlatGeobuf + Worker 池。
 
 ## 5. Layers —— 图层
 
@@ -164,7 +164,7 @@ point / line / polygon / heatmap / raster 按方案 4.2 批次；拾取 GPU 化�
 
 ## 6. Encoding —— 视觉映射 📌（轴 C）
 
-`encoding` 是映射唯一真源（类型已定，实现待轴 C）：
+`encoding` 是映射唯一真源（类型随轴 C 实现落地，当前代码中不预定义）：
 
 ```ts
 encoding?: Partial<Record<'color' | 'size' | 'opacity' | 'shape', Scale>>;
@@ -175,7 +175,7 @@ interface Scale { field: string; values: unknown[] | ((datum) => unknown); }
 
 ## 7. Spec —— 声明式场景 📌（轴 B）
 
-`SceneSpec { basemap?, layers: LayerData[] }`；`renderScene(spec)` 经 JSON Schema 校验后驱动渲染，可直接注册为 MCP tool。spec 的 layers 与 `addLayer(config)` 参数形状一致。
+`{ basemap?, layers: [...] }`（设计示意，类型随轴 B 实现落地）；`renderScene(spec)` 经 JSON Schema 校验后驱动渲染，可直接注册为 MCP tool。spec 的 layers 与 `addLayer(config)` 参数形状一致。
 
 ## 8. 与 2.x 的 API 对照
 
@@ -191,22 +191,21 @@ interface Scale { field: string; values: unknown[] | ((datum) => unknown); }
 ## 附录 A：当前导出清单 ✅（3.0.0-alpha.0）
 
 ```ts
-// @antv/l7
+// @antv/l7 —— index.ts 导出即模块 API，仅保留有真实用户面的成员
 export const version: string;
 
-export { Map };                                       // 顶级入口
+export { Map };                                  // 顶级入口
 export type { MapOptions };
-export type { CameraState, Viewport, Renderer };      // engine
-export { WebMercatorViewport, WebGLRenderer };
-export type { CameraProvider, MapInput, BasemapFactory, NoneBasemap, MapLibreInstance };  // basemap
-export { MapLibreCameraProvider, NullCameraProvider };
-export type { DataTable, Loader, PointCollection, DataInput };  // source
-export { geojsonLoader, tableFromGeoJSON };
-export type { Layer, PickInfo, LayerConfig, ScatterOptions, ... };  // layer
-export { ScatterLayer, pickNearest };
-export type { SceneSpec, BasemapType };               // spec（形状已定）
-export { parseColor };                                // utils
+export type { MapInput, BasemapFactory, NoneBasemap, BasemapInstance };  // 底图输入
+export type { CameraProvider };                  // 自定义相机出口
+export type { CameraState, Viewport };           // 被公开类型签名引用
+export type { DataTable, PointCollection, DataInput };  // 数据管道
+export { tableFromGeoJSON };
+export type { Layer, PickInfo, ScatterOptions, LayerConfig };  // 图层
+export { ScatterLayer };
 ```
+
+曾清理收回的内部成员（需要时再导出）：`WebGLRenderer`、`WebMercatorViewport`、`Renderer`、`pickNearest`、`parseColor`、`NullCameraProvider`、`MapLibreCameraProvider`、`geojsonLoader`、`Loader`、`SceneSpec`、`BasemapType`、`LayerData`、`EncodingChannel`、`Scale`、`LegendItem`。
 
 ## 附录 B：规划导出 🚧📌
 

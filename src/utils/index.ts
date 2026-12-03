@@ -1,1 +1,0 @@
-export { parseColor } from './color';
