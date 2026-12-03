@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { FillLayer } from '../../../src/layer/fill/fill-layer';
+import { PolygonLayer } from '../../../src/layer/polygon/polygon-layer';
 import { tableFromGeoJSON } from '../../../src/source/geojson';
 import type { Viewport } from '../../../src/engine/camera';
 
@@ -20,7 +20,7 @@ const square = (x: number, y: number, w: number): [number, number][] => [
   [x, y],
 ];
 
-describe('FillLayer', () => {
+describe('PolygonLayer', () => {
   const data = tableFromGeoJSON({
     type: 'FeatureCollection',
     features: [
@@ -30,13 +30,13 @@ describe('FillLayer', () => {
   });
 
   it('点在多边形内命中', () => {
-    const layer = new FillLayer(data);
+    const layer = new PolygonLayer(data);
     expect(layer.pick([5, 5], identityViewport)).toBe(0);
     expect(layer.pick([55, 55], identityViewport)).toBe(1);
   });
 
   it('点在多边形外未命中', () => {
-    const layer = new FillLayer(data);
+    const layer = new PolygonLayer(data);
     expect(layer.pick([20, 5], identityViewport)).toBeNull();
   });
 
@@ -47,7 +47,7 @@ describe('FillLayer', () => {
         { type: 'Feature', geometry: { type: 'Polygon', coordinates: [square(0, 0, 10), square(2, 2, 4)] } },
       ],
     });
-    const layer = new FillLayer(withHole);
+    const layer = new PolygonLayer(withHole);
     expect(layer.pick([5, 1], identityViewport)).toBe(0); // 环带
     expect(layer.pick([4, 4], identityViewport)).toBeNull(); // 洞内
   });
@@ -62,7 +62,7 @@ describe('FillLayer', () => {
         },
       ],
     });
-    const layer = new FillLayer(multi);
+    const layer = new PolygonLayer(multi);
     expect(layer.pick([5, 5], identityViewport)).toBe(0);
     expect(layer.pick([55, 55], identityViewport)).toBe(0);
   });

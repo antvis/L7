@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { tileCorners, visibleTiles } from '../../../src/layer/raster/tile';
+import { tileCorners, visibleTiles } from '../../../src/layer/raster-tile/tile';
 import type { WebMercatorViewport } from '../../../src/engine';
 
 // zoom 0 视口假体：unproject 四角固定，覆盖全球

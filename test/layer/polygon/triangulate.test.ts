@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { triangulate } from '../../../src/layer/fill/triangulate';
+import { triangulate } from '../../../src/layer/polygon/triangulate';
 
 const square = (x: number, y: number, w: number): [number, number][] => [
   [x, y],

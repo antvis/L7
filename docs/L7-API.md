@@ -176,7 +176,7 @@ map.addLayer(new PointLayer(dataTable, {
 }));
 ```
 
-推荐类名为 `PointLayer`、`PolygonLayer`、`BitmapLayer`、`RasterTileLayer`；`FillLayer`、`ImageLayer`、`RasterLayer` 作为类式 API 的兼容名称保留。
+类名与配置 `type` 一一对应：`PointLayer`、`PolygonLayer`、`BitmapLayer`、`RasterTileLayer`。
 
 ### PickInfo ✅
 

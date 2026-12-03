@@ -9,29 +9,23 @@ export { PointLayer, type PointOptions } from './point';
 export { LineLayer, type LineOptions } from './line';
 export {
   PolygonLayer,
-  FillLayer,
   type PolygonOptions,
-  type FillOptions,
-} from './fill';
+} from './polygon';
 export { HeatmapLayer, type HeatmapOptions } from './heatmap';
 export { GridLayer, type GridOptions } from './grid';
 export { HexagonLayer, type HexagonOptions } from './hexagon';
 export { ClusterLayer, type ClusterOptions } from './cluster';
 export {
   BitmapLayer,
-  ImageLayer,
   type BitmapOptions,
-  type ImageOptions,
-} from './image';
+} from './bitmap';
 export { IconLayer, type IconOptions } from './icon';
 export { TextLayer, type TextOptions } from './text';
 export { MaskLayer, type MaskOptions } from './mask';
 export {
   RasterTileLayer,
-  RasterLayer,
   type RasterTileOptions,
-  type RasterOptions,
-} from './raster';
+} from './raster-tile';
 export type {
   LayerType,
   LayerConfig,

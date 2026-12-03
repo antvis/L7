@@ -45,11 +45,8 @@ export interface PolygonOptions extends PickableLayerOptions {
   getFillColor?: AccessorValue<ColorValue>;
 }
 
-/** @deprecated 使用 PolygonOptions。 */
-export type FillOptions = PolygonOptions;
-
 /** 面图层：Polygon / MultiPolygon → earcut 三角剖分填充（deck.gl SolidPolygonLayer 同款方案）。 */
-export class FillLayer implements Layer {
+export class PolygonLayer implements Layer {
   readonly id: string;
   readonly data: DataTable;
   readonly visible: boolean;

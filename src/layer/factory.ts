@@ -1,16 +1,16 @@
 import type { Layer } from './layer';
 import { PointLayer, type PointOptions } from './point';
 import { LineLayer, type LineOptions } from './line';
-import { FillLayer, type PolygonOptions } from './fill';
+import { PolygonLayer, type PolygonOptions } from './polygon';
 import { HeatmapLayer, type HeatmapOptions } from './heatmap';
 import { GridLayer, type GridOptions } from './grid';
 import { HexagonLayer, type HexagonOptions } from './hexagon';
 import { ClusterLayer, type ClusterOptions } from './cluster';
-import { ImageLayer, type BitmapOptions } from './image';
+import { BitmapLayer, type BitmapOptions } from './bitmap';
 import { IconLayer, type IconOptions } from './icon';
 import { TextLayer, type TextOptions } from './text';
 import { MaskLayer, type MaskOptions } from './mask';
-import { RasterLayer, type RasterTileOptions } from './raster';
+import { RasterTileLayer, type RasterTileOptions } from './raster-tile';
 import {
   resolveData,
   type DataInput,
@@ -297,7 +297,7 @@ export async function createLayer(config: LayerConfig): Promise<Layer> {
       });
     }
     case 'polygon': {
-      return new FillLayer(await resolveData(config.data), config);
+      return new PolygonLayer(await resolveData(config.data), config);
     }
     case 'heatmap': {
       return new HeatmapLayer(await resolveData(config.data), config);
@@ -312,7 +312,7 @@ export async function createLayer(config: LayerConfig): Promise<Layer> {
       return new ClusterLayer(await resolveData(config.data), config);
     }
     case 'bitmap': {
-      return new ImageLayer(config);
+      return new BitmapLayer(config);
     }
     case 'icon': {
       return new IconLayer(await resolveData(config.data), config);
@@ -324,7 +324,7 @@ export async function createLayer(config: LayerConfig): Promise<Layer> {
       return new MaskLayer(await resolveData(config.data), config);
     }
     case 'raster-tile': {
-      return new RasterLayer(config);
+      return new RasterTileLayer(config);
     }
   }
   throw new Error(

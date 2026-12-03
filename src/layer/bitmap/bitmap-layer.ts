@@ -24,11 +24,8 @@ export interface BitmapOptions extends BaseLayerOptions {
   bounds: BitmapBounds;
 }
 
-/** @deprecated 使用 BitmapOptions。 */
-export type ImageOptions = BitmapOptions;
-
 /** 图片叠加图层：单张图片钉在四角经纬度之间（deck.gl BitmapLayer 同款）。 */
-export class ImageLayer implements Layer {
+export class BitmapLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;
   readonly pickable = false;

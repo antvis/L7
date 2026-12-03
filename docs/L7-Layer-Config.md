@@ -141,4 +141,4 @@ type FieldChannel<T> = {
 | `url` + `coordinates` | `image` + `bounds` |
 | `tiles` + `cacheSize` | `data` + `maxCacheSize` |
 
-类式 API 保留 `FillLayer`、`ImageLayer`、`RasterLayer` 兼容名称，同时公开推荐名称 `PolygonLayer`、`BitmapLayer`、`RasterTileLayer`。配置式 API 只使用 canonical `type`。
+类式 API 的类名与配置 `type` 一一对应：`PolygonLayer`、`BitmapLayer`、`RasterTileLayer`。配置式 API 只使用 canonical `type`。

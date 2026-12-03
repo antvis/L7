@@ -27,14 +27,11 @@ export interface RasterTileOptions extends BaseLayerOptions {
   maxCacheSize?: number;
 }
 
-/** @deprecated 使用 RasterTileOptions。 */
-export type RasterOptions = RasterTileOptions;
-
 /**
  * 栅格瓦片图层：按视口计算可见 XYZ 瓦片、按需异步加载（插入序 LRU 缓存）、
  * 每瓦片一个四角纹理 quad。瓦片就绪时置 needsRedraw 由渲染循环消费。
  */
-export class RasterLayer implements Layer {
+export class RasterTileLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;
   readonly pickable = false;
