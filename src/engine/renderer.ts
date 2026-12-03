@@ -1,9 +1,33 @@
-import type { Device } from '@luma.gl/core';
-import type { Viewport } from './camera';
+import { luma, type Device, type RenderPass } from '@luma.gl/core';
+import { webgl2Adapter } from '@luma.gl/core/webgl';
 
-/** 渲染器：封装 luma.gl 设备，驱动渲染循环。 */
+/** 渲染器：封装 GPU 设备，打开 RenderPass 供图层绘制。 */
 export interface Renderer {
   readonly device: Device;
-  readonly viewport: Viewport;
-  render(): void;
+  render(draw: (renderPass: RenderPass) => void): void;
+}
+
+/** WebGL2 渲染器（WebGPU 后端留待后续迭代）。 */
+export class WebGLRenderer implements Renderer {
+  readonly device: Device;
+
+  private constructor(device: Device) {
+    this.device = device;
+  }
+
+  static async create(canvas: HTMLCanvasElement): Promise<WebGLRenderer> {
+    const device = await luma.createDevice({
+      type: 'webgl',
+      adapters: [webgl2Adapter],
+      createCanvasContext: { canvas },
+    });
+    return new WebGLRenderer(device);
+  }
+
+  render(draw: (renderPass: RenderPass) => void): void {
+    // 透明清屏：overlay 叠加在底图之上
+    const renderPass = this.device.beginRenderPass({ clearColor: [0, 0, 0, 0] });
+    draw(renderPass);
+    renderPass.end();
+  }
 }

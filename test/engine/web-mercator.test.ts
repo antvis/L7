@@ -1,0 +1,40 @@
+import { describe, it, expect } from 'vitest';
+import { WebMercatorViewport } from '../../src/engine/web-mercator';
+import type { CameraState } from '../../src/engine/camera';
+
+const camera = (over: Partial<CameraState> = {}): CameraState => ({
+  longitude: 121.47,
+  latitude: 31.23,
+  zoom: 10,
+  bearing: 0,
+  pitch: 0,
+  ...over,
+});
+
+describe('WebMercatorViewport', () => {
+  it('中心点投影到视口中点', () => {
+    const vp = new WebMercatorViewport(camera(), 800, 600);
+    expect(vp.project([121.47, 31.23])).toEqual([400, 300]);
+  });
+
+  it('project / unproject 往返一致', () => {
+    for (const over of [{}, { zoom: 0 }, { zoom: 5 }, { bearing: 45 }, { bearing: -30, zoom: 12 }]) {
+      const vp = new WebMercatorViewport(camera(over), 800, 600);
+      const lngLat: [number, number] = [100.5, 28.3];
+      const [x, y] = vp.project(lngLat);
+      const [lng, lat] = vp.unproject([x, y]);
+      expect(lng).toBeCloseTo(lngLat[0], 6);
+      expect(lat).toBeCloseTo(lngLat[1], 6);
+    }
+  });
+
+  it('zoom 增大时同一点在屏幕上移动距离增大', () => {
+    const near = new WebMercatorViewport(camera({ zoom: 3 }), 800, 600);
+    const far = new WebMercatorViewport(camera({ zoom: 8 }), 800, 600);
+    const p1 = near.project([122, 32]);
+    const p2 = far.project([122, 32]);
+    const d1 = Math.hypot(p1[0] - 400, p1[1] - 300);
+    const d2 = Math.hypot(p2[0] - 400, p2[1] - 300);
+    expect(d2).toBeGreaterThan(d1);
+  });
+});

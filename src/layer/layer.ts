@@ -1,3 +1,5 @@
+import type { Device, RenderPass } from '@luma.gl/core';
+import type { Viewport } from '../engine/camera';
 import type { DataTable } from '../source/table';
 
 /** 视觉通道。 */
@@ -21,4 +23,13 @@ export interface LegendItem {
   label: string;
   color?: string;
   size?: number;
+}
+
+/** 运行时图层接口：Scene 负责在 draw/pick 之前完成 build。 */
+export interface Layer {
+  build(device: Device): void;
+  draw(renderPass: RenderPass, viewport: Viewport): void;
+  /** 返回命中要素索引；未命中返回 null */
+  pick(pixel: [number, number], viewport: Viewport): number | null;
+  destroy(): void;
 }
