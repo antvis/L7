@@ -58,8 +58,4 @@ export {
   resolveVisible,
   resolveOpacity,
   resolvePickable,
-  positiveOption,
-  nonNegativeOption,
-  integerOption,
-  nonEmptyStringOption,
 } from './options';

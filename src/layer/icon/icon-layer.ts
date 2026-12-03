@@ -7,8 +7,6 @@ import {
   extractPositions,
   OVER_BLEND,
   loadImage,
-  nonEmptyStringOption,
-  positiveOption,
   projectionUniforms,
   PROJECT_GLSL,
   resolveColors,
@@ -83,7 +81,7 @@ export class IconLayer implements Layer {
   constructor(data: DataTable, options: IconOptions) {
     this.id = resolveLayerId(options, 'icon-layer');
     this.data = data;
-    this.icon = nonEmptyStringOption('icon.iconUrl', options.iconUrl);
+    this.icon = options.iconUrl;
     this.visible = resolveVisible(options);
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
@@ -91,9 +89,6 @@ export class IconLayer implements Layer {
     this.positions = extractPositions(data);
     const n = data.length;
     this.sizes = resolveFloats(data, options.getSize ?? 16);
-    for (let index = 0; index < this.sizes.length; index++) {
-      this.sizes[index] = positiveOption('getSize', this.sizes[index]);
-    }
     const colors = resolveColors(data, options.getColor ?? '#ffffff', resolveOpacity(options));
 
     // 每要素展开 6 顶点

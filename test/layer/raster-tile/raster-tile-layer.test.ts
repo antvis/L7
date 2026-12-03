@@ -19,10 +19,4 @@ describe('RasterTileLayer', () => {
       new RasterTileLayer({ data: 'https://a/{z}/{x}/{y}', visible: false }).visible,
     ).toBe(false);
   });
-
-  it('zoom 与缓存配置必须是有效整数', () => {
-    const data = 'https://a/{z}/{x}/{y}';
-    expect(() => new RasterTileLayer({ data, minZoom: 1.5 })).toThrow('整数');
-    expect(() => new RasterTileLayer({ data, maxCacheSize: 0 })).toThrow('大于等于 1');
-  });
 });

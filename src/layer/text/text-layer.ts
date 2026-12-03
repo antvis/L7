@@ -5,9 +5,7 @@ import type { DataTable } from '../../source';
 import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
 import {
   extractPositions,
-  nonEmptyStringOption,
   OVER_BLEND,
-  positiveOption,
   projectionUniforms,
   PROJECT_GLSL,
   resolveAccessor,
@@ -109,17 +107,14 @@ export class TextLayer implements Layer {
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
-    this.fontFamily = nonEmptyStringOption('text.fontFamily', options.fontFamily ?? 'sans-serif');
-    this.fontWeight = nonEmptyStringOption('text.fontWeight', options.fontWeight ?? 'normal');
+    this.fontFamily = options.fontFamily ?? 'sans-serif';
+    this.fontWeight = options.fontWeight ?? 'normal';
     this.texts = resolveAccessor<string>(data, options.getText);
     if (this.texts.some((text) => typeof text !== 'string')) {
       throw new Error('[l7] text.getText 只能产生字符串');
     }
     this.positions = extractPositions(data);
     this.sizes = resolveFloats(data, options.getSize ?? 14);
-    for (let index = 0; index < this.sizes.length; index++) {
-      this.sizes[index] = positiveOption('getSize', this.sizes[index]);
-    }
     this.colors = resolveColors(data, options.getColor ?? '#333333', resolveOpacity(options));
     this.outline = parseColor(options.outlineColor ?? '#00000000');
     // 文本涉及的全部字符（图集按需生成）

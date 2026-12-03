@@ -18,7 +18,6 @@ import {
 } from '../utils';
 import {
   OVER_BLEND,
-  positiveOption,
   PROJECT_GLSL,
   projectionUniforms,
   resolveLayerId,
@@ -77,7 +76,7 @@ export class HexagonLayer implements Layer {
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
-    const radius = positiveOption('radiusMeters', options.radiusMeters ?? 50000);
+    const radius = options.radiusMeters ?? 50000;
     this.cells = aggregateCells(
       extractPositions(data),
       resolveFloats(data, options.getWeight ?? 1),

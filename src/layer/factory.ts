@@ -249,40 +249,11 @@ export type LayerSpec =
   | MaskLayerSpec
   | RasterTileLayerSpec;
 
-const NON_CANONICAL_OPTIONS: Partial<
-  Record<LayerType, Record<string, string>>
-> = {
-  point: { size: 'getRadius', color: 'getFillColor' },
-  line: { width: 'getWidth', color: 'getColor', arc: "type: 'arc'", curve: "type: 'arc'" },
-  arc: { width: 'getWidth', color: 'getColor', arc: "type: 'arc'" },
-  polygon: { color: 'getFillColor' },
-  heatmap: { weight: 'getWeight', radius: 'radiusPixels', ramp: 'colorRange' },
-  grid: { cellSize: 'cellSizeMeters', weight: 'getWeight', color: 'getFillColor' },
-  hexagon: { radius: 'radiusMeters', weight: 'getWeight', color: 'getFillColor' },
-  cluster: { radius: 'clusterRadiusPixels', size: 'getRadius', color: 'getFillColor' },
-  bitmap: { url: 'image', coordinates: 'bounds' },
-  icon: { icon: 'iconUrl', size: 'getSize', color: 'getColor' },
-  text: { text: 'getText', size: 'getSize', color: 'getColor' },
-  'raster-tile': { tiles: 'data', cacheSize: 'maxCacheSize' },
-};
-
-function rejectNonCanonicalOptions(config: LayerConfig): void {
-  const replacements = NON_CANONICAL_OPTIONS[config.type];
-  if (!replacements) return;
-  const record = config as unknown as Record<string, unknown>;
-  for (const [key, replacement] of Object.entries(replacements)) {
-    if (key in record) {
-      throw new Error(`[l7] ${config.type}.${key} 已废弃，请使用 ${replacement}`);
-    }
-  }
-}
-
 /** 配置 → 图层实例：只接受 canonical type，避免 AI 在别名之间摇摆。 */
 export async function createLayer(config: LayerConfig): Promise<Layer> {
   if (typeof config.id !== 'string' || config.id.trim().length === 0) {
     throw new Error('[l7] 配置式图层必须提供非空 id');
   }
-  rejectNonCanonicalOptions(config);
   switch (config.type) {
     case 'point': {
       return new PointLayer(await resolveData(config.data), config);

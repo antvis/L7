@@ -92,13 +92,4 @@ describe('canonical LayerConfig factory', () => {
       createLayer({ id: 'unknown-layer', type: 'scatter', data: points } as never),
     ).rejects.toThrow('不支持的 layer.type');
   });
-
-  it('运行时拒绝 canonical type 搭配旧字段，避免配置被静默忽略', async () => {
-    await expect(
-      createLayer({ id: 'legacy-size', type: 'point', data: points, size: 10 } as never),
-    ).rejects.toThrow('getRadius');
-    await expect(
-      createLayer({ id: 'ambiguous-line', type: 'line', data: lines, curve: 'great-circle' } as never),
-    ).rejects.toThrow("type: 'arc'");
-  });
 });

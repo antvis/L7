@@ -12,7 +12,6 @@ import {
 import { readPaths, type Point } from '../utils';
 import {
   OVER_BLEND,
-  positiveOption,
   PROJECT_GLSL,
   projectionUniforms,
   resolveLayerId,
@@ -94,9 +93,6 @@ export class LineLayer implements Layer {
     this.paths =
       options.curve === 'great-circle' ? paths.map((paths) => paths.map(densifyPath)) : paths;
     this.widths = resolveFloats(data, options.getWidth ?? 1);
-    for (let index = 0; index < this.widths.length; index++) {
-      this.widths[index] = positiveOption('getWidth', this.widths[index]);
-    }
     this.colors = resolveColors(data, options.getColor ?? '#1890ff', resolveOpacity(options));
 
     let segCount = 0;

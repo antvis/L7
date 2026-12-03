@@ -6,9 +6,7 @@ import type { DataTable } from '../../source';
 import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
 import {
   extractPositions,
-  integerOption,
   OVER_BLEND,
-  positiveOption,
   projectionUniforms,
   resolveColorsFrom,
   resolveFloatsFrom,
@@ -76,7 +74,7 @@ export class ClusterLayer implements Layer {
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
-    this.maxZoom = integerOption('maxZoom', options.maxZoom ?? 16);
+    this.maxZoom = options.maxZoom ?? 16;
     this.radiusOption = options.getRadius ?? 5;
     this.colorOption = options.getFillColor ?? '#3873d9';
     this.opacity = resolveOpacity(options);
@@ -92,9 +90,9 @@ export class ClusterLayer implements Layer {
       });
     }
     this.index = new Supercluster({
-      radius: positiveOption('clusterRadiusPixels', options.clusterRadiusPixels ?? 40),
+      radius: options.clusterRadiusPixels ?? 40,
       maxZoom: this.maxZoom,
-      minPoints: integerOption('minPoints', options.minPoints ?? 2, 2),
+      minPoints: options.minPoints ?? 2,
     });
     this.index.load(features as never[]);
 
@@ -163,7 +161,7 @@ export class ClusterLayer implements Layer {
     }
     const radii = resolveFloatsFrom((i) => this.features[i].properties, n, this.radiusOption);
     for (let index = 0; index < radii.length; index++) {
-      radii[index] = positiveOption('getRadius', radii[index]) * 2;
+      radii[index] = radii[index] * 2;
     }
     this.sizes = radii;
     this.colors = resolveColorsFrom(

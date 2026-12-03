@@ -5,7 +5,6 @@ import type { BaseLayerOptions, Layer } from '../layer';
 import {
   boundsToCoordinates,
   loadImage,
-  nonEmptyStringOption,
   OVER_BLEND,
   projectionUniforms,
   buildImageQuad,
@@ -39,7 +38,7 @@ export class BitmapLayer implements Layer {
   constructor(options: BitmapOptions) {
     this.id = resolveLayerId(options, 'bitmap-layer');
     this.visible = resolveVisible(options);
-    this.url = nonEmptyStringOption('bitmap.image', options.image);
+    this.url = options.image;
     this.opacity = resolveOpacity(options);
     this.quad = buildImageQuad(boundsToCoordinates(options.bounds));
   }

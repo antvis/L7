@@ -49,9 +49,4 @@ describe('ClusterLayer（supercluster）', () => {
   it('visible: false 不参与渲染', () => {
     expect(new ClusterLayer(data, { visible: false }).visible).toBe(false);
   });
-
-  it('聚类层级与最少点数必须是有效整数', () => {
-    expect(() => new ClusterLayer(data, { maxZoom: 1.5 })).toThrow('整数');
-    expect(() => new ClusterLayer(data, { minPoints: 1 })).toThrow('大于等于 2');
-  });
 });

@@ -12,7 +12,6 @@ import {
 import {
   extractPositions,
   OVER_BLEND,
-  positiveOption,
   projectionUniforms,
   resolveLayerId,
   resolveOpacity,
@@ -49,7 +48,7 @@ export class PointLayer implements Layer {
     this.positions = extractPositions(data);
     const radii = resolveFloats(data, options.getRadius ?? 5);
     for (let index = 0; index < radii.length; index++) {
-      radii[index] = positiveOption('getRadius', radii[index]) * 2;
+      radii[index] = radii[index] * 2;
     }
     this.sizes = radii;
     this.colors = resolveColors(

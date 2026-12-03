@@ -18,7 +18,6 @@ import {
 } from '../utils';
 import {
   OVER_BLEND,
-  positiveOption,
   PROJECT_GLSL,
   projectionUniforms,
   resolveLayerId,
@@ -76,7 +75,7 @@ export class GridLayer implements Layer {
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
-    const cellSize = positiveOption('cellSizeMeters', options.cellSizeMeters ?? 50000);
+    const cellSize = options.cellSizeMeters ?? 50000;
     this.cells = aggregateCells(
       extractPositions(data),
       resolveFloats(data, options.getWeight ?? 1),

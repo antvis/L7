@@ -6,9 +6,7 @@ import type { BaseLayerOptions, Layer } from '../layer';
 import { resolveFloats, type AccessorValue, type ColorValue } from '../utils';
 import { extractPositions } from '../utils';
 import {
-  nonNegativeOption,
   OVER_BLEND,
-  positiveOption,
   PROJECT_GLSL,
   projectionUniforms,
   resolveLayerId,
@@ -92,11 +90,8 @@ export class HeatmapLayer implements Layer {
     this.data = data;
     this.positions = extractPositions(data);
     this.weights = resolveFloats(data, options.getWeight ?? 1);
-    for (let index = 0; index < this.weights.length; index++) {
-      this.weights[index] = nonNegativeOption('getWeight', this.weights[index]);
-    }
-    this.radius = positiveOption('radiusPixels', options.radiusPixels ?? 30);
-    this.intensity = nonNegativeOption('intensity', options.intensity ?? 0.05);
+    this.radius = options.radiusPixels ?? 30;
+    this.intensity = options.intensity ?? 0.05;
     this.opacity = resolveOpacity(options);
     this.visible = resolveVisible(options);
     this.colorizeFragment = buildColorizeFragment(options.colorRange ?? DEFAULT_RAMP);

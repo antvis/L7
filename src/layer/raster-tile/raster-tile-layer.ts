@@ -4,7 +4,6 @@ import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { BaseLayerOptions, Layer } from '../layer';
 import {
   buildImageQuad,
-  integerOption,
   loadImage,
   OVER_BLEND,
   projectionUniforms,
@@ -65,10 +64,10 @@ export class RasterTileLayer implements Layer {
     ) {
       throw new Error('[l7] raster-tile.data 需要非空 XYZ URL 模板');
     }
-    this.minZoom = integerOption('minZoom', options.minZoom ?? 0);
-    this.maxZoom = integerOption('maxZoom', options.maxZoom ?? 20);
+    this.minZoom = options.minZoom ?? 0;
+    this.maxZoom = options.maxZoom ?? 20;
     if (this.maxZoom < this.minZoom) throw new Error('[l7] maxZoom 不能小于 minZoom');
-    this.cacheSize = integerOption('maxCacheSize', options.maxCacheSize ?? 128, 1);
+    this.cacheSize = options.maxCacheSize ?? 128;
     this.opacity = resolveOpacity(options);
   }
 

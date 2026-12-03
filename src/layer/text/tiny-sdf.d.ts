@@ -1,6 +1,6 @@
 /** tiny-sdf 1.x（位置参数构造 + draw() 返回 ImageData）的最小类型面。 */
 declare module 'tiny-sdf' {
-  export default class TinySDF {
+  class TinySDF {
     constructor(
       fontSize?: number,
       buffer?: number,
@@ -13,4 +13,5 @@ declare module 'tiny-sdf' {
     /** 2D 上下文（可用于覆写字重等 font 属性）。 */
     ctx: CanvasRenderingContext2D;
   }
+  export = TinySDF;
 }
