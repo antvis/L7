@@ -1,0 +1,23 @@
+vitest.config.ts
+  s_53bae524e017b8::t_1a704af140c6e4 6
+test/index.test.ts
+  s_53bae524e017b8::t_2b5e05f560b03e 2
+package.json
+  s_53bae524e017b8::t_79de09ca0b7aa3 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "ad732f8b9ee64593fe0d329aa2e692a8f402d0e9",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
