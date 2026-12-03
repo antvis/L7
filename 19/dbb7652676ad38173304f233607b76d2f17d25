@@ -1,0 +1,76 @@
+src/basemap/index.ts
+  s_53bae524e017b8::t_75fbbace78ccf4 2,4
+src/utils/index.ts
+  s_53bae524e017b8::t_d66580b3768776 1
+src/index.ts
+  s_53bae524e017b8::t_97c944b572c63b 3-11,14
+src/layer/factory.ts
+  s_53bae524e017b8::t_56fa21528a59ce 1-27
+src/layer/index.ts
+  s_53bae524e017b8::t_48b5f33db43bf3 1,4
+examples/main.js
+  s_53bae524e017b8::t_29c83b45c515f9 1-2,7-12,15-21,23-31
+src/utils/color.ts
+  s_53bae524e017b8::t_7a6f2dc18f299a 1-18
+src/map.ts
+  s_53bae524e017b8::t_04e9032ed375f8 37-38,41-42
+  s_53bae524e017b8::t_3dd5c259942815 31
+  s_53bae524e017b8::t_db8d78df44291b 145,156
+  s_53bae524e017b8::t_8578d469301e84 173-178,180-183
+  s_53bae524e017b8::t_c97657f38d37fc 75-78
+  s_53bae524e017b8::t_7c5b293256327a 91
+  s_53bae524e017b8::t_74f0b8fddb208b 35,40,43
+  s_53bae524e017b8::t_a0ecd437b315cf 1-30,32-34,36,39,44-74,79-90,92-144,146-155,157-172,179,184-196
+src/engine/camera.ts
+  s_53bae524e017b8::t_a42e44d7e26718 10,14-15
+src/engine/renderer.ts
+  s_53bae524e017b8::t_7e7c9871a3436e 22-23
+src/layer/layer.ts
+  s_53bae524e017b8::t_7893d115a8dc2c 28-39,41-44
+src/basemap/factory.ts
+  s_53bae524e017b8::t_a0ab0cb43f78e1 61,64
+  s_53bae524e017b8::t_e945733e11c43e 1-60,62-63,65-87
+examples/index.html
+  s_53bae524e017b8::t_36319575864ed6 5,7-8
+src/basemap/null-provider.ts
+  s_53bae524e017b8::t_fdd347d1c7a5ca 1-21
+src/source/index.ts
+  s_53bae524e017b8::t_20ddc584166abc 3-6
+test/layer/scatter-layer.test.ts
+  s_53bae524e017b8::t_fe31e30a47ea1c 9
+docs/L7-API.md
+  s_53bae524e017b8::t_3274512ddece5a 6-9,14,16-18,26-28,32,35-37,39,41,45-46,48,50,52-56,58,60,62,72-74,77-80,83-85,87,89,91-96,98,100,102,105-112,115,117,120,123,126-130,134-136,140,144,147-148,151,155,161-165,168,171,174-182,184-185,190-191
+src/source/geojson.ts
+  s_53bae524e017b8::t_a9f02b83786758 3,9-12,15,22-29
+src/engine/web-mercator.ts
+  s_53bae524e017b8::t_94727fa2e4958f 13,16,20
+src/source/resolve.ts
+  s_53bae524e017b8::t_df1d24b857a6de 1-16
+src/layer/scatter-layer.ts
+  s_53bae524e017b8::t_4bf370ee98a724 5,7,43,45-48,53-57,61-62,64-67,82-83,98
+  s_53bae524e017b8::t_96891a737eac76 108
+  s_53bae524e017b8::t_1713e8ccf4a165 97
+src/basemap/maplibre.ts
+  s_53bae524e017b8::t_99da2a842f3e25 13
+test/utils/color.test.ts
+  s_53bae524e017b8::t_a4b9d805e200e7 1-25
+test/source/geojson.test.ts
+  s_53bae524e017b8::t_02f3c36444c57f 13-20
+  s_53bae524e017b8::t_4459059a182ff4 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "19dbb7652676ad38173304f233607b76d2f17d25",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
