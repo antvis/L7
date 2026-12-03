@@ -20,7 +20,6 @@
   },
   "scripts": {
     "build": "tsup",
-    "build:example": "esbuild src/index.ts --bundle --format=esm --platform=browser --outfile=examples/l7.bundle.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint src test"
