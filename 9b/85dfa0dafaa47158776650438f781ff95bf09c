@@ -1,0 +1,120 @@
+src/layer/raster/raster-layer.ts
+  s_53bae524e017b8::t_5f333c9d958651 38-39
+  s_53bae524e017b8::t_488c9f13611561 166
+  s_53bae524e017b8::t_77a69654fe8166 13
+  s_53bae524e017b8::t_2eb1221337b7f1 8
+  s_53bae524e017b8::t_4bd01e16e5758b 1-7,9-12,14-37,41,43-63,73,75-88,90-96,100-107,109-114,119-121,123,125-126,132-133,138-141,143-149,151-165,167-173
+  s_53bae524e017b8::t_6d46cbec38e4c4 89
+  s_53bae524e017b8::t_08425449ff995a 40
+  s_53bae524e017b8::t_64137afccaee66 64,74
+  s_53bae524e017b8::t_e0033500ffc07c 97-99,108,115-118
+  s_53bae524e017b8::t_3e78147232c791 42
+  s_53bae524e017b8::t_74a0004204972e 65-67,70-72
+  s_53bae524e017b8::t_d25bd41e99b16b 122
+  s_53bae524e017b8::t_5830b57d35ced2 124
+  s_53bae524e017b8::t_df946715bbee8e 127-131
+  s_53bae524e017b8::t_3eb11ca8902d3d 134-137
+  s_53bae524e017b8::t_d04669c66f8ace 142
+  s_53bae524e017b8::t_cb0b5ce7d41e76 150
+src/map.ts
+  s_53bae524e017b8::t_aac0c739776fc4 184,187
+  s_53bae524e017b8::t_34d115d0d07b90 141
+  s_53bae524e017b8::t_bcbc042cff0b8c 100,102,105-107,114-115,130-140,142-145,154
+  s_53bae524e017b8::t_e7fe4ec14cc2e9 108-113
+test/layer/raster/tile.test.ts
+  s_53bae524e017b8::t_9f6e8429501865 40-41
+  s_53bae524e017b8::t_d024ac55110705 1,3-23,26-39
+  s_53bae524e017b8::t_305df70d0c6b7b 24-25
+  s_53bae524e017b8::t_665763c6d20f11 2
+test/layer/raster/raster-layer.test.ts
+  s_53bae524e017b8::t_421957d8431456 1-22
+src/layer/icon/icon-layer.ts
+  s_53bae524e017b8::t_adcacb2f368ad2 8
+  s_53bae524e017b8::t_60aeccaffd6d37 139
+src/layer/point/point-layer.ts
+  s_53bae524e017b8::t_b5fd80f5b424e7 12
+  s_53bae524e017b8::t_875c3acdb3f38b 61
+src/layer/hexagon/hexagon-layer.ts
+  s_53bae524e017b8::t_94568d9da5e199 19
+  s_53bae524e017b8::t_05d9b2de9df8cd 104
+src/layer/image/image-layer.ts
+  s_53bae524e017b8::t_7b6ffa4e9a6e22 51-52
+  s_53bae524e017b8::t_bf1e5fb18d518f 5-6,8-13
+  s_53bae524e017b8::t_f33491730e932f 7
+  s_53bae524e017b8::t_054fd2efef566b 63
+  s_53bae524e017b8::t_6f5eb145573ded 64
+src/layer/factory.ts
+  s_53bae524e017b8::t_84226d57f43d61 13
+  s_53bae524e017b8::t_6fcaed2223f8f5 86-90
+  s_53bae524e017b8::t_0e791e88a3c362 104-105
+  s_53bae524e017b8::t_30071bd10f2e3f 153-154
+src/layer/utils/blend.ts
+  s_53bae524e017b8::t_24715d1eceace0 1-24
+src/layer/raster/tile.ts
+  s_53bae524e017b8::t_b94009ad9e9bf7 1-68
+src/layer/cluster/cluster-layer.ts
+  s_53bae524e017b8::t_71bc8d461549be 164
+  s_53bae524e017b8::t_a9216454f9ff02 9
+src/layer/utils/index.ts
+  s_53bae524e017b8::t_c6ff8e9046b850 14-15
+  s_53bae524e017b8::t_ce2ee9795a445f 32-33
+examples/src/demos/raster.jsx
+  s_53bae524e017b8::t_356ef50cc7eaa8 1-4,7-8,10-47,51-57
+  s_53bae524e017b8::t_114868a6a79704 5-6,9
+  s_53bae524e017b8::t_0fd60cd3e51a6c 48-50
+src/layer/layer.ts
+  s_53bae524e017b8::t_cf094b87e0d60b 41-43
+  s_53bae524e017b8::t_714a53925d9b7f 40
+src/layer/grid/grid-layer.ts
+  s_53bae524e017b8::t_b51d40fd4bc22d 19
+  s_53bae524e017b8::t_d54095bc81e317 108
+src/layer/fill/fill-layer.ts
+  s_53bae524e017b8::t_275073cd66d94b 94
+  s_53bae524e017b8::t_709dca8465621b 12
+src/layer/index.ts
+  s_53bae524e017b8::t_fb6ff1e010fbef 13
+docs/L7-3.0-内容路线图.md
+  s_53bae524e017b8::t_3fb0754b57c635 33
+examples/src/App.jsx
+  s_53bae524e017b8::t_0035cf5938eea3 29
+  s_53bae524e017b8::t_866ad068caafae 14
+src/layer/line/line-layer.ts
+  s_53bae524e017b8::t_f4ea52e8994d78 13
+  s_53bae524e017b8::t_3c70eedef12ec2 147
+src/layer/heatmap/heatmap-layer.ts
+  s_53bae524e017b8::t_def82e89fd8950 8
+  s_53bae524e017b8::t_314783e791f778 170-171
+src/layer/raster/index.ts
+  s_53bae524e017b8::t_d724d4a5a68b5e 1-2
+src/layer/text/text-layer.ts
+  s_53bae524e017b8::t_7b8427fed0cb0b 50,55-61
+  s_53bae524e017b8::t_e7dbdc7fbc3ef9 76-77
+  s_53bae524e017b8::t_0994ad94b6872d 93-94
+  s_53bae524e017b8::t_202e108c7d73df 192
+  s_53bae524e017b8::t_a834ed3ee4eff3 17
+  s_53bae524e017b8::t_ba84d385b01200 8
+  s_53bae524e017b8::t_ea5739feac12f9 108
+  s_53bae524e017b8::t_b3dcde335a6caa 199-202
+src/index.ts
+  s_53bae524e017b8::t_8121539d16e689 33,48
+test/layer/utils/quad.test.ts
+  s_53bae524e017b8::t_26ef559dcca3a5 2
+src/layer/utils/quad.ts
+  s_53bae524e017b8::t_1640ba9d7436a5 1-2,31-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "9b85dfa0dafaa47158776650438f781ff95bf09c",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
