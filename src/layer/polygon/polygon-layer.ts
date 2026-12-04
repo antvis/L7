@@ -1,6 +1,6 @@
 import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
-import type { Viewport, WebMercatorViewport } from '../../engine';
+import type { Viewport } from '../../engine';
 import type { DataTable } from '../../source';
 import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
 import {
@@ -63,9 +63,8 @@ export class PolygonLayer implements Layer {
   onClick?: (info: PickInfo) => void;
   /** 逐要素多边形（经纬度），CPU 拾取复用 */
   private readonly polygons: Point[][][][];
-  private readonly positions: Float32Array;
-  private readonly vertColors: Float32Array;
-  private readonly shades: Float32Array;
+  private readonly colors: Float32Array;
+  private readonly elevations: Float32Array;
   private readonly extruded: boolean;
   private readonly resources = new ResourceTracker();
   private model: Model | null = null;
@@ -79,26 +78,22 @@ export class PolygonLayer implements Layer {
     this.onClick = options.onClick;
     this.polygons = readPolygons(data);
     this.extruded = options.extruded ?? options.getElevation !== undefined;
-    const colors = resolveColors(
+    this.colors = resolveColors(
       data,
       options.getFillColor ?? '#1890ff',
       resolveOpacity(options),
     );
-    const elevations = resolveFloats(data, options.getElevation ?? 0);
+    this.elevations = resolveFloats(data, options.getElevation ?? 0);
+  }
 
-    const mesh = buildPolygonMesh(this.polygons, elevations, this.extruded);
+  build(device: Device, _signal?: AbortSignal, viewport?: Viewport): void {
+    const mesh = buildPolygonMesh(this.polygons, this.elevations, this.extruded, viewport?.projection === 'globe');
+    if (mesh.positions.length === 0) return;
     const vertColors = new Float32Array(mesh.featureIndexes.length * 4);
     for (let index = 0; index < mesh.featureIndexes.length; index++) {
       const featureIndex = mesh.featureIndexes[index];
-      vertColors.set(colors.subarray(featureIndex * 4, featureIndex * 4 + 4), index * 4);
+      vertColors.set(this.colors.subarray(featureIndex * 4, featureIndex * 4 + 4), index * 4);
     }
-    this.positions = mesh.positions;
-    this.vertColors = vertColors;
-    this.shades = mesh.shades;
-  }
-
-  build(device: Device): void {
-    if (this.positions.length === 0) return;
     this.resources.destroy();
     this.model = this.resources.add(new Model(device, {
       id: this.id,
@@ -110,11 +105,11 @@ export class PolygonLayer implements Layer {
         { name: 'a_color', stepMode: 'vertex', format: 'float32x4' },
         { name: 'a_shade', stepMode: 'vertex', format: 'float32' },
       ],
-      vertexCount: this.positions.length / 3,
+      vertexCount: mesh.positions.length / 3,
       attributes: {
-        a_pos: this.resources.add(device.createBuffer({ data: this.positions })),
-        a_color: this.resources.add(device.createBuffer({ data: this.vertColors })),
-        a_shade: this.resources.add(device.createBuffer({ data: this.shades })),
+        a_pos: this.resources.add(device.createBuffer({ data: mesh.positions })),
+        a_color: this.resources.add(device.createBuffer({ data: vertColors })),
+        a_shade: this.resources.add(device.createBuffer({ data: mesh.shades })),
       },
       parameters: {
         ...OVER_BLEND,
@@ -128,7 +123,7 @@ export class PolygonLayer implements Layer {
     const model = this.model;
     if (!model) return;
     (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
-      projectionUniforms(viewport as WebMercatorViewport);
+      projectionUniforms(viewport);
     model.draw(renderPass);
   }
 

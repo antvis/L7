@@ -6,6 +6,7 @@ export type {
   MapInput,
   BasemapFactory,
   NoneBasemap,
+  StandaloneBasemap,
   BasemapInstance,
   MapLibreInstance,
   GaodeInstance,

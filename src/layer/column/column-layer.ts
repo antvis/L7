@@ -30,9 +30,7 @@ in float a_shade;
 out vec4 v_color;
 ${PROJECT_GLSL}
 void main(void) {
-  vec3 world = mercatorWorldPosition(a_pos, a_corner.z * a_elevation);
-  world.xy += a_corner.xy * a_radius * u_units_per_meter;
-  gl_Position = u_view_projection * vec4(world, 1.0);
+  gl_Position = projectOffset(a_pos, vec3(a_corner.xy * a_radius, a_corner.z * a_elevation));
   v_color = vec4(a_color.rgb * a_shade, a_color.a);
 }
 `;
@@ -132,8 +130,11 @@ export class ColumnLayer implements Layer {
     for (let index = this.data.length - 1; index >= 0; index--) {
       const longitude = this.positions[index * 2];
       const latitude = this.positions[index * 2 + 1];
+      if ((viewport.projectDepth?.([longitude, latitude]) ?? 0) > 1) continue;
       const center = viewport.project([longitude, latitude]);
-      const lngOffset = this.radii[index] / (111_320 * Math.max(Math.cos(latitude * Math.PI / 180), 0.01));
+      const lngOffset = viewport.projection === 'simple'
+        ? this.radii[index]
+        : this.radii[index] / (111_320 * Math.max(Math.cos(latitude * Math.PI / 180), 0.01));
       const edge = viewport.project([longitude + lngOffset, latitude]);
       const radius = Math.max(3, Math.hypot(edge[0] - center[0], edge[1] - center[1]));
       if (Math.hypot(pixel[0] - center[0], pixel[1] - center[1]) <= radius) return index;

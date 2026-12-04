@@ -41,17 +41,17 @@ out float v_trail_length;
 ${PROJECT_GLSL}
 void main(void) {
   float speed = length(a_velocity);
-  vec2 screen = mercatorToScreen(a_pos);
+  vec3 screen = projectToScreen(a_pos);
   vec2 direction = vec2(0.0);
   if (speed > 0.0) {
-    vec2 next = mercatorToScreen(a_pos + a_velocity / speed * 0.01);
-    vec2 delta = next - screen;
+    vec2 next = projectToScreen(a_pos + a_velocity / speed * 0.01).xy;
+    vec2 delta = next - screen.xy;
     direction = delta / max(length(delta), 1e-6);
   }
   float trailLength = u_trail_length * u_dpr;
   float width = a_size * u_dpr;
   float spriteSize = max(trailLength, width);
-  screen -= direction * trailLength * 0.5;
+  screen.xy -= direction * trailLength * 0.5;
   gl_Position = screenToNdc(screen);
   gl_PointSize = speed > 0.0 ? spriteSize : 0.0;
   v_color = vec4(a_color.rgb, a_color.a * a_opacity);

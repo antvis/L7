@@ -4,7 +4,14 @@ import {
   type CameraProvider,
   type MapInput,
 } from './basemap';
-import { WebGLRenderer, WebMercatorViewport } from './engine';
+import {
+  GlobeSurface,
+  GlobeViewport,
+  WebGLRenderer,
+  WebMercatorViewport,
+  type CameraState,
+  type RenderViewport,
+} from './engine';
 import {
   createLayer,
   type LayerConfig,
@@ -13,7 +20,7 @@ import {
   type Layer,
   type PickInfo,
 } from './layer';
-import { eventPixel, getProperties, isLayer, resolveContainer } from './utils';
+import { cameraForBounds, eventPixel, getProperties, isLayer, resolveContainer } from './utils';
 
 export interface MapOptions {
   /**
@@ -24,7 +31,7 @@ export interface MapOptions {
   /**
    * 底图。推荐工厂形态：L7 把容器递给实例化过程，SDK 加载/密钥仪式全在用户侧，
    * 构造签名差异（maplibre options 式 / 高德首参式）留在 lambda 内。
-   * 亦接受已挂载的实例、CameraProvider 或 { type: 'none' } 裸跑配置。
+   * 亦接受已挂载的实例、CameraProvider 或 none / simple / globe 内置视图。
    */
   map?: MapInput;
 }
@@ -45,7 +52,9 @@ export class Map {
   private ownsProvider = true;
   private basemapInstance: unknown = null;
   private renderer: WebGLRenderer | null = null;
-  private viewport: WebMercatorViewport | null = null;
+  private viewport: RenderViewport | null = null;
+  private globeSurface: GlobeSurface | null = null;
+  private resizeObserver: ResizeObserver | null = null;
   private hovered: PickInfo | null = null;
   private destroyed = false;
   private dpr = 1;
@@ -97,25 +106,96 @@ export class Map {
     return this.basemapInstance;
   }
 
+  /** 相机方法在 ready 完成后可用。simple 将 longitude / latitude 用作平面 X / Y。 */
+  getCamera(): CameraState {
+    if (!this.provider) throw new Error('[l7] 相机尚不可用，请等待 map.ready');
+    return this.provider.getCameraState();
+  }
+
+  setCamera(patch: Partial<CameraState>): void {
+    const provider = this.provider;
+    if (!provider) throw new Error('[l7] 相机尚不可用，请等待 map.ready');
+    if (!provider.setCameraState) throw new Error('[l7] 当前相机提供者不支持设置相机');
+    const viewport = this.viewport;
+    provider.setCameraState(patch);
+    if (viewport === this.viewport) this.onCameraChange();
+  }
+
+  getCenter(): [number, number] {
+    const { longitude, latitude } = this.getCamera();
+    return [longitude, latitude];
+  }
+
+  setCenter([longitude, latitude]: [number, number]): void {
+    this.setCamera({ longitude, latitude });
+  }
+
+  getZoom(): number {
+    return this.getCamera().zoom;
+  }
+
+  setZoom(zoom: number): void {
+    this.setCamera({ zoom });
+  }
+
+  getBearing(): number {
+    return this.getCamera().bearing;
+  }
+
+  setBearing(bearing: number): void {
+    this.setCamera({ bearing });
+  }
+
+  getPitch(): number {
+    return this.getCamera().pitch;
+  }
+
+  setPitch(pitch: number): void {
+    this.setCamera({ pitch });
+  }
+
+  /** 适配 southwest / northeast 范围，padding 使用 CSS 像素。 */
+  fitBounds(bounds: [[number, number], [number, number]], { padding = 0 } = {}): void {
+    if (!this.viewport) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
+    this.setCamera(cameraForBounds(bounds, this.viewport, padding));
+  }
+
+  /** 地图坐标 → 相对容器左上角的 CSS 像素。球面背面返回 null。 */
+  project(coordinates: [number, number]): [number, number] | null {
+    const viewport = this.viewport;
+    if (!viewport || (viewport.projectDepth?.(coordinates) ?? 0) > 1) return null;
+    const [x, y] = viewport.project(coordinates);
+    return [x / viewport.dpr, y / viewport.dpr];
+  }
+
+  /** 相对容器左上角的 CSS 像素 → 地图坐标。球面外返回 null。 */
+  unproject([x, y]: [number, number]): [number, number] | null {
+    const viewport = this.viewport;
+    if (!viewport) return null;
+    const coordinates = viewport.unproject([x * viewport.dpr, y * viewport.dpr]);
+    return Number.isFinite(coordinates[0]) && Number.isFinite(coordinates[1]) ? coordinates : null;
+  }
+
+  private canvasSize(): [number, number] {
+    this.dpr = window.devicePixelRatio || 1;
+    return [
+      Math.max(1, Math.round(this.canvas.clientWidth * this.dpr)),
+      Math.max(1, Math.round(this.canvas.clientHeight * this.dpr)),
+    ];
+  }
+
   private async init(): Promise<void> {
     const basemap = await resolveBasemap(this.container, this.mapInput);
     if (this.destroyed) {
-      if (basemap.ownsProvider) {
-        (basemap.provider as unknown as { destroy?: () => void }).destroy?.();
-      }
+      if (basemap.ownsProvider) basemap.provider.destroy?.();
       return;
     }
 
-    // buffer 尺寸 = CSS 尺寸 × dpr，由 L7 完全拥有（v0 不处理 resize）
-    this.dpr = window.devicePixelRatio || 1;
-    this.canvas.width = this.canvas.clientWidth * this.dpr;
-    this.canvas.height = this.canvas.clientHeight * this.dpr;
+    [this.canvas.width, this.canvas.height] = this.canvasSize();
     const renderer = await WebGLRenderer.create(this.canvas);
     if (this.destroyed) {
       renderer.device.destroy();
-      if (basemap.ownsProvider) {
-        (basemap.provider as unknown as { destroy?: () => void }).destroy?.();
-      }
+      if (basemap.ownsProvider) basemap.provider.destroy?.();
       return;
     }
     this.provider = basemap.provider;
@@ -124,6 +204,9 @@ export class Map {
     this.renderer = renderer;
     this.provider.onCameraChange(this.onCameraChange);
     this.render();
+    if (basemap.ownsProvider && this.viewport?.projection) this.attachNavigation();
+    this.resizeObserver = new ResizeObserver(() => { this.dirty = true; });
+    this.resizeObserver.observe(this.canvas);
     this.frameId = requestAnimationFrame(this.loop);
   }
 
@@ -140,16 +223,17 @@ export class Map {
 
   private readonly render = (): void => {
     const renderer = this.renderer!;
+    const [width, height] = this.canvasSize();
+    renderer.device.getCanvasContext().setDrawingBufferSize(width, height);
     const viewport = this.provider!.createViewport
-      ? this.provider!.createViewport(this.canvas.width, this.canvas.height, this.dpr)
-      : new WebMercatorViewport(
-          this.provider!.getCameraState(),
-          this.canvas.width,
-          this.canvas.height,
-          this.dpr,
-        );
+      ? this.provider!.createViewport(width, height, this.dpr)
+      : new WebMercatorViewport(this.provider!.getCameraState(), width, height, this.dpr);
     this.viewport = viewport;
     renderer.render((renderPass) => {
+      if (viewport instanceof GlobeViewport) {
+        this.globeSurface ??= new GlobeSurface(renderer.device);
+        this.globeSurface.draw(renderPass, viewport);
+      }
       const masks = this.layers.filter(
         (layer) => layer.visible && layer.maskTargets && layer.drawMask,
       );
@@ -185,7 +269,7 @@ export class Map {
         layerDirty = true;
       }
     }
-    if (!this.dirty && !layerDirty) return;
+    if (!this.dirty && !layerDirty && this.dpr === (window.devicePixelRatio || 1)) return;
     this.dirty = false;
     this.render();
   };
@@ -209,7 +293,7 @@ export class Map {
       const controller = new AbortController();
       this.layerBuilds.add(controller);
       try {
-        await layer.build(this.renderer!.device, controller.signal);
+        await layer.build(this.renderer!.device, controller.signal, this.viewport!);
       } catch (error) {
         layer.destroy();
         throw error;
@@ -261,7 +345,7 @@ export class Map {
       const controller = new AbortController();
       this.layerBuilds.add(controller);
       try {
-        await layer.build(this.renderer!.device, controller.signal);
+        await layer.build(this.renderer!.device, controller.signal, this.viewport!);
       } catch (error) {
         layer.destroy();
         throw error;
@@ -308,7 +392,7 @@ export class Map {
     return true;
   }
 
-  /** 命中检测：自顶层向下，返回首个命中要素的信息。 */
+  /** 以画布物理像素拾取自顶层向下的首个命中要素。 */
   pick(pixel: [number, number]): PickInfo | null {
     if (!this.viewport) return null;
     const masks = this.layers.filter(
@@ -346,20 +430,68 @@ export class Map {
     if (this.destroyed) return;
     this.destroyed = true;
     cancelAnimationFrame(this.frameId);
+    this.resizeObserver?.disconnect();
     for (const controller of this.layerBuilds) controller.abort();
     this.layerBuilds.clear();
     for (const fn of this.detach) fn();
     this.detach.length = 0;
     this.provider?.offCameraChange(this.onCameraChange);
-    if (this.ownsProvider) {
-      (this.provider as unknown as { destroy?: () => void })?.destroy?.();
-    }
+    if (this.ownsProvider) this.provider?.destroy?.();
+    this.provider = null;
+    this.viewport = null;
     for (const layer of this.layers) layer.destroy();
     this.layers.length = 0;
     this.layerConfigs.clear();
+    this.globeSurface?.destroy();
     this.renderer?.device.destroy();
     // 底图实例归用户所有，L7 不销毁
     this.canvas.remove();
+  }
+
+  private attachNavigation(): void {
+    const container = this.container;
+    const touchAction = container.style.touchAction;
+    container.style.touchAction = 'none';
+    let drag: { id: number; pixel: [number, number] } | null = null;
+    const onDown = (event: PointerEvent): void => {
+      if (event.button !== 0 || drag) return;
+      drag = { id: event.pointerId, pixel: eventPixel(event, container, this.canvas) };
+      container.setPointerCapture(event.pointerId);
+    };
+    const onMove = (event: PointerEvent): void => {
+      const viewport = this.viewport;
+      if (!viewport || drag?.id !== event.pointerId) return;
+      const pixel = eventPixel(event, container, this.canvas);
+      const [x, y] = viewport.unproject(drag.pixel);
+      const [nextX, nextY] = viewport.unproject(pixel);
+      drag.pixel = pixel;
+      if (!Number.isFinite(x) || !Number.isFinite(nextX)) return;
+      const [centerX, centerY] = this.getCenter();
+      let dx = x - nextX;
+      if (viewport.projection === 'globe') dx -= 360 * Math.round(dx / 360);
+      this.setCenter([centerX + dx, centerY + y - nextY]);
+    };
+    const onEnd = (event: PointerEvent): void => {
+      if (drag?.id === event.pointerId) drag = null;
+    };
+    const onWheel = (event: WheelEvent): void => {
+      event.preventDefault();
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? container.clientHeight : 1;
+      const pixels = event.deltaY * unit;
+      this.setZoom(Math.max(-10, Math.min(24, this.getZoom() - pixels * 0.002)));
+    };
+    container.addEventListener('pointerdown', onDown);
+    container.addEventListener('pointermove', onMove);
+    container.addEventListener('lostpointercapture', onEnd);
+    container.addEventListener('wheel', onWheel, { passive: false });
+    this.detach.push(() => {
+      if (drag) container.releasePointerCapture(drag.id);
+      container.removeEventListener('pointerdown', onDown);
+      container.removeEventListener('pointermove', onMove);
+      container.removeEventListener('lostpointercapture', onEnd);
+      container.removeEventListener('wheel', onWheel);
+      container.style.touchAction = touchAction;
+    });
   }
 
   /** hover / click 事件代理（overlay canvas 不接事件，监听挂容器） */

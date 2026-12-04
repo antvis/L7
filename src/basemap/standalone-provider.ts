@@ -1,0 +1,44 @@
+import { GlobeViewport, SimpleViewport, WebMercatorViewport, type CameraState } from '../engine';
+import type { CameraProvider } from './camera-provider';
+
+export class StandaloneCameraProvider implements CameraProvider {
+  private readonly listeners = new Set<(state: CameraState) => void>();
+
+  constructor(private state: CameraState, private readonly mode: 'none' | 'simple' | 'globe') {
+    this.setCameraState(state);
+  }
+
+  getCameraState(): CameraState {
+    return { ...this.state };
+  }
+
+  setCameraState(patch: Partial<CameraState>): void {
+    const camera = { ...this.state, ...patch };
+    if (this.mode !== 'simple') {
+      const limit = this.mode === 'globe' ? 90 : 85.05112878;
+      camera.latitude = Math.max(-limit, Math.min(limit, camera.latitude));
+    }
+    camera.pitch = Math.max(0, Math.min(85, camera.pitch));
+    this.state = camera;
+    for (const listener of this.listeners) listener(this.getCameraState());
+  }
+
+  createViewport(width: number, height: number, dpr: number) {
+    switch (this.mode) {
+      case 'simple':
+        return new SimpleViewport(this.state, width, height, dpr);
+      case 'globe':
+        return new GlobeViewport(this.state, width, height, dpr);
+      case 'none':
+        return new WebMercatorViewport(this.state, width, height, dpr);
+    }
+  }
+
+  onCameraChange(callback: (state: CameraState) => void): void {
+    this.listeners.add(callback);
+  }
+
+  offCameraChange(callback: (state: CameraState) => void): void {
+    this.listeners.delete(callback);
+  }
+}

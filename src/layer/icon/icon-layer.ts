@@ -38,9 +38,10 @@ out vec2 v_uv;
 out vec4 v_color;
 ${PROJECT_GLSL}
 void main(void) {
-  vec2 screen = mercatorToScreen(a_pos);
+  vec3 screen = projectToScreen(a_pos);
   vec2 size = vec2(a_layout.x, 1.0) * a_size * u_dpr;
-  gl_Position = screenToNdc(screen + (a_uv - a_layout.yz) * size);
+  screen.xy += (a_uv - a_layout.yz) * size;
+  gl_Position = screenToNdc(screen);
   v_uv = mix(a_uv_rect.xy, a_uv_rect.zw, a_uv);
   v_color = a_color;
 }

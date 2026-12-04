@@ -40,7 +40,8 @@ out vec4 v_color;
 ${PROJECT_GLSL}
 void main(void) {
   vec2 px = a_rect.xy + a_uv * a_rect.zw;
-  vec2 screen = mercatorToScreen(a_pos) + px * a_scale * u_dpr;
+  vec3 screen = projectToScreen(a_pos);
+  screen.xy += px * a_scale * u_dpr;
   gl_Position = screenToNdc(screen);
   v_uv = mix(a_tlbr.xy, a_tlbr.zw, a_uv);
   v_color = a_color;

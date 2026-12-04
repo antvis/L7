@@ -2,7 +2,7 @@ import type { CameraState } from '../engine';
 import type { CameraProvider } from './camera-provider';
 import { MapLibreCameraProvider, type MapLibreInstance } from './maplibre';
 import { GaodeCameraProvider, type GaodeInstance } from './gaode';
-import { NullCameraProvider } from './null-provider';
+import { StandaloneCameraProvider } from './standalone-provider';
 
 const DEFAULT_CAMERA: CameraState = {
   longitude: 0,
@@ -20,18 +20,25 @@ export type BasemapFactory = (
   container: HTMLElement,
 ) => BasemapInstance | Promise<BasemapInstance>;
 
-/** 无底图裸跑配置（引擎自持恒定相机）。 */
+/** 无底图墨卡托视图。 */
 export interface NoneBasemap {
   type: 'none';
   center?: [number, number];
   zoom?: number;
+  bearing?: number;
+  pitch?: number;
 }
+
+/** L7 内置视图。simple 使用平面坐标，globe 使用经纬度。 */
+export type StandaloneBasemap = Omit<NoneBasemap, 'type'> & {
+  type: 'none' | 'simple' | 'globe';
+};
 
 /** 受支持的外置底图实例：maplibre 形状（含 mapbox-gl 同族）或高德形状。 */
 export type BasemapInstance = MapLibreInstance | GaodeInstance;
 
 /** Map 的 map 字段输入。 */
-export type MapInput = BasemapFactory | BasemapInstance | CameraProvider | NoneBasemap;
+export type MapInput = BasemapFactory | BasemapInstance | CameraProvider | StandaloneBasemap;
 
 export interface ResolvedBasemap {
   provider: CameraProvider;
@@ -104,7 +111,7 @@ export async function resolveBasemap(
 ): Promise<ResolvedBasemap> {
   if (!map) {
     return {
-      provider: new NullCameraProvider(DEFAULT_CAMERA),
+      provider: new StandaloneCameraProvider(DEFAULT_CAMERA, 'none'),
       instance: null,
       ownsProvider: true,
     };
@@ -122,20 +129,20 @@ export async function resolveBasemap(
     }
     return wrapInstance(instance);
   }
-  if (map.type === 'none') {
+  if (map.type === 'none' || map.type === 'simple' || map.type === 'globe') {
     return {
-      provider: new NullCameraProvider({
+      provider: new StandaloneCameraProvider({
         longitude: map.center?.[0] ?? DEFAULT_CAMERA.longitude,
         latitude: map.center?.[1] ?? DEFAULT_CAMERA.latitude,
-        zoom: map.zoom ?? DEFAULT_CAMERA.zoom,
-        bearing: 0,
-        pitch: 0,
-      }),
+        zoom: map.zoom ?? (map.type === 'none' ? DEFAULT_CAMERA.zoom : 0),
+        bearing: map.bearing ?? 0,
+        pitch: map.pitch ?? 0,
+      }, map.type),
       instance: null,
       ownsProvider: true,
     };
   }
   throw new Error(
-    "[l7] 不支持的 map 输入：需为底图工厂、底图实例（maplibre 形状或高德形状）、CameraProvider 或 { type: 'none' } 配置",
+    "[l7] 不支持的 map 输入：需为底图工厂、底图实例、CameraProvider 或 none / simple / globe 配置",
   );
 }

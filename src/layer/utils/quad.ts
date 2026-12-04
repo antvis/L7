@@ -61,24 +61,28 @@ export function boundsToCoordinates(bounds: BitmapBounds): QuadCoordinates {
  */
 export function buildImageQuad(
   coordinates: QuadCoordinates,
+  divisions = 1,
 ): { positions: Float32Array; uvs: Float32Array } {
   const [tl, tr, br, bl] = coordinates;
-  // 每项为 [角点经纬度, 角点 UV]
-  const corners: [Point, Point][] = [
-    [tl, [0, 0]],
-    [tr, [1, 0]],
-    [br, [1, 1]],
-    [bl, [0, 1]],
-  ];
-  const order = [0, 1, 2, 0, 2, 3];
-  const positions = new Float32Array(order.length * 2);
-  const uvs = new Float32Array(order.length * 2);
-  order.forEach((ci, i) => {
-    positions[i * 2] = corners[ci][0][0];
-    positions[i * 2 + 1] = corners[ci][0][1];
-    uvs[i * 2] = corners[ci][1][0];
-    uvs[i * 2 + 1] = corners[ci][1][1];
-  });
+  const positions = new Float32Array(divisions * divisions * 12);
+  const uvs = new Float32Array(positions.length);
+  const order: Point[] = [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]];
+  let index = 0;
+  for (let row = 0; row < divisions; row++) {
+    for (let column = 0; column < divisions; column++) {
+      for (const [x, y] of order) {
+        const u = (column + x) / divisions;
+        const v = (row + y) / divisions;
+        const left = (1 - v) * (1 - u);
+        const right = (1 - v) * u;
+        positions[index] = left * tl[0] + right * tr[0] + v * (u * br[0] + (1 - u) * bl[0]);
+        positions[index + 1] = left * tl[1] + right * tr[1] + v * (u * br[1] + (1 - u) * bl[1]);
+        uvs[index] = u;
+        uvs[index + 1] = v;
+        index += 2;
+      }
+    }
+  }
   return { positions, uvs };
 }
 
@@ -89,7 +93,7 @@ in vec2 a_uv;
 out vec2 v_uv;
 ${PROJECT_GLSL}
 void main(void) {
-  gl_Position = screenToNdc(mercatorToScreen(a_pos));
+  gl_Position = screenToNdc(projectToScreen(a_pos));
   v_uv = a_uv;
 }
 `;
@@ -140,7 +144,7 @@ export function createImageQuadModel(
       { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
       { name: 'a_uv', stepMode: 'vertex', format: 'float32x2' },
     ],
-    vertexCount: 6,
+    vertexCount: quad.positions.length / 2,
     attributes: {
       a_pos: resources.add(device.createBuffer({ data: quad.positions })),
       a_uv: resources.add(device.createBuffer({ data: quad.uvs })),

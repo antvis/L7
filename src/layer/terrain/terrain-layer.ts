@@ -26,7 +26,7 @@ out vec3 v_world;
 out vec2 v_uv;
 ${PROJECT_GLSL}
 void main(void) {
-  v_world = mercatorWorldPosition(a_pos.xy, a_pos.z * u_elevation_scale);
+  v_world = worldPosition(a_pos.xy, a_pos.z * u_elevation_scale);
   gl_Position = u_view_projection * vec4(v_world, 1.0);
   v_uv = a_uv;
 }

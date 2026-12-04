@@ -19,6 +19,9 @@ export interface GaodeInstance {
   getZoom(): number;
   getRotation(): number;
   getPitch(): number;
+  setZoomAndCenter?(zoom: number, center: [number, number], immediately?: boolean): void;
+  setRotation?(rotation: number, immediately?: boolean): void;
+  setPitch?(pitch: number, immediately?: boolean): void;
   getContainer(): HTMLElement;
   on(event: string, listener: () => void): unknown;
   off(event: string, listener: () => void): unknown;
@@ -64,6 +67,19 @@ export class GaodeCameraProvider implements CameraProvider {
       bearing: this.map.getRotation(),
       pitch: this.map.getPitch(),
     };
+  }
+
+  setCameraState(patch: Partial<CameraState>): void {
+    const { longitude, latitude, zoom } = { ...this.getCameraState(), ...patch };
+    const move = patch.longitude !== undefined || patch.latitude !== undefined || patch.zoom !== undefined;
+    if ((move && !this.map.setZoomAndCenter) ||
+        (patch.bearing !== undefined && !this.map.setRotation) ||
+        (patch.pitch !== undefined && !this.map.setPitch)) {
+      throw new Error('[l7] 当前底图不支持设置相机');
+    }
+    if (move) this.map.setZoomAndCenter?.(zoom + ZOOM_OFFSET, [longitude, latitude], true);
+    if (patch.bearing !== undefined) this.map.setRotation?.(patch.bearing, true);
+    if (patch.pitch !== undefined) this.map.setPitch?.(patch.pitch, true);
   }
 
   onCameraChange(callback: (state: CameraState) => void): void {

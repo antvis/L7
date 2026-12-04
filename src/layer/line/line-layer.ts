@@ -19,7 +19,7 @@ import {
   resolvePickable,
   resolveVisible,
 } from '../utils';
-import { distToSegmentSq } from './distance';
+import { hitsProjectedPath } from '../utils/path';
 import { densifyPath } from '../utils';
 import { ResourceTracker } from '../utils/resource-tracker';
 
@@ -35,13 +35,15 @@ in float a_width;
 out vec4 v_color;
 ${PROJECT_GLSL}
 void main(void) {
-  vec2 s = mercatorToScreen(a_start);
-  vec2 e = mercatorToScreen(a_end);
+  vec3 start = projectToScreen(a_start);
+  vec3 end = projectToScreen(a_end);
+  vec2 s = start.xy;
+  vec2 e = end.xy;
   vec2 dir = e - s;
   vec2 normal = vec2(dir.y, -dir.x) / max(length(dir), 1e-6);
   // 线宽为屏幕像素（deck.gl PathLayer 口径），缩放时线宽恒定
   vec2 pos = s + a_corner.x * dir + normal * (a_corner.y * a_width * 0.5 * u_dpr);
-  gl_Position = screenToNdc(pos);
+  gl_Position = screenToNdc(vec3(pos, mix(start.z, end.z, a_corner.x)));
   v_color = a_color;
 }
 `;
@@ -172,13 +174,7 @@ export class LineLayer implements Layer {
     for (let f = 0; f < this.paths.length; f++) {
       const tolSq = ((this.widths[f] / 2 + 2) * viewport.dpr) ** 2;
       for (const path of this.paths[f]) {
-        if (path.length < 2) continue;
-        let prev = viewport.project(path[0]);
-        for (let j = 1; j < path.length; j++) {
-          const cur = viewport.project(path[j]);
-          if (distToSegmentSq(pixel, prev, cur) <= tolSq) return f;
-          prev = cur;
-        }
+        if (hitsProjectedPath(path, pixel, tolSq, viewport)) return f;
       }
     }
     return null;

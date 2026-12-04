@@ -6,6 +6,8 @@ export {
   PointTdtDemo,
   PointTdtImageDemo,
   PointTdtTerrainDemo,
+  GlobeMapDemo,
+  SimpleMapDemo,
 } from './map/index.js';
 export {
   ArcDemo,

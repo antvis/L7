@@ -1,6 +1,6 @@
 import type { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
-import type { Viewport, WebMercatorViewport } from '../../engine';
+import type { RenderViewport, Viewport } from '../../engine';
 import type { BaseLayerOptions, Layer } from '../layer';
 import {
   buildImageQuad,
@@ -87,7 +87,7 @@ export class RasterTileLayer implements Layer {
   draw(renderPass: RenderPass, viewport: Viewport): void {
     const device = this.device;
     if (!device) return;
-    const vp = viewport as WebMercatorViewport;
+    const vp = viewport as RenderViewport;
     const tiles = vp.zoom < this.minZoom ? [] : visibleTiles(vp, this.maxZoom, true);
     const sources = tiles.map(sourceTile);
     this.visibleIds = new Set(sources.map(tileId));

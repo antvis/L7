@@ -6,7 +6,7 @@ import type { DataTable } from '../source';
 export interface PickInfo {
   layer: Layer;
   featureIndex: number;
-  /** 容器像素坐标 */
+  /** 画布物理像素坐标 */
   x: number;
   y: number;
   /** 命中要素的非几何属性 */
@@ -48,7 +48,7 @@ export interface Layer {
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   /** 异构资源（如图片纹理）的图层可为异步；Map 会 await。 */
-  build(device: Device, signal?: AbortSignal): void | Promise<void>;
+  build(device: Device, signal?: AbortSignal, viewport?: Viewport): void | Promise<void>;
   draw(renderPass: RenderPass, viewport: Viewport): void;
   /** MaskLayer 裁剪目标；普通图层不实现。 */
   readonly maskTargets?: readonly string[];

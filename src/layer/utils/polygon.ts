@@ -12,11 +12,30 @@ function samePoint(a: Point, b: Point): boolean {
   return a[0] === b[0] && a[1] === b[1];
 }
 
+/** 足够细的三角形可以沿球面弯曲而不跨过地平线。 */
+function subdivide(a: Point, b: Point, c: Point, write: (point: Point) => void): void {
+  const ab = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const bc = Math.hypot(c[0] - b[0], c[1] - b[1]);
+  const ca = Math.hypot(a[0] - c[0], a[1] - c[1]);
+  if (Math.max(ab, bc, ca) <= 8) {
+    write(a);
+    write(b);
+    write(c);
+    return;
+  }
+  if (bc > ab && bc >= ca) return subdivide(b, c, a, write);
+  if (ca > ab) return subdivide(c, a, b, write);
+  const middle: Point = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  subdivide(a, middle, c, write);
+  subdivide(middle, b, c, write);
+}
+
 /** Polygon / MultiPolygon → 可选挤出的顶面与侧墙三角形。 */
 export function buildPolygonMesh(
   polygons: Point[][][][],
   elevations: ArrayLike<number>,
   extruded: boolean,
+  globe = false,
 ): PolygonMesh {
   const positions: number[] = [];
   const featureIndexes: number[] = [];
@@ -32,7 +51,11 @@ export function buildPolygonMesh(
     const elevation = extruded ? Math.max(0, elevations[featureIndex] ?? 0) : 0;
     for (const rings of polygons[featureIndex]) {
       for (const triangle of triangulate(rings)) {
-        for (const point of triangle) write(point, elevation, featureIndex, 1);
+        if (globe) {
+          subdivide(triangle[0], triangle[1], triangle[2], (point) => write(point, elevation, featureIndex, 1));
+        } else {
+          for (const point of triangle) write(point, elevation, featureIndex, 1);
+        }
       }
       if (!extruded || elevation === 0) continue;
       for (const ring of rings) {
@@ -64,11 +87,17 @@ export function buildPolygonMesh(
 }
 
 export function containsProjectedRing(ring: Point[], pixel: Point, viewport: Viewport): boolean {
+  if (viewport.projection === 'globe') return containsRing(ring, viewport.unproject(pixel));
+  return containsRing(ring, pixel, (point) => viewport.project(point));
+}
+
+function containsRing(ring: Point[], pixel: Point, project?: (point: Point) => Point): boolean {
   if (ring.length < 3) return false;
   let inside = false;
-  let [ax, ay] = viewport.project(ring[ring.length - 1]);
+  const last = ring[ring.length - 1];
+  let [ax, ay] = project ? project(last) : last;
   for (const point of ring) {
-    const [bx, by] = viewport.project(point);
+    const [bx, by] = project ? project(point) : point;
     if ((ay > pixel[1]) !== (by > pixel[1]) &&
         pixel[0] < ax + ((bx - ax) * (pixel[1] - ay)) / (by - ay)) {
       inside = !inside;

@@ -11,6 +11,7 @@ export interface MapLibreInstance {
   getZoom(): number;
   getBearing(): number;
   getPitch(): number;
+  jumpTo?(options: { center?: [number, number]; zoom?: number; bearing?: number; pitch?: number }): unknown;
   getContainer(): HTMLElement;
   on(event: string, listener: () => void): unknown;
   off(event: string, listener: () => void): unknown;
@@ -37,6 +38,12 @@ export class MapLibreCameraProvider implements CameraProvider {
       bearing: this.map.getBearing(),
       pitch: this.map.getPitch(),
     };
+  }
+
+  setCameraState(patch: Partial<CameraState>): void {
+    if (!this.map.jumpTo) throw new Error('[l7] 当前底图不支持设置相机');
+    const { longitude, latitude, zoom, bearing, pitch } = { ...this.getCameraState(), ...patch };
+    this.map.jumpTo({ center: [longitude, latitude], zoom, bearing, pitch });
   }
 
   onCameraChange(callback: (state: CameraState) => void): void {

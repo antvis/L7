@@ -1,5 +1,5 @@
 import type { Device, RenderPass } from '@luma.gl/core';
-import type { Viewport, WebMercatorViewport } from '../../engine';
+import type { RenderViewport, Viewport } from '../../engine';
 import { tableFromGeoJSON, type DataTable, type Feature } from '../../source';
 import { getProperties } from '../../utils';
 import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
@@ -86,7 +86,7 @@ export class MvtLayer implements Layer {
   draw(renderPass: RenderPass, viewport: Viewport): void {
     const device = this.device;
     if (!device) return;
-    const vp = viewport as WebMercatorViewport;
+    const vp = viewport as RenderViewport;
     const tiles = vp.zoom < this.minZoom ? [] : visibleTiles(vp, this.maxZoom);
     this.visibleIds = new Set(tiles.map(tileId));
     for (const [id, controller] of this.inflight) {
