@@ -31,6 +31,7 @@ in vec2 a_pos;
 in vec2 a_velocity;
 in float a_size;
 in vec4 a_color;
+in float a_opacity;
 uniform float u_trail_length;
 out vec4 v_color;
 out vec2 v_direction;
@@ -53,7 +54,7 @@ void main(void) {
   screen -= direction * trailLength * 0.5;
   gl_Position = screenToNdc(screen);
   gl_PointSize = speed > 0.0 ? spriteSize : 0.0;
-  v_color = a_color;
+  v_color = vec4(a_color.rgb, a_color.a * a_opacity);
   v_direction = direction;
   v_sprite_size = spriteSize;
   v_width = width;
@@ -114,6 +115,7 @@ export class WindLayer implements Layer {
   private readonly velocities: Float32Array;
   private readonly sizes: Float32Array;
   private readonly colors: Float32Array;
+  private readonly opacities: Float32Array;
   private readonly ages: Float32Array;
   private readonly maxAges: Float32Array;
   private readonly speedFactor: number;
@@ -123,6 +125,7 @@ export class WindLayer implements Layer {
   private readonly resources = new ResourceTracker();
   private positionBuffer: Buffer | null = null;
   private velocityBuffer: Buffer | null = null;
+  private opacityBuffer: Buffer | null = null;
   private model: Model | null = null;
 
   constructor(data: DataTable, options: WindOptions = {}) {
@@ -144,6 +147,7 @@ export class WindLayer implements Layer {
     this.velocities = new Float32Array(particleCount * 2);
     this.sizes = new Float32Array(particleCount);
     this.colors = new Float32Array(particleCount * 4);
+    this.opacities = new Float32Array(particleCount);
     this.ages = new Float32Array(particleCount);
     this.maxAges = new Float32Array(particleCount);
     for (let index = 0; index < particleCount; index++) {
@@ -167,6 +171,10 @@ export class WindLayer implements Layer {
       data: this.velocities,
       usage: Buffer.VERTEX | Buffer.COPY_DST,
     }));
+    this.opacityBuffer = this.resources.add(device.createBuffer({
+      data: this.opacities,
+      usage: Buffer.VERTEX | Buffer.COPY_DST,
+    }));
     this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: VERTEX,
@@ -177,6 +185,7 @@ export class WindLayer implements Layer {
         { name: 'a_velocity', stepMode: 'vertex', format: 'float32x2' },
         { name: 'a_size', stepMode: 'vertex', format: 'float32' },
         { name: 'a_color', stepMode: 'vertex', format: 'float32x4' },
+        { name: 'a_opacity', stepMode: 'vertex', format: 'float32' },
       ],
       vertexCount: this.positions.length / 2,
       attributes: {
@@ -184,6 +193,7 @@ export class WindLayer implements Layer {
         a_velocity: this.velocityBuffer,
         a_size: this.resources.add(device.createBuffer({ data: this.sizes })),
         a_color: this.resources.add(device.createBuffer({ data: this.colors })),
+        a_opacity: this.opacityBuffer,
       },
       parameters: OVER_BLEND,
     }));
@@ -210,6 +220,7 @@ export class WindLayer implements Layer {
     this.model = null;
     this.positionBuffer = null;
     this.velocityBuffer = null;
+    this.opacityBuffer = null;
     this.needsRedraw = false;
   }
 
@@ -221,10 +232,16 @@ export class WindLayer implements Layer {
     const delta = Math.min((now - this.lastFrame) / 1000, 0.05);
     this.lastFrame = now;
     for (let index = 0; index < this.positions.length / 2; index++) {
+      if (this.ages[index] < 0) {
+        this.ages[index] -= delta;
+        this.opacities[index] = Math.max(0, 1 + this.ages[index] / 0.8);
+        if (this.ages[index] <= -0.8) this.seedParticle(index);
+        continue;
+      }
       const offset = index * 2;
       const wind = sampleWind(this.field, this.positions[offset], this.positions[offset + 1]);
-      if (!wind || Math.hypot(wind[0], wind[1]) < 0.01 || this.ages[index] > this.maxAges[index]) {
-        this.seedParticle(index);
+      if (!wind || Math.hypot(wind[0], wind[1]) < 0.01) {
+        this.startFadeOut(index);
         continue;
       }
       const next = advectWind(
@@ -235,7 +252,7 @@ export class WindLayer implements Layer {
         this.speedFactor,
       );
       if (!next) {
-        this.seedParticle(index);
+        this.startFadeOut(index);
         continue;
       }
       this.velocities[offset] = next[0] - this.positions[offset];
@@ -243,9 +260,15 @@ export class WindLayer implements Layer {
       this.positions[offset] = next[0];
       this.positions[offset + 1] = next[1];
       this.ages[index] += delta;
+      this.opacities[index] = Math.max(
+        0,
+        Math.min(this.ages[index] / 0.3, (this.maxAges[index] - this.ages[index]) / 0.8),
+      );
+      if (this.ages[index] >= this.maxAges[index]) this.seedParticle(index);
     }
     this.positionBuffer?.write(this.positions);
     this.velocityBuffer?.write(this.velocities);
+    this.opacityBuffer?.write(this.opacities);
   }
 
   private seedParticle(index: number): void {
@@ -262,5 +285,10 @@ export class WindLayer implements Layer {
     this.velocities[offset] = direction ? direction[0] - this.positions[offset] : 0;
     this.velocities[offset + 1] = direction ? direction[1] - this.positions[offset + 1] : 0;
     this.ages[index] = 0;
+    this.opacities[index] = 0;
+  }
+
+  private startFadeOut(index: number): void {
+    this.ages[index] = Math.min(-1e-6, (this.opacities[index] - 1) * 0.8);
   }
 }

@@ -12,8 +12,18 @@ const data = tableFromGeoJSON({
     },
     {
       type: 'Feature',
-      geometry: { type: 'Point', coordinates: [117, 40] },
+      geometry: { type: 'Point', coordinates: [117, 39] },
       properties: { u: -3, v: 1, speed: 3 },
+    },
+    {
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [116, 40] },
+      properties: { u: 2, v: 2, speed: 3 },
+    },
+    {
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [117, 40] },
+      properties: { u: 3, v: 1, speed: 3 },
     },
   ],
 });

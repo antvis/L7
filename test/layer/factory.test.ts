@@ -80,9 +80,15 @@ describe('canonical LayerConfig factory', () => {
       id: 'wind-field',
       type: 'wind',
       data: {
-        ...points,
-        features: points.features.map((feature) => ({
-          ...feature,
+        type: 'FeatureCollection',
+        features: [
+          [100, 20],
+          [102, 20],
+          [100, 22],
+          [102, 22],
+        ].map((coordinates) => ({
+          type: 'Feature' as const,
+          geometry: { type: 'Point' as const, coordinates },
           properties: { u: 4, v: 2 },
         })),
       },

@@ -35,6 +35,28 @@ export function buildWindField(
     gridU[y * longitudes.length + x] = u[index];
     gridV[y * longitudes.length + x] = v[index];
   }
+  let hasCompleteCell = false;
+  for (let y = 0; y < latitudes.length - 1 && !hasCompleteCell; y++) {
+    for (let x = 0; x < longitudes.length - 1; x++) {
+      const indexes = [
+        y * longitudes.length + x,
+        y * longitudes.length + x + 1,
+        (y + 1) * longitudes.length + x,
+        (y + 1) * longitudes.length + x + 1,
+      ];
+      if (
+        indexes.every(
+          (index) => Number.isFinite(gridU[index]) && Number.isFinite(gridV[index]),
+        )
+      ) {
+        hasCompleteCell = true;
+        break;
+      }
+    }
+  }
+  if (!hasCompleteCell) {
+    throw new Error('[l7] wind 图层至少需要一个完整的 2×2 经纬网格');
+  }
   return {
     units: 'm/s',
     west: longitudes[0],

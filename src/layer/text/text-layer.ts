@@ -56,7 +56,7 @@ uniform vec4 u_outline;
 out vec4 fragColor;
 void main(void) {
   float d = texture(u_atlas, v_uv).r;
-  // tiny-sdf 1.x 编码：字形内值高，边缘在 255 × (1 - cutoff) / 255 = 0.75
+  // tiny-sdf 编码中字形内值高，当前 cutoff 使边缘位于 0.75
   float fill = smoothstep(0.65, 0.85, d);
   // 描边环：边缘外一圈（≈2px @atlas 字号），u_outline.a = 0 时退化为纯字面
   float ring = smoothstep(0.45, 0.75, d);

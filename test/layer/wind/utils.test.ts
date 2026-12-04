@@ -42,10 +42,27 @@ describe('wind field utils', () => {
 
   it('缺失网格值不参与插值', () => {
     const field = buildWindField(
-      positions,
-      new Float32Array([1, Number.NaN, 1, 1]),
-      new Float32Array([1, 1, 1, 1]),
+      new Float32Array([
+        100, 20,
+        102, 20,
+        104, 20,
+        100, 22,
+        102, 22,
+        104, 22,
+      ]),
+      new Float32Array([Number.NaN, 1, 1, 1, 1, 1]),
+      new Float32Array([1, 1, 1, 1, 1, 1]),
     );
     expect(sampleWind(field, 101, 21)).toBeNull();
+  });
+
+  it('没有完整插值单元时明确报错', () => {
+    expect(() =>
+      buildWindField(
+        new Float32Array([100, 20, 102, 22]),
+        new Float32Array([1, 1]),
+        new Float32Array([1, 1]),
+      ),
+    ).toThrow('2×2');
   });
 });
