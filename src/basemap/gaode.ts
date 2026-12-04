@@ -1,5 +1,11 @@
 import type { CameraState } from '../engine';
 import type { CameraProvider } from './camera-provider';
+import {
+  GaodeViewport,
+  type GaodeCustomCoords,
+  type GaodeLngLat,
+  type GaodePixel,
+} from './gaode-viewport';
 
 /**
  * AMap 与 maplibre 的瓦片像素口径差：同尺度下 AMap zoom 比 maplibre 大 1
@@ -7,7 +13,7 @@ import type { CameraProvider } from './camera-provider';
  */
 const ZOOM_OFFSET = 1;
 
-/** 外置高德 AMap.Map 实例的结构类型（事件 mapmove/zoomchange/rotatechange；旋转为 getRotation）。 */
+/** 外置高德 AMap.Map 实例的结构类型（旋转为 getRotation）。 */
 export interface GaodeInstance {
   getCenter(): { lng: number; lat: number };
   getZoom(): number;
@@ -16,19 +22,37 @@ export interface GaodeInstance {
   getContainer(): HTMLElement;
   on(event: string, listener: () => void): unknown;
   off(event: string, listener: () => void): unknown;
+  customCoords?: GaodeCustomCoords;
+  lngLatToContainer?(lngLat: [number, number]): GaodePixel;
+  containerToLngLat?(pixel: [number, number]): GaodeLngLat;
 }
 
 /** 高德底图实例的 CameraProvider 实现。 */
 export class GaodeCameraProvider implements CameraProvider {
   private readonly listeners = new Set<(state: CameraState) => void>();
-  private readonly events = ['mapmove', 'zoomchange', 'rotatechange'];
+  private readonly events = [
+    'mapmove',
+    'dragging',
+    'zoomchange',
+    'rotatechange',
+    'pitchchange',
+  ];
   private readonly onChange = (): void => {
     const state = this.getCameraState();
     for (const listener of this.listeners) listener(state);
   };
 
   constructor(readonly map: GaodeInstance) {
+    const custom = this.map.customCoords;
+    if (custom) {
+      const center = this.map.getCenter();
+      custom.setCenter(custom.lngLatsToCoords([[center.lng, center.lat]])[0]);
+    }
     for (const event of this.events) this.map.on(event, this.onChange);
+  }
+
+  createViewport(width: number, height: number, dpr: number): GaodeViewport {
+    return new GaodeViewport(this.map, this.getCameraState(), width, height, dpr);
   }
 
   getCameraState(): CameraState {

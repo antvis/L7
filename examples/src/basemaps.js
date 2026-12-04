@@ -6,13 +6,13 @@ import { tdtStyle } from '@antv/l7';
 const TDT_KEY = 'b72aa81ac2b3cae941d1eb213499e15e';
 
 /** maplibre 底图工厂：L7 把容器递进来，SDK 加载、样式、密钥仪式全在用户侧。 */
-export function maplibreBasemap({ style, center, zoom }) {
-  return (container) => new MapLibreMap({ container, style, center, zoom });
+export function maplibreBasemap(options) {
+  return (container) => new MapLibreMap({ container, ...options });
 }
 
 /** 天地图底图工厂（maplibre 合规栈：vec_w + cva_w）。 */
-export function tdtBasemap({ center, zoom }) {
-  return maplibreBasemap({ style: tdtStyle(TDT_KEY), center, zoom });
+export function tdtBasemap(options) {
+  return maplibreBasemap({ style: tdtStyle(TDT_KEY), ...options });
 }
 
 // 高德 dev/prod 双 key（https://console.amap.com）
@@ -23,7 +23,7 @@ const amapCredentials = import.meta.env.DEV
 let amapPromise = null;
 
 /** 高德 JS API 按需加载一次（L7 工厂允许返回 Promise）。 */
-export function gaodeBasemap({ center, zoom }) {
+export function gaodeBasemap(options) {
   return async (container) => {
     amapPromise ??= new Promise((resolve, reject) => {
       window._AMapSecurityConfig = { securityJsCode: amapCredentials.securityJsCode };
@@ -34,6 +34,6 @@ export function gaodeBasemap({ center, zoom }) {
       document.head.appendChild(s);
     });
     const AMap = await amapPromise;
-    return new AMap.Map(container, { zooms: [3, 20], center, zoom });
+    return new AMap.Map(container, { zooms: [3, 20], ...options });
   };
 }

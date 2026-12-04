@@ -13,4 +13,9 @@ export {
   RasterTileDemo,
   TextDemo,
   WindDemo,
+  MvtDemo,
+  CogDemo,
+  TripsDemo,
+  ColumnDemo,
+  TerrainDemo,
 } from './layer/index.js';

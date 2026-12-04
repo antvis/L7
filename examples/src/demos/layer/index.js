@@ -11,3 +11,8 @@ export { PolygonDemo } from './polygon.jsx';
 export { RasterTileDemo } from './raster-tile.jsx';
 export { TextDemo } from './text.jsx';
 export { WindDemo } from './wind.jsx';
+export { MvtDemo } from './mvt.jsx';
+export { CogDemo } from './cog.jsx';
+export { TripsDemo } from './trips.jsx';
+export { ColumnDemo } from './column.jsx';
+export { TerrainDemo } from './terrain.jsx';

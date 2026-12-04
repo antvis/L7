@@ -13,6 +13,11 @@ import { IconLayer, type IconOptions } from './icon';
 import { TextLayer, type TextOptions } from './text';
 import { MaskLayer, type MaskOptions } from './mask';
 import { RasterTileLayer, type RasterTileOptions } from './raster-tile';
+import { MvtLayer, type MvtOptions } from './mvt';
+import { CogLayer, type CogOptions } from './cog';
+import { TripsLayer, type TripsOptions } from './trips';
+import { ColumnLayer, type ColumnOptions } from './column';
+import { TerrainLayer, type TerrainData, type TerrainOptions } from './terrain';
 import {
   resolveData,
   type DataInput,
@@ -95,6 +100,28 @@ export type RasterTileLayerConfig = Omit<RasterTileOptions, 'id'> & IdentifiedLa
   type: 'raster-tile';
 };
 
+export type MvtLayerConfig = Omit<MvtOptions, 'id'> & IdentifiedLayerConfig & {
+  type: 'mvt';
+};
+
+export type CogLayerConfig = Omit<CogOptions, 'id'> & IdentifiedLayerConfig & {
+  type: 'cog';
+};
+
+export type TripsLayerConfig = Omit<TripsOptions, 'id'> & IdentifiedLayerConfig & {
+  type: 'trips';
+  data: DataInput;
+};
+
+export type ColumnLayerConfig = Omit<ColumnOptions, 'id'> & IdentifiedLayerConfig & {
+  type: 'column';
+  data: DataInput;
+};
+
+export type TerrainLayerConfig = Omit<TerrainOptions, 'id'> & IdentifiedLayerConfig & {
+  type: 'terrain';
+};
+
 /** UI、Schema 生成器与 AI 工具可直接消费的 canonical 类型清单。 */
 export const LAYER_TYPES = Object.freeze([
   'point',
@@ -111,6 +138,11 @@ export const LAYER_TYPES = Object.freeze([
   'text',
   'mask',
   'raster-tile',
+  'mvt',
+  'cog',
+  'trips',
+  'column',
+  'terrain',
 ] as const);
 
 export type LayerType = (typeof LAYER_TYPES)[number];
@@ -130,7 +162,12 @@ export type LayerConfig =
   | IconLayerConfig
   | TextLayerConfig
   | MaskLayerConfig
-  | RasterTileLayerConfig;
+  | RasterTileLayerConfig
+  | MvtLayerConfig
+  | CogLayerConfig
+  | TripsLayerConfig
+  | ColumnLayerConfig
+  | TerrainLayerConfig;
 
 export type JsonPrimitive = string | number | boolean | null;
 export type JsonValue = JsonPrimitive | JsonValue[] | { [key: string]: JsonValue };
@@ -253,6 +290,51 @@ export type MaskLayerSpec = Omit<MaskLayerConfig, 'data'> & {
 
 export type RasterTileLayerSpec = RasterTileLayerConfig;
 
+export type MvtLayerSpec = Omit<
+  SerializableInteraction<MvtLayerConfig>,
+  | 'getPointRadius'
+  | 'getPointColor'
+  | 'getLineWidth'
+  | 'getLineColor'
+  | 'getFillColor'
+> & {
+  getPointRadius?: SerializableAccessorValue<number>;
+  getPointColor?: SerializableAccessorValue<ColorValue>;
+  getLineWidth?: SerializableAccessorValue<number>;
+  getLineColor?: SerializableAccessorValue<ColorValue>;
+  getFillColor?: SerializableAccessorValue<ColorValue>;
+};
+
+export type CogLayerSpec = Omit<CogLayerConfig, 'data'> & { data: string };
+
+export type TripsLayerSpec = Omit<
+  SerializableInteraction<TripsLayerConfig>,
+  'data' | 'getTimestamps' | 'getWidth' | 'getColor'
+> & {
+  data: SerializableDataInput;
+  getTimestamps?: SerializableAccessorValue<number[]>;
+  getWidth?: SerializableAccessorValue<number>;
+  getColor?: SerializableAccessorValue<ColorValue>;
+};
+
+export type ColumnLayerSpec = Omit<
+  SerializableInteraction<ColumnLayerConfig>,
+  'data' | 'getElevation' | 'getRadius' | 'getFillColor'
+> & {
+  data: SerializableDataInput;
+  getElevation?: SerializableAccessorValue<number>;
+  getRadius?: SerializableAccessorValue<number>;
+  getFillColor?: SerializableAccessorValue<ColorValue>;
+};
+
+export type SerializableTerrainData = Omit<TerrainData, 'elevations'> & {
+  elevations: number[];
+};
+
+export type TerrainLayerSpec = Omit<TerrainLayerConfig, 'data'> & {
+  data: string | SerializableTerrainData;
+};
+
 /** AI / MCP / JSON 持久化使用；不允许函数、DataTable 或 Uint8Array。 */
 export type LayerSpec =
   | PointLayerSpec
@@ -268,7 +350,12 @@ export type LayerSpec =
   | IconLayerSpec
   | TextLayerSpec
   | MaskLayerSpec
-  | RasterTileLayerSpec;
+  | RasterTileLayerSpec
+  | MvtLayerSpec
+  | CogLayerSpec
+  | TripsLayerSpec
+  | ColumnLayerSpec
+  | TerrainLayerSpec;
 
 /** 配置 → 图层实例：只接受 canonical type，避免 AI 在别名之间摇摆。 */
 export async function createLayer(config: LayerConfig): Promise<Layer> {
@@ -317,6 +404,21 @@ export async function createLayer(config: LayerConfig): Promise<Layer> {
     }
     case 'raster-tile': {
       return new RasterTileLayer(config);
+    }
+    case 'mvt': {
+      return new MvtLayer(config);
+    }
+    case 'cog': {
+      return new CogLayer(config);
+    }
+    case 'trips': {
+      return new TripsLayer(await resolveData(config.data), config);
+    }
+    case 'column': {
+      return new ColumnLayer(await resolveData(config.data), config);
+    }
+    case 'terrain': {
+      return new TerrainLayer(config);
     }
   }
   throw new Error(

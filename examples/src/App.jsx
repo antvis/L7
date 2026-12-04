@@ -16,6 +16,11 @@ import {
   RasterTileDemo,
   TextDemo,
   WindDemo,
+  MvtDemo,
+  CogDemo,
+  TripsDemo,
+  ColumnDemo,
+  TerrainDemo,
 } from './demos/index.js';
 
 const DEMOS = [
@@ -35,6 +40,11 @@ const DEMOS = [
   { hash: '#/text', label: 'text', group: '图层', Component: TextDemo },
   { hash: '#/mask', label: 'mask', group: '图层', Component: MaskDemo },
   { hash: '#/raster-tile', label: 'raster-tile', group: '图层', Component: RasterTileDemo },
+  { hash: '#/mvt', label: 'mvt', group: '图层', Component: MvtDemo },
+  { hash: '#/cog', label: 'cog', group: '图层', Component: CogDemo },
+  { hash: '#/trips', label: 'trips', group: '图层', Component: TripsDemo },
+  { hash: '#/column', label: 'column', group: '图层', Component: ColumnDemo },
+  { hash: '#/terrain', label: 'terrain', group: '图层', Component: TerrainDemo },
 ];
 
 export function App() {
@@ -65,7 +75,7 @@ export function App() {
         ))}
       </nav>
       <main className="min-h-0 flex-1">
-        <Component />
+        <Component key={hash} />
       </main>
     </div>
   );

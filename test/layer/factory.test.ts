@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { createLayer, LAYER_TYPES } from '../../src/layer/factory';
 import { ArcLayer } from '../../src/layer/arc';
 import { WindLayer } from '../../src/layer/wind';
+import { ColumnLayer } from '../../src/layer/column';
+import { TripsLayer } from '../../src/layer/trips';
 
 const points = {
   type: 'FeatureCollection' as const,
@@ -44,6 +46,11 @@ describe('canonical LayerConfig factory', () => {
       'text',
       'mask',
       'raster-tile',
+      'mvt',
+      'cog',
+      'trips',
+      'column',
+      'terrain',
     ]);
     expect(Object.isFrozen(LAYER_TYPES)).toBe(true);
   });
@@ -106,6 +113,30 @@ describe('canonical LayerConfig factory', () => {
     });
     expect(heatmap.id).toBe('density');
     expect(heatmap.pickable).toBe(false);
+  });
+
+  it('动态与 3D 配置创建对应图层', async () => {
+    const trips = await createLayer({
+      id: 'trips',
+      type: 'trips',
+      data: {
+        type: 'FeatureCollection',
+        features: [
+          {
+            geometry: { type: 'LineString', coordinates: [[100, 20], [110, 30]] },
+            properties: { timestamps: [0, 1] },
+          },
+        ],
+      },
+    });
+    const column = await createLayer({
+      id: 'columns',
+      type: 'column',
+      data: points,
+      getElevation: { field: 'value' },
+    });
+    expect(trips).toBeInstanceOf(TripsLayer);
+    expect(column).toBeInstanceOf(ColumnLayer);
   });
 
   it('运行时拒绝缺失 id 或未知 type 的 AI/JSON 配置', async () => {

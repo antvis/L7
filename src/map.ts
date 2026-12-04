@@ -132,12 +132,14 @@ export class Map {
 
   private readonly render = (): void => {
     const renderer = this.renderer!;
-    const viewport = new WebMercatorViewport(
-      this.provider!.getCameraState(),
-      this.canvas.width,
-      this.canvas.height,
-      this.dpr,
-    );
+    const viewport = this.provider!.createViewport
+      ? this.provider!.createViewport(this.canvas.width, this.canvas.height, this.dpr)
+      : new WebMercatorViewport(
+          this.provider!.getCameraState(),
+          this.canvas.width,
+          this.canvas.height,
+          this.dpr,
+        );
     this.viewport = viewport;
     renderer.render((renderPass) => {
       for (const layer of this.layers) if (layer.visible) layer.draw(renderPass, viewport);

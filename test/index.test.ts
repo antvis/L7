@@ -2,9 +2,14 @@ import { describe, it, expect } from 'vitest';
 import {
   ArcLayer,
   BitmapLayer,
+  CogLayer,
+  ColumnLayer,
   LAYER_TYPES,
+  MvtLayer,
   PolygonLayer,
   RasterTileLayer,
+  TerrainLayer,
+  TripsLayer,
   WindLayer,
   version,
 } from '../src/index';
@@ -21,5 +26,10 @@ describe('index', () => {
     expect(WindLayer).toBeDefined();
     expect(BitmapLayer).toBeDefined();
     expect(RasterTileLayer).toBeDefined();
+    expect(MvtLayer).toBeDefined();
+    expect(CogLayer).toBeDefined();
+    expect(TripsLayer).toBeDefined();
+    expect(ColumnLayer).toBeDefined();
+    expect(TerrainLayer).toBeDefined();
   });
 });
