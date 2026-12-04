@@ -1,0 +1,19 @@
+examples/src/demos/map/globe.jsx
+  s_cb9dfe9e9293e9::t_1b7be36e2dab1f 3,15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "564e80b42a0a63fee47cea98b85f9d2a277f6d27",
+  "prompts": {},
+  "sessions": {
+    "s_cb9dfe9e9293e9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2415a-4d01-7663-8082-377c12e8cce2",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
