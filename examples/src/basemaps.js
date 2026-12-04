@@ -3,16 +3,41 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { tdtStyle } from '@antv/l7';
 
 // 2.x 仓库公开示例所用的天地图公共 key（浏览器端权限）
-const TDT_KEY = 'b72aa81ac2b3cae941d1eb213499e15e';
+const TDT_KEY = import.meta.env.VITE_TDT_TOKEN || 'b72aa81ac2b3cae941d1eb213499e15e';
 
 /** maplibre 底图工厂：L7 把容器递进来，SDK 加载、样式、密钥仪式全在用户侧。 */
 export function maplibreBasemap(options) {
   return (container) => new MapLibreMap({ container, ...options });
 }
 
-/** 天地图底图工厂（maplibre 合规栈：vec_w + cva_w）。 */
-export function tdtBasemap(options) {
-  return maplibreBasemap({ style: tdtStyle(TDT_KEY), ...options });
+/** Mapbox GL 与 maplibre 同族，直接复用 L7 的 MapLibreCameraProvider。 */
+export function mapboxBasemap(accessToken, options) {
+  return async (container) => {
+    const [{ Map: MapboxMap }] = await Promise.all([
+      import('mapbox-gl'),
+      import('mapbox-gl/dist/mapbox-gl.css'),
+    ]);
+    return new MapboxMap({ container, accessToken, ...options });
+  };
+}
+
+/** 天地图底图工厂（maplibre 合规栈）。 */
+export function tdtBasemap(options, type = 'vector') {
+  return maplibreBasemap({ style: tdtStyle(TDT_KEY, type), ...options });
+}
+
+/** 本地 XYZ / 内网 WMTS 等栅格瓦片底图。 */
+export function rasterBasemap(source, options) {
+  return maplibreBasemap({
+    style: {
+      version: 8,
+      sources: {
+        basemap: { ...source, type: 'raster' },
+      },
+      layers: [{ id: 'basemap', type: 'raster', source: 'basemap' }],
+    },
+    ...options,
+  });
 }
 
 // 高德 dev/prod 双 key（https://console.amap.com）

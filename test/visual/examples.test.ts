@@ -54,7 +54,6 @@ describe.sequential('visual regression', () => {
     );
     await example.waitFor();
     const actual = await example.screenshot({ animations: 'disabled' });
-
     expect(actual).toMatchScreenshot(`${name}.png`, {
       maxDiffPixelRatio: 0.001,
     });

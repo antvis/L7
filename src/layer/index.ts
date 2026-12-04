@@ -44,9 +44,16 @@ export {
   type ModelOptions,
   type ModelPrimitiveData,
 } from './model';
+export {
+  PointCloudLayer,
+  type PointCloudData,
+  type PointCloudOptions,
+} from './point-cloud';
 export type {
   LayerType,
   LayerConfig,
+  LayerUpdate,
+  LayerDataInput,
   JsonPrimitive,
   JsonValue,
   SerializableFeature,
@@ -73,6 +80,7 @@ export type {
   ColumnLayerConfig,
   TerrainLayerConfig,
   ModelLayerConfig,
+  PointCloudLayerConfig,
   PointLayerSpec,
   LineLayerSpec,
   ArcLayerSpec,
@@ -95,6 +103,8 @@ export type {
   SerializableTerrainImageData,
   TerrainLayerSpec,
   ModelLayerSpec,
+  SerializablePointCloudData,
+  PointCloudLayerSpec,
 } from './factory';
 export { createLayer, LAYER_TYPES } from './factory';
 export type {

@@ -7,7 +7,7 @@
 | 类型 | 用途 | 允许的数据 | 允许函数 |
 | --- | --- | --- | --- |
 | `LayerConfig` | TypeScript / JavaScript 运行时 | URL、GeoJSON、`Uint8Array`、`DataTable`、图层专用栅格对象 | 是，`get*` accessor 与事件回调均可 |
-| `LayerSpec` | AI、JSON、MCP、持久化 | URL、JSON-safe GeoJSON / DEM 网格 | 否，只允许常量和 `ChannelSpec` |
+| `LayerSpec` | AI、JSON、MCP、持久化 | URL、JSON-safe GeoJSON / DEM / PointCloud 数据 | 否，只允许常量和 `ChannelSpec` |
 
 配置式 API 的 `id` 必填且必须非空。`type` 只接受下表中的 canonical 值；旧值如 `scatter`、`fill`、`heat`、`image`、`raster` 不再进入 `LayerConfig`，避免模型或用户在多个别名之间摇摆。
 
@@ -57,7 +57,7 @@ await map.addLayer(layer);
 | `onHover` | `(info \| null) => void` | — | 仅 `LayerConfig`；移出或图层被移除时收到 `null` |
 | `onClick` | `(info) => void` | — | 仅 `LayerConfig` |
 
-`map.addLayer()` 返回 `Promise<Layer>`，并按调用顺序串行构建。重复 `id`、数据解析失败或资源加载失败都会通过 Promise 抛给调用方。可通过 `map.getLayer(id)` 查询，通过 `map.removeLayer(id)` 销毁并移除。
+`map.addLayer()` 返回 `Promise<Layer>`，并按调用顺序串行构建。重复 `id`、数据解析失败或资源加载失败都会通过 Promise 抛给调用方。可通过 `map.getLayer(id)` 查询，通过 `map.removeLayer(id)` 销毁并移除。配置式图层可通过 `map.updateLayer(id, patch)` 或 `map.setData(id, data)` 更新；新实例构建成功后才在原顺序位置替换旧实例。
 
 ## 3. Canonical 图层表
 
@@ -83,6 +83,7 @@ await map.addLayer(layer);
 | `column` | `ColumnLayer` | `data`（Point） | `getElevation`、`getRadius`、`getFillColor`；高度/半宽为米 | 支持 |
 | `terrain` | `TerrainLayer` | `data`（WGS84 DEM COG URL 或规则高程网格） | `image`、`elevationScale`、`maxSize`、`color` | 不支持 |
 | `model` | `SimpleMeshLayer` / `ScenegraphLayer` | `data`（glTF/GLB URL 或运行时 `ModelData`）、`coordinates` | `scale`、`rotation`、`color`、`animation` | 不支持 |
+| `point-cloud` | `PointCloudLayer` | `data`（`PointCloudData` 或 PLY/LAS/LAZ URL）、`coordinates` | `pointSize`、`color`、`lod` | 不支持 |
 
 尺寸名称显式携带单位：`radiusPixels`、`cellSizeMeters`、`radiusMeters`、`clusterRadiusPixels`。Point 的 `getRadius`、Icon/Text 的 `getSize`、Line/Trips 的 `getWidth` 为 CSS 像素；Column 的 `getRadius` 和 `getElevation` 为米。
 
@@ -95,6 +96,8 @@ await map.addLayer(layer);
 `TripsLayer` v1 仅支持 LineString，`getTimestamps` 返回值长度必须与路径点数一致，端点与转折使用内置的连续线样式。`ColumnLayer` v1 使用方柱。`TerrainLayer` v1 使用 DEM 网格和坡面阴影，可通过 `image` 传入 URL/data URL 或已解码 RGBA 像素进行影像贴地；多级地形瓦片和更复杂光照留待后续。
 
 `ModelLayer` 支持 glTF 2.0/GLB URL/data URL，以及运行时直接传入三角网格 `ModelData`。glTF 模型由 luma.gl 场景图应用节点变换和材质，通过 `coordinates`、`scale`、`rotation` 锚定到地图。配置 `animation` 为 glTF 中的片段名即可循环播放，支持骨骼蒙皮。省略 `animation` 时显示静态姿态。JSON-safe `ModelLayerSpec` 的 `data` 仅接受字符串 URL。拾取留待后续。
+
+`PointCloudLayer` 使用锚点附近的东、北、上 XYZ 米制坐标。内存数据提供 `positions` 与可选的逐点 RGB/RGBA 字节颜色；URL 支持 PLY、LAS 和 LAZ，浏览器中由 loaders.gl Worker 解析，并把文件水平包围盒中心与最低高程对齐到 `coordinates`。`lod: true` 启用固定 200 米空间分块，并根据投影比例和离屏距离选择简化点数。v1 不提供拾取、CRS 自动转换和网络分块流式加载。
 
 ## 4. Accessor 与声明式通道
 
@@ -156,4 +159,4 @@ type FieldChannel<T> = {
 | `url` + `coordinates` | `image` + `bounds` |
 | `tiles` + `cacheSize` | `data` + `maxCacheSize` |
 
-类式 API 的类名与配置 `type` 一一对应，例如 `ArcLayer`、`WindLayer`、`MvtLayer`、`CogLayer`、`TripsLayer`、`ColumnLayer`、`TerrainLayer`、`ModelLayer`。配置式 API 只使用 canonical `type`。
+类式 API 的类名与配置 `type` 一一对应，例如 `ArcLayer`、`WindLayer`、`MvtLayer`、`CogLayer`、`TripsLayer`、`ColumnLayer`、`TerrainLayer`、`ModelLayer`、`PointCloudLayer`。配置式 API 只使用 canonical `type`。

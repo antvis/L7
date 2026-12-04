@@ -5,7 +5,14 @@ import {
   type MapInput,
 } from './basemap';
 import { WebGLRenderer, WebMercatorViewport } from './engine';
-import { createLayer, type LayerConfig, type Layer, type PickInfo } from './layer';
+import {
+  createLayer,
+  type LayerConfig,
+  type LayerDataInput,
+  type LayerUpdate,
+  type Layer,
+  type PickInfo,
+} from './layer';
 import { eventPixel, getProperties, isLayer, resolveContainer } from './utils';
 
 export interface MapOptions {
@@ -31,6 +38,7 @@ export class Map {
   private readonly container: HTMLElement;
   private readonly canvas: HTMLCanvasElement;
   private readonly layers: Layer[] = [];
+  private readonly layerConfigs = new globalThis.Map<string, LayerConfig>();
   private readonly detach: (() => void)[] = [];
   private readonly mapInput: MapInput | undefined;
   private provider: CameraProvider | null = null;
@@ -213,6 +221,9 @@ export class Map {
         throw new Error('[l7] Map 已销毁，不能添加图层');
       }
       this.layers.push(layer);
+      if (!isLayer(layerOrConfig)) {
+        this.layerConfigs.set(layer.id, { ...layerOrConfig });
+      }
       this.dirty = true;
       return layer;
     });
@@ -227,10 +238,67 @@ export class Map {
     return this.layers.find((layer) => layer.id === id);
   }
 
+  /** 更新配置式图层：新实例构建成功后在原顺序位置替换。 */
+  updateLayer(id: string, patch: LayerUpdate): Promise<Layer> {
+    const task = this.layerQueue.then(async () => {
+      await this.readyPromise;
+      if (this.destroyed) throw new Error('[l7] Map 已销毁，不能更新图层');
+      const previous = this.layers.find((layer) => layer.id === id);
+      if (!previous) throw new Error(`[l7] 图层不存在：${id}`);
+      const current = this.layerConfigs.get(id);
+      if (!current) throw new Error('[l7] 类式图层不支持 updateLayer，请移除后重新添加');
+      const config = {
+        ...current,
+        ...patch,
+        id: current.id,
+        type: current.type,
+      } as LayerConfig;
+      const layer = await createLayer(config);
+      if (this.destroyed) {
+        layer.destroy();
+        throw new Error('[l7] Map 已销毁，不能更新图层');
+      }
+      const controller = new AbortController();
+      this.layerBuilds.add(controller);
+      try {
+        await layer.build(this.renderer!.device, controller.signal);
+      } catch (error) {
+        layer.destroy();
+        throw error;
+      } finally {
+        this.layerBuilds.delete(controller);
+      }
+      const index = this.layers.indexOf(previous);
+      if (this.destroyed || index < 0) {
+        layer.destroy();
+        throw new Error('[l7] 图层更新完成前已被移除');
+      }
+      if (this.hovered?.layer === previous) {
+        previous.onHover?.(null);
+        this.hovered = null;
+      }
+      this.layers[index] = layer;
+      this.layerConfigs.set(id, config);
+      previous.destroy();
+      this.dirty = true;
+      return layer;
+    });
+    this.layerQueue = task.then(
+      () => undefined,
+      () => undefined,
+    );
+    return task;
+  }
+
+  setData(id: string, data: LayerDataInput): Promise<Layer> {
+    return this.updateLayer(id, { data } as LayerUpdate);
+  }
+
   removeLayer(id: string): boolean {
     const index = this.layers.findIndex((layer) => layer.id === id);
     if (index < 0) return false;
     const [layer] = this.layers.splice(index, 1);
+    this.layerConfigs.delete(id);
     if (this.hovered?.layer === layer) {
       layer.onHover?.(null);
       this.hovered = null;
@@ -288,6 +356,7 @@ export class Map {
     }
     for (const layer of this.layers) layer.destroy();
     this.layers.length = 0;
+    this.layerConfigs.clear();
     this.renderer?.device.destroy();
     // 底图实例归用户所有，L7 不销毁
     this.canvas.remove();

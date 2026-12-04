@@ -1,3 +1,5 @@
 export { PointGaodeDemo } from './point-gaode.jsx';
+export { PointMapboxDemo } from './point-mapbox.jsx';
 export { PointMapLibreDemo } from './point-maplibre.jsx';
-export { PointTdtDemo } from './point-tdt.jsx';
+export { PointOfflineDemo } from './point-offline.jsx';
+export { PointTdtDemo, PointTdtImageDemo, PointTdtTerrainDemo } from './point-tdt.jsx';

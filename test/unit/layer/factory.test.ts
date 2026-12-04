@@ -5,6 +5,7 @@ import { WindLayer } from '../../../src/layer/wind';
 import { ColumnLayer } from '../../../src/layer/column';
 import { TripsLayer } from '../../../src/layer/trips';
 import { ModelLayer } from '../../../src/layer/model';
+import { PointCloudLayer } from '../../../src/layer/point-cloud';
 
 const points = {
   type: 'FeatureCollection' as const,
@@ -53,6 +54,7 @@ describe('canonical LayerConfig factory', () => {
       'column',
       'terrain',
       'model',
+      'point-cloud',
     ]);
     expect(Object.isFrozen(LAYER_TYPES)).toBe(true);
   });
@@ -150,6 +152,17 @@ describe('canonical LayerConfig factory', () => {
       scale: 100,
     });
     expect(layer).toBeInstanceOf(ModelLayer);
+  });
+
+  it('point-cloud 创建单 buffer 点云图层', async () => {
+    const layer = await createLayer({
+      id: 'lidar',
+      type: 'point-cloud',
+      data: { positions: [0, 0, 0, 1, 2, 3] },
+      coordinates: [121.5, 31.2],
+    });
+    expect(layer).toBeInstanceOf(PointCloudLayer);
+    expect(layer.id).toBe('lidar');
   });
 
   it('运行时拒绝缺失 id 或未知 type 的 AI/JSON 配置', async () => {
