@@ -62,9 +62,9 @@ export function App() {
   const { Component } = DEMOS.find((d) => d.hash === hash) ?? DEMOS[0];
   return (
     <div className="flex h-screen flex-col">
-      <nav className="flex h-8 flex-none items-center gap-4 border-b border-neutral-200 bg-neutral-50 px-3 text-xs">
+      <nav className="flex min-h-8 flex-none flex-wrap items-center gap-x-4 gap-y-1 border-b border-neutral-200 bg-neutral-50 px-3 py-1 text-xs whitespace-nowrap">
         {['底图', '图层'].map((group) => (
-          <span key={group} className="flex items-center gap-2">
+          <span key={group} className="flex max-w-full flex-wrap items-center gap-x-2 gap-y-1">
             <span className="text-neutral-400">{group}</span>
             {DEMOS.filter((d) => d.group === group).map((d) => (
               <a
