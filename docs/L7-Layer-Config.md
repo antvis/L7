@@ -82,7 +82,7 @@ await map.addLayer(layer);
 | `trips` | `TripsLayer` | `data`（LineString）、`getTimestamps` | `getWidth`、`getColor`、`trailLength`、`speed`、`currentTime` | 支持 |
 | `column` | `ColumnLayer` | `data`（Point） | `getElevation`、`getRadius`、`getFillColor`；高度/半宽为米 | 支持 |
 | `terrain` | `TerrainLayer` | `data`（WGS84 DEM COG URL 或规则高程网格） | `image`、`elevationScale`、`maxSize`、`color` | 不支持 |
-| `model` | `SimpleMeshLayer` / `ScenegraphLayer` | `data`（glTF/GLB URL 或运行时 `ModelData`）、`coordinates` | `scale`、`rotation`、`color` | 不支持 |
+| `model` | `SimpleMeshLayer` / `ScenegraphLayer` | `data`（glTF/GLB URL 或运行时 `ModelData`）、`coordinates` | `scale`、`rotation`、`color`、`animation` | 不支持 |
 
 尺寸名称显式携带单位：`radiusPixels`、`cellSizeMeters`、`radiusMeters`、`clusterRadiusPixels`。Point 的 `getRadius`、Icon/Text 的 `getSize`、Line/Trips 的 `getWidth` 为 CSS 像素；Column 的 `getRadius` 和 `getElevation` 为米。
 
@@ -94,7 +94,7 @@ await map.addLayer(layer);
 
 `TripsLayer` v1 仅支持 LineString，`getTimestamps` 返回值长度必须与路径点数一致，端点与转折使用内置的连续线样式。`ColumnLayer` v1 使用方柱。`TerrainLayer` v1 使用 DEM 网格和坡面阴影，可通过 `image` 传入 URL/data URL 或已解码 RGBA 像素进行影像贴地；多级地形瓦片和更复杂光照留待后续。
 
-`ModelLayer` v1 支持 glTF/GLB URL/data URL，以及运行时直接传入三角网格 `ModelData`；会应用 glTF 节点变换和材质 `baseColorFactor`，并通过 `coordinates`、`scale`、`rotation` 锚定到地图。当前只支持 TRIANGLES，不加载纹理/PBR 材质，不支持动画、骨骼和拾取。JSON-safe `ModelLayerSpec` 的 `data` 仅接受字符串 URL。
+`ModelLayer` 支持 glTF 2.0/GLB URL/data URL，以及运行时直接传入三角网格 `ModelData`。glTF 模型由 luma.gl 场景图应用节点变换和材质，通过 `coordinates`、`scale`、`rotation` 锚定到地图。配置 `animation` 为 glTF 中的片段名即可循环播放，支持骨骼蒙皮。省略 `animation` 时显示静态姿态。JSON-safe `ModelLayerSpec` 的 `data` 仅接受字符串 URL。拾取留待后续。
 
 ## 4. Accessor 与声明式通道
 

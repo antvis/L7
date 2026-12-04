@@ -1,0 +1,94 @@
+import { load } from '@loaders.gl/core';
+import { GLTFLoader } from '@loaders.gl/gltf';
+import type { Device, RenderPass } from '@luma.gl/core';
+import { ModelNode, type Material } from '@luma.gl/engine';
+import { createScenegraphsFromGLTF, postProcessGLTF, type GLTFWithBuffers } from '@luma.gl/engine/gltf';
+import { Matrix4 } from '@math.gl/core/matrix';
+import { lngLatToWorld, MAX_LATITUDE } from '@math.gl/geospatial/web-mercator';
+import type { WebMercatorViewport } from '../../engine';
+import type { RGBA } from './attributes';
+import { OVER_BLEND } from './blend';
+import { modelDataToGLTF, type ModelData } from './model';
+
+export interface ModelSceneOptions {
+  coordinates: [number, number, number];
+  rotation: [number, number, number];
+  scale: [number, number, number];
+  color: RGBA;
+  animation?: string;
+}
+
+/** 将 luma.gl glTF 场景放入地图的投影视口。 */
+export async function loadModelScene(
+  device: Device,
+  input: string | ModelData,
+  options: ModelSceneOptions,
+  signal?: AbortSignal,
+) {
+  const source = typeof input === 'string'
+    ? await load(input, GLTFLoader, { core: { fetch: { signal } } }) as GLTFWithBuffers
+    : modelDataToGLTF(input);
+  signal?.throwIfAborted();
+  const gltf = postProcessGLTF(source);
+  const { animation } = options;
+  if (animation && !gltf.animations.some(({ name }) => name === animation)) {
+    throw new Error(`[l7] glTF 动画不存在：${animation}`);
+  }
+  const { scenes, animator, destroy } = createScenegraphsFromGLTF(device, gltf, {
+    modelOptions: { parameters: { ...OVER_BLEND, depthFormat: 'depth24plus-stencil8' } },
+  });
+  const root = scenes[source.json.scene ?? 0];
+  if (animation) animator.selectClip(animation);
+  const start = performance.now();
+  const [longitude, latitude, altitude] = options.coordinates;
+  const [x, y] = lngLatToWorld([longitude, Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, latitude))]);
+  const [rx, ry, rz] = options.rotation;
+  const transform = new Matrix4().rotateX(Math.PI / 2).rotateZ(rz).rotateY(ry).rotateX(rx).scale(options.scale);
+  const materials = new Set<Material>();
+  root.traverse((node) => {
+    if (!(node instanceof ModelNode)) return;
+    if (node.model.material) materials.add(node.model.material);
+    node.model.shaderInputs.setProps({
+      lighting: {
+        useByteColors: false,
+        lights: [
+          { type: 'ambient', color: [1, 1, 1], intensity: 0.55 },
+          { type: 'directional', color: [1, 1, 1], direction: [0.45, -0.65, -1], intensity: 1 },
+        ],
+      },
+    });
+  });
+  for (const material of materials) {
+    const color = material.shaderInputs.getUniformValues().pbrMaterial.baseColorFactor as RGBA;
+    material.setProps({ pbrMaterial: { baseColorFactor: color.map((channel, i) => channel * options.color[i]) } });
+  }
+
+  return {
+    draw(renderPass: RenderPass, viewport: WebMercatorViewport) {
+      if (animation) animator.setTime(performance.now() - start);
+      const units = viewport.unitsPerMeter;
+      const worldX = x - Math.round((x - viewport.centerWorld[0]) / 512) * 512;
+      // 光照计算使用以模型锚点为原点的米制坐标，避免墨卡托坐标舍入影响几何法线。
+      const projection = new Matrix4(viewport.viewProjectionMatrix)
+        .translate([worldX, y, altitude * units])
+        .scale(units);
+      // 透视投影把相机原点映射到 clip-space 的 [0, 0, z, 0]。
+      const eye = projection.clone().invert().transform([0, 0, 1, 0]);
+      const camera = [eye[0] / eye[3], eye[1] / eye[3], eye[2] / eye[3]];
+      root.traverse((node, { worldMatrix }) => {
+        if (!(node instanceof ModelNode)) return;
+        const modelMatrix = worldMatrix.clone().multiplyRight(node.matrix);
+        node.model.shaderInputs.setProps({
+          pbrProjection: {
+            modelMatrix,
+            modelViewProjectionMatrix: projection.clone().multiplyRight(modelMatrix),
+            normalMatrix: modelMatrix.clone().invert().transpose(),
+            camera,
+          },
+        });
+        node.draw(renderPass);
+      }, { worldMatrix: transform });
+    },
+    destroy,
+  };
+}

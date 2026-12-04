@@ -67,8 +67,7 @@ export { toNumberArray } from './trips';
 export type { MvtFeatureGroups } from './mvt';
 export { decodeMvtTile } from './mvt';
 
-export type { ModelData, ModelPrimitive, ModelPrimitiveData } from './model';
-export { loadModelPrimitives, modelPrimitivesFromGLTF } from './model';
+export type { ModelData, ModelPrimitiveData } from './model';
 
 export type { QuadCoordinates, BitmapBounds } from './quad';
 export { boundsToCoordinates, buildImageQuad, QUAD_VERTEX, QUAD_FRAGMENT } from './quad';
