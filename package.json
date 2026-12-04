@@ -27,11 +27,17 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/earcut": "^3.0.0",
+    "@types/pngjs": "^6.0.5",
     "@types/supercluster": "^7.1.3",
     "eslint": "^10.16.0",
+    "maplibre-gl": "^6.20.0",
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.65.2",
+    "pngjs": "^7.0.0",
     "tsup": "^8.0.0",
     "typescript": "^5.0.0",
     "typescript-eslint": "^8.74.0",
+    "vite": "^7.3.8",
     "vitest": "^3.0.0"
   },
   "dependencies": {
