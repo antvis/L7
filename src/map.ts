@@ -43,6 +43,7 @@ export class Map {
   private dpr = 1;
   private readonly readyPromise: Promise<void>;
   private layerQueue: Promise<void> = Promise.resolve();
+  private readonly layerBuilds = new Set<AbortController>();
 
   constructor(options: MapOptions) {
     this.mapInput = options.map;
@@ -175,7 +176,16 @@ export class Map {
         layer.destroy();
         throw new Error('[l7] Map 已销毁，不能添加图层');
       }
-      await layer.build(this.renderer!.device);
+      const controller = new AbortController();
+      this.layerBuilds.add(controller);
+      try {
+        await layer.build(this.renderer!.device, controller.signal);
+      } catch (error) {
+        layer.destroy();
+        throw error;
+      } finally {
+        this.layerBuilds.delete(controller);
+      }
       if (this.destroyed) {
         layer.destroy();
         throw new Error('[l7] Map 已销毁，不能添加图层');
@@ -236,6 +246,8 @@ export class Map {
     if (this.destroyed) return;
     this.destroyed = true;
     cancelAnimationFrame(this.frameId);
+    for (const controller of this.layerBuilds) controller.abort();
+    this.layerBuilds.clear();
     for (const fn of this.detach) fn();
     this.detach.length = 0;
     this.provider?.offCameraChange(this.onCameraChange);

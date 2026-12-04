@@ -40,17 +40,23 @@ export function visibleTiles(viewport: WebMercatorViewport, maxZoom = 22): Tile[
     [viewport.width, viewport.height],
   ]) {
     const [lng, lat] = viewport.unproject([px, py]);
-    west = Math.min(west, Math.max(-180, Math.min(180, lng)));
-    east = Math.max(east, Math.max(-180, Math.min(180, lng)));
+    west = Math.min(west, lng);
+    east = Math.max(east, lng);
     south = Math.min(south, Math.max(-MERCATOR_MAX_LAT, Math.min(MERCATOR_MAX_LAT, lat)));
     north = Math.max(north, Math.max(-MERCATOR_MAX_LAT, Math.min(MERCATOR_MAX_LAT, lat)));
   }
-  const x0 = Math.max(0, Math.floor(((west + 180) / 360) * n) - 1);
-  const x1 = Math.min(n - 1, Math.floor(((east + 180) / 360) * n) + 1);
   const y0 = Math.max(0, Math.floor(latToRow(north, n)) - 1);
   const y1 = Math.min(n - 1, Math.floor(latToRow(south, n)) + 1);
+  const columns = new Set<number>();
+  if (east - west >= 360) {
+    for (let x = 0; x < n; x++) columns.add(x);
+  } else {
+    const x0 = Math.floor(((west + 180) / 360) * n) - 1;
+    const x1 = Math.floor(((east + 180) / 360) * n) + 1;
+    for (let x = x0; x <= x1; x++) columns.add(((x % n) + n) % n);
+  }
   const tiles: Tile[] = [];
-  for (let x = x0; x <= x1; x++) {
+  for (const x of columns) {
     for (let y = y0; y <= y1; y++) tiles.push({ z, x, y });
   }
   return tiles;

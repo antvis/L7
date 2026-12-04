@@ -14,6 +14,7 @@ import {
   resolveVisible,
 } from '../utils';
 import { DEFAULT_RAMP, buildColorizeFragment } from './ramp';
+import { ResourceTracker } from '../utils/resource-tracker';
 
 // 密度累积：高斯样点相加写入离屏 fbo 的 R 通道
 const SPLAT_VERTEX = `#version 300 es
@@ -80,6 +81,8 @@ export class HeatmapLayer implements Layer {
   private readonly intensity: number;
   private readonly opacity: number;
   private readonly colorizeFragment: string;
+  private readonly splatResources = new ResourceTracker();
+  private readonly targetResources = new ResourceTracker();
   private device: Device | null = null;
   private fbo: Framebuffer | null = null;
   private splatModel: Model | null = null;
@@ -98,9 +101,13 @@ export class HeatmapLayer implements Layer {
   }
 
   build(device: Device): void {
+    this.splatResources.destroy();
+    this.targetResources.destroy();
+    this.fbo = null;
+    this.colorizeModel = null;
     this.device = device;
     if (this.positions.length === 0) return;
-    this.splatModel = new Model(device, {
+    this.splatModel = this.splatResources.add(new Model(device, {
       id: `${this.id}-splat`,
       vs: SPLAT_VERTEX,
       fs: SPLAT_FRAGMENT,
@@ -111,8 +118,8 @@ export class HeatmapLayer implements Layer {
       ],
       vertexCount: this.positions.length / 2,
       attributes: {
-        a_pos: device.createBuffer({ data: this.positions }),
-        a_weight: device.createBuffer({ data: this.weights }),
+        a_pos: this.splatResources.add(device.createBuffer({ data: this.positions })),
+        a_weight: this.splatResources.add(device.createBuffer({ data: this.weights })),
       },
       // 累积通道：加法混合。luma 只有显式传 operation 才会设置 blendFunc，
       // 缺省时落在 WebGL 默认 (SRC_ALPHA, 1-SRC_ALPHA) 上，alpha=1 的样点会整体覆盖
@@ -125,7 +132,7 @@ export class HeatmapLayer implements Layer {
         blendAlphaSrcFactor: 'one',
         blendAlphaDstFactor: 'one',
       },
-    });
+    }));
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
@@ -163,14 +170,13 @@ export class HeatmapLayer implements Layer {
   }
 
   private rebuildTargets(device: Device, width: number, height: number): void {
-    this.colorizeModel?.destroy();
-    this.fbo?.destroy();
-    this.fbo = device.createFramebuffer({
+    this.targetResources.destroy();
+    this.fbo = this.targetResources.add(device.createFramebuffer({
       width,
       height,
       colorAttachments: ['rgba8unorm'],
-    });
-    this.colorizeModel = new Model(device, {
+    }));
+    this.colorizeModel = this.targetResources.add(new Model(device, {
       id: `${this.id}-colorize`,
       vs: COLORIZE_VERTEX,
       fs: this.colorizeFragment,
@@ -179,15 +185,14 @@ export class HeatmapLayer implements Layer {
       bindings: { u_density: this.fbo.colorAttachments[0] },
       // splat 累积用独立的加法混合，屏幕合成用标准 over 混合
       parameters: OVER_BLEND,
-    });
+    }));
   }
 
   destroy(): void {
-    this.colorizeModel?.destroy();
+    this.targetResources.destroy();
     this.colorizeModel = null;
-    this.splatModel?.destroy();
+    this.splatResources.destroy();
     this.splatModel = null;
-    this.fbo?.destroy();
     this.fbo = null;
     this.device = null;
   }

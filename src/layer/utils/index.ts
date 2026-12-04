@@ -36,6 +36,8 @@ export { OVER_BLEND } from './blend';
 export type { Point } from './geometry';
 export { extractPositions, readPaths, readPolygons } from './geometry';
 
+export { densifyArc, densifyPath } from './geodesic';
+
 export type { CellStats, AggregatedCell } from './aggregate';
 export {
   EARTH_WIDTH,

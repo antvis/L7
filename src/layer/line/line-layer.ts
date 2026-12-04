@@ -20,10 +20,11 @@ import {
   resolveVisible,
 } from '../utils';
 import { distToSegmentSq } from './distance';
-import { densifyPath } from './arc';
+import { densifyPath } from '../utils';
+import { ResourceTracker } from '../utils/resource-tracker';
 
 // 每段 6 顶点（2 个三角形），角点编码 [端点 0/1, 侧向 ±1]
-const SEG_CORNERS = [0, -1, 1, -1, 0, 1, 1, -1, 1, 1, 0, 1];
+const SEG_CORNERS = new Float32Array([0, -1, 1, -1, 0, 1, 1, -1, 1, 1, 0, 1]);
 
 const VERTEX = `#version 300 es
 in vec2 a_start;
@@ -77,9 +78,9 @@ export class LineLayer implements Layer {
   private readonly colors: Float32Array;
   private readonly starts: Float32Array;
   private readonly ends: Float32Array;
-  private readonly corners: Float32Array;
-  private readonly vertColors: Float32Array;
-  private readonly vertWidths: Float32Array;
+  private readonly segmentColors: Float32Array;
+  private readonly segmentWidths: Float32Array;
+  private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
   constructor(data: DataTable, options: LineOptions = {}) {
@@ -99,14 +100,12 @@ export class LineLayer implements Layer {
     for (const paths of this.paths) {
       for (const path of paths) segCount += Math.max(path.length - 1, 0);
     }
-    const vertCount = segCount * 6;
-    this.starts = new Float32Array(vertCount * 2);
-    this.ends = new Float32Array(vertCount * 2);
-    this.corners = new Float32Array(vertCount * 2);
-    this.vertColors = new Float32Array(vertCount * 4);
-    this.vertWidths = new Float32Array(vertCount);
+    this.starts = new Float32Array(segCount * 2);
+    this.ends = new Float32Array(segCount * 2);
+    this.segmentColors = new Float32Array(segCount * 4);
+    this.segmentWidths = new Float32Array(segCount);
 
-    let vi = 0;
+    let segmentIndex = 0;
     for (let f = 0; f < this.paths.length; f++) {
       const cr = this.colors[f * 4];
       const cg = this.colors[f * 4 + 1];
@@ -115,21 +114,18 @@ export class LineLayer implements Layer {
       const width = this.widths[f];
       for (const path of this.paths[f]) {
         for (let j = 0; j < path.length - 1; j++) {
-          for (let k = 0; k < 6; k++, vi++) {
-            const si = vi * 2;
-            this.starts[si] = path[j][0];
-            this.starts[si + 1] = path[j][1];
-            this.ends[si] = path[j + 1][0];
-            this.ends[si + 1] = path[j + 1][1];
-            this.corners[si] = SEG_CORNERS[k * 2];
-            this.corners[si + 1] = SEG_CORNERS[k * 2 + 1];
-            const ci = vi * 4;
-            this.vertColors[ci] = cr;
-            this.vertColors[ci + 1] = cg;
-            this.vertColors[ci + 2] = cb;
-            this.vertColors[ci + 3] = ca;
-            this.vertWidths[vi] = width;
-          }
+          const positionOffset = segmentIndex * 2;
+          this.starts[positionOffset] = path[j][0];
+          this.starts[positionOffset + 1] = path[j][1];
+          this.ends[positionOffset] = path[j + 1][0];
+          this.ends[positionOffset + 1] = path[j + 1][1];
+          const colorOffset = segmentIndex * 4;
+          this.segmentColors[colorOffset] = cr;
+          this.segmentColors[colorOffset + 1] = cg;
+          this.segmentColors[colorOffset + 2] = cb;
+          this.segmentColors[colorOffset + 3] = ca;
+          this.segmentWidths[segmentIndex] = width;
+          segmentIndex++;
         }
       }
     }
@@ -137,28 +133,31 @@ export class LineLayer implements Layer {
 
   build(device: Device): void {
     if (this.starts.length === 0) return;
-    this.model = new Model(device, {
+    this.resources.destroy();
+    this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: VERTEX,
       fs: FRAGMENT,
       topology: 'triangle-list',
+      isInstanced: true,
       bufferLayout: [
-        { name: 'a_start', stepMode: 'vertex', format: 'float32x2' },
-        { name: 'a_end', stepMode: 'vertex', format: 'float32x2' },
+        { name: 'a_start', stepMode: 'instance', format: 'float32x2' },
+        { name: 'a_end', stepMode: 'instance', format: 'float32x2' },
         { name: 'a_corner', stepMode: 'vertex', format: 'float32x2' },
-        { name: 'a_color', stepMode: 'vertex', format: 'float32x4' },
-        { name: 'a_width', stepMode: 'vertex', format: 'float32' },
+        { name: 'a_color', stepMode: 'instance', format: 'float32x4' },
+        { name: 'a_width', stepMode: 'instance', format: 'float32' },
       ],
-      vertexCount: this.starts.length / 2,
+      vertexCount: 6,
+      instanceCount: this.starts.length / 2,
       attributes: {
-        a_start: device.createBuffer({ data: this.starts }),
-        a_end: device.createBuffer({ data: this.ends }),
-        a_corner: device.createBuffer({ data: this.corners }),
-        a_color: device.createBuffer({ data: this.vertColors }),
-        a_width: device.createBuffer({ data: this.vertWidths }),
+        a_start: this.resources.add(device.createBuffer({ data: this.starts })),
+        a_end: this.resources.add(device.createBuffer({ data: this.ends })),
+        a_corner: this.resources.add(device.createBuffer({ data: SEG_CORNERS })),
+        a_color: this.resources.add(device.createBuffer({ data: this.segmentColors })),
+        a_width: this.resources.add(device.createBuffer({ data: this.segmentWidths })),
       },
       parameters: OVER_BLEND,
-    });
+    }));
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
@@ -186,7 +185,7 @@ export class LineLayer implements Layer {
   }
 
   destroy(): void {
-    this.model?.destroy();
+    this.resources.destroy();
     this.model = null;
   }
 }

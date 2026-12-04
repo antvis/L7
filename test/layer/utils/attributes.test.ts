@@ -1,6 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { tableFromGeoJSON } from '../../../src/source/geojson';
-import { resolveAccessor, resolveColors, resolveFloats } from '../../../src/layer/utils/attributes';
+import {
+  resolveAccessor,
+  resolveColors,
+  resolveFloats,
+  resolveValuesFrom,
+} from '../../../src/layer/utils/attributes';
 
 const data = tableFromGeoJSON({
   type: 'FeatureCollection',
@@ -109,5 +114,16 @@ describe('值映射（deck.gl accessor 模式）', () => {
 
   it('数值 → Float32Array', () => {
     expect([...resolveFloats(data, (d) => d.properties!.v as number)]).toEqual([5, 10]);
+  });
+
+  it('大数据推断 domain 不使用参数展开', () => {
+    const length = 300_000;
+    const values = resolveValuesFrom(
+      (index) => ({ value: index }),
+      length,
+      { field: 'value', scale: { type: 'linear', range: [0, 1] } },
+    );
+    expect(values[0]).toBe(0);
+    expect(values[length - 1]).toBe(1);
   });
 });

@@ -7,11 +7,13 @@ export type {
 } from './layer';
 export { PointLayer, type PointOptions } from './point';
 export { LineLayer, type LineOptions } from './line';
+export { ArcLayer, type ArcOptions } from './arc';
 export {
   PolygonLayer,
   type PolygonOptions,
 } from './polygon';
 export { HeatmapLayer, type HeatmapOptions } from './heatmap';
+export { WindLayer, type WindOptions } from './wind';
 export { GridLayer, type GridOptions } from './grid';
 export { HexagonLayer, type HexagonOptions } from './hexagon';
 export { ClusterLayer, type ClusterOptions } from './cluster';
@@ -40,6 +42,7 @@ export type {
   ArcLayerConfig,
   PolygonLayerConfig,
   HeatmapLayerConfig,
+  WindLayerConfig,
   GridLayerConfig,
   HexagonLayerConfig,
   ClusterLayerConfig,
@@ -53,6 +56,7 @@ export type {
   ArcLayerSpec,
   PolygonLayerSpec,
   HeatmapLayerSpec,
+  WindLayerSpec,
   GridLayerSpec,
   HexagonLayerSpec,
   ClusterLayerSpec,

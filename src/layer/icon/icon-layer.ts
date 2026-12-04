@@ -19,9 +19,10 @@ import {
   type ColorValue,
 } from '../utils';
 import { pickNearest } from '../point/pick';
+import { ResourceTracker } from '../utils/resource-tracker';
 
 // 每点 6 顶点（2 三角形）的 UV 角序列
-const ICON_UVS = [0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1];
+const ICON_UVS = new Float32Array([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1]);
 
 const VERTEX = `#version 300 es
 in vec2 a_pos;
@@ -72,10 +73,8 @@ export class IconLayer implements Layer {
   private readonly icon: string;
   private readonly positions: Float32Array;
   private readonly sizes: Float32Array;
-  private readonly vertPositions: Float32Array;
-  private readonly vertUvs: Float32Array;
-  private readonly vertSizes: Float32Array;
-  private readonly vertColors: Float32Array;
+  private readonly colors: Float32Array;
+  private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
   constructor(data: DataTable, options: IconOptions) {
@@ -87,65 +86,45 @@ export class IconLayer implements Layer {
     this.onHover = options.onHover;
     this.onClick = options.onClick;
     this.positions = extractPositions(data);
-    const n = data.length;
     this.sizes = resolveFloats(data, options.getSize ?? 16);
-    const colors = resolveColors(data, options.getColor ?? '#ffffff', resolveOpacity(options));
-
-    // 每要素展开 6 顶点
-    this.vertPositions = new Float32Array(n * 6 * 2);
-    this.vertUvs = new Float32Array(n * 6 * 2);
-    this.vertSizes = new Float32Array(n * 6);
-    this.vertColors = new Float32Array(n * 6 * 4);
-    for (let i = 0; i < n; i++) {
-      const size = this.sizes[i];
-      const [r, g, b, a] = [colors[i * 4], colors[i * 4 + 1], colors[i * 4 + 2], colors[i * 4 + 3]];
-      for (let k = 0; k < 6; k++) {
-        const vi = i * 6 + k;
-        this.vertPositions[vi * 2] = this.positions[i * 2];
-        this.vertPositions[vi * 2 + 1] = this.positions[i * 2 + 1];
-        this.vertUvs[vi * 2] = ICON_UVS[k * 2];
-        this.vertUvs[vi * 2 + 1] = ICON_UVS[k * 2 + 1];
-        this.vertSizes[vi] = size;
-        this.vertColors[vi * 4] = r;
-        this.vertColors[vi * 4 + 1] = g;
-        this.vertColors[vi * 4 + 2] = b;
-        this.vertColors[vi * 4 + 3] = a;
-      }
-    }
+    this.colors = resolveColors(data, options.getColor ?? '#ffffff', resolveOpacity(options));
   }
 
   /** 图标纹理异步加载，故 build 为异步（Map 会 await）。 */
-  async build(device: Device): Promise<void> {
+  async build(device: Device, signal?: AbortSignal): Promise<void> {
     if (this.positions.length === 0) return;
-    const img = await loadImage(this.icon);
-    const texture = device.createTexture({
+    this.resources.destroy();
+    const img = await loadImage(this.icon, signal);
+    const texture = this.resources.add(device.createTexture({
       id: `${this.id}-texture`,
       data: img,
       width: img.width,
       height: img.height,
       sampler: { magFilter: 'linear', minFilter: 'linear' },
-    });
-    this.model = new Model(device, {
+    }));
+    this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: VERTEX,
       fs: FRAGMENT,
       topology: 'triangle-list',
+      isInstanced: true,
       bufferLayout: [
-        { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
+        { name: 'a_pos', stepMode: 'instance', format: 'float32x2' },
         { name: 'a_uv', stepMode: 'vertex', format: 'float32x2' },
-        { name: 'a_size', stepMode: 'vertex', format: 'float32' },
-        { name: 'a_color', stepMode: 'vertex', format: 'float32x4' },
+        { name: 'a_size', stepMode: 'instance', format: 'float32' },
+        { name: 'a_color', stepMode: 'instance', format: 'float32x4' },
       ],
-      vertexCount: this.vertPositions.length / 2,
+      vertexCount: 6,
+      instanceCount: this.data.length,
       attributes: {
-        a_pos: device.createBuffer({ data: this.vertPositions }),
-        a_uv: device.createBuffer({ data: this.vertUvs }),
-        a_size: device.createBuffer({ data: this.vertSizes }),
-        a_color: device.createBuffer({ data: this.vertColors }),
+        a_pos: this.resources.add(device.createBuffer({ data: this.positions })),
+        a_uv: this.resources.add(device.createBuffer({ data: ICON_UVS })),
+        a_size: this.resources.add(device.createBuffer({ data: this.sizes })),
+        a_color: this.resources.add(device.createBuffer({ data: this.colors })),
       },
       bindings: { u_icon: texture },
       parameters: OVER_BLEND,
-    });
+    }));
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
@@ -161,7 +140,7 @@ export class IconLayer implements Layer {
   }
 
   destroy(): void {
-    this.model?.destroy();
+    this.resources.destroy();
     this.model = null;
   }
 }

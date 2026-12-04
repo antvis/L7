@@ -13,6 +13,7 @@ import {
   type Point,
 } from '../utils';
 import { parseColor } from '../../utils/color';
+import { ResourceTracker } from '../utils/resource-tracker';
 
 // 屏幕空间偶奇测试的最大环顶点数（uniform 数组上限）
 const MAX_RING = 128;
@@ -72,7 +73,9 @@ export class MaskLayer implements Layer {
   onHover?: never;
   onClick?: never;
   private readonly ring: Point[];
+  private readonly projectedRing = new Float32Array(MAX_RING * 2);
   private readonly veil: [number, number, number, number];
+  private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
   constructor(data: DataTable, options: MaskOptions = {}) {
@@ -84,14 +87,18 @@ export class MaskLayer implements Layer {
       throw new Error('[l7] mask 图层需要至少一个 Polygon 要素');
     }
     // 聚光语义只取首个要素外环（洞与多多边形留待迭代）
-    this.ring = polygons[0][0][0].slice(0, MAX_RING);
+    this.ring = polygons[0][0][0];
+    if (this.ring.length > MAX_RING) {
+      throw new Error(`[l7] mask 外环最多支持 ${MAX_RING} 个顶点`);
+    }
     this.veil = parseColor(options.color ?? '#00000080');
     const opacity = resolveOpacity(options);
     this.veil[3] *= opacity;
   }
 
   build(device: Device): void {
-    this.model = new Model(device, {
+    this.resources.destroy();
+    this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: VERTEX,
       fs: FRAGMENT,
@@ -99,21 +106,20 @@ export class MaskLayer implements Layer {
       vertexCount: 3,
       bindings: undefined,
       parameters: OVER_BLEND,
-    });
+    }));
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
     const model = this.model;
     if (!model) return;
     // 环投影到屏幕像素随帧更新（相机变化自动跟随）
-    const flat = new Float32Array(MAX_RING * 2);
     for (let i = 0; i < this.ring.length; i++) {
       const [x, y] = viewport.project(this.ring[i]);
-      flat[i * 2] = x;
-      flat[i * 2 + 1] = y;
+      this.projectedRing[i * 2] = x;
+      this.projectedRing[i * 2 + 1] = y;
     }
     (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
-      u_ring: flat,
+      u_ring: this.projectedRing,
       u_ringLen: this.ring.length,
       u_screen: [viewport.width, viewport.height],
       u_color: this.veil,
@@ -127,7 +133,7 @@ export class MaskLayer implements Layer {
   }
 
   destroy(): void {
-    this.model?.destroy();
+    this.resources.destroy();
     this.model = null;
   }
 }

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { tileCorners, visibleTiles } from '../../../src/layer/raster-tile/tile';
 import type { WebMercatorViewport } from '../../../src/engine';
+import { WebMercatorViewport as Viewport } from '../../../src/engine/web-mercator';
 
 // zoom 0 视口假体：unproject 四角固定，覆盖全球
 const worldViewport = {
@@ -37,5 +38,16 @@ describe('visibleTiles', () => {
   it('层级受 maxZoom 约束', () => {
     const vp = { ...worldViewport, zoom: 25 } as unknown as WebMercatorViewport;
     expect(visibleTiles(vp, 20)[0].z).toBe(20);
+  });
+
+  it('跨日期变更线时包含两侧的瓦片列', () => {
+    const viewport = new Viewport(
+      { longitude: 179, latitude: 0, zoom: 2, bearing: 0, pitch: 0 },
+      1024,
+      512,
+    );
+    const columns = new Set(visibleTiles(viewport).map((tile) => tile.x));
+    expect(columns.has(0)).toBe(true);
+    expect(columns.has(3)).toBe(true);
   });
 });

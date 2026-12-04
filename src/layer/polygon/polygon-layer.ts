@@ -19,6 +19,7 @@ import {
   resolveVisible,
 } from '../utils';
 import { triangulate } from './triangulate';
+import { ResourceTracker } from '../utils/resource-tracker';
 
 const VERTEX = `#version 300 es
 in vec2 a_pos;
@@ -57,6 +58,7 @@ export class PolygonLayer implements Layer {
   private readonly polygons: Point[][][][];
   private readonly positions: Float32Array;
   private readonly vertColors: Float32Array;
+  private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
   constructor(data: DataTable, options: PolygonOptions = {}) {
@@ -93,7 +95,8 @@ export class PolygonLayer implements Layer {
 
   build(device: Device): void {
     if (this.positions.length === 0) return;
-    this.model = new Model(device, {
+    this.resources.destroy();
+    this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: VERTEX,
       fs: FRAGMENT,
@@ -104,11 +107,11 @@ export class PolygonLayer implements Layer {
       ],
       vertexCount: this.positions.length / 2,
       attributes: {
-        a_pos: device.createBuffer({ data: this.positions }),
-        a_color: device.createBuffer({ data: this.vertColors }),
+        a_pos: this.resources.add(device.createBuffer({ data: this.positions })),
+        a_color: this.resources.add(device.createBuffer({ data: this.vertColors })),
       },
       parameters: OVER_BLEND,
-    });
+    }));
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
@@ -146,7 +149,7 @@ export class PolygonLayer implements Layer {
   }
 
   destroy(): void {
-    this.model?.destroy();
+    this.resources.destroy();
     this.model = null;
   }
 }

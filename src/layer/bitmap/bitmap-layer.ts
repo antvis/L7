@@ -15,6 +15,7 @@ import {
   resolveVisible,
   type BitmapBounds,
 } from '../utils';
+import { ResourceTracker } from '../utils/resource-tracker';
 
 export interface BitmapOptions extends BaseLayerOptions {
   /** 图片 URL（支持 data: URL） */
@@ -33,6 +34,7 @@ export class BitmapLayer implements Layer {
   private readonly url: string;
   private readonly opacity: number;
   private readonly quad: { positions: Float32Array; uvs: Float32Array };
+  private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
   constructor(options: BitmapOptions) {
@@ -44,16 +46,17 @@ export class BitmapLayer implements Layer {
   }
 
   /** 图片纹理异步加载，故 build 为异步（Map 会 await）。 */
-  async build(device: Device): Promise<void> {
-    const img = await loadImage(this.url);
-    const texture = device.createTexture({
+  async build(device: Device, signal?: AbortSignal): Promise<void> {
+    this.resources.destroy();
+    const img = await loadImage(this.url, signal);
+    const texture = this.resources.add(device.createTexture({
       id: `${this.id}-texture`,
       data: img,
       width: img.width,
       height: img.height,
       sampler: { magFilter: 'linear', minFilter: 'linear' },
-    });
-    this.model = new Model(device, {
+    }));
+    this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: QUAD_VERTEX,
       fs: QUAD_FRAGMENT,
@@ -64,12 +67,12 @@ export class BitmapLayer implements Layer {
       ],
       vertexCount: 6,
       attributes: {
-        a_pos: device.createBuffer({ data: this.quad.positions }),
-        a_uv: device.createBuffer({ data: this.quad.uvs }),
+        a_pos: this.resources.add(device.createBuffer({ data: this.quad.positions })),
+        a_uv: this.resources.add(device.createBuffer({ data: this.quad.uvs })),
       },
       bindings: { u_texture: texture },
       parameters: OVER_BLEND,
-    });
+    }));
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
@@ -88,7 +91,7 @@ export class BitmapLayer implements Layer {
   }
 
   destroy(): void {
-    this.model?.destroy();
+    this.resources.destroy();
     this.model = null;
   }
 }

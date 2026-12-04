@@ -1,12 +1,14 @@
-import TinySDF from 'tiny-sdf';
+import TinySDF from '@mapbox/tiny-sdf';
 
 /** 字形图集单元（atlas 像素坐标 + 推进宽）。 */
 export interface GlyphCell {
   x: number;
   y: number;
-  /** 单元为正方形（fontSize + 2×buffer），字形绘制在单元中央 */
-  size: number;
-  /** 字符推进宽（px，atlas 字号系） */
+  width: number;
+  height: number;
+  glyphLeft: number;
+  glyphTop: number;
+  glyphHeight: number;
   advance: number;
 }
 
@@ -34,8 +36,7 @@ export function packShelf(
 
 /**
  * 字形图集：字符集 → tiny-sdf SDF 字形单元 → 货架装箱 → 单张纹理。
- * tiny-sdf 1.x 无字形轴承/推进量，推进宽用 measureText 自行测量，
- * 字形单元正方形且字形绘制于中央，布局按单元中心对齐。
+ * 使用 @mapbox/tiny-sdf 提供的字形边界、轴承与推进量，保持基线对齐。
  * 仅浏览器可用（依赖 canvas 2D），在 Layer.build（异步）中调用。
  */
 export function buildTextAtlas(
@@ -51,20 +52,18 @@ export function buildTextAtlas(
   texture: HTMLCanvasElement;
 } {
   const buffer = Math.ceil(options.fontSize / 8);
-  const sdf = new TinySDF(options.fontSize, buffer, 8, 0.25, options.fontFamily);
-  const font = `${options.fontWeight} ${options.fontSize}px ${options.fontFamily}`;
-  // tiny-sdf 构造后不重置 ctx.font，覆写以支持字重
-  if (options.fontWeight !== 'normal') sdf.ctx.font = font;
-
-  // 推进量测量（与图集同字号系）
-  const measureCanvas = document.createElement('canvas');
-  const measure = measureCanvas.getContext('2d')!;
-  measure.font = font;
-
-  const cellSize = options.fontSize + buffer * 2;
+  const sdf = new TinySDF({
+    fontSize: options.fontSize,
+    buffer,
+    radius: 8,
+    cutoff: 0.25,
+    fontFamily: options.fontFamily,
+    fontWeight: options.fontWeight,
+  });
   const unique = [...new Set(chars)];
+  const glyphs = unique.map((character) => sdf.draw(character));
   const { positions, atlasHeight } = packShelf(
-    unique.map(() => ({ width: cellSize, height: cellSize })),
+    glyphs.map((glyph) => ({ width: glyph.width, height: glyph.height })),
     atlasWidth,
   );
   const canvas = document.createElement('canvas');
@@ -74,13 +73,26 @@ export function buildTextAtlas(
 
   const cells = new Map<string, GlyphCell>();
   unique.forEach((ch, i) => {
+    const glyph = glyphs[i];
     const [x, y] = positions[i];
-    ctx.putImageData(sdf.draw(ch), x, y);
+    const image = ctx.createImageData(glyph.width, glyph.height);
+    for (let index = 0; index < glyph.data.length; index++) {
+      const value = glyph.data[index];
+      image.data[index * 4] = value;
+      image.data[index * 4 + 1] = value;
+      image.data[index * 4 + 2] = value;
+      image.data[index * 4 + 3] = 255;
+    }
+    ctx.putImageData(image, x, y);
     cells.set(ch, {
       x,
       y,
-      size: cellSize,
-      advance: measure.measureText(ch).width,
+      width: glyph.width,
+      height: glyph.height,
+      glyphLeft: glyph.glyphLeft,
+      glyphTop: glyph.glyphTop,
+      glyphHeight: glyph.glyphHeight,
+      advance: glyph.glyphAdvance,
     });
   });
   return { cells, width: canvas.width, height: canvas.height, buffer, texture: canvas };
@@ -93,4 +105,17 @@ export function totalAdvance(text: string, cells: Map<string, GlyphCell>): numbe
     width += cells.get(ch)?.advance ?? 0;
   }
   return width;
+}
+
+/** 将整行字形的可见包围盒垂直居中到锚点，返回基线 y。 */
+export function centeredBaseline(text: string, cells: Map<string, GlyphCell>): number {
+  let top = 0;
+  let bottom = 0;
+  for (const character of text) {
+    const cell = cells.get(character);
+    if (!cell) continue;
+    top = Math.max(top, cell.glyphTop);
+    bottom = Math.max(bottom, cell.glyphHeight - cell.glyphTop);
+  }
+  return (top - bottom) / 2;
 }

@@ -1,3 +1,4 @@
+export { ArcDemo } from './arc.jsx';
 export { BitmapDemo } from './bitmap.jsx';
 export { ClusterDemo } from './cluster.jsx';
 export { GridDemo } from './grid.jsx';
@@ -9,3 +10,4 @@ export { MaskDemo } from './mask.jsx';
 export { PolygonDemo } from './polygon.jsx';
 export { RasterTileDemo } from './raster-tile.jsx';
 export { TextDemo } from './text.jsx';
+export { WindDemo } from './wind.jsx';

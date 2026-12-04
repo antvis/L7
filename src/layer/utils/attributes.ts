@@ -111,13 +111,18 @@ function isFieldChannel<T>(value: AccessorValue<T>): value is FieldChannel<T> {
   return typeof value === 'object' && value !== null && !Array.isArray(value) && 'field' in value;
 }
 
-function fieldValue(properties: Record<string, unknown>, field: string): unknown {
+function fieldPath(field: string): string[] {
   const path = field.startsWith('properties.') ? field.slice('properties.'.length) : field;
-  if (path.length === 0 || path.split('.').some((key) => key.length === 0)) {
+  const keys = path.split('.');
+  if (path.length === 0 || keys.some((key) => key.length === 0)) {
     throw new Error('[l7] channel.field 必须是非空点路径');
   }
+  return keys;
+}
+
+function fieldValue(properties: Record<string, unknown>, path: string[]): unknown {
   let current: unknown = properties;
-  for (const key of path.split('.')) {
+  for (const key of path) {
     if (typeof current !== 'object' || current === null) return undefined;
     current = (current as Record<string, unknown>)[key];
   }
@@ -142,11 +147,26 @@ function numericDomain(values: unknown[], explicit?: Array<string | number>): [n
     }
     return [explicit[0] as number, explicit[1] as number];
   }
-  const numbers = values.filter(
-    (value): value is number => typeof value === 'number' && Number.isFinite(value),
-  );
-  if (numbers.length === 0) throw new Error('[l7] 数值比例尺没有可用数值');
-  return [Math.min(...numbers), Math.max(...numbers)];
+  let min = Infinity;
+  let max = -Infinity;
+  for (const value of values) {
+    if (typeof value !== 'number' || !Number.isFinite(value)) continue;
+    if (value < min) min = value;
+    if (value > max) max = value;
+  }
+  if (!Number.isFinite(min)) throw new Error('[l7] 数值比例尺没有可用数值');
+  return [min, max];
+}
+
+function thresholdIndex(thresholds: Array<string | number>, value: number): number {
+  let low = 0;
+  let high = thresholds.length;
+  while (low < high) {
+    const middle = (low + high) >>> 1;
+    if (value >= (thresholds[middle] as number)) low = middle + 1;
+    else high = middle;
+  }
+  return low;
 }
 
 function transform(value: number, type: ScaleType): number {
@@ -213,9 +233,10 @@ function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
     if (new Set(domain).size !== domain.length) {
       throw new Error('[l7] ordinal 比例尺 domain 不能包含重复值');
     }
+    const indexes = new Map(domain.map((value, index) => [value, index]));
     return raw.map((value) => {
-      const index = domain.indexOf(value as string | number);
-      if (index < 0) return fallbackValue(channel);
+      const index = indexes.get(value as string | number);
+      if (index === undefined) return fallbackValue(channel);
       return range[index % range.length];
     });
   }
@@ -238,9 +259,7 @@ function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
     }
     return raw.map((value) => {
       if (typeof value !== 'number' || !Number.isFinite(value)) return fallbackValue(channel);
-      let index = 0;
-      while (index < thresholds.length && value >= (thresholds[index] as number)) index++;
-      return range[index];
+      return range[thresholdIndex(thresholds, value)];
     });
   }
 
@@ -282,8 +301,9 @@ export function resolveValuesFrom<T>(
   }
   if (constantChannel) return new Array<T>(length).fill(value.value);
   if (fieldChannel) {
+    const path = fieldPath(value.field);
     const raw = Array.from({ length }, (_, index) =>
-      fieldValue(propertiesOf(index) ?? {}, value.field),
+      fieldValue(propertiesOf(index) ?? {}, path),
     );
     return scaleValues(raw, value);
   }

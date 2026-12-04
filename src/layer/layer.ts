@@ -48,7 +48,7 @@ export interface Layer {
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   /** 异构资源（如图片纹理）的图层可为异步；Map 会 await。 */
-  build(device: Device): void | Promise<void>;
+  build(device: Device, signal?: AbortSignal): void | Promise<void>;
   draw(renderPass: RenderPass, viewport: Viewport): void;
   /** 返回命中要素索引；未命中返回 null */
   pick(pixel: [number, number], viewport: Viewport): number | null;

@@ -1,8 +1,10 @@
 import type { Layer } from './layer';
 import { PointLayer, type PointOptions } from './point';
 import { LineLayer, type LineOptions } from './line';
+import { ArcLayer, type ArcOptions } from './arc';
 import { PolygonLayer, type PolygonOptions } from './polygon';
 import { HeatmapLayer, type HeatmapOptions } from './heatmap';
+import { WindLayer, type WindOptions } from './wind';
 import { GridLayer, type GridOptions } from './grid';
 import { HexagonLayer, type HexagonOptions } from './hexagon';
 import { ClusterLayer, type ClusterOptions } from './cluster';
@@ -35,7 +37,7 @@ export type LineLayerConfig = Omit<LineOptions, 'id' | 'curve'> & IdentifiedLaye
 };
 
 /** 大圆弧线：复用 LineLayer 渲染内核，配置层不暴露 curve 开关。 */
-export type ArcLayerConfig = Omit<LineOptions, 'id' | 'curve'> & IdentifiedLayerConfig & {
+export type ArcLayerConfig = Omit<ArcOptions, 'id'> & IdentifiedLayerConfig & {
   type: 'arc';
   data: DataInput;
 };
@@ -47,6 +49,11 @@ export type PolygonLayerConfig = Omit<PolygonOptions, 'id'> & IdentifiedLayerCon
 
 export type HeatmapLayerConfig = Omit<HeatmapOptions, 'id'> & IdentifiedLayerConfig & {
   type: 'heatmap';
+  data: DataInput;
+};
+
+export type WindLayerConfig = Omit<WindOptions, 'id'> & IdentifiedLayerConfig & {
+  type: 'wind';
   data: DataInput;
 };
 
@@ -95,6 +102,7 @@ export const LAYER_TYPES = Object.freeze([
   'arc',
   'polygon',
   'heatmap',
+  'wind',
   'grid',
   'hexagon',
   'cluster',
@@ -114,6 +122,7 @@ export type LayerConfig =
   | ArcLayerConfig
   | PolygonLayerConfig
   | HeatmapLayerConfig
+  | WindLayerConfig
   | GridLayerConfig
   | HexagonLayerConfig
   | ClusterLayerConfig
@@ -179,6 +188,17 @@ export type HeatmapLayerSpec = Omit<HeatmapLayerConfig, 'data' | 'getWeight'> & 
   getWeight?: SerializableAccessorValue<number>;
 };
 
+export type WindLayerSpec = Omit<
+  WindLayerConfig,
+  'data' | 'getU' | 'getV' | 'getSize' | 'getColor'
+> & {
+  data: SerializableDataInput;
+  getU?: SerializableAccessorValue<number>;
+  getV?: SerializableAccessorValue<number>;
+  getSize?: SerializableAccessorValue<number>;
+  getColor?: SerializableAccessorValue<ColorValue>;
+};
+
 export type GridLayerSpec = Omit<
   SerializableInteraction<GridLayerConfig>,
   'data' | 'getWeight' | 'getFillColor'
@@ -240,6 +260,7 @@ export type LayerSpec =
   | ArcLayerSpec
   | PolygonLayerSpec
   | HeatmapLayerSpec
+  | WindLayerSpec
   | GridLayerSpec
   | HexagonLayerSpec
   | ClusterLayerSpec
@@ -262,16 +283,16 @@ export async function createLayer(config: LayerConfig): Promise<Layer> {
       return new LineLayer(await resolveData(config.data), config);
     }
     case 'arc': {
-      return new LineLayer(await resolveData(config.data), {
-        ...config,
-        curve: 'great-circle',
-      });
+      return new ArcLayer(await resolveData(config.data), config);
     }
     case 'polygon': {
       return new PolygonLayer(await resolveData(config.data), config);
     }
     case 'heatmap': {
       return new HeatmapLayer(await resolveData(config.data), config);
+    }
+    case 'wind': {
+      return new WindLayer(await resolveData(config.data), config);
     }
     case 'grid': {
       return new GridLayer(await resolveData(config.data), config);

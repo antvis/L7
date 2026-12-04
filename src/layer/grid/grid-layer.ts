@@ -9,6 +9,7 @@ import {
   type ColorValue,
   type AccessorValue,
 } from '../utils';
+import { ResourceTracker } from '../utils/resource-tracker';
 import { extractPositions } from '../utils';
 import {
   aggregateCells,
@@ -66,6 +67,7 @@ export class GridLayer implements Layer {
   private readonly cells: AggregatedCell[];
   private readonly positions: Float32Array;
   private readonly vertColors: Float32Array;
+  private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
   constructor(data: DataTable, options: GridOptions = {}) {
@@ -103,7 +105,8 @@ export class GridLayer implements Layer {
 
   build(device: Device): void {
     if (this.positions.length === 0) return;
-    this.model = new Model(device, {
+    this.resources.destroy();
+    this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: VERTEX,
       fs: FRAGMENT,
@@ -114,11 +117,11 @@ export class GridLayer implements Layer {
       ],
       vertexCount: this.positions.length / 2,
       attributes: {
-        a_pos: device.createBuffer({ data: this.positions }),
-        a_color: device.createBuffer({ data: this.vertColors }),
+        a_pos: this.resources.add(device.createBuffer({ data: this.positions })),
+        a_color: this.resources.add(device.createBuffer({ data: this.vertColors })),
       },
       parameters: OVER_BLEND,
-    });
+    }));
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
@@ -138,7 +141,7 @@ export class GridLayer implements Layer {
   }
 
   destroy(): void {
-    this.model?.destroy();
+    this.resources.destroy();
     this.model = null;
   }
 }

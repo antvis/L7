@@ -47,4 +47,15 @@ describe('WebMercatorViewport', () => {
     const d2 = Math.hypot(p2[0] - 400, p2[1] - 300);
     expect(d2).toBeGreaterThan(d1);
   });
+
+  it('跨日期变更线时投影到最近的世界副本', () => {
+    const viewport = new WebMercatorViewport(camera({ longitude: 179, latitude: 0, zoom: 2 }), 800, 600);
+    const [x] = viewport.project([-179, 0]);
+    expect(Math.abs(x - 400)).toBeLessThan(20);
+  });
+
+  it('纬度超出 Web Mercator 上限时仍返回有限坐标', () => {
+    const viewport = new WebMercatorViewport(camera({ latitude: 0 }), 800, 600);
+    expect(viewport.project([0, 90]).every(Number.isFinite)).toBe(true);
+  });
 });

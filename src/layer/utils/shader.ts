@@ -13,9 +13,11 @@ uniform float u_bearing;
 uniform float u_dpr;
 
 vec2 mercatorToScreen(vec2 pos) {
+  float latitude = clamp(pos.y, -85.05112878, 85.05112878);
   float x = (pos.x / 360.0 + 0.5) * u_worldSize;
-  float y = (0.5 - asinh(tan(radians(pos.y))) / 6.283185307179586) * u_worldSize;
+  float y = (0.5 - asinh(tan(radians(latitude))) / 6.283185307179586) * u_worldSize;
   vec2 d = vec2(x, y) - u_center;
+  d.x -= floor(d.x / u_worldSize + 0.5) * u_worldSize;
   float b = radians(u_bearing);
   return vec2(d.x * cos(b) + d.y * sin(b), -d.x * sin(b) + d.y * cos(b)) + u_viewport * 0.5;
 }
