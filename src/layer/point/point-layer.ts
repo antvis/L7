@@ -21,6 +21,7 @@ import {
   SPRITE_VERTEX,
 } from '../utils';
 import { pickNearest } from './pick';
+import { ResourceTracker } from '../utils/resource-tracker';
 
 export interface PointOptions extends PickableLayerOptions {
   /** 点半径（CSS px），默认 5；支持常量、accessor 或可序列化 ChannelSpec。 */
@@ -40,6 +41,7 @@ export class PointLayer implements Layer {
   private readonly positions: Float32Array;
   private readonly sizes: Float32Array;
   private readonly colors: Float32Array;
+  private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
   constructor(data: DataTable, options: PointOptions = {}) {
@@ -63,7 +65,8 @@ export class PointLayer implements Layer {
   }
 
   build(device: Device): void {
-    this.model = new Model(device, {
+    this.resources.destroy();
+    this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: SPRITE_VERTEX,
       fs: SPRITE_FRAGMENT,
@@ -76,12 +79,12 @@ export class PointLayer implements Layer {
       ],
       vertexCount: this.positions.length / 2,
       attributes: {
-        a_pos: device.createBuffer({ data: this.positions }),
-        a_size: device.createBuffer({ data: this.sizes }),
-        a_color: device.createBuffer({ data: this.colors }),
+        a_pos: this.resources.add(device.createBuffer({ data: this.positions })),
+        a_size: this.resources.add(device.createBuffer({ data: this.sizes })),
+        a_color: this.resources.add(device.createBuffer({ data: this.colors })),
       },
       parameters: OVER_BLEND,
-    });
+    }));
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
@@ -97,7 +100,7 @@ export class PointLayer implements Layer {
   }
 
   destroy(): void {
-    this.model?.destroy();
+    this.resources.destroy();
     this.model = null;
   }
 }

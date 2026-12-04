@@ -68,6 +68,7 @@ await map.addLayer(layer);
 | `arc` | `ArcLayer` | `data`（LineString） | `getWidth`、`getColor`；固定大圆插值 | 支持 |
 | `polygon` | `PolygonLayer` / `SolidPolygonLayer` | `data`（Polygon） | `getFillColor` | 支持 |
 | `heatmap` | `HeatmapLayer` | `data`（Point） | `getWeight`、`radiusPixels`、`intensity`、`colorRange` | 不支持 |
+| `wind` | `WindLayer` | `data`（规则 Point 网格，properties 含 m/s 单位的 `u` / `v`） | `getU`、`getV`、`getSize`、`getColor`、`speedFactor`、`trailLengthPixels`、`particleCount` | 不支持 |
 | `grid` | `GridLayer` | `data`（Point） | `cellSizeMeters`、`getWeight`、`getFillColor` | 支持 |
 | `hexagon` | `HexagonLayer` | `data`（Point） | `radiusMeters`、`getWeight`、`getFillColor` | 支持 |
 | `cluster` | `GeoJsonLayer` + clustering | `data`（Point） | `clusterRadiusPixels`、`minPoints`、`maxZoom`、`getRadius`、`getFillColor` | 支持 |
@@ -80,6 +81,8 @@ await map.addLayer(layer);
 尺寸名称显式携带单位：`radiusPixels`、`cellSizeMeters`、`radiusMeters`、`clusterRadiusPixels`。`getRadius`、`getSize`、`getWidth` 当前均为 CSS 像素语义。
 
 颜色接受 `#rgb`、`#rrggbb`、`#rrggbbaa`，或 `[r, g, b, a]` 的 `0-1` RGBA 元组。L7 当前不把任意 CSS 颜色名或 `rgb(...)` 字符串当作合法配置。
+
+`WindLayer` v1 使用 CPU 粒子平流：输入必须是完整矩形 Point 网格，`u` 表示东向风速、`v` 表示北向风速，单位固定为 m/s。经纬网格可以非等间隔；图层按实际网格坐标做双线性采样，并使用 RK2 积分和局部球面米制换算。`speedFactor` 是模拟时间倍率，不改变风速单位。粒子进入缺失单元或离开数据边界时会重新播种；跨日界线网格暂不支持。
 
 ## 4. Accessor 与声明式通道
 
@@ -141,4 +144,4 @@ type FieldChannel<T> = {
 | `url` + `coordinates` | `image` + `bounds` |
 | `tiles` + `cacheSize` | `data` + `maxCacheSize` |
 
-类式 API 的类名与配置 `type` 一一对应：`PolygonLayer`、`BitmapLayer`、`RasterTileLayer`。配置式 API 只使用 canonical `type`。
+类式 API 的类名与配置 `type` 一一对应，例如 `ArcLayer`、`WindLayer`、`PolygonLayer`、`BitmapLayer`、`RasterTileLayer`。配置式 API 只使用 canonical `type`。

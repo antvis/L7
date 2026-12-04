@@ -75,10 +75,4 @@ describe('LineLayer', () => {
     expect(layer.visible).toBe(false);
   });
 
-  it('arc 形态沿曲线拾取', () => {
-    const layer = new LineLayer(lineString, { getWidth: 4, curve: 'great-circle' });
-    // 大圆在北半球向上弯：曲线中段上方仍命中，下方远离不命中
-    expect(layer.pick([50, 10], identityViewport)).toBe(0);
-    expect(layer.pick([50, 1], identityViewport)).toBeNull();
-  });
 });

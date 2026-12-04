@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  ArcDemo,
   BitmapDemo,
   ClusterDemo,
   GridDemo,
@@ -14,6 +15,7 @@ import {
   PolygonDemo,
   RasterTileDemo,
   TextDemo,
+  WindDemo,
 } from './demos/index.js';
 
 const DEMOS = [
@@ -21,8 +23,10 @@ const DEMOS = [
   { hash: '#/point-gaode', label: '高德', group: '底图', Component: PointGaodeDemo },
   { hash: '#/point-tdt', label: '天地图', group: '底图', Component: PointTdtDemo },
   { hash: '#/line', label: 'line', group: '图层', Component: LineDemo },
+  { hash: '#/arc', label: 'arc', group: '图层', Component: ArcDemo },
   { hash: '#/polygon', label: 'polygon', group: '图层', Component: PolygonDemo },
   { hash: '#/heatmap', label: 'heatmap', group: '图层', Component: HeatmapDemo },
+  { hash: '#/wind', label: 'wind', group: '图层', Component: WindDemo },
   { hash: '#/grid', label: 'grid', group: '图层', Component: GridDemo },
   { hash: '#/hexagon', label: 'hexagon', group: '图层', Component: HexagonDemo },
   { hash: '#/cluster', label: 'cluster', group: '图层', Component: ClusterDemo },

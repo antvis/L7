@@ -164,7 +164,7 @@ const layer = await map.addLayer({
 
 `LayerConfig` 服务运行时，允许 accessor 函数、事件回调、`DataTable` 和 `Uint8Array`。`LayerSpec` 是其 JSON-safe 子集，供 AI / MCP / 持久化使用，不允许任意函数和非 JSON 数据。
 
-Canonical `type`：`point`、`line`、`arc`、`polygon`、`heatmap`、`grid`、`hexagon`、`cluster`、`bitmap`、`icon`、`text`、`mask`、`raster-tile`。
+Canonical `type`：`point`、`line`、`arc`、`polygon`、`heatmap`、`wind`、`grid`、`hexagon`、`cluster`、`bitmap`、`icon`、`text`、`mask`、`raster-tile`。
 
 ### 类式图层（等价形态）✅
 
@@ -176,7 +176,7 @@ map.addLayer(new PointLayer(dataTable, {
 }));
 ```
 
-类名与配置 `type` 一一对应：`PointLayer`、`PolygonLayer`、`BitmapLayer`、`RasterTileLayer`。
+类名与配置 `type` 一一对应，包括独立的 `ArcLayer` 与 `WindLayer`。
 
 ### PickInfo ✅
 
@@ -246,7 +246,8 @@ export { tableFromGeoJSON };
 export type { Layer, PickInfo, LayerType, LayerConfig, LayerSpec };  // 图层
 export type { AccessorValue, ChannelSpec, ScaleSpec, ColorValue };
 export { LAYER_TYPES };                              // canonical type 运行时清单
-export { PointLayer, LineLayer, PolygonLayer, HeatmapLayer, GridLayer, HexagonLayer };
+export { PointLayer, LineLayer, ArcLayer, PolygonLayer, HeatmapLayer, WindLayer };
+export { GridLayer, HexagonLayer };
 export { ClusterLayer, BitmapLayer, IconLayer, TextLayer, MaskLayer, RasterTileLayer };
 ```
 

@@ -42,4 +42,14 @@ describe('MaskLayer', () => {
   it('visible: false 不参与渲染', () => {
     expect(new MaskLayer(data, { visible: false }).visible).toBe(false);
   });
+
+  it('复杂外环不会被静默截断', () => {
+    const ring = Array.from({ length: 129 }, (_, index) => [index, index % 2] as [number, number]);
+    ring.push(ring[0]);
+    const complex = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] } }],
+    });
+    expect(() => new MaskLayer(complex)).toThrow('最多支持');
+  });
 });

@@ -1,11 +1,23 @@
 import { Struct } from 'apache-arrow';
 import type { DataTable } from '../source';
 
+const propertiesCache = new WeakMap<
+  DataTable,
+  Array<Record<string, unknown> | null>
+>();
+
 /** 提取要素的非几何属性。properties Struct 列展开平铺，其余列原样输出。 */
 export function getProperties(
   data: DataTable,
   index: number,
 ): Record<string, unknown> | null {
+  let rows = propertiesCache.get(data);
+  if (!rows) {
+    rows = new Array(data.length);
+    propertiesCache.set(data, rows);
+  }
+  if (index in rows) return rows[index];
+
   const geometry = data.geometryColumn ?? 'geometry';
   const out: Record<string, unknown> = {};
   for (const field of data.arrow.schema.fields) {
@@ -20,5 +32,7 @@ export function getProperties(
       out[field.name] = value;
     }
   }
-  return Object.keys(out).length > 0 ? out : null;
+  const properties = Object.keys(out).length > 0 ? out : null;
+  rows[index] = properties;
+  return properties;
 }

@@ -2,6 +2,7 @@ import type { CameraState } from './camera';
 
 const TILE_SIZE = 512;
 const TWO_PI = Math.PI * 2;
+const MAX_LATITUDE = 85.05112878;
 
 /**
  * Web Mercator 视口：CameraState + 视口尺寸 → 经纬度/像素互转。
@@ -46,9 +47,10 @@ export class WebMercatorViewport {
     const s = Math.sin(b);
     const dx = x - cx;
     const dy = y - cy;
+    const wrappedDx = dx - Math.round(dx / this.worldSize) * this.worldSize;
     return [
-      this.width / 2 + dx * c + dy * s,
-      this.height / 2 - dx * s + dy * c,
+      this.width / 2 + wrappedDx * c + dy * s,
+      this.height / 2 - wrappedDx * s + dy * c,
     ];
   }
 
@@ -70,9 +72,10 @@ export class WebMercatorViewport {
 
   private worldProject(lng: number, lat: number): [number, number] {
     const size = this.worldSize;
+    const latitude = Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, lat));
     const x = (lng / 360 + 0.5) * size;
     const y =
-      (0.5 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / TWO_PI) * size;
+      (0.5 - Math.asinh(Math.tan((latitude * Math.PI) / 180)) / TWO_PI) * size;
     return [x, y];
   }
 }

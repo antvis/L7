@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createLayer, LAYER_TYPES } from '../../src/layer/factory';
-import { LineLayer } from '../../src/layer/line';
+import { ArcLayer } from '../../src/layer/arc';
+import { WindLayer } from '../../src/layer/wind';
 
 const points = {
   type: 'FeatureCollection' as const,
@@ -34,6 +35,7 @@ describe('canonical LayerConfig factory', () => {
       'arc',
       'polygon',
       'heatmap',
+      'wind',
       'grid',
       'hexagon',
       'cluster',
@@ -62,15 +64,31 @@ describe('canonical LayerConfig factory', () => {
     expect(layer.pickable).toBe(true);
   });
 
-  it('arc 是独立 canonical type，并复用大圆 LineLayer 内核', async () => {
+  it('arc 使用独立 ArcLayer', async () => {
     const layer = await createLayer({
       id: 'great-circle-route',
       type: 'arc',
       data: lines,
       getWidth: 2,
     });
-    expect(layer).toBeInstanceOf(LineLayer);
+    expect(layer).toBeInstanceOf(ArcLayer);
     expect(layer.id).toBe('great-circle-route');
+  });
+
+  it('wind 使用 Point 数据中的 u/v 分量', async () => {
+    const layer = await createLayer({
+      id: 'wind-field',
+      type: 'wind',
+      data: {
+        ...points,
+        features: points.features.map((feature) => ({
+          ...feature,
+          properties: { u: 4, v: 2 },
+        })),
+      },
+    });
+    expect(layer).toBeInstanceOf(WindLayer);
+    expect(layer.needsRedraw).toBe(true);
   });
 
   it('polygon / heatmap 使用无歧义 canonical type', async () => {

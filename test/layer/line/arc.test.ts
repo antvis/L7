@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { densifyArc } from '../../../src/layer/line/arc';
+import { densifyArc } from '../../../src/layer/utils/geodesic';
 
 describe('大圆插值 densifyArc', () => {
   it('端点保持不变', () => {
@@ -18,5 +18,19 @@ describe('大圆插值 densifyArc', () => {
 
   it('近邻点退化为原两点', () => {
     expect(densifyArc([116, 39], [116, 39])).toEqual([[116, 39], [116, 39]]);
+  });
+
+  it('对跖点生成稳定且有限的路径', () => {
+    const points = densifyArc([0, 0], [180, 0]);
+    expect(points.length).toBeGreaterThan(2);
+    expect(points.every((point) => point.every(Number.isFinite))).toBe(true);
+    expect(new Set(points.map((point) => point.join(','))).size).toBeGreaterThan(4);
+  });
+
+  it('跨日期变更线时保持经度连续', () => {
+    const points = densifyArc([179, 0], [-179, 0]);
+    for (let index = 1; index < points.length; index++) {
+      expect(Math.abs(points[index][0] - points[index - 1][0])).toBeLessThan(180);
+    }
   });
 });

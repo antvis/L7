@@ -21,11 +21,11 @@ const data = tableFromGeoJSON({
 });
 
 describe('IconLayer', () => {
-  it('每要素展开 6 顶点（2 三角形）', () => {
+  it('保留逐要素属性，不在 CPU 展开六份顶点', () => {
     const layer = new IconLayer(data, { iconUrl: 'x' });
-    expect(layer.vertPositions.length).toBe(3 * 6 * 2);
-    expect(layer.vertUvs.length).toBe(3 * 6 * 2);
-    expect(layer.vertColors.length).toBe(3 * 6 * 4);
+    expect(layer.positions.length).toBe(3 * 2);
+    expect(layer.sizes.length).toBe(3);
+    expect(layer.colors.length).toBe(3 * 4);
   });
 
   it('图标范围内命中、范围外未命中', () => {

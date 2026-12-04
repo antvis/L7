@@ -21,6 +21,7 @@ import {
 } from '../utils';
 import { getProperties } from '../../utils';
 import { pickNearest } from '../point/pick';
+import { ResourceTracker } from '../utils/resource-tracker';
 
 // supercluster 簇/叶子特征的最小读取面
 interface Feature {
@@ -64,6 +65,7 @@ export class ClusterLayer implements Layer {
   private sizes: Float32Array = new Float32Array(0);
   private colors: Float32Array = new Float32Array(0);
   private clusteredZoom = -1;
+  private readonly modelResources = new ResourceTracker();
   private device: Device | null = null;
   private model: Model | null = null;
 
@@ -101,6 +103,7 @@ export class ClusterLayer implements Layer {
   }
 
   build(device: Device): void {
+    this.modelResources.destroy();
     this.device = device;
     this.model = this.createModel(device);
   }
@@ -125,7 +128,7 @@ export class ClusterLayer implements Layer {
   }
 
   destroy(): void {
-    this.model?.destroy();
+    this.modelResources.destroy();
     this.model = null;
     this.device = null;
   }
@@ -171,14 +174,14 @@ export class ClusterLayer implements Layer {
       this.opacity,
     );
     // 整数 zoom 变更 → GPU 缓冲重建
-    this.model?.destroy();
+    this.modelResources.destroy();
     this.model = null;
     if (this.device) this.model = this.createModel(this.device);
   }
 
   private createModel(device: Device): Model | null {
     if (this.positions.length === 0) return null;
-    return new Model(device, {
+    return this.modelResources.add(new Model(device, {
       id: this.id,
       vs: SPRITE_VERTEX,
       fs: SPRITE_FRAGMENT,
@@ -190,11 +193,11 @@ export class ClusterLayer implements Layer {
       ],
       vertexCount: this.positions.length / 2,
       attributes: {
-        a_pos: device.createBuffer({ data: this.positions }),
-        a_size: device.createBuffer({ data: this.sizes }),
-        a_color: device.createBuffer({ data: this.colors }),
+        a_pos: this.modelResources.add(device.createBuffer({ data: this.positions })),
+        a_size: this.modelResources.add(device.createBuffer({ data: this.sizes })),
+        a_color: this.modelResources.add(device.createBuffer({ data: this.colors })),
       },
       parameters: OVER_BLEND,
-    });
+    }));
   }
 }

@@ -20,10 +20,11 @@ import {
 } from '../utils';
 import { parseColor } from '../../utils/color';
 import { pickNearest } from '../point/pick';
-import { buildTextAtlas, totalAdvance } from './atlas';
+import { buildTextAtlas, centeredBaseline, totalAdvance } from './atlas';
+import { ResourceTracker } from '../utils/resource-tracker';
 
 // 每字符 6 顶点（2 三角形）的 UV 角序列
-const CHAR_UVS = [0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1];
+const CHAR_UVS = new Float32Array([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1]);
 
 // SDF 图集基准字号（shader 中按要素尺寸缩放）
 const ATLAS_FONT_SIZE = 24;
@@ -98,6 +99,7 @@ export class TextLayer implements Layer {
   private readonly colors: Float32Array;
   /** 描边色（halo），[0,0,0,0] 表示无描边 */
   private readonly outline: [number, number, number, number];
+  private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
   constructor(data: DataTable, options: TextOptions) {
@@ -124,23 +126,23 @@ export class TextLayer implements Layer {
   /** SDF 图集依赖 canvas 2D，故 build 为异步（Map 会 await）。 */
   async build(device: Device): Promise<void> {
     if (this.positions.length === 0) return;
+    this.resources.destroy();
     const atlas = buildTextAtlas(this.charSet, {
       fontSize: ATLAS_FONT_SIZE,
       fontFamily: this.fontFamily,
       fontWeight: this.fontWeight,
     });
-    const texture = device.createTexture({
+    const texture = this.resources.add(device.createTexture({
       id: `${this.id}-atlas`,
       data: atlas.texture,
       width: atlas.width,
       height: atlas.height,
       sampler: { magFilter: 'linear', minFilter: 'linear' },
-    });
+    }));
 
     // 逐字符布局：单元垂直居中于锚点，水平按推进量排布、总宽居中
     const pos: number[] = [];
     const rect: number[] = [];
-    const uv: number[] = [];
     const tlbr: number[] = [];
     const scale: number[] = [];
     const color: number[] = [];
@@ -155,53 +157,52 @@ export class TextLayer implements Layer {
         this.colors[f * 4 + 3],
       ];
       const advance = totalAdvance(text, atlas.cells);
+      const baseline = centeredBaseline(text, atlas.cells);
       let cursor = -advance / 2;
       for (const ch of text) {
         const gr = atlas.cells.get(ch)!;
-        // 单元内有 buffer 采样留白，x 需回移使字形左缘对齐 cursor
-        const x = cursor - atlas.buffer;
-        const y = -gr.size / 2;
+        const x = cursor + gr.glyphLeft - atlas.buffer;
+        const y = baseline - gr.glyphTop - atlas.buffer;
         const u0 = gr.x / atlas.width;
         const v0 = gr.y / atlas.height;
-        const u1 = (gr.x + gr.size) / atlas.width;
-        const v1 = (gr.y + gr.size) / atlas.height;
-        for (let k = 0; k < 6; k++) {
-          pos.push(this.positions[f * 2], this.positions[f * 2 + 1]);
-          rect.push(x, y, gr.size, gr.size);
-          uv.push(CHAR_UVS[k * 2], CHAR_UVS[k * 2 + 1]);
-          tlbr.push(u0, v0, u1, v1);
-          scale.push(s / ATLAS_FONT_SIZE);
-          color.push(r, g, b, a);
-        }
+        const u1 = (gr.x + gr.width) / atlas.width;
+        const v1 = (gr.y + gr.height) / atlas.height;
+        pos.push(this.positions[f * 2], this.positions[f * 2 + 1]);
+        rect.push(x, y, gr.width, gr.height);
+        tlbr.push(u0, v0, u1, v1);
+        scale.push(s / ATLAS_FONT_SIZE);
+        color.push(r, g, b, a);
         cursor += gr.advance;
       }
     }
 
-    this.model = new Model(device, {
+    this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: VERTEX,
       fs: FRAGMENT,
       topology: 'triangle-list',
+      isInstanced: true,
       bufferLayout: [
-        { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
-        { name: 'a_rect', stepMode: 'vertex', format: 'float32x4' },
+        { name: 'a_pos', stepMode: 'instance', format: 'float32x2' },
+        { name: 'a_rect', stepMode: 'instance', format: 'float32x4' },
         { name: 'a_uv', stepMode: 'vertex', format: 'float32x2' },
-        { name: 'a_tlbr', stepMode: 'vertex', format: 'float32x4' },
-        { name: 'a_scale', stepMode: 'vertex', format: 'float32' },
-        { name: 'a_color', stepMode: 'vertex', format: 'float32x4' },
+        { name: 'a_tlbr', stepMode: 'instance', format: 'float32x4' },
+        { name: 'a_scale', stepMode: 'instance', format: 'float32' },
+        { name: 'a_color', stepMode: 'instance', format: 'float32x4' },
       ],
-      vertexCount: scale.length,
+      vertexCount: 6,
+      instanceCount: scale.length,
       attributes: {
-        a_pos: device.createBuffer({ data: Float32Array.from(pos) }),
-        a_rect: device.createBuffer({ data: Float32Array.from(rect) }),
-        a_uv: device.createBuffer({ data: Float32Array.from(uv) }),
-        a_tlbr: device.createBuffer({ data: Float32Array.from(tlbr) }),
-        a_scale: device.createBuffer({ data: Float32Array.from(scale) }),
-        a_color: device.createBuffer({ data: Float32Array.from(color) }),
+        a_pos: this.resources.add(device.createBuffer({ data: Float32Array.from(pos) })),
+        a_rect: this.resources.add(device.createBuffer({ data: Float32Array.from(rect) })),
+        a_uv: this.resources.add(device.createBuffer({ data: CHAR_UVS })),
+        a_tlbr: this.resources.add(device.createBuffer({ data: Float32Array.from(tlbr) })),
+        a_scale: this.resources.add(device.createBuffer({ data: Float32Array.from(scale) })),
+        a_color: this.resources.add(device.createBuffer({ data: Float32Array.from(color) })),
       },
       bindings: { u_atlas: texture },
       parameters: OVER_BLEND,
-    });
+    }));
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
@@ -219,7 +220,7 @@ export class TextLayer implements Layer {
   }
 
   destroy(): void {
-    this.model?.destroy();
+    this.resources.destroy();
     this.model = null;
   }
 }

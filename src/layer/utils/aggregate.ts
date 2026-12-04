@@ -3,13 +3,15 @@ import type { Viewport } from '../../engine';
 
 /** Web Mercator 赤道周长（米） */
 export const EARTH_WIDTH = 40075016.686;
+const MAX_LATITUDE = 85.05112878;
 
 /** 经纬度 → 墨卡托米（x: 0..EARTH_WIDTH；y 向下，北极为 0）。 */
 export function toMercatorMeters(lng: number, lat: number): [number, number] {
+  const latitude = Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, lat));
   const x = ((lng + 180) / 360) * EARTH_WIDTH;
   const y =
     (EARTH_WIDTH / (2 * Math.PI)) *
-    (Math.PI - Math.asinh(Math.tan((lat * Math.PI) / 180)));
+    (Math.PI - Math.asinh(Math.tan((latitude * Math.PI) / 180)));
   return [x, y];
 }
 
