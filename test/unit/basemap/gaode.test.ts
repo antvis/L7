@@ -122,6 +122,15 @@ describe('GaodeCameraProvider', () => {
     expect(viewport.viewProjectionMatrix).toEqual(expected.viewProjectionMatrix);
   });
 
+  it('屏幕坐标跨日期变更线时保留连续经度', () => {
+    const fake = new FakeAMap();
+    fake.state = { lng: 104, lat: 35, zoom: 3, rotation: 0, pitch: 0 };
+    fake.containerToLngLat = () => ({ lng: -101, lat: 35 });
+    const viewport = new GaodeCameraProvider(fake).createViewport(1760, 950, 1);
+
+    expect(viewport.unproject([1760, 475])).toEqual([259, 35]);
+  });
+
   it('customCoords 三维坐标生成有限矩阵，并复用高德屏幕投影', () => {
     const fake = new FakeAMap();
     fake.state.pitch = 45;

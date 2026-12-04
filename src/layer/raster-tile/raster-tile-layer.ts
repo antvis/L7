@@ -1,20 +1,19 @@
-import { Model } from '@luma.gl/engine';
+import type { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { BaseLayerOptions, Layer } from '../layer';
 import {
   buildImageQuad,
+  createImageQuadModel,
+  drawImageQuad,
   loadImage,
-  OVER_BLEND,
-  projectionUniforms,
-  QUAD_FRAGMENT,
-  QUAD_VERTEX,
+  RASTER_TILE_VERTEX,
   resolveLayerId,
   resolveOpacity,
   resolveVisible,
 } from '../utils';
-import { tileCorners, tileId, visibleTiles, type Tile } from './tile';
 import { ResourceTracker } from '../utils/resource-tracker';
+import { sourceTile, tileCorners, tileId, visibleTiles, type Tile } from './tile';
 
 interface TileModel {
   model: Model;
@@ -89,24 +88,21 @@ export class RasterTileLayer implements Layer {
     const device = this.device;
     if (!device) return;
     const vp = viewport as WebMercatorViewport;
-    const tiles = vp.zoom < this.minZoom ? [] : visibleTiles(vp, this.maxZoom);
-    this.visibleIds = new Set(tiles.map(tileId));
+    const tiles = vp.zoom < this.minZoom ? [] : visibleTiles(vp, this.maxZoom, true);
+    const sources = tiles.map(sourceTile);
+    this.visibleIds = new Set(sources.map(tileId));
     // 未加载瓦片异步拉取；就绪后置 needsRedraw 由渲染循环重绘
-    for (const tile of tiles) this.ensureTile(tile);
+    for (const tile of sources) this.ensureTile(tile);
     // 可见集合或其加载状态变化时同步模型集
     const key = tiles
-      .map((t) => `${t.z}/${t.x}/${t.y}:${this.cache.has(tileId(t)) ? 1 : 0}`)
+      .map((tile, index) => `${tileId(tile)}:${this.cache.has(tileId(sources[index])) ? 1 : 0}`)
       .join('|');
     if (key !== this.lastKey) {
       this.lastKey = key;
       this.syncModels(device, tiles);
     }
     for (const { model } of this.models.values()) {
-      (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
-        ...projectionUniforms(vp),
-        u_opacity: this.opacity,
-      };
-      model.draw(renderPass);
+      drawImageQuad(model, renderPass, viewport, this.opacity);
     }
   }
 
@@ -170,7 +166,7 @@ export class RasterTileLayer implements Layer {
     const wanted = new Set<string>();
     for (const tile of tiles) {
       const id = tileId(tile);
-      const img = this.getCachedTile(id);
+      const img = this.getCachedTile(tileId(sourceTile(tile)));
       if (!img) continue;
       wanted.add(id);
       if (!this.models.has(id)) {
@@ -189,31 +185,8 @@ export class RasterTileLayer implements Layer {
   private createModel(device: Device, tile: Tile, img: HTMLImageElement, id: string): TileModel {
     const resources = new ResourceTracker();
     try {
-      const texture = resources.add(device.createTexture({
-        id: `${this.id}-texture-${id}`,
-        data: img,
-        width: img.width,
-        height: img.height,
-        sampler: { magFilter: 'linear', minFilter: 'linear' },
-      }));
       const quad = buildImageQuad(tileCorners(tile.z, tile.x, tile.y));
-      const model = resources.add(new Model(device, {
-        id: `${this.id}-${id}`,
-        vs: QUAD_VERTEX,
-        fs: QUAD_FRAGMENT,
-        topology: 'triangle-list',
-        bufferLayout: [
-          { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
-          { name: 'a_uv', stepMode: 'vertex', format: 'float32x2' },
-        ],
-        vertexCount: 6,
-        attributes: {
-          a_pos: resources.add(device.createBuffer({ data: quad.positions })),
-          a_uv: resources.add(device.createBuffer({ data: quad.uvs })),
-        },
-        bindings: { u_texture: texture },
-        parameters: OVER_BLEND,
-      }));
+      const model = createImageQuadModel(device, resources, `${this.id}-${id}`, quad, img, RASTER_TILE_VERTEX);
       return { model, resources };
     } catch (error) {
       resources.destroy();

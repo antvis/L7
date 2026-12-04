@@ -1,1 +1,16 @@
 @import "tailwindcss";
+
+.lil-gui.demo-layer-panel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  max-width: calc(100% - 24px);
+  color-scheme: dark;
+}
+
+.demo-layer-panel select,
+.demo-layer-panel option {
+  color: var(--text-color);
+  background-color: var(--widget-color);
+}

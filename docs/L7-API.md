@@ -164,7 +164,7 @@ const layer = await map.addLayer({
 
 `LayerConfig` 服务运行时，允许 accessor 函数、事件回调、`DataTable`、`Uint8Array` 和图层专用栅格对象。`LayerSpec` 是其 JSON-safe 子集，供 AI / MCP / 持久化使用，不允许任意函数和非 JSON 数据。
 
-Canonical `type`：`point`、`line`、`arc`、`polygon`、`heatmap`、`wind`、`grid`、`hexagon`、`cluster`、`bitmap`、`icon`、`text`、`mask`、`raster-tile`、`mvt`、`cog`、`trips`、`column`、`terrain`。
+Canonical `type`：`point`、`line`、`arc`、`polygon`、`heatmap`、`wind`、`grid`、`hexagon`、`cluster`、`bitmap`、`icon`、`text`、`mask`、`raster-tile`、`mvt`、`cog`、`trips`、`column`、`terrain`、`model`。
 
 ### 类式图层（等价形态）✅
 
@@ -176,7 +176,7 @@ map.addLayer(new PointLayer(dataTable, {
 }));
 ```
 
-类名与配置 `type` 一一对应，包括 `ArcLayer`、`WindLayer`、`MvtLayer`、`CogLayer`、`TripsLayer`、`ColumnLayer` 与 `TerrainLayer`。
+类名与配置 `type` 一一对应，包括 `ArcLayer`、`WindLayer`、`MvtLayer`、`CogLayer`、`TripsLayer`、`ColumnLayer`、`TerrainLayer` 与 `ModelLayer`。
 
 ### PickInfo ✅
 
@@ -244,12 +244,13 @@ export type { CameraState, Viewport };           // 被公开类型签名引用
 export type { DataTable, FeatureCollection, DataInput };  // 数据管道
 export { tableFromGeoJSON };
 export type { Layer, PickInfo, LayerType, LayerConfig, LayerSpec };  // 图层
+export type { IconMapping, TerrainImageData, ModelData, ModelPrimitiveData };
 export type { AccessorValue, ChannelSpec, ScaleSpec, ColorValue };
 export { LAYER_TYPES };                              // canonical type 运行时清单
 export { PointLayer, LineLayer, ArcLayer, PolygonLayer, HeatmapLayer, WindLayer };
 export { GridLayer, HexagonLayer };
 export { ClusterLayer, BitmapLayer, IconLayer, TextLayer, MaskLayer, RasterTileLayer };
-export { MvtLayer, CogLayer, TripsLayer, ColumnLayer, TerrainLayer };
+export { MvtLayer, CogLayer, TripsLayer, ColumnLayer, TerrainLayer, ModelLayer };
 ```
 
 曾清理收回的内部成员（需要时再导出）：`WebGLRenderer`、`WebMercatorViewport`、`Renderer`、`pickNearest`、`parseColor`、`NullCameraProvider`、`MapLibreCameraProvider`、`geojsonLoader`、`Loader`、`SceneSpec`、`BasemapType`、`LayerData`、`EncodingChannel`、`Scale`、`LegendItem`。

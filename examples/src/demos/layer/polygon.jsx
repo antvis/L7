@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
+import { createLayerPanel } from '../../utils';
 
 // 四大城市群多边形，pop 属性驱动颜色（accessor）
 const cities = [
@@ -22,12 +23,14 @@ export function PolygonDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    const container = containerRef.current;
     const map = new Map({
-      container: containerRef.current,
-      map: gaodeBasemap({ center: [112, 32], zoom: 3.5 }),
+      container,
+      map: gaodeBasemap({ center: [112, 32], zoom: 3.5, pitch: 45, viewMode: '3D' }),
     });
 
-    void map.addLayer({
+    const config = { extruded: true };
+    const panel = createLayerPanel(container.parentElement, map, () => ({
       id: 'city-regions',
       type: 'polygon',
       data: {
@@ -43,12 +46,22 @@ export function PolygonDemo() {
         scale: { type: 'threshold', domain: [350], range: ['#5b8ff9', '#e8684a'] },
         fallback: '#5b8ff9',
       },
-      opacity: 0.6,
+      getElevation: {
+        field: 'pop',
+        scale: { type: 'linear', domain: [200, 500], range: [80000, 260000], clamp: true },
+        fallback: 80000,
+      },
+      extruded: config.extruded,
+      opacity: 0.82,
       pickable: true,
       onHover: (info) => console.log(info ? `${info.properties?.name} pop=${info.properties?.pop}` : '未命中面'),
-    }).catch(console.error);
+    }));
+    panel.gui.add(config, 'extruded', { 平面填充: false, '3D 挤出': true }).name('绘制模式');
 
-    return () => map.destroy();
+    return () => {
+      panel.destroy();
+      map.destroy();
+    };
   }, []);
 
   return <div ref={containerRef} className="h-full" />;

@@ -17,7 +17,13 @@ import { MvtLayer, type MvtOptions } from './mvt';
 import { CogLayer, type CogOptions } from './cog';
 import { TripsLayer, type TripsOptions } from './trips';
 import { ColumnLayer, type ColumnOptions } from './column';
-import { TerrainLayer, type TerrainData, type TerrainOptions } from './terrain';
+import {
+  TerrainLayer,
+  type TerrainData,
+  type TerrainImageData,
+  type TerrainOptions,
+} from './terrain';
+import { ModelLayer, type ModelOptions } from './model';
 import {
   resolveData,
   type DataInput,
@@ -122,6 +128,10 @@ export type TerrainLayerConfig = Omit<TerrainOptions, 'id'> & IdentifiedLayerCon
   type: 'terrain';
 };
 
+export type ModelLayerConfig = Omit<ModelOptions, 'id'> & IdentifiedLayerConfig & {
+  type: 'model';
+};
+
 /** UI、Schema 生成器与 AI 工具可直接消费的 canonical 类型清单。 */
 export const LAYER_TYPES = Object.freeze([
   'point',
@@ -143,6 +153,7 @@ export const LAYER_TYPES = Object.freeze([
   'trips',
   'column',
   'terrain',
+  'model',
 ] as const);
 
 export type LayerType = (typeof LAYER_TYPES)[number];
@@ -167,7 +178,8 @@ export type LayerConfig =
   | CogLayerConfig
   | TripsLayerConfig
   | ColumnLayerConfig
-  | TerrainLayerConfig;
+  | TerrainLayerConfig
+  | ModelLayerConfig;
 
 export type JsonPrimitive = string | number | boolean | null;
 export type JsonValue = JsonPrimitive | JsonValue[] | { [key: string]: JsonValue };
@@ -214,10 +226,11 @@ export type ArcLayerSpec = Omit<
 
 export type PolygonLayerSpec = Omit<
   SerializableInteraction<PolygonLayerConfig>,
-  'data' | 'getFillColor'
+  'data' | 'getFillColor' | 'getElevation'
 > & {
   data: SerializableDataInput;
   getFillColor?: SerializableAccessorValue<ColorValue>;
+  getElevation?: SerializableAccessorValue<number>;
 };
 
 export type HeatmapLayerSpec = Omit<HeatmapLayerConfig, 'data' | 'getWeight'> & {
@@ -267,9 +280,10 @@ export type BitmapLayerSpec = BitmapLayerConfig;
 
 export type IconLayerSpec = Omit<
   SerializableInteraction<IconLayerConfig>,
-  'data' | 'getSize' | 'getColor'
+  'data' | 'getIcon' | 'getSize' | 'getColor'
 > & {
   data: SerializableDataInput;
+  getIcon?: SerializableAccessorValue<string>;
   getSize?: SerializableAccessorValue<number>;
   getColor?: SerializableAccessorValue<ColorValue>;
 };
@@ -331,8 +345,17 @@ export type SerializableTerrainData = Omit<TerrainData, 'elevations'> & {
   elevations: number[];
 };
 
-export type TerrainLayerSpec = Omit<TerrainLayerConfig, 'data'> & {
+export type SerializableTerrainImageData = Omit<TerrainImageData, 'pixels'> & {
+  pixels: number[];
+};
+
+export type TerrainLayerSpec = Omit<TerrainLayerConfig, 'data' | 'image'> & {
   data: string | SerializableTerrainData;
+  image?: string | SerializableTerrainImageData;
+};
+
+export type ModelLayerSpec = Omit<ModelLayerConfig, 'data'> & {
+  data: string;
 };
 
 /** AI / MCP / JSON 持久化使用；不允许函数、DataTable 或 Uint8Array。 */
@@ -355,7 +378,8 @@ export type LayerSpec =
   | CogLayerSpec
   | TripsLayerSpec
   | ColumnLayerSpec
-  | TerrainLayerSpec;
+  | TerrainLayerSpec
+  | ModelLayerSpec;
 
 /** 配置 → 图层实例：只接受 canonical type，避免 AI 在别名之间摇摆。 */
 export async function createLayer(config: LayerConfig): Promise<Layer> {
@@ -419,6 +443,9 @@ export async function createLayer(config: LayerConfig): Promise<Layer> {
     }
     case 'terrain': {
       return new TerrainLayer(config);
+    }
+    case 'model': {
+      return new ModelLayer(config);
     }
   }
   throw new Error(

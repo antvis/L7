@@ -4,6 +4,7 @@ import { ArcLayer } from '../../../src/layer/arc';
 import { WindLayer } from '../../../src/layer/wind';
 import { ColumnLayer } from '../../../src/layer/column';
 import { TripsLayer } from '../../../src/layer/trips';
+import { ModelLayer } from '../../../src/layer/model';
 
 const points = {
   type: 'FeatureCollection' as const,
@@ -51,6 +52,7 @@ describe('canonical LayerConfig factory', () => {
       'trips',
       'column',
       'terrain',
+      'model',
     ]);
     expect(Object.isFrozen(LAYER_TYPES)).toBe(true);
   });
@@ -137,6 +139,17 @@ describe('canonical LayerConfig factory', () => {
     });
     expect(trips).toBeInstanceOf(TripsLayer);
     expect(column).toBeInstanceOf(ColumnLayer);
+  });
+
+  it('model 创建地图锚定模型图层', async () => {
+    const layer = await createLayer({
+      id: 'landmark',
+      type: 'model',
+      data: { primitives: [{ positions: [0, 0, 0, 1, 0, 0, 0, 1, 0] }] },
+      coordinates: [121.5, 31.2],
+      scale: 100,
+    });
+    expect(layer).toBeInstanceOf(ModelLayer);
   });
 
   it('运行时拒绝缺失 id 或未知 type 的 AI/JSON 配置', async () => {

@@ -43,13 +43,33 @@ describe('MaskLayer', () => {
     expect(new MaskLayer(data, { visible: false }).visible).toBe(false);
   });
 
-  it('复杂外环不会被静默截断', () => {
-    const ring = Array.from({ length: 129 }, (_, index) => [index, index % 2] as [number, number]);
+  it('聚光遮罩接受超过 128 个顶点的外环', () => {
+    const ring = Array.from({ length: 160 }, (_, index): [number, number] => {
+      const angle = index * Math.PI * 2 / 160;
+      return [Math.cos(angle), Math.sin(angle)];
+    });
     ring.push(ring[0]);
     const complex = tableFromGeoJSON({
       type: 'FeatureCollection',
       features: [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] } }],
     });
-    expect(() => new MaskLayer(complex)).toThrow('最多支持');
+    expect(() => new MaskLayer(complex)).not.toThrow();
+  });
+
+  it('配置 targetIds 后进入 inside 裁剪模式', () => {
+    const layer = new MaskLayer(data, { targetIds: ['regions'] });
+    expect(layer.maskTargets).toEqual(['regions']);
+    expect(layer.maskMode).toBe('inside');
+    expect(layer.containsMaskPoint([5, 5], identityViewport)).toBe(true);
+    expect(layer.containsMaskPoint([20, 20], identityViewport)).toBe(false);
+  });
+
+  it('支持 outside 裁剪并去重目标 id', () => {
+    const layer = new MaskLayer(data, {
+      targetIds: ['regions', 'regions'],
+      clipMode: 'outside',
+    });
+    expect(layer.maskTargets).toEqual(['regions']);
+    expect(layer.maskMode).toBe('outside');
   });
 });

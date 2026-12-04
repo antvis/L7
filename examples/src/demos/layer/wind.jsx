@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
+import { createLayerPanel } from '../../utils';
 
 const features = [];
 for (let lat = 18; lat <= 46; lat += 1) {
@@ -19,12 +20,14 @@ export function WindDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    const container = containerRef.current;
     const map = new Map({
-      container: containerRef.current,
+      container,
       map: gaodeBasemap({ center: [106, 32], zoom: 3.5 }),
     });
 
-    void map.addLayer({
+    const config = { speed: 12_000, trail: 14, count: 1400 };
+    const panel = createLayerPanel(container.parentElement, map, () => ({
       id: 'wind-field',
       type: 'wind',
       data: { type: 'FeatureCollection', features },
@@ -33,12 +36,18 @@ export function WindDemo() {
         scale: { type: 'linear', domain: [0, 10], range: [1, 2.2], clamp: true },
       },
       getColor: '#1677ffdd',
-      speedFactor: 12_000,
-      trailLengthPixels: 14,
-      particleCount: 1400,
-    }).catch(console.error);
+      speedFactor: config.speed,
+      trailLengthPixels: config.trail,
+      particleCount: config.count,
+    }));
+    panel.gui.add(config, 'speed', 1000, 25_000, 1000).name('模拟时间倍率');
+    panel.gui.add(config, 'trail', 2, 40, 1).name('尾迹长度 (px)');
+    panel.gui.add(config, 'count', 200, 2400, 100).name('粒子数量');
 
-    return () => map.destroy();
+    return () => {
+      panel.destroy();
+      map.destroy();
+    };
   }, []);
 
   return <div ref={containerRef} className="h-full" />;

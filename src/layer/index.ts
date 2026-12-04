@@ -21,7 +21,7 @@ export {
   BitmapLayer,
   type BitmapOptions,
 } from './bitmap';
-export { IconLayer, type IconOptions } from './icon';
+export { IconLayer, type IconMapping, type IconOptions } from './icon';
 export { TextLayer, type TextOptions } from './text';
 export { MaskLayer, type MaskOptions } from './mask';
 export {
@@ -32,7 +32,18 @@ export { MvtLayer, type MvtOptions } from './mvt';
 export { CogLayer, type CogOptions, type CogImageData } from './cog';
 export { TripsLayer, type TripsOptions } from './trips';
 export { ColumnLayer, type ColumnOptions } from './column';
-export { TerrainLayer, type TerrainOptions, type TerrainData } from './terrain';
+export {
+  TerrainLayer,
+  type TerrainImageData,
+  type TerrainOptions,
+  type TerrainData,
+} from './terrain';
+export {
+  ModelLayer,
+  type ModelData,
+  type ModelOptions,
+  type ModelPrimitiveData,
+} from './model';
 export type {
   LayerType,
   LayerConfig,
@@ -61,6 +72,7 @@ export type {
   TripsLayerConfig,
   ColumnLayerConfig,
   TerrainLayerConfig,
+  ModelLayerConfig,
   PointLayerSpec,
   LineLayerSpec,
   ArcLayerSpec,
@@ -80,7 +92,9 @@ export type {
   TripsLayerSpec,
   ColumnLayerSpec,
   SerializableTerrainData,
+  SerializableTerrainImageData,
   TerrainLayerSpec,
+  ModelLayerSpec,
 } from './factory';
 export { createLayer, LAYER_TYPES } from './factory';
 export type {

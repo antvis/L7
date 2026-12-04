@@ -72,13 +72,15 @@ export class GaodeViewport extends WebMercatorViewport {
   }
 
   override unproject(pixel: [number, number]): [number, number] {
+    const mercator = super.unproject(pixel);
     const lngLat = this.map.containerToLngLat?.([pixel[0] / this.dpr, pixel[1] / this.dpr]);
-    if (!lngLat) return super.unproject(pixel);
+    if (!lngLat) return mercator;
     const longitude = lngLat.getLng?.() ?? lngLat.lng;
     const latitude = lngLat.getLat?.() ?? lngLat.lat;
-    return typeof longitude === 'number' && typeof latitude === 'number'
-      ? [longitude, latitude]
-      : super.unproject(pixel);
+    if (typeof longitude !== 'number' || typeof latitude !== 'number') return mercator;
+    // 高德返回标准经度，用连续墨卡托经度恢复所在的世界副本。
+    const world = Math.round((mercator[0] - longitude) / 360);
+    return [longitude + world * 360, latitude];
   }
 
   private buildViewProjection(camera: CameraState): number[] | null {

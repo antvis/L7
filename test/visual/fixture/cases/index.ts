@@ -9,6 +9,7 @@ import { createHexagonCase } from './hexagon';
 import { createIconCase } from './icon';
 import { createLineCase } from './line';
 import { createMaskCase } from './mask';
+import { createModelCase } from './model';
 import { createPolygonCase } from './polygon';
 import { createTerrainCase } from './terrain';
 import { createTextCase } from './text';
@@ -27,10 +28,13 @@ export const visualCaseNames = [
   'icon',
   'text',
   'mask',
+  'mask-outside',
+  'mask-spotlight',
   'cog',
   'trips',
   'column',
   'terrain',
+  'model',
 ] as const;
 
 export type VisualCaseName = (typeof visualCaseNames)[number];
@@ -47,6 +51,9 @@ const cases: Record<VisualCaseName, () => VisualCase> = {
   icon: createIconCase,
   line: createLineCase,
   mask: createMaskCase,
+  'mask-outside': () => createMaskCase('outside'),
+  'mask-spotlight': () => createMaskCase('spotlight'),
+  model: createModelCase,
   polygon: createPolygonCase,
   terrain: createTerrainCase,
   text: createTextCase,

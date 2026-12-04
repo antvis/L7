@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
+import { createLayerPanel } from '../../utils';
 
 const BEIJING = [116.4, 39.9];
 const destinations = [
@@ -39,14 +40,16 @@ export function ArcDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    const container = containerRef.current;
     const map = new Map({
-      container: containerRef.current,
+      container,
       map: gaodeBasemap({ center: [75, 20], zoom: 1.7 }),
     });
 
-    void map.addLayer({
+    const config = { route: 'arc' };
+    const panel = createLayerPanel(container.parentElement, map, () => ({
       id: 'global-routes',
-      type: 'arc',
+      type: config.route,
       data: routeData,
       getWidth: {
         field: 'traffic',
@@ -57,7 +60,8 @@ export function ArcDemo() {
       onHover: (info) => {
         if (info) console.log(`北京 → ${info.properties?.name}`);
       },
-    }).catch(console.error);
+    }));
+    panel.gui.add(config, 'route', { 大圆航线: 'arc', 直线连接: 'line' }).name('航线形状');
 
     void map.addLayer({
       id: 'route-cities',
@@ -67,7 +71,10 @@ export function ArcDemo() {
       getFillColor: { field: 'color' },
     }).catch(console.error);
 
-    return () => map.destroy();
+    return () => {
+      panel.destroy();
+      map.destroy();
+    };
   }, []);
 
   return <div ref={containerRef} className="h-full bg-slate-950" />;

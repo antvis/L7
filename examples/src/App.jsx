@@ -22,6 +22,7 @@ import {
   TripsDemo,
   ColumnDemo,
   TerrainDemo,
+  ModelDemo,
 } from './demos/index.js';
 
 const DEMOS = [
@@ -47,6 +48,7 @@ const DEMOS = [
   { hash: '#/trips', label: 'trips', group: '图层', Component: TripsDemo },
   { hash: '#/column', label: 'column', group: '图层', Component: ColumnDemo },
   { hash: '#/terrain', label: 'terrain', group: '图层', Component: TerrainDemo },
+  { hash: '#/model', label: 'model', group: '图层', Component: ModelDemo },
 ];
 
 export function App() {
@@ -60,9 +62,9 @@ export function App() {
   const { Component } = DEMOS.find((d) => d.hash === hash) ?? DEMOS[0];
   return (
     <div className="flex h-screen flex-col">
-      <nav className="flex h-8 flex-none items-center gap-4 border-b border-neutral-200 bg-neutral-50 px-3 text-xs">
+      <nav className="flex min-h-8 flex-none flex-wrap items-center gap-x-4 gap-y-1 border-b border-neutral-200 bg-neutral-50 px-3 py-1 text-xs whitespace-nowrap">
         {['底图', '图层'].map((group) => (
-          <span key={group} className="flex items-center gap-2">
+          <span key={group} className="flex max-w-full flex-wrap items-center gap-x-2 gap-y-1">
             <span className="text-neutral-400">{group}</span>
             {DEMOS.filter((d) => d.group === group).map((d) => (
               <a
@@ -76,7 +78,7 @@ export function App() {
           </span>
         ))}
       </nav>
-      <main className="min-h-0 flex-1">
+      <main className="relative isolate min-h-0 flex-1">
         <Component key={hash} />
       </main>
     </div>

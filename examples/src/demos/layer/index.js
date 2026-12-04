@@ -17,3 +17,4 @@ export { CogDemo } from './cog.jsx';
 export { TripsDemo } from './trips.jsx';
 export { ColumnDemo } from './column.jsx';
 export { TerrainDemo } from './terrain.jsx';
+export { ModelDemo } from './model.jsx';

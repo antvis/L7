@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
+import { createLayerPanel } from '../../utils';
 
 const CITIES = [
   [116.4, 39.9, '北京'],
@@ -21,13 +22,15 @@ export function TextDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    const container = containerRef.current;
     const map = new Map({
-      container: containerRef.current,
+      container,
       // 高德底图为 GCJ02 坐标系，数据需同坐标系（WGS84 转换待坐标系决策）
       map: gaodeBasemap({ center: [104, 35], zoom: 4 }),
     });
 
-    void map.addLayer({
+    const config = { size: 14, bold: true, outline: false };
+    const panel = createLayerPanel(container.parentElement, map, () => ({
       id: 'city-labels',
       type: 'text',
       data: {
@@ -39,14 +42,21 @@ export function TextDemo() {
         })),
       },
       getText: { field: 'name', fallback: '' },
-      getSize: 14,
+      getSize: config.size,
       getColor: '#24c77e',
-      fontWeight: '800',
+      fontWeight: config.bold ? '800' : 'normal',
+      outlineColor: config.outline ? '#1f2937' : undefined,
       pickable: true,
       onHover: (info) => console.log(info ? `标注 ${info.properties.name}` : '未命中'),
-    }).catch(console.error);
+    }));
+    panel.gui.add(config, 'size', 10, 32, 1).name('字号 (px)');
+    panel.gui.add(config, 'bold').name('粗体');
+    panel.gui.add(config, 'outline').name('描边');
 
-    return () => map.destroy();
+    return () => {
+      panel.destroy();
+      map.destroy();
+    };
   }, []);
 
   return <div ref={containerRef} className="h-full" />;

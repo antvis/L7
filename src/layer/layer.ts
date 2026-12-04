@@ -50,6 +50,14 @@ export interface Layer {
   /** 异构资源（如图片纹理）的图层可为异步；Map 会 await。 */
   build(device: Device, signal?: AbortSignal): void | Promise<void>;
   draw(renderPass: RenderPass, viewport: Viewport): void;
+  /** MaskLayer 裁剪目标；普通图层不实现。 */
+  readonly maskTargets?: readonly string[];
+  /** 目标图层保留遮罩内部或外部；普通图层不实现。 */
+  readonly maskMode?: 'inside' | 'outside';
+  /** 向 stencil 写入当前遮罩；普通图层不实现。 */
+  drawMask?(renderPass: RenderPass, viewport: Viewport): void;
+  /** 判断屏幕点是否位于裁剪区域内；普通图层不实现。 */
+  containsMaskPoint?(pixel: [number, number], viewport: Viewport): boolean;
   /** 返回命中要素索引；未命中返回 null */
   pick(pixel: [number, number], viewport: Viewport): number | null;
   /**
