@@ -4,7 +4,10 @@ import type { Viewport } from '../../engine';
 import type { DataTable } from '../../source';
 import type { BaseLayerOptions, Layer } from '../layer';
 import {
+  buildPolygonMesh,
   OVER_BLEND,
+  PROJECT_GLSL,
+  projectionUniforms,
   readPolygons,
   resolveLayerId,
   resolveOpacity,
@@ -56,9 +59,29 @@ void main(void) {
 }
 `;
 
+const MASK_VERTEX = `#version 300 es
+in vec3 a_pos;
+${PROJECT_GLSL}
+void main(void) {
+  gl_Position = projectPosition(a_pos.xy, 0.0);
+}
+`;
+
+const MASK_FRAGMENT = `#version 300 es
+precision highp float;
+out vec4 fragColor;
+void main(void) {
+  fragColor = vec4(0.0);
+}
+`;
+
 export interface MaskOptions extends BaseLayerOptions {
   /** 暗幕颜色（含透明度），默认 #00000080 */
   color?: ColorValue;
+  /** 开启裁剪时指定目标图层 id；不配置时保持暗幕聚光模式。 */
+  targetIds?: string[];
+  /** 保留目标图层在多边形内部或外部的部分，默认 inside。 */
+  clipMode?: 'inside' | 'outside';
 }
 
 /**
@@ -72,11 +95,16 @@ export class MaskLayer implements Layer {
   readonly pickable = false;
   onHover?: never;
   onClick?: never;
+  readonly maskTargets?: readonly string[];
+  readonly maskMode?: 'inside' | 'outside';
+  private readonly polygons: Point[][][];
   private readonly ring: Point[];
+  private readonly maskPositions: Float32Array;
   private readonly projectedRing = new Float32Array(MAX_RING * 2);
   private readonly veil: [number, number, number, number];
   private readonly resources = new ResourceTracker();
   private model: Model | null = null;
+  private maskModel: Model | null = null;
 
   constructor(data: DataTable, options: MaskOptions = {}) {
     this.id = resolveLayerId(options, 'mask-layer');
@@ -86,18 +114,50 @@ export class MaskLayer implements Layer {
     if (polygons.length === 0 || polygons[0].length === 0) {
       throw new Error('[l7] mask 图层需要至少一个 Polygon 要素');
     }
+    this.polygons = polygons[0];
     // 聚光语义只取首个要素外环（洞与多多边形留待迭代）
     this.ring = polygons[0][0][0];
-    if (this.ring.length > MAX_RING) {
+    if (!options.targetIds && this.ring.length > MAX_RING) {
       throw new Error(`[l7] mask 外环最多支持 ${MAX_RING} 个顶点`);
     }
     this.veil = parseColor(options.color ?? '#00000080');
     const opacity = resolveOpacity(options);
     this.veil[3] *= opacity;
+    if (options.targetIds) {
+      if (options.targetIds.length === 0 || options.targetIds.some((id) => id.trim().length === 0)) {
+        throw new Error('[l7] mask.targetIds 需要至少一个非空图层 id');
+      }
+      this.maskTargets = [...new Set(options.targetIds)];
+      this.maskMode = options.clipMode ?? 'inside';
+    }
+    this.maskPositions = buildPolygonMesh([polygons[0]], [0], false).positions;
   }
 
   build(device: Device): void {
     this.resources.destroy();
+    if (this.maskTargets) {
+      this.maskModel = this.resources.add(new Model(device, {
+        id: `${this.id}-stencil`,
+        vs: MASK_VERTEX,
+        fs: MASK_FRAGMENT,
+        topology: 'triangle-list',
+        bufferLayout: [{ name: 'a_pos', stepMode: 'vertex', format: 'float32x3' }],
+        vertexCount: this.maskPositions.length / 3,
+        attributes: {
+          a_pos: this.resources.add(device.createBuffer({ data: this.maskPositions })),
+        },
+        parameters: {
+          colorMask: 0,
+          depthWriteEnabled: false,
+          depthCompare: 'always',
+          stencilReadMask: 0xff,
+          stencilWriteMask: 0xff,
+          stencilCompare: 'always',
+          stencilPassOperation: 'replace',
+        },
+      }));
+      return;
+    }
     this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: VERTEX,
@@ -127,6 +187,38 @@ export class MaskLayer implements Layer {
     model.draw(renderPass);
   }
 
+  drawMask(renderPass: RenderPass, viewport: Viewport): void {
+    if (!this.maskModel) return;
+    (this.maskModel as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
+      projectionUniforms(viewport);
+    this.maskModel.draw(renderPass);
+  }
+
+  containsMaskPoint(pixel: [number, number], viewport: Viewport): boolean {
+    for (const rings of this.polygons) {
+      let inside = false;
+      for (const ring of rings) {
+        if (ring.length < 3) continue;
+        let previous = viewport.project(ring[ring.length - 1]);
+        for (const point of ring) {
+          const current = viewport.project(point);
+          if (
+            previous[1] > pixel[1] !== current[1] > pixel[1] &&
+            pixel[0] <
+              ((current[0] - previous[0]) * (pixel[1] - previous[1])) /
+                (current[1] - previous[1]) +
+                previous[0]
+          ) {
+            inside = !inside;
+          }
+          previous = current;
+        }
+      }
+      if (inside) return true;
+    }
+    return false;
+  }
+
   /** 遮罩为全屏暗幕，无要素可拾取。 */
   pick(): number | null {
     return null;
@@ -135,5 +227,6 @@ export class MaskLayer implements Layer {
   destroy(): void {
     this.resources.destroy();
     this.model = null;
+    this.maskModel = null;
   }
 }

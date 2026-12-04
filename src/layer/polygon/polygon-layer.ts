@@ -4,7 +4,9 @@ import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
 import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
 import {
+  buildPolygonMesh,
   resolveColors,
+  resolveFloats,
   type ColorValue,
   type AccessorValue,
 } from '../utils';
@@ -18,17 +20,17 @@ import {
   resolvePickable,
   resolveVisible,
 } from '../utils';
-import { triangulate } from './triangulate';
 import { ResourceTracker } from '../utils/resource-tracker';
 
 const VERTEX = `#version 300 es
-in vec2 a_pos;
+in vec3 a_pos;
 in vec4 a_color;
+in float a_shade;
 out vec4 v_color;
 ${PROJECT_GLSL}
 void main(void) {
-  gl_Position = screenToNdc(mercatorToScreen(a_pos));
-  v_color = a_color;
+  gl_Position = projectPosition(a_pos.xy, a_pos.z);
+  v_color = vec4(a_color.rgb * a_shade, a_color.a);
 }
 `;
 
@@ -44,6 +46,10 @@ void main(void) {
 export interface PolygonOptions extends PickableLayerOptions {
   /** 十六进制颜色或 RGBA 0-1 元组；支持按要素映射 */
   getFillColor?: AccessorValue<ColorValue>;
+  /** 挤出高度（米）；提供该配置时默认开启挤出。 */
+  getElevation?: AccessorValue<number>;
+  /** 是否生成顶面与侧墙；默认在配置 getElevation 时开启。 */
+  extruded?: boolean;
 }
 
 /** 面图层：Polygon / MultiPolygon → earcut 三角剖分填充（deck.gl SolidPolygonLayer 同款方案）。 */
@@ -58,6 +64,8 @@ export class PolygonLayer implements Layer {
   private readonly polygons: Point[][][][];
   private readonly positions: Float32Array;
   private readonly vertColors: Float32Array;
+  private readonly shades: Float32Array;
+  private readonly extruded: boolean;
   private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
@@ -69,28 +77,23 @@ export class PolygonLayer implements Layer {
     this.onHover = options.onHover;
     this.onClick = options.onClick;
     this.polygons = readPolygons(data);
+    this.extruded = options.extruded ?? options.getElevation !== undefined;
     const colors = resolveColors(
       data,
       options.getFillColor ?? '#1890ff',
       resolveOpacity(options),
     );
+    const elevations = resolveFloats(data, options.getElevation ?? 0);
 
-    // 三角剖分（构造期完成，无需 GPU）→ 展开为独立三角形顶点
-    const pos: number[] = [];
-    const col: number[] = [];
-    for (let f = 0; f < this.polygons.length; f++) {
-      const c = [colors[f * 4], colors[f * 4 + 1], colors[f * 4 + 2], colors[f * 4 + 3]];
-      for (const rings of this.polygons[f]) {
-        for (const tri of triangulate(rings)) {
-          for (const ring of tri) {
-            pos.push(ring[0], ring[1]);
-            col.push(c[0], c[1], c[2], c[3]);
-          }
-        }
-      }
+    const mesh = buildPolygonMesh(this.polygons, elevations, this.extruded);
+    const vertColors = new Float32Array(mesh.featureIndexes.length * 4);
+    for (let index = 0; index < mesh.featureIndexes.length; index++) {
+      const featureIndex = mesh.featureIndexes[index];
+      vertColors.set(colors.subarray(featureIndex * 4, featureIndex * 4 + 4), index * 4);
     }
-    this.positions = Float32Array.from(pos);
-    this.vertColors = Float32Array.from(col);
+    this.positions = mesh.positions;
+    this.vertColors = vertColors;
+    this.shades = mesh.shades;
   }
 
   build(device: Device): void {
@@ -102,15 +105,21 @@ export class PolygonLayer implements Layer {
       fs: FRAGMENT,
       topology: 'triangle-list',
       bufferLayout: [
-        { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
+        { name: 'a_pos', stepMode: 'vertex', format: 'float32x3' },
         { name: 'a_color', stepMode: 'vertex', format: 'float32x4' },
+        { name: 'a_shade', stepMode: 'vertex', format: 'float32' },
       ],
-      vertexCount: this.positions.length / 2,
+      vertexCount: this.positions.length / 3,
       attributes: {
         a_pos: this.resources.add(device.createBuffer({ data: this.positions })),
         a_color: this.resources.add(device.createBuffer({ data: this.vertColors })),
+        a_shade: this.resources.add(device.createBuffer({ data: this.shades })),
       },
-      parameters: OVER_BLEND,
+      parameters: {
+        ...OVER_BLEND,
+        depthWriteEnabled: this.extruded,
+        depthCompare: 'less-equal',
+      },
     }));
   }
 

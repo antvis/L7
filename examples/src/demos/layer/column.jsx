@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
+import { createLayerPanel } from '../../utils';
 
 const cities = [
   [121.47, 31.23, 90_000, 16_000, '#ff4d4f'],
@@ -17,8 +18,9 @@ export function ColumnDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    const container = containerRef.current;
     const map = new Map({
-      container: containerRef.current,
+      container,
       map: gaodeBasemap({
         center: [119.8, 31.2],
         zoom: 8.5,
@@ -30,7 +32,8 @@ export function ColumnDemo() {
         features: ['bg', 'road'],
       }),
     });
-    void map.addLayer({
+    const config = { height: 1, width: 1 };
+    const panel = createLayerPanel(container.parentElement, map, () => ({
       id: 'demo-columns',
       type: 'column',
       data: {
@@ -40,11 +43,17 @@ export function ColumnDemo() {
           properties: { height, radius, color },
         })),
       },
-      getElevation: { field: 'height' },
-      getRadius: { field: 'radius' },
+      getElevation: ({ properties }) => properties.height * config.height,
+      getRadius: ({ properties }) => properties.radius * config.width,
       getFillColor: { field: 'color' },
-    }).catch(console.error);
-    return () => map.destroy();
+    }));
+    panel.gui.add(config, 'height', 0, 2, 0.1).name('柱高倍率');
+    panel.gui.add(config, 'width', 0.2, 2, 0.1).name('柱宽倍率');
+
+    return () => {
+      panel.destroy();
+      map.destroy();
+    };
   }, []);
 
   return <div ref={containerRef} className="h-full bg-slate-950" />;

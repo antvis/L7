@@ -142,7 +142,27 @@ export class Map {
         );
     this.viewport = viewport;
     renderer.render((renderPass) => {
-      for (const layer of this.layers) if (layer.visible) layer.draw(renderPass, viewport);
+      const masks = this.layers.filter(
+        (layer) => layer.visible && layer.maskTargets && layer.drawMask,
+      );
+      for (const layer of this.layers) {
+        if (!layer.visible) continue;
+        if (layer.maskTargets && layer.drawMask) {
+          layer.draw(renderPass, viewport);
+          continue;
+        }
+        const mask = masks.find((candidate) => candidate.maskTargets?.includes(layer.id));
+        if (!mask) {
+          layer.draw(renderPass, viewport);
+          continue;
+        }
+        renderPass.setParameters({ stencilReference: 1 });
+        mask.drawMask!(renderPass, viewport);
+        renderPass.setParameters({ stencilReference: mask.maskMode === 'outside' ? 0 : 1 });
+        layer.draw(renderPass, viewport);
+        renderPass.setParameters({ stencilReference: 0 });
+        mask.drawMask!(renderPass, viewport);
+      }
     });
   };
 
@@ -223,9 +243,19 @@ export class Map {
   /** 命中检测：自顶层向下，返回首个命中要素的信息。 */
   pick(pixel: [number, number]): PickInfo | null {
     if (!this.viewport) return null;
+    const masks = this.layers.filter(
+      (layer) => layer.visible && layer.maskTargets && layer.containsMaskPoint,
+    );
     for (let i = this.layers.length - 1; i >= 0; i--) {
       if (!this.layers[i].visible || !this.layers[i].pickable) continue;
       const layer = this.layers[i];
+      const mask = masks.find((candidate) => candidate.maskTargets?.includes(layer.id));
+      if (mask) {
+        const inside = mask.containsMaskPoint!(pixel, this.viewport);
+        if ((mask.maskMode === 'outside' && inside) || (mask.maskMode !== 'outside' && !inside)) {
+          continue;
+        }
+      }
       const featureIndex = layer.pick(pixel, this.viewport);
       if (featureIndex !== null) {
         return {

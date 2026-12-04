@@ -1,2 +1,2 @@
-export { TerrainLayer, type TerrainOptions } from './terrain-layer';
+export { TerrainLayer, type TerrainImageData, type TerrainOptions } from './terrain-layer';
 export type { TerrainData } from '../utils/cog';

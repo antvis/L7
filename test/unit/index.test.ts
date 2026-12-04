@@ -6,6 +6,7 @@ import {
   ColumnLayer,
   LAYER_TYPES,
   MvtLayer,
+  ModelLayer,
   PolygonLayer,
   RasterTileLayer,
   TerrainLayer,
@@ -31,5 +32,6 @@ describe('index', () => {
     expect(TripsLayer).toBeDefined();
     expect(ColumnLayer).toBeDefined();
     expect(TerrainLayer).toBeDefined();
+    expect(ModelLayer).toBeDefined();
   });
 });

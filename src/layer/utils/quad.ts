@@ -77,8 +77,8 @@ export function buildImageQuad(
   return { positions, uvs };
 }
 
-/** 四角地理钉定的纹理 quad 着色器（image / raster 共用）。 */
-export const QUAD_VERTEX = `#version 300 es
+/** 四角地理钉定的纹理 quad 着色器。 */
+const QUAD_VERTEX_BODY = `
 in vec2 a_pos;
 in vec2 a_uv;
 out vec2 v_uv;
@@ -88,6 +88,12 @@ void main(void) {
   v_uv = a_uv;
 }
 `;
+
+export const QUAD_VERTEX = `#version 300 es${QUAD_VERTEX_BODY}`;
+
+// 瓦片列已确定世界副本，四角保持连续经度。
+export const RASTER_TILE_VERTEX = `#version 300 es
+#define PROJECT_UNWRAPPED${QUAD_VERTEX_BODY}`;
 
 export const QUAD_FRAGMENT = `#version 300 es
 precision highp float;

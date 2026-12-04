@@ -4,6 +4,7 @@ export function createTerrainCase(): VisualCase {
   const width = 80;
   const height = 60;
   const elevations: number[] = [];
+  const pixels = new Uint8Array(width * height * 4);
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const nx = x / width;
@@ -14,7 +15,14 @@ export function createTerrainCase(): VisualCase {
       const ridge = 1500 * Math.exp(-((ny - 0.58 + Math.sin(nx * 9) * 0.08) ** 2) * 55);
       const detail = 140 * (Math.sin(nx * 38) * Math.cos(ny * 31) + 1);
       const envelope = Math.sin(Math.PI * nx) * Math.sin(Math.PI * ny);
-      elevations.push((peakA + peakB + peakC + ridge + detail) * envelope);
+      const elevation = (peakA + peakB + peakC + ridge + detail) * envelope;
+      elevations.push(elevation);
+      const offset = (y * width + x) * 4;
+      const normalized = Math.min(1, elevation / 4200);
+      pixels[offset] = 35 + Math.round(normalized * 205);
+      pixels[offset + 1] = 82 + Math.round(normalized * 150);
+      pixels[offset + 2] = 46 + Math.round(normalized * 175);
+      pixels[offset + 3] = 255;
     }
   }
 
@@ -25,7 +33,8 @@ export function createTerrainCase(): VisualCase {
       type: 'terrain',
       data: { bounds: [100.5, 29.7, 102.5, 31.3], width, height, elevations },
       elevationScale: 10,
-      color: '#d8a85d',
+      image: { width, height, pixels },
+      color: '#ffffff',
     }],
   };
 }

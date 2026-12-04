@@ -41,6 +41,8 @@
     "vitest": "^3.0.0"
   },
   "dependencies": {
+    "@loaders.gl/core": "^4.5.5",
+    "@loaders.gl/gltf": "^4.5.5",
     "@luma.gl/core": "^10.0.0",
     "@luma.gl/engine": "^10.0.0",
     "@mapbox/tiny-sdf": "^2.3.0",

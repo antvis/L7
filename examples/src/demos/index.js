@@ -19,4 +19,5 @@ export {
   TripsDemo,
   ColumnDemo,
   TerrainDemo,
+  ModelDemo,
 } from './layer/index.js';

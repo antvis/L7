@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
+import { createLayerPanel } from '../../utils';
 
 // 京津冀聚光区域（粗糙多边形）
 const REGION = [
@@ -23,14 +24,32 @@ export function MaskDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    const container = containerRef.current;
     const map = new Map({
-      container: containerRef.current,
+      container,
       // 高德底图为 GCJ02 坐标系，数据需同坐标系（WGS84 转换待坐标系决策）
       map: gaodeBasemap({ center: [116, 39], zoom: 6 }),
     });
 
-    // 遮罩放图层栈前部：压暗多边形外的底图，聚光区内明亮
     void map.addLayer({
+      id: 'regional-points',
+      type: 'point',
+      data: {
+        type: 'FeatureCollection',
+        features: Array.from({ length: 180 }, (_, index) => ({
+          type: 'Feature',
+          geometry: {
+            type: 'Point',
+            coordinates: [110 + (index * 37 % 120) / 10, 35 + (index * 53 % 100) / 10],
+          },
+        })),
+      },
+      getRadius: 4,
+      getFillColor: '#52c41a',
+    }).catch(console.error);
+
+    const config = { mode: 'inside' };
+    const panel = createLayerPanel(container.parentElement, map, () => ({
       id: 'region-mask',
       type: 'mask',
       data: {
@@ -39,8 +58,12 @@ export function MaskDemo() {
           { type: 'Feature', geometry: { type: 'Polygon', coordinates: [REGION] } },
         ],
       },
-      color: '#00000080', // 50% 暗幕
-    }).catch(console.error);
+      ...(config.mode === 'spotlight'
+        ? { color: '#00000080' }
+        : { targetIds: ['regional-points'], clipMode: config.mode }),
+    }));
+    panel.gui.add(config, 'mode', { 保留区域内: 'inside', 保留区域外: 'outside', 聚光高亮: 'spotlight' })
+      .name('遮罩模式');
 
     void map.addLayer({
       id: 'region-labels',
@@ -59,7 +82,10 @@ export function MaskDemo() {
       fontWeight: '500',
     }).catch(console.error);
 
-    return () => map.destroy();
+    return () => {
+      panel.destroy();
+      map.destroy();
+    };
   }, []);
 
   return <div ref={containerRef} className="h-full" />;

@@ -52,4 +52,21 @@ describe('MaskLayer', () => {
     });
     expect(() => new MaskLayer(complex)).toThrow('最多支持');
   });
+
+  it('配置 targetIds 后进入 inside 裁剪模式', () => {
+    const layer = new MaskLayer(data, { targetIds: ['regions'] });
+    expect(layer.maskTargets).toEqual(['regions']);
+    expect(layer.maskMode).toBe('inside');
+    expect(layer.containsMaskPoint([5, 5], identityViewport)).toBe(true);
+    expect(layer.containsMaskPoint([20, 20], identityViewport)).toBe(false);
+  });
+
+  it('支持 outside 裁剪并去重目标 id', () => {
+    const layer = new MaskLayer(data, {
+      targetIds: ['regions', 'regions'],
+      clipMode: 'outside',
+    });
+    expect(layer.maskTargets).toEqual(['regions']);
+    expect(layer.maskMode).toBe('outside');
+  });
 });

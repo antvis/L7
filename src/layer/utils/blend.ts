@@ -21,4 +21,7 @@ export const OVER_BLEND = {
   blendAlphaOperation: 'add',
   blendAlphaSrcFactor: 'one',
   blendAlphaDstFactor: 'one-minus-src-alpha',
+  stencilReadMask: 0xff,
+  stencilWriteMask: 0,
+  stencilCompare: 'equal',
 } as const;

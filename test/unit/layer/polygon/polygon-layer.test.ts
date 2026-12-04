@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { PolygonLayer } from '../../../../src/layer/polygon/polygon-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
 import type { Viewport } from '../../../../src/engine/camera';
+import { buildPolygonMesh } from '../../../../src/layer/utils/polygon';
 
 // 单位视口：经纬度数值即像素值
 const identityViewport: Viewport = {
@@ -65,5 +66,17 @@ describe('PolygonLayer', () => {
     const layer = new PolygonLayer(multi);
     expect(layer.pick([5, 5], identityViewport)).toBe(0);
     expect(layer.pick([55, 55], identityViewport)).toBe(0);
+  });
+
+  it('挤出多边形生成顶面与四面侧墙', () => {
+    const mesh = buildPolygonMesh([[[square(0, 0, 10)]]], [120], true);
+    expect(mesh.positions).toHaveLength(30 * 3);
+    expect(mesh.shades).toHaveLength(30);
+    expect(Math.max(...mesh.positions.filter((_, index) => index % 3 === 2))).toBe(120);
+  });
+
+  it('提供 getElevation 时自动开启 3D 挤出', () => {
+    const layer = new PolygonLayer(data, { getElevation: 80 });
+    expect((layer as unknown as { extruded: boolean }).extruded).toBe(true);
   });
 });

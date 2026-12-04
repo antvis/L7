@@ -26,7 +26,7 @@ export function tileCorners(z: number, x: number, y: number): [Point, Point, Poi
 }
 
 /** 视口可见瓦片：四角 unproject 外包盒 + 一圈余量（含旋转视口）。 */
-export function visibleTiles(viewport: WebMercatorViewport, maxZoom = 22): Tile[] {
+export function visibleTiles(viewport: WebMercatorViewport, maxZoom = 22, worldCopies = false): Tile[] {
   const z = Math.max(0, Math.min(maxZoom, Math.floor(viewport.zoom)));
   const n = 2 ** z;
   let west = Infinity;
@@ -47,13 +47,15 @@ export function visibleTiles(viewport: WebMercatorViewport, maxZoom = 22): Tile[
   }
   const y0 = Math.max(0, Math.floor(latToRow(north, n)) - 1);
   const y1 = Math.min(n - 1, Math.floor(latToRow(south, n)) + 1);
+  const x0 = Math.floor(((west + 180) / 360) * n) - 1;
+  const x1 = Math.floor(((east + 180) / 360) * n) + 1;
   const columns = new Set<number>();
-  if (east - west >= 360) {
+  if (worldCopies) {
+    for (let x = x0; x <= x1; x++) columns.add(x);
+  } else if (east - west >= 360) {
     for (let x = 0; x < n; x++) columns.add(x);
   } else {
-    const x0 = Math.floor(((west + 180) / 360) * n) - 1;
-    const x1 = Math.floor(((east + 180) / 360) * n) + 1;
-    for (let x = x0; x <= x1; x++) columns.add(((x % n) + n) % n);
+    for (let x = x0; x <= x1; x++) columns.add(wrapColumn(x, n));
   }
   const tiles: Tile[] = [];
   for (const x of columns) {
@@ -75,4 +77,13 @@ function latToRow(lat: number, n: number): number {
 
 export function tileId(tile: Tile): string {
   return `${tile.z}/${tile.x}/${tile.y}`;
+}
+
+/** 世界副本共享标准 XYZ 列对应的图片。 */
+export function sourceTile(tile: Tile): Tile {
+  return { ...tile, x: wrapColumn(tile.x, 2 ** tile.z) };
+}
+
+function wrapColumn(x: number, n: number): number {
+  return ((x % n) + n) % n;
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
+import { createLayerPanel } from '../../utils';
 
 const cities = [
   ['北京', 116.4, 39.9, 96],
@@ -30,8 +31,9 @@ export function PointDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    const container = containerRef.current;
     const map = new Map({
-      container: containerRef.current,
+      container,
       map: gaodeBasemap({
         center: [105, 35],
         zoom: 4,
@@ -51,15 +53,18 @@ export function PointDemo() {
       },
       getFillColor: '#38bdf8',
       opacity: 0.18,
-    }).then(() => map.addLayer({
+    }).catch(console.error);
+
+    const config = { sizeByValue: true, colorByValue: true };
+    const panel = createLayerPanel(container.parentElement, map, () => ({
       id: 'city-points',
       type: 'point',
       data,
-      getRadius: {
+      getRadius: config.sizeByValue ? {
         field: 'value',
         scale: { type: 'sqrt', domain: [40, 100], range: [5, 13], clamp: true },
-      },
-      getFillColor: {
+      } : 8,
+      getFillColor: config.colorByValue ? {
         field: 'value',
         scale: {
           type: 'sqrt',
@@ -67,14 +72,19 @@ export function PointDemo() {
           range: ['#22d3ee', '#818cf8', '#f472b6'],
           clamp: true,
         },
-      },
+      } : '#22d3ee',
       opacity: 0.95,
       pickable: true,
       onHover: (info) =>
         console.log(info ? `${info.properties.name}: ${info.properties.value}` : '未命中'),
-    })).catch(console.error);
+    }));
+    panel.gui.add(config, 'sizeByValue').name('点大小按数值');
+    panel.gui.add(config, 'colorByValue').name('点颜色按数值');
 
-    return () => map.destroy();
+    return () => {
+      panel.destroy();
+      map.destroy();
+    };
   }, []);
 
   return <div ref={containerRef} className="h-full bg-slate-950" />;

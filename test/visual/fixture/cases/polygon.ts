@@ -10,7 +10,7 @@ const cities = [
 
 export function createPolygonCase(): VisualCase {
   return {
-    camera: { center: [113.5, 32], zoom: 4.2 },
+    camera: { center: [113.5, 32], zoom: 4.2, pitch: 48, bearing: -18 },
     layers: [{
       id: 'polygon',
       type: 'polygon',
@@ -28,14 +28,16 @@ export function createPolygonCase(): VisualCase {
               [lng - 1.4, lat - 1.2],
             ]],
           },
-          properties: { group: index % 2 },
+          properties: { group: index % 2, elevation: 80_000 + index * 35_000 },
         })),
       },
       getFillColor: {
         field: 'group',
         scale: { type: 'ordinal', domain: [0, 1], range: ['#5b8ff9', '#e8684a'] },
       },
-      opacity: 0.65,
+      getElevation: { field: 'elevation' },
+      extruded: true,
+      opacity: 0.82,
     }],
   };
 }

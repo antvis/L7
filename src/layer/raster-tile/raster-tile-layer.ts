@@ -8,13 +8,13 @@ import {
   OVER_BLEND,
   projectionUniforms,
   QUAD_FRAGMENT,
-  QUAD_VERTEX,
   resolveLayerId,
   resolveOpacity,
   resolveVisible,
 } from '../utils';
-import { tileCorners, tileId, visibleTiles, type Tile } from './tile';
+import { RASTER_TILE_VERTEX } from '../utils/quad';
 import { ResourceTracker } from '../utils/resource-tracker';
+import { sourceTile, tileCorners, tileId, visibleTiles, type Tile } from './tile';
 
 interface TileModel {
   model: Model;
@@ -89,13 +89,14 @@ export class RasterTileLayer implements Layer {
     const device = this.device;
     if (!device) return;
     const vp = viewport as WebMercatorViewport;
-    const tiles = vp.zoom < this.minZoom ? [] : visibleTiles(vp, this.maxZoom);
-    this.visibleIds = new Set(tiles.map(tileId));
+    const tiles = vp.zoom < this.minZoom ? [] : visibleTiles(vp, this.maxZoom, true);
+    const sources = tiles.map(sourceTile);
+    this.visibleIds = new Set(sources.map(tileId));
     // 未加载瓦片异步拉取；就绪后置 needsRedraw 由渲染循环重绘
-    for (const tile of tiles) this.ensureTile(tile);
+    for (const tile of sources) this.ensureTile(tile);
     // 可见集合或其加载状态变化时同步模型集
     const key = tiles
-      .map((t) => `${t.z}/${t.x}/${t.y}:${this.cache.has(tileId(t)) ? 1 : 0}`)
+      .map((tile, index) => `${tileId(tile)}:${this.cache.has(tileId(sources[index])) ? 1 : 0}`)
       .join('|');
     if (key !== this.lastKey) {
       this.lastKey = key;
@@ -170,7 +171,7 @@ export class RasterTileLayer implements Layer {
     const wanted = new Set<string>();
     for (const tile of tiles) {
       const id = tileId(tile);
-      const img = this.getCachedTile(id);
+      const img = this.getCachedTile(tileId(sourceTile(tile)));
       if (!img) continue;
       wanted.add(id);
       if (!this.models.has(id)) {
@@ -199,7 +200,7 @@ export class RasterTileLayer implements Layer {
       const quad = buildImageQuad(tileCorners(tile.z, tile.x, tile.y));
       const model = resources.add(new Model(device, {
         id: `${this.id}-${id}`,
-        vs: QUAD_VERTEX,
+        vs: RASTER_TILE_VERTEX,
         fs: QUAD_FRAGMENT,
         topology: 'triangle-list',
         bufferLayout: [

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
+import { createLayerPanel } from '../../utils';
 
 const routes = [
   [[121.34, 31.2], [121.39, 31.22], [121.43, 31.24], [121.47, 31.24], [121.51, 31.23], [121.57, 31.21], [121.64, 31.19]],
@@ -19,8 +20,9 @@ export function TripsDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    const container = containerRef.current;
     const map = new Map({
-      container: containerRef.current,
+      container,
       map: gaodeBasemap({
         center: [121.47, 31.24],
         zoom: 12.2,
@@ -29,7 +31,8 @@ export function TripsDemo() {
         features: ['bg', 'road'],
       }),
     });
-    void map.addLayer({
+    const config = { playing: true, time: 36, trail: 38, speed: 6 };
+    const panel = createLayerPanel(container.parentElement, map, () => ({
       id: 'demo-trips',
       type: 'trips',
       data: {
@@ -44,10 +47,23 @@ export function TripsDemo() {
       },
       getColor: { field: 'color' },
       getWidth: 7,
-      trailLength: 38,
-      speed: 6,
-    }).catch(console.error);
-    return () => map.destroy();
+      trailLength: config.trail,
+      speed: config.speed,
+      currentTime: config.playing ? undefined : config.time,
+    }));
+    const playback = panel.gui.add(config, 'playing', { 循环播放: true, 固定时刻: false }).name('播放模式');
+    const time = panel.gui.add(config, 'time', 0, (routes[0].length - 1) * 10, 1).name('固定时刻').disable();
+    const speed = panel.gui.add(config, 'speed', 1, 16, 1).name('播放速度');
+    panel.gui.add(config, 'trail', 5, 60, 1).name('尾迹时长');
+    playback.onChange((playing) => {
+      time.disable(playing);
+      speed.disable(!playing);
+    });
+
+    return () => {
+      panel.destroy();
+      map.destroy();
+    };
   }, []);
 
   return <div ref={containerRef} className="h-full bg-slate-950" />;

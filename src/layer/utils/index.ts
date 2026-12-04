@@ -50,16 +50,25 @@ export {
 
 export { SPRITE_VERTEX, SPRITE_FRAGMENT } from './point-sprite';
 
+export type { IconMapping, IconFrames } from './icon';
+export { buildIconFrames } from './icon';
+
 export { loadImage } from './image';
 
 export type { CogImageData, TerrainData } from './cog';
 export { loadCogImage, loadCogTerrain } from './cog';
 
 export { buildColumnVertices } from './column';
-export { buildTerrainPositions } from './terrain';
+export type { PolygonMesh } from './polygon';
+export { buildPolygonMesh } from './polygon';
+export type { TerrainMesh } from './terrain';
+export { buildTerrainMesh, buildTerrainPositions } from './terrain';
 export { toNumberArray } from './trips';
 export type { MvtFeatureGroups } from './mvt';
 export { decodeMvtTile } from './mvt';
+
+export type { ModelData, ModelPrimitive, ModelPrimitiveData } from './model';
+export { loadModelPrimitives, modelPrimitivesFromGLTF } from './model';
 
 export type { QuadCoordinates, BitmapBounds } from './quad';
 export { boundsToCoordinates, buildImageQuad, QUAD_VERTEX, QUAD_FRAGMENT } from './quad';

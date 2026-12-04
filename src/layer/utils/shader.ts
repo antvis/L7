@@ -16,7 +16,9 @@ vec3 mercatorWorldPosition(vec2 pos, float elevation) {
   float latitude = clamp(pos.y, -85.05112878, 85.05112878);
   float x = (pos.x / 360.0 + 0.5) * 512.0;
   float y = (0.5 + asinh(tan(radians(latitude))) / 6.283185307179586) * 512.0;
+#ifndef PROJECT_UNWRAPPED
   x -= floor((x - u_center_world_x) / 512.0 + 0.5) * 512.0;
+#endif
   return vec3(x, y, elevation * u_units_per_meter);
 }
 

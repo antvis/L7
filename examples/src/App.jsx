@@ -22,6 +22,7 @@ import {
   TripsDemo,
   ColumnDemo,
   TerrainDemo,
+  ModelDemo,
 } from './demos/index.js';
 
 const DEMOS = [
@@ -47,6 +48,7 @@ const DEMOS = [
   { hash: '#/trips', label: 'trips', group: '图层', Component: TripsDemo },
   { hash: '#/column', label: 'column', group: '图层', Component: ColumnDemo },
   { hash: '#/terrain', label: 'terrain', group: '图层', Component: TerrainDemo },
+  { hash: '#/model', label: 'model', group: '图层', Component: ModelDemo },
 ];
 
 export function App() {
@@ -76,7 +78,7 @@ export function App() {
           </span>
         ))}
       </nav>
-      <main className="min-h-0 flex-1">
+      <main className="relative isolate min-h-0 flex-1">
         <Component key={hash} />
       </main>
     </div>

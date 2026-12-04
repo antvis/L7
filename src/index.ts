@@ -49,6 +49,7 @@ export type {
   ClusterOptions,
   BitmapOptions,
   IconOptions,
+  IconMapping,
   TextOptions,
   MaskOptions,
   RasterTileOptions,
@@ -59,6 +60,10 @@ export type {
   ColumnOptions,
   TerrainOptions,
   TerrainData,
+  TerrainImageData,
+  ModelOptions,
+  ModelData,
+  ModelPrimitiveData,
   LayerType,
   LayerConfig,
   JsonPrimitive,
@@ -86,6 +91,7 @@ export type {
   TripsLayerConfig,
   ColumnLayerConfig,
   TerrainLayerConfig,
+  ModelLayerConfig,
   PointLayerSpec,
   LineLayerSpec,
   ArcLayerSpec,
@@ -105,7 +111,9 @@ export type {
   TripsLayerSpec,
   ColumnLayerSpec,
   SerializableTerrainData,
+  SerializableTerrainImageData,
   TerrainLayerSpec,
+  ModelLayerSpec,
 } from './layer';
 export {
   LAYER_TYPES,
@@ -128,4 +136,5 @@ export {
   TripsLayer,
   ColumnLayer,
   TerrainLayer,
+  ModelLayer,
 } from './layer';

@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@antv/l7": "file:..",
+    "lil-gui": "^0.21.0",
     "maplibre-gl": "^6.20.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

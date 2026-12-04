@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { tileCorners, visibleTiles } from '../../../../src/layer/raster-tile/tile';
+import { sourceTile, tileCorners, visibleTiles } from '../../../../src/layer/raster-tile/tile';
 import type { WebMercatorViewport } from '../../../../src/engine';
 import { WebMercatorViewport as Viewport } from '../../../../src/engine/web-mercator';
 
@@ -49,5 +49,18 @@ describe('visibleTiles', () => {
     const columns = new Set(visibleTiles(viewport).map((tile) => tile.x));
     expect(columns.has(0)).toBe(true);
     expect(columns.has(3)).toBe(true);
+  });
+
+  it('低缩放下栅格瓦片保留连续的世界列，XYZ 请求复用标准列号', () => {
+    const viewport = new Viewport(
+      { longitude: 104, latitude: 35, zoom: 2, bearing: 0, pitch: 0 },
+      1760,
+      950,
+    );
+    const tiles = visibleTiles(viewport, 20, true);
+    expect(tiles).toContainEqual({ z: 2, x: 4, y: 1 });
+    expect(tileCorners(2, 4, 1)[0][0]).toBe(180);
+    expect(sourceTile({ z: 2, x: 4, y: 1 })).toEqual({ z: 2, x: 0, y: 1 });
+    expect(sourceTile({ z: 2, x: -1, y: 1 })).toEqual({ z: 2, x: 3, y: 1 });
   });
 });

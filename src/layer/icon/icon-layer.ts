@@ -4,11 +4,13 @@ import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
 import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
 import {
+  buildIconFrames,
   extractPositions,
   OVER_BLEND,
   loadImage,
   projectionUniforms,
   PROJECT_GLSL,
+  resolveAccessor,
   resolveColors,
   resolveFloats,
   resolveLayerId,
@@ -17,6 +19,7 @@ import {
   resolveVisible,
   type AccessorValue,
   type ColorValue,
+  type IconMapping,
 } from '../utils';
 import { pickNearest } from '../point/pick';
 import { ResourceTracker } from '../utils/resource-tracker';
@@ -27,6 +30,8 @@ const ICON_UVS = new Float32Array([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1]);
 const VERTEX = `#version 300 es
 in vec2 a_pos;
 in vec2 a_uv;
+in vec4 a_uv_rect;
+in vec3 a_layout;
 in float a_size;
 in vec4 a_color;
 out vec2 v_uv;
@@ -34,9 +39,9 @@ out vec4 v_color;
 ${PROJECT_GLSL}
 void main(void) {
   vec2 screen = mercatorToScreen(a_pos);
-  // 图标边长为屏幕像素，UV 即角点偏移
-  gl_Position = screenToNdc(screen + (a_uv - 0.5) * a_size * u_dpr);
-  v_uv = a_uv;
+  vec2 size = vec2(a_layout.x, 1.0) * a_size * u_dpr;
+  gl_Position = screenToNdc(screen + (a_uv - a_layout.yz) * size);
+  v_uv = mix(a_uv_rect.xy, a_uv_rect.zw, a_uv);
   v_color = a_color;
 }
 `;
@@ -54,9 +59,15 @@ void main(void) {
 `;
 
 export interface IconOptions extends PickableLayerOptions {
-  /** 图标图片 URL（支持 data: URL）；v1 全要素共用一张图标 */
-  iconUrl: string;
-  /** 图标边长（px），默认 16；支持按要素映射 */
+  /** 单图标 URL（兼容入口）；与 iconAtlas 二选一。 */
+  iconUrl?: string;
+  /** sprite atlas URL。 */
+  iconAtlas?: string;
+  /** atlas 内图标像素区域与锚点。 */
+  iconMapping?: Record<string, IconMapping>;
+  /** 每个要素使用的 iconMapping key。 */
+  getIcon?: AccessorValue<string>;
+  /** 图标高度（px），默认 16；宽度保持 sprite 比例。 */
   getSize?: AccessorValue<number>;
   /** 图标染色（乘法混合），默认白色不染；支持按要素映射 */
   getColor?: AccessorValue<ColorValue>;
@@ -70,7 +81,9 @@ export class IconLayer implements Layer {
   readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
-  private readonly icon: string;
+  private readonly atlas: string;
+  private readonly iconMapping?: Record<string, IconMapping>;
+  private readonly iconNames: string[];
   private readonly positions: Float32Array;
   private readonly sizes: Float32Array;
   private readonly colors: Float32Array;
@@ -80,7 +93,18 @@ export class IconLayer implements Layer {
   constructor(data: DataTable, options: IconOptions) {
     this.id = resolveLayerId(options, 'icon-layer');
     this.data = data;
-    this.icon = options.iconUrl;
+    const atlas = options.iconAtlas ?? options.iconUrl;
+    if (!atlas) throw new Error('[l7] icon 图层需要 iconUrl 或 iconAtlas');
+    if (options.iconAtlas && (!options.iconMapping || Object.keys(options.iconMapping).length === 0)) {
+      throw new Error('[l7] iconAtlas 需要非空 iconMapping');
+    }
+    this.atlas = atlas;
+    this.iconMapping = options.iconMapping;
+    const defaultIcon = options.iconMapping ? Object.keys(options.iconMapping)[0] : '__single__';
+    this.iconNames = resolveAccessor(data, options.getIcon ?? defaultIcon);
+    if (this.iconNames.some((name) => typeof name !== 'string' || name.length === 0)) {
+      throw new Error('[l7] icon.getIcon 只能产生非空字符串');
+    }
     this.visible = resolveVisible(options);
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
@@ -94,7 +118,11 @@ export class IconLayer implements Layer {
   async build(device: Device, signal?: AbortSignal): Promise<void> {
     if (this.positions.length === 0) return;
     this.resources.destroy();
-    const img = await loadImage(this.icon, signal);
+    const img = await loadImage(this.atlas, signal);
+    const mapping = this.iconMapping ?? {
+      __single__: { x: 0, y: 0, width: img.width, height: img.height },
+    };
+    const frames = buildIconFrames(this.iconNames, mapping, img.width, img.height);
     const texture = this.resources.add(device.createTexture({
       id: `${this.id}-texture`,
       data: img,
@@ -111,6 +139,8 @@ export class IconLayer implements Layer {
       bufferLayout: [
         { name: 'a_pos', stepMode: 'instance', format: 'float32x2' },
         { name: 'a_uv', stepMode: 'vertex', format: 'float32x2' },
+        { name: 'a_uv_rect', stepMode: 'instance', format: 'float32x4' },
+        { name: 'a_layout', stepMode: 'instance', format: 'float32x3' },
         { name: 'a_size', stepMode: 'instance', format: 'float32' },
         { name: 'a_color', stepMode: 'instance', format: 'float32x4' },
       ],
@@ -119,6 +149,8 @@ export class IconLayer implements Layer {
       attributes: {
         a_pos: this.resources.add(device.createBuffer({ data: this.positions })),
         a_uv: this.resources.add(device.createBuffer({ data: ICON_UVS })),
+        a_uv_rect: this.resources.add(device.createBuffer({ data: frames.uvRects })),
+        a_layout: this.resources.add(device.createBuffer({ data: frames.layouts })),
         a_size: this.resources.add(device.createBuffer({ data: this.sizes })),
         a_color: this.resources.add(device.createBuffer({ data: this.colors })),
       },
@@ -144,3 +176,5 @@ export class IconLayer implements Layer {
     this.model = null;
   }
 }
+
+export type { IconMapping } from '../utils';
