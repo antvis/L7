@@ -1,0 +1,62 @@
+examples/src/demos/layer/model.jsx
+  s_424b3b4e6e0f6d::t_60b8baa69e8923 35
+  s_424b3b4e6e0f6d::t_714aadb3224484 24,33,37,47
+  s_424b3b4e6e0f6d::t_82e4798e652117 21,38
+  s_424b3b4e6e0f6d::t_37bb431ffe541a 5-7,31
+  s_424b3b4e6e0f6d::t_1f6f4b82dc4e13 27
+  s_dc89689388d309::t_497dbd9ffed03b 9,19,32
+  s_424b3b4e6e0f6d::t_01ff48dc72df72 29
+src/layer/utils/model-scene.ts
+  s_424b3b4e6e0f6d::t_ad918f180f346c 3-4,6-10,12,14-23,25-27,31,33-70,75-89,91-93
+  s_424b3b4e6e0f6d::t_a4ab4c2dddcb39 11,13,24,32,94
+  s_424b3b4e6e0f6d::t_f87f817812d621 1-2,5,28-30,71-74,90
+src/layer/utils/index.ts
+  s_424b3b4e6e0f6d::t_a4ab4c2dddcb39 70
+docs/L7-Layer-Config.md
+  s_424b3b4e6e0f6d::t_208e87fa8e6355 85
+  s_424b3b4e6e0f6d::t_ca5199bc190842 97
+src/layer/model/model-layer.ts
+  s_424b3b4e6e0f6d::t_a4ab4c2dddcb39 4-6,23,30,37,43-44,47-54,60,64-66,74
+  s_424b3b4e6e0f6d::t_f87f817812d621 29,59
+  s_424b3b4e6e0f6d::t_714aadb3224484 19-20,28,58,76
+  s_424b3b4e6e0f6d::t_ad918f180f346c 31,75
+docs/L7-3.0-内容路线图.md
+  s_424b3b4e6e0f6d::t_208e87fa8e6355 35,53
+test/unit/layer/model/model-layer.test.ts
+  s_424b3b4e6e0f6d::t_f87f817812d621 3,93,115-121
+  s_424b3b4e6e0f6d::t_ca5199bc190842 12,14,16-17,24-25,29-30,33,62,64-68
+  s_424b3b4e6e0f6d::t_7725c51728dfd4 164
+  s_424b3b4e6e0f6d::t_1f6f4b82dc4e13 1-2,4-5,41-42,45,47-48,52-61,70-83,150-156,159-163,165-177
+  s_424b3b4e6e0f6d::t_37bb431ffe541a 8,28,43-44,46,49-51,63,69,112-114,122-137
+  s_424b3b4e6e0f6d::t_b4c46bad24eb5a 157-158
+  s_424b3b4e6e0f6d::t_f2d24e9df7a620 85-90,92,94-108
+  s_424b3b4e6e0f6d::t_8858e3b680ed10 7
+  s_424b3b4e6e0f6d::t_8c4da9c950ae33 178
+src/layer/utils/model.ts
+  s_424b3b4e6e0f6d::t_ad918f180f346c 25
+  s_424b3b4e6e0f6d::t_a4ab4c2dddcb39 1,3,15-24,26-33,35-42,44,47-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "a52c42dcd149c04f208c834976d05b879ee28581",
+  "prompts": {},
+  "sessions": {
+    "s_424b3b4e6e0f6d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23f7c-5d7e-7bc1-a584-36a2ca551712",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_dc89689388d309": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a240a7-e7ed-7e41-86e4-99d6bca1505d",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
