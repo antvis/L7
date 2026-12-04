@@ -1,0 +1,175 @@
+examples/src/App.jsx
+  s_350f96b0a92c16::t_0cd19e6e71a111 78
+  s_350f96b0a92c16::t_625920e691749e 19-23,43-47
+docs/L7-API.md
+  s_350f96b0a92c16::t_aa80c8d9dd4fa6 167,179,252,259
+  s_350f96b0a92c16::t_9c9ceefc4eb930 142
+  s_350f96b0a92c16::t_3f83c841e9fbf0 165
+src/index.ts
+  s_350f96b0a92c16::t_c48c77076086d1 55-61,84-88,103-108,126-130
+src/layer/utils/cog.ts
+  s_350f96b0a92c16::t_9c51f35e4fee7b 1,3-4,49,83
+  s_350f96b0a92c16::t_179339c31f56ca 2,5-48,50-82,84-106
+src/layer/terrain/terrain-layer.ts
+  s_350f96b0a92c16::t_a30f4e7646b4c5 1-118
+src/layer/factory.ts
+  s_350f96b0a92c16::t_f0ffcbc4596b2f 17,412
+  s_350f96b0a92c16::t_c48c77076086d1 16,18-20,103-124,141-145,165-170,293-337,353-358,408-411,413-422
+examples/src/demos/index.js
+  s_350f96b0a92c16::t_625920e691749e 16-20
+src/basemap/gaode-viewport.ts
+  s_350f96b0a92c16::t_dd54f6bde74b21 100,118
+  s_350f96b0a92c16::t_0cd19e6e71a111 57
+  s_350f96b0a92c16::t_7f8731fd37018e 108-117,119-123
+  s_350f96b0a92c16::t_b81712d5882ec0 1-56,58-99,101-107,124-130,132-143,145-157
+  s_350f96b0a92c16::t_993dad2d9262e3 131,144
+docs/L7-3.0-内容路线图.md
+  s_350f96b0a92c16::t_82783571c3fc95 40,42-44,49,51-58,60-63
+  s_350f96b0a92c16::t_aa80c8d9dd4fa6 26,33,35,39,45-48,50,71,77,81
+  s_350f96b0a92c16::t_9c9ceefc4eb930 30,41,59
+src/layer/column/column-layer.ts
+  s_350f96b0a92c16::t_a30f4e7646b4c5 1-148
+src/layer/index.ts
+  s_350f96b0a92c16::t_c48c77076086d1 31-35,59-63,78-83
+examples/src/demos/layer/cog.jsx
+  s_350f96b0a92c16::t_625920e691749e 1-2,4,7-9,17,40-48,55-58,60-63,65
+  s_350f96b0a92c16::t_57cd51230342ae 10-14,34,37-38,49,54
+  s_350f96b0a92c16::t_8cdddb6ec5ef02 64
+  s_350f96b0a92c16::t_cf3cb1a41e277c 5-6
+  s_350f96b0a92c16::t_ea902e471538e2 15-16,18-33,35-36,39,50-53,59
+  s_350f96b0a92c16::t_90610b27b9ff94 3
+test/layer/column/column-layer.test.ts
+  s_350f96b0a92c16::t_6ccb81d8f5df05 1-26
+examples/src/basemaps.js
+  s_350f96b0a92c16::t_625920e691749e 9-10,14-15
+  s_350f96b0a92c16::t_90610b27b9ff94 26,37
+examples/vite.config.js
+  s_350f96b0a92c16::t_03c12c6011e947 4,8-12
+test/index.test.ts
+  s_350f96b0a92c16::t_6ccb81d8f5df05 5-6,8,11-12,29-33
+test/layer/factory.test.ts
+  s_350f96b0a92c16::t_6ccb81d8f5df05 5-6,49-53,118-139
+  s_350f96b0a92c16::t_bcb16f688d47ab 140-141
+src/layer/utils/terrain.ts
+  s_350f96b0a92c16::t_179339c31f56ca 1-24
+src/layer/cog/index.ts
+  s_350f96b0a92c16::t_a30f4e7646b4c5 1-2
+src/layer/utils/trips.ts
+  s_350f96b0a92c16::t_48650a3bcc8da7 1-19
+src/layer/mvt/index.ts
+  s_350f96b0a92c16::t_40aa9261fe81bc 1
+src/layer/column/index.ts
+  s_350f96b0a92c16::t_a30f4e7646b4c5 1
+src/layer/trips/trips-layer.ts
+  s_350f96b0a92c16::t_476a39bf84e823 155
+  s_350f96b0a92c16::t_48650a3bcc8da7 1-28,30-31,33-37,40,50,61,63-64,66,86-87,97-102,112-115,117,160-183,185-186,188-191,194-242,244-245,247-250,253-257,259-260,262-265,268,270-280,282-289,291-292,294-298,301-304,306-307,309-313,316-324,326-330,333-356
+  s_350f96b0a92c16::t_71bd416f5d11f1 67-68,77
+  s_350f96b0a92c16::t_e07694e997fe8e 130-135,150-152
+  s_350f96b0a92c16::t_273f3f12c1c896 290,293,305,308
+  s_350f96b0a92c16::t_5a6043e23852c4 116
+  s_350f96b0a92c16::t_5c8f990603d702 128-129,136-148
+  s_350f96b0a92c16::t_704701f6d85f0b 184,187,243,246,258,261
+  s_350f96b0a92c16::t_bf3347c376c22e 29,32,51-60,62,65,69-70,80-81,83-85
+  s_350f96b0a92c16::t_5464d98f6239bf 41-49,88-96,103-111,118-127,153
+  s_350f96b0a92c16::t_bc5cefde704eea 38-39,71-76,78-79,149,156,192-193,251-252,266-267,299-300,314-315
+  s_350f96b0a92c16::t_f2f59edf455dcf 82
+  s_350f96b0a92c16::t_1ed77276afadae 154,157-159,269,281,325,331-332
+examples/src/demos/layer/index.js
+  s_350f96b0a92c16::t_625920e691749e 14-18
+src/layer/terrain/index.ts
+  s_350f96b0a92c16::t_a30f4e7646b4c5 1-2
+src/layer/utils/mvt.ts
+  s_350f96b0a92c16::t_6d8005188fe2dd 47-55,57-65
+  s_350f96b0a92c16::t_179339c31f56ca 1-46,56,66-71
+src/map.ts
+  s_350f96b0a92c16::t_b81712d5882ec0 135-142
+examples/src/demos/layer/column.jsx
+  s_350f96b0a92c16::t_8cdddb6ec5ef02 50
+  s_350f96b0a92c16::t_57cd51230342ae 6-13,23,38,40,44
+  s_350f96b0a92c16::t_90610b27b9ff94 3,22,26-27,31
+  s_350f96b0a92c16::t_ea902e471538e2 24-25,28-30
+  s_350f96b0a92c16::t_625920e691749e 1-2,4-5,14-21,32-37,39,41-43,45-49,51
+src/engine/web-mercator.ts
+  s_350f96b0a92c16::t_5a3a855cfe15db 2
+  s_350f96b0a92c16::t_4b09e48f4063e2 9,16,23-31,41-42,53-54,57-66,69-75,78-82
+src/layer/cog/cog-layer.ts
+  s_350f96b0a92c16::t_a30f4e7646b4c5 1-101
+src/basemap/camera-provider.ts
+  s_350f96b0a92c16::t_b81712d5882ec0 2,10
+test/layer/terrain/terrain-layer.test.ts
+  s_350f96b0a92c16::t_6ccb81d8f5df05 1-22
+test/basemap/gaode.test.ts
+  s_350f96b0a92c16::t_0cd19e6e71a111 5,103,105-127,151
+  s_350f96b0a92c16::t_57e053d277441c 67,75,78,80
+  s_350f96b0a92c16::t_59f84743ba2b4b 27-32,102,104,128-150
+src/layer/mvt/mvt-layer.ts
+  s_350f96b0a92c16::t_0cd19e6e71a111 153
+  s_350f96b0a92c16::t_40aa9261fe81bc 1-152,154-241
+test/layer/trips/trips-layer.test.ts
+  s_350f96b0a92c16::t_6ccb81d8f5df05 1-26
+test/layer/cog/cog-layer.test.ts
+  s_350f96b0a92c16::t_6ccb81d8f5df05 1-17
+examples/src/demos/layer/mvt.jsx
+  s_350f96b0a92c16::t_ea902e471538e2 12-16,22-26
+  s_350f96b0a92c16::t_90610b27b9ff94 3
+  s_350f96b0a92c16::t_8cdddb6ec5ef02 32
+  s_350f96b0a92c16::t_57cd51230342ae 11,17,27
+  s_350f96b0a92c16::t_625920e691749e 1-2,4-10,18-21,28-31,33
+package.json
+  s_350f96b0a92c16::t_b81712d5882ec0 42
+  s_350f96b0a92c16::t_5605fffc1a34df 41,46-47
+docs/L7-Layer-Config.md
+  s_350f96b0a92c16::t_8e182c2c3d86ac 82,94
+  s_350f96b0a92c16::t_aa80c8d9dd4fa6 80-81,83-84,86,92-93,95,156
+  s_350f96b0a92c16::t_3f83c841e9fbf0 9-10
+test/layer/utils/cog.test.ts
+  s_350f96b0a92c16::t_ab88da283ee36e 1-33
+src/layer/utils/index.ts
+  s_350f96b0a92c16::t_48650a3bcc8da7 60
+  s_350f96b0a92c16::t_40aa9261fe81bc 61-62
+  s_350f96b0a92c16::t_353d6061203d29 55-59,63
+test/layer/mvt/mvt-layer.test.ts
+  s_350f96b0a92c16::t_6ccb81d8f5df05 1-19
+examples/src/demos/layer/trips.jsx
+  s_350f96b0a92c16::t_625920e691749e 1-2,4-5,14-15,18-23,31-39,42-45,49-52,54
+  s_350f96b0a92c16::t_8cdddb6ec5ef02 53
+  s_350f96b0a92c16::t_57cd51230342ae 6-9,24-25,30
+  s_350f96b0a92c16::t_90610b27b9ff94 3
+  s_350f96b0a92c16::t_ea902e471538e2 10-13,16-17,26-29,40-41,46-48
+src/layer/utils/column.ts
+  s_350f96b0a92c16::t_179339c31f56ca 1-19
+src/layer/trips/index.ts
+  s_350f96b0a92c16::t_48650a3bcc8da7 1
+src/basemap/gaode.ts
+  s_350f96b0a92c16::t_b81712d5882ec0 3-8,25-27,46-50,54-55
+  s_350f96b0a92c16::t_57e053d277441c 16,33-39
+  s_350f96b0a92c16::t_a74154c7c456b5 56-57
+test/engine/web-mercator.test.ts
+  s_350f96b0a92c16::t_4b09e48f4063e2 23-30
+  s_350f96b0a92c16::t_43936cb92c6e38 17-19
+examples/src/demos/layer/terrain.jsx
+  s_350f96b0a92c16::t_8cdddb6ec5ef02 49
+  s_350f96b0a92c16::t_57cd51230342ae 5-6,10-15,32
+  s_350f96b0a92c16::t_625920e691749e 1-2,4,7-9,19-27,38-41,45-48,50
+  s_350f96b0a92c16::t_90610b27b9ff94 3,28,33,37
+  s_350f96b0a92c16::t_89fd3448d63fc7 16-18,29
+  s_350f96b0a92c16::t_ea902e471538e2 30-31,34-36,42-44
+src/layer/utils/shader.ts
+  s_350f96b0a92c16::t_4b09e48f4063e2 9-11,15,17-30,49-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "6f175ace29d67a9c27089b687d47d356f78910e9",
+  "prompts": {},
+  "sessions": {
+    "s_350f96b0a92c16": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ee0-c282-72c3-9c1b-420e3b92f50b",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
