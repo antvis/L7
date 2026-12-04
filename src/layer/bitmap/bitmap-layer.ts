@@ -31,7 +31,7 @@ export class BitmapLayer implements Layer {
   onClick?: never;
   private readonly url: string;
   private readonly opacity: number;
-  private readonly quad: { positions: Float32Array; uvs: Float32Array };
+  private readonly coordinates: ReturnType<typeof boundsToCoordinates>;
   private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
@@ -40,14 +40,15 @@ export class BitmapLayer implements Layer {
     this.visible = resolveVisible(options);
     this.url = options.image;
     this.opacity = resolveOpacity(options);
-    this.quad = buildImageQuad(boundsToCoordinates(options.bounds));
+    this.coordinates = boundsToCoordinates(options.bounds);
   }
 
   /** 图片纹理异步加载，故 build 为异步（Map 会 await）。 */
-  async build(device: Device, signal?: AbortSignal): Promise<void> {
+  async build(device: Device, signal?: AbortSignal, viewport?: Viewport): Promise<void> {
     this.resources.destroy();
+    const quad = buildImageQuad(this.coordinates, viewport?.projection === 'globe' ? 64 : 1);
     const image = await loadImage(this.url, signal);
-    this.model = createImageQuadModel(device, this.resources, this.id, this.quad, image);
+    this.model = createImageQuadModel(device, this.resources, this.id, quad, image);
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {

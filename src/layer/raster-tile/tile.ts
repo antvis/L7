@@ -1,4 +1,4 @@
-import type { WebMercatorViewport } from '../../engine';
+import type { RenderViewport } from '../../engine';
 import type { Point } from '../utils';
 
 /** XYZ 瓦片。 */
@@ -26,7 +26,8 @@ export function tileCorners(z: number, x: number, y: number): [Point, Point, Poi
 }
 
 /** 视口可见瓦片：四角 unproject 外包盒 + 一圈余量（含旋转视口）。 */
-export function visibleTiles(viewport: WebMercatorViewport, maxZoom = 22, worldCopies = false): Tile[] {
+export function visibleTiles(viewport: RenderViewport, maxZoom = 22, worldCopies = false): Tile[] {
+  if (viewport.projection) return [];
   const z = Math.max(0, Math.min(maxZoom, Math.floor(viewport.zoom)));
   const n = 2 ** z;
   let west = Infinity;

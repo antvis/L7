@@ -74,7 +74,6 @@ export class MaskLayer implements Layer {
   readonly maskTargets?: readonly string[];
   readonly maskMode?: 'inside' | 'outside';
   private readonly polygons: Point[][][];
-  private readonly maskPositions: Float32Array;
   private readonly veil: [number, number, number, number];
   private readonly resources = new ResourceTracker();
   private veilModel: Model | null = null;
@@ -99,22 +98,22 @@ export class MaskLayer implements Layer {
       this.maskTargets = [...new Set(options.targetIds)];
       this.maskMode = options.clipMode ?? 'inside';
     }
-    // 聚光沿用首个多边形外环，裁剪保留首要素的所有面和洞。
-    const shape = this.maskTargets ? this.polygons : [[this.polygons[0][0]]];
-    this.maskPositions = buildPolygonMesh([shape], [0], false).positions;
   }
 
-  build(device: Device): void {
+  build(device: Device, _signal?: AbortSignal, viewport?: Viewport): void {
     this.resources.destroy();
+    // 聚光沿用首个多边形外环，裁剪保留首要素的所有面和洞。
+    const shape = this.maskTargets ? this.polygons : [[this.polygons[0][0]]];
+    const { positions } = buildPolygonMesh([shape], [0], false, viewport?.projection === 'globe');
     this.maskModel = this.resources.add(new Model(device, {
       id: `${this.id}-stencil`,
       vs: MASK_VERTEX,
       fs: MASK_FRAGMENT,
       topology: 'triangle-list',
       bufferLayout: [{ name: 'a_pos', stepMode: 'vertex', format: 'float32x3' }],
-      vertexCount: this.maskPositions.length / 3,
+      vertexCount: positions.length / 3,
       attributes: {
-        a_pos: this.resources.add(device.createBuffer({ data: this.maskPositions })),
+        a_pos: this.resources.add(device.createBuffer({ data: positions })),
       },
       parameters: {
         colorMask: 0,

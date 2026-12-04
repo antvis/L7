@@ -1,0 +1,66 @@
+import { Matrix4 } from '@math.gl/core/matrix';
+import type { CameraState, RenderViewport } from './camera';
+import { globePosition, projectToPixels, unprojectFromPixels } from '../utils/viewport';
+
+/** 正交地球视口。用远裁剪面截掉地球背面。 */
+export class GlobeViewport implements RenderViewport {
+  readonly projection = 'globe';
+  readonly zoom: number;
+  readonly unitsPerMeter = 1 / 6371008.8;
+  readonly centerWorld: number[];
+  readonly viewProjectionMatrix: Matrix4;
+  readonly radius: number;
+  private readonly inverse: Matrix4;
+  private readonly normal: [number, number, number];
+
+  constructor(camera: CameraState, readonly width: number, readonly height: number, readonly dpr: number) {
+    this.zoom = camera.zoom;
+    this.radius = Math.min(width, height) * 0.45 * 2 ** camera.zoom;
+    const lon = camera.longitude * Math.PI / 180;
+    const lat = camera.latitude * Math.PI / 180;
+    const x = Math.cos(lon);
+    const y = Math.sin(lon);
+    const horizontal = Math.cos(lat);
+    const vertical = Math.sin(lat);
+    const view = new Matrix4()
+      .rotateX(-camera.pitch * Math.PI / 180)
+      .rotateZ(camera.bearing * Math.PI / 180)
+      .multiplyRight([
+        -y, -x * vertical, x * horizontal, 0,
+        x, -y * vertical, y * horizontal, 0,
+        0, horizontal, vertical, 0,
+        0, 0, -1, 1,
+      ]);
+    this.normal = [view[2], view[6], view[10]];
+    view[14] = 0;
+    this.viewProjectionMatrix = new Matrix4()
+      .translate([0, 0, 1])
+      .scale([2 * this.radius / width, 2 * this.radius / height, -1])
+      .multiplyRight(view);
+    this.inverse = this.viewProjectionMatrix.clone().invert();
+    this.centerWorld = globePosition([camera.longitude, camera.latitude]);
+  }
+
+  get centerPixel(): [number, number] {
+    return projectToPixels(this.viewProjectionMatrix, [0, 0, 0], this.width, this.height);
+  }
+
+  project(lngLat: [number, number]): [number, number] {
+    return projectToPixels(this.viewProjectionMatrix, globePosition(lngLat), this.width, this.height);
+  }
+
+  projectDepth(lngLat: [number, number]): number {
+    const [x, y, z] = globePosition(lngLat);
+    return 1 - (x * this.normal[0] + y * this.normal[1] + z * this.normal[2]);
+  }
+
+  unproject(pixel: [number, number]): [number, number] {
+    const [x, y, z] = unprojectFromPixels(this.inverse, pixel, 1, this.width, this.height);
+    const distanceSquared = 1 - (x * x + y * y + z * z);
+    if (distanceSquared < -1e-12) return [NaN, NaN];
+    const distance = Math.sqrt(Math.max(0, distanceSquared));
+    const lon = Math.atan2(y + distance * this.normal[1], x + distance * this.normal[0]);
+    const lat = Math.asin(Math.max(-1, Math.min(1, z + distance * this.normal[2])));
+    return [lon * 180 / Math.PI, lat * 180 / Math.PI];
+  }
+}

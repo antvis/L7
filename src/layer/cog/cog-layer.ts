@@ -41,13 +41,13 @@ export class CogLayer implements Layer {
     this.opacity = resolveOpacity(options);
   }
 
-  async build(device: Device, signal?: AbortSignal): Promise<void> {
+  async build(device: Device, signal?: AbortSignal, viewport?: Viewport): Promise<void> {
     this.resources.destroy();
     const image =
       typeof this.input === 'string'
         ? await loadCogImage(this.input, this.maxSize, signal)
         : this.input;
-    const quad = buildImageQuad(boundsToCoordinates(image.bounds));
+    const quad = buildImageQuad(boundsToCoordinates(image.bounds), viewport?.projection === 'globe' ? 64 : 1);
     this.model = createImageQuadModel(device, this.resources, this.id, quad, image);
   }
 

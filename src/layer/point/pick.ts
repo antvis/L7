@@ -16,7 +16,9 @@ export function pickNearest(
   for (let i = 0; i < positions.length; i += 2) {
     const r =
       (typeof radius === 'number' ? radius : radius[i / 2] / 2 + 2) * viewport.dpr;
-    const [x, y] = viewport.project([positions[i], positions[i + 1]]);
+    const coordinates: [number, number] = [positions[i], positions[i + 1]];
+    if ((viewport.projectDepth?.(coordinates) ?? 0) > 1) continue;
+    const [x, y] = viewport.project(coordinates);
     const dx = x - pixel[0];
     const dy = y - pixel[1];
     const dist = dx * dx + dy * dy;

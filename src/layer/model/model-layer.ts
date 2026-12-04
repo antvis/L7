@@ -1,5 +1,5 @@
 import type { Device, RenderPass } from '@luma.gl/core';
-import type { Viewport, WebMercatorViewport } from '../../engine';
+import type { Viewport, RenderViewport } from '../../engine';
 import { parseColor } from '../../utils/color';
 import type { BaseLayerOptions, Layer } from '../layer';
 import { resolveLayerId, resolveOpacity, resolveVisible, type ColorValue, type ModelData } from '../utils';
@@ -62,7 +62,7 @@ export class ModelLayer implements Layer {
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
     if (!this.scene) return;
-    this.scene.draw(renderPass, viewport as WebMercatorViewport);
+    this.scene.draw(renderPass, viewport as RenderViewport);
     this.needsRedraw = Boolean(this.placement.animation);
   }
 

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import {
   isBasemapInstance,
   isGaodeInstance,
@@ -62,5 +62,26 @@ describe('底图实例形状判别', () => {
     expect(isBasemapInstance(null)).toBe(false);
     expect(isBasemapInstance(undefined)).toBe(false);
     expect(isBasemapInstance('map')).toBe(false);
+  });
+});
+
+describe('统一相机', () => {
+  it('转发 MapLibre 相机设置', async () => {
+    const basemap = { ...maplibreLike(), jumpTo: vi.fn() };
+    const { provider } = await resolveBasemap({} as HTMLElement, basemap);
+
+    provider.setCameraState?.({ longitude: 120, latitude: 30, zoom: 8 });
+
+    expect(basemap.jumpTo).toHaveBeenCalledWith({ center: [120, 30], zoom: 8, bearing: 0, pitch: 0 });
+  });
+
+  it('转发高德相机设置并保留 zoom 级差', async () => {
+    const basemap = { ...amapLike(), setZoomAndCenter: vi.fn(), setRotation: vi.fn() };
+    const { provider } = await resolveBasemap({} as HTMLElement, basemap);
+
+    provider.setCameraState?.({ longitude: 120, latitude: 30, zoom: 8, bearing: 15 });
+
+    expect(basemap.setZoomAndCenter).toHaveBeenCalledWith(9, [120, 30], true);
+    expect(basemap.setRotation).toHaveBeenCalledWith(15, true);
   });
 });

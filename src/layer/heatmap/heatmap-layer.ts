@@ -24,7 +24,7 @@ uniform float u_radius;
 out float v_weight;
 ${PROJECT_GLSL}
 void main(void) {
-  gl_Position = screenToNdc(mercatorToScreen(a_pos));
+  gl_Position = screenToNdc(projectToScreen(a_pos));
   gl_PointSize = u_radius * u_dpr * 2.0;
   v_weight = a_weight;
 }
@@ -141,7 +141,7 @@ export class HeatmapLayer implements Layer {
     if (!device || !splat) return;
     const vp = viewport as WebMercatorViewport;
 
-    // 画布尺寸变化时重建离屏目标（v0 无 resize，尺寸实际恒定）
+    // 画布尺寸变化时重建离屏目标。
     if (!this.fbo || this.fbo.width !== vp.width || this.fbo.height !== vp.height) {
       this.rebuildTargets(device, vp.width, vp.height);
     }

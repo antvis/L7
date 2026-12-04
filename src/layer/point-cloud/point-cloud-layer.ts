@@ -1,6 +1,6 @@
 import type { Device, RenderPass } from '@luma.gl/core';
 import { Model } from '@luma.gl/engine';
-import type { Viewport, WebMercatorViewport } from '../../engine';
+import type { Viewport } from '../../engine';
 import type { BaseLayerOptions, Layer } from '../layer';
 import {
   buildPointCloudAttributes,
@@ -28,9 +28,7 @@ uniform float u_point_size;
 out vec4 v_color;
 ${PROJECT_GLSL}
 void main(void) {
-  vec3 world = mercatorWorldPosition(u_anchor.xy, u_anchor.z);
-  world += a_position * u_units_per_meter;
-  gl_Position = u_view_projection * vec4(world, 1.0);
+  gl_Position = projectOffset(u_anchor.xy, a_position + vec3(0.0, 0.0, u_anchor.z));
   gl_PointSize = u_point_size * u_dpr;
   v_color = a_color;
 }
@@ -135,28 +133,32 @@ export class PointCloudLayer implements Layer {
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
-    const webMercator = viewport as WebMercatorViewport;
     const uniforms = {
-      ...projectionUniforms(webMercator),
+      ...projectionUniforms(viewport),
       u_anchor: this.anchor,
       u_point_size: this.pointSize,
     };
-    const anchorPixel = webMercator.project([this.anchor[0], this.anchor[1]]);
-    const eastPixel = webMercator.project(offsetLngLat(this.anchor, [100, 0, 0]));
+    const projectOffset = (offset: [number, number, number]) => viewport.project(
+      viewport.projection === 'simple'
+        ? [this.anchor[0] + offset[0], this.anchor[1] + offset[1]]
+        : offsetLngLat(this.anchor, offset),
+    );
+    const anchorPixel = projectOffset([0, 0, 0]);
+    const eastPixel = projectOffset([100, 0, 0]);
     const pixelsPerMeter = Math.hypot(
       eastPixel[0] - anchorPixel[0],
       eastPixel[1] - anchorPixel[1],
     ) / 100;
-    const diagonal = Math.hypot(webMercator.width, webMercator.height);
+    const diagonal = Math.hypot(viewport.width, viewport.height);
     for (const chunk of this.chunks) {
-      const pixel = webMercator.project(offsetLngLat(this.anchor, chunk.center));
+      const pixel = projectOffset(chunk.center);
       if (
-        pixel[0] < -64 || pixel[0] > webMercator.width + 64 ||
-        pixel[1] < -64 || pixel[1] > webMercator.height + 64
+        pixel[0] < -64 || pixel[0] > viewport.width + 64 ||
+        pixel[1] < -64 || pixel[1] > viewport.height + 64
       ) continue;
       const distanceRatio = Math.hypot(
-        pixel[0] - webMercator.width / 2,
-        pixel[1] - webMercator.height / 2,
+        pixel[0] - viewport.width / 2,
+        pixel[1] - viewport.height / 2,
       ) / diagonal;
       const model = chunk.model as Model & { props: { uniforms: Record<string, unknown> } };
       model.props.uniforms = uniforms;

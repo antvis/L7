@@ -20,7 +20,7 @@ import {
   type ColorValue,
   type Point,
 } from '../utils';
-import { distToSegmentSq } from '../line/distance';
+import { hitsProjectedPath } from '../utils/path';
 import { ResourceTracker } from '../utils/resource-tracker';
 
 const SEG_CORNERS = new Float32Array([0, -1, 1, -1, 0, 1, 1, -1, 1, 1, 0, 1]);
@@ -59,10 +59,12 @@ vec2 joinOffset(vec2 incoming, vec2 outgoing, float side, float radius) {
 }
 
 void main(void) {
-  vec2 previous = mercatorToScreen(a_previous);
-  vec2 s = mercatorToScreen(a_start);
-  vec2 e = mercatorToScreen(a_end);
-  vec2 next = mercatorToScreen(a_next);
+  vec3 startScreen = projectToScreen(a_start);
+  vec3 endScreen = projectToScreen(a_end);
+  vec2 s = startScreen.xy;
+  vec2 e = endScreen.xy;
+  vec2 previous = projectToScreen(a_previous).xy;
+  vec2 next = projectToScreen(a_next).xy;
   vec2 dir = e - s;
   float lengthPx = length(dir);
   vec2 unitDir = dir / max(lengthPx, 1e-6);
@@ -83,7 +85,7 @@ void main(void) {
   vec2 startOffset = joinOffset(incoming, unitDir, a_corner.y, radius);
   vec2 endOffset = joinOffset(unitDir, outgoing, a_corner.y, radius);
   vec2 pos = s + unitDir * along + mix(startOffset, endOffset, a_corner.x);
-  gl_Position = screenToNdc(pos);
+  gl_Position = screenToNdc(vec3(pos, mix(startScreen.z, endScreen.z, a_corner.x)));
   v_color = a_color;
   v_screen_position = pos;
   v_segment_start = s;
@@ -338,12 +340,7 @@ export class TripsLayer implements Layer {
     for (let feature = 0; feature < this.paths.length; feature++) {
       const tolerance = ((this.widths[feature] / 2 + 2) * viewport.dpr) ** 2;
       const path = this.paths[feature][0];
-      let previous = viewport.project(path[0]);
-      for (let index = 1; index < path.length; index++) {
-        const current = viewport.project(path[index]);
-        if (distToSegmentSq(pixel, previous, current) <= tolerance) return feature;
-        previous = current;
-      }
+      if (hitsProjectedPath(path, pixel, tolerance, viewport)) return feature;
     }
     return null;
   }
