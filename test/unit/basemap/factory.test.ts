@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { isBasemapInstance, isGaodeInstance, isMapLibreInstance } from '../../../src/basemap/factory';
+import {
+  isBasemapInstance,
+  isGaodeInstance,
+  isMapLibreInstance,
+  resolveBasemap,
+} from '../../../src/basemap/factory';
+import { MapLibreCameraProvider } from '../../../src/basemap/maplibre';
 
 const maplibreLike = () => ({
   getCenter: () => ({ lng: 0, lat: 0 }),
@@ -27,6 +33,14 @@ describe('底图实例形状判别', () => {
     expect(isBasemapInstance(maplibreLike())).toBe(true);
     expect(isMapLibreInstance(maplibreLike())).toBe(true);
     expect(isGaodeInstance(maplibreLike())).toBe(false);
+  });
+
+  it('Mapbox GL 同族实例复用 MapLibreCameraProvider', async () => {
+    const mapbox = maplibreLike();
+    const resolved = await resolveBasemap({} as HTMLElement, mapbox);
+
+    expect(resolved.instance).toBe(mapbox);
+    expect(resolved.provider).toBeInstanceOf(MapLibreCameraProvider);
   });
 
   it('高德形状通过（getRotation 判别）', () => {

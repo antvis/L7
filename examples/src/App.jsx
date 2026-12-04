@@ -12,8 +12,12 @@ import {
   PointDemo,
   PointCloudDemo,
   PointGaodeDemo,
+  PointMapboxDemo,
   PointMapLibreDemo,
+  PointOfflineDemo,
   PointTdtDemo,
+  PointTdtImageDemo,
+  PointTdtTerrainDemo,
   PolygonDemo,
   RasterTileDemo,
   TextDemo,
@@ -27,9 +31,13 @@ import {
 } from './demos/index.js';
 
 const DEMOS = [
-  { hash: '#/point-maplibre', label: 'MapLibre', group: '底图', Component: PointMapLibreDemo },
   { hash: '#/point-gaode', label: '高德', group: '底图', Component: PointGaodeDemo },
-  { hash: '#/point-tdt', label: '天地图', group: '底图', Component: PointTdtDemo },
+  { hash: '#/point-maplibre', label: 'MapLibre', group: '底图', Component: PointMapLibreDemo },
+  { hash: '#/point-mapbox', label: 'Mapbox', group: '底图', Component: PointMapboxDemo },
+  { hash: '#/point-tdt', label: '天地图矢量', group: '底图', Component: PointTdtDemo },
+  { hash: '#/point-tdt-image', label: '天地图影像', group: '底图', Component: PointTdtImageDemo },
+  { hash: '#/point-tdt-terrain', label: '天地图地形', group: '底图', Component: PointTdtTerrainDemo },
+  { hash: '#/point-offline', label: '离线 XYZ', group: '底图', Component: PointOfflineDemo },
   { hash: '#/point', label: 'point', group: '图层', Component: PointDemo },
   { hash: '#/point-cloud', label: 'point-cloud', group: '图层', Component: PointCloudDemo },
   { hash: '#/line', label: 'line', group: '图层', Component: LineDemo },

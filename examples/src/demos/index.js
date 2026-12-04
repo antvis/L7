@@ -1,4 +1,12 @@
-export { PointGaodeDemo, PointMapLibreDemo, PointTdtDemo } from './map/index.js';
+export {
+  PointGaodeDemo,
+  PointMapboxDemo,
+  PointMapLibreDemo,
+  PointOfflineDemo,
+  PointTdtDemo,
+  PointTdtImageDemo,
+  PointTdtTerrainDemo,
+} from './map/index.js';
 export {
   ArcDemo,
   BitmapDemo,

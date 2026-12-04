@@ -24,4 +24,18 @@ describe('tdtStyle', () => {
       ['tdt-cva', 'tdt-cva'],
     ]);
   });
+
+  it.each([
+    ['image', 'img_w', 'cia_w'],
+    ['terrain', 'ter_w', 'cta_w'],
+  ] as const)('%s 底图使用对应底图和注记服务', (type, base, label) => {
+    const style = tdtStyle('tk', type);
+
+    expect(Object.keys(style.sources)).toEqual([
+      `tdt-${base.replace('_w', '')}`,
+      `tdt-${label.replace('_w', '')}`,
+    ]);
+    expect(Object.values(style.sources)[0].tiles[0]).toContain(`T=${base}`);
+    expect(Object.values(style.sources)[1].tiles[0]).toContain(`T=${label}`);
+  });
 });

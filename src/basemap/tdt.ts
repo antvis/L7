@@ -4,6 +4,12 @@
  */
 const SUBDOMAINS = ['t0', 't1', 't2', 't3', 't4', 't5', 't6', 't7'];
 
+const STYLE_SERVICES = {
+  vector: ['vec_w', 'cva_w'],
+  image: ['img_w', 'cia_w'],
+  terrain: ['ter_w', 'cta_w'],
+} as const;
+
 function tdtTiles(service: string, tk: string): string[] {
   return SUBDOMAINS.map(
     (s) =>
@@ -12,23 +18,30 @@ function tdtTiles(service: string, tk: string): string[] {
 }
 
 /**
- * 天地图 style preset：矢量底图（vec_w）+ 注记（cva_w），作为 maplibre Map 的 style 参数。
+ * 天地图 style preset：矢量 / 影像 / 地形底图 + 对应注记，作为 maplibre Map 的 style 参数。
  * tk 为天地图开发者密钥（https://console.tianditu.gov.cn）。
  */
-export function tdtStyle(tk: string): {
+export function tdtStyle(
+  tk: string,
+  type: 'vector' | 'image' | 'terrain' = 'vector',
+): {
   version: 8;
   sources: Record<string, { type: 'raster'; tiles: string[]; tileSize: number }>;
   layers: { id: string; type: 'raster'; source: string }[];
 } {
+  const [baseService, labelService] = STYLE_SERVICES[type];
+  const baseId = `tdt-${baseService.replace('_w', '')}`;
+  const labelId = `tdt-${labelService.replace('_w', '')}`;
+
   return {
     version: 8,
     sources: {
-      'tdt-vec': { type: 'raster', tiles: tdtTiles('vec_w', tk), tileSize: 256 },
-      'tdt-cva': { type: 'raster', tiles: tdtTiles('cva_w', tk), tileSize: 256 },
+      [baseId]: { type: 'raster', tiles: tdtTiles(baseService, tk), tileSize: 256 },
+      [labelId]: { type: 'raster', tiles: tdtTiles(labelService, tk), tileSize: 256 },
     },
     layers: [
-      { id: 'tdt-vec', type: 'raster', source: 'tdt-vec' },
-      { id: 'tdt-cva', type: 'raster', source: 'tdt-cva' },
+      { id: baseId, type: 'raster', source: baseId },
+      { id: labelId, type: 'raster', source: labelId },
     ],
   };
 }

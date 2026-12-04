@@ -3,17 +3,17 @@ import { Map } from '@antv/l7';
 import { tdtBasemap } from '../../basemaps.js';
 import { randomPoints } from '../../data.js';
 
-export function PointTdtDemo() {
+function TdtPointDemo({ type }) {
   const containerRef = useRef(null);
 
   useEffect(() => {
     const map = new Map({
       container: containerRef.current,
-      map: tdtBasemap({ center: [116.39, 39.9], zoom: 3 }),
+      map: tdtBasemap({ center: [116.39, 39.9], zoom: 3 }, type),
     });
 
     void map.addLayer({
-      id: 'tdt-points',
+      id: `tdt-${type}-points`,
       type: 'point',
       data: randomPoints(500, [100, 22], [32, 20]),
       getRadius: 5,
@@ -26,4 +26,16 @@ export function PointTdtDemo() {
   }, []);
 
   return <div ref={containerRef} className="h-full" />;
+}
+
+export function PointTdtDemo() {
+  return <TdtPointDemo type="vector" />;
+}
+
+export function PointTdtImageDemo() {
+  return <TdtPointDemo type="image" />;
+}
+
+export function PointTdtTerrainDemo() {
+  return <TdtPointDemo type="terrain" />;
 }

@@ -124,7 +124,28 @@ interface NoneBasemap { type: 'none'; center?: [number, number]; zoom?: number }
 - 自带 `CameraProvider`：高级出口，直接使用
 - `{ type: 'none' }`：无底图，恒定相机
 - **高德**：`map: (container) => new AMap.Map(container, {...})`——SDK 加载与密钥仪式全在用户侧；底图为 GCJ02，数据需同坐标系（WGS84 转换待坐标系决策）
-- **天地图**：`style: tdtStyle(tk)`——矢量 + 注记的 maplibre style preset（"maplibre + 天地图"纯开源合规栈）
+- **Mapbox GL**：方法形状与 maplibre 同族，直接复用现有 Provider；需使用 Mercator 投影，不包含 globe 模式
+- **天地图**：`style: tdtStyle(tk, type)`，`type` 可为 `vector` / `image` / `terrain`，默认为矢量底图
+- **离线 / 内网**：MapLibre raster source 可直接指向本地 XYZ 或内网 WMTS 瓦片，无需新增 Provider
+
+本地 XYZ 和 WMTS 只需替换 MapLibre style 中的瓦片 URL：
+
+```js
+const rasterStyle = {
+  version: 8,
+  sources: {
+    basemap: {
+      type: 'raster',
+      tiles: ['/tiles/{z}/{x}/{y}.png'],
+      // WMTS 亦可使用包含 {z} / {x} / {y} 的 KVP URL
+      tileSize: 256,
+    },
+  },
+  layers: [{ id: 'basemap', type: 'raster', source: 'basemap' }],
+};
+```
+
+Mapbox 示例从 `examples/.env.local` 读取 `VITE_MAPBOX_TOKEN`；天地图可通过 `VITE_TDT_TOKEN` 覆盖公共示例 key，避免共享额度限流。SDK 与 token 都只存在示例工程，`@antv/l7` 仍保持零底图依赖。
 
 ### `CameraProvider`（自定义出口）
 
