@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react';
-import { PointMapLibreDemo } from './demos/point-maplibre.jsx';
-import { PointGaodeDemo } from './demos/point-gaode.jsx';
-import { PointTdtDemo } from './demos/point-tdt.jsx';
-import { LineDemo } from './demos/line.jsx';
-import { PolygonDemo } from './demos/polygon.jsx';
-import HeatmapDemo from './demos/heatmap.jsx';
-import GridDemo from './demos/grid.jsx';
-import HexagonDemo from './demos/hexagon.jsx';
-import ClusterDemo from './demos/cluster.jsx';
-import { BitmapDemo } from './demos/bitmap.jsx';
-import IconDemo from './demos/icon.jsx';
-import TextDemo from './demos/text.jsx';
-import MaskDemo from './demos/mask.jsx';
-import { RasterTileDemo } from './demos/raster-tile.jsx';
+import {
+  BitmapDemo,
+  ClusterDemo,
+  GridDemo,
+  HeatmapDemo,
+  HexagonDemo,
+  IconDemo,
+  LineDemo,
+  MaskDemo,
+  PointGaodeDemo,
+  PointMapLibreDemo,
+  PointTdtDemo,
+  PolygonDemo,
+  RasterTileDemo,
+  TextDemo,
+} from './demos/index.js';
 
 const DEMOS = [
   { hash: '#/point-maplibre', label: 'MapLibre', group: '底图', Component: PointMapLibreDemo },

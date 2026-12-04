@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
-import { tdtBasemap } from '../basemaps.js';
+import { tdtBasemap } from '../../basemaps.js';
 
 // 四大城市群多边形，pop 属性驱动颜色（accessor）
 const cities = [

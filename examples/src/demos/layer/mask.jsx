@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
-import { gaodeBasemap } from '../basemaps.js';
+import { gaodeBasemap } from '../../basemaps.js';
 
 // 京津冀聚光区域（粗糙多边形）
 const REGION = [
@@ -19,7 +19,7 @@ const CITIES = [
   [114.51, 38.04, '石家庄'],
 ];
 
-export default function MaskDemo() {
+export function MaskDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {

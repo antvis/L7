@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
-import { gaodeBasemap } from '../basemaps.js';
-import { hotspotPoints, CHINA_CITIES } from '../data.js';
+import { gaodeBasemap } from '../../basemaps.js';
+import { hotspotPoints, CHINA_CITIES } from '../../data.js';
 
 // ColorBrewer YlOrRd 连续色带（低 → 高）
 const RAMP = ['#ffffb2', '#fecc5c', '#fd8d3c', '#f03b20', '#bd0026'];
 
-export default function GridDemo() {
+export function HexagonDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -17,10 +17,10 @@ export default function GridDemo() {
     });
 
     void map.addLayer({
-      id: 'hotspot-grid',
-      type: 'grid',
+      id: 'hotspot-hexagons',
+      type: 'hexagon',
       data: hotspotPoints(CHINA_CITIES),
-      cellSizeMeters: 100000,
+      radiusMeters: 100000,
       getFillColor: {
         field: 'count',
         scale: { type: 'sqrt', domain: [0, 150], range: RAMP, clamp: true },
@@ -28,7 +28,7 @@ export default function GridDemo() {
       },
       opacity: 0.85,
       pickable: true,
-      onHover: (info) => console.log(info ? `格子 count=${info.properties.count}` : '未命中'),
+      onHover: (info) => console.log(info ? `蜂窝 count=${info.properties.count}` : '未命中'),
     }).catch(console.error);
 
     return () => map.destroy();

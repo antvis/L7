@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
-import { tdtBasemap } from '../basemaps.js';
-import { randomPoints } from '../data.js';
+import { tdtBasemap } from '../../basemaps.js';
+import { randomPoints } from '../../data.js';
 
 export function PointTdtDemo() {
   const containerRef = useRef(null);

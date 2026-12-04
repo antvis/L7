@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
-import { gaodeBasemap } from '../basemaps.js';
+import { gaodeBasemap } from '../../basemaps.js';
 
 // 生成一张"雷达"风格的示例图（离线可用，无外网依赖）
 function makeRadarImage() {

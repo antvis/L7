@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
-import { tdtBasemap } from '../basemaps.js';
+import { tdtBasemap } from '../../basemaps.js';
 
 const cities = [
   { name: '京津冀', center: [116.4, 39.9] },

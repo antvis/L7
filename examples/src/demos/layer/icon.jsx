@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
-import { gaodeBasemap } from '../basemaps.js';
-import { CHINA_CITIES } from '../data.js';
+import { gaodeBasemap } from '../../basemaps.js';
+import { CHINA_CITIES } from '../../data.js';
 
 // 生成一个圆形定位钉图标（离线可用，无外网依赖）
 function makePinIcon() {
@@ -32,7 +32,7 @@ function makePinIcon() {
   return c.toDataURL();
 }
 
-export default function IconDemo() {
+export function IconDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {

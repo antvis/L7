@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
-import { gaodeBasemap } from '../basemaps.js';
-import { randomPoints } from '../data.js';
+import { gaodeBasemap } from '../../basemaps.js';
+import { randomPoints } from '../../data.js';
 
 export function PointGaodeDemo() {
   const containerRef = useRef(null);

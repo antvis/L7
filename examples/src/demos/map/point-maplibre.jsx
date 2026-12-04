@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
-import { maplibreBasemap } from '../basemaps.js';
-import { randomPoints } from '../data.js';
+import { maplibreBasemap } from '../../basemaps.js';
+import { randomPoints } from '../../data.js';
 
 export function PointMapLibreDemo() {
   const containerRef = useRef(null);

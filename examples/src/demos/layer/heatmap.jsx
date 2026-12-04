@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
-import { gaodeBasemap } from '../basemaps.js';
-import { clusterPoints } from '../data.js';
+import { gaodeBasemap } from '../../basemaps.js';
+import { clusterPoints } from '../../data.js';
 
-export default function HeatmapDemo() {
+export function HeatmapDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {
