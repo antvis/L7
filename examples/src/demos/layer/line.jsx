@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
-import { tdtBasemap } from '../../basemaps.js';
+import { gaodeBasemap } from '../../basemaps.js';
 
 const cities = [
   { name: '京津冀', center: [116.4, 39.9] },
@@ -24,7 +24,7 @@ export function LineDemo() {
   useEffect(() => {
     const map = new Map({
       container: containerRef.current,
-      map: tdtBasemap({ center: [112, 32], zoom: 3.5 }),
+      map: gaodeBasemap({ center: [112, 32], zoom: 3.5 }),
     });
 
     void map.addLayer({

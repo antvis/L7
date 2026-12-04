@@ -9,6 +9,7 @@ export {
   IconDemo,
   LineDemo,
   MaskDemo,
+  PointDemo,
   PolygonDemo,
   RasterTileDemo,
   TextDemo,

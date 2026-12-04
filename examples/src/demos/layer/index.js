@@ -8,6 +8,7 @@ export { IconDemo } from './icon.jsx';
 export { LineDemo } from './line.jsx';
 export { MaskDemo } from './mask.jsx';
 export { PolygonDemo } from './polygon.jsx';
+export { PointDemo } from './point.jsx';
 export { RasterTileDemo } from './raster-tile.jsx';
 export { TextDemo } from './text.jsx';
 export { WindDemo } from './wind.jsx';

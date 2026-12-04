@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
-import { tdtBasemap } from '../../basemaps.js';
+import { gaodeBasemap } from '../../basemaps.js';
 
 const BEIJING = [116.4, 39.9];
 const destinations = [
@@ -41,7 +41,7 @@ export function ArcDemo() {
   useEffect(() => {
     const map = new Map({
       container: containerRef.current,
-      map: tdtBasemap({ center: [75, 20], zoom: 1.7 }),
+      map: gaodeBasemap({ center: [75, 20], zoom: 1.7 }),
     });
 
     void map.addLayer({
