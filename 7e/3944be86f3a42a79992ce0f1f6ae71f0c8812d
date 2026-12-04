@@ -1,0 +1,36 @@
+examples/src/demos/point-gaode.jsx
+  s_967e08db261029::t_38e4742de1675f 6
+examples/src/main.jsx
+  s_967e08db261029::t_38e4742de1675f 2
+examples/src/demos/line.jsx
+  s_967e08db261029::t_ed0cfc1290a664 1-56
+examples/src/App.jsx
+  s_967e08db261029::t_ed0cfc1290a664 5-6,21-22
+  s_967e08db261029::t_38e4742de1675f 2-4,11,15,18-20,27,31,34
+examples/src/demos/point-maplibre.jsx
+  s_967e08db261029::t_38e4742de1675f 6
+examples/src/demos/polygon.jsx
+  s_967e08db261029::t_ed0cfc1290a664 21
+examples/src/demos/bitmap.jsx
+  s_967e08db261029::t_38e4742de1675f 25
+examples/src/demos/point-tdt.jsx
+  s_967e08db261029::t_38e4742de1675f 6
+examples/src/demos/raster-tile.jsx
+  s_967e08db261029::t_38e4742de1675f 8,21,35,39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "7e3944be86f3a42a79992ce0f1f6ae71f0c8812d",
+  "prompts": {},
+  "sessions": {
+    "s_967e08db261029": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23bd2-5de6-75e3-8a0f-eb39835ea31d",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
