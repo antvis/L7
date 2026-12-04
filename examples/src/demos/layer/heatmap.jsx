@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
 import { clusterPoints } from '../../data.js';
+import { markVisualReady } from '../../utils/index.ts';
 
 export function HeatmapDemo() {
   const containerRef = useRef(null);
@@ -30,7 +31,9 @@ export function HeatmapDemo() {
       radiusPixels: 25,
       intensity: 0.01,
       getWeight: { field: 'weight', fallback: 1 },
-    }).catch(console.error);
+    })
+      .then(() => markVisualReady(containerRef.current))
+      .catch(console.error);
 
     return () => map.destroy();
   }, []);

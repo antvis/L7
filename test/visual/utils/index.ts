@@ -1,0 +1,1 @@
+export { setupScreenshotMatcher } from './screenshot';

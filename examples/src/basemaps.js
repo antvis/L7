@@ -1,12 +1,17 @@
 import { Map as MapLibreMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { tdtStyle } from '@antv/l7';
+import { createVisualBasemap } from './utils/index.ts';
 
 // 2.x 仓库公开示例所用的天地图公共 key（浏览器端权限）
 const TDT_KEY = 'b72aa81ac2b3cae941d1eb213499e15e';
+export const isVisualTest = new URLSearchParams(window.location.search).has('visual-test');
 
 /** maplibre 底图工厂：L7 把容器递进来，SDK 加载、样式、密钥仪式全在用户侧。 */
 export function maplibreBasemap(options) {
+  if (isVisualTest) {
+    return (container) => createVisualBasemap(container, options);
+  }
   return (container) => new MapLibreMap({ container, ...options });
 }
 
@@ -24,6 +29,10 @@ let amapPromise = null;
 
 /** 高德 JS API 按需加载一次（L7 工厂允许返回 Promise）。 */
 export function gaodeBasemap(options) {
+  if (isVisualTest) {
+    return (container) =>
+      createVisualBasemap(container, { ...options, bearing: options.rotation ?? 0 });
+  }
   return async (container) => {
     amapPromise ??= new Promise((resolve, reject) => {
       window._AMapSecurityConfig = { securityJsCode: amapCredentials.securityJsCode };

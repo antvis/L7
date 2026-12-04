@@ -27,27 +27,34 @@ export function LineDemo() {
       map: gaodeBasemap({ center: [112, 32], zoom: 3.5 }),
     });
 
-    void map.addLayer({
-      id: 'city-routes',
-      type: 'line',
-      data: {
-        type: 'FeatureCollection',
-        features: routes.map(([from, to, rank]) => ({
-          type: 'Feature',
-          geometry: { type: 'LineString', coordinates: [centerOf(from), centerOf(to)] },
-          properties: { from, to, rank },
-        })),
-      },
-      getWidth: {
-        field: 'rank',
-        scale: { type: 'linear', domain: [1, 3], range: [2, 6], clamp: true },
-        fallback: 2,
-      },
-      getColor: '#333',
-      pickable: true,
-      onHover: (info) =>
-        console.log(info ? `${info.properties?.from} → ${info.properties?.to}` : '未命中线'),
-    }).catch(console.error);
+    void map
+      .addLayer({
+        id: 'city-routes',
+        type: 'line',
+        data: {
+          type: 'FeatureCollection',
+          features: routes.map(([from, to, rank]) => ({
+            type: 'Feature',
+            geometry: { type: 'LineString', coordinates: [centerOf(from), centerOf(to)] },
+            properties: { from, to, rank },
+          })),
+        },
+        getWidth: {
+          field: 'rank',
+          scale: { type: 'linear', domain: [1, 3], range: [2, 6], clamp: true },
+          fallback: 2,
+        },
+        getColor: '#333',
+        pickable: true,
+        onHover: (info) =>
+          console.log(info ? `${info.properties?.from} → ${info.properties?.to}` : '未命中线'),
+      })
+      .then(() => {
+        requestAnimationFrame(() =>
+          containerRef.current?.setAttribute('data-visual-ready', 'true'),
+        );
+      })
+      .catch(console.error);
 
     return () => map.destroy();
   }, []);

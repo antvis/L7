@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
+import { markVisualReady } from '../../utils/index.ts';
 
 const width = 1536;
 const height = 1024;
@@ -57,7 +58,9 @@ export function CogDemo() {
       id: 'demo-cog',
       type: 'cog',
       data: { bounds: [105, 26, 117, 37], width, height, pixels },
-    }).catch(console.error);
+    })
+      .then(() => markVisualReady(containerRef.current))
+      .catch(console.error);
     return () => map.destroy();
   }, []);
 

@@ -15,6 +15,7 @@ pnpm-lock.yaml
 
 # testing
 /coverage
+/test-results
 
 # next.js
 /.next/

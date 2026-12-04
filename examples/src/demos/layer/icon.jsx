@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
 import { CHINA_CITIES } from '../../data.js';
+import { markVisualReady } from '../../utils/index.ts';
 
 // 生成一个圆形定位钉图标（离线可用，无外网依赖）
 function makePinIcon() {
@@ -56,7 +57,9 @@ export function IconDemo() {
       },
       pickable: true,
       onHover: (info) => console.log(info ? `图标 ${info.featureIndex}` : '未命中'),
-    }).catch(console.error);
+    })
+      .then(() => markVisualReady(containerRef.current))
+      .catch(console.error);
 
     return () => map.destroy();
   }, []);

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
+import { markVisualReady } from '../../utils/index.ts';
 
 // 生成一张"雷达"风格的示例图（离线可用，无外网依赖）
 function makeRadarImage() {
@@ -38,7 +39,9 @@ export function BitmapDemo() {
       image: makeRadarImage(),
       bounds: [100, 30, 125, 42],
       opacity: 0.65,
-    }).catch(console.error);
+    })
+      .then(() => markVisualReady(containerRef.current))
+      .catch(console.error);
 
     return () => map.destroy();
   }, []);

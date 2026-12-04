@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
+import { markVisualReady } from '../../utils/index.ts';
 
 const width = 80;
 const height = 60;
@@ -42,7 +43,9 @@ export function TerrainDemo() {
       data: { bounds: [100.5, 29.7, 102.5, 31.3], width, height, elevations },
       elevationScale: 24,
       color: '#d8a85dee',
-    }).catch(console.error);
+    })
+      .then(() => markVisualReady(containerRef.current))
+      .catch(console.error);
     return () => map.destroy();
   }, []);
 

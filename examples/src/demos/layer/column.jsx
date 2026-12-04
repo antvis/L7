@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
+import { markVisualReady } from '../../utils/index.ts';
 
 const cities = [
   [121.47, 31.23, 90_000, 16_000, '#ff4d4f'],
@@ -43,7 +44,9 @@ export function ColumnDemo() {
       getElevation: { field: 'height' },
       getRadius: { field: 'radius' },
       getFillColor: { field: 'color' },
-    }).catch(console.error);
+    })
+      .then(() => markVisualReady(containerRef.current))
+      .catch(console.error);
     return () => map.destroy();
   }, []);
 
