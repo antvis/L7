@@ -1,0 +1,100 @@
+test/visual/fixture/visual-basemap.ts
+  s_db08940af0a61c::t_da866a604ada59 1-82
+test/visual/fixture/index.html
+  s_db08940af0a61c::t_da866a604ada59 1-22
+examples/src/data.js
+  s_db08940af0a61c::t_ad21589150e459 5,9,25-26,29,49-50,53
+examples/src/demos/layer/icon.jsx
+  s_db08940af0a61c::t_ad21589150e459 59
+test/visual/fixture/cases/text.ts
+  s_db08940af0a61c::t_f57eacf6a9e9bc 1-32
+examples/src/demos/layer/grid.jsx
+  s_db08940af0a61c::t_ad21589150e459 32
+test/visual/fixture/cases/types.ts
+  s_db08940af0a61c::t_fa3f5a26f3e874 1-7
+test/visual/fixture/cases/line.ts
+  s_db08940af0a61c::t_fa3f5a26f3e874 1-34
+examples/src/demos/layer/cog.jsx
+  s_db08940af0a61c::t_ad21589150e459 60
+examples/src/demos/layer/line.jsx
+  s_db08940af0a61c::t_ad21589150e459 30-50
+examples/src/demos/layer/polygon.jsx
+  s_db08940af0a61c::t_ad21589150e459 30-49
+test/visual/fixture/cases/grid.ts
+  s_db08940af0a61c::t_f57eacf6a9e9bc 1-46
+examples/src/demos/layer/heatmap.jsx
+  s_db08940af0a61c::t_ad21589150e459 33
+test/visual/fixture/cases/trips.ts
+  s_db08940af0a61c::t_7a166466b800cb 13
+  s_db08940af0a61c::t_f57eacf6a9e9bc 1-12,14-34
+examples/src/demos/layer/arc.jsx
+  s_db08940af0a61c::t_ad21589150e459 62-68
+test/visual/fixture/cases/index.ts
+  s_db08940af0a61c::t_fa3f5a26f3e874 1-58
+test/visual/fixture/cases/mask.ts
+  s_db08940af0a61c::t_f57eacf6a9e9bc 1-4,6-30
+  s_db08940af0a61c::t_6972cf9ecc7734 5
+examples/src/demos/layer/cluster.jsx
+  s_db08940af0a61c::t_ad21589150e459 39
+test/visual/fixture/cases/polygon.ts
+  s_db08940af0a61c::t_6972cf9ecc7734 4-8,13,24-28
+  s_db08940af0a61c::t_fa3f5a26f3e874 1-3,9-12,14-23,29-41
+test/visual/fixture/cases/terrain.ts
+  s_db08940af0a61c::t_f57eacf6a9e9bc 1-21,23-26,28-31
+  s_db08940af0a61c::t_7a166466b800cb 22,27
+examples/src/demos/layer/column.jsx
+  s_db08940af0a61c::t_ad21589150e459 46
+test/visual/fixture/cases/hexagon.ts
+  s_db08940af0a61c::t_f57eacf6a9e9bc 1-46
+test/visual/fixture/cases/bitmap.ts
+  s_db08940af0a61c::t_f57eacf6a9e9bc 1-32
+examples/src/demos/layer/mask.jsx
+  s_db08940af0a61c::t_ad21589150e459 60
+test/visual/fixture/cases/cluster.ts
+  s_db08940af0a61c::t_f57eacf6a9e9bc 1-51
+examples/src/demos/layer/hexagon.jsx
+  s_db08940af0a61c::t_ad21589150e459 32
+test/visual/fixture/cases/heatmap.ts
+  s_db08940af0a61c::t_f57eacf6a9e9bc 1-37
+test/visual/examples.test.ts
+  s_db08940af0a61c::t_da866a604ada59 6,11,18,50-51
+test/visual/fixture/cases/icon.ts
+  s_db08940af0a61c::t_f57eacf6a9e9bc 1-41,43-52
+  s_db08940af0a61c::t_6972cf9ecc7734 42
+test/visual/fixture/index.ts
+  s_db08940af0a61c::t_da866a604ada59 1-18
+examples/src/demos/layer/text.jsx
+  s_db08940af0a61c::t_ad21589150e459 47
+test/visual/fixture/cases/arc.ts
+  s_db08940af0a61c::t_fa3f5a26f3e874 1-12,14-29
+  s_db08940af0a61c::t_7a166466b800cb 13
+test/visual/fixture/cases/column.ts
+  s_db08940af0a61c::t_f57eacf6a9e9bc 1-4,12-14,16-32
+  s_db08940af0a61c::t_6972cf9ecc7734 5-11
+  s_db08940af0a61c::t_7a166466b800cb 15
+examples/src/demos/layer/terrain.jsx
+  s_db08940af0a61c::t_ad21589150e459 45
+examples/src/demos/layer/bitmap.jsx
+  s_db08940af0a61c::t_ad21589150e459 41
+examples/src/demos/layer/trips.jsx
+  s_db08940af0a61c::t_ad21589150e459 3,49
+test/visual/fixture/cases/cog.ts
+  s_db08940af0a61c::t_f57eacf6a9e9bc 1-32,34-40
+  s_db08940af0a61c::t_6972cf9ecc7734 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "ad7f9d3a3605b1877471864cf4da33dc559dd8d4",
+  "prompts": {},
+  "sessions": {
+    "s_db08940af0a61c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23f7d-c1b5-7791-9524-029b8b4f8a9b",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
