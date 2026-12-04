@@ -1,0 +1,52 @@
+examples/package.json
+  s_e3b3d3ab23fe92::t_1dd1545bce9250 12
+docs/L7-API.md
+  s_e3b3d3ab23fe92::t_04f479f8c7b569 127-146
+  s_e3b3d3ab23fe92::t_7e3ae363bfd3f3 148
+  s_e3b3d3ab23fe92::t_93c7c7daa1af9b 147
+examples/src/demos/index.js
+  s_e3b3d3ab23fe92::t_9b71573044e65b 1-9
+examples/src/basemaps.js
+  s_e3b3d3ab23fe92::t_1dd1545bce9250 13-14,22-40
+  s_e3b3d3ab23fe92::t_7e3ae363bfd3f3 6
+  s_e3b3d3ab23fe92::t_2e708a603e5f86 15-21
+examples/.env.example
+  s_e3b3d3ab23fe92::t_34d0e783cf77ea 1
+  s_e3b3d3ab23fe92::t_7e3ae363bfd3f3 2
+test/unit/basemap/tdt.test.ts
+  s_e3b3d3ab23fe92::t_f9f42b2c7f0724 27-40
+examples/src/demos/map/index.js
+  s_e3b3d3ab23fe92::t_1dd1545bce9250 2,4-5
+src/basemap/tdt.ts
+  s_e3b3d3ab23fe92::t_f9f42b2c7f0724 7-12,21,24-27,32-35,39-40,43-44
+examples/src/App.jsx
+  s_e3b3d3ab23fe92::t_1dd1545bce9250 15,17,19-20,35-40
+examples/src/demos/map/point-offline.jsx
+  s_e3b3d3ab23fe92::t_1dd1545bce9250 1-13,15-37
+  s_e3b3d3ab23fe92::t_5a1f4360196447 14
+examples/src/demos/map/point-mapbox.jsx
+  s_e3b3d3ab23fe92::t_1dd1545bce9250 1-46
+test/unit/basemap/factory.test.ts
+  s_e3b3d3ab23fe92::t_f9f42b2c7f0724 2-8,38-43
+  s_e3b3d3ab23fe92::t_c262917dc49053 44-45
+docs/L7-3.0-内容路线图.md
+  s_e3b3d3ab23fe92::t_04f479f8c7b569 13-14
+examples/src/demos/map/point-tdt.jsx
+  s_e3b3d3ab23fe92::t_1dd1545bce9250 6,12,16,30-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "5158ba4b0d06575a0a1d38c30fb974924ac74f7d",
+  "prompts": {},
+  "sessions": {
+    "s_e3b3d3ab23fe92": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23f7c-ef2a-7e60-916d-216ac831ee7c",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
