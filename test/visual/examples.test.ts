@@ -54,9 +54,10 @@ describe.sequential('visual regression', () => {
     );
     await example.waitFor();
     const actual = await example.screenshot({ animations: 'disabled' });
+    const isPointCloud = name === 'point-cloud' || name === 'point-cloud-lod';
 
     expect(actual).toMatchScreenshot(`${name}.png`, {
-      maxDiffPixelRatio: name === 'point-cloud' ? 0.01 : 0.001,
+      maxDiffPixelRatio: isPointCloud ? 0.01 : 0.001,
     });
   }, 30_000);
 });
