@@ -8,6 +8,7 @@ import {
   MvtLayer,
   ModelLayer,
   PolygonLayer,
+  PointCloudLayer,
   RasterTileLayer,
   TerrainLayer,
   TripsLayer,
@@ -33,5 +34,6 @@ describe('index', () => {
     expect(ColumnLayer).toBeDefined();
     expect(TerrainLayer).toBeDefined();
     expect(ModelLayer).toBeDefined();
+    expect(PointCloudLayer).toBeDefined();
   });
 });

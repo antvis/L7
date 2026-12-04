@@ -69,6 +69,15 @@ export { decodeMvtTile } from './mvt';
 
 export type { ModelData, ModelPrimitiveData } from './model';
 
+export type { PointCloudData, PointCloudAttributes, PointCloudChunk } from './point-cloud';
+export {
+  buildPointCloudAttributes,
+  buildPointCloudChunks,
+  loadPointCloud,
+  offsetLngLat,
+  selectPointCloudLod,
+} from './point-cloud';
+
 export type { QuadCoordinates, BitmapBounds } from './quad';
 export { boundsToCoordinates, buildImageQuad, createImageQuadModel, drawImageQuad, RASTER_TILE_VERTEX } from './quad';
 

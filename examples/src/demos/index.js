@@ -10,6 +10,7 @@ export {
   LineDemo,
   MaskDemo,
   PointDemo,
+  PointCloudDemo,
   PolygonDemo,
   RasterTileDemo,
   TextDemo,

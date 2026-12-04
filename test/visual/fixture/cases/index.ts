@@ -11,6 +11,7 @@ import { createLineCase } from './line';
 import { createMaskCase } from './mask';
 import { createModelCase } from './model';
 import { createPolygonCase } from './polygon';
+import { createPointCloudCase } from './point-cloud';
 import { createTerrainCase } from './terrain';
 import { createTextCase } from './text';
 import { createTripsCase } from './trips';
@@ -35,6 +36,8 @@ export const visualCaseNames = [
   'column',
   'terrain',
   'model',
+  'point-cloud',
+  'point-cloud-lod',
 ] as const;
 
 export type VisualCaseName = (typeof visualCaseNames)[number];
@@ -55,6 +58,8 @@ const cases: Record<VisualCaseName, () => VisualCase> = {
   'mask-spotlight': () => createMaskCase('spotlight'),
   model: createModelCase,
   polygon: createPolygonCase,
+  'point-cloud': createPointCloudCase,
+  'point-cloud-lod': () => createPointCloudCase(true),
   terrain: createTerrainCase,
   text: createTextCase,
   trips: createTripsCase,

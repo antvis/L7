@@ -25,6 +25,11 @@ import {
 } from './terrain';
 import { ModelLayer, type ModelOptions } from './model';
 import {
+  PointCloudLayer,
+  type PointCloudData,
+  type PointCloudOptions,
+} from './point-cloud';
+import {
   resolveData,
   type DataInput,
   type Feature,
@@ -132,6 +137,10 @@ export type ModelLayerConfig = Omit<ModelOptions, 'id'> & IdentifiedLayerConfig 
   type: 'model';
 };
 
+export type PointCloudLayerConfig = Omit<PointCloudOptions, 'id'> & IdentifiedLayerConfig & {
+  type: 'point-cloud';
+};
+
 /** UI、Schema 生成器与 AI 工具可直接消费的 canonical 类型清单。 */
 export const LAYER_TYPES = Object.freeze([
   'point',
@@ -154,6 +163,7 @@ export const LAYER_TYPES = Object.freeze([
   'column',
   'terrain',
   'model',
+  'point-cloud',
 ] as const);
 
 export type LayerType = (typeof LAYER_TYPES)[number];
@@ -179,7 +189,20 @@ export type LayerConfig =
   | TripsLayerConfig
   | ColumnLayerConfig
   | TerrainLayerConfig
-  | ModelLayerConfig;
+  | ModelLayerConfig
+  | PointCloudLayerConfig;
+
+export type LayerUpdate = LayerConfig extends infer Config
+  ? Config extends LayerConfig
+    ? Partial<Omit<Config, 'id' | 'type'>>
+    : never
+  : never;
+
+export type LayerDataInput = LayerConfig extends infer Config
+  ? Config extends { data: infer Data }
+    ? Data
+    : never
+  : never;
 
 export type JsonPrimitive = string | number | boolean | null;
 export type JsonValue = JsonPrimitive | JsonValue[] | { [key: string]: JsonValue };
@@ -358,6 +381,15 @@ export type ModelLayerSpec = Omit<ModelLayerConfig, 'data'> & {
   data: string;
 };
 
+export type SerializablePointCloudData = Omit<PointCloudData, 'positions' | 'colors'> & {
+  positions: number[];
+  colors?: number[];
+};
+
+export type PointCloudLayerSpec = Omit<PointCloudLayerConfig, 'data'> & {
+  data: string | SerializablePointCloudData;
+};
+
 /** AI / MCP / JSON 持久化使用；不允许函数、DataTable 或 Uint8Array。 */
 export type LayerSpec =
   | PointLayerSpec
@@ -379,7 +411,8 @@ export type LayerSpec =
   | TripsLayerSpec
   | ColumnLayerSpec
   | TerrainLayerSpec
-  | ModelLayerSpec;
+  | ModelLayerSpec
+  | PointCloudLayerSpec;
 
 /** 配置 → 图层实例：只接受 canonical type，避免 AI 在别名之间摇摆。 */
 export async function createLayer(config: LayerConfig): Promise<Layer> {
@@ -446,6 +479,9 @@ export async function createLayer(config: LayerConfig): Promise<Layer> {
     }
     case 'model': {
       return new ModelLayer(config);
+    }
+    case 'point-cloud': {
+      return new PointCloudLayer(config);
     }
   }
   throw new Error(

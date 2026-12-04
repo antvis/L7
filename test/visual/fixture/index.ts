@@ -11,6 +11,7 @@ const map = new Map({
 });
 
 for (const layer of visualCase.layers) await map.addLayer(layer);
+await visualCase.afterAdd?.(map);
 
 await new Promise<void>((resolveFrame) => {
   requestAnimationFrame(() => requestAnimationFrame(() => resolveFrame()));
