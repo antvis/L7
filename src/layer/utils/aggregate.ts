@@ -1,5 +1,6 @@
 import type { Point } from './geometry';
 import type { Viewport } from '../../engine';
+import { containsProjectedRing } from './polygon';
 
 /** Web Mercator 赤道周长（米） */
 export const EARTH_WIDTH = 40075016.686;
@@ -93,20 +94,7 @@ export function pickCell(
   viewport: Viewport,
 ): number | null {
   for (let f = 0; f < cells.length; f++) {
-    const ring = cells[f].ring;
-    let inside = false;
-    let prev = viewport.project(ring[ring.length - 1]);
-    for (let i = 0; i < ring.length; i++) {
-      const cur = viewport.project(ring[i]);
-      if (
-        prev[1] > pixel[1] !== cur[1] > pixel[1] &&
-        pixel[0] < ((cur[0] - prev[0]) * (pixel[1] - prev[1])) / (cur[1] - prev[1]) + prev[0]
-      ) {
-        inside = !inside;
-      }
-      prev = cur;
-    }
-    if (inside) return f;
+    if (containsProjectedRing(cells[f].ring, pixel, viewport)) return f;
   }
   return null;
 }

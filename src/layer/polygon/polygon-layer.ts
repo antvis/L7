@@ -5,6 +5,7 @@ import type { DataTable } from '../../source';
 import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
 import {
   buildPolygonMesh,
+  containsProjectedPolygon,
   resolveColors,
   resolveFloats,
   type ColorValue,
@@ -136,21 +137,7 @@ export class PolygonLayer implements Layer {
     for (let f = 0; f < this.polygons.length; f++) {
       let inside = false;
       for (const rings of this.polygons[f]) {
-        for (const ring of rings) {
-          if (ring.length < 3) continue;
-          let prev = viewport.project(ring[ring.length - 1]);
-          for (let i = 0; i < ring.length; i++) {
-            const cur = viewport.project(ring[i]);
-            if (
-              prev[1] > pixel[1] !== cur[1] > pixel[1] &&
-              pixel[0] <
-                ((cur[0] - prev[0]) * (pixel[1] - prev[1])) / (cur[1] - prev[1]) + prev[0]
-            ) {
-              inside = !inside;
-            }
-            prev = cur;
-          }
-        }
+        if (containsProjectedPolygon(rings, pixel, viewport)) inside = !inside;
       }
       if (inside) return f;
     }

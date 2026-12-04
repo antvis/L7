@@ -1,5 +1,10 @@
+import type { Device, RenderPass } from '@luma.gl/core';
+import { Model } from '@luma.gl/engine';
+import type { Viewport } from '../../engine';
+import { OVER_BLEND } from './blend';
 import type { Point } from './geometry';
-import { PROJECT_GLSL } from './shader';
+import type { ResourceTracker } from './resource-tracker';
+import { PROJECT_GLSL, projectionUniforms } from './shader';
 
 export type QuadCoordinates = [Point, Point, Point, Point];
 
@@ -89,13 +94,13 @@ void main(void) {
 }
 `;
 
-export const QUAD_VERTEX = `#version 300 es${QUAD_VERTEX_BODY}`;
+const QUAD_VERTEX = `#version 300 es${QUAD_VERTEX_BODY}`;
 
 // 瓦片列已确定世界副本，四角保持连续经度。
 export const RASTER_TILE_VERTEX = `#version 300 es
 #define PROJECT_UNWRAPPED${QUAD_VERTEX_BODY}`;
 
-export const QUAD_FRAGMENT = `#version 300 es
+const QUAD_FRAGMENT = `#version 300 es
 precision highp float;
 in vec2 v_uv;
 uniform sampler2D u_texture;
@@ -106,3 +111,49 @@ void main(void) {
   fragColor = vec4(c.rgb, c.a * u_opacity);
 }
 `;
+
+type QuadImage = HTMLImageElement | { width: number; height: number; pixels: Uint8Array };
+
+/** Bitmap、COG 和栅格瓦片共用同一套纹理网格。 */
+export function createImageQuadModel(
+  device: Device,
+  resources: ResourceTracker,
+  id: string,
+  quad: ReturnType<typeof buildImageQuad>,
+  image: QuadImage,
+  vs = QUAD_VERTEX,
+): Model {
+  const texture = resources.add(device.createTexture({
+    id: `${id}-texture`,
+    data: 'pixels' in image ? image.pixels : image,
+    width: image.width,
+    height: image.height,
+    format: 'rgba8unorm',
+    sampler: { magFilter: 'linear', minFilter: 'linear' },
+  }));
+  return resources.add(new Model(device, {
+    id,
+    vs,
+    fs: QUAD_FRAGMENT,
+    topology: 'triangle-list',
+    bufferLayout: [
+      { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
+      { name: 'a_uv', stepMode: 'vertex', format: 'float32x2' },
+    ],
+    vertexCount: 6,
+    attributes: {
+      a_pos: resources.add(device.createBuffer({ data: quad.positions })),
+      a_uv: resources.add(device.createBuffer({ data: quad.uvs })),
+    },
+    bindings: { u_texture: texture },
+    parameters: OVER_BLEND,
+  }));
+}
+
+export function drawImageQuad(model: Model, renderPass: RenderPass, viewport: Viewport, opacity: number): void {
+  (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
+    ...projectionUniforms(viewport),
+    u_opacity: opacity,
+  };
+  model.draw(renderPass);
+}

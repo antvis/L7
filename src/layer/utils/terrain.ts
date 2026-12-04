@@ -33,8 +33,3 @@ export function buildTerrainMesh(data: TerrainData): TerrainMesh {
   }
   return { positions, uvs };
 }
-
-/** @deprecated 使用 buildTerrainMesh 获取位置与 UV。 */
-export function buildTerrainPositions(data: TerrainData): Float32Array {
-  return buildTerrainMesh(data).positions;
-}

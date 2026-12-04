@@ -1,3 +1,4 @@
+import type { Viewport } from '../../engine';
 import { triangulate } from '../polygon/triangulate';
 import type { Point } from './geometry';
 
@@ -60,4 +61,29 @@ export function buildPolygonMesh(
     featureIndexes: Uint32Array.from(featureIndexes),
     shades: Float32Array.from(shades),
   };
+}
+
+export function containsProjectedRing(ring: Point[], pixel: Point, viewport: Viewport): boolean {
+  if (ring.length < 3) return false;
+  let inside = false;
+  let [ax, ay] = viewport.project(ring[ring.length - 1]);
+  for (const point of ring) {
+    const [bx, by] = viewport.project(point);
+    if ((ay > pixel[1]) !== (by > pixel[1]) &&
+        pixel[0] < ax + ((bx - ax) * (pixel[1] - ay)) / (by - ay)) {
+      inside = !inside;
+    }
+    ax = bx;
+    ay = by;
+  }
+  return inside;
+}
+
+/** 在屏幕空间对所有环应用偶奇规则，内环自然成为洞。 */
+export function containsProjectedPolygon(rings: Point[][], pixel: Point, viewport: Viewport): boolean {
+  let inside = false;
+  for (const ring of rings) {
+    if (containsProjectedRing(ring, pixel, viewport)) inside = !inside;
+  }
+  return inside;
 }

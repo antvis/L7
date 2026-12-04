@@ -1,18 +1,17 @@
-import { Model } from '@luma.gl/engine';
+import type { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { BaseLayerOptions, Layer } from '../layer';
 import {
   buildImageQuad,
+  createImageQuadModel,
+  drawImageQuad,
   loadImage,
-  OVER_BLEND,
-  projectionUniforms,
-  QUAD_FRAGMENT,
+  RASTER_TILE_VERTEX,
   resolveLayerId,
   resolveOpacity,
   resolveVisible,
 } from '../utils';
-import { RASTER_TILE_VERTEX } from '../utils/quad';
 import { ResourceTracker } from '../utils/resource-tracker';
 import { sourceTile, tileCorners, tileId, visibleTiles, type Tile } from './tile';
 
@@ -103,11 +102,7 @@ export class RasterTileLayer implements Layer {
       this.syncModels(device, tiles);
     }
     for (const { model } of this.models.values()) {
-      (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
-        ...projectionUniforms(vp),
-        u_opacity: this.opacity,
-      };
-      model.draw(renderPass);
+      drawImageQuad(model, renderPass, viewport, this.opacity);
     }
   }
 
@@ -190,31 +185,8 @@ export class RasterTileLayer implements Layer {
   private createModel(device: Device, tile: Tile, img: HTMLImageElement, id: string): TileModel {
     const resources = new ResourceTracker();
     try {
-      const texture = resources.add(device.createTexture({
-        id: `${this.id}-texture-${id}`,
-        data: img,
-        width: img.width,
-        height: img.height,
-        sampler: { magFilter: 'linear', minFilter: 'linear' },
-      }));
       const quad = buildImageQuad(tileCorners(tile.z, tile.x, tile.y));
-      const model = resources.add(new Model(device, {
-        id: `${this.id}-${id}`,
-        vs: RASTER_TILE_VERTEX,
-        fs: QUAD_FRAGMENT,
-        topology: 'triangle-list',
-        bufferLayout: [
-          { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
-          { name: 'a_uv', stepMode: 'vertex', format: 'float32x2' },
-        ],
-        vertexCount: 6,
-        attributes: {
-          a_pos: resources.add(device.createBuffer({ data: quad.positions })),
-          a_uv: resources.add(device.createBuffer({ data: quad.uvs })),
-        },
-        bindings: { u_texture: texture },
-        parameters: OVER_BLEND,
-      }));
+      const model = createImageQuadModel(device, resources, `${this.id}-${id}`, quad, img, RASTER_TILE_VERTEX);
       return { model, resources };
     } catch (error) {
       resources.destroy();

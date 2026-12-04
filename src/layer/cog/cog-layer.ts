@@ -1,14 +1,13 @@
-import { Model } from '@luma.gl/engine';
+import type { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
-import type { Viewport, WebMercatorViewport } from '../../engine';
+import type { Viewport } from '../../engine';
 import type { BaseLayerOptions, Layer } from '../layer';
 import {
+  boundsToCoordinates,
   buildImageQuad,
+  createImageQuadModel,
+  drawImageQuad,
   loadCogImage,
-  OVER_BLEND,
-  projectionUniforms,
-  QUAD_FRAGMENT,
-  QUAD_VERTEX,
   resolveLayerId,
   resolveOpacity,
   resolveVisible,
@@ -48,46 +47,12 @@ export class CogLayer implements Layer {
       typeof this.input === 'string'
         ? await loadCogImage(this.input, this.maxSize, signal)
         : this.input;
-    const texture = this.resources.add(device.createTexture({
-      id: `${this.id}-texture`,
-      data: image.pixels,
-      width: image.width,
-      height: image.height,
-      format: 'rgba8unorm',
-      sampler: { magFilter: 'linear', minFilter: 'linear' },
-    }));
-    const quad = buildImageQuad([
-      [image.bounds[0], image.bounds[3]],
-      [image.bounds[2], image.bounds[3]],
-      [image.bounds[2], image.bounds[1]],
-      [image.bounds[0], image.bounds[1]],
-    ]);
-    this.model = this.resources.add(new Model(device, {
-      id: this.id,
-      vs: QUAD_VERTEX,
-      fs: QUAD_FRAGMENT,
-      topology: 'triangle-list',
-      bufferLayout: [
-        { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
-        { name: 'a_uv', stepMode: 'vertex', format: 'float32x2' },
-      ],
-      vertexCount: 6,
-      attributes: {
-        a_pos: this.resources.add(device.createBuffer({ data: quad.positions })),
-        a_uv: this.resources.add(device.createBuffer({ data: quad.uvs })),
-      },
-      bindings: { u_texture: texture },
-      parameters: OVER_BLEND,
-    }));
+    const quad = buildImageQuad(boundsToCoordinates(image.bounds));
+    this.model = createImageQuadModel(device, this.resources, this.id, quad, image);
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
-    if (!this.model) return;
-    (this.model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
-      ...projectionUniforms(viewport as WebMercatorViewport),
-      u_opacity: this.opacity,
-    };
-    this.model.draw(renderPass);
+    if (this.model) drawImageQuad(this.model, renderPass, viewport, this.opacity);
   }
 
   pick(): number | null {

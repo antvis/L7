@@ -1,6 +1,6 @@
 import type { VisualCase } from './types';
 
-export function createMaskCase(clipMode: 'inside' | 'outside' = 'inside'): VisualCase {
+export function createMaskCase(mode: 'inside' | 'outside' | 'spotlight' = 'inside'): VisualCase {
   const points = Array.from({ length: 180 }, (_, index) => ({
     type: 'Feature' as const,
     geometry: {
@@ -8,9 +8,25 @@ export function createMaskCase(clipMode: 'inside' | 'outside' = 'inside'): Visua
       coordinates: [110 + (index * 37 % 120) / 10, 35 + (index * 53 % 100) / 10],
     },
   }));
+  const clipSpotlight: VisualCase['layers'] = mode === 'spotlight' ? [{
+    id: 'clip-spotlight',
+    type: 'mask',
+    targetIds: ['mask'],
+    data: {
+      type: 'FeatureCollection',
+      features: [{
+        type: 'Feature',
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[[106.5, 38], [125.5, 38], [125.5, 45.5], [106.5, 45.5], [106.5, 38]]],
+        },
+      }],
+    },
+  }] : [];
   return {
     camera: { center: [116, 40], zoom: 4.5 },
     layers: [
+      ...clipSpotlight,
       {
         id: 'masked-points',
         type: 'point',
@@ -21,8 +37,7 @@ export function createMaskCase(clipMode: 'inside' | 'outside' = 'inside'): Visua
       {
         id: 'mask',
         type: 'mask',
-        targetIds: ['masked-points'],
-        clipMode,
+        ...(mode === 'spotlight' ? {} : { targetIds: ['masked-points'], clipMode: mode }),
         data: {
           type: 'FeatureCollection',
           features: [{

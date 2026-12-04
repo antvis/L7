@@ -60,9 +60,9 @@ export { loadCogImage, loadCogTerrain } from './cog';
 
 export { buildColumnVertices } from './column';
 export type { PolygonMesh } from './polygon';
-export { buildPolygonMesh } from './polygon';
+export { buildPolygonMesh, containsProjectedPolygon } from './polygon';
 export type { TerrainMesh } from './terrain';
-export { buildTerrainMesh, buildTerrainPositions } from './terrain';
+export { buildTerrainMesh } from './terrain';
 export { toNumberArray } from './trips';
 export type { MvtFeatureGroups } from './mvt';
 export { decodeMvtTile } from './mvt';
@@ -70,7 +70,7 @@ export { decodeMvtTile } from './mvt';
 export type { ModelData, ModelPrimitiveData } from './model';
 
 export type { QuadCoordinates, BitmapBounds } from './quad';
-export { boundsToCoordinates, buildImageQuad, QUAD_VERTEX, QUAD_FRAGMENT } from './quad';
+export { boundsToCoordinates, buildImageQuad, createImageQuadModel, drawImageQuad, RASTER_TILE_VERTEX } from './quad';
 
 export {
   resolveLayerId,

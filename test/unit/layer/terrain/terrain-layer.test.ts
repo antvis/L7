@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TerrainLayer } from '../../../../src/layer/terrain';
-import { buildTerrainMesh, buildTerrainPositions } from '../../../../src/layer/utils/terrain';
+import { buildTerrainMesh } from '../../../../src/layer/utils/terrain';
 
 const data = {
   bounds: [100, 20, 102, 22] as [number, number, number, number],
@@ -11,9 +11,10 @@ const data = {
 
 describe('TerrainLayer', () => {
   it('2x2 DEM 生成两个三角形', () => {
-    expect(buildTerrainPositions(data)).toHaveLength(18);
-    expect(buildTerrainMesh(data).uvs).toHaveLength(12);
-    expect(Array.from(buildTerrainMesh(data).uvs.slice(0, 6))).toEqual([0, 0, 1, 0, 1, 1]);
+    const { positions, uvs } = buildTerrainMesh(data);
+    expect(positions).toHaveLength(18);
+    expect(uvs).toHaveLength(12);
+    expect(Array.from(uvs.slice(0, 6))).toEqual([0, 0, 1, 0, 1, 1]);
   });
 
   it('支持预解码 DEM 网格', () => {
