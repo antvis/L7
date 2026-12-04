@@ -2,11 +2,19 @@
 export function parseColor(
   color: string | [number, number, number, number],
 ): [number, number, number, number] {
-  if (Array.isArray(color)) return color;
+  if (Array.isArray(color)) {
+    if (
+      color.length !== 4 ||
+      color.some((value) => !Number.isFinite(value) || value < 0 || value > 1)
+    ) {
+      throw new Error(`Unsupported color: ${JSON.stringify(color)}`);
+    }
+    return [...color];
+  }
   if (!color.startsWith('#')) throw new Error(`Unsupported color: ${color}`);
   let hex = color.slice(1);
   if (hex.length === 3) hex = hex.split('').map((c) => c + c).join('');
-  if (hex.length !== 6 && hex.length !== 8) {
+  if ((hex.length !== 6 && hex.length !== 8) || !/^[0-9a-f]+$/i.test(hex)) {
     throw new Error(`Unsupported color: ${color}`);
   }
   return [

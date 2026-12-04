@@ -21,15 +21,15 @@ const data = tableFromGeoJSON({
 });
 
 describe('ClusterLayer（supercluster）', () => {
-  it('同点聚成单簇：point_count 统计正确', () => {
+  it('同点聚成单簇：pointCount 统计正确', () => {
     const layer = new ClusterLayer(data);
     const props = layer.getFeatureProperties(0);
-    expect(props?.point_count).toBe(10);
-    expect(props?.cluster).toBe(true);
+    expect(props?.pointCount).toBe(10);
+    expect(props?.isCluster).toBe(true);
   });
 
   it('簇心可拾取', () => {
-    const layer = new ClusterLayer(data, { size: 10 });
+    const layer = new ClusterLayer(data, { getRadius: 10 });
     expect(layer.pick([100, 0], identityViewport)).toBe(0);
     expect(layer.pick([115, 0], identityViewport)).toBeNull();
   });
@@ -37,8 +37,8 @@ describe('ClusterLayer（supercluster）', () => {
   it('尺寸/颜色 accessor 收到簇属性', () => {
     const seen = [];
     const layer = new ClusterLayer(data, {
-      size: (d) => {
-        seen.push(d.properties.point_count);
+      getRadius: (d) => {
+        seen.push(d.properties.pointCount);
         return 10;
       },
     });

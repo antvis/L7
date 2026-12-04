@@ -22,12 +22,12 @@ const data = tableFromGeoJSON({
 
 describe('GridLayer', () => {
   it('同格点聚合：count / weightSum 统计正确', () => {
-    const layer = new GridLayer(data, { weight: 2 });
+    const layer = new GridLayer(data, { getWeight: 2 });
     expect(layer.getFeatureProperties(0)).toEqual({ count: 10, weightSum: 20 });
   });
 
   it('格子内命中、格子外未命中', () => {
-    const layer = new GridLayer(data, { cellSize: 50000 });
+    const layer = new GridLayer(data, { cellSizeMeters: 50000 });
     expect(layer.pick([100, 0], identityViewport)).toBe(0);
     expect(layer.pick([102, 0], identityViewport)).toBeNull();
   });
@@ -35,7 +35,7 @@ describe('GridLayer', () => {
   it('颜色 accessor 收到单元格统计', () => {
     const seen: number[] = [];
     new GridLayer(data, {
-      color: (d) => {
+      getFillColor: (d) => {
         seen.push((d.properties as { count: number }).count);
         return '#fff';
       },

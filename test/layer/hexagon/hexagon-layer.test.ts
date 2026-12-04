@@ -22,12 +22,12 @@ const data = tableFromGeoJSON({
 
 describe('HexagonLayer', () => {
   it('同蜂窝聚合：count / weightSum 统计正确', () => {
-    const layer = new HexagonLayer(data, { weight: 2 });
+    const layer = new HexagonLayer(data, { getWeight: 2 });
     expect(layer.getFeatureProperties(0)).toEqual({ count: 10, weightSum: 20 });
   });
 
   it('蜂窝内命中、蜂窝外未命中', () => {
-    const layer = new HexagonLayer(data, { radius: 50000 });
+    const layer = new HexagonLayer(data, { radiusMeters: 50000 });
     expect(layer.pick([100, 0], identityViewport)).toBe(0);
     expect(layer.pick([103, 0], identityViewport)).toBeNull();
   });

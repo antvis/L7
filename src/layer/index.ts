@@ -1,15 +1,84 @@
-export type { Layer, PickInfo, CommonLayerOptions } from './layer';
+export type {
+  Layer,
+  PickInfo,
+  BaseLayerOptions,
+  PickableLayerOptions,
+  CommonLayerOptions,
+} from './layer';
 export { PointLayer, type PointOptions } from './point';
 export { LineLayer, type LineOptions } from './line';
-export { FillLayer, type FillOptions } from './fill';
+export {
+  PolygonLayer,
+  type PolygonOptions,
+} from './polygon';
 export { HeatmapLayer, type HeatmapOptions } from './heatmap';
 export { GridLayer, type GridOptions } from './grid';
 export { HexagonLayer, type HexagonOptions } from './hexagon';
 export { ClusterLayer, type ClusterOptions } from './cluster';
-export { ImageLayer, type ImageOptions } from './image';
+export {
+  BitmapLayer,
+  type BitmapOptions,
+} from './bitmap';
 export { IconLayer, type IconOptions } from './icon';
 export { TextLayer, type TextOptions } from './text';
 export { MaskLayer, type MaskOptions } from './mask';
-export { RasterLayer, type RasterOptions } from './raster';
-export type { LayerConfig } from './factory';
-export { createLayer } from './factory';
+export {
+  RasterTileLayer,
+  type RasterTileOptions,
+} from './raster-tile';
+export type {
+  LayerType,
+  LayerConfig,
+  JsonPrimitive,
+  JsonValue,
+  SerializableFeature,
+  SerializableFeatureCollection,
+  SerializableDataInput,
+  LayerSpec,
+  PointLayerConfig,
+  LineLayerConfig,
+  ArcLayerConfig,
+  PolygonLayerConfig,
+  HeatmapLayerConfig,
+  GridLayerConfig,
+  HexagonLayerConfig,
+  ClusterLayerConfig,
+  BitmapLayerConfig,
+  IconLayerConfig,
+  TextLayerConfig,
+  MaskLayerConfig,
+  RasterTileLayerConfig,
+  PointLayerSpec,
+  LineLayerSpec,
+  ArcLayerSpec,
+  PolygonLayerSpec,
+  HeatmapLayerSpec,
+  GridLayerSpec,
+  HexagonLayerSpec,
+  ClusterLayerSpec,
+  BitmapLayerSpec,
+  IconLayerSpec,
+  TextLayerSpec,
+  MaskLayerSpec,
+  RasterTileLayerSpec,
+} from './factory';
+export { createLayer, LAYER_TYPES } from './factory';
+export type {
+  RGBA,
+  HexColor,
+  ColorValue,
+  AccessorDatum,
+  Accessor,
+  ScaleType,
+  ScaleSpec,
+  IdentityScaleSpec,
+  ContinuousScaleSpec,
+  QuantizeScaleSpec,
+  ThresholdScaleSpec,
+  OrdinalScaleSpec,
+  ConstantChannel,
+  FieldChannel,
+  ChannelSpec,
+  AccessorValue,
+  SerializableAccessorValue,
+} from './utils';

@@ -2,10 +2,17 @@ import { Model } from '@luma.gl/engine';
 import type { Device, Framebuffer, RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { Layer, CommonLayerOptions } from '../layer';
-import { resolveFloats, type ValueOrAccessor } from '../utils';
+import type { BaseLayerOptions, Layer } from '../layer';
+import { resolveFloats, type AccessorValue, type ColorValue } from '../utils';
 import { extractPositions } from '../utils';
-import { OVER_BLEND, PROJECT_GLSL, projectionUniforms } from '../utils';
+import {
+  OVER_BLEND,
+  PROJECT_GLSL,
+  projectionUniforms,
+  resolveLayerId,
+  resolveOpacity,
+  resolveVisible,
+} from '../utils';
 import { DEFAULT_RAMP, buildColorizeFragment } from './ramp';
 
 // 密度累积：高斯样点相加写入离屏 fbo 的 R 通道
@@ -45,15 +52,15 @@ void main(void) {
 }
 `;
 
-export interface HeatmapOptions extends CommonLayerOptions {
+export interface HeatmapOptions extends BaseLayerOptions {
   /** 热力点半径（px），默认 30 */
-  radius?: number;
+  radiusPixels?: number;
   /** 热力强度（密度归一化缩放），默认 0.05；点密集时调低 */
   intensity?: number;
   /** 按要素的热力权重，默认 1 */
-  weight?: ValueOrAccessor<number>;
+  getWeight?: AccessorValue<number>;
   /** 色带（低→高的颜色序列），默认 deck.gl 风格透明渐入蓝→青→绿→黄→红 */
-  ramp?: string[];
+  colorRange?: ColorValue[];
 }
 
 /**
@@ -61,8 +68,10 @@ export interface HeatmapOptions extends CommonLayerOptions {
  * 屏空间连续场，不参与拾取。
  */
 export class HeatmapLayer implements Layer {
+  readonly id: string;
   readonly data: DataTable;
   readonly visible: boolean;
+  readonly pickable = false;
   onHover?: never;
   onClick?: never;
   private readonly positions: Float32Array;
@@ -77,21 +86,22 @@ export class HeatmapLayer implements Layer {
   private colorizeModel: Model | null = null;
 
   constructor(data: DataTable, options: HeatmapOptions = {}) {
+    this.id = resolveLayerId(options, 'heatmap-layer');
     this.data = data;
     this.positions = extractPositions(data);
-    this.weights = resolveFloats(data, options.weight ?? 1);
-    this.radius = options.radius ?? 30;
+    this.weights = resolveFloats(data, options.getWeight ?? 1);
+    this.radius = options.radiusPixels ?? 30;
     this.intensity = options.intensity ?? 0.05;
-    this.opacity = options.opacity ?? 1;
-    this.visible = options.visible ?? true;
-    this.colorizeFragment = buildColorizeFragment(options.ramp ?? DEFAULT_RAMP);
+    this.opacity = resolveOpacity(options);
+    this.visible = resolveVisible(options);
+    this.colorizeFragment = buildColorizeFragment(options.colorRange ?? DEFAULT_RAMP);
   }
 
   build(device: Device): void {
     this.device = device;
     if (this.positions.length === 0) return;
     this.splatModel = new Model(device, {
-      id: 'heatmap-splat',
+      id: `${this.id}-splat`,
       vs: SPLAT_VERTEX,
       fs: SPLAT_FRAGMENT,
       topology: 'point-list',
@@ -161,7 +171,7 @@ export class HeatmapLayer implements Layer {
       colorAttachments: ['rgba8unorm'],
     });
     this.colorizeModel = new Model(device, {
-      id: 'heatmap-colorize',
+      id: `${this.id}-colorize`,
       vs: COLORIZE_VERTEX,
       fs: this.colorizeFragment,
       topology: 'triangle-list',

@@ -85,3 +85,12 @@ export function buildTextAtlas(
   });
   return { cells, width: canvas.width, height: canvas.height, buffer, texture: canvas };
 }
+
+/** 文本在 atlas 字号系下的总推进宽。 */
+export function totalAdvance(text: string, cells: Map<string, GlyphCell>): number {
+  let width = 0;
+  for (const ch of text) {
+    width += cells.get(ch)?.advance ?? 0;
+  }
+  return width;
+}
