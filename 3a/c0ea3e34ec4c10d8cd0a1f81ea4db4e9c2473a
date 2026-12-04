@@ -1,0 +1,104 @@
+src/map.ts
+  s_b0cb762757bb9e::t_cb8c1d7c40ec0d 8-15,41,224-226,241-256,261-296,301,359
+  s_b0cb762757bb9e::t_bff74608e1e37d 257-260
+src/layer/utils/point-cloud.ts
+  s_e3b3d3ab23fe92::t_592f5eb7fc4d7d 17-87,90-101
+  s_b0cb762757bb9e::t_b561c3aa8edcfe 88-89
+  s_b0cb762757bb9e::t_f36ac4959563fa 114-118
+  s_b0cb762757bb9e::t_17dd66d5dd3d18 15-16,102-113,119-123,140,142-143
+  s_b0cb762757bb9e::t_31e87bdd3c9c4d 1-14,144-154,158-181
+  s_b0cb762757bb9e::t_cb5ed2de4dd972 124-139,141,155-157
+src/layer/point-cloud/point-cloud-layer.ts
+  s_b0cb762757bb9e::t_17dd66d5dd3d18 8,52-53,77-79,93-95,99,101-104,106-109
+  s_e3b3d3ab23fe92::t_592f5eb7fc4d7d 7,9,16,19,60-61,64-69,80,82,96,105,110-134,138-140,144-160,162,164,166-167,176
+  s_b0cb762757bb9e::t_bff74608e1e37d 70
+  s_b0cb762757bb9e::t_a3dc0bb03b091b 161,163,165
+  s_b0cb762757bb9e::t_31e87bdd3c9c4d 1-6,10-15,17-18,20-51,54-59,62-63,71-76,81,83-92,97-98,100,135-137,141-143,168-175,177-178
+test/unit/layer/factory.test.ts
+  s_b0cb762757bb9e::t_06608a213f1e60 8,57,157-165
+  s_b0cb762757bb9e::t_0531a975d03b8b 166-167
+src/layer/index.ts
+  s_b0cb762757bb9e::t_f48d230d8c306b 83,106-107
+  s_b0cb762757bb9e::t_cb8c1d7c40ec0d 55-56
+  s_b0cb762757bb9e::t_31e87bdd3c9c4d 47-51
+test/unit/index.test.ts
+  s_b0cb762757bb9e::t_06608a213f1e60 11,37
+test/visual/fixture/cases/point-cloud.ts
+  s_b0cb762757bb9e::t_06608a213f1e60 1-50,53-57,59,62,67-68
+  s_b0cb762757bb9e::t_37765a8dfe4718 51,61
+  s_b0cb762757bb9e::t_cb8c1d7c40ec0d 52,58,60,63-66
+examples/src/utils/layer-panel.ts
+  s_b0cb762757bb9e::t_9b48aa88eea7eb 1,16-21
+src/layer/utils/index.ts
+  s_e3b3d3ab23fe92::t_592f5eb7fc4d7d 72-79
+  s_b0cb762757bb9e::t_31e87bdd3c9c4d 80
+src/index.ts
+  s_b0cb762757bb9e::t_f48d230d8c306b 67-68,99,122-123,147
+  s_b0cb762757bb9e::t_cb8c1d7c40ec0d 71-72
+examples/src/demos/layer/point-cloud.jsx
+  s_b0cb762757bb9e::t_acb5c39820bb98 99,110
+  s_b0cb762757bb9e::t_4c8682b9d9fc1b 2,5,7,100-104,108,141-142,145,147,149
+  s_b0cb762757bb9e::t_eb6ecda9b8c368 3,6,105-107,109,111-140,143-144
+  s_b0cb762757bb9e::t_d87aea71a688ec 1,4,8-98,146
+  s_b0cb762757bb9e::t_caa796734d18c2 148
+src/layer/point-cloud/index.ts
+  s_b0cb762757bb9e::t_31e87bdd3c9c4d 1-2
+src/layer/factory.ts
+  s_b0cb762757bb9e::t_f48d230d8c306b 28-31,140-143,166,192-193,384-389,391,414-415,483-484
+  s_b0cb762757bb9e::t_cb8c1d7c40ec0d 195-205
+  s_b0cb762757bb9e::t_17dd66d5dd3d18 390
+  s_b0cb762757bb9e::t_256b98a572677b 27
+  s_b0cb762757bb9e::t_8d71fe7f9fd2dc 194
+  s_b0cb762757bb9e::t_c6d9d015f4a4e8 392
+  s_b0cb762757bb9e::t_58678579120077 485
+test/unit/layer/point-cloud.test.ts
+  s_b0cb762757bb9e::t_17dd66d5dd3d18 49,60-77,79
+  s_b0cb762757bb9e::t_06608a213f1e60 1-5,12-20,23-25,27-48,50-59,94-95
+  s_b0cb762757bb9e::t_b561c3aa8edcfe 91-92
+  s_b0cb762757bb9e::t_f3901f02781a3d 6-11,80-90,93
+  s_b0cb762757bb9e::t_cb5ed2de4dd972 78
+  s_b0cb762757bb9e::t_ee92261c8121a0 26
+  s_b0cb762757bb9e::t_979688d2e9e01c 21-22
+test/visual/fixture/cases/index.ts
+  s_b0cb762757bb9e::t_06608a213f1e60 14,39,61
+  s_b0cb762757bb9e::t_37765a8dfe4718 40,62
+test/visual/fixture/cases/types.ts
+  s_b0cb762757bb9e::t_cb8c1d7c40ec0d 1,7
+docs/L7-Layer-Config.md
+  s_b0cb762757bb9e::t_cb5ed2de4dd972 100
+  s_b0cb762757bb9e::t_7b2b7c5a3f88f0 10,60,86,101,162
+test/visual/fixture/index.ts
+  s_b0cb762757bb9e::t_cb8c1d7c40ec0d 14
+package.json
+  s_b0cb762757bb9e::t_44e438dfc3e500 46-47
+examples/src/App.jsx
+  s_b0cb762757bb9e::t_9b48aa88eea7eb 13
+docs/L7-API.md
+  s_b0cb762757bb9e::t_7b2b7c5a3f88f0 60-61,144,169,181-183,250-251,257
+examples/src/demos/layer/index.js
+  s_b0cb762757bb9e::t_9b48aa88eea7eb 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "3ac0ea3e34ec4c10d8cd0a1f81ea4db4e9c2473a",
+  "prompts": {},
+  "sessions": {
+    "s_b0cb762757bb9e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a240c4-9b6f-73f3-8fef-6c062bc3bdb8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_e3b3d3ab23fe92": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23f7c-ef2a-7e60-916d-216ac831ee7c",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
