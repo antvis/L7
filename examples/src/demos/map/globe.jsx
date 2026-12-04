@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
+import landUrl from './ne-110m-land.geojson?url';
 
 const globeCoordinates = [
   ...Array.from({ length: 13 }, (_, i) =>
@@ -11,7 +12,7 @@ const globeCoordinates = [
 const globeLayers = [{
   id: 'land',
   type: 'polygon',
-  data: `${import.meta.env.BASE_URL}ne-110m-land.geojson`,
+  data: landUrl,
   getFillColor: '#82ad90',
 }, {
   id: 'graticule',
