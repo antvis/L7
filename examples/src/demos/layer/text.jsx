@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
-import { markVisualReady } from '../../utils/index.ts';
 
 const CITIES = [
   [116.4, 39.9, '北京'],
@@ -45,9 +44,7 @@ export function TextDemo() {
       fontWeight: '800',
       pickable: true,
       onHover: (info) => console.log(info ? `标注 ${info.properties.name}` : '未命中'),
-    })
-      .then(() => markVisualReady(containerRef.current))
-      .catch(console.error);
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);

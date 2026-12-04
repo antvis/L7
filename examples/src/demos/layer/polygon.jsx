@@ -27,34 +27,26 @@ export function PolygonDemo() {
       map: gaodeBasemap({ center: [112, 32], zoom: 3.5 }),
     });
 
-    void map
-      .addLayer({
-        id: 'city-regions',
-        type: 'polygon',
-        data: {
-          type: 'FeatureCollection',
-          features: cities.map((c) => ({
-            type: 'Feature',
-            geometry: { type: 'Polygon', coordinates: [square(c.center[0], c.center[1], 1.2)] },
-            properties: { name: c.name, pop: c.pop },
-          })),
-        },
-        getFillColor: {
-          field: 'pop',
-          scale: { type: 'threshold', domain: [350], range: ['#5b8ff9', '#e8684a'] },
-          fallback: '#5b8ff9',
-        },
-        opacity: 0.6,
-        pickable: true,
-        onHover: (info) =>
-          console.log(info ? `${info.properties?.name} pop=${info.properties?.pop}` : '未命中面'),
-      })
-      .then(() => {
-        requestAnimationFrame(() =>
-          containerRef.current?.setAttribute('data-visual-ready', 'true'),
-        );
-      })
-      .catch(console.error);
+    void map.addLayer({
+      id: 'city-regions',
+      type: 'polygon',
+      data: {
+        type: 'FeatureCollection',
+        features: cities.map((c) => ({
+          type: 'Feature',
+          geometry: { type: 'Polygon', coordinates: [square(c.center[0], c.center[1], 1.2)] },
+          properties: { name: c.name, pop: c.pop },
+        })),
+      },
+      getFillColor: {
+        field: 'pop',
+        scale: { type: 'threshold', domain: [350], range: ['#5b8ff9', '#e8684a'] },
+        fallback: '#5b8ff9',
+      },
+      opacity: 0.6,
+      pickable: true,
+      onHover: (info) => console.log(info ? `${info.properties?.name} pop=${info.properties?.pop}` : '未命中面'),
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);

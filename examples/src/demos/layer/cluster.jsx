@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
 import { hotspotPoints, CHINA_CITIES } from '../../data.js';
-import { markVisualReady } from '../../utils/index.ts';
 
 // ColorBrewer YlOrRd 连续色带（低 → 高）
 const RAMP = ['#ffffb2', '#fecc5c', '#fd8d3c', '#f03b20', '#bd0026'];
@@ -37,9 +36,7 @@ export function ClusterDemo() {
       pickable: true,
       onHover: (info) =>
         console.log(info ? `簇 pointCount=${info.properties.pointCount}` : '未命中'),
-    })
-      .then(() => markVisualReady(containerRef.current))
-      .catch(console.error);
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);

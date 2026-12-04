@@ -1,10 +1,11 @@
 import { Map as MapLibreMap } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
-interface VisualBasemapOptions {
+export interface VisualCamera {
   bearing?: number;
-  center?: [number, number];
+  center: [number, number];
   pitch?: number;
-  zoom?: number;
+  zoom: number;
 }
 
 const graticule = {
@@ -35,35 +36,12 @@ const land = {
   properties: {},
 };
 
-const rivers = {
-  type: 'FeatureCollection',
-  features: [
-    {
-      type: 'Feature',
-      geometry: {
-        type: 'LineString',
-        coordinates: [[91, 31], [99, 30], [106, 30.5], [114, 30.6], [121.5, 31.3]],
-      },
-      properties: {},
-    },
-    {
-      type: 'Feature',
-      geometry: {
-        type: 'LineString',
-        coordinates: [[96, 35], [105, 36], [112, 34.5], [119, 37], [121, 38]],
-      },
-      properties: {},
-    },
-  ],
-};
-
 function createStyle() {
   return {
     version: 8,
     sources: {
       graticule: { type: 'geojson', data: graticule },
       land: { type: 'geojson', data: land },
-      rivers: { type: 'geojson', data: rivers },
     },
     layers: [
       { id: 'water', type: 'background', paint: { 'background-color': '#dbeafe' } },
@@ -80,30 +58,24 @@ function createStyle() {
         source: 'graticule',
         paint: { 'line-color': '#cbd5e1', 'line-width': 0.75 },
       },
-      {
-        id: 'rivers',
-        type: 'line',
-        source: 'rivers',
-        paint: { 'line-color': '#60a5fa', 'line-width': 1.5 },
-      },
     ],
   };
 }
 
 export function createVisualBasemap(
   container: HTMLElement,
-  options: VisualBasemapOptions,
+  camera: VisualCamera,
 ): MapLibreMap {
   const map = new MapLibreMap({
     attributionControl: false,
-    bearing: options.bearing ?? 0,
-    center: options.center ?? [104, 35],
+    bearing: camera.bearing ?? 0,
+    center: camera.center,
     container,
     interactive: false,
-    pitch: options.pitch ?? 0,
+    pitch: camera.pitch ?? 0,
     renderWorldCopies: false,
     style: createStyle(),
-    zoom: options.zoom ?? 3,
+    zoom: camera.zoom,
   });
   map.once('idle', () => container.setAttribute('data-basemap-ready', 'true'));
   return map;

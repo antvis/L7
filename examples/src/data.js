@@ -1,22 +1,12 @@
-function deterministicRandom(index) {
-  let value = Math.imul(index + 1, 0x45d9f3b);
-  value = Math.imul(value ^ (value >>> 16), 0x45d9f3b);
-  value ^= value >>> 16;
-  return (value >>> 0) / 0x100000000;
-}
-
 /** 随机点集：demo 数据生成。 */
 export function randomPoints(count, [lngMin, latMin], [lngSpan, latSpan]) {
   return {
     type: 'FeatureCollection',
-    features: Array.from({ length: count }, (_, index) => ({
+    features: Array.from({ length: count }, () => ({
       type: 'Feature',
       geometry: {
         type: 'Point',
-        coordinates: [
-          lngMin + deterministicRandom(index * 2) * lngSpan,
-          latMin + deterministicRandom(index * 2 + 1) * latSpan,
-        ],
+        coordinates: [lngMin + Math.random() * lngSpan, latMin + Math.random() * latSpan],
       },
     })),
   };
@@ -27,17 +17,16 @@ export function clusterPoints(centers, perCenter, spread) {
   const features = [];
   for (const [lng, lat] of centers) {
     for (let i = 0; i < perCenter; i++) {
-      const offset = features.length * 5 + 10_000;
       features.push({
         type: 'Feature',
         geometry: {
           type: 'Point',
           coordinates: [
-            lng + (deterministicRandom(offset) + deterministicRandom(offset + 1) - 1) * spread,
-            lat + (deterministicRandom(offset + 2) + deterministicRandom(offset + 3) - 1) * spread,
+            lng + (Math.random() + Math.random() - 1) * spread,
+            lat + (Math.random() + Math.random() - 1) * spread,
           ],
         },
-        properties: { weight: 1 + Math.floor(deterministicRandom(offset + 4) * 10) },
+        properties: { weight: 1 + Math.floor(Math.random() * 10) },
       });
     }
   }
@@ -52,17 +41,16 @@ export function hotspotPoints(sites) {
   const features = [];
   for (const [lng, lat, count, spread] of sites) {
     for (let i = 0; i < count; i++) {
-      const offset = features.length * 5 + 20_000;
       features.push({
         type: 'Feature',
         geometry: {
           type: 'Point',
           coordinates: [
-            lng + (deterministicRandom(offset) + deterministicRandom(offset + 1) - 1) * spread,
-            lat + (deterministicRandom(offset + 2) + deterministicRandom(offset + 3) - 1) * spread,
+            lng + (Math.random() + Math.random() - 1) * spread,
+            lat + (Math.random() + Math.random() - 1) * spread,
           ],
         },
-        properties: { weight: 1 + Math.floor(deterministicRandom(offset + 4) * 3) },
+        properties: { weight: 1 + Math.floor(Math.random() * 3) },
       });
     }
   }

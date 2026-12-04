@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
-import { markVisualReady } from '../../utils/index.ts';
 
 // 京津冀聚光区域（粗糙多边形）
 const REGION = [
@@ -58,9 +57,7 @@ export function MaskDemo() {
       getSize: 15,
       getColor: '#e8684a',
       fontWeight: '500',
-    })
-      .then(() => markVisualReady(containerRef.current))
-      .catch(console.error);
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);

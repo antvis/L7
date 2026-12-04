@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
-import { gaodeBasemap, isVisualTest } from '../../basemaps.js';
-import { markVisualReady } from '../../utils/index.ts';
+import { gaodeBasemap } from '../../basemaps.js';
 
 const routes = [
   [[121.34, 31.2], [121.39, 31.22], [121.43, 31.24], [121.47, 31.24], [121.51, 31.23], [121.57, 31.21], [121.64, 31.19]],
@@ -47,10 +46,7 @@ export function TripsDemo() {
       getWidth: 7,
       trailLength: 38,
       speed: 6,
-      currentTime: isVisualTest ? 30 : undefined,
-    })
-      .then(() => markVisualReady(containerRef.current))
-      .catch(console.error);
+    }).catch(console.error);
     return () => map.destroy();
   }, []);
 

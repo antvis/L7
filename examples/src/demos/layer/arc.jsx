@@ -59,20 +59,13 @@ export function ArcDemo() {
       },
     }).catch(console.error);
 
-    void map
-      .addLayer({
-        id: 'route-cities',
-        type: 'point',
-        data: cityData,
-        getRadius: 4,
-        getFillColor: { field: 'color' },
-      })
-      .then(() => {
-        requestAnimationFrame(() =>
-          containerRef.current?.setAttribute('data-visual-ready', 'true'),
-        );
-      })
-      .catch(console.error);
+    void map.addLayer({
+      id: 'route-cities',
+      type: 'point',
+      data: cityData,
+      getRadius: 4,
+      getFillColor: { field: 'color' },
+    }).catch(console.error);
 
     return () => map.destroy();
   }, []);
