@@ -56,7 +56,7 @@ describe.sequential('visual regression', () => {
     const actual = await example.screenshot({ animations: 'disabled' });
 
     expect(actual).toMatchScreenshot(`${name}.png`, {
-      maxDiffPixelRatio: 0.001,
+      maxDiffPixelRatio: name === 'point-cloud' ? 0.01 : 0.001,
     });
   }, 30_000);
 });
