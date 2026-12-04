@@ -60,7 +60,7 @@ describe.sequential('visual regression', () => {
     });
   }, 30_000);
 
-  test.each(['simple', 'globe'] as const)('renders and resizes a %s map at DPR 2', async (type) => {
+  test.each(['simple', 'globe', 'none', 'default'] as const)('renders and resizes a %s map at DPR 2', async (type) => {
     const probe = await browser.newPage({ deviceScaleFactor: 2 });
     try {
       const url = `${baseUrl}/camera-test`;
@@ -79,8 +79,9 @@ describe.sequential('visual regression', () => {
         const center: [number, number] = type === 'simple' ? [500, 300] : [20, 10];
         const position: [number, number] = [center[0] + 20, center[1] + 10];
         const behind: [number, number] = [center[0] + 180, -center[1]];
-        const map = new Map({ container, map: { type, center } });
+        const map = new Map({ container, map: type === 'default' ? undefined : { type, center } });
         await map.ready;
+        if (type === 'default') map.setCenter(center);
         const point = (coordinates: [number, number]) => ({
           type: 'FeatureCollection' as const,
           features: [{ geometry: { type: 'Point' as const, coordinates } }],
@@ -97,7 +98,7 @@ describe.sequential('visual regression', () => {
           [center[0] - 20, center[1] - 10], [center[0] + 20, center[1] + 10],
         ], { padding: 10 });
         const fitted = map.project(position)!;
-        map.setZoom(0);
+        map.setCamera({ longitude: center[0], latitude: center[1], zoom: 0 });
         container.style.width = '500px';
         container.style.height = '360px';
         await frames();
@@ -105,6 +106,14 @@ describe.sequential('visual regression', () => {
         const afterResize = map.project(center)!;
         const pick = map.pick([afterResize[0] * 2, afterResize[1] * 2])?.layer.id;
         const offGlobe = type === 'globe' ? map.unproject([0, 0]) : null;
+        if (type === 'none' || type === 'default') {
+          container.addEventListener('pointerup', () => {
+            container.dataset.panLongitude = String(map.getCenter()[0]);
+          }, { once: true });
+          container.addEventListener('wheel', () => {
+            container.dataset.navigationZoom = String(map.getZoom());
+          }, { once: true });
+        }
         return {
           coordinates: position, roundTrip, hidden, fitted, afterResize, pick, offGlobe,
           size: [canvas.width, canvas.height],
@@ -128,6 +137,18 @@ describe.sequential('visual regression', () => {
       if (type === 'globe') {
         const surface = center + 50 * 4;
         expect(screenshot.data[surface + 2]).toBeGreaterThan(screenshot.data[surface]);
+      }
+      if (type === 'none' || type === 'default') {
+        await probe.mouse.move(160, 120);
+        await probe.mouse.down();
+        await probe.mouse.move(220, 120, { steps: 3 });
+        await probe.mouse.up();
+        const container = probe.locator('#map');
+        expect(Number(await container.getAttribute('data-pan-longitude') ?? 'NaN')).toBeLessThan(20);
+
+        await probe.mouse.wheel(0, -120);
+        await probe.waitForFunction(() => document.querySelector<HTMLElement>('#map')?.dataset.navigationZoom);
+        expect(Number(await container.getAttribute('data-navigation-zoom'))).toBeGreaterThan(0);
       }
     } finally {
       await probe.close();

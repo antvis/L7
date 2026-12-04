@@ -7,6 +7,7 @@ export {
   PointTdtImageDemo,
   PointTdtTerrainDemo,
   GlobeMapDemo,
+  NoneMapDemo,
   SimpleMapDemo,
 } from './map/index.js';
 export {

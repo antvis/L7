@@ -204,7 +204,7 @@ export class Map {
     this.renderer = renderer;
     this.provider.onCameraChange(this.onCameraChange);
     this.render();
-    if (basemap.ownsProvider && this.viewport?.projection) this.attachNavigation();
+    if (basemap.ownsProvider && basemap.instance === null) this.attachNavigation();
     this.resizeObserver = new ResizeObserver(() => { this.dirty = true; });
     this.resizeObserver.observe(this.canvas);
     this.frameId = requestAnimationFrame(this.loop);

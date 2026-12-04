@@ -20,7 +20,7 @@ export type BasemapFactory = (
   container: HTMLElement,
 ) => BasemapInstance | Promise<BasemapInstance>;
 
-/** 无底图墨卡托视图。 */
+/** 可拖动和缩放的无底图墨卡托视图。 */
 export interface NoneBasemap {
   type: 'none';
   center?: [number, number];
