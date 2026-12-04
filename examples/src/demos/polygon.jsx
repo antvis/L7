@@ -18,16 +18,7 @@ const square = (cx, cy, r) => [
   [cx - r, cy - r * 1.2],
 ];
 
-// 城市间连线，rank 属性驱动线宽（accessor）
-const routes = [
-  ['京津冀', '长三角', 3],
-  ['长三角', '珠三角', 2],
-  ['珠三角', '成渝', 1],
-  ['成渝', '京津冀', 1],
-];
-const centerOf = (name) => cities.find((c) => c.name === name).center;
-
-export default function LineFillDemo() {
+export function PolygonDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -55,27 +46,6 @@ export default function LineFillDemo() {
       opacity: 0.6,
       pickable: true,
       onHover: (info) => console.log(info ? `${info.properties?.name} pop=${info.properties?.pop}` : '未命中面'),
-    }).catch(console.error);
-
-    void map.addLayer({
-      id: 'city-routes',
-      type: 'line',
-      data: {
-        type: 'FeatureCollection',
-        features: routes.map(([from, to, rank]) => ({
-          type: 'Feature',
-          geometry: { type: 'LineString', coordinates: [centerOf(from), centerOf(to)] },
-          properties: { from, to, rank },
-        })),
-      },
-      getWidth: {
-        field: 'rank',
-        scale: { type: 'linear', domain: [1, 3], range: [2, 6], clamp: true },
-        fallback: 2,
-      },
-      getColor: '#333',
-      pickable: true,
-      onHover: (info) => console.log(info ? `${info.properties?.from} → ${info.properties?.to}` : '未命中线'),
     }).catch(console.error);
 
     return () => map.destroy();

@@ -3,7 +3,7 @@ import { Map } from '@antv/l7';
 import { tdtBasemap } from '../basemaps.js';
 import { randomPoints } from '../data.js';
 
-export default function ScatterTdtDemo() {
+export function PointTdtDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {

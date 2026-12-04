@@ -3,7 +3,7 @@ import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../basemaps.js';
 import { randomPoints } from '../data.js';
 
-export default function ScatterGaodeDemo() {
+export function PointGaodeDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {

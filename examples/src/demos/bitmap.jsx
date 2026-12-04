@@ -22,7 +22,7 @@ function makeRadarImage() {
   return c.toDataURL();
 }
 
-export default function ImageDemo() {
+export function BitmapDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {

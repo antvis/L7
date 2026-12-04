@@ -5,7 +5,7 @@ import { gaodeBasemap } from '../basemaps.js';
 // 天地图地形晕渲 XYZ 瓦片（2.x 仓库公开示例所用的公共 key，浏览器端权限）
 // img_w 卫星影像对公共 key 限流（429），ter_w 地形晕渲可用且视觉辨识度高
 const TDT_KEY = 'b72aa81ac2b3cae941d1eb213499e15e';
-const TILES = [0, 1, 2, 3, 4, 5, 6, 7].map(
+const TILE_URLS = [0, 1, 2, 3, 4, 5, 6, 7].map(
   (s) => `https://t${s}.tianditu.gov.cn/DataServer?T=ter_w&x={x}&y={y}&l={z}&tk=${TDT_KEY}`,
 );
 
@@ -18,7 +18,7 @@ const CITIES = [
   [87.6, 43.8, '乌鲁木齐'],
 ];
 
-export default function RasterDemo() {
+export function RasterTileDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -32,11 +32,11 @@ export default function RasterDemo() {
     void map.addLayer({
       id: 'satellite-tiles',
       type: 'raster-tile',
-      data: TILES,
+      data: TILE_URLS,
     }).catch(console.error);
 
     void map.addLayer({
-      id: 'raster-labels',
+      id: 'raster-tile-labels',
       type: 'text',
       data: {
         type: 'FeatureCollection',

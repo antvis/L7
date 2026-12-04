@@ -3,7 +3,7 @@ import { Map } from '@antv/l7';
 import { maplibreBasemap } from '../basemaps.js';
 import { randomPoints } from '../data.js';
 
-export default function ScatterMaplibreDemo() {
+export function PointMapLibreDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {
