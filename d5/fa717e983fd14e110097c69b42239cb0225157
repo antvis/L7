@@ -1,0 +1,36 @@
+examples/src/demos/map/index.js
+  s_cb9dfe9e9293e9::t_3988c4a1b0a3d9 7
+src/basemap/factory.ts
+  s_cb9dfe9e9293e9::t_3988c4a1b0a3d9 23
+examples/src/App.jsx
+  s_cb9dfe9e9293e9::t_3988c4a1b0a3d9 13,44
+L7-2x-3x-capability-matrix.md
+  s_cb9dfe9e9293e9::t_3988c4a1b0a3d9 16
+examples/src/demos/index.js
+  s_cb9dfe9e9293e9::t_3988c4a1b0a3d9 10
+src/map.ts
+  s_cb9dfe9e9293e9::t_3988c4a1b0a3d9 207
+test/visual/examples.test.ts
+  s_cb9dfe9e9293e9::t_8fae5cd374170d 147
+  s_cb9dfe9e9293e9::t_90de770422b086 101
+  s_cb9dfe9e9293e9::t_3988c4a1b0a3d9 63,82,84,109-116,141-146,148-151
+  s_cb9dfe9e9293e9::t_65d59662b58daa 152
+examples/src/demos/map/none.jsx
+  s_cb9dfe9e9293e9::t_3988c4a1b0a3d9 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "d5fa717e983fd14e110097c69b42239cb0225157",
+  "prompts": {},
+  "sessions": {
+    "s_cb9dfe9e9293e9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2415a-4d01-7663-8082-377c12e8cce2",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
