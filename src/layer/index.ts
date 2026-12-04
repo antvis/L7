@@ -28,6 +28,11 @@ export {
   RasterTileLayer,
   type RasterTileOptions,
 } from './raster-tile';
+export { MvtLayer, type MvtOptions } from './mvt';
+export { CogLayer, type CogOptions, type CogImageData } from './cog';
+export { TripsLayer, type TripsOptions } from './trips';
+export { ColumnLayer, type ColumnOptions } from './column';
+export { TerrainLayer, type TerrainOptions, type TerrainData } from './terrain';
 export type {
   LayerType,
   LayerConfig,
@@ -51,6 +56,11 @@ export type {
   TextLayerConfig,
   MaskLayerConfig,
   RasterTileLayerConfig,
+  MvtLayerConfig,
+  CogLayerConfig,
+  TripsLayerConfig,
+  ColumnLayerConfig,
+  TerrainLayerConfig,
   PointLayerSpec,
   LineLayerSpec,
   ArcLayerSpec,
@@ -65,6 +75,12 @@ export type {
   TextLayerSpec,
   MaskLayerSpec,
   RasterTileLayerSpec,
+  MvtLayerSpec,
+  CogLayerSpec,
+  TripsLayerSpec,
+  ColumnLayerSpec,
+  SerializableTerrainData,
+  TerrainLayerSpec,
 } from './factory';
 export { createLayer, LAYER_TYPES } from './factory';
 export type {

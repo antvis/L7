@@ -6,8 +6,8 @@
 
 | 类型 | 用途 | 允许的数据 | 允许函数 |
 | --- | --- | --- | --- |
-| `LayerConfig` | TypeScript / JavaScript 运行时 | URL、GeoJSON、`Uint8Array`、`DataTable` | 是，`get*` accessor 与事件回调均可 |
-| `LayerSpec` | AI、JSON、MCP、持久化 | URL、JSON-safe GeoJSON | 否，只允许常量和 `ChannelSpec` |
+| `LayerConfig` | TypeScript / JavaScript 运行时 | URL、GeoJSON、`Uint8Array`、`DataTable`、图层专用栅格对象 | 是，`get*` accessor 与事件回调均可 |
+| `LayerSpec` | AI、JSON、MCP、持久化 | URL、JSON-safe GeoJSON / DEM 网格 | 否，只允许常量和 `ChannelSpec` |
 
 配置式 API 的 `id` 必填且必须非空。`type` 只接受下表中的 canonical 值；旧值如 `scatter`、`fill`、`heat`、`image`、`raster` 不再进入 `LayerConfig`，避免模型或用户在多个别名之间摇摆。
 
@@ -77,12 +77,21 @@ await map.addLayer(layer);
 | `text` | `TextLayer` | `data`（Point）、`getText` | `getSize`、`getColor`、`fontFamily`、`fontWeight`、`outlineColor` | 支持 |
 | `mask` | `MaskExtension` | `data`（Polygon） | `color` | 不支持 |
 | `raster-tile` | `TileLayer` + `BitmapLayer` | `data`（XYZ URL 模板或模板数组） | `minZoom`、`maxZoom`、`maxCacheSize` | 不支持 |
+| `mvt` | `MVTLayer` | `data`（XYZ PBF URL 模板） | `sourceLayer`、点/线/面样式通道、`maxCacheSize` | 支持 |
+| `cog` | `BitmapLayer` + GeoTIFF | `data`（WGS84 COG URL 或已解码 RGBA 栅格） | `maxSize` | 不支持 |
+| `trips` | `TripsLayer` | `data`（LineString）、`getTimestamps` | `getWidth`、`getColor`、`trailLength`、`speed`、`currentTime` | 支持 |
+| `column` | `ColumnLayer` | `data`（Point） | `getElevation`、`getRadius`、`getFillColor`；高度/半宽为米 | 支持 |
+| `terrain` | `TerrainLayer` | `data`（WGS84 DEM COG URL 或规则高程网格） | `elevationScale`、`maxSize`、`color` | 不支持 |
 
-尺寸名称显式携带单位：`radiusPixels`、`cellSizeMeters`、`radiusMeters`、`clusterRadiusPixels`。`getRadius`、`getSize`、`getWidth` 当前均为 CSS 像素语义。
+尺寸名称显式携带单位：`radiusPixels`、`cellSizeMeters`、`radiusMeters`、`clusterRadiusPixels`。Point 的 `getRadius`、Icon/Text 的 `getSize`、Line/Trips 的 `getWidth` 为 CSS 像素；Column 的 `getRadius` 和 `getElevation` 为米。
 
 颜色接受 `#rgb`、`#rrggbb`、`#rrggbbaa`，或 `[r, g, b, a]` 的 `0-1` RGBA 元组。L7 当前不把任意 CSS 颜色名或 `rgb(...)` 字符串当作合法配置。
 
 `WindLayer` v1 使用 CPU 粒子平流：输入必须是完整矩形 Point 网格，`u` 表示东向风速、`v` 表示北向风速，单位固定为 m/s。经纬网格可以非等间隔；图层按实际网格坐标做双线性采样，并使用 RK2 积分和局部球面米制换算。`speedFactor` 是模拟时间倍率，不改变风速单位。粒子进入缺失单元或离开数据边界时会重新播种；跨日界线网格暂不支持。
+
+`MvtLayer` v1 使用 XYZ PBF 模板，将瓦片内容按点、线、面拆分后复用已有图层渲染；尚未加入 Worker 解码和 PMTiles。`CogLayer` v1 要求地理坐标为 WGS84，会选择接近 `maxSize` 的 overview 显示，尚未按当前视口切窗。
+
+`TripsLayer` v1 仅支持 LineString，`getTimestamps` 返回值长度必须与路径点数一致，端点与转折使用内置的连续线样式。`ColumnLayer` v1 使用方柱，`TerrainLayer` v1 使用 DEM 网格和单色坡面阴影；影像贴地、多级地形瓦片和更复杂光照留待后续。
 
 ## 4. Accessor 与声明式通道
 
@@ -144,4 +153,4 @@ type FieldChannel<T> = {
 | `url` + `coordinates` | `image` + `bounds` |
 | `tiles` + `cacheSize` | `data` + `maxCacheSize` |
 
-类式 API 的类名与配置 `type` 一一对应，例如 `ArcLayer`、`WindLayer`、`PolygonLayer`、`BitmapLayer`、`RasterTileLayer`。配置式 API 只使用 canonical `type`。
+类式 API 的类名与配置 `type` 一一对应，例如 `ArcLayer`、`WindLayer`、`MvtLayer`、`CogLayer`、`TripsLayer`、`ColumnLayer`、`TerrainLayer`。配置式 API 只使用 canonical `type`。

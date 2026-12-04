@@ -1,24 +1,34 @@
 import type { CameraState } from './camera';
+import { WebMercatorViewport as MathViewport } from '@math.gl/geospatial/web-mercator';
 
 const TILE_SIZE = 512;
-const TWO_PI = Math.PI * 2;
 const MAX_LATITUDE = 85.05112878;
 
 /**
  * Web Mercator 视口：CameraState + 视口尺寸 → 经纬度/像素互转。
- * v0 不支持 pitch（bearing 支持，与 shader 端公式保持一致）。
+ * 内部复用 math.gl 与 mapbox 兼容的投影矩阵，统一 CPU / GPU 的 pitch 语义。
  */
 export class WebMercatorViewport {
   readonly width: number;
   readonly height: number;
   readonly dpr: number;
   private readonly camera: CameraState;
+  private readonly viewport: MathViewport;
 
   constructor(camera: CameraState, width: number, height: number, dpr = 1) {
     this.camera = camera;
     this.width = width;
     this.height = height;
     this.dpr = dpr;
+    this.viewport = new MathViewport({
+      width,
+      height,
+      longitude: camera.longitude,
+      latitude: Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, camera.latitude)),
+      zoom: camera.zoom + Math.log2(dpr),
+      bearing: camera.bearing,
+      pitch: camera.pitch,
+    });
   }
 
   /** 世界像素宽度（物理像素）：512 * 2^zoom × dpr，与物理画布对齐 */
@@ -28,7 +38,8 @@ export class WebMercatorViewport {
 
   /** 相机中心的世界像素坐标 */
   get centerPixels(): [number, number] {
-    return this.worldProject(this.camera.longitude, this.camera.latitude);
+    const [x, y] = this.viewport.center;
+    return [x * 2 ** this.camera.zoom * this.dpr, (TILE_SIZE - y) * 2 ** this.camera.zoom * this.dpr];
   }
 
   get bearing(): number {
@@ -39,43 +50,34 @@ export class WebMercatorViewport {
     return this.camera.zoom;
   }
 
+  get pitch(): number {
+    return this.camera.pitch;
+  }
+
+  get viewProjectionMatrix(): number[] {
+    return this.viewport.viewProjectionMatrix;
+  }
+
+  get centerWorld(): number[] {
+    return this.viewport.center;
+  }
+
+  get unitsPerMeter(): number {
+    return this.viewport.distanceScales.unitsPerMeter[2];
+  }
+
   project(lngLat: [number, number]): [number, number] {
-    const [x, y] = this.worldProject(lngLat[0], lngLat[1]);
-    const [cx, cy] = this.centerPixels;
-    const b = (this.camera.bearing * Math.PI) / 180;
-    const c = Math.cos(b);
-    const s = Math.sin(b);
-    const dx = x - cx;
-    const dy = y - cy;
-    const wrappedDx = dx - Math.round(dx / this.worldSize) * this.worldSize;
-    return [
-      this.width / 2 + wrappedDx * c + dy * s,
-      this.height / 2 - wrappedDx * s + dy * c,
-    ];
+    const longitude =
+      lngLat[0] - Math.round((lngLat[0] - this.camera.longitude) / 360) * 360;
+    const [x, y] = this.viewport.project([
+      longitude,
+      Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, lngLat[1])),
+    ]);
+    return [x, y];
   }
 
   unproject(pixel: [number, number]): [number, number] {
-    const b = (this.camera.bearing * Math.PI) / 180;
-    const c = Math.cos(b);
-    const s = Math.sin(b);
-    const sx = pixel[0] - this.width / 2;
-    const sy = pixel[1] - this.height / 2;
-    const [cx, cy] = this.centerPixels;
-    const x = cx + sx * c - sy * s;
-    const y = cy + sx * s + sy * c;
-    const size = this.worldSize;
-    return [
-      (x / size) * 360 - 180,
-      (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / size))) * 180) / Math.PI,
-    ];
-  }
-
-  private worldProject(lng: number, lat: number): [number, number] {
-    const size = this.worldSize;
-    const latitude = Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, lat));
-    const x = (lng / 360 + 0.5) * size;
-    const y =
-      (0.5 - Math.asinh(Math.tan((latitude * Math.PI) / 180)) / TWO_PI) * size;
-    return [x, y];
+    const [longitude, latitude] = this.viewport.unproject(pixel, { targetZ: 0 });
+    return [longitude, latitude];
   }
 }

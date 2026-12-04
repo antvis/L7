@@ -14,11 +14,20 @@ const camera = (over: Partial<CameraState> = {}): CameraState => ({
 describe('WebMercatorViewport', () => {
   it('中心点投影到视口中点', () => {
     const vp = new WebMercatorViewport(camera(), 800, 600);
-    expect(vp.project([121.47, 31.23])).toEqual([400, 300]);
+    const [x, y] = vp.project([121.47, 31.23]);
+    expect(x).toBeCloseTo(400, 6);
+    expect(y).toBeCloseTo(300, 6);
   });
 
   it('project / unproject 往返一致', () => {
-    for (const over of [{}, { zoom: 0 }, { zoom: 5 }, { bearing: 45 }, { bearing: -30, zoom: 12 }]) {
+    for (const over of [
+      {},
+      { zoom: 0 },
+      { zoom: 5 },
+      { bearing: 45 },
+      { bearing: -30, zoom: 12 },
+      { pitch: 45, bearing: 20 },
+    ]) {
       const vp = new WebMercatorViewport(camera(over), 800, 600);
       const lngLat: [number, number] = [100.5, 28.3];
       const [x, y] = vp.project(lngLat);

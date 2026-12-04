@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
-import { tdtBasemap } from '../../basemaps.js';
+import { gaodeBasemap } from '../../basemaps.js';
 
 const features = [];
 for (let lat = 18; lat <= 46; lat += 1) {
@@ -21,7 +21,7 @@ export function WindDemo() {
   useEffect(() => {
     const map = new Map({
       container: containerRef.current,
-      map: tdtBasemap({ center: [106, 32], zoom: 3.5 }),
+      map: gaodeBasemap({ center: [106, 32], zoom: 3.5 }),
     });
 
     void map.addLayer({

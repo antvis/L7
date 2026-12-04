@@ -1,4 +1,5 @@
 import type { CameraState } from '../engine/camera';
+import type { WebMercatorViewport } from '../engine/web-mercator';
 
 /**
  * 底图相机提供者协议：Overlay 模型的核心。
@@ -6,6 +7,7 @@ import type { CameraState } from '../engine/camera';
  */
 export interface CameraProvider {
   getCameraState(): CameraState;
+  createViewport?(width: number, height: number, dpr: number): WebMercatorViewport;
   onCameraChange(callback: (state: CameraState) => void): void;
   offCameraChange(callback: (state: CameraState) => void): void;
 }

@@ -9,6 +9,7 @@ import {
   IconDemo,
   LineDemo,
   MaskDemo,
+  PointDemo,
   PointGaodeDemo,
   PointMapLibreDemo,
   PointTdtDemo,
@@ -16,12 +17,18 @@ import {
   RasterTileDemo,
   TextDemo,
   WindDemo,
+  MvtDemo,
+  CogDemo,
+  TripsDemo,
+  ColumnDemo,
+  TerrainDemo,
 } from './demos/index.js';
 
 const DEMOS = [
   { hash: '#/point-maplibre', label: 'MapLibre', group: '底图', Component: PointMapLibreDemo },
   { hash: '#/point-gaode', label: '高德', group: '底图', Component: PointGaodeDemo },
   { hash: '#/point-tdt', label: '天地图', group: '底图', Component: PointTdtDemo },
+  { hash: '#/point', label: 'point', group: '图层', Component: PointDemo },
   { hash: '#/line', label: 'line', group: '图层', Component: LineDemo },
   { hash: '#/arc', label: 'arc', group: '图层', Component: ArcDemo },
   { hash: '#/polygon', label: 'polygon', group: '图层', Component: PolygonDemo },
@@ -35,6 +42,11 @@ const DEMOS = [
   { hash: '#/text', label: 'text', group: '图层', Component: TextDemo },
   { hash: '#/mask', label: 'mask', group: '图层', Component: MaskDemo },
   { hash: '#/raster-tile', label: 'raster-tile', group: '图层', Component: RasterTileDemo },
+  { hash: '#/mvt', label: 'mvt', group: '图层', Component: MvtDemo },
+  { hash: '#/cog', label: 'cog', group: '图层', Component: CogDemo },
+  { hash: '#/trips', label: 'trips', group: '图层', Component: TripsDemo },
+  { hash: '#/column', label: 'column', group: '图层', Component: ColumnDemo },
+  { hash: '#/terrain', label: 'terrain', group: '图层', Component: TerrainDemo },
 ];
 
 export function App() {
@@ -65,7 +77,7 @@ export function App() {
         ))}
       </nav>
       <main className="min-h-0 flex-1">
-        <Component />
+        <Component key={hash} />
       </main>
     </div>
   );

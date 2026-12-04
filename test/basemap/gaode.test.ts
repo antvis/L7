@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { GaodeCameraProvider, type GaodeInstance } from '../../src/basemap/gaode';
 import { resolveBasemap } from '../../src/basemap/factory';
 import type { CameraState } from '../../src/engine/camera';
+import { WebMercatorViewport } from '../../src/engine';
 
 /** 可触发事件的高德形状假实例 */
 class FakeAMap implements GaodeInstance {
@@ -22,6 +23,12 @@ class FakeAMap implements GaodeInstance {
   }
   getContainer() {
     return {} as HTMLElement;
+  }
+  lngLatToContainer([lng, lat]: [number, number]) {
+    return { x: lng * 2, y: lat * 3 };
+  }
+  containerToLngLat([x, y]: [number, number]) {
+    return { lng: x / 2, lat: y / 3 };
   }
   on(event: string, listener: () => void) {
     const list = this.listeners.get(event) ?? [];
@@ -57,7 +64,7 @@ describe('GaodeCameraProvider', () => {
     expect(state.bearing).toBe(30);
   });
 
-  it('mapmove / zoomchange / rotatechange 转发为 onCameraChange', () => {
+  it('平移、拖拽、缩放、旋转和倾斜事件转发为 onCameraChange', () => {
     const fake = new FakeAMap();
     const provider = new GaodeCameraProvider(fake);
     const received: CameraState[] = [];
@@ -65,10 +72,12 @@ describe('GaodeCameraProvider', () => {
 
     fake.state.zoom = 13;
     fake.fire('mapmove');
+    fake.fire('dragging');
     fake.fire('zoomchange');
     fake.fire('rotatechange');
+    fake.fire('pitchchange');
 
-    expect(received.length).toBe(3);
+    expect(received.length).toBe(5);
     expect(received[0].zoom).toBe(12); // 13 - 1
   });
 
@@ -89,5 +98,55 @@ describe('GaodeCameraProvider', () => {
     provider2.destroy();
     fake.fire('mapmove');
     expect(received2.length).toBe(0);
+  });
+
+  it('二维视图使用 Web Mercator 矩阵', () => {
+    const fake = new FakeAMap();
+    fake.customCoords = {
+      lngLatsToCoords: (values) => values.map(([lng, lat]) => [lng * 1000, lat * 1000]),
+      setCenter: () => undefined,
+      getCameraParams: () => ({
+        near: 1,
+        far: 1_000_000,
+        fov: 45,
+        position: [116_390, 38_900, 10_000],
+        lookAt: [116_390, 39_900, 0],
+        up: [0, 1, 0],
+      }),
+    };
+
+    const provider = new GaodeCameraProvider(fake);
+    const viewport = provider.createViewport(800, 600, 2);
+    const expected = new WebMercatorViewport(provider.getCameraState(), 800, 600, 2);
+
+    expect(viewport.viewProjectionMatrix).toEqual(expected.viewProjectionMatrix);
+  });
+
+  it('customCoords 三维坐标生成有限矩阵，并复用高德屏幕投影', () => {
+    const fake = new FakeAMap();
+    fake.state.pitch = 45;
+    let customCenter: number[] | null = null;
+    fake.customCoords = {
+      lngLatsToCoords: (values) => values.map(([lng, lat]) => [lng * 1000, lat * 1000]),
+      setCenter: (center) => {
+        customCenter = center;
+      },
+      getCameraParams: () => ({
+        near: 1,
+        far: 1_000_000,
+        fov: 45,
+        position: [116_390, 38_900, 10_000],
+        lookAt: [116_390, 39_900, 0],
+        up: [0, 1, 0],
+      }),
+    };
+
+    const provider = new GaodeCameraProvider(fake);
+    const viewport = provider.createViewport(800, 600, 2);
+
+    expect(customCenter).toEqual([116_390, 39_900]);
+    expect(viewport.viewProjectionMatrix.every(Number.isFinite)).toBe(true);
+    expect(viewport.project([10, 20])).toEqual([40, 120]);
+    expect(viewport.unproject([40, 120])).toEqual([10, 20]);
   });
 });

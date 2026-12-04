@@ -6,20 +6,28 @@ import type { Viewport, WebMercatorViewport } from '../../engine';
  * 依赖 uniforms 由 projectionUniforms() 提供。
  */
 export const PROJECT_GLSL = /* glsl */ `
-uniform vec2 u_center;
-uniform float u_worldSize;
+uniform mat4 u_view_projection;
+uniform float u_center_world_x;
+uniform float u_units_per_meter;
 uniform vec2 u_viewport;
-uniform float u_bearing;
 uniform float u_dpr;
 
-vec2 mercatorToScreen(vec2 pos) {
+vec3 mercatorWorldPosition(vec2 pos, float elevation) {
   float latitude = clamp(pos.y, -85.05112878, 85.05112878);
-  float x = (pos.x / 360.0 + 0.5) * u_worldSize;
-  float y = (0.5 - asinh(tan(radians(latitude))) / 6.283185307179586) * u_worldSize;
-  vec2 d = vec2(x, y) - u_center;
-  d.x -= floor(d.x / u_worldSize + 0.5) * u_worldSize;
-  float b = radians(u_bearing);
-  return vec2(d.x * cos(b) + d.y * sin(b), -d.x * sin(b) + d.y * cos(b)) + u_viewport * 0.5;
+  float x = (pos.x / 360.0 + 0.5) * 512.0;
+  float y = (0.5 + asinh(tan(radians(latitude))) / 6.283185307179586) * 512.0;
+  x -= floor((x - u_center_world_x) / 512.0 + 0.5) * 512.0;
+  return vec3(x, y, elevation * u_units_per_meter);
+}
+
+vec4 projectPosition(vec2 pos, float elevation) {
+  return u_view_projection * vec4(mercatorWorldPosition(pos, elevation), 1.0);
+}
+
+vec2 mercatorToScreen(vec2 pos) {
+  vec4 clip = projectPosition(pos, 0.0);
+  vec2 ndc = clip.xy / clip.w;
+  return vec2((ndc.x + 1.0) * 0.5 * u_viewport.x, (1.0 - ndc.y) * 0.5 * u_viewport.y);
 }
 
 // screen 为 CSS 像素方向（y 向下），NDC y 向上需翻转
@@ -38,10 +46,10 @@ export function projectionUniforms(
 ): Record<string, unknown> {
   const vp = viewport as WebMercatorViewport;
   return {
-    u_center: vp.centerPixels,
-    u_worldSize: vp.worldSize,
+    u_view_projection: vp.viewProjectionMatrix,
+    u_center_world_x: vp.centerWorld[0],
+    u_units_per_meter: vp.unitsPerMeter,
     u_viewport: [vp.width, vp.height],
-    u_bearing: vp.bearing,
     u_dpr: vp.dpr,
   };
 }

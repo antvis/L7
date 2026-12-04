@@ -139,7 +139,7 @@ interface NoneBasemap { type: 'none'; center?: [number, number]; zoom?: number }
 | GeoJSON 对象 | `tableFromGeoJSON` 直转 |
 | `DataTable` | 直接使用 |
 
-`tableFromGeoJSON` 公开导出（纯数据场景构造 `DataTable`）；`geojsonLoader` 为内部实现，不导出。数据格式路线 📌：MVT / PMTiles / COG / FlatGeobuf + Worker 池。
+`tableFromGeoJSON` 公开导出（纯数据场景构造 `DataTable`）；`geojsonLoader` 为内部实现，不导出。MVT / COG 已有 v1 图层入口；数据格式后续路线为 PMTiles / FlatGeobuf + Worker 池、MVT Worker 解码和 COG 视口切窗。
 
 ## 5. Layers —— 图层
 
@@ -162,9 +162,9 @@ const layer = await map.addLayer({
 });
 ```
 
-`LayerConfig` 服务运行时，允许 accessor 函数、事件回调、`DataTable` 和 `Uint8Array`。`LayerSpec` 是其 JSON-safe 子集，供 AI / MCP / 持久化使用，不允许任意函数和非 JSON 数据。
+`LayerConfig` 服务运行时，允许 accessor 函数、事件回调、`DataTable`、`Uint8Array` 和图层专用栅格对象。`LayerSpec` 是其 JSON-safe 子集，供 AI / MCP / 持久化使用，不允许任意函数和非 JSON 数据。
 
-Canonical `type`：`point`、`line`、`arc`、`polygon`、`heatmap`、`wind`、`grid`、`hexagon`、`cluster`、`bitmap`、`icon`、`text`、`mask`、`raster-tile`。
+Canonical `type`：`point`、`line`、`arc`、`polygon`、`heatmap`、`wind`、`grid`、`hexagon`、`cluster`、`bitmap`、`icon`、`text`、`mask`、`raster-tile`、`mvt`、`cog`、`trips`、`column`、`terrain`。
 
 ### 类式图层（等价形态）✅
 
@@ -176,7 +176,7 @@ map.addLayer(new PointLayer(dataTable, {
 }));
 ```
 
-类名与配置 `type` 一一对应，包括独立的 `ArcLayer` 与 `WindLayer`。
+类名与配置 `type` 一一对应，包括 `ArcLayer`、`WindLayer`、`MvtLayer`、`CogLayer`、`TripsLayer`、`ColumnLayer` 与 `TerrainLayer`。
 
 ### PickInfo ✅
 
@@ -249,11 +249,12 @@ export { LAYER_TYPES };                              // canonical type 运行时
 export { PointLayer, LineLayer, ArcLayer, PolygonLayer, HeatmapLayer, WindLayer };
 export { GridLayer, HexagonLayer };
 export { ClusterLayer, BitmapLayer, IconLayer, TextLayer, MaskLayer, RasterTileLayer };
+export { MvtLayer, CogLayer, TripsLayer, ColumnLayer, TerrainLayer };
 ```
 
 曾清理收回的内部成员（需要时再导出）：`WebGLRenderer`、`WebMercatorViewport`、`Renderer`、`pickNearest`、`parseColor`、`NullCameraProvider`、`MapLibreCameraProvider`、`geojsonLoader`、`Loader`、`SceneSpec`、`BasemapType`、`LayerData`、`EncodingChannel`、`Scale`、`LegendItem`。
 
 ## 附录 B：规划导出 🚧📌
 
-- 📌 MVT/PMTiles/COG Loader + Worker 化；legend 自动派生（轴 C）；`renderScene()` + JSON Schema（轴 B）；widgets、`@antv/l7/react`；百度/腾讯等其余底图
+- 📌 PMTiles/FlatGeobuf + Worker 化；MVT/COG 的 Worker/切窗优化；legend 自动派生（轴 C）；`renderScene()` + JSON Schema（轴 B）；widgets、`@antv/l7/react`；百度/腾讯等其余底图
 - 🚧 resize 处理（v0 仅初始化时读取容器尺寸）；pick 性能（CPU → GPU）
