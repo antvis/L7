@@ -13,6 +13,7 @@ export type {
   CustomControlButton,
 } from './component';
 export type { PopupComponent, PopupConfig, PopupUpdate } from './component';
+export type { ScaleComponent, ScaleConfig, ScaleUnit, ScaleUpdate } from './component';
 export type {
   MapInput,
   BasemapFactory,

@@ -268,6 +268,51 @@ describe.sequential('visual regression', () => {
     }
   }, 30_000);
 
+  test('renders and updates a scale component', async () => {
+    const probe = await browser.newPage({ deviceScaleFactor: 2 });
+    try {
+      const url = `${baseUrl}/scale-test`;
+      await probe.route(url, (route) => route.fulfill({
+        contentType: 'text/html',
+        body: '<body style="margin:0"><div id="map" style="width:400px;height:300px"></div></body>',
+      }));
+      await probe.goto(url);
+      const modulePath = fileURLToPath(new URL('../../src/index.ts', import.meta.url));
+      const l7 = await probe.evaluateHandle<typeof import('../../src')>(
+        `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
+      );
+      const map = await probe.evaluateHandle(async ({ Map }) => {
+        const map = new Map({ container: 'map', map: { type: 'simple', center: [0, 0], zoom: 0 } });
+        await map.addComponent({ id: 'scale', type: 'scale', offsetX: 10, offsetY: -10 });
+        return map;
+      }, l7);
+      const scale = probe.locator('.l7-scale');
+      expect(await scale.textContent()).toBe('100 m');
+      const box = (await scale.boundingBox())!;
+      expect(box.x).toBeCloseTo(10);
+      expect(box.y + box.height).toBeCloseTo(290);
+      expect(box.width).toBeCloseTo(100);
+      await map.evaluate((map) => map.setZoom(1));
+      expect(await scale.textContent()).toBe('50 m');
+      await map.evaluate(async (map) => {
+        await map.updateComponent('scale', { unit: 'imperial', maxWidth: 120, position: 'top-right', offsetX: -5, offsetY: 5 });
+      });
+      expect(await scale.textContent()).toBe('100 ft');
+      const updatedBox = (await scale.boundingBox())!;
+      expect(updatedBox.x + updatedBox.width).toBeCloseTo(395);
+      expect(updatedBox.y).toBeCloseTo(5);
+      await map.evaluate(async (map) => { await map.updateComponent('scale', { visible: false }); });
+      expect(await scale.isVisible()).toBe(false);
+      await map.evaluate(async (map) => { await map.updateComponent('scale', { visible: true }); });
+      expect(await scale.isVisible()).toBe(true);
+      expect(await map.evaluate((map) => map.removeComponent('scale'))).toBe(true);
+      expect(await scale.count()).toBe(0);
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
   test('positions and updates popup components', async () => {
     const probe = await browser.newPage({ deviceScaleFactor: 2, viewport: { width: 800, height: 600 } });
     try {

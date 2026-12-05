@@ -35,6 +35,11 @@ export function ControlsDemo() {
         return;
       }
       map = new Map({ map: basemap });
+      await map.addComponent({
+        id: 'scale', type: 'scale', position: 'bottom-left',
+        offsetX: 12, offsetY: -28, maxWidth: 120, unit: 'metric',
+      });
+      if (disposed) return;
       const placement = { visible: true, position: 'right-top', offsetX: -inset, offsetY: inset };
       panel = createLayerPanel(container.parentElement, map, () => ({
         id: 'map-controls', type: 'control', ...placement, buttons,

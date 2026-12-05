@@ -16,6 +16,9 @@ export const componentStyles = `
 .l7-control-button:disabled { opacity: 0.5; cursor: default; }
 .l7-control-reset-icon { box-sizing: border-box; width: 13px; height: 13px; border: 1px solid currentColor;
   border-radius: 50%; background: radial-gradient(circle, currentColor 1.5px, transparent 1.5px); }
+.l7-scale { position: absolute; box-sizing: border-box; border: 2px solid #344252; border-top: 0;
+  background: rgba(255, 255, 255, 0.8); color: #344252; text-align: center;
+  font: 12px/1.5 system-ui, sans-serif; white-space: nowrap; }
 .l7-popup { position: absolute; transform: translate(-50%, -100%); pointer-events: auto;
   border: 1px solid #d5dce4; border-radius: 5px; background: #fff; color: #344252;
   font: 14px/1.5 system-ui, sans-serif; }
