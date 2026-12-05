@@ -1,0 +1,14 @@
+.gitignore
+  h_63dffd5e80151f 32-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d9a05e5216d950b9b62d519b67c2ae816de7e5c0",
+  "prompts": {},
+  "humans": {
+    "h_63dffd5e80151f": {
+      "author": "hustcc <i@hust.cc>"
+    }
+  }
+}
