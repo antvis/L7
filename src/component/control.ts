@@ -1,6 +1,5 @@
 import type { CameraState } from '../engine';
 import type { Map } from '../map';
-import { mountHTML, type UIRendering } from './utils';
 
 export type ControlPosition =
   | 'top-left' | 'top' | 'top-right'
@@ -98,7 +97,6 @@ export class Control implements ControlComponent {
   private config: ControlConfig;
   private readonly host = document.createElement('div');
   private readonly toolbar = document.createElement('div');
-  private readonly stopPainting?: () => void;
   private buttonEvents?: AbortController;
 
   constructor(
@@ -106,7 +104,6 @@ export class Control implements ControlComponent {
     overlay: HTMLElement,
     config: ControlConfig,
     private readonly initialCamera: CameraState,
-    mode: UIRendering,
   ) {
     this.id = config.id;
     this.config = { ...config };
@@ -116,8 +113,8 @@ export class Control implements ControlComponent {
     this.toolbar.setAttribute('aria-label', '地图控件');
     this.setButtons(config.buttons);
     this.place();
+    this.host.append(this.toolbar);
     overlay.append(this.host);
-    this.stopPainting = mountHTML(this.host, this.toolbar, mode);
   }
 
   get options(): Readonly<ControlConfig> {
@@ -132,7 +129,6 @@ export class Control implements ControlComponent {
   }
 
   destroy(): void {
-    this.stopPainting?.();
     this.buttonEvents?.abort();
     this.host.remove();
   }

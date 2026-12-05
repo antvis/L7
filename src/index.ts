@@ -11,7 +11,6 @@ export type {
   ControlPosition,
   ControlUpdate,
   CustomControlButton,
-  UIRendering,
 } from './component';
 export type {
   MapInput,

@@ -5,13 +5,12 @@ import {
   type MapInput,
 } from './basemap';
 import {
-  Control,
-  createControlOverlay,
   type ControlComponent,
   type ControlConfig,
   type ControlUpdate,
-  type UIRendering,
 } from './component';
+import { Control } from './component/control';
+import { createControlOverlay } from './component/utils';
 import {
   GlobeSurface,
   GlobeViewport,
@@ -42,8 +41,6 @@ export interface MapOptions {
    * 亦接受已挂载的实例、CameraProvider 或 none / simple / globe 内置视图。
    */
   map?: MapInput;
-  /** 默认使用浏览器原生 HTML in Canvas，缺少支持时显示 HTML。 */
-  uiRendering?: UIRendering;
 }
 
 /**
@@ -58,7 +55,6 @@ export class Map {
   private readonly layerConfigs = new globalThis.Map<string, LayerConfig>();
   private readonly detach: (() => void)[] = [];
   private readonly mapInput: MapInput | undefined;
-  private readonly uiRendering: UIRendering;
   private readonly components = new globalThis.Map<string, Control>();
   private controlOverlay?: HTMLElement;
   private initialCamera!: CameraState;
@@ -78,7 +74,6 @@ export class Map {
 
   constructor(options: MapOptions) {
     this.mapInput = options.map;
-    this.uiRendering = options.uiRendering ?? 'auto';
 
     // 容器解析：实例直传 → 从实例派生；其余形态（工厂/裸跑/Provider）→ 必须显式提供
     const fromInstance = options.map ? isBasemapInstance(options.map) : false;
@@ -136,7 +131,7 @@ export class Map {
     if (config.type !== 'control') throw new Error(`[l7] 不支持的组件类型：${config.type}`);
     if (this.components.has(config.id)) throw new Error(`[l7] component.id 重复：${config.id}`);
     this.controlOverlay ??= createControlOverlay(this.container);
-    const control = new Control(this, this.controlOverlay, config, this.initialCamera, this.uiRendering);
+    const control = new Control(this, this.controlOverlay, config, this.initialCamera);
     this.components.set(control.id, control);
     return control;
   }

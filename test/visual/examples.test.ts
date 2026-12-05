@@ -155,16 +155,19 @@ describe.sequential('visual regression', () => {
     }
   }, 30_000);
 
-  test.each(['auto', 'unsupported', 'paint failure'])('renders and updates controls with %s rendering', async (mode) => {
+  test('renders and updates HTML controls', async () => {
     const probe = await browser.newPage({ deviceScaleFactor: 2 });
     try {
-      await probe.addInitScript((mode) => {
-        if (mode === 'auto') return;
+      await probe.addInitScript(() => {
         Object.defineProperty(CanvasRenderingContext2D.prototype, 'drawElementImage', {
           configurable: true,
-          value: mode === 'unsupported' ? undefined : () => { throw new Error('paint failed'); },
+          value: () => { throw new Error('unexpected canvas painting'); },
         });
-      }, mode);
+        Object.defineProperty(HTMLCanvasElement.prototype, 'requestPaint', {
+          configurable: true,
+          value: () => { throw new Error('unexpected canvas painting'); },
+        });
+      });
       const url = `${baseUrl}/control-test`;
       await probe.route(url, (route) => route.fulfill({
         contentType: 'text/html',
@@ -198,19 +201,8 @@ describe.sequential('visual regression', () => {
       }, l7);
       const container = probe.locator('#map');
       const group = probe.getByRole('group', { name: '地图控件' });
-      const native = mode === 'auto' && await probe.evaluate(() =>
-        'drawElementImage' in CanvasRenderingContext2D.prototype && 'requestPaint' in HTMLCanvasElement.prototype,
-      );
-      if (native) {
-        await probe.waitForFunction(() => {
-          const canvas = document.querySelector<HTMLCanvasElement>('.l7-ui-canvas');
-          const toolbar = document.querySelector<HTMLElement>('.l7-control-toolbar');
-          return toolbar && canvas?.width === toolbar.offsetWidth * devicePixelRatio &&
-            canvas.getContext('2d')!.getImageData(8, 8, 1, 1).data[3] === 255;
-        });
-      } else {
-        await probe.locator('.l7-ui-canvas').waitFor({ state: 'detached' });
-      }
+      expect(await group.evaluate((toolbar) => toolbar.parentElement?.className)).toBe('l7-control-host');
+      expect(await container.locator('.l7-control-host canvas').count()).toBe(0);
       expect(await group.locator('button').evaluateAll((buttons) => buttons.map((button) => button.dataset.action)))
         .toEqual(['fullscreen', 'zoom-in', 'zoom-out', 'reset-view', 'city']);
       const groups = group.locator('.l7-control-group');
@@ -225,16 +217,6 @@ describe.sequential('visual regression', () => {
         const offsetX = x === 1 ? -12 : 12;
         const offsetY = y === 1 ? -16 : 16;
         await map.evaluate(async (map, patch) => { await map.updateComponent('tools', patch); }, { position, offsetX, offsetY });
-        if (native) {
-          await group.evaluate((toolbar) => new Promise<void>((resolve) => {
-            const frame = () => {
-              const canvas = toolbar.closest('canvas');
-              if (canvas?.clientWidth === toolbar.offsetWidth && canvas.clientHeight === toolbar.offsetHeight) resolve();
-              else requestAnimationFrame(frame);
-            };
-            frame();
-          }));
-        }
         const box = (await group.boundingBox())!;
         expect(box.x + x * box.width).toBeCloseTo(420 * x + offsetX);
         expect(box.y + y * box.height).toBeCloseTo(300 * y + offsetY);

@@ -1,8 +1,6 @@
 export const componentStyles = `
 .l7-ui { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
-.l7-control-host { position: absolute; }
-.l7-ui-content { width: max-content; pointer-events: auto; }
-.l7-ui-canvas { display: block; pointer-events: auto; }
+.l7-control-host { position: absolute; width: max-content; pointer-events: auto; }
 .l7-control-toolbar { display: flex; gap: 6px; }
 .l7-control-group { display: flex; width: max-content; overflow: hidden;
   border: 1px solid #d5dce4; border-radius: 5px; background: #fff; }
