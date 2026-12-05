@@ -154,4 +154,155 @@ describe.sequential('visual regression', () => {
       await probe.close();
     }
   }, 30_000);
+
+  test.each(['auto', 'unsupported', 'paint failure'])('keeps map components interactive with %s rendering', async (mode) => {
+    const probe = await browser.newPage({ deviceScaleFactor: 2 });
+    try {
+      await probe.addInitScript((mode) => {
+        if (mode === 'auto') return;
+        Object.defineProperty(CanvasRenderingContext2D.prototype, 'drawElementImage', {
+          configurable: true,
+          value: mode === 'unsupported' ? undefined : () => { throw new Error('paint failed'); },
+        });
+      }, mode);
+      const url = `${baseUrl}/component-test`;
+      await probe.route(url, (route) => route.fulfill({
+        contentType: 'text/html',
+        body: '<body style="margin:0"><div id="map" style="width:420px;height:300px"></div></body>',
+      }));
+      await probe.goto(url);
+      const modulePath = fileURLToPath(new URL('../../src/index.ts', import.meta.url));
+      const l7 = await probe.evaluateHandle<typeof import('../../src')>(
+        `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
+      );
+      const map = await probe.evaluateHandle(async ({ Map, Marker, Popup, ZoomControl, FullscreenControl, ScaleControl }) => {
+        const container = document.querySelector<HTMLElement>('#map')!;
+        const map = new Map({ container, map: { type: 'simple', zoom: 0 } });
+        const popup = new Popup();
+        const element = document.createElement('button');
+        element.textContent = 'Open marker';
+        element.style.cssText = 'width:90px;height:30px;background:#2b5ba7;color:white;border:0';
+        element.addEventListener('click', () => popup.setCoordinates([-60, 0]).setContent('<Marker>').addTo(map));
+        map.addMarker(new Marker({ coordinates: [-60, 0], element, anchor: 'center' }));
+        map.addControl(new ZoomControl());
+        map.addControl(new FullscreenControl());
+        map.addControl(new ScaleControl(), 'bottom-left');
+        map.addControl({
+          onAdd: () => document.createElement('div'),
+          onRemove: () => { container.dataset.disposed = 'true'; },
+        });
+        container.addEventListener('click', () => {
+          container.dataset.clicks = String(Number(container.dataset.clicks ?? 0) + 1);
+        });
+        await map.addLayer({
+          id: 'point', type: 'point', getRadius: 12,
+          data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Point', coordinates: [60, 0] } }] },
+          onClick: ({ coordinates }) => {
+            if (coordinates) popup.setCoordinates(coordinates).setContent('Picked point').addTo(map);
+          },
+        });
+        return map;
+      }, l7);
+
+      const container = probe.locator('#map');
+      const marker = probe.getByRole('button', { name: 'Open marker' });
+      const popup = probe.getByRole('dialog');
+      const native = mode === 'auto' && await probe.evaluate(() =>
+        'drawElementImage' in CanvasRenderingContext2D.prototype && 'requestPaint' in HTMLCanvasElement.prototype,
+      );
+      if (native) {
+        await probe.waitForFunction(() => {
+          const canvas = document.querySelector<HTMLCanvasElement>('.l7-ui-marker canvas');
+          if (canvas?.width !== 212) return false;
+          const pixel = canvas.getContext('2d')!.getImageData(24, 24, 1, 1).data;
+          return pixel[0] === 43 && pixel[1] === 91 && pixel[2] === 167 && pixel[3] === 255;
+        });
+      } else {
+        await probe.locator('.l7-ui-marker canvas').waitFor({ state: 'detached' });
+      }
+      await marker.click();
+      expect(await popup.textContent()).toContain('<Marker>');
+      await probe.getByRole('button', { name: '关闭弹窗' }).press('Escape');
+      await popup.waitFor({ state: 'detached' });
+      expect(await container.getAttribute('data-clicks')).toBeNull();
+
+      await probe.mouse.click(270, 150);
+      expect(await popup.textContent()).toContain('Picked point');
+      expect(await container.getAttribute('data-clicks')).toBe('1');
+      await probe.getByRole('button', { name: '关闭弹窗' }).click();
+      const scale = probe.locator('.l7-scale');
+      expect(await scale.textContent()).toBe('100 单位');
+      const markerBeforeZoom = (await marker.boundingBox())!;
+      await probe.getByRole('button', { name: '放大地图' }).click();
+      expect(await scale.textContent()).toBe('50 单位');
+      expect(await map.evaluate((map) => map.getZoom())).toBe(1);
+      expect((await marker.boundingBox())!.x).toBeCloseTo(markerBeforeZoom.x - 60);
+      const fullscreen = probe.getByRole('button', { name: '全屏地图' });
+      if (await fullscreen.isEnabled()) {
+        await fullscreen.click();
+        await probe.getByRole('button', { name: '退出全屏' }).click();
+        await fullscreen.waitFor();
+      }
+      await map.evaluate((map) => map.destroy());
+      expect(await container.locator('.l7-ui').count()).toBe(0);
+      expect(await container.getAttribute('data-disposed')).toBe('true');
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test.each(['maplibre', 'none'] as const)('exports %s and L7 layers at DPR 2', async (type) => {
+    const probe = await browser.newPage({ deviceScaleFactor: 2 });
+    try {
+      const url = `${baseUrl}/export-test`;
+      await probe.route(url, (route) => route.fulfill({
+        contentType: 'text/html',
+        body: '<div id="map" style="width:320px;height:240px"></div>',
+      }));
+      await probe.goto(url);
+      const modulePath = fileURLToPath(new URL('../../src/index.ts', import.meta.url));
+      const l7 = await probe.evaluateHandle<typeof import('../../src')>(
+        `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
+      );
+      const basemap = await probe.evaluateHandle<typeof import('./fixture/visual-basemap')>('import("/visual-basemap.ts")');
+      const images = await probe.evaluate(async ({ l7, basemap, type }) => {
+        const container = document.querySelector<HTMLElement>('#map')!;
+        const map = new l7.Map({
+          container,
+          map: type === 'maplibre' ? (element) => basemap.createVisualBasemap(element, { center: [0, 0], zoom: 3 }) : { type: 'none' },
+        });
+        await map.addLayer({
+          id: 'point', type: 'point', getRadius: 14, getFillColor: '#ff0000',
+          data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Point', coordinates: [0, 0] } }] },
+        });
+        const capture = async (type: 'image/png' | 'image/jpeg') => {
+          const blob = await map.exportImage({ type, quality: 1 });
+          const bitmap = await createImageBitmap(blob);
+          const canvas = document.createElement('canvas');
+          canvas.width = bitmap.width;
+          canvas.height = bitmap.height;
+          const ctx = canvas.getContext('2d')!;
+          ctx.drawImage(bitmap, 0, 0);
+          bitmap.close();
+          return {
+            type: blob.type,
+            size: [canvas.width, canvas.height],
+            point: Array.from(ctx.getImageData(320, 240, 1, 1).data),
+            background: Array.from(ctx.getImageData(12, 12, 1, 1).data),
+          };
+        };
+        return { png: await capture('image/png'), jpg: await capture('image/jpeg') };
+      }, { l7, basemap, type });
+      expect(images.png).toEqual({
+        type: 'image/png', size: [640, 480], point: [255, 0, 0, 255],
+        background: type === 'maplibre' ? [219, 234, 254, 255] : [0, 0, 0, 0],
+      });
+      expect(images.jpg.type).toBe('image/jpeg');
+      expect(images.jpg.size).toEqual([640, 480]);
+      expect(images.jpg.point[0]).toBeGreaterThan(250);
+      if (type === 'none') expect(images.jpg.background).toEqual([255, 255, 255, 255]);
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
 });

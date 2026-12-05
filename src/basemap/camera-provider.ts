@@ -10,5 +10,7 @@ export interface CameraProvider {
   createViewport?(width: number, height: number, dpr: number): RenderViewport;
   onCameraChange(callback: (state: CameraState) => void): void;
   offCameraChange(callback: (state: CameraState) => void): void;
+  /** 读取底图当前帧，传入的画布会在回调内同步合成。 */
+  captureBasemap?(capture: (canvases: readonly HTMLCanvasElement[]) => void, signal: AbortSignal): void | Promise<void>;
   destroy?(): void;
 }

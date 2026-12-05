@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+.demo-reset-view-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: radial-gradient(circle, currentColor 2px, transparent 2px);
+}
+
 .lil-gui.demo-layer-panel {
   position: absolute;
   top: 12px;

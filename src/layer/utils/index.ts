@@ -19,6 +19,7 @@ export type {
   AccessorValue,
   SerializableAccessorValue,
   ValueOrAccessor,
+  LegendItem,
 } from './attributes';
 export {
   resolveAccessor,
@@ -27,6 +28,7 @@ export {
   resolveColorsFrom,
   resolveFloats,
   resolveFloatsFrom,
+  getLegendItems,
 } from './attributes';
 
 export { PROJECT_GLSL, projectionUniforms } from './shader';

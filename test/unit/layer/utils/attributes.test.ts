@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
 import {
+  getLegendItems,
   resolveAccessor,
   resolveColors,
   resolveFloats,
@@ -13,6 +14,48 @@ const data = tableFromGeoJSON({
     { type: 'Feature', geometry: { type: 'Point', coordinates: [0, 0] }, properties: { v: 5 } },
     { type: 'Feature', geometry: { type: 'Point', coordinates: [1, 1] }, properties: { v: 10 } },
   ],
+});
+
+describe('图例数据', () => {
+  it('从数据推断类别，按渲染顺序循环使用色板', () => {
+    expect(getLegendItems({ field: 'v', scale: { type: 'ordinal', range: ['#123'] } }, data)).toEqual([
+      { label: '5', value: '#123' }, { label: '10', value: '#123' },
+    ]);
+  });
+
+  it('使用阈值区间和备用值标注颜色', () => {
+    const legend = getLegendItems({
+      field: 'v',
+      scale: { type: 'threshold', domain: [5, 10], range: ['#123', '#456', '#789'], unknown: '#fff' },
+    });
+    expect(legend).toEqual([
+      { label: '< 5', value: '#123' }, { label: '5 – 10', value: '#456' },
+      { label: '≥ 10', value: '#789' }, { label: '其他', value: '#fff' },
+    ]);
+  });
+
+  it('连续比例尺的图例刻度与实际尺寸映射一致', () => {
+    expect(getLegendItems({ field: 'v', scale: { type: 'log', domain: [1, 1000], range: [2, 5, 8, 11] } })).toEqual([
+      { label: '1', value: 2 }, { label: '10', value: 5 },
+      { label: '100', value: 8 }, { label: '1000', value: 11 },
+    ]);
+    expect(getLegendItems({ field: 'v', scale: { type: 'sqrt', domain: [-16, 16], range: [1, 3, 5] } })[1]).toEqual({ label: '0', value: 3 });
+  });
+
+  it('从数据推断等分区间，并处理相等的端点', () => {
+    expect(getLegendItems({ field: 'v', scale: { type: 'quantize', range: [2, 6] } }, data)).toEqual([
+      { label: '5 – 7.5', value: 2 }, { label: '7.5 – 10', value: 6 },
+    ]);
+    expect(getLegendItems({ field: 'v', scale: { type: 'linear', domain: [5, 5], range: [2, 6] } })).toEqual([
+      { label: '5', value: 4 },
+    ]);
+  });
+
+  it('为常量、恒等映射和函数映射生成去重图例', () => {
+    expect(getLegendItems({ value: '#123' })).toEqual([{ label: '#123', value: '#123' }]);
+    expect(getLegendItems({ field: 'v' }, data)).toEqual([{ label: '5', value: 5 }, { label: '10', value: 10 }]);
+    expect(getLegendItems(() => 3, data)).toEqual([{ label: '3', value: 3 }]);
+  });
 });
 
 describe('值映射（deck.gl accessor 模式）', () => {

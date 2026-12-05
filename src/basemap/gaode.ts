@@ -90,6 +90,20 @@ export class GaodeCameraProvider implements CameraProvider {
     this.listeners.delete(callback);
   }
 
+  captureBasemap(capture: (canvases: readonly HTMLCanvasElement[]) => void): void {
+    const canvases = Array.from(this.map.getContainer().querySelectorAll<HTMLCanvasElement>(
+      'canvas.amap-layer, .amap-layer canvas',
+    ));
+    if (!canvases.length) throw new Error('[l7] 高德底图尚未生成可导出的画布');
+    for (const canvas of canvases) {
+      const context = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
+      if (context?.getContextAttributes()?.preserveDrawingBuffer === false) {
+        throw new Error('[l7] 导出高德底图需在创建 AMap.Map 时设置 WebGLParams.preserveDrawingBuffer: true');
+      }
+    }
+    capture(canvases);
+  }
+
   destroy(): void {
     for (const event of this.events) this.map.off(event, this.onChange);
     this.listeners.clear();

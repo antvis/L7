@@ -5,6 +5,14 @@ import {
   type MapInput,
 } from './basemap';
 import {
+  ComponentOverlay,
+  type ControlPosition,
+  type MapControl,
+  type Marker,
+  type Popup,
+  type UIRendering,
+} from './component';
+import {
   GlobeSurface,
   GlobeViewport,
   WebGLRenderer,
@@ -20,7 +28,15 @@ import {
   type Layer,
   type PickInfo,
 } from './layer';
-import { cameraForBounds, eventPixel, getProperties, isLayer, resolveContainer } from './utils';
+import {
+  cameraForBounds,
+  composeMapImage,
+  eventPixel,
+  getProperties,
+  isLayer,
+  resolveContainer,
+  type ExportImageOptions,
+} from './utils';
 
 export interface MapOptions {
   /**
@@ -34,6 +50,8 @@ export interface MapOptions {
    * 亦接受已挂载的实例、CameraProvider 或 none / simple / globe 内置视图。
    */
   map?: MapInput;
+  /** 默认使用浏览器原生 HTML in Canvas，缺少支持时直接显示 HTML。 */
+  uiRendering?: UIRendering;
 }
 
 /**
@@ -61,9 +79,13 @@ export class Map {
   private readonly readyPromise: Promise<void>;
   private layerQueue: Promise<void> = Promise.resolve();
   private readonly layerBuilds = new Set<AbortController>();
+  private readonly lifetime = new AbortController();
+  private readonly uiRendering: UIRendering;
+  private ui?: ComponentOverlay;
 
   constructor(options: MapOptions) {
     this.mapInput = options.map;
+    this.uiRendering = options.uiRendering ?? 'auto';
 
     // 容器解析：实例直传 → 从实例派生；其余形态（工厂/裸跑/Provider）→ 必须显式提供
     const fromInstance = options.map ? isBasemapInstance(options.map) : false;
@@ -104,6 +126,80 @@ export class Map {
   /** 外置底图实例（工厂返回或用户直传），无底图或自带 Provider 时为 null */
   get instance(): unknown {
     return this.basemapInstance;
+  }
+
+  getContainer(): HTMLElement {
+    return this.container;
+  }
+
+  get projection(): RenderViewport['projection'] {
+    return this.viewport?.projection;
+  }
+
+  /** @internal */
+  canSetCamera(): boolean {
+    return Boolean(this.provider?.setCameraState);
+  }
+
+  addMarker(marker: Marker): this {
+    this.getUI().addOverlay(marker, 'marker');
+    return this;
+  }
+
+  removeMarker(marker: Marker): this {
+    this.ui?.remove(marker);
+    return this;
+  }
+
+  addPopup(popup: Popup): this {
+    this.getUI().addOverlay(popup, 'popup');
+    return this;
+  }
+
+  removePopup(popup: Popup): this {
+    this.ui?.remove(popup);
+    return this;
+  }
+
+  addControl(control: MapControl, position: ControlPosition = 'top-right'): this {
+    this.getUI().addControl(control, position, Boolean(this.viewport));
+    return this;
+  }
+
+  removeControl(control: MapControl): this {
+    this.ui?.remove(control);
+    return this;
+  }
+
+  private getUI(): ComponentOverlay {
+    if (this.destroyed) throw new Error('[l7] Map 已销毁，不能添加组件');
+    return this.ui ??= new ComponentOverlay(this, this.uiRendering);
+  }
+
+  /**
+   * 将当前底图和图层合成一张图片，尺寸使用画布物理像素。
+   * AMap.Map 需在创建时设置 WebGLParams.preserveDrawingBuffer: true。
+   */
+  async exportImage(options: ExportImageOptions = {}): Promise<Blob> {
+    await this.readyPromise;
+    await this.layerQueue;
+    const signal = this.lifetime.signal;
+    signal.throwIfAborted();
+    const output = document.createElement('canvas');
+    const capture = (basemap: readonly HTMLCanvasElement[]) => {
+      signal.throwIfAborted();
+      this.render();
+      composeMapImage(output, basemap, this.canvas, options.type);
+    };
+    if (this.provider?.captureBasemap) await this.provider.captureBasemap(capture, signal);
+    else capture([]);
+    return new Promise((resolve, reject) => {
+      output.toBlob((blob) => {
+        if (signal.aborted) reject(signal.reason);
+        else if (blob) resolve(blob);
+        else reject(new Error('[l7] 地图图片编码失败'));
+      }, options.type ?? 'image/png', options.quality);
+    });
   }
 
   /** 相机方法在 ready 完成后可用。simple 将 longitude / latitude 用作平面 X / Y。 */
@@ -203,7 +299,7 @@ export class Map {
     this.basemapInstance = basemap.instance;
     this.renderer = renderer;
     this.provider.onCameraChange(this.onCameraChange);
-    this.render();
+    this.render(true);
     if (basemap.ownsProvider && basemap.instance === null) this.attachNavigation();
     this.resizeObserver = new ResizeObserver(() => { this.dirty = true; });
     this.resizeObserver.observe(this.canvas);
@@ -218,12 +314,13 @@ export class Map {
     // 置 dirty 走 rAF 会落后底图一帧，快速拖拽时表现为图层错位。
     this.dirty = false;
     if (!this.renderer || !this.provider) return;
-    this.render();
+    this.render(true);
   };
 
-  private readonly render = (): void => {
+  private readonly render = (cameraChanged = false): void => {
     const renderer = this.renderer!;
     const [width, height] = this.canvasSize();
+    const previous = this.viewport;
     renderer.device.getCanvasContext().setDrawingBufferSize(width, height);
     const viewport = this.provider!.createViewport
       ? this.provider!.createViewport(width, height, this.dpr)
@@ -256,6 +353,9 @@ export class Map {
         mask.drawMask!(renderPass, viewport);
       }
     });
+    if (cameraChanged || !previous || previous.width !== width || previous.height !== height || previous.dpr !== this.dpr) {
+      this.ui?.update();
+    }
   };
 
   /** rAF 渲染循环：仅脏标记（相机/图层变化、瓦片等异步资源就绪）时重绘。 */
@@ -415,6 +515,7 @@ export class Map {
           featureIndex,
           x: pixel[0],
           y: pixel[1],
+          coordinates: this.unproject([pixel[0] / this.viewport.dpr, pixel[1] / this.viewport.dpr]),
           properties: layer.getFeatureProperties
             ? layer.getFeatureProperties(featureIndex)
             : layer.data
@@ -429,6 +530,8 @@ export class Map {
   destroy(): void {
     if (this.destroyed) return;
     this.destroyed = true;
+    this.lifetime.abort();
+    this.ui?.destroy();
     cancelAnimationFrame(this.frameId);
     this.resizeObserver?.disconnect();
     for (const controller of this.layerBuilds) controller.abort();
@@ -497,6 +600,10 @@ export class Map {
   /** hover / click 事件代理（overlay canvas 不接事件，监听挂容器） */
   private attachEvents(): void {
     const onMove = (e: MouseEvent): void => {
+      if (this.ui?.contains(e.target)) {
+        onLeave();
+        return;
+      }
       const info = this.pick(eventPixel(e, this.container, this.canvas));
       const changed =
         info?.layer !== this.hovered?.layer ||

@@ -9,6 +9,8 @@ export interface PickInfo {
   /** 画布物理像素坐标 */
   x: number;
   y: number;
+  /** 拾取点对应的地图坐标，球面外为 null。 */
+  coordinates: [number, number] | null;
   /** 命中要素的非几何属性 */
   properties: Record<string, unknown> | null;
 }

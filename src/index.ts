@@ -2,6 +2,19 @@ export const version = '3.0.0-alpha.0';
 
 export { Map } from './map';
 export type { MapOptions } from './map';
+export { Marker, Popup, ZoomControl, ScaleControl, FullscreenControl } from './component';
+export type {
+  MarkerOptions,
+  PopupOptions,
+  ZoomControlOptions,
+  ScaleControlOptions,
+  MapControl,
+  ControlPosition,
+  OverlayAnchor,
+  OverlayCoordinates,
+  UIRendering,
+} from './component';
+export type { ExportImageOptions } from './utils';
 export type {
   MapInput,
   BasemapFactory,
@@ -16,6 +29,7 @@ export type { CameraProvider } from './basemap';
 export type { CameraState, Viewport } from './engine';
 export type { DataTable, FeatureCollection, Feature, Geometry, DataInput } from './source';
 export { tableFromGeoJSON } from './source';
+export { getLegendItems, type LegendItem } from './layer';
 export type {
   Layer,
   PickInfo,
