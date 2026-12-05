@@ -14,3 +14,21 @@
   color: var(--text-color);
   background-color: var(--widget-color);
 }
+
+.lil-gui.demo-control-panel {
+  right: auto;
+  left: 12px;
+  --width: 208px;
+  max-height: calc(100% - 24px);
+  overflow: auto;
+}
+
+.lil-gui.demo-control-panel[data-side='right'] {
+  right: 12px;
+  left: auto;
+}
+
+.lil-gui.demo-control-panel[data-side='bottom'] {
+  top: auto;
+  bottom: 12px;
+}

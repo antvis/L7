@@ -3,6 +3,16 @@ export const version = '3.0.0-alpha.0';
 export { Map } from './map';
 export type { MapOptions } from './map';
 export type {
+  BuiltInControlButton,
+  ControlButton,
+  ControlButtonGroup,
+  ControlComponent,
+  ControlConfig,
+  ControlPosition,
+  ControlUpdate,
+  CustomControlButton,
+} from './component';
+export type {
   MapInput,
   BasemapFactory,
   NoneBasemap,

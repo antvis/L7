@@ -33,3 +33,4 @@ export {
   TerrainDemo,
   ModelDemo,
 } from './layer/index.js';
+export { ControlsDemo } from './component';

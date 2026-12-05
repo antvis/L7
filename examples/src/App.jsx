@@ -31,6 +31,7 @@ import {
   ColumnDemo,
   TerrainDemo,
   ModelDemo,
+  ControlsDemo,
 } from './demos/index.js';
 
 const DEMOS = [
@@ -65,6 +66,7 @@ const DEMOS = [
   { hash: '#/column', label: 'column', group: '图层', Component: ColumnDemo },
   { hash: '#/terrain', label: 'terrain', group: '图层', Component: TerrainDemo },
   { hash: '#/model', label: 'model', group: '图层', Component: ModelDemo },
+  { hash: '#/controls', label: '地图控件', group: '组件', Component: ControlsDemo },
 ];
 
 export function App() {
@@ -79,7 +81,7 @@ export function App() {
   return (
     <div className="flex h-screen flex-col">
       <nav className="flex min-h-8 flex-none flex-wrap items-center gap-x-4 gap-y-1 border-b border-neutral-200 bg-neutral-50 px-3 py-1 text-xs whitespace-nowrap">
-        {['底图', '图层'].map((group) => (
+        {['底图', '图层', '组件'].map((group) => (
           <span key={group} className="flex max-w-full flex-wrap items-center gap-x-2 gap-y-1">
             <span className="text-neutral-400">{group}</span>
             {DEMOS.filter((d) => d.group === group).map((d) => (

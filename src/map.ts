@@ -5,6 +5,13 @@ import {
   type MapInput,
 } from './basemap';
 import {
+  type ControlComponent,
+  type ControlConfig,
+  type ControlUpdate,
+} from './component';
+import { Control } from './component/control';
+import { createControlOverlay } from './component/utils';
+import {
   GlobeSurface,
   GlobeViewport,
   WebGLRenderer,
@@ -48,6 +55,9 @@ export class Map {
   private readonly layerConfigs = new globalThis.Map<string, LayerConfig>();
   private readonly detach: (() => void)[] = [];
   private readonly mapInput: MapInput | undefined;
+  private readonly components = new globalThis.Map<string, Control>();
+  private controlOverlay?: HTMLElement;
+  private initialCamera!: CameraState;
   private provider: CameraProvider | null = null;
   private ownsProvider = true;
   private basemapInstance: unknown = null;
@@ -104,6 +114,46 @@ export class Map {
   /** 外置底图实例（工厂返回或用户直传），无底图或自带 Provider 时为 null */
   get instance(): unknown {
     return this.basemapInstance;
+  }
+
+  getContainer(): HTMLElement {
+    return this.container;
+  }
+
+  /** @internal */
+  canSetCamera(): boolean {
+    return Boolean(this.provider?.setCameraState);
+  }
+
+  async addComponent(config: ControlConfig): Promise<ControlComponent> {
+    await this.readyPromise;
+    if (this.destroyed) throw new Error('[l7] Map 已销毁，不能添加组件');
+    if (config.type !== 'control') throw new Error(`[l7] 不支持的组件类型：${config.type}`);
+    if (this.components.has(config.id)) throw new Error(`[l7] component.id 重复：${config.id}`);
+    this.controlOverlay ??= createControlOverlay(this.container);
+    const control = new Control(this, this.controlOverlay, config, this.initialCamera);
+    this.components.set(control.id, control);
+    return control;
+  }
+
+  getComponent(id: string): ControlComponent | undefined {
+    return this.components.get(id);
+  }
+
+  async updateComponent(id: string, patch: ControlUpdate): Promise<ControlComponent> {
+    await this.readyPromise;
+    const control = this.components.get(id);
+    if (!control) throw new Error(`[l7] 组件不存在：${id}`);
+    control.update(patch);
+    return control;
+  }
+
+  removeComponent(id: string): boolean {
+    const control = this.components.get(id);
+    if (!control) return false;
+    this.components.delete(id);
+    control.destroy();
+    return true;
   }
 
   /** 相机方法在 ready 完成后可用。simple 将 longitude / latitude 用作平面 X / Y。 */
@@ -199,6 +249,7 @@ export class Map {
       return;
     }
     this.provider = basemap.provider;
+    this.initialCamera = { ...basemap.provider.getCameraState() };
     this.ownsProvider = basemap.ownsProvider;
     this.basemapInstance = basemap.instance;
     this.renderer = renderer;
@@ -429,6 +480,10 @@ export class Map {
   destroy(): void {
     if (this.destroyed) return;
     this.destroyed = true;
+    for (const control of this.components.values()) control.destroy();
+    this.components.clear();
+    this.controlOverlay?.remove();
+    this.controlOverlay = undefined;
     cancelAnimationFrame(this.frameId);
     this.resizeObserver?.disconnect();
     for (const controller of this.layerBuilds) controller.abort();
@@ -497,6 +552,10 @@ export class Map {
   /** hover / click 事件代理（overlay canvas 不接事件，监听挂容器） */
   private attachEvents(): void {
     const onMove = (e: MouseEvent): void => {
+      if (e.target instanceof Node && this.controlOverlay?.contains(e.target)) {
+        onLeave();
+        return;
+      }
       const info = this.pick(eventPixel(e, this.container, this.canvas));
       const changed =
         info?.layer !== this.hovered?.layer ||
