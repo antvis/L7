@@ -239,8 +239,11 @@ describe.sequential('visual regression', () => {
       expect(await map.evaluate((map) => map.getZoom())).toBe(4);
       await group.getByRole('button', { name: '缩小地图' }).click();
       expect(await map.evaluate((map) => map.getZoom())).toBe(3);
+      await map.evaluate((map) => map.setCamera({ zoom: 5, bearing: 30, pitch: 20 }));
       await group.getByRole('button', { name: '重置视角' }).click();
       expect(await map.evaluate((map) => map.getCenter())).toEqual([3, 4]);
+      expect(await map.evaluate((map) => map.getCamera()))
+        .toEqual({ longitude: 3, latitude: 4, zoom: 3, bearing: 0, pitch: 0 });
       expect(await container.getAttribute('data-clicked')).toBeNull();
 
       await map.evaluate(async (map) => { await map.updateComponent('tools', { visible: false }); });

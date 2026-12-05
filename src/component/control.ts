@@ -1,6 +1,5 @@
 import type { CameraState } from '../engine';
 import type { Map } from '../map';
-import { createBuiltInButtons } from './utils';
 
 export type ControlPosition =
   | 'top-left' | 'top' | 'top-right'
@@ -65,7 +64,7 @@ export class Control implements ControlComponent {
   private config: ControlConfig;
   private readonly host = document.createElement('div');
   private readonly toolbar = document.createElement('div');
-  private readonly builtInButtons: ReturnType<typeof createBuiltInButtons>;
+  private readonly builtInButtons: Record<BuiltInControlButton, CustomControlButton & { iconClass?: string }>;
   private buttonEvents?: AbortController;
 
   constructor(
@@ -76,7 +75,20 @@ export class Control implements ControlComponent {
   ) {
     this.id = config.id;
     this.config = { ...config };
-    this.builtInButtons = createBuiltInButtons(map, initialCamera);
+    this.builtInButtons = {
+      'zoom-in': {
+        id: 'zoom-in', label: '放大地图', icon: '+',
+        onClick: ({ map }) => map.setZoom(map.getZoom() + 1),
+      },
+      'zoom-out': {
+        id: 'zoom-out', label: '缩小地图', icon: '−',
+        onClick: ({ map }) => map.setZoom(map.getZoom() - 1),
+      },
+      'reset-view': {
+        id: 'reset-view', label: '重置视角', icon: '', iconClass: 'l7-control-reset-icon',
+        onClick: ({ map }) => map.setCamera(initialCamera),
+      },
+    };
     this.host.className = 'l7-control-host';
     this.toolbar.className = 'l7-control-toolbar';
     this.toolbar.setAttribute('role', 'group');
@@ -146,7 +158,7 @@ export class Control implements ControlComponent {
     symbol.append(icon);
     button.append(symbol);
 
-    builtIn?.setup?.(button);
+    if (builtIn) button.disabled = !this.map.canSetCamera();
     button.addEventListener('click', (event) => {
       definition.onClick({ map: this.map, event });
     }, { signal });
