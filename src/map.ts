@@ -8,8 +8,12 @@ import {
   type ControlComponent,
   type ControlConfig,
   type ControlUpdate,
+  type PopupComponent,
+  type PopupConfig,
+  type PopupUpdate,
 } from './component';
 import { Control } from './component/control';
+import { Popup } from './component/popup';
 import { createControlOverlay } from './component/utils';
 import {
   GlobeSurface,
@@ -55,7 +59,7 @@ export class Map {
   private readonly layerConfigs = new globalThis.Map<string, LayerConfig>();
   private readonly detach: (() => void)[] = [];
   private readonly mapInput: MapInput | undefined;
-  private readonly components = new globalThis.Map<string, Control>();
+  private readonly components = new globalThis.Map<string, Control | Popup>();
   private controlOverlay?: HTMLElement;
   private initialCamera!: CameraState;
   private provider: CameraProvider | null = null;
@@ -125,27 +129,31 @@ export class Map {
     return Boolean(this.provider?.setCameraState);
   }
 
-  async addComponent(config: ControlConfig): Promise<ControlComponent> {
+  async addComponent(config: ControlConfig): Promise<ControlComponent>;
+  async addComponent(config: PopupConfig): Promise<PopupComponent>;
+  async addComponent(config: ControlConfig | PopupConfig): Promise<ControlComponent | PopupComponent> {
     await this.readyPromise;
     if (this.destroyed) throw new Error('[l7] Map 已销毁，不能添加组件');
-    if (config.type !== 'control') throw new Error(`[l7] 不支持的组件类型：${config.type}`);
+    if (config.type !== 'control' && config.type !== 'popup') throw new Error(`[l7] 不支持的组件类型：${(config as { type: string }).type}`);
     if (this.components.has(config.id)) throw new Error(`[l7] component.id 重复：${config.id}`);
     this.controlOverlay ??= createControlOverlay(this.container);
-    const control = new Control(this, this.controlOverlay, config, this.initialCamera);
-    this.components.set(control.id, control);
-    return control;
+    const component = config.type === 'control'
+      ? new Control(this, this.controlOverlay, config, this.initialCamera)
+      : new Popup(this, this.controlOverlay, config);
+    this.components.set(component.id, component);
+    return component;
   }
 
-  getComponent(id: string): ControlComponent | undefined {
+  getComponent(id: string): ControlComponent | PopupComponent | undefined {
     return this.components.get(id);
   }
 
-  async updateComponent(id: string, patch: ControlUpdate): Promise<ControlComponent> {
+  async updateComponent(id: string, patch: ControlUpdate | PopupUpdate): Promise<ControlComponent | PopupComponent> {
     await this.readyPromise;
-    const control = this.components.get(id);
-    if (!control) throw new Error(`[l7] 组件不存在：${id}`);
-    control.update(patch);
-    return control;
+    const component = this.components.get(id);
+    if (!component) throw new Error(`[l7] 组件不存在：${id}`);
+    component.update(patch);
+    return component;
   }
 
   removeComponent(id: string): boolean {
@@ -280,6 +288,9 @@ export class Map {
       ? this.provider!.createViewport(width, height, this.dpr)
       : new WebMercatorViewport(this.provider!.getCameraState(), width, height, this.dpr);
     this.viewport = viewport;
+    for (const component of this.components.values()) {
+      if (component.type === 'popup') component.place();
+    }
     renderer.render((renderPass) => {
       if (viewport instanceof GlobeViewport) {
         this.globeSurface ??= new GlobeSurface(renderer.device);

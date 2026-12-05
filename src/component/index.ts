@@ -8,3 +8,4 @@ export type {
   ControlUpdate,
   CustomControlButton,
 } from './control';
+export type { PopupComponent, PopupConfig, PopupUpdate } from './popup';

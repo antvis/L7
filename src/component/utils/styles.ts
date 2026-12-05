@@ -16,4 +16,11 @@ export const componentStyles = `
 .l7-control-button:disabled { opacity: 0.5; cursor: default; }
 .l7-control-reset-icon { box-sizing: border-box; width: 13px; height: 13px; border: 1px solid currentColor;
   border-radius: 50%; background: radial-gradient(circle, currentColor 1.5px, transparent 1.5px); }
+.l7-popup { position: absolute; transform: translate(-50%, -100%); pointer-events: auto;
+  border: 1px solid #d5dce4; border-radius: 5px; background: #fff; color: #344252;
+  font: 14px/1.5 system-ui, sans-serif; }
+.l7-popup-content { padding: 10px 28px 10px 12px; }
+.l7-popup-close { position: absolute; top: 2px; right: 4px; padding: 0 4px; border: 0;
+  background: transparent; color: inherit; font: 20px/1 system-ui, sans-serif; cursor: pointer; }
+.l7-popup-close:focus-visible { outline: 2px solid #1764d5; }
 `;
