@@ -185,7 +185,13 @@ describe.sequential('visual regression', () => {
           id: 'tools', type: 'control',
           buttons: [
             ['fullscreen', 'zoom-in', 'zoom-out'],
-            ['reset-view', { id: 'city', label: '定位到上海', icon, onClick: ({ map }) => map.setCenter([121.47, 31.23]) }],
+            ['reset-view', {
+              id: 'city', label: '定位到上海', icon,
+              onClick(context) {
+                container.dataset.callback = `${context.map === map}:${context.event.type}:${this.id}:${Object.keys(context).sort().join(',')}`;
+                context.map.setCenter([121.47, 31.23]);
+              },
+            }],
           ],
         });
         return map;
@@ -245,6 +251,7 @@ describe.sequential('visual regression', () => {
 
       await group.getByRole('button', { name: '定位到上海' }).click();
       expect(await map.evaluate((map) => map.getCenter())).toEqual([121.47, 31.23]);
+      expect(await container.getAttribute('data-callback')).toBe('true:click:city:event,map');
       await group.getByRole('button', { name: '放大地图' }).click();
       expect(await map.evaluate((map) => map.getZoom())).toBe(4);
       await group.getByRole('button', { name: '缩小地图' }).click();
@@ -256,14 +263,29 @@ describe.sequential('visual regression', () => {
         await fullscreen.click();
         await group.getByRole('button', { name: '退出全屏' }).click();
         await fullscreen.waitFor();
+        await fullscreen.evaluate(async (button) => {
+          const container = document.querySelector<HTMLElement>('#map')!;
+          container.requestFullscreen = () => Promise.reject(new Error('fullscreen denied'));
+          button.setAttribute('aria-pressed', 'true');
+          button.click();
+          await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+        expect(await fullscreen.getAttribute('aria-pressed')).toBe('false');
       }
       expect(await container.getAttribute('data-clicked')).toBeNull();
 
       await map.evaluate(async (map) => { await map.updateComponent('tools', { visible: false }); });
       await group.waitFor({ state: 'hidden' });
-      await map.evaluate(async (map) => { await map.updateComponent('tools', { visible: true, buttons: undefined }); });
+      await map.evaluate(async (map) => {
+        const oldButton = document.querySelector<HTMLButtonElement>('[data-action="zoom-in"]')!;
+        await map.updateComponent('tools', { visible: true, buttons: undefined });
+        oldButton.click();
+      });
+      expect(await map.evaluate((map) => map.getZoom())).toBe(3);
       expect(await groups.count()).toBe(1);
       expect(await group.getByRole('button').count()).toBe(2);
+      await group.getByRole('button', { name: '放大地图' }).click();
+      expect(await map.evaluate((map) => map.getZoom())).toBe(4);
       expect(await map.evaluate((map) => map.getComponent('tools')?.options.visible)).toBe(true);
       expect(await map.evaluate((map) => map.removeComponent('tools'))).toBe(true);
       expect(await map.evaluate((map) => map.getComponent('tools'))).toBeUndefined();

@@ -58,11 +58,37 @@ const POSITION: Record<ControlPosition, [number, number]> = {
 };
 
 const BUILT_IN_BUTTONS = {
-  'zoom-in': { label: '放大地图', icon: '+' },
-  'zoom-out': { label: '缩小地图', icon: '−' },
-  'reset-view': { label: '重置视角', icon: '' },
-  fullscreen: { label: '全屏地图', icon: '⛶' },
-} satisfies Record<BuiltInControlButton, { label: string; icon: string }>;
+  'zoom-in': {
+    label: '放大地图', icon: '+',
+    onClick: ({ map }) => map.setZoom(map.getZoom() + 1),
+  },
+  'zoom-out': {
+    label: '缩小地图', icon: '−',
+    onClick: ({ map }) => map.setZoom(map.getZoom() - 1),
+  },
+  'reset-view': {
+    label: '重置视角', icon: '',
+    onClick: ({ map, initialCamera }) => map.setCamera(initialCamera),
+  },
+  fullscreen: {
+    label: '全屏地图', icon: '⛶',
+    onClick: ({ map, updateFullscreen }) => {
+      const container = map.getContainer();
+      const doc = container.ownerDocument;
+      const task = doc.fullscreenElement === container
+        ? doc.exitFullscreen()
+        : container.requestFullscreen();
+      void task.catch(updateFullscreen);
+    },
+  },
+} satisfies Record<BuiltInControlButton, {
+  label: string;
+  icon: string;
+  onClick(context: Parameters<CustomControlButton['onClick']>[0] & {
+    initialCamera: CameraState;
+    updateFullscreen?: () => void;
+  }): void;
+}>;
 
 const DEFAULT_BUTTONS: ControlButtonGroup = ['zoom-in', 'zoom-out'];
 
@@ -152,22 +178,23 @@ export class Control implements ControlComponent {
     symbol.append(icon);
     button.append(symbol);
 
-    if (typeof option !== 'string') {
-      button.addEventListener('click', (event) => option.onClick({ map: this.map, event }), { signal });
-    } else if (option === 'fullscreen') {
-      this.bindFullscreen(button, signal);
-    } else {
+    const updateFullscreen = option === 'fullscreen' ? this.bindFullscreen(button, signal) : undefined;
+    if (typeof option === 'string' && option !== 'fullscreen') {
       button.disabled = !this.map.canSetCamera();
-      button.addEventListener('click', () => {
-        if (option === 'reset-view') this.map.setCamera(this.initialCamera);
-        else this.map.setZoom(this.map.getZoom() + (option === 'zoom-in' ? 1 : -1));
-      }, { signal });
     }
+    const onClick = typeof option === 'string'
+      ? (context: Parameters<CustomControlButton['onClick']>[0]) => {
+        BUILT_IN_BUTTONS[option].onClick({ ...context, initialCamera: this.initialCamera, updateFullscreen });
+      }
+      : (context: Parameters<CustomControlButton['onClick']>[0]) => option.onClick(context);
+    button.addEventListener('click', (event) => {
+      onClick({ map: this.map, event });
+    }, { signal });
 
     return button;
   }
 
-  private bindFullscreen(button: HTMLButtonElement, signal: AbortSignal): void {
+  private bindFullscreen(button: HTMLButtonElement, signal: AbortSignal): () => void {
     const container = this.map.getContainer();
     const doc = container.ownerDocument;
     const update = () => {
@@ -178,12 +205,7 @@ export class Control implements ControlComponent {
     };
     button.disabled = !doc.fullscreenEnabled;
     doc.addEventListener('fullscreenchange', update, { signal });
-    button.addEventListener('click', () => {
-      const task = doc.fullscreenElement === container
-        ? doc.exitFullscreen()
-        : container.requestFullscreen();
-      void task.catch(update);
-    }, { signal });
     update();
+    return update;
   }
 }
