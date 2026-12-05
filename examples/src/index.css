@@ -1,15 +1,5 @@
 @import "tailwindcss";
 
-.demo-reset-view-icon {
-  display: block;
-  width: 16px;
-  height: 16px;
-  margin: auto;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  background: radial-gradient(circle, currentColor 2px, transparent 2px);
-}
-
 .lil-gui.demo-layer-panel {
   position: absolute;
   top: 12px;
@@ -23,4 +13,22 @@
 .demo-layer-panel option {
   color: var(--text-color);
   background-color: var(--widget-color);
+}
+
+.lil-gui.demo-control-panel {
+  right: auto;
+  left: 12px;
+  --width: 208px;
+  max-height: calc(100% - 24px);
+  overflow: auto;
+}
+
+.lil-gui.demo-control-panel[data-side='right'] {
+  right: 12px;
+  left: auto;
+}
+
+.lil-gui.demo-control-panel[data-side='bottom'] {
+  top: auto;
+  bottom: 12px;
 }

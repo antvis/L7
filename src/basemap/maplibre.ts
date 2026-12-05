@@ -1,5 +1,4 @@
 import type { CameraState } from '../engine';
-import { captureRenderFrame } from '../utils/export-image';
 import type { CameraProvider } from './camera-provider';
 
 /**
@@ -14,8 +13,6 @@ export interface MapLibreInstance {
   getPitch(): number;
   jumpTo?(options: { center?: [number, number]; zoom?: number; bearing?: number; pitch?: number }): unknown;
   getContainer(): HTMLElement;
-  getCanvas?(): HTMLCanvasElement;
-  triggerRepaint?(): void;
   on(event: string, listener: () => void): unknown;
   off(event: string, listener: () => void): unknown;
 }
@@ -55,14 +52,6 @@ export class MapLibreCameraProvider implements CameraProvider {
 
   offCameraChange(callback: (state: CameraState) => void): void {
     this.listeners.delete(callback);
-  }
-
-  captureBasemap(capture: (canvases: readonly HTMLCanvasElement[]) => void, signal: AbortSignal): void | Promise<void> {
-    const canvas = this.map.getCanvas?.();
-    if (canvas && this.map.triggerRepaint) {
-      return captureRenderFrame(this.map, () => capture([canvas]), signal);
-    }
-    capture(canvas ? [canvas] : []);
   }
 
   destroy(): void {

@@ -5,11 +5,11 @@ import {
   type MapInput,
 } from './basemap';
 import {
-  ComponentOverlay,
-  type ControlPosition,
-  type MapControl,
-  type Marker,
-  type Popup,
+  Control,
+  createControlOverlay,
+  type ControlComponent,
+  type ControlConfig,
+  type ControlUpdate,
   type UIRendering,
 } from './component';
 import {
@@ -28,15 +28,7 @@ import {
   type Layer,
   type PickInfo,
 } from './layer';
-import {
-  cameraForBounds,
-  composeMapImage,
-  eventPixel,
-  getProperties,
-  isLayer,
-  resolveContainer,
-  type ExportImageOptions,
-} from './utils';
+import { cameraForBounds, eventPixel, getProperties, isLayer, resolveContainer } from './utils';
 
 export interface MapOptions {
   /**
@@ -50,7 +42,7 @@ export interface MapOptions {
    * 亦接受已挂载的实例、CameraProvider 或 none / simple / globe 内置视图。
    */
   map?: MapInput;
-  /** 默认使用浏览器原生 HTML in Canvas，缺少支持时直接显示 HTML。 */
+  /** 默认使用浏览器原生 HTML in Canvas，缺少支持时显示 HTML。 */
   uiRendering?: UIRendering;
 }
 
@@ -66,6 +58,10 @@ export class Map {
   private readonly layerConfigs = new globalThis.Map<string, LayerConfig>();
   private readonly detach: (() => void)[] = [];
   private readonly mapInput: MapInput | undefined;
+  private readonly uiRendering: UIRendering;
+  private readonly components = new globalThis.Map<string, Control>();
+  private controlOverlay?: HTMLElement;
+  private initialCamera!: CameraState;
   private provider: CameraProvider | null = null;
   private ownsProvider = true;
   private basemapInstance: unknown = null;
@@ -79,9 +75,6 @@ export class Map {
   private readonly readyPromise: Promise<void>;
   private layerQueue: Promise<void> = Promise.resolve();
   private readonly layerBuilds = new Set<AbortController>();
-  private readonly lifetime = new AbortController();
-  private readonly uiRendering: UIRendering;
-  private ui?: ComponentOverlay;
 
   constructor(options: MapOptions) {
     this.mapInput = options.map;
@@ -132,74 +125,40 @@ export class Map {
     return this.container;
   }
 
-  get projection(): RenderViewport['projection'] {
-    return this.viewport?.projection;
-  }
-
   /** @internal */
   canSetCamera(): boolean {
     return Boolean(this.provider?.setCameraState);
   }
 
-  addMarker(marker: Marker): this {
-    this.getUI().addOverlay(marker, 'marker');
-    return this;
-  }
-
-  removeMarker(marker: Marker): this {
-    this.ui?.remove(marker);
-    return this;
-  }
-
-  addPopup(popup: Popup): this {
-    this.getUI().addOverlay(popup, 'popup');
-    return this;
-  }
-
-  removePopup(popup: Popup): this {
-    this.ui?.remove(popup);
-    return this;
-  }
-
-  addControl(control: MapControl, position: ControlPosition = 'top-right'): this {
-    this.getUI().addControl(control, position, Boolean(this.viewport));
-    return this;
-  }
-
-  removeControl(control: MapControl): this {
-    this.ui?.remove(control);
-    return this;
-  }
-
-  private getUI(): ComponentOverlay {
-    if (this.destroyed) throw new Error('[l7] Map 已销毁，不能添加组件');
-    return this.ui ??= new ComponentOverlay(this, this.uiRendering);
-  }
-
-  /**
-   * 将当前底图和图层合成一张图片，尺寸使用画布物理像素。
-   * AMap.Map 需在创建时设置 WebGLParams.preserveDrawingBuffer: true。
-   */
-  async exportImage(options: ExportImageOptions = {}): Promise<Blob> {
+  async addComponent(config: ControlConfig): Promise<ControlComponent> {
     await this.readyPromise;
-    await this.layerQueue;
-    const signal = this.lifetime.signal;
-    signal.throwIfAborted();
-    const output = document.createElement('canvas');
-    const capture = (basemap: readonly HTMLCanvasElement[]) => {
-      signal.throwIfAborted();
-      this.render();
-      composeMapImage(output, basemap, this.canvas, options.type);
-    };
-    if (this.provider?.captureBasemap) await this.provider.captureBasemap(capture, signal);
-    else capture([]);
-    return new Promise((resolve, reject) => {
-      output.toBlob((blob) => {
-        if (signal.aborted) reject(signal.reason);
-        else if (blob) resolve(blob);
-        else reject(new Error('[l7] 地图图片编码失败'));
-      }, options.type ?? 'image/png', options.quality);
-    });
+    if (this.destroyed) throw new Error('[l7] Map 已销毁，不能添加组件');
+    if (config.type !== 'control') throw new Error(`[l7] 不支持的组件类型：${config.type}`);
+    if (this.components.has(config.id)) throw new Error(`[l7] component.id 重复：${config.id}`);
+    this.controlOverlay ??= createControlOverlay(this.container);
+    const control = new Control(this, this.controlOverlay, config, this.initialCamera, this.uiRendering);
+    this.components.set(control.id, control);
+    return control;
+  }
+
+  getComponent(id: string): ControlComponent | undefined {
+    return this.components.get(id);
+  }
+
+  async updateComponent(id: string, patch: ControlUpdate): Promise<ControlComponent> {
+    await this.readyPromise;
+    const control = this.components.get(id);
+    if (!control) throw new Error(`[l7] 组件不存在：${id}`);
+    control.update(patch);
+    return control;
+  }
+
+  removeComponent(id: string): boolean {
+    const control = this.components.get(id);
+    if (!control) return false;
+    this.components.delete(id);
+    control.destroy();
+    return true;
   }
 
   /** 相机方法在 ready 完成后可用。simple 将 longitude / latitude 用作平面 X / Y。 */
@@ -295,11 +254,12 @@ export class Map {
       return;
     }
     this.provider = basemap.provider;
+    this.initialCamera = { ...basemap.provider.getCameraState() };
     this.ownsProvider = basemap.ownsProvider;
     this.basemapInstance = basemap.instance;
     this.renderer = renderer;
     this.provider.onCameraChange(this.onCameraChange);
-    this.render(true);
+    this.render();
     if (basemap.ownsProvider && basemap.instance === null) this.attachNavigation();
     this.resizeObserver = new ResizeObserver(() => { this.dirty = true; });
     this.resizeObserver.observe(this.canvas);
@@ -314,13 +274,12 @@ export class Map {
     // 置 dirty 走 rAF 会落后底图一帧，快速拖拽时表现为图层错位。
     this.dirty = false;
     if (!this.renderer || !this.provider) return;
-    this.render(true);
+    this.render();
   };
 
-  private readonly render = (cameraChanged = false): void => {
+  private readonly render = (): void => {
     const renderer = this.renderer!;
     const [width, height] = this.canvasSize();
-    const previous = this.viewport;
     renderer.device.getCanvasContext().setDrawingBufferSize(width, height);
     const viewport = this.provider!.createViewport
       ? this.provider!.createViewport(width, height, this.dpr)
@@ -353,9 +312,6 @@ export class Map {
         mask.drawMask!(renderPass, viewport);
       }
     });
-    if (cameraChanged || !previous || previous.width !== width || previous.height !== height || previous.dpr !== this.dpr) {
-      this.ui?.update();
-    }
   };
 
   /** rAF 渲染循环：仅脏标记（相机/图层变化、瓦片等异步资源就绪）时重绘。 */
@@ -515,7 +471,6 @@ export class Map {
           featureIndex,
           x: pixel[0],
           y: pixel[1],
-          coordinates: this.unproject([pixel[0] / this.viewport.dpr, pixel[1] / this.viewport.dpr]),
           properties: layer.getFeatureProperties
             ? layer.getFeatureProperties(featureIndex)
             : layer.data
@@ -530,8 +485,10 @@ export class Map {
   destroy(): void {
     if (this.destroyed) return;
     this.destroyed = true;
-    this.lifetime.abort();
-    this.ui?.destroy();
+    for (const control of this.components.values()) control.destroy();
+    this.components.clear();
+    this.controlOverlay?.remove();
+    this.controlOverlay = undefined;
     cancelAnimationFrame(this.frameId);
     this.resizeObserver?.disconnect();
     for (const controller of this.layerBuilds) controller.abort();
@@ -600,7 +557,7 @@ export class Map {
   /** hover / click 事件代理（overlay canvas 不接事件，监听挂容器） */
   private attachEvents(): void {
     const onMove = (e: MouseEvent): void => {
-      if (this.ui?.contains(e.target)) {
+      if (e.target instanceof Node && this.controlOverlay?.contains(e.target)) {
         onLeave();
         return;
       }

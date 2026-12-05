@@ -5,7 +5,6 @@ export type {
   PickableLayerOptions,
   CommonLayerOptions,
 } from './layer';
-export { getLegendItems, type LegendItem } from './utils';
 export { PointLayer, type PointOptions } from './point';
 export { LineLayer, type LineOptions } from './line';
 export { ArcLayer, type ArcOptions } from './arc';

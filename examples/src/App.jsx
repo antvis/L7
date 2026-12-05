@@ -31,11 +31,7 @@ import {
   ColumnDemo,
   TerrainDemo,
   ModelDemo,
-  MarkerDemo,
-  PopupDemo,
   ControlsDemo,
-  LegendDemo,
-  ExportDemo,
 } from './demos/index.js';
 
 const DEMOS = [
@@ -70,11 +66,7 @@ const DEMOS = [
   { hash: '#/column', label: 'column', group: '图层', Component: ColumnDemo },
   { hash: '#/terrain', label: 'terrain', group: '图层', Component: TerrainDemo },
   { hash: '#/model', label: 'model', group: '图层', Component: ModelDemo },
-  { hash: '#/marker', label: 'HTML 标记', group: '组件', Component: MarkerDemo },
-  { hash: '#/popup', label: '弹窗', group: '组件', Component: PopupDemo },
   { hash: '#/controls', label: '地图控件', group: '组件', Component: ControlsDemo },
-  { hash: '#/legend', label: '图例', group: '组件', Component: LegendDemo },
-  { hash: '#/export', label: '地图导出', group: '组件', Component: ExportDemo },
 ];
 
 export function App() {

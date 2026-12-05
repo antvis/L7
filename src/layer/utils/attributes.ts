@@ -1,4 +1,4 @@
-import { tableFromGeoJSON, type DataTable, type FeatureCollection } from '../../source';
+import type { DataTable } from '../../source';
 import { getProperties } from '../../utils';
 import { parseColor } from '../../utils/color';
 
@@ -103,11 +103,6 @@ export type SerializableAccessorValue<T> = T | ChannelSpec<T>;
 /** @deprecated 使用 AccessorValue。 */
 export type ValueOrAccessor<T, P = Record<string, unknown>> = AccessorValue<T, P>;
 
-export interface LegendItem<T extends ColorValue | number = ColorValue | number> {
-  label: string;
-  value: T;
-}
-
 function isConstantChannel<T>(value: AccessorValue<T>): value is ConstantChannel<T> {
   return typeof value === 'object' && value !== null && !Array.isArray(value) && 'value' in value;
 }
@@ -163,51 +158,21 @@ function numericDomain(values: unknown[], explicit?: Array<string | number>): [n
   return [min, max];
 }
 
-function thresholdIndex(thresholds: number[], value: number): number {
+function thresholdIndex(thresholds: Array<string | number>, value: number): number {
   let low = 0;
   let high = thresholds.length;
   while (low < high) {
     const middle = (low + high) >>> 1;
-    if (value >= thresholds[middle]) low = middle + 1;
+    if (value >= (thresholds[middle] as number)) low = middle + 1;
     else high = middle;
   }
   return low;
-}
-
-function validateThresholds(thresholds: number[], rangeLength: number): void {
-  if (!thresholds || thresholds.some((value) => !Number.isFinite(value))) {
-    throw new Error('[l7] threshold 比例尺需要数字 domain');
-  }
-  if (thresholds.some((value, index) => index > 0 && value <= thresholds[index - 1])) {
-    throw new Error('[l7] threshold 比例尺 domain 必须严格递增');
-  }
-  if (rangeLength !== thresholds.length + 1) {
-    throw new Error('[l7] threshold 比例尺 range 长度必须等于 domain 长度 + 1');
-  }
 }
 
 function transform(value: number, type: ScaleType): number {
   if (type === 'log') return Math.log(value);
   if (type === 'sqrt') return Math.sign(value) * Math.sqrt(Math.abs(value));
   return value;
-}
-
-function inverseTransform(value: number, type: ScaleType): number {
-  if (type === 'log') return Math.exp(value);
-  if (type === 'sqrt') return Math.sign(value) * value ** 2;
-  return value;
-}
-
-function ordinalDomain(values: unknown[], explicit?: Array<string | number>): Array<string | number> {
-  const domain = explicit ?? [...new Set(values.filter((value) => value != null))];
-  if (!domain.every((value): value is string | number => typeof value === 'string' ||
-      (typeof value === 'number' && Number.isFinite(value)))) {
-    throw new Error('[l7] ordinal 比例尺 domain 只能包含字符串或有限数字');
-  }
-  if (new Set(domain).size !== domain.length) {
-    throw new Error('[l7] ordinal 比例尺 domain 不能包含重复值');
-  }
-  return domain;
 }
 
 function interpolate<T>(a: T, b: T, t: number): T {
@@ -237,7 +202,7 @@ function interpolateRange<T>(range: T[], t: number): T {
 
 function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
   const scale = channel.scale;
-  if (!scale || !scale.type || scale.type === 'identity') {
+  if (!scale || (scale.type ?? 'identity') === 'identity') {
     if (scale?.domain || scale?.range) {
       throw new Error('[l7] identity 比例尺不接受 domain/range；请显式设置 scale.type');
     }
@@ -246,11 +211,28 @@ function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
     );
   }
 
-  const { type, range } = scale;
+  const type = scale.type ?? 'identity';
+  const range = scale.range;
   if (!range || range.length === 0) throw new Error(`[l7] ${type} 比例尺需要非空 range`);
 
   if (type === 'ordinal') {
-    const domain = ordinalDomain(raw, scale.domain);
+    const domain =
+      scale.domain ??
+      ([...new Set(raw.filter((value) => value !== null && value !== undefined))] as Array<
+        string | number
+      >);
+    if (
+      domain.some(
+        (value) =>
+          (typeof value !== 'string' && typeof value !== 'number') ||
+          (typeof value === 'number' && !Number.isFinite(value)),
+      )
+    ) {
+      throw new Error('[l7] ordinal 比例尺 domain 只能包含字符串或有限数字');
+    }
+    if (new Set(domain).size !== domain.length) {
+      throw new Error('[l7] ordinal 比例尺 domain 不能包含重复值');
+    }
     const indexes = new Map(domain.map((value, index) => [value, index]));
     return raw.map((value) => {
       const index = indexes.get(value as string | number);
@@ -261,7 +243,20 @@ function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
 
   if (type === 'threshold') {
     const thresholds = scale.domain;
-    validateThresholds(thresholds, range.length);
+    if (
+      !thresholds ||
+      thresholds.some((value) => typeof value !== 'number' || !Number.isFinite(value))
+    ) {
+      throw new Error('[l7] threshold 比例尺需要数字 domain');
+    }
+    for (let index = 1; index < thresholds.length; index++) {
+      if ((thresholds[index] as number) <= (thresholds[index - 1] as number)) {
+        throw new Error('[l7] threshold 比例尺 domain 必须严格递增');
+      }
+    }
+    if (range.length !== thresholds.length + 1) {
+      throw new Error('[l7] threshold 比例尺 range 长度必须等于 domain 长度 + 1');
+    }
     return raw.map((value) => {
       if (typeof value !== 'number' || !Number.isFinite(value)) return fallbackValue(channel);
       return range[thresholdIndex(thresholds, value)];
@@ -318,69 +313,6 @@ export function resolveValuesFrom<T>(
 /** DataTable 上的统一通道求值。 */
 export function resolveAccessor<T>(data: DataTable, value: AccessorValue<T>): T[] {
   return resolveValuesFrom((index) => getProperties(data, index), data.length, value);
-}
-
-function legendLabel(value: ColorValue | number): string {
-  return typeof value === 'number' ? String(+value.toPrecision(6)) : String(value);
-}
-
-/** 从图层使用的颜色或尺寸通道生成图例。省略比例尺 domain 时可传入数据推导。 */
-export function getLegendItems<T extends ColorValue | number>(
-  channel: AccessorValue<T>,
-  data?: DataTable | FeatureCollection,
-): LegendItem<T>[] {
-  const field = isFieldChannel(channel) ? channel : undefined;
-  const scale = field?.scale;
-  const table = data && ('arrow' in data ? data : tableFromGeoJSON(data));
-  if (!field || !scale || !scale.type || scale.type === 'identity') {
-    const values = field || typeof channel === 'function'
-      ? table ? resolveAccessor(table, channel) : []
-      : resolveValuesFrom(() => null, 1, channel);
-    const distinct = new Map(values.map((value) => [String(value), value]));
-    return Array.from(distinct.values(), (value) => ({ label: legendLabel(value), value }));
-  }
-
-  const path = fieldPath(field.field);
-  const raw = !scale.domain && table
-    ? Array.from({ length: table.length }, (_, index) => fieldValue(getProperties(table, index) ?? {}, path))
-    : [];
-  if (!scale.domain && !raw.length) return [];
-  const { range, type } = scale;
-  if (!range?.length) throw new Error(`[l7] ${type} 比例尺需要非空 range`);
-  let items: LegendItem<T>[];
-  if (scale.type === 'ordinal') {
-    const domain = ordinalDomain(raw, scale.domain);
-    items = scaleValues(domain, field).map((value, index) => ({ label: String(domain[index]), value }));
-  } else if (scale.type === 'threshold') {
-    validateThresholds(scale.domain, range.length);
-    const bounds = scale.domain.map(legendLabel);
-    const labels = bounds.length
-      ? [`< ${bounds[0]}`, ...bounds.slice(1).map((upper, index) => `${bounds[index]} – ${upper}`), `≥ ${bounds[bounds.length - 1]}`]
-      : ['全部'];
-    items = range.map((value, index) => ({ label: labels[index], value }));
-  } else {
-    const [start, end] = numericDomain(raw, scale.domain);
-    if (start === end) {
-      items = [{ label: legendLabel(start), value: scaleValues([start], field)[0] }];
-    } else if (type === 'quantize') {
-      const step = (end - start) / range.length;
-      items = range.map((value, index) => ({
-        label: `${legendLabel(start + index * step)} – ${legendLabel(start + (index + 1) * step)}`,
-        value,
-      }));
-    } else {
-      if (type === 'log' && (start <= 0 || end <= 0)) throw new Error('[l7] log 比例尺 domain 必须大于 0');
-      const min = transform(start, type);
-      const max = transform(end, type);
-      items = range.map((value, index) => {
-        const t = range.length === 1 ? 0.5 : index / (range.length - 1);
-        return { label: legendLabel(inverseTransform(min + (max - min) * t, type)), value };
-      });
-    }
-  }
-  const fallback = field.fallback ?? scale.unknown;
-  if (fallback !== undefined) items.push({ label: '其他', value: fallback });
-  return items;
 }
 
 /** 颜色求值 → 逐要素 RGBA（0-1）展平数组，alpha 乘以 opacity。 */
