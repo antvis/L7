@@ -1,5 +1,7 @@
 import type { CameraState } from '../engine';
 import type { Map } from '../map';
+import { BaseComponent } from './base';
+import { POSITION } from './utils';
 
 export type ControlPosition =
   | 'top-left' | 'top' | 'top-right'
@@ -35,34 +37,9 @@ export interface ControlConfig {
 
 export type ControlUpdate = Partial<Omit<ControlConfig, 'id' | 'type'>>;
 
-export interface ControlComponent {
-  readonly id: string;
-  readonly type: 'control';
-  readonly options: Readonly<ControlConfig>;
-}
-
-const POSITION: Record<ControlPosition, [number, number]> = {
-  'top-left': [0, 0],
-  top: [50, 0],
-  'top-right': [100, 0],
-  'left-top': [0, 0],
-  left: [0, 50],
-  'left-bottom': [0, 100],
-  'right-top': [100, 0],
-  right: [100, 50],
-  'right-bottom': [100, 100],
-  'bottom-left': [0, 100],
-  bottom: [50, 100],
-  'bottom-right': [100, 100],
-};
-
 const DEFAULT_BUTTONS: ControlButtonGroup = ['zoom-in', 'zoom-out'];
 
-export class Control implements ControlComponent {
-  readonly id: string;
-  readonly type = 'control';
-  private config: ControlConfig;
-  private readonly host = document.createElement('div');
+export class Control extends BaseComponent<ControlConfig> {
   private readonly toolbar = document.createElement('div');
   private readonly builtInButtons: Record<BuiltInControlButton, CustomControlButton & { iconClass?: string }>;
   private buttonEvents?: AbortController;
@@ -73,8 +50,7 @@ export class Control implements ControlComponent {
     config: ControlConfig,
     initialCamera: CameraState,
   ) {
-    this.id = config.id;
-    this.config = { ...config };
+    super(config);
     this.builtInButtons = {
       'zoom-in': {
         id: 'zoom-in', label: '放大地图', icon: '+',
@@ -99,20 +75,16 @@ export class Control implements ControlComponent {
     overlay.append(this.host);
   }
 
-  get options(): Readonly<ControlConfig> {
-    return this.config;
-  }
-
-  update(patch: ControlUpdate): void {
-    const config: ControlConfig = { ...this.config, ...patch, id: this.id, type: this.type };
-    if (config.buttons !== this.config.buttons) this.setButtons(config.buttons);
-    this.config = config;
-    this.place();
-  }
+  refresh(): void {}
 
   destroy(): void {
     this.buttonEvents?.abort();
-    this.host.remove();
+    super.destroy();
+  }
+
+  protected onUpdate(previous: ControlConfig): void {
+    if (this.config.buttons !== previous.buttons) this.setButtons(this.config.buttons);
+    this.place();
   }
 
   private place(): void {

@@ -6,13 +6,13 @@ export type {
   BuiltInControlButton,
   ControlButton,
   ControlButtonGroup,
-  ControlComponent,
   ControlConfig,
   ControlPosition,
   ControlUpdate,
   CustomControlButton,
 } from './component';
-export type { PopupComponent, PopupConfig, PopupUpdate } from './component';
+export type { PopupConfig, PopupUpdate } from './component';
+export type { ScaleConfig, ScaleUnit, ScaleUpdate } from './component';
 export type {
   MapInput,
   BasemapFactory,
