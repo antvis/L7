@@ -1,0 +1,53 @@
+examples/src/demos/component/controls.jsx
+  s_6dafb63798b283::t_097e8b3b7e87e4 38-42,50,59-60,71-76,78-89
+  s_6dafb63798b283::t_60265050558d0f 77
+  s_6dafb63798b283::t_0a0bec28445d8c 51-58
+test/unit/engine/scale.test.ts
+  s_6dafb63798b283::t_5010a999e0718b 15,18,21-31,39-40,44
+examples/src/demos/component/popup.jsx
+  s_6dafb63798b283::t_616e3f1a73f5e8 3-5,13-14,17-22,39,50-51
+test/visual/examples.test.ts
+  s_6dafb63798b283::t_a9c261aa16fdf0 328-332,334,349,358,368,376
+  s_6dafb63798b283::t_5010a999e0718b 348,350-357,359-367,373-375
+src/component/utils/styles.ts
+  s_6dafb63798b283::t_a9c261aa16fdf0 34-36
+  s_6dafb63798b283::t_71d6fe37e687de 5-6,38-39,45
+  s_6dafb63798b283::t_60265050558d0f 19-21,23-33
+  s_6dafb63798b283::t_0698eea0ec8adf 22,37,40-44,46
+src/component/scale.ts
+  s_6dafb63798b283::t_60265050558d0f 12,16,25-26,30-31,43-44,46,50,53-54
+src/component/utils/scale.ts
+  s_6dafb63798b283::t_60265050558d0f 4,6-12,27,35
+examples/src/index.css
+  s_6dafb63798b283::t_097e8b3b7e87e4 26,31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8d8eb7d266c3eda1891810c08551f1f753ffa51b",
+  "prompts": {},
+  "sessions": {
+    "s_6dafb63798b283": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24591-fb5e-70c3-87c4-1dc212fc830e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0698eea0ec8adf": 5,
+    "t_097e8b3b7e87e4": 4,
+    "t_0a0bec28445d8c": 7,
+    "t_16f63544e7ee41": 1,
+    "t_1927476b301ef3": 2,
+    "t_5010a999e0718b": 6,
+    "t_60265050558d0f": 6,
+    "t_616e3f1a73f5e8": 1,
+    "t_71d6fe37e687de": 9,
+    "t_a9c261aa16fdf0": 7,
+    "t_c435c3501d9c39": 2,
+    "t_fb2339583b17b7": 1
+  }
+}
