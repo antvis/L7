@@ -1,0 +1,42 @@
+# 影像与瓦片
+
+有地理边界的单张图片用 `bitmap`。瓦片服务用 `raster-tile` 或 `mvt`。已有 Cloud Optimized GeoTIFF 时可以用 `cog` 读取影像。
+
+## 叠加单张图片
+
+把下例的 `/lake.png` 换成自己的图片地址，并填写实际范围。`bounds` 的顺序是 `[西, 南, 东, 北]`。图片需要旋转或贴合四个角点时，可以给出 `topLeft`、`topRight`、`bottomRight`、`bottomLeft` 四个具名坐标。
+
+```javascript
+await map.addLayer({
+  id: 'lake-image',
+  type: 'bitmap',
+  image: '/lake.png',
+  bounds: [120.11, 30.22, 120.17, 30.27],
+  opacity: 0.65,
+});
+```
+
+## 使用 XYZ 瓦片
+
+- 栅格瓦片用 `raster-tile`。它的 `data` 接受一个 URL 模板或多个模板组成的数组。模板含 `{z}`、`{x}`、`{y}`。数组会轮流选用模板。`minZoom`、`maxZoom` 描述瓦片源的可用层级，默认 0 至 20。`maxCacheSize` 默认缓存 128 张。
+- 矢量瓦片用 `mvt`。它的 `data` 是 MVT PBF 模板。可选的 `sourceLayer` 是瓦片内的图层名称或名称数组。点、线、面分别使用 `getPointRadius` / `getPointColor`、`getLineWidth` / `getLineColor` 和 `getFillColor`。
+
+```javascript
+await map.addLayer({
+  id: 'road-tiles',
+  type: 'mvt',
+  data: '/tiles/{z}/{x}/{y}.pbf',
+  sourceLayer: 'roads',
+  getLineColor: '#45748b',
+  getLineWidth: 2,
+  onClick: ({ properties }) => console.log(properties),
+});
+```
+
+将模板和 `sourceLayer` 换成服务实际提供的值。若瓦片只是用于街道或影像背景，可以放进[底图 SDK](/documentation/basemaps/providers/)的样式。
+
+## 读取 COG
+
+`cog` 的 `data` 可使用 WGS84 COG 地址，例如 `'/lake.tif'`。`maxSize` 将解码后的影像长边限制在指定尺寸内，默认 2048 像素。如果已经解码，也可传 `{ bounds, width, height, pixels }`，其中 `pixels` 是 `Uint8Array` 的 RGBA 像素。要用高程构建网格并贴图，请使用[地形图层](/documentation/layers/3d/)。
+
+浏览器访问瓦片和影像时的跨域和 Range 要求见[数据格式](/documentation/data/formats/)。

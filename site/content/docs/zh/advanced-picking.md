@@ -1,0 +1,59 @@
+# 拾取与图层交互
+
+拾取是根据屏幕位置找出用户指向的要素。支持拾取的图层可通过 `onClick`、`onHover` 将命中信息交给应用。
+
+## 点击点位显示名称
+
+下面复用[表格转 GeoJSON](/documentation/data/)中的 `points`。先建一个隐藏的弹窗，点击要素时更新同一个弹窗。
+
+```javascript
+await map.addComponent({
+  id: 'details',
+  type: 'popup',
+  coordinates: [0, 0],
+  content: '',
+  visible: false,
+  offsetY: -10,
+});
+
+await map.addLayer({
+  id: 'clickable-places',
+  type: 'point',
+  data: points,
+  getRadius: 9,
+  getFillColor: '#1677ff',
+  onClick: ({ featureIndex, properties }) => {
+    const coordinates = points.features[featureIndex].geometry.coordinates;
+    void map.updateComponent('details', {
+      coordinates,
+      content: String(properties?.name ?? '未命名'),
+      visible: true,
+    }).catch(console.error);
+  },
+});
+```
+
+提供 `onClick` 或 `onHover` 时，支持拾取的图层默认启用拾取。`pickable: false` 可显式关闭。`onHover` 在进入新要素时拿到 `PickInfo`，离开原要素时收到 `null`，适合更新提示文字或表格选中项。
+
+## 读取命中结果
+
+`PickInfo` 包含 `layer`、`featureIndex`、物理像素位置 `x` / `y`，以及可为空的 `properties`。对上例的点图层，可以用 `featureIndex` 找回原始点。聚类、网格、蜂窝和 MVT 的索引则对应各自的渲染数据，业务属性请从 `properties` 读取。
+
+L7 从最后添加的图层向前查找，返回可见、可拾取图层中的第一个命中。裁剪范围外的内容会跳过。点击无要素的位置时，没有 `onClick` 回调。
+
+## 手动拾取
+
+没有注册回调也可手动拾取。添加图层时设 `pickable: true`。由于 `map.project()` 返回 CSS 像素，传给 `map.pick()` 前要乘设备像素比。
+
+```javascript
+await map.ready;
+const pixel = map.project([120.148, 30.249]);
+
+if (pixel) {
+  const dpr = window.devicePixelRatio || 1;
+  const info = map.pick([pixel[0] * dpr, pixel[1] * dpr]);
+  console.log(info?.properties);
+}
+```
+
+更多坐标约定见[相机与坐标转换](/documentation/basemaps/camera/)，弹窗更新见[组件](/documentation/components/)。

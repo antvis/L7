@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XYZ raster basemap</title>
+  <style>
+    body { margin: 0; background: #121416; }
+    #map { height: 100dvh; }
+    .credits { position: fixed; z-index: 4; bottom: 0; right: 0; padding: 2px 6px;
+      background: #161616d9; color: #ddd; font: 11px system-ui, sans-serif; }
+    .credits a { color: inherit; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div class="credits">
+    © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+    · Tiles: HOT / <a href="https://www.openstreetmap.fr/" target="_blank" rel="noopener">OSM France</a>
+  </div>
+  <script type="module">
+    import { Map } from '@antv/l7';
+
+    const map = new Map({
+      container: 'map',
+      map: { type: 'none', center: [-73.98, 40.73], zoom: 10.8 },
+    });
+
+    await map.addLayer({
+      id: 'basemap',
+      type: 'raster-tile',
+      data: 'https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',
+      maxZoom: 19,
+    });
+    await map.addComponent({
+      id: 'navigation',
+      type: 'control',
+      position: 'bottom-right',
+      offsetX: -16,
+      offsetY: -30,
+      buttons: ['zoom-in', 'zoom-out', 'reset-view'],
+    });
+    await map.addComponent({
+      id: 'scale', type: 'scale', position: 'bottom-left', offsetX: 16, offsetY: -16,
+    });
+  </script>
+</body>
+</html>

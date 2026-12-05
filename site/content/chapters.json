@@ -1,0 +1,10 @@
+[
+  { "zh": "开始使用", "en": "Getting started", "routes": ["/documentation/", "/documentation/skill/", "/documentation/quickstart/", "/documentation/frameworks/"] },
+  { "zh": "数据", "en": "Data", "routes": ["/documentation/data/", "/documentation/data/formats/"] },
+  { "zh": "底图", "en": "Basemaps", "routes": ["/documentation/basemaps/", "/documentation/basemaps/providers/", "/documentation/basemaps/camera/"] },
+  { "zh": "图层", "en": "Layers", "routes": ["/documentation/layers/", "/documentation/layers/style/", "/documentation/layers/vector/", "/documentation/layers/aggregation/", "/documentation/layers/imagery/", "/documentation/layers/3d/", "/documentation/layers/animation/"] },
+  { "zh": "组件", "en": "Components", "routes": ["/documentation/components/"] },
+  { "zh": "进阶使用", "en": "Advanced usage", "routes": ["/documentation/advanced/picking/", "/documentation/advanced/layer-spec/"] },
+  { "zh": "API 参考", "en": "API reference", "routes": ["/api/", "/api/map/", "/api/layers/", "/api/components/"] },
+  { "zh": "其他", "en": "More", "routes": ["/documentation/migration/", "/documentation/faq/"] }
+]

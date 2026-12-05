@@ -1,0 +1,39 @@
+# 内置视图与底图
+
+`Map` 的 `map` 选项决定坐标怎样投影、地图怎样移动，以及图层后面是否有底图。
+
+## 选择视图
+
+| `map` 输入 | 适合用来做什么 | 坐标 |
+| --- | --- | --- |
+| `{ type: 'none' }`，也可省略 `map` | 查看经纬度数据，或只渲染自己的图层 | `[经度, 纬度]`，Web 墨卡托视图 |
+| `{ type: 'simple' }` | 绘制室内平面图、展位图或其他本地坐标数据 | `[x, y]`，X 向右、Y 向上 |
+| `{ type: 'globe' }` | 查看洲际路线或全球分布 | `[经度, 纬度]`，投影到球面 |
+| 底图工厂或已有实例 | 叠加在已有的街道、影像或地形底图上 | 采用底图 SDK 的坐标约定 |
+| 自定义 `CameraProvider` | 将 L7 与已有的相机状态同步 | 由提供者决定，默认使用 Web 墨卡托 |
+
+三种内置视图都接受 `center`、`zoom`、`bearing` 和 `pitch`，支持拖动和滚轮缩放。`none` 默认以 `[0, 0]` 为中心，缩放级别为 `3`。`simple` 和 `globe` 的默认缩放级别为 `0`。
+
+## 用平面坐标绘制室内图
+
+```javascript
+import { Map } from '@antv/l7';
+
+const map = new Map({
+  container: 'map',
+  map: { type: 'simple' },
+});
+
+await map.ready;
+map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
+```
+
+把房间轮廓的平面坐标填进 [GeoJSON 多边形](/documentation/data/)即可绘制。`simple` 在 `zoom: 0` 时，一个坐标单位对应一个 CSS 像素。如果数据来自 Y 轴向下的图片，可先把 Y 转成向上的坐标，例如 `y = imageHeight - y`。
+
+## 固定经度范围
+
+`none` 默认把经度投影到离视图中心最近的世界副本，便于跨越 ±180°。若要画一张固定世界范围的地图，设置 `wrapLongitude: false`，并在日期变更线处拆分跨线几何。此选项用于 `none`。
+
+需要道路和地名时，继续看[接入底图服务](/documentation/basemaps/providers/)。设置初始视野、将点位换算成像素，参见[相机与坐标转换](/documentation/basemaps/camera/)。
+
+对应的在线示例见[平面坐标系](/examples/floor-plan/)和[交互式地球](/examples/globe/)。

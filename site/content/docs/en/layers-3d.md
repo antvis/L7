@@ -1,0 +1,37 @@
+# 3D layers
+
+Use columns or extruded polygons to represent values with height. For ground surfaces, real objects, and surveyed points, use terrain, models, or point clouds.
+
+## Columns and extruded polygons
+
+`column` draws a square column at each `Point`. `getElevation` sets its height, defaulting to 100 meters. `getRadius` is the half-width, defaulting to 50 meters. `getFillColor` sets its color. To extrude a building footprint, use `getElevation` on a [`polygon`](/documentation/layers/vector/) layer.
+
+```javascript
+await map.ready;
+map.setPitch(45);
+await map.addLayer({
+  id: 'visit-columns',
+  type: 'column',
+  data: points,
+  getElevation: ({ properties }) => Number(properties.visits) * 5,
+  getRadius: 35,
+  getFillColor: '#1677ff',
+});
+```
+
+The example uses `points` from the [GeoJSON guide](/documentation/data/). Pitching the camera reveals the sides. Choose a height scale that fits your data.
+
+## Terrain
+
+`terrain` accepts a WGS84 elevation COG URL or `{ bounds, width, height, elevations }` as `data`. Supply `elevations` in meters, one row at a time from north to south and west to east within each row. The array has `width * height` values. `elevationScale` defaults to 1. `maxSize` defaults to 128 and caps the long side when sampling a COG.
+
+Use `image` to drape imagery of the same area, or `color` for a solid mesh. The texture can be a URL or decoded `{ width, height, pixels }` RGBA data. Ordinary vector overlays keep their own coordinates and heights.
+
+## Models and point clouds
+
+| `type` | Input and location | Display options |
+| --- | --- | --- |
+| `model` | glTF or GLB URL or a triangle mesh. `coordinates` is `[longitude, latitude, altitude?]`. | `scale` gives meters per model unit, optionally per axis. `rotation` gives local XYZ rotation in degrees. `animation` loops a named clip from the model. |
+| `point-cloud` | PLY, LAS, LAZ URL or `{ positions, colors? }`, with the same `coordinates` anchor. | `pointSize` is the diameter, defaulting to 2 CSS pixels. `color` is used when no point colors are provided. `lod: true` draws fewer points at a distance. |
+
+For in-memory point clouds, flatten local east, north, and up meter offsets into XYZ `positions`. Optional `colors` contains per-point RGB or RGBA channels from 0 to 255. When loading a point-cloud file, L7 recenters XY on the file’s bounds and uses the lowest Z as the base. Use the geographic position of that local origin as `coordinates`. See [data formats](/documentation/data/formats/) and the [layer API](/api/layers/) for more about inputs.
