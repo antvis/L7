@@ -325,7 +325,13 @@ describe.sequential('visual regression', () => {
         return map;
       }, l7);
       const scale = probe.locator('.l7-scale');
+      const label = scale.locator('.l7-scale-label');
+      const labelDirection = () => label.evaluate((element) => {
+        const { writingMode, textOrientation, transform } = getComputedStyle(element);
+        return [writingMode, textOrientation, transform];
+      });
       expect(await scale.textContent()).toBe('100 m');
+      expect(await labelDirection()).toEqual(['horizontal-tb', 'mixed', 'none']);
       const box = (await scale.boundingBox())!;
       expect(box.x).toBeCloseTo(10);
       expect(box.y + box.height).toBeCloseTo(290);
@@ -339,10 +345,35 @@ describe.sequential('visual regression', () => {
       const updatedBox = (await scale.boundingBox())!;
       expect(updatedBox.x + updatedBox.width).toBeCloseTo(395);
       expect(updatedBox.y).toBeCloseTo(5);
+      expect(await scale.evaluate((element) => getComputedStyle(element).borderBottomWidth)).toBe('0px');
+      expect(await labelDirection()).toEqual(['horizontal-tb', 'mixed', 'none']);
+      await map.evaluate(async (map) => {
+        await map.updateComponent('scale', { position: 'right-top' });
+      });
+      const rightBox = (await scale.boundingBox())!;
+      expect(rightBox.x + rightBox.width).toBeCloseTo(395);
+      expect(rightBox.y).toBeCloseTo(5);
+      expect(rightBox.height).toBeCloseTo(updatedBox.width);
+      expect(await scale.evaluate((element) => getComputedStyle(element, '::before').borderRightWidth)).toBe('1px');
+      expect(await labelDirection()).toEqual(['vertical-rl', 'sideways', 'none']);
+      await map.evaluate(async (map) => {
+        await map.updateComponent('scale', { position: 'left-bottom', offsetX: 10, offsetY: -10 });
+      });
+      const leftBox = (await scale.boundingBox())!;
+      expect(leftBox.x).toBeCloseTo(10);
+      expect(leftBox.y + leftBox.height).toBeCloseTo(290);
+      expect(leftBox.height).toBeCloseTo(rightBox.height);
+      expect(await scale.textContent()).toBe('100 ft');
+      expect(await scale.evaluate((element) => getComputedStyle(element, '::before').borderLeftWidth)).toBe('1px');
+      expect(await labelDirection()).toEqual(['vertical-rl', 'sideways', 'matrix(-1, 0, 0, -1, 0, 0)']);
       await map.evaluate(async (map) => { await map.updateComponent('scale', { visible: false }); });
       expect(await scale.isVisible()).toBe(false);
       await map.evaluate(async (map) => { await map.updateComponent('scale', { visible: true }); });
       expect(await scale.isVisible()).toBe(true);
+      await map.evaluate(async (map) => { await map.updateComponent('scale', { position: 'bottom-left' }); });
+      expect((await scale.boundingBox())!.width).toBeCloseTo(updatedBox.width);
+      expect(await scale.evaluate((element) => getComputedStyle(element).borderTopWidth)).toBe('0px');
+      expect(await labelDirection()).toEqual(['horizontal-tb', 'mixed', 'none']);
       expect(await map.evaluate((map) => map.removeComponent('scale'))).toBe(true);
       expect(await scale.count()).toBe(0);
       await map.evaluate((map) => map.destroy());

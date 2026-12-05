@@ -1,0 +1,22 @@
+# 从 L7 2.x 迁移
+
+3.0 使用 `Map` 管理视角、图层和组件。建议先用一份小数据迁移点或面图层，跑通渲染和交互，再逐一接回其他能力。
+
+## 常见写法对照
+
+| 2.x | 3.0 |
+| --- | --- |
+| `new Scene({ id, map })` | `new Map({ container, map })`，参见[快速开始](/documentation/quickstart/)。 |
+| `scene.on('loaded', callback)` | 等待 `map.ready` 再操作相机。`map.addLayer` 和 `map.addComponent` 会等待地图初始化。 |
+| `new PointLayer().source(...).shape(...).size(...).color(...)` | `await map.addLayer({ id, type: 'point', data, getRadius, getFillColor })`。不同几何和样式看[图层总览](/documentation/layers/)。 |
+| `source(data, { parser: ... })` | 按[数据指南](/documentation/data/)先准备输入。CSV 和普通 JSON 行可先转换为 GeoJSON。 |
+| `layer.setData(...)`、`layer.hide()`、`layer.show()` | 配置式图层通过 ID 调用 `map.setData(id, data)` 或 `map.updateLayer(id, { visible })`。 |
+| `layer.on('click', handler)` | 用 `onClick` 和 `onHover` 配置[拾取交互](/documentation/advanced/picking/)。 |
+| 底图适配类 | 按[底图服务](/documentation/basemaps/providers/)传入原 SDK 实例或创建实例的工厂。 |
+| `scene.addPopup(...)`、`scene.addControl(...)` | 使用 `map.addComponent`，参见[地图组件](/documentation/components/)。 |
+
+## 上线前核对
+
+先核对容器尺寸和坐标基准，再比较图层颜色、大小及透明度。需要设置图层顺序时，按预期顺序添加，样式更新会保留该顺序。框架组件卸载时调用 `map.destroy()`。使用外部底图 SDK 时，按应用的生命周期处理底图实例。
+
+2.x 里的图例、DOM 标记、链式样式和部分图层效果需要逐项评估。仍依赖这些功能的页面，可继续使用 [2.x 文档](https://l7.antv.antgroup.com/)。迁移时以 [3.0 的公开接口](/api/)和[图层选项](/api/layers/)为准。

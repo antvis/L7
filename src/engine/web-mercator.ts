@@ -15,7 +15,7 @@ export class WebMercatorViewport {
   private readonly camera: CameraState;
   private readonly viewport: MathViewport;
 
-  constructor(camera: CameraState, width: number, height: number, dpr = 1) {
+  constructor(camera: CameraState, width: number, height: number, dpr = 1, readonly wrapLongitude = true) {
     this.camera = camera;
     this.width = width;
     this.height = height;
@@ -67,8 +67,9 @@ export class WebMercatorViewport {
   }
 
   project(lngLat: [number, number]): [number, number] {
-    const longitude =
-      lngLat[0] - Math.round((lngLat[0] - this.camera.longitude) / 360) * 360;
+    const longitude = this.wrapLongitude
+      ? lngLat[0] - Math.round((lngLat[0] - this.camera.longitude) / 360) * 360
+      : lngLat[0];
     const [x, y] = this.viewport.project([
       longitude,
       Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, lngLat[1])),

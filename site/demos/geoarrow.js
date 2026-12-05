@@ -1,0 +1,61 @@
+import { Map, tableFromGeoJSON } from '@antv/l7';
+
+const locations = [
+  [-9.14, 38.72, 12],
+  [-0.13, 51.51, 20],
+  [2.35, 48.86, 23],
+  [4.90, 52.37, 12],
+  [-3.70, 40.42, 17],
+  [2.17, 41.39, 15],
+  [13.41, 52.52, 19],
+  [12.50, 41.90, 16],
+  [16.37, 48.21, 11],
+  [19.04, 47.50, 9],
+  [21.01, 52.23, 12],
+  [18.07, 59.33, 13],
+  [23.73, 37.98, 15],
+  [28.98, 41.01, 26],
+  [24.94, 60.17, 8],
+  [10.75, 59.91, 9],
+];
+
+const data = tableFromGeoJSON({
+  type: 'FeatureCollection',
+  features: locations.map(([longitude, latitude, value]) => ({
+    type: 'Feature',
+    geometry: { type: 'Point', coordinates: [longitude, latitude] },
+    properties: { value },
+  })),
+});
+
+const map = new Map({
+  container: 'map',
+  map: { type: 'none', wrapLongitude: false },
+});
+await map.ready;
+map.fitBounds(
+  [
+    [-15, 33],
+    [34, 64],
+  ],
+  { padding: 18 },
+);
+
+await map.addLayer({
+  id: 'land',
+  type: 'polygon',
+  data: 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_110m_land.geojson',
+  getFillColor: '#233945',
+});
+
+await map.addLayer({
+  id: 'locations',
+  type: 'point',
+  data,
+  getRadius: {
+    field: 'value',
+    scale: { type: 'sqrt', domain: [8, 26], range: [7, 22] },
+  },
+  getFillColor: '#f4be74',
+  opacity: 0.82,
+});

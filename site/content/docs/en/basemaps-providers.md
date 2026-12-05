@@ -1,0 +1,43 @@
+# Basemap providers
+
+L7 draws application layers above the basemap and follows its center, zoom, bearing, and pitch. Your application manages the basemap style, credentials, and SDK lifecycle.
+
+## MapLibre GL
+
+Run `npm install maplibre-gl`. In the [quick start](/documentation/quickstart/) container, replace `new Map(…)` with the code below. The factory receives the HTML container from L7 and returns an SDK instance.
+
+```javascript
+import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+
+const map = new Map({
+  container: 'map',
+  map: (container) => new MapLibreMap({
+    container,
+    style: 'https://demotiles.maplibre.org/style.json',
+    center: [120.148, 30.249],
+    zoom: 5,
+  }),
+});
+```
+
+A MapLibre style includes tile sources, style layers, and labels. For an offline or internal basemap, configure your own XYZ tiles as an SDK `raster` source. To overlay tiles as application data, use an L7 [tile layer](/documentation/layers/imagery/).
+
+## Mapbox GL, Tianditu, and AMap
+
+| Service | Setup |
+| --- | --- |
+| Mapbox GL JS | Install `mapbox-gl` and import its CSS. Use its `Map` constructor in the factory above and pass your `accessToken` and `style`. |
+| Tianditu | Use the MapLibre factory above and set `style` to `tdtStyle(token, 'vector')`. Import `tdtStyle` from `@antv/l7`. The `vector`, `image`, and `terrain` presets each include their labels. |
+| AMap | Follow the SDK’s loading and credential setup. Use an async factory such as `async (container) => { const AMap = await loadAMap(); return new AMap.Map(container, options); }`, with `loadAMap` supplied by your app. Configure the SDK’s 3D mode for tilted views. |
+
+AMap uses GCJ-02. Check the coordinate system of your data before overlaying it in China. For an equivalent view, the AMap SDK reports a zoom level one higher than L7, so SDK `zoom: 12` corresponds to `map.getZoom() === 11`.
+
+## Reuse an existing basemap
+
+If your SDK map is already mounted, use `new Map({ map: existingMap })`. L7 gets its container from the instance. With a factory, use `map.instance` after `map.ready` resolves to access the SDK map. When removing both maps, call `map.destroy()` first and then use the SDK’s teardown method. If the basemap should stay on the page, only destroy the L7 overlay.
+
+See the [Map API](/api/map/) and [camera guide](/documentation/basemaps/camera/) for camera methods.
+
+For a runnable tile style, see the [XYZ raster basemap example](/examples/xyz/).

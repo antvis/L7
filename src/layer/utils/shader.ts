@@ -6,6 +6,7 @@ import type { RenderViewport, Viewport } from '../../engine';
 export const PROJECT_GLSL = /* glsl */ `
 uniform mat4 u_view_projection;
 uniform float u_center_world_x;
+uniform bool u_wrap_longitude;
 uniform float u_units_per_meter;
 uniform vec2 u_viewport;
 uniform float u_dpr;
@@ -23,7 +24,7 @@ vec3 worldPosition(vec2 pos, float elevation) {
   float x = (pos.x / 360.0 + 0.5) * 512.0;
   float y = (0.5 + asinh(tan(radians(latitude))) / 6.283185307179586) * 512.0;
 #ifndef PROJECT_UNWRAPPED
-  x -= floor((x - u_center_world_x) / 512.0 + 0.5) * 512.0;
+  if (u_wrap_longitude) x -= floor((x - u_center_world_x) / 512.0 + 0.5) * 512.0;
 #endif
   return vec3(x, y, elevation * u_units_per_meter);
 }
@@ -74,6 +75,7 @@ export function projectionUniforms(
   return {
     u_view_projection: vp.viewProjectionMatrix,
     u_center_world_x: vp.centerWorld[0],
+    u_wrap_longitude: vp.wrapLongitude !== false,
     u_units_per_meter: vp.unitsPerMeter,
     u_viewport: [vp.width, vp.height],
     u_dpr: vp.dpr,

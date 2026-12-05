@@ -1,0 +1,103 @@
+import { javascript } from '@codemirror/lang-javascript';
+import { oneDark } from '@codemirror/theme-one-dark';
+import { EditorView, minimalSetup } from 'codemirror';
+import { exampleCopy } from '../content/examples.mjs';
+import type { Locale } from '../content/navigation.mjs';
+import { createExampleDocument } from './example-frame';
+
+export async function mountExampleEditor(locale: Locale): Promise<void> {
+  const t = exampleCopy[locale];
+  const frame = document.querySelector<HTMLIFrameElement>('[data-example-frame]')!;
+  const poster = document.querySelector<HTMLImageElement>('[data-example-poster]')!;
+  const status = document.querySelector<HTMLElement>('[data-example-status]')!;
+  const editor = document.querySelector<HTMLElement>('#example-editor')!;
+  const source = document.querySelector<HTMLElement>('#example-source')!;
+  const code = document.querySelector<HTMLElement>('[data-example-source]')!;
+  const original = code.textContent!;
+  const feedback = document.querySelector<HTMLOutputElement>('[data-example-feedback]')!;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-example-code]')!;
+  const label = toggle.querySelector('span')!;
+  const copy = document.querySelector<HTMLButtonElement>('[data-example-copy]')!;
+  const runButton = document.querySelector<HTMLButtonElement>('[data-example-run]')!;
+  const reset = document.querySelector<HTMLButtonElement>('[data-example-reset]')!;
+  const switcher = document.querySelector<HTMLButtonElement>('.example-switcher')!;
+  const preview = { background: frame.dataset.background!, attribution: frame.dataset.attribution };
+  let view: EditorView | undefined;
+  const currentSource = () => view?.state.doc.toString() ?? original;
+
+  toggle.addEventListener('click', () => {
+    editor.hidden = !editor.hidden;
+    toggle.setAttribute('aria-expanded', String(!editor.hidden));
+    label.textContent = editor.hidden ? t.showCode : t.hideCode;
+    if (!editor.hidden && !view) {
+      view = new EditorView({
+        parent: source,
+        doc: original,
+        extensions: [
+          minimalSetup,
+          javascript(),
+          oneDark,
+          EditorView.lineWrapping,
+          EditorView.contentAttributes.of({ 'aria-labelledby': 'example-editor-filename' }),
+          EditorView.updateListener.of((update) => {
+            if (update.docChanged) feedback.textContent = t.editing;
+          }),
+        ],
+      });
+      code.closest('pre')!.hidden = true;
+    }
+  });
+  toggle.hidden = false;
+
+  switcher.addEventListener('click', () => {
+    switcher.setAttribute('aria-expanded', String(switcher.getAttribute('aria-expanded') !== 'true'));
+  });
+  switcher.setAttribute('aria-expanded', 'false');
+  switcher.hidden = false;
+
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(currentSource());
+      feedback.textContent = t.copied;
+    } catch {
+      view?.focus();
+      view?.dispatch({ selection: { anchor: 0, head: view.state.doc.length } });
+      feedback.textContent = t.manualCopy;
+    }
+  });
+
+  status.textContent = t.loading;
+  status.hidden = false;
+  try {
+    const { engineSource } = await import('virtual:l7-example-engine');
+    runButton.disabled = reset.disabled = false;
+    let run = 0;
+    const load = () => {
+      status.textContent = t.loading;
+      status.hidden = false;
+      feedback.textContent = '';
+      frame.srcdoc = createExampleDocument(currentSource(), engineSource, ++run, preview);
+    };
+    window.addEventListener('message', (event) => {
+      if (event.source !== frame.contentWindow || event.data?.type !== 'l7-example' || event.data.run !== run) return;
+      if (event.data.status === 'error' && typeof event.data.message === 'string') {
+        status.textContent = `${t.error} · ${event.data.message}`;
+        status.hidden = false;
+        feedback.textContent = status.textContent;
+      } else if (event.data.status === 'ready') {
+        poster.hidden = true;
+        frame.removeAttribute('tabindex');
+        status.hidden = true;
+        feedback.textContent = t.loaded;
+      }
+    });
+    runButton.addEventListener('click', load);
+    reset.addEventListener('click', () => {
+      view?.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: original } });
+      load();
+    });
+    load();
+  } catch (error) {
+    status.textContent = `${t.error} · ${error instanceof Error ? error.message : String(error)}`;
+  }
+}

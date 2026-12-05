@@ -22,6 +22,7 @@ export interface Viewport {
 
 export interface RenderViewport extends Viewport {
   readonly zoom: number;
+  readonly wrapLongitude?: boolean;
   readonly viewProjectionMatrix: number[];
   readonly centerWorld: number[];
   readonly unitsPerMeter: number;

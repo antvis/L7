@@ -1,0 +1,37 @@
+# 三维图层
+
+用高度表达统计量时，选择柱体或挤出面。需要描绘地表起伏、真实物体或实测点位时，可用地形、模型和点云。
+
+## 柱体和挤出面
+
+`column` 在每个 `Point` 上画一个方柱。`getElevation` 是高度，默认 100 米。`getRadius` 是半宽，默认 50 米。用 `getFillColor` 设置颜色。想用建筑轮廓作为底面时，在 [`polygon`](/documentation/layers/vector/) 中使用 `getElevation`。
+
+```javascript
+await map.ready;
+map.setPitch(45);
+await map.addLayer({
+  id: 'visit-columns',
+  type: 'column',
+  data: points,
+  getElevation: ({ properties }) => Number(properties.visits) * 5,
+  getRadius: 35,
+  getFillColor: '#1677ff',
+});
+```
+
+示例中的 `points` 来自 [GeoJSON 指南](/documentation/data/)。提高俯仰角后能看到侧面。按实际业务选择合适的数值到高度的换算关系。
+
+## 地形
+
+`terrain` 的 `data` 可传 WGS84 高程 COG 地址，也可传 `{ bounds, width, height, elevations }`。`elevations` 按行从北到南、每行从西到东排列，单位是米，长度为 `width * height`。`elevationScale` 默认 1。`maxSize` 默认 128，限制从 COG 采样的最大边长。
+
+可以用 `image` 给地形贴上同一区域的图片，或用 `color` 显示单色网格。贴图可以是 URL，或 `{ width, height, pixels }` 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。
+
+## 模型与点云
+
+| `type` | 数据与定位 | 显示选项 |
+| --- | --- | --- |
+| `model` | glTF、GLB URL 或三角网格，`coordinates` 为 `[经度, 纬度, 高度?]` | `scale` 指每模型单位对应的米数，可分 XYZ 三轴。`rotation` 按模型 XYZ 轴给度数。`animation` 可循环播放模型中对应名称的动画。 |
+| `point-cloud` | PLY、LAS、LAZ URL 或 `{ positions, colors? }`，同样用 `coordinates` 定位 | `pointSize` 是直径，默认 2 CSS 像素。`color` 用作没有逐点颜色时的颜色。`lod: true` 随视距减少绘制的点数。 |
+
+对于内存点云，`positions` 是相对于锚点的东、北、上三个方向的米制坐标，按 XYZ 顺序展平；`colors` 可以是逐点 RGB 或 RGBA，通道值 0 到 255。读取点云文件时，L7 会把 XY 平移至文件范围中心，并以最低 Z 为基准，`coordinates` 应填该局部原点的地理位置。更多输入约定见[数据格式](/documentation/data/formats/)和[图层 API](/api/layers/)。

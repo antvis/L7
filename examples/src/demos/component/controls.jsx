@@ -35,10 +35,11 @@ export function ControlsDemo() {
         return;
       }
       map = new Map({ map: basemap });
-      await map.addComponent({
-        id: 'scale', type: 'scale', position: 'bottom-left',
-        offsetX: 12, offsetY: -28, maxWidth: 120, unit: 'metric',
-      });
+      const scaleOptions = {
+        visible: true, position: 'bottom-left', offsetX: inset, offsetY: -bottomInset,
+        maxWidth: 120, unit: 'metric',
+      };
+      const scale = await map.addComponent({ id: 'scale', type: 'scale', ...scaleOptions });
       if (disposed) return;
       const placement = { visible: true, position: 'right-top', offsetX: -inset, offsetY: inset };
       panel = createLayerPanel(container.parentElement, map, () => ({
@@ -46,6 +47,17 @@ export function ControlsDemo() {
       }), '控件配置');
       const { gui } = panel;
       gui.domElement.classList.add('demo-control-panel');
+      const placePanel = () => {
+        const preferredSide = placement.position.includes('left') ? 'right' : 'left';
+        const { position } = scaleOptions;
+        const scaleAtSideCenter = position === preferredSide;
+        const side = scaleAtSideCenter ? (preferredSide === 'left' ? 'right' : 'left') : preferredSide;
+        const scaleAtPanelCorner = position.includes(side) && position.includes('top');
+        const moveDown = scaleAtSideCenter
+          ? !placement.position.includes('bottom')
+          : scaleAtPanelCorner || (placement.position === 'top' && !position.includes('bottom'));
+        gui.domElement.dataset.side = moveDown ? (side === 'left' ? 'bottom' : 'bottom-right') : side;
+      };
       gui.add(placement, 'visible').name('显示控件');
       const position = gui.add(placement, 'position', positions).name('方位');
       const offsetX = gui.add(placement, 'offsetX').step(1).name('X 偏移');
@@ -56,7 +68,25 @@ export function ControlsDemo() {
         placement.offsetY = value.includes('top') ? inset : value.includes('bottom') ? -bottomInset : 0;
         offsetX.updateDisplay();
         offsetY.updateDisplay();
-        gui.domElement.dataset.side = left ? 'right' : value === 'top' ? 'bottom' : 'left';
+        placePanel();
+      });
+
+      const scalePanel = gui.addFolder('比例尺');
+      scalePanel.add(scaleOptions, 'visible').name('显示比例尺');
+      scalePanel.add(scaleOptions, 'unit', { 公制: 'metric', 英制: 'imperial' }).name('单位');
+      scalePanel.add(scaleOptions, 'maxWidth').min(1).step(1).name('最大长度（px）');
+      scalePanel.add(scaleOptions, 'position', positions).name('方位');
+      const scaleOffsetX = scalePanel.add(scaleOptions, 'offsetX').step(1).name('X 偏移');
+      const scaleOffsetY = scalePanel.add(scaleOptions, 'offsetY').step(1).name('Y 偏移');
+      scalePanel.onChange(({ property, value }) => {
+        if (property === 'position') {
+          scaleOptions.offsetX = value.includes('left') ? inset : value.includes('right') ? -inset : 0;
+          scaleOptions.offsetY = value.includes('top') ? inset : value.includes('bottom') ? -bottomInset : 0;
+          scaleOffsetX.updateDisplay();
+          scaleOffsetY.updateDisplay();
+          placePanel();
+        }
+        scale.update(scaleOptions);
       });
     };
 
