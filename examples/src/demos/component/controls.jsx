@@ -12,7 +12,7 @@ const positions = {
 };
 const buttons = [
   ['zoom-in', 'zoom-out'],
-  ['reset-view', 'fullscreen'],
+  ['reset-view'],
   [{ id: 'shanghai', icon: '⌖', label: '定位到上海', onClick: ({ map }) => map.setCenter([121.47, 31.23]) }],
 ];
 const inset = 12;

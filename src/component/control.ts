@@ -8,7 +8,7 @@ export type ControlPosition =
   | 'left-top' | 'left' | 'left-bottom'
   | 'right-top' | 'right' | 'right-bottom';
 
-export type BuiltInControlButton = 'zoom-in' | 'zoom-out' | 'reset-view' | 'fullscreen';
+export type BuiltInControlButton = 'zoom-in' | 'zoom-out' | 'reset-view';
 
 export interface CustomControlButton {
   id: string;
@@ -146,7 +146,7 @@ export class Control implements ControlComponent {
     symbol.append(icon);
     button.append(symbol);
 
-    builtIn?.setup?.(button, signal);
+    builtIn?.setup?.(button);
     button.addEventListener('click', (event) => {
       definition.onClick({ map: this.map, event });
     }, { signal });

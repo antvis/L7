@@ -11,7 +11,7 @@ export const componentStyles = `
 .l7-control-host[data-direction='vertical'] .l7-control-button + .l7-control-button {
   border-left: 0; border-top: 1px solid #e7ebf0; }
 .l7-control-button:hover { background: #f1f5f9; }
-.l7-control-button:active, .l7-control-button[aria-pressed='true'] { background: #e2e8f0; }
+.l7-control-button:active { background: #e2e8f0; }
 .l7-control-button:focus-visible { outline: 2px solid #1764d5; outline-offset: -2px; }
 .l7-control-button:disabled { opacity: 0.5; cursor: default; }
 .l7-control-reset-icon { box-sizing: border-box; width: 13px; height: 13px; border: 1px solid currentColor;
