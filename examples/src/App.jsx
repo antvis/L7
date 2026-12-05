@@ -32,6 +32,7 @@ import {
   TerrainDemo,
   ModelDemo,
   ControlsDemo,
+  PopupDemo,
 } from './demos/index.js';
 
 const DEMOS = [
@@ -67,6 +68,7 @@ const DEMOS = [
   { hash: '#/terrain', label: 'terrain', group: '图层', Component: TerrainDemo },
   { hash: '#/model', label: 'model', group: '图层', Component: ModelDemo },
   { hash: '#/controls', label: '地图控件', group: '组件', Component: ControlsDemo },
+  { hash: '#/popup', label: '弹窗', group: '组件', Component: PopupDemo },
 ];
 
 export function App() {

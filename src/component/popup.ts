@@ -27,6 +27,7 @@ export class Popup implements PopupComponent {
   private readonly host = document.createElement('div');
   private readonly content = document.createElement('div');
   private readonly close = document.createElement('button');
+  private readonly events = new AbortController();
 
   constructor(private readonly map: Map, overlay: HTMLElement, config: PopupConfig) {
     this.id = config.id;
@@ -37,7 +38,7 @@ export class Popup implements PopupComponent {
     this.close.type = 'button';
     this.close.setAttribute('aria-label', '关闭弹窗');
     this.close.textContent = '×';
-    this.close.addEventListener('click', () => this.update({ visible: false }));
+    this.close.addEventListener('click', () => this.update({ visible: false }), { signal: this.events.signal });
     this.host.append(this.content, this.close);
     overlay.append(this.host);
     this.setContent();
@@ -67,6 +68,7 @@ export class Popup implements PopupComponent {
   }
 
   destroy(): void {
+    this.events.abort();
     this.host.remove();
   }
 

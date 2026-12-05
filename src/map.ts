@@ -131,6 +131,7 @@ export class Map {
 
   async addComponent(config: ControlConfig): Promise<ControlComponent>;
   async addComponent(config: PopupConfig): Promise<PopupComponent>;
+  async addComponent(config: ControlConfig | PopupConfig): Promise<ControlComponent | PopupComponent>;
   async addComponent(config: ControlConfig | PopupConfig): Promise<ControlComponent | PopupComponent> {
     await this.readyPromise;
     if (this.destroyed) throw new Error('[l7] Map 已销毁，不能添加组件');
