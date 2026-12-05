@@ -205,6 +205,7 @@ describe.sequential('visual regression', () => {
       expect(await container.locator('.l7-control-host canvas').count()).toBe(0);
       expect(await group.locator('button').evaluateAll((buttons) => buttons.map((button) => button.dataset.action)))
         .toEqual(['fullscreen', 'zoom-in', 'zoom-out', 'reset-view', 'city']);
+      expect(await group.locator('[data-action="reset-view"] .l7-control-reset-icon').count()).toBe(1);
       const groups = group.locator('.l7-control-group');
       expect(await groups.count()).toBe(2);
       const anchors = [
@@ -258,11 +259,16 @@ describe.sequential('visual regression', () => {
 
       await map.evaluate(async (map) => { await map.updateComponent('tools', { visible: false }); });
       await group.waitFor({ state: 'hidden' });
-      await map.evaluate(async (map) => {
+      const oldFullscreenState = await map.evaluate(async (map) => {
         const oldButton = document.querySelector<HTMLButtonElement>('[data-action="zoom-in"]')!;
+        const oldFullscreen = document.querySelector<HTMLButtonElement>('[data-action="fullscreen"]')!;
         await map.updateComponent('tools', { visible: true, buttons: undefined });
         oldButton.click();
+        oldFullscreen.setAttribute('aria-pressed', 'detached');
+        document.dispatchEvent(new Event('fullscreenchange'));
+        return oldFullscreen.getAttribute('aria-pressed');
       });
+      expect(oldFullscreenState).toBe('detached');
       expect(await map.evaluate((map) => map.getZoom())).toBe(3);
       expect(await groups.count()).toBe(1);
       expect(await group.getByRole('button').count()).toBe(2);
@@ -273,6 +279,52 @@ describe.sequential('visual regression', () => {
       expect(await map.evaluate((map) => map.getComponent('tools'))).toBeUndefined();
       await map.evaluate((map) => map.destroy());
       expect(await container.locator('.l7-ui').count()).toBe(0);
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('disables camera buttons for a read-only provider', async () => {
+    const probe = await browser.newPage();
+    try {
+      const url = `${baseUrl}/readonly-control-test`;
+      await probe.route(url, (route) => route.fulfill({
+        contentType: 'text/html',
+        body: '<div id="map" style="width:420px;height:300px"></div>',
+      }));
+      await probe.goto(url);
+      const modulePath = fileURLToPath(new URL('../../src/index.ts', import.meta.url));
+      const l7 = await probe.evaluateHandle<typeof import('../../src')>(
+        `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
+      );
+      const map = await probe.evaluateHandle(async ({ Map }) => {
+        const map = new Map({
+          container: 'map',
+          map: {
+            getCameraState: () => ({ longitude: 0, latitude: 0, zoom: 3, bearing: 0, pitch: 0 }),
+            onCameraChange: () => {},
+            offCameraChange: () => {},
+          },
+        });
+        await map.addComponent({
+          id: 'tools', type: 'control',
+          buttons: ['zoom-in', 'zoom-out', 'reset-view', 'fullscreen', {
+            id: 'reset-view', label: 'custom', icon: 'C',
+            onClick: ({ map }) => { map.getContainer().dataset.custom = 'clicked'; },
+          }],
+        });
+        return map;
+      }, l7);
+      const group = probe.getByRole('group', { name: '地图控件' });
+      for (const name of ['放大地图', '缩小地图', '重置视角']) {
+        expect(await group.getByRole('button', { name }).isDisabled()).toBe(true);
+      }
+      expect(await group.getByRole('button', { name: '全屏地图' }).isEnabled())
+        .toBe(await probe.evaluate(() => document.fullscreenEnabled));
+      expect(await group.getByRole('button', { name: 'custom' }).locator('.l7-control-reset-icon').count()).toBe(0);
+      await group.getByRole('button', { name: 'custom' }).click();
+      expect(await probe.locator('#map').getAttribute('data-custom')).toBe('clicked');
+      await map.evaluate((map) => map.destroy());
     } finally {
       await probe.close();
     }
