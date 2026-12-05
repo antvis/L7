@@ -1,4 +1,4 @@
-import { html } from '@codemirror/lang-html';
+import { javascript } from '@codemirror/lang-javascript';
 import { oneDark } from '@codemirror/theme-one-dark';
 import { EditorView, minimalSetup } from 'codemirror';
 import { exampleCopy } from '../content/examples.mjs';
@@ -21,6 +21,7 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
   const runButton = document.querySelector<HTMLButtonElement>('[data-example-run]')!;
   const reset = document.querySelector<HTMLButtonElement>('[data-example-reset]')!;
   const switcher = document.querySelector<HTMLButtonElement>('.example-switcher')!;
+  const preview = { background: frame.dataset.background!, attribution: frame.dataset.attribution };
   let view: EditorView | undefined;
   const currentSource = () => view?.state.doc.toString() ?? original;
 
@@ -34,7 +35,7 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
         doc: original,
         extensions: [
           minimalSetup,
-          html(),
+          javascript(),
           oneDark,
           EditorView.lineWrapping,
           EditorView.contentAttributes.of({ 'aria-labelledby': 'example-editor-filename' }),
@@ -75,7 +76,7 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
       status.textContent = t.loading;
       status.hidden = false;
       feedback.textContent = '';
-      frame.srcdoc = createExampleDocument(currentSource(), engineSource, ++run);
+      frame.srcdoc = createExampleDocument(currentSource(), engineSource, ++run, preview);
     };
     window.addEventListener('message', (event) => {
       if (event.source !== frame.contentWindow || event.data?.type !== 'l7-example' || event.data.run !== run) return;

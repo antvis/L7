@@ -1,6 +1,29 @@
-export function createExampleDocument(source: string, engine: string, run: number): string {
-  const bootstrap = `<script>
-    (() => {
+export function createExampleDocument(
+  source: string,
+  engine: string,
+  run: number,
+  { background, attribution }: { background: string; attribution?: string },
+): string {
+  const scriptString = (value: string) => JSON.stringify(value).replaceAll('<', '\\u003c');
+
+  return `<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { margin: 0; background: ${background}; }
+    #map { height: 100dvh; }
+    .credits { position: fixed; z-index: 4; bottom: 0; right: 0; padding: 2px 6px;
+      background: #161616d9; color: #ddd; font: 11px system-ui, sans-serif; }
+    .credits a { color: inherit; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  ${attribution ? `<div class="credits">${attribution}</div>` : ''}
+  <script>
+    (async () => {
       const notify = (status, message = '') => parent.postMessage(
         { type: 'l7-example', run: ${run}, status, message }, '*'
       );
@@ -15,19 +38,24 @@ export function createExampleDocument(source: string, engine: string, run: numbe
         }
       }, true);
       addEventListener('unhandledrejection', (event) => reportError(event.reason));
-      addEventListener('load', () => { if (!failed) notify('ready'); });
 
-      const url = URL.createObjectURL(new Blob(
-        [${JSON.stringify(engine).replaceAll('<', '\\u003c')}], { type: 'text/javascript' }
-      ));
+      const moduleUrl = (text) => URL.createObjectURL(new Blob([text], { type: 'text/javascript' }));
       const imports = document.createElement('script');
       imports.type = 'importmap';
-      imports.textContent = JSON.stringify({ imports: { '@antv/l7': url } });
+      imports.textContent = JSON.stringify({ imports: { '@antv/l7': moduleUrl(${scriptString(engine)}) } });
       document.head.append(imports);
+
+      const demo = moduleUrl(${scriptString(source)});
+      try {
+        await import(demo);
+        if (!failed) notify('ready');
+      } catch (error) {
+        reportError(error);
+      } finally {
+        URL.revokeObjectURL(demo);
+      }
     })();
-  </script>`;
-  const head = /<head\b[^>]*>/i;
-  return head.test(source)
-    ? source.replace(head, (tag) => tag + bootstrap)
-    : '<!doctype html>' + bootstrap + source.replace(/^\s*<!doctype[^>]*>/i, '');
+  </script>
+</body>
+</html>`;
 }

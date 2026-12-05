@@ -81,13 +81,13 @@ function detail(locale, example, source) {
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="${title}" data-example-frame tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="${title}" data-example-frame data-background="${example.background}"${example.attribution ? ` data-attribution="${escapeHtml(example.attribution)}"` : ''} tabindex="-1"></iframe>
             <img class="example-map-preview" src="/examples/${example.id}.webp" alt="${title}" fetchpriority="high" data-example-poster>
             <p class="example-map-status" data-example-status role="status" hidden></p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
             <div class="example-editor-toolbar">
-              <span id="example-editor-filename">index.html</span>
+              <span id="example-editor-filename">${example.id}.js</span>
               <div class="example-editor-actions">
                 <button class="example-action" type="button" data-example-reset disabled>${t.reset}</button>
                 <button class="example-action" type="button" data-example-copy>${t.copy}</button>
@@ -165,7 +165,7 @@ export function generateExamples(root) {
   async function render({ locale, example, legacy }, watch) {
     if (legacy) return renderLegacy(locale);
     if (!example) return renderPage(locale, null, origin);
-    const file = resolve(demos, example.id + '.html');
+    const file = resolve(demos, example.id + '.js');
     watch?.(file);
     return renderPage(locale, example, origin, await readFile(file, 'utf8'));
   }
@@ -183,7 +183,7 @@ export function generateExamples(root) {
       },
       configureServer(server) {
         server.watcher.on('change', (file) => {
-          if (file.startsWith(demos + '/') && file.endsWith('.html')) server.ws.send({ type: 'full-reload' });
+          if (file.startsWith(demos + '/') && file.endsWith('.js')) server.ws.send({ type: 'full-reload' });
         });
         server.middlewares.use(async (req, res, next) => {
           if (req.method !== 'GET' && req.method !== 'HEAD') return next();

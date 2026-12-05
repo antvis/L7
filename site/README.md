@@ -2,19 +2,19 @@
 
 ```sh
 cd site
-npm ci
+npm install
 npm run dev
 ```
 
 中文首页位于 `/zh/`，英文首页位于 `/`。`npm run check` 检查 TypeScript，`npm run build` 生成 `dist/`，`npm run preview` 预览构建产物。
 
-页面文案在 `content/index.ts`，共享页面结构在 `utils/`。首页使用当前仓库的 L7 3.0 渲染地图，引擎作为本地依赖安装在 `site/`，更新引擎源码后运行 `npm ci` 重新安装。底图来自 [Natural Earth](https://www.naturalearthdata.com/)。
+页面文案在 `content/index.ts`，共享页面结构在 `utils/`。首页使用当前仓库的 L7 3.0 渲染地图，引擎作为本地依赖安装在 `site/`，更新引擎源码后运行 `npm install` 重新安装。底图来自 [Natural Earth](https://www.naturalearthdata.com/)。
 
 示例目录位于 `/examples/` 和 `/zh/examples/`。每个示例在两种语言下各有一个静态页面，例如 `/examples/arcs/` 和 `/zh/examples/arcs/`。页面 HTML 包含标题、描述和完整源码。生产构建时通过 `L7_SITE_URL` 提供部署站点的域名，可生成绝对地址的 canonical、语言替代链接和分享图片地址。
 
-案例源文件是 `demos/` 下的独立 HTML，官网在隔离 iframe 中运行同一份代码。列表信息在 `content/examples.mjs`，实际渲染截图存放在 `public/examples/`。
+案例源文件是 `demos/` 下的 JavaScript 模块。官网展示和复制同一份源码，运行时在隔离 iframe 中提供 `#map` 容器、预览样式及 `@antv/l7` 模块。列表信息在 `content/examples.mjs`，实际渲染截图存放在 `public/examples/`。
 
-在自己的 Vite 项目中，将任一案例保存为 `index.html`，然后安装已构建的 L7 3.0。部分案例会从公开服务加载地图数据。
+在自己的 Vite 项目中，将示例保存为 JavaScript 入口模块，例如 `main.js`。在页面中提供有实际高度的 `#map` 容器，并安装已构建的 L7 3.0。部分案例会从公开服务加载地图数据，复用 XYZ 瓦片时需在页面上展示 OpenStreetMap、HOT 和 OSM France 的署名。
 
 ```sh
 # L7 仓库根目录
