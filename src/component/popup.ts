@@ -1,4 +1,5 @@
 import type { Map } from '../map';
+import { BaseComponent } from './base';
 
 export interface PopupConfig {
   id: string;
@@ -20,18 +21,13 @@ export interface PopupComponent {
   readonly options: Readonly<PopupConfig>;
 }
 
-export class Popup implements PopupComponent {
-  readonly id: string;
-  readonly type = 'popup';
-  private config: PopupConfig;
-  private readonly host = document.createElement('div');
+export class Popup extends BaseComponent<PopupConfig> implements PopupComponent {
   private readonly content = document.createElement('div');
   private readonly close = document.createElement('button');
   private readonly events = new AbortController();
 
   constructor(private readonly map: Map, overlay: HTMLElement, config: PopupConfig) {
-    this.id = config.id;
-    this.config = { ...config };
+    super(config);
     this.host.className = 'l7-popup';
     this.content.className = 'l7-popup-content';
     this.close.className = 'l7-popup-close';
@@ -45,18 +41,16 @@ export class Popup implements PopupComponent {
     this.place();
   }
 
-  get options(): Readonly<PopupConfig> {
-    return this.config;
-  }
-
-  update(patch: PopupUpdate): void {
-    const previous = this.config;
-    this.config = { ...previous, ...patch, id: this.id, type: this.type };
+  protected onUpdate(previous: PopupConfig): void {
     if (this.config.content !== previous.content) this.setContent();
     this.place();
   }
 
-  place(): void {
+  refresh(): void {
+    this.place();
+  }
+
+  private place(): void {
     const { coordinates, visible = true, closeButton = true, offsetX = 0, offsetY = 0 } = this.config;
     const point = this.map.project(coordinates);
     this.host.hidden = !visible || !point;
@@ -69,7 +63,7 @@ export class Popup implements PopupComponent {
 
   destroy(): void {
     this.events.abort();
-    this.host.remove();
+    super.destroy();
   }
 
   private setContent(): void {

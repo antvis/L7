@@ -1,4 +1,5 @@
 import type { Viewport } from '../engine';
+import { BaseComponent } from './base';
 import type { ControlPosition } from './control';
 import { measureScale, POSITION } from './utils';
 
@@ -25,30 +26,19 @@ export interface ScaleComponent {
   readonly options: Readonly<ScaleConfig>;
 }
 
-export class Scale implements ScaleComponent {
-  readonly id: string;
-  readonly type = 'scale';
-  private config: ScaleConfig;
-  private readonly host = document.createElement('div');
-
+export class Scale extends BaseComponent<ScaleConfig> implements ScaleComponent {
   constructor(overlay: HTMLElement, config: ScaleConfig, private viewport: Viewport) {
-    this.id = config.id;
-    this.config = { ...config };
+    super(config);
     this.host.className = 'l7-scale';
     overlay.append(this.host);
-    this.place(viewport);
+    this.refresh(viewport);
   }
 
-  get options(): Readonly<ScaleConfig> {
-    return this.config;
+  protected onUpdate(): void {
+    this.refresh(this.viewport);
   }
 
-  update(patch: ScaleUpdate): void {
-    this.config = { ...this.config, ...patch, id: this.id, type: this.type };
-    this.place(this.viewport);
-  }
-
-  place(viewport: Viewport): void {
+  refresh(viewport: Viewport): void {
     this.viewport = viewport;
     const { visible = true, position = 'bottom-left', offsetX = 0, offsetY = 0, maxWidth = 100, unit = 'metric' } = this.config;
     const [x, y] = POSITION[position];
@@ -61,9 +51,5 @@ export class Scale implements ScaleComponent {
       this.host.style.width = `${scale.width}px`;
       this.host.textContent = scale.label;
     }
-  }
-
-  destroy(): void {
-    this.host.remove();
   }
 }

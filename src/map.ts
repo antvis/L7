@@ -297,8 +297,7 @@ export class Map {
       : new WebMercatorViewport(this.provider!.getCameraState(), width, height, this.dpr);
     this.viewport = viewport;
     for (const component of this.components.values()) {
-      if (component.type === 'popup') component.place();
-      if (component.type === 'scale') component.place(viewport);
+      component.refresh(viewport);
     }
     renderer.render((renderPass) => {
       if (viewport instanceof GlobeViewport) {

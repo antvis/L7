@@ -1,5 +1,6 @@
 import type { CameraState } from '../engine';
 import type { Map } from '../map';
+import { BaseComponent } from './base';
 import { POSITION } from './utils';
 
 export type ControlPosition =
@@ -44,11 +45,7 @@ export interface ControlComponent {
 
 const DEFAULT_BUTTONS: ControlButtonGroup = ['zoom-in', 'zoom-out'];
 
-export class Control implements ControlComponent {
-  readonly id: string;
-  readonly type = 'control';
-  private config: ControlConfig;
-  private readonly host = document.createElement('div');
+export class Control extends BaseComponent<ControlConfig> implements ControlComponent {
   private readonly toolbar = document.createElement('div');
   private readonly builtInButtons: Record<BuiltInControlButton, CustomControlButton & { iconClass?: string }>;
   private buttonEvents?: AbortController;
@@ -59,8 +56,7 @@ export class Control implements ControlComponent {
     config: ControlConfig,
     initialCamera: CameraState,
   ) {
-    this.id = config.id;
-    this.config = { ...config };
+    super(config);
     this.builtInButtons = {
       'zoom-in': {
         id: 'zoom-in', label: '放大地图', icon: '+',
@@ -85,20 +81,16 @@ export class Control implements ControlComponent {
     overlay.append(this.host);
   }
 
-  get options(): Readonly<ControlConfig> {
-    return this.config;
-  }
-
-  update(patch: ControlUpdate): void {
-    const config: ControlConfig = { ...this.config, ...patch, id: this.id, type: this.type };
-    if (config.buttons !== this.config.buttons) this.setButtons(config.buttons);
-    this.config = config;
-    this.place();
-  }
+  refresh(): void {}
 
   destroy(): void {
     this.buttonEvents?.abort();
-    this.host.remove();
+    super.destroy();
+  }
+
+  protected onUpdate(previous: ControlConfig): void {
+    if (this.config.buttons !== previous.buttons) this.setButtons(this.config.buttons);
+    this.place();
   }
 
   private place(): void {
