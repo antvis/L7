@@ -1,0 +1,47 @@
+site/demos/density.js
+  s_3c5ffffc77f564::t_e0a04dcbc9dc04 3-10,26-29,31-38,45
+  s_3c5ffffc77f564::t_d87bc01e33187d 1-2,11-25,30,39-44,46-54
+site/demos/globe.js
+  s_3c5ffffc77f564::t_e0a04dcbc9dc04 8-9,11-14,16,23,36-43
+  s_3c5ffffc77f564::t_d87bc01e33187d 1-7,10,15,17-22,24-35,44
+site/package.json
+  s_3c5ffffc77f564::t_209dfa19deec00 22
+site/demos/floor-plan.js
+  s_3c5ffffc77f564::t_d87bc01e33187d 1-2,8-14,16,22-24,33-44,46-58,60-74
+  s_3c5ffffc77f564::t_e0a04dcbc9dc04 3-7,15,17-21,25-32,45,59
+site/demos/xyz.js
+  s_3c5ffffc77f564::t_e0a04dcbc9dc04 16,25,27-31
+  s_3c5ffffc77f564::t_d87bc01e33187d 1-15,17-24,26,32
+site/utils/example-frame.ts
+  s_3c5ffffc77f564::t_53d34fa27911da 1-26,42,45,47-56,58-60
+site/demos/arcs.js
+  s_3c5ffffc77f564::t_d87bc01e33187d 1-13,18,27-32,34-47,49-54,57-61
+  s_3c5ffffc77f564::t_e0a04dcbc9dc04 14-17,19-26,33,48,55-56
+site/demos/geoarrow.js
+  s_3c5ffffc77f564::t_d87bc01e33187d 1-3,20,22-30,35,44-49,51-54,59-61
+  s_3c5ffffc77f564::t_e0a04dcbc9dc04 4-19,21,31-34,36-43,50,55-58
+site/content/examples.mjs
+  s_3c5ffffc77f564::t_209dfa19deec00 5-12,18-19,27,35,43,51,59
+site/utils/example-pages.mjs
+  s_3c5ffffc77f564::t_209dfa19deec00 84,90,168,186
+site/README.md
+  s_3c5ffffc77f564::t_209dfa19deec00 5,11,15,17
+site/utils/example-editor.ts
+  s_3c5ffffc77f564::t_209dfa19deec00 1,24,38,79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "abb1fd2af49f021f4363d135c787e2c567b15505",
+  "prompts": {},
+  "sessions": {
+    "s_3c5ffffc77f564": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2459e-fa1b-7791-be8c-625b150cac2e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
