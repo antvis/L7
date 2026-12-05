@@ -12,6 +12,7 @@ export type {
   ControlUpdate,
   CustomControlButton,
 } from './component';
+export type { PopupComponent, PopupConfig, PopupUpdate } from './component';
 export type {
   MapInput,
   BasemapFactory,
