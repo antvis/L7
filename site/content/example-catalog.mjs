@@ -1,0 +1,936 @@
+// @ts-check
+
+/** @type {import('./examples.mjs').Example[]} */
+export const additionalExamples = [
+  {
+    id: 'amap-basic', category: 'basemap', size: [800, 480], background: '#dcecf3',
+    topic: { zh: '高德地图', en: 'AMap' },
+    copy: {
+      zh: ['高德街道底图', '输入 Web 端密钥，浏览上海街道与地标。'],
+      en: ['AMap streets', 'Enter a Web key to browse streets and landmarks in Shanghai.'],
+    },
+  },
+  {
+    id: 'amap-dark-blue', category: 'basemap', size: [800, 480], background: '#0b1a34',
+    topic: { zh: '高德地图', en: 'AMap' },
+    copy: {
+      zh: ['高德深蓝底图', '在杭州西湖一带使用深蓝地图样式。'],
+      en: ['AMap dark blue', 'Switch to the dark blue style around Hangzhou’s West Lake.'],
+    },
+  },
+  {
+    id: 'amap-whitesmoke', category: 'basemap', size: [800, 480], background: '#edf2f1',
+    topic: { zh: '高德地图', en: 'AMap' },
+    copy: {
+      zh: ['高德浅色底图', '用浅色地图样式浏览深圳湾的海岸线、道路与地名。'],
+      en: ['AMap whitesmoke', 'Explore the coastline, roads, and place names around Shenzhen Bay in the whitesmoke style.'],
+    },
+  },
+  {
+    id: 'maplibre-basic', category: 'basemap', size: [800, 480], background: '#e8f4f5',
+    topic: { zh: 'MapLibre', en: 'MapLibre' },
+    copy: {
+      zh: ['MapLibre 矢量底图', '将国家边界作为 MapLibre 底图，在其上叠加 L7 城市点。'],
+      en: ['MapLibre vector basemap', 'Use country geometry in a MapLibre style and overlay L7 city markers.'],
+    },
+  },
+  {
+    id: 'maplibre-night', category: 'basemap', size: [800, 480], background: '#101728',
+    topic: { zh: 'MapLibre', en: 'MapLibre' },
+    copy: {
+      zh: ['MapLibre 夜间风格', '使用深色海陆样式突出东亚城市。'],
+      en: ['MapLibre night style', 'Highlight East Asian cities against a dark ocean and land palette.'],
+    },
+  },
+  {
+    id: 'maplibre-terrain-style', category: 'basemap', size: [800, 480], background: '#c4e2ee',
+    topic: { zh: 'MapLibre', en: 'MapLibre' },
+    copy: {
+      zh: ['MapLibre 山川风格', '在底图样式里依次绘制国家面、河流和湖泊。'],
+      en: ['MapLibre rivers and lakes', 'Order country fills, rivers and lakes in the basemap style.'],
+    },
+  },
+  {
+    id: 'tianditu-vector', category: 'basemap', size: [800, 480], background: '#e9f5f4',
+    topic: { zh: '天地图', en: 'Tianditu' },
+    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
+    copy: {
+      zh: ['天地图矢量底图', '输入天地图 Token，加载矢量瓦片与配套注记。'],
+      en: ['Tianditu vector basemap', 'Enter a Tianditu token to load vector tiles and their matching labels.'],
+    },
+  },
+  {
+    id: 'tianditu-image', category: 'basemap', size: [800, 480], background: '#10222a',
+    topic: { zh: '天地图', en: 'Tianditu' },
+    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
+    copy: {
+      zh: ['天地图影像底图', '输入天地图 Token，加载影像瓦片与配套注记。'],
+      en: ['Tianditu satellite basemap', 'Enter a Tianditu token to load satellite tiles and their matching labels.'],
+    },
+  },
+  {
+    id: 'tianditu-terrain', category: 'basemap', size: [800, 480], background: '#dde9f1',
+    topic: { zh: '天地图', en: 'Tianditu' },
+    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
+    copy: {
+      zh: ['天地图地形底图', '输入天地图 Token，加载地形瓦片与配套注记。'],
+      en: ['Tianditu terrain basemap', 'Enter a Tianditu token to load terrain tiles and their matching labels.'],
+    },
+  },
+  {
+    id: 'mapbox-streets', category: 'basemap', size: [800, 480], background: '#102828',
+    topic: { zh: 'Mapbox', en: 'Mapbox' },
+    copy: {
+      zh: ['Mapbox 街道底图', '使用公开 Token 加载 Mapbox 街道样式，并接入 L7 控件。'],
+      en: ['Mapbox streets basemap', 'Use a public token to load Mapbox streets and attach L7 controls.'],
+    },
+  },
+  {
+    id: 'mapbox-satellite', category: 'basemap', size: [800, 480], background: '#102828',
+    topic: { zh: 'Mapbox', en: 'Mapbox' },
+    copy: {
+      zh: ['Mapbox 卫星街道底图', '使用公开 Token 加载 Mapbox 卫星街道样式，并接入 L7 控件。'],
+      en: ['Mapbox satellite streets basemap', 'Use a public token to load Mapbox satellite streets and attach L7 controls.'],
+    },
+  },
+  {
+    id: 'camera-fit-bounds', category: 'basemap', size: [800, 480], background: '#101e30',
+    topic: { zh: '相机', en: 'Camera' },
+    copy: {
+      zh: ['定位五大湖', '点击 Great Lakes，将五大湖完整纳入视野。'],
+      en: ['Fit the Great Lakes', 'Select Great Lakes to fit the lake system inside the viewport.'],
+    },
+  },
+  {
+    id: 'camera-bookmarks', category: 'basemap', size: [800, 480], background: '#102828',
+    topic: { zh: '相机', en: 'Camera' },
+    copy: {
+      zh: ['欧洲城市书签', '点击按钮切换里斯本、巴黎和罗马。'],
+      en: ['European city bookmarks', 'Switch the camera among Lisbon, Paris and Rome.'],
+    },
+  },
+  {
+    id: 'camera-orientation', category: 'basemap', size: [800, 480], background: '#111728',
+    topic: { zh: '相机', en: 'Camera' },
+    copy: {
+      zh: ['港口方位与俯仰', '用按钮切换旧金山湾的俯视与倾斜视图。'],
+      en: ['Harbor orientation', 'Switch between a top-down and tilted view of San Francisco Bay.'],
+    },
+  },
+  {
+    id: 'camera-zoom', category: 'basemap', size: [800, 480], background: '#e9f2f2',
+    topic: { zh: '相机', en: 'Camera' },
+    copy: {
+      zh: ['跨比例尺查看美国城市', '一键在全国视图和都市尺度之间切换。'],
+      en: ['Zoom across US cities', 'Jump between a national view and a metro-scale view.'],
+    },
+  },
+  {
+    id: 'camera-coordinate-readout', category: 'basemap', size: [800, 480], background: '#102828',
+    topic: { zh: '视图与坐标', en: 'Views and coordinates' },
+    copy: {
+      zh: ['鼠标经纬度', '移动光标，将屏幕像素反算为经纬度。'],
+      en: ['Pointer coordinates', 'Move the pointer to read the longitude and latitude under it.'],
+    },
+  },
+  {
+    id: 'camera-screen-projection', category: 'basemap', size: [800, 480], background: '#101e30',
+    topic: { zh: '视图与坐标', en: 'Views and coordinates' },
+    copy: {
+      zh: ['定位屏幕像素', '点按钮将巴黎经纬度投影为相对画布像素。'],
+      en: ['Project a location', 'Select Paris to project its longitude and latitude into pixels relative to the map.'],
+    },
+  },
+  {
+    id: 'camera-globe-cities', category: 'scene', size: [800, 480], background: '#0a1526',
+    topic: { zh: '视图与坐标', en: 'Views and coordinates' },
+    copy: {
+      zh: ['地球上的首都', '旋转球面查看各地首都。'],
+      en: ['Capitals on a globe', 'Rotate the globe to explore capital cities.'],
+    },
+  },
+  {
+    id: 'camera-planar-distance', category: 'scene', size: [800, 480], background: '#111728',
+    topic: { zh: '视图与坐标', en: 'Views and coordinates' },
+    copy: {
+      zh: ['本地米制视图', '用平面坐标画出 200 米跑道中心线，并添加比例尺。'],
+      en: ['Local metric view', 'Draw the center line of a 200-meter track and measure it with a scale bar.'],
+    },
+  },
+  {
+    id: 'camera-responsive', category: 'basemap', size: [800, 480], background: '#101e30',
+    topic: { zh: '相机', en: 'Camera' },
+    copy: {
+      zh: ['响应容器尺寸', '点击 Resize 改变容器宽度，查看画布自动适配。'],
+      en: ['Responsive map sizes', 'Select Resize to change the container width and see the map canvas follow.'],
+    },
+  },
+  {
+    id: 'camera-dateline', category: 'scene', size: [800, 480], background: '#102828',
+    topic: { zh: '视图与坐标', en: 'Views and coordinates' },
+    copy: {
+      zh: ['日期变更线环绕', '在太平洋拖动，观察跨越经度边界的城市点。'],
+      en: ['Wrap the date line', 'Pan over the Pacific and watch cities wrap across the longitude boundary.'],
+    },
+  },
+  {
+    id: 'geojson-url', category: 'data', size: [800, 480], background: '#102828',
+    topic: { zh: 'GeoJSON', en: 'GeoJSON' },
+    copy: {
+      zh: ['加载公开 GeoJSON', '将港口 GeoJSON 的地址直接交给点图层。'],
+      en: ['Load GeoJSON from a URL', 'Pass the Natural Earth port GeoJSON URL directly to a point layer.'],
+    },
+  },
+  {
+    id: 'geojson-inline', category: 'data', size: [800, 480], background: '#111728',
+    topic: { zh: 'GeoJSON', en: 'GeoJSON' },
+    copy: {
+      zh: ['内联港口数据', '用一份内联 FeatureCollection 描绘北海的三个港口。'],
+      en: ['Inline port GeoJSON', 'Plot three North Sea ports from an inline FeatureCollection.'],
+    },
+  },
+  {
+    id: 'geojson-multiline', category: 'data', size: [800, 480], background: '#102828',
+    topic: { zh: 'GeoJSON', en: 'GeoJSON' },
+    copy: {
+      zh: ['合并河流支线', '将多条河道合并成一个 MultiLineString 要素。'],
+      en: ['Merge river lines', 'Combine Natural Earth river paths into one MultiLineString feature.'],
+    },
+  },
+  {
+    id: 'geojson-multipolygon', category: 'data', size: [800, 480], background: '#102828',
+    topic: { zh: 'GeoJSON', en: 'GeoJSON' },
+    copy: {
+      zh: ['分离岛屿几何', '从国家数据中筛选出由多块陆地构成的 MultiPolygon。'],
+      en: ['Island multipolygons', 'Filter the countries to features made of multiple polygons.'],
+    },
+  },
+  {
+    id: 'geojson-feature-filter', category: 'data', size: [800, 480], background: '#111728',
+    topic: { zh: 'GeoJSON', en: 'GeoJSON' },
+    copy: {
+      zh: ['筛选百万级城市', '根据人口字段筛选 500 万人以上的城市。'],
+      en: ['Filter major cities', 'Filter Natural Earth cities to those with more than five million people.'],
+    },
+  },
+  {
+    id: 'geojson-bounds', category: 'data', size: [800, 480], background: '#102828',
+    topic: { zh: 'GeoJSON', en: 'GeoJSON' },
+    copy: {
+      zh: ['根据点数据计算视野', '从北海港口坐标计算包围盒，再用 fitBounds 定位。'],
+      en: ['Fit selected data', 'Compute bounds from North Sea ports and use fitBounds to frame them.'],
+    },
+  },
+  {
+    id: 'csv-city-population', category: 'data', size: [800, 480], background: '#111728',
+    topic: { zh: '表格与列式数据', en: 'Tables and columnar data' },
+    copy: {
+      zh: ['CSV 城市人口', '将 CSV 的经纬度和人口列转换为可用于地图的要素。'],
+      en: ['City population from CSV', 'Turn coordinates and population from a numeric CSV into point features.'],
+    },
+  },
+  {
+    id: 'json-row-data', category: 'data', size: [800, 480], background: '#121d32',
+    topic: { zh: '表格与列式数据', en: 'Tables and columnar data' },
+    copy: {
+      zh: ['JSON 行数据', '把独立经纬度字段和建筑高度从 JSON 行映射到柱图。'],
+      en: ['JSON rows to GeoJSON', 'Convert JSON rows with longitude, latitude and elevation into map columns.'],
+    },
+  },
+  {
+    id: 'arrow-urban-labels', category: 'data', size: [800, 480], background: '#101e30',
+    topic: { zh: '表格与列式数据', en: 'Tables and columnar data' },
+    copy: {
+      zh: ['列式城市标注', '将城市要素转为列式表，在文字图层中读取名称字段。'],
+      en: ['City labels from GeoArrow', 'Convert cities to a GeoArrow table and read the names in a text layer.'],
+    },
+  },
+  {
+    id: 'arrow-reuse-table', category: 'data', size: [800, 480], background: '#210f25',
+    topic: { zh: '表格与列式数据', en: 'Tables and columnar data' },
+    copy: {
+      zh: ['共享 GeoArrow 表', '同一张列式表同时供点和标签图层使用。'],
+      en: ['Reuse a GeoArrow table', 'Reuse one GeoArrow table for the markers and text labels.'],
+    },
+  },
+  {
+    id: 'layer-spec-restore', category: 'data', size: [800, 480], background: '#111728',
+    topic: { zh: '表格与列式数据', en: 'Tables and columnar data' },
+    copy: {
+      zh: ['从 JSON 恢复图层配置', '加载包含数据源和比例尺的 JSON 配置，并交给 addLayer。'],
+      en: ['Load a layer specification from JSON', 'Load a JSON layer specification containing a data source and a scale, then pass it to addLayer.'],
+    },
+  },
+  {
+    id: 'layer-spec-roundtrip', category: 'data', size: [800, 480], background: '#102828',
+    topic: { zh: '表格与列式数据', en: 'Tables and columnar data' },
+    copy: {
+      zh: ['序列化图层样式', '用 JSON 对颜色和大小的声明式映射进行往返转换。'],
+      en: ['Round-trip a layer style', 'Serialize and restore declarative color and size mappings with JSON.'],
+    },
+  },
+  {
+    id: 'mvt-source-layers', category: 'data', size: [800, 480], background: '#101e30',
+    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    copy: {
+      zh: ['MVT 子图层', '从同一个矢量瓦片选择河流与湖泊两个子图层。'],
+      en: ['Select MVT source layers', 'Read the rivers and lakes source layers from a single vector tile.'],
+    },
+  },
+  {
+    id: 'mvt-point-features', category: 'data', size: [800, 480], background: '#111728',
+    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    copy: {
+      zh: ['MVT 点要素', '读取 Natural Earth 矢量瓦片中的城市点并分配颜色。'],
+      en: ['Points from vector tiles', 'Read Natural Earth city points from a vector tile and color them.'],
+    },
+  },
+  {
+    id: 'bitmap-georeference', category: 'data', size: [800, 480], background: '#162f3a',
+    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    copy: {
+      zh: ['影像四至范围', '将阿尔卑斯山阴影影像贴在给定的经纬度边界上。'],
+      en: ['Georeference an image', 'Place the Alps shaded relief image using its geographic bounds.'],
+    },
+  },
+  {
+    id: 'cog-file', category: 'data', size: [800, 480], background: '#142831',
+    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    copy: {
+      zh: ['读取 WGS84 COG', '直接加载带地理参考的阿尔卑斯山 RGB 影像。'],
+      en: ['Load a WGS84 COG', 'Load a georeferenced RGB image of the Alps directly from a COG.'],
+    },
+  },
+  {
+    id: 'dem-grid', category: 'data', size: [800, 480], background: '#14242a',
+    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    copy: {
+      zh: ['读取高程数值网格', '从规则网格读取高程，并创建可旋转的三维地表。'],
+      en: ['Read an elevation grid', 'Load a regular elevation grid into a rotatable 3D surface.'],
+    },
+  },
+  {
+    id: 'dem-geotiff', category: 'data', size: [800, 480], background: '#111728',
+    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    copy: {
+      zh: ['从 COG 生成 DEM', '将 COG 第一波段作为高程，再用影像为地表贴图。'],
+      en: ['Build terrain from a COG', 'Use the first COG band as elevation and drape the relief image over it.'],
+    },
+  },
+  {
+    id: 'model-binary-gltf', category: 'data', size: [800, 480], background: '#132938',
+    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    copy: {
+      zh: ['加载 GLB 模型', '加载 Khronos 的 Avocado 样本，并将模型锚定到坐标。'],
+      en: ['Load a binary glTF model', 'Load the Khronos Avocado sample and anchor the model to geographic coordinates.'],
+    },
+  },
+  {
+    id: 'point-cloud-ply', category: 'data', size: [800, 480], background: '#111929',
+    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    copy: {
+      zh: ['加载高程点云 PLY', '读取从阿尔卑斯山高程采样得到的 RGB 点云。'],
+      en: ['Load an elevation point cloud from PLY', 'Load a colored point cloud sampled from real Alpine elevations.'],
+    },
+  },
+  {
+    id: 'point-coastal-ports', category: 'layer', size: [800, 480], background: '#102828',
+    topic: { zh: '散点', en: 'Points' },
+    copy: {
+      zh: ['欧洲港口散点', '在海岸线上展示 Natural Earth 港口位置。'],
+      en: ['European ports', 'Plot Natural Earth port locations along Europe’s coastline.'],
+    },
+  },
+  {
+    id: 'point-quake-magnitude', category: 'layer', size: [800, 480], background: '#111728',
+    topic: { zh: '散点', en: 'Points' },
+    copy: {
+      zh: ['地震震级散点', '用散点面积表达美国西海岸的地震震级。'],
+      en: ['Earthquake magnitude', 'Scale circle area by earthquake magnitude along the US West Coast.'],
+    },
+  },
+  {
+    id: 'point-major-airports', category: 'layer', size: [800, 480], background: '#101e30',
+    topic: { zh: '散点', en: 'Points' },
+    copy: {
+      zh: ['机场分级散点', '用大小和颜色区分欧洲的主要机场与区域机场。'],
+      en: ['Major and regional airports', 'Differentiate major and regional European airports by both size and color.'],
+    },
+  },
+  {
+    id: 'line-rivers', category: 'layer', size: [800, 480], background: '#102828',
+    topic: { zh: '线与弧线', en: 'Lines and arcs' },
+    copy: {
+      zh: ['欧洲主要河流', '用线图层描出欧洲主要河道的走向。'],
+      en: ['European rivers', 'Trace major European rivers with a line layer.'],
+    },
+  },
+  {
+    id: 'line-river-rank', category: 'layer', size: [800, 480], background: '#101e30',
+    topic: { zh: '线与弧线', en: 'Lines and arcs' },
+    copy: {
+      zh: ['北美河流等级', '用河流等级驱动线宽，区分干流和支流。'],
+      en: ['North American river hierarchy', 'Drive line widths from Natural Earth ranks to separate larger rivers from smaller tributaries.'],
+    },
+  },
+  {
+    id: 'arc-pacific', category: 'layer', size: [800, 480], background: '#0a1222',
+    topic: { zh: '线与弧线', en: 'Lines and arcs' },
+    copy: {
+      zh: ['跨太平洋大圆弧', '连接东京羽田和环太平洋机场，比较球面最短路径。'],
+      en: ['Pacific great circles', 'Connect Haneda to Pacific Rim airports along great circles.'],
+    },
+  },
+  {
+    id: 'arc-atlantic', category: 'layer', size: [800, 480], background: '#101e30',
+    topic: { zh: '线与弧线', en: 'Lines and arcs' },
+    copy: {
+      zh: ['跨大西洋机场连线', '在墨卡托视图中查看伦敦希思罗出发的大圆弧。'],
+      en: ['North Atlantic airport links', 'See great circles from London Heathrow in a Mercator view.'],
+    },
+  },
+  {
+    id: 'polygon-lakes', category: 'layer', size: [800, 480], background: '#e9f1ea',
+    topic: { zh: '面与遮罩', en: 'Polygons and masks' },
+    copy: {
+      zh: ['五大湖水面', '填充湖泊多边形，区分水面与陆地。'],
+      en: ['Great Lakes polygons', 'Fill the lake polygons to distinguish water from land.'],
+    },
+  },
+  {
+    id: 'polygon-us-density', category: 'layer', size: [800, 480], background: '#272139',
+    topic: { zh: '面与遮罩', en: 'Polygons and masks' },
+    copy: {
+      zh: ['美国州人口密度', '使用自定义阈值区分美国各州的人口密度。'],
+      en: ['US population density', 'Use custom breaks to map US state population-density classes.'],
+    },
+  },
+  {
+    id: 'mask-california', category: 'layer', size: [800, 480], background: '#111728',
+    topic: { zh: '面与遮罩', en: 'Polygons and masks' },
+    copy: {
+      zh: ['州界内的地震', '用加州多边形裁剪散点，只绘制州界内的地震。'],
+      en: ['Earthquakes within California', 'Clip earthquake markers to the California state polygon.'],
+    },
+  },
+  {
+    id: 'mask-exclude-lakes', category: 'layer', size: [800, 480], background: '#102828',
+    topic: { zh: '面与遮罩', en: 'Polygons and masks' },
+    copy: {
+      zh: ['排除湖面上的点', '用湖泊面作为反向遮罩，从港口散点中排除湖面上的点。'],
+      en: ['Exclude points over lakes', 'Use an inverse lake mask to clip ports that fall over water.'],
+    },
+  },
+  {
+    id: 'mask-spotlight', category: 'layer', size: [800, 480], background: '#111728',
+    topic: { zh: '面与遮罩', en: 'Polygons and masks' },
+    copy: {
+      zh: ['地震分布聚光灯', '在加州以外覆盖半透明暗色，突出州内的点。'],
+      en: ['Earthquake spotlight', 'Dim the area outside California to emphasize the points inside.'],
+    },
+  },
+  {
+    id: 'icon-airport-symbols', category: 'layer', size: [800, 480], background: '#102828',
+    topic: { zh: '图标与文字', en: 'Icons and text' },
+    copy: {
+      zh: ['机场剪影图标', '在欧洲主要机场位置放置飞机图标。'],
+      en: ['Airport symbols', 'Place plane silhouettes at major European airports.'],
+    },
+  },
+  {
+    id: 'icon-airport-atlas', category: 'layer', size: [800, 480], background: '#142a31',
+    topic: { zh: '图标与文字', en: 'Icons and text' },
+    copy: {
+      zh: ['机场图标图集', '根据机场等级从同一张图集选择标记。'],
+      en: ['Airport sprite atlas', 'Choose a marker from a single sprite atlas using airport rank.'],
+    },
+  },
+  {
+    id: 'text-capital-labels', category: 'layer', size: [800, 480], background: '#111728',
+    topic: { zh: '图标与文字', en: 'Icons and text' },
+    copy: {
+      zh: ['欧洲首都标注', '筛选首都并读取名称字段，用文字图层标注。'],
+      en: ['European capital labels', 'Filter capital cities and label them with their names.'],
+    },
+  },
+  {
+    id: 'text-population-labels', category: 'layer', size: [800, 480], background: '#162926',
+    topic: { zh: '图标与文字', en: 'Icons and text' },
+    copy: {
+      zh: ['按人口调整字号', '让人口较多城市以更大的字显示。'],
+      en: ['Population-sized labels', 'Give cities with greater populations larger type.'],
+    },
+  },
+  {
+    id: 'text-airport-codes', category: 'layer', size: [800, 480], background: '#e9f2f2',
+    topic: { zh: '图标与文字', en: 'Icons and text' },
+    copy: {
+      zh: ['机场三字代码', '在主要机场位置标出 IATA 三字代码。'],
+      en: ['Airport codes', 'Label major airport locations with their three-letter IATA codes.'],
+    },
+  },
+  {
+    id: 'heatmap-quake-frequency', category: 'layer', size: [800, 480], background: '#101e30',
+    topic: { zh: '聚合', en: 'Aggregation' },
+    copy: {
+      zh: ['阿拉斯加地震频率', '以简单计数绘制阿拉斯加地震热力图。'],
+      en: ['Alaska earthquake density', 'Map the density of Alaska earthquakes by counting each event equally.'],
+    },
+  },
+  {
+    id: 'heatmap-quake-weight', category: 'layer', size: [800, 480], background: '#181424',
+    topic: { zh: '聚合', en: 'Aggregation' },
+    copy: {
+      zh: ['震级加权的密度', '加权计算地震热力图，突出强震集中区。'],
+      en: ['Magnitude-weighted earthquakes', 'Weight the earthquake heatmap by magnitude to emphasize strong-event concentrations.'],
+    },
+  },
+  {
+    id: 'grid-ports', category: 'layer', size: [800, 480], background: '#102828',
+    topic: { zh: '聚合', en: 'Aggregation' },
+    copy: {
+      zh: ['沿海港口方格', '在等大小网格内用色阶展示港口计数。'],
+      en: ['Coastal port grid', 'Use equal-size square cells and color them by port count.'],
+    },
+  },
+  {
+    id: 'grid-city-population', category: 'layer', size: [800, 480], background: '#101e30',
+    topic: { zh: '聚合', en: 'Aggregation' },
+    copy: {
+      zh: ['方格汇总城市人口', '将城市人口作为权重，显示各方格的权重总和。'],
+      en: ['City population by grid cell', 'Sum city populations within each grid cell and map the total.'],
+    },
+  },
+  {
+    id: 'hexbin-earthquakes', category: 'layer', size: [800, 480], background: '#111728',
+    topic: { zh: '聚合', en: 'Aggregation' },
+    copy: {
+      zh: ['地震六边形聚合', '以六边形网格统计阿拉斯加地震的数量。'],
+      en: ['Earthquake hexagons', 'Count Alaska earthquakes within hexagonal bins.'],
+    },
+  },
+  {
+    id: 'hexbin-airports', category: 'layer', size: [800, 480], background: '#111728',
+    topic: { zh: '聚合', en: 'Aggregation' },
+    copy: {
+      zh: ['机场六边形密度', '对东亚机场进行六边形聚合，识别机场集中区。'],
+      en: ['Airport hexagon density', 'Bin East Asian airports into hexagons and identify the densest areas.'],
+    },
+  },
+  {
+    id: 'cluster-airports', category: 'layer', size: [800, 480], background: '#102828',
+    topic: { zh: '聚合', en: 'Aggregation' },
+    copy: {
+      zh: ['机场点聚合', '缩放地图，观察邻近机场合并和拆分。'],
+      en: ['Airport clusters', 'Zoom to see nearby airports merge into and split out of clusters.'],
+    },
+  },
+  {
+    id: 'cluster-quake-count', category: 'layer', size: [800, 480], background: '#101e30',
+    topic: { zh: '聚合', en: 'Aggregation' },
+    copy: {
+      zh: ['可点击的地震聚合', '点击聚合点查看该簇的地震数量。'],
+      en: ['Clickable earthquake clusters', 'Click a cluster to read the number of earthquake events it contains.'],
+    },
+  },
+  {
+    id: 'column-building-heights', category: 'layer', size: [800, 480], background: '#14283f',
+    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    copy: {
+      zh: ['纽约建筑高度柱图', '在楼宇中心绘制高度柱，比较曼哈顿天际线。'],
+      en: ['NYC building height columns', 'Compare the Manhattan skyline using columns at building centers.'],
+    },
+  },
+  {
+    id: 'column-earthquake-depth', category: 'layer', size: [800, 480], background: '#111728',
+    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    copy: {
+      zh: ['阿拉斯加地震深度柱', '柱高表示震源深度，颜色表示震级。'],
+      en: ['Alaska earthquake depth columns', 'Use column height for focal depth and color for magnitude.'],
+    },
+  },
+  {
+    id: 'polygon-extruded-buildings', category: 'layer', size: [800, 480], background: '#15263b',
+    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    copy: {
+      zh: ['曼哈顿建筑挤出', '按真实楼高将建筑轮廓挤出。'],
+      en: ['Extruded Manhattan buildings', 'Extrude building footprints by their recorded heights.'],
+    },
+  },
+  {
+    id: 'polygon-extrusion-toggle', category: 'layer', size: [800, 480], background: '#221b29',
+    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    copy: {
+      zh: ['建筑平面与立体切换', '使用同一套建筑轮廓，在平面填色和高度挤出间切换。'],
+      en: ['Flat and extruded footprints', 'Switch the same building footprints between flat fills and height extrusion.'],
+    },
+  },
+  {
+    id: 'terrain-relief-texture', category: 'layer', size: [800, 480], background: '#0c2331',
+    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    copy: {
+      zh: ['阿尔卑斯山地形贴图', '用真实高程生成地表，并将山体阴影贴合网格。'],
+      en: ['Alpine relief draping', 'Generate a surface from real elevations and drape shaded relief over the mesh.'],
+    },
+  },
+  {
+    id: 'terrain-elevation-scale', category: 'layer', size: [800, 480], background: '#152a34',
+    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    copy: {
+      zh: ['地形高程倍率', '在自然高程和夸张高程间切换，观察山脊形态。'],
+      en: ['Terrain elevation scale', 'Switch between natural and exaggerated elevation to study ridgelines.'],
+    },
+  },
+  {
+    id: 'model-airport-aircraft', category: 'layer', size: [800, 480], background: '#13293f',
+    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    copy: {
+      zh: ['机场上的飞机模型', '按米制比例把波音 747 模型锚定到旧金山国际机场。'],
+      en: ['Aircraft model at an airport', 'Anchor a Boeing 747 model scaled in meters at San Francisco International Airport.'],
+    },
+  },
+  {
+    id: 'model-rotation', category: 'layer', size: [800, 480], background: '#192735',
+    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    copy: {
+      zh: ['调整三维模型方位', '用地图按钮更改模型方位，查看同一模型的不同角度。'],
+      en: ['Rotate a 3D model', 'Change a model’s heading with map buttons to see it from different angles.'],
+    },
+  },
+  {
+    id: 'point-cloud-lod', category: 'layer', size: [800, 480], background: '#19172e',
+    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    copy: {
+      zh: ['按距离调节点云细节', '开启分块 LOD，用按钮对比不同观察距离。'],
+      en: ['Point cloud level of detail', 'Enable chunk-based level of detail and compare near and far views.'],
+    },
+  },
+  {
+    id: 'bitmap-opacity', category: 'layer', size: [800, 480], background: '#111d2f',
+    topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
+    copy: {
+      zh: ['调整影像透明度', '以同一份山体阴影影像对比全层和半透明叠加。'],
+      en: ['Adjust image opacity', 'Compare a solid relief image against a translucent overlay.'],
+    },
+  },
+  {
+    id: 'raster-tile-overzoom', category: 'layer', size: [800, 480], background: '#172536',
+    topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
+    copy: {
+      zh: ['栅格瓦片超采样', '把单张 z=0 世界瓦片放大，观察源瓦片与显示缩放的关系。'],
+      en: ['Raster tile overzoom', 'Zoom past the source zoom of a single z=0 world tile.'],
+    },
+  },
+  {
+    id: 'mvt-hydrography-style', category: 'layer', size: [800, 480], background: '#102828',
+    topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
+    copy: {
+      zh: ['矢量瓦片水系样式', '分别为矢量瓦片中的河流和湖泊设置线宽与填充。'],
+      en: ['Style vector-tile hydrography', 'Set separate stroke widths and fills for rivers and lakes from vector tiles.'],
+    },
+  },
+  {
+    id: 'mvt-city-picking', category: 'layer', size: [800, 480], background: '#111728',
+    topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
+    copy: {
+      zh: ['拾取矢量瓦片城市', '点击瓦片中的城市点查看源属性。'],
+      en: ['Pick cities in vector tiles', 'Click a city in the vector tile to read its source properties.'],
+    },
+  },
+  {
+    id: 'cog-overlay', category: 'layer', size: [800, 480], background: '#241b26',
+    topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
+    copy: {
+      zh: ['COG 山体阴影叠加', '在独立地图上半透明叠加阿尔卑斯山的 COG 阴影影像。'],
+      en: ['COG shaded relief overlay', 'Overlay a translucent COG of shaded relief on a standalone map.'],
+    },
+  },
+  {
+    id: 'trips-taxi-replay', category: 'layer', size: [800, 480], background: '#111728',
+    topic: { zh: '动画', en: 'Animation' },
+    copy: {
+      zh: ['纽约出租车回放', '用逐点时间戳回放样本出租车轨迹，并按运营方着色。'],
+      en: ['NYC taxi playback', 'Replay timestamped NYC taxi paths and color them by vendor.'],
+    },
+  },
+  {
+    id: 'trips-scrubber', category: 'layer', size: [800, 480], background: '#1c1b2a',
+    topic: { zh: '动画', en: 'Animation' },
+    copy: {
+      zh: ['轨迹时间节点', '用地图按钮切换时间，在同一段数据上比较不同轨迹片段。'],
+      en: ['Scrub taxi timestamps', 'Change playback time with map buttons to inspect different segments from the same data.'],
+    },
+  },
+  {
+    id: 'wind-atlantic', category: 'layer', size: [800, 480], background: '#0d2a3a',
+    topic: { zh: '动画', en: 'Animation' },
+    copy: {
+      zh: ['北大西洋风场', '用 NOAA 东西向和南北向风速驱动海面粒子。'],
+      en: ['North Atlantic wind', 'Advect particles over the ocean using NOAA eastward and northward wind components.'],
+    },
+  },
+  {
+    id: 'wind-pacific', category: 'layer', size: [800, 480], background: '#172538',
+    topic: { zh: '动画', en: 'Animation' },
+    copy: {
+      zh: ['北太平洋风速色阶', '按样本风速改变粒子颜色和宽度。'],
+      en: ['North Pacific wind speeds', 'Vary particle color and width using sampled wind speeds.'],
+    },
+  },
+  {
+    id: 'style-linear-depth', category: 'layer', size: [800, 480], background: '#102828',
+    topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
+    copy: {
+      zh: ['连续色表示震源深度', '在浅源与深源地震之间连续映射颜色。'],
+      en: ['Linear focal-depth colors', 'Interpolate colors continuously between shallow and deep earthquakes.'],
+    },
+  },
+  {
+    id: 'style-sqrt-population', category: 'layer', size: [800, 480], background: '#172535',
+    topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
+    copy: {
+      zh: ['按人口比例绘制气泡', '对人口取平方根映射半径，使气泡面积反映人口。'],
+      en: ['Population-proportional circles', 'Map population to radius with a square-root scale so circle area reflects population.'],
+    },
+  },
+  {
+    id: 'style-log-population', category: 'layer', size: [800, 480], background: '#251d30',
+    topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
+    copy: {
+      zh: ['城市人口对数比例尺', '压缩人口跨度，让小城市与超大城市同时可读。'],
+      en: ['Log-scaled city populations', 'Compress the population range so small and very large cities remain visible.'],
+    },
+  },
+  {
+    id: 'style-quantize-gdp', category: 'layer', size: [800, 480], background: '#111728',
+    topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
+    copy: {
+      zh: ['GDP 等区间分级', '把国家 GDP 分成固定间距的颜色区间。'],
+      en: ['Equal-interval GDP colors', 'Divide country GDP into equal intervals and assign each interval a color.'],
+    },
+  },
+  {
+    id: 'style-ordinal-continent', category: 'layer', size: [800, 480], background: '#172233',
+    topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
+    copy: {
+      zh: ['大洲分类设色', '用有序类别色表区分国家所在的大洲。'],
+      en: ['Categorical continents', 'Color countries by continent using an explicit categorical palette.'],
+    },
+  },
+  {
+    id: 'style-field-fallback', category: 'layer', size: [800, 480], background: '#102828',
+    topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
+    copy: {
+      zh: ['缺少代码时显示备用标签', '机场代码为空时改用占位符，让缺失值可见。'],
+      en: ['Airport label fallbacks', 'Show a placeholder where a major airport has no IATA code.'],
+    },
+  },
+  {
+    id: 'style-function-capitals', category: 'layer', size: [800, 480], background: '#142238',
+    topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
+    copy: {
+      zh: ['用函数突出首都', '根据首都标记和人口字段，自定义颜色与大小。'],
+      en: ['Highlight capitals with an accessor', 'Use capital status and population in JavaScript accessors for color and size.'],
+    },
+  },
+  {
+    id: 'style-threshold-magnitude', category: 'layer', size: [800, 480], background: '#172135',
+    topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
+    copy: {
+      zh: ['按震级阈值设色', '使用两个明确的震级分界应用三档颜色。'],
+      en: ['Earthquake magnitude thresholds', 'Use two explicit magnitude cutoffs to apply three colors.'],
+    },
+  },
+  {
+    id: 'pick-airport-click', category: 'layer', size: [800, 480], background: '#101e30',
+    topic: { zh: '拾取与更新', en: 'Picking and updates' },
+    copy: {
+      zh: ['点击查询机场', '点击任一主要机场，查看名称和 IATA 代码。'],
+      en: ['Click an airport', 'Click a major airport to see its name and IATA code.'],
+    },
+  },
+  {
+    id: 'pick-country-hover', category: 'layer', size: [800, 480], background: '#102828',
+    topic: { zh: '拾取与更新', en: 'Picking and updates' },
+    copy: {
+      zh: ['悬停查看国家', '将光标移到国家区域，读取名称与人口。'],
+      en: ['Hover over a country', 'Hover over a country to read its name and population.'],
+    },
+  },
+  {
+    id: 'pick-manual', category: 'layer', size: [800, 480], background: '#102828',
+    topic: { zh: '拾取与更新', en: 'Picking and updates' },
+    copy: {
+      zh: ['手动拾取湖泊', '双击水面，通过 map.pick 查询湖泊名称。'],
+      en: ['Pick a lake manually', 'Double-click the water and query the lake name with map.pick.'],
+    },
+  },
+  {
+    id: 'layer-data-filter', category: 'layer', size: [800, 480], background: '#111728',
+    topic: { zh: '拾取与更新', en: 'Picking and updates' },
+    copy: {
+      zh: ['按震级替换图层数据', '用 setData 切换全部震源和 3 级以上地震。'],
+      en: ['Filter a layer by magnitude', 'Use setData to switch between all events and earthquakes of magnitude 3 or above.'],
+    },
+  },
+  {
+    id: 'layer-visibility', category: 'layer', size: [800, 480], background: '#102828',
+    topic: { zh: '拾取与更新', en: 'Picking and updates' },
+    copy: {
+      zh: ['切换地理图层显隐', '分别开关河流和湖泊图层，保持其他图层可见。'],
+      en: ['Toggle geographic overlays', 'Toggle the river and lake layers independently.'],
+    },
+  },
+  {
+    id: 'layer-lifecycle', category: 'layer', size: [800, 480], background: '#111728',
+    topic: { zh: '拾取与更新', en: 'Picking and updates' },
+    copy: {
+      zh: ['添加与移除机场图层', '通过 getLayer 查询图层，在同一按钮中切换添加与移除。'],
+      en: ['Add and remove an airport layer', 'Query a layer by ID and use one button to add or remove it.'],
+    },
+  },
+  {
+    id: 'layer-update-color', category: 'layer', size: [800, 480], background: '#102828',
+    topic: { zh: '拾取与更新', en: 'Picking and updates' },
+    copy: {
+      zh: ['实时更新图层颜色', '保留港口数据，用 updateLayer 更换颜色与半径。'],
+      en: ['Update layer colors', 'Keep the port data and use updateLayer to change color and radius.'],
+    },
+  },
+  {
+    id: 'layer-class-point', category: 'layer', size: [800, 480], background: '#111728',
+    topic: { zh: '散点', en: 'Points' },
+    copy: {
+      zh: ['类式点图层', '用 PointLayer 和 GeoArrow 表直接创建散点图层。'],
+      en: ['PointLayer class', 'Create a scatterplot directly with the PointLayer class and a GeoArrow table.'],
+    },
+  },
+  {
+    id: 'layer-class-trips', category: 'layer', size: [800, 480], background: '#111728',
+    topic: { zh: '动画', en: 'Animation' },
+    copy: {
+      zh: ['使用 setTime 控制回放', '直接使用 TripsLayer 实例，在固定时刻与自动播放之间切换。'],
+      en: ['Control TripsLayer with setTime', 'Use a TripsLayer instance to switch between a fixed timestamp and continuous playback.'],
+    },
+  },
+  {
+    id: 'control-zoom', category: 'component', size: [800, 480], background: '#102828',
+    topic: { zh: '地图控件', en: 'Map controls' },
+    copy: {
+      zh: ['缩放按钮', '在港口地图上添加默认的放大、缩小按钮。'],
+      en: ['Zoom controls', 'Add default zoom buttons to a port map.'],
+    },
+  },
+  {
+    id: 'control-reset', category: 'component', size: [800, 480], background: '#0b1527',
+    topic: { zh: '地图控件', en: 'Map controls' },
+    copy: {
+      zh: ['恢复初始视角', '拖动地图后点击重置，返回地球初始视角。'],
+      en: ['Reset the initial view', 'Drag the globe, then reset it to the initial camera.'],
+    },
+  },
+  {
+    id: 'control-vertical-groups', category: 'component', size: [800, 480], background: '#151d2d',
+    topic: { zh: '地图控件', en: 'Map controls' },
+    copy: {
+      zh: ['分组垂直控件', '把缩放和重置划分成两个垂直按钮组。'],
+      en: ['Vertical control groups', 'Put zoom and reset actions into two button groups on the map’s side.'],
+    },
+  },
+  {
+    id: 'control-custom-position', category: 'component', size: [800, 480], background: '#102828',
+    topic: { zh: '地图控件', en: 'Map controls' },
+    copy: {
+      zh: ['自定义跳转按钮', '点击图钉按钮，定位到伦敦并调整缩放。'],
+      en: ['Custom location button', 'Select the pin button to jump to London at a closer zoom.'],
+    },
+  },
+  {
+    id: 'control-update-position', category: 'component', size: [800, 480], background: '#101e30',
+    topic: { zh: '地图控件', en: 'Map controls' },
+    copy: {
+      zh: ['动态移动控件', '切换控件的上下锚点，观察位置和间距。'],
+      en: ['Move a toolbar', 'Switch the toolbar between top and bottom anchors.'],
+    },
+  },
+  {
+    id: 'popup-landmark', category: 'component', size: [800, 480], background: '#102828',
+    topic: { zh: '弹窗', en: 'Popups' },
+    copy: {
+      zh: ['地标弹窗', '让地标弹窗在拖拽和缩放时跟随经纬度。'],
+      en: ['Landmark popup', 'Keep a landmark popup anchored to its coordinates while panning and zooming.'],
+    },
+  },
+  {
+    id: 'popup-dom-content', category: 'component', size: [800, 480], background: '#132638',
+    topic: { zh: '弹窗', en: 'Popups' },
+    copy: {
+      zh: ['信息卡片弹窗', '用 HTMLElement 构造一张含有标题与地点信息的卡片。'],
+      en: ['Popup information card', 'Use an HTMLElement to compose a card with a heading and location details.'],
+    },
+  },
+  {
+    id: 'popup-switch-places', category: 'component', size: [800, 480], background: '#1c2337',
+    topic: { zh: '弹窗', en: 'Popups' },
+    copy: {
+      zh: ['重复使用同一弹窗', '通过 updateComponent 在罗马和雅典之间移动弹窗。'],
+      en: ['Move a reusable popup', 'Use updateComponent to move one popup between Rome and Athens.'],
+    },
+  },
+  {
+    id: 'popup-close-reopen', category: 'component', size: [800, 480], background: '#102828',
+    topic: { zh: '弹窗', en: 'Popups' },
+    copy: {
+      zh: ['关闭后重新显示弹窗', '关闭弹窗后，用地图按钮将它恢复到原位置。'],
+      en: ['Reopen a closed popup', 'Close the popup and use a map button to restore it at the same point.'],
+    },
+  },
+  {
+    id: 'popup-globe-visibility', category: 'component', size: [800, 480], background: '#0b1524',
+    topic: { zh: '弹窗', en: 'Popups' },
+    copy: {
+      zh: ['球面背后的弹窗', '旋转地球，观察地点转到球面背后时弹窗隐藏。'],
+      en: ['Globe popup visibility', 'Rotate the globe to see a popup disappear as its landmark moves behind the globe.'],
+    },
+  },
+  {
+    id: 'scale-metric', category: 'component', size: [800, 480], background: '#101e30',
+    topic: { zh: '比例尺', en: 'Scale bars' },
+    copy: {
+      zh: ['公制比例尺', '拖动与缩放五大湖地图，比例尺自动切换米和千米。'],
+      en: ['Metric scale bar', 'Pan and zoom the Great Lakes to see the scale update in meters and kilometers.'],
+    },
+  },
+  {
+    id: 'scale-dual-units', category: 'component', size: [800, 480], background: '#102828',
+    topic: { zh: '比例尺', en: 'Scale bars' },
+    copy: {
+      zh: ['公制与英制并排对照', '同一地图放置两个比例尺，比较海湾的千米和英里尺度。'],
+      en: ['Metric and imperial scales', 'Compare distances in kilometers and miles with two scale bars on the same harbor map.'],
+    },
+  },
+  {
+    id: 'scale-vertical', category: 'component', size: [800, 480], background: '#101e30',
+    topic: { zh: '比例尺', en: 'Scale bars' },
+    copy: {
+      zh: ['垂直比例尺', '沿地图右边缘显示垂直距离刻度。'],
+      en: ['Vertical scale bar', 'Show a vertical distance scale along the map’s right edge.'],
+    },
+  },
+  {
+    id: 'scale-switch-unit', category: 'component', size: [800, 480], background: '#131b2b',
+    topic: { zh: '比例尺', en: 'Scale bars' },
+    copy: {
+      zh: ['切换比例尺单位', '通过 updateComponent 在公制和英制之间切换。'],
+      en: ['Switch scale units', 'Use updateComponent to switch the scale between metric and imperial.'],
+    },
+  },
+  {
+    id: 'component-lifecycle', category: 'component', size: [800, 480], background: '#142631',
+    topic: { zh: '地图控件', en: 'Map controls' },
+    copy: {
+      zh: ['添加与移除比例尺', '点击控件，使用 getComponent 查询比例尺并添加或移除。'],
+      en: ['Add and remove a scale bar', 'Select a control to look up the scale by ID, then add or remove it.'],
+    },
+  },
+];

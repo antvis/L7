@@ -15,6 +15,23 @@ function exampleHref(locale, example) {
   return href(locale, 'examples') + (example ? example.id + '/' : '');
 }
 
+function exampleNavigation(locale, example) {
+  return exampleCategories.map((category) => {
+    const topics = new Map();
+    for (const item of exampleCatalog.filter((item) => item.category === category)) {
+      const topic = item.topic?.[locale];
+      if (!topics.has(topic)) topics.set(topic, []);
+      topics.get(topic).push(item);
+    }
+    return `<details class="example-sidebar-group"${category === example.category ? ' open' : ''}>
+      <summary>${exampleCopy[locale].categories[category]}</summary>
+      ${[...topics].map(([topic, items]) => `${topic ? `<h2>${escapeHtml(topic)}</h2>` : ''}
+        ${items.map((item) => `<a href="${exampleHref(locale, item)}"${item === example ? ' aria-current="page"' : ''}>${escapeHtml(item.copy[locale][0])}</a>`).join('')}
+      `).join('')}
+    </details>`;
+  }).join('');
+}
+
 function gallery(locale) {
   const t = exampleCopy[locale];
   return `<main id="main" class="listing container" data-example-gallery>
@@ -54,12 +71,7 @@ function detail(locale, example, source) {
         </button>
       </div>
       <nav id="example-navigation" aria-label="${t.switcher}">
-        ${exampleCategories.map((category) => `<div class="example-sidebar-group">
-          <h2>${t.categories[category]}</h2>
-          ${exampleCatalog.filter((item) => item.category === category).map((item) =>
-            `<a href="${exampleHref(locale, item)}"${item === example ? ' aria-current="page"' : ''}>${escapeHtml(item.copy[locale][0])}</a>`,
-          ).join('')}
-        </div>`).join('')}
+        ${exampleNavigation(locale, example)}
       </nav>
     </aside>
     <article class="example-workbench">

@@ -1,0 +1,43 @@
+import { Map } from '@antv/l7';
+
+const map = new Map({
+  container: 'map',
+  map: {
+    type: 'none',
+    center: [-74.005, 40.714],
+    zoom: 13.15,
+    pitch: 54,
+    bearing: -22,
+    wrapLongitude: false,
+  },
+});
+
+await map.addLayer({
+  id: 'polygon',
+  type: 'polygon',
+  data: '/example-data/nyc-buildings.geojson',
+  getElevation: { field: 'height' },
+  getFillColor: '#d29884',
+});
+
+await map.addComponent({
+  id: 'tools',
+  type: 'control',
+  position: 'top-right',
+  offsetX: -14,
+  offsetY: 14,
+  buttons: [
+    {
+      id: 'flat',
+      label: 'Flat footprints',
+      icon: 'Flat',
+      onClick: ({ map }) => map.updateLayer('polygon', { extruded: false }),
+    },
+    {
+      id: 'towers',
+      label: 'Extrude footprints',
+      icon: 'Extrude',
+      onClick: ({ map }) => map.updateLayer('polygon', { extruded: true }),
+    },
+  ],
+});

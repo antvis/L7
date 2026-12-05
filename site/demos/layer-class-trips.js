@@ -1,0 +1,45 @@
+import { Map, TripsLayer, tableFromGeoJSON } from '@antv/l7';
+
+const map = new Map({
+  container: 'map',
+  map: { type: 'none', center: [-73.98, 40.73], zoom: 11.4, wrapLongitude: false },
+});
+
+const data = '/example-data/nyc-trips.geojson';
+await map.addLayer({
+  id: 'streets',
+  type: 'line',
+  data,
+  getColor: '#314561',
+  getWidth: 1,
+  opacity: 0.7,
+});
+
+const trips = await fetch('/example-data/nyc-trips.geojson').then((response) => response.json());
+
+const playback = new TripsLayer(tableFromGeoJSON(trips), {
+  id: 'playback',
+  getColor: '#bbabff',
+  getWidth: 3.6,
+  trailLength: 95,
+  currentTime: 520,
+  speed: 18,
+});
+await map.addLayer(playback);
+
+await map.addComponent({
+  id: 'tools',
+  type: 'control',
+  position: 'top-right',
+  offsetX: -14,
+  offsetY: 14,
+  buttons: [
+    {
+      id: 'freeze',
+      label: 'Freeze at 9 minutes',
+      icon: 'Freeze',
+      onClick: () => playback.setTime(540),
+    },
+    { id: 'play', label: 'Play', icon: 'Play', onClick: () => playback.setTime() },
+  ],
+});

@@ -1,0 +1,31 @@
+import { Map } from '@antv/l7';
+
+const map = new Map({
+  container: 'map',
+  map: { type: 'none', center: [-93, 40], zoom: 3.3, wrapLongitude: false },
+});
+
+await map.addLayer({
+  id: 'land',
+  type: 'polygon',
+  data: '/world-land.geojson',
+  getFillColor: '#263d51',
+});
+
+const data = await fetch('/example-data/rivers.geojson').then((response) => response.json());
+
+const coordinates = data.features.flatMap(({ geometry }) =>
+  geometry.type === 'LineString' ? [geometry.coordinates] : geometry.coordinates,
+);
+const rivers = {
+  type: 'FeatureCollection',
+  features: [{ type: 'Feature', geometry: { type: 'MultiLineString', coordinates } }],
+};
+
+await map.addLayer({
+  id: 'line',
+  type: 'line',
+  data: rivers,
+  getColor: '#94e7f0',
+  getWidth: 2.4,
+});

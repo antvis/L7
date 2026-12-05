@@ -97,8 +97,15 @@
 .example-back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
 .example-back:hover { color: var(--button-primary); }
 .example-sidebar nav { margin-top: 28px; }
-.example-sidebar-group + .example-sidebar-group { margin-top: 18px; }
-.example-sidebar-group h2 { margin: 0 10px 4px; color: var(--text); font-size: 12px; font-weight: 600; }
+.example-sidebar-group + .example-sidebar-group { margin-top: 12px; }
+.example-sidebar-group summary {
+  padding: 6px 10px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+}
+.example-sidebar-group h2 { margin: 12px 10px 4px; color: var(--text); font-size: 12px; font-weight: 600; }
 .example-sidebar-group a {
   display: block;
   padding-block: 6px;

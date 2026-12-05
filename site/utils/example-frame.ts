@@ -2,7 +2,7 @@ export function createExampleDocument(
   source: string,
   engine: string,
   run: number,
-  { background, attribution }: { background: string; attribution?: string },
+  { background, attribution, assets = {} }: { background: string; attribution?: string; assets?: Record<string, string> },
 ): string {
   const scriptString = (value: string) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
@@ -33,6 +33,8 @@ export function createExampleDocument(
         notify('error', String(message));
       };
       addEventListener('error', (event) => {
+        // Some basemap SDKs emit opaque cross-origin errors while the map continues rendering.
+        if (event instanceof ErrorEvent && event.message === 'Script error.' && !event.filename) return;
         if (event.message || event.target instanceof HTMLScriptElement) {
           reportError(event.message || 'Unable to load the example script.');
         }
@@ -45,14 +47,22 @@ export function createExampleDocument(
       imports.textContent = JSON.stringify({ imports: { '@antv/l7': moduleUrl(${scriptString(engine)}) } });
       document.head.append(imports);
 
-      const demo = moduleUrl(${scriptString(source)});
+      let demo;
       try {
+        const assets = JSON.parse(${scriptString(JSON.stringify(assets))});
+        let source = ${scriptString(source)};
+        for (const [path, data] of Object.entries(assets)) {
+          const response = await fetch(data);
+          const url = URL.createObjectURL(await response.blob());
+          source = source.replaceAll(path, url);
+        }
+        demo = moduleUrl(source);
         await import(demo);
         if (!failed) notify('ready');
       } catch (error) {
         reportError(error);
       } finally {
-        URL.revokeObjectURL(demo);
+        if (demo) URL.revokeObjectURL(demo);
       }
     })();
   </script>

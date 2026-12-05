@@ -1,0 +1,36 @@
+import { Map } from '@antv/l7';
+
+const map = new Map({
+  container: 'map',
+  map: { type: 'none', center: [6, 24], zoom: 0.8, wrapLongitude: false },
+});
+
+await map.addLayer({
+  id: 'land',
+  type: 'polygon',
+  data: '/world-land.geojson',
+  getFillColor: '#263d51',
+});
+
+const csv = await fetch('/example-data/city-population.csv').then((response) => response.text());
+const features = csv
+  .trim()
+  .split('\n')
+  .slice(1)
+  .map((row) => {
+    const [longitude, latitude, population] = row.split(',').map(Number);
+    return {
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [longitude, latitude] },
+      properties: { population },
+    };
+  });
+
+await map.addLayer({
+  id: 'point',
+  type: 'point',
+  data: { type: 'FeatureCollection', features },
+  getRadius: { field: 'population', scale: { type: 'sqrt', range: [2, 13] } },
+  getFillColor: '#ffd880',
+  opacity: 0.82,
+});

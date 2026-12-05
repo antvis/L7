@@ -1,13 +1,16 @@
 // @ts-check
 
 /** @typedef {import('./navigation.mjs').Locale} Locale */
-export const exampleCategories = /** @type {const} */ (['scene', 'data', 'basemap', 'layer']);
+import { additionalExamples } from './example-catalog.mjs';
+
+export const exampleCategories = /** @type {const} */ (['basemap', 'scene', 'data', 'layer', 'component']);
 /** @typedef {{
  *   id: string,
  *   category: (typeof exampleCategories)[number],
  *   size: [number, number],
  *   background: string,
  *   attribution?: string,
+ *   topic?: { zh: string, en: string },
  *   copy: Record<Locale, [string, string]>,
  * }} Example */
 
@@ -62,13 +65,14 @@ export const exampleCatalog = [
       en: ['Planar coordinates', 'Draw an indoor floor plan with local XY coordinates and label its rooms.'],
     },
   },
+  ...additionalExamples,
 ];
 
 export const exampleCopy = {
   zh: {
     intro: '按类别浏览 L7 示例，打开大幅地图预览和可运行的源码。',
     filters: '示例分类',
-    categories: { all: '全部', scene: '场景地图', data: '数据', basemap: '底图', layer: '图层' },
+    categories: { all: '全部', scene: '场景地图', data: '数据', basemap: '底图', layer: '图层', component: '组件' },
     back: '全部示例',
     switcher: '切换示例',
     showCode: '显示代码',
@@ -86,7 +90,7 @@ export const exampleCopy = {
   en: {
     intro: 'Browse L7 examples by category and open a large map preview with runnable source code.',
     filters: 'Example categories',
-    categories: { all: 'All', scene: 'Map scenes', data: 'Data', basemap: 'Basemaps', layer: 'Layers' },
+    categories: { all: 'All', scene: 'Map scenes', data: 'Data', basemap: 'Basemaps', layer: 'Layers', component: 'Components' },
     back: 'All examples',
     switcher: 'Switch example',
     showCode: 'Show code',

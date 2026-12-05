@@ -12,9 +12,9 @@ npm run dev
 
 示例目录位于 `/examples/` 和 `/zh/examples/`。每个示例在两种语言下各有一个静态页面，例如 `/examples/arcs/` 和 `/zh/examples/arcs/`。页面 HTML 包含标题、描述和完整源码。生产构建时通过 `L7_SITE_URL` 提供部署站点的域名，可生成绝对地址的 canonical、语言替代链接和分享图片地址。
 
-案例源文件是 `demos/` 下的 JavaScript 模块。官网展示和复制同一份源码，运行时在隔离 iframe 中提供 `#map` 容器、预览样式及 `@antv/l7` 模块。列表信息在 `content/examples.mjs`，实际渲染截图存放在 `public/examples/`。
+案例源文件是 `demos/` 下的 JavaScript 模块。官网展示和复制同一份源码，运行时在隔离 iframe 中提供 `#map` 容器、预览样式及 `@antv/l7` 模块。列表信息在 `content/examples.mjs` 和 `content/example-catalog.mjs`，实际渲染截图存放在 `public/examples/`。
 
-在自己的 Vite 项目中，将示例保存为 JavaScript 入口模块，例如 `main.js`。在页面中提供有实际高度的 `#map` 容器，并安装已构建的 L7 3.0。部分案例会从公开服务加载地图数据，复用 XYZ 瓦片时需在页面上展示 OpenStreetMap、HOT 和 OSM France 的署名。
+在自己的 Vite 项目中，将示例保存为 JavaScript 入口模块，例如 `main.js`。在页面中提供有实际高度的 `#map` 容器，并安装已构建的 L7 3.0。若源码引用 `/example-data/` 或 `/world-land.geojson`，将相应文件放到项目的 `public/` 目录。数据来源及署名见 [案例数据](public/example-data/README.md)。高德、Mapbox 和天地图案例用表单接收浏览器端凭据。复用在线 XYZ 案例时，在页面上保留 OpenStreetMap、HOT 和 OSM France 的署名。
 
 ```sh
 # L7 仓库根目录

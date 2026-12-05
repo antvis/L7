@@ -1,0 +1,58 @@
+import { Map } from '@antv/l7';
+
+// Adapted from MapLibre GL JS Change layer color with buttons: https://maplibre.org/maplibre-gl-js/docs/examples/change-a-layers-color-with-buttons/
+
+const map = new Map({
+  container: 'map',
+  map: { type: 'none', center: [14, 48], zoom: 3.05, wrapLongitude: false },
+});
+
+await map.addLayer({
+  id: 'land',
+  type: 'polygon',
+  data: '/world-land.geojson',
+  getFillColor: '#37515a',
+});
+
+const data = await fetch('/example-data/ports.geojson').then((response) => response.json());
+
+const nearby = {
+  ...data,
+  features: data.features.filter(
+    ({
+      geometry: {
+        coordinates: [x, y],
+      },
+    }) => x > -7 && x < 31 && y > 36 && y < 64,
+  ),
+};
+
+await map.addLayer({
+  id: 'ports',
+  type: 'point',
+  data: nearby,
+  getRadius: 4,
+  getFillColor: '#8ee8e3',
+});
+
+await map.addComponent({
+  id: 'tools',
+  type: 'control',
+  position: 'top-right',
+  offsetX: -14,
+  offsetY: 14,
+  buttons: [
+    {
+      id: 'warm',
+      label: 'Warm palette',
+      icon: 'Amber',
+      onClick: ({ map }) => map.updateLayer('ports', { getFillColor: '#ffd185', getRadius: 6 }),
+    },
+    {
+      id: 'cool',
+      label: 'Cool palette',
+      icon: 'Aqua',
+      onClick: ({ map }) => map.updateLayer('ports', { getFillColor: '#8ee8e3', getRadius: 4 }),
+    },
+  ],
+});
