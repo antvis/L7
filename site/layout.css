@@ -1,7 +1,9 @@
 :root {
   --content-max-width: 1280px;
   --button-radius: 4px;
-  --button-primary: #afa4ff;
+  --brand-primary: #afa4ff;
+  --button-primary: var(--brand-primary);
+  --accent: var(--button-primary);
   --button-primary-hover: #c3baff;
   --button-primary-text: #171326;
   --button-surface: #242329;
@@ -17,11 +19,6 @@
   --muted: #6b6b76;
   --border: #e4e4e7;
   --hover: #fafafa;
-  --color-primary: #7ce2ff;
-  --color-primary-light: #a9ecff;
-  --color-primary-dark: #3bc9f2;
-  --accent: color-mix(in srgb, var(--color-primary-dark) 45%, var(--text));
-  --accent-tint: color-mix(in srgb, var(--color-primary) 15%, var(--surface));
   --button-primary: #5141b5;
   --button-primary-hover: #433499;
   --button-primary-text: #fff;
@@ -29,6 +26,11 @@
   --button-surface-hover: #eeebfc;
   --gutter: 40px;
   --header-height: 72px;
+}
+
+::selection {
+  background: var(--button-primary);
+  color: var(--button-primary-text);
 }
 
 @media (max-width: 1180px) {

@@ -52,10 +52,6 @@ SOFTWARE.
   font-family: var(--font-code);
 }
 .docs-site {
-  --docs-accent: var(--color-primary-dark);
-  /* Keep small link text readable against the light brand surfaces. */
-  --docs-link: var(--accent);
-  --docs-tint: var(--accent-tint);
   --docs-ink: var(--text);
   --docs-muted: var(--muted);
   --docs-border: var(--border);
@@ -109,7 +105,7 @@ SOFTWARE.
   margin: 0 0 28px 10px;
 }
 .docs-book-icon {
-  color: var(--docs-accent);
+  color: var(--accent);
   font-size: 21px;
 }
 .docs-nav-group {
@@ -133,7 +129,7 @@ SOFTWARE.
   border-left: 2px solid transparent;
 }
 .docs-nav-group a:hover {
-  color: var(--docs-link);
+  color: var(--accent);
   background: var(--hover);
 }
 .docs-nav-group a[aria-current='page'] {
@@ -163,7 +159,7 @@ SOFTWARE.
   min-width: 0;
 }
 .docs-eyebrow {
-  color: var(--docs-link);
+  color: var(--accent);
   font-size: 13px;
   font-weight: 600;
 }
@@ -229,9 +225,9 @@ SOFTWARE.
   font-weight: 600;
 }
 .docs-prose a:not(.docs-heading-link) {
-  color: var(--docs-link);
+  color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: var(--color-primary);
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
   text-underline-offset: 4px;
 }
 .docs-heading-link {
@@ -240,7 +236,7 @@ SOFTWARE.
 }
 .docs-heading-link:hover::after {
   content: ' #';
-  color: var(--docs-accent);
+  color: var(--accent);
   font-size: 0.8em;
 }
 .docs-prose :is(ul, ol) {
@@ -346,7 +342,7 @@ SOFTWARE.
 .docs-callout {
   display: flex;
   gap: 12px;
-  background: var(--docs-tint);
+  background: var(--button-surface-hover);
   border-radius: 4px;
   color: var(--color-zinc-700);
   padding: 16px 18px;
@@ -358,8 +354,8 @@ SOFTWARE.
   margin: 0;
 }
 .docs-callout > span {
-  border: 1.5px solid var(--docs-link);
-  color: var(--docs-link);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
   width: 17px;
   height: 17px;
   border-radius: 50%;
@@ -419,7 +415,7 @@ SOFTWARE.
 }
 .docs-page-meta a:hover,
 .docs-footer a:hover {
-  color: var(--docs-link);
+  color: var(--accent);
 }
 .docs-pagination {
   display: grid;
@@ -487,12 +483,12 @@ SOFTWARE.
   color: var(--docs-muted);
 }
 .docs-toc nav > a[aria-current='location'] {
-  color: var(--docs-link);
-  border-left: 2px solid var(--docs-accent);
+  color: var(--accent);
+  border-left: 2px solid var(--accent);
   margin-left: -1px;
 }
 .docs-toc nav > a:hover {
-  color: var(--docs-link);
+  color: var(--accent);
 }
 .docs-toc nav > a.docs-toc-nested {
   padding-left: 27px;

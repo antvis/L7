@@ -70,7 +70,7 @@
   font-weight: 600;
   line-height: 1.25;
 }
-.example-copy h2 span { color: var(--color-primary-light); font-size: 14px; }
+.example-copy h2 span { color: var(--brand-primary); font-size: 14px; }
 .example-copy p { margin-top: 5px; color: #d4dce1; font-size: 13px; line-height: 1.45; }
 
 :root.inner-site.example-preview-page { --gutter: 16px; }
@@ -185,7 +185,7 @@
   inset: 0 0 0 auto;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  width: clamp(320px, 33vw, 464px);
+  width: clamp(400px, 50%, 640px);
   min-height: 0;
   border-inline-start: 1px solid #464b55;
 }

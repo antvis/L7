@@ -9,6 +9,7 @@ type Copy = {
   pages: Record<Page, string>;
   tagline: string;
   intro: string;
+  releaseBadge: string;
   release: string;
   releaseNote: string;
   quickstart: string;
@@ -31,6 +32,7 @@ export const copy: Record<Locale, Copy> = {
     pages: navigation.zh.pages,
     tagline: '地理空间数据可视化引擎',
     intro: 'AntV 开源地理空间可视化引擎。在 Web 上构建交互式地图，探索空间数据。',
+    releaseBadge: 'L7 v3 版本全新发布',
     release: 'L7 3.0 开发预览',
     releaseNote: '查看 L7 3.0 开发分支，了解当前进展。',
     quickstart: '快速开始',
@@ -82,6 +84,7 @@ export const copy: Record<Locale, Copy> = {
     pages: navigation.en.pages,
     tagline: 'Geospatial Visualization Engine',
     intro: 'Build interactive maps and explore spatial data on the web with AntV’s open-source engine.',
+    releaseBadge: 'L7 v3 is here',
     release: 'L7 3.0 Developer Preview',
     releaseNote: 'Follow the development of L7 3.0 on GitHub.',
     quickstart: 'Quick start',

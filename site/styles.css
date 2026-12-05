@@ -13,7 +13,6 @@
   --text: #f2f2ef;
   --muted: #b6b7b3;
   --border: #323234;
-  --accent: #a2e8d4;
   --map-background: #09090a;
   --gutter: 40px;
   --header-height: clamp(68px, 5.83vw, 84px);
@@ -35,7 +34,6 @@ a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; cursor: pointer; }
 img { display: block; max-width: 100%; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-::selection { background: var(--accent); color: #111916; }
 .container {
   width: min(var(--content-max-width), calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
