@@ -1,15 +1,25 @@
 import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
+import { gaodeBasemap } from '../../basemaps.js';
+
+const createBasemap = gaodeBasemap({ center: [121.47, 31.23], zoom: 5 });
 
 export function PopupDemo() {
   const containerRef = useRef(null);
 
   useEffect(() => {
     const container = containerRef.current;
-    const map = new Map({ container, map: { type: 'none', center: [121.47, 31.23], zoom: 4 } });
     let disposed = false;
+    let basemap;
+    let map;
 
     const show = async () => {
+      basemap = await createBasemap(container);
+      if (disposed) {
+        basemap.destroy();
+        return;
+      }
+      map = new Map({ map: basemap });
       await map.addComponent({
         id: 'location', type: 'popup', coordinates: [121.47, 31.23],
         content: '上海：点击地图移动弹窗', offsetY: -10,
@@ -26,7 +36,7 @@ export function PopupDemo() {
 
     const onClick = (event) => {
       const rect = container.getBoundingClientRect();
-      const coordinates = map.unproject([event.clientX - rect.left, event.clientY - rect.top]);
+      const coordinates = map?.unproject([event.clientX - rect.left, event.clientY - rect.top]);
       if (coordinates && map.getComponent('location')) {
         void map.updateComponent('location', {
           coordinates, content: `坐标：${coordinates.map((value) => value.toFixed(2)).join(', ')}`, visible: true,
@@ -37,7 +47,8 @@ export function PopupDemo() {
     return () => {
       disposed = true;
       container.removeEventListener('click', onClick);
-      map.destroy();
+      map?.destroy();
+      basemap?.destroy();
     };
   }, []);
 

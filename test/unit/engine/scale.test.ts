@@ -12,13 +12,23 @@ describe('scale measurement', () => {
     const viewport = new SimpleViewport(camera, 800, 600, 2);
     const metric = measureScale(viewport, 100, 'metric')!;
     expect(metric.label).toBe('100 m');
-    expect(metric.width).toBeCloseTo(100);
+    expect(metric.length).toBeCloseTo(100);
     const imperial = measureScale(viewport, 100, 'imperial')!;
     expect(imperial.label).toBe('200 ft');
-    expect(imperial.width).toBeCloseTo(60.96);
+    expect(imperial.length).toBeCloseTo(60.96);
     const zoomed = measureScale(new SimpleViewport({ ...camera, zoom: 1 }, 800, 600, 2), 100, 'metric')!;
     expect(zoomed.label).toBe('50 m');
-    expect(zoomed.width).toBeCloseTo(100);
+    expect(zoomed.length).toBeCloseTo(100);
+  });
+
+  it('samples along the displayed axis', () => {
+    const viewport = new SimpleViewport(camera, 800, 600, 2);
+    const stretched = {
+      ...viewport,
+      unproject: ([x, y]: [number, number]): [number, number] => [x / 2, y],
+    };
+    expect(measureScale(stretched, 100, 'metric')).toEqual({ length: 100, label: '100 m' });
+    expect(measureScale(stretched, 100, 'metric', true)).toEqual({ length: 100, label: '200 m' });
   });
 
   it('measures geographic distances at the viewport center', () => {
@@ -26,12 +36,12 @@ describe('scale measurement', () => {
     const highLatitude = measureScale(new WebMercatorViewport({ ...camera, latitude: 60, zoom: 10 }, 800, 600, 2), 100, 'metric')!;
     expect(equator.label).toBe('5 km');
     expect(highLatitude.label).toBe('2 km');
-    expect(equator.width).toBeGreaterThan(0);
-    expect(equator.width).toBeLessThanOrEqual(100);
+    expect(equator.length).toBeGreaterThan(0);
+    expect(equator.length).toBeLessThanOrEqual(100);
     expect(measureScale(new GlobeViewport(camera, 800, 600, 2), 100, 'imperial')?.label).toMatch(/mi$/);
   });
 
-  it('hides the scale for unusable widths or projections', () => {
+  it('hides the scale for unusable lengths or projections', () => {
     const viewport = new SimpleViewport(camera, 800, 600, 2);
     expect(measureScale(viewport, 0, 'metric')).toBeNull();
     expect(measureScale(viewport, Infinity, 'metric')).toBeNull();

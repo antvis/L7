@@ -23,12 +23,12 @@
   overflow: auto;
 }
 
-.lil-gui.demo-control-panel[data-side='right'] {
+.lil-gui.demo-control-panel:is([data-side='right'], [data-side='bottom-right']) {
   right: 12px;
   left: auto;
 }
 
-.lil-gui.demo-control-panel[data-side='bottom'] {
+.lil-gui.demo-control-panel:is([data-side='bottom'], [data-side='bottom-right']) {
   top: auto;
   bottom: 12px;
 }
