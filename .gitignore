@@ -29,6 +29,10 @@ pnpm-lock.yaml
 /examples/node_modules
 /examples/dist
 
+# site build
+/site/dist
+/site/node_modules
+
 # misc
 .DS_Store
 *.pem
