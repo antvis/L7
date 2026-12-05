@@ -15,11 +15,7 @@ export interface PopupConfig {
 
 export type PopupUpdate = Partial<Omit<PopupConfig, 'id' | 'type'>>;
 
-export interface PopupComponent {
-  readonly id: string;
-  readonly type: 'popup';
-  readonly options: Readonly<PopupConfig>;
-}
+export type PopupComponent = Pick<BaseComponent<PopupConfig>, 'id' | 'type' | 'options'>;
 
 export class Popup extends BaseComponent<PopupConfig> {
   private readonly content = document.createElement('div');
