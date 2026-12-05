@@ -1,0 +1,19 @@
+src/component/utils/styles.ts
+  s_fcc965270a40d6::t_ce6375101ca4a2 18-19,24-28,32,34-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "17b277c93fdce76c71472b59e00229e1e54c44c6",
+  "prompts": {},
+  "sessions": {
+    "s_fcc965270a40d6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a243aa-32fc-7393-b04a-2f4eecf06332",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
