@@ -4,7 +4,11 @@ import type { CameraProvider } from './camera-provider';
 export class StandaloneCameraProvider implements CameraProvider {
   private readonly listeners = new Set<(state: CameraState) => void>();
 
-  constructor(private state: CameraState, private readonly mode: 'none' | 'simple' | 'globe') {
+  constructor(
+    private state: CameraState,
+    private readonly mode: 'none' | 'simple' | 'globe',
+    private readonly wrapLongitude = true,
+  ) {
     this.setCameraState(state);
   }
 
@@ -18,6 +22,9 @@ export class StandaloneCameraProvider implements CameraProvider {
       const limit = this.mode === 'globe' ? 90 : 85.05112878;
       camera.latitude = Math.max(-limit, Math.min(limit, camera.latitude));
     }
+    if (this.mode === 'none' && !this.wrapLongitude) {
+      camera.longitude = Math.max(-180, Math.min(180, camera.longitude));
+    }
     camera.pitch = Math.max(0, Math.min(85, camera.pitch));
     this.state = camera;
     for (const listener of this.listeners) listener(this.getCameraState());
@@ -30,7 +37,7 @@ export class StandaloneCameraProvider implements CameraProvider {
       case 'globe':
         return new GlobeViewport(this.state, width, height, dpr);
       case 'none':
-        return new WebMercatorViewport(this.state, width, height, dpr);
+        return new WebMercatorViewport(this.state, width, height, dpr, this.wrapLongitude);
     }
   }
 

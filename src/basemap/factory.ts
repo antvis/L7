@@ -27,12 +27,14 @@ export interface NoneBasemap {
   zoom?: number;
   bearing?: number;
   pitch?: number;
+  /** 默认投影到最近的世界副本。关闭后保留固定世界，几何应在日期变更线处拆分。 */
+  wrapLongitude?: boolean;
 }
 
 /** L7 内置视图。simple 使用平面坐标，globe 使用经纬度。 */
-export type StandaloneBasemap = Omit<NoneBasemap, 'type'> & {
-  type: 'none' | 'simple' | 'globe';
-};
+export type StandaloneBasemap = NoneBasemap | (Omit<NoneBasemap, 'type' | 'wrapLongitude'> & {
+  type: 'simple' | 'globe';
+});
 
 /** 受支持的外置底图实例：maplibre 形状（含 mapbox-gl 同族）或高德形状。 */
 export type BasemapInstance = MapLibreInstance | GaodeInstance;
@@ -137,7 +139,7 @@ export async function resolveBasemap(
         zoom: map.zoom ?? (map.type === 'none' ? DEFAULT_CAMERA.zoom : 0),
         bearing: map.bearing ?? 0,
         pitch: map.pitch ?? 0,
-      }, map.type),
+      }, map.type, map.type === 'none' ? map.wrapLongitude : undefined),
       instance: null,
       ownsProvider: true,
     };

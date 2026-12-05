@@ -63,6 +63,14 @@ describe('WebMercatorViewport', () => {
     expect(Math.abs(x - 400)).toBeLessThan(20);
   });
 
+  it('单世界视图平移时相邻顶点不会投影到不同世界副本', () => {
+    const viewport = new WebMercatorViewport(camera({ longitude: 40, latitude: 0, zoom: 0 }), 800, 600, 1, false);
+    const [left] = viewport.project([-142, 20]);
+    const [right] = viewport.project([-138, 20]);
+
+    expect(right - left).toBeCloseTo(viewport.worldSize * 4 / 360);
+  });
+
   it('纬度超出 Web Mercator 上限时仍返回有限坐标', () => {
     const viewport = new WebMercatorViewport(camera({ latitude: 0 }), 800, 600);
     expect(viewport.project([0, 90]).every(Number.isFinite)).toBe(true);
