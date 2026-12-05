@@ -26,7 +26,7 @@ export interface ScaleComponent {
   readonly options: Readonly<ScaleConfig>;
 }
 
-export class Scale extends BaseComponent<ScaleConfig> implements ScaleComponent {
+export class Scale extends BaseComponent<ScaleConfig> {
   constructor(overlay: HTMLElement, config: ScaleConfig, private viewport: Viewport) {
     super(config);
     this.host.className = 'l7-scale';

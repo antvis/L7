@@ -45,7 +45,7 @@ export interface ControlComponent {
 
 const DEFAULT_BUTTONS: ControlButtonGroup = ['zoom-in', 'zoom-out'];
 
-export class Control extends BaseComponent<ControlConfig> implements ControlComponent {
+export class Control extends BaseComponent<ControlConfig> {
   private readonly toolbar = document.createElement('div');
   private readonly builtInButtons: Record<BuiltInControlButton, CustomControlButton & { iconClass?: string }>;
   private buttonEvents?: AbortController;

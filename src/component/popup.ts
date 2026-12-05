@@ -21,7 +21,7 @@ export interface PopupComponent {
   readonly options: Readonly<PopupConfig>;
 }
 
-export class Popup extends BaseComponent<PopupConfig> implements PopupComponent {
+export class Popup extends BaseComponent<PopupConfig> {
   private readonly content = document.createElement('div');
   private readonly close = document.createElement('button');
   private readonly events = new AbortController();
