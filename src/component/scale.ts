@@ -20,8 +20,6 @@ export interface ScaleConfig {
 
 export type ScaleUpdate = Partial<Omit<ScaleConfig, 'id' | 'type'>>;
 
-export type ScaleComponent = Pick<BaseComponent<ScaleConfig>, 'id' | 'type' | 'options'>;
-
 export class Scale extends BaseComponent<ScaleConfig> {
   constructor(overlay: HTMLElement, config: ScaleConfig, private viewport: Viewport) {
     super(config);

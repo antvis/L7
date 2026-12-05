@@ -5,13 +5,10 @@ import {
   type MapInput,
 } from './basemap';
 import {
-  type ControlComponent,
   type ControlConfig,
   type ControlUpdate,
-  type PopupComponent,
   type PopupConfig,
   type PopupUpdate,
-  type ScaleComponent,
   type ScaleConfig,
   type ScaleUpdate,
 } from './component';
@@ -133,11 +130,11 @@ export class Map {
     return Boolean(this.provider?.setCameraState);
   }
 
-  async addComponent(config: ControlConfig): Promise<ControlComponent>;
-  async addComponent(config: PopupConfig): Promise<PopupComponent>;
-  async addComponent(config: ScaleConfig): Promise<ScaleComponent>;
-  async addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<ControlComponent | PopupComponent | ScaleComponent>;
-  async addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<ControlComponent | PopupComponent | ScaleComponent> {
+  async addComponent(config: ControlConfig): Promise<Control>;
+  async addComponent(config: PopupConfig): Promise<Popup>;
+  async addComponent(config: ScaleConfig): Promise<Scale>;
+  async addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale>;
+  async addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale> {
     await this.readyPromise;
     if (this.destroyed) throw new Error('[l7] Map 已销毁，不能添加组件');
     if (config.type !== 'control' && config.type !== 'popup' && config.type !== 'scale') throw new Error(`[l7] 不支持的组件类型：${(config as { type: string }).type}`);
@@ -152,11 +149,11 @@ export class Map {
     return component;
   }
 
-  getComponent(id: string): ControlComponent | PopupComponent | ScaleComponent | undefined {
+  getComponent(id: string): Control | Popup | Scale | undefined {
     return this.components.get(id);
   }
 
-  async updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise<ControlComponent | PopupComponent | ScaleComponent> {
+  async updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Popup | Scale> {
     await this.readyPromise;
     const component = this.components.get(id);
     if (!component) throw new Error(`[l7] 组件不存在：${id}`);

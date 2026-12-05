@@ -14,12 +14,7 @@ import {
   TripsLayer,
   WindLayer,
   version,
-  type ControlComponent,
-  type ControlConfig,
-  type PopupComponent,
-  type PopupConfig,
-  type ScaleComponent,
-  type ScaleConfig,
+  type Map,
 } from '../../src/index';
 
 describe('index', () => {
@@ -27,10 +22,13 @@ describe('index', () => {
     expect(version).toBe('3.0.0-alpha.0');
   });
 
-  it('exposes component types with their existing public shape', () => {
-    expectTypeOf<ControlComponent>().toEqualTypeOf<{ readonly id: string; readonly type: 'control'; readonly options: Readonly<ControlConfig> }>();
-    expectTypeOf<PopupComponent>().toEqualTypeOf<{ readonly id: string; readonly type: 'popup'; readonly options: Readonly<PopupConfig> }>();
-    expectTypeOf<ScaleComponent>().toEqualTypeOf<{ readonly id: string; readonly type: 'scale'; readonly options: Readonly<ScaleConfig> }>();
+  it('infers component types from the map API', () => {
+    const control = (map: Map) => map.addComponent({ id: 'control', type: 'control' });
+    const popup = (map: Map) => map.addComponent({ id: 'popup', type: 'popup', coordinates: [0, 0], content: '' });
+    const scale = (map: Map) => map.addComponent({ id: 'scale', type: 'scale' });
+    expectTypeOf(control).returns.resolves.toMatchTypeOf<{ type: 'control' }>();
+    expectTypeOf(popup).returns.resolves.toMatchTypeOf<{ type: 'popup' }>();
+    expectTypeOf(scale).returns.resolves.toMatchTypeOf<{ type: 'scale'; options: { unit?: 'metric' | 'imperial' } }>();
   });
 
   it('从包入口公开 canonical layer 清单与类名', () => {

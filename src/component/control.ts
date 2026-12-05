@@ -37,8 +37,6 @@ export interface ControlConfig {
 
 export type ControlUpdate = Partial<Omit<ControlConfig, 'id' | 'type'>>;
 
-export type ControlComponent = Pick<BaseComponent<ControlConfig>, 'id' | 'type' | 'options'>;
-
 const DEFAULT_BUTTONS: ControlButtonGroup = ['zoom-in', 'zoom-out'];
 
 export class Control extends BaseComponent<ControlConfig> {
