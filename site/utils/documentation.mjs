@@ -1,24 +1,29 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { Marked, Renderer } from 'marked';
+import { Lexer, Marked, Parser, Renderer, TextRenderer } from 'marked';
 import { createHighlighter } from 'shiki';
 import groups from '../content/chapters.json' with { type: 'json' };
 import { github } from '../content/navigation.mjs';
+import { documentationSeoDescriptions } from '../content/seo.mjs';
 import { header } from './header.mjs';
+import { escapeHtml } from './html.mjs';
+import { renderSeo } from './seo.mjs';
 
 const theme = 'github-light';
 const languages = ['javascript', 'typescript', 'html', 'json', 'bash', 'jsx', 'vue'];
-const siteUrl = 'https://l7.antv.vision';
 const skillRoute = '/documentation/skill/';
+const textParser = new Parser();
+const textRenderer = new TextRenderer();
+textRenderer.link = ({ tokens }) => textParser.parseInline(tokens, textRenderer);
 const localeCopy = {
   zh: {
-    lang: 'zh-CN', docs: '文档',
+    lang: 'zh-CN', docs: '文档', api: 'API 参考',
     browse: '浏览文档', chapters: '文档章节', toc: '本页内容', help: '有问题？',
     copy: '复制', copied: '已复制', copyPage: '复制页面', edit: '在 GitHub 上编辑此页',
     previous: '上一页', next: '下一页', footer: 'AntV · L7 文档',
   },
   en: {
-    lang: 'en', docs: 'Docs',
+    lang: 'en', docs: 'Docs', api: 'API Reference',
     browse: 'Browse documentation', chapters: 'Documentation chapters', toc: 'On this page', help: 'Have a question?',
     copy: 'Copy', copied: 'Copied', copyPage: 'Copy page', edit: 'Edit this page on GitHub',
     previous: 'Previous', next: 'Next', footer: 'AntV · L7 Docs',
@@ -27,10 +32,6 @@ const localeCopy = {
 const icons = {
   copy: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
 };
-
-function escapeHtml(text) {
-  return text.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-}
 
 function localized(root, path) {
   return root === '/' ? path : root.slice(0, -1) + path;
@@ -42,11 +43,14 @@ function copyButton(label, copied, target) {
 
 function renderPage(page, chapters, highlighter) {
   const t = localeCopy[page.locale];
-  const otherLocale = page.locale === 'zh' ? 'en' : 'zh';
-  const other = localeCopy[otherLocale];
-  const otherHref = localized(otherLocale === 'zh' ? '/zh/' : '/', page.route);
   const section = page.route.startsWith('/api/') ? 'api' : 'documentation';
   const subpath = page.route.slice(section.length + 2);
+  const seo = renderSeo({
+    locale: page.locale, section, subpath, pageName: page.title, type: 'article',
+    title: `${page.title} · L7 3.0${page.route === '/api/' ? '' : ` ${section === 'api' ? t.api : t.docs}`}`,
+    description: documentationSeoDescriptions[page.locale][page.route]
+      ?? textParser.parseInline(Lexer.lexInline(page.description), textRenderer),
+  });
   const url = (path) => localized(page.root, path);
   const toc = [];
   const ids = new Set();
@@ -101,12 +105,8 @@ function renderPage(page, chapters, highlighter) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="${escapeHtml(page.description.replaceAll('`', ''))}">
   <link rel="icon" type="image/png" href="/l7-mark.png">
-  <link vite-ignore rel="canonical" href="${siteUrl}${page.href}">
-  <link vite-ignore rel="alternate" hreflang="${t.lang}" href="${siteUrl}${page.href}">
-  <link vite-ignore rel="alternate" hreflang="${other.lang}" href="${siteUrl}${otherHref}">
-  <title>${escapeHtml(page.title)} — L7 ${t.docs}</title>
+  ${seo}
   <link rel="stylesheet" href="/docs.css">
   <script type="module" src="/utils/docs.ts"></script>
 </head>
@@ -179,6 +179,7 @@ export function generateDocumentation(root) {
 
   return {
     input: [...entries.keys()],
+    paths: [...routes.keys()],
     plugin: {
       name: 'l7-docs',
       resolveId(id) {

@@ -239,7 +239,8 @@ export const exampleCatalog = [
 
 export const exampleCopy = {
   zh: {
-    intro: '浏览常见地图场景和 L7 功能示例，打开交互预览并复制可运行的代码。',
+    galleryTitle: '交互式地图可视化示例',
+    intro: '浏览 AntV L7 的交互式地图示例，涵盖行政地图、三维地形、热力图、瓦片图层和地图组件，可在线预览并复制可运行的 JavaScript 代码。',
     filters: '示例分类',
     categories: { all: '全部', scene: '场景地图', data: '数据', basemap: '底图', layer: '图层', component: '组件' },
     back: '全部示例',
@@ -260,7 +261,8 @@ export const exampleCopy = {
     error: '运行失败',
   },
   en: {
-    intro: 'Explore common map scenes and L7 features, try interactive previews and copy runnable code.',
+    galleryTitle: 'Interactive Map Examples',
+    intro: 'Explore interactive AntV L7 maps for 3D terrain, heatmaps, vector tiles, and map controls. Preview each example and copy runnable JavaScript.',
     filters: 'Example categories',
     categories: { all: 'All', scene: 'Map scenes', data: 'Data', basemap: 'Basemaps', layer: 'Layers', component: 'Components' },
     back: 'All examples',
