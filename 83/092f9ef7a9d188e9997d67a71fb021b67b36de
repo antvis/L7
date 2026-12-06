@@ -1,0 +1,26 @@
+site/utils/documentation.mjs
+  s_2f57c8837e3c1f::t_6441354be1e3ef 105
+site/utils/example-pages.mjs
+  s_2f57c8837e3c1f::t_6441354be1e3ef 161-162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "83092f9ef7a9d188e9997d67a71fb021b67b36de",
+  "prompts": {},
+  "sessions": {
+    "s_2f57c8837e3c1f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24966-190c-7a00-b524-c29bb9400e21",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_3bfb16e79eeb5e": 6,
+    "t_6441354be1e3ef": 7,
+    "t_c614fde9e308b2": 2
+  }
+}
