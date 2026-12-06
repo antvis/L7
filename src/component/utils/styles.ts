@@ -5,8 +5,9 @@ export const componentStyles = `
 .l7-control-group, .l7-popup { border: 1px solid #d5dce4; border-radius: 5px; background: #fff; }
 .l7-control-group { display: flex; width: max-content; overflow: hidden; }
 .l7-control-host[data-direction='vertical'] :is(.l7-control-toolbar, .l7-control-group) { flex-direction: column; }
-.l7-control-button { display: grid; place-items: center; box-sizing: border-box; width: 30px; height: 30px;
-  padding: 0; border: 0; color: #344252; background: #fff; font: 17px/1 system-ui, sans-serif; cursor: pointer; }
+.l7-control-button { display: grid; place-items: center; box-sizing: border-box; min-width: 30px; height: 30px;
+  padding: 0 6px; border: 0; color: #344252; background: #fff; font: 13px/1 system-ui, sans-serif;
+  white-space: nowrap; cursor: pointer; }
 .l7-control-button + .l7-control-button { border-left: 1px solid #e7ebf0; }
 .l7-control-host[data-direction='vertical'] .l7-control-button + .l7-control-button {
   border-left: 0; border-top: 1px solid #e7ebf0; }

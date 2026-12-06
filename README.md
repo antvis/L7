@@ -65,14 +65,21 @@ L7 is AntV’s open-source geospatial visualization engine. Use WebGL 2 to bring
 
 ## 🚀 Quick start
 
-Open the [port map](https://l7.antv.vision/examples/basemap-none/) to plot Natural Earth port locations in L7’s built-in view. Select **Show code**, change `getRadius`, and select **Run** to see the marker sizes change.
+Plot Natural Earth port locations on an OpenFreeMap basemap using MapLibre GL JS.
 
 ```js
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [14, 48], zoom: 3.2, wrapLongitude: false },
+  map: (container) => new MapLibreMap({
+    container,
+    style: 'https://tiles.openfreemap.org/styles/dark',
+    center: [14, 48],
+    zoom: 3.2,
+  }),
 });
 
 await map.addLayer({
@@ -83,6 +90,49 @@ await map.addLayer({
   getFillColor: '#8be1cc',
 });
 ```
+
+## Supported basemaps, layers, and data sources
+
+| Category | Name | Use and notes |
+| --- | --- | --- |
+| Basemap | No basemap (`none`) | Draw your own layers in the built-in Web Mercator view. |
+| Basemap | Cartesian view (`simple`) | Draw floor plans, site maps, and other data in local `[x, y]` coordinates. |
+| Basemap | Globe (`globe`) | Show global distributions and long-distance routes on an interactive globe. |
+| Basemap | MapLibre GL JS | Display street or satellite basemaps from a MapLibre style. |
+| Basemap | Mapbox GL JS | Display Mapbox styles with a Mapbox access token. |
+| Basemap | AMap | Use the AMap SDK with an application key. The basemap uses GCJ-02 coordinates. |
+| Basemap | Tianditu | Use `tdtStyle` with MapLibre and a Tianditu token to display vector, imagery, or terrain basemaps with labels. |
+| Basemap | Custom XYZ tiles | Configure your own raster tile source in MapLibre for offline or internal basemaps. |
+| Layer | Point (`point`) | Plot stations, events, or other point locations as circles. |
+| Layer | Line (`line`) | Draw roads, rivers, and other paths. |
+| Layer | Arc (`arc`) | Connect locations along great-circle paths, such as flight routes. |
+| Layer | Polygon (`polygon`) | Fill boundaries or extrude building footprints by height. |
+| Layer | Icon (`icon`) | Mark locations with a single icon image or an icon atlas. |
+| Layer | Text (`text`) | Label locations with names, values, or other attributes. |
+| Layer | Mask (`mask`) | Clip target layers to the inside or outside of a polygon. |
+| Layer | Heatmap (`heatmap`) | Reveal hotspots by coloring point density or weighted density. |
+| Layer | Grid (`grid`) | Aggregate point counts or weights in square cells. |
+| Layer | Hexagon (`hexagon`) | Aggregate point counts or weights in hexagonal cells. |
+| Layer | Cluster (`cluster`) | Group nearby points into clusters that change with zoom. |
+| Layer | Bitmap (`bitmap`) | Overlay a single georeferenced image. |
+| Layer | Raster tile (`raster-tile`) | Overlay XYZ imagery or other raster tiles. |
+| Layer | Vector tile (`mvt`) | Style and pick features from Mapbox Vector Tiles. |
+| Layer | COG (`cog`) | Display imagery directly from a Cloud Optimized GeoTIFF. |
+| Layer | Column (`column`) | Use 3D columns to compare values at point locations. |
+| Layer | Terrain (`terrain`) | Build a surface from elevation data and optionally drape imagery over it. |
+| Layer | Model (`model`) | Place 3D models at geographic locations. |
+| Layer | Point cloud (`point-cloud`) | Display LiDAR scans and other 3D point clouds. |
+| Layer | Trips (`trips`) | Replay timestamped vehicle or flight paths. |
+| Layer | Wind (`wind`) | Animate particles to show wind speed and direction from gridded samples. |
+| Data source | GeoJSON | Supply point, line, or polygon features as a `FeatureCollection`, URL, or UTF-8 `Uint8Array`. |
+| Data source | L7 `DataTable` (GeoArrow) | Use `tableFromGeoJSON` to convert GeoJSON to an Arrow-backed table and share it across layers. |
+| Data source | PNG, JPEG, and other images | Supply an image URL with geographic bounds or corner coordinates for `bitmap`, or use an image as a `terrain` texture. |
+| Data source | XYZ raster tiles | Supply a tile URL template with `{z}`, `{x}`, and `{y}` for `raster-tile`. |
+| Data source | MVT vector tiles (PBF) | Supply a tile URL template for `mvt`. Use `sourceLayer` to select layers within a tile. |
+| Data source | COG imagery (WGS84) | Supply a Cloud Optimized GeoTIFF URL or decoded RGBA pixels for `cog`. |
+| Data source | DEM COG (WGS84) and elevation grids | Supply a DEM COG URL or a regular elevation grid for `terrain`. |
+| Data source | glTF, GLB, and in-memory meshes | Supply a model URL or mesh data and a geographic anchor for `model`. |
+| Data source | PLY, LAS, LAZ, and in-memory point clouds | Supply a point cloud URL or point coordinates with optional colors, and a geographic anchor for `point-cloud`. |
 
 <a name="examples"></a>
 

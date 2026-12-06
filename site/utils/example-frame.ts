@@ -21,14 +21,11 @@ const mapLibreModule = `
   }
 `;
 
-// Public browser registrations from the L7 2.x site.
+// Public browser registration from the L7 2.x site.
 const amapLoader = `
   async function loadAMap() {
-    const hostname = new URL(document.baseURI).hostname;
-    const local = ['localhost', '127.0.0.1', '[::1]'].includes(hostname);
-    const { key, securityJsCode } = local
-      ? { key: '6f025e700cbacbb0bb866712d20bb35c', securityJsCode: '290ddc4b0d33be7bc9b354bc6a4ca614' }
-      : { key: 'f59bcf249433f8b05caaee19f349b3d7', securityJsCode: '2653011adeb04230b3a26cc9a780a800' };
+    const key = 'f59bcf249433f8b05caaee19f349b3d7';
+    const securityJsCode = '2653011adeb04230b3a26cc9a780a800';
     window._AMapSecurityConfig = { securityJsCode };
 
     const script = document.createElement('script');

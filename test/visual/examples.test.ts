@@ -183,7 +183,7 @@ describe.sequential('visual regression', () => {
         const container = map.getContainer();
         container.addEventListener('click', () => { container.dataset.clicked = 'true'; });
         const icon = document.createElement('b');
-        icon.textContent = '⌖';
+        icon.textContent = 'Shanghai';
         await map.addComponent({
           id: 'tools', type: 'control',
           buttons: [
@@ -208,6 +208,13 @@ describe.sequential('visual regression', () => {
       expect(await group.locator('[data-action="reset-view"] .l7-control-reset-icon').count()).toBe(1);
       const groups = group.locator('.l7-control-group');
       expect(await groups.count()).toBe(2);
+      const cityButton = group.getByRole('button', { name: '定位到上海' });
+      expect(await cityButton.evaluate((button) => getComputedStyle(button).fontSize)).toBe('13px');
+      const buttonBox = (await cityButton.boundingBox())!;
+      const iconBox = (await cityButton.locator('b').boundingBox())!;
+      expect(iconBox.x).toBeGreaterThan(buttonBox.x);
+      expect(iconBox.x + iconBox.width).toBeLessThan(buttonBox.x + buttonBox.width);
+      expect((await group.getByRole('button', { name: '放大地图' }).boundingBox())!.width).toBe(30);
       const anchors = [
         ['top-left', 0, 0], ['top', 0.5, 0], ['top-right', 1, 0],
         ['bottom-left', 0, 1], ['bottom', 0.5, 1], ['bottom-right', 1, 1],
@@ -232,7 +239,7 @@ describe.sequential('visual regression', () => {
         }
       }
 
-      await group.getByRole('button', { name: '定位到上海' }).click();
+      await cityButton.click();
       expect(await map.evaluate((map) => map.getCenter())).toEqual([121.47, 31.23]);
       expect(await container.getAttribute('data-callback')).toBe('true:click:city:event,map');
       await group.getByRole('button', { name: '放大地图' }).click();

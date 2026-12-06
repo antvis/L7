@@ -65,14 +65,21 @@ L7 是 AntV 的开源地理空间数据可视化引擎。通过 WebGL 2，在浏
 
 ## 🚀 快速开始
 
-打开[港口分布示例](https://l7.antv.vision/zh/examples/basemap-none/)，用 L7 的内置视图查看 Natural Earth 的港口数据。选择 **显示代码**，修改 `getRadius` 后点击 **运行**，即可看到点大小的变化。
+通过 MapLibre GL JS 接入 OpenFreeMap 底图，绘制 Natural Earth 港口数据。
 
 ```js
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [14, 48], zoom: 3.2, wrapLongitude: false },
+  map: (container) => new MapLibreMap({
+    container,
+    style: 'https://tiles.openfreemap.org/styles/dark',
+    center: [14, 48],
+    zoom: 3.2,
+  }),
 });
 
 await map.addLayer({
@@ -83,6 +90,49 @@ await map.addLayer({
   getFillColor: '#8be1cc',
 });
 ```
+
+## 功能清单
+
+| 分类 | 名称 | 用途和说明 |
+| --- | --- | --- |
+| 底图 | 无底图（`none`） | 在内置 Web 墨卡托视图中绘制自己的图层。 |
+| 底图 | 平面坐标（`simple`） | 用本地 `[x, y]` 坐标绘制室内图、园区平面图等。 |
+| 底图 | 地球（`globe`） | 在交互式球面上展示全球分布和长距离航线。 |
+| 底图 | MapLibre GL JS | 使用 MapLibre 样式显示街道或卫星影像底图。 |
+| 底图 | Mapbox GL JS | 使用 Mapbox 访问令牌加载 Mapbox 样式。 |
+| 底图 | 高德地图 | 使用应用密钥接入高德 SDK，底图采用 GCJ-02 坐标。 |
+| 底图 | 天地图 | 用天地图密钥和 `tdtStyle` 在 MapLibre 中加载矢量、影像或地形底图及注记。 |
+| 底图 | 自定义 XYZ 瓦片 | 在 MapLibre 中配置自己的栅格瓦片源，用于离线或内网底图。 |
+| 图层 | 点（`point`） | 用圆点表示站点、事件等地理位置。 |
+| 图层 | 线（`line`） | 绘制道路、河流等路径。 |
+| 图层 | 大圆弧线（`arc`） | 沿大圆路径连接地点，例如绘制城市间的航线。 |
+| 图层 | 面（`polygon`） | 为区域填色，或按高度将建筑轮廓挤出为三维体块。 |
+| 图层 | 图标（`icon`） | 使用单张图标或图标图集标记地点。 |
+| 图层 | 文字（`text`） | 在地图上标注地点名称、数值或其他属性。 |
+| 图层 | 遮罩（`mask`） | 裁剪目标图层，保留多边形内部或外部的内容。 |
+| 图层 | 热力图（`heatmap`） | 用颜色表示点密度或加权密度，定位热点。 |
+| 图层 | 网格（`grid`） | 按方格统计点数或权重总和。 |
+| 图层 | 蜂窝（`hexagon`） | 按六边形统计点数或权重总和。 |
+| 图层 | 点聚类（`cluster`） | 将临近的点合并成点簇，随缩放调整聚类结果。 |
+| 图层 | 图片（`bitmap`） | 叠加单张带地理定位的图片。 |
+| 图层 | 栅格瓦片（`raster-tile`） | 叠加 XYZ 影像或其他栅格瓦片。 |
+| 图层 | 矢量瓦片（`mvt`） | 设置 MVT 要素的样式，并支持要素拾取。 |
+| 图层 | COG 影像（`cog`） | 直接读取并展示云优化 GeoTIFF 影像。 |
+| 图层 | 三维柱（`column`） | 用柱体高度比较各点位的数值。 |
+| 图层 | 地形（`terrain`） | 用高程数据构建地表，可叠加影像贴图。 |
+| 图层 | 三维模型（`model`） | 在指定地理位置放置三维模型。 |
+| 图层 | 点云（`point-cloud`） | 展示 LiDAR 扫描等三维点云。 |
+| 图层 | 轨迹（`trips`） | 按时间戳回放车辆、航班等移动轨迹。 |
+| 图层 | 风场（`wind`） | 根据网格采样数据驱动粒子，展示风速和风向。 |
+| 数据源 | GeoJSON | 点、线、面要素可通过 `FeatureCollection`、URL 或 UTF-8 编码的 `Uint8Array` 传入。 |
+| 数据源 | L7 `DataTable`（GeoArrow） | 用 `tableFromGeoJSON` 将 GeoJSON 转成基于 Arrow 的列式表，供多个图层复用。 |
+| 数据源 | PNG、JPEG 等图片 | 用图片 URL 和地理范围或四角坐标配置 `bitmap`，也可用图片作为 `terrain` 的贴图。 |
+| 数据源 | XYZ 栅格瓦片 | 为 `raster-tile` 提供含 `{z}`、`{x}`、`{y}` 的瓦片 URL 模板。 |
+| 数据源 | MVT 矢量瓦片（PBF） | 为 `mvt` 提供瓦片 URL 模板，可用 `sourceLayer` 选择瓦片中的图层。 |
+| 数据源 | COG 影像（WGS84） | 为 `cog` 提供云优化 GeoTIFF 的 URL 或解码后的 RGBA 像素数据。 |
+| 数据源 | DEM COG（WGS84）与高程网格 | 为 `terrain` 提供 DEM COG 的 URL 或规则高程网格。 |
+| 数据源 | glTF、GLB 与内存网格 | 为 `model` 提供模型 URL 或网格数据，并指定地理锚点。 |
+| 数据源 | PLY、LAS、LAZ 与内存点云 | 为 `point-cloud` 提供点云 URL 或点坐标及可选颜色，并指定地理锚点。 |
 
 <a name="examples"></a>
 
