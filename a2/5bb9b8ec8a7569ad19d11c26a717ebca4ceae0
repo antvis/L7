@@ -1,0 +1,95 @@
+src/component/utils/styles.ts
+  s_1491fabec0b302::t_7d3f0531b3cadb 8,10
+  s_1491fabec0b302::t_5f103e8fbfd8f5 9
+site/demos/scene-world-population-bubbles.js
+  s_1491fabec0b302::t_a0015d9bac7cef 3-6,8-18,22,25-26,28-43
+test/visual/examples.test.ts
+  s_1491fabec0b302::t_917484b1d9738d 211,213-217,242
+  s_1491fabec0b302::t_9599d11adc73a4 186
+  s_1491fabec0b302::t_5f103e8fbfd8f5 212
+site/demos/scene-world-river-glow.js
+  s_1491fabec0b302::t_a0015d9bac7cef 1,4-10,20-28,32-37
+  s_1491fabec0b302::t_c4836fbf0b6afc 13-19
+site/public/example-data/china-city-migration.csv
+  s_1491fabec0b302::t_4b6eb2401f4ee6 1-6781
+site/demos/scene-nyc-taxi-glow.js
+  s_1491fabec0b302::t_c4836fbf0b6afc 2,29-37
+  s_1491fabec0b302::t_a0015d9bac7cef 1,3-28,38-56
+site/public/example-data/README.md
+  s_1491fabec0b302::t_0624c5a7840988 14
+site/utils/example-frame.ts
+  s_88e6d8ed30ba24::t_4efbda196510fc 24,27-28
+site/content/examples.mjs
+  s_1491fabec0b302::t_0624c5a7840988 136,139-142,144,146,148-149
+  s_1491fabec0b302::t_98e19239250fd0 111-114,120-128,130-135,138,147,150-160
+  s_1491fabec0b302::t_c4836fbf0b6afc 115-119,129,137,143,145
+README.zh-CN.md
+  s_8842de99874ef0::t_0508c79af896f4 68
+  s_8842de99874ef0::t_e2b1c34a0766ac 94-136
+  s_8842de99874ef0::t_4028afa6185528 72-73,77-82
+site/demos/scene-china-migration-glow.js
+  s_1491fabec0b302::t_0ccf24f29c21d4 14
+  s_1491fabec0b302::t_c4836fbf0b6afc 26-35
+  s_1491fabec0b302::t_0624c5a7840988 1-13,15-25,36-55
+README.md
+  s_8842de99874ef0::t_0508c79af896f4 68
+  s_8842de99874ef0::t_e2b1c34a0766ac 94-136
+  s_8842de99874ef0::t_4028afa6185528 72-73,77-82
+examples/src/basemaps.js
+  s_88e6d8ed30ba24::t_4efbda196510fc 43-47
+site/utils/example-editor.ts
+  s_88e6d8ed30ba24::t_34f2dcd65710fd 27,116-128
+  s_88e6d8ed30ba24::t_4eb55c23aa6cf3 40-42,75-83,85-87,91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a25bb9b8ec8a7569ad19d11c26a717ebca4ceae0",
+  "prompts": {},
+  "sessions": {
+    "s_1491fabec0b302": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24aab-db1f-79f2-ae9f-049c47b04cb9",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_8842de99874ef0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24ab1-3275-7653-b67e-2dea6df851b6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_88e6d8ed30ba24": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a248d4-2302-7770-8689-76986a7079fe",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0508c79af896f4": 3,
+    "t_0624c5a7840988": 4,
+    "t_0ccf24f29c21d4": 4,
+    "t_2b365fd488025f": 27,
+    "t_34f2dcd65710fd": 25,
+    "t_4028afa6185528": 2,
+    "t_4b6eb2401f4ee6": 4,
+    "t_4eb55c23aa6cf3": 26,
+    "t_5f103e8fbfd8f5": 8,
+    "t_7d3f0531b3cadb": 6,
+    "t_8b73a9fc536d3b": 3,
+    "t_8efb378f7f2bc1": 28,
+    "t_917484b1d9738d": 6,
+    "t_9599d11adc73a4": 6,
+    "t_98e19239250fd0": 3,
+    "t_a0015d9bac7cef": 3,
+    "t_c4836fbf0b6afc": 5,
+    "t_e2b1c34a0766ac": 1
+  }
+}
