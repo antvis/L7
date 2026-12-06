@@ -37,8 +37,10 @@ function gallery(locale) {
   const count = exampleCatalog.length;
   const total = locale === 'zh' ? `共 ${count} 个案例` : `${count} ${count === 1 ? 'example' : 'examples'}`;
   return `<main id="main" class="listing container" data-example-gallery>
-    <h1>${navigation[locale].pages.examples}</h1>
-    <p class="page-intro">${total}</p>
+    <div class="example-gallery-heading">
+      <h1>${navigation[locale].pages.examples}</h1>
+      <p class="example-count">${total}</p>
+    </div>
     <div class="example-filters" role="group" aria-label="${t.filters}" hidden>
       ${['all', ...exampleCategories].map((filter) => `<button type="button" data-example-filter="${filter}" aria-pressed="${filter === 'all'}">${t.categories[filter]}</button>`).join('')}
     </div>

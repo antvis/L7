@@ -1,3 +1,11 @@
+.example-gallery-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.example-count { color: var(--muted); font-size: 14px; white-space: nowrap; }
+
 .example-filters {
   display: flex;
   flex-wrap: wrap;
