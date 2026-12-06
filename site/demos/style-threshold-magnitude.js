@@ -1,0 +1,26 @@
+import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+
+const map = new Map({
+  container: 'map',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-122, 39],
+      zoom: 4.1,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+    }),
+});
+
+await map.addLayer({
+  id: 'point',
+  type: 'point',
+  data: '/example-data/earthquakes.geojson',
+  getRadius: 5,
+  getFillColor: {
+    field: 'magnitude',
+    scale: { type: 'threshold', domain: [2, 4], range: ['#7b93cc', '#ffd37c', '#ff887a'] },
+  },
+  opacity: 0.73,
+});

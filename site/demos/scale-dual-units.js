@@ -1,0 +1,40 @@
+import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+
+const map = new Map({
+  container: 'map',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-123, 37.9],
+      zoom: 6.9,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+    }),
+});
+
+await map.addLayer({
+  id: 'point',
+  type: 'point',
+  data: '/example-data/ports.geojson',
+  getRadius: 5,
+  getFillColor: '#f1c480',
+});
+
+await map.addComponent({
+  id: 'metric',
+  type: 'scale',
+  position: 'bottom-left',
+  offsetX: 16,
+  offsetY: -16,
+  unit: 'metric',
+});
+
+await map.addComponent({
+  id: 'imperial',
+  type: 'scale',
+  position: 'bottom-right',
+  offsetX: -16,
+  offsetY: -38,
+  unit: 'imperial',
+});

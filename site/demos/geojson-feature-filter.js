@@ -1,0 +1,29 @@
+import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+
+const map = new Map({
+  container: 'map',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [6, 24],
+      zoom: 0.8,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+    }),
+});
+
+const data = await fetch('/example-data/cities.geojson').then((response) => response.json());
+
+const largeCities = {
+  ...data,
+  features: data.features.filter(({ properties }) => properties.population > 5_000_000),
+};
+
+await map.addLayer({
+  id: 'point',
+  type: 'point',
+  data: largeCities,
+  getRadius: 6,
+  getFillColor: '#ff9c6b',
+});

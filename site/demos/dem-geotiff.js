@@ -1,0 +1,24 @@
+import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+
+const map = new Map({
+  container: 'map',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [6.85, 45.83],
+      zoom: 8.7,
+      pitch: 52,
+      bearing: -22,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/positron',
+    }),
+});
+
+await map.addLayer({
+  id: 'terrain',
+  type: 'terrain',
+  data: '/example-data/alps-dem.tif',
+  image: '/example-data/alps-relief.png',
+  elevationScale: 1.6,
+});

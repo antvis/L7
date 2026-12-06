@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Map } from '@antv/l7';
 import { gaodeBasemap } from '../../basemaps.js';
 
-// 天地图地形晕渲 XYZ 瓦片（2.x 仓库公开示例所用的公共 key，浏览器端权限）
+// 天地图地形晕渲 XYZ 瓦片。生产环境请切换为自己的 Key。
 // img_w 卫星影像对公共 key 限流（429），ter_w 地形晕渲可用且视觉辨识度高
 const TDT_KEY = 'b72aa81ac2b3cae941d1eb213499e15e';
 const TILE_URLS = [0, 1, 2, 3, 4, 5, 6, 7].map(

@@ -1,0 +1,28 @@
+import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+
+// Adapted from MapLibre GL JS Data-driven circles: https://maplibre.org/maplibre-gl-js/docs/examples/data-driven-circle-colors/
+
+const map = new Map({
+  container: 'map',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-122, 39],
+      zoom: 4.1,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+    }),
+});
+
+await map.addLayer({
+  id: 'point',
+  type: 'point',
+  data: '/example-data/earthquakes.geojson',
+  getRadius: {
+    field: 'magnitude',
+    scale: { type: 'sqrt', domain: [0, 7], range: [1.8, 14], clamp: true },
+  },
+  getFillColor: '#f7aa70',
+  opacity: 0.72,
+});

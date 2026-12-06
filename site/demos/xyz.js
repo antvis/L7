@@ -1,17 +1,28 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [-73.98, 40.73], zoom: 10.8 },
-});
-
-// Show © OpenStreetMap contributors and HOT / OSM France attribution when using these tiles.
-// https://www.openstreetmap.org/copyright
-await map.addLayer({
-  id: 'basemap',
-  type: 'raster-tile',
-  data: 'https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',
-  maxZoom: 19,
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-73.98, 40.73],
+      zoom: 10.8,
+      style: {
+        version: 8,
+        sources: {
+          streets: {
+            type: 'raster',
+            tiles: ['https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png'],
+            tileSize: 256,
+            maxzoom: 19,
+            attribution:
+              '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · HOT / <a href="https://www.openstreetmap.fr/">OSM France</a>',
+          },
+        },
+        layers: [{ id: 'streets', type: 'raster', source: 'streets' }],
+      },
+    }),
 });
 
 await map.addComponent({

@@ -1,22 +1,159 @@
 // @ts-check
 
 /** @typedef {import('./navigation.mjs').Locale} Locale */
-export const exampleCategories = /** @type {const} */ (['scene', 'data', 'basemap', 'layer']);
+import { additionalExamples } from './example-catalog.mjs';
+
+export const exampleCategories = /** @type {const} */ (['scene', 'basemap', 'data', 'layer', 'component']);
 /** @typedef {{
  *   id: string,
  *   category: (typeof exampleCategories)[number],
  *   size: [number, number],
  *   background: string,
  *   attribution?: string,
+ *   requiresAMap?: boolean,
+ *   topic?: { zh: string, en: string },
+ *   data?: { sources: [string, string][], files?: string[] },
  *   copy: Record<Locale, [string, string]>,
  * }} Example */
+
+/** @type {[string, string]} */
+const naturalEarth = ['Natural Earth', 'https://www.naturalearthdata.com/downloads/'];
+/** @type {[string, string]} */
+const openFreeMap = ['OpenFreeMap', 'https://openfreemap.org/'];
+/** @type {[string, string][]} */
+const amapDistrictSources = [
+  ['AMap JS API · DistrictLayer', 'https://lbs.amap.com/api/jsapi-v2/documentation#districtlayer'],
+  ['AMap Service Terms', 'https://lbs.amap.com/home/terms/'],
+];
 
 /** @type {Example[]} */
 export const exampleCatalog = [
   {
-    id: 'xyz', category: 'basemap', size: [800, 466],
+    id: 'scene-zhejiang-province', category: 'scene', size: [960, 639], background: '#f0eff7',
+    requiresAMap: true,
+    topic: { zh: '行政地图', en: 'Administrative maps' },
+    data: { sources: amapDistrictSources },
+    copy: {
+      zh: ['浙江省行政地图', '在高德街道底图上按地级市着色，查看全省各市的行政边界。'],
+      en: ['Zhejiang administrative map', 'Distinguish Zhejiang’s prefecture-level cities on the AMap street basemap.'],
+    },
+  },
+  {
+    id: 'scene-hangzhou-districts', category: 'scene', size: [960, 639], background: '#eef4f8',
+    requiresAMap: true,
+    topic: { zh: '行政地图', en: 'Administrative maps' },
+    data: { sources: amapDistrictSources },
+    copy: {
+      zh: ['杭州市区县地图', '在完整底图上区分杭州的市辖区、县和县级市。'],
+      en: ['Hangzhou’s county-level divisions', 'Explore Hangzhou’s districts, counties and county-level city on the AMap street basemap.'],
+    },
+  },
+  {
+    id: 'scene-xihu-district', category: 'scene', size: [960, 639], background: '#edf4f2',
+    requiresAMap: true,
+    topic: { zh: '行政地图', en: 'Administrative maps' },
+    data: { sources: amapDistrictSources },
+    copy: {
+      zh: ['杭州市西湖区地图', '高亮西湖区行政范围，同时保留周边道路、水系与地名。'],
+      en: ['Xihu District, Hangzhou', 'Highlight Xihu District in the context of surrounding streets, waterways and place names.'],
+    },
+  },
+  {
+    id: 'scene-us-states', category: 'scene', size: [800, 500], background: '#102234',
+    topic: { zh: '行政地图', en: 'Administrative maps' },
+    data: {
+      sources: [
+        ['U.S. Census Bureau', 'https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf'],
+        ['Leaflet', 'https://leafletjs.com/examples/choropleth/'],
+        openFreeMap,
+      ],
+      files: ['/example-data/us-states.geojson'],
+    },
+    copy: {
+      zh: ['美国本土州界', '按美国人口普查局的四大区域着色，点击查看美国本土 48 州和华盛顿特区。'],
+      en: ['State boundaries in the contiguous US', 'Explore the 48 contiguous states and Washington, DC, colored by the four US Census regions. Select a state to see its name and region.'],
+    },
+  },
+  {
+    id: 'terrain-relief-texture', category: 'scene', size: [800, 500], background: '#14252d',
+    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    data: { sources: [['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'], openFreeMap] },
+    copy: {
+      zh: ['勃朗峰三维地形', '把整张底图贴合高程瓦片，从斜视或俯视观察勃朗峰周边的山脊、山谷与道路。'],
+      en: ['Mont Blanc in 3D', 'Drape the basemap over tiled elevations and explore ridges, valleys and roads around Mont Blanc.'],
+    },
+  },
+  {
+    id: 'globe', category: 'scene', size: [800, 500], background: '#080e19',
+    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    data: { sources: [openFreeMap] },
+    copy: {
+      zh: ['交互式地球', '旋转和缩放地球，在完整矢量底图上查看海陆、地名和道路。'],
+      en: ['Interactive globe', 'Rotate and zoom a full vector basemap with land, oceans, place names and roads.'],
+    },
+  },
+  {
+    id: 'model-animated-ant', category: 'scene', size: [800, 500], background: '#eef2f8',
+    requiresAMap: true,
+    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    data: {
+      sources: [
+        ['L7 ModelDemo', 'https://github.com/antvis/L7/blob/bdf8bcbe70ff3ec9675d5d085ea61cf9305af8c8/examples/src/demos/layer/model.jsx'],
+        ['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary'],
+      ],
+      files: ['/example-data/ant.glb'],
+    },
+    copy: {
+      zh: ['加载 3D 模型', '在杭州 A Space 加载蚂蚁 GLB 模型，点击按钮切换跳舞和待机动作。'],
+      en: ['Load a 3D model', 'Place the ant GLB at A Space in Hangzhou and use the buttons to switch between dance and idle animations.'],
+    },
+  },
+  {
+    id: 'point-major-airports', category: 'scene', size: [800, 500], background: '#101e30',
+    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
+    data: { sources: [naturalEarth, openFreeMap], files: ['/example-data/airports.geojson'] },
+    copy: {
+      zh: ['欧洲机场分布', '按 Natural Earth 的制图等级标出欧洲代表性机场，点击查看名称和代码。'],
+      en: ['European airports', 'Compare selected airports by Natural Earth map scale rank. Select a marker for its name and code.'],
+    },
+  },
+  {
+    id: 'line-rivers', category: 'scene', size: [800, 500], background: '#102828',
+    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
+    data: { sources: [naturalEarth, openFreeMap], files: ['/example-data/rivers.geojson'] },
+    copy: {
+      zh: ['欧洲主要河流', '沿真实河道查看多瑙河、莱茵河等主要河流，点击线段查看河名。'],
+      en: ['Major rivers of Europe', 'Follow the Danube, Rhine and other rivers along mapped waterways. Select a line for its name.'],
+    },
+  },
+  {
+    id: 'polygon-lakes', category: 'scene', size: [800, 500], background: '#e9f1ea',
+    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
+    data: {
+      sources: [naturalEarth, openFreeMap],
+      files: ['/example-data/great-lakes.geojson'],
+    },
+    copy: {
+      zh: ['北美五大湖', '用多边形描绘五大湖的水面范围和岸线，点击湖面查看名称。'],
+      en: ['North American Great Lakes', 'Compare the five lakes by their mapped shorelines. Select a lake for its name.'],
+    },
+  },
+  ...additionalExamples,
+  {
+    id: 'floor-plan', category: 'basemap', size: [800, 500], background: '#141928',
+    topic: { zh: '视图与坐标', en: 'Views and coordinates' },
+    data: {
+      sources: [['L7 2.x', 'https://github.com/antvis/L7/blob/master/examples/data/indoor-3d-map.json']],
+      files: ['/example-data/indoor-floor.geojson'],
+    },
+    copy: {
+      zh: ['展馆室内地图', '用本地米制坐标绘制室内平面图，并标注展区。'],
+      en: ['Indoor exhibition map', 'Draw an exhibition floor plan in local meters and label its spaces.'],
+    },
+  },
+  {
+    id: 'xyz', category: 'basemap', size: [780, 480],
     background: '#121416',
-    attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Tiles: HOT / <a href="https://www.openstreetmap.fr/" target="_blank" rel="noopener">OSM France</a>',
     copy: {
       zh: ['XYZ 栅格底图', '在纽约的街道底图上拖动和缩放，观察不同层级的瓦片加载。'],
       en: ['XYZ raster basemap', 'Pan and zoom the streets of New York to see how tiles load at different levels.'],
@@ -25,17 +162,10 @@ export const exampleCatalog = [
   {
     id: 'arcs', category: 'layer', size: [800, 520],
     background: '#101422',
+    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
     copy: {
       zh: ['大圆航线', '以不同颜色绘制上海与各地城市之间的测地线。'],
       en: ['Great-circle routes', 'Draw color-coded geodesic routes from Shanghai to cities around the world.'],
-    },
-  },
-  {
-    id: 'globe', category: 'scene', size: [800, 555],
-    background: '#080e19',
-    copy: {
-      zh: ['交互式地球', '拖动球面视图，查看 Natural Earth 陆地与经纬网。'],
-      en: ['Interactive globe', 'Rotate the globe to explore Natural Earth land and a geographic graticule.'],
     },
   },
   {
@@ -49,27 +179,23 @@ export const exampleCatalog = [
   {
     id: 'density', category: 'layer', size: [800, 476],
     background: '#101c21',
+    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
     copy: {
-      zh: ['城市热力图', '用加权热力图展示样本点的空间密度。'],
-      en: ['City heatmap', 'Use a weighted heatmap to show the spatial density of sample points.'],
-    },
-  },
-  {
-    id: 'floor-plan', category: 'scene', size: [800, 520],
-    background: '#141928',
-    copy: {
-      zh: ['平面坐标系', '使用本地 XY 坐标绘制室内平面图，并添加房间标注。'],
-      en: ['Planar coordinates', 'Draw an indoor floor plan with local XY coordinates and label its rooms.'],
+      zh: ['城市人口热力图', '在天地图上以人口为权重，展示 Natural Earth 城市的分布。'],
+      en: ['City population heatmap', 'Map Natural Earth cities with a population-weighted heatmap on Tianditu.'],
     },
   },
 ];
 
 export const exampleCopy = {
   zh: {
-    intro: '按类别浏览 L7 示例，打开大幅地图预览和可运行的源码。',
+    intro: '浏览常见地图场景和 L7 功能示例，打开交互预览并复制可运行的代码。',
     filters: '示例分类',
-    categories: { all: '全部', scene: '场景地图', data: '数据', basemap: '底图', layer: '图层' },
+    categories: { all: '全部', scene: '场景地图', data: '数据', basemap: '底图', layer: '图层', component: '组件' },
     back: '全部示例',
+    sources: '数据来源',
+    data: '数据来源与下载',
+    dataHelp: '复用代码时，将下载的文件按下列路径放入项目的 public 目录。',
     switcher: '切换示例',
     showCode: '显示代码',
     hideCode: '隐藏代码',
@@ -84,10 +210,13 @@ export const exampleCopy = {
     error: '运行失败',
   },
   en: {
-    intro: 'Browse L7 examples by category and open a large map preview with runnable source code.',
+    intro: 'Explore common map scenes and L7 features, try interactive previews and copy runnable code.',
     filters: 'Example categories',
-    categories: { all: 'All', scene: 'Map scenes', data: 'Data', basemap: 'Basemaps', layer: 'Layers' },
+    categories: { all: 'All', scene: 'Map scenes', data: 'Data', basemap: 'Basemaps', layer: 'Layers', component: 'Components' },
     back: 'All examples',
+    sources: 'Data sources',
+    data: 'Data sources and downloads',
+    dataHelp: 'To reuse the code, save the downloads at the paths shown below inside your project’s public directory.',
     switcher: 'Switch example',
     showCode: 'Show code',
     hideCode: 'Hide code',

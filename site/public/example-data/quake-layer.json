@@ -1,0 +1,1 @@
+{"id":"earthquakes","type":"point","opacity":0.8,"getRadius":{"field":"magnitude","scale":{"type":"sqrt","domain":[0,7],"range":[2,8],"clamp":true}},"getFillColor":{"field":"depth","scale":{"type":"threshold","domain":[30,90],"range":["#8adcdc","#adb4ea","#f6aa88"]}}}

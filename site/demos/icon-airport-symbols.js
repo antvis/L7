@@ -1,0 +1,30 @@
+import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+
+// Adapted from deck.gl IconLayer: https://deck.gl/docs/api-reference/layers/icon-layer
+
+const data = await fetch('/example-data/airports.geojson').then((response) => response.json());
+
+const map = new Map({
+  container: 'map',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [14, 48],
+      zoom: 3.05,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+    }),
+});
+
+await map.addLayer({
+  id: 'icon',
+  type: 'icon',
+  data: {
+    ...data,
+    features: data.features.filter(({ properties }) => properties.kind === 'Major airport'),
+  },
+  iconUrl: '/example-data/airport-icon.png',
+  getSize: 19,
+  getColor: '#a8f6e7',
+});

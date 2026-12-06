@@ -1,4 +1,4 @@
-import type { CameraState } from '../engine';
+import { WebMercatorViewport, type CameraState } from '../engine';
 import type { CameraProvider } from './camera-provider';
 
 /**
@@ -11,6 +11,7 @@ export interface MapLibreInstance {
   getZoom(): number;
   getBearing(): number;
   getPitch(): number;
+  getRenderWorldCopies?(): boolean;
   jumpTo?(options: { center?: [number, number]; zoom?: number; bearing?: number; pitch?: number }): unknown;
   getContainer(): HTMLElement;
   on(event: string, listener: () => void): unknown;
@@ -38,6 +39,17 @@ export class MapLibreCameraProvider implements CameraProvider {
       bearing: this.map.getBearing(),
       pitch: this.map.getPitch(),
     };
+  }
+
+  createViewport(width: number, height: number, dpr: number): WebMercatorViewport {
+    // 与底图使用同一世界边界，避免逐顶点环绕把短边拉长。
+    return new WebMercatorViewport(
+      this.getCameraState(),
+      width,
+      height,
+      dpr,
+      this.map.getRenderWorldCopies?.() ?? true,
+    );
   }
 
   setCameraState(patch: Partial<CameraState>): void {

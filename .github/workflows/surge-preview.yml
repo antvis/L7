@@ -4,7 +4,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/surge-preview.yml'
-      - 'examples/**'
+      - 'site/**'
       - 'src/**'
       - 'package.json'
       - 'tsconfig.json'
@@ -31,17 +31,17 @@ jobs:
       - name: Build main package
         run: npm run build
 
-      - name: Install examples dependencies
-        working-directory: examples
+      - name: Install site dependencies
+        working-directory: site
         run: npm install
 
-      - name: Build examples
-        working-directory: examples
+      - name: Build site
+        working-directory: site
         run: npm run build
 
       - uses: afc163/surge-preview@v1
         with:
           surge_token: ${{ secrets.SURGE_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          dist: examples/dist
-          build: echo "Examples already built"
+          dist: site/dist
+          build: echo "Site already built"

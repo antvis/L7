@@ -5,10 +5,26 @@ import { exampleCopy } from '../content/examples.mjs';
 import type { Locale } from '../content/navigation.mjs';
 import { createExampleDocument } from './example-frame';
 
+async function loadExampleAssets(source: string): Promise<Record<string, string>> {
+  // The sandbox has an opaque origin. Read only public demo assets before passing them to the frame.
+  const paths = new Set(source.match(/(?<=["'])(?:\/example-data\/[a-z\d-]+\.[a-z\d]+|\/world-land\.geojson)(?=["'])/g));
+  return Object.fromEntries(await Promise.all([...paths].map(async (path) => {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error(`${response.status} ${path}`);
+    const blob = await response.blob();
+    const data = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(blob);
+    });
+    return [path, data];
+  })));
+}
+
 export async function mountExampleEditor(locale: Locale): Promise<void> {
   const t = exampleCopy[locale];
   const frame = document.querySelector<HTMLIFrameElement>('[data-example-frame]')!;
-  const poster = document.querySelector<HTMLImageElement>('[data-example-poster]')!;
   const status = document.querySelector<HTMLElement>('[data-example-status]')!;
   const editor = document.querySelector<HTMLElement>('#example-editor')!;
   const source = document.querySelector<HTMLElement>('#example-source')!;
@@ -21,7 +37,11 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
   const runButton = document.querySelector<HTMLButtonElement>('[data-example-run]')!;
   const reset = document.querySelector<HTMLButtonElement>('[data-example-reset]')!;
   const switcher = document.querySelector<HTMLButtonElement>('.example-switcher')!;
-  const preview = { background: frame.dataset.background!, attribution: frame.dataset.attribution };
+  const preview = {
+    background: frame.style.backgroundColor,
+    attribution: frame.dataset.attribution,
+    requiresAMap: frame.hasAttribute('data-requires-amap'),
+  };
   let view: EditorView | undefined;
   const currentSource = () => view?.state.doc.toString() ?? original;
 
@@ -66,17 +86,25 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
     }
   });
 
-  status.textContent = t.loading;
-  status.hidden = false;
   try {
     const { engineSource } = await import('virtual:l7-example-engine');
     runButton.disabled = reset.disabled = false;
     let run = 0;
-    const load = () => {
+    const load = async () => {
+      const request = ++run;
+      const source = currentSource();
       status.textContent = t.loading;
       status.hidden = false;
       feedback.textContent = '';
-      frame.srcdoc = createExampleDocument(currentSource(), engineSource, ++run, preview);
+      try {
+        const assets = await loadExampleAssets(source);
+        if (request === run) frame.srcdoc = createExampleDocument(source, engineSource, request, { ...preview, assets });
+      } catch (error) {
+        if (request === run) {
+          status.textContent = `${t.error} · ${error instanceof Error ? error.message : String(error)}`;
+          feedback.textContent = status.textContent;
+        }
+      }
     };
     window.addEventListener('message', (event) => {
       if (event.source !== frame.contentWindow || event.data?.type !== 'l7-example' || event.data.run !== run) return;
@@ -85,7 +113,6 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
         status.hidden = false;
         feedback.textContent = status.textContent;
       } else if (event.data.status === 'ready') {
-        poster.hidden = true;
         frame.removeAttribute('tabindex');
         status.hidden = true;
         feedback.textContent = t.loaded;
@@ -96,7 +123,7 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
       view?.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: original } });
       load();
     });
-    load();
+    await load();
   } catch (error) {
     status.textContent = `${t.error} · ${error instanceof Error ? error.message : String(error)}`;
   }

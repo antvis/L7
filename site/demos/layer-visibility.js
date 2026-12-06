@@ -1,0 +1,53 @@
+import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+
+// Adapted from Leaflet Layer groups: https://leafletjs.com/examples/layers-control/
+
+const map = new Map({
+  container: 'map',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-88, 45],
+      zoom: 4,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/positron',
+    }),
+});
+
+await map.addLayer({
+  id: 'rivers',
+  type: 'line',
+  data: '/example-data/rivers.geojson',
+  getColor: '#237eac',
+  getWidth: 2.4,
+});
+
+await map.addLayer({
+  id: 'lakes',
+  type: 'polygon',
+  data: '/example-data/lakes.geojson',
+  getFillColor: '#58a5c7',
+});
+
+const buttons = ['rivers', 'lakes'].map((id) => {
+  let visible = true;
+  return {
+    id,
+    label: `Toggle ${id}`,
+    icon: id,
+    async onClick({ map }) {
+      visible = !visible;
+      await map.updateLayer(id, { visible });
+    },
+  };
+});
+
+await map.addComponent({
+  id: 'tools',
+  type: 'control',
+  position: 'top-right',
+  offsetX: -14,
+  offsetY: 14,
+  buttons: buttons,
+});

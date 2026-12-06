@@ -1,0 +1,31 @@
+import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+
+const map = new Map({
+  container: 'map',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [8, 50],
+      zoom: 4.0,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/positron',
+    }),
+});
+
+await map.addLayer({
+  id: 'line',
+  type: 'line',
+  data: '/example-data/rivers.geojson',
+  getWidth: 2.2,
+  getColor: '#91e2db',
+});
+
+await map.addComponent({
+  id: 'scale',
+  type: 'scale',
+  position: 'right',
+  offsetX: -20,
+  maxWidth: 135,
+  unit: 'metric',
+});

@@ -15,11 +15,37 @@ function exampleHref(locale, example) {
   return href(locale, 'examples') + (example ? example.id + '/' : '');
 }
 
+function exampleNavigation(locale, example) {
+  return exampleCategories.map((category) => {
+    const topics = new Map();
+    for (const item of exampleCatalog.filter((item) => item.category === category)) {
+      const topic = item.topic?.[locale];
+      if (!topics.has(topic)) topics.set(topic, []);
+      topics.get(topic).push(item);
+    }
+    return `<details class="example-sidebar-group"${category === example.category ? ' open' : ''}>
+      <summary>${exampleCopy[locale].categories[category]}</summary>
+      <div class="example-sidebar-children">
+        ${[...topics].map(([topic, items]) => `<div class="example-sidebar-topic">
+          ${topic ? `<h2>${escapeHtml(topic)}</h2>` : ''}
+          <ul>
+            ${items.map((item) => `<li><a href="${exampleHref(locale, item)}"${item === example ? ' aria-current="page"' : ''}>${escapeHtml(item.copy[locale][0])}</a></li>`).join('')}
+          </ul>
+        </div>`).join('')}
+      </div>
+    </details>`;
+  }).join('');
+}
+
 function gallery(locale) {
   const t = exampleCopy[locale];
+  const count = exampleCatalog.length;
+  const total = locale === 'zh' ? `共 ${count} 个案例` : `${count} ${count === 1 ? 'example' : 'examples'}`;
   return `<main id="main" class="listing container" data-example-gallery>
-    <h1>${navigation[locale].pages.examples}</h1>
-    <p class="page-intro">${escapeHtml(t.intro)}</p>
+    <div class="example-gallery-heading">
+      <h1>${navigation[locale].pages.examples}</h1>
+      <p class="example-count">${total}</p>
+    </div>
     <div class="example-filters" role="group" aria-label="${t.filters}" hidden>
       ${['all', ...exampleCategories].map((filter) => `<button type="button" data-example-filter="${filter}" aria-pressed="${filter === 'all'}">${t.categories[filter]}</button>`).join('')}
     </div>
@@ -41,6 +67,16 @@ function gallery(locale) {
   </main>`;
 }
 
+function dataDownloads(locale, data) {
+  const t = exampleCopy[locale];
+  return `<details class="example-data">
+    <summary>${data.files?.length ? t.data : t.sources}</summary>
+    <ul>${data.sources.map(([name, url]) => `<li><a href="${escapeHtml(url)}">${escapeHtml(name)}</a></li>`).join('')}</ul>
+    ${data.files?.length ? `<p>${t.dataHelp}</p>
+    <ul>${data.files.map((path) => `<li><a href="${escapeHtml(path)}" download><code>${escapeHtml(path)}</code></a></li>`).join('')}</ul>` : ''}
+  </details>`;
+}
+
 function detail(locale, example, source) {
   const t = exampleCopy[locale];
   const [title, description] = example.copy[locale].map(escapeHtml);
@@ -54,12 +90,7 @@ function detail(locale, example, source) {
         </button>
       </div>
       <nav id="example-navigation" aria-label="${t.switcher}">
-        ${exampleCategories.map((category) => `<div class="example-sidebar-group">
-          <h2>${t.categories[category]}</h2>
-          ${exampleCatalog.filter((item) => item.category === category).map((item) =>
-            `<a href="${exampleHref(locale, item)}"${item === example ? ' aria-current="page"' : ''}>${escapeHtml(item.copy[locale][0])}</a>`,
-          ).join('')}
-        </div>`).join('')}
+        ${exampleNavigation(locale, example)}
       </nav>
     </aside>
     <article class="example-workbench">
@@ -71,6 +102,7 @@ function detail(locale, example, source) {
               <h1>${title}</h1>
             </div>
             <p class="example-description">${description}</p>
+            ${example.data ? dataDownloads(locale, example.data) : ''}
           </div>
           <div class="example-heading-actions">
             <button class="example-action example-primary" type="button" data-example-code aria-expanded="false" aria-controls="example-editor" hidden>
@@ -81,9 +113,8 @@ function detail(locale, example, source) {
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="${title}" data-example-frame data-background="${example.background}"${example.attribution ? ` data-attribution="${escapeHtml(example.attribution)}"` : ''} tabindex="-1"></iframe>
-            <img class="example-map-preview" src="/examples/${example.id}.webp" alt="${title}" fetchpriority="high" data-example-poster>
-            <p class="example-map-status" data-example-status role="status" hidden></p>
+            <iframe sandbox="allow-scripts" title="${title}" data-example-frame style="background-color: ${example.background}"${example.attribution ? ` data-attribution="${escapeHtml(example.attribution)}"` : ''}${example.requiresAMap ? ' data-requires-amap' : ''} tabindex="-1"></iframe>
+            <p class="example-map-status" data-example-status role="status">${t.loading}</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
             <div class="example-editor-toolbar">
@@ -124,6 +155,8 @@ function renderPage(locale, example, origin, source) {
   <link vite-ignore rel="canonical" href="${url}">
   ${locales.map((language) => `<link vite-ignore rel="alternate" hreflang="${languages[language]}" href="${escapeHtml(origin + exampleHref(language, example))}">`).join('\n  ')}
   <title>${title} · L7</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/examples.css">
   <script type="module" src="/utils/example-page.ts"></script>
 </head>
 <body>

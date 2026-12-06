@@ -1,0 +1,22 @@
+import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+
+const map = new Map({
+  container: 'map',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [6.85, 45.85],
+      zoom: 9.65,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+    }),
+});
+
+await map.addLayer({
+  id: 'cog',
+  type: 'cog',
+  data: '/example-data/alps-relief.tif',
+  maxSize: 256,
+  opacity: 0.84,
+});

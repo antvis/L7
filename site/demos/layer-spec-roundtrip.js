@@ -1,0 +1,34 @@
+import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+
+const map = new Map({
+  container: 'map',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [14, 48],
+      zoom: 3.05,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+    }),
+});
+
+const config = {
+  id: 'airports',
+  type: 'point',
+  getFillColor: {
+    field: 'kind',
+    scale: {
+      type: 'ordinal',
+      domain: ['Major airport', 'Regional airport'],
+      range: ['#ffbf69', '#63e7e2'],
+    },
+  },
+  getRadius: {
+    field: 'kind',
+    scale: { type: 'ordinal', domain: ['Major airport', 'Regional airport'], range: [7, 3] },
+  },
+};
+const restored = JSON.parse(JSON.stringify(config));
+
+await map.addLayer({ ...restored, data: '/example-data/airports.geojson' });

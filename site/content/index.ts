@@ -41,19 +41,19 @@ export const copy: Record<Locale, Copy> = {
     featureHeading: '从地理数据到<br />交互式地图',
     cards: [
       [
-        'data',
-        '空间数据源',
-        '用 GeoJSON 绘制站点、道路和行政区，也可以按视野加载矢量或栅格瓦片。遥感影像可用 COG，测绘点云支持 PLY、LAS 和 LAZ。',
+        'basemaps',
+        '国内地图合规',
+        '支持接入高德地图，百度地图、天地图等，方便国内项目合规的使用官方地图服务。',
       ],
       [
-        'basemaps',
-        '选择底图与视图',
-        '接入 MapLibre、高德或天地图，让图层随底图平移和缩放。画楼层图时用平面坐标，展示跨洲航线时用地球视图。',
+        'data',
+        '多种空间数据源',
+        '接入 GeoJSON、矢量和栅格瓦片，直接读取 COG 遥感影像和激光点云，在同一张地图上叠加展示。',
       ],
       [
         'layers',
-        '矢量图层',
-        '用点标记门店，用线画配送路线，用面划出服务区。点的大小、线的宽度和面的颜色都能按数据字段设置，航线也可以画成大圆弧。',
+        '丰富的底图与图层',
+        '选用街道、卫星影像或地形底图，叠加点线面，也能展示动态风场、回放车辆轨迹。',
       ],
       [
         'layers/aggregation',
@@ -93,19 +93,19 @@ export const copy: Record<Locale, Copy> = {
     featureHeading: 'From spatial data<br />to interactive maps',
     cards: [
       [
-        'data',
-        'Spatial data sources',
-        'Draw stops and streets from GeoJSON or load vector and raster tiles for the current view. Read COG imagery and PLY, LAS, or LAZ point clouds.',
+        'basemaps',
+        'Map compliance in China',
+        'Connect to official map services like AMap, Baidu Maps, and Tianditu to help meet local compliance requirements for projects in China.',
       ],
       [
-        'basemaps',
-        'Basemaps and projections',
-        'Pan and zoom your layers with MapLibre, AMap, or Tianditu. Use planar coordinates for floor plans or a globe for intercontinental routes.',
+        'data',
+        'Multiple spatial data sources',
+        'Load GeoJSON and vector or raster tiles, read COG imagery and LiDAR point clouds directly, and combine them on one map.',
       ],
       [
         'layers',
-        'Vector layers',
-        'Plot stores, draw delivery routes, or shade service areas. Set point sizes, line widths, and fill colors from data, or draw great-circle routes.',
+        'Combine basemaps and layers',
+        'Choose a street, satellite, or terrain basemap. Overlay points, lines, and polygons, animate wind, or replay vehicle routes.',
       ],
       [
         'layers/aggregation',

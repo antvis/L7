@@ -102,6 +102,7 @@ function renderPage(page, chapters, highlighter, version) {
   <link vite-ignore rel="alternate" hreflang="${t.lang}" href="${page.href}">
   <link vite-ignore rel="alternate" hreflang="${other.lang}" href="${otherHref}">
   <title>${escapeHtml(page.title)} — L7 ${t.docs}</title>
+  <link rel="stylesheet" href="/docs.css">
   <script type="module" src="/utils/docs.ts"></script>
 </head>
 <body>

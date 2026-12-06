@@ -1,0 +1,23 @@
+import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+
+const map = new Map({
+  container: 'map',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-98, 39],
+      zoom: 2.85,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+    }),
+});
+
+await map.addLayer({
+  id: 'line',
+  type: 'line',
+  data: '/example-data/rivers.geojson',
+  getWidth: { field: 'rank', scale: { type: 'threshold', domain: [3, 6], range: [4, 2, 0.9] } },
+  getColor: '#79d4ff',
+  opacity: 0.86,
+});

@@ -1,16 +1,17 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const locations = [
   [-9.14, 38.72, 12],
   [-0.13, 51.51, 20],
   [2.35, 48.86, 23],
-  [4.90, 52.37, 12],
-  [-3.70, 40.42, 17],
+  [4.9, 52.37, 12],
+  [-3.7, 40.42, 17],
   [2.17, 41.39, 15],
   [13.41, 52.52, 19],
-  [12.50, 41.90, 16],
+  [12.5, 41.9, 16],
   [16.37, 48.21, 11],
-  [19.04, 47.50, 9],
+  [19.04, 47.5, 9],
   [21.01, 52.23, 12],
   [18.07, 59.33, 13],
   [23.73, 37.98, 15],
@@ -30,7 +31,14 @@ const data = tableFromGeoJSON({
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', wrapLongitude: false },
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [0, 0],
+      zoom: 1,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+    }),
 });
 await map.ready;
 map.fitBounds(
@@ -40,13 +48,6 @@ map.fitBounds(
   ],
   { padding: 18 },
 );
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_110m_land.geojson',
-  getFillColor: '#233945',
-});
 
 await map.addLayer({
   id: 'locations',
