@@ -109,6 +109,56 @@ export const exampleCatalog = [
     },
   },
   {
+    id: 'scene-nyc-taxi-glow', category: 'scene', size: [800, 500], background: '#0a1020',
+    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
+    data: {
+      sources: [
+        ['deck.gl Trips example data', 'https://github.com/visgl/deck.gl-data/tree/master/examples/trips'],
+        openFreeMap,
+      ],
+      files: ['/example-data/nyc-trips.geojson'],
+    },
+    copy: {
+      zh: ['纽约出租车轨迹光点图', '沿 300 条出租车轨迹插值生成 10 万个光点，叠加显示曼哈顿及周边的行车路径。'],
+      en: ['New York taxi trails', 'Draw 100,000 points interpolated along 300 taxi trajectories to reveal travel patterns in and around Manhattan.'],
+    },
+  },
+  {
+    id: 'scene-world-river-glow', category: 'scene', size: [800, 500], background: '#071520',
+    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
+    data: { sources: [naturalEarth, openFreeMap], files: ['/example-data/rivers.geojson'] },
+    copy: {
+      zh: ['全球河网光点图', '用 2.5 万余个河道坐标描绘全球主要河网，放大可沿光点查看河流走向。'],
+      en: ['Glowing rivers of the world', 'Trace the world’s major river networks with more than 25,000 points sampled from river geometries. Zoom in to follow individual rivers.'],
+    },
+  },
+  {
+    id: 'scene-china-migration-glow', category: 'scene', size: [800, 500], background: '#0c0b18',
+    requiresAMap: true,
+    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
+    data: {
+      sources: [
+        ['L7 2.x', 'https://l7.antv.antgroup.com/zh/examples/gallery/basic/arc-circle/'],
+        ['Original CSV', 'https://gw.alipayobjects.com/os/rmsportal/UEXQMifxtkQlYfChpPwT.txt'],
+        ['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary'],
+      ],
+      files: ['/example-data/china-city-migration.csv'],
+    },
+    copy: {
+      zh: ['城市迁徙弧线图', '用原版弧线地图的 6,780 条城市迁徙记录绘制紫色光弧，突出往来密集的城市。'],
+      en: ['City migration arcs', 'Draw 6,780 records from the original L7 arc map as glowing purple curves that highlight busy connections between cities.'],
+    },
+  },
+  {
+    id: 'scene-world-population-bubbles', category: 'scene', size: [800, 500], background: '#0a1620',
+    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
+    data: { sources: [naturalEarth], files: ['/example-data/cities.geojson', '/world-land.geojson'] },
+    copy: {
+      zh: ['全球城市人口气泡图', '用气泡大小和颜色对比 Natural Earth 样本中的城市人口，点击气泡查看城市名称和人口。'],
+      en: ['World city population bubbles', 'Compare population across Natural Earth’s sample of cities by bubble size and color. Select a bubble for the city name and population.'],
+    },
+  },
+  {
     id: 'point-major-airports', category: 'scene', size: [800, 500], background: '#101e30',
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: { sources: [naturalEarth, openFreeMap], files: ['/example-data/airports.geojson'] },

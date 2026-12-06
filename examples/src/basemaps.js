@@ -40,11 +40,11 @@ export function rasterBasemap(source, options) {
   });
 }
 
-// 高德 dev/prod 双 key（https://console.amap.com）
-// 生产环境请切换为自己的 Key 和对应的安全配置。
-const amapCredentials = import.meta.env.DEV
-  ? { key: '6f025e700cbacbb0bb866712d20bb35c', securityJsCode: '290ddc4b0d33be7bc9b354bc6a4ca614' }
-  : { key: 'f59bcf249433f8b05caaee19f349b3d7', securityJsCode: '2653011adeb04230b3a26cc9a780a800' };
+// L7 2.x 官网的高德浏览器配置。
+const amapCredentials = {
+  key: 'f59bcf249433f8b05caaee19f349b3d7',
+  securityJsCode: '2653011adeb04230b3a26cc9a780a800',
+};
 
 let amapPromise = null;
 

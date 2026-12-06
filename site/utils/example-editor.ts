@@ -24,7 +24,7 @@ async function loadExampleAssets(source: string): Promise<Record<string, string>
 
 export async function mountExampleEditor(locale: Locale): Promise<void> {
   const t = exampleCopy[locale];
-  const frame = document.querySelector<HTMLIFrameElement>('[data-example-frame]')!;
+  let frame = document.querySelector<HTMLIFrameElement>('[data-example-frame]')!;
   const status = document.querySelector<HTMLElement>('[data-example-status]')!;
   const editor = document.querySelector<HTMLElement>('#example-editor')!;
   const source = document.querySelector<HTMLElement>('#example-source')!;
@@ -37,6 +37,9 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
   const runButton = document.querySelector<HTMLButtonElement>('[data-example-run]')!;
   const reset = document.querySelector<HTMLButtonElement>('[data-example-reset]')!;
   const switcher = document.querySelector<HTMLButtonElement>('.example-switcher')!;
+  const navigation = document.querySelector<HTMLElement>('#example-navigation')!;
+  const sidebar = navigation.closest<HTMLElement>('.example-sidebar')!;
+  const selectedExample = navigation.querySelector<HTMLAnchorElement>('[aria-current="page"]')!;
   const preview = {
     background: frame.style.backgroundColor,
     attribution: frame.dataset.attribution,
@@ -69,11 +72,23 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
   });
   toggle.hidden = false;
 
+  const revealSelectedExample = () => {
+    if (!navigation.clientHeight) return;
+    const scroller = navigation.scrollHeight > navigation.clientHeight ? navigation : sidebar;
+    const viewport = scroller.getBoundingClientRect();
+    const item = selectedExample.getBoundingClientRect();
+    if (item.top < viewport.top + 8) scroller.scrollTop += item.top - viewport.top - 8;
+    else if (item.bottom > viewport.bottom - 8) scroller.scrollTop += item.bottom - viewport.bottom + 8;
+  };
+
   switcher.addEventListener('click', () => {
-    switcher.setAttribute('aria-expanded', String(switcher.getAttribute('aria-expanded') !== 'true'));
+    const expanded = switcher.getAttribute('aria-expanded') !== 'true';
+    switcher.setAttribute('aria-expanded', String(expanded));
+    if (expanded) revealSelectedExample();
   });
   switcher.setAttribute('aria-expanded', 'false');
   switcher.hidden = false;
+  revealSelectedExample();
 
   copy.addEventListener('click', async () => {
     try {
@@ -98,7 +113,19 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
       feedback.textContent = '';
       try {
         const assets = await loadExampleAssets(source);
-        if (request === run) frame.srcdoc = createExampleDocument(source, engineSource, request, { ...preview, assets });
+        if (request !== run) return;
+        const html = createExampleDocument(source, engineSource, request, { ...preview, assets });
+        // AMap checks the page's origin. Only the checked-in demo may use the site's origin.
+        const sameOrigin = preview.requiresAMap && source === original;
+        if (frame.sandbox.contains('allow-same-origin') !== sameOrigin) {
+          const next = frame.cloneNode(false) as HTMLIFrameElement;
+          next.sandbox.toggle('allow-same-origin', sameOrigin);
+          next.srcdoc = html;
+          frame.replaceWith(next);
+          frame = next;
+        } else {
+          frame.srcdoc = html;
+        }
       } catch (error) {
         if (request === run) {
           status.textContent = `${t.error} · ${error instanceof Error ? error.message : String(error)}`;

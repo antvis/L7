@@ -688,14 +688,6 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'style-quantize-gdp', category: 'layer', size: [800, 480], background: '#111728',
-    topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
-    copy: {
-      zh: ['GDP 等区间分级', '把国家 GDP 分成固定间距的颜色区间。'],
-      en: ['Equal-interval GDP colors', 'Divide country GDP into equal intervals and assign each interval a color.'],
-    },
-  },
-  {
     id: 'style-ordinal-continent', category: 'layer', size: [800, 480], background: '#172233',
     topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
     copy: {
@@ -733,14 +725,6 @@ export const additionalExamples = [
     copy: {
       zh: ['点击查询机场', '点击任一主要机场，查看名称和 IATA 代码。'],
       en: ['Click an airport', 'Click a major airport to see its name and IATA code.'],
-    },
-  },
-  {
-    id: 'pick-country-hover', category: 'layer', size: [760, 480], background: '#102828',
-    topic: { zh: '拾取与更新', en: 'Picking and updates' },
-    copy: {
-      zh: ['悬停查看国家', '将光标移到国家区域，读取名称与人口。'],
-      en: ['Hover over a country', 'Hover over a country to read its name and population.'],
     },
   },
   {
