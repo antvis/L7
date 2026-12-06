@@ -109,7 +109,7 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'camera-fit-bounds', category: 'basemap', size: [800, 480], background: '#101e30',
+    id: 'camera-fit-bounds', category: 'basemap', size: [760, 520], background: '#101e30',
     topic: { zh: '相机', en: 'Camera' },
     copy: {
       zh: ['定位五大湖', '点击 Great Lakes，将五大湖完整纳入视野。'],
@@ -568,7 +568,7 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'model-airport-aircraft', category: 'layer', size: [800, 480], background: '#13293f',
+    id: 'model-airport-aircraft', category: 'layer', size: [760, 680], background: '#13293f',
     topic: { zh: '地形与三维', en: 'Terrain and 3D' },
     copy: {
       zh: ['机场上的飞机模型', '按米制比例把波音 747 模型锚定到旧金山国际机场。'],
@@ -576,7 +576,7 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'model-rotation', category: 'layer', size: [800, 480], background: '#192735',
+    id: 'model-rotation', category: 'layer', size: [740, 640], background: '#192735',
     topic: { zh: '地形与三维', en: 'Terrain and 3D' },
     copy: {
       zh: ['调整三维模型方位', '用地图按钮更改模型方位，查看同一模型的不同角度。'],
@@ -632,7 +632,7 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'trips-taxi-replay', category: 'layer', size: [800, 480], background: '#111728',
+    id: 'trips-taxi-replay', category: 'layer', size: [780, 480], background: '#111728',
     topic: { zh: '动画', en: 'Animation' },
     copy: {
       zh: ['纽约出租车回放', '用逐点时间戳回放样本出租车轨迹，并按运营方着色。'],
@@ -728,7 +728,7 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'pick-airport-click', category: 'layer', size: [800, 480], background: '#101e30',
+    id: 'pick-airport-click', category: 'layer', size: [760, 480], background: '#101e30',
     topic: { zh: '拾取与更新', en: 'Picking and updates' },
     copy: {
       zh: ['点击查询机场', '点击任一主要机场，查看名称和 IATA 代码。'],
@@ -736,7 +736,7 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'pick-country-hover', category: 'layer', size: [800, 480], background: '#102828',
+    id: 'pick-country-hover', category: 'layer', size: [760, 480], background: '#102828',
     topic: { zh: '拾取与更新', en: 'Picking and updates' },
     copy: {
       zh: ['悬停查看国家', '将光标移到国家区域，读取名称与人口。'],
@@ -744,7 +744,7 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'pick-manual', category: 'layer', size: [800, 480], background: '#102828',
+    id: 'pick-manual', category: 'layer', size: [760, 510], background: '#102828',
     topic: { zh: '拾取与更新', en: 'Picking and updates' },
     copy: {
       zh: ['手动拾取湖泊', '双击水面，通过 map.pick 查询湖泊名称。'],

@@ -55,10 +55,7 @@ function gallery(locale) {
         const [width, height] = example.size;
         return `<article class="example-card" data-example-category="${example.category}">
           <a href="${exampleHref(locale, example)}">
-            ${example.livePreview ? `<div class="example-live-preview">
-              <strong>${escapeHtml(example.livePreview[locale])}</strong>
-              <span>${t.liveMap}</span>
-            </div>` : `<img src="/examples/${example.id}.webp" alt="" width="${width}" height="${height}" loading="lazy">`}
+            <img src="/examples/${example.id}.webp" alt="" width="${width}" height="${height}" loading="lazy">
             <div class="example-copy">
               <h2>${escapeHtml(title)} <span aria-hidden="true">↗</span></h2>
               <p>${escapeHtml(description)}</p>
@@ -153,7 +150,7 @@ function renderPage(locale, example, origin, source) {
   <meta property="og:title" content="${title} · L7">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${url}">
-  ${example && !example.livePreview ? `<meta property="og:image" content="${escapeHtml(origin)}/examples/${example.id}.webp">` : ''}
+  ${example ? `<meta property="og:image" content="${escapeHtml(origin)}/examples/${example.id}.webp">` : ''}
   <link rel="icon" type="image/png" href="/l7-mark.png">
   <link vite-ignore rel="canonical" href="${url}">
   ${locales.map((language) => `<link vite-ignore rel="alternate" hreflang="${languages[language]}" href="${escapeHtml(origin + exampleHref(language, example))}">`).join('\n  ')}

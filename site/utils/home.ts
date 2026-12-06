@@ -1,4 +1,4 @@
-import { copy, type Locale } from '../content';
+import { copy, github, type Locale } from '../content';
 import { quickstartHtml } from 'virtual:l7-home-quickstart';
 import { href } from './header.mjs';
 
@@ -7,12 +7,11 @@ export function home(locale: Locale): string {
   const t = copy[locale];
   const docs = href(locale, 'documentation');
   const examples = href(locale, 'examples');
-  const blog = href(locale, 'blog');
   return `<main id="main" class="home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-map" id="preview" data-hero-map role="region" aria-label="${t.mapTitle}"></div>
       <div class="hero-intro container">
-        <a class="release-pill" href="${blog}#v3"><span aria-hidden="true"></span>${t.releaseBadge} <span aria-hidden="true">→</span></a>
+        <a class="release-pill" href="${github}"><span aria-hidden="true"></span>${t.releaseBadge} <span aria-hidden="true">→</span></a>
         <h1 id="hero-title"><span lang="en">L7 3.0</span><br />${t.tagline}</h1>
         <p>${t.intro}</p>
         <div class="hero-actions">

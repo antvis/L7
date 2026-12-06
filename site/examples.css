@@ -62,31 +62,11 @@
   transition: transform 0.3s var(--ease);
 }
 .example-card a:hover img { transform: scale(1.035); }
-.example-live-preview {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 8px;
-  aspect-ratio: 8 / 5;
-  padding: 20px clamp(16px, 5vw, 48px);
-  background: linear-gradient(130deg, #323666, #5b4e91);
-  color: #fff;
-}
-.example-live-preview strong { font-size: clamp(32px, 4vw, 56px); line-height: 1.2; }
-.example-live-preview span { font-size: 13px; color: #efe9ff; }
-.example-card:has(.example-live-preview) .example-copy {
-  position: static;
-  padding-top: 14px;
-  background: var(--button-surface);
-  color: var(--text);
-}
-.example-card:has(.example-live-preview) .example-copy p { color: var(--muted); }
 .example-copy {
   position: absolute;
   inset: auto 0 0;
   padding: 38px 16px 14px;
-  background: linear-gradient(transparent, #080c12de 36px, #080c12f2);
+  background: linear-gradient(transparent, #1a2637b8 36px, #1a2637d6);
   color: #f8f9fa;
 }
 .example-copy h2 {

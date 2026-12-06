@@ -13,7 +13,6 @@ export const exampleCategories = /** @type {const} */ (['scene', 'basemap', 'dat
  *   requiresAMap?: boolean,
  *   topic?: { zh: string, en: string },
  *   data?: { sources: [string, string][], files?: string[] },
- *   livePreview?: Record<Locale, string>,
  *   copy: Record<Locale, [string, string]>,
  * }} Example */
 
@@ -26,40 +25,47 @@ const amapDistrictSources = [
   ['AMap JS API · DistrictLayer', 'https://lbs.amap.com/api/jsapi-v2/documentation#districtlayer'],
   ['AMap Service Terms', 'https://lbs.amap.com/home/terms/'],
 ];
+const standardMapApproval = '浙S(2026)28号';
 
 /** @type {Example[]} */
 export const exampleCatalog = [
   {
-    id: 'scene-zhejiang-province', category: 'scene', size: [800, 500], background: '#f0eff7',
+    id: 'scene-zhejiang-province', category: 'scene', size: [1512, 1099], background: '#f0eff7',
     requiresAMap: true,
     topic: { zh: '行政地图', en: 'Administrative maps' },
-    livePreview: { zh: '省级', en: 'Province' },
-    data: { sources: amapDistrictSources },
+    data: { sources: [
+      ...amapDistrictSources,
+      ['浙江省政区图', 'https://zhejiang.tianditu.gov.cn/standard/view/281e28d5dc9c4283a997fc8626c6c535'],
+    ] },
     copy: {
-      zh: ['浙江省行政地图', '在高德街道底图上按地级市着色，查看全省各市的行政边界。'],
-      en: ['Zhejiang administrative map', 'Distinguish Zhejiang’s prefecture-level cities on the AMap street basemap.'],
+      zh: ['浙江省行政地图', `在高德街道底图上按地级市着色，查看全省各市的行政边界。封面审图号为${standardMapApproval}。`],
+      en: ['Zhejiang administrative map', `Distinguish Zhejiang’s prefecture-level cities on the AMap street basemap. Cover map approval no. ${standardMapApproval}.`],
     },
   },
   {
-    id: 'scene-hangzhou-districts', category: 'scene', size: [800, 500], background: '#eef4f8',
+    id: 'scene-hangzhou-districts', category: 'scene', size: [2221, 1560], background: '#eef4f8',
     requiresAMap: true,
     topic: { zh: '行政地图', en: 'Administrative maps' },
-    livePreview: { zh: '市级', en: 'City' },
-    data: { sources: amapDistrictSources },
+    data: { sources: [
+      ...amapDistrictSources,
+      ['杭州市政区图', 'https://zhejiang.tianditu.gov.cn/standard/view/6c1ebc26d9cb4b1594b8b6dd2d86e81b'],
+    ] },
     copy: {
-      zh: ['杭州市区县地图', '在完整底图上区分杭州的市辖区、县和县级市。'],
-      en: ['Hangzhou’s county-level divisions', 'Explore Hangzhou’s districts, counties and county-level city on the AMap street basemap.'],
+      zh: ['杭州市区县地图', `在完整底图上区分杭州的市辖区、县和县级市。封面审图号为${standardMapApproval}。`],
+      en: ['Hangzhou’s county-level divisions', `Explore Hangzhou’s districts, counties and county-level city on the AMap street basemap. Cover map approval no. ${standardMapApproval}.`],
     },
   },
   {
-    id: 'scene-xihu-district', category: 'scene', size: [800, 500], background: '#edf4f2',
+    id: 'scene-xihu-district', category: 'scene', size: [1572, 2233], background: '#edf4f2',
     requiresAMap: true,
     topic: { zh: '行政地图', en: 'Administrative maps' },
-    livePreview: { zh: '区县级', en: 'District' },
-    data: { sources: amapDistrictSources },
+    data: { sources: [
+      ...amapDistrictSources,
+      ['西湖区政区图', 'https://zhejiang.tianditu.gov.cn/standard/view/1978813c607b4b259eb99bc1d22e9635'],
+    ] },
     copy: {
-      zh: ['杭州市西湖区地图', '高亮西湖区行政范围，同时保留周边道路、水系与地名。'],
-      en: ['Xihu District, Hangzhou', 'Highlight Xihu District in the context of surrounding streets, waterways and place names.'],
+      zh: ['杭州市西湖区地图', `高亮西湖区行政范围，同时保留周边道路、水系与地名。封面审图号为${standardMapApproval}。`],
+      en: ['Xihu District, Hangzhou', `Highlight Xihu District in the context of surrounding streets, waterways and place names. Cover map approval no. ${standardMapApproval}.`],
     },
   },
   {
@@ -156,7 +162,7 @@ export const exampleCatalog = [
     },
   },
   {
-    id: 'xyz', category: 'basemap', size: [800, 466],
+    id: 'xyz', category: 'basemap', size: [780, 480],
     background: '#121416',
     copy: {
       zh: ['XYZ 栅格底图', '在纽约的街道底图上拖动和缩放，观察不同层级的瓦片加载。'],
@@ -197,7 +203,6 @@ export const exampleCopy = {
     filters: '示例分类',
     categories: { all: '全部', scene: '场景地图', data: '数据', basemap: '底图', layer: '图层', component: '组件' },
     back: '全部示例',
-    liveMap: '打开高德实时地图',
     sources: '数据来源',
     data: '数据来源与下载',
     dataHelp: '复用代码时，将下载的文件按下列路径放入项目的 public 目录。',
@@ -219,7 +224,6 @@ export const exampleCopy = {
     filters: 'Example categories',
     categories: { all: 'All', scene: 'Map scenes', data: 'Data', basemap: 'Basemaps', layer: 'Layers', component: 'Components' },
     back: 'All examples',
-    liveMap: 'Open live AMap preview',
     sources: 'Data sources',
     data: 'Data sources and downloads',
     dataHelp: 'To reuse the code, save the downloads at the paths shown below inside your project’s public directory.',
