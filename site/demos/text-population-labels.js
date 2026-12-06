@@ -1,4 +1,8 @@
-import { Map } from '@antv/l7';
+import { Map, tdtStyle } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+
+// The L7 2.x browser demo registration: https://github.com/antvis/L7/blob/master/site/examples/tile/basemap/demo/wmts.ts
+const token = 'b72aa81ac2b3cae941d1eb213499e15e';
 
 // Adapted from deck.gl TextLayer: https://deck.gl/docs/api-reference/layers/text-layer
 
@@ -6,14 +10,14 @@ const data = await fetch('/example-data/cities.geojson').then((response) => resp
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [113, 30], zoom: 2.65, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#35554c',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [113, 30],
+      zoom: 2.65,
+      renderWorldCopies: false,
+      style: tdtStyle(token, 'image'),
+    }),
 });
 
 await map.addLayer({

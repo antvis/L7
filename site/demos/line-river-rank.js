@@ -1,15 +1,16 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [-98, 39], zoom: 2.85, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#334b5c',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-98, 39],
+      zoom: 2.85,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+    }),
 });
 
 await map.addLayer({

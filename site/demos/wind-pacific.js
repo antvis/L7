@@ -1,17 +1,18 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from Mapbox WebGL Wind: https://github.com/mapbox/webgl-wind
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [-150, 40], zoom: 2.0, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#394b5e',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-150, 40],
+      zoom: 2.0,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/fiord',
+    }),
 });
 
 await map.addLayer({

@@ -1,24 +1,20 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from deck.gl Trips data: https://github.com/visgl/deck.gl-data/tree/master/examples/trips
 
 const map = new Map({
   container: 'map',
-  map: {
-    type: 'none',
-    center: [-74.006, 40.711],
-    zoom: 13.0,
-    pitch: 50,
-    bearing: -30,
-    wrapLongitude: false,
-  },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#263d51',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-74.006, 40.711],
+      zoom: 13.0,
+      pitch: 50,
+      bearing: -30,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+    }),
 });
 
 const rows = await fetch('/example-data/nyc-building-centers.json').then((response) =>

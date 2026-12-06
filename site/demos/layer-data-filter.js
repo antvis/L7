@@ -1,17 +1,18 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from deck.gl Data filtering: https://deck.gl/docs/api-reference/extensions/data-filter-extension
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [-122, 39], zoom: 4.1, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#364c62',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-122, 39],
+      zoom: 4.1,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+    }),
 });
 
 const data = await fetch('/example-data/earthquakes.geojson').then((response) => response.json());

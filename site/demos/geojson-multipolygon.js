@@ -1,15 +1,16 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [126, 0], zoom: 3.5, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#263d51',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [126, 0],
+      zoom: 3.5,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/positron',
+    }),
 });
 
 const data = await fetch('/example-data/countries.geojson').then((response) => response.json());
@@ -22,6 +23,7 @@ const islands = {
 await map.addLayer({
   id: 'polygon',
   type: 'polygon',
+  opacity: 0.76,
   data: islands,
   getFillColor: '#4bb8a7',
 });

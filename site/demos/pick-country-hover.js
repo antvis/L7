@@ -1,10 +1,18 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from MapLibre GL JS Popup on hover: https://maplibre.org/maplibre-gl-js/docs/examples/display-a-popup-on-hover/
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [14, 48], zoom: 3.05, wrapLongitude: false },
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [14, 48],
+      zoom: 3.05,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+    }),
 });
 
 await map.addComponent({
@@ -19,6 +27,7 @@ await map.addComponent({
 await map.addLayer({
   id: 'polygon',
   type: 'polygon',
+  opacity: 0.76,
   data: '/example-data/countries.geojson',
   getFillColor: { field: 'population', scale: { type: 'sqrt', range: ['#3a6177', '#98d2ad'] } },
   onHover: (hit) => {

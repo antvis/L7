@@ -1,17 +1,18 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const data = await fetch('/example-data/airports.geojson').then((response) => response.json());
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [-1, 49], zoom: 4.6, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#becfbc',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-1, 49],
+      zoom: 4.6,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/positron',
+    }),
 });
 
 await map.addLayer({

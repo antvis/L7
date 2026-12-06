@@ -1,15 +1,16 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [14, 48], zoom: 3.05, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#263d51',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [14, 48],
+      zoom: 3.05,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/positron',
+    }),
 });
 
 const data = await fetch('/example-data/ports.geojson').then((response) => response.json());
@@ -37,5 +38,5 @@ await map.addLayer({
   type: 'point',
   data: { ...data, features },
   getRadius: 4,
-  getFillColor: '#a3eac9',
+  getFillColor: '#087882',
 });

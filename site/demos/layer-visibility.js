@@ -1,24 +1,25 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from Leaflet Layer groups: https://leafletjs.com/examples/layers-control/
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [-88, 45], zoom: 4, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#394f54',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-88, 45],
+      zoom: 4,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/positron',
+    }),
 });
 
 await map.addLayer({
   id: 'rivers',
   type: 'line',
   data: '/example-data/rivers.geojson',
-  getColor: '#83daf0',
+  getColor: '#237eac',
   getWidth: 2.4,
 });
 

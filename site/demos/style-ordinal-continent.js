@@ -1,13 +1,22 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [6, 24], zoom: 0.8, wrapLongitude: false },
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [6, 24],
+      zoom: 0.8,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+    }),
 });
 
 await map.addLayer({
   id: 'polygon',
   type: 'polygon',
+  opacity: 0.76,
   data: '/example-data/countries.geojson',
   getFillColor: {
     field: 'continent',

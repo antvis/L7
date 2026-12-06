@@ -1,17 +1,18 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from deck.gl MaskExtension: https://deck.gl/docs/api-reference/extensions/mask-extension
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [-122, 39], zoom: 4.1, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#243950',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-122, 39],
+      zoom: 4.1,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+    }),
 });
 
 await map.addLayer({

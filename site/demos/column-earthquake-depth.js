@@ -1,24 +1,20 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const data = await fetch('/example-data/earthquakes.geojson').then((response) => response.json());
 
 const map = new Map({
   container: 'map',
-  map: {
-    type: 'none',
-    center: [-150.5, 62],
-    zoom: 4.8,
-    pitch: 56,
-    bearing: -22,
-    wrapLongitude: false,
-  },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#243950',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-150.5, 62],
+      zoom: 4.8,
+      pitch: 56,
+      bearing: -22,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/fiord',
+    }),
 });
 
 await map.addLayer({

@@ -1,3 +1,21 @@
+const mapLibreModule = `
+  const assets = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/';
+  const stylesheet = document.createElement('link');
+  stylesheet.rel = 'stylesheet';
+  stylesheet.href = assets + 'maplibre-gl.css';
+  document.head.append(stylesheet);
+
+  const script = document.createElement('script');
+  script.src = assets + 'maplibre-gl.js';
+  await new Promise((resolve, reject) => {
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('Could not load MapLibre GL JS.'));
+    document.head.append(script);
+  });
+
+  export const Map = window.maplibregl.Map;
+`;
+
 export function createExampleDocument(
   source: string,
   engine: string,
@@ -44,7 +62,10 @@ export function createExampleDocument(
       const moduleUrl = (text) => URL.createObjectURL(new Blob([text], { type: 'text/javascript' }));
       const imports = document.createElement('script');
       imports.type = 'importmap';
-      imports.textContent = JSON.stringify({ imports: { '@antv/l7': moduleUrl(${scriptString(engine)}) } });
+      imports.textContent = JSON.stringify({ imports: {
+        '@antv/l7': moduleUrl(${scriptString(engine)}),
+        'maplibre-gl': moduleUrl(${scriptString(mapLibreModule)}),
+      } });
       document.head.append(imports);
 
       let demo;

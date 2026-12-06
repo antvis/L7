@@ -1,17 +1,18 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Mapbox GL JS map styles: https://docs.mapbox.com/mapbox-gl-js/example/
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [-122.403, 37.796], zoom: 6.5, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#466a66',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-122.403, 37.796],
+      zoom: 6.5,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+    }),
 });
 
 const form = document.createElement('form');
@@ -59,6 +60,7 @@ form.querySelector('button').onclick = async () => {
     await preview.ready;
     await preview.addComponent({ id: 'zoom', type: 'control' });
     map.destroy();
+    map.instance.remove();
     form.remove();
   } catch {
     target.remove();

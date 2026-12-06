@@ -1,17 +1,18 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from OpenLayers Mouse position: https://openlayers.org/en/latest/examples/mouse-position.html
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [14, 48], zoom: 3.05, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#4f6257',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [14, 48],
+      zoom: 3.05,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+    }),
 });
 
 await map.addComponent({

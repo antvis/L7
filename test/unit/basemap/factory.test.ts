@@ -75,6 +75,16 @@ describe('统一相机', () => {
     expect(basemap.jumpTo).toHaveBeenCalledWith({ center: [120, 30], zoom: 8, bearing: 0, pitch: 0 });
   });
 
+  it('MapLibre 关闭世界副本时保留跨日期变更线的两端', () => {
+    const basemap = { ...maplibreLike(), getCenter: () => ({ lng: 15, lat: 0 }) };
+    const wrapped = new MapLibreCameraProvider(basemap).createViewport(800, 480, 1);
+    const singleWorld = new MapLibreCameraProvider({ ...basemap, getRenderWorldCopies: () => false })
+      .createViewport(800, 480, 1);
+
+    expect(wrapped.project([-179, 0])[0]).toBeGreaterThan(400);
+    expect(singleWorld.project([-179, 0])[0]).toBeLessThan(400);
+  });
+
   it('转发高德相机设置并保留 zoom 级差', async () => {
     const basemap = { ...amapLike(), setZoomAndCenter: vi.fn(), setRotation: vi.fn() };
     const { provider } = await resolveBasemap({} as HTMLElement, basemap);

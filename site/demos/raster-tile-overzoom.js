@@ -1,8 +1,16 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [6, 24], zoom: 0.8, wrapLongitude: false },
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [6, 24],
+      zoom: 0.8,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/fiord',
+    }),
 });
 
 await map.addLayer({
@@ -10,6 +18,7 @@ await map.addLayer({
   type: 'raster-tile',
   data: '/example-data/world-tile.png' + '#{z}/{x}/{y}',
   maxZoom: 0,
+  opacity: 0.52,
 });
 
 await map.addComponent({

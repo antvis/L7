@@ -16,10 +16,10 @@ export const exampleCategories = /** @type {const} */ (['basemap', 'scene', 'dat
 
 /** @type {Example[]} */
 export const exampleCatalog = [
+  ...additionalExamples,
   {
     id: 'xyz', category: 'basemap', size: [800, 466],
     background: '#121416',
-    attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Tiles: HOT / <a href="https://www.openstreetmap.fr/" target="_blank" rel="noopener">OSM France</a>',
     copy: {
       zh: ['XYZ 栅格底图', '在纽约的街道底图上拖动和缩放，观察不同层级的瓦片加载。'],
       en: ['XYZ raster basemap', 'Pan and zoom the streets of New York to see how tiles load at different levels.'],
@@ -28,6 +28,7 @@ export const exampleCatalog = [
   {
     id: 'arcs', category: 'layer', size: [800, 520],
     background: '#101422',
+    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
     copy: {
       zh: ['大圆航线', '以不同颜色绘制上海与各地城市之间的测地线。'],
       en: ['Great-circle routes', 'Draw color-coded geodesic routes from Shanghai to cities around the world.'],
@@ -52,20 +53,20 @@ export const exampleCatalog = [
   {
     id: 'density', category: 'layer', size: [800, 476],
     background: '#101c21',
+    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
     copy: {
-      zh: ['城市热力图', '用加权热力图展示样本点的空间密度。'],
-      en: ['City heatmap', 'Use a weighted heatmap to show the spatial density of sample points.'],
+      zh: ['城市人口热力图', '在天地图上以人口为权重，展示 Natural Earth 城市的分布。'],
+      en: ['City population heatmap', 'Map Natural Earth cities with a population-weighted heatmap on Tianditu.'],
     },
   },
   {
     id: 'floor-plan', category: 'scene', size: [800, 520],
     background: '#141928',
     copy: {
-      zh: ['平面坐标系', '使用本地 XY 坐标绘制室内平面图，并添加房间标注。'],
-      en: ['Planar coordinates', 'Draw an indoor floor plan with local XY coordinates and label its rooms.'],
+      zh: ['平面坐标系', '用本地米制坐标绘制实际室内地图，并标注展区。'],
+      en: ['Planar coordinates', 'Render a real indoor floor plan in local meters and label its exhibits.'],
     },
   },
-  ...additionalExamples,
 ];
 
 export const exampleCopy = {

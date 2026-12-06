@@ -1,8 +1,16 @@
 import { Map, TripsLayer, tableFromGeoJSON } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [-73.98, 40.73], zoom: 11.4, wrapLongitude: false },
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-73.98, 40.73],
+      zoom: 11.4,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/fiord',
+    }),
 });
 
 const data = '/example-data/nyc-trips.geojson';

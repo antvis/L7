@@ -1,19 +1,30 @@
-import { Map } from '@antv/l7';
+import { Map, tdtStyle } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+
+// Browser demo token from L7 2.x: https://github.com/antvis/L7/blob/master/site/examples/tile/basemap/demo/wmts.ts
+const token = 'b72aa81ac2b3cae941d1eb213499e15e';
 
 const origin = [121.47, 31.23];
 const cities = [
-  [[139.69, 35.69], '#9dc9ff'],
-  [[103.82, 1.35], '#79edca'],
-  [[151.21, -33.87], '#ffd595'],
-  [[55.27, 25.20], '#f59bd9'],
-  [[-0.13, 51.51], '#a8b6ff'],
-  [[28.05, -26.20], '#7bd9e9'],
-  [[77.21, 28.61], '#fdb5a2'],
+  [[139.69, 35.69], '#1e5db3'],
+  [[103.82, 1.35], '#047b69'],
+  [[151.21, -33.87], '#b96b14'],
+  [[55.27, 25.2], '#b54377'],
+  [[-0.13, 51.51], '#5846a9'],
+  [[28.05, -26.2], '#2b7d9f'],
+  [[77.21, 28.61], '#b53c35'],
 ];
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', wrapLongitude: false },
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [0, 0],
+      zoom: 1,
+      renderWorldCopies: false,
+      style: tdtStyle(token, 'terrain'),
+    }),
 });
 await map.ready;
 map.fitBounds(
@@ -23,13 +34,6 @@ map.fitBounds(
   ],
   { padding: 18 },
 );
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_110m_land.geojson',
-  getFillColor: '#26384f',
-});
 
 await map.addLayer({
   id: 'routes',
@@ -43,7 +47,7 @@ await map.addLayer({
     })),
   },
   getColor: { field: 'color' },
-  getWidth: 2,
+  getWidth: 2.5,
 });
 
 await map.addLayer({
@@ -56,6 +60,6 @@ await map.addLayer({
       geometry: { type: 'Point', coordinates },
     })),
   },
-  getFillColor: '#ffffff',
+  getFillColor: '#183c74',
   getRadius: 4,
 });

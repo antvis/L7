@@ -1,15 +1,16 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [-122, 39], zoom: 4.1, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#243950',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-122, 39],
+      zoom: 4.1,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/fiord',
+    }),
 });
 
 await map.addLayer({
@@ -33,5 +34,5 @@ await map.addLayer({
     ...states,
     features: states.features.filter(({ properties }) => properties.name === 'California'),
   },
-  color: '#090e19bb',
+  color: '#10182778',
 });

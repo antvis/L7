@@ -1,15 +1,16 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [172, 0], zoom: 1.6, wrapLongitude: true },
-});
-
-await map.addLayer({
-  id: 'world',
-  type: 'raster-tile',
-  data: '/example-data/world-tile.png' + '#{z}/{x}/{y}',
-  maxZoom: 0,
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [172, 0],
+      zoom: 1.6,
+      renderWorldCopies: true,
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+    }),
 });
 
 const data = await fetch('/example-data/cities.geojson').then((response) => response.json());
@@ -19,7 +20,7 @@ await map.addLayer({
   type: 'point',
   data,
   getRadius: 7,
-  getFillColor: '#8ae5d4',
+  getFillColor: '#b03d52',
 });
 
 await map.addComponent({

@@ -1,4 +1,5 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from deck.gl ArcLayer: https://deck.gl/docs/api-reference/layers/arc-layer
 
@@ -21,14 +22,14 @@ const data = {
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [-41, 48], zoom: 1.5, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#314657',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-41, 48],
+      zoom: 1.5,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/fiord',
+    }),
 });
 
 await map.addLayer({

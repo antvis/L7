@@ -27,30 +27,6 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'maplibre-basic', category: 'basemap', size: [800, 480], background: '#e8f4f5',
-    topic: { zh: 'MapLibre', en: 'MapLibre' },
-    copy: {
-      zh: ['MapLibre 矢量底图', '将国家边界作为 MapLibre 底图，在其上叠加 L7 城市点。'],
-      en: ['MapLibre vector basemap', 'Use country geometry in a MapLibre style and overlay L7 city markers.'],
-    },
-  },
-  {
-    id: 'maplibre-night', category: 'basemap', size: [800, 480], background: '#101728',
-    topic: { zh: 'MapLibre', en: 'MapLibre' },
-    copy: {
-      zh: ['MapLibre 夜间风格', '使用深色海陆样式突出东亚城市。'],
-      en: ['MapLibre night style', 'Highlight East Asian cities against a dark ocean and land palette.'],
-    },
-  },
-  {
-    id: 'maplibre-terrain-style', category: 'basemap', size: [800, 480], background: '#c4e2ee',
-    topic: { zh: 'MapLibre', en: 'MapLibre' },
-    copy: {
-      zh: ['MapLibre 山川风格', '在底图样式里依次绘制国家面、河流和湖泊。'],
-      en: ['MapLibre rivers and lakes', 'Order country fills, rivers and lakes in the basemap style.'],
-    },
-  },
-  {
     id: 'tianditu-vector', category: 'basemap', size: [800, 480], background: '#e9f5f4',
     topic: { zh: '天地图', en: 'Tianditu' },
     attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
@@ -78,6 +54,31 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'maplibre-basic', category: 'basemap', size: [800, 480], background: '#e8f4f5',
+    topic: { zh: 'MapLibre', en: 'MapLibre' },
+    copy: {
+      zh: ['MapLibre 矢量底图', '在 OpenFreeMap Liberty 街道地图上叠加 L7 城市点。'],
+      en: ['MapLibre vector basemap', 'Overlay L7 city markers on the OpenFreeMap Liberty street map.'],
+    },
+  },
+  {
+    id: 'maplibre-night', category: 'basemap', size: [800, 480], background: '#101728',
+    topic: { zh: 'MapLibre', en: 'MapLibre' },
+    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
+    copy: {
+      zh: ['MapLibre 夜间风格', '对天地图瓦片应用深色样式，突出东亚城市。'],
+      en: ['MapLibre night style', 'Apply a dark MapLibre style to Tianditu tiles and highlight East Asian cities.'],
+    },
+  },
+  {
+    id: 'maplibre-terrain-style', category: 'basemap', size: [800, 480], background: '#c4e2ee',
+    topic: { zh: 'MapLibre', en: 'MapLibre' },
+    copy: {
+      zh: ['MapLibre 浅色风格', '在五大湖区域使用 OpenFreeMap Positron 浅色底图。'],
+      en: ['MapLibre light style', 'Explore the Great Lakes on the OpenFreeMap Positron basemap.'],
+    },
+  },
+  {
     id: 'mapbox-streets', category: 'basemap', size: [800, 480], background: '#102828',
     topic: { zh: 'Mapbox', en: 'Mapbox' },
     copy: {
@@ -91,6 +92,14 @@ export const additionalExamples = [
     copy: {
       zh: ['Mapbox 卫星街道底图', '使用公开 Token 加载 Mapbox 卫星街道样式，并接入 L7 控件。'],
       en: ['Mapbox satellite streets basemap', 'Use a public token to load Mapbox satellite streets and attach L7 controls.'],
+    },
+  },
+  {
+    id: 'basemap-none', category: 'basemap', size: [800, 480], background: '#142339',
+    topic: { zh: '独立视图', en: 'Standalone view' },
+    copy: {
+      zh: ['无底图模式', '使用 type: none 在独立墨卡托视图中绘制港口点。'],
+      en: ['No basemap', 'Plot port locations in a standalone Mercator view with type: none.'],
     },
   },
   {
@@ -153,8 +162,8 @@ export const additionalExamples = [
     id: 'camera-planar-distance', category: 'scene', size: [800, 480], background: '#111728',
     topic: { zh: '视图与坐标', en: 'Views and coordinates' },
     copy: {
-      zh: ['本地米制视图', '用平面坐标画出 200 米跑道中心线，并添加比例尺。'],
-      en: ['Local metric view', 'Draw the center line of a 200-meter track and measure it with a scale bar.'],
+      zh: ['本地米制视图', '在真实室内平面图上，用比例尺查看本地坐标的实际距离。'],
+      en: ['Local metric view', 'Read real distances on an indoor floor plan with a local metric scale bar.'],
     },
   },
   {
@@ -456,6 +465,7 @@ export const additionalExamples = [
   {
     id: 'text-population-labels', category: 'layer', size: [800, 480], background: '#162926',
     topic: { zh: '图标与文字', en: 'Icons and text' },
+    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
     copy: {
       zh: ['按人口调整字号', '让人口较多城市以更大的字显示。'],
       en: ['Population-sized labels', 'Give cities with greater populations larger type.'],
@@ -496,6 +506,7 @@ export const additionalExamples = [
   {
     id: 'grid-city-population', category: 'layer', size: [800, 480], background: '#101e30',
     topic: { zh: '聚合', en: 'Aggregation' },
+    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
     copy: {
       zh: ['方格汇总城市人口', '将城市人口作为权重，显示各方格的权重总和。'],
       en: ['City population by grid cell', 'Sum city populations within each grid cell and map the total.'],
@@ -512,6 +523,7 @@ export const additionalExamples = [
   {
     id: 'hexbin-airports', category: 'layer', size: [800, 480], background: '#111728',
     topic: { zh: '聚合', en: 'Aggregation' },
+    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
     copy: {
       zh: ['机场六边形密度', '对东亚机场进行六边形聚合，识别机场集中区。'],
       en: ['Airport hexagon density', 'Bin East Asian airports into hexagons and identify the densest areas.'],

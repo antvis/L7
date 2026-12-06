@@ -1,15 +1,16 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [-98, 39], zoom: 2.85, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#556b69',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-98, 39],
+      zoom: 2.85,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/positron',
+    }),
 });
 
 await map.addLayer({
@@ -17,7 +18,7 @@ await map.addLayer({
   type: 'point',
   data: '/example-data/cities.geojson',
   getRadius: 4,
-  getFillColor: '#e18e7d',
+  getFillColor: '#b2404a',
 });
 
 await map.addComponent({

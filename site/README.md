@@ -14,7 +14,9 @@ npm run dev
 
 案例源文件是 `demos/` 下的 JavaScript 模块。官网展示和复制同一份源码，运行时在隔离 iframe 中提供 `#map` 容器、预览样式及 `@antv/l7` 模块。列表信息在 `content/examples.mjs` 和 `content/example-catalog.mjs`，实际渲染截图存放在 `public/examples/`。
 
-在自己的 Vite 项目中，将示例保存为 JavaScript 入口模块，例如 `main.js`。在页面中提供有实际高度的 `#map` 容器，并安装已构建的 L7 3.0。若源码引用 `/example-data/` 或 `/world-land.geojson`，将相应文件放到项目的 `public/` 目录。数据来源及署名见 [案例数据](public/example-data/README.md)。高德和天地图案例复用 L7 2.x 官网的公开浏览器配置，复制到自己的部署时可替换为该站点的配置。Mapbox 案例通过表单接收公开 Token。复用在线 XYZ 案例时，在页面上保留 OpenStreetMap、HOT 和 OSM France 的署名。
+在自己的 Vite 项目中，将示例保存为 JavaScript 入口模块，例如 `main.js`。在页面中提供有实际高度的 `#map` 容器，并安装已构建的 L7 3.0。使用 `maplibre-gl` 的案例还需要安装 MapLibre GL JS，并在入口导入 `maplibre-gl/dist/maplibre-gl.css`。若源码引用 `/example-data/` 或 `/world-land.geojson`，将相应文件放到项目的 `public/` 目录。数据来源及署名见 [案例数据](public/example-data/README.md)。
+
+中国视图使用高德或天地图，国际案例主要使用 [OpenFreeMap](https://openfreemap.org/)。高德和天地图案例复用 L7 2.x 官网的公开浏览器配置，复制到自己的部署时可替换为该站点的配置。Mapbox 案例通过表单接收公开 Token。复用底图时保留对应服务的署名。
 
 ```sh
 # L7 仓库根目录

@@ -2,11 +2,10 @@ import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'globe', center: [102, 22], zoom: 0.22 },
+  map: { type: 'globe', center: [12, 20], zoom: 0.22 },
 });
 
-const land =
-  'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_110m_land.geojson';
+const land = '/world-land.geojson';
 await map.addLayer({
   id: 'land',
   type: 'polygon',
@@ -26,10 +25,12 @@ await map.addLayer({
   type: 'line',
   data: {
     type: 'FeatureCollection',
-    features: [{
-      type: 'Feature',
-      geometry: { type: 'MultiLineString', coordinates: [...meridians, ...parallels] },
-    }],
+    features: [
+      {
+        type: 'Feature',
+        geometry: { type: 'MultiLineString', coordinates: [...meridians, ...parallels] },
+      },
+    ],
   },
   getColor: '#b4e7f1',
   opacity: 0.28,

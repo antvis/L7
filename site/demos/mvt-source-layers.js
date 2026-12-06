@@ -1,17 +1,18 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from MapLibre GL JS Add a vector tile source: https://maplibre.org/maplibre-gl-js/docs/examples/add-a-vector-tile-source/
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [-94, 41], zoom: 3.4, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#263d51',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [-94, 41],
+      zoom: 3.4,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+    }),
 });
 
 // This small Natural Earth tileset contains the z=0 world tile.

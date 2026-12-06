@@ -1,15 +1,18 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
-  map: {
-    type: 'none',
-    center: [6.85, 45.83],
-    zoom: 9.0,
-    pitch: 51,
-    bearing: 12,
-    wrapLongitude: false,
-  },
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [6.85, 45.83],
+      zoom: 9.0,
+      pitch: 51,
+      bearing: 12,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+    }),
 });
 
 await map.addLayer({

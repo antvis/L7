@@ -1,37 +1,25 @@
 import { Map } from '@antv/l7';
 
-// Adapted from Leaflet CRS.Simple: https://leafletjs.com/examples/crs-simple/crs-simple.html
-
+// Local meter coordinates derived from L7 2.x indoor geometry:
+// https://github.com/antvis/L7/blob/master/examples/data/indoor-3d-map.json
 const map = new Map({
   container: 'map',
-  map: { type: 'simple', center: [0, 0], zoom: 2.1 },
+  map: { type: 'simple' },
 });
-
-const radius = 24;
-const halfStraight = (200 - 2 * Math.PI * radius) / 4;
-const track = [-1, 1].flatMap((side) =>
-  Array.from({ length: 33 }, (_, index) => {
-    const angle = (index * Math.PI) / 32 - Math.PI / 2;
-    return [side * (halfStraight + radius * Math.cos(angle)), side * radius * Math.sin(angle)];
-  }),
-);
-track.push(track[0]);
-const data = {
-  type: 'FeatureCollection',
-  features: [
-    {
-      type: 'Feature',
-      geometry: { type: 'LineString', coordinates: track },
-    },
+await map.ready;
+map.fitBounds(
+  [
+    [-122, -73],
+    [122, 73],
   ],
-};
+  { padding: 42 },
+);
 
 await map.addLayer({
-  id: 'line',
-  type: 'line',
-  data,
-  getWidth: 8,
-  getColor: '#ffa276',
+  id: 'floor',
+  type: 'polygon',
+  data: '/example-data/indoor-floor.geojson',
+  getFillColor: { field: 'color' },
 });
 
 await map.addComponent({

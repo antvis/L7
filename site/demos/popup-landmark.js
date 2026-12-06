@@ -1,17 +1,18 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from Leaflet Opening a popup: https://leafletjs.com/examples/quick-start/
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', center: [2.35, 48.86], zoom: 5.0, wrapLongitude: false },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#324657',
+  map: (container) =>
+    new MapLibreMap({
+      container,
+      center: [2.35, 48.86],
+      zoom: 5.0,
+      renderWorldCopies: false,
+      style: 'https://tiles.openfreemap.org/styles/dark',
+    }),
 });
 
 await map.addLayer({
