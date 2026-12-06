@@ -6,16 +6,14 @@ import { build, createServer, preview } from 'vite';
 import { codeToHtml } from 'shiki';
 import { generateDocumentation } from './utils/documentation.mjs';
 import { generateExamples } from './utils/example-pages.mjs';
+import { generateSiteSeo } from './utils/seo.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const l7Entry = resolve(root, 'node_modules/@antv/l7/src/index.ts');
 const host = '127.0.0.1';
-const pages = ['', 'blog/'];
 const docs = generateDocumentation(root);
 const examples = generateExamples(root);
-const input = ['', 'zh/'].flatMap((locale) =>
-  pages.map((page) => resolve(root, `${locale}${page}index.html`)),
-);
+const seo = generateSiteSeo(root, [...docs.paths, ...examples.paths]);
 
 const engineId = 'virtual:l7-example-engine';
 const enginePlugin = {
@@ -62,11 +60,11 @@ const quickstartPlugin = {
 const config = {
   root,
   appType: 'mpa',
-  plugins: [docs.plugin, examples.plugin, enginePlugin, quickstartPlugin],
+  plugins: [docs.plugin, examples.plugin, seo.plugin, enginePlugin, quickstartPlugin],
   server: { host },
   preview: { host },
   resolve: { alias: { '@antv/l7': l7Entry } },
-  build: { rollupOptions: { input: [...input, ...docs.input, ...examples.input] } },
+  build: { rollupOptions: { input: [...seo.input, ...docs.input, ...examples.input] } },
 };
 
 switch (process.argv[2]) {

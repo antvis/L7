@@ -3,13 +3,11 @@ import { resolve } from 'node:path';
 import { exampleCatalog, exampleCategories, exampleCopy } from '../content/examples.mjs';
 import { navigation } from '../content/navigation.mjs';
 import { header, href } from './header.mjs';
+import { escapeHtml } from './html.mjs';
+import { renderSeo } from './seo.mjs';
 
 const locales = ['en', 'zh'];
 const languages = { en: 'en', zh: 'zh-CN' };
-
-function escapeHtml(text) {
-  return text.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-}
 
 function exampleHref(locale, example) {
   return href(locale, 'examples') + (example ? example.id + '/' : '');
@@ -138,29 +136,28 @@ function detail(locale, example, source) {
 
 function renderPage(locale, example, source) {
   const t = exampleCopy[locale];
-  const [title, description] = (example?.copy[locale] ?? [navigation[locale].pages.examples, t.intro]).map(escapeHtml);
-  const url = escapeHtml(exampleHref(locale, example));
+  const [title, description] = example?.copy[locale] ?? [t.galleryTitle, t.intro];
+  const subpath = example ? example.id + '/' : '';
+  const seo = renderSeo({
+    locale, section: 'examples', subpath, pageName: title, description,
+    title: `${title} · ${example ? `L7 ${navigation[locale].pages.examples}` : 'AntV L7'}`,
+    image: example ? `/examples/${example.id}.webp` : undefined,
+    imageAlt: example ? title : undefined,
+  });
   return `<!doctype html>
 <html class="inner-site${example ? ' example-preview-page' : ''}" lang="${languages[locale]}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="${description}">
-  <meta property="og:title" content="${title} · L7">
-  <meta property="og:description" content="${description}">
-  <meta property="og:url" content="${url}">
-  ${example ? `<meta property="og:image" content="/examples/${example.id}.webp">` : ''}
-  <link rel="icon" type="image/png" href="/l7-mark.png">
-  <link vite-ignore rel="canonical" href="${url}">
-  ${locales.map((language) => `<link vite-ignore rel="alternate" hreflang="${languages[language]}" href="${escapeHtml(exampleHref(language, example))}">`).join('\n  ')}
-  <title>${title} · L7</title>
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  ${seo}
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/examples.css">
   <script type="module" src="/utils/example-page.ts"></script>
 </head>
 <body>
-  ${header(locale, 'examples', { subpath: example ? example.id + '/' : '' })}
+  ${header(locale, 'examples', { subpath })}
   ${example ? detail(locale, example, source) : gallery(locale)}
 </body>
 </html>`;
@@ -204,6 +201,7 @@ export function generateExamples(root) {
 
   return {
     input: [...entries.keys()],
+    paths: pages.filter(({ legacy }) => !legacy).map(({ path }) => path),
     plugin: {
       name: 'l7-examples',
       resolveId(id) {

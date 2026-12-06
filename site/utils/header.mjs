@@ -12,9 +12,9 @@ export function href(locale, page = 'home') {
 }
 
 /** @param {Locale} locale */
-export function brand(locale, inner = false) {
+export function brand(locale) {
   return `<a class="brand" href="${href(locale)}" aria-label="L7 · ${navigation[locale].pages.home}">
-    <img ${inner ? 'src="/antv-wordmark.svg" width="80" height="48"' : 'src="/antv.svg" width="38" height="34"'} alt="" />
+    <img src="/antv.svg" width="38" height="34" alt="" />
     <span>L7</span>
   </a>`;
 }
