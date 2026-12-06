@@ -9,6 +9,16 @@
     "type": "git",
     "url": "git+https://github.com/antvis/L7.git"
   },
+  "homepage": "https://l7.antv.vision/",
+  "bugs": {
+    "url": "https://github.com/antvis/L7/issues"
+  },
+  "keywords": [
+    "geospatial",
+    "visualization",
+    "map",
+    "webgl"
+  ],
   "publishConfig": {
     "access": "public"
   },
