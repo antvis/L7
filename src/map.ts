@@ -26,13 +26,22 @@ import {
 } from './engine';
 import {
   createLayer,
+  type CogLayerConfig,
   type LayerConfig,
   type LayerDataInput,
+  type LayerDisplayOptions,
   type LayerUpdate,
   type Layer,
   type PickInfo,
 } from './layer';
+import type { CogLayer } from './layer/cog';
 import { cameraForBounds, eventPixel, getProperties, isLayer, resolveContainer } from './utils';
+
+interface LayerEntry {
+  layer: Layer;
+  config?: LayerConfig;
+  display: LayerDisplayOptions;
+}
 
 export interface MapOptions {
   /**
@@ -56,8 +65,7 @@ export interface MapOptions {
 export class Map {
   private readonly container: HTMLElement;
   private readonly canvas: HTMLCanvasElement;
-  private readonly layers: Layer[] = [];
-  private readonly layerConfigs = new globalThis.Map<string, LayerConfig>();
+  private readonly layers: LayerEntry[] = [];
   private readonly detach: (() => void)[] = [];
   private readonly mapInput: MapInput | undefined;
   private readonly components = new globalThis.Map<string, Control | Popup | Scale>();
@@ -123,6 +131,31 @@ export class Map {
 
   getContainer(): HTMLElement {
     return this.container;
+  }
+
+  /** 将当前底图和可见图层合成为设备像素分辨率的 PNG。 */
+  async exportImage(): Promise<Blob> {
+    await this.layerQueue;
+    await this.readyPromise;
+    if (!this.provider) throw new Error('[l7] Map 已销毁，不能导出图片');
+    const basemap = this.provider.getCanvas?.();
+    if (this.basemapInstance && (!basemap?.width || !basemap.height)) {
+      throw new Error('[l7] 底图画布不可用，不能导出图片');
+    }
+    this.render();
+    const image = document.createElement('canvas');
+    image.width = this.canvas.width;
+    image.height = this.canvas.height;
+    const context = image.getContext('2d');
+    if (!context) throw new Error('[l7] 无法创建图片导出画布');
+    if (basemap) context.drawImage(basemap, 0, 0, image.width, image.height);
+    context.drawImage(this.canvas, 0, 0);
+    return new Promise((resolve, reject) => {
+      image.toBlob((blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error('[l7] 无法编码 PNG 图片'));
+      }, 'image/png');
+    });
   }
 
   /** @internal */
@@ -293,6 +326,7 @@ export class Map {
       ? this.provider!.createViewport(width, height, this.dpr)
       : new WebMercatorViewport(this.provider!.getCameraState(), width, height, this.dpr);
     this.viewport = viewport;
+    const layers = this.visibleLayers(viewport.zoom);
     for (const component of this.components.values()) {
       component.refresh(viewport);
     }
@@ -301,11 +335,8 @@ export class Map {
         this.globeSurface ??= new GlobeSurface(renderer.device);
         this.globeSurface.draw(renderPass, viewport);
       }
-      const masks = this.layers.filter(
-        (layer) => layer.visible && layer.maskTargets && layer.drawMask,
-      );
-      for (const layer of this.layers) {
-        if (!layer.visible) continue;
+      const masks = layers.filter((layer) => layer.maskTargets && layer.drawMask);
+      for (const layer of layers) {
         if (layer.maskTargets && layer.drawMask) {
           layer.draw(renderPass, viewport);
           continue;
@@ -323,14 +354,28 @@ export class Map {
         mask.drawMask!(renderPass, viewport);
       }
     });
+    if (this.hovered && !layers.includes(this.hovered.layer)) {
+      const { layer } = this.hovered;
+      this.hovered = null;
+      layer.onHover?.(null);
+    }
   };
+
+  private visibleLayers(zoom: number): Layer[] {
+    return this.layers
+      .filter(({ layer, display }) => layer.visible &&
+        zoom >= (display.minVisibleZoom ?? -Infinity) &&
+        zoom <= (display.maxVisibleZoom ?? Infinity))
+      .sort((a, b) => (a.display.zIndex ?? 0) - (b.display.zIndex ?? 0))
+      .map(({ layer }) => layer);
+  }
 
   /** rAF 渲染循环：仅脏标记（相机/图层变化、瓦片等异步资源就绪）时重绘。 */
   private readonly loop = (): void => {
     this.frameId = requestAnimationFrame(this.loop);
     if (!this.renderer || !this.provider) return;
     let layerDirty = false;
-    for (const layer of this.layers) {
+    for (const { layer } of this.layers) {
       if (layer.needsRedraw) {
         layer.needsRedraw = false;
         layerDirty = true;
@@ -342,17 +387,16 @@ export class Map {
   };
 
   /** 添加图层：按调用顺序串行构建，返回图层实例并向调用者传播错误。 */
-  addLayer(layerOrConfig: Layer | LayerConfig): Promise<Layer> {
+  addLayer(config: CogLayerConfig, display?: LayerDisplayOptions): Promise<Layer & Pick<CogLayer, 'queryPixel'>>;
+  addLayer(layerOrConfig: Layer | LayerConfig, display?: LayerDisplayOptions): Promise<Layer>;
+  addLayer(layerOrConfig: Layer | LayerConfig, display: LayerDisplayOptions = {}): Promise<Layer> {
     const task = this.layerQueue.then(async () => {
       await this.readyPromise;
       if (this.destroyed) throw new Error('[l7] Map 已销毁，不能添加图层');
-      if (!isLayer(layerOrConfig) && this.layers.some((layer) => layer.id === layerOrConfig.id)) {
+      if (this.getLayer(layerOrConfig.id)) {
         throw new Error(`[l7] layer.id 重复：${layerOrConfig.id}`);
       }
       const layer = isLayer(layerOrConfig) ? layerOrConfig : await createLayer(layerOrConfig);
-      if (this.layers.some((current) => current.id === layer.id)) {
-        throw new Error(`[l7] layer.id 重复：${layer.id}`);
-      }
       if (this.destroyed) {
         layer.destroy();
         throw new Error('[l7] Map 已销毁，不能添加图层');
@@ -371,10 +415,9 @@ export class Map {
         layer.destroy();
         throw new Error('[l7] Map 已销毁，不能添加图层');
       }
-      this.layers.push(layer);
-      if (!isLayer(layerOrConfig)) {
-        this.layerConfigs.set(layer.id, { ...layerOrConfig });
-      }
+      const config = isLayer(layerOrConfig) ? undefined : { ...layerOrConfig };
+      const { zIndex, minVisibleZoom, maxVisibleZoom } = { ...config, ...display };
+      this.layers.push({ layer, config, display: { zIndex, minVisibleZoom, maxVisibleZoom } });
       this.dirty = true;
       return layer;
     });
@@ -386,7 +429,7 @@ export class Map {
   }
 
   getLayer(id: string): Layer | undefined {
-    return this.layers.find((layer) => layer.id === id);
+    return this.layers.find(({ layer }) => layer.id === id)?.layer;
   }
 
   /** 更新配置式图层：新实例构建成功后在原顺序位置替换。 */
@@ -394,12 +437,19 @@ export class Map {
     const task = this.layerQueue.then(async () => {
       await this.readyPromise;
       if (this.destroyed) throw new Error('[l7] Map 已销毁，不能更新图层');
-      const previous = this.layers.find((layer) => layer.id === id);
-      if (!previous) throw new Error(`[l7] 图层不存在：${id}`);
-      const current = this.layerConfigs.get(id);
+      const entry = this.layers.find(({ layer }) => layer.id === id);
+      if (!entry) throw new Error(`[l7] 图层不存在：${id}`);
+      const { layer: previous, config: current, display } = entry;
+      const keys = Object.keys(patch);
+      if (keys.length && keys.every((key) => key === 'zIndex' || key === 'minVisibleZoom' || key === 'maxVisibleZoom')) {
+        entry.display = { ...display, ...patch };
+        this.dirty = true;
+        return previous;
+      }
       if (!current) throw new Error('[l7] 类式图层不支持 updateLayer，请移除后重新添加');
       const config = {
         ...current,
+        ...display,
         ...patch,
         id: current.id,
         type: current.type,
@@ -419,8 +469,7 @@ export class Map {
       } finally {
         this.layerBuilds.delete(controller);
       }
-      const index = this.layers.indexOf(previous);
-      if (this.destroyed || index < 0) {
+      if (this.destroyed || !this.layers.includes(entry)) {
         layer.destroy();
         throw new Error('[l7] 图层更新完成前已被移除');
       }
@@ -428,8 +477,10 @@ export class Map {
         previous.onHover?.(null);
         this.hovered = null;
       }
-      this.layers[index] = layer;
-      this.layerConfigs.set(id, config);
+      const { zIndex, minVisibleZoom, maxVisibleZoom } = config;
+      entry.layer = layer;
+      entry.config = config;
+      entry.display = { zIndex, minVisibleZoom, maxVisibleZoom };
       previous.destroy();
       this.dirty = true;
       return layer;
@@ -446,10 +497,9 @@ export class Map {
   }
 
   removeLayer(id: string): boolean {
-    const index = this.layers.findIndex((layer) => layer.id === id);
+    const index = this.layers.findIndex(({ layer }) => layer.id === id);
     if (index < 0) return false;
-    const [layer] = this.layers.splice(index, 1);
-    this.layerConfigs.delete(id);
+    const [{ layer }] = this.layers.splice(index, 1);
     if (this.hovered?.layer === layer) {
       layer.onHover?.(null);
       this.hovered = null;
@@ -462,12 +512,11 @@ export class Map {
   /** 以画布物理像素拾取自顶层向下的首个命中要素。 */
   pick(pixel: [number, number]): PickInfo | null {
     if (!this.viewport) return null;
-    const masks = this.layers.filter(
-      (layer) => layer.visible && layer.maskTargets && layer.containsMaskPoint,
-    );
-    for (let i = this.layers.length - 1; i >= 0; i--) {
-      if (!this.layers[i].visible || !this.layers[i].pickable) continue;
-      const layer = this.layers[i];
+    const layers = this.visibleLayers(this.viewport.zoom);
+    const masks = layers.filter((layer) => layer.maskTargets && layer.containsMaskPoint);
+    for (let i = layers.length - 1; i >= 0; i--) {
+      const layer = layers[i];
+      if (!layer.pickable) continue;
       const mask = masks.find((candidate) => candidate.maskTargets?.includes(layer.id));
       if (mask) {
         const inside = mask.containsMaskPoint!(pixel, this.viewport);
@@ -510,9 +559,8 @@ export class Map {
     if (this.ownsProvider) this.provider?.destroy?.();
     this.provider = null;
     this.viewport = null;
-    for (const layer of this.layers) layer.destroy();
+    for (const { layer } of this.layers) layer.destroy();
     this.layers.length = 0;
-    this.layerConfigs.clear();
     this.globeSurface?.destroy();
     this.renderer?.device.destroy();
     // 底图实例归用户所有，L7 不销毁

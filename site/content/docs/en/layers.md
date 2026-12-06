@@ -15,7 +15,7 @@ A layer draws one representation of a dataset. You can plot the same stops as in
 
 ## Add, update, and remove layers
 
-In the [quick start](/documentation/quickstart/), `map.addLayer(config)` takes a configuration with a unique `id` and a `type`. Each type has its own input and styling options, such as `getRadius` for points and `image` for bitmaps. Layers are built and drawn in the order they were added, so later layers usually appear on top. They share a container and a camera.
+In the [quick start](/documentation/quickstart/), `map.addLayer(config)` takes a configuration with a unique `id` and a `type`. Each type has its own input and styling options, such as `getRadius` for points and `image` for bitmaps. Layers are built in add order. Higher `zIndex` values draw on top, and ties place the later layer on top. See the [layer order and zoom example](/examples/layer-order-zoom/).
 
 ```javascript
 await map.updateLayer('places', { getRadius: 12, opacity: 0.75 });

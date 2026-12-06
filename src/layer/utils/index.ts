@@ -55,8 +55,9 @@ export { buildIconFrames } from './icon';
 
 export { loadImage } from './image';
 
-export type { CogImageData, TerrainData } from './cog';
-export { loadCogImage, loadCogTerrain } from './cog';
+export type { CogImageData, CogRasterData, TerrainData } from './cog';
+export { loadCogImage, loadCogRaster, loadCogTerrain } from './cog';
+export { rasterValue, renderRaster, type RasterAnalysis } from './raster';
 
 export { buildColumnVertices } from './column';
 export type { PolygonMesh } from './polygon';

@@ -34,9 +34,56 @@ MapLibre 的样式包括瓦片源、样式图层和注记。要做离线或内�
 
 高德地图采用 GCJ-02。叠加国内的经纬度数据前，先核对业务数据和底图的坐标基准，以免点线整体偏移。高德 SDK 的缩放级别比 L7 适配后的级别大 1。同一视角下，SDK 的 `zoom: 12` 对应 L7 的 `map.getZoom() === 11`。
 
+### Mapbox GL JS
+
+```javascript
+import { Map } from '@antv/l7';
+import mapboxgl from 'mapbox-gl';
+import 'mapbox-gl/dist/mapbox-gl.css';
+
+const map = new Map({
+  container: 'map',
+  map: (container) => new mapboxgl.Map({
+    container,
+    accessToken: 'YOUR_MAPBOX_TOKEN',
+    style: 'mapbox://styles/mapbox/streets-v12',
+  }),
+});
+```
+
+### 天地图
+
+在上面的 MapLibre 工厂中替换 `style`。
+
+```javascript
+import { tdtStyle } from '@antv/l7';
+
+const style = tdtStyle('YOUR_TIANDITU_KEY', 'vector');
+```
+
+### 高德地图
+
+以下示例假设应用已按高德的要求加载 SDK，此时可从 `window.AMap` 创建实例。
+
+```javascript
+import { Map } from '@antv/l7';
+
+const map = new Map({
+  container: 'map',
+  map: (container) => new window.AMap.Map(container, {
+    center: [120.148, 30.249], zoom: 12, viewMode: '3D',
+  }),
+});
+```
+
 ## 复用现有底图
 
 已有挂载好的 SDK 地图时，直接写 `new Map({ map: existingMap })`，L7 会从实例获取容器。使用工厂时，等 `map.ready` 完成后可通过 `map.instance` 访问返回的底图实例。卸载整个地图时，先调用 `map.destroy()`，再按 SDK 的方法销毁底图。如果底图还需在页面上继续使用，只销毁 L7 即可。
+
+```javascript
+const map = new Map({ map: existingMap });
+await map.ready;
+```
 
 相机接口参见 [Map API](/api/map/)和[相机与坐标转换](/documentation/basemaps/camera/)。
 

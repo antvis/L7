@@ -1,44 +1,258 @@
 # Map
 
-`Map` 管理一个渲染容器中的视口、图层与组件。从 `@antv/l7` 导入 `Map`，然后调用 `new Map(options)`。
+从 `@antv/l7` 导入 `Map`，在已有的 HTML 容器中管理底图、相机、图层和组件。
 
 ## MapOptions
 
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| `container` | 容器 ID 或 `HTMLElement` | 使用内置视图、工厂或 `CameraProvider` 时提供。直接传入 SDK 实例时，从实例取得容器。 |
-| `map` | `MapInput` | 可以是 `StandaloneBasemap`、`BasemapFactory`、SDK 实例或 `CameraProvider`。省略时为 `none` 视图。 |
+| 字段 | 用法 |
+| --- | --- |
+| `container?: string \| HTMLElement` | 容器 ID 或 DOM 元素。除直接传入底图 SDK 实例外，此字段必填。 |
+| `map?: MapInput` | 内置视图、底图工厂、外部 SDK 实例或 `CameraProvider`。省略时使用 `none`。 |
 
-`StandaloneBasemap` 用 `type` 选择 `none`、`simple` 或 `globe`，可配置 `center`、`zoom`、`bearing`、`pitch`。`NoneBasemap` 还可配置 `wrapLongitude`。工厂 `BasemapFactory` 接收容器 `HTMLElement`，返回 `BasemapInstance` 或其 Promise。实例结构为 `MapLibreInstance` 或 `GaodeInstance`。详见[底图指南](/documentation/basemaps/)。
+调用 `new Map(options)` 同步取得实例。下面假设页面有一个带高度的 `#map` 容器。
+
+```typescript
+import { Map } from '@antv/l7';
+
+const map = new Map({
+  container: 'map',
+  map: { type: 'none', center: [120.148, 30.249], zoom: 12 },
+});
+```
+
+`StandaloneBasemap` 支持 `none`、`simple` 和 `globe`，可设置 `center`、`zoom`、`bearing`、`pitch`。`NoneBasemap` 还可设置 `wrapLongitude`，默认 `true`。`BasemapFactory` 接收容器，可同步或异步返回 `BasemapInstance`（`MapLibreInstance` 或 `GaodeInstance`）。参见[底图接入](/documentation/basemaps/providers/)。
+
+| API | 参考 |
+| --- | --- |
+| `ready`、`instance`、`getContainer`、`destroy` | [实例生命周期](#实例生命周期) |
+| `exportImage` | [导出地图](#导出地图) |
+| `getCamera`、`setCamera`、`getCenter`、`setCenter`、`getZoom`、`setZoom`、`getBearing`、`setBearing`、`getPitch`、`setPitch`、`fitBounds`、`project`、`unproject` | [相机和坐标](#相机和坐标) |
+| `addLayer`、`getLayer`、`updateLayer`、`setData`、`removeLayer`、`pick` | [图层 API](/api/layers/) |
+| `addComponent`、`getComponent`、`updateComponent`、`removeComponent` | [组件 API](/api/components/) |
 
 ## 实例生命周期
 
-| 成员 | 返回 | 说明 |
-| --- | --- | --- |
-| `ready` | `Promise<void>` | 底图适配器、渲染器和视口初始化完成后兑现。 |
-| `instance` | `unknown` | 就绪后的外部 SDK 实例。内置视图和自定义 `CameraProvider` 对应 `null`。 |
-| `getContainer()` | `HTMLElement` | 返回地图容器。 |
-| `destroy()` | `void` | 释放 L7 的画布、图层、组件、监听及渲染资源。SDK 实例由应用销毁。 |
+### `ready`
 
-图层与组件方法见[图层 API](/api/layers/)和[组件 API](/api/components/)。
+`map.ready: Promise<void>`
+
+相机、渲染器和视口初始化后兑现，初始化失败时拒绝。调用相机方法前先等待它。`addLayer` 和 `addComponent` 已在内部等待。
+
+```typescript
+await map.ready;
+```
+
+### `instance`
+
+`map.instance: unknown`
+
+就绪后读取应用提供的底图 SDK 实例。使用内置视图或自定义 `CameraProvider` 时返回 `null`。
+
+```typescript
+await map.ready;
+console.log(map.instance);
+```
+
+### `getContainer`
+
+`map.getContainer(): HTMLElement`
+
+返回地图容器，可在构造后立即调用。传入外部底图实例时，返回该实例的容器。
+
+```typescript
+const container = map.getContainer();
+```
+
+### `destroy`
+
+`map.destroy(): void`
+
+释放 L7 的图层、组件、画布和监听器。外部底图 SDK 与应用传入的 `CameraProvider` 由应用管理。
+
+```typescript
+map.destroy();
+```
+
+## 导出地图
+
+### `exportImage`
+
+`map.exportImage(): Promise<Blob>`
+
+以设备像素分辨率导出 PNG，合成当前底图画布和可见图层。导出前等待底图和瓦片加载。DOM 控件与弹窗留在页面上。Mapbox GL 需启用 `preserveDrawingBuffer`，高德和自定义 `CameraProvider` 需提供可读取的画布。参见 [PNG 导出示例](/examples/map-export-png/)。
+
+```typescript
+const png = await map.exportImage();
+console.log(png.type); // image/png
+```
 
 ## 相机和坐标
 
-| 成员 | 说明 |
-| --- | --- |
-| `getCamera(): CameraState` | 读取 `longitude`、`latitude`、`zoom`、`bearing`、`pitch`。 |
-| `setCamera(patch: Partial<CameraState>): void` | 更新给定的相机字段。 |
-| `getCenter()` / `setCenter(center)` | 读写地理坐标对。平面视图使用 `[x, y]`。 |
-| `getZoom()` / `setZoom(zoom)` | 读写缩放级别。 |
-| `getBearing()` / `setBearing(bearing)` | 读写旋转角度。 |
-| `getPitch()` / `setPitch(pitch)` | 读写俯仰角度。 |
-| `fitBounds(bounds, options?)` | 根据西南角和东北角取景。`options.padding` 是每边的 CSS 像素留白，默认 0。 |
-| `project(coordinates)` / `unproject(pixel)` | 转换地图坐标与容器相对 CSS 像素。视口未就绪或球面投影无效时返回 `null`。 |
+先执行 `await map.ready`。`project` 和 `unproject` 使用 CSS 像素，[拾取](/api/layers/#pick)使用物理像素。
 
-先等 `ready`，再调用上述相机读写方法。示例见[相机与坐标转换](/documentation/basemaps/camera/)。
+### `getCamera`
+
+`map.getCamera(): CameraState`
+
+读取 `longitude`、`latitude`、`zoom`、`bearing` 和 `pitch`。角度单位为度。`simple` 视图的 `longitude` 和 `latitude` 表示 X 和 Y。
+
+```typescript
+const camera = map.getCamera();
+```
+
+### `setCamera`
+
+`map.setCamera(patch: Partial<CameraState>): void`
+
+更新所提供的字段，适合同时调整多个相机参数。自定义相机提供者需要实现 `setCameraState`。
+
+```typescript
+map.setCamera({ zoom: 13, pitch: 35 });
+```
+
+### `getCenter`
+
+`map.getCenter(): [number, number]`
+
+返回当前中心 `[经度, 纬度]`。`simple` 视图返回 `[x, y]`。
+
+```typescript
+const [longitude, latitude] = map.getCenter();
+```
+
+### `setCenter`
+
+`map.setCenter(center: [number, number]): void`
+
+移动视图中心，坐标顺序与 `getCenter` 相同。
+
+```typescript
+map.setCenter([120.148, 30.249]);
+```
+
+### `getZoom`
+
+`map.getZoom(): number`
+
+读取 L7 的缩放级别。高德 SDK 的级别比 L7 的级别大 1。
+
+```typescript
+const zoom = map.getZoom();
+```
+
+### `setZoom`
+
+`map.setZoom(zoom: number): void`
+
+设置 L7 的缩放级别。
+
+```typescript
+map.setZoom(12);
+```
+
+### `getBearing`
+
+`map.getBearing(): number`
+
+读取以度为单位的旋转角度。
+
+```typescript
+const bearing = map.getBearing();
+```
+
+### `setBearing`
+
+`map.setBearing(bearing: number): void`
+
+以度为单位旋转视图，设为 0 可恢复朝向。
+
+```typescript
+map.setBearing(30);
+```
+
+### `getPitch`
+
+`map.getPitch(): number`
+
+读取以度为单位的俯仰角。
+
+```typescript
+const pitch = map.getPitch();
+```
+
+### `setPitch`
+
+`map.setPitch(pitch: number): void`
+
+以度为单位设置俯仰角，0 为俯视。
+
+```typescript
+map.setPitch(45);
+```
+
+### `fitBounds`
+
+`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number }): void`
+
+`bounds` 为 `[[西, 南], [东, 北]]`，`simple` 视图使用 `[x, y]`。`padding` 为各边 CSS 像素留白，默认 0。重新计算中心和缩放，并将旋转、俯仰设为 0。
+
+```typescript
+map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });
+```
+
+### `project`
+
+`map.project(coordinates: [number, number]): [number, number] | null`
+
+将地图坐标转换为相对于容器左上角的 CSS 像素。视口未就绪或坐标位于球面背面时返回 `null`。
+
+```typescript
+const pixel = map.project([120.148, 30.249]);
+```
+
+### `unproject`
+
+`map.unproject(pixel: [number, number]): [number, number] | null`
+
+将容器相对 CSS 像素转换为地图坐标。视口未就绪或像素在球面外时返回 `null`。
+
+```typescript
+const coordinates = map.unproject([100, 100]);
+```
 
 ## CameraProvider 和 tdtStyle
 
-`CameraProvider` 需要实现 `getCameraState()`、`onCameraChange(callback)` 和 `offCameraChange(callback)`。可选的 `setCameraState(patch)` 接受相机更新；`createViewport(width, height, dpr)` 提供自定义渲染视口，宽高使用物理像素。`Viewport` 提供 `width`、`height`、`dpr`、投影标记以及 `project`、`unproject`。渲染用的自定义视口还需提供 `viewProjectionMatrix` 和 `centerWorld`。应用传入的提供者由应用管理生命周期。
+### `CameraProvider`
 
-`tdtStyle(token, type?)` 返回天地图底图及注记的 MapLibre 样式。`type` 为 `vector`（默认）、`image` 或 `terrain`。接入方法见[底图服务](/documentation/basemaps/providers/)。
+将应用已有相机传给 `map`，并提供 `container`。必须实现 `getCameraState`、`onCameraChange`、`offCameraChange`。实现 `setCameraState` 可接收 L7 的相机更新，视角改变时通知监听器。
+
+`createViewport(width, height, dpr)` 可选。宽、高是物理像素。自定义渲染视口还需提供 `zoom`、`viewProjectionMatrix`、`centerWorld`、`unitsPerMeter` 等。可选的 `getCanvas()` 为导出提供底图画布。
+
+```typescript
+import { Map, type CameraProvider, type CameraState } from '@antv/l7';
+
+let camera: CameraState = { longitude: 120.148, latitude: 30.249, zoom: 12, bearing: 0, pitch: 0 };
+const listeners = new Set<(state: CameraState) => void>();
+const provider: CameraProvider = {
+  getCameraState: () => camera,
+  onCameraChange: (listener) => { listeners.add(listener); },
+  offCameraChange: (listener) => { listeners.delete(listener); },
+  setCameraState(patch) {
+    camera = { ...camera, ...patch };
+    for (const listener of listeners) listener(camera);
+  },
+};
+const customMap = new Map({ container: 'map', map: provider });
+```
+
+### `tdtStyle`
+
+`tdtStyle(token: string, type?: 'vector' | 'image' | 'terrain')`
+
+`token` 是天地图开发者密钥。返回 MapLibre v8 样式对象，可直接用作 `MapLibreMap` 的 `style`。默认 `vector`，三种类型都包含注记图层。
+
+```typescript
+import { tdtStyle } from '@antv/l7';
+
+const style = tdtStyle('YOUR_TOKEN', 'image');
+```

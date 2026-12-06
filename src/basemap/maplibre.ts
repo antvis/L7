@@ -14,6 +14,8 @@ export interface MapLibreInstance {
   getRenderWorldCopies?(): boolean;
   jumpTo?(options: { center?: [number, number]; zoom?: number; bearing?: number; pitch?: number }): unknown;
   getContainer(): HTMLElement;
+  getCanvas?(): HTMLCanvasElement;
+  redraw?(): unknown;
   on(event: string, listener: () => void): unknown;
   off(event: string, listener: () => void): unknown;
 }
@@ -39,6 +41,11 @@ export class MapLibreCameraProvider implements CameraProvider {
       bearing: this.map.getBearing(),
       pitch: this.map.getPitch(),
     };
+  }
+
+  getCanvas(): HTMLCanvasElement | undefined {
+    this.map.redraw?.();
+    return this.map.getCanvas?.();
   }
 
   createViewport(width: number, height: number, dpr: number): WebMercatorViewport {

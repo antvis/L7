@@ -1,0 +1,493 @@
+# Layer configurations
+
+Each `type` corresponds to a `*LayerConfig`. Find its inputs, options, and minimal usage with [`map.addLayer`](/api/layers/#addlayer).
+
+## Shared options
+
+`id` and `type` are required. `opacity` ranges from 0 to 1 and defaults to 1. `visible` defaults to `true`. See [display options](/api/layers/#layerdisplayoptions) for `zIndex`, `minVisibleZoom`, and `maxVisibleZoom`. Pickable layers accept `pickable`, `onClick`, and `onHover`. See [data-driven options](/api/layers/#accessorvalue) for `get*` styling fields.
+
+The snippets use `map` from the [quick start](/documentation/quickstart/). For examples under `/example-data/`, put the [sample files](/examples/) in your app’s static asset directory and move the camera to the data. Replace tile URL templates with your own service.
+
+| Category | `type` |
+| --- | --- |
+| Vectors and labels | [`point`](#point), [`line`](#line), [`arc`](#arc), [`polygon`](#polygon), [`icon`](#icon), [`text`](#text), [`mask`](#mask) |
+| Spatial aggregation | [`heatmap`](#heatmap), [`grid`](#grid), [`hexagon`](#hexagon), [`cluster`](#cluster) |
+| Imagery and tiles | [`bitmap`](#bitmap), [`raster-tile`](#raster-tile), [`mvt`](#mvt), [`cog`](#cog) |
+| 3D layers | [`column`](#column), [`terrain`](#terrain), [`model`](#model), [`point-cloud`](#point-cloud) |
+| Trips and wind | [`trips`](#trips), [`wind`](#wind) |
+
+## Vectors and labels
+
+See the [vectors and labels guide](/documentation/layers/vector/).
+
+### `point`
+
+`PointLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `DataInput` with points. |
+| `getRadius` | Radius in CSS pixels. Defaults to 5. |
+| `getFillColor` | Fill color. Defaults to `#3873d9`. |
+
+```typescript
+await map.addLayer({
+  id: 'point-example',
+  type: 'point',
+  data: '/example-data/cities.geojson',
+  getRadius: 6,
+});
+```
+
+### `line`
+
+`LineLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `LineString` or `MultiLineString`. |
+| `getWidth` | Line width in CSS pixels. Defaults to 1. |
+| `getColor` | Line color. Defaults to `#1890ff`. |
+
+```typescript
+await map.addLayer({
+  id: 'line-example',
+  type: 'line',
+  data: '/example-data/rivers.geojson',
+  getWidth: 2,
+});
+```
+
+### `arc`
+
+`ArcLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. |
+| `getWidth` | Same as [`line`](#line). Defaults to 1 CSS pixel. |
+| `getColor` | Same as [`line`](#line). Defaults to `#1890ff`. |
+
+```typescript
+await map.addLayer({
+  id: 'arc-example',
+  type: 'arc',
+  data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
+});
+```
+
+### `polygon`
+
+`PolygonLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Polygon` or `MultiPolygon`. |
+| `getFillColor` | Fill color. Defaults to `#1890ff`. |
+| `getElevation` | Extrusion height in meters. Defaults to 0. |
+| `extruded` | Whether to draw tops and walls. Enabled by default when `getElevation` is specified. |
+
+```typescript
+await map.addLayer({
+  id: 'polygon-example',
+  type: 'polygon',
+  data: '/example-data/countries.geojson',
+  getFillColor: '#65a98d',
+});
+```
+
+### `icon`
+
+`IconLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point`. |
+| `iconUrl` | Single-icon URL. Use either this or `iconAtlas`. |
+| `iconAtlas` | Sprite atlas URL. Requires a non-empty `iconMapping`. |
+| `iconMapping` | Each entry takes pixel values `x`, `y`, `width`, `height`, and optional `anchorX` and `anchorY`. |
+| `getIcon` | Selects a mapping key. Defaults to the first entry. |
+| `getSize` | Icon height on screen. Defaults to 16 CSS pixels. |
+| `getColor` | Multiplicative tint. Defaults to white. |
+
+```typescript
+await map.addLayer({
+  id: 'icon-example',
+  type: 'icon',
+  data: '/example-data/airports.geojson',
+  iconUrl: '/example-data/airport-icon.png',
+});
+```
+
+### `text`
+
+`TextLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point`. |
+| `getText` | Required. Supplies the label string. |
+| `getSize` | Font size. Defaults to 14 CSS pixels. |
+| `fontFamily` | Font family. Defaults to `sans-serif`. |
+| `fontWeight` | Font weight. Defaults to `normal`. |
+| `getColor` | Text color. Defaults to `#333333`. |
+| `outlineColor` | Outline color. Defaults to transparent. |
+
+```typescript
+await map.addLayer({
+  id: 'text-example',
+  type: 'text',
+  data: '/example-data/cities.geojson',
+  getText: { field: 'name' },
+});
+```
+
+### `mask`
+
+`MaskLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Polygon` or `MultiPolygon`. |
+| `targetIds` | IDs of layers to clip. Omit to draw a veil outside the area. |
+| `clipMode` | Keeps the `inside` (default) or `outside`. |
+| `color` | Veil color. Defaults to `#00000080`. |
+
+```typescript
+await map.addLayer({
+  id: 'mask-example',
+  type: 'mask',
+  data: '/example-data/countries.geojson',
+});
+```
+
+## Spatial aggregation
+
+See the [spatial aggregation guide](/documentation/layers/aggregation/).
+
+### `heatmap`
+
+`HeatmapLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point`. |
+| `radiusPixels` | Heat point radius. Defaults to 30 CSS pixels. |
+| `intensity` | Density multiplier. Defaults to 0.05. |
+| `getWeight` | Point weight. Defaults to 1. |
+| `colorRange` | Color ramp from low to high. Defaults to transparent through blue, cyan, green, yellow, and red. |
+
+```typescript
+await map.addLayer({
+  id: 'heatmap-example',
+  type: 'heatmap',
+  data: '/example-data/cities.geojson',
+  radiusPixels: 25,
+});
+```
+
+### `grid`
+
+`GridLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point`. |
+| `cellSizeMeters` | Cell side in Mercator meters. Defaults to 50000. |
+| `getWeight` | Input point weight. Defaults to 1. |
+| `getFillColor` | Colors cells by `count` or `weightSum`. Defaults to `#1890ff`. |
+
+```typescript
+await map.addLayer({
+  id: 'grid-example',
+  type: 'grid',
+  data: '/example-data/cities.geojson',
+  cellSizeMeters: 100000,
+});
+```
+
+### `hexagon`
+
+`HexagonLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point`. |
+| `radiusMeters` | Circumscribed radius in Mercator meters. Defaults to 50000. |
+| `getWeight` | Same as [`grid`](#grid). Defaults to 1. |
+| `getFillColor` | Same as [`grid`](#grid). Defaults to `#1890ff`. |
+
+```typescript
+await map.addLayer({
+  id: 'hexagon-example',
+  type: 'hexagon',
+  data: '/example-data/cities.geojson',
+  radiusMeters: 100000,
+});
+```
+
+### `cluster`
+
+`ClusterLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point`. |
+| `clusterRadiusPixels` | Radius on a 512-pixel tile grid. Defaults to 40. |
+| `minPoints` | Minimum points per cluster. Defaults to 2. |
+| `maxZoom` | Highest zoom for clustering. Defaults to 16. |
+| `getRadius` | Point radius. Defaults to 5 CSS pixels. Can read `isCluster` or `pointCount`. |
+| `getFillColor` | Fill color. Defaults to `#3873d9` and can read the same properties. |
+
+```typescript
+await map.addLayer({
+  id: 'cluster-example',
+  type: 'cluster',
+  data: '/example-data/cities.geojson',
+  clusterRadiusPixels: 50,
+});
+```
+
+## Imagery and tiles
+
+See the [imagery and tiles guide](/documentation/layers/imagery/).
+
+### `bitmap`
+
+`BitmapLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `image` | Required. Image URL or data URL. |
+| `bounds` | Required. `[west, south, east, north]` or named corners `topLeft`, `topRight`, `bottomRight`, and `bottomLeft`. |
+
+```typescript
+await map.addLayer({
+  id: 'bitmap-example',
+  type: 'bitmap',
+  image: '/example-data/alps-relief.png',
+  bounds: [6.6796875, 45.583289756, 7.03125, 46.073230625],
+});
+```
+
+### `raster-tile`
+
+`RasterTileLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. An XYZ URL template with `{z}`, `{x}`, and `{y}`, or an array of templates. |
+| `minZoom` | Minimum tile level. Defaults to 0. Tiles are skipped below this level. |
+| `maxZoom` | Maximum tile level. Defaults to 20. Its tiles can stay visible as the map zooms further in. |
+| `maxCacheSize` | Tile cache size. Defaults to 128. |
+
+```typescript
+await map.addLayer({
+  id: 'raster-tile-example',
+  type: 'raster-tile',
+  data: '/tiles/{z}/{x}/{y}.png',
+});
+```
+
+### `mvt`
+
+`MvtLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. XYZ PBF URL template. |
+| `sourceLayer` | A source-layer name or array. Includes all by default. |
+| `minZoom` | Minimum tile level. Defaults to 0. |
+| `maxZoom` | Maximum tile level. Defaults to 20. |
+| `maxCacheSize` | Tile cache size. Defaults to 64. |
+| `getPointRadius` | Point radius. Defaults to 3 CSS pixels. |
+| `getPointColor` | Point color. Defaults to `#3873d9`. |
+| `getLineWidth` | Line width. Defaults to 1 CSS pixel. |
+| `getLineColor` | Line color. Defaults to `#667788`. |
+| `getFillColor` | Polygon fill. Defaults to `#6f8faf`. |
+
+```typescript
+await map.addLayer({
+  id: 'mvt-example',
+  type: 'mvt',
+  data: '/tiles/{z}/{x}/{y}.pbf',
+  sourceLayer: 'roads',
+  getLineColor: '#45748b',
+});
+```
+
+### `cog`
+
+`CogLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. A WGS84 COG URL, `CogImageData`, or `CogRasterData`. Both in-memory formats include `bounds`, `width`, and `height`, plus RGBA byte `pixels` or `bands`, respectively. |
+| `maxSize` | Caps the longer side when decoding URLs. Defaults to 2048 pixels. |
+| `bounds` | Overrides the display extent in `[west, south, east, north]` order. |
+| `analysis` | Computes band operations. See [`queryPixel`](#querypixel) for options and results. |
+
+```typescript
+await map.addLayer({
+  id: 'cog-example',
+  type: 'cog',
+  data: '/example-data/alps-relief.tif',
+});
+```
+
+### `queryPixel`
+
+`layer.queryPixel(coordinates: [number, number]): CogPixel | null`
+
+`analysis` accepts `band`, or a two-band operation `add`, `subtract`, `multiply`, `divide`, or `normalizedDifference`. `bands` uses zero-based indices. `domain` defaults to `[-1, 1]` for normalized difference and `[0, 255]` otherwise.
+
+Queries a decoded pixel using map coordinates. Returns zero-based `column` and `row`, plus byte `rgba`. Analysis also returns raw `bands` and the computed `value`. Outside the extent it returns `null`. Invalid cells have a `null` value.
+
+```typescript
+const raster = await map.addLayer({
+  id: 'ndvi',
+  type: 'cog',
+  data: '/example-data/landsat-8-vegetation.tif',
+  analysis: { operation: 'normalizedDifference', bands: [2, 1] },
+});
+console.log(raster.queryPixel([130.565, 47.004])?.value);
+```
+
+## 3D layers
+
+See the [3d layers guide](/documentation/layers/3d/).
+
+### `column`
+
+`ColumnLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point`. |
+| `getElevation` | Column height. Defaults to 100 meters. |
+| `getRadius` | Column half-width. Defaults to 50 meters. |
+| `getFillColor` | Fill color. Defaults to `#1890ff`. |
+
+```typescript
+await map.addLayer({
+  id: 'column-example',
+  type: 'column',
+  data: '/example-data/cities.geojson',
+  getElevation: 5000,
+});
+```
+
+### `terrain`
+
+`TerrainLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. A WGS84 DEM COG URL or `TerrainData` containing `bounds`, `width`, `height`, and `elevations` in meters. |
+| `elevationScale` | Elevation multiplier. Defaults to 1. |
+| `maxSize` | Long-side COG sampling limit. Defaults to 128. |
+| `image` | Texture URL or `TerrainImageData` with `width`, `height`, and RGBA `pixels`. |
+| `color` | Color without a texture. Defaults to `#6c9f5d`. |
+
+```typescript
+await map.addLayer({
+  id: 'terrain-example',
+  type: 'terrain',
+  data: '/example-data/alps-dem.tif',
+  image: '/example-data/alps-relief.png',
+});
+```
+
+### `model`
+
+`ModelLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. A glTF or GLB URL, or `ModelData` with `primitives` containing `positions` and optional `indices` and `color`. |
+| `coordinates` | Required. `[longitude, latitude, altitude?]` with altitude in meters. |
+| `scale` | Defaults to 1 meter per model unit. Can specify XYZ values. |
+| `rotation` | Rotation in degrees on the model’s XYZ axes. Defaults to zero. |
+| `color` | Multiplicative tint. Defaults to white. |
+| `animation` | Loops a named glTF animation. |
+
+```typescript
+await map.addLayer({
+  id: 'model-example',
+  type: 'model',
+  data: '/example-data/airplane.glb',
+  coordinates: [120.148, 30.249],
+});
+```
+
+### `point-cloud`
+
+`PointCloudLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. A PLY, LAS, or LAZ URL, or `PointCloudData`. In-memory `positions` are east, north, and up coordinates in meters. Optional `colors` are RGB or RGBA bytes per point. |
+| `coordinates` | Required. `[longitude, latitude, altitude?]` of the local origin. |
+| `pointSize` | Point diameter. Defaults to 2 CSS pixels. |
+| `color` | Fallback when per-point colors are absent. Defaults to `#61dafb`. |
+| `lod` | Draws fewer points at a distance. Defaults to `false`. |
+
+```typescript
+await map.addLayer({
+  id: 'point-cloud-example',
+  type: 'point-cloud',
+  data: '/example-data/alps-cloud.ply',
+  coordinates: [6.855, 45.828],
+});
+```
+
+## Trips and wind
+
+See the [trips and wind guide](/documentation/layers/animation/).
+
+### `trips`
+
+`TripsLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `LineString`. |
+| `getTimestamps` | Defaults to an increasing `timestamps` array with one value per coordinate. |
+| `getWidth` | Line width. Defaults to 2 CSS pixels. |
+| `getColor` | Line color. Defaults to `#47a3ff`. |
+| `trailLength` | Trail duration in timestamp units. Defaults to 20% of the total duration. |
+| `speed` | Timestamp units advanced per second. Defaults to 1. |
+| `currentTime` | Freezes at the specified time. Omit to loop playback. |
+
+```typescript
+await map.addLayer({
+  id: 'trips-example',
+  type: 'trips',
+  data: '/example-data/nyc-trips.geojson',
+  speed: 2,
+});
+```
+
+### `wind`
+
+`WindLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point` samples on a longitude/latitude grid. |
+| `getU` | Eastward wind in m/s. Defaults to property `u`. |
+| `getV` | Northward wind in m/s. Defaults to property `v`. |
+| `getSize` | Particle width. Defaults to 2 CSS pixels. |
+| `getColor` | Particle color. Defaults to `#47a3ff`. |
+| `speedFactor` | Simulation time multiplier. Defaults to 10000. |
+| `trailLengthPixels` | Particle trail length. Defaults to 12 CSS pixels. |
+| `particleCount` | Particle count. Defaults to 1200. |
+
+```typescript
+await map.addLayer({
+  id: 'wind-example',
+  type: 'wind',
+  data: '/example-data/wind-pacific.geojson',
+  particleCount: 800,
+});
+```

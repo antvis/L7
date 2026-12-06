@@ -53,3 +53,8 @@ await map.addComponent({
 ## Update and remove components
 
 `addComponent` waits for map readiness. Find a component with `getComponent(id)`, change its options with `updateComponent(id, patch)`, or remove it with `removeComponent(id)`. `map.destroy()` removes all components.
+
+```javascript
+await map.updateComponent('place-popup', { visible: true });
+map.removeComponent('place-popup');
+```

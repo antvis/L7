@@ -99,3 +99,7 @@ onBeforeUnmount(() => {
 ## 数据变化时更新图层
 
 这两个例子都给容器设置了 `400px` 的高度，运行后会在画布中央看到一个蓝点。业务数据变化时，可以在已有地图上调用 `map.setData('west-lake', nextData)`。输入格式见 [GeoJSON 与表格数据](/documentation/data/)，图层更新方法见[图层 API](/api/layers/)。
+
+```javascript
+await map.setData('west-lake', '/places.geojson');
+```

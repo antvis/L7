@@ -18,6 +18,12 @@ L7 是 AntV 的 Web 地理空间可视化引擎。你可以用它在浏览器里
 
 以公交站点为例，先把经纬度和站名整理为 [GeoJSON](/documentation/data/)，再用 [点图层](/documentation/layers/vector/) 绘制站点。用户点击站点时，图层通过 [拾取回调](/documentation/advanced/picking/) 返回站名，交给 [弹窗](/documentation/components/) 显示。底图可以随后添加。
 
+例如在已有地图上加载公交站点文件。
+
+```javascript
+await map.addLayer({ id: 'bus-stops', type: 'point', data: '/bus-stops.geojson' });
+```
+
 已有项目可以对照 [2.x 迁移指南](/documentation/migration/)，开发时可在 [API 参考](/api/)查询类型、方法和选项。
 
-> 这套文档对应 L7 3.0 的 `Map` 和配置式图层 API。项目中如果使用 `Scene`，请查阅 [L7 2.x 文档](https://l7.antv.antgroup.com/)。
+> 这套文档对应 L7 3.0 的 `Map` 和配置式图层 API。

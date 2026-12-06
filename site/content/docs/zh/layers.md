@@ -15,7 +15,7 @@
 
 ## 添加、更新和移除
 
-在[快速开始](/documentation/quickstart/)中，`map.addLayer(config)` 接收包含唯一 `id` 和 `type` 的配置。每种图层还有自己的数据和样式选项，例如点的 `getRadius`、图片的 `image`。调用按添加顺序构建和绘制，后来添加的图层通常靠上。多个图层共用同一容器和视角。
+在[快速开始](/documentation/quickstart/)中，`map.addLayer(config)` 接收包含唯一 `id` 和 `type` 的配置。每种图层有自己的数据和样式选项，例如点的 `getRadius`、图片的 `image`。图层按添加顺序构建，绘制时 `zIndex` 越大越靠上，同值时后添加的图层靠上。参见[图层顺序与缩放示例](/examples/layer-order-zoom/)。
 
 ```javascript
 await map.updateLayer('places', { getRadius: 12, opacity: 0.75 });

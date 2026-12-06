@@ -28,7 +28,11 @@ await map.addLayer({
 });
 ```
 
-`trailLength` 和时间戳使用同一单位，`speed` 是每秒推进的时间单位数。上例每秒推进 2 秒，保留 8 秒尾迹。设置 `currentTime` 可固定在某个时刻，省略则循环播放。若用实例式 API 创建了 `TripsLayer`，调用 `layer.setTime(time)` 可跳到指定时刻，`layer.setTime()` 恢复循环。要显示整条静态路线，可改用 [`line`](/documentation/layers/vector/)。
+`trailLength` 和时间戳使用同一单位，`speed` 是每秒推进的时间单位数。上例每秒推进 2 秒，保留 8 秒尾迹。设置 `currentTime` 可固定在某个时刻，省略则循环播放。添加图层后，可用 `map.updateLayer(id, { currentTime })` 跳到指定时刻，用 `map.updateLayer(id, { currentTime: undefined })` 恢复循环。要显示整条静态路线，可改用 [`line`](/documentation/layers/vector/)。
+
+```javascript
+await map.updateLayer('bus-trip', { currentTime: 10 });
+```
 
 ## 显示风场
 
@@ -46,4 +50,4 @@ await map.addLayer({
 });
 ```
 
-`/wind-grid.geojson` 是应用提供的采样点文件。`speedFactor` 控制模拟时间倍率，原始风速仍以米/秒填写。可从较少的 `particleCount` 开始，再按设备表现调整。
+`/wind-grid.geojson` 是应用提供的采样点文件。`speedFactor` 控制模拟时间倍率，原始风速仍以米/秒填写。可从较少的 `particleCount` 开始，再按设备表现调整。可在线试用[轨迹回放](/examples/trips-scrubber/)和[太平洋风场](/examples/wind-pacific/)。

@@ -1,4 +1,4 @@
-import { Map, PointLayer, tableFromGeoJSON } from '@antv/l7';
+import { Map, tableFromGeoJSON } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
@@ -15,10 +15,10 @@ const map = new Map({
 
 const data = await fetch('/example-data/cities.geojson').then((response) => response.json());
 
-const table = tableFromGeoJSON(data);
-const layer = new PointLayer(table, {
+await map.addLayer({
   id: 'cities',
+  type: 'point',
+  data: tableFromGeoJSON(data),
   getRadius: ({ properties }) => (properties.capital ? 7 : 4),
   getFillColor: '#97d9ef',
 });
-await map.addLayer(layer);

@@ -2,17 +2,33 @@ import { copy, github, type Locale } from '../content';
 import { quickstartHtml } from 'virtual:l7-home-quickstart';
 import { href } from './header.mjs';
 
-const formats = ['GeoJSON', 'MVT', 'XYZ', 'COG', 'glTF', 'PLY', 'LAS', 'LAZ'];
+const formats = {
+  GeoJSON: 'geojson',
+  MVT: 'mvt',
+  XYZ: 'xyz',
+  COG: 'cog',
+  glTF: 'gltf-glb',
+  PLY: 'ply-las-laz',
+  LAS: 'ply-las-laz',
+  LAZ: 'ply-las-laz',
+};
 export function home(locale: Locale): string {
   const t = copy[locale];
   const docs = href(locale, 'documentation');
   const examples = href(locale, 'examples');
+  const dataFormats = `${docs}data/formats/`;
   return `<main id="main" class="home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-map" id="preview" data-hero-map role="region" aria-label="${t.mapTitle}"></div>
       <div class="hero-intro container">
-        <a class="release-pill" href="${github}"><span aria-hidden="true"></span>${t.releaseBadge} <span aria-hidden="true">→</span></a>
-        <h1 id="hero-title"><span lang="en">L7 3.0</span><br />${t.tagline}</h1>
+        <a class="release-pill" href="${github}"><span aria-hidden="true"></span>${t.release} <span aria-hidden="true">→</span></a>
+        <h1 id="hero-title">
+          <span class="hero-title-line" lang="en">
+            <span class="hero-version">L7 3.0</span>
+            <span class="hero-slogan">Bring Geospatial Data to Life</span>
+          </span>
+          <span>${t.tagline}</span>
+        </h1>
         <p>${t.intro}</p>
         <div class="hero-actions">
           <a class="button primary" href="${examples}">${t.exploreExamples} <span aria-hidden="true">→</span></a>
@@ -35,10 +51,10 @@ export function home(locale: Locale): string {
       <div>
         <h2 class="section-title" id="data-title">${t.dataHeading}</h2>
         <p>${t.dataIntro}</p>
-        <a class="text-link" href="${docs}data/">${t.dataDocs} <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="${dataFormats}">${t.dataDocs} <span aria-hidden="true">→</span></a>
       </div>
       <div class="format-grid" aria-label="${t.dataHeading}">
-        ${formats.map((format) => `<a href="${docs}data/">${format}</a>`).join('')}
+        ${Object.entries(formats).map(([format, anchor]) => `<a href="${dataFormats}#${anchor}">${format}</a>`).join('')}
       </div>
     </section>
     <section class="integration" aria-labelledby="integration-title">

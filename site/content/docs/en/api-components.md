@@ -1,36 +1,118 @@
 # Component API
 
-`Map` manages three component types. `type` identifies the configuration and `id` identifies the instance.
+Use `Map` to add and manage controls, popups, and scale bars. The examples use `map` from the [quick start](/documentation/quickstart/).
 
 ## Map methods for components
 
-| Method | Behavior |
+| Method | Purpose |
 | --- | --- |
-| `addComponent(config)` | Waits for the map and returns a promise of the component instance. The ID must be unique. |
-| `getComponent(id)` | Returns the instance or `undefined`. |
-| `updateComponent(id, patch)` | Shallow-merges the options and returns a promise of the same instance. Rejects if the ID does not exist. |
-| `removeComponent(id)` | Removes the component and returns `true`, or returns `false` if the ID does not exist. |
+| [`addComponent`](#addcomponent) | Adds a control, popup, or scale |
+| [`getComponent`](#getcomponent) | Looks up a component by ID |
+| [`updateComponent`](#updatecomponent) | Updates component configuration |
+| [`removeComponent`](#removecomponent) | Removes a component |
 
-An instance’s `options` exposes its current configuration. `ControlUpdate`, `PopupUpdate`, and `ScaleUpdate` describe the mutable fields and preserve `id` and `type`. See [map components](/documentation/components/) for examples.
+### `addComponent`
+
+`map.addComponent(config: ControlConfig | PopupConfig | ScaleConfig)`
+
+Waits for initialization and returns `Promise<Control | Popup | Scale>`, narrowed by the config `type`. The Promise rejects for a duplicate ID.
+
+```typescript
+const control = await map.addComponent({ id: 'navigation', type: 'control' });
+```
+
+### `getComponent`
+
+`map.getComponent(id: string): Control | Popup | Scale | undefined`
+
+Looks up an instance by ID. Returns `undefined` before it is added or after it is removed. Read its configuration through `options`.
+
+```typescript
+console.log(map.getComponent('navigation')?.options.visible);
+```
+
+### `updateComponent`
+
+`map.updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate)`
+
+Shallow-merges the patch and resolves to the same instance. Each update type allows changes to its config fields except `id` and `type`. Match the patch to the target component type. The Promise rejects if the ID is missing.
+
+```typescript
+await map.updateComponent('navigation', { visible: false });
+```
+
+### `removeComponent`
+
+`map.removeComponent(id: string): boolean`
+
+Removes the component and cleans up its DOM and listeners. Returns `true` when the ID exists and `false` otherwise.
+
+```typescript
+const removed = map.removeComponent('navigation');
+```
 
 ## Shared options
 
-| Field | Type | Default / description |
-| --- | --- | --- |
-| `id` | `string` | Required and unique among components on the map. |
-| `visible` | `boolean` | Defaults to `true`. |
-| `offsetX`, `offsetY` | `number` | Default to `0` CSS pixels. Positive values go right or down. |
+| Field | Usage |
+| --- | --- |
+| `id: string` | Required and unique among components on the map. |
+| `visible?: boolean` | Defaults to `true`. |
+| `offsetX?: number` | Defaults to 0, in CSS pixels to the right. |
+| `offsetY?: number` | Defaults to 0, in CSS pixels down. |
 
-`control` and `scale` also have `position: ControlPosition`. The positions are `top-left`, `top`, `top-right`, `bottom-left`, `bottom`, `bottom-right`, `left-top`, `left`, `left-bottom`, `right-top`, `right`, and `right-bottom`.
+For `control` and `scale`, `position` accepts `top-left`, `top`, `top-right`, `bottom-left`, `bottom`, `bottom-right`, `left-top`, `left`, `left-bottom`, `right-top`, `right`, or `right-bottom`. Positions starting with `left` or `right` use a vertical layout.
 
 ## ControlConfig
 
-`type: 'control'`. `position` defaults to `top-right`. `buttons` takes one `ControlButtonGroup` or an array of groups and defaults to `['zoom-in', 'zoom-out']`. The third built-in option, `reset-view`, restores the initial camera. A `CustomControlButton` requires `id`, `label`, `icon`, and `onClick({ map, event })`.
+| Field | Usage |
+| --- | --- |
+| `type` | Required. `'control'`. |
+| `position` | Defaults to `top-right`. |
+| `buttons` | One button group or several. Defaults to `['zoom-in', 'zoom-out']`. Use `reset-view` to restore the initial camera. |
+
+```typescript
+await map.addComponent({ id: 'zoom-buttons', type: 'control', buttons: ['zoom-in', 'zoom-out'] });
+```
+
+A custom button takes an `id`, accessible `label`, `icon`, and `onClick({ map, event })`. The `icon` can be text or an `HTMLElement`.
+
+```typescript
+await map.addComponent({
+  id: 'custom-control',
+  type: 'control',
+  buttons: [{ id: 'home', label: 'West Lake', icon: '⌂', onClick: ({ map }) => map.setCenter([120.148, 30.249]) }],
+});
+```
 
 ## PopupConfig
 
-`type: 'popup'`. Supply a coordinate pair as `coordinates` and a string or `HTMLElement` as `content`. `closeButton` defaults to `true`. Clicking it sets `visible` to `false`.
+| Field | Usage |
+| --- | --- |
+| `type` | Required. `'popup'`. |
+| `coordinates` | Required. `[longitude, latitude]` or `[x, y]` in a planar view. |
+| `content` | Required. Plain text or an `HTMLElement`. |
+| `closeButton` | Defaults to `true`. Clicking it sets `visible` to `false`. |
+
+```typescript
+await map.addComponent({
+  id: 'place-popup',
+  type: 'popup',
+  coordinates: [120.148, 30.249],
+  content: 'West Lake',
+});
+```
 
 ## ScaleConfig
 
-`type: 'scale'`. `position` defaults to `bottom-left`. `unit` is `metric` by default and also accepts `imperial`. `maxWidth` defaults to 100 CSS pixels and limits the bar’s width or height depending on its orientation. In a planar view, coordinate distances are treated as meters.
+| Field | Usage |
+| --- | --- |
+| `type` | Required. `'scale'`. |
+| `position` | Defaults to `bottom-left`. |
+| `unit` | `metric` (default) or `imperial`. Planar coordinate distances are treated as meters. |
+| `maxWidth` | Defaults to 100 CSS pixels. Limits height in a vertical layout. |
+
+```typescript
+await map.addComponent({ id: 'distance', type: 'scale', unit: 'metric' });
+```
+
+Use [`updateComponent`](#updatecomponent) to change an existing popup or control. See the [map components guide](/documentation/components/) for interaction examples.

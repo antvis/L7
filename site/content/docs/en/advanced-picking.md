@@ -39,7 +39,7 @@ On layers that support picking, supplying `onClick` or `onHover` enables picking
 
 `PickInfo` includes `layer`, `featureIndex`, physical pixel coordinates `x` and `y`, and nullable `properties`. For the point layer above, `featureIndex` identifies the original point. Clusters, grids, hexagons, and MVT use indexes in their own rendered data. Read their application attributes from `properties`.
 
-L7 searches from the layer added last and returns the first hit from a visible, pickable layer, respecting masks. Clicking empty space produces no `onClick` callback.
+L7 searches from the top of the stack down. Higher `zIndex` values come first. Ties favor the layer added later. The search skips invisible, non-pickable, or masked features. Clicking empty space produces no `onClick` callback. Try [clicking an airport to inspect its attributes](/examples/pick-airport-click/).
 
 ## Pick manually
 

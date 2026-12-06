@@ -15,8 +15,17 @@ L7 3.0 uses `Map` to manage the camera, layers, and components. Start by migrati
 | Basemap adapter classes | Pass the SDK instance or a factory as shown in [basemap providers](/documentation/basemaps/providers/). |
 | `scene.addPopup(...)`, `scene.addControl(...)` | Use `map.addComponent`. See [map components](/documentation/components/). |
 
+Here is the minimal 3.0 version of creating a map and adding points. `points` is a nonempty GeoJSON point collection.
+
+```javascript
+import { Map } from '@antv/l7';
+
+const map = new Map({ container: 'map' });
+await map.addLayer({ id: 'places', type: 'point', data: points, getRadius: 5 });
+```
+
 ## Verify before rolling out
 
-Check container dimensions and the coordinate system first, then compare layer colors, sizes, and opacity. Add layers in display order. Style updates preserve that order. Call `map.destroy()` when the UI component unmounts and manage external basemap instances in your application.
+Check container dimensions and the coordinate system first, then compare layer colors, sizes, and opacity. Use `zIndex` to stack layers. Layers with the same value follow their add order. Call `map.destroy()` when the UI component unmounts and manage external basemap instances in your application.
 
-Review your usage of 2.x legends, DOM markers, chainable styles, and layer effects individually. For pages that still depend on them, keep using the [2.x docs](https://l7.antv.antgroup.com/). For migrated code, use the [3.0 public API](/api/) and [layer options](/api/layers/) as your reference.
+Check the [API reference](/api/) and [layer options](/api/layers/) against the methods and configuration your project uses, especially legends, DOM markers, and map event subscriptions.

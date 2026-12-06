@@ -2,53 +2,31 @@ export type {
   Layer,
   PickInfo,
   BaseLayerOptions,
+  LayerDisplayOptions,
   PickableLayerOptions,
   CommonLayerOptions,
 } from './layer';
-export { PointLayer, type PointOptions } from './point';
-export { LineLayer, type LineOptions } from './line';
-export { ArcLayer, type ArcOptions } from './arc';
-export {
-  PolygonLayer,
-  type PolygonOptions,
-} from './polygon';
-export { HeatmapLayer, type HeatmapOptions } from './heatmap';
-export { WindLayer, type WindOptions } from './wind';
-export { GridLayer, type GridOptions } from './grid';
-export { HexagonLayer, type HexagonOptions } from './hexagon';
-export { ClusterLayer, type ClusterOptions } from './cluster';
-export {
-  BitmapLayer,
-  type BitmapOptions,
-} from './bitmap';
-export { IconLayer, type IconMapping, type IconOptions } from './icon';
-export { TextLayer, type TextOptions } from './text';
-export { MaskLayer, type MaskOptions } from './mask';
-export {
-  RasterTileLayer,
-  type RasterTileOptions,
-} from './raster-tile';
-export { MvtLayer, type MvtOptions } from './mvt';
-export { CogLayer, type CogOptions, type CogImageData } from './cog';
-export { TripsLayer, type TripsOptions } from './trips';
-export { ColumnLayer, type ColumnOptions } from './column';
-export {
-  TerrainLayer,
-  type TerrainImageData,
-  type TerrainOptions,
-  type TerrainData,
-} from './terrain';
-export {
-  ModelLayer,
-  type ModelData,
-  type ModelOptions,
-  type ModelPrimitiveData,
-} from './model';
-export {
-  PointCloudLayer,
-  type PointCloudData,
-  type PointCloudOptions,
-} from './point-cloud';
+export type { PointOptions } from './point';
+export type { LineOptions } from './line';
+export type { ArcOptions } from './arc';
+export type { PolygonOptions } from './polygon';
+export type { HeatmapOptions } from './heatmap';
+export type { WindOptions } from './wind';
+export type { GridOptions } from './grid';
+export type { HexagonOptions } from './hexagon';
+export type { ClusterOptions } from './cluster';
+export type { BitmapOptions } from './bitmap';
+export type { IconMapping, IconOptions } from './icon';
+export type { TextOptions } from './text';
+export type { MaskOptions } from './mask';
+export type { RasterTileOptions } from './raster-tile';
+export type { MvtOptions } from './mvt';
+export type { CogOptions, CogImageData, CogRasterData, CogPixel, RasterAnalysis } from './cog';
+export type { TripsOptions } from './trips';
+export type { ColumnOptions } from './column';
+export type { TerrainImageData, TerrainOptions, TerrainData } from './terrain';
+export type { ModelData, ModelOptions, ModelPrimitiveData } from './model';
+export type { PointCloudData, PointCloudOptions } from './point-cloud';
 export type {
   LayerType,
   LayerConfig,
@@ -106,7 +84,7 @@ export type {
   SerializablePointCloudData,
   PointCloudLayerSpec,
 } from './factory';
-export { createLayer, LAYER_TYPES } from './factory';
+export { createLayer } from './factory';
 export type {
   RGBA,
   HexColor,

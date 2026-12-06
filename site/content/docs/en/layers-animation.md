@@ -28,7 +28,11 @@ await map.addLayer({
 });
 ```
 
-`trailLength` uses the same units as the timestamps. `speed` is the number of timestamp units to advance per second. The example advances two seconds per second with an eight-second trail. Set `currentTime` to freeze the display at a timestamp, or omit it to loop. With a `TripsLayer` instance, call `layer.setTime(time)` to seek without rebuilding the layer and `layer.setTime()` to resume looping. Use [`line`](/documentation/layers/vector/) for a static view of the whole route.
+`trailLength` uses the same units as the timestamps. `speed` is the number of timestamp units to advance per second. The example advances two seconds per second with an eight-second trail. Set `currentTime` to freeze the display at a timestamp, or omit it to loop. After adding the layer, use `map.updateLayer(id, { currentTime })` to seek and `map.updateLayer(id, { currentTime: undefined })` to resume looping. Use [`line`](/documentation/layers/vector/) for a static view of the whole route.
+
+```javascript
+await map.updateLayer('bus-trip', { currentTime: 10 });
+```
 
 ## Draw a wind field
 
@@ -46,4 +50,4 @@ await map.addLayer({
 });
 ```
 
-Serve your samples at `/wind-grid.geojson`. `speedFactor` changes the simulation time multiplier while input velocities stay in meters per second. Start with a low `particleCount` and adjust it for the devices you support.
+Serve your samples at `/wind-grid.geojson`. `speedFactor` changes the simulation time multiplier while input velocities stay in meters per second. Start with a low `particleCount` and adjust it for the devices you support. Try the [trip playback](/examples/trips-scrubber/) and [Pacific wind field](/examples/wind-pacific/) examples.

@@ -1,55 +1,144 @@
 # Layer API
 
-`Map` accepts a `LayerConfig` or an instance that implements `Layer`.
+Use `Map` to add, update, remove, and pick layers. The examples use `map` and the point collection from the [quick start](/documentation/quickstart/), called `points` below.
 
 ## Map methods for layers
 
-| Method | Returns | Behavior |
-| --- | --- | --- |
-| `addLayer(configOrLayer)` | `Promise<Layer>` | Waits for the map and builds the layer. Rejects for a duplicate ID or build failure. |
-| `getLayer(id)` | `Layer` or `undefined` | Finds the current layer instance. |
-| `updateLayer(id, patch: LayerUpdate)` | `Promise<Layer>` | Shallow-merges configuration, rebuilds, and replaces the layer in place. Keeps `id` and `type`. |
-| `setData(id, data: LayerDataInput)` | `Promise<Layer>` | Replaces the configured `data`. Supply the data type required by the layer. |
-| `removeLayer(id)` | `boolean` | Removes and destroys the layer. Returns `false` if the ID is absent. |
-| `pick(pixel)` | `PickInfo` or `null` | Uses physical pixels to return the first hit on a visible, pickable layer. |
+| Method | Purpose |
+| --- | --- |
+| [`addLayer`](#addlayer) | Builds and adds a layer |
+| [`getLayer`](#getlayer) | Looks up a layer by ID |
+| [`updateLayer`](#updatelayer) | Updates layer configuration |
+| [`setData`](#setdata) | Replaces layer data |
+| [`removeLayer`](#removelayer) | Removes a layer |
+| [`pick`](#pick) | Picks a feature at a canvas pixel |
 
-`updateLayer` and `setData` apply to configuration-based layers. To change a layer added as an instance, remove it and add a replacement. Add and update requests run in call order.
+### `addLayer`
+
+`map.addLayer(configOrLayer: LayerConfig | Layer, display?: LayerDisplayOptions): Promise<Layer>`
+
+Waits for map initialization and builds layers in call order. IDs must be unique. The optional display argument overrides matching config fields. The Promise rejects if the layer fails to build. Passing `CogLayerConfig` returns a layer typed with [`queryPixel`](/api/layer-types/#querypixel).
+
+```typescript
+await map.addLayer({ id: 'places', type: 'point', data: points }, { zIndex: 10 });
+```
+
+### `getLayer`
+
+`map.getLayer(id: string): Layer | undefined`
+
+Returns the current layer instance by ID. Returns `undefined` before the layer is added or after it is removed.
+
+```typescript
+const visible = map.getLayer('places')?.visible;
+```
+
+### `updateLayer`
+
+`map.updateLayer(id: string, patch: LayerUpdate): Promise<Layer>`
+
+Shallow-merges config while retaining `id` and `type`. Supply complete replacement values for nested fields. It generally builds a new layer, then replaces the old instance in place after success. Display-only updates to `zIndex`, `minVisibleZoom`, and `maxVisibleZoom` update in place for both config-based and custom layers. The Promise rejects if the ID is missing or the update fails.
+
+```typescript
+const layer = await map.updateLayer('places', { getRadius: 12 });
+```
+
+### `setData`
+
+`map.setData(id: string, data: LayerDataInput): Promise<Layer>`
+
+Replaces `data` on a configuration-based layer and returns the updated layer. The input depends on the layer type. For example, point layers accept `DataInput` and vector tiles use a URL template. Use `updateLayer(id, { image })` to replace bitmap imagery.
+
+```typescript
+await map.setData('places', '/example-data/cities.geojson');
+```
+
+### `removeLayer`
+
+`map.removeLayer(id: string): boolean`
+
+Removes and destroys the layer by ID. Returns `true` when it was present and `false` when the ID is absent.
+
+```typescript
+const removed = map.removeLayer('places');
+```
+
+### `pick`
+
+`map.pick(pixel: [number, number]): PickInfo | null`
+
+Uses physical pixels relative to the top-left of the canvas. Searches the stack from top to bottom for the first visible, pickable hit allowed by the mask. `PickInfo` contains `layer`, `featureIndex`, `x`, `y`, and nullable `properties`. Returns `null` if nothing is hit.
+
+```typescript
+await map.addLayer({ id: 'pickable-places', type: 'point', data: points, pickable: true });
+const pixel = map.project([120.148, 30.249]);
+if (pixel) {
+  const dpr = window.devicePixelRatio || 1;
+  console.log(map.pick([pixel[0] * dpr, pixel[1] * dpr])?.properties);
+}
+```
 
 ## Find options by type
 
-Every `type` has a corresponding `*LayerConfig` type. Class constructors use their corresponding `*Options` types.
+`LayerConfig` is the union of layer configurations. Each config needs a unique `id` and a `type`. See [layer configurations](/api/layer-types/) for data types, styling options, and examples.
 
-| `type` | Class / constructor options | Configuration guide |
-| --- | --- | --- |
-| `point`, `line`, `arc`, `polygon` | `PointLayer` / `PointOptions`, `LineLayer` / `LineOptions`, `ArcLayer` / `ArcOptions`, `PolygonLayer` / `PolygonOptions` | [Vector layers](/documentation/layers/vector/) |
-| `icon`, `text`, `mask` | `IconLayer` / `IconOptions`, `TextLayer` / `TextOptions`, `MaskLayer` / `MaskOptions` | [Labels and masks](/documentation/layers/vector/) |
-| `heatmap`, `grid`, `hexagon`, `cluster` | `HeatmapLayer` / `HeatmapOptions`, `GridLayer` / `GridOptions`, `HexagonLayer` / `HexagonOptions`, `ClusterLayer` / `ClusterOptions` | [Spatial aggregation](/documentation/layers/aggregation/) |
-| `bitmap`, `raster-tile`, `mvt`, `cog` | `BitmapLayer` / `BitmapOptions`, `RasterTileLayer` / `RasterTileOptions`, `MvtLayer` / `MvtOptions`, `CogLayer` / `CogOptions` | [Imagery and tiles](/documentation/layers/imagery/) |
-| `column`, `terrain`, `model`, `point-cloud` | `ColumnLayer` / `ColumnOptions`, `TerrainLayer` / `TerrainOptions`, `ModelLayer` / `ModelOptions`, `PointCloudLayer` / `PointCloudOptions` | [3D layers](/documentation/layers/3d/) |
-| `trips`, `wind` | `TripsLayer` / `TripsOptions`, `WindLayer` / `WindOptions` | [Trips and wind](/documentation/layers/animation/) |
+### `LayerDisplayOptions`
 
-`BaseLayerOptions` includes `id`, `opacity`, and `visible`. `PickableLayerOptions` adds `pickable`, `onHover`, and `onClick`. Mappable attributes use `AccessorValue<T>`, a constant, function, or `ChannelSpec<T>`. To store configurations in JSON, use [`LayerSpec`](/documentation/advanced/layer-spec/).
+| Field | Behavior |
+| --- | --- |
+| `zIndex` | Defaults to 0. Higher values draw above lower values. Later additions win ties. |
+| `minVisibleZoom` | Inclusive minimum zoom. Omit for no lower limit. |
+| `maxVisibleZoom` | Inclusive maximum zoom. Omit for no upper limit. |
 
-## Class-based and custom layers
+Rendering, masks, and picking use the same visible range. Tile options `minZoom` and `maxZoom` control tile selection.
 
 ```typescript
-import { PointLayer, tableFromGeoJSON } from '@antv/l7';
-
-const layer = new PointLayer(tableFromGeoJSON(points), {
-  id: 'point-instance',
-  getFillColor: '#1677ff',
-  getRadius: 8,
-});
-await map.addLayer(layer);
+await map.updateLayer('places', { zIndex: 10, minVisibleZoom: 6, maxVisibleZoom: 18 });
 ```
 
-Here `points` is a [point collection](/documentation/data/). A custom `Layer` supplies `id`, `visible`, `pickable`, and these methods:
+### `AccessorValue`
 
-| Method | When it runs |
+Fields such as `getRadius` and `getFillColor` accept constants, a `({ properties, index }) => value` function, or a `ChannelSpec` with `field`, `scale`, and `fallback`. Colors are hex strings or RGBA tuples with channels from 0 to 1. Scales include `identity`, `linear`, `sqrt`, `log`, `quantize`, `threshold`, and `ordinal`. See [data-driven styling](/documentation/layers/style/).
+
+```typescript
+await map.updateLayer('places', { getRadius: { field: 'radius', fallback: 5 } });
+```
+
+### `LayerSpec`
+
+`LayerSpec` describes JSON configuration with constants and field mappings. Runtime functions, callbacks, and `DataTable` use `LayerConfig`. Validate external JSON in your application before passing it to `addLayer`. See [serializable layers](/documentation/advanced/layer-spec/).
+
+```typescript
+import type { LayerSpec } from '@antv/l7';
+
+const spec: LayerSpec = { id: 'saved-places', type: 'point', data: '/places.geojson' };
+const json = JSON.stringify(spec);
+```
+
+## Custom layers
+
+The `Layer` interface requires `id`, `visible`, `pickable`, and the methods below. Register the instance with `map.addLayer(layer)` so the map can call its lifecycle methods.
+
+| Member | Usage |
 | --- | --- |
-| `build(device, signal?, viewport?)` | Allocates GPU resources when the layer is added. It can be asynchronous. Use `signal` to cancel pending resource loads. |
-| `draw(renderPass, viewport)` | Submits drawing when the map renders. |
-| `pick(pixel, viewport)` | Returns a hit index or `null`. Return `null` if the layer does not support picking. |
-| `destroy()` | Releases resources when the layer is removed or the map is destroyed. |
+| `build(device, signal?, viewport?)` | Allocates GPU resources. May return a Promise. Use `signal` to cancel pending resource loads. |
+| `draw(renderPass, viewport)` | Submits drawing commands on each redraw. |
+| `pick(pixel, viewport)` | Returns a hit index or `null`. |
+| `destroy()` | Releases layer resources. |
+| `getFeatureProperties?(index)` | Supplies derived attributes for a picked feature. |
+| `needsRedraw?` | Set to `true` when async resources are ready. The render loop consumes it. |
 
-Set `needsRedraw` to `true` when an asynchronous resource finishes loading. Implement `getFeatureProperties(index)` to provide derived attributes such as aggregation statistics. See the [Layer interface](https://github.com/antvis/L7/blob/v3/src/layer/layer.ts).
+```typescript
+import type { Layer } from '@antv/l7';
+
+const layer: Layer = {
+  id: 'custom',
+  visible: true,
+  pickable: false,
+  build() {},
+  draw() {},
+  pick: () => null,
+  destroy() {},
+};
+await map.addLayer(layer);
+```

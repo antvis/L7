@@ -9,6 +9,12 @@ export interface CogImageData {
   pixels: Uint8Array;
 }
 
+export interface CogRasterData extends Omit<CogImageData, 'pixels'> {
+  /** 波段按行从北向南排列，每个波段有 width × height 个值。 */
+  bands: readonly ArrayLike<number>[];
+  noData?: number | null;
+}
+
 export interface TerrainData {
   bounds: [west: number, south: number, east: number, north: number];
   width: number;
@@ -40,17 +46,22 @@ function toBounds(values: number[]): CogImageData['bounds'] {
   return [values[0], values[1], values[2], values[3]];
 }
 
+async function openCog(url: string, maxSize: number, signal?: AbortSignal) {
+  const { fromUrl } = await import('geotiff');
+  const tiff = await fromUrl(url, {}, signal);
+  const base = await tiff.getImage();
+  const [width, height] = targetSize(base.getWidth(), base.getHeight(), maxSize);
+  const image = await selectImage(tiff, width);
+  return { base, image, width, height, bounds: toBounds(base.getBoundingBox()) };
+}
+
 /** WGS84 COG → 可直接上传 GPU 的 RGBA 影像。 */
 export async function loadCogImage(
   url: string,
   maxSize: number,
   signal?: AbortSignal,
 ): Promise<CogImageData> {
-  const { fromUrl } = await import('geotiff');
-  const tiff = await fromUrl(url, {}, signal);
-  const base = await tiff.getImage();
-  const [width, height] = targetSize(base.getWidth(), base.getHeight(), maxSize);
-  const image = await selectImage(tiff, width);
+  const { image, width, height, bounds } = await openCog(url, maxSize, signal);
   const rgb = await image.readRGB({
     width,
     height,
@@ -67,11 +78,22 @@ export async function loadCogImage(
     pixels[index * 4 + 3] = channels > 3 ? rgb[index * channels + 3] : 255;
   }
   return {
-    bounds: toBounds(base.getBoundingBox()),
+    bounds,
     width,
     height,
     pixels,
   };
+}
+
+export async function loadCogRaster(
+  url: string,
+  maxSize: number,
+  samples: number[],
+  signal?: AbortSignal,
+): Promise<CogRasterData> {
+  const { base, image, width, height, bounds } = await openCog(url, maxSize, signal);
+  const bands = await image.readRasters({ samples, width, height, resampleMethod: 'nearest', signal });
+  return { bounds, width, height, bands, noData: image.getGDALNoData() ?? base.getGDALNoData() };
 }
 
 /** WGS84 COG 第一波段 → 规则 DEM 网格。 */
@@ -80,11 +102,7 @@ export async function loadCogTerrain(
   maxSize: number,
   signal?: AbortSignal,
 ): Promise<TerrainData> {
-  const { fromUrl } = await import('geotiff');
-  const tiff = await fromUrl(url, {}, signal);
-  const base = await tiff.getImage();
-  const [width, height] = targetSize(base.getWidth(), base.getHeight(), maxSize);
-  const image = await selectImage(tiff, width);
+  const { image, width, height, bounds } = await openCog(url, maxSize, signal);
   const raster = await image.readRasters({
     samples: [0],
     width,
@@ -98,7 +116,7 @@ export async function loadCogTerrain(
     Number.isFinite(value) && value !== noData ? value : 0,
   );
   return {
-    bounds: toBounds(base.getBoundingBox()),
+    bounds,
     width,
     height,
     elevations,

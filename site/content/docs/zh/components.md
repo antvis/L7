@@ -53,3 +53,8 @@ await map.addComponent({
 ## 更新与移除
 
 `addComponent` 会等待地图就绪。用 `getComponent(id)` 查找组件，`updateComponent(id, patch)` 修改可更新字段，`removeComponent(id)` 将其从地图移除。调用 `map.destroy()` 时，地图会移除所有组件。
+
+```javascript
+await map.updateComponent('place-popup', { visible: true });
+map.removeComponent('place-popup');
+```

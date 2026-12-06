@@ -15,8 +15,17 @@
 | 底图适配类 | 按[底图服务](/documentation/basemaps/providers/)传入原 SDK 实例或创建实例的工厂。 |
 | `scene.addPopup(...)`、`scene.addControl(...)` | 使用 `map.addComponent`，参见[地图组件](/documentation/components/)。 |
 
+下面是在 3.0 中创建地图和添加散点的最小写法，`points` 为非空的 GeoJSON 点集合。
+
+```javascript
+import { Map } from '@antv/l7';
+
+const map = new Map({ container: 'map' });
+await map.addLayer({ id: 'places', type: 'point', data: points, getRadius: 5 });
+```
+
 ## 上线前核对
 
-先核对容器尺寸和坐标基准，再比较图层颜色、大小及透明度。需要设置图层顺序时，按预期顺序添加，样式更新会保留该顺序。框架组件卸载时调用 `map.destroy()`。使用外部底图 SDK 时，按应用的生命周期处理底图实例。
+先核对容器尺寸和坐标基准，再比较图层颜色、大小及透明度。用 `zIndex` 控制图层叠放，同值时按添加顺序。框架组件卸载时调用 `map.destroy()`。使用外部底图 SDK 时，按应用的生命周期处理底图实例。
 
-2.x 里的图例、DOM 标记、链式样式和部分图层效果需要逐项评估。仍依赖这些功能的页面，可继续使用 [2.x 文档](https://l7.antv.antgroup.com/)。迁移时以 [3.0 的公开接口](/api/)和[图层选项](/api/layers/)为准。
+迁移前对照 [API 参考](/api/)和[图层选项](/api/layers/)，核对项目所用的方法和配置，尤其是图例、DOM 标记和地图事件订阅。

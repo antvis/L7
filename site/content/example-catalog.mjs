@@ -317,6 +317,22 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'raster-ndvi', category: 'data', size: [800, 480], background: '#182623',
+    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    requiresAMap: true,
+    data: {
+      sources: [
+        ['Sentinel Hub · NDVI', 'https://custom-scripts.sentinel-hub.com/custom-scripts/sentinel-2/ndvi/'],
+        ['AMap JS API', 'https://lbs.amap.com/api/jsapi-v2/documentation'],
+      ],
+      files: ['/example-data/landsat-8-vegetation.tif'],
+    },
+    copy: {
+      zh: ['Landsat 植被指数与像元查询', '在高德卫星底图上切换 NDVI、NDWI 或波段差值，点击影像查看行列、波段原值和运算结果。'],
+      en: ['Landsat vegetation index and pixel query', 'Switch between NDVI, NDWI, and a band difference over AMap satellite imagery. Click the image to inspect the cell, source bands, and result.'],
+    },
+  },
+  {
     id: 'dem-grid', category: 'data', size: [800, 480], background: '#14242a',
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
@@ -752,6 +768,22 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'layer-order-zoom', category: 'layer', size: [800, 480], background: '#e7f1f5',
+    topic: { zh: '图层管理', en: 'Layer management' },
+    data: {
+      sources: [
+        ['OpenLayers · Layer Z-Index', 'https://openlayers.org/en/latest/examples/layer-z-index.html'],
+        ['Natural Earth', 'https://www.naturalearthdata.com/downloads/'],
+        ['Leaflet · Choropleth', 'https://leafletjs.com/examples/choropleth/'],
+      ],
+      files: ['/world-land.geojson', '/example-data/great-lakes.geojson', '/example-data/us-states.geojson'],
+    },
+    copy: {
+      zh: ['五大湖图层排序与缩放显隐', '用 Swap 交换湖面和州界图层的叠放顺序。切换到 4 或 5 级，观察湖面从 5 级起显示。'],
+      en: ['Great Lakes layer order and zoom visibility', 'Use Swap to change whether lakes or states are drawn on top. Switch between zoom 4 and 5 to see lakes appear from zoom 5.'],
+    },
+  },
+  {
     id: 'layer-lifecycle', category: 'layer', size: [800, 480], background: '#111728',
     topic: { zh: '拾取与更新', en: 'Picking and updates' },
     copy: {
@@ -771,16 +803,32 @@ export const additionalExamples = [
     id: 'layer-class-point', category: 'layer', size: [800, 480], background: '#111728',
     topic: { zh: '散点', en: 'Points' },
     copy: {
-      zh: ['类式点图层', '用 PointLayer 和 GeoArrow 表直接创建散点图层。'],
-      en: ['PointLayer class', 'Create a scatterplot directly with the PointLayer class and a GeoArrow table.'],
+      zh: ['GeoArrow 散点图', '将 GeoArrow 表传入点图层配置，按城市属性设置点大小。'],
+      en: ['GeoArrow scatterplot', 'Pass a GeoArrow table to a point layer and size points by city properties.'],
     },
   },
   {
     id: 'layer-class-trips', category: 'layer', size: [800, 480], background: '#111728',
     topic: { zh: '动画', en: 'Animation' },
     copy: {
-      zh: ['使用 setTime 控制回放', '直接使用 TripsLayer 实例，在固定时刻与自动播放之间切换。'],
-      en: ['Control TripsLayer with setTime', 'Use a TripsLayer instance to switch between a fixed timestamp and continuous playback.'],
+      zh: ['暂停与恢复轨迹回放', '用 updateLayer 在固定时刻与循环播放之间切换。'],
+      en: ['Pause and resume trip playback', 'Use updateLayer to switch between a fixed timestamp and looping playback.'],
+    },
+  },
+  {
+    id: 'map-export-png', category: 'component', size: [800, 480], background: '#e6eff6',
+    topic: { zh: '地图工具', en: 'Map tools' },
+    allowDownloads: true,
+    data: {
+      sources: [
+        ['OpenLayers · Map Export', 'https://openlayers.org/en/latest/examples/export-map.html'],
+        ['Natural Earth', 'https://www.naturalearthdata.com/downloads/'],
+      ],
+      files: ['/world-land.geojson', '/example-data/rivers.geojson', '/example-data/airports.geojson'],
+    },
+    copy: {
+      zh: ['导出欧洲机场地图', '拖动或缩放地图，点击 PNG 下载当前视图。图片包含 MapLibre 底图和 L7 机场图层。'],
+      en: ['Export a map of European airports', 'Pan or zoom the map, then click PNG to download the current view with the MapLibre basemap and L7 airport layer.'],
     },
   },
   {

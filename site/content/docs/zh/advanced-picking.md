@@ -39,7 +39,7 @@ await map.addLayer({
 
 `PickInfo` 包含 `layer`、`featureIndex`、物理像素位置 `x` / `y`，以及可为空的 `properties`。对上例的点图层，可以用 `featureIndex` 找回原始点。聚类、网格、蜂窝和 MVT 的索引则对应各自的渲染数据，业务属性请从 `properties` 读取。
 
-L7 从最后添加的图层向前查找，返回可见、可拾取图层中的第一个命中。裁剪范围外的内容会跳过。点击无要素的位置时，没有 `onClick` 回调。
+L7 按叠放顺序从顶层向下查找。`zIndex` 越大越先检查，同值时先检查后添加的图层。不可见、不可拾取或被遮罩裁掉的内容会跳过。点击空白处不会触发 `onClick`。试试[点击机场查看属性](/examples/pick-airport-click/)。
 
 ## 手动拾取
 
