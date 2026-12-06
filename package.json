@@ -5,6 +5,10 @@
   "type": "module",
   "sideEffects": false,
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/antvis/L7.git"
+  },
   "publishConfig": {
     "access": "public"
   },
