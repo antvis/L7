@@ -25,9 +25,14 @@ function exampleNavigation(locale, example) {
     }
     return `<details class="example-sidebar-group"${category === example.category ? ' open' : ''}>
       <summary>${exampleCopy[locale].categories[category]}</summary>
-      ${[...topics].map(([topic, items]) => `${topic ? `<h2>${escapeHtml(topic)}</h2>` : ''}
-        ${items.map((item) => `<a href="${exampleHref(locale, item)}"${item === example ? ' aria-current="page"' : ''}>${escapeHtml(item.copy[locale][0])}</a>`).join('')}
-      `).join('')}
+      <div class="example-sidebar-children">
+        ${[...topics].map(([topic, items]) => `<div class="example-sidebar-topic">
+          ${topic ? `<h2>${escapeHtml(topic)}</h2>` : ''}
+          <ul>
+            ${items.map((item) => `<li><a href="${exampleHref(locale, item)}"${item === example ? ' aria-current="page"' : ''}>${escapeHtml(item.copy[locale][0])}</a></li>`).join('')}
+          </ul>
+        </div>`).join('')}
+      </div>
     </details>`;
   }).join('');
 }
@@ -50,7 +55,10 @@ function gallery(locale) {
         const [width, height] = example.size;
         return `<article class="example-card" data-example-category="${example.category}">
           <a href="${exampleHref(locale, example)}">
-            <img src="/examples/${example.id}.webp" alt="" width="${width}" height="${height}" loading="lazy">
+            ${example.livePreview ? `<div class="example-live-preview">
+              <strong>${escapeHtml(example.livePreview[locale])}</strong>
+              <span>${t.liveMap}</span>
+            </div>` : `<img src="/examples/${example.id}.webp" alt="" width="${width}" height="${height}" loading="lazy">`}
             <div class="example-copy">
               <h2>${escapeHtml(title)} <span aria-hidden="true">↗</span></h2>
               <p>${escapeHtml(description)}</p>
@@ -60,6 +68,16 @@ function gallery(locale) {
       }).join('')}
     </div>
   </main>`;
+}
+
+function dataDownloads(locale, data) {
+  const t = exampleCopy[locale];
+  return `<details class="example-data">
+    <summary>${data.files?.length ? t.data : t.sources}</summary>
+    <ul>${data.sources.map(([name, url]) => `<li><a href="${escapeHtml(url)}">${escapeHtml(name)}</a></li>`).join('')}</ul>
+    ${data.files?.length ? `<p>${t.dataHelp}</p>
+    <ul>${data.files.map((path) => `<li><a href="${escapeHtml(path)}" download><code>${escapeHtml(path)}</code></a></li>`).join('')}</ul>` : ''}
+  </details>`;
 }
 
 function detail(locale, example, source) {
@@ -87,6 +105,7 @@ function detail(locale, example, source) {
               <h1>${title}</h1>
             </div>
             <p class="example-description">${description}</p>
+            ${example.data ? dataDownloads(locale, example.data) : ''}
           </div>
           <div class="example-heading-actions">
             <button class="example-action example-primary" type="button" data-example-code aria-expanded="false" aria-controls="example-editor" hidden>
@@ -97,9 +116,8 @@ function detail(locale, example, source) {
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="${title}" data-example-frame data-background="${example.background}"${example.attribution ? ` data-attribution="${escapeHtml(example.attribution)}"` : ''} tabindex="-1"></iframe>
-            <img class="example-map-preview" src="/examples/${example.id}.webp" alt="${title}" fetchpriority="high" data-example-poster>
-            <p class="example-map-status" data-example-status role="status" hidden></p>
+            <iframe sandbox="allow-scripts" title="${title}" data-example-frame style="background-color: ${example.background}"${example.attribution ? ` data-attribution="${escapeHtml(example.attribution)}"` : ''}${example.requiresAMap ? ' data-requires-amap' : ''} tabindex="-1"></iframe>
+            <p class="example-map-status" data-example-status role="status">${t.loading}</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
             <div class="example-editor-toolbar">
@@ -135,7 +153,7 @@ function renderPage(locale, example, origin, source) {
   <meta property="og:title" content="${title} · L7">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${url}">
-  ${example ? `<meta property="og:image" content="${escapeHtml(origin)}/examples/${example.id}.webp">` : ''}
+  ${example && !example.livePreview ? `<meta property="og:image" content="${escapeHtml(origin)}/examples/${example.id}.webp">` : ''}
   <link rel="icon" type="image/png" href="/l7-mark.png">
   <link vite-ignore rel="canonical" href="${url}">
   ${locales.map((language) => `<link vite-ignore rel="alternate" hreflang="${languages[language]}" href="${escapeHtml(origin + exampleHref(language, example))}">`).join('\n  ')}

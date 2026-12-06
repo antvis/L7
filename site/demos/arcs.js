@@ -1,7 +1,7 @@
 import { Map, tdtStyle } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
-// Browser demo token from L7 2.x: https://github.com/antvis/L7/blob/master/site/examples/tile/basemap/demo/wmts.ts
+// 生产环境请切换为自己的 Key。
 const token = 'b72aa81ac2b3cae941d1eb213499e15e';
 
 const origin = [121.47, 31.23];

@@ -13,14 +13,45 @@ const mapLibreModule = `
     document.head.append(script);
   });
 
-  export const Map = window.maplibregl.Map;
+  export class Map extends window.maplibregl.Map {
+    constructor(options) {
+      // Keep source attributions without adding the default MapLibre credit.
+      super({ attributionControl: { compact: true, customAttribution: [] }, ...options });
+    }
+  }
+`;
+
+// Public browser registrations from the L7 2.x site.
+const amapLoader = `
+  async function loadAMap() {
+    const hostname = new URL(document.baseURI).hostname;
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(hostname);
+    const { key, securityJsCode } = local
+      ? { key: '6f025e700cbacbb0bb866712d20bb35c', securityJsCode: '290ddc4b0d33be7bc9b354bc6a4ca614' }
+      : { key: 'f59bcf249433f8b05caaee19f349b3d7', securityJsCode: '2653011adeb04230b3a26cc9a780a800' };
+    window._AMapSecurityConfig = { securityJsCode };
+
+    const script = document.createElement('script');
+    script.src = 'https://webapi.amap.com/maps?v=2.0&key=' + key;
+    await new Promise((resolve, reject) => {
+      const fail = () => reject(new Error('Could not load AMap JS API.'));
+      script.onload = () => window.AMap?.Map ? resolve() : fail();
+      script.onerror = fail;
+      document.head.append(script);
+    });
+  }
 `;
 
 export function createExampleDocument(
   source: string,
   engine: string,
   run: number,
-  { background, attribution, assets = {} }: { background: string; attribution?: string; assets?: Record<string, string> },
+  { background, attribution, requiresAMap, assets = {} }: {
+    background: string;
+    attribution?: string;
+    requiresAMap?: boolean;
+    assets?: Record<string, string>;
+  },
 ): string {
   const scriptString = (value: string) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
@@ -70,6 +101,7 @@ export function createExampleDocument(
 
       let demo;
       try {
+        ${requiresAMap ? `${amapLoader}\n        await loadAMap();` : ''}
         const assets = JSON.parse(${scriptString(JSON.stringify(assets))});
         let source = ${scriptString(source)};
         for (const [path, data] of Object.entries(assets)) {

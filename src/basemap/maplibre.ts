@@ -42,8 +42,13 @@ export class MapLibreCameraProvider implements CameraProvider {
   }
 
   createViewport(width: number, height: number, dpr: number): WebMercatorViewport {
+    // 与底图使用同一世界边界，避免逐顶点环绕把短边拉长。
     return new WebMercatorViewport(
-      this.getCameraState(), width, height, dpr, this.map.getRenderWorldCopies?.() ?? true,
+      this.getCameraState(),
+      width,
+      height,
+      dpr,
+      this.map.getRenderWorldCopies?.() ?? true,
     );
   }
 

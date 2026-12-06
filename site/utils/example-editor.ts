@@ -25,7 +25,6 @@ async function loadExampleAssets(source: string): Promise<Record<string, string>
 export async function mountExampleEditor(locale: Locale): Promise<void> {
   const t = exampleCopy[locale];
   const frame = document.querySelector<HTMLIFrameElement>('[data-example-frame]')!;
-  const poster = document.querySelector<HTMLImageElement>('[data-example-poster]')!;
   const status = document.querySelector<HTMLElement>('[data-example-status]')!;
   const editor = document.querySelector<HTMLElement>('#example-editor')!;
   const source = document.querySelector<HTMLElement>('#example-source')!;
@@ -38,7 +37,11 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
   const runButton = document.querySelector<HTMLButtonElement>('[data-example-run]')!;
   const reset = document.querySelector<HTMLButtonElement>('[data-example-reset]')!;
   const switcher = document.querySelector<HTMLButtonElement>('.example-switcher')!;
-  const preview = { background: frame.dataset.background!, attribution: frame.dataset.attribution };
+  const preview = {
+    background: frame.style.backgroundColor,
+    attribution: frame.dataset.attribution,
+    requiresAMap: frame.hasAttribute('data-requires-amap'),
+  };
   let view: EditorView | undefined;
   const currentSource = () => view?.state.doc.toString() ?? original;
 
@@ -83,8 +86,6 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
     }
   });
 
-  status.textContent = t.loading;
-  status.hidden = false;
   try {
     const { engineSource } = await import('virtual:l7-example-engine');
     runButton.disabled = reset.disabled = false;
@@ -112,7 +113,6 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
         status.hidden = false;
         feedback.textContent = status.textContent;
       } else if (event.data.status === 'ready') {
-        poster.hidden = true;
         frame.removeAttribute('tabindex');
         status.hidden = true;
         feedback.textContent = t.loaded;

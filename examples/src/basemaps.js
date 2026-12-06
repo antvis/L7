@@ -2,7 +2,7 @@ import { Map as MapLibreMap } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { tdtStyle } from '@antv/l7';
 
-// 2.x 仓库公开示例所用的天地图公共 key（浏览器端权限）
+// 生产环境请切换为自己的 Key，可通过 VITE_TDT_TOKEN 配置。
 const TDT_KEY = import.meta.env.VITE_TDT_TOKEN || 'b72aa81ac2b3cae941d1eb213499e15e';
 
 /** maplibre 底图工厂：L7 把容器递进来，SDK 加载、样式、密钥仪式全在用户侧。 */
@@ -41,6 +41,7 @@ export function rasterBasemap(source, options) {
 }
 
 // 高德 dev/prod 双 key（https://console.amap.com）
+// 生产环境请切换为自己的 Key 和对应的安全配置。
 const amapCredentials = import.meta.env.DEV
   ? { key: '6f025e700cbacbb0bb866712d20bb35c', securityJsCode: '290ddc4b0d33be7bc9b354bc6a4ca614' }
   : { key: 'f59bcf249433f8b05caaee19f349b3d7', securityJsCode: '2653011adeb04230b3a26cc9a780a800' };

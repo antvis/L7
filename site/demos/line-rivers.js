@@ -1,24 +1,59 @@
 import { Map } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
-// Adapted from MapLibre GL JS Add a GeoJSON line: https://maplibre.org/maplibre-gl-js/docs/examples/add-a-geojson-line/
+const rivers = await fetch('/example-data/rivers.geojson').then((response) => response.json());
+const names = ['Danube', 'Rhine', 'Rhône', 'Seine', 'Loire', 'Elbe', 'Vistula', 'Po', 'Ebro', 'Tagus'];
+const features = rivers.features.filter(({ properties }) => names.includes(properties.name));
+const data = { type: 'FeatureCollection', features };
 
+const container = document.getElementById('map');
 const map = new Map({
-  container: 'map',
-  map: (container) =>
-    new MapLibreMap({
-      container,
-      center: [14, 48],
-      zoom: 3.05,
-      renderWorldCopies: false,
-      style: 'https://tiles.openfreemap.org/styles/dark',
-    }),
+  container,
+  map: (container) => new MapLibreMap({
+    container,
+    bounds: [[-11, 37], [31, 55]],
+    renderWorldCopies: false,
+    attributionControl: { compact: false },
+    style: 'https://tiles.openfreemap.org/styles/dark',
+  }),
+});
+await map.ready;
+map.fitBounds([[-11, 37], [31, 55]], { padding: 24 });
+
+await map.addComponent({
+  id: 'river-details', type: 'popup', coordinates: [0, 0], content: '', visible: false, offsetY: -10,
+});
+await map.addLayer({
+  id: 'rivers',
+  type: 'line',
+  data,
+  getColor: ({ properties }) => properties.name === 'Danube' ? '#f4c77b' : '#80dcd3',
+  getWidth: ({ properties }) => properties.name === 'Danube' ? 3.5 : 2.6,
+  onClick: ({ x, y, properties }) => {
+    const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);
+    if (coordinates) void map.updateComponent('river-details', {
+      coordinates, content: properties.name, visible: true,
+    });
+  },
 });
 
+const labels = [
+  ['Danube', [19.1, 45.1]],
+  ['Rhine', [6.1, 51.6]],
+  ['Loire', [0.4, 46.7]],
+  ['Vistula', [20.0, 52.7]],
+];
 await map.addLayer({
-  id: 'line',
-  type: 'line',
-  data: '/example-data/rivers.geojson',
-  getColor: '#70dddc',
-  getWidth: 2.6,
+  id: 'river-labels',
+  type: 'text',
+  data: {
+    type: 'FeatureCollection',
+    features: labels.map(([name, coordinates]) => ({
+      type: 'Feature', properties: { name }, geometry: { type: 'Point', coordinates },
+    })),
+  },
+  getText: { field: 'name' },
+  getColor: '#effaf6',
+  getSize: 12,
+  outlineColor: '#172f38',
 });

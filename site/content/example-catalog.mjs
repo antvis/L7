@@ -4,6 +4,7 @@
 export const additionalExamples = [
   {
     id: 'amap-basic', category: 'basemap', size: [800, 480], background: '#dcecf3',
+    requiresAMap: true,
     topic: { zh: '高德地图', en: 'AMap' },
     copy: {
       zh: ['高德街道底图', '浏览上海的街道与地标，使用 L7 控件缩放地图。'],
@@ -12,6 +13,7 @@ export const additionalExamples = [
   },
   {
     id: 'amap-dark-blue', category: 'basemap', size: [800, 480], background: '#0b1a34',
+    requiresAMap: true,
     topic: { zh: '高德地图', en: 'AMap' },
     copy: {
       zh: ['高德深蓝底图', '在杭州西湖一带使用深蓝地图样式。'],
@@ -20,6 +22,7 @@ export const additionalExamples = [
   },
   {
     id: 'amap-whitesmoke', category: 'basemap', size: [800, 480], background: '#edf2f1',
+    requiresAMap: true,
     topic: { zh: '高德地图', en: 'AMap' },
     copy: {
       zh: ['高德浅色底图', '用浅色地图样式浏览深圳湾的海岸线、道路与地名。'],
@@ -64,10 +67,13 @@ export const additionalExamples = [
   {
     id: 'maplibre-night', category: 'basemap', size: [800, 480], background: '#101728',
     topic: { zh: 'MapLibre', en: 'MapLibre' },
-    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
+    data: { sources: [
+      ['OpenFreeMap', 'https://openfreemap.org/'],
+      ['Natural Earth', 'https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/'],
+    ] },
     copy: {
-      zh: ['MapLibre 夜间风格', '对天地图瓦片应用深色样式，突出东亚城市。'],
-      en: ['MapLibre night style', 'Apply a dark MapLibre style to Tianditu tiles and highlight East Asian cities.'],
+      zh: ['印度半岛城市夜间地图', '在深色底图上对比孟买、海得拉巴、班加罗尔、金奈和科钦的位置，点击金色标记查看城市名称。'],
+      en: ['Cities of peninsular India at night', 'Compare where Mumbai, Hyderabad, Bengaluru, Chennai and Kochi sit on a dark basemap. Select a gold marker to see its city name.'],
     },
   },
   {
@@ -151,7 +157,7 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'camera-globe-cities', category: 'scene', size: [800, 480], background: '#0a1526',
+    id: 'camera-globe-cities', category: 'basemap', size: [800, 480], background: '#0a1526',
     topic: { zh: '视图与坐标', en: 'Views and coordinates' },
     copy: {
       zh: ['地球上的首都', '旋转球面查看各地首都。'],
@@ -159,7 +165,7 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'camera-planar-distance', category: 'scene', size: [800, 480], background: '#111728',
+    id: 'camera-planar-distance', category: 'basemap', size: [800, 480], background: '#111728',
     topic: { zh: '视图与坐标', en: 'Views and coordinates' },
     copy: {
       zh: ['本地米制视图', '在真实室内平面图上，用比例尺查看本地坐标的实际距离。'],
@@ -175,7 +181,7 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'camera-dateline', category: 'scene', size: [800, 480], background: '#102828',
+    id: 'camera-dateline', category: 'basemap', size: [800, 480], background: '#102828',
     topic: { zh: '视图与坐标', en: 'Views and coordinates' },
     copy: {
       zh: ['日期变更线环绕', '在太平洋拖动，观察跨越经度边界的城市点。'],
@@ -359,22 +365,6 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'point-major-airports', category: 'layer', size: [800, 480], background: '#101e30',
-    topic: { zh: '散点', en: 'Points' },
-    copy: {
-      zh: ['机场分级散点', '用大小和颜色区分欧洲的主要机场与区域机场。'],
-      en: ['Major and regional airports', 'Differentiate major and regional European airports by both size and color.'],
-    },
-  },
-  {
-    id: 'line-rivers', category: 'layer', size: [800, 480], background: '#102828',
-    topic: { zh: '线与弧线', en: 'Lines and arcs' },
-    copy: {
-      zh: ['欧洲主要河流', '用线图层描出欧洲主要河道的走向。'],
-      en: ['European rivers', 'Trace major European rivers with a line layer.'],
-    },
-  },
-  {
     id: 'line-river-rank', category: 'layer', size: [800, 480], background: '#101e30',
     topic: { zh: '线与弧线', en: 'Lines and arcs' },
     copy: {
@@ -396,14 +386,6 @@ export const additionalExamples = [
     copy: {
       zh: ['跨大西洋机场连线', '在墨卡托视图中查看伦敦希思罗出发的大圆弧。'],
       en: ['North Atlantic airport links', 'See great circles from London Heathrow in a Mercator view.'],
-    },
-  },
-  {
-    id: 'polygon-lakes', category: 'layer', size: [800, 480], background: '#e9f1ea',
-    topic: { zh: '面与遮罩', en: 'Polygons and masks' },
-    copy: {
-      zh: ['五大湖水面', '填充湖泊多边形，区分水面与陆地。'],
-      en: ['Great Lakes polygons', 'Fill the lake polygons to distinguish water from land.'],
     },
   },
   {
@@ -575,14 +557,6 @@ export const additionalExamples = [
     copy: {
       zh: ['建筑平面与立体切换', '使用同一套建筑轮廓，在平面填色和高度挤出间切换。'],
       en: ['Flat and extruded footprints', 'Switch the same building footprints between flat fills and height extrusion.'],
-    },
-  },
-  {
-    id: 'terrain-relief-texture', category: 'layer', size: [800, 480], background: '#0c2331',
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
-    copy: {
-      zh: ['阿尔卑斯山地形贴图', '用真实高程生成地表，并将山体阴影贴合网格。'],
-      en: ['Alpine relief draping', 'Generate a surface from real elevations and drape shaded relief over the mesh.'],
     },
   },
   {

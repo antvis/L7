@@ -6,6 +6,7 @@ import {
   resolveBasemap,
 } from '../../../src/basemap/factory';
 import { MapLibreCameraProvider } from '../../../src/basemap/maplibre';
+import { projectionUniforms } from '../../../src/layer/utils/shader';
 
 const maplibreLike = () => ({
   getCenter: () => ({ lng: 0, lat: 0 }),
@@ -83,6 +84,28 @@ describe('统一相机', () => {
 
     expect(wrapped.project([-179, 0])[0]).toBeGreaterThan(400);
     expect(singleWorld.project([-179, 0])[0]).toBeLessThan(400);
+  });
+
+  it.each([
+    { demo: 'MultiLineString', lng: -93, lat: 40, zoom: 3.3, seam: 87 },
+    { demo: 'MultiPolygon', lng: 126, lat: 0, zoom: 3.5, seam: -54 },
+  ])('MapLibre 关闭世界副本时 $demo 的短边不会横跨地图', ({ lng, lat, zoom, seam }) => {
+    const basemap = {
+      ...maplibreLike(),
+      getCenter: () => ({ lng, lat }),
+      getZoom: () => zoom,
+    };
+    const wrapped = new MapLibreCameraProvider(basemap).createViewport(800, 480, 1);
+    const singleWorld = new MapLibreCameraProvider({ ...basemap, getRenderWorldCopies: () => false })
+      .createViewport(800, 480, 1);
+
+    const left: [number, number] = [seam - 1, lat];
+    const right: [number, number] = [seam + 1, lat];
+    expect(Math.abs(wrapped.project(right)[0] - wrapped.project(left)[0])).toBeGreaterThan(800);
+    expect(singleWorld.project(right)[0] - singleWorld.project(left)[0])
+      .toBeCloseTo(singleWorld.worldSize * 2 / 360);
+    expect(projectionUniforms(wrapped).u_wrap_longitude).toBe(true);
+    expect(projectionUniforms(singleWorld).u_wrap_longitude).toBe(false);
   });
 
   it('转发高德相机设置并保留 zoom 级差', async () => {
