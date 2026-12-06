@@ -1,0 +1,25 @@
+site/README.md
+  s_88e6d8ed30ba24::t_8af5cb165b299a 23
+site/content/examples.mjs
+  s_88e6d8ed30ba24::t_1c86d08622c69d 37-38,42,45,47-48,52,55,57-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dc697fbe06ee118d67054d052234f92529e32142",
+  "prompts": {},
+  "sessions": {
+    "s_88e6d8ed30ba24": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a248d4-2302-7770-8689-76986a7079fe",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_1c86d08622c69d": 20,
+    "t_8af5cb165b299a": 20
+  }
+}
