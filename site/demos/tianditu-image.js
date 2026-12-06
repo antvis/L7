@@ -1,19 +1,20 @@
 import { Map, tdtStyle } from '@antv/l7';
 
-const style = document.createElement('link');
-style.rel = 'stylesheet';
-style.href = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css';
-document.head.append(style);
+// Browser demo token from L7 2.x: https://github.com/antvis/L7/blob/master/site/examples/tile/basemap/demo/wmts.ts
+const token = 'b72aa81ac2b3cae941d1eb213499e15e';
+
+const css = document.createElement('link');
+css.rel = 'stylesheet';
+css.href = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css';
+document.head.append(css);
 
 const script = document.createElement('script');
 script.src = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js';
 await new Promise((resolve, reject) => {
   script.onload = resolve;
-  script.onerror = reject;
+  script.onerror = () => reject(new Error('Could not load MapLibre GL JS.'));
   document.head.append(script);
 });
-
-const land = await fetch('/world-land.geojson').then((response) => response.json());
 
 const map = new Map({
   container: 'map',
@@ -22,34 +23,14 @@ const map = new Map({
       container,
       center: [116.4, 37],
       zoom: 3.5,
-      style: {
-        version: 8,
-        sources: { land: { type: 'geojson', data: land } },
-        layers: [
-          { id: 'water', type: 'background', paint: { 'background-color': '#10222a' } },
-          { id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#315947' } },
-        ],
-      },
+      style: tdtStyle(token, 'image'),
     }),
 });
 
 await map.addLayer({
-  id: 'point',
+  id: 'cities',
   type: 'point',
   data: '/example-data/cities.geojson',
   getRadius: 3,
   getFillColor: '#87ebbb',
 });
-
-const form = document.createElement('form');
-form.style.cssText =
-  'position:absolute;z-index:2;top:12px;left:12px;display:flex;gap:8px;padding:12px;background:#fff;border-radius:8px;font:14px system-ui';
-form.innerHTML =
-  '<label>Tianditu token <input type="password" required autocomplete="off"></label><button type="button">Load map</button>';
-form.addEventListener('pointerdown', (event) => event.stopPropagation());
-map.getContainer().append(form);
-
-form.querySelector('button').onclick = () => {
-  if (!form.reportValidity()) return;
-  map.instance.setStyle(tdtStyle(form.querySelector('input').value.trim(), 'image'));
-};

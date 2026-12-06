@@ -6,8 +6,8 @@ export const additionalExamples = [
     id: 'amap-basic', category: 'basemap', size: [800, 480], background: '#dcecf3',
     topic: { zh: '高德地图', en: 'AMap' },
     copy: {
-      zh: ['高德街道底图', '输入 Web 端密钥，浏览上海街道与地标。'],
-      en: ['AMap streets', 'Enter a Web key to browse streets and landmarks in Shanghai.'],
+      zh: ['高德街道底图', '浏览上海的街道与地标，使用 L7 控件缩放地图。'],
+      en: ['AMap streets', 'Explore the streets and landmarks of Shanghai with L7 zoom controls.'],
     },
   },
   {
@@ -55,8 +55,8 @@ export const additionalExamples = [
     topic: { zh: '天地图', en: 'Tianditu' },
     attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
     copy: {
-      zh: ['天地图矢量底图', '输入天地图 Token，加载矢量瓦片与配套注记。'],
-      en: ['Tianditu vector basemap', 'Enter a Tianditu token to load vector tiles and their matching labels.'],
+      zh: ['天地图矢量底图', '加载天地图矢量瓦片与配套注记，叠加 L7 城市散点。'],
+      en: ['Tianditu vector basemap', 'Overlay L7 city markers on Tianditu vector tiles and labels.'],
     },
   },
   {
@@ -64,8 +64,8 @@ export const additionalExamples = [
     topic: { zh: '天地图', en: 'Tianditu' },
     attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
     copy: {
-      zh: ['天地图影像底图', '输入天地图 Token，加载影像瓦片与配套注记。'],
-      en: ['Tianditu satellite basemap', 'Enter a Tianditu token to load satellite tiles and their matching labels.'],
+      zh: ['天地图影像底图', '叠加影像瓦片和配套注记，查看城市与周边地貌。'],
+      en: ['Tianditu satellite basemap', 'Explore cities and their surroundings with satellite tiles and matching labels.'],
     },
   },
   {
@@ -73,8 +73,8 @@ export const additionalExamples = [
     topic: { zh: '天地图', en: 'Tianditu' },
     attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
     copy: {
-      zh: ['天地图地形底图', '输入天地图 Token，加载地形瓦片与配套注记。'],
-      en: ['Tianditu terrain basemap', 'Enter a Tianditu token to load terrain tiles and their matching labels.'],
+      zh: ['天地图地形底图', '使用地形瓦片和注记查看城市与山脉的相对位置。'],
+      en: ['Tianditu terrain basemap', 'Locate cities relative to mountain ranges with terrain tiles and labels.'],
     },
   },
   {
