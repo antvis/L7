@@ -29,6 +29,7 @@ SOFTWARE.
 @import './header.css';
 
 .docs-site {
+  --content-max-width: 100%;
   --font-body: 'DM Sans Variable', system-ui, sans-serif;
   --font-code: 'JetBrains Mono Variable', ui-monospace, monospace;
   --color-ink-3: #a1a1aa;
@@ -475,7 +476,7 @@ SOFTWARE.
   font-size: 18px;
   color: var(--color-ink-3);
 }
-.docs-toc nav > a {
+:is(.docs-toc, .docs-inline-toc) nav > a {
   display: block;
   border-left: 1px solid var(--docs-border);
   padding: 6px 0 6px 15px;
@@ -487,10 +488,10 @@ SOFTWARE.
   border-left: 2px solid var(--accent);
   margin-left: -1px;
 }
-.docs-toc nav > a:hover {
+:is(.docs-toc, .docs-inline-toc) nav > a:hover {
   color: var(--accent);
 }
-.docs-toc nav > a.docs-toc-nested {
+:is(.docs-toc, .docs-inline-toc) nav > a.docs-toc-nested {
   padding-left: 27px;
 }
 .docs-help-link {
@@ -501,7 +502,8 @@ SOFTWARE.
   color: var(--docs-muted);
   font-size: 11px;
 }
-.docs-mobile-nav {
+.docs-mobile-nav,
+.docs-inline-toc {
   display: none;
 }
 @media (min-width: 1600px) {
@@ -517,8 +519,17 @@ SOFTWARE.
   .docs-toc {
     display: none;
   }
-  .docs-main {
-    max-width: 760px;
+  .docs-inline-toc {
+    display: block;
+    margin-bottom: 24px;
+    font-size: 13px;
+  }
+  .docs-inline-toc summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .docs-inline-toc nav {
+    margin-top: 8px;
   }
 }
 @media (max-width: 760px) {

@@ -8,47 +8,94 @@ import {
   createImageQuadModel,
   drawImageQuad,
   loadCogImage,
+  loadCogRaster,
+  rasterValue,
+  renderRaster,
   resolveLayerId,
   resolveOpacity,
   resolveVisible,
   type CogImageData,
+  type CogRasterData,
+  type RasterAnalysis,
+  type RGBA,
 } from '../utils';
 import { ResourceTracker } from '../utils/resource-tracker';
 
 export interface CogOptions extends BaseLayerOptions {
-  /** WGS84 COG URL，或已解码的 RGBA 栅格。 */
-  data: string | CogImageData;
+  /** WGS84 COG URL，或已解码的 RGBA 影像或多波段栅格。 */
+  data: string | CogImageData | CogRasterData;
   /** 长边最大解码尺寸，默认 2048。 */
   maxSize?: number;
+  /** 影像在当前地图坐标系中的 [西, 南, 东, 北] 范围。 */
+  bounds?: CogImageData['bounds'];
+  /** 使用从 0 开始的波段索引进行运算。 */
+  analysis?: RasterAnalysis;
 }
 
-/** COG 影像图层：v1 加载最合适的 overview 并按地理边界绘制。 */
+export interface CogPixel {
+  column: number;
+  row: number;
+  rgba: RGBA;
+  /** 分析所选的原始波段值，顺序与 analysis.bands 一致。 */
+  bands?: number[];
+  /** 波段运算结果。无效像元为 null。 */
+  value?: number | null;
+}
+
+/** COG 影像图层：加载 overview 并按地理边界绘制。 */
 export class CogLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;
   readonly pickable = false;
-  private readonly input: string | CogImageData;
+  private readonly input: CogOptions['data'];
   private readonly maxSize: number;
+  private readonly bounds?: CogImageData['bounds'];
   private readonly opacity: number;
+  private readonly analysis?: RasterAnalysis;
   private readonly resources = new ResourceTracker();
   private model: Model | null = null;
+  private image: CogImageData | null = null;
+  private raster: CogRasterData | null = null;
 
   constructor(options: CogOptions) {
     this.id = resolveLayerId(options, 'cog-layer');
     this.visible = resolveVisible(options);
     this.input = options.data;
     this.maxSize = options.maxSize ?? 2048;
+    this.bounds = options.bounds;
     this.opacity = resolveOpacity(options);
+    this.analysis = options.analysis ?? (typeof this.input !== 'string' && 'bands' in this.input
+      ? { operation: 'band', bands: [0] }
+      : undefined);
   }
 
   async build(device: Device, signal?: AbortSignal, viewport?: Viewport): Promise<void> {
-    this.resources.destroy();
-    const image =
-      typeof this.input === 'string'
-        ? await loadCogImage(this.input, this.maxSize, signal)
-        : this.input;
+    this.destroy();
+    const { analysis, input } = this;
+    let raster: CogRasterData | null = null;
+    let image: CogImageData;
+    if (analysis) {
+      if (typeof input === 'string') {
+        raster = await loadCogRaster(input, this.maxSize, analysis.bands, signal);
+      } else if ('bands' in input) {
+        const bands = analysis.bands.map((index) => input.bands[index]);
+        if (bands.some((band) => !band)) throw new Error('[l7] 栅格分析波段索引超出范围');
+        raster = { ...input, bands };
+      } else {
+        throw new Error('[l7] 栅格分析需要 COG URL 或原始波段数据');
+      }
+      image = renderRaster(raster, analysis);
+    } else {
+      image = typeof input === 'string'
+        ? await loadCogImage(input, this.maxSize, signal)
+        : input as CogImageData;
+    }
+    signal?.throwIfAborted();
+    if (this.bounds) image = { ...image, bounds: this.bounds };
     const quad = buildImageQuad(boundsToCoordinates(image.bounds), viewport?.projection === 'globe' ? 64 : 1);
     this.model = createImageQuadModel(device, this.resources, this.id, quad, image);
+    this.image = image;
+    this.raster = raster;
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
@@ -59,8 +106,29 @@ export class CogLayer implements Layer {
     return null;
   }
 
+  /** 按经纬度读取当前解码网格的最近像元。 */
+  queryPixel([longitude, latitude]: [number, number]): CogPixel | null {
+    if (!this.image) return null;
+    const { bounds: [west, south, east, north], width, height, pixels } = this.image;
+    const x = longitude >= west && longitude <= east
+      ? longitude
+      : longitude - 360 * Math.round((longitude - (west + east) / 2) / 360);
+    if (!(x >= west && x <= east && latitude >= south && latitude <= north)) return null;
+    const column = Math.min(width - 1, Math.floor(width * (x - west) / (east - west)));
+    const row = Math.min(height - 1, Math.floor(height * (north - latitude) / (north - south)));
+    const index = row * width + column;
+    const offset = index * 4;
+    const rgba: RGBA = [pixels[offset], pixels[offset + 1], pixels[offset + 2], pixels[offset + 3]];
+    if (!this.raster || !this.analysis) return { column, row, rgba };
+    const bands = this.raster.bands.map((band) => band[index]);
+    const value = rasterValue(this.analysis.operation, bands[0], bands[1], this.raster.noData);
+    return { column, row, rgba, bands, value };
+  }
+
   destroy(): void {
     this.resources.destroy();
     this.model = null;
+    this.image = null;
+    this.raster = null;
   }
 }

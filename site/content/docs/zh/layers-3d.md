@@ -25,7 +25,18 @@ await map.addLayer({
 
 `terrain` 的 `data` 可传 WGS84 高程 COG 地址，也可传 `{ bounds, width, height, elevations }`。`elevations` 按行从北到南、每行从西到东排列，单位是米，长度为 `width * height`。`elevationScale` 默认 1。`maxSize` 默认 128，限制从 COG 采样的最大边长。
 
-可以用 `image` 给地形贴上同一区域的图片，或用 `color` 显示单色网格。贴图可以是 URL，或 `{ width, height, pixels }` 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。
+可以用 `image` 给地形贴上同一区域的图片，或用 `color` 显示单色网格。贴图可以是 URL，或 `{ width, height, pixels }` 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。参见[阿尔卑斯山地形示例](/examples/terrain-relief-texture/)。
+
+下面的文件来自阿尔卑斯山地形示例。
+
+```javascript
+await map.addLayer({
+  id: 'alps-dem',
+  type: 'terrain',
+  data: '/example-data/alps-dem.tif',
+  image: '/example-data/alps-relief.png',
+});
+```
 
 ## 模型与点云
 
@@ -35,3 +46,12 @@ await map.addLayer({
 | `point-cloud` | PLY、LAS、LAZ URL 或 `{ positions, colors? }`，同样用 `coordinates` 定位 | `pointSize` 是直径，默认 2 CSS 像素。`color` 用作没有逐点颜色时的颜色。`lod: true` 随视距减少绘制的点数。 |
 
 对于内存点云，`positions` 是相对于锚点的东、北、上三个方向的米制坐标，按 XYZ 顺序展平；`colors` 可以是逐点 RGB 或 RGBA，通道值 0 到 255。读取点云文件时，L7 会把 XY 平移至文件范围中心，并以最低 Z 为基准，`coordinates` 应填该局部原点的地理位置。更多输入约定见[数据格式](/documentation/data/formats/)和[图层 API](/api/layers/)。
+
+```javascript
+await map.addLayer({
+  id: 'airplane',
+  type: 'model',
+  data: '/example-data/airplane.glb',
+  coordinates: [120.148, 30.249, 200],
+});
+```

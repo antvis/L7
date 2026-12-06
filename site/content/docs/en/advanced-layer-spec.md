@@ -34,7 +34,7 @@ const spec: LayerSpec = await response.json();
 await map.addLayer(spec);
 ```
 
-`LayerSpec` is a TypeScript type. The annotation does not validate JSON at runtime. For external input, check `id`, `type`, and the fields required by that layer before adding it. `LAYER_TYPES` lists the types supported by L7.
+`LayerSpec` is a TypeScript type. For external JSON, check `id`, `type`, and the fields required by that layer before adding it. See the [layer API](/api/layers/) for supported types.
 
 ## Choose LayerSpec or LayerConfig
 

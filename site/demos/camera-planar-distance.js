@@ -1,6 +1,5 @@
 import { Map } from '@antv/l7';
 
-// https://github.com/antvis/L7/blob/master/examples/data/indoor-3d-map.json
 const map = new Map({
   container: 'map',
   map: { type: 'simple' },

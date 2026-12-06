@@ -2,6 +2,15 @@
 
 站点、道路和行政区一般用 GeoJSON 表示。每个要素的 `geometry` 描述位置和形状，`properties` 保存名称、类别、数量等业务字段。
 
+## API 列表
+
+| API 或输入 | 用法 |
+| --- | --- |
+| [`addLayer({ data })`](#data) | 添加图层并指定数据。 |
+| [`tableFromGeoJSON`](#tablefromgeojson) | 同步转换为可复用的 `DataTable`。 |
+| [`setData`](#setdata) | 更换已添加图层的数据。 |
+| [`updateLayer`](#setdata) | 更新显隐等图层配置。 |
+
 ## 查看坐标和几何
 
 地理坐标写成 `[经度, 纬度]`，采用 WGS84 的十进制度，例如 `[120.148, 30.249]`。用 `simple` 视图时，同一个数组表示 `[x, y]` 平面坐标。详见[内置视图](/documentation/basemaps/)。
@@ -40,10 +49,54 @@ const points = {
 
 ## 从文件读取和更新
 
-支持 GeoJSON 的图层，其 `data` 可以是 `FeatureCollection`、浏览器可访问的 GeoJSON URL、内容为 UTF-8 GeoJSON 的 `Uint8Array`，或 L7 的 `DataTable`。例如把文件放在 Vite 项目的 `public/places.geojson` 后，使用 `data: '/places.geojson'`。
+### `data`
 
-用 `tableFromGeoJSON(points)` 可以提前把集合转成基于 Apache Arrow 的 `DataTable`，供多个图层复用。替换现有点图层的数据，用 `await map.setData('places', points)`。如果筛选结果为空，可将图层设为 `visible: false`，等下一批非空数据到达再显示。
+支持 GeoJSON 的图层使用 `DataInput`。示例中的 `map` 来自[快速开始](/documentation/quickstart/)，`points` 来自上面的表格转换。
 
-处理很大的数据集、照片或三维文件时，参见[数据格式](/documentation/data/formats/)。
+| 输入 | 用法 |
+| --- | --- |
+| `FeatureCollection` | 直接传入非空集合。 |
+| `string` | 可在浏览器访问的 GeoJSON URL。 |
+| `Uint8Array` | UTF-8 编码的 GeoJSON。 |
+| `DataTable` | 转换后的列存表，可供多个图层复用。 |
 
-可在[GeoJSON 转 GeoArrow 示例](/examples/geoarrow/)查看同一张表如何用于数据驱动的点样式。
+将 GeoJSON 文件放到应用的静态资源目录后，直接传文件地址。
+
+```javascript
+await map.addLayer({ id: 'from-url', type: 'point', data: '/places.geojson' });
+```
+
+已有集合或字节数据时，分别传对象或 `Uint8Array`。
+
+```javascript
+await map.addLayer({ id: 'from-object', type: 'point', data: points });
+const bytes = new TextEncoder().encode(JSON.stringify(points));
+await map.addLayer({ id: 'from-bytes', type: 'point', data: bytes });
+```
+
+### `tableFromGeoJSON`
+
+[`tableFromGeoJSON(collection)`](/api/#tablefromgeojson) 同步返回 Apache Arrow 列存表。传给接受同类几何的多个图层，可复用转换结果。
+
+```javascript
+import { tableFromGeoJSON } from '@antv/l7';
+
+const table = tableFromGeoJSON(points);
+await map.addLayer({ id: 'from-table', type: 'point', data: table });
+```
+
+### `setData`
+
+[`map.setData(id, data)`](/api/layers/#setdata) 替换已添加的配置式图层的数据。筛选结果为空时用 [`updateLayer`](/api/layers/#updatelayer) 隐藏图层，恢复数据时再显示。下面以快速开始中的 `places` 图层为例。
+
+```javascript
+const filtered = { ...points, features: points.features.filter(f => f.properties.visits >= 60) };
+if (filtered.features.length) {
+  await map.setData('places', filtered);
+  await map.updateLayer('places', { visible: true });
+} else {
+  await map.updateLayer('places', { visible: false });
+}
+```
+
+更多输入见[数据格式](/documentation/data/formats/)，完整转换流程见 [GeoJSON 转 GeoArrow 示例](/examples/geoarrow/)。

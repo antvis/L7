@@ -9,7 +9,6 @@ type Copy = {
   pages: Record<Page, string>;
   tagline: string;
   intro: string;
-  releaseBadge: string;
   release: string;
   releaseNote: string;
   quickstart: string;
@@ -32,9 +31,8 @@ export const copy: Record<Locale, Copy> = {
     pages: navigation.zh.pages,
     tagline: '地理空间数据可视化引擎',
     intro: 'AntV 开源地理空间可视化引擎。在 Web 上构建交互式地图，探索空间数据。',
-    releaseBadge: 'L7 v3 版本全新发布',
-    release: 'L7 3.0 开发预览',
-    releaseNote: '查看 L7 3.0 开发分支，了解当前进展。',
+    release: 'L7 v3 版本全新发布',
+    releaseNote: 'L7 3.0 使用 Map 管理底图、图层和组件。',
     quickstart: '快速开始',
     exploreExamples: '探索示例',
     mapTitle: '全球航线',
@@ -42,8 +40,8 @@ export const copy: Record<Locale, Copy> = {
     cards: [
       [
         'basemaps',
-        '国内地图合规',
-        '支持接入高德地图，百度地图、天地图等，方便国内项目合规的使用官方地图服务。',
+        '接入国内底图',
+        '在高德地图或天地图底图上叠加业务图层。',
       ],
       [
         'data',
@@ -77,16 +75,15 @@ export const copy: Record<Locale, Copy> = {
     codeHeading: '从第一个图层开始',
     codeIntro: '用地图容器和图层配置搭建可视化。首个示例使用内置视图绘制散点。',
     footer: ['开发者', '社区', '相关'],
-    blogIntro: 'L7 项目的版本更新与开发进展。',
-    browseSource: '浏览 v3 分支',
+    blogIntro: 'L7 版本更新。',
+    browseSource: '浏览源码',
   },
   en: {
     pages: navigation.en.pages,
     tagline: 'Geospatial Visualization Engine',
     intro: 'Build interactive maps and explore spatial data on the web with AntV’s open-source engine.',
-    releaseBadge: 'L7 v3 is here',
-    release: 'L7 3.0 Developer Preview',
-    releaseNote: 'Follow the development of L7 3.0 on GitHub.',
+    release: 'L7 v3 is here',
+    releaseNote: 'L7 3.0 uses Map to manage basemaps, layers, and components.',
     quickstart: 'Quick start',
     exploreExamples: 'Explore examples',
     mapTitle: 'Global routes',
@@ -94,8 +91,8 @@ export const copy: Record<Locale, Copy> = {
     cards: [
       [
         'basemaps',
-        'Map compliance in China',
-        'Connect to official map services like AMap, Baidu Maps, and Tianditu to help meet local compliance requirements for projects in China.',
+        'Basemaps in China',
+        'Overlay your data on AMap or Tianditu basemaps.',
       ],
       [
         'data',
@@ -129,7 +126,7 @@ export const copy: Record<Locale, Copy> = {
     codeHeading: 'Start with a single layer',
     codeIntro: 'Configure a map and add a layer. The first example plots points in a built-in view.',
     footer: ['Developers', 'Community', 'Related'],
-    blogIntro: 'Release notes and development updates from the L7 project.',
-    browseSource: 'Browse the v3 branch',
+    blogIntro: 'Release notes for L7.',
+    browseSource: 'Browse the source',
   },
 };

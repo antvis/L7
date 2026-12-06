@@ -11,6 +11,7 @@ export const exampleCategories = /** @type {const} */ (['scene', 'basemap', 'dat
  *   background: string,
  *   attribution?: string,
  *   requiresAMap?: boolean,
+ *   allowDownloads?: boolean,
  *   topic?: { zh: string, en: string },
  *   data?: { sources: [string, string][], files?: string[] },
  *   copy: Record<Locale, [string, string]>,
@@ -98,7 +99,7 @@ export const exampleCatalog = [
     topic: { zh: '三维地图与地球', en: '3D maps and globes' },
     data: {
       sources: [
-        ['L7 ModelDemo', 'https://github.com/antvis/L7/blob/bdf8bcbe70ff3ec9675d5d085ea61cf9305af8c8/examples/src/demos/layer/model.jsx'],
+        ['Data notes', '/example-data/README.md'],
         ['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary'],
       ],
       files: ['/example-data/ant.glb'],
@@ -138,7 +139,6 @@ export const exampleCatalog = [
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: {
       sources: [
-        ['L7 2.x', 'https://l7.antv.antgroup.com/zh/examples/gallery/basic/arc-circle/'],
         ['Original CSV', 'https://gw.alipayobjects.com/os/rmsportal/UEXQMifxtkQlYfChpPwT.txt'],
         ['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary'],
       ],
@@ -193,7 +193,7 @@ export const exampleCatalog = [
     id: 'floor-plan', category: 'basemap', size: [800, 500], background: '#141928',
     topic: { zh: '视图与坐标', en: 'Views and coordinates' },
     data: {
-      sources: [['L7 2.x', 'https://github.com/antvis/L7/blob/master/examples/data/indoor-3d-map.json']],
+      sources: [['Data notes', '/example-data/README.md']],
       files: ['/example-data/indoor-floor.geojson'],
     },
     copy: {

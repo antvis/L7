@@ -113,7 +113,7 @@ function detail(locale, example, source) {
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="${title}" data-example-frame style="background-color: ${example.background}"${example.attribution ? ` data-attribution="${escapeHtml(example.attribution)}"` : ''}${example.requiresAMap ? ' data-requires-amap' : ''} tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts${example.allowDownloads ? ' allow-downloads' : ''}" title="${title}" data-example-frame style="background-color: ${example.background}"${example.attribution ? ` data-attribution="${escapeHtml(example.attribution)}"` : ''}${example.requiresAMap ? ' data-requires-amap' : ''} tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">${t.loading}</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -136,10 +136,10 @@ function detail(locale, example, source) {
   </main>`;
 }
 
-function renderPage(locale, example, origin, source) {
+function renderPage(locale, example, source) {
   const t = exampleCopy[locale];
   const [title, description] = (example?.copy[locale] ?? [navigation[locale].pages.examples, t.intro]).map(escapeHtml);
-  const url = escapeHtml(origin + exampleHref(locale, example));
+  const url = escapeHtml(exampleHref(locale, example));
   return `<!doctype html>
 <html class="inner-site${example ? ' example-preview-page' : ''}" lang="${languages[locale]}">
 <head>
@@ -150,10 +150,10 @@ function renderPage(locale, example, origin, source) {
   <meta property="og:title" content="${title} · L7">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${url}">
-  ${example ? `<meta property="og:image" content="${escapeHtml(origin)}/examples/${example.id}.webp">` : ''}
+  ${example ? `<meta property="og:image" content="/examples/${example.id}.webp">` : ''}
   <link rel="icon" type="image/png" href="/l7-mark.png">
   <link vite-ignore rel="canonical" href="${url}">
-  ${locales.map((language) => `<link vite-ignore rel="alternate" hreflang="${languages[language]}" href="${escapeHtml(origin + exampleHref(language, example))}">`).join('\n  ')}
+  ${locales.map((language) => `<link vite-ignore rel="alternate" hreflang="${languages[language]}" href="${escapeHtml(exampleHref(language, example))}">`).join('\n  ')}
   <title>${title} · L7</title>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/examples.css">
@@ -185,7 +185,6 @@ function renderLegacy(locale) {
 }
 
 export function generateExamples(root) {
-  const origin = process.env.L7_SITE_URL ? new URL(process.env.L7_SITE_URL).origin : '';
   const demos = resolve(root, 'demos');
   const pages = locales.flatMap((locale) => [
     { locale, path: exampleHref(locale) },
@@ -197,10 +196,10 @@ export function generateExamples(root) {
 
   async function render({ locale, example, legacy }, watch) {
     if (legacy) return renderLegacy(locale);
-    if (!example) return renderPage(locale, null, origin);
+    if (!example) return renderPage(locale, null);
     const file = resolve(demos, example.id + '.js');
     watch?.(file);
-    return renderPage(locale, example, origin, await readFile(file, 'utf8'));
+    return renderPage(locale, example, await readFile(file, 'utf8'));
   }
 
   return {

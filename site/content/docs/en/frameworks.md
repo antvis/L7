@@ -99,3 +99,7 @@ onBeforeUnmount(() => {
 ## Update a layer when data changes
 
 Both examples give the container a height of `400px`. You should see a blue dot at the center of the canvas. When your data changes, call `map.setData('west-lake', nextData)` on the existing map. See [GeoJSON and tabular data](/documentation/data/) for the input format and the [Layer API](/api/layers/) for updates.
+
+```javascript
+await map.setData('west-lake', '/places.geojson');
+```

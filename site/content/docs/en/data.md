@@ -2,6 +2,15 @@
 
 Use GeoJSON for places, roads, and boundaries. Each feature has `geometry` for its location and shape and `properties` for fields such as names, categories, and counts.
 
+## API list
+
+| API or input | Usage |
+| --- | --- |
+| [`addLayer({ data })`](#data) | Adds a layer and supplies its data. |
+| [`tableFromGeoJSON`](#tablefromgeojson) | Synchronously builds a reusable `DataTable`. |
+| [`setData`](#setdata) | Replaces data on an existing layer. |
+| [`updateLayer`](#setdata) | Updates layer options such as visibility. |
+
 ## Check coordinates and geometry
 
 Geographic coordinates are in WGS84 decimal degrees, ordered `[longitude, latitude]`, for example `[120.148, 30.249]`. In a `simple` view, that pair is a planar `[x, y]` coordinate. See [built-in views](/documentation/basemaps/).
@@ -40,10 +49,54 @@ Use `getRadius: { field: 'visits' }` to read the raw number, or use [a scale](/d
 
 ## Load from a file and refresh data
 
-Layers that support GeoJSON accept a `FeatureCollection`, a browser-accessible GeoJSON URL, a `Uint8Array` containing UTF-8 GeoJSON, or an L7 `DataTable`. For example, put the file at `public/places.geojson` in a Vite project and use `data: '/places.geojson'`.
+### `data`
 
-Use `tableFromGeoJSON(points)` to prepare an Apache Arrow-backed `DataTable` and share it between layers. To replace the data of an existing point layer, use `await map.setData('places', points)`. If filtering produces zero features, set `visible: false` and show the layer again when you have data.
+Layers that support GeoJSON take `DataInput`. The examples use `map` from the [quick start](/documentation/quickstart/) and `points` from the row conversion above.
 
-For large datasets, imagery, or 3D files, see [data formats](/documentation/data/formats/).
+| Input | Usage |
+| --- | --- |
+| `FeatureCollection` | Pass a nonempty collection directly. |
+| `string` | A GeoJSON URL accessible from the browser. |
+| `Uint8Array` | GeoJSON encoded as UTF-8 bytes. |
+| `DataTable` | A converted columnar table that can be shared by layers. |
 
-The [GeoJSON to GeoArrow example](/examples/geoarrow/) shows how to use the resulting table to size points by a property.
+Put a GeoJSON file in the application’s static assets and pass its URL directly.
+
+```javascript
+await map.addLayer({ id: 'from-url', type: 'point', data: '/places.geojson' });
+```
+
+For an existing collection or byte data, pass the object or `Uint8Array` directly.
+
+```javascript
+await map.addLayer({ id: 'from-object', type: 'point', data: points });
+const bytes = new TextEncoder().encode(JSON.stringify(points));
+await map.addLayer({ id: 'from-bytes', type: 'point', data: bytes });
+```
+
+### `tableFromGeoJSON`
+
+[`tableFromGeoJSON(collection)`](/api/#tablefromgeojson) synchronously returns an Apache Arrow table. Share it between layers that use the same geometry.
+
+```javascript
+import { tableFromGeoJSON } from '@antv/l7';
+
+const table = tableFromGeoJSON(points);
+await map.addLayer({ id: 'from-table', type: 'point', data: table });
+```
+
+### `setData`
+
+[`map.setData(id, data)`](/api/layers/#setdata) replaces the data on an existing config-based layer. Use [`updateLayer`](/api/layers/#updatelayer) to hide an empty filter result and show the layer when data is available. This example uses the quick start’s `places` layer.
+
+```javascript
+const filtered = { ...points, features: points.features.filter(f => f.properties.visits >= 60) };
+if (filtered.features.length) {
+  await map.setData('places', filtered);
+  await map.updateLayer('places', { visible: true });
+} else {
+  await map.updateLayer('places', { visible: false });
+}
+```
+
+See [data formats](/documentation/data/formats/) for additional inputs or the [GeoJSON to GeoArrow example](/examples/geoarrow/) for the full conversion flow.

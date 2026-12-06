@@ -18,6 +18,12 @@ L7 is AntV’s geospatial visualization engine for the web. Use it to plot place
 
 To map bus stops, put their coordinates and names in [GeoJSON](/documentation/data/) and draw them with a [point layer](/documentation/layers/vector/). When a user clicks a stop, a [picking callback](/documentation/advanced/picking/) returns its name so you can show it in a [popup](/documentation/components/). You can add a basemap later.
 
+For example, load a bus stop file on an existing map.
+
+```javascript
+await map.addLayer({ id: 'bus-stops', type: 'point', data: '/bus-stops.geojson' });
+```
+
 For an existing project, see the [2.x migration guide](/documentation/migration/). Look up types, methods, and options in the [API reference](/api/).
 
-> These docs cover the L7 3.0 `Map` and configuration-based layer APIs. If your project uses `Scene`, see the [L7 2.x documentation](https://l7.antv.antgroup.com/).
+> These docs cover `Map` and configuration-based layers in L7 3.0.

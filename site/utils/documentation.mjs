@@ -8,6 +8,8 @@ import { header } from './header.mjs';
 
 const theme = 'github-light';
 const languages = ['javascript', 'typescript', 'html', 'json', 'bash', 'jsx', 'vue'];
+const siteUrl = 'https://l7.antv.vision';
+const skillRoute = '/documentation/skill/';
 const localeCopy = {
   zh: {
     lang: 'zh-CN', docs: '文档',
@@ -38,7 +40,7 @@ function copyButton(label, copied, target) {
   return `<button class="docs-copy" type="button" data-copy="${target}" data-copied="${copied}">${icons.copy}<span aria-live="polite">${label}</span></button>`;
 }
 
-function renderPage(page, chapters, highlighter, version) {
+function renderPage(page, chapters, highlighter) {
   const t = localeCopy[page.locale];
   const otherLocale = page.locale === 'zh' ? 'en' : 'zh';
   const other = localeCopy[otherLocale];
@@ -81,13 +83,15 @@ function renderPage(page, chapters, highlighter, version) {
   });
   const article = markdown.parse(page.body);
   const description = markdown.parseInline(page.description);
+  const tocLinks = toc.map(({ id, level, text }) => `<a href="#${id}"${level === 3 ? ' class="docs-toc-nested"' : ''}>${escapeHtml(text)}</a>`).join('');
   const group = groups.find(({ routes }) => routes.includes(page.route));
-  const nav = groups.map((group) => `<div class="docs-nav-group"><p>${group[page.locale]}</p>${group.routes.map((route) => {
+  const nav = groups.map((group) => `<div class="docs-nav-group"><p>${group[page.locale]}</p>${group.routes.filter((route) => route !== skillRoute).map((route) => {
     const chapter = chapters.find((item) => item.route === route);
     return `<a href="${chapter.href}"${chapter === page ? ' aria-current="page"' : ''}>${escapeHtml(chapter.title)}</a>`;
   }).join('')}</div>`).join('');
-  const index = chapters.indexOf(page);
-  const pagination = [chapters[index - 1], chapters[index + 1]].map((chapter, position) => chapter
+  const paginated = chapters.filter((chapter) => chapter === page || chapter.route !== skillRoute);
+  const index = paginated.indexOf(page);
+  const pagination = [paginated[index - 1], paginated[index + 1]].map((chapter, position) => chapter
     ? `<a href="${chapter.href}"${position ? ' class="docs-next"' : ''}><span>${position ? t.next : t.previous}</span><strong>${escapeHtml(chapter.title)}</strong></a>`
     : '<div></div>').join('');
 
@@ -99,8 +103,9 @@ function renderPage(page, chapters, highlighter, version) {
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="${escapeHtml(page.description.replaceAll('`', ''))}">
   <link rel="icon" type="image/png" href="/l7-mark.png">
-  <link vite-ignore rel="alternate" hreflang="${t.lang}" href="${page.href}">
-  <link vite-ignore rel="alternate" hreflang="${other.lang}" href="${otherHref}">
+  <link vite-ignore rel="canonical" href="${siteUrl}${page.href}">
+  <link vite-ignore rel="alternate" hreflang="${t.lang}" href="${siteUrl}${page.href}">
+  <link vite-ignore rel="alternate" hreflang="${other.lang}" href="${siteUrl}${otherHref}">
   <title>${escapeHtml(page.title)} — L7 ${t.docs}</title>
   <link rel="stylesheet" href="/docs.css">
   <script type="module" src="/utils/docs.ts"></script>
@@ -115,7 +120,7 @@ function renderPage(page, chapters, highlighter, version) {
     <aside class="docs-sidebar">
       <a class="docs-sidebar-label" href="${url('/documentation/')}"><span class="docs-book-icon" aria-hidden="true">▤</span> ${t.docs}</a>
       <nav aria-label="${t.chapters}">${nav}</nav>
-      <div class="docs-sidebar-footer"><span class="docs-status-dot"></span> L7 ${version}</div>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
     </aside>
     <main class="docs-main" id="docs-content">
       <div class="docs-page-toolbar">
@@ -124,6 +129,10 @@ function renderPage(page, chapters, highlighter, version) {
       </div>
       <h1>${escapeHtml(page.title)}</h1>
       <p class="docs-description">${description}</p>
+      ${tocLinks ? `<details class="docs-inline-toc">
+        <summary>${t.toc}</summary>
+        <nav aria-label="${t.toc}">${tocLinks}</nav>
+      </details>` : ''}
       <article class="docs-prose${page.route === '/documentation/' ? ' docs-overview' : ''}">${article}</article>
       <div class="docs-page-meta"><a href="${github}/edit/v3/${page.file}">${t.edit} <span aria-hidden="true">↗</span></a></div>
       <nav class="docs-pagination" aria-label="${t.chapters}">${pagination}</nav>
@@ -133,7 +142,7 @@ function renderPage(page, chapters, highlighter, version) {
     ${toc.length ? `<aside class="docs-toc">
       <nav aria-label="${t.toc}">
         <p><span aria-hidden="true">≡</span> ${t.toc}</p>
-        ${toc.map(({ id, level, text }) => `<a href="#${id}"${level === 3 ? ' class="docs-toc-nested"' : ''}>${escapeHtml(text)}</a>`).join('')}
+        ${tocLinks}
       </nav>
       <a class="docs-help-link" href="${github}/issues">${t.help} <span aria-hidden="true">↗</span></a>
     </aside>` : ''}
@@ -155,7 +164,6 @@ export function generateDocumentation(root) {
   const entries = new Map(pages.map((page) => [page.entry, page]));
   const routes = new Map(pages.map((page) => [page.href, page]));
   let highlighter;
-  const version = readFile(resolve(root, '../package.json'), 'utf8').then((data) => JSON.parse(data).version);
 
   async function render(page, watch) {
     const chapters = await Promise.all(pages.filter(({ locale }) => locale === page.locale).map(async (chapter) => {
@@ -166,7 +174,7 @@ export function generateDocumentation(root) {
       return { ...chapter, source, title: heading.slice(2), description, body: body.join('\n\n') };
     }));
     highlighter ??= createHighlighter({ themes: [theme], langs: languages });
-    return renderPage(chapters.find(({ href }) => href === page.href), chapters, await highlighter, await version);
+    return renderPage(chapters.find(({ href }) => href === page.href), chapters, await highlighter);
   }
 
   return {

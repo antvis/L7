@@ -34,7 +34,7 @@ const spec: LayerSpec = await response.json();
 await map.addLayer(spec);
 ```
 
-`LayerSpec` 是 TypeScript 类型，标注类型时不会校验外部 JSON。若配置来自外部输入，请在添加图层前检查 `id`、`type` 及该类型所需的字段。`LAYER_TYPES` 提供 L7 当前支持的类型列表。
+`LayerSpec` 是 TypeScript 类型。若配置来自外部 JSON，请在添加图层前检查 `id`、`type` 及该类型所需的字段。支持的类型见[图层 API](/api/layers/)。
 
 ## 选用 LayerSpec 或 LayerConfig
 

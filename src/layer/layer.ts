@@ -23,6 +23,16 @@ export interface BaseLayerOptions {
   visible?: boolean;
 }
 
+/** 图层在地图中的叠放顺序和可见范围。 */
+export interface LayerDisplayOptions {
+  /** 数值越大越靠上。默认 0，相同值按添加顺序绘制。 */
+  zIndex?: number;
+  /** 最低可见缩放级别（含）。 */
+  minVisibleZoom?: number;
+  /** 最高可见缩放级别（含）。 */
+  maxVisibleZoom?: number;
+}
+
 /** 支持要素拾取的图层配置（deck.gl pickable 语义）。 */
 export interface PickableLayerOptions extends BaseLayerOptions {
   /** 是否参与拾取，默认 false；提供事件回调时自动视为 true。 */

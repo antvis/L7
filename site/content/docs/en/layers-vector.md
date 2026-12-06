@@ -13,6 +13,12 @@ Point layers show positions, line layers connect paths, and polygon layers fill 
 
 For a route between cities, make a `LineString` with two endpoints and use `arc`. For a road traced with its actual shape, use `line`. To color districts by a value, configure a [field and scale](/documentation/layers/style/) for `getFillColor`.
 
+`routes` is a nonempty `LineString` collection. See [layer configurations](/api/layer-types/) for each type’s full options.
+
+```javascript
+await map.addLayer({ id: 'routes', type: 'arc', data: routes, getWidth: 2 });
+```
+
 ## Icons and text
 
 - `icon` accepts a single image via `iconUrl`. For a sprite atlas, use `iconAtlas`, `iconMapping`, and `getIcon`. The mapping supplies `x`, `y`, `width`, and `height` in atlas pixels for each icon name, with optional `anchorX` and `anchorY`. `getSize` specifies the on-screen icon height, defaulting to 16 pixels.

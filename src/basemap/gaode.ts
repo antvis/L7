@@ -69,6 +69,10 @@ export class GaodeCameraProvider implements CameraProvider {
     };
   }
 
+  getCanvas(): HTMLCanvasElement | undefined {
+    return this.map.getContainer().querySelector<HTMLCanvasElement>('canvas.amap-layer') ?? undefined;
+  }
+
   setCameraState(patch: Partial<CameraState>): void {
     const { longitude, latitude, zoom } = { ...this.getCameraState(), ...patch };
     const move = patch.longitude !== undefined || patch.latitude !== undefined || patch.zoom !== undefined;

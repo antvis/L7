@@ -34,6 +34,10 @@ Put your room outlines in [GeoJSON polygons](/documentation/data/) using the sam
 
 By default, `none` projects longitude to the nearest world copy. For a fixed world map, set `wrapLongitude: false` and split geometries that cross the antimeridian at ±180°. This option applies to `none`.
 
+```javascript
+const map = new Map({ container: 'map', map: { type: 'none', wrapLongitude: false } });
+```
+
 To add streets and labels, see [basemap providers](/documentation/basemaps/providers/). To set the view or convert a point to pixels, see [camera and coordinate conversion](/documentation/basemaps/camera/).
 
 Try the [floor plan](/examples/floor-plan/) and [interactive globe](/examples/globe/) examples.

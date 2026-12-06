@@ -1,4 +1,4 @@
-import { Map, TripsLayer, tableFromGeoJSON } from '@antv/l7';
+import { Map, tableFromGeoJSON } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
@@ -23,17 +23,18 @@ await map.addLayer({
   opacity: 0.7,
 });
 
-const trips = await fetch('/example-data/nyc-trips.geojson').then((response) => response.json());
+const trips = await fetch(data).then((response) => response.json());
 
-const playback = new TripsLayer(tableFromGeoJSON(trips), {
+await map.addLayer({
   id: 'playback',
+  type: 'trips',
+  data: tableFromGeoJSON(trips),
   getColor: '#bbabff',
   getWidth: 3.6,
   trailLength: 95,
   currentTime: 520,
   speed: 18,
 });
-await map.addLayer(playback);
 
 await map.addComponent({
   id: 'tools',
@@ -46,8 +47,8 @@ await map.addComponent({
       id: 'freeze',
       label: 'Freeze at 9 minutes',
       icon: 'Freeze',
-      onClick: () => playback.setTime(540),
+      onClick: () => map.updateLayer('playback', { currentTime: 540 }),
     },
-    { id: 'play', label: 'Play', icon: 'Play', onClick: () => playback.setTime() },
+    { id: 'play', label: 'Play', icon: 'Play', onClick: () => map.updateLayer('playback', { currentTime: undefined }) },
   ],
 });

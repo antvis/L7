@@ -10,7 +10,7 @@ npm run dev
 
 页面文案在 `content/index.ts`，共享页面结构在 `utils/`。首页使用当前仓库的 L7 3.0 渲染地图，引擎作为本地依赖安装在 `site/`，更新引擎源码后运行 `npm install` 重新安装。底图来自 [Natural Earth](https://www.naturalearthdata.com/)。
 
-示例目录位于 `/examples/` 和 `/zh/examples/`。每个示例在两种语言下各有一个静态页面，例如 `/examples/arcs/` 和 `/zh/examples/arcs/`。页面 HTML 包含标题、描述和完整源码。生产构建时通过 `L7_SITE_URL` 提供部署站点的域名，可生成绝对地址的 canonical、语言替代链接和分享图片地址。
+示例目录位于 `/examples/` 和 `/zh/examples/`。每个示例在两种语言下各有一个静态页面，例如 `/examples/arcs/` 和 `/zh/examples/arcs/`。页面 HTML 包含标题、描述和完整源码。
 
 示例目录默认显示全部案例，使用 `?category=scene` 直接查看场景地图。场景地图详情页提供数据来源及可下载的本地数据文件。
 

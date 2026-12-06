@@ -1,39 +1,54 @@
 # API reference
 
-Import the L7 3.0 public API from `@antv/l7`. This section lists the core entry points and TypeScript types by use.
+Import the public API from `@antv/l7`. Each entry shows its signature, return value, and minimal usage.
 
 ## Map, layers, and components
 
-| Task | Main interfaces | Reference |
-| --- | --- | --- |
-| Create a map and set the view | `Map`, `MapOptions`, `CameraState` | [Map](/api/map/) |
-| Connect a basemap or custom camera | `MapInput`, `BasemapFactory`, `CameraProvider`, `tdtStyle` | [Map](/api/map/) |
-| Add layers and update data | `Layer`, `LayerConfig`, `LayerUpdate`, `LayerDataInput` | [Layers](/api/layers/) |
-| Set styles and pick features | `AccessorValue`, `ChannelSpec`, `ScaleSpec`, `PickInfo` | [Layers](/api/layers/) |
-| Add controls, popups, and scale bars | `ControlConfig`, `PopupConfig`, `ScaleConfig` | [Components](/api/components/) |
+| API | Reference |
+| --- | --- |
+| `Map`, `MapOptions`, `MapInput`, `CameraProvider`, `tdtStyle` | [Map and camera](/api/map/) |
+| `addLayer`, `getLayer`, `updateLayer`, `setData`, `removeLayer`, `pick` | [Layer methods](/api/layers/) |
+| `*LayerConfig` | [Layer configurations](/api/layer-types/) |
+| `addComponent`, `getComponent`, `updateComponent`, `removeComponent` | [Component methods and configurations](/api/components/) |
+| `version`, `tableFromGeoJSON` | [Version](#version) and [data conversion](#tablefromgeojson) |
 
-`version` is the current library version string. `LAYER_TYPES` lists the supported layer `type` values, for example to populate a layer selector.
+### `version`
+
+`version: string`
+
+Reads the version of the loaded package. Include it when reporting a reproducible issue.
+
+```typescript
+import { version } from '@antv/l7';
+
+console.log(version);
+```
 
 ## Data types
 
-```typescript
-import { tableFromGeoJSON } from '@antv/l7';
-import type { DataInput, DataTable, FeatureCollection } from '@antv/l7';
+### `tableFromGeoJSON`
 
-const geojson: FeatureCollection = {
+`tableFromGeoJSON(collection: FeatureCollection): DataTable`
+
+Synchronously converts a non-empty `FeatureCollection` with one geometry type to an Apache Arrow table. `length` is the row count, `arrow` is the underlying table, and `geometryColumn` names the geometry column. Reuse the same table as `data` for compatible layers.
+
+```typescript
+import { tableFromGeoJSON, type FeatureCollection } from '@antv/l7';
+
+const collection: FeatureCollection = {
   type: 'FeatureCollection',
   features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [120.148, 30.249] } }],
 };
-const table: DataTable = tableFromGeoJSON(geojson);
-const input: DataInput = table;
+const table = tableFromGeoJSON(collection);
+console.log(table.length); // 1
 ```
 
-| API | Purpose |
-| --- | --- |
-| `FeatureCollection`, `Feature`, `Geometry` | Supported GeoJSON collections, features, and geometries. |
-| `DataInput` | GeoJSON collection, GeoJSON URL, UTF-8 GeoJSON bytes, or a `DataTable`. |
-| `DataTable` | Read-only `arrow`, optional `geometryColumn`, and row count `length`. |
-| `tableFromGeoJSON(collection): DataTable` | Synchronously converts a nonempty collection of one geometry type to a columnar table. |
-| `LayerSpec`, `SerializableDataInput` | Types for JSON layer configurations. See [serializable layer configurations](/documentation/advanced/layer-spec/). |
+### `DataInput`
 
-See [`src/index.ts`](https://github.com/antvis/L7/blob/v3/src/index.ts) for all public exports. To get a map running first, see the [quick start](/documentation/quickstart/).
+`DataInput` accepts a GeoJSON object, a GeoJSON URL, UTF-8 GeoJSON in a `Uint8Array`, or a `DataTable`. A `FeatureCollection` contains an array of `Feature` objects. `Geometry` supports `Point`, `LineString`, `MultiLineString`, `Polygon`, and `MultiPolygon`. See [layer configurations](/api/layer-types/) for input constraints by layer.
+
+```typescript
+import type { DataInput } from '@antv/l7';
+
+const data: DataInput = '/places.geojson';
+```

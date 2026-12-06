@@ -80,7 +80,7 @@ html[lang='zh-CN'] :is(.section-title, main h3) { font-weight: 500; letter-spaci
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: clamp(24px, 3.8vh, 38px);
+  gap: clamp(32px, 5vh, 50px);
   padding: 48px 24px;
   text-align: center;
   pointer-events: none;
@@ -106,12 +106,25 @@ html[lang='zh-CN'] :is(.section-title, main h3) { font-weight: 500; letter-spaci
 }
 .release-pill > span:last-child { color: var(--button-primary); }
 .hero h1 {
+  display: grid;
+  justify-items: center;
+  gap: clamp(12px, 2vh, 20px);
   font: 400 clamp(40px, 4vw, 58px)/1.22 Arial, Helvetica, sans-serif;
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
 html[lang='zh-CN'] .hero h1 { letter-spacing: -0.025em; }
-.hero h1 span { color: white; font-weight: 600; }
+.hero-title-line {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 26px);
+}
+.hero-version { color: white; font-weight: 600; white-space: nowrap; }
+.hero-slogan {
+  color: var(--button-primary);
+  font: 600 clamp(18px, 2.6vw, 36px)/1.4 var(--font-body);
+  letter-spacing: normal;
+}
 .hero-intro > p {
   max-width: 520px;
   color: var(--muted);
@@ -241,7 +254,7 @@ pre { overflow: auto; padding: 20px; color: #c6ddd5; font: 13px/1.7 var(--font-m
 
 @media (max-width: 767px) {
   :root { --gutter: 22px; }
-  .hero-intro { gap: 23px; padding: 48px 18px 52px; }
+  .hero-intro { gap: 30px; padding: 48px 18px 52px; }
   .hero h1 { font-size: clamp(26px, 7.6vw, 36px); line-height: 1.17; }
   .hero-intro > p { max-width: 360px; font-size: 14px; }
   .hero-intro .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(328px, 100%); gap: 8px; margin-top: 8px; }

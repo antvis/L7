@@ -1,0 +1,493 @@
+# 图层配置
+
+每个 `type` 对应一个 `*LayerConfig`。本页以 [`map.addLayer`](/api/layers/#addlayer) 为入口，按类型列出输入、选项和最简用法。
+
+## 公用选项
+
+`id` 和 `type` 必填。`opacity` 范围为 0 到 1，默认 1。`visible` 默认 `true`。`zIndex`、`minVisibleZoom`、`maxVisibleZoom` 见[显示选项](/api/layers/#layerdisplayoptions)。支持拾取的图层接受 `pickable`、`onClick` 和 `onHover`。`get*` 样式字段见[数据驱动选项](/api/layers/#accessorvalue)。
+
+示例复用[快速开始](/documentation/quickstart/)中的 `map`。使用 `/example-data/` 的示例时，将[数据文件](/examples/)放进应用的静态资源目录，并将相机移到数据范围内。瓦片模板换成应用自己的服务。
+
+| 分类 | `type` |
+| --- | --- |
+| 点线面与标注 | [`point`](#point), [`line`](#line), [`arc`](#arc), [`polygon`](#polygon), [`icon`](#icon), [`text`](#text), [`mask`](#mask) |
+| 空间聚合 | [`heatmap`](#heatmap), [`grid`](#grid), [`hexagon`](#hexagon), [`cluster`](#cluster) |
+| 影像与瓦片 | [`bitmap`](#bitmap), [`raster-tile`](#raster-tile), [`mvt`](#mvt), [`cog`](#cog) |
+| 三维图层 | [`column`](#column), [`terrain`](#terrain), [`model`](#model), [`point-cloud`](#point-cloud) |
+| 轨迹与风场 | [`trips`](#trips), [`wind`](#wind) |
+
+## 点线面与标注
+
+参见[点线面与标注指南](/documentation/layers/vector/)。
+
+### `point`
+
+`PointLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point` 的 `DataInput`。 |
+| `getRadius` | 半径，CSS 像素。默认 5。 |
+| `getFillColor` | 填充色，默认 `#3873d9`。 |
+
+```typescript
+await map.addLayer({
+  id: 'point-example',
+  type: 'point',
+  data: '/example-data/cities.geojson',
+  getRadius: 6,
+});
+```
+
+### `line`
+
+`LineLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`LineString` 或 `MultiLineString`。 |
+| `getWidth` | 线宽，CSS 像素。默认 1。 |
+| `getColor` | 线色，默认 `#1890ff`。 |
+
+```typescript
+await map.addLayer({
+  id: 'line-example',
+  type: 'line',
+  data: '/example-data/rivers.geojson',
+  getWidth: 2,
+});
+```
+
+### `arc`
+
+`ArcLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`LineString` 或 `MultiLineString`，相邻点通过大圆路径连接。 |
+| `getWidth` | 同 [`line`](#line)，默认 1 CSS 像素。 |
+| `getColor` | 同 [`line`](#line)，默认 `#1890ff`。 |
+
+```typescript
+await map.addLayer({
+  id: 'arc-example',
+  type: 'arc',
+  data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
+});
+```
+
+### `polygon`
+
+`PolygonLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Polygon` 或 `MultiPolygon`。 |
+| `getFillColor` | 填充色，默认 `#1890ff`。 |
+| `getElevation` | 挤出高度，单位为米，默认 0。 |
+| `extruded` | 是否绘制顶面与侧墙。提供 `getElevation` 时默认开启。 |
+
+```typescript
+await map.addLayer({
+  id: 'polygon-example',
+  type: 'polygon',
+  data: '/example-data/countries.geojson',
+  getFillColor: '#65a98d',
+});
+```
+
+### `icon`
+
+`IconLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point`。 |
+| `iconUrl` | 单图标 URL，与 `iconAtlas` 二选一。 |
+| `iconAtlas` | 雪碧图 URL，需配合非空 `iconMapping`。 |
+| `iconMapping` | 每项含 `x`、`y`、`width`、`height`，可选 `anchorX`、`anchorY`，单位为像素。 |
+| `getIcon` | 选择映射键，默认使用第一项。 |
+| `getSize` | 图标显示高度，默认 16 CSS 像素。 |
+| `getColor` | 乘色，默认白色。 |
+
+```typescript
+await map.addLayer({
+  id: 'icon-example',
+  type: 'icon',
+  data: '/example-data/airports.geojson',
+  iconUrl: '/example-data/airport-icon.png',
+});
+```
+
+### `text`
+
+`TextLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point`。 |
+| `getText` | 必填，返回标签字符串。 |
+| `getSize` | 字号，默认 14 CSS 像素。 |
+| `fontFamily` | 字体族，默认 `sans-serif`。 |
+| `fontWeight` | 字重，默认 `normal`。 |
+| `getColor` | 文字颜色，默认 `#333333`。 |
+| `outlineColor` | 描边颜色，默认透明。 |
+
+```typescript
+await map.addLayer({
+  id: 'text-example',
+  type: 'text',
+  data: '/example-data/cities.geojson',
+  getText: { field: 'name' },
+});
+```
+
+### `mask`
+
+`MaskLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Polygon` 或 `MultiPolygon`。 |
+| `targetIds` | 要裁剪的图层 ID 数组。省略时在区域外绘制暗幕。 |
+| `clipMode` | 保留 `inside`（默认）或 `outside`。 |
+| `color` | 暗幕颜色，默认 `#00000080`。 |
+
+```typescript
+await map.addLayer({
+  id: 'mask-example',
+  type: 'mask',
+  data: '/example-data/countries.geojson',
+});
+```
+
+## 空间聚合
+
+参见[空间聚合指南](/documentation/layers/aggregation/)。
+
+### `heatmap`
+
+`HeatmapLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point`。 |
+| `radiusPixels` | 热力点半径，默认 30 CSS 像素。 |
+| `intensity` | 密度强度，默认 0.05。 |
+| `getWeight` | 点权重，默认 1。 |
+| `colorRange` | 由低到高的颜色数组，默认从透明过渡到蓝、青、绿、黄、红。 |
+
+```typescript
+await map.addLayer({
+  id: 'heatmap-example',
+  type: 'heatmap',
+  data: '/example-data/cities.geojson',
+  radiusPixels: 25,
+});
+```
+
+### `grid`
+
+`GridLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point`。 |
+| `cellSizeMeters` | 墨卡托米制边长，默认 50000。 |
+| `getWeight` | 原始点权重，默认 1。 |
+| `getFillColor` | 按单元格 `count`、`weightSum` 取色，默认 `#1890ff`。 |
+
+```typescript
+await map.addLayer({
+  id: 'grid-example',
+  type: 'grid',
+  data: '/example-data/cities.geojson',
+  cellSizeMeters: 100000,
+});
+```
+
+### `hexagon`
+
+`HexagonLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point`。 |
+| `radiusMeters` | 墨卡托米制外接圆半径，默认 50000。 |
+| `getWeight` | 同 [`grid`](#grid)，默认 1。 |
+| `getFillColor` | 同 [`grid`](#grid)，默认 `#1890ff`。 |
+
+```typescript
+await map.addLayer({
+  id: 'hexagon-example',
+  type: 'hexagon',
+  data: '/example-data/cities.geojson',
+  radiusMeters: 100000,
+});
+```
+
+### `cluster`
+
+`ClusterLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point`。 |
+| `clusterRadiusPixels` | 基于 512 像素瓦片网格，默认 40。 |
+| `minPoints` | 构成一个簇的最少点数，默认 2。 |
+| `maxZoom` | 聚类的最高级别，默认 16。 |
+| `getRadius` | 点半径，默认 5 CSS 像素，可读取 `isCluster` 或 `pointCount`。 |
+| `getFillColor` | 填充色，默认 `#3873d9`，可读取同样的字段。 |
+
+```typescript
+await map.addLayer({
+  id: 'cluster-example',
+  type: 'cluster',
+  data: '/example-data/cities.geojson',
+  clusterRadiusPixels: 50,
+});
+```
+
+## 影像与瓦片
+
+参见[影像与瓦片指南](/documentation/layers/imagery/)。
+
+### `bitmap`
+
+`BitmapLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `image` | 必填。图片 URL 或 data URL。 |
+| `bounds` | 必填。`[西, 南, 东, 北]` 或具名四角 `topLeft`、`topRight`、`bottomRight`、`bottomLeft`。 |
+
+```typescript
+await map.addLayer({
+  id: 'bitmap-example',
+  type: 'bitmap',
+  image: '/example-data/alps-relief.png',
+  bounds: [6.6796875, 45.583289756, 7.03125, 46.073230625],
+});
+```
+
+### `raster-tile`
+
+`RasterTileLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。含 `{z}`、`{x}`、`{y}` 的 XYZ URL 模板或多模板数组。 |
+| `minZoom` | 最低瓦片级别，默认 0。低于此级别时不加载。 |
+| `maxZoom` | 最高瓦片级别，默认 20。地图继续放大时可显示该级别的瓦片。 |
+| `maxCacheSize` | 缓存瓦片数，默认 128。 |
+
+```typescript
+await map.addLayer({
+  id: 'raster-tile-example',
+  type: 'raster-tile',
+  data: '/tiles/{z}/{x}/{y}.png',
+});
+```
+
+### `mvt`
+
+`MvtLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。XYZ PBF URL 模板。 |
+| `sourceLayer` | 源图层名称或数组，默认包含全部。 |
+| `minZoom` | 最低瓦片级别，默认 0。 |
+| `maxZoom` | 最高瓦片级别，默认 20。 |
+| `maxCacheSize` | 缓存瓦片数，默认 64。 |
+| `getPointRadius` | 点半径，默认 3 CSS 像素。 |
+| `getPointColor` | 点颜色，默认 `#3873d9`。 |
+| `getLineWidth` | 线宽，默认 1 CSS 像素。 |
+| `getLineColor` | 线色，默认 `#667788`。 |
+| `getFillColor` | 面填充色，默认 `#6f8faf`。 |
+
+```typescript
+await map.addLayer({
+  id: 'mvt-example',
+  type: 'mvt',
+  data: '/tiles/{z}/{x}/{y}.pbf',
+  sourceLayer: 'roads',
+  getLineColor: '#45748b',
+});
+```
+
+### `cog`
+
+`CogLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。WGS84 COG URL、`CogImageData` 或 `CogRasterData`。内存格式都带 `bounds`、`width`、`height`，分别提供 RGBA 字节 `pixels` 或 `bands`。 |
+| `maxSize` | URL 解码尺寸的最长边，默认 2048 像素。 |
+| `bounds` | 覆盖显示范围，顺序为 `[西, 南, 东, 北]`。 |
+| `analysis` | 执行波段运算。参数和输出见 [`queryPixel`](#querypixel)。 |
+
+```typescript
+await map.addLayer({
+  id: 'cog-example',
+  type: 'cog',
+  data: '/example-data/alps-relief.tif',
+});
+```
+
+### `queryPixel`
+
+`layer.queryPixel(coordinates: [number, number]): CogPixel | null`
+
+`analysis` 可指定 `band` 或双波段运算 `add`、`subtract`、`multiply`、`divide`、`normalizedDifference`。`bands` 为从 0 开始的索引数组。`domain` 默认 `[-1, 1]`（归一化差值）或 `[0, 255]`（其他）。
+
+用地图坐标查解码后的像元。返回从 0 开始的 `column`、`row` 和字节 `rgba`。开启分析时还返回原始 `bands` 与运算结果 `value`。范围外返回 `null`。无效像元的 `value` 为 `null`。
+
+```typescript
+const raster = await map.addLayer({
+  id: 'ndvi',
+  type: 'cog',
+  data: '/example-data/landsat-8-vegetation.tif',
+  analysis: { operation: 'normalizedDifference', bands: [2, 1] },
+});
+console.log(raster.queryPixel([130.565, 47.004])?.value);
+```
+
+## 三维图层
+
+参见[三维图层指南](/documentation/layers/3d/)。
+
+### `column`
+
+`ColumnLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point`。 |
+| `getElevation` | 方柱高度，默认 100 米。 |
+| `getRadius` | 方柱半宽，默认 50 米。 |
+| `getFillColor` | 填充色，默认 `#1890ff`。 |
+
+```typescript
+await map.addLayer({
+  id: 'column-example',
+  type: 'column',
+  data: '/example-data/cities.geojson',
+  getElevation: 5000,
+});
+```
+
+### `terrain`
+
+`TerrainLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。WGS84 DEM COG URL 或含 `bounds`、`width`、`height`、米制 `elevations` 的 `TerrainData`。 |
+| `elevationScale` | 高程倍率，默认 1。 |
+| `maxSize` | COG 长边采样上限，默认 128。 |
+| `image` | 贴图 URL 或含 `width`、`height`、RGBA `pixels` 的 `TerrainImageData`。 |
+| `color` | 无贴图时的颜色，默认 `#6c9f5d`。 |
+
+```typescript
+await map.addLayer({
+  id: 'terrain-example',
+  type: 'terrain',
+  data: '/example-data/alps-dem.tif',
+  image: '/example-data/alps-relief.png',
+});
+```
+
+### `model`
+
+`ModelLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。glTF 或 GLB URL，或含 `primitives` 的 `ModelData`。每个网格含 `positions`，可选 `indices`、`color`。 |
+| `coordinates` | 必填。`[经度, 纬度, 高度?]`，高度为米。 |
+| `scale` | 默认每模型单位对应 1 米，可按 XYZ 指定。 |
+| `rotation` | 模型 XYZ 轴的旋转度数，默认都为 0。 |
+| `color` | 乘色，默认白色。 |
+| `animation` | 按名称循环播放 glTF 动画。 |
+
+```typescript
+await map.addLayer({
+  id: 'model-example',
+  type: 'model',
+  data: '/example-data/airplane.glb',
+  coordinates: [120.148, 30.249],
+});
+```
+
+### `point-cloud`
+
+`PointCloudLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。PLY、LAS、LAZ URL 或 `PointCloudData`。内存 `positions` 是东、北、上三轴米制坐标，`colors` 是可选的逐点 RGB 或 RGBA 字节。 |
+| `coordinates` | 必填。局部原点的 `[经度, 纬度, 高度?]`。 |
+| `pointSize` | 点直径，默认 2 CSS 像素。 |
+| `color` | 无逐点颜色时使用，默认 `#61dafb`。 |
+| `lod` | 随视距减少绘制点数，默认 `false`。 |
+
+```typescript
+await map.addLayer({
+  id: 'point-cloud-example',
+  type: 'point-cloud',
+  data: '/example-data/alps-cloud.ply',
+  coordinates: [6.855, 45.828],
+});
+```
+
+## 轨迹与风场
+
+参见[轨迹与风场指南](/documentation/layers/animation/)。
+
+### `trips`
+
+`TripsLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`LineString`。 |
+| `getTimestamps` | 默认读取按时间递增的 `timestamps` 数组，每个坐标对应一个值。 |
+| `getWidth` | 线宽，默认 2 CSS 像素。 |
+| `getColor` | 线色，默认 `#47a3ff`。 |
+| `trailLength` | 尾迹长度，与时间戳同单位，默认总时长的 20%。 |
+| `speed` | 每秒推进的时间单位，默认 1。 |
+| `currentTime` | 固定在指定时间，省略时循环播放。 |
+
+```typescript
+await map.addLayer({
+  id: 'trips-example',
+  type: 'trips',
+  data: '/example-data/nyc-trips.geojson',
+  speed: 2,
+});
+```
+
+### `wind`
+
+`WindLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。经纬度网格 `Point` 样本。 |
+| `getU` | 东向风速，单位 m/s，默认读取 `u`。 |
+| `getV` | 北向风速，单位 m/s，默认读取 `v`。 |
+| `getSize` | 粒子宽度，默认 2 CSS 像素。 |
+| `getColor` | 粒子颜色，默认 `#47a3ff`。 |
+| `speedFactor` | 模拟时间倍率，默认 10000。 |
+| `trailLengthPixels` | 粒子尾迹长度，默认 12 CSS 像素。 |
+| `particleCount` | 粒子数量，默认 1200。 |
+
+```typescript
+await map.addLayer({
+  id: 'wind-example',
+  type: 'wind',
+  data: '/example-data/wind-pacific.geojson',
+  particleCount: 800,
+});
+```

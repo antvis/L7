@@ -1,55 +1,144 @@
 # 图层 API
 
-`Map` 接受配置式 `LayerConfig`，也接受实现了 `Layer` 接口的实例。
+通过 `Map` 添加、更新、移除和拾取图层。本页示例复用[快速开始](/documentation/quickstart/)中的 `map` 和点集合，后者在这里称为 `points`。
 
 ## Map 上的图层方法
 
-| 方法 | 返回值 | 行为 |
-| --- | --- | --- |
-| `addLayer(configOrLayer)` | `Promise<Layer>` | 等待地图就绪后构建。ID 重复或构建失败时拒绝。 |
-| `getLayer(id)` | `Layer` 或 `undefined` | 查找当前图层实例。 |
-| `updateLayer(id, patch: LayerUpdate)` | `Promise<Layer>` | 浅合并配置并重建，在原位置替换。`id`、`type` 保持不变。 |
-| `setData(id, data: LayerDataInput)` | `Promise<Layer>` | 更新配置的 `data`。输入要与目标图层类型匹配。 |
-| `removeLayer(id)` | `boolean` | 删除并销毁图层。不存在时返回 `false`。 |
-| `pick(pixel)` | `PickInfo` 或 `null` | 用物理像素取得可见、可拾取图层的首个命中。 |
+| 方法 | 用途 |
+| --- | --- |
+| [`addLayer`](#addlayer) | 构建并添加图层 |
+| [`getLayer`](#getlayer) | 按 ID 查找图层 |
+| [`updateLayer`](#updatelayer) | 更新图层配置 |
+| [`setData`](#setdata) | 替换图层数据 |
+| [`removeLayer`](#removelayer) | 移除图层 |
+| [`pick`](#pick) | 按画布像素拾取 |
 
-`updateLayer`、`setData` 用于配置式图层。更新实例式图层时，移除旧实例并重新添加。图层的添加和更新任务按调用顺序处理。
+### `addLayer`
+
+`map.addLayer(configOrLayer: LayerConfig | Layer, display?: LayerDisplayOptions): Promise<Layer>`
+
+等待地图初始化，按调用顺序构建图层。`id` 必须唯一。第二个参数的显示选项优先于配置中的同名字段。图层构建失败时 Promise 拒绝。传入 `CogLayerConfig` 时，返回的类型还包含 [`queryPixel`](/api/layer-types/#querypixel)。
+
+```typescript
+await map.addLayer({ id: 'places', type: 'point', data: points }, { zIndex: 10 });
+```
+
+### `getLayer`
+
+`map.getLayer(id: string): Layer | undefined`
+
+按 ID 返回当前图层实例。图层还未添加完成或已移除时返回 `undefined`。
+
+```typescript
+const visible = map.getLayer('places')?.visible;
+```
+
+### `updateLayer`
+
+`map.updateLayer(id: string, patch: LayerUpdate): Promise<Layer>`
+
+浅合并配置，保留 `id` 和 `type`。嵌套字段传入完整的新值。一般先构建新图层，成功后在原位置替换旧实例。只更新 `zIndex`、`minVisibleZoom` 或 `maxVisibleZoom` 时直接更新，配置式和实例式图层都支持。ID 不存在或更新失败时 Promise 拒绝。
+
+```typescript
+const layer = await map.updateLayer('places', { getRadius: 12 });
+```
+
+### `setData`
+
+`map.setData(id: string, data: LayerDataInput): Promise<Layer>`
+
+替换配置式图层的 `data` 并返回更新后的图层。数据类型由图层决定，例如点图层可用 `DataInput`，矢量瓦片用 URL 模板。`bitmap` 使用 `updateLayer(id, { image })` 替换影像。
+
+```typescript
+await map.setData('places', '/example-data/cities.geojson');
+```
+
+### `removeLayer`
+
+`map.removeLayer(id: string): boolean`
+
+按 ID 移除并销毁已添加的图层。找到时返回 `true`，ID 不存在时返回 `false`。
+
+```typescript
+const removed = map.removeLayer('places');
+```
+
+### `pick`
+
+`map.pick(pixel: [number, number]): PickInfo | null`
+
+使用相对于画布左上角的物理像素，从叠放顶层向下找首个可见、可拾取且位于遮罩范围内的命中。`PickInfo` 包含 `layer`、`featureIndex`、`x`、`y` 和可能为 `null` 的 `properties`。无命中时返回 `null`。
+
+```typescript
+await map.addLayer({ id: 'pickable-places', type: 'point', data: points, pickable: true });
+const pixel = map.project([120.148, 30.249]);
+if (pixel) {
+  const dpr = window.devicePixelRatio || 1;
+  console.log(map.pick([pixel[0] * dpr, pixel[1] * dpr])?.properties);
+}
+```
 
 ## 从 type 查找选项
 
-配置式 API 的每个 `type` 都有对应的 `*LayerConfig` 类型。实例构造器使用对应的 `*Options`。下面的表格列出时常需要查询的类型和选项说明。
+`LayerConfig` 是各图层配置的联合类型。每个配置需要唯一 `id` 和 `type`。数据、样式字段和示例见[各类图层配置](/api/layer-types/)。
 
-| `type` | 实例 / 构造选项 | 配置详解 |
-| --- | --- | --- |
-| `point`、`line`、`arc`、`polygon` | `PointLayer` / `PointOptions`、`LineLayer` / `LineOptions`、`ArcLayer` / `ArcOptions`、`PolygonLayer` / `PolygonOptions` | [点线面](/documentation/layers/vector/) |
-| `icon`、`text`、`mask` | `IconLayer` / `IconOptions`、`TextLayer` / `TextOptions`、`MaskLayer` / `MaskOptions` | [标注和遮罩](/documentation/layers/vector/) |
-| `heatmap`、`grid`、`hexagon`、`cluster` | `HeatmapLayer` / `HeatmapOptions`、`GridLayer` / `GridOptions`、`HexagonLayer` / `HexagonOptions`、`ClusterLayer` / `ClusterOptions` | [空间聚合](/documentation/layers/aggregation/) |
-| `bitmap`、`raster-tile`、`mvt`、`cog` | `BitmapLayer` / `BitmapOptions`、`RasterTileLayer` / `RasterTileOptions`、`MvtLayer` / `MvtOptions`、`CogLayer` / `CogOptions` | [影像与瓦片](/documentation/layers/imagery/) |
-| `column`、`terrain`、`model`、`point-cloud` | `ColumnLayer` / `ColumnOptions`、`TerrainLayer` / `TerrainOptions`、`ModelLayer` / `ModelOptions`、`PointCloudLayer` / `PointCloudOptions` | [三维图层](/documentation/layers/3d/) |
-| `trips`、`wind` | `TripsLayer` / `TripsOptions`、`WindLayer` / `WindOptions` | [轨迹与风场](/documentation/layers/animation/) |
+### `LayerDisplayOptions`
 
-`BaseLayerOptions` 包含 `id`、`opacity` 和 `visible`。`PickableLayerOptions` 还包含 `pickable`、`onHover` 和 `onClick`。可映射的属性使用 `AccessorValue<T>`，即常量、函数或 `ChannelSpec<T>`。可保存到 JSON 的配置使用 [`LayerSpec`](/documentation/advanced/layer-spec/)。
+| 字段 | 用法 |
+| --- | --- |
+| `zIndex` | 默认 0，越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | 最低可见级别，包含端点。省略表示无下限。 |
+| `maxVisibleZoom` | 最高可见级别，包含端点。省略表示无上限。 |
 
-## 实例式 API 和自定义图层
+绘制、遮罩与拾取使用同一可见范围。瓦片配置中的 `minZoom` 和 `maxZoom` 用于选择瓦片层级。
 
 ```typescript
-import { PointLayer, tableFromGeoJSON } from '@antv/l7';
-
-const layer = new PointLayer(tableFromGeoJSON(points), {
-  id: 'point-instance',
-  getFillColor: '#1677ff',
-  getRadius: 8,
-});
-await map.addLayer(layer);
+await map.updateLayer('places', { zIndex: 10, minVisibleZoom: 6, maxVisibleZoom: 18 });
 ```
 
-示例中的 `points` 为[点集合](/documentation/data/)。自定义 `Layer` 时，提供 `id`、`visible`、`pickable` 及以下方法：
+### `AccessorValue`
 
-| 方法 | 调用时机 |
+图层的 `getRadius`、`getFillColor` 等字段可接收常量、`({ properties, index }) => value` 函数，或由 `field`、`scale`、`fallback` 组成的 `ChannelSpec`。颜色用十六进制字符串或 0 到 1 的 RGBA 元组。比例尺支持 `identity`、`linear`、`sqrt`、`log`、`quantize`、`threshold`、`ordinal`。详见[数据驱动样式](/documentation/layers/style/)。
+
+```typescript
+await map.updateLayer('places', { getRadius: { field: 'radius', fallback: 5 } });
+```
+
+### `LayerSpec`
+
+`LayerSpec` 用于 JSON 配置，可保存常量和字段映射。运行时函数、事件回调和 `DataTable` 使用 `LayerConfig`。外部 JSON 需要应用校验后再传给 `addLayer`。参见[可序列化图层](/documentation/advanced/layer-spec/)。
+
+```typescript
+import type { LayerSpec } from '@antv/l7';
+
+const spec: LayerSpec = { id: 'saved-places', type: 'point', data: '/places.geojson' };
+const json = JSON.stringify(spec);
+```
+
+## 自定义图层
+
+`Layer` 接口需要 `id`、`visible`、`pickable` 和下面的方法。通过 `map.addLayer(layer)` 注册实例，由地图调用生命周期方法。
+
+| 成员 | 用法 |
 | --- | --- |
-| `build(device, signal?, viewport?)` | 添加图层时分配 GPU 资源，可以是异步方法。用 `signal` 中止尚未完成的资源加载。 |
-| `draw(renderPass, viewport)` | 每次地图重绘时提交图层绘制。 |
-| `pick(pixel, viewport)` | 返回命中索引或 `null`。如当前不支持拾取，返回 `null`。 |
-| `destroy()` | 图层移除或地图销毁时释放资源。 |
+| `build(device, signal?, viewport?)` | 分配 GPU 资源。可返回 Promise，使用 `signal` 中止资源加载。 |
+| `draw(renderPass, viewport)` | 每次重绘时提交绘制。 |
+| `pick(pixel, viewport)` | 返回命中索引，无命中时返回 `null`。 |
+| `destroy()` | 释放图层资源。 |
+| `getFeatureProperties?(index)` | 为拾取结果提供派生属性。 |
+| `needsRedraw?` | 异步资源就绪后设为 `true`，由渲染循环消费。 |
 
-异步资源更新后可以将 `needsRedraw` 设为 `true`。需要给命中项提供聚合值等派生属性时，实现 `getFeatureProperties(index)`。参见 [Layer 接口定义](https://github.com/antvis/L7/blob/v3/src/layer/layer.ts)。
+```typescript
+import type { Layer } from '@antv/l7';
+
+const layer: Layer = {
+  id: 'custom',
+  visible: true,
+  pickable: false,
+  build() {},
+  draw() {},
+  pick: () => null,
+  destroy() {},
+};
+await map.addLayer(layer);
+```

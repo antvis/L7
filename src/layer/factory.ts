@@ -1,4 +1,4 @@
-import type { Layer } from './layer';
+import type { Layer, LayerDisplayOptions } from './layer';
 import { PointLayer, type PointOptions } from './point';
 import { LineLayer, type LineOptions } from './line';
 import { ArcLayer, type ArcOptions } from './arc';
@@ -37,7 +37,7 @@ import {
 } from '../source';
 import type { ColorValue, SerializableAccessorValue } from './utils';
 
-interface IdentifiedLayerConfig {
+interface IdentifiedLayerConfig extends LayerDisplayOptions {
   /** 配置式 API 中必填，保证 AI、更新与事件绑定都有稳定引用。 */
   id: string;
 }

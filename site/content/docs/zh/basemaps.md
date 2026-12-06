@@ -34,6 +34,10 @@ map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
 
 `none` 默认把经度投影到离视图中心最近的世界副本，便于跨越 ±180°。若要画一张固定世界范围的地图，设置 `wrapLongitude: false`，并在日期变更线处拆分跨线几何。此选项用于 `none`。
 
+```javascript
+const map = new Map({ container: 'map', map: { type: 'none', wrapLongitude: false } });
+```
+
 需要道路和地名时，继续看[接入底图服务](/documentation/basemaps/providers/)。设置初始视野、将点位换算成像素，参见[相机与坐标转换](/documentation/basemaps/camera/)。
 
 对应的在线示例见[平面坐标系](/examples/floor-plan/)和[交互式地球](/examples/globe/)。

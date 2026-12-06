@@ -13,6 +13,12 @@
 
 绘制城市之间的航线时，用两个端点构成一条 `LineString`，然后选择 `arc`。绘制按实际形状采样的道路时，通常用 `line`。行政区着色可以给 `getFillColor` 配置[字段与比例尺](/documentation/layers/style/)。
 
+这里的 `routes` 是非空的 `LineString` 集合。各类型的完整用法见[图层配置](/api/layer-types/)。
+
+```javascript
+await map.addLayer({ id: 'routes', type: 'arc', data: routes, getWidth: 2 });
+```
+
 ## 图标与文字
 
 - `icon` 接受 `iconUrl` 作为单图标地址。使用雪碧图时，填写 `iconAtlas`、`iconMapping` 和 `getIcon`。`iconMapping` 给每个名称提供 `x`、`y`、`width`、`height` 像素区域和可选的 `anchorX`、`anchorY`。`getSize` 控制屏幕上的图标高度，默认 16 像素。

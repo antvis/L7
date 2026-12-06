@@ -1,2 +1,2 @@
-export { CogLayer, type CogOptions } from './cog-layer';
-export type { CogImageData } from '../utils/cog';
+export { CogLayer, type CogOptions, type CogPixel } from './cog-layer';
+export type { CogImageData, CogRasterData, RasterAnalysis } from '../utils';

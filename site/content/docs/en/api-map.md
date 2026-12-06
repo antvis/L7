@@ -1,44 +1,258 @@
 # Map
 
-`Map` manages the viewport, layers, and components in a render container. Import `Map` from `@antv/l7` and call `new Map(options)`.
+Import `Map` from `@antv/l7` to manage a basemap, camera, layers, and components in an existing HTML container.
 
 ## MapOptions
 
-| Field | Type | Description |
-| --- | --- | --- |
-| `container` | Container ID or `HTMLElement` | Supply this with a built-in view, factory, or `CameraProvider`. With an SDK instance, L7 gets the container from the instance. |
-| `map` | `MapInput` | A `StandaloneBasemap`, `BasemapFactory`, SDK instance, or `CameraProvider`. Defaults to the `none` view. |
+| Field | Usage |
+| --- | --- |
+| `container?: string \| HTMLElement` | A container ID or DOM element. Required unless you pass an existing basemap SDK instance. |
+| `map?: MapInput` | A built-in view, basemap factory, external SDK instance, or `CameraProvider`. Defaults to `none`. |
 
-`StandaloneBasemap` selects `none`, `simple`, or `globe` via `type`, with optional `center`, `zoom`, `bearing`, and `pitch`. `NoneBasemap` also accepts `wrapLongitude`. A `BasemapFactory` takes the container `HTMLElement` and returns a `BasemapInstance` or a promise of one. The instance has the shape of a `MapLibreInstance` or a `GaodeInstance`. See [basemaps](/documentation/basemaps/).
+`new Map(options)` returns the instance synchronously. The page needs a `#map` element with a height.
+
+```typescript
+import { Map } from '@antv/l7';
+
+const map = new Map({
+  container: 'map',
+  map: { type: 'none', center: [120.148, 30.249], zoom: 12 },
+});
+```
+
+`StandaloneBasemap` supports `none`, `simple`, and `globe`, with `center`, `zoom`, `bearing`, and `pitch` options. `NoneBasemap` also accepts `wrapLongitude`, which defaults to `true`. A `BasemapFactory` receives the container and returns a `BasemapInstance` (`MapLibreInstance` or `GaodeInstance`) synchronously or asynchronously. See [basemap providers](/documentation/basemaps/providers/).
+
+| API | Reference |
+| --- | --- |
+| `ready`, `instance`, `getContainer`, `destroy` | [Instance lifecycle](#instance-lifecycle) |
+| `exportImage` | [Export a map](#export-a-map) |
+| `getCamera`, `setCamera`, `getCenter`, `setCenter`, `getZoom`, `setZoom`, `getBearing`, `setBearing`, `getPitch`, `setPitch`, `fitBounds`, `project`, `unproject` | [Camera and coordinates](#camera-and-coordinates) |
+| `addLayer`, `getLayer`, `updateLayer`, `setData`, `removeLayer`, `pick` | [Layer API](/api/layers/) |
+| `addComponent`, `getComponent`, `updateComponent`, `removeComponent` | [Component API](/api/components/) |
 
 ## Instance lifecycle
 
-| Member | Returns | Description |
-| --- | --- | --- |
-| `ready` | `Promise<void>` | Resolves when the adapter, renderer, and viewport are initialized. |
-| `instance` | `unknown` | The external SDK instance after readiness. For a built-in view or custom `CameraProvider` it is `null`. |
-| `getContainer()` | `HTMLElement` | Returns the map container. |
-| `destroy()` | `void` | Releases the L7 canvas, layers, components, listeners, and rendering resources. The application owns SDK instance teardown. |
+### `ready`
 
-See the [layer API](/api/layers/) and [component API](/api/components/) for their respective methods.
+`map.ready: Promise<void>`
+
+Resolves after the camera, renderer, and viewport are initialized, and rejects if initialization fails. Await it before calling camera methods. `addLayer` and `addComponent` already wait for it.
+
+```typescript
+await map.ready;
+```
+
+### `instance`
+
+`map.instance: unknown`
+
+Read the supplied basemap SDK instance after initialization. Built-in views and custom camera providers return `null`.
+
+```typescript
+await map.ready;
+console.log(map.instance);
+```
+
+### `getContainer`
+
+`map.getContainer(): HTMLElement`
+
+Returns the map container and can be called immediately after construction. With an external basemap instance, returns its container.
+
+```typescript
+const container = map.getContainer();
+```
+
+### `destroy`
+
+`map.destroy(): void`
+
+Releases L7 layers, components, canvases, and listeners. The application manages external SDK instances and camera providers it supplies.
+
+```typescript
+map.destroy();
+```
+
+## Export a map
+
+### `exportImage`
+
+`map.exportImage(): Promise<Blob>`
+
+Returns a PNG at device-pixel resolution, composited from the basemap canvas and visible layers. Wait for the basemap and tiles to load first. DOM controls and popups stay on the page. Mapbox GL requires `preserveDrawingBuffer`. AMap and custom camera providers need a readable canvas. See the [PNG export example](/examples/map-export-png/).
+
+```typescript
+const png = await map.exportImage();
+console.log(png.type); // image/png
+```
 
 ## Camera and coordinates
 
-| Member | Description |
-| --- | --- |
-| `getCamera(): CameraState` | Reads `longitude`, `latitude`, `zoom`, `bearing`, and `pitch`. |
-| `setCamera(patch: Partial<CameraState>): void` | Updates the supplied camera fields. |
-| `getCenter()` / `setCenter(center)` | Read or write the coordinate pair. For a planar view it is `[x, y]`. |
-| `getZoom()` / `setZoom(zoom)` | Read or write the zoom level. |
-| `getBearing()` / `setBearing(bearing)` | Read or write the bearing angle in degrees. |
-| `getPitch()` / `setPitch(pitch)` | Read or write the pitch angle in degrees. |
-| `fitBounds(bounds, options?)` | Fits a southwest and northeast pair. `options.padding` leaves CSS pixels along each edge and defaults to 0. |
-| `project(coordinates)` / `unproject(pixel)` | Convert between map coordinates and container-relative CSS pixels. Return `null` if the viewport is unavailable or globe projection is invalid. |
+First await `map.ready`. `project` and `unproject` use CSS pixels. [Picking](/api/layers/#pick) uses physical pixels.
 
-Await `ready` before reading or writing the camera. See [camera and coordinate conversion](/documentation/basemaps/camera/) for examples.
+### `getCamera`
+
+`map.getCamera(): CameraState`
+
+Reads `longitude`, `latitude`, `zoom`, `bearing` and `pitch`. Angles are in degrees. In a `simple` view, `longitude` and `latitude` represent X and Y.
+
+```typescript
+const camera = map.getCamera();
+```
+
+### `setCamera`
+
+`map.setCamera(patch: Partial<CameraState>): void`
+
+Updates the supplied fields. Use it to change several camera values together. Custom providers need `setCameraState` to accept writes.
+
+```typescript
+map.setCamera({ zoom: 13, pitch: 35 });
+```
+
+### `getCenter`
+
+`map.getCenter(): [number, number]`
+
+Returns the current `[longitude, latitude]`, or `[x, y]` in a `simple` view.
+
+```typescript
+const [longitude, latitude] = map.getCenter();
+```
+
+### `setCenter`
+
+`map.setCenter(center: [number, number]): void`
+
+Moves the center of the view. Use the same coordinate order as `getCenter`.
+
+```typescript
+map.setCenter([120.148, 30.249]);
+```
+
+### `getZoom`
+
+`map.getZoom(): number`
+
+Returns the L7 zoom level. The AMap SDK zoom is one level higher than the L7 value.
+
+```typescript
+const zoom = map.getZoom();
+```
+
+### `setZoom`
+
+`map.setZoom(zoom: number): void`
+
+Sets the L7 zoom level.
+
+```typescript
+map.setZoom(12);
+```
+
+### `getBearing`
+
+`map.getBearing(): number`
+
+Reads the bearing in degrees.
+
+```typescript
+const bearing = map.getBearing();
+```
+
+### `setBearing`
+
+`map.setBearing(bearing: number): void`
+
+Rotates the view by setting its bearing in degrees. Use 0 to reset the bearing.
+
+```typescript
+map.setBearing(30);
+```
+
+### `getPitch`
+
+`map.getPitch(): number`
+
+Reads the pitch in degrees.
+
+```typescript
+const pitch = map.getPitch();
+```
+
+### `setPitch`
+
+`map.setPitch(pitch: number): void`
+
+Sets the pitch in degrees. Use 0 for a top-down view.
+
+```typescript
+map.setPitch(45);
+```
+
+### `fitBounds`
+
+`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number }): void`
+
+Pass `[[west, south], [east, north]]` or `[x, y]` pairs in a `simple` view. `padding` applies to each side in CSS pixels and defaults to 0. The method recalculates center and zoom and resets bearing and pitch to 0.
+
+```typescript
+map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });
+```
+
+### `project`
+
+`map.project(coordinates: [number, number]): [number, number] | null`
+
+Converts map coordinates to CSS pixels relative to the container’s top-left corner. Returns `null` before the viewport is ready or for a point on the far side of the globe.
+
+```typescript
+const pixel = map.project([120.148, 30.249]);
+```
+
+### `unproject`
+
+`map.unproject(pixel: [number, number]): [number, number] | null`
+
+Converts container-relative CSS pixels to map coordinates. Returns `null` before the viewport is ready or if the pixel lies outside the globe.
+
+```typescript
+const coordinates = map.unproject([100, 100]);
+```
 
 ## CameraProvider and tdtStyle
 
-A `CameraProvider` implements `getCameraState()`, `onCameraChange(callback)`, and `offCameraChange(callback)`. Optional `setCameraState(patch)` handles camera updates. Optional `createViewport(width, height, dpr)` supplies a render viewport, with width and height in physical pixels. A `Viewport` supplies `width`, `height`, `dpr`, a projection marker, and `project` and `unproject`. A custom render viewport also supplies `viewProjectionMatrix` and `centerWorld`. The application manages the lifecycle of providers it passes in.
+### `CameraProvider`
 
-`tdtStyle(token, type?)` returns a MapLibre style with a Tianditu basemap and labels. `type` is `vector` (default), `image`, or `terrain`. See [basemap providers](/documentation/basemaps/providers/) for setup.
+Pass the application’s camera provider as `map` and supply `container`. Implement `getCameraState`, `onCameraChange`, and `offCameraChange`. Implement `setCameraState` to accept L7 camera updates, and notify listeners when the camera changes.
+
+`createViewport(width, height, dpr)` is optional. Width and height are in physical pixels. A custom rendering viewport also provides `zoom`, `viewProjectionMatrix`, `centerWorld`, and `unitsPerMeter`. Optional `getCanvas()` supplies a basemap canvas for export.
+
+```typescript
+import { Map, type CameraProvider, type CameraState } from '@antv/l7';
+
+let camera: CameraState = { longitude: 120.148, latitude: 30.249, zoom: 12, bearing: 0, pitch: 0 };
+const listeners = new Set<(state: CameraState) => void>();
+const provider: CameraProvider = {
+  getCameraState: () => camera,
+  onCameraChange: (listener) => { listeners.add(listener); },
+  offCameraChange: (listener) => { listeners.delete(listener); },
+  setCameraState(patch) {
+    camera = { ...camera, ...patch };
+    for (const listener of listeners) listener(camera);
+  },
+};
+const customMap = new Map({ container: 'map', map: provider });
+```
+
+### `tdtStyle`
+
+`tdtStyle(token: string, type?: 'vector' | 'image' | 'terrain')`
+
+`token` is a Tianditu developer key. Returns a MapLibre v8 style object for the `MapLibreMap` `style` option. The default is `vector`, and all three styles include labels.
+
+```typescript
+import { tdtStyle } from '@antv/l7';
+
+const style = tdtStyle('YOUR_TOKEN', 'image');
+```

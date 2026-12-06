@@ -8,13 +8,27 @@
 2. 在浏览器控制台查看错误。用 `await map.ready` 定位初始化问题，用 `await map.addLayer(...)` 查看数据或图层构建错误。
 3. 确认浏览器支持 WebGL 2。如果你使用外部底图，先换成[快速开始](/documentation/quickstart/)中的 `none` 视图和本地坐标，确定 L7 图层能正常渲染。
 
+```javascript
+console.log(map.getContainer().getBoundingClientRect());
+await map.ready.catch(console.error);
+```
+
 ## 图层添加成功，为什么看不到数据
 
 检查 `center` 是否在数据附近。地理数据以 `[经度, 纬度]` 排列，必要时用 [`fitBounds`](/documentation/basemaps/camera/) 对准范围。再检查图层是否可见、透明度是否大于零、是否被后加入的图层盖住或被遮罩裁剪。一个 GeoJSON 集合应非空，且几何类型符合图层要求，详见[数据指南](/documentation/data/)。
 
+```javascript
+console.log(map.getLayer('places')?.visible, map.getCenter(), map.getZoom());
+```
+
 ## 远程文件或瓦片加载失败怎么办
 
 在浏览器的 Network 面板打开失败请求，确认 URL、状态码、跨域响应头和返回内容。GeoJSON 地址应返回 JSON，瓦片模板应能替换成实际的 XYZ 地址。底图 SDK 的密钥和样式也需要单独检查。详见[数据格式](/documentation/data/formats/)和[底图服务](/documentation/basemaps/providers/)。
+
+```javascript
+const response = await fetch('/places.geojson');
+console.log(response.status, response.headers.get('content-type'));
+```
 
 ## 叠加在底图上的位置偏了怎么办
 

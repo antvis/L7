@@ -1,25 +1,10 @@
 import { describe, it, expect, expectTypeOf } from 'vitest';
-import {
-  ArcLayer,
-  BitmapLayer,
-  CogLayer,
-  ColumnLayer,
-  LAYER_TYPES,
-  MvtLayer,
-  ModelLayer,
-  PolygonLayer,
-  PointCloudLayer,
-  RasterTileLayer,
-  TerrainLayer,
-  TripsLayer,
-  WindLayer,
-  version,
-  type Map,
-} from '../../src/index';
+import * as api from '../../src/index';
+import type { CogPixel, Map } from '../../src/index';
 
 describe('index', () => {
   it('exposes the package version', () => {
-    expect(version).toBe('3.0.0-alpha.0');
+    expect(api.version).toBe('3.0.0-alpha.0');
   });
 
   it('infers component types from the map API', () => {
@@ -31,19 +16,14 @@ describe('index', () => {
     expectTypeOf(scale).returns.resolves.toMatchTypeOf<{ type: 'scale'; options: { unit?: 'metric' | 'imperial' } }>();
   });
 
-  it('从包入口公开 canonical layer 清单与类名', () => {
-    expect(LAYER_TYPES).toContain('raster-tile');
-    expect(PolygonLayer).toBeDefined();
-    expect(ArcLayer).toBeDefined();
-    expect(WindLayer).toBeDefined();
-    expect(BitmapLayer).toBeDefined();
-    expect(RasterTileLayer).toBeDefined();
-    expect(MvtLayer).toBeDefined();
-    expect(CogLayer).toBeDefined();
-    expect(TripsLayer).toBeDefined();
-    expect(ColumnLayer).toBeDefined();
-    expect(TerrainLayer).toBeDefined();
-    expect(ModelLayer).toBeDefined();
-    expect(PointCloudLayer).toBeDefined();
+  it('exposes the map and public runtime helpers', () => {
+    expect(Object.keys(api).sort()).toEqual(['Map', 'tableFromGeoJSON', 'tdtStyle', 'version']);
+  });
+
+  it('infers pixel queries from a COG layer config', () => {
+    const addCog = (map: Map) => map.addLayer({ id: 'cog', type: 'cog', data: '/image.tif' });
+    expectTypeOf(addCog).returns.resolves.toMatchTypeOf<{
+      queryPixel(coordinates: [number, number]): CogPixel | null;
+    }>();
   });
 });
