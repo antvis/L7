@@ -8,9 +8,14 @@
   "publishConfig": {
     "access": "public"
   },
+  "files": [
+    "dist",
+    "src"
+  ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "unpkg": "./dist/l7.min.js",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -19,17 +24,30 @@
     }
   },
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && node vite.umd.mjs",
+    "size": "limit-size",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint src test"
   },
+  "limit-size": [
+    {
+      "path": "dist/l7.min.js",
+      "limit": "2 Mb"
+    },
+    {
+      "path": "dist/l7.min.js",
+      "limit": "666 Kb",
+      "gzip": true
+    }
+  ],
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/earcut": "^3.0.0",
     "@types/pngjs": "^6.0.5",
     "@types/supercluster": "^7.1.3",
     "eslint": "^10.16.0",
+    "limit-size": "^0.1.4",
     "maplibre-gl": "^6.20.0",
     "pixelmatch": "^8.0.0",
     "playwright": "^1.65.2",
