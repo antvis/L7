@@ -1,6 +1,5 @@
 import { Map } from '@antv/l7';
 
-// Real indoor geometry from L7 2.x: https://github.com/antvis/L7/blob/master/examples/data/indoor-3d-map.json
 const floor = await fetch('/example-data/indoor-floor.geojson').then((response) => response.json());
 
 const container = document.getElementById('map');

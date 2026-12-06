@@ -1,4 +1,3 @@
-import '../docs.css';
 import { initHeader } from './header.mjs';
 
 initHeader();

@@ -25,7 +25,6 @@ const openFreeMap = ['OpenFreeMap', 'https://openfreemap.org/'];
 const amapDistrictSources = [
   ['AMap JS API · DistrictLayer', 'https://lbs.amap.com/api/jsapi-v2/documentation#districtlayer'],
   ['AMap Service Terms', 'https://lbs.amap.com/home/terms/'],
-  ['L7 2.x', 'https://github.com/antvis/L7/tree/f022a1406260cf909123a2ce361440512877afdb/site/examples/choropleth/administrative'],
 ];
 
 /** @type {Example[]} */

@@ -158,6 +158,8 @@ function renderPage(locale, example, origin, source) {
   <link vite-ignore rel="canonical" href="${url}">
   ${locales.map((language) => `<link vite-ignore rel="alternate" hreflang="${languages[language]}" href="${escapeHtml(origin + exampleHref(language, example))}">`).join('\n  ')}
   <title>${title} · L7</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/examples.css">
   <script type="module" src="/utils/example-page.ts"></script>
 </head>
 <body>

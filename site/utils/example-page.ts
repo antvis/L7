@@ -1,8 +1,6 @@
 import { exampleCategories } from '../content/examples.mjs';
 import { footer } from './shell';
 import { initHeader } from './header.mjs';
-import '../styles.css';
-import '../examples.css';
 
 initHeader();
 

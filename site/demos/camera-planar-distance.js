@@ -1,6 +1,5 @@
 import { Map } from '@antv/l7';
 
-// Local meter coordinates derived from L7 2.x indoor geometry:
 // https://github.com/antvis/L7/blob/master/examples/data/indoor-3d-map.json
 const map = new Map({
   container: 'map',
