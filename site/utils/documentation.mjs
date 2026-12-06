@@ -105,7 +105,7 @@ function renderPage(page, chapters, highlighter) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
   ${seo}
   <link rel="stylesheet" href="/docs.css">
   <script type="module" src="/utils/docs.ts"></script>

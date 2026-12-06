@@ -18,7 +18,7 @@ export function footer(locale: Locale, page: Page): string {
   return `<footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-brand">${brand(locale, page !== 'home')}<p>${t.tagline}</p></div>
+        <div class="footer-brand">${brand(locale)}<p>${t.tagline}</p></div>
         ${groups.map((links, index) => `<nav aria-label="${t.footer[index]}">
           <h2>${t.footer[index]}</h2>
           <ul>${links.map(([label, url]) => `<li><a href="${url}">${label}</a></li>`).join('')}</ul>

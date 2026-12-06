@@ -150,7 +150,7 @@ function renderPage(locale, example, source) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
   ${seo}
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/examples.css">
