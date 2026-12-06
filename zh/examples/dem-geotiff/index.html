@@ -1,0 +1,310 @@
+<!doctype html>
+<html class="inner-site example-preview-page" lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="将 COG 第一波段作为高程，再用影像为地表贴图。">
+  <meta property="og:title" content="从 COG 生成 DEM · L7">
+  <meta property="og:description" content="将 COG 第一波段作为高程，再用影像为地表贴图。">
+  <meta property="og:url" content="/zh/examples/dem-geotiff/">
+  <meta property="og:image" content="/examples/dem-geotiff.webp">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="/zh/examples/dem-geotiff/">
+  <link  rel="alternate" hreflang="en" href="/examples/dem-geotiff/">
+  <link  rel="alternate" hreflang="zh-CN" href="/zh/examples/dem-geotiff/">
+  <title>从 COG 生成 DEM · L7</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/styles-BQ7w76gV.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-Ct3uBYBU.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/styles-xGewfguo.css">
+  <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/" aria-current="page">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/examples/dem-geotiff/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/" aria-current="page">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <main id="main" class="example-layout">
+    <aside class="example-sidebar">
+      <div class="example-sidebar-top">
+        <a class="example-back" href="/zh/examples/"><span aria-hidden="true">←</span> 全部示例</a>
+        <button class="example-action example-switcher" type="button" aria-expanded="true" aria-controls="example-navigation" hidden>
+          切换示例 <span aria-hidden="true">⌄</span>
+        </button>
+      </div>
+      <nav id="example-navigation" aria-label="切换示例">
+        <details class="example-sidebar-group">
+      <summary>场景地图</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>行政地图</h2>
+          <ul>
+            <li><a href="/zh/examples/scene-zhejiang-province/">浙江省行政地图</a></li><li><a href="/zh/examples/scene-hangzhou-districts/">杭州市区县地图</a></li><li><a href="/zh/examples/scene-xihu-district/">杭州市西湖区地图</a></li><li><a href="/zh/examples/scene-us-states/">美国本土州界</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>三维地图与地球</h2>
+          <ul>
+            <li><a href="/zh/examples/terrain-relief-texture/">勃朗峰三维地形</a></li><li><a href="/zh/examples/globe/">交互式地球</a></li><li><a href="/zh/examples/model-animated-ant/">加载 3D 模型</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>点、线、面地图</h2>
+          <ul>
+            <li><a href="/zh/examples/scene-nyc-taxi-glow/">纽约出租车轨迹光点图</a></li><li><a href="/zh/examples/scene-world-river-glow/">全球河网光点图</a></li><li><a href="/zh/examples/scene-china-migration-glow/">城市迁徙弧线图</a></li><li><a href="/zh/examples/scene-world-population-bubbles/">全球城市人口气泡图</a></li><li><a href="/zh/examples/point-major-airports/">欧洲机场分布</a></li><li><a href="/zh/examples/line-rivers/">欧洲主要河流</a></li><li><a href="/zh/examples/polygon-lakes/">北美五大湖</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group">
+      <summary>底图</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>高德地图</h2>
+          <ul>
+            <li><a href="/zh/examples/amap-basic/">高德街道底图</a></li><li><a href="/zh/examples/amap-dark-blue/">高德深蓝底图</a></li><li><a href="/zh/examples/amap-whitesmoke/">高德浅色底图</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>天地图</h2>
+          <ul>
+            <li><a href="/zh/examples/tianditu-vector/">天地图矢量底图</a></li><li><a href="/zh/examples/tianditu-image/">天地图影像底图</a></li><li><a href="/zh/examples/tianditu-terrain/">天地图地形底图</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>MapLibre</h2>
+          <ul>
+            <li><a href="/zh/examples/maplibre-basic/">MapLibre 矢量底图</a></li><li><a href="/zh/examples/maplibre-night/">印度半岛城市夜间地图</a></li><li><a href="/zh/examples/maplibre-terrain-style/">MapLibre 浅色风格</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Mapbox</h2>
+          <ul>
+            <li><a href="/zh/examples/mapbox-streets/">Mapbox 街道底图</a></li><li><a href="/zh/examples/mapbox-satellite/">Mapbox 卫星街道底图</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>独立视图</h2>
+          <ul>
+            <li><a href="/zh/examples/basemap-none/">无底图模式</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>相机</h2>
+          <ul>
+            <li><a href="/zh/examples/camera-fit-bounds/">定位五大湖</a></li><li><a href="/zh/examples/camera-bookmarks/">欧洲城市书签</a></li><li><a href="/zh/examples/camera-orientation/">港口方位与俯仰</a></li><li><a href="/zh/examples/camera-zoom/">跨比例尺查看美国城市</a></li><li><a href="/zh/examples/camera-responsive/">响应容器尺寸</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>视图与坐标</h2>
+          <ul>
+            <li><a href="/zh/examples/camera-coordinate-readout/">鼠标经纬度</a></li><li><a href="/zh/examples/camera-screen-projection/">定位屏幕像素</a></li><li><a href="/zh/examples/camera-globe-cities/">地球上的首都</a></li><li><a href="/zh/examples/camera-planar-distance/">本地米制视图</a></li><li><a href="/zh/examples/camera-dateline/">日期变更线环绕</a></li><li><a href="/zh/examples/floor-plan/">展馆室内地图</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          
+          <ul>
+            <li><a href="/zh/examples/xyz/">XYZ 栅格底图</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group" open>
+      <summary>数据</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>GeoJSON</h2>
+          <ul>
+            <li><a href="/zh/examples/geojson-url/">加载公开 GeoJSON</a></li><li><a href="/zh/examples/geojson-inline/">内联港口数据</a></li><li><a href="/zh/examples/geojson-multiline/">合并河流支线</a></li><li><a href="/zh/examples/geojson-multipolygon/">分离岛屿几何</a></li><li><a href="/zh/examples/geojson-feature-filter/">筛选百万级城市</a></li><li><a href="/zh/examples/geojson-bounds/">根据点数据计算视野</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>表格与列式数据</h2>
+          <ul>
+            <li><a href="/zh/examples/csv-city-population/">CSV 城市人口</a></li><li><a href="/zh/examples/json-row-data/">JSON 行数据</a></li><li><a href="/zh/examples/arrow-urban-labels/">列式城市标注</a></li><li><a href="/zh/examples/arrow-reuse-table/">共享 GeoArrow 表</a></li><li><a href="/zh/examples/layer-spec-restore/">从 JSON 恢复图层配置</a></li><li><a href="/zh/examples/layer-spec-roundtrip/">序列化图层样式</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>专用数据格式</h2>
+          <ul>
+            <li><a href="/zh/examples/mvt-source-layers/">MVT 子图层</a></li><li><a href="/zh/examples/mvt-point-features/">MVT 点要素</a></li><li><a href="/zh/examples/bitmap-georeference/">影像四至范围</a></li><li><a href="/zh/examples/cog-file/">读取 WGS84 COG</a></li><li><a href="/zh/examples/raster-ndvi/">Landsat 植被指数与像元查询</a></li><li><a href="/zh/examples/dem-grid/">读取高程数值网格</a></li><li><a href="/zh/examples/dem-geotiff/" aria-current="page">从 COG 生成 DEM</a></li><li><a href="/zh/examples/model-binary-gltf/">加载 GLB 模型</a></li><li><a href="/zh/examples/point-cloud-ply/">加载高程点云 PLY</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          
+          <ul>
+            <li><a href="/zh/examples/geoarrow/">GeoJSON 转 GeoArrow</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group">
+      <summary>图层</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>散点</h2>
+          <ul>
+            <li><a href="/zh/examples/point-coastal-ports/">欧洲港口散点</a></li><li><a href="/zh/examples/point-quake-magnitude/">地震震级散点</a></li><li><a href="/zh/examples/layer-class-point/">GeoArrow 散点图</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>线与弧线</h2>
+          <ul>
+            <li><a href="/zh/examples/line-river-rank/">北美河流等级</a></li><li><a href="/zh/examples/arc-pacific/">跨太平洋大圆弧</a></li><li><a href="/zh/examples/arc-atlantic/">跨大西洋机场连线</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>面与遮罩</h2>
+          <ul>
+            <li><a href="/zh/examples/polygon-us-density/">美国州人口密度</a></li><li><a href="/zh/examples/mask-california/">州界内的地震</a></li><li><a href="/zh/examples/mask-exclude-lakes/">排除湖面上的点</a></li><li><a href="/zh/examples/mask-spotlight/">地震分布聚光灯</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>图标与文字</h2>
+          <ul>
+            <li><a href="/zh/examples/icon-airport-symbols/">机场剪影图标</a></li><li><a href="/zh/examples/icon-airport-atlas/">机场图标图集</a></li><li><a href="/zh/examples/text-capital-labels/">欧洲首都标注</a></li><li><a href="/zh/examples/text-population-labels/">按人口调整字号</a></li><li><a href="/zh/examples/text-airport-codes/">机场三字代码</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>聚合</h2>
+          <ul>
+            <li><a href="/zh/examples/heatmap-quake-frequency/">阿拉斯加地震频率</a></li><li><a href="/zh/examples/heatmap-quake-weight/">震级加权的密度</a></li><li><a href="/zh/examples/grid-ports/">沿海港口方格</a></li><li><a href="/zh/examples/grid-city-population/">方格汇总城市人口</a></li><li><a href="/zh/examples/hexbin-earthquakes/">地震六边形聚合</a></li><li><a href="/zh/examples/hexbin-airports/">机场六边形密度</a></li><li><a href="/zh/examples/cluster-airports/">机场点聚合</a></li><li><a href="/zh/examples/cluster-quake-count/">可点击的地震聚合</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>地形与三维</h2>
+          <ul>
+            <li><a href="/zh/examples/column-building-heights/">纽约建筑高度柱图</a></li><li><a href="/zh/examples/column-earthquake-depth/">阿拉斯加地震深度柱</a></li><li><a href="/zh/examples/polygon-extruded-buildings/">曼哈顿建筑挤出</a></li><li><a href="/zh/examples/polygon-extrusion-toggle/">建筑平面与立体切换</a></li><li><a href="/zh/examples/terrain-elevation-scale/">地形高程倍率</a></li><li><a href="/zh/examples/model-airport-aircraft/">机场上的飞机模型</a></li><li><a href="/zh/examples/model-rotation/">调整三维模型方位</a></li><li><a href="/zh/examples/point-cloud-lod/">按距离调节点云细节</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>影像与瓦片</h2>
+          <ul>
+            <li><a href="/zh/examples/bitmap-opacity/">调整影像透明度</a></li><li><a href="/zh/examples/raster-tile-overzoom/">栅格瓦片超采样</a></li><li><a href="/zh/examples/mvt-hydrography-style/">矢量瓦片水系样式</a></li><li><a href="/zh/examples/mvt-city-picking/">拾取矢量瓦片城市</a></li><li><a href="/zh/examples/cog-overlay/">COG 山体阴影叠加</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>动画</h2>
+          <ul>
+            <li><a href="/zh/examples/trips-taxi-replay/">纽约出租车回放</a></li><li><a href="/zh/examples/trips-scrubber/">轨迹时间节点</a></li><li><a href="/zh/examples/wind-atlantic/">北大西洋风场</a></li><li><a href="/zh/examples/wind-pacific/">北太平洋风速色阶</a></li><li><a href="/zh/examples/layer-class-trips/">暂停与恢复轨迹回放</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>数据驱动样式</h2>
+          <ul>
+            <li><a href="/zh/examples/style-linear-depth/">连续色表示震源深度</a></li><li><a href="/zh/examples/style-sqrt-population/">按人口比例绘制气泡</a></li><li><a href="/zh/examples/style-log-population/">城市人口对数比例尺</a></li><li><a href="/zh/examples/style-ordinal-continent/">大洲分类设色</a></li><li><a href="/zh/examples/style-field-fallback/">缺少代码时显示备用标签</a></li><li><a href="/zh/examples/style-function-capitals/">用函数突出首都</a></li><li><a href="/zh/examples/style-threshold-magnitude/">按震级阈值设色</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>拾取与更新</h2>
+          <ul>
+            <li><a href="/zh/examples/pick-airport-click/">点击查询机场</a></li><li><a href="/zh/examples/pick-manual/">手动拾取湖泊</a></li><li><a href="/zh/examples/layer-data-filter/">按震级替换图层数据</a></li><li><a href="/zh/examples/layer-visibility/">切换地理图层显隐</a></li><li><a href="/zh/examples/layer-lifecycle/">添加与移除机场图层</a></li><li><a href="/zh/examples/layer-update-color/">实时更新图层颜色</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>图层管理</h2>
+          <ul>
+            <li><a href="/zh/examples/layer-order-zoom/">五大湖图层排序与缩放显隐</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          
+          <ul>
+            <li><a href="/zh/examples/arcs/">大圆航线</a></li><li><a href="/zh/examples/density/">城市人口热力图</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group">
+      <summary>组件</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>地图工具</h2>
+          <ul>
+            <li><a href="/zh/examples/map-export-png/">导出欧洲机场地图</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>地图控件</h2>
+          <ul>
+            <li><a href="/zh/examples/control-zoom/">缩放按钮</a></li><li><a href="/zh/examples/control-reset/">恢复初始视角</a></li><li><a href="/zh/examples/control-vertical-groups/">分组垂直控件</a></li><li><a href="/zh/examples/control-custom-position/">自定义跳转按钮</a></li><li><a href="/zh/examples/control-update-position/">动态移动控件</a></li><li><a href="/zh/examples/component-lifecycle/">添加与移除比例尺</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>弹窗</h2>
+          <ul>
+            <li><a href="/zh/examples/popup-landmark/">地标弹窗</a></li><li><a href="/zh/examples/popup-dom-content/">信息卡片弹窗</a></li><li><a href="/zh/examples/popup-switch-places/">重复使用同一弹窗</a></li><li><a href="/zh/examples/popup-close-reopen/">关闭后重新显示弹窗</a></li><li><a href="/zh/examples/popup-globe-visibility/">球面背后的弹窗</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>比例尺</h2>
+          <ul>
+            <li><a href="/zh/examples/scale-metric/">公制比例尺</a></li><li><a href="/zh/examples/scale-dual-units/">公制与英制并排对照</a></li><li><a href="/zh/examples/scale-vertical/">垂直比例尺</a></li><li><a href="/zh/examples/scale-switch-unit/">切换比例尺单位</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+      </nav>
+    </aside>
+    <article class="example-workbench">
+      <div class="example-preview">
+        <div class="example-heading">
+          <div>
+            <div class="example-title">
+              <span class="example-category">数据</span>
+              <h1>从 COG 生成 DEM</h1>
+            </div>
+            <p class="example-description">将 COG 第一波段作为高程，再用影像为地表贴图。</p>
+            
+          </div>
+          <div class="example-heading-actions">
+            <button class="example-action example-primary" type="button" data-example-code aria-expanded="false" aria-controls="example-editor" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>
+              <span>显示代码</span>
+            </button>
+          </div>
+        </div>
+        <div class="example-stage">
+          <div class="example-map-surface">
+            <iframe sandbox="allow-scripts" title="从 COG 生成 DEM" data-example-frame style="background-color: #111728" tabindex="-1"></iframe>
+            <p class="example-map-status" data-example-status role="status">正在加载地图…</p>
+          </div>
+          <div class="example-editor" id="example-editor" hidden>
+            <div class="example-editor-toolbar">
+              <span id="example-editor-filename">dem-geotiff.js</span>
+              <div class="example-editor-actions">
+                <button class="example-action" type="button" data-example-reset disabled>恢复原例</button>
+                <button class="example-action" type="button" data-example-copy>复制代码</button>
+                <button class="example-action example-primary" type="button" data-example-run disabled>运行</button>
+              </div>
+            </div>
+            <div class="example-editor-code" id="example-source">
+              <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
+import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: (container) =&gt;
+    new MapLibreMap({
+      container,
+      center: [6.85, 45.83],
+      zoom: 8.7,
+      pitch: 52,
+      bearing: -22,
+      renderWorldCopies: false,
+      style: &#39;https://tiles.openfreemap.org/styles/positron&#39;,
+    }),
+});
+
+await map.addLayer({
+  id: &#39;terrain&#39;,
+  type: &#39;terrain&#39;,
+  data: &#39;/example-data/alps-dem.tif&#39;,
+  image: &#39;/example-data/alps-relief.png&#39;,
+  elevationScale: 1.6,
+});
+</code></pre>
+            </div>
+            <output class="example-feedback" data-example-feedback aria-live="polite"></output>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

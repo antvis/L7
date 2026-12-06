@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="L7 是 AntV 的 Web 地理空间可视化引擎。你可以用它在浏览器里标出地点、绘制路径和区域，也可以叠加卫星影像、地形和三维数据。">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/">
+  <title>认识 L7 — L7 文档</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/" aria-current="page">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/" aria-current="page">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">开始使用</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>认识 L7</h1>
+      <p class="docs-description">L7 是 AntV 的 Web 地理空间可视化引擎。你可以用它在浏览器里标出地点、绘制路径和区域，也可以叠加卫星影像、地形和三维数据。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#一张-l7-地图由什么组成">一张 L7 地图由什么组成</a></nav>
+      </details>
+      <article class="docs-prose docs-overview"><ul>
+<li><a href="/zh/documentation/quickstart/"><strong>快速开始</strong> 创建地图并绘制第一个点图层。</a></li>
+<li><a href="/zh/documentation/data/"><strong>准备数据</strong> 将带经纬度的表格整理为 GeoJSON。</a></li>
+<li><a href="/zh/documentation/basemaps/providers/"><strong>接入底图</strong> 在 MapLibre、高德或天地图上叠加业务数据。</a></li>
+<li><a href="/zh/documentation/layers/"><strong>选择图层</strong> 查看支持的图层类型与对应的数据格式。</a></li>
+</ul>
+<h2 id="一张-l7-地图由什么组成"><a class="docs-heading-link" href="#一张-l7-地图由什么组成">一张 L7 地图由什么组成</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>用途</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>地图 <code>Map</code></td>
+<td>把画布、视角和交互绑定到一个 HTML 容器</td>
+<td>进入页面时定位杭州并缩放到城区</td>
+</tr>
+<tr>
+<td>底图</td>
+<td>提供道路、边界、地名等地理背景</td>
+<td>用 MapLibre 加载地图样式，也可只用 L7 自带的视图</td>
+</tr>
+<tr>
+<td>图层</td>
+<td>读取一份数据，决定怎么画</td>
+<td>用散点标出站点，用线展示线路，用填色区分行政区</td>
+</tr>
+<tr>
+<td>组件</td>
+<td>在图层上提供操作入口或展示信息</td>
+<td>缩放按钮、比例尺和点击点位后出现的弹窗</td>
+</tr>
+</tbody></table>
+</div><p>以公交站点为例，先把经纬度和站名整理为 <a href="/zh/documentation/data/">GeoJSON</a>，再用 <a href="/zh/documentation/layers/vector/">点图层</a> 绘制站点。用户点击站点时，图层通过 <a href="/zh/documentation/advanced/picking/">拾取回调</a> 返回站名，交给 <a href="/zh/documentation/components/">弹窗</a> 显示。底图可以随后添加。</p>
+<p>例如在已有地图上加载公交站点文件。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'bus-stops'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: </span><span style="color:#032F62">'/bus-stops.geojson'</span><span style="color:#24292E"> });</span></span></code></pre></div><p>已有项目可以对照 <a href="/zh/documentation/migration/">2.x 迁移指南</a>，开发时可在 <a href="/zh/api/">API 参考</a>查询类型、方法和选项。</p>
+<aside class="docs-callout"><span aria-hidden="true">i</span><div><p>这套文档对应 L7 3.0 的 <code>Map</code> 和配置式图层 API。</p>
+</div></aside></article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/overview.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><div></div><a href="/zh/documentation/quickstart/" class="docs-next"><span>下一页</span><strong>快速开始</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 认识 L7
+
+L7 是 AntV 的 Web 地理空间可视化引擎。你可以用它在浏览器里标出地点、绘制路径和区域，也可以叠加卫星影像、地形和三维数据。
+
+- [**快速开始** 创建地图并绘制第一个点图层。](/documentation/quickstart/)
+- [**准备数据** 将带经纬度的表格整理为 GeoJSON。](/documentation/data/)
+- [**接入底图** 在 MapLibre、高德或天地图上叠加业务数据。](/documentation/basemaps/providers/)
+- [**选择图层** 查看支持的图层类型与对应的数据格式。](/documentation/layers/)
+
+## 一张 L7 地图由什么组成
+
+| 概念 | 用途 | 示例 |
+| --- | --- | --- |
+| 地图 `Map` | 把画布、视角和交互绑定到一个 HTML 容器 | 进入页面时定位杭州并缩放到城区 |
+| 底图 | 提供道路、边界、地名等地理背景 | 用 MapLibre 加载地图样式，也可只用 L7 自带的视图 |
+| 图层 | 读取一份数据，决定怎么画 | 用散点标出站点，用线展示线路，用填色区分行政区 |
+| 组件 | 在图层上提供操作入口或展示信息 | 缩放按钮、比例尺和点击点位后出现的弹窗 |
+
+以公交站点为例，先把经纬度和站名整理为 [GeoJSON](/documentation/data/)，再用 [点图层](/documentation/layers/vector/) 绘制站点。用户点击站点时，图层通过 [拾取回调](/documentation/advanced/picking/) 返回站名，交给 [弹窗](/documentation/components/) 显示。底图可以随后添加。
+
+例如在已有地图上加载公交站点文件。
+
+```javascript
+await map.addLayer({ id: &#39;bus-stops&#39;, type: &#39;point&#39;, data: &#39;/bus-stops.geojson&#39; });
+```
+
+已有项目可以对照 [2.x 迁移指南](/documentation/migration/)，开发时可在 [API 参考](/api/)查询类型、方法和选项。
+
+&gt; 这套文档对应 L7 3.0 的 `Map` 和配置式图层 API。</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#一张-l7-地图由什么组成">一张 L7 地图由什么组成</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

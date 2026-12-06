@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Each type corresponds to a *LayerConfig. Find its inputs, options, and minimal usage with [map.addLayer](/api/layers/#addlayer).">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/api/layer-types/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/api/layer-types/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/api/layer-types/">
+  <title>Layer configurations — L7 Docs</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/api/" aria-current="page">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/api/layer-types/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/api/" aria-current="page">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/" aria-current="page">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/" aria-current="page">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">API reference</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+      </div>
+      <h1>Layer configurations</h1>
+      <p class="docs-description">Each <code>type</code> corresponds to a <code>*LayerConfig</code>. Find its inputs, options, and minimal usage with <a href="/api/layers/#addlayer"><code>map.addLayer</code></a>.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#shared-options">Shared options</a><a href="#vectors-and-labels">Vectors and labels</a><a href="#point" class="docs-toc-nested">point</a><a href="#line" class="docs-toc-nested">line</a><a href="#arc" class="docs-toc-nested">arc</a><a href="#polygon" class="docs-toc-nested">polygon</a><a href="#icon" class="docs-toc-nested">icon</a><a href="#text" class="docs-toc-nested">text</a><a href="#mask" class="docs-toc-nested">mask</a><a href="#spatial-aggregation">Spatial aggregation</a><a href="#heatmap" class="docs-toc-nested">heatmap</a><a href="#grid" class="docs-toc-nested">grid</a><a href="#hexagon" class="docs-toc-nested">hexagon</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#imagery-and-tiles">Imagery and tiles</a><a href="#bitmap" class="docs-toc-nested">bitmap</a><a href="#raster-tile" class="docs-toc-nested">raster-tile</a><a href="#mvt" class="docs-toc-nested">mvt</a><a href="#cog" class="docs-toc-nested">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#3d-layers">3D layers</a><a href="#column" class="docs-toc-nested">column</a><a href="#terrain" class="docs-toc-nested">terrain</a><a href="#model" class="docs-toc-nested">model</a><a href="#point-cloud" class="docs-toc-nested">point-cloud</a><a href="#trips-and-wind">Trips and wind</a><a href="#trips" class="docs-toc-nested">trips</a><a href="#wind" class="docs-toc-nested">wind</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="shared-options"><a class="docs-heading-link" href="#shared-options">Shared options</a></h2><p><code>id</code> and <code>type</code> are required. <code>opacity</code> ranges from 0 to 1 and defaults to 1. <code>visible</code> defaults to <code>true</code>. See <a href="/api/layers/#layerdisplayoptions">display options</a> for <code>zIndex</code>, <code>minVisibleZoom</code>, and <code>maxVisibleZoom</code>. Pickable layers accept <code>pickable</code>, <code>onClick</code>, and <code>onHover</code>. See <a href="/api/layers/#accessorvalue">data-driven options</a> for <code>get*</code> styling fields.</p>
+<p>The snippets use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>. For examples under <code>/example-data/</code>, put the <a href="/examples/">sample files</a> in your app’s static asset directory and move the camera to the data. Replace tile URL templates with your own service.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th><code>type</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vectors and labels</td>
+<td><a href="#point"><code>point</code></a>, <a href="#line"><code>line</code></a>, <a href="#arc"><code>arc</code></a>, <a href="#polygon"><code>polygon</code></a>, <a href="#icon"><code>icon</code></a>, <a href="#text"><code>text</code></a>, <a href="#mask"><code>mask</code></a></td>
+</tr>
+<tr>
+<td>Spatial aggregation</td>
+<td><a href="#heatmap"><code>heatmap</code></a>, <a href="#grid"><code>grid</code></a>, <a href="#hexagon"><code>hexagon</code></a>, <a href="#cluster"><code>cluster</code></a></td>
+</tr>
+<tr>
+<td>Imagery and tiles</td>
+<td><a href="#bitmap"><code>bitmap</code></a>, <a href="#raster-tile"><code>raster-tile</code></a>, <a href="#mvt"><code>mvt</code></a>, <a href="#cog"><code>cog</code></a></td>
+</tr>
+<tr>
+<td>3D layers</td>
+<td><a href="#column"><code>column</code></a>, <a href="#terrain"><code>terrain</code></a>, <a href="#model"><code>model</code></a>, <a href="#point-cloud"><code>point-cloud</code></a></td>
+</tr>
+<tr>
+<td>Trips and wind</td>
+<td><a href="#trips"><code>trips</code></a>, <a href="#wind"><code>wind</code></a></td>
+</tr>
+</tbody></table>
+</div><h2 id="vectors-and-labels"><a class="docs-heading-link" href="#vectors-and-labels">Vectors and labels</a></h2><p>See the <a href="/documentation/layers/vector/">vectors and labels guide</a>.</p>
+<h3 id="point"><a class="docs-heading-link" href="#point"><code>point</code></a></h3><p><code>PointLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. <code>DataInput</code> with points.</td>
+</tr>
+<tr>
+<td><code>getRadius</code></td>
+<td>Radius in CSS pixels. Defaults to 5.</td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>Fill color. Defaults to <code>#3873d9</code>.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getRadius: </span><span style="color:#005CC5">6</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="line"><a class="docs-heading-link" href="#line"><code>line</code></a></h3><p><code>LineLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. <code>LineString</code> or <code>MultiLineString</code>.</td>
+</tr>
+<tr>
+<td><code>getWidth</code></td>
+<td>Line width in CSS pixels. Defaults to 1.</td>
+</tr>
+<tr>
+<td><code>getColor</code></td>
+<td>Line color. Defaults to <code>#1890ff</code>.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'line-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'line'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/rivers.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getWidth: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="arc"><a class="docs-heading-link" href="#arc"><code>arc</code></a></h3><p><code>ArcLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. <code>LineString</code> or <code>MultiLineString</code>. Consecutive points are joined along great circles.</td>
+</tr>
+<tr>
+<td><code>getWidth</code></td>
+<td>Same as <a href="#line"><code>line</code></a>. Defaults to 1 CSS pixel.</td>
+</tr>
+<tr>
+<td><code>getColor</code></td>
+<td>Same as <a href="#line"><code>line</code></a>. Defaults to <code>#1890ff</code>.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'arc-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'arc'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: { type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">, features: [{ geometry: { type: </span><span style="color:#032F62">'LineString'</span><span style="color:#24292E">, coordinates: [[</span><span style="color:#005CC5">120.15</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">], [</span><span style="color:#005CC5">139.69</span><span style="color:#24292E">, </span><span style="color:#005CC5">35.69</span><span style="color:#24292E">]] } }] },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="polygon"><a class="docs-heading-link" href="#polygon"><code>polygon</code></a></h3><p><code>PolygonLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. <code>Polygon</code> or <code>MultiPolygon</code>.</td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>Fill color. Defaults to <code>#1890ff</code>.</td>
+</tr>
+<tr>
+<td><code>getElevation</code></td>
+<td>Extrusion height in meters. Defaults to 0.</td>
+</tr>
+<tr>
+<td><code>extruded</code></td>
+<td>Whether to draw tops and walls. Enabled by default when <code>getElevation</code> is specified.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'polygon-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'polygon'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/countries.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getFillColor: </span><span style="color:#032F62">'#65a98d'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="icon"><a class="docs-heading-link" href="#icon"><code>icon</code></a></h3><p><code>IconLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. <code>Point</code>.</td>
+</tr>
+<tr>
+<td><code>iconUrl</code></td>
+<td>Single-icon URL. Use either this or <code>iconAtlas</code>.</td>
+</tr>
+<tr>
+<td><code>iconAtlas</code></td>
+<td>Sprite atlas URL. Requires a non-empty <code>iconMapping</code>.</td>
+</tr>
+<tr>
+<td><code>iconMapping</code></td>
+<td>Each entry takes pixel values <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, and optional <code>anchorX</code> and <code>anchorY</code>.</td>
+</tr>
+<tr>
+<td><code>getIcon</code></td>
+<td>Selects a mapping key. Defaults to the first entry.</td>
+</tr>
+<tr>
+<td><code>getSize</code></td>
+<td>Icon height on screen. Defaults to 16 CSS pixels.</td>
+</tr>
+<tr>
+<td><code>getColor</code></td>
+<td>Multiplicative tint. Defaults to white.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'icon-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'icon'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/airports.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  iconUrl: </span><span style="color:#032F62">'/example-data/airport-icon.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="text"><a class="docs-heading-link" href="#text"><code>text</code></a></h3><p><code>TextLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. <code>Point</code>.</td>
+</tr>
+<tr>
+<td><code>getText</code></td>
+<td>Required. Supplies the label string.</td>
+</tr>
+<tr>
+<td><code>getSize</code></td>
+<td>Font size. Defaults to 14 CSS pixels.</td>
+</tr>
+<tr>
+<td><code>fontFamily</code></td>
+<td>Font family. Defaults to <code>sans-serif</code>.</td>
+</tr>
+<tr>
+<td><code>fontWeight</code></td>
+<td>Font weight. Defaults to <code>normal</code>.</td>
+</tr>
+<tr>
+<td><code>getColor</code></td>
+<td>Text color. Defaults to <code>#333333</code>.</td>
+</tr>
+<tr>
+<td><code>outlineColor</code></td>
+<td>Outline color. Defaults to transparent.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'text-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'text'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getText: { field: </span><span style="color:#032F62">'name'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="mask"><a class="docs-heading-link" href="#mask"><code>mask</code></a></h3><p><code>MaskLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. <code>Polygon</code> or <code>MultiPolygon</code>.</td>
+</tr>
+<tr>
+<td><code>targetIds</code></td>
+<td>IDs of layers to clip. Omit to draw a veil outside the area.</td>
+</tr>
+<tr>
+<td><code>clipMode</code></td>
+<td>Keeps the <code>inside</code> (default) or <code>outside</code>.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>Veil color. Defaults to <code>#00000080</code>.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'mask-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mask'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/countries.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="spatial-aggregation"><a class="docs-heading-link" href="#spatial-aggregation">Spatial aggregation</a></h2><p>See the <a href="/documentation/layers/aggregation/">spatial aggregation guide</a>.</p>
+<h3 id="heatmap"><a class="docs-heading-link" href="#heatmap"><code>heatmap</code></a></h3><p><code>HeatmapLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. <code>Point</code>.</td>
+</tr>
+<tr>
+<td><code>radiusPixels</code></td>
+<td>Heat point radius. Defaults to 30 CSS pixels.</td>
+</tr>
+<tr>
+<td><code>intensity</code></td>
+<td>Density multiplier. Defaults to 0.05.</td>
+</tr>
+<tr>
+<td><code>getWeight</code></td>
+<td>Point weight. Defaults to 1.</td>
+</tr>
+<tr>
+<td><code>colorRange</code></td>
+<td>Color ramp from low to high. Defaults to transparent through blue, cyan, green, yellow, and red.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'heatmap-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'heatmap'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  radiusPixels: </span><span style="color:#005CC5">25</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="grid"><a class="docs-heading-link" href="#grid"><code>grid</code></a></h3><p><code>GridLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. <code>Point</code>.</td>
+</tr>
+<tr>
+<td><code>cellSizeMeters</code></td>
+<td>Cell side in Mercator meters. Defaults to 50000.</td>
+</tr>
+<tr>
+<td><code>getWeight</code></td>
+<td>Input point weight. Defaults to 1.</td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>Colors cells by <code>count</code> or <code>weightSum</code>. Defaults to <code>#1890ff</code>.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'grid-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'grid'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  cellSizeMeters: </span><span style="color:#005CC5">100000</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="hexagon"><a class="docs-heading-link" href="#hexagon"><code>hexagon</code></a></h3><p><code>HexagonLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. <code>Point</code>.</td>
+</tr>
+<tr>
+<td><code>radiusMeters</code></td>
+<td>Circumscribed radius in Mercator meters. Defaults to 50000.</td>
+</tr>
+<tr>
+<td><code>getWeight</code></td>
+<td>Same as <a href="#grid"><code>grid</code></a>. Defaults to 1.</td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>Same as <a href="#grid"><code>grid</code></a>. Defaults to <code>#1890ff</code>.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'hexagon-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'hexagon'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  radiusMeters: </span><span style="color:#005CC5">100000</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="cluster"><a class="docs-heading-link" href="#cluster"><code>cluster</code></a></h3><p><code>ClusterLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. <code>Point</code>.</td>
+</tr>
+<tr>
+<td><code>clusterRadiusPixels</code></td>
+<td>Radius on a 512-pixel tile grid. Defaults to 40.</td>
+</tr>
+<tr>
+<td><code>minPoints</code></td>
+<td>Minimum points per cluster. Defaults to 2.</td>
+</tr>
+<tr>
+<td><code>maxZoom</code></td>
+<td>Highest zoom for clustering. Defaults to 16.</td>
+</tr>
+<tr>
+<td><code>getRadius</code></td>
+<td>Point radius. Defaults to 5 CSS pixels. Can read <code>isCluster</code> or <code>pointCount</code>.</td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>Fill color. Defaults to <code>#3873d9</code> and can read the same properties.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'cluster-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cluster'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  clusterRadiusPixels: </span><span style="color:#005CC5">50</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="imagery-and-tiles"><a class="docs-heading-link" href="#imagery-and-tiles">Imagery and tiles</a></h2><p>See the <a href="/documentation/layers/imagery/">imagery and tiles guide</a>.</p>
+<h3 id="bitmap"><a class="docs-heading-link" href="#bitmap"><code>bitmap</code></a></h3><p><code>BitmapLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>image</code></td>
+<td>Required. Image URL or data URL.</td>
+</tr>
+<tr>
+<td><code>bounds</code></td>
+<td>Required. <code>[west, south, east, north]</code> or named corners <code>topLeft</code>, <code>topRight</code>, <code>bottomRight</code>, and <code>bottomLeft</code>.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'bitmap-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'bitmap'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  bounds: [</span><span style="color:#005CC5">6.6796875</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.583289756</span><span style="color:#24292E">, </span><span style="color:#005CC5">7.03125</span><span style="color:#24292E">, </span><span style="color:#005CC5">46.073230625</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="raster-tile"><a class="docs-heading-link" href="#raster-tile"><code>raster-tile</code></a></h3><p><code>RasterTileLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. An XYZ URL template with <code>{z}</code>, <code>{x}</code>, and <code>{y}</code>, or an array of templates.</td>
+</tr>
+<tr>
+<td><code>minZoom</code></td>
+<td>Minimum tile level. Defaults to 0. Tiles are skipped below this level.</td>
+</tr>
+<tr>
+<td><code>maxZoom</code></td>
+<td>Maximum tile level. Defaults to 20. Its tiles can stay visible as the map zooms further in.</td>
+</tr>
+<tr>
+<td><code>maxCacheSize</code></td>
+<td>Tile cache size. Defaults to 128.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'raster-tile-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'raster-tile'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="mvt"><a class="docs-heading-link" href="#mvt"><code>mvt</code></a></h3><p><code>MvtLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. XYZ PBF URL template.</td>
+</tr>
+<tr>
+<td><code>sourceLayer</code></td>
+<td>A source-layer name or array. Includes all by default.</td>
+</tr>
+<tr>
+<td><code>minZoom</code></td>
+<td>Minimum tile level. Defaults to 0.</td>
+</tr>
+<tr>
+<td><code>maxZoom</code></td>
+<td>Maximum tile level. Defaults to 20.</td>
+</tr>
+<tr>
+<td><code>maxCacheSize</code></td>
+<td>Tile cache size. Defaults to 64.</td>
+</tr>
+<tr>
+<td><code>getPointRadius</code></td>
+<td>Point radius. Defaults to 3 CSS pixels.</td>
+</tr>
+<tr>
+<td><code>getPointColor</code></td>
+<td>Point color. Defaults to <code>#3873d9</code>.</td>
+</tr>
+<tr>
+<td><code>getLineWidth</code></td>
+<td>Line width. Defaults to 1 CSS pixel.</td>
+</tr>
+<tr>
+<td><code>getLineColor</code></td>
+<td>Line color. Defaults to <code>#667788</code>.</td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>Polygon fill. Defaults to <code>#6f8faf</code>.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'mvt-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getLineColor: </span><span style="color:#032F62">'#45748b'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="cog"><a class="docs-heading-link" href="#cog"><code>cog</code></a></h3><p><code>CogLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. A WGS84 COG URL, <code>CogImageData</code>, or <code>CogRasterData</code>. Both in-memory formats include <code>bounds</code>, <code>width</code>, and <code>height</code>, plus RGBA byte <code>pixels</code> or <code>bands</code>, respectively.</td>
+</tr>
+<tr>
+<td><code>maxSize</code></td>
+<td>Caps the longer side when decoding URLs. Defaults to 2048 pixels.</td>
+</tr>
+<tr>
+<td><code>bounds</code></td>
+<td>Overrides the display extent in <code>[west, south, east, north]</code> order.</td>
+</tr>
+<tr>
+<td><code>analysis</code></td>
+<td>Computes band operations. See <a href="#querypixel"><code>queryPixel</code></a> for options and results.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'cog-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cog'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-relief.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="querypixel"><a class="docs-heading-link" href="#querypixel"><code>queryPixel</code></a></h3><p><code>layer.queryPixel(coordinates: [number, number]): CogPixel | null</code></p>
+<p><code>analysis</code> accepts <code>band</code>, or a two-band operation <code>add</code>, <code>subtract</code>, <code>multiply</code>, <code>divide</code>, or <code>normalizedDifference</code>. <code>bands</code> uses zero-based indices. <code>domain</code> defaults to <code>[-1, 1]</code> for normalized difference and <code>[0, 255]</code> otherwise.</p>
+<p>Queries a decoded pixel using map coordinates. Returns zero-based <code>column</code> and <code>row</code>, plus byte <code>rgba</code>. Analysis also returns raw <code>bands</code> and the computed <code>value</code>. Outside the extent it returns <code>null</code>. Invalid cells have a <code>null</code> value.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> raster</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'ndvi'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cog'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/landsat-8-vegetation.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  analysis: { operation: </span><span style="color:#032F62">'normalizedDifference'</span><span style="color:#24292E">, bands: [</span><span style="color:#005CC5">2</span><span style="color:#24292E">, </span><span style="color:#005CC5">1</span><span style="color:#24292E">] },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(raster.</span><span style="color:#6F42C1">queryPixel</span><span style="color:#24292E">([</span><span style="color:#005CC5">130.565</span><span style="color:#24292E">, </span><span style="color:#005CC5">47.004</span><span style="color:#24292E">])?.value);</span></span></code></pre></div><h2 id="3d-layers"><a class="docs-heading-link" href="#3d-layers">3D layers</a></h2><p>See the <a href="/documentation/layers/3d/">3d layers guide</a>.</p>
+<h3 id="column"><a class="docs-heading-link" href="#column"><code>column</code></a></h3><p><code>ColumnLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. <code>Point</code>.</td>
+</tr>
+<tr>
+<td><code>getElevation</code></td>
+<td>Column height. Defaults to 100 meters.</td>
+</tr>
+<tr>
+<td><code>getRadius</code></td>
+<td>Column half-width. Defaults to 50 meters.</td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>Fill color. Defaults to <code>#1890ff</code>.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'column-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'column'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getElevation: </span><span style="color:#005CC5">5000</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="terrain"><a class="docs-heading-link" href="#terrain"><code>terrain</code></a></h3><p><code>TerrainLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. A WGS84 DEM COG URL or <code>TerrainData</code> containing <code>bounds</code>, <code>width</code>, <code>height</code>, and <code>elevations</code> in meters.</td>
+</tr>
+<tr>
+<td><code>elevationScale</code></td>
+<td>Elevation multiplier. Defaults to 1.</td>
+</tr>
+<tr>
+<td><code>maxSize</code></td>
+<td>Long-side COG sampling limit. Defaults to 128.</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>Texture URL or <code>TerrainImageData</code> with <code>width</code>, <code>height</code>, and RGBA <code>pixels</code>.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>Color without a texture. Defaults to <code>#6c9f5d</code>.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'terrain-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'terrain'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-dem.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="model"><a class="docs-heading-link" href="#model"><code>model</code></a></h3><p><code>ModelLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. A glTF or GLB URL, or <code>ModelData</code> with <code>primitives</code> containing <code>positions</code> and optional <code>indices</code> and <code>color</code>.</td>
+</tr>
+<tr>
+<td><code>coordinates</code></td>
+<td>Required. <code>[longitude, latitude, altitude?]</code> with altitude in meters.</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>Defaults to 1 meter per model unit. Can specify XYZ values.</td>
+</tr>
+<tr>
+<td><code>rotation</code></td>
+<td>Rotation in degrees on the model’s XYZ axes. Defaults to zero.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>Multiplicative tint. Defaults to white.</td>
+</tr>
+<tr>
+<td><code>animation</code></td>
+<td>Loops a named glTF animation.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'model-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'model'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/airplane.glb'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  coordinates: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="point-cloud"><a class="docs-heading-link" href="#point-cloud"><code>point-cloud</code></a></h3><p><code>PointCloudLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. A PLY, LAS, or LAZ URL, or <code>PointCloudData</code>. In-memory <code>positions</code> are east, north, and up coordinates in meters. Optional <code>colors</code> are RGB or RGBA bytes per point.</td>
+</tr>
+<tr>
+<td><code>coordinates</code></td>
+<td>Required. <code>[longitude, latitude, altitude?]</code> of the local origin.</td>
+</tr>
+<tr>
+<td><code>pointSize</code></td>
+<td>Point diameter. Defaults to 2 CSS pixels.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>Fallback when per-point colors are absent. Defaults to <code>#61dafb</code>.</td>
+</tr>
+<tr>
+<td><code>lod</code></td>
+<td>Draws fewer points at a distance. Defaults to <code>false</code>.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-cloud-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point-cloud'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-cloud.ply'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  coordinates: [</span><span style="color:#005CC5">6.855</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.828</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="trips-and-wind"><a class="docs-heading-link" href="#trips-and-wind">Trips and wind</a></h2><p>See the <a href="/documentation/layers/animation/">trips and wind guide</a>.</p>
+<h3 id="trips"><a class="docs-heading-link" href="#trips"><code>trips</code></a></h3><p><code>TripsLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. <code>LineString</code>.</td>
+</tr>
+<tr>
+<td><code>getTimestamps</code></td>
+<td>Defaults to an increasing <code>timestamps</code> array with one value per coordinate.</td>
+</tr>
+<tr>
+<td><code>getWidth</code></td>
+<td>Line width. Defaults to 2 CSS pixels.</td>
+</tr>
+<tr>
+<td><code>getColor</code></td>
+<td>Line color. Defaults to <code>#47a3ff</code>.</td>
+</tr>
+<tr>
+<td><code>trailLength</code></td>
+<td>Trail duration in timestamp units. Defaults to 20% of the total duration.</td>
+</tr>
+<tr>
+<td><code>speed</code></td>
+<td>Timestamp units advanced per second. Defaults to 1.</td>
+</tr>
+<tr>
+<td><code>currentTime</code></td>
+<td>Freezes at the specified time. Omit to loop playback.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'trips-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'trips'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/nyc-trips.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  speed: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="wind"><a class="docs-heading-link" href="#wind"><code>wind</code></a></h3><p><code>WindLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. <code>Point</code> samples on a longitude/latitude grid.</td>
+</tr>
+<tr>
+<td><code>getU</code></td>
+<td>Eastward wind in m/s. Defaults to property <code>u</code>.</td>
+</tr>
+<tr>
+<td><code>getV</code></td>
+<td>Northward wind in m/s. Defaults to property <code>v</code>.</td>
+</tr>
+<tr>
+<td><code>getSize</code></td>
+<td>Particle width. Defaults to 2 CSS pixels.</td>
+</tr>
+<tr>
+<td><code>getColor</code></td>
+<td>Particle color. Defaults to <code>#47a3ff</code>.</td>
+</tr>
+<tr>
+<td><code>speedFactor</code></td>
+<td>Simulation time multiplier. Defaults to 10000.</td>
+</tr>
+<tr>
+<td><code>trailLengthPixels</code></td>
+<td>Particle trail length. Defaults to 12 CSS pixels.</td>
+</tr>
+<tr>
+<td><code>particleCount</code></td>
+<td>Particle count. Defaults to 1200.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'wind-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'wind'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/wind-pacific.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  particleCount: </span><span style="color:#005CC5">800</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div></article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/api-layer-types.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/api/layers/"><span>Previous</span><strong>Layer API</strong></a><a href="/api/components/" class="docs-next"><span>Next</span><strong>Component API</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Layer configurations
+
+Each `type` corresponds to a `*LayerConfig`. Find its inputs, options, and minimal usage with [`map.addLayer`](/api/layers/#addlayer).
+
+## Shared options
+
+`id` and `type` are required. `opacity` ranges from 0 to 1 and defaults to 1. `visible` defaults to `true`. See [display options](/api/layers/#layerdisplayoptions) for `zIndex`, `minVisibleZoom`, and `maxVisibleZoom`. Pickable layers accept `pickable`, `onClick`, and `onHover`. See [data-driven options](/api/layers/#accessorvalue) for `get*` styling fields.
+
+The snippets use `map` from the [quick start](/documentation/quickstart/). For examples under `/example-data/`, put the [sample files](/examples/) in your app’s static asset directory and move the camera to the data. Replace tile URL templates with your own service.
+
+| Category | `type` |
+| --- | --- |
+| Vectors and labels | [`point`](#point), [`line`](#line), [`arc`](#arc), [`polygon`](#polygon), [`icon`](#icon), [`text`](#text), [`mask`](#mask) |
+| Spatial aggregation | [`heatmap`](#heatmap), [`grid`](#grid), [`hexagon`](#hexagon), [`cluster`](#cluster) |
+| Imagery and tiles | [`bitmap`](#bitmap), [`raster-tile`](#raster-tile), [`mvt`](#mvt), [`cog`](#cog) |
+| 3D layers | [`column`](#column), [`terrain`](#terrain), [`model`](#model), [`point-cloud`](#point-cloud) |
+| Trips and wind | [`trips`](#trips), [`wind`](#wind) |
+
+## Vectors and labels
+
+See the [vectors and labels guide](/documentation/layers/vector/).
+
+### `point`
+
+`PointLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `DataInput` with points. |
+| `getRadius` | Radius in CSS pixels. Defaults to 5. |
+| `getFillColor` | Fill color. Defaults to `#3873d9`. |
+
+```typescript
+await map.addLayer({
+  id: &#39;point-example&#39;,
+  type: &#39;point&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+  getRadius: 6,
+});
+```
+
+### `line`
+
+`LineLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `LineString` or `MultiLineString`. |
+| `getWidth` | Line width in CSS pixels. Defaults to 1. |
+| `getColor` | Line color. Defaults to `#1890ff`. |
+
+```typescript
+await map.addLayer({
+  id: &#39;line-example&#39;,
+  type: &#39;line&#39;,
+  data: &#39;/example-data/rivers.geojson&#39;,
+  getWidth: 2,
+});
+```
+
+### `arc`
+
+`ArcLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. |
+| `getWidth` | Same as [`line`](#line). Defaults to 1 CSS pixel. |
+| `getColor` | Same as [`line`](#line). Defaults to `#1890ff`. |
+
+```typescript
+await map.addLayer({
+  id: &#39;arc-example&#39;,
+  type: &#39;arc&#39;,
+  data: { type: &#39;FeatureCollection&#39;, features: [{ geometry: { type: &#39;LineString&#39;, coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
+});
+```
+
+### `polygon`
+
+`PolygonLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Polygon` or `MultiPolygon`. |
+| `getFillColor` | Fill color. Defaults to `#1890ff`. |
+| `getElevation` | Extrusion height in meters. Defaults to 0. |
+| `extruded` | Whether to draw tops and walls. Enabled by default when `getElevation` is specified. |
+
+```typescript
+await map.addLayer({
+  id: &#39;polygon-example&#39;,
+  type: &#39;polygon&#39;,
+  data: &#39;/example-data/countries.geojson&#39;,
+  getFillColor: &#39;#65a98d&#39;,
+});
+```
+
+### `icon`
+
+`IconLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point`. |
+| `iconUrl` | Single-icon URL. Use either this or `iconAtlas`. |
+| `iconAtlas` | Sprite atlas URL. Requires a non-empty `iconMapping`. |
+| `iconMapping` | Each entry takes pixel values `x`, `y`, `width`, `height`, and optional `anchorX` and `anchorY`. |
+| `getIcon` | Selects a mapping key. Defaults to the first entry. |
+| `getSize` | Icon height on screen. Defaults to 16 CSS pixels. |
+| `getColor` | Multiplicative tint. Defaults to white. |
+
+```typescript
+await map.addLayer({
+  id: &#39;icon-example&#39;,
+  type: &#39;icon&#39;,
+  data: &#39;/example-data/airports.geojson&#39;,
+  iconUrl: &#39;/example-data/airport-icon.png&#39;,
+});
+```
+
+### `text`
+
+`TextLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point`. |
+| `getText` | Required. Supplies the label string. |
+| `getSize` | Font size. Defaults to 14 CSS pixels. |
+| `fontFamily` | Font family. Defaults to `sans-serif`. |
+| `fontWeight` | Font weight. Defaults to `normal`. |
+| `getColor` | Text color. Defaults to `#333333`. |
+| `outlineColor` | Outline color. Defaults to transparent. |
+
+```typescript
+await map.addLayer({
+  id: &#39;text-example&#39;,
+  type: &#39;text&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+  getText: { field: &#39;name&#39; },
+});
+```
+
+### `mask`
+
+`MaskLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Polygon` or `MultiPolygon`. |
+| `targetIds` | IDs of layers to clip. Omit to draw a veil outside the area. |
+| `clipMode` | Keeps the `inside` (default) or `outside`. |
+| `color` | Veil color. Defaults to `#00000080`. |
+
+```typescript
+await map.addLayer({
+  id: &#39;mask-example&#39;,
+  type: &#39;mask&#39;,
+  data: &#39;/example-data/countries.geojson&#39;,
+});
+```
+
+## Spatial aggregation
+
+See the [spatial aggregation guide](/documentation/layers/aggregation/).
+
+### `heatmap`
+
+`HeatmapLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point`. |
+| `radiusPixels` | Heat point radius. Defaults to 30 CSS pixels. |
+| `intensity` | Density multiplier. Defaults to 0.05. |
+| `getWeight` | Point weight. Defaults to 1. |
+| `colorRange` | Color ramp from low to high. Defaults to transparent through blue, cyan, green, yellow, and red. |
+
+```typescript
+await map.addLayer({
+  id: &#39;heatmap-example&#39;,
+  type: &#39;heatmap&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+  radiusPixels: 25,
+});
+```
+
+### `grid`
+
+`GridLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point`. |
+| `cellSizeMeters` | Cell side in Mercator meters. Defaults to 50000. |
+| `getWeight` | Input point weight. Defaults to 1. |
+| `getFillColor` | Colors cells by `count` or `weightSum`. Defaults to `#1890ff`. |
+
+```typescript
+await map.addLayer({
+  id: &#39;grid-example&#39;,
+  type: &#39;grid&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+  cellSizeMeters: 100000,
+});
+```
+
+### `hexagon`
+
+`HexagonLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point`. |
+| `radiusMeters` | Circumscribed radius in Mercator meters. Defaults to 50000. |
+| `getWeight` | Same as [`grid`](#grid). Defaults to 1. |
+| `getFillColor` | Same as [`grid`](#grid). Defaults to `#1890ff`. |
+
+```typescript
+await map.addLayer({
+  id: &#39;hexagon-example&#39;,
+  type: &#39;hexagon&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+  radiusMeters: 100000,
+});
+```
+
+### `cluster`
+
+`ClusterLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point`. |
+| `clusterRadiusPixels` | Radius on a 512-pixel tile grid. Defaults to 40. |
+| `minPoints` | Minimum points per cluster. Defaults to 2. |
+| `maxZoom` | Highest zoom for clustering. Defaults to 16. |
+| `getRadius` | Point radius. Defaults to 5 CSS pixels. Can read `isCluster` or `pointCount`. |
+| `getFillColor` | Fill color. Defaults to `#3873d9` and can read the same properties. |
+
+```typescript
+await map.addLayer({
+  id: &#39;cluster-example&#39;,
+  type: &#39;cluster&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+  clusterRadiusPixels: 50,
+});
+```
+
+## Imagery and tiles
+
+See the [imagery and tiles guide](/documentation/layers/imagery/).
+
+### `bitmap`
+
+`BitmapLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `image` | Required. Image URL or data URL. |
+| `bounds` | Required. `[west, south, east, north]` or named corners `topLeft`, `topRight`, `bottomRight`, and `bottomLeft`. |
+
+```typescript
+await map.addLayer({
+  id: &#39;bitmap-example&#39;,
+  type: &#39;bitmap&#39;,
+  image: &#39;/example-data/alps-relief.png&#39;,
+  bounds: [6.6796875, 45.583289756, 7.03125, 46.073230625],
+});
+```
+
+### `raster-tile`
+
+`RasterTileLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. An XYZ URL template with `{z}`, `{x}`, and `{y}`, or an array of templates. |
+| `minZoom` | Minimum tile level. Defaults to 0. Tiles are skipped below this level. |
+| `maxZoom` | Maximum tile level. Defaults to 20. Its tiles can stay visible as the map zooms further in. |
+| `maxCacheSize` | Tile cache size. Defaults to 128. |
+
+```typescript
+await map.addLayer({
+  id: &#39;raster-tile-example&#39;,
+  type: &#39;raster-tile&#39;,
+  data: &#39;/tiles/{z}/{x}/{y}.png&#39;,
+});
+```
+
+### `mvt`
+
+`MvtLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. XYZ PBF URL template. |
+| `sourceLayer` | A source-layer name or array. Includes all by default. |
+| `minZoom` | Minimum tile level. Defaults to 0. |
+| `maxZoom` | Maximum tile level. Defaults to 20. |
+| `maxCacheSize` | Tile cache size. Defaults to 64. |
+| `getPointRadius` | Point radius. Defaults to 3 CSS pixels. |
+| `getPointColor` | Point color. Defaults to `#3873d9`. |
+| `getLineWidth` | Line width. Defaults to 1 CSS pixel. |
+| `getLineColor` | Line color. Defaults to `#667788`. |
+| `getFillColor` | Polygon fill. Defaults to `#6f8faf`. |
+
+```typescript
+await map.addLayer({
+  id: &#39;mvt-example&#39;,
+  type: &#39;mvt&#39;,
+  data: &#39;/tiles/{z}/{x}/{y}.pbf&#39;,
+  sourceLayer: &#39;roads&#39;,
+  getLineColor: &#39;#45748b&#39;,
+});
+```
+
+### `cog`
+
+`CogLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. A WGS84 COG URL, `CogImageData`, or `CogRasterData`. Both in-memory formats include `bounds`, `width`, and `height`, plus RGBA byte `pixels` or `bands`, respectively. |
+| `maxSize` | Caps the longer side when decoding URLs. Defaults to 2048 pixels. |
+| `bounds` | Overrides the display extent in `[west, south, east, north]` order. |
+| `analysis` | Computes band operations. See [`queryPixel`](#querypixel) for options and results. |
+
+```typescript
+await map.addLayer({
+  id: &#39;cog-example&#39;,
+  type: &#39;cog&#39;,
+  data: &#39;/example-data/alps-relief.tif&#39;,
+});
+```
+
+### `queryPixel`
+
+`layer.queryPixel(coordinates: [number, number]): CogPixel | null`
+
+`analysis` accepts `band`, or a two-band operation `add`, `subtract`, `multiply`, `divide`, or `normalizedDifference`. `bands` uses zero-based indices. `domain` defaults to `[-1, 1]` for normalized difference and `[0, 255]` otherwise.
+
+Queries a decoded pixel using map coordinates. Returns zero-based `column` and `row`, plus byte `rgba`. Analysis also returns raw `bands` and the computed `value`. Outside the extent it returns `null`. Invalid cells have a `null` value.
+
+```typescript
+const raster = await map.addLayer({
+  id: &#39;ndvi&#39;,
+  type: &#39;cog&#39;,
+  data: &#39;/example-data/landsat-8-vegetation.tif&#39;,
+  analysis: { operation: &#39;normalizedDifference&#39;, bands: [2, 1] },
+});
+console.log(raster.queryPixel([130.565, 47.004])?.value);
+```
+
+## 3D layers
+
+See the [3d layers guide](/documentation/layers/3d/).
+
+### `column`
+
+`ColumnLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point`. |
+| `getElevation` | Column height. Defaults to 100 meters. |
+| `getRadius` | Column half-width. Defaults to 50 meters. |
+| `getFillColor` | Fill color. Defaults to `#1890ff`. |
+
+```typescript
+await map.addLayer({
+  id: &#39;column-example&#39;,
+  type: &#39;column&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+  getElevation: 5000,
+});
+```
+
+### `terrain`
+
+`TerrainLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. A WGS84 DEM COG URL or `TerrainData` containing `bounds`, `width`, `height`, and `elevations` in meters. |
+| `elevationScale` | Elevation multiplier. Defaults to 1. |
+| `maxSize` | Long-side COG sampling limit. Defaults to 128. |
+| `image` | Texture URL or `TerrainImageData` with `width`, `height`, and RGBA `pixels`. |
+| `color` | Color without a texture. Defaults to `#6c9f5d`. |
+
+```typescript
+await map.addLayer({
+  id: &#39;terrain-example&#39;,
+  type: &#39;terrain&#39;,
+  data: &#39;/example-data/alps-dem.tif&#39;,
+  image: &#39;/example-data/alps-relief.png&#39;,
+});
+```
+
+### `model`
+
+`ModelLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. A glTF or GLB URL, or `ModelData` with `primitives` containing `positions` and optional `indices` and `color`. |
+| `coordinates` | Required. `[longitude, latitude, altitude?]` with altitude in meters. |
+| `scale` | Defaults to 1 meter per model unit. Can specify XYZ values. |
+| `rotation` | Rotation in degrees on the model’s XYZ axes. Defaults to zero. |
+| `color` | Multiplicative tint. Defaults to white. |
+| `animation` | Loops a named glTF animation. |
+
+```typescript
+await map.addLayer({
+  id: &#39;model-example&#39;,
+  type: &#39;model&#39;,
+  data: &#39;/example-data/airplane.glb&#39;,
+  coordinates: [120.148, 30.249],
+});
+```
+
+### `point-cloud`
+
+`PointCloudLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. A PLY, LAS, or LAZ URL, or `PointCloudData`. In-memory `positions` are east, north, and up coordinates in meters. Optional `colors` are RGB or RGBA bytes per point. |
+| `coordinates` | Required. `[longitude, latitude, altitude?]` of the local origin. |
+| `pointSize` | Point diameter. Defaults to 2 CSS pixels. |
+| `color` | Fallback when per-point colors are absent. Defaults to `#61dafb`. |
+| `lod` | Draws fewer points at a distance. Defaults to `false`. |
+
+```typescript
+await map.addLayer({
+  id: &#39;point-cloud-example&#39;,
+  type: &#39;point-cloud&#39;,
+  data: &#39;/example-data/alps-cloud.ply&#39;,
+  coordinates: [6.855, 45.828],
+});
+```
+
+## Trips and wind
+
+See the [trips and wind guide](/documentation/layers/animation/).
+
+### `trips`
+
+`TripsLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `LineString`. |
+| `getTimestamps` | Defaults to an increasing `timestamps` array with one value per coordinate. |
+| `getWidth` | Line width. Defaults to 2 CSS pixels. |
+| `getColor` | Line color. Defaults to `#47a3ff`. |
+| `trailLength` | Trail duration in timestamp units. Defaults to 20% of the total duration. |
+| `speed` | Timestamp units advanced per second. Defaults to 1. |
+| `currentTime` | Freezes at the specified time. Omit to loop playback. |
+
+```typescript
+await map.addLayer({
+  id: &#39;trips-example&#39;,
+  type: &#39;trips&#39;,
+  data: &#39;/example-data/nyc-trips.geojson&#39;,
+  speed: 2,
+});
+```
+
+### `wind`
+
+`WindLayerConfig`
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. `Point` samples on a longitude/latitude grid. |
+| `getU` | Eastward wind in m/s. Defaults to property `u`. |
+| `getV` | Northward wind in m/s. Defaults to property `v`. |
+| `getSize` | Particle width. Defaults to 2 CSS pixels. |
+| `getColor` | Particle color. Defaults to `#47a3ff`. |
+| `speedFactor` | Simulation time multiplier. Defaults to 10000. |
+| `trailLengthPixels` | Particle trail length. Defaults to 12 CSS pixels. |
+| `particleCount` | Particle count. Defaults to 1200. |
+
+```typescript
+await map.addLayer({
+  id: &#39;wind-example&#39;,
+  type: &#39;wind&#39;,
+  data: &#39;/example-data/wind-pacific.geojson&#39;,
+  particleCount: 800,
+});
+```</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#shared-options">Shared options</a><a href="#vectors-and-labels">Vectors and labels</a><a href="#point" class="docs-toc-nested">point</a><a href="#line" class="docs-toc-nested">line</a><a href="#arc" class="docs-toc-nested">arc</a><a href="#polygon" class="docs-toc-nested">polygon</a><a href="#icon" class="docs-toc-nested">icon</a><a href="#text" class="docs-toc-nested">text</a><a href="#mask" class="docs-toc-nested">mask</a><a href="#spatial-aggregation">Spatial aggregation</a><a href="#heatmap" class="docs-toc-nested">heatmap</a><a href="#grid" class="docs-toc-nested">grid</a><a href="#hexagon" class="docs-toc-nested">hexagon</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#imagery-and-tiles">Imagery and tiles</a><a href="#bitmap" class="docs-toc-nested">bitmap</a><a href="#raster-tile" class="docs-toc-nested">raster-tile</a><a href="#mvt" class="docs-toc-nested">mvt</a><a href="#cog" class="docs-toc-nested">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#3d-layers">3D layers</a><a href="#column" class="docs-toc-nested">column</a><a href="#terrain" class="docs-toc-nested">terrain</a><a href="#model" class="docs-toc-nested">model</a><a href="#point-cloud" class="docs-toc-nested">point-cloud</a><a href="#trips-and-wind">Trips and wind</a><a href="#trips" class="docs-toc-nested">trips</a><a href="#wind" class="docs-toc-nested">wind</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

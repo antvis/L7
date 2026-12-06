@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="每个 type 对应一个 *LayerConfig。本页以 [map.addLayer](/api/layers/#addlayer) 为入口，按类型列出输入、选项和最简用法。">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/api/layer-types/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/api/layer-types/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/api/layer-types/">
+  <title>图层配置 — L7 文档</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/api/" aria-current="page">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/api/layer-types/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/api/" aria-current="page">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/" aria-current="page">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/" aria-current="page">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">API 参考</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>图层配置</h1>
+      <p class="docs-description">每个 <code>type</code> 对应一个 <code>*LayerConfig</code>。本页以 <a href="/zh/api/layers/#addlayer"><code>map.addLayer</code></a> 为入口，按类型列出输入、选项和最简用法。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#公用选项">公用选项</a><a href="#点线面与标注">点线面与标注</a><a href="#point" class="docs-toc-nested">point</a><a href="#line" class="docs-toc-nested">line</a><a href="#arc" class="docs-toc-nested">arc</a><a href="#polygon" class="docs-toc-nested">polygon</a><a href="#icon" class="docs-toc-nested">icon</a><a href="#text" class="docs-toc-nested">text</a><a href="#mask" class="docs-toc-nested">mask</a><a href="#空间聚合">空间聚合</a><a href="#heatmap" class="docs-toc-nested">heatmap</a><a href="#grid" class="docs-toc-nested">grid</a><a href="#hexagon" class="docs-toc-nested">hexagon</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#影像与瓦片">影像与瓦片</a><a href="#bitmap" class="docs-toc-nested">bitmap</a><a href="#raster-tile" class="docs-toc-nested">raster-tile</a><a href="#mvt" class="docs-toc-nested">mvt</a><a href="#cog" class="docs-toc-nested">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#三维图层">三维图层</a><a href="#column" class="docs-toc-nested">column</a><a href="#terrain" class="docs-toc-nested">terrain</a><a href="#model" class="docs-toc-nested">model</a><a href="#point-cloud" class="docs-toc-nested">point-cloud</a><a href="#轨迹与风场">轨迹与风场</a><a href="#trips" class="docs-toc-nested">trips</a><a href="#wind" class="docs-toc-nested">wind</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="公用选项"><a class="docs-heading-link" href="#公用选项">公用选项</a></h2><p><code>id</code> 和 <code>type</code> 必填。<code>opacity</code> 范围为 0 到 1，默认 1。<code>visible</code> 默认 <code>true</code>。<code>zIndex</code>、<code>minVisibleZoom</code>、<code>maxVisibleZoom</code> 见<a href="/zh/api/layers/#layerdisplayoptions">显示选项</a>。支持拾取的图层接受 <code>pickable</code>、<code>onClick</code> 和 <code>onHover</code>。<code>get*</code> 样式字段见<a href="/zh/api/layers/#accessorvalue">数据驱动选项</a>。</p>
+<p>示例复用<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>map</code>。使用 <code>/example-data/</code> 的示例时，将<a href="/zh/examples/">数据文件</a>放进应用的静态资源目录，并将相机移到数据范围内。瓦片模板换成应用自己的服务。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>分类</th>
+<th><code>type</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>点线面与标注</td>
+<td><a href="#point"><code>point</code></a>, <a href="#line"><code>line</code></a>, <a href="#arc"><code>arc</code></a>, <a href="#polygon"><code>polygon</code></a>, <a href="#icon"><code>icon</code></a>, <a href="#text"><code>text</code></a>, <a href="#mask"><code>mask</code></a></td>
+</tr>
+<tr>
+<td>空间聚合</td>
+<td><a href="#heatmap"><code>heatmap</code></a>, <a href="#grid"><code>grid</code></a>, <a href="#hexagon"><code>hexagon</code></a>, <a href="#cluster"><code>cluster</code></a></td>
+</tr>
+<tr>
+<td>影像与瓦片</td>
+<td><a href="#bitmap"><code>bitmap</code></a>, <a href="#raster-tile"><code>raster-tile</code></a>, <a href="#mvt"><code>mvt</code></a>, <a href="#cog"><code>cog</code></a></td>
+</tr>
+<tr>
+<td>三维图层</td>
+<td><a href="#column"><code>column</code></a>, <a href="#terrain"><code>terrain</code></a>, <a href="#model"><code>model</code></a>, <a href="#point-cloud"><code>point-cloud</code></a></td>
+</tr>
+<tr>
+<td>轨迹与风场</td>
+<td><a href="#trips"><code>trips</code></a>, <a href="#wind"><code>wind</code></a></td>
+</tr>
+</tbody></table>
+</div><h2 id="点线面与标注"><a class="docs-heading-link" href="#点线面与标注">点线面与标注</a></h2><p>参见<a href="/zh/documentation/layers/vector/">点线面与标注指南</a>。</p>
+<h3 id="point"><a class="docs-heading-link" href="#point"><code>point</code></a></h3><p><code>PointLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。<code>Point</code> 的 <code>DataInput</code>。</td>
+</tr>
+<tr>
+<td><code>getRadius</code></td>
+<td>半径，CSS 像素。默认 5。</td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>填充色，默认 <code>#3873d9</code>。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getRadius: </span><span style="color:#005CC5">6</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="line"><a class="docs-heading-link" href="#line"><code>line</code></a></h3><p><code>LineLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。<code>LineString</code> 或 <code>MultiLineString</code>。</td>
+</tr>
+<tr>
+<td><code>getWidth</code></td>
+<td>线宽，CSS 像素。默认 1。</td>
+</tr>
+<tr>
+<td><code>getColor</code></td>
+<td>线色，默认 <code>#1890ff</code>。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'line-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'line'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/rivers.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getWidth: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="arc"><a class="docs-heading-link" href="#arc"><code>arc</code></a></h3><p><code>ArcLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。<code>LineString</code> 或 <code>MultiLineString</code>，相邻点通过大圆路径连接。</td>
+</tr>
+<tr>
+<td><code>getWidth</code></td>
+<td>同 <a href="#line"><code>line</code></a>，默认 1 CSS 像素。</td>
+</tr>
+<tr>
+<td><code>getColor</code></td>
+<td>同 <a href="#line"><code>line</code></a>，默认 <code>#1890ff</code>。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'arc-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'arc'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: { type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">, features: [{ geometry: { type: </span><span style="color:#032F62">'LineString'</span><span style="color:#24292E">, coordinates: [[</span><span style="color:#005CC5">120.15</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">], [</span><span style="color:#005CC5">139.69</span><span style="color:#24292E">, </span><span style="color:#005CC5">35.69</span><span style="color:#24292E">]] } }] },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="polygon"><a class="docs-heading-link" href="#polygon"><code>polygon</code></a></h3><p><code>PolygonLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。<code>Polygon</code> 或 <code>MultiPolygon</code>。</td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>填充色，默认 <code>#1890ff</code>。</td>
+</tr>
+<tr>
+<td><code>getElevation</code></td>
+<td>挤出高度，单位为米，默认 0。</td>
+</tr>
+<tr>
+<td><code>extruded</code></td>
+<td>是否绘制顶面与侧墙。提供 <code>getElevation</code> 时默认开启。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'polygon-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'polygon'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/countries.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getFillColor: </span><span style="color:#032F62">'#65a98d'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="icon"><a class="docs-heading-link" href="#icon"><code>icon</code></a></h3><p><code>IconLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。<code>Point</code>。</td>
+</tr>
+<tr>
+<td><code>iconUrl</code></td>
+<td>单图标 URL，与 <code>iconAtlas</code> 二选一。</td>
+</tr>
+<tr>
+<td><code>iconAtlas</code></td>
+<td>雪碧图 URL，需配合非空 <code>iconMapping</code>。</td>
+</tr>
+<tr>
+<td><code>iconMapping</code></td>
+<td>每项含 <code>x</code>、<code>y</code>、<code>width</code>、<code>height</code>，可选 <code>anchorX</code>、<code>anchorY</code>，单位为像素。</td>
+</tr>
+<tr>
+<td><code>getIcon</code></td>
+<td>选择映射键，默认使用第一项。</td>
+</tr>
+<tr>
+<td><code>getSize</code></td>
+<td>图标显示高度，默认 16 CSS 像素。</td>
+</tr>
+<tr>
+<td><code>getColor</code></td>
+<td>乘色，默认白色。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'icon-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'icon'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/airports.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  iconUrl: </span><span style="color:#032F62">'/example-data/airport-icon.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="text"><a class="docs-heading-link" href="#text"><code>text</code></a></h3><p><code>TextLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。<code>Point</code>。</td>
+</tr>
+<tr>
+<td><code>getText</code></td>
+<td>必填，返回标签字符串。</td>
+</tr>
+<tr>
+<td><code>getSize</code></td>
+<td>字号，默认 14 CSS 像素。</td>
+</tr>
+<tr>
+<td><code>fontFamily</code></td>
+<td>字体族，默认 <code>sans-serif</code>。</td>
+</tr>
+<tr>
+<td><code>fontWeight</code></td>
+<td>字重，默认 <code>normal</code>。</td>
+</tr>
+<tr>
+<td><code>getColor</code></td>
+<td>文字颜色，默认 <code>#333333</code>。</td>
+</tr>
+<tr>
+<td><code>outlineColor</code></td>
+<td>描边颜色，默认透明。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'text-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'text'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getText: { field: </span><span style="color:#032F62">'name'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="mask"><a class="docs-heading-link" href="#mask"><code>mask</code></a></h3><p><code>MaskLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。<code>Polygon</code> 或 <code>MultiPolygon</code>。</td>
+</tr>
+<tr>
+<td><code>targetIds</code></td>
+<td>要裁剪的图层 ID 数组。省略时在区域外绘制暗幕。</td>
+</tr>
+<tr>
+<td><code>clipMode</code></td>
+<td>保留 <code>inside</code>（默认）或 <code>outside</code>。</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>暗幕颜色，默认 <code>#00000080</code>。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'mask-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mask'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/countries.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="空间聚合"><a class="docs-heading-link" href="#空间聚合">空间聚合</a></h2><p>参见<a href="/zh/documentation/layers/aggregation/">空间聚合指南</a>。</p>
+<h3 id="heatmap"><a class="docs-heading-link" href="#heatmap"><code>heatmap</code></a></h3><p><code>HeatmapLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。<code>Point</code>。</td>
+</tr>
+<tr>
+<td><code>radiusPixels</code></td>
+<td>热力点半径，默认 30 CSS 像素。</td>
+</tr>
+<tr>
+<td><code>intensity</code></td>
+<td>密度强度，默认 0.05。</td>
+</tr>
+<tr>
+<td><code>getWeight</code></td>
+<td>点权重，默认 1。</td>
+</tr>
+<tr>
+<td><code>colorRange</code></td>
+<td>由低到高的颜色数组，默认从透明过渡到蓝、青、绿、黄、红。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'heatmap-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'heatmap'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  radiusPixels: </span><span style="color:#005CC5">25</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="grid"><a class="docs-heading-link" href="#grid"><code>grid</code></a></h3><p><code>GridLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。<code>Point</code>。</td>
+</tr>
+<tr>
+<td><code>cellSizeMeters</code></td>
+<td>墨卡托米制边长，默认 50000。</td>
+</tr>
+<tr>
+<td><code>getWeight</code></td>
+<td>原始点权重，默认 1。</td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>按单元格 <code>count</code>、<code>weightSum</code> 取色，默认 <code>#1890ff</code>。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'grid-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'grid'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  cellSizeMeters: </span><span style="color:#005CC5">100000</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="hexagon"><a class="docs-heading-link" href="#hexagon"><code>hexagon</code></a></h3><p><code>HexagonLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。<code>Point</code>。</td>
+</tr>
+<tr>
+<td><code>radiusMeters</code></td>
+<td>墨卡托米制外接圆半径，默认 50000。</td>
+</tr>
+<tr>
+<td><code>getWeight</code></td>
+<td>同 <a href="#grid"><code>grid</code></a>，默认 1。</td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>同 <a href="#grid"><code>grid</code></a>，默认 <code>#1890ff</code>。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'hexagon-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'hexagon'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  radiusMeters: </span><span style="color:#005CC5">100000</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="cluster"><a class="docs-heading-link" href="#cluster"><code>cluster</code></a></h3><p><code>ClusterLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。<code>Point</code>。</td>
+</tr>
+<tr>
+<td><code>clusterRadiusPixels</code></td>
+<td>基于 512 像素瓦片网格，默认 40。</td>
+</tr>
+<tr>
+<td><code>minPoints</code></td>
+<td>构成一个簇的最少点数，默认 2。</td>
+</tr>
+<tr>
+<td><code>maxZoom</code></td>
+<td>聚类的最高级别，默认 16。</td>
+</tr>
+<tr>
+<td><code>getRadius</code></td>
+<td>点半径，默认 5 CSS 像素，可读取 <code>isCluster</code> 或 <code>pointCount</code>。</td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>填充色，默认 <code>#3873d9</code>，可读取同样的字段。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'cluster-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cluster'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  clusterRadiusPixels: </span><span style="color:#005CC5">50</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="影像与瓦片"><a class="docs-heading-link" href="#影像与瓦片">影像与瓦片</a></h2><p>参见<a href="/zh/documentation/layers/imagery/">影像与瓦片指南</a>。</p>
+<h3 id="bitmap"><a class="docs-heading-link" href="#bitmap"><code>bitmap</code></a></h3><p><code>BitmapLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>image</code></td>
+<td>必填。图片 URL 或 data URL。</td>
+</tr>
+<tr>
+<td><code>bounds</code></td>
+<td>必填。<code>[西, 南, 东, 北]</code> 或具名四角 <code>topLeft</code>、<code>topRight</code>、<code>bottomRight</code>、<code>bottomLeft</code>。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'bitmap-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'bitmap'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  bounds: [</span><span style="color:#005CC5">6.6796875</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.583289756</span><span style="color:#24292E">, </span><span style="color:#005CC5">7.03125</span><span style="color:#24292E">, </span><span style="color:#005CC5">46.073230625</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="raster-tile"><a class="docs-heading-link" href="#raster-tile"><code>raster-tile</code></a></h3><p><code>RasterTileLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。含 <code>{z}</code>、<code>{x}</code>、<code>{y}</code> 的 XYZ URL 模板或多模板数组。</td>
+</tr>
+<tr>
+<td><code>minZoom</code></td>
+<td>最低瓦片级别，默认 0。低于此级别时不加载。</td>
+</tr>
+<tr>
+<td><code>maxZoom</code></td>
+<td>最高瓦片级别，默认 20。地图继续放大时可显示该级别的瓦片。</td>
+</tr>
+<tr>
+<td><code>maxCacheSize</code></td>
+<td>缓存瓦片数，默认 128。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'raster-tile-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'raster-tile'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="mvt"><a class="docs-heading-link" href="#mvt"><code>mvt</code></a></h3><p><code>MvtLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。XYZ PBF URL 模板。</td>
+</tr>
+<tr>
+<td><code>sourceLayer</code></td>
+<td>源图层名称或数组，默认包含全部。</td>
+</tr>
+<tr>
+<td><code>minZoom</code></td>
+<td>最低瓦片级别，默认 0。</td>
+</tr>
+<tr>
+<td><code>maxZoom</code></td>
+<td>最高瓦片级别，默认 20。</td>
+</tr>
+<tr>
+<td><code>maxCacheSize</code></td>
+<td>缓存瓦片数，默认 64。</td>
+</tr>
+<tr>
+<td><code>getPointRadius</code></td>
+<td>点半径，默认 3 CSS 像素。</td>
+</tr>
+<tr>
+<td><code>getPointColor</code></td>
+<td>点颜色，默认 <code>#3873d9</code>。</td>
+</tr>
+<tr>
+<td><code>getLineWidth</code></td>
+<td>线宽，默认 1 CSS 像素。</td>
+</tr>
+<tr>
+<td><code>getLineColor</code></td>
+<td>线色，默认 <code>#667788</code>。</td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>面填充色，默认 <code>#6f8faf</code>。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'mvt-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getLineColor: </span><span style="color:#032F62">'#45748b'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="cog"><a class="docs-heading-link" href="#cog"><code>cog</code></a></h3><p><code>CogLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。WGS84 COG URL、<code>CogImageData</code> 或 <code>CogRasterData</code>。内存格式都带 <code>bounds</code>、<code>width</code>、<code>height</code>，分别提供 RGBA 字节 <code>pixels</code> 或 <code>bands</code>。</td>
+</tr>
+<tr>
+<td><code>maxSize</code></td>
+<td>URL 解码尺寸的最长边，默认 2048 像素。</td>
+</tr>
+<tr>
+<td><code>bounds</code></td>
+<td>覆盖显示范围，顺序为 <code>[西, 南, 东, 北]</code>。</td>
+</tr>
+<tr>
+<td><code>analysis</code></td>
+<td>执行波段运算。参数和输出见 <a href="#querypixel"><code>queryPixel</code></a>。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'cog-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cog'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-relief.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="querypixel"><a class="docs-heading-link" href="#querypixel"><code>queryPixel</code></a></h3><p><code>layer.queryPixel(coordinates: [number, number]): CogPixel | null</code></p>
+<p><code>analysis</code> 可指定 <code>band</code> 或双波段运算 <code>add</code>、<code>subtract</code>、<code>multiply</code>、<code>divide</code>、<code>normalizedDifference</code>。<code>bands</code> 为从 0 开始的索引数组。<code>domain</code> 默认 <code>[-1, 1]</code>（归一化差值）或 <code>[0, 255]</code>（其他）。</p>
+<p>用地图坐标查解码后的像元。返回从 0 开始的 <code>column</code>、<code>row</code> 和字节 <code>rgba</code>。开启分析时还返回原始 <code>bands</code> 与运算结果 <code>value</code>。范围外返回 <code>null</code>。无效像元的 <code>value</code> 为 <code>null</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> raster</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'ndvi'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cog'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/landsat-8-vegetation.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  analysis: { operation: </span><span style="color:#032F62">'normalizedDifference'</span><span style="color:#24292E">, bands: [</span><span style="color:#005CC5">2</span><span style="color:#24292E">, </span><span style="color:#005CC5">1</span><span style="color:#24292E">] },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(raster.</span><span style="color:#6F42C1">queryPixel</span><span style="color:#24292E">([</span><span style="color:#005CC5">130.565</span><span style="color:#24292E">, </span><span style="color:#005CC5">47.004</span><span style="color:#24292E">])?.value);</span></span></code></pre></div><h2 id="三维图层"><a class="docs-heading-link" href="#三维图层">三维图层</a></h2><p>参见<a href="/zh/documentation/layers/3d/">三维图层指南</a>。</p>
+<h3 id="column"><a class="docs-heading-link" href="#column"><code>column</code></a></h3><p><code>ColumnLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。<code>Point</code>。</td>
+</tr>
+<tr>
+<td><code>getElevation</code></td>
+<td>方柱高度，默认 100 米。</td>
+</tr>
+<tr>
+<td><code>getRadius</code></td>
+<td>方柱半宽，默认 50 米。</td>
+</tr>
+<tr>
+<td><code>getFillColor</code></td>
+<td>填充色，默认 <code>#1890ff</code>。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'column-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'column'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getElevation: </span><span style="color:#005CC5">5000</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="terrain"><a class="docs-heading-link" href="#terrain"><code>terrain</code></a></h3><p><code>TerrainLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。WGS84 DEM COG URL 或含 <code>bounds</code>、<code>width</code>、<code>height</code>、米制 <code>elevations</code> 的 <code>TerrainData</code>。</td>
+</tr>
+<tr>
+<td><code>elevationScale</code></td>
+<td>高程倍率，默认 1。</td>
+</tr>
+<tr>
+<td><code>maxSize</code></td>
+<td>COG 长边采样上限，默认 128。</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>贴图 URL 或含 <code>width</code>、<code>height</code>、RGBA <code>pixels</code> 的 <code>TerrainImageData</code>。</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>无贴图时的颜色，默认 <code>#6c9f5d</code>。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'terrain-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'terrain'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-dem.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="model"><a class="docs-heading-link" href="#model"><code>model</code></a></h3><p><code>ModelLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。glTF 或 GLB URL，或含 <code>primitives</code> 的 <code>ModelData</code>。每个网格含 <code>positions</code>，可选 <code>indices</code>、<code>color</code>。</td>
+</tr>
+<tr>
+<td><code>coordinates</code></td>
+<td>必填。<code>[经度, 纬度, 高度?]</code>，高度为米。</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>默认每模型单位对应 1 米，可按 XYZ 指定。</td>
+</tr>
+<tr>
+<td><code>rotation</code></td>
+<td>模型 XYZ 轴的旋转度数，默认都为 0。</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>乘色，默认白色。</td>
+</tr>
+<tr>
+<td><code>animation</code></td>
+<td>按名称循环播放 glTF 动画。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'model-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'model'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/airplane.glb'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  coordinates: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="point-cloud"><a class="docs-heading-link" href="#point-cloud"><code>point-cloud</code></a></h3><p><code>PointCloudLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。PLY、LAS、LAZ URL 或 <code>PointCloudData</code>。内存 <code>positions</code> 是东、北、上三轴米制坐标，<code>colors</code> 是可选的逐点 RGB 或 RGBA 字节。</td>
+</tr>
+<tr>
+<td><code>coordinates</code></td>
+<td>必填。局部原点的 <code>[经度, 纬度, 高度?]</code>。</td>
+</tr>
+<tr>
+<td><code>pointSize</code></td>
+<td>点直径，默认 2 CSS 像素。</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>无逐点颜色时使用，默认 <code>#61dafb</code>。</td>
+</tr>
+<tr>
+<td><code>lod</code></td>
+<td>随视距减少绘制点数，默认 <code>false</code>。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-cloud-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point-cloud'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-cloud.ply'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  coordinates: [</span><span style="color:#005CC5">6.855</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.828</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="轨迹与风场"><a class="docs-heading-link" href="#轨迹与风场">轨迹与风场</a></h2><p>参见<a href="/zh/documentation/layers/animation/">轨迹与风场指南</a>。</p>
+<h3 id="trips"><a class="docs-heading-link" href="#trips"><code>trips</code></a></h3><p><code>TripsLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。<code>LineString</code>。</td>
+</tr>
+<tr>
+<td><code>getTimestamps</code></td>
+<td>默认读取按时间递增的 <code>timestamps</code> 数组，每个坐标对应一个值。</td>
+</tr>
+<tr>
+<td><code>getWidth</code></td>
+<td>线宽，默认 2 CSS 像素。</td>
+</tr>
+<tr>
+<td><code>getColor</code></td>
+<td>线色，默认 <code>#47a3ff</code>。</td>
+</tr>
+<tr>
+<td><code>trailLength</code></td>
+<td>尾迹长度，与时间戳同单位，默认总时长的 20%。</td>
+</tr>
+<tr>
+<td><code>speed</code></td>
+<td>每秒推进的时间单位，默认 1。</td>
+</tr>
+<tr>
+<td><code>currentTime</code></td>
+<td>固定在指定时间，省略时循环播放。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'trips-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'trips'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/nyc-trips.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  speed: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="wind"><a class="docs-heading-link" href="#wind"><code>wind</code></a></h3><p><code>WindLayerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。经纬度网格 <code>Point</code> 样本。</td>
+</tr>
+<tr>
+<td><code>getU</code></td>
+<td>东向风速，单位 m/s，默认读取 <code>u</code>。</td>
+</tr>
+<tr>
+<td><code>getV</code></td>
+<td>北向风速，单位 m/s，默认读取 <code>v</code>。</td>
+</tr>
+<tr>
+<td><code>getSize</code></td>
+<td>粒子宽度，默认 2 CSS 像素。</td>
+</tr>
+<tr>
+<td><code>getColor</code></td>
+<td>粒子颜色，默认 <code>#47a3ff</code>。</td>
+</tr>
+<tr>
+<td><code>speedFactor</code></td>
+<td>模拟时间倍率，默认 10000。</td>
+</tr>
+<tr>
+<td><code>trailLengthPixels</code></td>
+<td>粒子尾迹长度，默认 12 CSS 像素。</td>
+</tr>
+<tr>
+<td><code>particleCount</code></td>
+<td>粒子数量，默认 1200。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'wind-example'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'wind'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/wind-pacific.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  particleCount: </span><span style="color:#005CC5">800</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div></article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/api-layer-types.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/api/layers/"><span>上一页</span><strong>图层 API</strong></a><a href="/zh/api/components/" class="docs-next"><span>下一页</span><strong>组件 API</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 图层配置
+
+每个 `type` 对应一个 `*LayerConfig`。本页以 [`map.addLayer`](/api/layers/#addlayer) 为入口，按类型列出输入、选项和最简用法。
+
+## 公用选项
+
+`id` 和 `type` 必填。`opacity` 范围为 0 到 1，默认 1。`visible` 默认 `true`。`zIndex`、`minVisibleZoom`、`maxVisibleZoom` 见[显示选项](/api/layers/#layerdisplayoptions)。支持拾取的图层接受 `pickable`、`onClick` 和 `onHover`。`get*` 样式字段见[数据驱动选项](/api/layers/#accessorvalue)。
+
+示例复用[快速开始](/documentation/quickstart/)中的 `map`。使用 `/example-data/` 的示例时，将[数据文件](/examples/)放进应用的静态资源目录，并将相机移到数据范围内。瓦片模板换成应用自己的服务。
+
+| 分类 | `type` |
+| --- | --- |
+| 点线面与标注 | [`point`](#point), [`line`](#line), [`arc`](#arc), [`polygon`](#polygon), [`icon`](#icon), [`text`](#text), [`mask`](#mask) |
+| 空间聚合 | [`heatmap`](#heatmap), [`grid`](#grid), [`hexagon`](#hexagon), [`cluster`](#cluster) |
+| 影像与瓦片 | [`bitmap`](#bitmap), [`raster-tile`](#raster-tile), [`mvt`](#mvt), [`cog`](#cog) |
+| 三维图层 | [`column`](#column), [`terrain`](#terrain), [`model`](#model), [`point-cloud`](#point-cloud) |
+| 轨迹与风场 | [`trips`](#trips), [`wind`](#wind) |
+
+## 点线面与标注
+
+参见[点线面与标注指南](/documentation/layers/vector/)。
+
+### `point`
+
+`PointLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point` 的 `DataInput`。 |
+| `getRadius` | 半径，CSS 像素。默认 5。 |
+| `getFillColor` | 填充色，默认 `#3873d9`。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;point-example&#39;,
+  type: &#39;point&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+  getRadius: 6,
+});
+```
+
+### `line`
+
+`LineLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`LineString` 或 `MultiLineString`。 |
+| `getWidth` | 线宽，CSS 像素。默认 1。 |
+| `getColor` | 线色，默认 `#1890ff`。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;line-example&#39;,
+  type: &#39;line&#39;,
+  data: &#39;/example-data/rivers.geojson&#39;,
+  getWidth: 2,
+});
+```
+
+### `arc`
+
+`ArcLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`LineString` 或 `MultiLineString`，相邻点通过大圆路径连接。 |
+| `getWidth` | 同 [`line`](#line)，默认 1 CSS 像素。 |
+| `getColor` | 同 [`line`](#line)，默认 `#1890ff`。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;arc-example&#39;,
+  type: &#39;arc&#39;,
+  data: { type: &#39;FeatureCollection&#39;, features: [{ geometry: { type: &#39;LineString&#39;, coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
+});
+```
+
+### `polygon`
+
+`PolygonLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Polygon` 或 `MultiPolygon`。 |
+| `getFillColor` | 填充色，默认 `#1890ff`。 |
+| `getElevation` | 挤出高度，单位为米，默认 0。 |
+| `extruded` | 是否绘制顶面与侧墙。提供 `getElevation` 时默认开启。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;polygon-example&#39;,
+  type: &#39;polygon&#39;,
+  data: &#39;/example-data/countries.geojson&#39;,
+  getFillColor: &#39;#65a98d&#39;,
+});
+```
+
+### `icon`
+
+`IconLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point`。 |
+| `iconUrl` | 单图标 URL，与 `iconAtlas` 二选一。 |
+| `iconAtlas` | 雪碧图 URL，需配合非空 `iconMapping`。 |
+| `iconMapping` | 每项含 `x`、`y`、`width`、`height`，可选 `anchorX`、`anchorY`，单位为像素。 |
+| `getIcon` | 选择映射键，默认使用第一项。 |
+| `getSize` | 图标显示高度，默认 16 CSS 像素。 |
+| `getColor` | 乘色，默认白色。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;icon-example&#39;,
+  type: &#39;icon&#39;,
+  data: &#39;/example-data/airports.geojson&#39;,
+  iconUrl: &#39;/example-data/airport-icon.png&#39;,
+});
+```
+
+### `text`
+
+`TextLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point`。 |
+| `getText` | 必填，返回标签字符串。 |
+| `getSize` | 字号，默认 14 CSS 像素。 |
+| `fontFamily` | 字体族，默认 `sans-serif`。 |
+| `fontWeight` | 字重，默认 `normal`。 |
+| `getColor` | 文字颜色，默认 `#333333`。 |
+| `outlineColor` | 描边颜色，默认透明。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;text-example&#39;,
+  type: &#39;text&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+  getText: { field: &#39;name&#39; },
+});
+```
+
+### `mask`
+
+`MaskLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Polygon` 或 `MultiPolygon`。 |
+| `targetIds` | 要裁剪的图层 ID 数组。省略时在区域外绘制暗幕。 |
+| `clipMode` | 保留 `inside`（默认）或 `outside`。 |
+| `color` | 暗幕颜色，默认 `#00000080`。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;mask-example&#39;,
+  type: &#39;mask&#39;,
+  data: &#39;/example-data/countries.geojson&#39;,
+});
+```
+
+## 空间聚合
+
+参见[空间聚合指南](/documentation/layers/aggregation/)。
+
+### `heatmap`
+
+`HeatmapLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point`。 |
+| `radiusPixels` | 热力点半径，默认 30 CSS 像素。 |
+| `intensity` | 密度强度，默认 0.05。 |
+| `getWeight` | 点权重，默认 1。 |
+| `colorRange` | 由低到高的颜色数组，默认从透明过渡到蓝、青、绿、黄、红。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;heatmap-example&#39;,
+  type: &#39;heatmap&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+  radiusPixels: 25,
+});
+```
+
+### `grid`
+
+`GridLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point`。 |
+| `cellSizeMeters` | 墨卡托米制边长，默认 50000。 |
+| `getWeight` | 原始点权重，默认 1。 |
+| `getFillColor` | 按单元格 `count`、`weightSum` 取色，默认 `#1890ff`。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;grid-example&#39;,
+  type: &#39;grid&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+  cellSizeMeters: 100000,
+});
+```
+
+### `hexagon`
+
+`HexagonLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point`。 |
+| `radiusMeters` | 墨卡托米制外接圆半径，默认 50000。 |
+| `getWeight` | 同 [`grid`](#grid)，默认 1。 |
+| `getFillColor` | 同 [`grid`](#grid)，默认 `#1890ff`。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;hexagon-example&#39;,
+  type: &#39;hexagon&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+  radiusMeters: 100000,
+});
+```
+
+### `cluster`
+
+`ClusterLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point`。 |
+| `clusterRadiusPixels` | 基于 512 像素瓦片网格，默认 40。 |
+| `minPoints` | 构成一个簇的最少点数，默认 2。 |
+| `maxZoom` | 聚类的最高级别，默认 16。 |
+| `getRadius` | 点半径，默认 5 CSS 像素，可读取 `isCluster` 或 `pointCount`。 |
+| `getFillColor` | 填充色，默认 `#3873d9`，可读取同样的字段。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;cluster-example&#39;,
+  type: &#39;cluster&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+  clusterRadiusPixels: 50,
+});
+```
+
+## 影像与瓦片
+
+参见[影像与瓦片指南](/documentation/layers/imagery/)。
+
+### `bitmap`
+
+`BitmapLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `image` | 必填。图片 URL 或 data URL。 |
+| `bounds` | 必填。`[西, 南, 东, 北]` 或具名四角 `topLeft`、`topRight`、`bottomRight`、`bottomLeft`。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;bitmap-example&#39;,
+  type: &#39;bitmap&#39;,
+  image: &#39;/example-data/alps-relief.png&#39;,
+  bounds: [6.6796875, 45.583289756, 7.03125, 46.073230625],
+});
+```
+
+### `raster-tile`
+
+`RasterTileLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。含 `{z}`、`{x}`、`{y}` 的 XYZ URL 模板或多模板数组。 |
+| `minZoom` | 最低瓦片级别，默认 0。低于此级别时不加载。 |
+| `maxZoom` | 最高瓦片级别，默认 20。地图继续放大时可显示该级别的瓦片。 |
+| `maxCacheSize` | 缓存瓦片数，默认 128。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;raster-tile-example&#39;,
+  type: &#39;raster-tile&#39;,
+  data: &#39;/tiles/{z}/{x}/{y}.png&#39;,
+});
+```
+
+### `mvt`
+
+`MvtLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。XYZ PBF URL 模板。 |
+| `sourceLayer` | 源图层名称或数组，默认包含全部。 |
+| `minZoom` | 最低瓦片级别，默认 0。 |
+| `maxZoom` | 最高瓦片级别，默认 20。 |
+| `maxCacheSize` | 缓存瓦片数，默认 64。 |
+| `getPointRadius` | 点半径，默认 3 CSS 像素。 |
+| `getPointColor` | 点颜色，默认 `#3873d9`。 |
+| `getLineWidth` | 线宽，默认 1 CSS 像素。 |
+| `getLineColor` | 线色，默认 `#667788`。 |
+| `getFillColor` | 面填充色，默认 `#6f8faf`。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;mvt-example&#39;,
+  type: &#39;mvt&#39;,
+  data: &#39;/tiles/{z}/{x}/{y}.pbf&#39;,
+  sourceLayer: &#39;roads&#39;,
+  getLineColor: &#39;#45748b&#39;,
+});
+```
+
+### `cog`
+
+`CogLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。WGS84 COG URL、`CogImageData` 或 `CogRasterData`。内存格式都带 `bounds`、`width`、`height`，分别提供 RGBA 字节 `pixels` 或 `bands`。 |
+| `maxSize` | URL 解码尺寸的最长边，默认 2048 像素。 |
+| `bounds` | 覆盖显示范围，顺序为 `[西, 南, 东, 北]`。 |
+| `analysis` | 执行波段运算。参数和输出见 [`queryPixel`](#querypixel)。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;cog-example&#39;,
+  type: &#39;cog&#39;,
+  data: &#39;/example-data/alps-relief.tif&#39;,
+});
+```
+
+### `queryPixel`
+
+`layer.queryPixel(coordinates: [number, number]): CogPixel | null`
+
+`analysis` 可指定 `band` 或双波段运算 `add`、`subtract`、`multiply`、`divide`、`normalizedDifference`。`bands` 为从 0 开始的索引数组。`domain` 默认 `[-1, 1]`（归一化差值）或 `[0, 255]`（其他）。
+
+用地图坐标查解码后的像元。返回从 0 开始的 `column`、`row` 和字节 `rgba`。开启分析时还返回原始 `bands` 与运算结果 `value`。范围外返回 `null`。无效像元的 `value` 为 `null`。
+
+```typescript
+const raster = await map.addLayer({
+  id: &#39;ndvi&#39;,
+  type: &#39;cog&#39;,
+  data: &#39;/example-data/landsat-8-vegetation.tif&#39;,
+  analysis: { operation: &#39;normalizedDifference&#39;, bands: [2, 1] },
+});
+console.log(raster.queryPixel([130.565, 47.004])?.value);
+```
+
+## 三维图层
+
+参见[三维图层指南](/documentation/layers/3d/)。
+
+### `column`
+
+`ColumnLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`Point`。 |
+| `getElevation` | 方柱高度，默认 100 米。 |
+| `getRadius` | 方柱半宽，默认 50 米。 |
+| `getFillColor` | 填充色，默认 `#1890ff`。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;column-example&#39;,
+  type: &#39;column&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+  getElevation: 5000,
+});
+```
+
+### `terrain`
+
+`TerrainLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。WGS84 DEM COG URL 或含 `bounds`、`width`、`height`、米制 `elevations` 的 `TerrainData`。 |
+| `elevationScale` | 高程倍率，默认 1。 |
+| `maxSize` | COG 长边采样上限，默认 128。 |
+| `image` | 贴图 URL 或含 `width`、`height`、RGBA `pixels` 的 `TerrainImageData`。 |
+| `color` | 无贴图时的颜色，默认 `#6c9f5d`。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;terrain-example&#39;,
+  type: &#39;terrain&#39;,
+  data: &#39;/example-data/alps-dem.tif&#39;,
+  image: &#39;/example-data/alps-relief.png&#39;,
+});
+```
+
+### `model`
+
+`ModelLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。glTF 或 GLB URL，或含 `primitives` 的 `ModelData`。每个网格含 `positions`，可选 `indices`、`color`。 |
+| `coordinates` | 必填。`[经度, 纬度, 高度?]`，高度为米。 |
+| `scale` | 默认每模型单位对应 1 米，可按 XYZ 指定。 |
+| `rotation` | 模型 XYZ 轴的旋转度数，默认都为 0。 |
+| `color` | 乘色，默认白色。 |
+| `animation` | 按名称循环播放 glTF 动画。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;model-example&#39;,
+  type: &#39;model&#39;,
+  data: &#39;/example-data/airplane.glb&#39;,
+  coordinates: [120.148, 30.249],
+});
+```
+
+### `point-cloud`
+
+`PointCloudLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。PLY、LAS、LAZ URL 或 `PointCloudData`。内存 `positions` 是东、北、上三轴米制坐标，`colors` 是可选的逐点 RGB 或 RGBA 字节。 |
+| `coordinates` | 必填。局部原点的 `[经度, 纬度, 高度?]`。 |
+| `pointSize` | 点直径，默认 2 CSS 像素。 |
+| `color` | 无逐点颜色时使用，默认 `#61dafb`。 |
+| `lod` | 随视距减少绘制点数，默认 `false`。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;point-cloud-example&#39;,
+  type: &#39;point-cloud&#39;,
+  data: &#39;/example-data/alps-cloud.ply&#39;,
+  coordinates: [6.855, 45.828],
+});
+```
+
+## 轨迹与风场
+
+参见[轨迹与风场指南](/documentation/layers/animation/)。
+
+### `trips`
+
+`TripsLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。`LineString`。 |
+| `getTimestamps` | 默认读取按时间递增的 `timestamps` 数组，每个坐标对应一个值。 |
+| `getWidth` | 线宽，默认 2 CSS 像素。 |
+| `getColor` | 线色，默认 `#47a3ff`。 |
+| `trailLength` | 尾迹长度，与时间戳同单位，默认总时长的 20%。 |
+| `speed` | 每秒推进的时间单位，默认 1。 |
+| `currentTime` | 固定在指定时间，省略时循环播放。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;trips-example&#39;,
+  type: &#39;trips&#39;,
+  data: &#39;/example-data/nyc-trips.geojson&#39;,
+  speed: 2,
+});
+```
+
+### `wind`
+
+`WindLayerConfig`
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。经纬度网格 `Point` 样本。 |
+| `getU` | 东向风速，单位 m/s，默认读取 `u`。 |
+| `getV` | 北向风速，单位 m/s，默认读取 `v`。 |
+| `getSize` | 粒子宽度，默认 2 CSS 像素。 |
+| `getColor` | 粒子颜色，默认 `#47a3ff`。 |
+| `speedFactor` | 模拟时间倍率，默认 10000。 |
+| `trailLengthPixels` | 粒子尾迹长度，默认 12 CSS 像素。 |
+| `particleCount` | 粒子数量，默认 1200。 |
+
+```typescript
+await map.addLayer({
+  id: &#39;wind-example&#39;,
+  type: &#39;wind&#39;,
+  data: &#39;/example-data/wind-pacific.geojson&#39;,
+  particleCount: 800,
+});
+```</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#公用选项">公用选项</a><a href="#点线面与标注">点线面与标注</a><a href="#point" class="docs-toc-nested">point</a><a href="#line" class="docs-toc-nested">line</a><a href="#arc" class="docs-toc-nested">arc</a><a href="#polygon" class="docs-toc-nested">polygon</a><a href="#icon" class="docs-toc-nested">icon</a><a href="#text" class="docs-toc-nested">text</a><a href="#mask" class="docs-toc-nested">mask</a><a href="#空间聚合">空间聚合</a><a href="#heatmap" class="docs-toc-nested">heatmap</a><a href="#grid" class="docs-toc-nested">grid</a><a href="#hexagon" class="docs-toc-nested">hexagon</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#影像与瓦片">影像与瓦片</a><a href="#bitmap" class="docs-toc-nested">bitmap</a><a href="#raster-tile" class="docs-toc-nested">raster-tile</a><a href="#mvt" class="docs-toc-nested">mvt</a><a href="#cog" class="docs-toc-nested">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#三维图层">三维图层</a><a href="#column" class="docs-toc-nested">column</a><a href="#terrain" class="docs-toc-nested">terrain</a><a href="#model" class="docs-toc-nested">model</a><a href="#point-cloud" class="docs-toc-nested">point-cloud</a><a href="#轨迹与风场">轨迹与风场</a><a href="#trips" class="docs-toc-nested">trips</a><a href="#wind" class="docs-toc-nested">wind</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

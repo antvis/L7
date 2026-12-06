@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="3.0 使用 Map 管理视角、图层和组件。建议先用一份小数据迁移点或面图层，跑通渲染和交互，再逐一接回其他能力。">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/migration/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/migration/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/migration/">
+  <title>从 L7 2.x 迁移 — L7 文档</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/migration/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/" aria-current="page">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/" aria-current="page">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">迁移与排障</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>从 L7 2.x 迁移</h1>
+      <p class="docs-description">3.0 使用 <code>Map</code> 管理视角、图层和组件。建议先用一份小数据迁移点或面图层，跑通渲染和交互，再逐一接回其他能力。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#常见写法对照">常见写法对照</a><a href="#上线前核对">上线前核对</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="常见写法对照"><a class="docs-heading-link" href="#常见写法对照">常见写法对照</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>2.x</th>
+<th>3.0</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>new Scene({ id, map })</code></td>
+<td><code>new Map({ container, map })</code>，参见<a href="/zh/documentation/quickstart/">快速开始</a>。</td>
+</tr>
+<tr>
+<td><code>scene.on(&#39;loaded&#39;, callback)</code></td>
+<td>等待 <code>map.ready</code> 再操作相机。<code>map.addLayer</code> 和 <code>map.addComponent</code> 会等待地图初始化。</td>
+</tr>
+<tr>
+<td><code>new PointLayer().source(...).shape(...).size(...).color(...)</code></td>
+<td><code>await map.addLayer({ id, type: &#39;point&#39;, data, getRadius, getFillColor })</code>。不同几何和样式看<a href="/zh/documentation/layers/">图层总览</a>。</td>
+</tr>
+<tr>
+<td><code>source(data, { parser: ... })</code></td>
+<td>按<a href="/zh/documentation/data/">数据指南</a>先准备输入。CSV 和普通 JSON 行可先转换为 GeoJSON。</td>
+</tr>
+<tr>
+<td><code>layer.setData(...)</code>、<code>layer.hide()</code>、<code>layer.show()</code></td>
+<td>配置式图层通过 ID 调用 <code>map.setData(id, data)</code> 或 <code>map.updateLayer(id, { visible })</code>。</td>
+</tr>
+<tr>
+<td><code>layer.on(&#39;click&#39;, handler)</code></td>
+<td>用 <code>onClick</code> 和 <code>onHover</code> 配置<a href="/zh/documentation/advanced/picking/">拾取交互</a>。</td>
+</tr>
+<tr>
+<td>底图适配类</td>
+<td>按<a href="/zh/documentation/basemaps/providers/">底图服务</a>传入原 SDK 实例或创建实例的工厂。</td>
+</tr>
+<tr>
+<td><code>scene.addPopup(...)</code>、<code>scene.addControl(...)</code></td>
+<td>使用 <code>map.addComponent</code>，参见<a href="/zh/documentation/components/">地图组件</a>。</td>
+</tr>
+</tbody></table>
+</div><p>下面是在 3.0 中创建地图和添加散点的最小写法，<code>points</code> 为非空的 GeoJSON 点集合。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E"> });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: points, getRadius: </span><span style="color:#005CC5">5</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="上线前核对"><a class="docs-heading-link" href="#上线前核对">上线前核对</a></h2><p>先核对容器尺寸和坐标基准，再比较图层颜色、大小及透明度。用 <code>zIndex</code> 控制图层叠放，同值时按添加顺序。框架组件卸载时调用 <code>map.destroy()</code>。使用外部底图 SDK 时，按应用的生命周期处理底图实例。</p>
+<p>迁移前对照 <a href="/zh/api/">API 参考</a>和<a href="/zh/api/layers/">图层选项</a>，核对项目所用的方法和配置，尤其是图例、DOM 标记和地图事件订阅。</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/migration.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/api/components/"><span>上一页</span><strong>组件 API</strong></a><a href="/zh/documentation/faq/" class="docs-next"><span>下一页</span><strong>常见问题</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 从 L7 2.x 迁移
+
+3.0 使用 `Map` 管理视角、图层和组件。建议先用一份小数据迁移点或面图层，跑通渲染和交互，再逐一接回其他能力。
+
+## 常见写法对照
+
+| 2.x | 3.0 |
+| --- | --- |
+| `new Scene({ id, map })` | `new Map({ container, map })`，参见[快速开始](/documentation/quickstart/)。 |
+| `scene.on(&#39;loaded&#39;, callback)` | 等待 `map.ready` 再操作相机。`map.addLayer` 和 `map.addComponent` 会等待地图初始化。 |
+| `new PointLayer().source(...).shape(...).size(...).color(...)` | `await map.addLayer({ id, type: &#39;point&#39;, data, getRadius, getFillColor })`。不同几何和样式看[图层总览](/documentation/layers/)。 |
+| `source(data, { parser: ... })` | 按[数据指南](/documentation/data/)先准备输入。CSV 和普通 JSON 行可先转换为 GeoJSON。 |
+| `layer.setData(...)`、`layer.hide()`、`layer.show()` | 配置式图层通过 ID 调用 `map.setData(id, data)` 或 `map.updateLayer(id, { visible })`。 |
+| `layer.on(&#39;click&#39;, handler)` | 用 `onClick` 和 `onHover` 配置[拾取交互](/documentation/advanced/picking/)。 |
+| 底图适配类 | 按[底图服务](/documentation/basemaps/providers/)传入原 SDK 实例或创建实例的工厂。 |
+| `scene.addPopup(...)`、`scene.addControl(...)` | 使用 `map.addComponent`，参见[地图组件](/documentation/components/)。 |
+
+下面是在 3.0 中创建地图和添加散点的最小写法，`points` 为非空的 GeoJSON 点集合。
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+
+const map = new Map({ container: &#39;map&#39; });
+await map.addLayer({ id: &#39;places&#39;, type: &#39;point&#39;, data: points, getRadius: 5 });
+```
+
+## 上线前核对
+
+先核对容器尺寸和坐标基准，再比较图层颜色、大小及透明度。用 `zIndex` 控制图层叠放，同值时按添加顺序。框架组件卸载时调用 `map.destroy()`。使用外部底图 SDK 时，按应用的生命周期处理底图实例。
+
+迁移前对照 [API 参考](/api/)和[图层选项](/api/layers/)，核对项目所用的方法和配置，尤其是图例、DOM 标记和地图事件订阅。</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#常见写法对照">常见写法对照</a><a href="#上线前核对">上线前核对</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

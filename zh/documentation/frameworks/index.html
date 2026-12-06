@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="在组件挂载后拿到 DOM 容器，再创建 L7 的 Map。下面两个例子使用内置视图，在浅色画布上绘制西湖点位。">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/frameworks/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/frameworks/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/frameworks/">
+  <title>在 React 和 Vue 中使用 — L7 文档</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/frameworks/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/" aria-current="page">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/" aria-current="page">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">开始使用</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>在 React 和 Vue 中使用</h1>
+      <p class="docs-description">在组件挂载后拿到 DOM 容器，再创建 L7 的 <code>Map</code>。下面两个例子使用内置视图，在浅色画布上绘制西湖点位。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#react">React</a><a href="#vue">Vue</a><a href="#数据变化时更新图层">数据变化时更新图层</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="react"><a class="docs-heading-link" href="#react">React</a></h2><p>如果刚接触 L7，可以先看<a href="/zh/documentation/quickstart/">快速开始</a>，了解 <code>Map</code> 和点图层。把下面的组件保存为 <code>WestLakeMap.jsx</code>，然后导入 <code>WestLakeMap</code> 并渲染 <code>&lt;WestLakeMap /&gt;</code>。</p>
+<p><code>useRef</code> 引用地图容器，<code>useEffect</code> 在挂载后创建地图。它返回的清理函数在卸载时调用 <code>map.destroy()</code>。React Strict Mode 在开发时会额外运行一轮 Effect 的初始化和清理。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>jsx</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { useEffect, useRef } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'react'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">export</span><span style="color:#D73A49"> function</span><span style="color:#6F42C1"> WestLakeMap</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> containerRef</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> useRef</span><span style="color:#24292E">(</span><span style="color:#005CC5">null</span><span style="color:#24292E">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">  useEffect</span><span style="color:#24292E">(() </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">    const</span><span style="color:#005CC5"> coordinates</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">];</span></span>
+<span class="line"><span style="color:#D73A49">    const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">      container: containerRef.current,</span></span>
+<span class="line"><span style="color:#24292E">      map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, center: coordinates, zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    });</span></span>
+<span class="line"><span style="color:#D73A49">    let</span><span style="color:#24292E"> disposed </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> false</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">    map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">      id: </span><span style="color:#032F62">'west-lake'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      data: {</span></span>
+<span class="line"><span style="color:#24292E">        type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">        features: [{</span></span>
+<span class="line"><span style="color:#24292E">          type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">          geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates },</span></span>
+<span class="line"><span style="color:#24292E">        }],</span></span>
+<span class="line"><span style="color:#24292E">      },</span></span>
+<span class="line"><span style="color:#24292E">      getRadius: </span><span style="color:#005CC5">10</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    }).</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">((</span><span style="color:#E36209">error</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">      if</span><span style="color:#24292E"> (</span><span style="color:#D73A49">!</span><span style="color:#24292E">disposed) console.</span><span style="color:#6F42C1">error</span><span style="color:#24292E">(error);</span></span>
+<span class="line"><span style="color:#24292E">    });</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">    return</span><span style="color:#24292E"> () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">      disposed </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> true</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">      map.</span><span style="color:#6F42C1">destroy</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">    };</span></span>
+<span class="line"><span style="color:#24292E">  }, []);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">  return</span><span style="color:#24292E"> &#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> ref</span><span style="color:#D73A49">=</span><span style="color:#24292E">{containerRef} </span><span style="color:#6F42C1">style</span><span style="color:#D73A49">=</span><span style="color:#24292E">{{ height: </span><span style="color:#005CC5">400</span><span style="color:#24292E">, background: </span><span style="color:#032F62">'#edf4f7'</span><span style="color:#24292E"> }} />;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><h2 id="vue"><a class="docs-heading-link" href="#vue">Vue</a></h2><p>在 Vue 3 项目中，将下面的代码保存为 <code>WestLakeMap.vue</code>，在父组件中导入并使用 <code>&lt;WestLakeMap /&gt;</code>。模板里的 <code>ref=&quot;container&quot;</code> 与脚本中的 <code>container</code> 对应。<code>onMounted</code> 中可以拿到容器元素，<code>onBeforeUnmount</code> 负责释放地图资源。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>vue</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">script</span><span style="color:#6F42C1"> setup</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { onBeforeUnmount, onMounted, ref } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'vue'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> container</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> ref</span><span style="color:#24292E">(</span><span style="color:#005CC5">null</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#D73A49">let</span><span style="color:#24292E"> map;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">onMounted</span><span style="color:#24292E">(() </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> coordinates</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">];</span></span>
+<span class="line"><span style="color:#24292E">  map </span><span style="color:#D73A49">=</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">    container: container.value,</span></span>
+<span class="line"><span style="color:#24292E">    map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, center: coordinates, zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  });</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">  map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">    id: </span><span style="color:#032F62">'west-lake'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    data: {</span></span>
+<span class="line"><span style="color:#24292E">      type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      features: [{</span></span>
+<span class="line"><span style="color:#24292E">        type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">        geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates },</span></span>
+<span class="line"><span style="color:#24292E">      }],</span></span>
+<span class="line"><span style="color:#24292E">    },</span></span>
+<span class="line"><span style="color:#24292E">    getRadius: </span><span style="color:#005CC5">10</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  }).</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">((</span><span style="color:#E36209">error</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (map) console.</span><span style="color:#6F42C1">error</span><span style="color:#24292E">(error);</span></span>
+<span class="line"><span style="color:#24292E">  });</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">onBeforeUnmount</span><span style="color:#24292E">(() </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">  map?.</span><span style="color:#6F42C1">destroy</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">  map </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> undefined</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#24292E">&#x3C;/</span><span style="color:#22863A">script</span><span style="color:#24292E">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">template</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">  &#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> ref</span><span style="color:#24292E">=</span><span style="color:#032F62">"container"</span><span style="color:#6F42C1"> style</span><span style="color:#24292E">=</span><span style="color:#032F62">"height: 400px; background: #edf4f7"</span><span style="color:#24292E">>&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">&#x3C;/</span><span style="color:#22863A">template</span><span style="color:#24292E">></span></span></code></pre></div><h2 id="数据变化时更新图层"><a class="docs-heading-link" href="#数据变化时更新图层">数据变化时更新图层</a></h2><p>这两个例子都给容器设置了 <code>400px</code> 的高度，运行后会在画布中央看到一个蓝点。业务数据变化时，可以在已有地图上调用 <code>map.setData(&#39;west-lake&#39;, nextData)</code>。输入格式见 <a href="/zh/documentation/data/">GeoJSON 与表格数据</a>，图层更新方法见<a href="/zh/api/layers/">图层 API</a>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">(</span><span style="color:#032F62">'west-lake'</span><span style="color:#24292E">, </span><span style="color:#032F62">'/places.geojson'</span><span style="color:#24292E">);</span></span></code></pre></div></article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/frameworks.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/quickstart/"><span>上一页</span><strong>快速开始</strong></a><a href="/zh/documentation/data/" class="docs-next"><span>下一页</span><strong>GeoJSON 与表格数据</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 在 React 和 Vue 中使用
+
+在组件挂载后拿到 DOM 容器，再创建 L7 的 `Map`。下面两个例子使用内置视图，在浅色画布上绘制西湖点位。
+
+## React
+
+如果刚接触 L7，可以先看[快速开始](/documentation/quickstart/)，了解 `Map` 和点图层。把下面的组件保存为 `WestLakeMap.jsx`，然后导入 `WestLakeMap` 并渲染 `&lt;WestLakeMap /&gt;`。
+
+`useRef` 引用地图容器，`useEffect` 在挂载后创建地图。它返回的清理函数在卸载时调用 `map.destroy()`。React Strict Mode 在开发时会额外运行一轮 Effect 的初始化和清理。
+
+```jsx
+import { useEffect, useRef } from &#39;react&#39;;
+import { Map } from &#39;@antv/l7&#39;;
+
+export function WestLakeMap() {
+  const containerRef = useRef(null);
+
+  useEffect(() =&gt; {
+    const coordinates = [120.148, 30.249];
+    const map = new Map({
+      container: containerRef.current,
+      map: { type: &#39;none&#39;, center: coordinates, zoom: 12 },
+    });
+    let disposed = false;
+
+    map.addLayer({
+      id: &#39;west-lake&#39;,
+      type: &#39;point&#39;,
+      data: {
+        type: &#39;FeatureCollection&#39;,
+        features: [{
+          type: &#39;Feature&#39;,
+          geometry: { type: &#39;Point&#39;, coordinates },
+        }],
+      },
+      getRadius: 10,
+      getFillColor: &#39;#1677ff&#39;,
+    }).catch((error) =&gt; {
+      if (!disposed) console.error(error);
+    });
+
+    return () =&gt; {
+      disposed = true;
+      map.destroy();
+    };
+  }, []);
+
+  return &lt;div ref={containerRef} style={{ height: 400, background: &#39;#edf4f7&#39; }} /&gt;;
+}
+```
+
+## Vue
+
+在 Vue 3 项目中，将下面的代码保存为 `WestLakeMap.vue`，在父组件中导入并使用 `&lt;WestLakeMap /&gt;`。模板里的 `ref=&quot;container&quot;` 与脚本中的 `container` 对应。`onMounted` 中可以拿到容器元素，`onBeforeUnmount` 负责释放地图资源。
+
+```vue
+&lt;script setup&gt;
+import { onBeforeUnmount, onMounted, ref } from &#39;vue&#39;;
+import { Map } from &#39;@antv/l7&#39;;
+
+const container = ref(null);
+let map;
+
+onMounted(() =&gt; {
+  const coordinates = [120.148, 30.249];
+  map = new Map({
+    container: container.value,
+    map: { type: &#39;none&#39;, center: coordinates, zoom: 12 },
+  });
+
+  map.addLayer({
+    id: &#39;west-lake&#39;,
+    type: &#39;point&#39;,
+    data: {
+      type: &#39;FeatureCollection&#39;,
+      features: [{
+        type: &#39;Feature&#39;,
+        geometry: { type: &#39;Point&#39;, coordinates },
+      }],
+    },
+    getRadius: 10,
+    getFillColor: &#39;#1677ff&#39;,
+  }).catch((error) =&gt; {
+    if (map) console.error(error);
+  });
+});
+
+onBeforeUnmount(() =&gt; {
+  map?.destroy();
+  map = undefined;
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div ref=&quot;container&quot; style=&quot;height: 400px; background: #edf4f7&quot;&gt;&lt;/div&gt;
+&lt;/template&gt;
+```
+
+## 数据变化时更新图层
+
+这两个例子都给容器设置了 `400px` 的高度，运行后会在画布中央看到一个蓝点。业务数据变化时，可以在已有地图上调用 `map.setData(&#39;west-lake&#39;, nextData)`。输入格式见 [GeoJSON 与表格数据](/documentation/data/)，图层更新方法见[图层 API](/api/layers/)。
+
+```javascript
+await map.setData(&#39;west-lake&#39;, &#39;/places.geojson&#39;);
+```</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#react">React</a><a href="#vue">Vue</a><a href="#数据变化时更新图层">数据变化时更新图层</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

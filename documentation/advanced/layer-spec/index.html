@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Use LayerSpec for a layer configuration that can be written to JSON, for example when saving user settings, loading a configuration from a server, or sharing a view.">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/advanced/layer-spec/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/advanced/layer-spec/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/advanced/layer-spec/">
+  <title>Serializable layer configurations — L7 Docs</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/advanced/layer-spec/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/" aria-current="page">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/" aria-current="page">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Advanced usage</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+      </div>
+      <h1>Serializable layer configurations</h1>
+      <p class="docs-description">Use <code>LayerSpec</code> for a layer configuration that can be written to JSON, for example when saving user settings, loading a configuration from a server, or sharing a view.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#save-and-restore-a-layer">Save and restore a layer</a><a href="#choose-layerspec-or-layerconfig">Choose LayerSpec or LayerConfig</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="save-and-restore-a-layer"><a class="docs-heading-link" href="#save-and-restore-a-layer">Save and restore a layer</a></h2><p>Save this object as <code>places.json</code>. <code>data</code> points to a GeoJSON file served by your app, and <code>getFillColor</code> uses a <a href="/documentation/layers/style/">field mapping</a>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>json</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">{</span></span>
+<span class="line"><span style="color:#005CC5">  "id"</span><span style="color:#24292E">: </span><span style="color:#032F62">"saved-places"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">  "type"</span><span style="color:#24292E">: </span><span style="color:#032F62">"point"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">  "data"</span><span style="color:#24292E">: </span><span style="color:#032F62">"/places.geojson"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">  "getRadius"</span><span style="color:#24292E">: </span><span style="color:#005CC5">8</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">  "getFillColor"</span><span style="color:#24292E">: {</span></span>
+<span class="line"><span style="color:#005CC5">    "field"</span><span style="color:#24292E">: </span><span style="color:#032F62">"category"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">    "scale"</span><span style="color:#24292E">: {</span></span>
+<span class="line"><span style="color:#005CC5">      "type"</span><span style="color:#24292E">: </span><span style="color:#032F62">"ordinal"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">      "domain"</span><span style="color:#24292E">: [</span><span style="color:#032F62">"park"</span><span style="color:#24292E">, </span><span style="color:#032F62">"station"</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#005CC5">      "range"</span><span style="color:#24292E">: [</span><span style="color:#032F62">"#298d68"</span><span style="color:#24292E">, </span><span style="color:#032F62">"#1677ff"</span><span style="color:#24292E">]</span></span>
+<span class="line"><span style="color:#24292E">    },</span></span>
+<span class="line"><span style="color:#005CC5">    "fallback"</span><span style="color:#24292E">: </span><span style="color:#032F62">"#778899"</span></span>
+<span class="line"><span style="color:#24292E">  }</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#D73A49"> type</span><span style="color:#24292E"> { LayerSpec } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> response</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#6F42C1"> fetch</span><span style="color:#24292E">(</span><span style="color:#032F62">'/places.json'</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#D73A49">if</span><span style="color:#24292E"> (</span><span style="color:#D73A49">!</span><span style="color:#24292E">response.ok) </span><span style="color:#D73A49">throw</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Error</span><span style="color:#24292E">(</span><span style="color:#032F62">'Could not load the layer configuration'</span><span style="color:#24292E">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> spec</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> LayerSpec</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> response.</span><span style="color:#6F42C1">json</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">(spec);</span></span></code></pre></div><p><code>LayerSpec</code> is a TypeScript type. For external JSON, check <code>id</code>, <code>type</code>, and the fields required by that layer before adding it. See the <a href="/api/layers/">layer API</a> for supported types.</p>
+<h2 id="choose-layerspec-or-layerconfig"><a class="docs-heading-link" href="#choose-layerspec-or-layerconfig">Choose LayerSpec or LayerConfig</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Write a configuration to JSON</td>
+<td>Use <code>LayerSpec</code> with constants or <code>{ field, scale, fallback }</code> and GeoJSON provided as a URL or inline JSON.</td>
+</tr>
+<tr>
+<td>Use functions, callbacks, or in-memory input</td>
+<td>Use <code>LayerConfig</code> for options such as <code>onClick</code>, style functions, <code>DataTable</code>, <code>Uint8Array</code>, and decoded imagery.</td>
+</tr>
+<tr>
+<td>Save a configuration and handle events</td>
+<td>Save a <code>LayerSpec</code> and supply <a href="/documentation/advanced/picking/">picking callbacks</a> in your app after reading it.</td>
+</tr>
+</tbody></table>
+</div><p>A <code>LayerSpec</code> stores one layer. An application can store its <a href="/api/map/"><code>CameraState</code></a> separately and restore the map and layers in sequence. If you need to manage your own GPU resources, implement the <a href="/api/layers/"><code>Layer</code> interface</a> and use <code>map.addLayer(instance)</code> to add it to the same render loop.</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/advanced-layer-spec.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/advanced/picking/"><span>Previous</span><strong>Picking and layer interaction</strong></a><a href="/api/" class="docs-next"><span>Next</span><strong>API reference</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Serializable layer configurations
+
+Use `LayerSpec` for a layer configuration that can be written to JSON, for example when saving user settings, loading a configuration from a server, or sharing a view.
+
+## Save and restore a layer
+
+Save this object as `places.json`. `data` points to a GeoJSON file served by your app, and `getFillColor` uses a [field mapping](/documentation/layers/style/).
+
+```json
+{
+  &quot;id&quot;: &quot;saved-places&quot;,
+  &quot;type&quot;: &quot;point&quot;,
+  &quot;data&quot;: &quot;/places.geojson&quot;,
+  &quot;getRadius&quot;: 8,
+  &quot;getFillColor&quot;: {
+    &quot;field&quot;: &quot;category&quot;,
+    &quot;scale&quot;: {
+      &quot;type&quot;: &quot;ordinal&quot;,
+      &quot;domain&quot;: [&quot;park&quot;, &quot;station&quot;],
+      &quot;range&quot;: [&quot;#298d68&quot;, &quot;#1677ff&quot;]
+    },
+    &quot;fallback&quot;: &quot;#778899&quot;
+  }
+}
+```
+
+```typescript
+import type { LayerSpec } from &#39;@antv/l7&#39;;
+
+const response = await fetch(&#39;/places.json&#39;);
+if (!response.ok) throw new Error(&#39;Could not load the layer configuration&#39;);
+
+const spec: LayerSpec = await response.json();
+await map.addLayer(spec);
+```
+
+`LayerSpec` is a TypeScript type. For external JSON, check `id`, `type`, and the fields required by that layer before adding it. See the [layer API](/api/layers/) for supported types.
+
+## Choose LayerSpec or LayerConfig
+
+| Situation | Use |
+| --- | --- |
+| Write a configuration to JSON | Use `LayerSpec` with constants or `{ field, scale, fallback }` and GeoJSON provided as a URL or inline JSON. |
+| Use functions, callbacks, or in-memory input | Use `LayerConfig` for options such as `onClick`, style functions, `DataTable`, `Uint8Array`, and decoded imagery. |
+| Save a configuration and handle events | Save a `LayerSpec` and supply [picking callbacks](/documentation/advanced/picking/) in your app after reading it. |
+
+A `LayerSpec` stores one layer. An application can store its [`CameraState`](/api/map/) separately and restore the map and layers in sequence. If you need to manage your own GPU resources, implement the [`Layer` interface](/api/layers/) and use `map.addLayer(instance)` to add it to the same render loop.</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#save-and-restore-a-layer">Save and restore a layer</a><a href="#choose-layerspec-or-layerconfig">Choose LayerSpec or LayerConfig</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

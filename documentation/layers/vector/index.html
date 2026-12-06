@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Point layers show positions, line layers connect paths, and polygon layers fill regions. Icons and text also use point coordinates as anchors.">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/layers/vector/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/layers/vector/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/layers/vector/">
+  <title>Vector layers and labels — L7 Docs</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/layers/vector/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/" aria-current="page">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/" aria-current="page">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Layers</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+      </div>
+      <h1>Vector layers and labels</h1>
+      <p class="docs-description">Point layers show positions, line layers connect paths, and polygon layers fill regions. Icons and text also use point coordinates as anchors.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#points-lines-arcs-and-polygons">Points, lines, arcs, and polygons</a><a href="#icons-and-text">Icons and text</a><a href="#clip-layers-to-an-area">Clip layers to an area</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="points-lines-arcs-and-polygons"><a class="docs-heading-link" href="#points-lines-arcs-and-polygons">Points, lines, arcs, and polygons</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>GeoJSON geometry</th>
+<th>Common options</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>point</code></td>
+<td><code>Point</code></td>
+<td><code>getRadius</code> is the radius, defaulting to 5 CSS pixels. <code>getFillColor</code> sets the fill.</td>
+</tr>
+<tr>
+<td><code>line</code></td>
+<td><code>LineString</code>, <code>MultiLineString</code></td>
+<td><code>getWidth</code> defaults to 1 pixel. <code>getColor</code> sets the line color.</td>
+</tr>
+<tr>
+<td><code>arc</code></td>
+<td><code>LineString</code>, <code>MultiLineString</code></td>
+<td>Joins consecutive coordinates using great-circle segments. <code>getWidth</code> and <code>getColor</code> work as for lines.</td>
+</tr>
+<tr>
+<td><code>polygon</code></td>
+<td><code>Polygon</code>, <code>MultiPolygon</code></td>
+<td><code>getFillColor</code> sets the fill. <code>getElevation</code> is the extrusion height in meters. Extrusion is enabled when height is supplied. Use <code>extruded: false</code> for a flat fill.</td>
+</tr>
+</tbody></table>
+</div><p>For a route between cities, make a <code>LineString</code> with two endpoints and use <code>arc</code>. For a road traced with its actual shape, use <code>line</code>. To color districts by a value, configure a <a href="/documentation/layers/style/">field and scale</a> for <code>getFillColor</code>.</p>
+<p><code>routes</code> is a nonempty <code>LineString</code> collection. See <a href="/api/layer-types/">layer configurations</a> for each type’s full options.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'routes'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'arc'</span><span style="color:#24292E">, data: routes, getWidth: </span><span style="color:#005CC5">2</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="icons-and-text"><a class="docs-heading-link" href="#icons-and-text">Icons and text</a></h2><ul>
+<li><code>icon</code> accepts a single image via <code>iconUrl</code>. For a sprite atlas, use <code>iconAtlas</code>, <code>iconMapping</code>, and <code>getIcon</code>. The mapping supplies <code>x</code>, <code>y</code>, <code>width</code>, and <code>height</code> in atlas pixels for each icon name, with optional <code>anchorX</code> and <code>anchorY</code>. <code>getSize</code> specifies the on-screen icon height, defaulting to 16 pixels.</li>
+<li><code>text</code> requires <code>getText</code>. <code>getSize</code> defaults to 14 pixels. Use <code>fontFamily</code> and <code>fontWeight</code> for typography, and <code>getColor</code> and <code>outlineColor</code> for the text and outline.</li>
+</ul>
+<p>The example below reuses <code>points</code> from <a href="/documentation/data/">converting rows to GeoJSON</a>. Add labels after the point layer so they appear on top. For dense data, use <a href="/documentation/layers/aggregation/">clustering</a> to display fewer points, or filter labels in your app.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'place-labels'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'text'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: points,</span></span>
+<span class="line"><span style="color:#24292E">  getText: { field: </span><span style="color:#032F62">'name'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  getSize: </span><span style="color:#005CC5">16</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getColor: </span><span style="color:#032F62">'#163047'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  outlineColor: </span><span style="color:#032F62">'#ffffff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="clip-layers-to-an-area"><a class="docs-heading-link" href="#clip-layers-to-an-area">Clip layers to an area</a></h2><p><code>mask</code> takes polygons and uses <code>targetIds</code> to identify the layers to clip. The default <code>clipMode: &#39;inside&#39;</code> keeps content within the polygons. Use <code>&#39;outside&#39;</code> to keep the exterior. Omit <code>targetIds</code> to dim the exterior instead, and use <code>color</code> to set the dimming color. For a target with multiple masks, L7 uses the first visible mask it finds.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'west-lake-mask'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mask'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: boundary,</span></span>
+<span class="line"><span style="color:#24292E">  targetIds: [</span><span style="color:#032F62">'places'</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">  clipMode: </span><span style="color:#032F62">'inside'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>Here <code>boundary</code> is a <a href="/documentation/data/">polygon collection</a> and <code>places</code> is an existing layer ID. Clipping also affects <a href="/documentation/advanced/picking/">picking</a> on the target layer.</p>
+<p>Change the endpoints or colors in the <a href="/examples/arcs/">great-circle routes example</a> to see how the paths change.</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/layers-vector.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/layers/style/"><span>Previous</span><strong>Data-driven styling</strong></a><a href="/documentation/layers/aggregation/" class="docs-next"><span>Next</span><strong>Spatial aggregation</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Vector layers and labels
+
+Point layers show positions, line layers connect paths, and polygon layers fill regions. Icons and text also use point coordinates as anchors.
+
+## Points, lines, arcs, and polygons
+
+| `type` | GeoJSON geometry | Common options |
+| --- | --- | --- |
+| `point` | `Point` | `getRadius` is the radius, defaulting to 5 CSS pixels. `getFillColor` sets the fill. |
+| `line` | `LineString`, `MultiLineString` | `getWidth` defaults to 1 pixel. `getColor` sets the line color. |
+| `arc` | `LineString`, `MultiLineString` | Joins consecutive coordinates using great-circle segments. `getWidth` and `getColor` work as for lines. |
+| `polygon` | `Polygon`, `MultiPolygon` | `getFillColor` sets the fill. `getElevation` is the extrusion height in meters. Extrusion is enabled when height is supplied. Use `extruded: false` for a flat fill. |
+
+For a route between cities, make a `LineString` with two endpoints and use `arc`. For a road traced with its actual shape, use `line`. To color districts by a value, configure a [field and scale](/documentation/layers/style/) for `getFillColor`.
+
+`routes` is a nonempty `LineString` collection. See [layer configurations](/api/layer-types/) for each type’s full options.
+
+```javascript
+await map.addLayer({ id: &#39;routes&#39;, type: &#39;arc&#39;, data: routes, getWidth: 2 });
+```
+
+## Icons and text
+
+- `icon` accepts a single image via `iconUrl`. For a sprite atlas, use `iconAtlas`, `iconMapping`, and `getIcon`. The mapping supplies `x`, `y`, `width`, and `height` in atlas pixels for each icon name, with optional `anchorX` and `anchorY`. `getSize` specifies the on-screen icon height, defaulting to 16 pixels.
+- `text` requires `getText`. `getSize` defaults to 14 pixels. Use `fontFamily` and `fontWeight` for typography, and `getColor` and `outlineColor` for the text and outline.
+
+The example below reuses `points` from [converting rows to GeoJSON](/documentation/data/). Add labels after the point layer so they appear on top. For dense data, use [clustering](/documentation/layers/aggregation/) to display fewer points, or filter labels in your app.
+
+```javascript
+await map.addLayer({
+  id: &#39;place-labels&#39;,
+  type: &#39;text&#39;,
+  data: points,
+  getText: { field: &#39;name&#39; },
+  getSize: 16,
+  getColor: &#39;#163047&#39;,
+  outlineColor: &#39;#ffffff&#39;,
+});
+```
+
+## Clip layers to an area
+
+`mask` takes polygons and uses `targetIds` to identify the layers to clip. The default `clipMode: &#39;inside&#39;` keeps content within the polygons. Use `&#39;outside&#39;` to keep the exterior. Omit `targetIds` to dim the exterior instead, and use `color` to set the dimming color. For a target with multiple masks, L7 uses the first visible mask it finds.
+
+```javascript
+await map.addLayer({
+  id: &#39;west-lake-mask&#39;,
+  type: &#39;mask&#39;,
+  data: boundary,
+  targetIds: [&#39;places&#39;],
+  clipMode: &#39;inside&#39;,
+});
+```
+
+Here `boundary` is a [polygon collection](/documentation/data/) and `places` is an existing layer ID. Clipping also affects [picking](/documentation/advanced/picking/) on the target layer.
+
+Change the endpoints or colors in the [great-circle routes example](/examples/arcs/) to see how the paths change.</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#points-lines-arcs-and-polygons">Points, lines, arcs, and polygons</a><a href="#icons-and-text">Icons and text</a><a href="#clip-layers-to-an-area">Clip layers to an area</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

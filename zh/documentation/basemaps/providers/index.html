@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="L7 在底图容器上方绘制业务图层，并跟随底图的中心、缩放、旋转和俯仰。底图样式、密钥和 SDK 的生命周期由应用管理。">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/basemaps/providers/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/basemaps/providers/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/basemaps/providers/">
+  <title>接入底图服务 — L7 文档</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/basemaps/providers/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/" aria-current="page">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/" aria-current="page">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">底图</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>接入底图服务</h1>
+      <p class="docs-description">L7 在底图容器上方绘制业务图层，并跟随底图的中心、缩放、旋转和俯仰。底图样式、密钥和 SDK 的生命周期由应用管理。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-天地图与高德">Mapbox GL、天地图与高德</a><a href="#mapbox-gl-js" class="docs-toc-nested">Mapbox GL JS</a><a href="#天地图" class="docs-toc-nested">天地图</a><a href="#高德地图" class="docs-toc-nested">高德地图</a><a href="#复用现有底图">复用现有底图</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="maplibre-gl"><a class="docs-heading-link" href="#maplibre-gl">MapLibre GL</a></h2><p>运行 <code>npm install maplibre-gl</code>。在<a href="/zh/documentation/quickstart/">快速开始</a>的容器里，用下列配置替换 <code>new Map(…)</code>。这里的工厂接收 L7 传入的容器并返回 SDK 实例。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map </span><span style="color:#D73A49">as</span><span style="color:#24292E"> MapLibreMap } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'maplibre-gl'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'maplibre-gl/dist/maplibre-gl.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> MapLibreMap</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">    container,</span></span>
+<span class="line"><span style="color:#24292E">    style: </span><span style="color:#032F62">'https://demotiles.maplibre.org/style.json'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    center: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">    zoom: </span><span style="color:#005CC5">5</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  }),</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>MapLibre 的样式包括瓦片源、样式图层和注记。要做离线或内网底图，可用 SDK 的 <code>raster</code> source 配置自己的 XYZ 瓦片地址。要把瓦片作为业务数据叠加，用 L7 的<a href="/zh/documentation/layers/imagery/">瓦片图层</a>。</p>
+<h2 id="mapbox-gl-天地图与高德"><a class="docs-heading-link" href="#mapbox-gl-天地图与高德">Mapbox GL、天地图与高德</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>服务</th>
+<th>接入方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mapbox GL JS</td>
+<td>安装 <code>mapbox-gl</code> 并导入其 CSS，将上例的构造器替换为 <code>mapbox-gl</code> 的 <code>Map</code>，传入自己的 <code>accessToken</code> 和 <code>style</code>。</td>
+</tr>
+<tr>
+<td>天地图</td>
+<td>使用上例的 MapLibre 工厂，将 <code>style</code> 替换为 <code>tdtStyle(token, &#39;vector&#39;)</code>，从 <code>@antv/l7</code> 导入 <code>tdtStyle</code>。类型可选 <code>vector</code>、<code>image</code>、<code>terrain</code>，每种预设都包含对应注记。</td>
+</tr>
+<tr>
+<td>高德地图</td>
+<td>按高德的 SDK 加载方式配置应用密钥，使用异步工厂 <code>async (container) =&gt; { const AMap = await loadAMap(); return new AMap.Map(container, options); }</code>。<code>loadAMap</code> 由你的应用提供。需要倾斜视图时，按 SDK 要求使用 3D 模式。</td>
+</tr>
+</tbody></table>
+</div><p>高德地图采用 GCJ-02。叠加国内的经纬度数据前，先核对业务数据和底图的坐标基准，以免点线整体偏移。高德 SDK 的缩放级别比 L7 适配后的级别大 1。同一视角下，SDK 的 <code>zoom: 12</code> 对应 L7 的 <code>map.getZoom() === 11</code>。</p>
+<h3 id="mapbox-gl-js"><a class="docs-heading-link" href="#mapbox-gl-js">Mapbox GL JS</a></h3><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> mapboxgl </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'mapbox-gl'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'mapbox-gl/dist/mapbox-gl.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#24292E"> mapboxgl.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">    container,</span></span>
+<span class="line"><span style="color:#24292E">    accessToken: </span><span style="color:#032F62">'YOUR_MAPBOX_TOKEN'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    style: </span><span style="color:#032F62">'mapbox://styles/mapbox/streets-v12'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  }),</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="天地图"><a class="docs-heading-link" href="#天地图">天地图</a></h3><p>在上面的 MapLibre 工厂中替换 <code>style</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { tdtStyle } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> style</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> tdtStyle</span><span style="color:#24292E">(</span><span style="color:#032F62">'YOUR_TIANDITU_KEY'</span><span style="color:#24292E">, </span><span style="color:#032F62">'vector'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="高德地图"><a class="docs-heading-link" href="#高德地图">高德地图</a></h3><p>以下示例假设应用已按高德的要求加载 SDK，此时可从 <code>window.AMap</code> 创建实例。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#24292E"> window.AMap.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">(container, {</span></span>
+<span class="line"><span style="color:#24292E">    center: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E">, viewMode: </span><span style="color:#032F62">'3D'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  }),</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="复用现有底图"><a class="docs-heading-link" href="#复用现有底图">复用现有底图</a></h2><p>已有挂载好的 SDK 地图时，直接写 <code>new Map({ map: existingMap })</code>，L7 会从实例获取容器。使用工厂时，等 <code>map.ready</code> 完成后可通过 <code>map.instance</code> 访问返回的底图实例。卸载整个地图时，先调用 <code>map.destroy()</code>，再按 SDK 的方法销毁底图。如果底图还需在页面上继续使用，只销毁 L7 即可。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ map: existingMap });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p>相机接口参见 <a href="/zh/api/map/">Map API</a>和<a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a>。</p>
+<p>可运行的瓦片样式见 <a href="/zh/examples/xyz/">XYZ 栅格底图</a>。</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/basemaps-providers.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/basemaps/"><span>上一页</span><strong>内置视图与底图</strong></a><a href="/zh/documentation/basemaps/camera/" class="docs-next"><span>下一页</span><strong>相机与坐标转换</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 接入底图服务
+
+L7 在底图容器上方绘制业务图层，并跟随底图的中心、缩放、旋转和俯仰。底图样式、密钥和 SDK 的生命周期由应用管理。
+
+## MapLibre GL
+
+运行 `npm install maplibre-gl`。在[快速开始](/documentation/quickstart/)的容器里，用下列配置替换 `new Map(…)`。这里的工厂接收 L7 传入的容器并返回 SDK 实例。
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
+import &#39;maplibre-gl/dist/maplibre-gl.css&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: (container) =&gt; new MapLibreMap({
+    container,
+    style: &#39;https://demotiles.maplibre.org/style.json&#39;,
+    center: [120.148, 30.249],
+    zoom: 5,
+  }),
+});
+```
+
+MapLibre 的样式包括瓦片源、样式图层和注记。要做离线或内网底图，可用 SDK 的 `raster` source 配置自己的 XYZ 瓦片地址。要把瓦片作为业务数据叠加，用 L7 的[瓦片图层](/documentation/layers/imagery/)。
+
+## Mapbox GL、天地图与高德
+
+| 服务 | 接入方式 |
+| --- | --- |
+| Mapbox GL JS | 安装 `mapbox-gl` 并导入其 CSS，将上例的构造器替换为 `mapbox-gl` 的 `Map`，传入自己的 `accessToken` 和 `style`。 |
+| 天地图 | 使用上例的 MapLibre 工厂，将 `style` 替换为 `tdtStyle(token, &#39;vector&#39;)`，从 `@antv/l7` 导入 `tdtStyle`。类型可选 `vector`、`image`、`terrain`，每种预设都包含对应注记。 |
+| 高德地图 | 按高德的 SDK 加载方式配置应用密钥，使用异步工厂 `async (container) =&gt; { const AMap = await loadAMap(); return new AMap.Map(container, options); }`。`loadAMap` 由你的应用提供。需要倾斜视图时，按 SDK 要求使用 3D 模式。 |
+
+高德地图采用 GCJ-02。叠加国内的经纬度数据前，先核对业务数据和底图的坐标基准，以免点线整体偏移。高德 SDK 的缩放级别比 L7 适配后的级别大 1。同一视角下，SDK 的 `zoom: 12` 对应 L7 的 `map.getZoom() === 11`。
+
+### Mapbox GL JS
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+import mapboxgl from &#39;mapbox-gl&#39;;
+import &#39;mapbox-gl/dist/mapbox-gl.css&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: (container) =&gt; new mapboxgl.Map({
+    container,
+    accessToken: &#39;YOUR_MAPBOX_TOKEN&#39;,
+    style: &#39;mapbox://styles/mapbox/streets-v12&#39;,
+  }),
+});
+```
+
+### 天地图
+
+在上面的 MapLibre 工厂中替换 `style`。
+
+```javascript
+import { tdtStyle } from &#39;@antv/l7&#39;;
+
+const style = tdtStyle(&#39;YOUR_TIANDITU_KEY&#39;, &#39;vector&#39;);
+```
+
+### 高德地图
+
+以下示例假设应用已按高德的要求加载 SDK，此时可从 `window.AMap` 创建实例。
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: (container) =&gt; new window.AMap.Map(container, {
+    center: [120.148, 30.249], zoom: 12, viewMode: &#39;3D&#39;,
+  }),
+});
+```
+
+## 复用现有底图
+
+已有挂载好的 SDK 地图时，直接写 `new Map({ map: existingMap })`，L7 会从实例获取容器。使用工厂时，等 `map.ready` 完成后可通过 `map.instance` 访问返回的底图实例。卸载整个地图时，先调用 `map.destroy()`，再按 SDK 的方法销毁底图。如果底图还需在页面上继续使用，只销毁 L7 即可。
+
+```javascript
+const map = new Map({ map: existingMap });
+await map.ready;
+```
+
+相机接口参见 [Map API](/api/map/)和[相机与坐标转换](/documentation/basemaps/camera/)。
+
+可运行的瓦片样式见 [XYZ 栅格底图](/examples/xyz/)。</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-天地图与高德">Mapbox GL、天地图与高德</a><a href="#mapbox-gl-js" class="docs-toc-nested">Mapbox GL JS</a><a href="#天地图" class="docs-toc-nested">天地图</a><a href="#高德地图" class="docs-toc-nested">高德地图</a><a href="#复用现有底图">复用现有底图</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

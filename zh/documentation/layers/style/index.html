@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="用常量统一样式，用字段和比例尺映射属性，用 JavaScript 函数写条件逻辑。以下示例复用[快速开始](/documentation/quickstart/)中的 map 和[表格转点](/documentation/data/)中的 points。">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/layers/style/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/layers/style/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/layers/style/">
+  <title>数据驱动样式 — L7 文档</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/layers/style/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/" aria-current="page">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/" aria-current="page">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">图层</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>数据驱动样式</h1>
+      <p class="docs-description">用常量统一样式，用字段和比例尺映射属性，用 JavaScript 函数写条件逻辑。以下示例复用<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>map</code> 和<a href="/zh/documentation/data/">表格转点</a>中的 <code>points</code>。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#按图层查找可用字段">按图层查找可用字段</a><a href="#从属性取值">从属性取值</a><a href="#选择比例尺">选择比例尺</a><a href="#使用-javascript-函数">使用 JavaScript 函数</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="按图层查找可用字段"><a class="docs-heading-link" href="#按图层查找可用字段">按图层查找可用字段</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>图层</th>
+<th>可按要素设置的字段</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="/zh/api/layer-types/#point"><code>point</code></a>, <a href="/zh/api/layer-types/#cluster"><code>cluster</code></a></td>
+<td><code>getRadius</code>、<code>getFillColor</code></td>
+<td>点大小和填充</td>
+</tr>
+<tr>
+<td><a href="/zh/api/layer-types/#line"><code>line</code></a>, <a href="/zh/api/layer-types/#arc"><code>arc</code></a></td>
+<td><code>getWidth</code>、<code>getColor</code></td>
+<td>线宽和线色</td>
+</tr>
+<tr>
+<td><a href="/zh/api/layer-types/#polygon"><code>polygon</code></a></td>
+<td><code>getFillColor</code>、<code>getElevation</code></td>
+<td>面填充和挤出高度</td>
+</tr>
+<tr>
+<td><a href="/zh/api/layer-types/#column"><code>column</code></a></td>
+<td><code>getRadius</code>、<code>getElevation</code>、<code>getFillColor</code></td>
+<td>柱体半宽、高度和填充</td>
+</tr>
+<tr>
+<td><a href="/zh/api/layer-types/#icon"><code>icon</code></a></td>
+<td><code>getIcon</code>、<code>getSize</code>、<code>getColor</code></td>
+<td>图标名称、大小和染色</td>
+</tr>
+<tr>
+<td><a href="/zh/api/layer-types/#text"><code>text</code></a></td>
+<td><code>getText</code>、<code>getSize</code>、<code>getColor</code></td>
+<td>文字、字号和颜色</td>
+</tr>
+<tr>
+<td><a href="/zh/api/layer-types/#heatmap"><code>heatmap</code></a></td>
+<td><code>getWeight</code></td>
+<td>点对热力密度的贡献</td>
+</tr>
+<tr>
+<td><a href="/zh/api/layer-types/#grid"><code>grid</code></a>, <a href="/zh/api/layer-types/#hexagon"><code>hexagon</code></a></td>
+<td><code>getWeight</code>、<code>getFillColor</code></td>
+<td>原始点权重与聚合单元填充</td>
+</tr>
+<tr>
+<td><a href="/zh/api/layer-types/#mvt"><code>mvt</code></a></td>
+<td><code>getPointRadius</code>、<code>getPointColor</code>、<code>getLineWidth</code>、<code>getLineColor</code>、<code>getFillColor</code></td>
+<td>按瓦片几何设置样式</td>
+</tr>
+<tr>
+<td><a href="/zh/api/layer-types/#trips"><code>trips</code></a></td>
+<td><code>getTimestamps</code>、<code>getWidth</code>、<code>getColor</code></td>
+<td>轨迹时间、线宽和颜色</td>
+</tr>
+<tr>
+<td><a href="/zh/api/layer-types/#wind"><code>wind</code></a></td>
+<td><code>getU</code>、<code>getV</code>、<code>getSize</code>、<code>getColor</code></td>
+<td>风向分量、粒子宽度和颜色</td>
+</tr>
+</tbody></table>
+</div><h2 id="从属性取值"><a class="docs-heading-link" href="#从属性取值">从属性取值</a></h2><p>在<a href="/zh/documentation/data/">表格转 GeoJSON</a>的例子里，<code>properties.visits</code> 保存访问量。可把访问量 0 到 100 映射成 4 到 16 像素的点半径。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'visits'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: points,</span></span>
+<span class="line"><span style="color:#24292E">  getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getRadius: {</span></span>
+<span class="line"><span style="color:#24292E">    field: </span><span style="color:#032F62">'visits'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    scale: { type: </span><span style="color:#032F62">'linear'</span><span style="color:#24292E">, domain: [</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">100</span><span style="color:#24292E">], range: [</span><span style="color:#005CC5">4</span><span style="color:#24292E">, </span><span style="color:#005CC5">16</span><span style="color:#24292E">], clamp: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    fallback: </span><span style="color:#005CC5">4</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>field</code> 从 <code>properties</code> 中取值，支持点路径。例如 <code>field: &#39;stats.visits&#39;</code> 从嵌套对象读数。字段本身已经是可用值时，可以只给 <code>field</code>，例如文字图层的 <code>getText: { field: &#39;name&#39; }</code>。颜色可以用 <code>#rgb</code>、<code>#rrggbb</code>、<code>#rrggbbaa</code> 或 0 到 1 的 <code>[r, g, b, a]</code> 元组。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>field</code></td>
+<td>属性路径，必填。</td>
+</tr>
+<tr>
+<td><code>scale.type</code></td>
+<td>映射方式，默认 <code>identity</code>。</td>
+</tr>
+<tr>
+<td><code>scale.domain</code></td>
+<td>输入范围、分界点或类别，结构取决于比例尺。</td>
+</tr>
+<tr>
+<td><code>scale.range</code></td>
+<td>映射结果。除 <code>identity</code> 外必填。</td>
+</tr>
+<tr>
+<td><code>scale.clamp</code></td>
+<td>对连续比例尺截断超出范围的值，默认 <code>false</code>。</td>
+</tr>
+<tr>
+<td><code>fallback</code> / <code>scale.unknown</code></td>
+<td>缺失值或无法映射时的结果，优先用 <code>fallback</code>。</td>
+</tr>
+</tbody></table>
+</div><h2 id="选择比例尺"><a class="docs-heading-link" href="#选择比例尺">选择比例尺</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>scale.type</code></th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>identity</code>（默认）</td>
+<td>直接使用字段值。</td>
+</tr>
+<tr>
+<td><code>linear</code>、<code>sqrt</code>、<code>log</code></td>
+<td>将数值映射到连续的像素大小或颜色。可省略 <code>domain</code> 让 L7 从当前数据求范围。<code>log</code> 定义域为正数。给 <code>clamp: true</code> 可截断超出定义域的值。</td>
+</tr>
+<tr>
+<td><code>quantize</code></td>
+<td>将数值范围等分为 <code>range.length</code> 个区间，每段取一个值。</td>
+</tr>
+<tr>
+<td><code>threshold</code></td>
+<td>自行指定分界点。<code>domain</code> 严格递增，<code>range</code> 比 <code>domain</code> 多一个值。等于阈值时归入右侧区间。</td>
+</tr>
+<tr>
+<td><code>ordinal</code></td>
+<td>将字符串或数字类别依次映射到 <code>range</code>。省略 <code>domain</code> 时按数据首次出现的顺序分配。</td>
+</tr>
+</tbody></table>
+</div><p>字段为空或无法映射时，优先使用通道的 <code>fallback</code>，其次使用 <code>scale.unknown</code>，都未配置时会报错。自动数值定义域需要至少一个有效数值。</p>
+<p>例如把访问量分成三档。值等于 60 或 80 时会进入右侧区间。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'visits'</span><span style="color:#24292E">, {</span></span>
+<span class="line"><span style="color:#24292E">  getFillColor: {</span></span>
+<span class="line"><span style="color:#24292E">    field: </span><span style="color:#032F62">'visits'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    scale: {</span></span>
+<span class="line"><span style="color:#24292E">      type: </span><span style="color:#032F62">'threshold'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      domain: [</span><span style="color:#005CC5">60</span><span style="color:#24292E">, </span><span style="color:#005CC5">80</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">      range: [</span><span style="color:#032F62">'#dbeafe'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#60a5fa'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#1d4ed8'</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">    },</span></span>
+<span class="line"><span style="color:#24292E">    fallback: </span><span style="color:#032F62">'#94a3b8'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="使用-javascript-函数"><a class="docs-heading-link" href="#使用-javascript-函数">使用 JavaScript 函数</a></h2><p>函数在计算图层样式时逐项读取数据并返回样式值。<code>properties</code> 来自 GeoJSON 属性，<code>index</code> 是当前输入中的从零开始的索引。返回值必须符合字段类型，例如 <code>getRadius</code> 返回 CSS 像素半径，<code>getFillColor</code> 返回颜色。网格、蜂窝的填充函数读到的是 <code>count</code> 和 <code>weightSum</code> 等<a href="/zh/documentation/layers/aggregation/">单元格统计</a>。</p>
+<p>下面更新前面的 <code>visits</code> 图层。访问量至少 60 的点显示为蓝色。缺失或无效的访问量显示为灰色，半径为 4 像素。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#6F42C1"> visitCount</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> ({ </span><span style="color:#E36209">visits</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> (</span></span>
+<span class="line"><span style="color:#D73A49">  typeof</span><span style="color:#24292E"> visits </span><span style="color:#D73A49">===</span><span style="color:#032F62"> 'number'</span><span style="color:#D73A49"> &#x26;&#x26;</span><span style="color:#24292E"> Number.</span><span style="color:#6F42C1">isFinite</span><span style="color:#24292E">(visits) </span><span style="color:#D73A49">?</span><span style="color:#24292E"> visits </span><span style="color:#D73A49">:</span><span style="color:#005CC5"> undefined</span></span>
+<span class="line"><span style="color:#24292E">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#6F42C1"> colorByVisits</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> (</span><span style="color:#E36209">threshold</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> visits</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> visitCount</span><span style="color:#24292E">(properties);</span></span>
+<span class="line"><span style="color:#D73A49">  if</span><span style="color:#24292E"> (visits </span><span style="color:#D73A49">===</span><span style="color:#005CC5"> undefined</span><span style="color:#24292E">) </span><span style="color:#D73A49">return</span><span style="color:#032F62"> '#94a3b8'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">  return</span><span style="color:#24292E"> visits </span><span style="color:#D73A49">>=</span><span style="color:#24292E"> threshold </span><span style="color:#D73A49">?</span><span style="color:#032F62"> '#1677ff'</span><span style="color:#D73A49"> :</span><span style="color:#032F62"> '#b7c9d8'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">};</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'visits'</span><span style="color:#24292E">, {</span></span>
+<span class="line"><span style="color:#24292E">  getFillColor: </span><span style="color:#6F42C1">colorByVisits</span><span style="color:#24292E">(</span><span style="color:#005CC5">60</span><span style="color:#24292E">),</span></span>
+<span class="line"><span style="color:#6F42C1">  getRadius</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">    const</span><span style="color:#005CC5"> visits</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> visitCount</span><span style="color:#24292E">(properties) </span><span style="color:#D73A49">??</span><span style="color:#005CC5"> 0</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">    return</span><span style="color:#005CC5"> 4</span><span style="color:#D73A49"> +</span><span style="color:#24292E"> Math.</span><span style="color:#6F42C1">max</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, Math.</span><span style="color:#6F42C1">min</span><span style="color:#24292E">(</span><span style="color:#005CC5">100</span><span style="color:#24292E">, visits)) </span><span style="color:#D73A49">*</span><span style="color:#005CC5"> 0.12</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>表格示例中的西湖有 82 次访问，显示为蓝色，半径约 13.8 像素。湖滨有 56 次访问，显示为浅蓝灰色，半径约 10.7 像素。</p>
+<p>如果阈值来自筛选控件，在它变化时调用 <a href="/zh/api/layers/#updatelayer"><code>updateLayer</code></a> 重新计算颜色。半径映射会保留。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'visits'</span><span style="color:#24292E">, { getFillColor: </span><span style="color:#6F42C1">colorByVisits</span><span style="color:#24292E">(</span><span style="color:#005CC5">90</span><span style="color:#24292E">) });</span></span></code></pre></div><p>需要将图层存成 JSON 时，使用常量或字段映射。完整选项见<a href="/zh/api/layers/#accessorvalue">图层 API</a>和<a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a>。</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/layers-style.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/layers/"><span>上一页</span><strong>图层总览</strong></a><a href="/zh/documentation/layers/vector/" class="docs-next"><span>下一页</span><strong>点线面与标注</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 数据驱动样式
+
+用常量统一样式，用字段和比例尺映射属性，用 JavaScript 函数写条件逻辑。以下示例复用[快速开始](/documentation/quickstart/)中的 `map` 和[表格转点](/documentation/data/)中的 `points`。
+
+## 按图层查找可用字段
+
+| 图层 | 可按要素设置的字段 | 用途 |
+| --- | --- | --- |
+| [`point`](/api/layer-types/#point), [`cluster`](/api/layer-types/#cluster) | `getRadius`、`getFillColor` | 点大小和填充 |
+| [`line`](/api/layer-types/#line), [`arc`](/api/layer-types/#arc) | `getWidth`、`getColor` | 线宽和线色 |
+| [`polygon`](/api/layer-types/#polygon) | `getFillColor`、`getElevation` | 面填充和挤出高度 |
+| [`column`](/api/layer-types/#column) | `getRadius`、`getElevation`、`getFillColor` | 柱体半宽、高度和填充 |
+| [`icon`](/api/layer-types/#icon) | `getIcon`、`getSize`、`getColor` | 图标名称、大小和染色 |
+| [`text`](/api/layer-types/#text) | `getText`、`getSize`、`getColor` | 文字、字号和颜色 |
+| [`heatmap`](/api/layer-types/#heatmap) | `getWeight` | 点对热力密度的贡献 |
+| [`grid`](/api/layer-types/#grid), [`hexagon`](/api/layer-types/#hexagon) | `getWeight`、`getFillColor` | 原始点权重与聚合单元填充 |
+| [`mvt`](/api/layer-types/#mvt) | `getPointRadius`、`getPointColor`、`getLineWidth`、`getLineColor`、`getFillColor` | 按瓦片几何设置样式 |
+| [`trips`](/api/layer-types/#trips) | `getTimestamps`、`getWidth`、`getColor` | 轨迹时间、线宽和颜色 |
+| [`wind`](/api/layer-types/#wind) | `getU`、`getV`、`getSize`、`getColor` | 风向分量、粒子宽度和颜色 |
+
+## 从属性取值
+
+在[表格转 GeoJSON](/documentation/data/)的例子里，`properties.visits` 保存访问量。可把访问量 0 到 100 映射成 4 到 16 像素的点半径。
+
+```javascript
+await map.addLayer({
+  id: &#39;visits&#39;,
+  type: &#39;point&#39;,
+  data: points,
+  getFillColor: &#39;#1677ff&#39;,
+  getRadius: {
+    field: &#39;visits&#39;,
+    scale: { type: &#39;linear&#39;, domain: [0, 100], range: [4, 16], clamp: true },
+    fallback: 4,
+  },
+});
+```
+
+`field` 从 `properties` 中取值，支持点路径。例如 `field: &#39;stats.visits&#39;` 从嵌套对象读数。字段本身已经是可用值时，可以只给 `field`，例如文字图层的 `getText: { field: &#39;name&#39; }`。颜色可以用 `#rgb`、`#rrggbb`、`#rrggbbaa` 或 0 到 1 的 `[r, g, b, a]` 元组。
+
+| 字段 | 用法 |
+| --- | --- |
+| `field` | 属性路径，必填。 |
+| `scale.type` | 映射方式，默认 `identity`。 |
+| `scale.domain` | 输入范围、分界点或类别，结构取决于比例尺。 |
+| `scale.range` | 映射结果。除 `identity` 外必填。 |
+| `scale.clamp` | 对连续比例尺截断超出范围的值，默认 `false`。 |
+| `fallback` / `scale.unknown` | 缺失值或无法映射时的结果，优先用 `fallback`。 |
+
+## 选择比例尺
+
+| `scale.type` | 用法 |
+| --- | --- |
+| `identity`（默认） | 直接使用字段值。 |
+| `linear`、`sqrt`、`log` | 将数值映射到连续的像素大小或颜色。可省略 `domain` 让 L7 从当前数据求范围。`log` 定义域为正数。给 `clamp: true` 可截断超出定义域的值。 |
+| `quantize` | 将数值范围等分为 `range.length` 个区间，每段取一个值。 |
+| `threshold` | 自行指定分界点。`domain` 严格递增，`range` 比 `domain` 多一个值。等于阈值时归入右侧区间。 |
+| `ordinal` | 将字符串或数字类别依次映射到 `range`。省略 `domain` 时按数据首次出现的顺序分配。 |
+
+字段为空或无法映射时，优先使用通道的 `fallback`，其次使用 `scale.unknown`，都未配置时会报错。自动数值定义域需要至少一个有效数值。
+
+例如把访问量分成三档。值等于 60 或 80 时会进入右侧区间。
+
+```javascript
+await map.updateLayer(&#39;visits&#39;, {
+  getFillColor: {
+    field: &#39;visits&#39;,
+    scale: {
+      type: &#39;threshold&#39;,
+      domain: [60, 80],
+      range: [&#39;#dbeafe&#39;, &#39;#60a5fa&#39;, &#39;#1d4ed8&#39;],
+    },
+    fallback: &#39;#94a3b8&#39;,
+  },
+});
+```
+
+## 使用 JavaScript 函数
+
+函数在计算图层样式时逐项读取数据并返回样式值。`properties` 来自 GeoJSON 属性，`index` 是当前输入中的从零开始的索引。返回值必须符合字段类型，例如 `getRadius` 返回 CSS 像素半径，`getFillColor` 返回颜色。网格、蜂窝的填充函数读到的是 `count` 和 `weightSum` 等[单元格统计](/documentation/layers/aggregation/)。
+
+下面更新前面的 `visits` 图层。访问量至少 60 的点显示为蓝色。缺失或无效的访问量显示为灰色，半径为 4 像素。
+
+```javascript
+const visitCount = ({ visits }) =&gt; (
+  typeof visits === &#39;number&#39; &amp;&amp; Number.isFinite(visits) ? visits : undefined
+);
+
+const colorByVisits = (threshold) =&gt; ({ properties }) =&gt; {
+  const visits = visitCount(properties);
+  if (visits === undefined) return &#39;#94a3b8&#39;;
+  return visits &gt;= threshold ? &#39;#1677ff&#39; : &#39;#b7c9d8&#39;;
+};
+
+await map.updateLayer(&#39;visits&#39;, {
+  getFillColor: colorByVisits(60),
+  getRadius: ({ properties }) =&gt; {
+    const visits = visitCount(properties) ?? 0;
+    return 4 + Math.max(0, Math.min(100, visits)) * 0.12;
+  },
+});
+```
+
+表格示例中的西湖有 82 次访问，显示为蓝色，半径约 13.8 像素。湖滨有 56 次访问，显示为浅蓝灰色，半径约 10.7 像素。
+
+如果阈值来自筛选控件，在它变化时调用 [`updateLayer`](/api/layers/#updatelayer) 重新计算颜色。半径映射会保留。
+
+```javascript
+await map.updateLayer(&#39;visits&#39;, { getFillColor: colorByVisits(90) });
+```
+
+需要将图层存成 JSON 时，使用常量或字段映射。完整选项见[图层 API](/api/layers/#accessorvalue)和[可序列化图层](/documentation/advanced/layer-spec/)。</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#按图层查找可用字段">按图层查找可用字段</a><a href="#从属性取值">从属性取值</a><a href="#选择比例尺">选择比例尺</a><a href="#使用-javascript-函数">使用 JavaScript 函数</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

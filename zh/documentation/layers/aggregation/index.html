@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="大量点重叠时，可用热力图看密度，用网格或蜂窝比较区域统计，或者用聚类在缩小时合并近邻点。">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/layers/aggregation/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/layers/aggregation/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/layers/aggregation/">
+  <title>空间聚合 — L7 文档</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/layers/aggregation/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/" aria-current="page">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/" aria-current="page">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">图层</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>空间聚合</h1>
+      <p class="docs-description">大量点重叠时，可用热力图看密度，用网格或蜂窝比较区域统计，或者用聚类在缩小时合并近邻点。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#选择聚合方法">选择聚合方法</a><a href="#用统计结果着色">用统计结果着色</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="选择聚合方法"><a class="docs-heading-link" href="#选择聚合方法">选择聚合方法</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>输出</th>
+<th>常用配置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>heatmap</code></td>
+<td>连续的密度色带</td>
+<td><code>radiusPixels</code> 默认 30。<code>getWeight</code> 默认 1。点过密时可调低 <code>intensity</code>，用 <code>colorRange</code> 设置从低到高的颜色。</td>
+</tr>
+<tr>
+<td><code>grid</code></td>
+<td>固定大小的方格</td>
+<td><code>cellSizeMeters</code> 是墨卡托米制下的边长，默认 50,000。</td>
+</tr>
+<tr>
+<td><code>hexagon</code></td>
+<td>固定大小的六边形</td>
+<td><code>radiusMeters</code> 是墨卡托米制下的外接圆半径，默认 50,000。</td>
+</tr>
+<tr>
+<td><code>cluster</code></td>
+<td>随缩放变化的点簇和原始点</td>
+<td><code>clusterRadiusPixels</code> 默认 40，基于 512 像素的世界瓦片网格。<code>minPoints</code> 默认 2，<code>maxZoom</code> 默认 16，超过后逐点显示。</td>
+</tr>
+</tbody></table>
+</div><p>四种图层都输入 <a href="/zh/documentation/data/">GeoJSON 点数据</a>。城市范围的网格一般需要比默认值更细，可以从几百米或几千米试起。</p>
+<h2 id="用统计结果着色"><a class="docs-heading-link" href="#用统计结果着色">用统计结果着色</a></h2><p><code>grid</code> 和 <code>hexagon</code> 的 <code>getWeight</code> 读取每个原始点的权重，默认是 1。<code>getFillColor</code> 则读取聚合后的单元格属性。<code>count</code> 是点数，<code>weightSum</code> 是权重和，两者也会出现在单元格拾取结果中。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'visit-grid'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'grid'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: points,</span></span>
+<span class="line"><span style="color:#24292E">  cellSizeMeters: </span><span style="color:#005CC5">1000</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getWeight: { field: </span><span style="color:#032F62">'visits'</span><span style="color:#24292E">, fallback: </span><span style="color:#005CC5">0</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  getFillColor: {</span></span>
+<span class="line"><span style="color:#24292E">    field: </span><span style="color:#032F62">'weightSum'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    scale: { type: </span><span style="color:#032F62">'threshold'</span><span style="color:#24292E">, domain: [</span><span style="color:#005CC5">50</span><span style="color:#24292E">, </span><span style="color:#005CC5">100</span><span style="color:#24292E">], range: [</span><span style="color:#032F62">'#deebf7'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#6baed6'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#08519c'</span><span style="color:#24292E">] },</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#6F42C1">  onClick</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(properties),</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>这里的 <code>points</code> 来自<a href="/zh/documentation/data/">表格转 GeoJSON</a>。聚类图层的 <code>getRadius</code> 和 <code>getFillColor</code> 可以依据 <code>isCluster</code>、<code>pointCount</code> 区分簇和原始点。原始点保留业务属性，簇的 <code>pointCount</code> 表示合并的点数。更多通道写法见<a href="/zh/documentation/layers/style/">数据驱动样式</a>。</p>
+<p>想先看效果，可以打开<a href="/zh/examples/density/">城市热力图示例</a>，修改数据权重或点半径。</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/layers-aggregation.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/layers/vector/"><span>上一页</span><strong>点线面与标注</strong></a><a href="/zh/documentation/layers/imagery/" class="docs-next"><span>下一页</span><strong>影像与瓦片</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 空间聚合
+
+大量点重叠时，可用热力图看密度，用网格或蜂窝比较区域统计，或者用聚类在缩小时合并近邻点。
+
+## 选择聚合方法
+
+| `type` | 输出 | 常用配置 |
+| --- | --- | --- |
+| `heatmap` | 连续的密度色带 | `radiusPixels` 默认 30。`getWeight` 默认 1。点过密时可调低 `intensity`，用 `colorRange` 设置从低到高的颜色。 |
+| `grid` | 固定大小的方格 | `cellSizeMeters` 是墨卡托米制下的边长，默认 50,000。 |
+| `hexagon` | 固定大小的六边形 | `radiusMeters` 是墨卡托米制下的外接圆半径，默认 50,000。 |
+| `cluster` | 随缩放变化的点簇和原始点 | `clusterRadiusPixels` 默认 40，基于 512 像素的世界瓦片网格。`minPoints` 默认 2，`maxZoom` 默认 16，超过后逐点显示。 |
+
+四种图层都输入 [GeoJSON 点数据](/documentation/data/)。城市范围的网格一般需要比默认值更细，可以从几百米或几千米试起。
+
+## 用统计结果着色
+
+`grid` 和 `hexagon` 的 `getWeight` 读取每个原始点的权重，默认是 1。`getFillColor` 则读取聚合后的单元格属性。`count` 是点数，`weightSum` 是权重和，两者也会出现在单元格拾取结果中。
+
+```javascript
+await map.addLayer({
+  id: &#39;visit-grid&#39;,
+  type: &#39;grid&#39;,
+  data: points,
+  cellSizeMeters: 1000,
+  getWeight: { field: &#39;visits&#39;, fallback: 0 },
+  getFillColor: {
+    field: &#39;weightSum&#39;,
+    scale: { type: &#39;threshold&#39;, domain: [50, 100], range: [&#39;#deebf7&#39;, &#39;#6baed6&#39;, &#39;#08519c&#39;] },
+  },
+  onClick: ({ properties }) =&gt; console.log(properties),
+});
+```
+
+这里的 `points` 来自[表格转 GeoJSON](/documentation/data/)。聚类图层的 `getRadius` 和 `getFillColor` 可以依据 `isCluster`、`pointCount` 区分簇和原始点。原始点保留业务属性，簇的 `pointCount` 表示合并的点数。更多通道写法见[数据驱动样式](/documentation/layers/style/)。
+
+想先看效果，可以打开[城市热力图示例](/examples/density/)，修改数据权重或点半径。</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#选择聚合方法">选择聚合方法</a><a href="#用统计结果着色">用统计结果着色</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

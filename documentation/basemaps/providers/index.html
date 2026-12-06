@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="L7 draws application layers above the basemap and follows its center, zoom, bearing, and pitch. Your application manages the basemap style, credentials, and SDK lifecycle.">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/basemaps/providers/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/basemaps/providers/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/basemaps/providers/">
+  <title>Basemap providers — L7 Docs</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/basemaps/providers/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/" aria-current="page">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/" aria-current="page">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Basemaps</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+      </div>
+      <h1>Basemap providers</h1>
+      <p class="docs-description">L7 draws application layers above the basemap and follows its center, zoom, bearing, and pitch. Your application manages the basemap style, credentials, and SDK lifecycle.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-tianditu-and-amap">Mapbox GL, Tianditu, and AMap</a><a href="#mapbox-gl-js" class="docs-toc-nested">Mapbox GL JS</a><a href="#tianditu" class="docs-toc-nested">Tianditu</a><a href="#amap" class="docs-toc-nested">AMap</a><a href="#reuse-an-existing-basemap">Reuse an existing basemap</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="maplibre-gl"><a class="docs-heading-link" href="#maplibre-gl">MapLibre GL</a></h2><p>Run <code>npm install maplibre-gl</code>. In the <a href="/documentation/quickstart/">quick start</a> container, replace <code>new Map(…)</code> with the code below. The factory receives the HTML container from L7 and returns an SDK instance.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map </span><span style="color:#D73A49">as</span><span style="color:#24292E"> MapLibreMap } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'maplibre-gl'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'maplibre-gl/dist/maplibre-gl.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> MapLibreMap</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">    container,</span></span>
+<span class="line"><span style="color:#24292E">    style: </span><span style="color:#032F62">'https://demotiles.maplibre.org/style.json'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    center: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">    zoom: </span><span style="color:#005CC5">5</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  }),</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>A MapLibre style includes tile sources, style layers, and labels. For an offline or internal basemap, configure your own XYZ tiles as an SDK <code>raster</code> source. To overlay tiles as application data, use an L7 <a href="/documentation/layers/imagery/">tile layer</a>.</p>
+<h2 id="mapbox-gl-tianditu-and-amap"><a class="docs-heading-link" href="#mapbox-gl-tianditu-and-amap">Mapbox GL, Tianditu, and AMap</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Setup</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mapbox GL JS</td>
+<td>Install <code>mapbox-gl</code> and import its CSS. Use its <code>Map</code> constructor in the factory above and pass your <code>accessToken</code> and <code>style</code>.</td>
+</tr>
+<tr>
+<td>Tianditu</td>
+<td>Use the MapLibre factory above and set <code>style</code> to <code>tdtStyle(token, &#39;vector&#39;)</code>. Import <code>tdtStyle</code> from <code>@antv/l7</code>. The <code>vector</code>, <code>image</code>, and <code>terrain</code> presets each include their labels.</td>
+</tr>
+<tr>
+<td>AMap</td>
+<td>Follow the SDK’s loading and credential setup. Use an async factory such as <code>async (container) =&gt; { const AMap = await loadAMap(); return new AMap.Map(container, options); }</code>, with <code>loadAMap</code> supplied by your app. Configure the SDK’s 3D mode for tilted views.</td>
+</tr>
+</tbody></table>
+</div><p>AMap uses GCJ-02. Check the coordinate system of your data before overlaying it in China. For an equivalent view, the AMap SDK reports a zoom level one higher than L7, so SDK <code>zoom: 12</code> corresponds to <code>map.getZoom() === 11</code>.</p>
+<h3 id="mapbox-gl-js"><a class="docs-heading-link" href="#mapbox-gl-js">Mapbox GL JS</a></h3><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> mapboxgl </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'mapbox-gl'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'mapbox-gl/dist/mapbox-gl.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#24292E"> mapboxgl.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">    container,</span></span>
+<span class="line"><span style="color:#24292E">    accessToken: </span><span style="color:#032F62">'YOUR_MAPBOX_TOKEN'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    style: </span><span style="color:#032F62">'mapbox://styles/mapbox/streets-v12'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  }),</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="tianditu"><a class="docs-heading-link" href="#tianditu">Tianditu</a></h3><p>Replace <code>style</code> in the MapLibre factory above.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { tdtStyle } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> style</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> tdtStyle</span><span style="color:#24292E">(</span><span style="color:#032F62">'YOUR_TIANDITU_KEY'</span><span style="color:#24292E">, </span><span style="color:#032F62">'vector'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="amap"><a class="docs-heading-link" href="#amap">AMap</a></h3><p>This example assumes the AMap SDK is already loaded and available on <code>window.AMap</code>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#24292E"> window.AMap.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">(container, {</span></span>
+<span class="line"><span style="color:#24292E">    center: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E">, viewMode: </span><span style="color:#032F62">'3D'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  }),</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="reuse-an-existing-basemap"><a class="docs-heading-link" href="#reuse-an-existing-basemap">Reuse an existing basemap</a></h2><p>If your SDK map is already mounted, use <code>new Map({ map: existingMap })</code>. L7 gets its container from the instance. With a factory, use <code>map.instance</code> after <code>map.ready</code> resolves to access the SDK map. When removing both maps, call <code>map.destroy()</code> first and then use the SDK’s teardown method. If the basemap should stay on the page, only destroy the L7 overlay.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ map: existingMap });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p>See the <a href="/api/map/">Map API</a> and <a href="/documentation/basemaps/camera/">camera guide</a> for camera methods.</p>
+<p>For a runnable tile style, see the <a href="/examples/xyz/">XYZ raster basemap example</a>.</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/basemaps-providers.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/basemaps/"><span>Previous</span><strong>Built-in views and basemaps</strong></a><a href="/documentation/basemaps/camera/" class="docs-next"><span>Next</span><strong>Camera and coordinate conversion</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Basemap providers
+
+L7 draws application layers above the basemap and follows its center, zoom, bearing, and pitch. Your application manages the basemap style, credentials, and SDK lifecycle.
+
+## MapLibre GL
+
+Run `npm install maplibre-gl`. In the [quick start](/documentation/quickstart/) container, replace `new Map(…)` with the code below. The factory receives the HTML container from L7 and returns an SDK instance.
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
+import &#39;maplibre-gl/dist/maplibre-gl.css&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: (container) =&gt; new MapLibreMap({
+    container,
+    style: &#39;https://demotiles.maplibre.org/style.json&#39;,
+    center: [120.148, 30.249],
+    zoom: 5,
+  }),
+});
+```
+
+A MapLibre style includes tile sources, style layers, and labels. For an offline or internal basemap, configure your own XYZ tiles as an SDK `raster` source. To overlay tiles as application data, use an L7 [tile layer](/documentation/layers/imagery/).
+
+## Mapbox GL, Tianditu, and AMap
+
+| Service | Setup |
+| --- | --- |
+| Mapbox GL JS | Install `mapbox-gl` and import its CSS. Use its `Map` constructor in the factory above and pass your `accessToken` and `style`. |
+| Tianditu | Use the MapLibre factory above and set `style` to `tdtStyle(token, &#39;vector&#39;)`. Import `tdtStyle` from `@antv/l7`. The `vector`, `image`, and `terrain` presets each include their labels. |
+| AMap | Follow the SDK’s loading and credential setup. Use an async factory such as `async (container) =&gt; { const AMap = await loadAMap(); return new AMap.Map(container, options); }`, with `loadAMap` supplied by your app. Configure the SDK’s 3D mode for tilted views. |
+
+AMap uses GCJ-02. Check the coordinate system of your data before overlaying it in China. For an equivalent view, the AMap SDK reports a zoom level one higher than L7, so SDK `zoom: 12` corresponds to `map.getZoom() === 11`.
+
+### Mapbox GL JS
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+import mapboxgl from &#39;mapbox-gl&#39;;
+import &#39;mapbox-gl/dist/mapbox-gl.css&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: (container) =&gt; new mapboxgl.Map({
+    container,
+    accessToken: &#39;YOUR_MAPBOX_TOKEN&#39;,
+    style: &#39;mapbox://styles/mapbox/streets-v12&#39;,
+  }),
+});
+```
+
+### Tianditu
+
+Replace `style` in the MapLibre factory above.
+
+```javascript
+import { tdtStyle } from &#39;@antv/l7&#39;;
+
+const style = tdtStyle(&#39;YOUR_TIANDITU_KEY&#39;, &#39;vector&#39;);
+```
+
+### AMap
+
+This example assumes the AMap SDK is already loaded and available on `window.AMap`.
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: (container) =&gt; new window.AMap.Map(container, {
+    center: [120.148, 30.249], zoom: 12, viewMode: &#39;3D&#39;,
+  }),
+});
+```
+
+## Reuse an existing basemap
+
+If your SDK map is already mounted, use `new Map({ map: existingMap })`. L7 gets its container from the instance. With a factory, use `map.instance` after `map.ready` resolves to access the SDK map. When removing both maps, call `map.destroy()` first and then use the SDK’s teardown method. If the basemap should stay on the page, only destroy the L7 overlay.
+
+```javascript
+const map = new Map({ map: existingMap });
+await map.ready;
+```
+
+See the [Map API](/api/map/) and [camera guide](/documentation/basemaps/camera/) for camera methods.
+
+For a runnable tile style, see the [XYZ raster basemap example](/examples/xyz/).</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-tianditu-and-amap">Mapbox GL, Tianditu, and AMap</a><a href="#mapbox-gl-js" class="docs-toc-nested">Mapbox GL JS</a><a href="#tianditu" class="docs-toc-nested">Tianditu</a><a href="#amap" class="docs-toc-nested">AMap</a><a href="#reuse-an-existing-basemap">Reuse an existing basemap</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

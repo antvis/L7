@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Import Map from @antv/l7 to manage a basemap, camera, layers, and components in an existing HTML container.">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/api/map/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/api/map/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/api/map/">
+  <title>Map — L7 Docs</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/api/" aria-current="page">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/api/map/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/api/" aria-current="page">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/" aria-current="page">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/" aria-current="page">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">API reference</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+      </div>
+      <h1>Map</h1>
+      <p class="docs-description">Import <code>Map</code> from <code>@antv/l7</code> to manage a basemap, camera, layers, and components in an existing HTML container.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#mapoptions">MapOptions</a><a href="#instance-lifecycle">Instance lifecycle</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#export-a-map">Export a map</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#camera-and-coordinates">Camera and coordinates</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-and-tdtstyle">CameraProvider and tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="mapoptions"><a class="docs-heading-link" href="#mapoptions">MapOptions</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>container?: string | HTMLElement</code></td>
+<td>A container ID or DOM element. Required unless you pass an existing basemap SDK instance.</td>
+</tr>
+<tr>
+<td><code>map?: MapInput</code></td>
+<td>A built-in view, basemap factory, external SDK instance, or <code>CameraProvider</code>. Defaults to <code>none</code>.</td>
+</tr>
+</tbody></table>
+</div><p><code>new Map(options)</code> returns the instance synchronously. The page needs a <code>#map</code> element with a height.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, center: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>StandaloneBasemap</code> supports <code>none</code>, <code>simple</code>, and <code>globe</code>, with <code>center</code>, <code>zoom</code>, <code>bearing</code>, and <code>pitch</code> options. <code>NoneBasemap</code> also accepts <code>wrapLongitude</code>, which defaults to <code>true</code>. A <code>BasemapFactory</code> receives the container and returns a <code>BasemapInstance</code> (<code>MapLibreInstance</code> or <code>GaodeInstance</code>) synchronously or asynchronously. See <a href="/documentation/basemaps/providers/">basemap providers</a>.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ready</code>, <code>instance</code>, <code>getContainer</code>, <code>destroy</code></td>
+<td><a href="#instance-lifecycle">Instance lifecycle</a></td>
+</tr>
+<tr>
+<td><code>exportImage</code></td>
+<td><a href="#export-a-map">Export a map</a></td>
+</tr>
+<tr>
+<td><code>getCamera</code>, <code>setCamera</code>, <code>getCenter</code>, <code>setCenter</code>, <code>getZoom</code>, <code>setZoom</code>, <code>getBearing</code>, <code>setBearing</code>, <code>getPitch</code>, <code>setPitch</code>, <code>fitBounds</code>, <code>project</code>, <code>unproject</code></td>
+<td><a href="#camera-and-coordinates">Camera and coordinates</a></td>
+</tr>
+<tr>
+<td><code>addLayer</code>, <code>getLayer</code>, <code>updateLayer</code>, <code>setData</code>, <code>removeLayer</code>, <code>pick</code></td>
+<td><a href="/api/layers/">Layer API</a></td>
+</tr>
+<tr>
+<td><code>addComponent</code>, <code>getComponent</code>, <code>updateComponent</code>, <code>removeComponent</code></td>
+<td><a href="/api/components/">Component API</a></td>
+</tr>
+</tbody></table>
+</div><h2 id="instance-lifecycle"><a class="docs-heading-link" href="#instance-lifecycle">Instance lifecycle</a></h2><h3 id="ready"><a class="docs-heading-link" href="#ready"><code>ready</code></a></h3><p><code>map.ready: Promise&lt;void&gt;</code></p>
+<p>Resolves after the camera, renderer, and viewport are initialized, and rejects if initialization fails. Await it before calling camera methods. <code>addLayer</code> and <code>addComponent</code> already wait for it.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><h3 id="instance"><a class="docs-heading-link" href="#instance"><code>instance</code></a></h3><p><code>map.instance: unknown</code></p>
+<p>Read the supplied basemap SDK instance after initialization. Built-in views and custom camera providers return <code>null</code>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.instance);</span></span></code></pre></div><h3 id="getcontainer"><a class="docs-heading-link" href="#getcontainer"><code>getContainer</code></a></h3><p><code>map.getContainer(): HTMLElement</code></p>
+<p>Returns the map container and can be called immediately after construction. With an external basemap instance, returns its container.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> container</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getContainer</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="destroy"><a class="docs-heading-link" href="#destroy"><code>destroy</code></a></h3><p><code>map.destroy(): void</code></p>
+<p>Releases L7 layers, components, canvases, and listeners. The application manages external SDK instances and camera providers it supplies.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">destroy</span><span style="color:#24292E">();</span></span></code></pre></div><h2 id="export-a-map"><a class="docs-heading-link" href="#export-a-map">Export a map</a></h2><h3 id="exportimage"><a class="docs-heading-link" href="#exportimage"><code>exportImage</code></a></h3><p><code>map.exportImage(): Promise&lt;Blob&gt;</code></p>
+<p>Returns a PNG at device-pixel resolution, composited from the basemap canvas and visible layers. Wait for the basemap and tiles to load first. DOM controls and popups stay on the page. Mapbox GL requires <code>preserveDrawingBuffer</code>. AMap and custom camera providers need a readable canvas. See the <a href="/examples/map-export-png/">PNG export example</a>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> png</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">exportImage</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(png.type); </span><span style="color:#6A737D">// image/png</span></span></code></pre></div><h2 id="camera-and-coordinates"><a class="docs-heading-link" href="#camera-and-coordinates">Camera and coordinates</a></h2><p>First await <code>map.ready</code>. <code>project</code> and <code>unproject</code> use CSS pixels. <a href="/api/layers/#pick">Picking</a> uses physical pixels.</p>
+<h3 id="getcamera"><a class="docs-heading-link" href="#getcamera"><code>getCamera</code></a></h3><p><code>map.getCamera(): CameraState</code></p>
+<p>Reads <code>longitude</code>, <code>latitude</code>, <code>zoom</code>, <code>bearing</code> and <code>pitch</code>. Angles are in degrees. In a <code>simple</code> view, <code>longitude</code> and <code>latitude</code> represent X and Y.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> camera</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getCamera</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setcamera"><a class="docs-heading-link" href="#setcamera"><code>setCamera</code></a></h3><p><code>map.setCamera(patch: Partial&lt;CameraState&gt;): void</code></p>
+<p>Updates the supplied fields. Use it to change several camera values together. Custom providers need <code>setCameraState</code> to accept writes.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setCamera</span><span style="color:#24292E">({ zoom: </span><span style="color:#005CC5">13</span><span style="color:#24292E">, pitch: </span><span style="color:#005CC5">35</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="getcenter"><a class="docs-heading-link" href="#getcenter"><code>getCenter</code></a></h3><p><code>map.getCenter(): [number, number]</code></p>
+<p>Returns the current <code>[longitude, latitude]</code>, or <code>[x, y]</code> in a <code>simple</code> view.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#24292E"> [</span><span style="color:#005CC5">longitude</span><span style="color:#24292E">, </span><span style="color:#005CC5">latitude</span><span style="color:#24292E">] </span><span style="color:#D73A49">=</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getCenter</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setcenter"><a class="docs-heading-link" href="#setcenter"><code>setCenter</code></a></h3><p><code>map.setCenter(center: [number, number]): void</code></p>
+<p>Moves the center of the view. Use the same coordinate order as <code>getCenter</code>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setCenter</span><span style="color:#24292E">([</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">]);</span></span></code></pre></div><h3 id="getzoom"><a class="docs-heading-link" href="#getzoom"><code>getZoom</code></a></h3><p><code>map.getZoom(): number</code></p>
+<p>Returns the L7 zoom level. The AMap SDK zoom is one level higher than the L7 value.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> zoom</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getZoom</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setzoom"><a class="docs-heading-link" href="#setzoom"><code>setZoom</code></a></h3><p><code>map.setZoom(zoom: number): void</code></p>
+<p>Sets the L7 zoom level.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setZoom</span><span style="color:#24292E">(</span><span style="color:#005CC5">12</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="getbearing"><a class="docs-heading-link" href="#getbearing"><code>getBearing</code></a></h3><p><code>map.getBearing(): number</code></p>
+<p>Reads the bearing in degrees.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> bearing</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getBearing</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setbearing"><a class="docs-heading-link" href="#setbearing"><code>setBearing</code></a></h3><p><code>map.setBearing(bearing: number): void</code></p>
+<p>Rotates the view by setting its bearing in degrees. Use 0 to reset the bearing.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setBearing</span><span style="color:#24292E">(</span><span style="color:#005CC5">30</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="getpitch"><a class="docs-heading-link" href="#getpitch"><code>getPitch</code></a></h3><p><code>map.getPitch(): number</code></p>
+<p>Reads the pitch in degrees.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> pitch</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getPitch</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setpitch"><a class="docs-heading-link" href="#setpitch"><code>setPitch</code></a></h3><p><code>map.setPitch(pitch: number): void</code></p>
+<p>Sets the pitch in degrees. Use 0 for a top-down view.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setPitch</span><span style="color:#24292E">(</span><span style="color:#005CC5">45</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="fitbounds"><a class="docs-heading-link" href="#fitbounds"><code>fitBounds</code></a></h3><p><code>map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number }): void</code></p>
+<p>Pass <code>[[west, south], [east, north]]</code> or <code>[x, y]</code> pairs in a <code>simple</code> view. <code>padding</code> applies to each side in CSS pixels and defaults to 0. The method recalculates center and zoom and resets bearing and pitch to 0.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">fitBounds</span><span style="color:#24292E">([[</span><span style="color:#005CC5">120.10</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.20</span><span style="color:#24292E">], [</span><span style="color:#005CC5">120.22</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.30</span><span style="color:#24292E">]], { padding: </span><span style="color:#005CC5">24</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="project"><a class="docs-heading-link" href="#project"><code>project</code></a></h3><p><code>map.project(coordinates: [number, number]): [number, number] | null</code></p>
+<p>Converts map coordinates to CSS pixels relative to the container’s top-left corner. Returns <code>null</code> before the viewport is ready or for a point on the far side of the globe.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> pixel</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">project</span><span style="color:#24292E">([</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">]);</span></span></code></pre></div><h3 id="unproject"><a class="docs-heading-link" href="#unproject"><code>unproject</code></a></h3><p><code>map.unproject(pixel: [number, number]): [number, number] | null</code></p>
+<p>Converts container-relative CSS pixels to map coordinates. Returns <code>null</code> before the viewport is ready or if the pixel lies outside the globe.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> coordinates</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">unproject</span><span style="color:#24292E">([</span><span style="color:#005CC5">100</span><span style="color:#24292E">, </span><span style="color:#005CC5">100</span><span style="color:#24292E">]);</span></span></code></pre></div><h2 id="cameraprovider-and-tdtstyle"><a class="docs-heading-link" href="#cameraprovider-and-tdtstyle">CameraProvider and tdtStyle</a></h2><h3 id="cameraprovider"><a class="docs-heading-link" href="#cameraprovider"><code>CameraProvider</code></a></h3><p>Pass the application’s camera provider as <code>map</code> and supply <code>container</code>. Implement <code>getCameraState</code>, <code>onCameraChange</code>, and <code>offCameraChange</code>. Implement <code>setCameraState</code> to accept L7 camera updates, and notify listeners when the camera changes.</p>
+<p><code>createViewport(width, height, dpr)</code> is optional. Width and height are in physical pixels. A custom rendering viewport also provides <code>zoom</code>, <code>viewProjectionMatrix</code>, <code>centerWorld</code>, and <code>unitsPerMeter</code>. Optional <code>getCanvas()</code> supplies a basemap canvas for export.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map, </span><span style="color:#D73A49">type</span><span style="color:#24292E"> CameraProvider, </span><span style="color:#D73A49">type</span><span style="color:#24292E"> CameraState } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">let</span><span style="color:#24292E"> camera</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> CameraState</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> { longitude: </span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, latitude: </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">, zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E">, bearing: </span><span style="color:#005CC5">0</span><span style="color:#24292E">, pitch: </span><span style="color:#005CC5">0</span><span style="color:#24292E"> };</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> listeners</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Set</span><span style="color:#24292E">&#x3C;(</span><span style="color:#E36209">state</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> CameraState</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#005CC5"> void</span><span style="color:#24292E">>();</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> provider</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> CameraProvider</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6F42C1">  getCameraState</span><span style="color:#24292E">: () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> camera,</span></span>
+<span class="line"><span style="color:#6F42C1">  onCameraChange</span><span style="color:#24292E">: (</span><span style="color:#E36209">listener</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> { listeners.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">(listener); },</span></span>
+<span class="line"><span style="color:#6F42C1">  offCameraChange</span><span style="color:#24292E">: (</span><span style="color:#E36209">listener</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> { listeners.</span><span style="color:#6F42C1">delete</span><span style="color:#24292E">(listener); },</span></span>
+<span class="line"><span style="color:#6F42C1">  setCameraState</span><span style="color:#24292E">(</span><span style="color:#E36209">patch</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#24292E">    camera </span><span style="color:#D73A49">=</span><span style="color:#24292E"> { </span><span style="color:#D73A49">...</span><span style="color:#24292E">camera, </span><span style="color:#D73A49">...</span><span style="color:#24292E">patch };</span></span>
+<span class="line"><span style="color:#D73A49">    for</span><span style="color:#24292E"> (</span><span style="color:#D73A49">const</span><span style="color:#005CC5"> listener</span><span style="color:#D73A49"> of</span><span style="color:#24292E"> listeners) </span><span style="color:#6F42C1">listener</span><span style="color:#24292E">(camera);</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">};</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> customMap</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: provider });</span></span></code></pre></div><h3 id="tdtstyle"><a class="docs-heading-link" href="#tdtstyle"><code>tdtStyle</code></a></h3><p><code>tdtStyle(token: string, type?: &#39;vector&#39; | &#39;image&#39; | &#39;terrain&#39;)</code></p>
+<p><code>token</code> is a Tianditu developer key. Returns a MapLibre v8 style object for the <code>MapLibreMap</code> <code>style</code> option. The default is <code>vector</code>, and all three styles include labels.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { tdtStyle } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> style</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> tdtStyle</span><span style="color:#24292E">(</span><span style="color:#032F62">'YOUR_TOKEN'</span><span style="color:#24292E">, </span><span style="color:#032F62">'image'</span><span style="color:#24292E">);</span></span></code></pre></div></article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/api-map.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/api/"><span>Previous</span><strong>API reference</strong></a><a href="/api/layers/" class="docs-next"><span>Next</span><strong>Layer API</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Map
+
+Import `Map` from `@antv/l7` to manage a basemap, camera, layers, and components in an existing HTML container.
+
+## MapOptions
+
+| Field | Usage |
+| --- | --- |
+| `container?: string \| HTMLElement` | A container ID or DOM element. Required unless you pass an existing basemap SDK instance. |
+| `map?: MapInput` | A built-in view, basemap factory, external SDK instance, or `CameraProvider`. Defaults to `none`. |
+
+`new Map(options)` returns the instance synchronously. The page needs a `#map` element with a height.
+
+```typescript
+import { Map } from &#39;@antv/l7&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: { type: &#39;none&#39;, center: [120.148, 30.249], zoom: 12 },
+});
+```
+
+`StandaloneBasemap` supports `none`, `simple`, and `globe`, with `center`, `zoom`, `bearing`, and `pitch` options. `NoneBasemap` also accepts `wrapLongitude`, which defaults to `true`. A `BasemapFactory` receives the container and returns a `BasemapInstance` (`MapLibreInstance` or `GaodeInstance`) synchronously or asynchronously. See [basemap providers](/documentation/basemaps/providers/).
+
+| API | Reference |
+| --- | --- |
+| `ready`, `instance`, `getContainer`, `destroy` | [Instance lifecycle](#instance-lifecycle) |
+| `exportImage` | [Export a map](#export-a-map) |
+| `getCamera`, `setCamera`, `getCenter`, `setCenter`, `getZoom`, `setZoom`, `getBearing`, `setBearing`, `getPitch`, `setPitch`, `fitBounds`, `project`, `unproject` | [Camera and coordinates](#camera-and-coordinates) |
+| `addLayer`, `getLayer`, `updateLayer`, `setData`, `removeLayer`, `pick` | [Layer API](/api/layers/) |
+| `addComponent`, `getComponent`, `updateComponent`, `removeComponent` | [Component API](/api/components/) |
+
+## Instance lifecycle
+
+### `ready`
+
+`map.ready: Promise&lt;void&gt;`
+
+Resolves after the camera, renderer, and viewport are initialized, and rejects if initialization fails. Await it before calling camera methods. `addLayer` and `addComponent` already wait for it.
+
+```typescript
+await map.ready;
+```
+
+### `instance`
+
+`map.instance: unknown`
+
+Read the supplied basemap SDK instance after initialization. Built-in views and custom camera providers return `null`.
+
+```typescript
+await map.ready;
+console.log(map.instance);
+```
+
+### `getContainer`
+
+`map.getContainer(): HTMLElement`
+
+Returns the map container and can be called immediately after construction. With an external basemap instance, returns its container.
+
+```typescript
+const container = map.getContainer();
+```
+
+### `destroy`
+
+`map.destroy(): void`
+
+Releases L7 layers, components, canvases, and listeners. The application manages external SDK instances and camera providers it supplies.
+
+```typescript
+map.destroy();
+```
+
+## Export a map
+
+### `exportImage`
+
+`map.exportImage(): Promise&lt;Blob&gt;`
+
+Returns a PNG at device-pixel resolution, composited from the basemap canvas and visible layers. Wait for the basemap and tiles to load first. DOM controls and popups stay on the page. Mapbox GL requires `preserveDrawingBuffer`. AMap and custom camera providers need a readable canvas. See the [PNG export example](/examples/map-export-png/).
+
+```typescript
+const png = await map.exportImage();
+console.log(png.type); // image/png
+```
+
+## Camera and coordinates
+
+First await `map.ready`. `project` and `unproject` use CSS pixels. [Picking](/api/layers/#pick) uses physical pixels.
+
+### `getCamera`
+
+`map.getCamera(): CameraState`
+
+Reads `longitude`, `latitude`, `zoom`, `bearing` and `pitch`. Angles are in degrees. In a `simple` view, `longitude` and `latitude` represent X and Y.
+
+```typescript
+const camera = map.getCamera();
+```
+
+### `setCamera`
+
+`map.setCamera(patch: Partial&lt;CameraState&gt;): void`
+
+Updates the supplied fields. Use it to change several camera values together. Custom providers need `setCameraState` to accept writes.
+
+```typescript
+map.setCamera({ zoom: 13, pitch: 35 });
+```
+
+### `getCenter`
+
+`map.getCenter(): [number, number]`
+
+Returns the current `[longitude, latitude]`, or `[x, y]` in a `simple` view.
+
+```typescript
+const [longitude, latitude] = map.getCenter();
+```
+
+### `setCenter`
+
+`map.setCenter(center: [number, number]): void`
+
+Moves the center of the view. Use the same coordinate order as `getCenter`.
+
+```typescript
+map.setCenter([120.148, 30.249]);
+```
+
+### `getZoom`
+
+`map.getZoom(): number`
+
+Returns the L7 zoom level. The AMap SDK zoom is one level higher than the L7 value.
+
+```typescript
+const zoom = map.getZoom();
+```
+
+### `setZoom`
+
+`map.setZoom(zoom: number): void`
+
+Sets the L7 zoom level.
+
+```typescript
+map.setZoom(12);
+```
+
+### `getBearing`
+
+`map.getBearing(): number`
+
+Reads the bearing in degrees.
+
+```typescript
+const bearing = map.getBearing();
+```
+
+### `setBearing`
+
+`map.setBearing(bearing: number): void`
+
+Rotates the view by setting its bearing in degrees. Use 0 to reset the bearing.
+
+```typescript
+map.setBearing(30);
+```
+
+### `getPitch`
+
+`map.getPitch(): number`
+
+Reads the pitch in degrees.
+
+```typescript
+const pitch = map.getPitch();
+```
+
+### `setPitch`
+
+`map.setPitch(pitch: number): void`
+
+Sets the pitch in degrees. Use 0 for a top-down view.
+
+```typescript
+map.setPitch(45);
+```
+
+### `fitBounds`
+
+`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number }): void`
+
+Pass `[[west, south], [east, north]]` or `[x, y]` pairs in a `simple` view. `padding` applies to each side in CSS pixels and defaults to 0. The method recalculates center and zoom and resets bearing and pitch to 0.
+
+```typescript
+map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });
+```
+
+### `project`
+
+`map.project(coordinates: [number, number]): [number, number] | null`
+
+Converts map coordinates to CSS pixels relative to the container’s top-left corner. Returns `null` before the viewport is ready or for a point on the far side of the globe.
+
+```typescript
+const pixel = map.project([120.148, 30.249]);
+```
+
+### `unproject`
+
+`map.unproject(pixel: [number, number]): [number, number] | null`
+
+Converts container-relative CSS pixels to map coordinates. Returns `null` before the viewport is ready or if the pixel lies outside the globe.
+
+```typescript
+const coordinates = map.unproject([100, 100]);
+```
+
+## CameraProvider and tdtStyle
+
+### `CameraProvider`
+
+Pass the application’s camera provider as `map` and supply `container`. Implement `getCameraState`, `onCameraChange`, and `offCameraChange`. Implement `setCameraState` to accept L7 camera updates, and notify listeners when the camera changes.
+
+`createViewport(width, height, dpr)` is optional. Width and height are in physical pixels. A custom rendering viewport also provides `zoom`, `viewProjectionMatrix`, `centerWorld`, and `unitsPerMeter`. Optional `getCanvas()` supplies a basemap canvas for export.
+
+```typescript
+import { Map, type CameraProvider, type CameraState } from &#39;@antv/l7&#39;;
+
+let camera: CameraState = { longitude: 120.148, latitude: 30.249, zoom: 12, bearing: 0, pitch: 0 };
+const listeners = new Set&lt;(state: CameraState) =&gt; void&gt;();
+const provider: CameraProvider = {
+  getCameraState: () =&gt; camera,
+  onCameraChange: (listener) =&gt; { listeners.add(listener); },
+  offCameraChange: (listener) =&gt; { listeners.delete(listener); },
+  setCameraState(patch) {
+    camera = { ...camera, ...patch };
+    for (const listener of listeners) listener(camera);
+  },
+};
+const customMap = new Map({ container: &#39;map&#39;, map: provider });
+```
+
+### `tdtStyle`
+
+`tdtStyle(token: string, type?: &#39;vector&#39; | &#39;image&#39; | &#39;terrain&#39;)`
+
+`token` is a Tianditu developer key. Returns a MapLibre v8 style object for the `MapLibreMap` `style` option. The default is `vector`, and all three styles include labels.
+
+```typescript
+import { tdtStyle } from &#39;@antv/l7&#39;;
+
+const style = tdtStyle(&#39;YOUR_TOKEN&#39;, &#39;image&#39;);
+```</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#mapoptions">MapOptions</a><a href="#instance-lifecycle">Instance lifecycle</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#export-a-map">Export a map</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#camera-and-coordinates">Camera and coordinates</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-and-tdtstyle">CameraProvider and tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

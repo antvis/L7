@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="用高度表达统计量时，选择柱体或挤出面。需要描绘地表起伏、真实物体或实测点位时，可用地形、模型和点云。">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/layers/3d/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/layers/3d/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/layers/3d/">
+  <title>三维图层 — L7 文档</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/layers/3d/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/" aria-current="page">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/" aria-current="page">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">图层</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>三维图层</h1>
+      <p class="docs-description">用高度表达统计量时，选择柱体或挤出面。需要描绘地表起伏、真实物体或实测点位时，可用地形、模型和点云。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#柱体和挤出面">柱体和挤出面</a><a href="#地形">地形</a><a href="#模型与点云">模型与点云</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="柱体和挤出面"><a class="docs-heading-link" href="#柱体和挤出面">柱体和挤出面</a></h2><p><code>column</code> 在每个 <code>Point</code> 上画一个方柱。<code>getElevation</code> 是高度，默认 100 米。<code>getRadius</code> 是半宽，默认 50 米。用 <code>getFillColor</code> 设置颜色。想用建筑轮廓作为底面时，在 <a href="/zh/documentation/layers/vector/"><code>polygon</code></a> 中使用 <code>getElevation</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setPitch</span><span style="color:#24292E">(</span><span style="color:#005CC5">45</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'visit-columns'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'column'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: points,</span></span>
+<span class="line"><span style="color:#6F42C1">  getElevation</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#6F42C1"> Number</span><span style="color:#24292E">(properties.visits) </span><span style="color:#D73A49">*</span><span style="color:#005CC5"> 5</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getRadius: </span><span style="color:#005CC5">35</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>示例中的 <code>points</code> 来自 <a href="/zh/documentation/data/">GeoJSON 指南</a>。提高俯仰角后能看到侧面。按实际业务选择合适的数值到高度的换算关系。</p>
+<h2 id="地形"><a class="docs-heading-link" href="#地形">地形</a></h2><p><code>terrain</code> 的 <code>data</code> 可传 WGS84 高程 COG 地址，也可传 <code>{ bounds, width, height, elevations }</code>。<code>elevations</code> 按行从北到南、每行从西到东排列，单位是米，长度为 <code>width * height</code>。<code>elevationScale</code> 默认 1。<code>maxSize</code> 默认 128，限制从 COG 采样的最大边长。</p>
+<p>可以用 <code>image</code> 给地形贴上同一区域的图片，或用 <code>color</code> 显示单色网格。贴图可以是 URL，或 <code>{ width, height, pixels }</code> 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。参见<a href="/zh/examples/terrain-relief-texture/">阿尔卑斯山地形示例</a>。</p>
+<p>下面的文件来自阿尔卑斯山地形示例。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'alps-dem'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'terrain'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-dem.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="模型与点云"><a class="docs-heading-link" href="#模型与点云">模型与点云</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>数据与定位</th>
+<th>显示选项</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>model</code></td>
+<td>glTF、GLB URL 或三角网格，<code>coordinates</code> 为 <code>[经度, 纬度, 高度?]</code></td>
+<td><code>scale</code> 指每模型单位对应的米数，可分 XYZ 三轴。<code>rotation</code> 按模型 XYZ 轴给度数。<code>animation</code> 可循环播放模型中对应名称的动画。</td>
+</tr>
+<tr>
+<td><code>point-cloud</code></td>
+<td>PLY、LAS、LAZ URL 或 <code>{ positions, colors? }</code>，同样用 <code>coordinates</code> 定位</td>
+<td><code>pointSize</code> 是直径，默认 2 CSS 像素。<code>color</code> 用作没有逐点颜色时的颜色。<code>lod: true</code> 随视距减少绘制的点数。</td>
+</tr>
+</tbody></table>
+</div><p>对于内存点云，<code>positions</code> 是相对于锚点的东、北、上三个方向的米制坐标，按 XYZ 顺序展平；<code>colors</code> 可以是逐点 RGB 或 RGBA，通道值 0 到 255。读取点云文件时，L7 会把 XY 平移至文件范围中心，并以最低 Z 为基准，<code>coordinates</code> 应填该局部原点的地理位置。更多输入约定见<a href="/zh/documentation/data/formats/">数据格式</a>和<a href="/zh/api/layers/">图层 API</a>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'airplane'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'model'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/airplane.glb'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  coordinates: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">, </span><span style="color:#005CC5">200</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div></article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/layers-3d.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/layers/imagery/"><span>上一页</span><strong>影像与瓦片</strong></a><a href="/zh/documentation/layers/animation/" class="docs-next"><span>下一页</span><strong>轨迹与风场</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 三维图层
+
+用高度表达统计量时，选择柱体或挤出面。需要描绘地表起伏、真实物体或实测点位时，可用地形、模型和点云。
+
+## 柱体和挤出面
+
+`column` 在每个 `Point` 上画一个方柱。`getElevation` 是高度，默认 100 米。`getRadius` 是半宽，默认 50 米。用 `getFillColor` 设置颜色。想用建筑轮廓作为底面时，在 [`polygon`](/documentation/layers/vector/) 中使用 `getElevation`。
+
+```javascript
+await map.ready;
+map.setPitch(45);
+await map.addLayer({
+  id: &#39;visit-columns&#39;,
+  type: &#39;column&#39;,
+  data: points,
+  getElevation: ({ properties }) =&gt; Number(properties.visits) * 5,
+  getRadius: 35,
+  getFillColor: &#39;#1677ff&#39;,
+});
+```
+
+示例中的 `points` 来自 [GeoJSON 指南](/documentation/data/)。提高俯仰角后能看到侧面。按实际业务选择合适的数值到高度的换算关系。
+
+## 地形
+
+`terrain` 的 `data` 可传 WGS84 高程 COG 地址，也可传 `{ bounds, width, height, elevations }`。`elevations` 按行从北到南、每行从西到东排列，单位是米，长度为 `width * height`。`elevationScale` 默认 1。`maxSize` 默认 128，限制从 COG 采样的最大边长。
+
+可以用 `image` 给地形贴上同一区域的图片，或用 `color` 显示单色网格。贴图可以是 URL，或 `{ width, height, pixels }` 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。参见[阿尔卑斯山地形示例](/examples/terrain-relief-texture/)。
+
+下面的文件来自阿尔卑斯山地形示例。
+
+```javascript
+await map.addLayer({
+  id: &#39;alps-dem&#39;,
+  type: &#39;terrain&#39;,
+  data: &#39;/example-data/alps-dem.tif&#39;,
+  image: &#39;/example-data/alps-relief.png&#39;,
+});
+```
+
+## 模型与点云
+
+| `type` | 数据与定位 | 显示选项 |
+| --- | --- | --- |
+| `model` | glTF、GLB URL 或三角网格，`coordinates` 为 `[经度, 纬度, 高度?]` | `scale` 指每模型单位对应的米数，可分 XYZ 三轴。`rotation` 按模型 XYZ 轴给度数。`animation` 可循环播放模型中对应名称的动画。 |
+| `point-cloud` | PLY、LAS、LAZ URL 或 `{ positions, colors? }`，同样用 `coordinates` 定位 | `pointSize` 是直径，默认 2 CSS 像素。`color` 用作没有逐点颜色时的颜色。`lod: true` 随视距减少绘制的点数。 |
+
+对于内存点云，`positions` 是相对于锚点的东、北、上三个方向的米制坐标，按 XYZ 顺序展平；`colors` 可以是逐点 RGB 或 RGBA，通道值 0 到 255。读取点云文件时，L7 会把 XY 平移至文件范围中心，并以最低 Z 为基准，`coordinates` 应填该局部原点的地理位置。更多输入约定见[数据格式](/documentation/data/formats/)和[图层 API](/api/layers/)。
+
+```javascript
+await map.addLayer({
+  id: &#39;airplane&#39;,
+  type: &#39;model&#39;,
+  data: &#39;/example-data/airplane.glb&#39;,
+  coordinates: [120.148, 30.249, 200],
+});
+```</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#柱体和挤出面">柱体和挤出面</a><a href="#地形">地形</a><a href="#模型与点云">模型与点云</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

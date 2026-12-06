@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Create the L7 Map after your component mounts and its DOM container is available. Both examples use a built-in view to plot West Lake on a light canvas.">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/frameworks/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/frameworks/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/frameworks/">
+  <title>Using L7 with React and Vue — L7 Docs</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/frameworks/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/" aria-current="page">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/" aria-current="page">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Getting started</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+      </div>
+      <h1>Using L7 with React and Vue</h1>
+      <p class="docs-description">Create the L7 <code>Map</code> after your component mounts and its DOM container is available. Both examples use a built-in view to plot West Lake on a light canvas.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#react">React</a><a href="#vue">Vue</a><a href="#update-a-layer-when-data-changes">Update a layer when data changes</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="react"><a class="docs-heading-link" href="#react">React</a></h2><p>If you are new to L7, the <a href="/documentation/quickstart/">quick start</a> introduces <code>Map</code> and point layers. Save the component below as <code>WestLakeMap.jsx</code>, then import <code>WestLakeMap</code> and render <code>&lt;WestLakeMap /&gt;</code>.</p>
+<p><code>useRef</code> holds the container, and <code>useEffect</code> creates the map after mounting. The cleanup calls <code>map.destroy()</code> on unmount. In development, React Strict Mode also runs a cleanup and setup cycle.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>jsx</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { useEffect, useRef } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'react'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">export</span><span style="color:#D73A49"> function</span><span style="color:#6F42C1"> WestLakeMap</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> containerRef</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> useRef</span><span style="color:#24292E">(</span><span style="color:#005CC5">null</span><span style="color:#24292E">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">  useEffect</span><span style="color:#24292E">(() </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">    const</span><span style="color:#005CC5"> coordinates</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">];</span></span>
+<span class="line"><span style="color:#D73A49">    const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">      container: containerRef.current,</span></span>
+<span class="line"><span style="color:#24292E">      map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, center: coordinates, zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    });</span></span>
+<span class="line"><span style="color:#D73A49">    let</span><span style="color:#24292E"> disposed </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> false</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">    map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">      id: </span><span style="color:#032F62">'west-lake'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      data: {</span></span>
+<span class="line"><span style="color:#24292E">        type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">        features: [{</span></span>
+<span class="line"><span style="color:#24292E">          type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">          geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates },</span></span>
+<span class="line"><span style="color:#24292E">        }],</span></span>
+<span class="line"><span style="color:#24292E">      },</span></span>
+<span class="line"><span style="color:#24292E">      getRadius: </span><span style="color:#005CC5">10</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    }).</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">((</span><span style="color:#E36209">error</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">      if</span><span style="color:#24292E"> (</span><span style="color:#D73A49">!</span><span style="color:#24292E">disposed) console.</span><span style="color:#6F42C1">error</span><span style="color:#24292E">(error);</span></span>
+<span class="line"><span style="color:#24292E">    });</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">    return</span><span style="color:#24292E"> () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">      disposed </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> true</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">      map.</span><span style="color:#6F42C1">destroy</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">    };</span></span>
+<span class="line"><span style="color:#24292E">  }, []);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">  return</span><span style="color:#24292E"> &#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> ref</span><span style="color:#D73A49">=</span><span style="color:#24292E">{containerRef} </span><span style="color:#6F42C1">style</span><span style="color:#D73A49">=</span><span style="color:#24292E">{{ height: </span><span style="color:#005CC5">400</span><span style="color:#24292E">, background: </span><span style="color:#032F62">'#edf4f7'</span><span style="color:#24292E"> }} />;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><h2 id="vue"><a class="docs-heading-link" href="#vue">Vue</a></h2><p>In a Vue 3 project, save the example below as <code>WestLakeMap.vue</code>, then import it in a parent component and render <code>&lt;WestLakeMap /&gt;</code>. The template’s <code>ref=&quot;container&quot;</code> connects to <code>container</code> in the script. <code>onMounted</code> can access the container element, and <code>onBeforeUnmount</code> releases the map resources.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>vue</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">script</span><span style="color:#6F42C1"> setup</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { onBeforeUnmount, onMounted, ref } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'vue'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> container</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> ref</span><span style="color:#24292E">(</span><span style="color:#005CC5">null</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#D73A49">let</span><span style="color:#24292E"> map;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">onMounted</span><span style="color:#24292E">(() </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> coordinates</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">];</span></span>
+<span class="line"><span style="color:#24292E">  map </span><span style="color:#D73A49">=</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">    container: container.value,</span></span>
+<span class="line"><span style="color:#24292E">    map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, center: coordinates, zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  });</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">  map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">    id: </span><span style="color:#032F62">'west-lake'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    data: {</span></span>
+<span class="line"><span style="color:#24292E">      type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      features: [{</span></span>
+<span class="line"><span style="color:#24292E">        type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">        geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates },</span></span>
+<span class="line"><span style="color:#24292E">      }],</span></span>
+<span class="line"><span style="color:#24292E">    },</span></span>
+<span class="line"><span style="color:#24292E">    getRadius: </span><span style="color:#005CC5">10</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  }).</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">((</span><span style="color:#E36209">error</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (map) console.</span><span style="color:#6F42C1">error</span><span style="color:#24292E">(error);</span></span>
+<span class="line"><span style="color:#24292E">  });</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">onBeforeUnmount</span><span style="color:#24292E">(() </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">  map?.</span><span style="color:#6F42C1">destroy</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">  map </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> undefined</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#24292E">&#x3C;/</span><span style="color:#22863A">script</span><span style="color:#24292E">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">template</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">  &#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> ref</span><span style="color:#24292E">=</span><span style="color:#032F62">"container"</span><span style="color:#6F42C1"> style</span><span style="color:#24292E">=</span><span style="color:#032F62">"height: 400px; background: #edf4f7"</span><span style="color:#24292E">>&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">&#x3C;/</span><span style="color:#22863A">template</span><span style="color:#24292E">></span></span></code></pre></div><h2 id="update-a-layer-when-data-changes"><a class="docs-heading-link" href="#update-a-layer-when-data-changes">Update a layer when data changes</a></h2><p>Both examples give the container a height of <code>400px</code>. You should see a blue dot at the center of the canvas. When your data changes, call <code>map.setData(&#39;west-lake&#39;, nextData)</code> on the existing map. See <a href="/documentation/data/">GeoJSON and tabular data</a> for the input format and the <a href="/api/layers/">Layer API</a> for updates.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">(</span><span style="color:#032F62">'west-lake'</span><span style="color:#24292E">, </span><span style="color:#032F62">'/places.geojson'</span><span style="color:#24292E">);</span></span></code></pre></div></article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/frameworks.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/quickstart/"><span>Previous</span><strong>Quick start</strong></a><a href="/documentation/data/" class="docs-next"><span>Next</span><strong>GeoJSON and tabular data</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Using L7 with React and Vue
+
+Create the L7 `Map` after your component mounts and its DOM container is available. Both examples use a built-in view to plot West Lake on a light canvas.
+
+## React
+
+If you are new to L7, the [quick start](/documentation/quickstart/) introduces `Map` and point layers. Save the component below as `WestLakeMap.jsx`, then import `WestLakeMap` and render `&lt;WestLakeMap /&gt;`.
+
+`useRef` holds the container, and `useEffect` creates the map after mounting. The cleanup calls `map.destroy()` on unmount. In development, React Strict Mode also runs a cleanup and setup cycle.
+
+```jsx
+import { useEffect, useRef } from &#39;react&#39;;
+import { Map } from &#39;@antv/l7&#39;;
+
+export function WestLakeMap() {
+  const containerRef = useRef(null);
+
+  useEffect(() =&gt; {
+    const coordinates = [120.148, 30.249];
+    const map = new Map({
+      container: containerRef.current,
+      map: { type: &#39;none&#39;, center: coordinates, zoom: 12 },
+    });
+    let disposed = false;
+
+    map.addLayer({
+      id: &#39;west-lake&#39;,
+      type: &#39;point&#39;,
+      data: {
+        type: &#39;FeatureCollection&#39;,
+        features: [{
+          type: &#39;Feature&#39;,
+          geometry: { type: &#39;Point&#39;, coordinates },
+        }],
+      },
+      getRadius: 10,
+      getFillColor: &#39;#1677ff&#39;,
+    }).catch((error) =&gt; {
+      if (!disposed) console.error(error);
+    });
+
+    return () =&gt; {
+      disposed = true;
+      map.destroy();
+    };
+  }, []);
+
+  return &lt;div ref={containerRef} style={{ height: 400, background: &#39;#edf4f7&#39; }} /&gt;;
+}
+```
+
+## Vue
+
+In a Vue 3 project, save the example below as `WestLakeMap.vue`, then import it in a parent component and render `&lt;WestLakeMap /&gt;`. The template’s `ref=&quot;container&quot;` connects to `container` in the script. `onMounted` can access the container element, and `onBeforeUnmount` releases the map resources.
+
+```vue
+&lt;script setup&gt;
+import { onBeforeUnmount, onMounted, ref } from &#39;vue&#39;;
+import { Map } from &#39;@antv/l7&#39;;
+
+const container = ref(null);
+let map;
+
+onMounted(() =&gt; {
+  const coordinates = [120.148, 30.249];
+  map = new Map({
+    container: container.value,
+    map: { type: &#39;none&#39;, center: coordinates, zoom: 12 },
+  });
+
+  map.addLayer({
+    id: &#39;west-lake&#39;,
+    type: &#39;point&#39;,
+    data: {
+      type: &#39;FeatureCollection&#39;,
+      features: [{
+        type: &#39;Feature&#39;,
+        geometry: { type: &#39;Point&#39;, coordinates },
+      }],
+    },
+    getRadius: 10,
+    getFillColor: &#39;#1677ff&#39;,
+  }).catch((error) =&gt; {
+    if (map) console.error(error);
+  });
+});
+
+onBeforeUnmount(() =&gt; {
+  map?.destroy();
+  map = undefined;
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div ref=&quot;container&quot; style=&quot;height: 400px; background: #edf4f7&quot;&gt;&lt;/div&gt;
+&lt;/template&gt;
+```
+
+## Update a layer when data changes
+
+Both examples give the container a height of `400px`. You should see a blue dot at the center of the canvas. When your data changes, call `map.setData(&#39;west-lake&#39;, nextData)` on the existing map. See [GeoJSON and tabular data](/documentation/data/) for the input format and the [Layer API](/api/layers/) for updates.
+
+```javascript
+await map.setData(&#39;west-lake&#39;, &#39;/places.geojson&#39;);
+```</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#react">React</a><a href="#vue">Vue</a><a href="#update-a-layer-when-data-changes">Update a layer when data changes</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

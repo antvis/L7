@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Map 的 map 选项决定坐标怎样投影、地图怎样移动，以及图层后面是否有底图。">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/basemaps/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/basemaps/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/basemaps/">
+  <title>内置视图与底图 — L7 文档</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/basemaps/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/" aria-current="page">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/" aria-current="page">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">底图</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>内置视图与底图</h1>
+      <p class="docs-description"><code>Map</code> 的 <code>map</code> 选项决定坐标怎样投影、地图怎样移动，以及图层后面是否有底图。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#选择视图">选择视图</a><a href="#用平面坐标绘制室内图">用平面坐标绘制室内图</a><a href="#固定经度范围">固定经度范围</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="选择视图"><a class="docs-heading-link" href="#选择视图">选择视图</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>map</code> 输入</th>
+<th>适合用来做什么</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{ type: &#39;none&#39; }</code>，也可省略 <code>map</code></td>
+<td>查看经纬度数据，或只渲染自己的图层</td>
+<td><code>[经度, 纬度]</code>，Web 墨卡托视图</td>
+</tr>
+<tr>
+<td><code>{ type: &#39;simple&#39; }</code></td>
+<td>绘制室内平面图、展位图或其他本地坐标数据</td>
+<td><code>[x, y]</code>，X 向右、Y 向上</td>
+</tr>
+<tr>
+<td><code>{ type: &#39;globe&#39; }</code></td>
+<td>查看洲际路线或全球分布</td>
+<td><code>[经度, 纬度]</code>，投影到球面</td>
+</tr>
+<tr>
+<td>底图工厂或已有实例</td>
+<td>叠加在已有的街道、影像或地形底图上</td>
+<td>采用底图 SDK 的坐标约定</td>
+</tr>
+<tr>
+<td>自定义 <code>CameraProvider</code></td>
+<td>将 L7 与已有的相机状态同步</td>
+<td>由提供者决定，默认使用 Web 墨卡托</td>
+</tr>
+</tbody></table>
+</div><p>三种内置视图都接受 <code>center</code>、<code>zoom</code>、<code>bearing</code> 和 <code>pitch</code>，支持拖动和滚轮缩放。<code>none</code> 默认以 <code>[0, 0]</code> 为中心，缩放级别为 <code>3</code>。<code>simple</code> 和 <code>globe</code> 的默认缩放级别为 <code>0</code>。</p>
+<h2 id="用平面坐标绘制室内图"><a class="docs-heading-link" href="#用平面坐标绘制室内图">用平面坐标绘制室内图</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'simple'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">fitBounds</span><span style="color:#24292E">([[</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">], [</span><span style="color:#005CC5">600</span><span style="color:#24292E">, </span><span style="color:#005CC5">400</span><span style="color:#24292E">]], { padding: </span><span style="color:#005CC5">24</span><span style="color:#24292E"> });</span></span></code></pre></div><p>把房间轮廓的平面坐标填进 <a href="/zh/documentation/data/">GeoJSON 多边形</a>即可绘制。<code>simple</code> 在 <code>zoom: 0</code> 时，一个坐标单位对应一个 CSS 像素。如果数据来自 Y 轴向下的图片，可先把 Y 转成向上的坐标，例如 <code>y = imageHeight - y</code>。</p>
+<h2 id="固定经度范围"><a class="docs-heading-link" href="#固定经度范围">固定经度范围</a></h2><p><code>none</code> 默认把经度投影到离视图中心最近的世界副本，便于跨越 ±180°。若要画一张固定世界范围的地图，设置 <code>wrapLongitude: false</code>，并在日期变更线处拆分跨线几何。此选项用于 <code>none</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, wrapLongitude: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> } });</span></span></code></pre></div><p>需要道路和地名时，继续看<a href="/zh/documentation/basemaps/providers/">接入底图服务</a>。设置初始视野、将点位换算成像素，参见<a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a>。</p>
+<p>对应的在线示例见<a href="/zh/examples/floor-plan/">平面坐标系</a>和<a href="/zh/examples/globe/">交互式地球</a>。</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/basemaps.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/data/formats/"><span>上一页</span><strong>数据格式</strong></a><a href="/zh/documentation/basemaps/providers/" class="docs-next"><span>下一页</span><strong>接入底图服务</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 内置视图与底图
+
+`Map` 的 `map` 选项决定坐标怎样投影、地图怎样移动，以及图层后面是否有底图。
+
+## 选择视图
+
+| `map` 输入 | 适合用来做什么 | 坐标 |
+| --- | --- | --- |
+| `{ type: &#39;none&#39; }`，也可省略 `map` | 查看经纬度数据，或只渲染自己的图层 | `[经度, 纬度]`，Web 墨卡托视图 |
+| `{ type: &#39;simple&#39; }` | 绘制室内平面图、展位图或其他本地坐标数据 | `[x, y]`，X 向右、Y 向上 |
+| `{ type: &#39;globe&#39; }` | 查看洲际路线或全球分布 | `[经度, 纬度]`，投影到球面 |
+| 底图工厂或已有实例 | 叠加在已有的街道、影像或地形底图上 | 采用底图 SDK 的坐标约定 |
+| 自定义 `CameraProvider` | 将 L7 与已有的相机状态同步 | 由提供者决定，默认使用 Web 墨卡托 |
+
+三种内置视图都接受 `center`、`zoom`、`bearing` 和 `pitch`，支持拖动和滚轮缩放。`none` 默认以 `[0, 0]` 为中心，缩放级别为 `3`。`simple` 和 `globe` 的默认缩放级别为 `0`。
+
+## 用平面坐标绘制室内图
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: { type: &#39;simple&#39; },
+});
+
+await map.ready;
+map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
+```
+
+把房间轮廓的平面坐标填进 [GeoJSON 多边形](/documentation/data/)即可绘制。`simple` 在 `zoom: 0` 时，一个坐标单位对应一个 CSS 像素。如果数据来自 Y 轴向下的图片，可先把 Y 转成向上的坐标，例如 `y = imageHeight - y`。
+
+## 固定经度范围
+
+`none` 默认把经度投影到离视图中心最近的世界副本，便于跨越 ±180°。若要画一张固定世界范围的地图，设置 `wrapLongitude: false`，并在日期变更线处拆分跨线几何。此选项用于 `none`。
+
+```javascript
+const map = new Map({ container: &#39;map&#39;, map: { type: &#39;none&#39;, wrapLongitude: false } });
+```
+
+需要道路和地名时，继续看[接入底图服务](/documentation/basemaps/providers/)。设置初始视野、将点位换算成像素，参见[相机与坐标转换](/documentation/basemaps/camera/)。
+
+对应的在线示例见[平面坐标系](/examples/floor-plan/)和[交互式地球](/examples/globe/)。</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#选择视图">选择视图</a><a href="#用平面坐标绘制室内图">用平面坐标绘制室内图</a><a href="#固定经度范围">固定经度范围</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

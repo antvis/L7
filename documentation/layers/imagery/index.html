@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Use bitmap for one georeferenced image, raster-tile or mvt for a tile service, and cog for Cloud Optimized GeoTIFF imagery.">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/layers/imagery/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/layers/imagery/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/layers/imagery/">
+  <title>Imagery and tiles — L7 Docs</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/layers/imagery/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/" aria-current="page">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/" aria-current="page">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Layers</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+      </div>
+      <h1>Imagery and tiles</h1>
+      <p class="docs-description">Use <code>bitmap</code> for one georeferenced image, <code>raster-tile</code> or <code>mvt</code> for a tile service, and <code>cog</code> for Cloud Optimized GeoTIFF imagery.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#overlay-one-image">Overlay one image</a><a href="#use-xyz-tiles">Use XYZ tiles</a><a href="#read-a-cog">Read a COG</a><a href="#analyze-bands-and-query-pixels">Analyze bands and query pixels</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="overlay-one-image"><a class="docs-heading-link" href="#overlay-one-image">Overlay one image</a></h2><p>Replace <code>/lake.png</code> with your image URL and enter its actual bounds in <code>[west, south, east, north]</code> order. For an image that needs to fit four independent corners, pass an object with <code>topLeft</code>, <code>topRight</code>, <code>bottomRight</code>, and <code>bottomLeft</code> coordinates.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'lake-image'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'bitmap'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/lake.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  bounds: [</span><span style="color:#005CC5">120.11</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.22</span><span style="color:#24292E">, </span><span style="color:#005CC5">120.17</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.27</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">  opacity: </span><span style="color:#005CC5">0.65</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="use-xyz-tiles"><a class="docs-heading-link" href="#use-xyz-tiles">Use XYZ tiles</a></h2><ul>
+<li>For raster tiles, <code>raster-tile</code> accepts one URL template or an array of templates as <code>data</code>. Include <code>{z}</code>, <code>{x}</code>, and <code>{y}</code>. With multiple templates, L7 rotates through them. <code>minZoom</code> and <code>maxZoom</code> describe the source’s zoom levels, defaulting to 0 through 20. <code>maxCacheSize</code> defaults to 128 tiles.</li>
+<li>For vector tiles, <code>mvt</code> takes an MVT PBF URL template as <code>data</code>. Optional <code>sourceLayer</code> selects one or more layer names within the tile. Style points with <code>getPointRadius</code> and <code>getPointColor</code>, lines with <code>getLineWidth</code> and <code>getLineColor</code>, and polygons with <code>getFillColor</code>.</li>
+</ul>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'road-tiles'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getLineColor: </span><span style="color:#032F62">'#45748b'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getLineWidth: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  onClick</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(properties),</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>Use the template and <code>sourceLayer</code> names provided by your service. If your tiles just provide a street or imagery background, you can put them in the <a href="/documentation/basemaps/providers/">basemap SDK</a> style.</p>
+<p>For a raster overlay, provide an XYZ template.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'imagery-tiles'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'raster-tile'</span><span style="color:#24292E">, data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.png'</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="read-a-cog"><a class="docs-heading-link" href="#read-a-cog">Read a COG</a></h2><p><code>cog</code> accepts a WGS84 COG URL as <code>data</code>, for example <code>&#39;/lake.tif&#39;</code>. <code>maxSize</code> caps the long side of the decoded image at 2,048 pixels by default. If you have already decoded the image, pass <code>{ bounds, width, height, pixels }</code> with RGBA pixels in a <code>Uint8Array</code>. To build a mesh with elevations and apply an image as a texture, use a <a href="/documentation/layers/3d/">terrain layer</a>.</p>
+<p>See <a href="/documentation/data/formats/">data formats</a> for CORS and Range requirements when loading imagery or tiles.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'relief'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'cog'</span><span style="color:#24292E">, data: </span><span style="color:#032F62">'/example-data/alps-relief.tif'</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="analyze-bands-and-query-pixels"><a class="docs-heading-link" href="#analyze-bands-and-query-pixels">Analyze bands and query pixels</a></h2><p>Set <code>analysis</code> to select a <code>band</code>, use <code>add</code>, <code>subtract</code>, <code>multiply</code>, or <code>divide</code>, or compute a <code>normalizedDifference</code>. Band indices are zero-based. The grayscale <code>domain</code> defaults to <code>[-1, 1]</code> for normalized differences and <code>[0, 255]</code> otherwise. NoData and division by zero appear transparent.</p>
+<p>Put the <a href="/example-data/landsat-8-vegetation.tif">Landsat sample</a> in <code>public/example-data/</code>, or open the <a href="/examples/raster-ndvi/">vegetation index and pixel query example</a>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> layer</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'ndvi'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cog'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/landsat-8-vegetation.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  analysis: { operation: </span><span style="color:#032F62">'normalizedDifference'</span><span style="color:#24292E">, bands: [</span><span style="color:#005CC5">2</span><span style="color:#24292E">, </span><span style="color:#005CC5">1</span><span style="color:#24292E">] },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setCamera</span><span style="color:#24292E">({ longitude: </span><span style="color:#005CC5">130.565</span><span style="color:#24292E">, latitude: </span><span style="color:#005CC5">47.004</span><span style="color:#24292E">, zoom: </span><span style="color:#005CC5">10</span><span style="color:#24292E"> });</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(layer.</span><span style="color:#6F42C1">queryPixel</span><span style="color:#24292E">([</span><span style="color:#005CC5">130.565</span><span style="color:#24292E">, </span><span style="color:#005CC5">47.004</span><span style="color:#24292E">])?.value);</span></span></code></pre></div><p>The sample uses band index 2 for near-infrared and 1 for red. Check the band order when using another file. You can also pass decoded raster data as <code>bounds</code>, <code>width</code>, <code>height</code>, <code>bands</code>, and an optional <code>noData</code> value. Each band lists its cells row by row from north to south.</p>
+<p><code>queryPixel</code> uses longitude and latitude to look up a cell in the current decoded grid and return its column, row, and RGBA. On analysis layers it also returns the selected bands and computed value. A query outside the image returns <code>null</code>, and an invalid cell has a <code>null</code> value. Set <code>bounds</code> to the image extent in the map&#39;s coordinate system to use that extent for rendering and queries.</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/layers-imagery.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/layers/aggregation/"><span>Previous</span><strong>Spatial aggregation</strong></a><a href="/documentation/layers/3d/" class="docs-next"><span>Next</span><strong>3D layers</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Imagery and tiles
+
+Use `bitmap` for one georeferenced image, `raster-tile` or `mvt` for a tile service, and `cog` for Cloud Optimized GeoTIFF imagery.
+
+## Overlay one image
+
+Replace `/lake.png` with your image URL and enter its actual bounds in `[west, south, east, north]` order. For an image that needs to fit four independent corners, pass an object with `topLeft`, `topRight`, `bottomRight`, and `bottomLeft` coordinates.
+
+```javascript
+await map.addLayer({
+  id: &#39;lake-image&#39;,
+  type: &#39;bitmap&#39;,
+  image: &#39;/lake.png&#39;,
+  bounds: [120.11, 30.22, 120.17, 30.27],
+  opacity: 0.65,
+});
+```
+
+## Use XYZ tiles
+
+- For raster tiles, `raster-tile` accepts one URL template or an array of templates as `data`. Include `{z}`, `{x}`, and `{y}`. With multiple templates, L7 rotates through them. `minZoom` and `maxZoom` describe the source’s zoom levels, defaulting to 0 through 20. `maxCacheSize` defaults to 128 tiles.
+- For vector tiles, `mvt` takes an MVT PBF URL template as `data`. Optional `sourceLayer` selects one or more layer names within the tile. Style points with `getPointRadius` and `getPointColor`, lines with `getLineWidth` and `getLineColor`, and polygons with `getFillColor`.
+
+```javascript
+await map.addLayer({
+  id: &#39;road-tiles&#39;,
+  type: &#39;mvt&#39;,
+  data: &#39;/tiles/{z}/{x}/{y}.pbf&#39;,
+  sourceLayer: &#39;roads&#39;,
+  getLineColor: &#39;#45748b&#39;,
+  getLineWidth: 2,
+  onClick: ({ properties }) =&gt; console.log(properties),
+});
+```
+
+Use the template and `sourceLayer` names provided by your service. If your tiles just provide a street or imagery background, you can put them in the [basemap SDK](/documentation/basemaps/providers/) style.
+
+For a raster overlay, provide an XYZ template.
+
+```javascript
+await map.addLayer({ id: &#39;imagery-tiles&#39;, type: &#39;raster-tile&#39;, data: &#39;/tiles/{z}/{x}/{y}.png&#39; });
+```
+
+## Read a COG
+
+`cog` accepts a WGS84 COG URL as `data`, for example `&#39;/lake.tif&#39;`. `maxSize` caps the long side of the decoded image at 2,048 pixels by default. If you have already decoded the image, pass `{ bounds, width, height, pixels }` with RGBA pixels in a `Uint8Array`. To build a mesh with elevations and apply an image as a texture, use a [terrain layer](/documentation/layers/3d/).
+
+See [data formats](/documentation/data/formats/) for CORS and Range requirements when loading imagery or tiles.
+
+```javascript
+await map.addLayer({ id: &#39;relief&#39;, type: &#39;cog&#39;, data: &#39;/example-data/alps-relief.tif&#39; });
+```
+
+## Analyze bands and query pixels
+
+Set `analysis` to select a `band`, use `add`, `subtract`, `multiply`, or `divide`, or compute a `normalizedDifference`. Band indices are zero-based. The grayscale `domain` defaults to `[-1, 1]` for normalized differences and `[0, 255]` otherwise. NoData and division by zero appear transparent.
+
+Put the [Landsat sample](/example-data/landsat-8-vegetation.tif) in `public/example-data/`, or open the [vegetation index and pixel query example](/examples/raster-ndvi/).
+
+```typescript
+const layer = await map.addLayer({
+  id: &#39;ndvi&#39;,
+  type: &#39;cog&#39;,
+  data: &#39;/example-data/landsat-8-vegetation.tif&#39;,
+  analysis: { operation: &#39;normalizedDifference&#39;, bands: [2, 1] },
+});
+
+map.setCamera({ longitude: 130.565, latitude: 47.004, zoom: 10 });
+console.log(layer.queryPixel([130.565, 47.004])?.value);
+```
+
+The sample uses band index 2 for near-infrared and 1 for red. Check the band order when using another file. You can also pass decoded raster data as `bounds`, `width`, `height`, `bands`, and an optional `noData` value. Each band lists its cells row by row from north to south.
+
+`queryPixel` uses longitude and latitude to look up a cell in the current decoded grid and return its column, row, and RGBA. On analysis layers it also returns the selected bands and computed value. A query outside the image returns `null`, and an invalid cell has a `null` value. Set `bounds` to the image extent in the map&#39;s coordinate system to use that extent for rendering and queries.</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#overlay-one-image">Overlay one image</a><a href="#use-xyz-tiles">Use XYZ tiles</a><a href="#read-a-cog">Read a COG</a><a href="#analyze-bands-and-query-pixels">Analyze bands and query pixels</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

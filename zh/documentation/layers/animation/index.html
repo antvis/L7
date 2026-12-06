@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="trips 根据时间戳播放路径，适合车辆和航班回放。wind 用风速采样点推动粒子，显示风向和速度随位置的变化。">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/layers/animation/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/layers/animation/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/layers/animation/">
+  <title>轨迹与风场 — L7 文档</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/layers/animation/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/" aria-current="page">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/" aria-current="page">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">图层</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>轨迹与风场</h1>
+      <p class="docs-description"><code>trips</code> 根据时间戳播放路径，适合车辆和航班回放。<code>wind</code> 用风速采样点推动粒子，显示风向和速度随位置的变化。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#回放轨迹">回放轨迹</a><a href="#显示风场">显示风场</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="回放轨迹"><a class="docs-heading-link" href="#回放轨迹">回放轨迹</a></h2><p>每个要素是一个 <code>LineString</code>。时间数组与路径坐标逐项对应，按时间递增。默认从 <code>properties.timestamps</code> 读取，也可用 <code>getTimestamps</code> 指向其他字段。建议将时间戳减去统一起点，转为相对时间。下面用秒表示。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'bus-trip'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'trips'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: {</span></span>
+<span class="line"><span style="color:#24292E">    type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    features: [{</span></span>
+<span class="line"><span style="color:#24292E">      type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      geometry: {</span></span>
+<span class="line"><span style="color:#24292E">        type: </span><span style="color:#032F62">'LineString'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">        coordinates: [[</span><span style="color:#005CC5">120.12</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.24</span><span style="color:#24292E">], [</span><span style="color:#005CC5">120.15</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">], [</span><span style="color:#005CC5">120.17</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.26</span><span style="color:#24292E">]],</span></span>
+<span class="line"><span style="color:#24292E">      },</span></span>
+<span class="line"><span style="color:#24292E">      properties: { timestamps: [</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">10</span><span style="color:#24292E">, </span><span style="color:#005CC5">25</span><span style="color:#24292E">] },</span></span>
+<span class="line"><span style="color:#24292E">    }],</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">  trailLength: </span><span style="color:#005CC5">8</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  speed: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getWidth: </span><span style="color:#005CC5">4</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>trailLength</code> 和时间戳使用同一单位，<code>speed</code> 是每秒推进的时间单位数。上例每秒推进 2 秒，保留 8 秒尾迹。设置 <code>currentTime</code> 可固定在某个时刻，省略则循环播放。添加图层后，可用 <code>map.updateLayer(id, { currentTime })</code> 跳到指定时刻，用 <code>map.updateLayer(id, { currentTime: undefined })</code> 恢复循环。要显示整条静态路线，可改用 <a href="/zh/documentation/layers/vector/"><code>line</code></a>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'bus-trip'</span><span style="color:#24292E">, { currentTime: </span><span style="color:#005CC5">10</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="显示风场"><a class="docs-heading-link" href="#显示风场">显示风场</a></h2><p>输入<a href="/zh/documentation/data/">点集合</a>，采样点应能构成经度和纬度网格。至少需要两个不同的经度和两个不同的纬度，并有一个四角数据齐全的网格。<code>u</code>、<code>v</code> 分别表示向东和向北的风速，单位是米/秒。字段名不同时用 <code>getU</code>、<code>getV</code> 指定。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'wind'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'wind'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/wind-grid.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  particleCount: </span><span style="color:#005CC5">800</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  trailLengthPixels: </span><span style="color:#005CC5">14</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  speedFactor: </span><span style="color:#005CC5">10000</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>/wind-grid.geojson</code> 是应用提供的采样点文件。<code>speedFactor</code> 控制模拟时间倍率，原始风速仍以米/秒填写。可从较少的 <code>particleCount</code> 开始，再按设备表现调整。可在线试用<a href="/zh/examples/trips-scrubber/">轨迹回放</a>和<a href="/zh/examples/wind-pacific/">太平洋风场</a>。</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/layers-animation.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/layers/3d/"><span>上一页</span><strong>三维图层</strong></a><a href="/zh/documentation/components/" class="docs-next"><span>下一页</span><strong>地图组件</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 轨迹与风场
+
+`trips` 根据时间戳播放路径，适合车辆和航班回放。`wind` 用风速采样点推动粒子，显示风向和速度随位置的变化。
+
+## 回放轨迹
+
+每个要素是一个 `LineString`。时间数组与路径坐标逐项对应，按时间递增。默认从 `properties.timestamps` 读取，也可用 `getTimestamps` 指向其他字段。建议将时间戳减去统一起点，转为相对时间。下面用秒表示。
+
+```javascript
+await map.addLayer({
+  id: &#39;bus-trip&#39;,
+  type: &#39;trips&#39;,
+  data: {
+    type: &#39;FeatureCollection&#39;,
+    features: [{
+      type: &#39;Feature&#39;,
+      geometry: {
+        type: &#39;LineString&#39;,
+        coordinates: [[120.12, 30.24], [120.15, 30.25], [120.17, 30.26]],
+      },
+      properties: { timestamps: [0, 10, 25] },
+    }],
+  },
+  trailLength: 8,
+  speed: 2,
+  getWidth: 4,
+  getColor: &#39;#1677ff&#39;,
+});
+```
+
+`trailLength` 和时间戳使用同一单位，`speed` 是每秒推进的时间单位数。上例每秒推进 2 秒，保留 8 秒尾迹。设置 `currentTime` 可固定在某个时刻，省略则循环播放。添加图层后，可用 `map.updateLayer(id, { currentTime })` 跳到指定时刻，用 `map.updateLayer(id, { currentTime: undefined })` 恢复循环。要显示整条静态路线，可改用 [`line`](/documentation/layers/vector/)。
+
+```javascript
+await map.updateLayer(&#39;bus-trip&#39;, { currentTime: 10 });
+```
+
+## 显示风场
+
+输入[点集合](/documentation/data/)，采样点应能构成经度和纬度网格。至少需要两个不同的经度和两个不同的纬度，并有一个四角数据齐全的网格。`u`、`v` 分别表示向东和向北的风速，单位是米/秒。字段名不同时用 `getU`、`getV` 指定。
+
+```javascript
+await map.addLayer({
+  id: &#39;wind&#39;,
+  type: &#39;wind&#39;,
+  data: &#39;/wind-grid.geojson&#39;,
+  particleCount: 800,
+  trailLengthPixels: 14,
+  speedFactor: 10000,
+  getColor: &#39;#1677ff&#39;,
+});
+```
+
+`/wind-grid.geojson` 是应用提供的采样点文件。`speedFactor` 控制模拟时间倍率，原始风速仍以米/秒填写。可从较少的 `particleCount` 开始，再按设备表现调整。可在线试用[轨迹回放](/examples/trips-scrubber/)和[太平洋风场](/examples/wind-pacific/)。</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#回放轨迹">回放轨迹</a><a href="#显示风场">显示风场</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

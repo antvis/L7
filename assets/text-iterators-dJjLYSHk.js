@@ -1,0 +1,2 @@
+async function*a(n,e={}){const t=new TextDecoder(void 0,e);for await(const o of n)yield typeof o=="string"?o:t.decode(o,{stream:!0})}async function*c(n){const e=new TextEncoder;for await(const t of n)yield typeof t=="string"?e.encode(t).buffer:t}async function*i(n){let e="";for await(const t of n){e+=t;let o;for(;(o=e.indexOf(`
+`))>=0;){const r=e.slice(0,o+1);e=e.slice(o+1),yield r}}e.length>0&&(yield e)}async function*f(n){let e=1;for await(const t of n)yield{counter:e,line:t},e++}export{f as a,a as b,c,i as m};

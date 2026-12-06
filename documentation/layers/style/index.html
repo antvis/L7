@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Use constants for uniform styling, field mappings to map attributes through a scale, and JavaScript functions for conditional logic. The examples use map from the [quick start](/documentation/quickstart/) and points from [converting rows to points](/documentation/data/).">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/layers/style/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/layers/style/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/layers/style/">
+  <title>Data-driven styling — L7 Docs</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/layers/style/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/" aria-current="page">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/" aria-current="page">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Layers</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+      </div>
+      <h1>Data-driven styling</h1>
+      <p class="docs-description">Use constants for uniform styling, field mappings to map attributes through a scale, and JavaScript functions for conditional logic. The examples use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a> and <code>points</code> from <a href="/documentation/data/">converting rows to points</a>.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#find-available-fields-by-layer">Find available fields by layer</a><a href="#read-a-property">Read a property</a><a href="#choose-a-scale">Choose a scale</a><a href="#use-a-javascript-function">Use a JavaScript function</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="find-available-fields-by-layer"><a class="docs-heading-link" href="#find-available-fields-by-layer">Find available fields by layer</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Per-feature fields</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="/api/layer-types/#point"><code>point</code></a>, <a href="/api/layer-types/#cluster"><code>cluster</code></a></td>
+<td><code>getRadius</code>, <code>getFillColor</code></td>
+<td>Point size and fill</td>
+</tr>
+<tr>
+<td><a href="/api/layer-types/#line"><code>line</code></a>, <a href="/api/layer-types/#arc"><code>arc</code></a></td>
+<td><code>getWidth</code>, <code>getColor</code></td>
+<td>Stroke width and color</td>
+</tr>
+<tr>
+<td><a href="/api/layer-types/#polygon"><code>polygon</code></a></td>
+<td><code>getFillColor</code>, <code>getElevation</code></td>
+<td>Polygon fill and extrusion height</td>
+</tr>
+<tr>
+<td><a href="/api/layer-types/#column"><code>column</code></a></td>
+<td><code>getRadius</code>, <code>getElevation</code>, <code>getFillColor</code></td>
+<td>Column half-width, height, and fill</td>
+</tr>
+<tr>
+<td><a href="/api/layer-types/#icon"><code>icon</code></a></td>
+<td><code>getIcon</code>, <code>getSize</code>, <code>getColor</code></td>
+<td>Icon key, size, and tint</td>
+</tr>
+<tr>
+<td><a href="/api/layer-types/#text"><code>text</code></a></td>
+<td><code>getText</code>, <code>getSize</code>, <code>getColor</code></td>
+<td>Text, font size, and color</td>
+</tr>
+<tr>
+<td><a href="/api/layer-types/#heatmap"><code>heatmap</code></a></td>
+<td><code>getWeight</code></td>
+<td>Point contribution to density</td>
+</tr>
+<tr>
+<td><a href="/api/layer-types/#grid"><code>grid</code></a>, <a href="/api/layer-types/#hexagon"><code>hexagon</code></a></td>
+<td><code>getWeight</code>, <code>getFillColor</code></td>
+<td>Input point weights and cell fill</td>
+</tr>
+<tr>
+<td><a href="/api/layer-types/#mvt"><code>mvt</code></a></td>
+<td><code>getPointRadius</code>, <code>getPointColor</code>, <code>getLineWidth</code>, <code>getLineColor</code>, <code>getFillColor</code></td>
+<td>Styles by tile geometry</td>
+</tr>
+<tr>
+<td><a href="/api/layer-types/#trips"><code>trips</code></a></td>
+<td><code>getTimestamps</code>, <code>getWidth</code>, <code>getColor</code></td>
+<td>Path timestamps, width, and color</td>
+</tr>
+<tr>
+<td><a href="/api/layer-types/#wind"><code>wind</code></a></td>
+<td><code>getU</code>, <code>getV</code>, <code>getSize</code>, <code>getColor</code></td>
+<td>Wind components, particle width, and color</td>
+</tr>
+</tbody></table>
+</div><h2 id="read-a-property"><a class="docs-heading-link" href="#read-a-property">Read a property</a></h2><p>In the <a href="/documentation/data/">table-to-GeoJSON example</a>, <code>properties.visits</code> holds the visit count. Map counts from 0 to 100 to point radii from 4 to 16 pixels.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'visits'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: points,</span></span>
+<span class="line"><span style="color:#24292E">  getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getRadius: {</span></span>
+<span class="line"><span style="color:#24292E">    field: </span><span style="color:#032F62">'visits'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    scale: { type: </span><span style="color:#032F62">'linear'</span><span style="color:#24292E">, domain: [</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">100</span><span style="color:#24292E">], range: [</span><span style="color:#005CC5">4</span><span style="color:#24292E">, </span><span style="color:#005CC5">16</span><span style="color:#24292E">], clamp: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    fallback: </span><span style="color:#005CC5">4</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>field</code> reads from <code>properties</code> and accepts dot paths. For example, <code>field: &#39;stats.visits&#39;</code> reads a nested property. If the field already contains the target value, use just <code>field</code>, as in <code>getText: { field: &#39;name&#39; }</code>. Colors accept <code>#rgb</code>, <code>#rrggbb</code>, <code>#rrggbbaa</code>, or an <code>[r, g, b, a]</code> tuple with values from 0 to 1.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>field</code></td>
+<td>Required property path.</td>
+</tr>
+<tr>
+<td><code>scale.type</code></td>
+<td>Mapping mode. Defaults to <code>identity</code>.</td>
+</tr>
+<tr>
+<td><code>scale.domain</code></td>
+<td>Input bounds, breakpoints, or categories, depending on the scale.</td>
+</tr>
+<tr>
+<td><code>scale.range</code></td>
+<td>Output values. Required except for <code>identity</code>.</td>
+</tr>
+<tr>
+<td><code>scale.clamp</code></td>
+<td>Clamps continuous scales to the input domain. Defaults to <code>false</code>.</td>
+</tr>
+<tr>
+<td><code>fallback</code> / <code>scale.unknown</code></td>
+<td>Value for missing or unmapped input. <code>fallback</code> takes precedence.</td>
+</tr>
+</tbody></table>
+</div><h2 id="choose-a-scale"><a class="docs-heading-link" href="#choose-a-scale">Choose a scale</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>scale.type</code></th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>identity</code> (default)</td>
+<td>Use the property value directly.</td>
+</tr>
+<tr>
+<td><code>linear</code>, <code>sqrt</code>, <code>log</code></td>
+<td>Map numbers to continuous sizes or colors. Omit <code>domain</code> to infer it from the data. A <code>log</code> domain must be positive. Use <code>clamp: true</code> to clamp values to the domain.</td>
+</tr>
+<tr>
+<td><code>quantize</code></td>
+<td>Divide the numeric span into <code>range.length</code> equal intervals and assign one value to each interval.</td>
+</tr>
+<tr>
+<td><code>threshold</code></td>
+<td>Set your own breakpoints. <code>domain</code> must strictly increase and <code>range</code> must contain one more value than <code>domain</code>. A value equal to a breakpoint goes in the interval to its right.</td>
+</tr>
+<tr>
+<td><code>ordinal</code></td>
+<td>Map string or number categories to <code>range</code> in order. Omit <code>domain</code> to use the categories in first-seen order.</td>
+</tr>
+</tbody></table>
+</div><p>For a missing or unmapped value, L7 uses the channel’s <code>fallback</code>, then <code>scale.unknown</code>. If neither is set, it throws. Inferring a numeric domain requires at least one usable numeric value.</p>
+<p>For example, group visits into three bands. Values equal to 60 or 80 go into the interval on the right.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'visits'</span><span style="color:#24292E">, {</span></span>
+<span class="line"><span style="color:#24292E">  getFillColor: {</span></span>
+<span class="line"><span style="color:#24292E">    field: </span><span style="color:#032F62">'visits'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    scale: {</span></span>
+<span class="line"><span style="color:#24292E">      type: </span><span style="color:#032F62">'threshold'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      domain: [</span><span style="color:#005CC5">60</span><span style="color:#24292E">, </span><span style="color:#005CC5">80</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">      range: [</span><span style="color:#032F62">'#dbeafe'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#60a5fa'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#1d4ed8'</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">    },</span></span>
+<span class="line"><span style="color:#24292E">    fallback: </span><span style="color:#032F62">'#94a3b8'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="use-a-javascript-function"><a class="docs-heading-link" href="#use-a-javascript-function">Use a JavaScript function</a></h2><p>L7 calls the function for each style input. <code>properties</code> comes from the GeoJSON feature, and <code>index</code> is its zero-based position in the current input. Return a radius in CSS pixels for <code>getRadius</code> and a color for <code>getFillColor</code>. For grid and hexagon fills, the function reads <a href="/documentation/layers/aggregation/">cell statistics</a> such as <code>count</code> and <code>weightSum</code>.</p>
+<p>Update the <code>visits</code> layer created above. Points with at least 60 visits are blue. Missing or invalid counts get a gray point with a 4 px radius.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#6F42C1"> visitCount</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> ({ </span><span style="color:#E36209">visits</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> (</span></span>
+<span class="line"><span style="color:#D73A49">  typeof</span><span style="color:#24292E"> visits </span><span style="color:#D73A49">===</span><span style="color:#032F62"> 'number'</span><span style="color:#D73A49"> &#x26;&#x26;</span><span style="color:#24292E"> Number.</span><span style="color:#6F42C1">isFinite</span><span style="color:#24292E">(visits) </span><span style="color:#D73A49">?</span><span style="color:#24292E"> visits </span><span style="color:#D73A49">:</span><span style="color:#005CC5"> undefined</span></span>
+<span class="line"><span style="color:#24292E">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#6F42C1"> colorByVisits</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> (</span><span style="color:#E36209">threshold</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> visits</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> visitCount</span><span style="color:#24292E">(properties);</span></span>
+<span class="line"><span style="color:#D73A49">  if</span><span style="color:#24292E"> (visits </span><span style="color:#D73A49">===</span><span style="color:#005CC5"> undefined</span><span style="color:#24292E">) </span><span style="color:#D73A49">return</span><span style="color:#032F62"> '#94a3b8'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">  return</span><span style="color:#24292E"> visits </span><span style="color:#D73A49">>=</span><span style="color:#24292E"> threshold </span><span style="color:#D73A49">?</span><span style="color:#032F62"> '#1677ff'</span><span style="color:#D73A49"> :</span><span style="color:#032F62"> '#b7c9d8'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">};</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'visits'</span><span style="color:#24292E">, {</span></span>
+<span class="line"><span style="color:#24292E">  getFillColor: </span><span style="color:#6F42C1">colorByVisits</span><span style="color:#24292E">(</span><span style="color:#005CC5">60</span><span style="color:#24292E">),</span></span>
+<span class="line"><span style="color:#6F42C1">  getRadius</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">    const</span><span style="color:#005CC5"> visits</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> visitCount</span><span style="color:#24292E">(properties) </span><span style="color:#D73A49">??</span><span style="color:#005CC5"> 0</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">    return</span><span style="color:#005CC5"> 4</span><span style="color:#D73A49"> +</span><span style="color:#24292E"> Math.</span><span style="color:#6F42C1">max</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, Math.</span><span style="color:#6F42C1">min</span><span style="color:#24292E">(</span><span style="color:#005CC5">100</span><span style="color:#24292E">, visits)) </span><span style="color:#D73A49">*</span><span style="color:#005CC5"> 0.12</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>With the sample data, West Lake has 82 visits and displays in blue with a radius of about 13.8 px. Hubin has 56 visits and displays in pale blue-gray with a radius of about 10.7 px.</p>
+<p>If a filter control supplies the threshold, call <a href="/api/layers/#updatelayer"><code>updateLayer</code></a> when it changes to recompute the colors. The radius rule stays in effect.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'visits'</span><span style="color:#24292E">, { getFillColor: </span><span style="color:#6F42C1">colorByVisits</span><span style="color:#24292E">(</span><span style="color:#005CC5">90</span><span style="color:#24292E">) });</span></span></code></pre></div><p>Use constants or field mappings when saving a layer as JSON. See the <a href="/api/layers/#accessorvalue">layer API</a> and <a href="/documentation/advanced/layer-spec/">serializable layer configurations</a> for the full options.</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/layers-style.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/layers/"><span>Previous</span><strong>Layer catalog</strong></a><a href="/documentation/layers/vector/" class="docs-next"><span>Next</span><strong>Vector layers and labels</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Data-driven styling
+
+Use constants for uniform styling, field mappings to map attributes through a scale, and JavaScript functions for conditional logic. The examples use `map` from the [quick start](/documentation/quickstart/) and `points` from [converting rows to points](/documentation/data/).
+
+## Find available fields by layer
+
+| Layer | Per-feature fields | Use |
+| --- | --- | --- |
+| [`point`](/api/layer-types/#point), [`cluster`](/api/layer-types/#cluster) | `getRadius`, `getFillColor` | Point size and fill |
+| [`line`](/api/layer-types/#line), [`arc`](/api/layer-types/#arc) | `getWidth`, `getColor` | Stroke width and color |
+| [`polygon`](/api/layer-types/#polygon) | `getFillColor`, `getElevation` | Polygon fill and extrusion height |
+| [`column`](/api/layer-types/#column) | `getRadius`, `getElevation`, `getFillColor` | Column half-width, height, and fill |
+| [`icon`](/api/layer-types/#icon) | `getIcon`, `getSize`, `getColor` | Icon key, size, and tint |
+| [`text`](/api/layer-types/#text) | `getText`, `getSize`, `getColor` | Text, font size, and color |
+| [`heatmap`](/api/layer-types/#heatmap) | `getWeight` | Point contribution to density |
+| [`grid`](/api/layer-types/#grid), [`hexagon`](/api/layer-types/#hexagon) | `getWeight`, `getFillColor` | Input point weights and cell fill |
+| [`mvt`](/api/layer-types/#mvt) | `getPointRadius`, `getPointColor`, `getLineWidth`, `getLineColor`, `getFillColor` | Styles by tile geometry |
+| [`trips`](/api/layer-types/#trips) | `getTimestamps`, `getWidth`, `getColor` | Path timestamps, width, and color |
+| [`wind`](/api/layer-types/#wind) | `getU`, `getV`, `getSize`, `getColor` | Wind components, particle width, and color |
+
+## Read a property
+
+In the [table-to-GeoJSON example](/documentation/data/), `properties.visits` holds the visit count. Map counts from 0 to 100 to point radii from 4 to 16 pixels.
+
+```javascript
+await map.addLayer({
+  id: &#39;visits&#39;,
+  type: &#39;point&#39;,
+  data: points,
+  getFillColor: &#39;#1677ff&#39;,
+  getRadius: {
+    field: &#39;visits&#39;,
+    scale: { type: &#39;linear&#39;, domain: [0, 100], range: [4, 16], clamp: true },
+    fallback: 4,
+  },
+});
+```
+
+`field` reads from `properties` and accepts dot paths. For example, `field: &#39;stats.visits&#39;` reads a nested property. If the field already contains the target value, use just `field`, as in `getText: { field: &#39;name&#39; }`. Colors accept `#rgb`, `#rrggbb`, `#rrggbbaa`, or an `[r, g, b, a]` tuple with values from 0 to 1.
+
+| Field | Usage |
+| --- | --- |
+| `field` | Required property path. |
+| `scale.type` | Mapping mode. Defaults to `identity`. |
+| `scale.domain` | Input bounds, breakpoints, or categories, depending on the scale. |
+| `scale.range` | Output values. Required except for `identity`. |
+| `scale.clamp` | Clamps continuous scales to the input domain. Defaults to `false`. |
+| `fallback` / `scale.unknown` | Value for missing or unmapped input. `fallback` takes precedence. |
+
+## Choose a scale
+
+| `scale.type` | Use |
+| --- | --- |
+| `identity` (default) | Use the property value directly. |
+| `linear`, `sqrt`, `log` | Map numbers to continuous sizes or colors. Omit `domain` to infer it from the data. A `log` domain must be positive. Use `clamp: true` to clamp values to the domain. |
+| `quantize` | Divide the numeric span into `range.length` equal intervals and assign one value to each interval. |
+| `threshold` | Set your own breakpoints. `domain` must strictly increase and `range` must contain one more value than `domain`. A value equal to a breakpoint goes in the interval to its right. |
+| `ordinal` | Map string or number categories to `range` in order. Omit `domain` to use the categories in first-seen order. |
+
+For a missing or unmapped value, L7 uses the channel’s `fallback`, then `scale.unknown`. If neither is set, it throws. Inferring a numeric domain requires at least one usable numeric value.
+
+For example, group visits into three bands. Values equal to 60 or 80 go into the interval on the right.
+
+```javascript
+await map.updateLayer(&#39;visits&#39;, {
+  getFillColor: {
+    field: &#39;visits&#39;,
+    scale: {
+      type: &#39;threshold&#39;,
+      domain: [60, 80],
+      range: [&#39;#dbeafe&#39;, &#39;#60a5fa&#39;, &#39;#1d4ed8&#39;],
+    },
+    fallback: &#39;#94a3b8&#39;,
+  },
+});
+```
+
+## Use a JavaScript function
+
+L7 calls the function for each style input. `properties` comes from the GeoJSON feature, and `index` is its zero-based position in the current input. Return a radius in CSS pixels for `getRadius` and a color for `getFillColor`. For grid and hexagon fills, the function reads [cell statistics](/documentation/layers/aggregation/) such as `count` and `weightSum`.
+
+Update the `visits` layer created above. Points with at least 60 visits are blue. Missing or invalid counts get a gray point with a 4 px radius.
+
+```javascript
+const visitCount = ({ visits }) =&gt; (
+  typeof visits === &#39;number&#39; &amp;&amp; Number.isFinite(visits) ? visits : undefined
+);
+
+const colorByVisits = (threshold) =&gt; ({ properties }) =&gt; {
+  const visits = visitCount(properties);
+  if (visits === undefined) return &#39;#94a3b8&#39;;
+  return visits &gt;= threshold ? &#39;#1677ff&#39; : &#39;#b7c9d8&#39;;
+};
+
+await map.updateLayer(&#39;visits&#39;, {
+  getFillColor: colorByVisits(60),
+  getRadius: ({ properties }) =&gt; {
+    const visits = visitCount(properties) ?? 0;
+    return 4 + Math.max(0, Math.min(100, visits)) * 0.12;
+  },
+});
+```
+
+With the sample data, West Lake has 82 visits and displays in blue with a radius of about 13.8 px. Hubin has 56 visits and displays in pale blue-gray with a radius of about 10.7 px.
+
+If a filter control supplies the threshold, call [`updateLayer`](/api/layers/#updatelayer) when it changes to recompute the colors. The radius rule stays in effect.
+
+```javascript
+await map.updateLayer(&#39;visits&#39;, { getFillColor: colorByVisits(90) });
+```
+
+Use constants or field mappings when saving a layer as JSON. See the [layer API](/api/layers/#accessorvalue) and [serializable layer configurations](/documentation/advanced/layer-spec/) for the full options.</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#find-available-fields-by-layer">Find available fields by layer</a><a href="#read-a-property">Read a property</a><a href="#choose-a-scale">Choose a scale</a><a href="#use-a-javascript-function">Use a JavaScript function</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

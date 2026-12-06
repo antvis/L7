@@ -1,0 +1,308 @@
+<!doctype html>
+<html class="inner-site example-preview-page" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Pass the Natural Earth port GeoJSON URL directly to a point layer.">
+  <meta property="og:title" content="Load GeoJSON from a URL · L7">
+  <meta property="og:description" content="Pass the Natural Earth port GeoJSON URL directly to a point layer.">
+  <meta property="og:url" content="/examples/geojson-url/">
+  <meta property="og:image" content="/examples/geojson-url.webp">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="/examples/geojson-url/">
+  <link  rel="alternate" hreflang="en" href="/examples/geojson-url/">
+  <link  rel="alternate" hreflang="zh-CN" href="/zh/examples/geojson-url/">
+  <title>Load GeoJSON from a URL · L7</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/styles-BQ7w76gV.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-Ct3uBYBU.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/styles-xGewfguo.css">
+  <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/api/">API</a><a href="/examples/" aria-current="page">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/examples/geojson-url/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/api/">API</a><a href="/examples/" aria-current="page">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <main id="main" class="example-layout">
+    <aside class="example-sidebar">
+      <div class="example-sidebar-top">
+        <a class="example-back" href="/examples/"><span aria-hidden="true">←</span> All examples</a>
+        <button class="example-action example-switcher" type="button" aria-expanded="true" aria-controls="example-navigation" hidden>
+          Switch example <span aria-hidden="true">⌄</span>
+        </button>
+      </div>
+      <nav id="example-navigation" aria-label="Switch example">
+        <details class="example-sidebar-group">
+      <summary>Map scenes</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>Administrative maps</h2>
+          <ul>
+            <li><a href="/examples/scene-zhejiang-province/">Zhejiang administrative map</a></li><li><a href="/examples/scene-hangzhou-districts/">Hangzhou’s county-level divisions</a></li><li><a href="/examples/scene-xihu-district/">Xihu District, Hangzhou</a></li><li><a href="/examples/scene-us-states/">State boundaries in the contiguous US</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>3D maps and globes</h2>
+          <ul>
+            <li><a href="/examples/terrain-relief-texture/">Mont Blanc in 3D</a></li><li><a href="/examples/globe/">Interactive globe</a></li><li><a href="/examples/model-animated-ant/">Load a 3D model</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Point, line and area maps</h2>
+          <ul>
+            <li><a href="/examples/scene-nyc-taxi-glow/">New York taxi trails</a></li><li><a href="/examples/scene-world-river-glow/">Glowing rivers of the world</a></li><li><a href="/examples/scene-china-migration-glow/">City migration arcs</a></li><li><a href="/examples/scene-world-population-bubbles/">World city population bubbles</a></li><li><a href="/examples/point-major-airports/">European airports</a></li><li><a href="/examples/line-rivers/">Major rivers of Europe</a></li><li><a href="/examples/polygon-lakes/">North American Great Lakes</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group">
+      <summary>Basemaps</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>AMap</h2>
+          <ul>
+            <li><a href="/examples/amap-basic/">AMap streets</a></li><li><a href="/examples/amap-dark-blue/">AMap dark blue</a></li><li><a href="/examples/amap-whitesmoke/">AMap whitesmoke</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Tianditu</h2>
+          <ul>
+            <li><a href="/examples/tianditu-vector/">Tianditu vector basemap</a></li><li><a href="/examples/tianditu-image/">Tianditu satellite basemap</a></li><li><a href="/examples/tianditu-terrain/">Tianditu terrain basemap</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>MapLibre</h2>
+          <ul>
+            <li><a href="/examples/maplibre-basic/">MapLibre vector basemap</a></li><li><a href="/examples/maplibre-night/">Cities of peninsular India at night</a></li><li><a href="/examples/maplibre-terrain-style/">MapLibre light style</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Mapbox</h2>
+          <ul>
+            <li><a href="/examples/mapbox-streets/">Mapbox streets basemap</a></li><li><a href="/examples/mapbox-satellite/">Mapbox satellite streets basemap</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Standalone view</h2>
+          <ul>
+            <li><a href="/examples/basemap-none/">No basemap</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Camera</h2>
+          <ul>
+            <li><a href="/examples/camera-fit-bounds/">Fit the Great Lakes</a></li><li><a href="/examples/camera-bookmarks/">European city bookmarks</a></li><li><a href="/examples/camera-orientation/">Harbor orientation</a></li><li><a href="/examples/camera-zoom/">Zoom across US cities</a></li><li><a href="/examples/camera-responsive/">Responsive map sizes</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Views and coordinates</h2>
+          <ul>
+            <li><a href="/examples/camera-coordinate-readout/">Pointer coordinates</a></li><li><a href="/examples/camera-screen-projection/">Project a location</a></li><li><a href="/examples/camera-globe-cities/">Capitals on a globe</a></li><li><a href="/examples/camera-planar-distance/">Local metric view</a></li><li><a href="/examples/camera-dateline/">Wrap the date line</a></li><li><a href="/examples/floor-plan/">Indoor exhibition map</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          
+          <ul>
+            <li><a href="/examples/xyz/">XYZ raster basemap</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group" open>
+      <summary>Data</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>GeoJSON</h2>
+          <ul>
+            <li><a href="/examples/geojson-url/" aria-current="page">Load GeoJSON from a URL</a></li><li><a href="/examples/geojson-inline/">Inline port GeoJSON</a></li><li><a href="/examples/geojson-multiline/">Merge river lines</a></li><li><a href="/examples/geojson-multipolygon/">Island multipolygons</a></li><li><a href="/examples/geojson-feature-filter/">Filter major cities</a></li><li><a href="/examples/geojson-bounds/">Fit selected data</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Tables and columnar data</h2>
+          <ul>
+            <li><a href="/examples/csv-city-population/">City population from CSV</a></li><li><a href="/examples/json-row-data/">JSON rows to GeoJSON</a></li><li><a href="/examples/arrow-urban-labels/">City labels from GeoArrow</a></li><li><a href="/examples/arrow-reuse-table/">Reuse a GeoArrow table</a></li><li><a href="/examples/layer-spec-restore/">Load a layer specification from JSON</a></li><li><a href="/examples/layer-spec-roundtrip/">Round-trip a layer style</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Specialized formats</h2>
+          <ul>
+            <li><a href="/examples/mvt-source-layers/">Select MVT source layers</a></li><li><a href="/examples/mvt-point-features/">Points from vector tiles</a></li><li><a href="/examples/bitmap-georeference/">Georeference an image</a></li><li><a href="/examples/cog-file/">Load a WGS84 COG</a></li><li><a href="/examples/raster-ndvi/">Landsat vegetation index and pixel query</a></li><li><a href="/examples/dem-grid/">Read an elevation grid</a></li><li><a href="/examples/dem-geotiff/">Build terrain from a COG</a></li><li><a href="/examples/model-binary-gltf/">Load a binary glTF model</a></li><li><a href="/examples/point-cloud-ply/">Load an elevation point cloud from PLY</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          
+          <ul>
+            <li><a href="/examples/geoarrow/">GeoJSON to GeoArrow</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group">
+      <summary>Layers</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>Points</h2>
+          <ul>
+            <li><a href="/examples/point-coastal-ports/">European ports</a></li><li><a href="/examples/point-quake-magnitude/">Earthquake magnitude</a></li><li><a href="/examples/layer-class-point/">GeoArrow scatterplot</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Lines and arcs</h2>
+          <ul>
+            <li><a href="/examples/line-river-rank/">North American river hierarchy</a></li><li><a href="/examples/arc-pacific/">Pacific great circles</a></li><li><a href="/examples/arc-atlantic/">North Atlantic airport links</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Polygons and masks</h2>
+          <ul>
+            <li><a href="/examples/polygon-us-density/">US population density</a></li><li><a href="/examples/mask-california/">Earthquakes within California</a></li><li><a href="/examples/mask-exclude-lakes/">Exclude points over lakes</a></li><li><a href="/examples/mask-spotlight/">Earthquake spotlight</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Icons and text</h2>
+          <ul>
+            <li><a href="/examples/icon-airport-symbols/">Airport symbols</a></li><li><a href="/examples/icon-airport-atlas/">Airport sprite atlas</a></li><li><a href="/examples/text-capital-labels/">European capital labels</a></li><li><a href="/examples/text-population-labels/">Population-sized labels</a></li><li><a href="/examples/text-airport-codes/">Airport codes</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Aggregation</h2>
+          <ul>
+            <li><a href="/examples/heatmap-quake-frequency/">Alaska earthquake density</a></li><li><a href="/examples/heatmap-quake-weight/">Magnitude-weighted earthquakes</a></li><li><a href="/examples/grid-ports/">Coastal port grid</a></li><li><a href="/examples/grid-city-population/">City population by grid cell</a></li><li><a href="/examples/hexbin-earthquakes/">Earthquake hexagons</a></li><li><a href="/examples/hexbin-airports/">Airport hexagon density</a></li><li><a href="/examples/cluster-airports/">Airport clusters</a></li><li><a href="/examples/cluster-quake-count/">Clickable earthquake clusters</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Terrain and 3D</h2>
+          <ul>
+            <li><a href="/examples/column-building-heights/">NYC building height columns</a></li><li><a href="/examples/column-earthquake-depth/">Alaska earthquake depth columns</a></li><li><a href="/examples/polygon-extruded-buildings/">Extruded Manhattan buildings</a></li><li><a href="/examples/polygon-extrusion-toggle/">Flat and extruded footprints</a></li><li><a href="/examples/terrain-elevation-scale/">Terrain elevation scale</a></li><li><a href="/examples/model-airport-aircraft/">Aircraft model at an airport</a></li><li><a href="/examples/model-rotation/">Rotate a 3D model</a></li><li><a href="/examples/point-cloud-lod/">Point cloud level of detail</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Imagery and tiles</h2>
+          <ul>
+            <li><a href="/examples/bitmap-opacity/">Adjust image opacity</a></li><li><a href="/examples/raster-tile-overzoom/">Raster tile overzoom</a></li><li><a href="/examples/mvt-hydrography-style/">Style vector-tile hydrography</a></li><li><a href="/examples/mvt-city-picking/">Pick cities in vector tiles</a></li><li><a href="/examples/cog-overlay/">COG shaded relief overlay</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Animation</h2>
+          <ul>
+            <li><a href="/examples/trips-taxi-replay/">NYC taxi playback</a></li><li><a href="/examples/trips-scrubber/">Scrub taxi timestamps</a></li><li><a href="/examples/wind-atlantic/">North Atlantic wind</a></li><li><a href="/examples/wind-pacific/">North Pacific wind speeds</a></li><li><a href="/examples/layer-class-trips/">Pause and resume trip playback</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Data-driven styling</h2>
+          <ul>
+            <li><a href="/examples/style-linear-depth/">Linear focal-depth colors</a></li><li><a href="/examples/style-sqrt-population/">Population-proportional circles</a></li><li><a href="/examples/style-log-population/">Log-scaled city populations</a></li><li><a href="/examples/style-ordinal-continent/">Categorical continents</a></li><li><a href="/examples/style-field-fallback/">Airport label fallbacks</a></li><li><a href="/examples/style-function-capitals/">Highlight capitals with an accessor</a></li><li><a href="/examples/style-threshold-magnitude/">Earthquake magnitude thresholds</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Picking and updates</h2>
+          <ul>
+            <li><a href="/examples/pick-airport-click/">Click an airport</a></li><li><a href="/examples/pick-manual/">Pick a lake manually</a></li><li><a href="/examples/layer-data-filter/">Filter a layer by magnitude</a></li><li><a href="/examples/layer-visibility/">Toggle geographic overlays</a></li><li><a href="/examples/layer-lifecycle/">Add and remove an airport layer</a></li><li><a href="/examples/layer-update-color/">Update layer colors</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Layer management</h2>
+          <ul>
+            <li><a href="/examples/layer-order-zoom/">Great Lakes layer order and zoom visibility</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          
+          <ul>
+            <li><a href="/examples/arcs/">Great-circle routes</a></li><li><a href="/examples/density/">City population heatmap</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group">
+      <summary>Components</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>Map tools</h2>
+          <ul>
+            <li><a href="/examples/map-export-png/">Export a map of European airports</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Map controls</h2>
+          <ul>
+            <li><a href="/examples/control-zoom/">Zoom controls</a></li><li><a href="/examples/control-reset/">Reset the initial view</a></li><li><a href="/examples/control-vertical-groups/">Vertical control groups</a></li><li><a href="/examples/control-custom-position/">Custom location button</a></li><li><a href="/examples/control-update-position/">Move a toolbar</a></li><li><a href="/examples/component-lifecycle/">Add and remove a scale bar</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Popups</h2>
+          <ul>
+            <li><a href="/examples/popup-landmark/">Landmark popup</a></li><li><a href="/examples/popup-dom-content/">Popup information card</a></li><li><a href="/examples/popup-switch-places/">Move a reusable popup</a></li><li><a href="/examples/popup-close-reopen/">Reopen a closed popup</a></li><li><a href="/examples/popup-globe-visibility/">Globe popup visibility</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Scale bars</h2>
+          <ul>
+            <li><a href="/examples/scale-metric/">Metric scale bar</a></li><li><a href="/examples/scale-dual-units/">Metric and imperial scales</a></li><li><a href="/examples/scale-vertical/">Vertical scale bar</a></li><li><a href="/examples/scale-switch-unit/">Switch scale units</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+      </nav>
+    </aside>
+    <article class="example-workbench">
+      <div class="example-preview">
+        <div class="example-heading">
+          <div>
+            <div class="example-title">
+              <span class="example-category">Data</span>
+              <h1>Load GeoJSON from a URL</h1>
+            </div>
+            <p class="example-description">Pass the Natural Earth port GeoJSON URL directly to a point layer.</p>
+            
+          </div>
+          <div class="example-heading-actions">
+            <button class="example-action example-primary" type="button" data-example-code aria-expanded="false" aria-controls="example-editor" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>
+              <span>Show code</span>
+            </button>
+          </div>
+        </div>
+        <div class="example-stage">
+          <div class="example-map-surface">
+            <iframe sandbox="allow-scripts" title="Load GeoJSON from a URL" data-example-frame style="background-color: #102828" tabindex="-1"></iframe>
+            <p class="example-map-status" data-example-status role="status">Loading the map…</p>
+          </div>
+          <div class="example-editor" id="example-editor" hidden>
+            <div class="example-editor-toolbar">
+              <span id="example-editor-filename">geojson-url.js</span>
+              <div class="example-editor-actions">
+                <button class="example-action" type="button" data-example-reset disabled>Restore original</button>
+                <button class="example-action" type="button" data-example-copy>Copy code</button>
+                <button class="example-action example-primary" type="button" data-example-run disabled>Run</button>
+              </div>
+            </div>
+            <div class="example-editor-code" id="example-source">
+              <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
+import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: (container) =&gt;
+    new MapLibreMap({
+      container,
+      center: [6, 24],
+      zoom: 0.8,
+      renderWorldCopies: false,
+      style: &#39;https://tiles.openfreemap.org/styles/dark&#39;,
+    }),
+});
+
+await map.addLayer({
+  id: &#39;point&#39;,
+  type: &#39;point&#39;,
+  data: &#39;/example-data/ports.geojson&#39;,
+  getRadius: 3,
+  getFillColor: &#39;#7fe2c9&#39;,
+});
+</code></pre>
+            </div>
+            <output class="example-feedback" data-example-feedback aria-live="polite"></output>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

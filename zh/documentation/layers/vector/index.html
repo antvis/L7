@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="点图层表示位置，线图层连接路径，面图层绘制边界内的区域。图标和文字也以点坐标为锚点。">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/layers/vector/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/layers/vector/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/layers/vector/">
+  <title>点线面与标注 — L7 文档</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/layers/vector/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/" aria-current="page">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/" aria-current="page">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">图层</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>点线面与标注</h1>
+      <p class="docs-description">点图层表示位置，线图层连接路径，面图层绘制边界内的区域。图标和文字也以点坐标为锚点。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#点-线-弧线和面">点、线、弧线和面</a><a href="#图标与文字">图标与文字</a><a href="#用区域遮罩裁剪">用区域遮罩裁剪</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="点-线-弧线和面"><a class="docs-heading-link" href="#点-线-弧线和面">点、线、弧线和面</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>GeoJSON 几何</th>
+<th>常用配置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>point</code></td>
+<td><code>Point</code></td>
+<td><code>getRadius</code> 为半径，默认 5 CSS 像素。<code>getFillColor</code> 设置填充色。</td>
+</tr>
+<tr>
+<td><code>line</code></td>
+<td><code>LineString</code>、<code>MultiLineString</code></td>
+<td><code>getWidth</code> 为线宽，默认 1 像素。<code>getColor</code> 设置线色。</td>
+</tr>
+<tr>
+<td><code>arc</code></td>
+<td><code>LineString</code>、<code>MultiLineString</code></td>
+<td>用大圆路径连接相邻坐标。<code>getWidth</code>、<code>getColor</code> 与线图层相同。</td>
+</tr>
+<tr>
+<td><code>polygon</code></td>
+<td><code>Polygon</code>、<code>MultiPolygon</code></td>
+<td><code>getFillColor</code> 设置填充色。<code>getElevation</code> 为挤出高度，单位是米。提供高度时默认挤出，可用 <code>extruded: false</code> 只绘制平面。</td>
+</tr>
+</tbody></table>
+</div><p>绘制城市之间的航线时，用两个端点构成一条 <code>LineString</code>，然后选择 <code>arc</code>。绘制按实际形状采样的道路时，通常用 <code>line</code>。行政区着色可以给 <code>getFillColor</code> 配置<a href="/zh/documentation/layers/style/">字段与比例尺</a>。</p>
+<p>这里的 <code>routes</code> 是非空的 <code>LineString</code> 集合。各类型的完整用法见<a href="/zh/api/layer-types/">图层配置</a>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'routes'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'arc'</span><span style="color:#24292E">, data: routes, getWidth: </span><span style="color:#005CC5">2</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="图标与文字"><a class="docs-heading-link" href="#图标与文字">图标与文字</a></h2><ul>
+<li><code>icon</code> 接受 <code>iconUrl</code> 作为单图标地址。使用雪碧图时，填写 <code>iconAtlas</code>、<code>iconMapping</code> 和 <code>getIcon</code>。<code>iconMapping</code> 给每个名称提供 <code>x</code>、<code>y</code>、<code>width</code>、<code>height</code> 像素区域和可选的 <code>anchorX</code>、<code>anchorY</code>。<code>getSize</code> 控制屏幕上的图标高度，默认 16 像素。</li>
+<li><code>text</code> 的 <code>getText</code> 必填。<code>getSize</code> 默认 14 像素。可用 <code>fontFamily</code>、<code>fontWeight</code> 设置字体，用 <code>getColor</code> 和 <code>outlineColor</code> 设置文字与描边色。</li>
+</ul>
+<p>以下示例复用<a href="/zh/documentation/data/">表格转 GeoJSON</a>中的 <code>points</code>。如果已有点图层，标签可以在点图层之后添加。密集数据可先用<a href="/zh/documentation/layers/aggregation/">聚类</a>减少同时展示的点，或在应用中筛选需要标注的要素。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'place-labels'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'text'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: points,</span></span>
+<span class="line"><span style="color:#24292E">  getText: { field: </span><span style="color:#032F62">'name'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  getSize: </span><span style="color:#005CC5">16</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getColor: </span><span style="color:#032F62">'#163047'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  outlineColor: </span><span style="color:#032F62">'#ffffff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="用区域遮罩裁剪"><a class="docs-heading-link" href="#用区域遮罩裁剪">用区域遮罩裁剪</a></h2><p><code>mask</code> 接收多边形，<code>targetIds</code> 指向要裁剪的图层 ID。默认 <code>clipMode: &#39;inside&#39;</code> 保留区域内的内容，<code>&#39;outside&#39;</code> 保留区域外。未提供 <code>targetIds</code> 时，遮罩会在区域外绘制暗幕，可用 <code>color</code> 调整。给同一目标设置多个遮罩时，当前实现只采用找到的第一个可见遮罩。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'west-lake-mask'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mask'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: boundary,</span></span>
+<span class="line"><span style="color:#24292E">  targetIds: [</span><span style="color:#032F62">'places'</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">  clipMode: </span><span style="color:#032F62">'inside'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>这里的 <code>boundary</code> 是<a href="/zh/documentation/data/">多边形集合</a>，<code>places</code> 是已有的图层 ID。裁剪也会影响目标图层的<a href="/zh/documentation/advanced/picking/">拾取</a>。</p>
+<p>可在<a href="/zh/examples/arcs/">大圆航线示例</a>中修改端点和颜色，观察路径变化。</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/layers-vector.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/layers/style/"><span>上一页</span><strong>数据驱动样式</strong></a><a href="/zh/documentation/layers/aggregation/" class="docs-next"><span>下一页</span><strong>空间聚合</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 点线面与标注
+
+点图层表示位置，线图层连接路径，面图层绘制边界内的区域。图标和文字也以点坐标为锚点。
+
+## 点、线、弧线和面
+
+| `type` | GeoJSON 几何 | 常用配置 |
+| --- | --- | --- |
+| `point` | `Point` | `getRadius` 为半径，默认 5 CSS 像素。`getFillColor` 设置填充色。 |
+| `line` | `LineString`、`MultiLineString` | `getWidth` 为线宽，默认 1 像素。`getColor` 设置线色。 |
+| `arc` | `LineString`、`MultiLineString` | 用大圆路径连接相邻坐标。`getWidth`、`getColor` 与线图层相同。 |
+| `polygon` | `Polygon`、`MultiPolygon` | `getFillColor` 设置填充色。`getElevation` 为挤出高度，单位是米。提供高度时默认挤出，可用 `extruded: false` 只绘制平面。 |
+
+绘制城市之间的航线时，用两个端点构成一条 `LineString`，然后选择 `arc`。绘制按实际形状采样的道路时，通常用 `line`。行政区着色可以给 `getFillColor` 配置[字段与比例尺](/documentation/layers/style/)。
+
+这里的 `routes` 是非空的 `LineString` 集合。各类型的完整用法见[图层配置](/api/layer-types/)。
+
+```javascript
+await map.addLayer({ id: &#39;routes&#39;, type: &#39;arc&#39;, data: routes, getWidth: 2 });
+```
+
+## 图标与文字
+
+- `icon` 接受 `iconUrl` 作为单图标地址。使用雪碧图时，填写 `iconAtlas`、`iconMapping` 和 `getIcon`。`iconMapping` 给每个名称提供 `x`、`y`、`width`、`height` 像素区域和可选的 `anchorX`、`anchorY`。`getSize` 控制屏幕上的图标高度，默认 16 像素。
+- `text` 的 `getText` 必填。`getSize` 默认 14 像素。可用 `fontFamily`、`fontWeight` 设置字体，用 `getColor` 和 `outlineColor` 设置文字与描边色。
+
+以下示例复用[表格转 GeoJSON](/documentation/data/)中的 `points`。如果已有点图层，标签可以在点图层之后添加。密集数据可先用[聚类](/documentation/layers/aggregation/)减少同时展示的点，或在应用中筛选需要标注的要素。
+
+```javascript
+await map.addLayer({
+  id: &#39;place-labels&#39;,
+  type: &#39;text&#39;,
+  data: points,
+  getText: { field: &#39;name&#39; },
+  getSize: 16,
+  getColor: &#39;#163047&#39;,
+  outlineColor: &#39;#ffffff&#39;,
+});
+```
+
+## 用区域遮罩裁剪
+
+`mask` 接收多边形，`targetIds` 指向要裁剪的图层 ID。默认 `clipMode: &#39;inside&#39;` 保留区域内的内容，`&#39;outside&#39;` 保留区域外。未提供 `targetIds` 时，遮罩会在区域外绘制暗幕，可用 `color` 调整。给同一目标设置多个遮罩时，当前实现只采用找到的第一个可见遮罩。
+
+```javascript
+await map.addLayer({
+  id: &#39;west-lake-mask&#39;,
+  type: &#39;mask&#39;,
+  data: boundary,
+  targetIds: [&#39;places&#39;],
+  clipMode: &#39;inside&#39;,
+});
+```
+
+这里的 `boundary` 是[多边形集合](/documentation/data/)，`places` 是已有的图层 ID。裁剪也会影响目标图层的[拾取](/documentation/advanced/picking/)。
+
+可在[大圆航线示例](/examples/arcs/)中修改端点和颜色，观察路径变化。</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#点-线-弧线和面">点、线、弧线和面</a><a href="#图标与文字">图标与文字</a><a href="#用区域遮罩裁剪">用区域遮罩裁剪</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

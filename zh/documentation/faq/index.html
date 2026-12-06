@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="遇到地图空白、位置偏移或数据加载失败时，可以从容器、数据和当前视角依次排查。">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/faq/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/faq/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/faq/">
+  <title>常见问题 — L7 文档</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/faq/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/" aria-current="page">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/" aria-current="page">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">迁移与排障</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>常见问题</h1>
+      <p class="docs-description">遇到地图空白、位置偏移或数据加载失败时，可以从容器、数据和当前视角依次排查。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#地图为什么没有显示">地图为什么没有显示</a><a href="#图层添加成功-为什么看不到数据">图层添加成功，为什么看不到数据</a><a href="#远程文件或瓦片加载失败怎么办">远程文件或瓦片加载失败怎么办</a><a href="#叠加在底图上的位置偏了怎么办">叠加在底图上的位置偏了怎么办</a><a href="#在哪里反馈问题">在哪里反馈问题</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="地图为什么没有显示"><a class="docs-heading-link" href="#地图为什么没有显示">地图为什么没有显示</a></h2><ol>
+<li>确认 <code>container</code> 指向页面上已挂载的元素，并且元素有非零宽高。</li>
+<li>在浏览器控制台查看错误。用 <code>await map.ready</code> 定位初始化问题，用 <code>await map.addLayer(...)</code> 查看数据或图层构建错误。</li>
+<li>确认浏览器支持 WebGL 2。如果你使用外部底图，先换成<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>none</code> 视图和本地坐标，确定 L7 图层能正常渲染。</li>
+</ol>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.</span><span style="color:#6F42C1">getContainer</span><span style="color:#24292E">().</span><span style="color:#6F42C1">getBoundingClientRect</span><span style="color:#24292E">());</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready.</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">(console.error);</span></span></code></pre></div><h2 id="图层添加成功-为什么看不到数据"><a class="docs-heading-link" href="#图层添加成功-为什么看不到数据">图层添加成功，为什么看不到数据</a></h2><p>检查 <code>center</code> 是否在数据附近。地理数据以 <code>[经度, 纬度]</code> 排列，必要时用 <a href="/zh/documentation/basemaps/camera/"><code>fitBounds</code></a> 对准范围。再检查图层是否可见、透明度是否大于零、是否被后加入的图层盖住或被遮罩裁剪。一个 GeoJSON 集合应非空，且几何类型符合图层要求，详见<a href="/zh/documentation/data/">数据指南</a>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.</span><span style="color:#6F42C1">getLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">)?.visible, map.</span><span style="color:#6F42C1">getCenter</span><span style="color:#24292E">(), map.</span><span style="color:#6F42C1">getZoom</span><span style="color:#24292E">());</span></span></code></pre></div><h2 id="远程文件或瓦片加载失败怎么办"><a class="docs-heading-link" href="#远程文件或瓦片加载失败怎么办">远程文件或瓦片加载失败怎么办</a></h2><p>在浏览器的 Network 面板打开失败请求，确认 URL、状态码、跨域响应头和返回内容。GeoJSON 地址应返回 JSON，瓦片模板应能替换成实际的 XYZ 地址。底图 SDK 的密钥和样式也需要单独检查。详见<a href="/zh/documentation/data/formats/">数据格式</a>和<a href="/zh/documentation/basemaps/providers/">底图服务</a>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> response</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#6F42C1"> fetch</span><span style="color:#24292E">(</span><span style="color:#032F62">'/places.geojson'</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(response.status, response.headers.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">(</span><span style="color:#032F62">'content-type'</span><span style="color:#24292E">));</span></span></code></pre></div><h2 id="叠加在底图上的位置偏了怎么办"><a class="docs-heading-link" href="#叠加在底图上的位置偏了怎么办">叠加在底图上的位置偏了怎么办</a></h2><p>核对图层数据与底图的坐标基准。尤其是高德底图，先确认源数据是 WGS84 还是 GCJ-02。如果只在鼠标交互时发现偏差，检查是否把 CSS 像素直接传给了使用物理像素的 <code>map.pick</code>，见<a href="/zh/documentation/advanced/picking/">拾取</a>。</p>
+<h2 id="在哪里反馈问题"><a class="docs-heading-link" href="#在哪里反馈问题">在哪里反馈问题</a></h2><p>准备一个可以复现的最小例子，附上 <code>@antv/l7</code> 版本、浏览器、图层类型和控制台报错。能够公开的数据尽量缩减到几个要素，再提交到 <a href="https://github.com/antvis/L7/issues">GitHub Issues</a>。</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/faq.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/migration/"><span>上一页</span><strong>从 L7 2.x 迁移</strong></a><div></div></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 常见问题
+
+遇到地图空白、位置偏移或数据加载失败时，可以从容器、数据和当前视角依次排查。
+
+## 地图为什么没有显示
+
+1. 确认 `container` 指向页面上已挂载的元素，并且元素有非零宽高。
+2. 在浏览器控制台查看错误。用 `await map.ready` 定位初始化问题，用 `await map.addLayer(...)` 查看数据或图层构建错误。
+3. 确认浏览器支持 WebGL 2。如果你使用外部底图，先换成[快速开始](/documentation/quickstart/)中的 `none` 视图和本地坐标，确定 L7 图层能正常渲染。
+
+```javascript
+console.log(map.getContainer().getBoundingClientRect());
+await map.ready.catch(console.error);
+```
+
+## 图层添加成功，为什么看不到数据
+
+检查 `center` 是否在数据附近。地理数据以 `[经度, 纬度]` 排列，必要时用 [`fitBounds`](/documentation/basemaps/camera/) 对准范围。再检查图层是否可见、透明度是否大于零、是否被后加入的图层盖住或被遮罩裁剪。一个 GeoJSON 集合应非空，且几何类型符合图层要求，详见[数据指南](/documentation/data/)。
+
+```javascript
+console.log(map.getLayer(&#39;places&#39;)?.visible, map.getCenter(), map.getZoom());
+```
+
+## 远程文件或瓦片加载失败怎么办
+
+在浏览器的 Network 面板打开失败请求，确认 URL、状态码、跨域响应头和返回内容。GeoJSON 地址应返回 JSON，瓦片模板应能替换成实际的 XYZ 地址。底图 SDK 的密钥和样式也需要单独检查。详见[数据格式](/documentation/data/formats/)和[底图服务](/documentation/basemaps/providers/)。
+
+```javascript
+const response = await fetch(&#39;/places.geojson&#39;);
+console.log(response.status, response.headers.get(&#39;content-type&#39;));
+```
+
+## 叠加在底图上的位置偏了怎么办
+
+核对图层数据与底图的坐标基准。尤其是高德底图，先确认源数据是 WGS84 还是 GCJ-02。如果只在鼠标交互时发现偏差，检查是否把 CSS 像素直接传给了使用物理像素的 `map.pick`，见[拾取](/documentation/advanced/picking/)。
+
+## 在哪里反馈问题
+
+准备一个可以复现的最小例子，附上 `@antv/l7` 版本、浏览器、图层类型和控制台报错。能够公开的数据尽量缩减到几个要素，再提交到 [GitHub Issues](https://github.com/antvis/L7/issues)。</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#地图为什么没有显示">地图为什么没有显示</a><a href="#图层添加成功-为什么看不到数据">图层添加成功，为什么看不到数据</a><a href="#远程文件或瓦片加载失败怎么办">远程文件或瓦片加载失败怎么办</a><a href="#叠加在底图上的位置偏了怎么办">叠加在底图上的位置偏了怎么办</a><a href="#在哪里反馈问题">在哪里反馈问题</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

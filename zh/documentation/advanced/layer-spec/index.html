@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="用 LayerSpec 保存可以写入 JSON 的图层配置，例如要保存用户设置、从服务端读取地图配置或共享视图时。">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/advanced/layer-spec/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/advanced/layer-spec/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/advanced/layer-spec/">
+  <title>可序列化图层 — L7 文档</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/advanced/layer-spec/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/" aria-current="page">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/" aria-current="page">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">进阶使用</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>可序列化图层</h1>
+      <p class="docs-description">用 <code>LayerSpec</code> 保存可以写入 JSON 的图层配置，例如要保存用户设置、从服务端读取地图配置或共享视图时。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#保存并恢复图层">保存并恢复图层</a><a href="#选用-layerspec-或-layerconfig">选用 LayerSpec 或 LayerConfig</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="保存并恢复图层"><a class="docs-heading-link" href="#保存并恢复图层">保存并恢复图层</a></h2><p>可以把下面的对象保存为 <code>places.json</code>。<code>data</code> 指向应用提供的 GeoJSON 文件，<code>getFillColor</code> 使用<a href="/zh/documentation/layers/style/">字段映射</a>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>json</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">{</span></span>
+<span class="line"><span style="color:#005CC5">  "id"</span><span style="color:#24292E">: </span><span style="color:#032F62">"saved-places"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">  "type"</span><span style="color:#24292E">: </span><span style="color:#032F62">"point"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">  "data"</span><span style="color:#24292E">: </span><span style="color:#032F62">"/places.geojson"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">  "getRadius"</span><span style="color:#24292E">: </span><span style="color:#005CC5">8</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">  "getFillColor"</span><span style="color:#24292E">: {</span></span>
+<span class="line"><span style="color:#005CC5">    "field"</span><span style="color:#24292E">: </span><span style="color:#032F62">"category"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">    "scale"</span><span style="color:#24292E">: {</span></span>
+<span class="line"><span style="color:#005CC5">      "type"</span><span style="color:#24292E">: </span><span style="color:#032F62">"ordinal"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">      "domain"</span><span style="color:#24292E">: [</span><span style="color:#032F62">"park"</span><span style="color:#24292E">, </span><span style="color:#032F62">"station"</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#005CC5">      "range"</span><span style="color:#24292E">: [</span><span style="color:#032F62">"#298d68"</span><span style="color:#24292E">, </span><span style="color:#032F62">"#1677ff"</span><span style="color:#24292E">]</span></span>
+<span class="line"><span style="color:#24292E">    },</span></span>
+<span class="line"><span style="color:#005CC5">    "fallback"</span><span style="color:#24292E">: </span><span style="color:#032F62">"#778899"</span></span>
+<span class="line"><span style="color:#24292E">  }</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#D73A49"> type</span><span style="color:#24292E"> { LayerSpec } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> response</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#6F42C1"> fetch</span><span style="color:#24292E">(</span><span style="color:#032F62">'/places.json'</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#D73A49">if</span><span style="color:#24292E"> (</span><span style="color:#D73A49">!</span><span style="color:#24292E">response.ok) </span><span style="color:#D73A49">throw</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Error</span><span style="color:#24292E">(</span><span style="color:#032F62">'无法加载图层配置'</span><span style="color:#24292E">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> spec</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> LayerSpec</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> response.</span><span style="color:#6F42C1">json</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">(spec);</span></span></code></pre></div><p><code>LayerSpec</code> 是 TypeScript 类型。若配置来自外部 JSON，请在添加图层前检查 <code>id</code>、<code>type</code> 及该类型所需的字段。支持的类型见<a href="/zh/api/layers/">图层 API</a>。</p>
+<h2 id="选用-layerspec-或-layerconfig"><a class="docs-heading-link" href="#选用-layerspec-或-layerconfig">选用 LayerSpec 或 LayerConfig</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>需要写入 JSON</td>
+<td>用 <code>LayerSpec</code>，选择常量和 <code>{ field, scale, fallback }</code>，GeoJSON 使用 URL 或内联 JSON。</td>
+</tr>
+<tr>
+<td>需要函数、回调或内存数据</td>
+<td>用 <code>LayerConfig</code>。常见例子是 <code>onClick</code>、样式计算函数、<code>DataTable</code>、<code>Uint8Array</code> 和解码后的影像。</td>
+</tr>
+<tr>
+<td>既要存配置也要处理事件</td>
+<td>保存 <code>LayerSpec</code>，读取后在应用代码中补上<a href="/zh/documentation/advanced/picking/">拾取回调</a>。</td>
+</tr>
+</tbody></table>
+</div><p><code>LayerSpec</code> 保存的是一个图层。完整应用可以另外保存 <a href="/zh/api/map/"><code>CameraState</code></a>，接着按顺序恢复地图和图层。需要自行创建 GPU 资源的图层可实现 <a href="/zh/api/layers/"><code>Layer</code> 接口</a>，再通过 <code>map.addLayer(instance)</code> 接入同一渲染循环。</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/advanced-layer-spec.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/advanced/picking/"><span>上一页</span><strong>拾取与图层交互</strong></a><a href="/zh/api/" class="docs-next"><span>下一页</span><strong>API 参考</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 可序列化图层
+
+用 `LayerSpec` 保存可以写入 JSON 的图层配置，例如要保存用户设置、从服务端读取地图配置或共享视图时。
+
+## 保存并恢复图层
+
+可以把下面的对象保存为 `places.json`。`data` 指向应用提供的 GeoJSON 文件，`getFillColor` 使用[字段映射](/documentation/layers/style/)。
+
+```json
+{
+  &quot;id&quot;: &quot;saved-places&quot;,
+  &quot;type&quot;: &quot;point&quot;,
+  &quot;data&quot;: &quot;/places.geojson&quot;,
+  &quot;getRadius&quot;: 8,
+  &quot;getFillColor&quot;: {
+    &quot;field&quot;: &quot;category&quot;,
+    &quot;scale&quot;: {
+      &quot;type&quot;: &quot;ordinal&quot;,
+      &quot;domain&quot;: [&quot;park&quot;, &quot;station&quot;],
+      &quot;range&quot;: [&quot;#298d68&quot;, &quot;#1677ff&quot;]
+    },
+    &quot;fallback&quot;: &quot;#778899&quot;
+  }
+}
+```
+
+```typescript
+import type { LayerSpec } from &#39;@antv/l7&#39;;
+
+const response = await fetch(&#39;/places.json&#39;);
+if (!response.ok) throw new Error(&#39;无法加载图层配置&#39;);
+
+const spec: LayerSpec = await response.json();
+await map.addLayer(spec);
+```
+
+`LayerSpec` 是 TypeScript 类型。若配置来自外部 JSON，请在添加图层前检查 `id`、`type` 及该类型所需的字段。支持的类型见[图层 API](/api/layers/)。
+
+## 选用 LayerSpec 或 LayerConfig
+
+| 场景 | 用法 |
+| --- | --- |
+| 需要写入 JSON | 用 `LayerSpec`，选择常量和 `{ field, scale, fallback }`，GeoJSON 使用 URL 或内联 JSON。 |
+| 需要函数、回调或内存数据 | 用 `LayerConfig`。常见例子是 `onClick`、样式计算函数、`DataTable`、`Uint8Array` 和解码后的影像。 |
+| 既要存配置也要处理事件 | 保存 `LayerSpec`，读取后在应用代码中补上[拾取回调](/documentation/advanced/picking/)。 |
+
+`LayerSpec` 保存的是一个图层。完整应用可以另外保存 [`CameraState`](/api/map/)，接着按顺序恢复地图和图层。需要自行创建 GPU 资源的图层可实现 [`Layer` 接口](/api/layers/)，再通过 `map.addLayer(instance)` 接入同一渲染循环。</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#保存并恢复图层">保存并恢复图层</a><a href="#选用-layerspec-或-layerconfig">选用 LayerSpec 或 LayerConfig</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

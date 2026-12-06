@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="用 map.addComponent(config) 添加控件、弹窗和比例尺。组件是地图上的 DOM 元素，有独立的 id，可随时更新或移除。">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/components/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/components/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/components/">
+  <title>地图组件 — L7 文档</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/components/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/" aria-current="page">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/" aria-current="page">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">组件</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>地图组件</h1>
+      <p class="docs-description">用 <code>map.addComponent(config)</code> 添加控件、弹窗和比例尺。组件是地图上的 DOM 元素，有独立的 <code>id</code>，可随时更新或移除。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#缩放与重置按钮">缩放与重置按钮</a><a href="#显示弹窗">显示弹窗</a><a href="#添加比例尺">添加比例尺</a><a href="#更新与移除">更新与移除</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="缩放与重置按钮"><a class="docs-heading-link" href="#缩放与重置按钮">缩放与重置按钮</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'control'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  position: </span><span style="color:#032F62">'right-top'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  offsetX: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  offsetY: </span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  buttons: [[</span><span style="color:#032F62">'zoom-in'</span><span style="color:#24292E">, </span><span style="color:#032F62">'zoom-out'</span><span style="color:#24292E">], [</span><span style="color:#032F62">'reset-view'</span><span style="color:#24292E">]],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>buttons</code> 可以是一组按钮，也可以是多组。默认显示放大和缩小，每次改变一级。<code>reset-view</code> 恢复 L7 初始化完成时的视角。自定义按钮用 <code>{ id, label, icon, onClick }</code>，其中 <code>icon</code> 可以是文字或 DOM 元素，回调收到 <code>{ map, event }</code>。</p>
+<p>默认位置为 <code>top-right</code>。用 <code>left</code> 或 <code>right</code> 开头的位置时按钮纵向排列，用 <code>top</code> 或 <code>bottom</code> 开头时横向排列。偏移量使用 CSS 像素，向右、向下为正。全部位置见 <a href="/zh/api/components/">组件 API</a>。</p>
+<h2 id="显示弹窗"><a class="docs-heading-link" href="#显示弹窗">显示弹窗</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'place-popup'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'popup'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  coordinates: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">  content: </span><span style="color:#032F62">'西湖'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  offsetY: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  closeButton: </span><span style="color:#005CC5">true</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>弹窗跟随 <code>coordinates</code> 对应的地图位置。关闭按钮会隐藏弹窗，保留它的 ID 和配置。之后可用 <code>await map.updateComponent(&#39;place-popup&#39;, { visible: true })</code> 重新打开。字符串按纯文本显示。需要图片、链接或按钮时，传入组装好的 <code>HTMLElement</code>。点击图层后打开弹窗的例子见<a href="/zh/documentation/advanced/picking/">拾取</a>。</p>
+<h2 id="添加比例尺"><a class="docs-heading-link" href="#添加比例尺">添加比例尺</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'distance'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'scale'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  position: </span><span style="color:#032F62">'bottom-left'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  offsetX: </span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  offsetY: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  unit: </span><span style="color:#032F62">'metric'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  maxWidth: </span><span style="color:#005CC5">100</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>metric</code> 显示米或千米，<code>imperial</code> 显示英尺或英里。比例尺根据当前视角更新。在 <code>simple</code> 视图下，坐标单位按米计算。<code>maxWidth</code> 表示比例尺的最大 CSS 像素长度，纵向时限制高度。</p>
+<h2 id="更新与移除"><a class="docs-heading-link" href="#更新与移除">更新与移除</a></h2><p><code>addComponent</code> 会等待地图就绪。用 <code>getComponent(id)</code> 查找组件，<code>updateComponent(id, patch)</code> 修改可更新字段，<code>removeComponent(id)</code> 将其从地图移除。调用 <code>map.destroy()</code> 时，地图会移除所有组件。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'place-popup'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> });</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">removeComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'place-popup'</span><span style="color:#24292E">);</span></span></code></pre></div></article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/components.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/layers/animation/"><span>上一页</span><strong>轨迹与风场</strong></a><a href="/zh/documentation/advanced/picking/" class="docs-next"><span>下一页</span><strong>拾取与图层交互</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 地图组件
+
+用 `map.addComponent(config)` 添加控件、弹窗和比例尺。组件是地图上的 DOM 元素，有独立的 `id`，可随时更新或移除。
+
+## 缩放与重置按钮
+
+```javascript
+await map.addComponent({
+  id: &#39;navigation&#39;,
+  type: &#39;control&#39;,
+  position: &#39;right-top&#39;,
+  offsetX: -12,
+  offsetY: 12,
+  buttons: [[&#39;zoom-in&#39;, &#39;zoom-out&#39;], [&#39;reset-view&#39;]],
+});
+```
+
+`buttons` 可以是一组按钮，也可以是多组。默认显示放大和缩小，每次改变一级。`reset-view` 恢复 L7 初始化完成时的视角。自定义按钮用 `{ id, label, icon, onClick }`，其中 `icon` 可以是文字或 DOM 元素，回调收到 `{ map, event }`。
+
+默认位置为 `top-right`。用 `left` 或 `right` 开头的位置时按钮纵向排列，用 `top` 或 `bottom` 开头时横向排列。偏移量使用 CSS 像素，向右、向下为正。全部位置见 [组件 API](/api/components/)。
+
+## 显示弹窗
+
+```javascript
+await map.addComponent({
+  id: &#39;place-popup&#39;,
+  type: &#39;popup&#39;,
+  coordinates: [120.148, 30.249],
+  content: &#39;西湖&#39;,
+  offsetY: -12,
+  closeButton: true,
+});
+```
+
+弹窗跟随 `coordinates` 对应的地图位置。关闭按钮会隐藏弹窗，保留它的 ID 和配置。之后可用 `await map.updateComponent(&#39;place-popup&#39;, { visible: true })` 重新打开。字符串按纯文本显示。需要图片、链接或按钮时，传入组装好的 `HTMLElement`。点击图层后打开弹窗的例子见[拾取](/documentation/advanced/picking/)。
+
+## 添加比例尺
+
+```javascript
+await map.addComponent({
+  id: &#39;distance&#39;,
+  type: &#39;scale&#39;,
+  position: &#39;bottom-left&#39;,
+  offsetX: 12,
+  offsetY: -12,
+  unit: &#39;metric&#39;,
+  maxWidth: 100,
+});
+```
+
+`metric` 显示米或千米，`imperial` 显示英尺或英里。比例尺根据当前视角更新。在 `simple` 视图下，坐标单位按米计算。`maxWidth` 表示比例尺的最大 CSS 像素长度，纵向时限制高度。
+
+## 更新与移除
+
+`addComponent` 会等待地图就绪。用 `getComponent(id)` 查找组件，`updateComponent(id, patch)` 修改可更新字段，`removeComponent(id)` 将其从地图移除。调用 `map.destroy()` 时，地图会移除所有组件。
+
+```javascript
+await map.updateComponent(&#39;place-popup&#39;, { visible: true });
+map.removeComponent(&#39;place-popup&#39;);
+```</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#缩放与重置按钮">缩放与重置按钮</a><a href="#显示弹窗">显示弹窗</a><a href="#添加比例尺">添加比例尺</a><a href="#更新与移除">更新与移除</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

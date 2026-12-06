@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Choose a map.addLayer type based on the input format. The sections below show required fields and a minimal example for each format.">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/data/formats/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/data/formats/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/data/formats/">
+  <title>Data formats — L7 Docs</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/data/formats/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/" aria-current="page">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/" aria-current="page">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Data</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+      </div>
+      <h1>Data formats</h1>
+      <p class="docs-description">Choose a <code>map.addLayer</code> type based on the input format. The sections below show required fields and a minimal example for each format.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#choose-a-layer-by-format">Choose a layer by format</a><a href="#geojson" class="docs-toc-nested">GeoJSON</a><a href="#bitmap" class="docs-toc-nested">Bitmap</a><a href="#xyz" class="docs-toc-nested">XYZ</a><a href="#mvt" class="docs-toc-nested">MVT</a><a href="#cog" class="docs-toc-nested">COG</a><a href="#dem" class="docs-toc-nested">DEM</a><a href="#gltf-glb" class="docs-toc-nested">glTF / GLB</a><a href="#ply-las-laz" class="docs-toc-nested">PLY / LAS / LAZ</a><a href="#make-data-accessible-from-the-browser">Make data accessible from the browser</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="choose-a-layer-by-format"><a class="docs-heading-link" href="#choose-a-layer-by-format">Choose a layer by format</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Input</th>
+<th>Layer configuration</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#geojson">GeoJSON</a></td>
+<td>Points, lines, and polygons</td>
+<td><a href="/api/layer-types/#point"><code>point</code></a></td>
+</tr>
+<tr>
+<td><a href="#bitmap">Bitmap</a></td>
+<td>PNG, JPEG, and other images</td>
+<td><a href="/api/layer-types/#bitmap"><code>bitmap</code></a></td>
+</tr>
+<tr>
+<td><a href="#xyz">XYZ</a></td>
+<td>XYZ raster tiles</td>
+<td><a href="/api/layer-types/#raster-tile"><code>raster-tile</code></a></td>
+</tr>
+<tr>
+<td><a href="#mvt">MVT</a></td>
+<td>MVT vector tiles</td>
+<td><a href="/api/layer-types/#mvt"><code>mvt</code></a></td>
+</tr>
+<tr>
+<td><a href="#cog">COG</a></td>
+<td>WGS84 COG imagery</td>
+<td><a href="/api/layer-types/#cog"><code>cog</code></a></td>
+</tr>
+<tr>
+<td><a href="#dem">DEM</a></td>
+<td>Elevation COG or regular elevation grid</td>
+<td><a href="/api/layer-types/#terrain"><code>terrain</code></a></td>
+</tr>
+<tr>
+<td><a href="#gltf-glb">glTF / GLB</a></td>
+<td>3D model</td>
+<td><a href="/api/layer-types/#model"><code>model</code></a></td>
+</tr>
+<tr>
+<td><a href="#ply-las-laz">PLY / LAS / LAZ</a></td>
+<td>Point cloud</td>
+<td><a href="/api/layer-types/#point-cloud"><code>point-cloud</code></a></td>
+</tr>
+</tbody></table>
+</div><p>The snippets use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>. Get <code>/example-data/</code> assets from the <a href="/examples/">examples</a> and replace <code>/tiles/</code> with your tile service. Use <a href="/api/map/#fitbounds"><code>fitBounds</code></a> or <a href="/api/map/#setcenter"><code>setCenter</code></a> to view the loaded data.</p>
+<h3 id="geojson"><a class="docs-heading-link" href="#geojson">GeoJSON</a></h3><p><code>data</code> accepts a GeoJSON object, URL, UTF-8 bytes, or <code>DataTable</code>. Use <code>point</code>, <code>line</code>, or <code>polygon</code> depending on the geometry. Match the input geometry to the layer.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="bitmap"><a class="docs-heading-link" href="#bitmap">Bitmap</a></h3><p><code>image</code> is the image URL, and <code>bounds</code> is <code>[west, south, east, north]</code>. Use named corners to align a rotated image.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'bitmap-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'bitmap'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  bounds: [</span><span style="color:#005CC5">6.6796875</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.583289756</span><span style="color:#24292E">, </span><span style="color:#005CC5">7.03125</span><span style="color:#24292E">, </span><span style="color:#005CC5">46.073230625</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="xyz"><a class="docs-heading-link" href="#xyz">XYZ</a></h3><p><code>data</code> is a URL template with <code>{z}</code>, <code>{x}</code>, and <code>{y}</code>. Use <code>minZoom</code> and <code>maxZoom</code> to match the levels available from your tile server.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'raster-tile-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'raster-tile'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="mvt"><a class="docs-heading-link" href="#mvt">MVT</a></h3><p><code>data</code> is an XYZ PBF URL template. <code>sourceLayer</code> selects a layer inside the tile. Use the layer’s <code>onClick</code> for interaction.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'mvt-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E">, sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="cog"><a class="docs-heading-link" href="#cog">COG</a></h3><p><code>data</code> accepts a WGS84 COG URL, decoded RGBA pixels, or decoded band data. <code>maxSize</code> caps the long side of imagery decoded from a URL and defaults to 2048 pixels.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'cog-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cog'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-relief.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="dem"><a class="docs-heading-link" href="#dem">DEM</a></h3><p><code>data</code> accepts a WGS84 DEM COG URL or <code>{ bounds, width, height, elevations }</code>, with elevations in meters. Use <code>image</code> to drape a texture of the same area.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'terrain-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'terrain'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-dem.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="gltf-glb"><a class="docs-heading-link" href="#gltf-glb">glTF / GLB</a></h3><p><code>data</code> is a glTF or GLB URL. <code>coordinates</code> is <code>[longitude, latitude, altitude?]</code>. If a glTF file references external buffers or textures, preserve their relative paths when serving it.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'model-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'model'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/airplane.glb'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="ply-las-laz"><a class="docs-heading-link" href="#ply-las-laz">PLY / LAS / LAZ</a></h3><p>All three file formats use <code>point-cloud</code>. <code>data</code> is the file URL, and <code>coordinates</code> locates the file’s local origin on the map. Use <code>{ positions, colors? }</code> for in-memory data.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-cloud-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point-cloud'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-cloud.ply'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#005CC5">6.855</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.828</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="make-data-accessible-from-the-browser"><a class="docs-heading-link" href="#make-data-accessible-from-the-browser">Make data accessible from the browser</a></h2><p>Put local files in your application’s public assets directory. For remote URLs, verify that the server returns the expected content and allows cross-origin reads from your site (CORS). Tile templates need <code>{z}</code>, <code>{x}</code>, and <code>{y}</code>. For partial reads from a remote COG, the file server needs to support HTTP Range requests.</p>
+<p>If a GeoJSON file takes too long to download or parse, simplify the geometry, split it by region, or generate MVT tiles on a server. The <code>mvt</code> layer reads pre-generated tiles. See <a href="/api/#tablefromgeojson"><code>tableFromGeoJSON</code></a> for conversion in the browser and <a href="/documentation/faq/">troubleshooting</a> for loading problems.</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/data-formats.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/data/"><span>Previous</span><strong>GeoJSON and tabular data</strong></a><a href="/documentation/basemaps/" class="docs-next"><span>Next</span><strong>Built-in views and basemaps</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Data formats
+
+Choose a `map.addLayer` type based on the input format. The sections below show required fields and a minimal example for each format.
+
+## Choose a layer by format
+
+| Format | Input | Layer configuration |
+| --- | --- | --- |
+| [GeoJSON](#geojson) | Points, lines, and polygons | [`point`](/api/layer-types/#point) |
+| [Bitmap](#bitmap) | PNG, JPEG, and other images | [`bitmap`](/api/layer-types/#bitmap) |
+| [XYZ](#xyz) | XYZ raster tiles | [`raster-tile`](/api/layer-types/#raster-tile) |
+| [MVT](#mvt) | MVT vector tiles | [`mvt`](/api/layer-types/#mvt) |
+| [COG](#cog) | WGS84 COG imagery | [`cog`](/api/layer-types/#cog) |
+| [DEM](#dem) | Elevation COG or regular elevation grid | [`terrain`](/api/layer-types/#terrain) |
+| [glTF / GLB](#gltf-glb) | 3D model | [`model`](/api/layer-types/#model) |
+| [PLY / LAS / LAZ](#ply-las-laz) | Point cloud | [`point-cloud`](/api/layer-types/#point-cloud) |
+
+The snippets use `map` from the [quick start](/documentation/quickstart/). Get `/example-data/` assets from the [examples](/examples/) and replace `/tiles/` with your tile service. Use [`fitBounds`](/api/map/#fitbounds) or [`setCenter`](/api/map/#setcenter) to view the loaded data.
+
+### GeoJSON
+
+`data` accepts a GeoJSON object, URL, UTF-8 bytes, or `DataTable`. Use `point`, `line`, or `polygon` depending on the geometry. Match the input geometry to the layer.
+
+```javascript
+await map.addLayer({
+  id: &#39;point-data&#39;,
+  type: &#39;point&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+});
+```
+
+### Bitmap
+
+`image` is the image URL, and `bounds` is `[west, south, east, north]`. Use named corners to align a rotated image.
+
+```javascript
+await map.addLayer({
+  id: &#39;bitmap-data&#39;,
+  type: &#39;bitmap&#39;,
+  image: &#39;/example-data/alps-relief.png&#39;,
+  bounds: [6.6796875, 45.583289756, 7.03125, 46.073230625],
+});
+```
+
+### XYZ
+
+`data` is a URL template with `{z}`, `{x}`, and `{y}`. Use `minZoom` and `maxZoom` to match the levels available from your tile server.
+
+```javascript
+await map.addLayer({
+  id: &#39;raster-tile-data&#39;,
+  type: &#39;raster-tile&#39;,
+  data: &#39;/tiles/{z}/{x}/{y}.png&#39;,
+});
+```
+
+### MVT
+
+`data` is an XYZ PBF URL template. `sourceLayer` selects a layer inside the tile. Use the layer’s `onClick` for interaction.
+
+```javascript
+await map.addLayer({
+  id: &#39;mvt-data&#39;,
+  type: &#39;mvt&#39;,
+  data: &#39;/tiles/{z}/{x}/{y}.pbf&#39;, sourceLayer: &#39;roads&#39;,
+});
+```
+
+### COG
+
+`data` accepts a WGS84 COG URL, decoded RGBA pixels, or decoded band data. `maxSize` caps the long side of imagery decoded from a URL and defaults to 2048 pixels.
+
+```javascript
+await map.addLayer({
+  id: &#39;cog-data&#39;,
+  type: &#39;cog&#39;,
+  data: &#39;/example-data/alps-relief.tif&#39;,
+});
+```
+
+### DEM
+
+`data` accepts a WGS84 DEM COG URL or `{ bounds, width, height, elevations }`, with elevations in meters. Use `image` to drape a texture of the same area.
+
+```javascript
+await map.addLayer({
+  id: &#39;terrain-data&#39;,
+  type: &#39;terrain&#39;,
+  data: &#39;/example-data/alps-dem.tif&#39;,
+});
+```
+
+### glTF / GLB
+
+`data` is a glTF or GLB URL. `coordinates` is `[longitude, latitude, altitude?]`. If a glTF file references external buffers or textures, preserve their relative paths when serving it.
+
+```javascript
+await map.addLayer({
+  id: &#39;model-data&#39;,
+  type: &#39;model&#39;,
+  data: &#39;/example-data/airplane.glb&#39;, coordinates: [120.148, 30.249],
+});
+```
+
+### PLY / LAS / LAZ
+
+All three file formats use `point-cloud`. `data` is the file URL, and `coordinates` locates the file’s local origin on the map. Use `{ positions, colors? }` for in-memory data.
+
+```javascript
+await map.addLayer({
+  id: &#39;point-cloud-data&#39;,
+  type: &#39;point-cloud&#39;,
+  data: &#39;/example-data/alps-cloud.ply&#39;, coordinates: [6.855, 45.828],
+});
+```
+
+## Make data accessible from the browser
+
+Put local files in your application’s public assets directory. For remote URLs, verify that the server returns the expected content and allows cross-origin reads from your site (CORS). Tile templates need `{z}`, `{x}`, and `{y}`. For partial reads from a remote COG, the file server needs to support HTTP Range requests.
+
+If a GeoJSON file takes too long to download or parse, simplify the geometry, split it by region, or generate MVT tiles on a server. The `mvt` layer reads pre-generated tiles. See [`tableFromGeoJSON`](/api/#tablefromgeojson) for conversion in the browser and [troubleshooting](/documentation/faq/) for loading problems.</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#choose-a-layer-by-format">Choose a layer by format</a><a href="#geojson" class="docs-toc-nested">GeoJSON</a><a href="#bitmap" class="docs-toc-nested">Bitmap</a><a href="#xyz" class="docs-toc-nested">XYZ</a><a href="#mvt" class="docs-toc-nested">MVT</a><a href="#cog" class="docs-toc-nested">COG</a><a href="#dem" class="docs-toc-nested">DEM</a><a href="#gltf-glb" class="docs-toc-nested">glTF / GLB</a><a href="#ply-las-laz" class="docs-toc-nested">PLY / LAS / LAZ</a><a href="#make-data-accessible-from-the-browser">Make data accessible from the browser</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

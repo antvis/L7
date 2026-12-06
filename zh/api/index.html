@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="从 @antv/l7 导入公开 API。各条目包含签名、返回值和最小用法。">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/api/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/api/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/api/">
+  <title>API 参考 — L7 文档</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/api/" aria-current="page">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/api/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/api/" aria-current="page">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/" aria-current="page">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/" aria-current="page">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">API 参考</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>API 参考</h1>
+      <p class="docs-description">从 <code>@antv/l7</code> 导入公开 API。各条目包含签名、返回值和最小用法。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#地图-图层与组件">地图、图层与组件</a><a href="#version" class="docs-toc-nested">version</a><a href="#数据类型">数据类型</a><a href="#tablefromgeojson" class="docs-toc-nested">tableFromGeoJSON</a><a href="#datainput" class="docs-toc-nested">DataInput</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="地图-图层与组件"><a class="docs-heading-link" href="#地图-图层与组件">地图、图层与组件</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>参考</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Map</code>、<code>MapOptions</code>、<code>MapInput</code>、<code>CameraProvider</code>、<code>tdtStyle</code></td>
+<td><a href="/zh/api/map/">地图与相机</a></td>
+</tr>
+<tr>
+<td><code>addLayer</code>、<code>getLayer</code>、<code>updateLayer</code>、<code>setData</code>、<code>removeLayer</code>、<code>pick</code></td>
+<td><a href="/zh/api/layers/">图层方法</a></td>
+</tr>
+<tr>
+<td><code>*LayerConfig</code></td>
+<td><a href="/zh/api/layer-types/">各类图层配置</a></td>
+</tr>
+<tr>
+<td><code>addComponent</code>、<code>getComponent</code>、<code>updateComponent</code>、<code>removeComponent</code></td>
+<td><a href="/zh/api/components/">组件方法与配置</a></td>
+</tr>
+<tr>
+<td><code>version</code>、<code>tableFromGeoJSON</code></td>
+<td><a href="#version">版本</a>与<a href="#tablefromgeojson">数据转换</a></td>
+</tr>
+</tbody></table>
+</div><h3 id="version"><a class="docs-heading-link" href="#version"><code>version</code></a></h3><p><code>version: string</code></p>
+<p>读取当前加载的包版本，可随问题复现信息一同记录。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { version } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(version);</span></span></code></pre></div><h2 id="数据类型"><a class="docs-heading-link" href="#数据类型">数据类型</a></h2><h3 id="tablefromgeojson"><a class="docs-heading-link" href="#tablefromgeojson"><code>tableFromGeoJSON</code></a></h3><p><code>tableFromGeoJSON(collection: FeatureCollection): DataTable</code></p>
+<p>同步把非空、同一几何类型的 <code>FeatureCollection</code> 转成 Apache Arrow 列存表。<code>length</code> 为行数，<code>arrow</code> 是底层表，<code>geometryColumn</code> 为几何列名。可将同一张表传给多个兼容图层的 <code>data</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { tableFromGeoJSON, </span><span style="color:#D73A49">type</span><span style="color:#24292E"> FeatureCollection } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> collection</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> FeatureCollection</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  features: [{ type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">, geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">] } }],</span></span>
+<span class="line"><span style="color:#24292E">};</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> table</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> tableFromGeoJSON</span><span style="color:#24292E">(collection);</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(table.</span><span style="color:#005CC5">length</span><span style="color:#24292E">); </span><span style="color:#6A737D">// 1</span></span></code></pre></div><h3 id="datainput"><a class="docs-heading-link" href="#datainput"><code>DataInput</code></a></h3><p><code>DataInput</code> 可传 GeoJSON 对象、GeoJSON URL、UTF-8 GeoJSON 的 <code>Uint8Array</code> 或 <code>DataTable</code>。<code>FeatureCollection</code> 的 <code>features</code> 是 <code>Feature</code> 数组。<code>Geometry</code> 支持 <code>Point</code>、<code>LineString</code>、<code>MultiLineString</code>、<code>Polygon</code> 和 <code>MultiPolygon</code>。各图层的输入约束见<a href="/zh/api/layer-types/">图层配置</a>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#D73A49"> type</span><span style="color:#24292E"> { DataInput } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> data</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> DataInput</span><span style="color:#D73A49"> =</span><span style="color:#032F62"> '/places.geojson'</span><span style="color:#24292E">;</span></span></code></pre></div></article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/api.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/advanced/layer-spec/"><span>上一页</span><strong>可序列化图层</strong></a><a href="/zh/api/map/" class="docs-next"><span>下一页</span><strong>Map</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># API 参考
+
+从 `@antv/l7` 导入公开 API。各条目包含签名、返回值和最小用法。
+
+## 地图、图层与组件
+
+| API | 参考 |
+| --- | --- |
+| `Map`、`MapOptions`、`MapInput`、`CameraProvider`、`tdtStyle` | [地图与相机](/api/map/) |
+| `addLayer`、`getLayer`、`updateLayer`、`setData`、`removeLayer`、`pick` | [图层方法](/api/layers/) |
+| `*LayerConfig` | [各类图层配置](/api/layer-types/) |
+| `addComponent`、`getComponent`、`updateComponent`、`removeComponent` | [组件方法与配置](/api/components/) |
+| `version`、`tableFromGeoJSON` | [版本](#version)与[数据转换](#tablefromgeojson) |
+
+### `version`
+
+`version: string`
+
+读取当前加载的包版本，可随问题复现信息一同记录。
+
+```typescript
+import { version } from &#39;@antv/l7&#39;;
+
+console.log(version);
+```
+
+## 数据类型
+
+### `tableFromGeoJSON`
+
+`tableFromGeoJSON(collection: FeatureCollection): DataTable`
+
+同步把非空、同一几何类型的 `FeatureCollection` 转成 Apache Arrow 列存表。`length` 为行数，`arrow` 是底层表，`geometryColumn` 为几何列名。可将同一张表传给多个兼容图层的 `data`。
+
+```typescript
+import { tableFromGeoJSON, type FeatureCollection } from &#39;@antv/l7&#39;;
+
+const collection: FeatureCollection = {
+  type: &#39;FeatureCollection&#39;,
+  features: [{ type: &#39;Feature&#39;, geometry: { type: &#39;Point&#39;, coordinates: [120.148, 30.249] } }],
+};
+const table = tableFromGeoJSON(collection);
+console.log(table.length); // 1
+```
+
+### `DataInput`
+
+`DataInput` 可传 GeoJSON 对象、GeoJSON URL、UTF-8 GeoJSON 的 `Uint8Array` 或 `DataTable`。`FeatureCollection` 的 `features` 是 `Feature` 数组。`Geometry` 支持 `Point`、`LineString`、`MultiLineString`、`Polygon` 和 `MultiPolygon`。各图层的输入约束见[图层配置](/api/layer-types/)。
+
+```typescript
+import type { DataInput } from &#39;@antv/l7&#39;;
+
+const data: DataInput = &#39;/places.geojson&#39;;
+```</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#地图-图层与组件">地图、图层与组件</a><a href="#version" class="docs-toc-nested">version</a><a href="#数据类型">数据类型</a><a href="#tablefromgeojson" class="docs-toc-nested">tableFromGeoJSON</a><a href="#datainput" class="docs-toc-nested">DataInput</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

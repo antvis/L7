@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Use map.addComponent(config) to add controls, popups, and scale bars. Components are DOM elements above the map. Each has an id you can use to update or remove it.">
+  <link rel="icon" type="image/png" href="/l7-mark.png">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/components/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/components/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/components/">
+  <title>Map components — L7 Docs</title>
+  <script type="module" crossorigin src="/assets/header-1MnGJi_u.js"></script>
+  <script type="module" crossorigin src="/assets/docs-Co9jhJYX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-y4GjGpA8.css">
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/components/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/" aria-current="page">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/" aria-current="page">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Components</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+      </div>
+      <h1>Map components</h1>
+      <p class="docs-description">Use <code>map.addComponent(config)</code> to add controls, popups, and scale bars. Components are DOM elements above the map. Each has an <code>id</code> you can use to update or remove it.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#zoom-and-reset-buttons">Zoom and reset buttons</a><a href="#show-a-popup">Show a popup</a><a href="#add-a-scale-bar">Add a scale bar</a><a href="#update-and-remove-components">Update and remove components</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="zoom-and-reset-buttons"><a class="docs-heading-link" href="#zoom-and-reset-buttons">Zoom and reset buttons</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'control'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  position: </span><span style="color:#032F62">'right-top'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  offsetX: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  offsetY: </span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  buttons: [[</span><span style="color:#032F62">'zoom-in'</span><span style="color:#24292E">, </span><span style="color:#032F62">'zoom-out'</span><span style="color:#24292E">], [</span><span style="color:#032F62">'reset-view'</span><span style="color:#24292E">]],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>buttons</code> can be one group or several. By default, it shows zoom-in and zoom-out, which change zoom by one level. <code>reset-view</code> restores the camera from the time L7 finished initializing. For a custom button use <code>{ id, label, icon, onClick }</code>. The <code>icon</code> is text or a DOM element, and the handler receives <code>{ map, event }</code>.</p>
+<p>The default position is <code>top-right</code>. Positions starting with <code>left</code> or <code>right</code> stack buttons vertically. Those starting with <code>top</code> or <code>bottom</code> lay them out horizontally. Offsets use CSS pixels, positive to the right and downward. See the <a href="/api/components/">component API</a> for all positions.</p>
+<h2 id="show-a-popup"><a class="docs-heading-link" href="#show-a-popup">Show a popup</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'place-popup'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'popup'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  coordinates: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">  content: </span><span style="color:#032F62">'West Lake'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  offsetY: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  closeButton: </span><span style="color:#005CC5">true</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>The popup follows its map <code>coordinates</code>. The close button hides it and keeps its ID and configuration. Show it again with <code>await map.updateComponent(&#39;place-popup&#39;, { visible: true })</code>. Strings display as plain text. Pass an <code>HTMLElement</code> for images, links, or buttons. See <a href="/documentation/advanced/picking/">picking</a> to open a popup on layer clicks.</p>
+<h2 id="add-a-scale-bar"><a class="docs-heading-link" href="#add-a-scale-bar">Add a scale bar</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'distance'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'scale'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  position: </span><span style="color:#032F62">'bottom-left'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  offsetX: </span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  offsetY: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  unit: </span><span style="color:#032F62">'metric'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  maxWidth: </span><span style="color:#005CC5">100</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>metric</code> displays meters or kilometers. <code>imperial</code> displays feet or miles. The scale bar updates with the camera. In a <code>simple</code> view, it treats coordinate units as meters. <code>maxWidth</code> is the maximum length in CSS pixels, including when the scale bar is vertical.</p>
+<h2 id="update-and-remove-components"><a class="docs-heading-link" href="#update-and-remove-components">Update and remove components</a></h2><p><code>addComponent</code> waits for map readiness. Find a component with <code>getComponent(id)</code>, change its options with <code>updateComponent(id, patch)</code>, or remove it with <code>removeComponent(id)</code>. <code>map.destroy()</code> removes all components.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'place-popup'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> });</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">removeComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'place-popup'</span><span style="color:#24292E">);</span></span></code></pre></div></article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/components.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/layers/animation/"><span>Previous</span><strong>Trips and wind</strong></a><a href="/documentation/advanced/picking/" class="docs-next"><span>Next</span><strong>Picking and layer interaction</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Map components
+
+Use `map.addComponent(config)` to add controls, popups, and scale bars. Components are DOM elements above the map. Each has an `id` you can use to update or remove it.
+
+## Zoom and reset buttons
+
+```javascript
+await map.addComponent({
+  id: &#39;navigation&#39;,
+  type: &#39;control&#39;,
+  position: &#39;right-top&#39;,
+  offsetX: -12,
+  offsetY: 12,
+  buttons: [[&#39;zoom-in&#39;, &#39;zoom-out&#39;], [&#39;reset-view&#39;]],
+});
+```
+
+`buttons` can be one group or several. By default, it shows zoom-in and zoom-out, which change zoom by one level. `reset-view` restores the camera from the time L7 finished initializing. For a custom button use `{ id, label, icon, onClick }`. The `icon` is text or a DOM element, and the handler receives `{ map, event }`.
+
+The default position is `top-right`. Positions starting with `left` or `right` stack buttons vertically. Those starting with `top` or `bottom` lay them out horizontally. Offsets use CSS pixels, positive to the right and downward. See the [component API](/api/components/) for all positions.
+
+## Show a popup
+
+```javascript
+await map.addComponent({
+  id: &#39;place-popup&#39;,
+  type: &#39;popup&#39;,
+  coordinates: [120.148, 30.249],
+  content: &#39;West Lake&#39;,
+  offsetY: -12,
+  closeButton: true,
+});
+```
+
+The popup follows its map `coordinates`. The close button hides it and keeps its ID and configuration. Show it again with `await map.updateComponent(&#39;place-popup&#39;, { visible: true })`. Strings display as plain text. Pass an `HTMLElement` for images, links, or buttons. See [picking](/documentation/advanced/picking/) to open a popup on layer clicks.
+
+## Add a scale bar
+
+```javascript
+await map.addComponent({
+  id: &#39;distance&#39;,
+  type: &#39;scale&#39;,
+  position: &#39;bottom-left&#39;,
+  offsetX: 12,
+  offsetY: -12,
+  unit: &#39;metric&#39;,
+  maxWidth: 100,
+});
+```
+
+`metric` displays meters or kilometers. `imperial` displays feet or miles. The scale bar updates with the camera. In a `simple` view, it treats coordinate units as meters. `maxWidth` is the maximum length in CSS pixels, including when the scale bar is vertical.
+
+## Update and remove components
+
+`addComponent` waits for map readiness. Find a component with `getComponent(id)`, change its options with `updateComponent(id, patch)`, or remove it with `removeComponent(id)`. `map.destroy()` removes all components.
+
+```javascript
+await map.updateComponent(&#39;place-popup&#39;, { visible: true });
+map.removeComponent(&#39;place-popup&#39;);
+```</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#zoom-and-reset-buttons">Zoom and reset buttons</a><a href="#show-a-popup">Show a popup</a><a href="#add-a-scale-bar">Add a scale bar</a><a href="#update-and-remove-components">Update and remove components</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>
