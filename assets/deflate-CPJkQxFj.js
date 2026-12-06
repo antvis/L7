@@ -1,0 +1,1 @@
+import{i as r}from"./pako.esm-B6VxO94S.js";import{B as o}from"./geotiff-1u3BxcAy.js";import"./styles-jn6Q3y0C.js";import"./header-Bio5R7gp.js";class d extends o{decodeBlock(e){return r(new Uint8Array(e)).buffer}}export{d as default};
