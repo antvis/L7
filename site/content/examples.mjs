@@ -25,47 +25,37 @@ const amapDistrictSources = [
   ['AMap JS API · DistrictLayer', 'https://lbs.amap.com/api/jsapi-v2/documentation#districtlayer'],
   ['AMap Service Terms', 'https://lbs.amap.com/home/terms/'],
 ];
-const standardMapApproval = '浙S(2026)28号';
 
 /** @type {Example[]} */
 export const exampleCatalog = [
   {
-    id: 'scene-zhejiang-province', category: 'scene', size: [1512, 1099], background: '#f0eff7',
+    id: 'scene-zhejiang-province', category: 'scene', size: [960, 639], background: '#f0eff7',
     requiresAMap: true,
     topic: { zh: '行政地图', en: 'Administrative maps' },
-    data: { sources: [
-      ...amapDistrictSources,
-      ['浙江省政区图', 'https://zhejiang.tianditu.gov.cn/standard/view/281e28d5dc9c4283a997fc8626c6c535'],
-    ] },
+    data: { sources: amapDistrictSources },
     copy: {
-      zh: ['浙江省行政地图', `在高德街道底图上按地级市着色，查看全省各市的行政边界。封面审图号为${standardMapApproval}。`],
-      en: ['Zhejiang administrative map', `Distinguish Zhejiang’s prefecture-level cities on the AMap street basemap. Cover map approval no. ${standardMapApproval}.`],
+      zh: ['浙江省行政地图', '在高德街道底图上按地级市着色，查看全省各市的行政边界。'],
+      en: ['Zhejiang administrative map', 'Distinguish Zhejiang’s prefecture-level cities on the AMap street basemap.'],
     },
   },
   {
-    id: 'scene-hangzhou-districts', category: 'scene', size: [2221, 1560], background: '#eef4f8',
+    id: 'scene-hangzhou-districts', category: 'scene', size: [960, 639], background: '#eef4f8',
     requiresAMap: true,
     topic: { zh: '行政地图', en: 'Administrative maps' },
-    data: { sources: [
-      ...amapDistrictSources,
-      ['杭州市政区图', 'https://zhejiang.tianditu.gov.cn/standard/view/6c1ebc26d9cb4b1594b8b6dd2d86e81b'],
-    ] },
+    data: { sources: amapDistrictSources },
     copy: {
-      zh: ['杭州市区县地图', `在完整底图上区分杭州的市辖区、县和县级市。封面审图号为${standardMapApproval}。`],
-      en: ['Hangzhou’s county-level divisions', `Explore Hangzhou’s districts, counties and county-level city on the AMap street basemap. Cover map approval no. ${standardMapApproval}.`],
+      zh: ['杭州市区县地图', '在完整底图上区分杭州的市辖区、县和县级市。'],
+      en: ['Hangzhou’s county-level divisions', 'Explore Hangzhou’s districts, counties and county-level city on the AMap street basemap.'],
     },
   },
   {
-    id: 'scene-xihu-district', category: 'scene', size: [1572, 2233], background: '#edf4f2',
+    id: 'scene-xihu-district', category: 'scene', size: [960, 639], background: '#edf4f2',
     requiresAMap: true,
     topic: { zh: '行政地图', en: 'Administrative maps' },
-    data: { sources: [
-      ...amapDistrictSources,
-      ['西湖区政区图', 'https://zhejiang.tianditu.gov.cn/standard/view/1978813c607b4b259eb99bc1d22e9635'],
-    ] },
+    data: { sources: amapDistrictSources },
     copy: {
-      zh: ['杭州市西湖区地图', `高亮西湖区行政范围，同时保留周边道路、水系与地名。封面审图号为${standardMapApproval}。`],
-      en: ['Xihu District, Hangzhou', `Highlight Xihu District in the context of surrounding streets, waterways and place names. Cover map approval no. ${standardMapApproval}.`],
+      zh: ['杭州市西湖区地图', '高亮西湖区行政范围，同时保留周边道路、水系与地名。'],
+      en: ['Xihu District, Hangzhou', 'Highlight Xihu District in the context of surrounding streets, waterways and place names.'],
     },
   },
   {

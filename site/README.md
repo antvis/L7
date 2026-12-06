@@ -20,7 +20,7 @@ npm run dev
 
 中国视图使用高德或天地图，国际案例主要使用 [OpenFreeMap](https://openfreemap.org/)。站点使用 L7 2.x 的公开浏览器配置，在高德案例的预览 iframe 内预先加载 SDK。复制高德示例到自己的项目时，先用自己申请的 Key 和安全配置加载高德 JS API。天地图示例可直接替换代码中的 Key。Mapbox 案例通过表单接收公开 Token。复用底图时保留对应服务的署名。
 
-浙江、杭州和西湖区的行政地图在详情页使用高德 JS API 的 `DistrictLayer.Province` 和街道底图，保留 SDK 显示的版权标识与审图号。列表封面采用天地图·浙江发布的标准政区图，审图号为浙S(2026)28号。部署到其他站点时使用该站点申请的 Key 和安全配置，并按部署用途确认授权。[浙江标准地图](https://zhejiang.tianditu.gov.cn/standard/) · [高德 JS API 文档](https://lbs.amap.com/api/jsapi-v2/documentation#districtlayer) · [高德开放平台服务协议](https://lbs.amap.com/home/terms/)
+浙江、杭州和西湖区的行政地图在详情页使用高德 JS API 的 `DistrictLayer.Province` 和街道底图，保留 SDK 显示的版权标识与审图号。部署到其他站点时使用该站点申请的 Key 和安全配置，并按部署用途确认授权。[高德 JS API 文档](https://lbs.amap.com/api/jsapi-v2/documentation#districtlayer) · [高德开放平台服务协议](https://lbs.amap.com/home/terms/)
 
 ```sh
 # L7 仓库根目录
