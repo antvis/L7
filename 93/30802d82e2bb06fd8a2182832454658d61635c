@@ -1,0 +1,22 @@
+site/utils/example-pages.mjs
+  s_7ecbe1c250e405::t_c69a8a77e7fd89 37-38,41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9330802d82e2bb06fd8a2182832454658d61635c",
+  "prompts": {},
+  "sessions": {
+    "s_7ecbe1c250e405": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24660-0c51-70b1-800d-11ed01722c21",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_c69a8a77e7fd89": 6
+  }
+}
