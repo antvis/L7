@@ -4,6 +4,9 @@ import { Map as MapLibreMap } from 'maplibre-gl';
 const basemap = new MapLibreMap({
   container: 'map', center: [5.5, 47.5], zoom: 4, renderWorldCopies: false,
   canvasContextAttributes: { preserveDrawingBuffer: true },
+  maxBounds: [[-28, 27], [42, 72]],
+  minZoom: 2,
+  maxPitch: 0,
   style: {
     version: 8,
     sources: {

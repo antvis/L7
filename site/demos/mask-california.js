@@ -11,6 +11,9 @@ const map = new Map({
       center: [-122, 39],
       zoom: 4.1,
       renderWorldCopies: false,
+      maxBounds: [[-139, 23], [-104, 55]],
+      minZoom: 3,
+      maxPitch: 0,
       style: 'https://tiles.openfreemap.org/styles/dark',
     }),
 });

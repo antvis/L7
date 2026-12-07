@@ -11,6 +11,9 @@ const map = new Map({
       center: [-74.006, 40.713],
       zoom: 6.5,
       renderWorldCopies: false,
+      maxBounds: [[-82, 32], [-65, 49]],
+      minZoom: 5,
+      maxPitch: 0,
       style: 'https://tiles.openfreemap.org/styles/positron',
     }),
 });
@@ -55,6 +58,11 @@ form.querySelector('button').onclick = async () => {
       center: [-74.006, 40.713],
       zoom: 11,
       pitch: 0,
+      maxBounds: [[-82, 32], [-65, 49]],
+      minZoom: 5,
+      maxPitch: 0,
+      projection: 'mercator',
+      renderWorldCopies: false,
     });
     const preview = new Map({ map: basemap });
     await preview.ready;

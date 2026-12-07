@@ -6,9 +6,12 @@ const map = new Map({
   map: (container) =>
     new MapLibreMap({
       container,
-      center: [172, 0],
-      zoom: 1.6,
+      center: [179, -17],
+      zoom: 2.3,
       renderWorldCopies: true,
+      maxBounds: [[150, -56], [211, 25]],
+      minZoom: 2.3,
+      maxPitch: 0,
       style: 'https://tiles.openfreemap.org/styles/liberty',
     }),
 });

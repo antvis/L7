@@ -12,9 +12,12 @@ const map = new Map({
   container: 'map',
   map: (container) => new MapLibreMap({
     container,
-    bounds: [[-179, -57], [179, 76]],
+    bounds: [[-132, 20], [-58, 61]],
     fitBoundsOptions: { padding: 16 },
     renderWorldCopies: false,
+    maxBounds: [[-166, 7], [-41, 73]],
+    minZoom: 1.8,
+    maxPitch: 0,
     style: 'https://tiles.openfreemap.org/styles/fiord',
   }),
 });

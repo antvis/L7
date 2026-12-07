@@ -1,23 +1,14 @@
 import { Map } from '@antv/l7';
 
+// Load the AMap JS API with your own key and security configuration when running this example standalone.
 const map = new Map({
   container: 'map',
-  map: { type: 'globe', center: [23, 15], zoom: -0.05 },
-});
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#326c73',
-});
-
-await map.addLayer({
-  id: 'cities',
-  type: 'point',
-  data: '/example-data/cities.geojson',
-  getRadius: 5,
-  getFillColor: '#86d3bb',
+  map: (container) => new window.AMap.Map(container, {
+    center: [120.1478, 30.2455],
+    zoom: 12,
+    viewMode: '2D',
+    mapStyle: 'amap://styles/darkblue',
+  }),
 });
 
 await map.addComponent({

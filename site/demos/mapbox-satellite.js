@@ -11,6 +11,9 @@ const map = new Map({
       center: [-122.403, 37.796],
       zoom: 6.5,
       renderWorldCopies: false,
+      maxBounds: [[-128, 33], [-116, 43]],
+      minZoom: 5,
+      maxPitch: 0,
       style: 'https://tiles.openfreemap.org/styles/liberty',
     }),
 });
@@ -55,6 +58,11 @@ form.querySelector('button').onclick = async () => {
       center: [-122.403, 37.796],
       zoom: 11,
       pitch: 46,
+      maxBounds: [[-128, 33], [-116, 43]],
+      minZoom: 6,
+      maxPitch: 46,
+      projection: 'mercator',
+      renderWorldCopies: false,
     });
     const preview = new Map({ map: basemap });
     await preview.ready;

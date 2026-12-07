@@ -33,6 +33,9 @@ const map = new Map({
     bounds: [[-74.026, 40.659], [-73.874, 40.844]],
     fitBoundsOptions: { padding: 24 },
     renderWorldCopies: false,
+    maxBounds: [[-82, 32], [-65, 49]],
+    minZoom: 5,
+    maxPitch: 0,
     style: 'https://tiles.openfreemap.org/styles/dark',
   }),
 });

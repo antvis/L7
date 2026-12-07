@@ -34,9 +34,12 @@ const map = new Map({
   map: (container) =>
     new MapLibreMap({
       container,
-      center: [0, 0],
-      zoom: 1,
+      center: [10, 49],
+      zoom: 3,
       renderWorldCopies: false,
+      maxBounds: [[-28, 27], [42, 72]],
+      minZoom: 2,
+      maxPitch: 0,
       style: 'https://tiles.openfreemap.org/styles/dark',
     }),
 });

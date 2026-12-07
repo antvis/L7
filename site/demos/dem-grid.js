@@ -11,6 +11,9 @@ const map = new Map({
       pitch: 52,
       bearing: -22,
       renderWorldCopies: false,
+      maxBounds: [[-5, 36], [23, 54]],
+      minZoom: 6,
+      maxPitch: 52,
       style: 'https://tiles.openfreemap.org/styles/liberty',
     }),
 });
