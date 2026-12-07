@@ -14,6 +14,8 @@
 
 L7 是 AntV 的开源地理空间数据可视化引擎。通过 WebGL 2，在浏览器里把矢量要素、遥感影像和三维数据绘制到同一张地图上。
 
+L7 中的 L 代表 Location，7 代表世界七大洲，寓意能为全球位置数据提供可视分析的能力。
+
 <p align="center">
   <img src="./site/public/readme-hero.webp" width="100%" alt="L7 地图示例，左侧为球面上的跨太平洋航线，右侧为纽约建筑三维地图" />
 </p>

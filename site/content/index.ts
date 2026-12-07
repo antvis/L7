@@ -30,7 +30,7 @@ export const copy: Record<Locale, Copy> = {
   zh: {
     pages: navigation.zh.pages,
     tagline: '地理空间数据可视化引擎',
-    intro: 'AntV 开源地理空间可视化引擎。在 Web 上构建交互式地图，探索空间数据。',
+    intro: 'L7 中的 L 代表 Location，7 代表世界七大洲，寓意 L7 能为全球位置数据提供可视分析能力。用 AntV 开源地理空间可视化引擎在 Web 上构建交互式地图，探索空间数据。',
     release: 'L7 v3 版本全新发布',
     releaseNote: 'L7 3.0 使用 Map 管理底图、图层和组件。',
     quickstart: '快速开始',
@@ -81,7 +81,7 @@ export const copy: Record<Locale, Copy> = {
   en: {
     pages: navigation.en.pages,
     tagline: 'Geospatial Visualization Engine',
-    intro: 'Build interactive maps and explore spatial data on the web with AntV’s open-source engine.',
+    intro: 'In L7, L stands for Location and 7 represents the seven continents, reflecting its ability to provide visual analytics for location data worldwide. Build interactive maps and explore spatial data on the web with AntV’s open-source engine.',
     release: 'L7 v3 is here',
     releaseNote: 'L7 3.0 uses Map to manage basemaps, layers, and components.',
     quickstart: 'Quick start',
