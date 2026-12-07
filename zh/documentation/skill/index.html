@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>Agent Skill · L7 3.0 文档</title>
-  <meta name="description" content="使用 L7 3.0，请参阅快速开始和在线示例。">
+  <meta name="description" content="L7 Agent Skill 帮助编程智能体使用 L7 3.x API，按任务选择底图、图层、数据格式和交互方式。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/skill/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/skill/">
@@ -17,13 +17,13 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="Agent Skill · L7 3.0 文档">
-  <meta property="og:description" content="使用 L7 3.0，请参阅快速开始和在线示例。">
+  <meta property="og:description" content="L7 Agent Skill 帮助编程智能体使用 L7 3.x API，按任务选择底图、图层、数据格式和交互方式。">
   <meta property="og:url" content="https://l7.antv.vision/zh/documentation/skill/">
   <meta property="og:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta property="og:image:alt" content="使用 AntV L7 渲染的交互式地球">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Agent Skill · L7 3.0 文档">
-  <meta name="twitter:description" content="使用 L7 3.0，请参阅快速开始和在线示例。">
+  <meta name="twitter:description" content="L7 Agent Skill 帮助编程智能体使用 L7 3.x API，按任务选择底图、图层、数据格式和交互方式。">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta name="twitter:image:alt" content="使用 AntV L7 渲染的交互式地球">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"Agent Skill","item":"https://l7.antv.vision/zh/documentation/skill/"}]}</script>
@@ -82,17 +82,41 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
       </div>
       <h1>Agent Skill</h1>
-      <p class="docs-description">使用 L7 3.0，请参阅<a href="/zh/documentation/quickstart/">快速开始</a>和<a href="/zh/examples/">在线示例</a>。</p>
-      
-      <article class="docs-prose"></article>
+      <p class="docs-description">L7 Agent Skill 帮助编程智能体使用 L7 3.x API，按任务选择底图、图层、数据格式和交互方式。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#安装-skill">安装 Skill</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="安装-skill"><a class="docs-heading-link" href="#安装-skill">安装 Skill</a></h2><p>在应用项目目录运行以下命令，为编程智能体安装 Skill。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>bash</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#6F42C1">npx</span><span style="color:#032F62"> skills</span><span style="color:#032F62"> add</span><span style="color:#032F62"> https://github.com/antvis/L7/tree/v3/skills/antv-l7</span></span></code></pre></div><p>安装后，对编程智能体说“用 <code>$antv-l7</code> 把我的 GeoJSON 绘制为点图层，点击时显示弹窗”。<a href="https://github.com/antvis/L7/tree/v3/skills/antv-l7">Skill 源码</a></p>
+<p>也可以直接查阅<a href="/zh/documentation/quickstart/">快速开始</a>、<a href="/zh/examples/">在线示例</a>和 <a href="/llms.txt">llms.txt</a>。</p>
+</article>
       <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/skill.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
       <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/frameworks/"><span>上一页</span><strong>在 React 和 Vue 中使用</strong></a><a href="/zh/documentation/data/" class="docs-next"><span>下一页</span><strong>GeoJSON 与表格数据</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
       <textarea id="docs-markdown" hidden># Agent Skill
 
-使用 L7 3.0，请参阅[快速开始](/documentation/quickstart/)和[在线示例](/examples/)。</textarea>
+L7 Agent Skill 帮助编程智能体使用 L7 3.x API，按任务选择底图、图层、数据格式和交互方式。
+
+## 安装 Skill
+
+在应用项目目录运行以下命令，为编程智能体安装 Skill。
+
+```bash
+npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
+```
+
+安装后，对编程智能体说“用 `$antv-l7` 把我的 GeoJSON 绘制为点图层，点击时显示弹窗”。[Skill 源码](https://github.com/antvis/L7/tree/v3/skills/antv-l7)
+
+也可以直接查阅[快速开始](/documentation/quickstart/)、[在线示例](/examples/)和 [llms.txt](/llms.txt)。</textarea>
     </main>
-    
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#安装-skill">安装 Skill</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
   </div>
 </body>
 </html>

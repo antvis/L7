@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>Agent Skill · L7 3.0 Docs</title>
-  <meta name="description" content="To use L7 3.0, see the quick start and live examples.">
+  <meta name="description" content="The L7 Agent Skill gives coding agents the L7 3.x API and maps common tasks to the right basemap, layer, data format, and interaction options.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/documentation/skill/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/skill/">
@@ -17,13 +17,13 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Agent Skill · L7 3.0 Docs">
-  <meta property="og:description" content="To use L7 3.0, see the quick start and live examples.">
+  <meta property="og:description" content="The L7 Agent Skill gives coding agents the L7 3.x API and maps common tasks to the right basemap, layer, data format, and interaction options.">
   <meta property="og:url" content="https://l7.antv.vision/documentation/skill/">
   <meta property="og:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta property="og:image:alt" content="Interactive globe rendered with AntV L7">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Agent Skill · L7 3.0 Docs">
-  <meta name="twitter:description" content="To use L7 3.0, see the quick start and live examples.">
+  <meta name="twitter:description" content="The L7 Agent Skill gives coding agents the L7 3.x API and maps common tasks to the right basemap, layer, data format, and interaction options.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta name="twitter:image:alt" content="Interactive globe rendered with AntV L7">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"Agent Skill","item":"https://l7.antv.vision/documentation/skill/"}]}</script>
@@ -82,17 +82,41 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
       </div>
       <h1>Agent Skill</h1>
-      <p class="docs-description">To use L7 3.0, see the <a href="/documentation/quickstart/">quick start</a> and <a href="/examples/">live examples</a>.</p>
-      
-      <article class="docs-prose"></article>
+      <p class="docs-description">The L7 Agent Skill gives coding agents the L7 3.x API and maps common tasks to the right basemap, layer, data format, and interaction options.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#install-the-skill">Install the skill</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="install-the-skill"><a class="docs-heading-link" href="#install-the-skill">Install the skill</a></h2><p>Run this in your application directory to install the skill for your coding agent.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>bash</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#6F42C1">npx</span><span style="color:#032F62"> skills</span><span style="color:#032F62"> add</span><span style="color:#032F62"> https://github.com/antvis/L7/tree/v3/skills/antv-l7</span></span></code></pre></div><p>Try asking your coding agent, “Use <code>$antv-l7</code> to create an L7 3.0 point map from my GeoJSON and show a popup on click.” <a href="https://github.com/antvis/L7/tree/v3/skills/antv-l7">Skill source</a></p>
+<p>For direct reference, see the <a href="/documentation/quickstart/">quick start</a>, <a href="/examples/">live examples</a>, and <a href="/llms.txt">llms.txt</a>.</p>
+</article>
       <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/skill.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
       <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/frameworks/"><span>Previous</span><strong>Using L7 with React and Vue</strong></a><a href="/documentation/data/" class="docs-next"><span>Next</span><strong>GeoJSON and tabular data</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
       <textarea id="docs-markdown" hidden># Agent Skill
 
-To use L7 3.0, see the [quick start](/documentation/quickstart/) and [live examples](/examples/).</textarea>
+The L7 Agent Skill gives coding agents the L7 3.x API and maps common tasks to the right basemap, layer, data format, and interaction options.
+
+## Install the skill
+
+Run this in your application directory to install the skill for your coding agent.
+
+```bash
+npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
+```
+
+Try asking your coding agent, “Use `$antv-l7` to create an L7 3.0 point map from my GeoJSON and show a popup on click.” [Skill source](https://github.com/antvis/L7/tree/v3/skills/antv-l7)
+
+For direct reference, see the [quick start](/documentation/quickstart/), [live examples](/examples/), and [llms.txt](/llms.txt).</textarea>
     </main>
-    
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#install-the-skill">Install the skill</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
   </div>
 </body>
 </html>
