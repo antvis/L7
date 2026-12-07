@@ -1,0 +1,56 @@
+site/content/docs/en/skill.md
+  s_4d2dd6a26a1c83::t_b093bf307a7424 3-9,11-12,14-15
+  s_4d2dd6a26a1c83::t_d115b2afe85ce6 10,13
+skills/antv-l7/SKILL.md
+  s_4d2dd6a26a1c83::t_03838c6b5abbff 3-8
+  s_4d2dd6a26a1c83::t_775ffc04dc47a3 11
+  s_4d2dd6a26a1c83::t_d115b2afe85ce6 1-2,9-10,12,14,16,31-66
+  s_4d2dd6a26a1c83::t_34bea8b39fc487 13,15,17-30,67-68
+README.md
+  s_4d2dd6a26a1c83::t_d115b2afe85ce6 12,100,103
+  s_4d2dd6a26a1c83::t_a28ae8c41dcb2a 95-99,101-102
+  s_4d2dd6a26a1c83::t_d76ef06930adb1 104
+site/public/llms.txt
+  s_4d2dd6a26a1c83::t_b093bf307a7424 14,24
+skills/antv-l7/references/map.md
+  s_4d2dd6a26a1c83::t_34bea8b39fc487 1-49
+skills/antv-l7/references/layers.md
+  s_4d2dd6a26a1c83::t_34bea8b39fc487 1-72
+README.zh-CN.md
+  s_4d2dd6a26a1c83::t_d115b2afe85ce6 12,100,103
+  s_4d2dd6a26a1c83::t_a28ae8c41dcb2a 95-99,101-102
+  s_4d2dd6a26a1c83::t_f327552887baf2 104
+site/content/docs/zh/skill.md
+  s_4d2dd6a26a1c83::t_b093bf307a7424 3-9,11-12,14-15
+  s_4d2dd6a26a1c83::t_d115b2afe85ce6 10,13
+skills/antv-l7/references/styling-and-interaction.md
+  s_4d2dd6a26a1c83::t_34bea8b39fc487 1-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e694f8d923656e384ddf662dbd47def6d5db0c7c",
+  "prompts": {},
+  "sessions": {
+    "s_4d2dd6a26a1c83": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24f0b-b8d7-74f1-95b1-3eb820e65891",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_03838c6b5abbff": 6,
+    "t_3075c410c3d092": 4,
+    "t_34bea8b39fc487": 8,
+    "t_54b0416d75da58": 3,
+    "t_63aab4f962ac0f": 1,
+    "t_775ffc04dc47a3": 8,
+    "t_85bc47ee2d389a": 1,
+    "t_a28ae8c41dcb2a": 3,
+    "t_b093bf307a7424": 1,
+    "t_d115b2afe85ce6": 5
+  }
+}
