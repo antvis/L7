@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>Reset the initial view · L7 Examples</title>
-  <meta name="description" content="Drag the globe, then reset it to the initial camera.">
+  <meta name="description" content="Pan or zoom the map of West Lake in Hangzhou, then reset it to the initial camera.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/examples/control-reset/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/control-reset/">
@@ -17,13 +17,13 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Reset the initial view · L7 Examples">
-  <meta property="og:description" content="Drag the globe, then reset it to the initial camera.">
+  <meta property="og:description" content="Pan or zoom the map of West Lake in Hangzhou, then reset it to the initial camera.">
   <meta property="og:url" content="https://l7.antv.vision/examples/control-reset/">
   <meta property="og:image" content="https://l7.antv.vision/examples/control-reset.webp">
   <meta property="og:image:alt" content="Reset the initial view">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Reset the initial view · L7 Examples">
-  <meta name="twitter:description" content="Drag the globe, then reset it to the initial camera.">
+  <meta name="twitter:description" content="Pan or zoom the map of West Lake in Hangzhou, then reset it to the initial camera.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/control-reset.webp">
   <meta name="twitter:image:alt" content="Reset the initial view">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Reset the initial view","item":"https://l7.antv.vision/examples/control-reset/"}]}</script>
@@ -87,7 +87,7 @@
         </div><div class="example-sidebar-topic">
           <h2>Point, line and area maps</h2>
           <ul>
-            <li><a href="/examples/scene-nyc-taxi-glow/">New York taxi trails</a></li><li><a href="/examples/scene-world-river-glow/">Glowing rivers of the world</a></li><li><a href="/examples/scene-china-migration-glow/">City migration arcs</a></li><li><a href="/examples/scene-world-population-bubbles/">World city population bubbles</a></li><li><a href="/examples/point-major-airports/">European airports</a></li><li><a href="/examples/line-rivers/">Major rivers of Europe</a></li><li><a href="/examples/polygon-lakes/">North American Great Lakes</a></li>
+            <li><a href="/examples/scene-nyc-taxi-glow/">New York taxi trails</a></li><li><a href="/examples/scene-world-river-glow/">Glowing rivers of North America</a></li><li><a href="/examples/scene-china-migration-glow/">City migration arcs</a></li><li><a href="/examples/scene-world-population-bubbles/">World city population bubbles</a></li><li><a href="/examples/point-major-airports/">European airports</a></li><li><a href="/examples/line-rivers/">Major rivers of Europe</a></li><li><a href="/examples/polygon-lakes/">North American Great Lakes</a></li>
           </ul>
         </div>
       </div>
@@ -262,7 +262,7 @@
               <span class="example-category">Components</span>
               <h1>Reset the initial view</h1>
             </div>
-            <p class="example-description">Drag the globe, then reset it to the initial camera.</p>
+            <p class="example-description">Pan or zoom the map of West Lake in Hangzhou, then reset it to the initial camera.</p>
             
           </div>
           <div class="example-heading-actions">
@@ -274,7 +274,7 @@
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="Reset the initial view" data-example-frame style="background-color: #0b1527" tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="Reset the initial view" data-example-frame style="background-color: #0b1527" data-requires-amap tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">Loading the map…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -289,24 +289,15 @@
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
 
+// Load the AMap JS API with your own key and security configuration when running this example standalone.
 const map = new Map({
   container: &#39;map&#39;,
-  map: { type: &#39;globe&#39;, center: [23, 15], zoom: -0.05 },
-});
-
-await map.addLayer({
-  id: &#39;land&#39;,
-  type: &#39;polygon&#39;,
-  data: &#39;/world-land.geojson&#39;,
-  getFillColor: &#39;#326c73&#39;,
-});
-
-await map.addLayer({
-  id: &#39;cities&#39;,
-  type: &#39;point&#39;,
-  data: &#39;/example-data/cities.geojson&#39;,
-  getRadius: 5,
-  getFillColor: &#39;#86d3bb&#39;,
+  map: (container) =&gt; new window.AMap.Map(container, {
+    center: [120.1478, 30.2455],
+    zoom: 12,
+    viewMode: &#39;2D&#39;,
+    mapStyle: &#39;amap://styles/darkblue&#39;,
+  }),
 });
 
 await map.addComponent({

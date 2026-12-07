@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>Interactive globe · L7 Examples</title>
-  <meta name="description" content="Rotate and zoom a full vector basemap with land, oceans, place names and roads.">
+  <meta name="description" content="Rotate and zoom the globe around the Americas and surrounding oceans to explore land, place names and roads.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/examples/globe/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/globe/">
@@ -17,13 +17,13 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Interactive globe · L7 Examples">
-  <meta property="og:description" content="Rotate and zoom a full vector basemap with land, oceans, place names and roads.">
+  <meta property="og:description" content="Rotate and zoom the globe around the Americas and surrounding oceans to explore land, place names and roads.">
   <meta property="og:url" content="https://l7.antv.vision/examples/globe/">
   <meta property="og:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta property="og:image:alt" content="Interactive globe">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Interactive globe · L7 Examples">
-  <meta name="twitter:description" content="Rotate and zoom a full vector basemap with land, oceans, place names and roads.">
+  <meta name="twitter:description" content="Rotate and zoom the globe around the Americas and surrounding oceans to explore land, place names and roads.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta name="twitter:image:alt" content="Interactive globe">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Interactive globe","item":"https://l7.antv.vision/examples/globe/"}]}</script>
@@ -87,7 +87,7 @@
         </div><div class="example-sidebar-topic">
           <h2>Point, line and area maps</h2>
           <ul>
-            <li><a href="/examples/scene-nyc-taxi-glow/">New York taxi trails</a></li><li><a href="/examples/scene-world-river-glow/">Glowing rivers of the world</a></li><li><a href="/examples/scene-china-migration-glow/">City migration arcs</a></li><li><a href="/examples/scene-world-population-bubbles/">World city population bubbles</a></li><li><a href="/examples/point-major-airports/">European airports</a></li><li><a href="/examples/line-rivers/">Major rivers of Europe</a></li><li><a href="/examples/polygon-lakes/">North American Great Lakes</a></li>
+            <li><a href="/examples/scene-nyc-taxi-glow/">New York taxi trails</a></li><li><a href="/examples/scene-world-river-glow/">Glowing rivers of North America</a></li><li><a href="/examples/scene-china-migration-glow/">City migration arcs</a></li><li><a href="/examples/scene-world-population-bubbles/">World city population bubbles</a></li><li><a href="/examples/point-major-airports/">European airports</a></li><li><a href="/examples/line-rivers/">Major rivers of Europe</a></li><li><a href="/examples/polygon-lakes/">North American Great Lakes</a></li>
           </ul>
         </div>
       </div>
@@ -262,7 +262,7 @@
               <span class="example-category">Map scenes</span>
               <h1>Interactive globe</h1>
             </div>
-            <p class="example-description">Rotate and zoom a full vector basemap with land, oceans, place names and roads.</p>
+            <p class="example-description">Rotate and zoom the globe around the Americas and surrounding oceans to explore land, place names and roads.</p>
             <details class="example-data">
     <summary>Data sources</summary>
     <ul><li><a href="https://openfreemap.org/">OpenFreeMap</a></li></ul>
@@ -294,18 +294,29 @@
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
 import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
 
+const bounds = [[-103, -45], [-55, 30]];
 const map = new Map({
   container: &#39;map&#39;,
   map: async (container) =&gt; {
     const basemap = new MapLibreMap({
       container,
-      center: [18, 23],
-      zoom: 1.4,
+      center: [-86, 9],
+      zoom: 1.5,
       attributionControl: { compact: false },
+      minZoom: 1.3,
+      maxPitch: 0,
       style: &#39;https://tiles.openfreemap.org/styles/liberty&#39;,
     });
     await basemap.once(&#39;style.load&#39;);
     basemap.setProjection({ type: &#39;globe&#39; });
+    basemap.setMaxBounds(bounds);
+    // MapLibre 5 does not enforce longitude bounds in globe projection.
+    basemap.on(&#39;move&#39;, () =&gt; {
+      const { lng, lat } = basemap.getCenter().wrap();
+      const longitude = Math.max(bounds[0][0], Math.min(bounds[1][0], lng));
+      const latitude = Math.max(bounds[0][1], Math.min(bounds[1][1], lat));
+      if (longitude !== lng || latitude !== lat) basemap.jumpTo({ center: [longitude, latitude] });
+    });
     return basemap;
   },
 });

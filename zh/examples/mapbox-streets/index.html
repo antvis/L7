@@ -87,7 +87,7 @@
         </div><div class="example-sidebar-topic">
           <h2>点、线、面地图</h2>
           <ul>
-            <li><a href="/zh/examples/scene-nyc-taxi-glow/">纽约出租车轨迹光点图</a></li><li><a href="/zh/examples/scene-world-river-glow/">全球河网光点图</a></li><li><a href="/zh/examples/scene-china-migration-glow/">城市迁徙弧线图</a></li><li><a href="/zh/examples/scene-world-population-bubbles/">全球城市人口气泡图</a></li><li><a href="/zh/examples/point-major-airports/">欧洲机场分布</a></li><li><a href="/zh/examples/line-rivers/">欧洲主要河流</a></li><li><a href="/zh/examples/polygon-lakes/">北美五大湖</a></li>
+            <li><a href="/zh/examples/scene-nyc-taxi-glow/">纽约出租车轨迹光点图</a></li><li><a href="/zh/examples/scene-world-river-glow/">北美河网光点图</a></li><li><a href="/zh/examples/scene-china-migration-glow/">城市迁徙弧线图</a></li><li><a href="/zh/examples/scene-world-population-bubbles/">全球城市人口气泡图</a></li><li><a href="/zh/examples/point-major-airports/">欧洲机场分布</a></li><li><a href="/zh/examples/line-rivers/">欧洲主要河流</a></li><li><a href="/zh/examples/polygon-lakes/">北美五大湖</a></li>
           </ul>
         </div>
       </div>
@@ -300,6 +300,9 @@ const map = new Map({
       center: [-74.006, 40.713],
       zoom: 6.5,
       renderWorldCopies: false,
+      maxBounds: [[-82, 32], [-65, 49]],
+      minZoom: 5,
+      maxPitch: 0,
       style: &#39;https://tiles.openfreemap.org/styles/positron&#39;,
     }),
 });
@@ -344,6 +347,11 @@ form.querySelector(&#39;button&#39;).onclick = async () =&gt; {
       center: [-74.006, 40.713],
       zoom: 11,
       pitch: 0,
+      maxBounds: [[-82, 32], [-65, 49]],
+      minZoom: 5,
+      maxPitch: 0,
+      projection: &#39;mercator&#39;,
+      renderWorldCopies: false,
     });
     const preview = new Map({ map: basemap });
     await preview.ready;

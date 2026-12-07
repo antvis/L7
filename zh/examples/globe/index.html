@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>交互式地球 · L7 示例</title>
-  <meta name="description" content="旋转和缩放地球，在完整矢量底图上查看海陆、地名和道路。">
+  <meta name="description" content="在美洲及周边海域旋转和缩放地球，查看海陆、地名和道路。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/zh/examples/globe/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/globe/">
@@ -17,13 +17,13 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="交互式地球 · L7 示例">
-  <meta property="og:description" content="旋转和缩放地球，在完整矢量底图上查看海陆、地名和道路。">
+  <meta property="og:description" content="在美洲及周边海域旋转和缩放地球，查看海陆、地名和道路。">
   <meta property="og:url" content="https://l7.antv.vision/zh/examples/globe/">
   <meta property="og:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta property="og:image:alt" content="交互式地球">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="交互式地球 · L7 示例">
-  <meta name="twitter:description" content="旋转和缩放地球，在完整矢量底图上查看海陆、地名和道路。">
+  <meta name="twitter:description" content="在美洲及周边海域旋转和缩放地球，查看海陆、地名和道路。">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/globe.webp">
   <meta name="twitter:image:alt" content="交互式地球">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"示例","item":"https://l7.antv.vision/zh/examples/"},{"@type":"ListItem","position":3,"name":"交互式地球","item":"https://l7.antv.vision/zh/examples/globe/"}]}</script>
@@ -87,7 +87,7 @@
         </div><div class="example-sidebar-topic">
           <h2>点、线、面地图</h2>
           <ul>
-            <li><a href="/zh/examples/scene-nyc-taxi-glow/">纽约出租车轨迹光点图</a></li><li><a href="/zh/examples/scene-world-river-glow/">全球河网光点图</a></li><li><a href="/zh/examples/scene-china-migration-glow/">城市迁徙弧线图</a></li><li><a href="/zh/examples/scene-world-population-bubbles/">全球城市人口气泡图</a></li><li><a href="/zh/examples/point-major-airports/">欧洲机场分布</a></li><li><a href="/zh/examples/line-rivers/">欧洲主要河流</a></li><li><a href="/zh/examples/polygon-lakes/">北美五大湖</a></li>
+            <li><a href="/zh/examples/scene-nyc-taxi-glow/">纽约出租车轨迹光点图</a></li><li><a href="/zh/examples/scene-world-river-glow/">北美河网光点图</a></li><li><a href="/zh/examples/scene-china-migration-glow/">城市迁徙弧线图</a></li><li><a href="/zh/examples/scene-world-population-bubbles/">全球城市人口气泡图</a></li><li><a href="/zh/examples/point-major-airports/">欧洲机场分布</a></li><li><a href="/zh/examples/line-rivers/">欧洲主要河流</a></li><li><a href="/zh/examples/polygon-lakes/">北美五大湖</a></li>
           </ul>
         </div>
       </div>
@@ -262,7 +262,7 @@
               <span class="example-category">场景地图</span>
               <h1>交互式地球</h1>
             </div>
-            <p class="example-description">旋转和缩放地球，在完整矢量底图上查看海陆、地名和道路。</p>
+            <p class="example-description">在美洲及周边海域旋转和缩放地球，查看海陆、地名和道路。</p>
             <details class="example-data">
     <summary>数据来源</summary>
     <ul><li><a href="https://openfreemap.org/">OpenFreeMap</a></li></ul>
@@ -294,18 +294,29 @@
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
 import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
 
+const bounds = [[-103, -45], [-55, 30]];
 const map = new Map({
   container: &#39;map&#39;,
   map: async (container) =&gt; {
     const basemap = new MapLibreMap({
       container,
-      center: [18, 23],
-      zoom: 1.4,
+      center: [-86, 9],
+      zoom: 1.5,
       attributionControl: { compact: false },
+      minZoom: 1.3,
+      maxPitch: 0,
       style: &#39;https://tiles.openfreemap.org/styles/liberty&#39;,
     });
     await basemap.once(&#39;style.load&#39;);
     basemap.setProjection({ type: &#39;globe&#39; });
+    basemap.setMaxBounds(bounds);
+    // MapLibre 5 does not enforce longitude bounds in globe projection.
+    basemap.on(&#39;move&#39;, () =&gt; {
+      const { lng, lat } = basemap.getCenter().wrap();
+      const longitude = Math.max(bounds[0][0], Math.min(bounds[1][0], lng));
+      const latitude = Math.max(bounds[0][1], Math.min(bounds[1][1], lat));
+      if (longitude !== lng || latitude !== lat) basemap.jumpTo({ center: [longitude, latitude] });
+    });
     return basemap;
   },
 });

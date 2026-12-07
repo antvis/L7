@@ -87,7 +87,7 @@
         </div><div class="example-sidebar-topic">
           <h2>Point, line and area maps</h2>
           <ul>
-            <li><a href="/examples/scene-nyc-taxi-glow/">New York taxi trails</a></li><li><a href="/examples/scene-world-river-glow/">Glowing rivers of the world</a></li><li><a href="/examples/scene-china-migration-glow/">City migration arcs</a></li><li><a href="/examples/scene-world-population-bubbles/">World city population bubbles</a></li><li><a href="/examples/point-major-airports/">European airports</a></li><li><a href="/examples/line-rivers/">Major rivers of Europe</a></li><li><a href="/examples/polygon-lakes/">North American Great Lakes</a></li>
+            <li><a href="/examples/scene-nyc-taxi-glow/">New York taxi trails</a></li><li><a href="/examples/scene-world-river-glow/">Glowing rivers of North America</a></li><li><a href="/examples/scene-china-migration-glow/">City migration arcs</a></li><li><a href="/examples/scene-world-population-bubbles/">World city population bubbles</a></li><li><a href="/examples/point-major-airports/">European airports</a></li><li><a href="/examples/line-rivers/">Major rivers of Europe</a></li><li><a href="/examples/polygon-lakes/">North American Great Lakes</a></li>
           </ul>
         </div>
       </div>
@@ -298,6 +298,9 @@ const map = new Map({
       center: [6, 24],
       zoom: 0.8,
       renderWorldCopies: false,
+      maxBounds: [[-83, -53], [32, 69]],
+      minZoom: 1.5,
+      maxPitch: 0,
       style: &#39;https://tiles.openfreemap.org/styles/dark&#39;,
     }),
 });
