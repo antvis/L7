@@ -1,0 +1,44 @@
+skills/antv-l7/SKILL.md
+  s_a058e6458030c2::t_8cd4be1965e4a2 31-37
+skills/antv-l7/references/map.md
+  s_a058e6458030c2::t_fbee84e60f2dda 14-23,105-121
+  s_a058e6458030c2::t_8cd4be1965e4a2 54-104,122
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8a112f4eb10ebab3ca5de71e1e4ac6cead42b336",
+  "prompts": {},
+  "sessions": {
+    "s_a058e6458030c2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fac-80a1-7481-a83b-eeec0b90bc05",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_1ab12e1dc0af49": 5,
+    "t_248303630f6376": 4,
+    "t_27eac0061abf21": 3,
+    "t_2c9cf0d755ba3d": 9,
+    "t_2ca384b508d79d": 4,
+    "t_3caf0d4cf8ec14": 4,
+    "t_400253d9e96732": 5,
+    "t_469379050d2669": 5,
+    "t_65cc6f4662a6a6": 3,
+    "t_821604beafe447": 8,
+    "t_8cd4be1965e4a2": 8,
+    "t_8d83476dfaed4f": 3,
+    "t_9329690f60735c": 1,
+    "t_a06cb6e9a44af4": 5,
+    "t_a90e1cda13b9b0": 3,
+    "t_b96c273e3f8f6e": 8,
+    "t_be2090f55d24fa": 4,
+    "t_db8d19f403cc15": 5,
+    "t_ede983e09385f6": 8,
+    "t_fbee84e60f2dda": 10
+  }
+}
