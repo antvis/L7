@@ -17,6 +17,9 @@ const map = new Map({
     bounds: [[-12, 36], [31, 61]],
     renderWorldCopies: false,
     attributionControl: { compact: false },
+    maxBounds: [[-28, 27], [42, 72]],
+    minZoom: 2,
+    maxPitch: 0,
     style: 'https://tiles.openfreemap.org/styles/fiord',
   }),
 });

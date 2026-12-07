@@ -9,6 +9,10 @@ const map = new Map({
       container,
       center: [14, 48],
       zoom: 3.05,
+      maxBounds: [[-28, 27], [42, 72]],
+      minZoom: 2,
+      maxPitch: 0,
+      renderWorldCopies: false,
       style: 'https://tiles.openfreemap.org/styles/liberty',
     }),
 });

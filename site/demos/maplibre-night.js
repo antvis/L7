@@ -17,8 +17,11 @@ const map = new Map({
       container,
       bounds: [[72.3, 7.8], [81.3, 19.8]],
       fitBoundsOptions: { padding: 32 },
-      maxBounds: [[64, 5], [92, 24]],
       attributionControl: { compact: false },
+      maxBounds: [[62, 2], [87, 22]],
+      minZoom: 3.5,
+      maxPitch: 0,
+      renderWorldCopies: false,
       style: 'https://tiles.openfreemap.org/styles/fiord',
     }),
 });

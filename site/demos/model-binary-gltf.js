@@ -13,6 +13,9 @@ const map = new Map({
       pitch: 49,
       bearing: -24,
       renderWorldCopies: false,
+      maxBounds: [[-128, 33], [-116, 43]],
+      minZoom: 6,
+      maxPitch: 49,
       style: 'https://tiles.openfreemap.org/styles/positron',
     }),
 });

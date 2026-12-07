@@ -6,9 +6,12 @@ const map = new Map({
   map: (container) =>
     new MapLibreMap({
       container,
-      center: [126, 0],
-      zoom: 3.5,
+      center: [168, -41],
+      zoom: 4.6,
       renderWorldCopies: false,
+      maxBounds: [[148, -54], [180, -29]],
+      minZoom: 3,
+      maxPitch: 0,
       style: 'https://tiles.openfreemap.org/styles/positron',
     }),
 });

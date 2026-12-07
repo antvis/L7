@@ -18,6 +18,9 @@ const map = new Map({
     bounds: [[-92.2, 41.2], [-76, 49.1]],
     renderWorldCopies: false,
     attributionControl: { compact: false },
+    maxBounds: [[-114, 27], [-54, 65]],
+    minZoom: 2.5,
+    maxPitch: 0,
     style: 'https://tiles.openfreemap.org/styles/positron',
   }),
 });

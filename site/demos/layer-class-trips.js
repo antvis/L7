@@ -9,6 +9,9 @@ const map = new Map({
       center: [-73.98, 40.73],
       zoom: 11.4,
       renderWorldCopies: false,
+      maxBounds: [[-82, 32], [-65, 49]],
+      minZoom: 5,
+      maxPitch: 0,
       style: 'https://tiles.openfreemap.org/styles/fiord',
     }),
 });

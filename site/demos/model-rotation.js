@@ -13,6 +13,9 @@ const map = new Map({
       pitch: 50,
       bearing: -26,
       renderWorldCopies: false,
+      maxBounds: [[-128, 33], [-116, 43]],
+      minZoom: 6,
+      maxPitch: 50,
       style: 'https://tiles.openfreemap.org/styles/dark',
     }),
 });

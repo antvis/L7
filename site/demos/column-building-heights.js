@@ -22,6 +22,9 @@ const map = new Map({
       pitch: 54,
       bearing: -22,
       renderWorldCopies: false,
+      maxBounds: [[-82, 32], [-65, 49]],
+      minZoom: 6,
+      maxPitch: 54,
       style: 'https://tiles.openfreemap.org/styles/fiord',
     }),
 });

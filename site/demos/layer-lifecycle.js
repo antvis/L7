@@ -9,6 +9,9 @@ const map = new Map({
       center: [1, 46],
       zoom: 3.9,
       renderWorldCopies: false,
+      maxBounds: [[-28, 27], [42, 72]],
+      minZoom: 2,
+      maxPitch: 0,
       style: 'https://tiles.openfreemap.org/styles/dark',
     }),
 });

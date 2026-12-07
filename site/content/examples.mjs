@@ -89,8 +89,8 @@ export const exampleCatalog = [
     topic: { zh: '三维地图与地球', en: '3D maps and globes' },
     data: { sources: [openFreeMap] },
     copy: {
-      zh: ['交互式地球', '旋转和缩放地球，在完整矢量底图上查看海陆、地名和道路。'],
-      en: ['Interactive globe', 'Rotate and zoom a full vector basemap with land, oceans, place names and roads.'],
+      zh: ['交互式地球', '在美洲及周边海域旋转和缩放地球，查看海陆、地名和道路。'],
+      en: ['Interactive globe', 'Rotate and zoom the globe around the Americas and surrounding oceans to explore land, place names and roads.'],
     },
   },
   {
@@ -129,8 +129,8 @@ export const exampleCatalog = [
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: { sources: [naturalEarth, openFreeMap], files: ['/example-data/rivers.geojson'] },
     copy: {
-      zh: ['全球河网光点图', '用 2.5 万余个河道坐标描绘全球主要河网，放大可沿光点查看河流走向。'],
-      en: ['Glowing rivers of the world', 'Trace the world’s major river networks with more than 25,000 points sampled from river geometries. Zoom in to follow individual rivers.'],
+      zh: ['北美河网光点图', '用河道采样点描绘北美主要河网，放大可沿光点查看河流走向。'],
+      en: ['Glowing rivers of North America', 'Trace North America’s major river networks with points sampled from river geometries. Zoom in to follow individual rivers.'],
     },
   },
   {

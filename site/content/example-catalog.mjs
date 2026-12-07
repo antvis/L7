@@ -841,10 +841,11 @@ export const additionalExamples = [
   },
   {
     id: 'control-reset', category: 'component', size: [800, 480], background: '#0b1527',
+    requiresAMap: true,
     topic: { zh: '地图控件', en: 'Map controls' },
     copy: {
-      zh: ['恢复初始视角', '拖动地图后点击重置，返回地球初始视角。'],
-      en: ['Reset the initial view', 'Drag the globe, then reset it to the initial camera.'],
+      zh: ['恢复初始视角', '拖动或缩放杭州西湖地图后点击重置，返回初始视角。'],
+      en: ['Reset the initial view', 'Pan or zoom the map of West Lake in Hangzhou, then reset it to the initial camera.'],
     },
   },
   {
