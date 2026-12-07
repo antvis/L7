@@ -8,7 +8,7 @@
   <a href="https://www.npmjs.com/package/@antv/l7?activeTab=versions"><img src="https://img.shields.io/npm/v/@antv/l7?style=flat&amp;label=npm%20latest" alt="npm 最新版本" /></a>
   <a href="https://www.npmjs.com/package/@antv/l7"><img src="https://img.shields.io/npm/dm/@antv/l7?style=flat" alt="npm 月下载量" /></a>
   <a href="https://github.com/antvis/L7/blob/master/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="MIT 开源协议" /></a>
-  <a href="https://github.com/antvis/L7/issues"><img src="https://img.shields.io/github/issues/antvis/L7?style=flat" alt="GitHub Issues" /></a>
+  <a href="https://l7.antv.vision/llms.txt"><img src="https://img.shields.io/badge/AI-llms.txt-blue?style=flat" alt="供 AI 阅读的 llms.txt 文档索引" /></a>
 </div>
 
 L7 是 AntV 的开源地理空间数据可视化引擎。通过 WebGL 2，在浏览器里把矢量要素、遥感影像和三维数据绘制到同一张地图上。

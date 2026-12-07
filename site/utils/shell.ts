@@ -5,7 +5,12 @@ export function footer(locale: Locale, page: Page): string {
   const t = copy[locale];
   const docs = href(locale, 'documentation');
   const groups = [
-    [[t.pages.documentation, docs], [t.quickstart, docs + 'quickstart/'], [t.pages.api, href(locale, 'api')]],
+    [
+      [t.pages.documentation, docs],
+      [t.quickstart, docs + 'quickstart/'],
+      [t.pages.api, href(locale, 'api')],
+      ['llms.txt', '/llms.txt'],
+    ],
     [['GitHub', github], ['Issues', github + '/issues'], ['Discussions', github + '/discussions']],
     [
       ['G2', 'https://g2.antv.antgroup.com/'],

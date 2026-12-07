@@ -1,0 +1,25 @@
+﻿# AntV L7
+
+> L7 is AntV’s open-source WebGL 2 engine for interactive geospatial visualization. It renders vector data, satellite imagery, terrain, and 3D data in the browser.
+
+These resources cover L7 3.0 and the `@antv/l7` package. The `Map` API manages basemaps, cameras, layers, and map components.
+
+## English documentation
+
+- [Quick start](https://l7.antv.vision/documentation/quickstart/): Create a map and add a GeoJSON point layer.
+- [L7 guides](https://l7.antv.vision/documentation/): Learn how to configure data sources, basemaps, layers, and components.
+- [API reference](https://l7.antv.vision/api/): Find public TypeScript signatures and usage examples.
+- [Layer configurations](https://l7.antv.vision/api/layer-types/): Find inputs and options for each layer type.
+- [Live examples](https://l7.antv.vision/examples/): Browse runnable maps and their JavaScript source code.
+- [Agent Skill](https://l7.antv.vision/documentation/skill/): Find entry points for using L7 with coding agents.
+- [Migrate from L7 2.x](https://l7.antv.vision/documentation/migration/): Update an existing project to the L7 3.0 Map API.
+
+## 中文文档
+
+- [快速开始](https://l7.antv.vision/zh/documentation/quickstart/): 创建地图并添加 GeoJSON 点图层。
+- [L7 使用指南](https://l7.antv.vision/zh/documentation/): 了解数据源、底图、图层和组件的配置方式。
+- [API 参考](https://l7.antv.vision/zh/api/): 查阅公开的 TypeScript API 签名和用法。
+- [图层配置](https://l7.antv.vision/zh/api/layer-types/): 查阅各类图层的输入和配置项。
+- [在线示例](https://l7.antv.vision/zh/examples/): 浏览可运行的地图和 JavaScript 源码。
+- [Agent Skill](https://l7.antv.vision/zh/documentation/skill/): 查找使用编程智能体开发 L7 项目的入口。
+- [从 L7 2.x 迁移](https://l7.antv.vision/zh/documentation/migration/): 将现有项目迁移到 L7 3.0 的 Map API。
