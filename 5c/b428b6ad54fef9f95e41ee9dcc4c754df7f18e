@@ -1,0 +1,22 @@
+site/vite.mjs
+  s_951d336b449e9b::t_014f306d16259a 27-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5cb428b6ad54fef9f95e41ee9dcc4c754df7f18e",
+  "prompts": {},
+  "sessions": {
+    "s_951d336b449e9b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24e69-61a6-71a3-b076-cb28439dfed4",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_014f306d16259a": 6
+  }
+}
