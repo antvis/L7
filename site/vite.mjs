@@ -15,6 +15,30 @@ const docs = generateDocumentation(root);
 const examples = generateExamples(root);
 const seo = generateSiteSeo(root, [...docs.paths, ...examples.paths]);
 
+const analyticsId = 'G-VNKSY21YXT';
+const analyticsPlugin = {
+  name: 'l7-google-analytics',
+  apply: 'build',
+  transformIndexHtml(_html, { path }) {
+    if (path.endsWith('/examples/preview/index.html')) return;
+    return [
+      {
+        tag: 'script',
+        attrs: { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${analyticsId}` },
+        injectTo: 'head',
+      },
+      {
+        tag: 'script',
+        children: `window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', '${analyticsId}');`,
+        injectTo: 'head',
+      },
+    ];
+  },
+};
+
 const engineId = 'virtual:l7-example-engine';
 const enginePlugin = {
   name: 'l7-example-engine',
@@ -60,7 +84,7 @@ const quickstartPlugin = {
 const config = {
   root,
   appType: 'mpa',
-  plugins: [docs.plugin, examples.plugin, seo.plugin, enginePlugin, quickstartPlugin],
+  plugins: [docs.plugin, examples.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin],
   server: { host },
   preview: { host },
   resolve: { alias: { '@antv/l7': l7Entry } },
