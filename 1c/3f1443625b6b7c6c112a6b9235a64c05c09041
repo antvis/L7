@@ -1,0 +1,31 @@
+README.zh-CN.md
+  s_7f4a58353290aa::t_ba31b10b2e8971 11
+site/utils/shell.ts
+  s_7f4a58353290aa::t_ba31b10b2e8971 8-13
+README.md
+  s_7f4a58353290aa::t_ba31b10b2e8971 11
+site/public/llms.txt
+  s_7f4a58353290aa::t_ba31b10b2e8971 2-25
+  s_7f4a58353290aa::t_ed83cd3eb6860e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1c3f1443625b6b7c6c112a6b9235a64c05c09041",
+  "prompts": {},
+  "sessions": {
+    "s_7f4a58353290aa": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24e0a-c081-75e1-bd7e-e41a671f1cb8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_a816a4ba4d9b73": 1,
+    "t_ba31b10b2e8971": 2,
+    "t_ed83cd3eb6860e": 2
+  }
+}
