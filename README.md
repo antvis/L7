@@ -29,34 +29,34 @@ L7 is AntV’s open-source geospatial visualization engine. Use WebGL 2 to bring
 <table width="100%">
   <tr>
     <td width="33%" valign="top">
-      <h3>🗺️ Map compliance in China</h3>
+      <h4>🗺️ Map compliance in China</h4>
       <p>Connect to official map services like AMap and Tianditu to help meet local compliance requirements for projects in China.</p>
       <a href="https://l7.antv.vision/documentation/basemaps/">Explore basemaps and built-in views →</a>
     </td>
     <td width="33%" valign="top">
-      <h3>🛰️ Multiple spatial data sources</h3>
+      <h4>🛰️ Multiple spatial data sources</h4>
       <p>Load GeoJSON and vector or raster tiles, read COG imagery and LiDAR point clouds directly, and combine them on one map.</p>
       <a href="https://l7.antv.vision/documentation/data/">Explore data sources →</a>
     </td>
     <td width="33%" valign="top">
-      <h3>🎨 Combine basemaps and layers</h3>
+      <h4>🎨 Combine basemaps and layers</h4>
       <p>Choose a street, satellite, or terrain basemap. Overlay points, lines, and polygons, animate wind, or replay vehicle routes.</p>
       <a href="https://l7.antv.vision/documentation/layers/">Explore layers →</a>
     </td>
   </tr>
   <tr>
     <td width="33%" valign="top">
-      <h3>📊 Point aggregation</h3>
+      <h4>📊 Point aggregation</h4>
       <p>Find hotspots with a heatmap or compare counts in square or hexagonal cells. Group nearby points into clusters as you zoom out.</p>
       <a href="https://l7.antv.vision/documentation/layers/aggregation/">Explore aggregation layers →</a>
     </td>
     <td width="33%" valign="top">
-      <h3>⛰️ Terrain and 3D data</h3>
+      <h4>⛰️ Terrain and 3D data</h4>
       <p>Build terrain from elevation data and drape satellite imagery over it. Place glTF models or display point clouds from laser scans.</p>
       <a href="https://l7.antv.vision/documentation/layers/3d/">Explore 3D layers →</a>
     </td>
     <td width="33%" valign="top">
-      <h3>🖱️ Picking and controls</h3>
+      <h4>🖱️ Picking and controls</h4>
       <p>Click or hover to read a feature’s attributes and show its name or value in a popup. Add zoom buttons and a scale bar to the map.</p>
       <a href="https://l7.antv.vision/documentation/advanced/picking/">Learn about feature picking →</a>
     </td>

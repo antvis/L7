@@ -29,34 +29,34 @@ L7 是 AntV 的开源地理空间数据可视化引擎。通过 WebGL 2，在浏
 <table width="100%">
   <tr>
     <td width="33%" valign="top">
-      <h3>🗺️ 国内地图合规</h3>
+      <h4>🗺️ 国内地图合规</h4>
       <p>支持接入高德地图、天地图等官方地图服务，帮助国内项目满足地图合规要求。</p>
       <a href="https://l7.antv.vision/zh/documentation/basemaps/">查看底图与内置视图 →</a>
     </td>
     <td width="33%" valign="top">
-      <h3>🛰️ 多种空间数据源</h3>
+      <h4>🛰️ 多种空间数据源</h4>
       <p>接入 GeoJSON、矢量和栅格瓦片，直接读取 COG 遥感影像和激光点云，在同一张地图上叠加展示。</p>
       <a href="https://l7.antv.vision/zh/documentation/data/">查看数据源 →</a>
     </td>
     <td width="33%" valign="top">
-      <h3>🎨 丰富的底图与图层</h3>
+      <h4>🎨 丰富的底图与图层</h4>
       <p>选用街道、卫星影像或地形底图，叠加点线面，也能展示动态风场、回放车辆轨迹。</p>
       <a href="https://l7.antv.vision/zh/documentation/layers/">查看图层 →</a>
     </td>
   </tr>
   <tr>
     <td width="33%" valign="top">
-      <h3>📊 点数据聚合</h3>
+      <h4>📊 点数据聚合</h4>
       <p>点太密时，用热力图找热点，用方格或蜂窝比较各区域的点数。缩小地图时，也可以把相邻点合并成一簇。</p>
       <a href="https://l7.antv.vision/zh/documentation/layers/aggregation/">探索聚合图层 →</a>
     </td>
     <td width="33%" valign="top">
-      <h3>⛰️ 地形与三维数据</h3>
+      <h4>⛰️ 地形与三维数据</h4>
       <p>用高程数据绘制地形，再贴上卫星影像。也可以在地图上放置 glTF 模型，或查看激光扫描得到的点云。</p>
       <a href="https://l7.antv.vision/zh/documentation/layers/3d/">探索三维图层 →</a>
     </td>
     <td width="33%" valign="top">
-      <h3>🖱️ 要素拾取与控件</h3>
+      <h4>🖱️ 要素拾取与控件</h4>
       <p>点击或悬停时读取地图要素的属性，用弹窗显示名称或数值。缩放按钮和比例尺可以放在地图边上。</p>
       <a href="https://l7.antv.vision/zh/documentation/advanced/picking/">了解要素拾取 →</a>
     </td>
