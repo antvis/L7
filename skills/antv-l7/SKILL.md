@@ -28,6 +28,13 @@ To load the UMD bundle directly in a browser, place these scripts after the map 
 </script>
 ```
 
+## Choose the view deliberately
+
+- Use a real basemap when the user expects roads, place names, imagery, or geographic context. Prefer the provider the user names and use supplied credentials without repeating them in generated explanations or logs.
+- Use `none` for credential-free layer rendering, isolated visual tests, or applications that intentionally provide no geographic background. State that choice when a conventional map was requested or might be expected.
+- Use `simple` only for local XY coordinates such as floor plans and diagrams. It is not a substitute for a geographic basemap.
+- For a gallery or stress test, vary both basemap styles and L7 layer capabilities. Keep only a small visible page of SDK-backed maps mounted at once and destroy the previous page before mounting the next.
+
 ## Start with a visible layer
 
 Mount a browser container with nonzero width and height, for example `<div id="map" style="height: 400px"></div>`. Run this JavaScript module in a WebGL 2-capable browser. The built-in `none` view keeps the example independent of tile servers and credentials.
