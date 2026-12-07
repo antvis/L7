@@ -15,6 +15,32 @@ const docs = generateDocumentation(root);
 const examples = generateExamples(root);
 const seo = generateSiteSeo(root, [...docs.paths, ...examples.paths]);
 
+const analyticsId = 'G-VNKSY21YXT';
+const analyticsPlugin = {
+  name: 'l7-google-analytics',
+  apply: 'build',
+  transformIndexHtml(_html, { path }) {
+    if (path.endsWith('/examples/preview/index.html')) return;
+    return [
+      {
+        tag: 'script',
+        children: `if (location.hostname === 'l7.antv.vision') {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', '${analyticsId}');
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=${analyticsId}';
+  document.head.append(script);
+}`,
+        injectTo: 'head',
+      },
+    ];
+  },
+};
+
 const engineId = 'virtual:l7-example-engine';
 const enginePlugin = {
   name: 'l7-example-engine',
@@ -60,7 +86,7 @@ const quickstartPlugin = {
 const config = {
   root,
   appType: 'mpa',
-  plugins: [docs.plugin, examples.plugin, seo.plugin, enginePlugin, quickstartPlugin],
+  plugins: [docs.plugin, examples.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin],
   server: { host },
   preview: { host },
   resolve: { alias: { '@antv/l7': l7Entry } },
