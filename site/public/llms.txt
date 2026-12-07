@@ -11,7 +11,7 @@ These resources cover L7 3.0 and the `@antv/l7` package. The `Map` API manages b
 - [API reference](https://l7.antv.vision/api/): Find public TypeScript signatures and usage examples.
 - [Layer configurations](https://l7.antv.vision/api/layer-types/): Find inputs and options for each layer type.
 - [Live examples](https://l7.antv.vision/examples/): Browse runnable maps and their JavaScript source code.
-- [Agent Skill](https://l7.antv.vision/documentation/skill/): Find entry points for using L7 with coding agents.
+- [Agent Skill](https://l7.antv.vision/documentation/skill/): Install the L7 3.x skill for coding agents.
 - [Migrate from L7 2.x](https://l7.antv.vision/documentation/migration/): Update an existing project to the L7 3.0 Map API.
 
 ## 中文文档
@@ -21,5 +21,5 @@ These resources cover L7 3.0 and the `@antv/l7` package. The `Map` API manages b
 - [API 参考](https://l7.antv.vision/zh/api/): 查阅公开的 TypeScript API 签名和用法。
 - [图层配置](https://l7.antv.vision/zh/api/layer-types/): 查阅各类图层的输入和配置项。
 - [在线示例](https://l7.antv.vision/zh/examples/): 浏览可运行的地图和 JavaScript 源码。
-- [Agent Skill](https://l7.antv.vision/zh/documentation/skill/): 查找使用编程智能体开发 L7 项目的入口。
+- [Agent Skill](https://l7.antv.vision/zh/documentation/skill/): 为编程智能体安装 L7 3.x Skill。
 - [从 L7 2.x 迁移](https://l7.antv.vision/zh/documentation/migration/): 将现有项目迁移到 L7 3.0 的 Map API。

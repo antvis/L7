@@ -1,0 +1,53 @@
+# Styling and interaction
+
+## Style and update an existing layer
+
+Set supported `get*` properties directly on the layer configuration. Use a constant for uniform styling, `{ field, scale, fallback }` for field-driven styling, or a function receiving `{ properties, index }` for custom runtime logic. Fields can be nested dot paths. Colors accept hex strings or normalized `[r, g, b, a]` tuples.
+
+Using the `places` layer from the skill's example, map visit counts to a bounded radius and keep a fallback for missing values.
+
+```javascript
+await map.updateLayer('places', {
+  getRadius: {
+    field: 'visits',
+    scale: { type: 'linear', domain: [0, 100], range: [4, 16], clamp: true },
+    fallback: 4,
+  },
+});
+```
+
+Choose `ordinal` for named categories, `quantize` for equal numeric intervals, and `threshold` for explicit breaks. A threshold range needs one more item than its strictly increasing domain. A `log` domain must be positive. Missing and unmapped values use `fallback` then `scale.unknown`, and can throw if neither is supplied. [Data-driven styling](https://l7.antv.vision/documentation/layers/style/)
+
+Use stable IDs with `map.setData(id, data)`, `map.updateLayer(id, patch)`, and `map.removeLayer(id)`. Higher `zIndex` values draw above lower values, and equal values follow add order. A config update can rebuild and replace the runtime layer, so use the returned instance or look it up again by ID. [Layer API](https://l7.antv.vision/api/layers/)
+
+## Save layers as JSON
+
+Use `LayerSpec` for JSON-safe inputs, constants, and field mappings. Use `LayerConfig` for runtime callbacks, function accessors, `DataTable`, and typed arrays. When loading external JSON, validate `id`, `type`, and required type-specific fields, then add it with `map.addLayer(spec)`. Attach callbacks after loading and save the map's camera state separately if the view must be restored. [Serializable layer configurations](https://l7.antv.vision/documentation/advanced/layer-spec/)
+
+This example saves and restores a point layer. Serve your app's point data with a `category` property at `/places.geojson`.
+
+```typescript
+import type { LayerSpec } from '@antv/l7';
+
+const spec: LayerSpec = {
+  id: 'saved-places',
+  type: 'point',
+  data: '/places.geojson',
+  getRadius: 8,
+  getFillColor: {
+    field: 'category',
+    scale: { type: 'ordinal', domain: ['park', 'station'], range: ['#298d68', '#1677ff'] },
+    fallback: '#778899',
+  },
+};
+
+const saved = JSON.stringify(spec);
+const restored: LayerSpec = JSON.parse(saved);
+await map.addLayer(restored);
+```
+
+## Pick features
+
+On a pickable layer, `onClick` and `onHover` enable picking by default unless `pickable: false` is set. Hover receives `null` when leaving a feature. `PickInfo.properties` can be null. For aggregated or tiled layers, `featureIndex` refers to the rendered data, so use `properties` for business attributes. For manual picking, set `pickable: true` and pass physical canvas pixels to `map.pick`. Multiply container-relative CSS pixels by `window.devicePixelRatio || 1` before picking, and divide `PickInfo.x` and `y` by it before calling `map.unproject`. [Picking](https://l7.antv.vision/documentation/advanced/picking/)
+
+To show the picked feature's attributes on the map, update a popup on click. [Popup example](components.md#show-a-popup-for-a-picked-point)
