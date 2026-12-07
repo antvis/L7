@@ -9,6 +9,7 @@
   <a href="https://www.npmjs.com/package/@antv/l7"><img src="https://img.shields.io/npm/dm/@antv/l7?style=flat" alt="Monthly npm downloads" /></a>
   <a href="https://github.com/antvis/L7/blob/master/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="MIT license" /></a>
   <a href="https://l7.antv.vision/llms.txt"><img src="https://img.shields.io/badge/AI-llms.txt-blue?style=flat" alt="llms.txt documentation index for AI" /></a>
+  <a href="https://l7.antv.vision/documentation/skill/"><img src="https://img.shields.io/badge/Agent%20Skill-antv--l7-blue?style=flat" alt="antv-l7 Agent Skill" /></a>
 </div>
 
 L7 is AntV’s open-source geospatial visualization engine. Use WebGL 2 to bring vector features, satellite imagery, and 3D data together on a map in the browser.
@@ -90,6 +91,16 @@ await map.addLayer({
   getFillColor: '#8be1cc',
 });
 ```
+
+## Using in AI
+
+Install the L7 3.x skill in your project directory.
+
+```sh
+npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
+```
+
+Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a popup on click.”
 
 ## Supported basemaps, layers, and data sources
 

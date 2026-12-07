@@ -1,0 +1,72 @@
+# Data and layers
+
+## Prepare the input
+
+- GeoJSON-backed layers accept a collection object, a fetchable URL, UTF-8 `Uint8Array`, or a `DataTable`. Use `tableFromGeoJSON(collection)` to share parsed data across compatible layers.
+- Convert CSV or JSON rows to GeoJSON first. Parse coordinate columns to finite numbers and keep the fields used for labels, styling, and picking in `properties`. Split mixed geometry collections or normalize compatible single and multi geometries. Explode `MultiPoint` into `Point` features and close polygon rings.
+- If filtering yields zero features, hide the existing layer with `map.updateLayer(id, { visible: false })`. When data returns, await `map.setData(id, data)` and show it again. For a large vector dataset, consider simplifying it or serving pre-generated MVT tiles.
+- Use real URLs or put local assets in the application's static directory. Paths such as `/example-data/…` belong to the example site until those files are copied into the application. Verify CORS on remote data and HTTP Range support for partial COG reads. [Data formats](https://l7.antv.vision/documentation/data/formats/)
+
+### Plot points from parsed rows
+
+Run this with the `map` from the quick start. The sample rows represent parsed CSV records.
+
+```javascript
+const rows = [
+  { lng: '120.148', lat: '30.249', name: 'West Lake', visits: '82' },
+  { lng: '120.169', lat: '30.256', name: 'Hubin', visits: '56' },
+];
+
+const points = {
+  type: 'FeatureCollection',
+  features: rows.map(({ lng, lat, name, visits }) => ({
+    type: 'Feature',
+    geometry: { type: 'Point', coordinates: [Number(lng), Number(lat)] },
+    properties: { name, visits: Number(visits) },
+  })),
+};
+
+await map.addLayer({ id: 'visit-points', type: 'point', data: points, getRadius: 6 });
+```
+
+## Match geometry or format to `type`
+
+| `type` | Input and options to check |
+| --- | --- |
+| `point` | `Point`. Use `getRadius` in CSS pixels and `getFillColor`. |
+| `line`, `arc` | `LineString` or `MultiLineString`. Use `getWidth` and `getColor`. `arc` joins consecutive points along great circles. |
+| `polygon` | `Polygon` or `MultiPolygon`. Use `getFillColor`. For buildings use `getElevation` in meters and `extruded`. |
+| `icon`, `text` | `Point`. Specify `iconUrl` or `iconAtlas` with `iconMapping` for icons, and `getText` for labels. |
+| `mask` | `Polygon` or `MultiPolygon`. `targetIds` clips layers by ID with `clipMode: 'inside'` or `'outside'`. Omit `targetIds` for a veil outside the area. |
+| `heatmap` | `Point`. Density uses `radiusPixels`, `getWeight`, and `colorRange`. |
+| `grid`, `hexagon` | `Point`. Fixed cells use `cellSizeMeters` or `radiusMeters` in Mercator meters. `getWeight` reads input points. The cell's `getFillColor` reads statistics such as `count` and `weightSum`. |
+| `cluster` | `Point`. Groups nearby points by zoom. Style using rendered attributes such as `isCluster` and `pointCount`. |
+| `bitmap` | One georeferenced image. Pass `image` and `bounds` as `[west, south, east, north]` or named corners. |
+| `raster-tile`, `mvt` | XYZ templates in `data` with `{z}`, `{x}`, `{y}`. Use a Web Mercator view. For vector PBF tiles, `sourceLayer` selects the internal layer and `getPointColor`, `getLineColor`, and `getFillColor` style the geometries. |
+| `cog` | WGS84 COG URL or decoded raster data. Configure `analysis` for band operations. Call `queryPixel([lng, lat])` on the layer returned by `await map.addLayer(config)`. Band indices are zero-based. |
+| `column` | `Point`. `getRadius` and `getElevation` are in meters. |
+| `terrain` | WGS84 DEM COG or `{ bounds, width, height, elevations }` in meters. Add `image` for a coextensive texture. |
+| `model`, `point-cloud` | glTF/GLB mesh or PLY/LAS/LAZ point cloud URL, or the corresponding in-memory data. Set `coordinates: [lng, lat, altitude?]` to anchor the local origin. |
+| `trips` | `LineString` with one increasing timestamp per vertex. Use `properties.timestamps` or `getTimestamps`. `trailLength` uses timestamp units, `speed` advances timestamp units per second, and `currentTime` freezes playback at a specified time. |
+| `wind` | Gridded `Point` samples with eastward `u` and northward `v` in m/s. Supply at least one grid cell with all four corners and use `getU`/`getV` for alternate field names. |
+
+Tile `minZoom` and `maxZoom` describe available tile levels. Use `minVisibleZoom` and `maxVisibleZoom` to control when an entire layer is drawn. For exact options and layer-specific examples, see [Layer configurations](https://l7.antv.vision/api/layer-types/).
+
+### Aggregate points into hexagons
+
+Reuse `points` from the row conversion. Each sample contributes its visit count, and each cell is colored by the sum of those visits.
+
+```javascript
+await map.addLayer({
+  id: 'visits-by-area',
+  type: 'hexagon',
+  data: points,
+  radiusMeters: 1000,
+  getWeight: { field: 'visits', fallback: 0 },
+  getFillColor: {
+    field: 'weightSum',
+    scale: { type: 'threshold', domain: [50, 75], range: ['#deebf7', '#6baed6', '#08519c'] },
+  },
+  onClick: ({ properties }) => console.log(properties?.weightSum),
+});
+```
