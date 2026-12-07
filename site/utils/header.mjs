@@ -48,6 +48,7 @@ export function header(locale, page, { subpath = '', mainId = 'main' } = {}) {
             <summary aria-label="${t.menu}"><span aria-hidden="true"></span></summary>
             <nav aria-label="${t.mainNav}">${links}</nav>
           </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
         </div>
       </div>
     </header>`;

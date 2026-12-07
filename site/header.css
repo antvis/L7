@@ -34,14 +34,14 @@
 .brand img { flex-shrink: 0; object-fit: contain; }
 .desktop-nav, .header-actions { display: flex; align-items: center; gap: 4px; }
 .header-actions { justify-self: end; gap: 6px; }
-:is(.desktop-nav, .mobile-nav) a {
+:is(.desktop-nav a, .mobile-nav a, .header-version) {
   padding: 8px 11px;
   border-radius: var(--button-radius);
   color: var(--muted);
   font-size: 13px;
   white-space: nowrap;
 }
-:is(.desktop-nav, .mobile-nav) a:is(:hover, [aria-current]), .header-icon:hover {
+:is(.desktop-nav a, .mobile-nav a, .header-version):is(:hover, [aria-current]), .header-icon:hover {
   background: var(--button-surface);
   color: var(--button-primary);
 }
