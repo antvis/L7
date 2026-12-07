@@ -24,17 +24,15 @@ const analyticsPlugin = {
     return [
       {
         tag: 'script',
-        children: `if (location.hostname === 'l7.antv.vision') {
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() { window.dataLayer.push(arguments); };
-  window.gtag('js', new Date());
-  window.gtag('config', '${analyticsId}');
-
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = 'https://www.googletagmanager.com/gtag/js?id=${analyticsId}';
-  document.head.append(script);
-}`,
+        attrs: { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${analyticsId}` },
+        injectTo: 'head',
+      },
+      {
+        tag: 'script',
+        children: `window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', '${analyticsId}');`,
         injectTo: 'head',
       },
     ];
