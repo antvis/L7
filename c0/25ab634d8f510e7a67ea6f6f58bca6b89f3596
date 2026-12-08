@@ -1,0 +1,32 @@
+README.zh-CN.md
+  s_bd8c4b4babe5ca::t_7a18ce40bf4fd6 97,107
+  s_bd8c4b4babe5ca::t_b59af48c0ca7c8 164-167
+  s_bd8c4b4babe5ca::t_1ef5312dec6242 168-169
+README.md
+  s_bd8c4b4babe5ca::t_7a18ce40bf4fd6 97,107
+  s_bd8c4b4babe5ca::t_b59af48c0ca7c8 164-167
+  s_bd8c4b4babe5ca::t_28132f9cd8c619 168-169
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c025ab634d8f510e7a67ea6f6f58bca6b89f3596",
+  "prompts": {},
+  "sessions": {
+    "s_bd8c4b4babe5ca": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a254bb-0f4c-7490-9d84-4222b6494ae3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_558e197005c27f": 1,
+    "t_57a2d1cbd4f556": 1,
+    "t_7a18ce40bf4fd6": 2,
+    "t_a32d66a533124a": 1,
+    "t_b59af48c0ca7c8": 1
+  }
+}
