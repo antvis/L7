@@ -1,0 +1,24 @@
+site/content/example-catalog.mjs
+  s_cc76dd0091a774::t_e1c79daa06747b 81,83-84
+site/demos/google-maps-basic.js
+  s_cc76dd0091a774::t_e1c79daa06747b 14,18,25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6482234a5f96cf9292795c7412208ec70073a137",
+  "prompts": {},
+  "sessions": {
+    "s_cc76dd0091a774": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25399-e784-7ea2-a2c5-09dcf5e236dd",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_e1c79daa06747b": 18
+  }
+}
