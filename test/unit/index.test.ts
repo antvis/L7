@@ -4,7 +4,7 @@ import type { CogPixel, Map } from '../../src/index';
 
 describe('index', () => {
   it('exposes the package version', () => {
-    expect(api.version).toBe('3.0.0-alpha.0');
+    expect(api.version).toBe('3.0.0-alpha.1');
   });
 
   it('infers component types from the map API', () => {

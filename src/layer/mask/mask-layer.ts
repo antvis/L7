@@ -1,8 +1,8 @@
 import { Model } from '@luma.gl/engine';
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { BaseLayerOptions, Layer } from '../layer';
+import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
   buildPolygonMesh,
   containsProjectedPolygon,
@@ -100,11 +100,11 @@ export class MaskLayer implements Layer {
     }
   }
 
-  build(device: Device, _signal?: AbortSignal, viewport?: Viewport): void {
+  build({ device, viewport }: LayerContext): void {
     this.resources.destroy();
     // 聚光沿用首个多边形外环，裁剪保留首要素的所有面和洞。
     const shape = this.maskTargets ? this.polygons : [[this.polygons[0][0]]];
-    const { positions } = buildPolygonMesh([shape], [0], false, viewport?.projection === 'globe');
+    const { positions } = buildPolygonMesh([shape], [0], false, viewport.projection === 'globe');
     this.maskModel = this.resources.add(new Model(device, {
       id: `${this.id}-stencil`,
       vs: MASK_VERTEX,

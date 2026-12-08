@@ -80,6 +80,11 @@ export function tileId(tile: Tile): string {
   return `${tile.z}/${tile.x}/${tile.y}`;
 }
 
+export function tileFromId(id: string): Tile {
+  const [z, x, y] = id.split('/').map(Number);
+  return { z, x, y };
+}
+
 /** 世界副本共享标准 XYZ 列对应的图片。 */
 export function sourceTile(tile: Tile): Tile {
   return { ...tile, x: wrapColumn(tile.x, 2 ** tile.z) };

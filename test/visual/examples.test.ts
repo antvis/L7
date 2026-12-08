@@ -48,6 +48,24 @@ describe.sequential('visual regression', () => {
     await server?.close();
   });
 
+  async function openRuntimeMap(probe: Page) {
+    const url = `${baseUrl}/runtime-test`;
+    await probe.route(url, (route) => route.fulfill({
+      contentType: 'text/html',
+      body: '<div id="map" style="width:400px;height:300px"></div>',
+    }), { times: 1 });
+    await probe.goto(url);
+    const modulePath = fileURLToPath(new URL('../../src/index.ts', import.meta.url));
+    const l7 = await probe.evaluateHandle<typeof import('../../src')>(
+      `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
+    );
+    return probe.evaluateHandle(async ({ Map }) => {
+      const map = new Map({ container: 'map' });
+      await map.ready;
+      return map;
+    }, l7);
+  }
+
   test.each(visualCaseNames)('renders the %s case', async (name) => {
     await page.goto(`${baseUrl}/?case=${name}`);
     const example = page.locator(
@@ -153,6 +171,93 @@ describe.sequential('visual regression', () => {
     } finally {
       await probe.close();
     }
+  }, 30_000);
+
+  test('resizes the canvas when only DPR changes', async () => {
+    const probe = await browser.newPage({ deviceScaleFactor: 1, viewport: { width: 800, height: 600 } });
+    try {
+      await probe.addInitScript(() => {
+        const matchMedia = window.matchMedia.bind(window);
+        window.matchMedia = (query) => {
+          const media = matchMedia(query);
+          if (query.startsWith('(resolution:')) {
+            const matched = media.matches;
+            // CDP changes the resolution without dispatching a media-query change event.
+            window.addEventListener('test:dprchange', () => {
+              if (media.matches !== matched) {
+                media.dispatchEvent(new MediaQueryListEvent('change', { media: query, matches: media.matches }));
+              }
+            }, { once: true });
+          }
+          return media;
+        };
+      });
+      const map = await openRuntimeMap(probe);
+      const canvas = probe.locator('#map canvas');
+      const size = () => canvas.evaluate((element: HTMLCanvasElement) => [element.clientWidth, element.width]);
+      expect(await size()).toEqual([400, 400]);
+      const cdp = await probe.context().newCDPSession(probe);
+      for (const deviceScaleFactor of [2, 1.25]) {
+        await cdp.send('Emulation.setDeviceMetricsOverride', {
+          width: 800, height: 600, mobile: false, deviceScaleFactor,
+        });
+        await probe.waitForFunction((dpr) => window.devicePixelRatio === dpr, deviceScaleFactor);
+        await probe.evaluate(() => window.dispatchEvent(new Event('test:dprchange')));
+        await expect.poll(size).toEqual([400, 400 * deviceScaleFactor]);
+      }
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('destroys the map while a layer is hovered', async () => {
+    const map = await openRuntimeMap(page);
+    const result = await map.evaluate(async (map) => {
+      const hoverEvents: boolean[] = [];
+      let layerDestroyed = false;
+      await map.addLayer({
+        id: 'hovered', visible: true, pickable: true,
+        build() {}, draw() {}, pick: () => 0,
+        onHover(info) {
+          hoverEvents.push(Boolean(info));
+          if (!info) map.getZoom();
+        },
+        destroy() { layerDestroyed = true; },
+      });
+      map.getContainer().dispatchEvent(new MouseEvent('mousemove', { clientX: 32, clientY: 32 }));
+      map.destroy();
+      return { hoverEvents, layerDestroyed };
+    });
+    expect(result).toEqual({ hoverEvents: [true], layerDestroyed: true });
+    expect(await page.locator('#map canvas').count()).toBe(0);
+  }, 30_000);
+
+  test('notifies hover leave once before replacing a layer', async () => {
+    const map = await openRuntimeMap(page);
+    const result = await map.evaluate(async (map) => {
+      let entered = false;
+      const leaveBeforeReplacement: boolean[] = [];
+      const previous = await map.addLayer({
+        id: 'point', type: 'point', pickable: true,
+        data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Point', coordinates: [0, 0] } }] },
+        onHover(info) {
+          if (info) entered = true;
+          else {
+            leaveBeforeReplacement.push(map.getLayer('point') === previous);
+            map.setZoom(4);
+          }
+        },
+      });
+      const container = map.getContainer();
+      const { left, top, width, height } = container.getBoundingClientRect();
+      container.dispatchEvent(new MouseEvent('mousemove', { clientX: left + width / 2, clientY: top + height / 2 }));
+      const replacement = await map.updateLayer('point', { getRadius: 12 });
+      const replaced = replacement !== previous && map.getLayer('point') === replacement;
+      map.destroy();
+      return { entered, leaveBeforeReplacement, replaced };
+    });
+    expect(result).toEqual({ entered: true, leaveBeforeReplacement: [true], replaced: true });
   }, 30_000);
 
   test('renders and updates HTML controls', async () => {

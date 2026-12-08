@@ -1,0 +1,77 @@
+export interface TileSourceOptions<T> {
+  maxCacheSize: number;
+  cancelInvisibleRequests?: boolean;
+  load(id: string, signal: AbortSignal): Promise<T>;
+  invalidate(): void;
+  onError?(id: string, error: unknown): void;
+}
+
+/** 共享瓦片请求、取消和 LRU 缓存生命周期。 */
+export class TileSource<T> {
+  private readonly cache = new Map<string, T>();
+  private readonly inflight = new Map<string, AbortController>();
+  private visible = new Set<string>();
+
+  constructor(private readonly options: TileSourceOptions<T>) {}
+
+  setVisible(ids: Iterable<string>): void {
+    this.visible = new Set(ids);
+    if (this.options.cancelInvisibleRequests) {
+      for (const [id, controller] of this.inflight) {
+        if (this.visible.has(id)) continue;
+        controller.abort();
+        this.inflight.delete(id);
+      }
+    }
+    this.evict();
+  }
+
+  has(id: string): boolean {
+    return this.cache.has(id);
+  }
+
+  get(id: string): T | undefined {
+    const value = this.cache.get(id);
+    if (value === undefined) return undefined;
+    this.cache.delete(id);
+    this.cache.set(id, value);
+    return value;
+  }
+
+  ensure(id: string): void {
+    if (this.cache.has(id) || this.inflight.has(id)) return;
+    const controller = new AbortController();
+    this.inflight.set(id, controller);
+    this.options.load(id, controller.signal)
+      .then((value) => {
+        if (controller.signal.aborted) return;
+        this.cache.delete(id);
+        this.cache.set(id, value);
+        this.evict();
+        this.options.invalidate();
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted ||
+            (error instanceof DOMException && error.name === 'AbortError')) return;
+        this.options.onError?.(id, error);
+      })
+      .finally(() => {
+        if (this.inflight.get(id) === controller) this.inflight.delete(id);
+      });
+  }
+
+  clear(): void {
+    for (const controller of this.inflight.values()) controller.abort();
+    this.inflight.clear();
+    this.cache.clear();
+    this.visible.clear();
+  }
+
+  private evict(): void {
+    while (this.cache.size > this.options.maxCacheSize) {
+      const oldest = [...this.cache.keys()].find((id) => !this.visible.has(id));
+      if (!oldest) return;
+      this.cache.delete(oldest);
+    }
+  }
+}

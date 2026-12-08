@@ -1,7 +1,7 @@
 import type { Model } from '@luma.gl/engine';
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../../engine';
-import type { BaseLayerOptions, Layer } from '../layer';
+import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
   boundsToCoordinates,
   loadImage,
@@ -44,9 +44,9 @@ export class BitmapLayer implements Layer {
   }
 
   /** 图片纹理异步加载，故 build 为异步（Map 会 await）。 */
-  async build(device: Device, signal?: AbortSignal, viewport?: Viewport): Promise<void> {
+  async build({ device, viewport }: LayerContext, signal?: AbortSignal): Promise<void> {
     this.resources.destroy();
-    const quad = buildImageQuad(this.coordinates, viewport?.projection === 'globe' ? 64 : 1);
+    const quad = buildImageQuad(this.coordinates, viewport.projection === 'globe' ? 64 : 1);
     const image = await loadImage(this.url, signal);
     this.model = createImageQuadModel(device, this.resources, this.id, quad, image);
   }

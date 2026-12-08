@@ -1,8 +1,8 @@
 import { Model } from '@luma.gl/engine';
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
+import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import {
   OVER_BLEND,
   PROJECT_GLSL,
@@ -180,7 +180,6 @@ export class TripsLayer implements Layer {
   readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
-  needsRedraw: boolean;
   private readonly paths: Point[][][];
   private readonly widths: Float32Array;
   private readonly previous: Float32Array;
@@ -201,6 +200,7 @@ export class TripsLayer implements Layer {
   private readonly startedAt = performance.now();
   private readonly resources = new ResourceTracker();
   private model: Model | null = null;
+  private invalidate: () => void = () => {};
 
   constructor(data: DataTable, options: TripsOptions = {}) {
     this.id = resolveLayerId(options, 'trips-layer');
@@ -240,7 +240,6 @@ export class TripsLayer implements Layer {
     this.trailLength = options.trailLength ?? this.loopLength * 0.2;
     this.speed = options.speed ?? 1;
     this.manualTime = options.currentTime;
-    this.needsRedraw = options.currentTime === undefined;
 
     this.previous = new Float32Array(segmentCount * 2);
     this.starts = new Float32Array(segmentCount * 2);
@@ -275,10 +274,11 @@ export class TripsLayer implements Layer {
   /** 设置固定时间；传 undefined 恢复自动循环。 */
   setTime(time?: number): void {
     this.manualTime = time;
-    this.needsRedraw = true;
+    this.invalidate();
   }
 
-  build(device: Device): void {
+  build({ device, invalidate }: LayerContext): void {
+    this.invalidate = invalidate;
     this.resources.destroy();
     this.model = null;
     if (this.starts.length === 0) return;
@@ -333,7 +333,7 @@ export class TripsLayer implements Layer {
     (this.model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
       uniforms;
     this.model.draw(renderPass);
-    this.needsRedraw = this.manualTime === undefined;
+    if (this.manualTime === undefined) this.invalidate();
   }
 
   pick(pixel: [number, number], viewport: Viewport): number | null {
@@ -348,6 +348,6 @@ export class TripsLayer implements Layer {
   destroy(): void {
     this.resources.destroy();
     this.model = null;
-    this.needsRedraw = false;
+    this.invalidate = () => {};
   }
 }

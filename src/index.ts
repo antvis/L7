@@ -1,4 +1,4 @@
-export const version = '3.0.0-alpha.0';
+export const version = '3.0.0-alpha.1';
 
 export { Map } from './map';
 export { tdtStyle } from './basemap';
@@ -34,6 +34,7 @@ export type { CameraState, Viewport } from './engine';
 export type { DataTable, FeatureCollection, Feature, Geometry, DataInput } from './source';
 export type {
   Layer,
+  LayerContext,
   PickInfo,
   BaseLayerOptions,
   LayerDisplayOptions,

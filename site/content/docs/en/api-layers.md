@@ -121,12 +121,12 @@ The `Layer` interface requires `id`, `visible`, `pickable`, and the methods belo
 
 | Member | Usage |
 | --- | --- |
-| `build(device, signal?, viewport?)` | Allocates GPU resources. May return a Promise. Use `signal` to cancel pending resource loads. |
+| `build(context, signal?)` | Allocates GPU resources with `context.device` and `context.viewport`. May return a Promise. Use `signal` to cancel pending resource loads. |
 | `draw(renderPass, viewport)` | Submits drawing commands on each redraw. |
 | `pick(pixel, viewport)` | Returns a hit index or `null`. |
 | `destroy()` | Releases layer resources. |
 | `getFeatureProperties?(index)` | Supplies derived attributes for a picked feature. |
-| `needsRedraw?` | Set to `true` when async resources are ready. The render loop consumes it. |
+| `context.invalidate()` | Requests a frame after animation, data, or asynchronous resources change. |
 
 ```typescript
 import type { Layer } from '@antv/l7';

@@ -1,8 +1,8 @@
 import { Model } from '@luma.gl/engine';
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
+import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import {
   resolveColors,
   resolveFloats,
@@ -133,7 +133,7 @@ export class LineLayer implements Layer {
     }
   }
 
-  build(device: Device): void {
+  build({ device }: LayerContext): void {
     if (this.starts.length === 0) return;
     this.resources.destroy();
     this.model = this.resources.add(new Model(device, {

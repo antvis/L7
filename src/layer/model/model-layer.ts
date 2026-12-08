@@ -1,7 +1,7 @@
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { RenderPass } from '@luma.gl/core';
 import type { Viewport, RenderViewport } from '../../engine';
 import { parseColor } from '../../utils/color';
-import type { BaseLayerOptions, Layer } from '../layer';
+import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import { resolveLayerId, resolveOpacity, resolveVisible, type ColorValue, type ModelData } from '../utils';
 import { loadModelScene, type ModelSceneOptions } from '../utils/model-scene';
 
@@ -25,10 +25,10 @@ export class ModelLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;
   readonly pickable = false;
-  needsRedraw = false;
   private readonly input: ModelOptions['data'];
   private readonly placement: ModelSceneOptions;
   private scene: Awaited<ReturnType<typeof loadModelScene>> | null = null;
+  private invalidate: () => void = () => {};
 
   constructor(options: ModelOptions) {
     this.id = resolveLayerId(options, 'model-layer');
@@ -54,16 +54,16 @@ export class ModelLayer implements Layer {
     };
   }
 
-  async build(device: Device, signal?: AbortSignal): Promise<void> {
+  async build({ device, invalidate }: LayerContext, signal?: AbortSignal): Promise<void> {
     this.destroy();
+    this.invalidate = invalidate;
     this.scene = await loadModelScene(device, this.input, this.placement, signal);
-    this.needsRedraw = this.visible && Boolean(this.placement.animation);
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
     if (!this.scene) return;
     this.scene.draw(renderPass, viewport as RenderViewport);
-    this.needsRedraw = Boolean(this.placement.animation);
+    if (this.placement.animation) this.invalidate();
   }
 
   pick(): number | null {
@@ -73,7 +73,7 @@ export class ModelLayer implements Layer {
   destroy(): void {
     this.scene?.destroy();
     this.scene = null;
-    this.needsRedraw = false;
+    this.invalidate = () => {};
   }
 }
 

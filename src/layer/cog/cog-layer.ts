@@ -1,7 +1,7 @@
 import type { Model } from '@luma.gl/engine';
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../../engine';
-import type { BaseLayerOptions, Layer } from '../layer';
+import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
   boundsToCoordinates,
   buildImageQuad,
@@ -69,7 +69,7 @@ export class CogLayer implements Layer {
       : undefined);
   }
 
-  async build(device: Device, signal?: AbortSignal, viewport?: Viewport): Promise<void> {
+  async build({ device, viewport }: LayerContext, signal?: AbortSignal): Promise<void> {
     this.destroy();
     const { analysis, input } = this;
     let raster: CogRasterData | null = null;
@@ -92,7 +92,7 @@ export class CogLayer implements Layer {
     }
     signal?.throwIfAborted();
     if (this.bounds) image = { ...image, bounds: this.bounds };
-    const quad = buildImageQuad(boundsToCoordinates(image.bounds), viewport?.projection === 'globe' ? 64 : 1);
+    const quad = buildImageQuad(boundsToCoordinates(image.bounds), viewport.projection === 'globe' ? 64 : 1);
     this.model = createImageQuadModel(device, this.resources, this.id, quad, image);
     this.image = image;
     this.raster = raster;

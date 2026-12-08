@@ -1,8 +1,8 @@
 import { Model } from '@luma.gl/engine';
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
+import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import {
   buildPolygonMesh,
   containsProjectedPolygon,
@@ -86,8 +86,8 @@ export class PolygonLayer implements Layer {
     this.elevations = resolveFloats(data, options.getElevation ?? 0);
   }
 
-  build(device: Device, _signal?: AbortSignal, viewport?: Viewport): void {
-    const mesh = buildPolygonMesh(this.polygons, this.elevations, this.extruded, viewport?.projection === 'globe');
+  build({ device, viewport }: LayerContext): void {
+    const mesh = buildPolygonMesh(this.polygons, this.elevations, this.extruded, viewport.projection === 'globe');
     if (mesh.positions.length === 0) return;
     const vertColors = new Float32Array(mesh.featureIndexes.length * 4);
     for (let index = 0; index < mesh.featureIndexes.length; index++) {

@@ -64,3 +64,7 @@ export function isGoogleInstance(value: unknown): value is GoogleInstance {
 export function isBasemapInstance(value: unknown): value is BasemapInstance {
   return isMapLibreInstance(value) || isGaodeInstance(value) || isBaiduInstance(value) || isGoogleInstance(value);
 }
+
+export function getBasemapContainer(instance: BasemapInstance): HTMLElement {
+  return isGoogleInstance(instance) ? instance.getDiv() : instance.getContainer();
+}

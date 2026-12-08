@@ -7,6 +7,7 @@ import {
 } from '../../../src/basemap/factory';
 import { MapLibreCameraProvider } from '../../../src/basemap/maplibre';
 import { projectionUniforms } from '../../../src/layer/utils/shader';
+import { getBasemapContainer } from '../../../src/utils/basemap';
 
 const maplibreLike = () => ({
   getCenter: () => ({ lng: 0, lat: 0 }),
@@ -180,6 +181,7 @@ describe('统一相机', () => {
     } as unknown as HTMLElement;
     const basemap = {
       getDiv: () => container,
+      getContainer: vi.fn(),
       getCenter: () => ({ lng: () => 120, lat: () => 30 }),
       getZoom: () => 9,
       getHeading: () => undefined,
@@ -187,6 +189,8 @@ describe('统一相机', () => {
       moveCamera: vi.fn(),
       addListener: vi.fn(() => ({ remove })),
     };
+    expect(getBasemapContainer(basemap)).toBe(container);
+    expect(basemap.getContainer).not.toHaveBeenCalled();
     const { provider, instance } = await resolveBasemap({} as HTMLElement, async () => basemap);
 
     expect(instance).toBe(basemap);

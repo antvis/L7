@@ -1,7 +1,8 @@
 import type { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
-import type { BaseLayerOptions, Layer } from '../layer';
+import { TileSource } from '../../source';
+import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
   buildImageQuad,
   createImageQuadModel,
@@ -13,7 +14,7 @@ import {
   resolveVisible,
 } from '../utils';
 import { ResourceTracker } from '../utils/resource-tracker';
-import { sourceTile, tileCorners, tileId, visibleTiles, type Tile } from './tile';
+import { sourceTile, tileCorners, tileFromId, tileId, visibleTiles, type Tile } from './tile';
 
 interface TileModel {
   model: Model;
@@ -33,29 +34,24 @@ export interface RasterTileOptions extends BaseLayerOptions {
 
 /**
  * 栅格瓦片图层：按视口计算可见 XYZ 瓦片、按需异步加载（LRU 缓存）、
- * 每瓦片一个四角纹理 quad。瓦片就绪时置 needsRedraw 由渲染循环消费。
+ * 每瓦片一个四角纹理 quad。
  */
 export class RasterTileLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;
   readonly pickable = false;
-  needsRedraw?: boolean;
   private readonly templates: string[];
   private readonly minZoom: number;
   private readonly maxZoom: number;
-  private readonly cacheSize: number;
   private readonly opacity: number;
-  /** 最近使用顺序缓存：瓦片 id → 图片 */
-  private readonly cache = new Map<string, HTMLImageElement>();
-  private readonly inflight = new Map<string, AbortController>();
+  private readonly source: TileSource<HTMLImageElement>;
   /** 失败瓦片的下次可重试时间戳（限流源 429 退避） */
   private readonly retryAt = new Map<string, number>();
   private readonly retryTimers = new Map<string, ReturnType<typeof setTimeout>>();
   private readonly models = new Map<string, TileModel>();
-  private visibleIds = new Set<string>();
   private device: Device | null = null;
   private lastKey = '';
-  private destroyed = false;
+  private invalidate: () => void = () => {};
 
   constructor(options: RasterTileOptions) {
     this.id = resolveLayerId(options, 'raster-tile-layer');
@@ -75,13 +71,18 @@ export class RasterTileLayer implements Layer {
     this.minZoom = options.minZoom ?? 0;
     this.maxZoom = options.maxZoom ?? 20;
     if (this.maxZoom < this.minZoom) throw new Error('[l7] maxZoom 不能小于 minZoom');
-    this.cacheSize = options.maxCacheSize ?? 128;
     this.opacity = resolveOpacity(options);
+    this.source = new TileSource({
+      maxCacheSize: options.maxCacheSize ?? 128,
+      load: (id, signal) => this.loadTile(id, signal),
+      invalidate: () => this.invalidate(),
+      onError: (id, error) => this.onTileError(id, error),
+    });
   }
 
-  build(device: Device): void {
-    this.destroyed = false;
+  build({ device, invalidate }: LayerContext): void {
     this.device = device;
+    this.invalidate = invalidate;
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
@@ -90,12 +91,14 @@ export class RasterTileLayer implements Layer {
     const vp = viewport as RenderViewport;
     const tiles = vp.zoom < this.minZoom ? [] : visibleTiles(vp, this.maxZoom, true);
     const sources = tiles.map(sourceTile);
-    this.visibleIds = new Set(sources.map(tileId));
-    // 未加载瓦片异步拉取；就绪后置 needsRedraw 由渲染循环重绘
-    for (const tile of sources) this.ensureTile(tile);
+    this.source.setVisible(sources.map(tileId));
+    for (const tile of sources) {
+      const id = tileId(tile);
+      if (Date.now() >= (this.retryAt.get(id) ?? 0)) this.source.ensure(id);
+    }
     // 可见集合或其加载状态变化时同步模型集
     const key = tiles
-      .map((tile, index) => `${tileId(tile)}:${this.cache.has(tileId(sources[index])) ? 1 : 0}`)
+      .map((tile, index) => `${tileId(tile)}:${this.source.has(tileId(sources[index])) ? 1 : 0}`)
       .join('|');
     if (key !== this.lastKey) {
       this.lastKey = key;
@@ -112,53 +115,36 @@ export class RasterTileLayer implements Layer {
   }
 
   destroy(): void {
-    this.destroyed = true;
-    for (const controller of this.inflight.values()) controller.abort();
-    this.inflight.clear();
+    this.source.clear();
     for (const timer of this.retryTimers.values()) clearTimeout(timer);
     this.retryTimers.clear();
     for (const { resources } of this.models.values()) resources.destroy();
     this.models.clear();
-    this.cache.clear();
     this.retryAt.clear();
-    this.visibleIds.clear();
     this.lastKey = '';
-    this.needsRedraw = false;
     this.device = null;
+    this.invalidate = () => {};
   }
 
-  private ensureTile(tile: Tile): void {
-    const id = tileId(tile);
-    if (this.getCachedTile(id) || this.inflight.has(id)) return;
-    // 限流退避：失败瓦片 5s 内不重试，避免每个渲染帧锤限流源
-    const retryAt = this.retryAt.get(id) ?? 0;
-    if (Date.now() < retryAt) return;
-    const controller = new AbortController();
-    this.inflight.set(id, controller);
+  private async loadTile(id: string, signal: AbortSignal): Promise<HTMLImageElement> {
+    const tile = tileFromId(id);
     const url = this.templates[(tile.x + tile.y) % this.templates.length]
       .replace('{z}', String(tile.z))
       .replace('{x}', String(tile.x))
       .replace('{y}', String(tile.y));
-    loadImage(url, controller.signal)
-      .then((img) => {
-        if (this.destroyed) return;
-        this.cache.delete(id);
-        this.cache.set(id, img);
-        this.retryAt.delete(id);
-        this.evictCache();
-        this.needsRedraw = true;
-      })
-      .catch((error: unknown) => {
-        if (this.destroyed || (error instanceof DOMException && error.name === 'AbortError')) return;
-        this.retryAt.set(id, Date.now() + 5000);
-        const timer = setTimeout(() => {
-          this.retryTimers.delete(id);
-          if (!this.destroyed) this.needsRedraw = true;
-        }, 5000);
-        this.retryTimers.set(id, timer);
-        console.warn('[l7] 瓦片加载失败:', id, error);
-      })
-      .finally(() => this.inflight.delete(id));
+    const image = await loadImage(url, signal);
+    this.retryAt.delete(id);
+    return image;
+  }
+
+  private onTileError(id: string, error: unknown): void {
+    this.retryAt.set(id, Date.now() + 5000);
+    const timer = setTimeout(() => {
+      this.retryTimers.delete(id);
+      this.invalidate();
+    }, 5000);
+    this.retryTimers.set(id, timer);
+    console.warn('[l7] 瓦片加载失败:', id, error);
   }
 
   /** 模型集与可见+已加载瓦片集对齐。 */
@@ -166,7 +152,7 @@ export class RasterTileLayer implements Layer {
     const wanted = new Set<string>();
     for (const tile of tiles) {
       const id = tileId(tile);
-      const img = this.getCachedTile(tileId(sourceTile(tile)));
+      const img = this.source.get(tileId(sourceTile(tile)));
       if (!img) continue;
       wanted.add(id);
       if (!this.models.has(id)) {
@@ -179,7 +165,6 @@ export class RasterTileLayer implements Layer {
         this.models.delete(id);
       }
     }
-    this.evictCache();
   }
 
   private createModel(device: Device, tile: Tile, img: HTMLImageElement, id: string): TileModel {
@@ -194,19 +179,4 @@ export class RasterTileLayer implements Layer {
     }
   }
 
-  private getCachedTile(id: string): HTMLImageElement | undefined {
-    const image = this.cache.get(id);
-    if (!image) return undefined;
-    this.cache.delete(id);
-    this.cache.set(id, image);
-    return image;
-  }
-
-  private evictCache(): void {
-    while (this.cache.size > this.cacheSize) {
-      const oldest = [...this.cache.keys()].find((id) => !this.visibleIds.has(id));
-      if (!oldest) return;
-      this.cache.delete(oldest);
-    }
-  }
 }

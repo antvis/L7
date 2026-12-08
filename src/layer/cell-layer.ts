@@ -1,8 +1,8 @@
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { RenderPass } from '@luma.gl/core';
 import { Model } from '@luma.gl/engine';
 import type { Viewport } from '../engine';
 import type { DataTable } from '../source';
-import type { Layer, PickInfo, PickableLayerOptions } from './layer';
+import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from './layer';
 import {
   aggregateCells,
   buildCellVertices,
@@ -94,7 +94,7 @@ export class CellLayer implements Layer {
     this.vertColors = vertices.vertColors;
   }
 
-  build(device: Device): void {
+  build({ device }: LayerContext): void {
     if (this.positions.length === 0) return;
     this.resources.destroy();
     this.model = this.resources.add(new Model(device, {

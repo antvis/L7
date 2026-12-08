@@ -1,12 +1,12 @@
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { RenderPass } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
-import { tableFromGeoJSON, type DataTable, type Feature } from '../../source';
+import { tableFromGeoJSON, TileSource, type DataTable, type Feature } from '../../source';
 import { getProperties } from '../../utils';
-import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
+import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import { LineLayer } from '../line';
 import { PointLayer } from '../point';
 import { PolygonLayer } from '../polygon';
-import { tileId, visibleTiles, type Tile } from '../raster-tile/tile';
+import { tileFromId, tileId, visibleTiles, type Tile } from '../raster-tile/tile';
 import {
   decodeMvtTile,
   resolveLayerId,
@@ -45,20 +45,15 @@ export class MvtLayer implements Layer {
   readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
-  needsRedraw?: boolean;
   private readonly template: string;
   private readonly sourceLayers?: string[];
   private readonly minZoom: number;
   private readonly maxZoom: number;
-  private readonly maxCacheSize: number;
   private readonly options: MvtOptions;
-  private readonly cache = new Map<string, MvtFeatureGroups>();
-  private readonly inflight = new Map<string, AbortController>();
+  private readonly source: TileSource<MvtFeatureGroups>;
   private readonly children: ChildLayer[] = [];
-  private visibleIds = new Set<string>();
-  private device: Device | null = null;
+  private context: LayerContext | null = null;
   private lastKey = '';
-  private destroyed = false;
 
   constructor(options: MvtOptions) {
     this.id = resolveLayerId(options, 'mvt-layer');
@@ -74,32 +69,31 @@ export class MvtLayer implements Layer {
       : undefined;
     this.minZoom = options.minZoom ?? 0;
     this.maxZoom = options.maxZoom ?? 20;
-    this.maxCacheSize = options.maxCacheSize ?? 64;
     this.options = options;
+    this.source = new TileSource({
+      maxCacheSize: options.maxCacheSize ?? 64,
+      cancelInvisibleRequests: true,
+      load: (id, signal) => this.loadTile(id, signal),
+      invalidate: () => this.context?.invalidate(),
+      onError: (id, error) => console.warn('[l7] MVT 瓦片加载失败:', id, error),
+    });
   }
 
-  build(device: Device): void {
-    this.device = device;
-    this.destroyed = false;
+  build(context: LayerContext): void {
+    this.context = context;
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
-    const device = this.device;
-    if (!device) return;
+    const context = this.context;
+    if (!context) return;
     const vp = viewport as RenderViewport;
     const tiles = vp.zoom < this.minZoom ? [] : visibleTiles(vp, this.maxZoom);
-    this.visibleIds = new Set(tiles.map(tileId));
-    for (const [id, controller] of this.inflight) {
-      if (!this.visibleIds.has(id)) {
-        controller.abort();
-        this.inflight.delete(id);
-      }
-    }
-    for (const tile of tiles) this.ensureTile(tile);
-    const key = tiles.map((tile) => `${tileId(tile)}:${this.cache.has(tileId(tile)) ? 1 : 0}`).join('|');
+    this.source.setVisible(tiles.map(tileId));
+    for (const tile of tiles) this.source.ensure(tileId(tile));
+    const key = tiles.map((tile) => `${tileId(tile)}:${this.source.has(tileId(tile)) ? 1 : 0}`).join('|');
     if (key !== this.lastKey) {
       this.lastKey = key;
-      this.syncChildren(device, tiles);
+      this.syncChildren({ ...context, viewport }, tiles);
     }
     for (const child of this.children) child.layer.draw(renderPass, viewport);
   }
@@ -123,48 +117,27 @@ export class MvtLayer implements Layer {
   }
 
   destroy(): void {
-    this.destroyed = true;
-    for (const controller of this.inflight.values()) controller.abort();
-    this.inflight.clear();
+    this.source.clear();
     this.destroyChildren();
-    this.cache.clear();
-    this.visibleIds.clear();
-    this.device = null;
-    this.needsRedraw = false;
+    this.context = null;
   }
 
-  private ensureTile(tile: Tile): void {
-    const id = tileId(tile);
-    if (this.cache.has(id) || this.inflight.has(id)) return;
-    const controller = new AbortController();
-    this.inflight.set(id, controller);
+  private async loadTile(id: string, signal: AbortSignal): Promise<MvtFeatureGroups> {
+    const tile = tileFromId(id);
     const url = this.template
       .replace('{z}', String(tile.z))
       .replace('{x}', String(tile.x))
       .replace('{y}', String(tile.y));
-    fetch(url, { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
-        return response.arrayBuffer();
-      })
-      .then((buffer) => {
-        if (this.destroyed) return;
-        this.cache.delete(id);
-        this.cache.set(id, decodeMvtTile(new Uint8Array(buffer), tile, this.sourceLayers));
-        this.evictCache();
-        this.needsRedraw = true;
-      })
-      .catch((error: unknown) => {
-        if (this.destroyed || (error instanceof DOMException && error.name === 'AbortError')) return;
-        console.warn('[l7] MVT 瓦片加载失败:', id, error);
-      })
-      .finally(() => this.inflight.delete(id));
+    const response = await fetch(url, { signal });
+    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+    const buffer = await response.arrayBuffer();
+    return decodeMvtTile(new Uint8Array(buffer), tile, this.sourceLayers);
   }
 
-  private syncChildren(device: Device, tiles: Tile[]): void {
+  private syncChildren(context: LayerContext, tiles: Tile[]): void {
     const groups: MvtFeatureGroups = { points: [], lines: [], polygons: [] };
     for (const tile of tiles) {
-      const value = this.getCachedTile(tileId(tile));
+      const value = this.source.get(tileId(tile));
       if (!value) continue;
       groups.points.push(...value.points);
       groups.lines.push(...value.lines);
@@ -172,13 +145,12 @@ export class MvtLayer implements Layer {
     }
     this.destroyChildren();
     let offset = 0;
-    offset = this.addPolygonChild(device, groups.polygons, offset);
-    offset = this.addLineChild(device, groups.lines, offset);
-    this.addPointChild(device, groups.points, offset);
-    this.evictCache();
+    offset = this.addPolygonChild(context, groups.polygons, offset);
+    offset = this.addLineChild(context, groups.lines, offset);
+    this.addPointChild(context, groups.points, offset);
   }
 
-  private addPolygonChild(device: Device, features: Feature[], offset: number): number {
+  private addPolygonChild(context: LayerContext, features: Feature[], offset: number): number {
     if (features.length === 0) return offset;
     const data = tableFromGeoJSON({ type: 'FeatureCollection', features });
     const layer = new PolygonLayer(data, {
@@ -186,12 +158,12 @@ export class MvtLayer implements Layer {
       pickable: this.pickable,
       getFillColor: this.options.getFillColor ?? '#6f8faf',
     });
-    layer.build(device);
+    layer.build(context);
     this.children.push({ layer, data, offset });
     return offset + data.length;
   }
 
-  private addLineChild(device: Device, features: Feature[], offset: number): number {
+  private addLineChild(context: LayerContext, features: Feature[], offset: number): number {
     if (features.length === 0) return offset;
     const data = tableFromGeoJSON({ type: 'FeatureCollection', features });
     const layer = new LineLayer(data, {
@@ -200,12 +172,12 @@ export class MvtLayer implements Layer {
       getWidth: this.options.getLineWidth ?? 1,
       getColor: this.options.getLineColor ?? '#667788',
     });
-    layer.build(device);
+    layer.build(context);
     this.children.push({ layer, data, offset });
     return offset + data.length;
   }
 
-  private addPointChild(device: Device, features: Feature[], offset: number): void {
+  private addPointChild(context: LayerContext, features: Feature[], offset: number): void {
     if (features.length === 0) return;
     const data = tableFromGeoJSON({ type: 'FeatureCollection', features });
     const layer = new PointLayer(data, {
@@ -214,7 +186,7 @@ export class MvtLayer implements Layer {
       getRadius: this.options.getPointRadius ?? 3,
       getFillColor: this.options.getPointColor ?? '#3873d9',
     });
-    layer.build(device);
+    layer.build(context);
     this.children.push({ layer, data, offset });
   }
 
@@ -223,19 +195,4 @@ export class MvtLayer implements Layer {
     this.children.length = 0;
   }
 
-  private getCachedTile(id: string): MvtFeatureGroups | undefined {
-    const value = this.cache.get(id);
-    if (!value) return undefined;
-    this.cache.delete(id);
-    this.cache.set(id, value);
-    return value;
-  }
-
-  private evictCache(): void {
-    while (this.cache.size > this.maxCacheSize) {
-      const oldest = [...this.cache.keys()].find((id) => !this.visibleIds.has(id));
-      if (!oldest) return;
-      this.cache.delete(oldest);
-    }
-  }
 }

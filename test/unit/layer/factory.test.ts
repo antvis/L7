@@ -105,7 +105,6 @@ describe('canonical LayerConfig factory', () => {
       },
     });
     expect(layer).toBeInstanceOf(WindLayer);
-    expect(layer.needsRedraw).toBe(true);
   });
 
   it('polygon / heatmap 使用无歧义 canonical type', async () => {
