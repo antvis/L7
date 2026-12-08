@@ -1,0 +1,26 @@
+package.json
+  s_21200eef814e82::t_5da7244bad08a0 3
+src/index.ts
+  s_21200eef814e82::t_5da7244bad08a0 1
+test/unit/index.test.ts
+  s_21200eef814e82::t_5da7244bad08a0 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bddbeb06f8493d914c71a8ea6af50a6fcaedcb1f",
+  "prompts": {},
+  "sessions": {
+    "s_21200eef814e82": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25396-aa88-7510-b7d6-daf63605eb9a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_5da7244bad08a0": 24
+  }
+}
