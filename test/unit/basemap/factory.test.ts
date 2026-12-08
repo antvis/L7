@@ -37,7 +37,7 @@ describe('底图实例形状判别', () => {
   });
 
   it('Mapbox GL 同族实例复用 MapLibreCameraProvider', async () => {
-    const mapbox = maplibreLike();
+    const mapbox = { ...maplibreLike(), getTilt: () => 0 };
     const resolved = await resolveBasemap({} as HTMLElement, mapbox);
 
     expect(resolved.instance).toBe(mapbox);
@@ -116,5 +116,90 @@ describe('统一相机', () => {
 
     expect(basemap.setZoomAndCenter).toHaveBeenCalledWith(9, [120, 30], true);
     expect(basemap.setRotation).toHaveBeenCalledWith(15, true);
+  });
+
+  it('同步百度相机并禁用程序化设置的动画', async () => {
+    const { getContainer, getCenter, getZoom } = amapLike();
+    const basemap = {
+      getContainer, getCenter, getZoom,
+      getHeading: () => -15,
+      getTilt: () => 20,
+      setCenter: vi.fn(), setZoom: vi.fn(), setHeading: vi.fn(), setTilt: vi.fn(),
+      addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    };
+    const { provider } = await resolveBasemap({} as HTMLElement, () => basemap);
+    const onChange = vi.fn();
+    provider.onCameraChange(onChange);
+    const update = basemap.addEventListener.mock.calls.find(([event]) => event === 'update')![1];
+    update();
+
+    expect(onChange).toHaveBeenCalledWith({ longitude: 0, latitude: 0, zoom: 1.25, bearing: 15, pitch: 20 });
+    provider.setCameraState?.({ zoom: 8, bearing: 30 });
+    expect(basemap.setZoom).toHaveBeenCalledWith(9.75, { noAnimation: true });
+    expect(basemap.setHeading).toHaveBeenCalledWith(330, { noAnimation: true });
+    provider.destroy?.();
+    expect(basemap.removeEventListener.mock.calls).toEqual(basemap.addEventListener.mock.calls);
+  });
+
+  it('使用腾讯相机的旋转方向和事件', async () => {
+    const basemap = {
+      ...amapLike(),
+      getRotation: () => 345,
+      projectToContainer: vi.fn(),
+      setCenter: vi.fn(), setZoom: vi.fn(), setRotation: vi.fn(), setPitch: vi.fn(),
+      on: vi.fn(), off: vi.fn(),
+    };
+    const { provider } = await resolveBasemap({} as HTMLElement, basemap);
+
+    expect(provider.getCameraState()).toMatchObject({ zoom: 2, bearing: 15 });
+    expect(basemap.on).toHaveBeenCalledWith('pan', expect.any(Function));
+    provider.setCameraState?.({ zoom: 8, bearing: 30 });
+    expect(basemap.setZoom).toHaveBeenCalledWith(9);
+    expect(basemap.setRotation).toHaveBeenCalledWith(330);
+    provider.destroy?.();
+    expect(basemap.off.mock.calls).toEqual(basemap.on.mock.calls);
+  });
+
+  it('同步 Google Maps 并移除 SDK 事件订阅', async () => {
+    const remove = vi.fn();
+    const setMap = vi.fn();
+    const overlay = {
+      setMap,
+      getProjection: () => ({
+        fromContainerPixelToLatLng: ({ x }: { x: number }) => ({
+          lng: () => 121 + (x - 400) * 360 / (512 * 2 ** 7.5),
+          lat: () => 31,
+        }),
+      }),
+    };
+    const container = {
+      ownerDocument: { defaultView: { google: { maps: {
+        OverlayView: function () { return overlay; },
+        Point: function (x: number, y: number) { return { x, y }; },
+      } } } },
+    } as unknown as HTMLElement;
+    const basemap = {
+      getDiv: () => container,
+      getCenter: () => ({ lng: () => 120, lat: () => 30 }),
+      getZoom: () => 9,
+      getHeading: () => undefined,
+      getTilt: () => undefined,
+      moveCamera: vi.fn(),
+      addListener: vi.fn(() => ({ remove })),
+    };
+    const { provider, instance } = await resolveBasemap({} as HTMLElement, async () => basemap);
+
+    expect(instance).toBe(basemap);
+    expect(provider.getCameraState()).toEqual({ longitude: 120, latitude: 30, zoom: 8, bearing: 0, pitch: 0 });
+    const viewport = provider.createViewport!(1600, 960, 2);
+    expect(viewport.zoom).toBeCloseTo(7.5);
+    const [x, y] = viewport.project([121, 31]);
+    expect(x).toBeCloseTo(800);
+    expect(y).toBeCloseTo(480);
+    provider.setCameraState?.({ latitude: 40, zoom: 10 });
+    expect(basemap.moveCamera).toHaveBeenCalledWith({ center: { lng: 120, lat: 40 }, zoom: 11 });
+    provider.destroy?.();
+    expect(setMap.mock.calls).toEqual([[basemap], [null]]);
+    expect(remove).toHaveBeenCalledTimes(basemap.addListener.mock.calls.length);
   });
 });

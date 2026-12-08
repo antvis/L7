@@ -57,6 +57,37 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'baidu-basic', category: 'basemap', size: [800, 480], background: '#eaecef',
+    requiresSameOrigin: true,
+    topic: { zh: '百度地图', en: 'Baidu Maps' },
+    copy: {
+      zh: ['百度地图 · 北京中轴线', '沿中轴线从景山看到永定门，叠加地标、文字标注和故宫范围示意。'],
+      en: ['Beijing’s Central Axis on Baidu Maps', 'Follow the Central Axis from Jingshan to Yongdingmen with labeled landmarks and a simplified Forbidden City footprint.'],
+    },
+  },
+  {
+    id: 'tencent-basic', category: 'basemap', size: [800, 480], background: '#e9f3ed',
+    requiresSameOrigin: true,
+    topic: { zh: '腾讯地图', en: 'Tencent Maps' },
+    copy: {
+      zh: ['腾讯地图 · 西湖双堤', '沿苏堤和白堤查看西湖两岸的景点，用颜色区分两条堤线。'],
+      en: ['West Lake’s causeways on Tencent Maps', 'Follow the Su and Bai causeways past labeled landmarks in Hangzhou’s West Lake.'],
+    },
+  },
+  {
+    id: 'google-maps-basic', category: 'basemap', size: [800, 480], background: '#203a40',
+    requiresSameOrigin: true,
+    topic: { zh: 'Google 地图', en: 'Google Maps' },
+    data: { sources: [
+      ['Golden Gate National Parks Conservancy · Battery Spencer', 'https://www.parksconservancy.org/trails/battery-spencer-trail'],
+      ['National Park Service · Fort Point', 'https://www.nps.gov/fopo/planyourvisit/directions.htm'],
+    ] },
+    copy: {
+      zh: ['Google 地图 · 金门海峡', '在卫星影像上查看金门大桥、南岸滨水路径和两岸观景点。'],
+      en: ['Golden Gate on Google Maps', 'Trace the bridge and southern waterfront on satellite imagery, with viewpoints labeled on both shores.'],
+    },
+  },
+  {
     id: 'maplibre-basic', category: 'basemap', size: [800, 480], background: '#e8f4f5',
     topic: { zh: 'MapLibre', en: 'MapLibre' },
     copy: {

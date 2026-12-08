@@ -4,7 +4,7 @@ L7 是 AntV 的 Web 地理空间可视化引擎。你可以用它在浏览器里
 
 - [**快速开始** 创建地图并绘制第一个点图层。](/documentation/quickstart/)
 - [**准备数据** 将带经纬度的表格整理为 GeoJSON。](/documentation/data/)
-- [**接入底图** 在 MapLibre、高德或天地图上叠加业务数据。](/documentation/basemaps/providers/)
+- [**接入底图** 在 MapLibre、高德、天地图、百度、腾讯或 Google 地图上叠加业务数据。](/documentation/basemaps/providers/)
 - [**选择图层** 查看支持的图层类型与对应的数据格式。](/documentation/layers/)
 
 ## 一张 L7 地图由什么组成

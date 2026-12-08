@@ -25,10 +25,6 @@ pnpm-lock.yaml
 /build
 /dist
 
-# examples build artifact
-/examples/node_modules
-/examples/dist
-
 # site build
 /site/dist
 /site/node_modules

@@ -1,7 +1,11 @@
 export const version = '3.0.0-alpha.0';
 
 export { Map } from './map';
+export { tdtStyle } from './basemap';
+export { tableFromGeoJSON } from './source';
+
 export type { MapOptions } from './map';
+
 export type {
   BuiltInControlButton,
   ControlButton,
@@ -21,12 +25,13 @@ export type {
   BasemapInstance,
   MapLibreInstance,
   GaodeInstance,
+  BaiduInstance,
+  TencentInstance,
+  GoogleInstance,
 } from './basemap';
-export { tdtStyle } from './basemap';
 export type { CameraProvider } from './basemap';
 export type { CameraState, Viewport } from './engine';
 export type { DataTable, FeatureCollection, Feature, Geometry, DataInput } from './source';
-export { tableFromGeoJSON } from './source';
 export type {
   Layer,
   PickInfo,

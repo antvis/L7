@@ -4,7 +4,7 @@ L7 is AntV’s geospatial visualization engine for the web. Use it to plot place
 
 - [**Quick start** Create a map and draw your first point layer.](/documentation/quickstart/)
 - [**Prepare data** Convert longitude and latitude columns to GeoJSON.](/documentation/data/)
-- [**Connect a basemap** Overlay data on MapLibre, AMap, or Tianditu.](/documentation/basemaps/providers/)
+- [**Connect a basemap** Overlay data on MapLibre, AMap, Tianditu, Baidu, Tencent, or Google Maps.](/documentation/basemaps/providers/)
 - [**Choose a layer** Find the layer types and the formats they accept.](/documentation/layers/)
 
 ## What goes into an L7 map

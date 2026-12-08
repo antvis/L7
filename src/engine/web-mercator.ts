@@ -15,7 +15,14 @@ export class WebMercatorViewport {
   private readonly camera: CameraState;
   private readonly viewport: MathViewport;
 
-  constructor(camera: CameraState, width: number, height: number, dpr = 1, readonly wrapLongitude = true) {
+  constructor(
+    camera: CameraState,
+    width: number,
+    height: number,
+    dpr = 1,
+    readonly wrapLongitude = true,
+    fovy?: number,
+  ) {
     this.camera = camera;
     this.width = width;
     this.height = height;
@@ -28,6 +35,7 @@ export class WebMercatorViewport {
       zoom: camera.zoom + Math.log2(dpr),
       bearing: camera.bearing,
       pitch: camera.pitch,
+      fovy,
     });
   }
 

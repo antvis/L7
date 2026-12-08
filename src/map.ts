@@ -51,7 +51,7 @@ export interface MapOptions {
   container?: string | HTMLElement;
   /**
    * 底图。推荐工厂形态：L7 把容器递给实例化过程，SDK 加载/密钥仪式全在用户侧，
-   * 构造签名差异（maplibre options 式 / 高德首参式）留在 lambda 内。
+   * 不同 SDK 的构造方法留在工厂内。
    * 亦接受已挂载的实例、CameraProvider 或 none / simple / globe 内置视图。
    */
   map?: MapInput;
@@ -89,10 +89,10 @@ export class Map {
     this.mapInput = options.map;
 
     // 容器解析：实例直传 → 从实例派生；其余形态（工厂/裸跑/Provider）→ 必须显式提供
-    const fromInstance = options.map ? isBasemapInstance(options.map) : false;
+    const basemap = options.map;
     let container: HTMLElement;
-    if (fromInstance) {
-      container = (options.map as { getContainer(): HTMLElement }).getContainer();
+    if (isBasemapInstance(basemap)) {
+      container = 'getContainer' in basemap ? basemap.getContainer() : basemap.getDiv();
       if (!(container instanceof HTMLElement)) {
         throw new Error('[l7] 底图实例的容器不可用');
       }
@@ -106,10 +106,9 @@ export class Map {
       container.style.position = 'relative';
     }
     const canvas = document.createElement('canvas');
-    // z-index 保证 overlay 盖在底图 canvas 之上（底图后插入 DOM，默认叠在上面）
+    // z-index 保证 overlay 盖在底图 canvas 之上
     canvas.style.cssText =
       'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;';
-    container.appendChild(canvas);
     this.canvas = canvas;
 
     // ownsProvider 由 init 的解析结果决定
@@ -287,6 +286,8 @@ export class Map {
       return;
     }
 
+    // 部分 SDK 初始化时会清空容器，在底图工厂完成后挂载画布。
+    this.container.appendChild(this.canvas);
     [this.canvas.width, this.canvas.height] = this.canvasSize();
     const renderer = await WebGLRenderer.create(this.canvas);
     if (this.destroyed) {

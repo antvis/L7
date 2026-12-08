@@ -3,4 +3,7 @@ export type { MapInput, BasemapFactory, NoneBasemap, StandaloneBasemap, BasemapI
 export { isBasemapInstance, resolveBasemap } from './factory';
 export type { MapLibreInstance } from './maplibre';
 export type { GaodeInstance } from './gaode';
+export type { BaiduInstance } from './baidu';
+export type { TencentInstance } from './tencent';
+export type { GoogleInstance } from './google';
 export { tdtStyle } from './tdt';
