@@ -7,6 +7,16 @@
 - If filtering yields zero features, hide the existing layer with `map.updateLayer(id, { visible: false })`. When data returns, await `map.setData(id, data)` and show it again. For a large vector dataset, consider simplifying it or serving pre-generated MVT tiles.
 - Use real URLs or put local assets in the application's static directory. Paths such as `/example-data/…` belong to the example site until those files are copied into the application. Verify CORS on remote data and HTTP Range support for partial COG reads. [Data formats](https://l7.antv.vision/documentation/data/formats/)
 
+## Register optional file loaders
+
+File parsers are optional peer dependencies. When layer data is one of these file URLs, include the matching install command and side-effect import before `map.addLayer`. Decoded and in-memory inputs do not need them.
+
+| File URL | Install | Import in the application entry |
+| --- | --- | --- |
+| COG, DEM COG | `npm install geotiff` | `import '@antv/l7/loaders/cog';` |
+| glTF, GLB | `npm install @loaders.gl/core @loaders.gl/gltf` | `import '@antv/l7/loaders/model';` |
+| PLY, LAS, LAZ | `npm install @loaders.gl/core @loaders.gl/las @loaders.gl/ply` | `import '@antv/l7/loaders/point-cloud';` |
+
 ### Plot points from parsed rows
 
 Run this with the `map` from the quick start. The sample rows represent parsed CSV records.

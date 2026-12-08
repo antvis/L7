@@ -45,6 +45,8 @@ await map.addLayer({ id: 'imagery-tiles', type: 'raster-tile', data: '/tiles/{z}
 
 `cog` accepts a WGS84 COG URL as `data`, for example `'/lake.tif'`. `maxSize` caps the long side of the decoded image at 2,048 pixels by default. If you have already decoded the image, pass `{ bounds, width, height, pixels }` with RGBA pixels in a `Uint8Array`. To build a mesh with elevations and apply an image as a texture, use a [terrain layer](/documentation/layers/3d/).
 
+Before using a COG URL, install `geotiff` and add `import '@antv/l7/loaders/cog';` once in the application entry. Decoded inputs do not need it. See [data formats](/documentation/data/formats/) for the complete dependency mapping.
+
 See [data formats](/documentation/data/formats/) for CORS and Range requirements when loading imagery or tiles.
 
 ```javascript
