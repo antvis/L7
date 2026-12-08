@@ -1,4 +1,5 @@
 import { Map } from '@antv/l7';
+import '@antv/l7/loaders/cog';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from MapLibre GL JS Add a COG raster source: https://maplibre.org/maplibre-gl-js/docs/examples/add-a-cog-raster-source/

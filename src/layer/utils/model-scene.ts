@@ -1,11 +1,10 @@
-import { load } from '@loaders.gl/core';
-import { GLTFLoader } from '@loaders.gl/gltf';
 import type { Device, RenderPass } from '@luma.gl/core';
 import { ModelNode, type Material } from '@luma.gl/engine';
 import { createScenegraphsFromGLTF, postProcessGLTF, type GLTFWithBuffers } from '@luma.gl/engine/gltf';
 import { Matrix4 } from '@math.gl/core/matrix';
 import { lngLatToWorld, MAX_LATITUDE } from '@math.gl/geospatial/web-mercator';
 import type { RenderViewport } from '../../engine';
+import { getLoaderRegistry } from '../../loader';
 import { globePosition } from '../../utils/viewport';
 import type { RGBA } from './attributes';
 import { OVER_BLEND } from './blend';
@@ -19,6 +18,12 @@ export interface ModelSceneOptions {
   animation?: string;
 }
 
+type LoadModel = (
+  url: string,
+  loader: unknown,
+  options: { core: { fetch: { signal?: AbortSignal } } },
+) => Promise<GLTFWithBuffers>;
+
 /** 将 luma.gl glTF 场景放入地图的投影视口。 */
 export async function loadModelScene(
   device: Device,
@@ -26,9 +31,17 @@ export async function loadModelScene(
   options: ModelSceneOptions,
   signal?: AbortSignal,
 ) {
-  const source = typeof input === 'string'
-    ? await load(input, GLTFLoader, { core: { fetch: { signal } } }) as GLTFWithBuffers
-    : modelDataToGLTF(input);
+  let source: GLTFWithBuffers;
+  if (typeof input === 'string') {
+    const dependencies = getLoaderRegistry().model;
+    if (!dependencies) {
+      throw new Error('[l7] 使用模型 URL 前请先 import "@antv/l7/loaders/model"');
+    }
+    const load = dependencies.load as LoadModel;
+    source = await load(input, dependencies.GLTFLoader, { core: { fetch: { signal } } });
+  } else {
+    source = modelDataToGLTF(input);
+  }
   signal?.throwIfAborted();
   const gltf = postProcessGLTF(source);
   const { animation } = options;

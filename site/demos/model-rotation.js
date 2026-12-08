@@ -1,4 +1,5 @@
 import { Map } from '@antv/l7';
+import '@antv/l7/loaders/model';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Khronos glTF Sample Assets, Avocado: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Avocado

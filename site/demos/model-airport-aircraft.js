@@ -1,4 +1,5 @@
 import { Map } from '@antv/l7';
+import '@antv/l7/loaders/model';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from deck.gl ScenegraphLayer: https://deck.gl/docs/api-reference/mesh-layers/scenegraph-layer. Boeing 747 by manilov.ap, CC BY 4.0.

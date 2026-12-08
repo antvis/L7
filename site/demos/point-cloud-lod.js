@@ -1,4 +1,5 @@
 import { Map } from '@antv/l7';
+import '@antv/l7/loaders/point-cloud';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({

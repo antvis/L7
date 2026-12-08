@@ -1,4 +1,5 @@
 import { Map } from '@antv/l7';
+import '@antv/l7/loaders/model';
 
 // 独立运行时请先加载高德 JS API，生产环境请切换为自己的 Key 和对应的安全配置。
 // Same geographic anchor and model placement as the layer demo in examples/.

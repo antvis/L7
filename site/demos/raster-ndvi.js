@@ -1,4 +1,5 @@
 import { Map } from '@antv/l7';
+import '@antv/l7/loaders/cog';
 
 // Landsat 8 sample from the L7 2.x NDVI example. Source bands contain digital numbers.
 // AMap.convertFrom with 'gps' gives the GCJ-02 center and bounds for this crop.

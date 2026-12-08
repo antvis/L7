@@ -41,7 +41,7 @@ const amapLoader = `
 
 export function createExampleDocument(
   source: string,
-  engine: string,
+  engines: Record<string, string>,
   run: number,
   { background, attribution, requiresAMap, assets = {} }: {
     background: string;
@@ -88,10 +88,11 @@ export function createExampleDocument(
       addEventListener('unhandledrejection', (event) => reportError(event.reason));
 
       const moduleUrl = (text) => URL.createObjectURL(new Blob([text], { type: 'text/javascript' }));
+      const engines = JSON.parse(${scriptString(JSON.stringify(engines))});
       const imports = document.createElement('script');
       imports.type = 'importmap';
       imports.textContent = JSON.stringify({ imports: {
-        '@antv/l7': moduleUrl(${scriptString(engine)}),
+        ...Object.fromEntries(Object.entries(engines).map(([name, text]) => [name, moduleUrl(text)])),
         'maplibre-gl': moduleUrl(${scriptString(mapLibreModule)}),
       } });
       document.head.append(imports);
