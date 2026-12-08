@@ -85,7 +85,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">L7 在底图容器上方绘制业务图层，并跟随底图的中心、缩放、旋转和俯仰。底图样式、密钥和 SDK 的生命周期由应用管理。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-天地图与高德">Mapbox GL、天地图与高德</a><a href="#mapbox-gl-js" class="docs-toc-nested">Mapbox GL JS</a><a href="#天地图" class="docs-toc-nested">天地图</a><a href="#高德地图" class="docs-toc-nested">高德地图</a><a href="#复用现有底图">复用现有底图</a></nav>
+        <nav aria-label="本页内容"><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-天地图与高德">Mapbox GL、天地图与高德</a><a href="#mapbox-gl-js" class="docs-toc-nested">Mapbox GL JS</a><a href="#天地图" class="docs-toc-nested">天地图</a><a href="#高德地图" class="docs-toc-nested">高德地图</a><a href="#百度-腾讯与-google-地图">百度、腾讯与 Google 地图</a><a href="#复用现有底图">复用现有底图</a></nav>
       </details>
       <article class="docs-prose"><h2 id="maplibre-gl"><a class="docs-heading-link" href="#maplibre-gl">MapLibre GL</a></h2><p>运行 <code>npm install maplibre-gl</code>。在<a href="/zh/documentation/quickstart/">快速开始</a>的容器里，用下列配置替换 <code>new Map(…)</code>。这里的工厂接收 L7 传入的容器并返回 SDK 实例。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
@@ -144,7 +144,37 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#24292E"> window.AMap.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">(container, {</span></span>
 <span class="line"><span style="color:#24292E">    center: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E">, viewMode: </span><span style="color:#032F62">'3D'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  }),</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="复用现有底图"><a class="docs-heading-link" href="#复用现有底图">复用现有底图</a></h2><p>已有挂载好的 SDK 地图时，直接写 <code>new Map({ map: existingMap })</code>，L7 会从实例获取容器。使用工厂时，等 <code>map.ready</code> 完成后可通过 <code>map.instance</code> 访问返回的底图实例。卸载整个地图时，先调用 <code>map.destroy()</code>，再按 SDK 的方法销毁底图。如果底图还需在页面上继续使用，只销毁 L7 即可。</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="百度-腾讯与-google-地图"><a class="docs-heading-link" href="#百度-腾讯与-google-地图">百度、腾讯与 Google 地图</a></h2><p>应用使用自己的浏览器 Key 加载 SDK，再从底图工厂返回已初始化的地图实例。叠加数据沿用底图的坐标基准。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>服务</th>
+<th>初始化</th>
+<th>图层坐标</th>
+<th>L7 缩放</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>百度地图 WebGL</td>
+<td><code>new BMapGL.Map(container)</code> 后调用 <code>centerAndZoom(new BMapGL.Point(lng, lat), zoom)</code>。见<a href="/zh/examples/baidu-basic/">北京中轴线</a>。</td>
+<td>BD-09</td>
+<td>SDK 缩放减 1.75</td>
+</tr>
+<tr>
+<td>腾讯地图 JavaScript API GL</td>
+<td><code>new TMap.Map(container, { center: new TMap.LatLng(lat, lng), zoom })</code>。见<a href="/zh/examples/tencent-basic/">西湖双堤</a>。</td>
+<td>GCJ-02</td>
+<td>SDK 缩放减 1</td>
+</tr>
+<tr>
+<td>Google Maps JavaScript API</td>
+<td><code>new google.maps.Map(container, { center: { lat, lng }, zoom })</code>。见<a href="/zh/examples/google-maps-basic/">金门海峡</a>。</td>
+<td>使用底图经纬度，示例使用 WGS84</td>
+<td>SDK 缩放减 1</td>
+</tr>
+</tbody></table>
+</div><p>旋转和俯仰取决于 SDK 的渲染模式。Google 示例使用俯视卫星影像，L7 图层跟随底图的缩放动画。</p>
+<h2 id="复用现有底图"><a class="docs-heading-link" href="#复用现有底图">复用现有底图</a></h2><p>已有挂载好的 SDK 地图时，直接写 <code>new Map({ map: existingMap })</code>，L7 会从实例获取容器。使用工厂时，等 <code>map.ready</code> 完成后可通过 <code>map.instance</code> 访问返回的底图实例。卸载整个地图时，先调用 <code>map.destroy()</code>，再按 SDK 的方法销毁底图。如果底图还需在页面上继续使用，只销毁 L7 即可。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ map: existingMap });</span></span>
 <span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p>相机接口参见 <a href="/zh/api/map/">Map API</a>和<a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a>。</p>
 <p>可运行的瓦片样式见 <a href="/zh/examples/xyz/">XYZ 栅格底图</a>。</p>
@@ -230,6 +260,18 @@ const map = new Map({
 });
 ```
 
+## 百度、腾讯与 Google 地图
+
+应用使用自己的浏览器 Key 加载 SDK，再从底图工厂返回已初始化的地图实例。叠加数据沿用底图的坐标基准。
+
+| 服务 | 初始化 | 图层坐标 | L7 缩放 |
+| --- | --- | --- | --- |
+| 百度地图 WebGL | `new BMapGL.Map(container)` 后调用 `centerAndZoom(new BMapGL.Point(lng, lat), zoom)`。见[北京中轴线](/examples/baidu-basic/)。 | BD-09 | SDK 缩放减 1.75 |
+| 腾讯地图 JavaScript API GL | `new TMap.Map(container, { center: new TMap.LatLng(lat, lng), zoom })`。见[西湖双堤](/examples/tencent-basic/)。 | GCJ-02 | SDK 缩放减 1 |
+| Google Maps JavaScript API | `new google.maps.Map(container, { center: { lat, lng }, zoom })`。见[金门海峡](/examples/google-maps-basic/)。 | 使用底图经纬度，示例使用 WGS84 | SDK 缩放减 1 |
+
+旋转和俯仰取决于 SDK 的渲染模式。Google 示例使用俯视卫星影像，L7 图层跟随底图的缩放动画。
+
 ## 复用现有底图
 
 已有挂载好的 SDK 地图时，直接写 `new Map({ map: existingMap })`，L7 会从实例获取容器。使用工厂时，等 `map.ready` 完成后可通过 `map.instance` 访问返回的底图实例。卸载整个地图时，先调用 `map.destroy()`，再按 SDK 的方法销毁底图。如果底图还需在页面上继续使用，只销毁 L7 即可。
@@ -246,7 +288,7 @@ await map.ready;
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-天地图与高德">Mapbox GL、天地图与高德</a><a href="#mapbox-gl-js" class="docs-toc-nested">Mapbox GL JS</a><a href="#天地图" class="docs-toc-nested">天地图</a><a href="#高德地图" class="docs-toc-nested">高德地图</a><a href="#复用现有底图">复用现有底图</a>
+        <a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-天地图与高德">Mapbox GL、天地图与高德</a><a href="#mapbox-gl-js" class="docs-toc-nested">Mapbox GL JS</a><a href="#天地图" class="docs-toc-nested">天地图</a><a href="#高德地图" class="docs-toc-nested">高德地图</a><a href="#百度-腾讯与-google-地图">百度、腾讯与 Google 地图</a><a href="#复用现有底图">复用现有底图</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>

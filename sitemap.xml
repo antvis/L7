@@ -37,6 +37,7 @@
   <url><loc>https://l7.antv.vision/examples/arcs/</loc></url>
   <url><loc>https://l7.antv.vision/examples/arrow-reuse-table/</loc></url>
   <url><loc>https://l7.antv.vision/examples/arrow-urban-labels/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/baidu-basic/</loc></url>
   <url><loc>https://l7.antv.vision/examples/basemap-none/</loc></url>
   <url><loc>https://l7.antv.vision/examples/bitmap-georeference/</loc></url>
   <url><loc>https://l7.antv.vision/examples/bitmap-opacity/</loc></url>
@@ -75,6 +76,7 @@
   <url><loc>https://l7.antv.vision/examples/geojson-multipolygon/</loc></url>
   <url><loc>https://l7.antv.vision/examples/geojson-url/</loc></url>
   <url><loc>https://l7.antv.vision/examples/globe/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/google-maps-basic/</loc></url>
   <url><loc>https://l7.antv.vision/examples/grid-city-population/</loc></url>
   <url><loc>https://l7.antv.vision/examples/grid-ports/</loc></url>
   <url><loc>https://l7.antv.vision/examples/heatmap-quake-frequency/</loc></url>
@@ -149,6 +151,7 @@
   <url><loc>https://l7.antv.vision/examples/style-ordinal-continent/</loc></url>
   <url><loc>https://l7.antv.vision/examples/style-sqrt-population/</loc></url>
   <url><loc>https://l7.antv.vision/examples/style-threshold-magnitude/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/tencent-basic/</loc></url>
   <url><loc>https://l7.antv.vision/examples/terrain-elevation-scale/</loc></url>
   <url><loc>https://l7.antv.vision/examples/terrain-relief-texture/</loc></url>
   <url><loc>https://l7.antv.vision/examples/text-airport-codes/</loc></url>
@@ -199,6 +202,7 @@
   <url><loc>https://l7.antv.vision/zh/examples/arcs/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/arrow-reuse-table/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/arrow-urban-labels/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/baidu-basic/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/basemap-none/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/bitmap-georeference/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/bitmap-opacity/</loc></url>
@@ -237,6 +241,7 @@
   <url><loc>https://l7.antv.vision/zh/examples/geojson-multipolygon/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/geojson-url/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/globe/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/google-maps-basic/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/grid-city-population/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/grid-ports/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/heatmap-quake-frequency/</loc></url>
@@ -311,6 +316,7 @@
   <url><loc>https://l7.antv.vision/zh/examples/style-ordinal-continent/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/style-sqrt-population/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/style-threshold-magnitude/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/tencent-basic/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/terrain-elevation-scale/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/terrain-relief-texture/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/text-airport-codes/</loc></url>
