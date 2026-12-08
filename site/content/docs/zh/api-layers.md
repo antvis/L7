@@ -121,12 +121,12 @@ const json = JSON.stringify(spec);
 
 | 成员 | 用法 |
 | --- | --- |
-| `build(device, signal?, viewport?)` | 分配 GPU 资源。可返回 Promise，使用 `signal` 中止资源加载。 |
+| `build(context, signal?)` | 使用 `context.device` 和 `context.viewport` 分配 GPU 资源。可返回 Promise，使用 `signal` 中止资源加载。 |
 | `draw(renderPass, viewport)` | 每次重绘时提交绘制。 |
 | `pick(pixel, viewport)` | 返回命中索引，无命中时返回 `null`。 |
 | `destroy()` | 释放图层资源。 |
 | `getFeatureProperties?(index)` | 为拾取结果提供派生属性。 |
-| `needsRedraw?` | 异步资源就绪后设为 `true`，由渲染循环消费。 |
+| `context.invalidate()` | 动画、数据或异步资源变化后请求下一帧。 |
 
 ```typescript
 import type { Layer } from '@antv/l7';

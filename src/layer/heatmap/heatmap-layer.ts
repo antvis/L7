@@ -2,7 +2,7 @@ import { Model } from '@luma.gl/engine';
 import type { Device, Framebuffer, RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { BaseLayerOptions, Layer } from '../layer';
+import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import { resolveFloats, type AccessorValue, type ColorValue } from '../utils';
 import { extractPositions } from '../utils';
 import {
@@ -100,7 +100,7 @@ export class HeatmapLayer implements Layer {
     this.colorizeFragment = buildColorizeFragment(options.colorRange ?? DEFAULT_RAMP);
   }
 
-  build(device: Device): void {
+  build({ device }: LayerContext): void {
     this.splatResources.destroy();
     this.targetResources.destroy();
     this.fbo = null;

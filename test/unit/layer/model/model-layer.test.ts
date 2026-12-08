@@ -97,7 +97,7 @@ describe('ModelLayer', () => {
       return true;
     });
     try {
-      await layer.build(device);
+      await layer.build({ device, viewport, invalidate: vi.fn() });
       const renderPass = device.beginRenderPass({});
       layer.draw(renderPass, viewport);
       renderPass.end();
@@ -124,13 +124,14 @@ describe('ModelLayer', () => {
         .toEqual([1, 0.5, 0.2, 1]);
       return true;
     });
+    const invalidate = vi.fn();
     try {
-      await layer.build(device);
+      await layer.build({ device, viewport, invalidate });
       const renderPass = device.beginRenderPass({});
       layer.draw(renderPass, viewport);
       renderPass.end();
       expect(draw).toHaveBeenCalledOnce();
-      expect(layer.needsRedraw).toBe(false);
+      expect(invalidate).not.toHaveBeenCalled();
     } finally {
       draw.mockRestore();
       layer.destroy();
@@ -159,9 +160,9 @@ describe('ModelLayer', () => {
       jointX.push((jointMatrix as Float32Array)[12]);
       return true;
     });
+    const invalidate = vi.fn();
     try {
-      await layer.build(device);
-      expect(layer.needsRedraw).toBe(true);
+      await layer.build({ device, viewport, invalidate });
       const renderPass = device.beginRenderPass({});
       for (const time of [1000, 1500, 2250]) {
         clock.mockReturnValue(time);
@@ -169,12 +170,12 @@ describe('ModelLayer', () => {
       }
       renderPass.end();
       expect(jointX).toEqual([0, 1, 0.5]);
+      expect(invalidate).toHaveBeenCalledTimes(3);
     } finally {
       clock.mockRestore();
       draw.mockRestore();
       layer.destroy();
       device.destroy();
     }
-    expect(layer.needsRedraw).toBe(false);
   });
 });

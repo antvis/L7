@@ -47,7 +47,7 @@ describe('PointCloudLayer', () => {
       return true;
     });
     try {
-      await layer.build(device);
+      await layer.build({ device, viewport, invalidate: vi.fn() });
       const renderPass = device.beginRenderPass({});
       layer.draw(renderPass, viewport);
       renderPass.end();

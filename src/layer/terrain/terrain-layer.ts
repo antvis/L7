@@ -1,7 +1,7 @@
 import { Model } from '@luma.gl/engine';
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
-import type { BaseLayerOptions, Layer } from '../layer';
+import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
   buildTerrainMesh,
   loadImage,
@@ -91,7 +91,7 @@ export class TerrainLayer implements Layer {
     this.color = [color[0], color[1], color[2], color[3] * resolveOpacity(options)];
   }
 
-  async build(device: Device, signal?: AbortSignal): Promise<void> {
+  async build({ device }: LayerContext, signal?: AbortSignal): Promise<void> {
     this.resources.destroy();
     const terrain =
       typeof this.input === 'string'

@@ -34,6 +34,7 @@ export type { CameraState, Viewport } from './engine';
 export type { DataTable, FeatureCollection, Feature, Geometry, DataInput } from './source';
 export type {
   Layer,
+  LayerContext,
   PickInfo,
   BaseLayerOptions,
   LayerDisplayOptions,

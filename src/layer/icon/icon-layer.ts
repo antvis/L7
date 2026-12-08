@@ -1,8 +1,8 @@
 import { Model } from '@luma.gl/engine';
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
+import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import {
   buildIconFrames,
   extractPositions,
@@ -116,7 +116,7 @@ export class IconLayer implements Layer {
   }
 
   /** 图标纹理异步加载，故 build 为异步（Map 会 await）。 */
-  async build(device: Device, signal?: AbortSignal): Promise<void> {
+  async build({ device }: LayerContext, signal?: AbortSignal): Promise<void> {
     if (this.positions.length === 0) return;
     this.resources.destroy();
     const img = await loadImage(this.atlas, signal);

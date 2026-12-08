@@ -1,5 +1,6 @@
 export type {
   Layer,
+  LayerContext,
   PickInfo,
   BaseLayerOptions,
   LayerDisplayOptions,

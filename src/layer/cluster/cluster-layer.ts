@@ -3,7 +3,7 @@ import type { Device, RenderPass } from '@luma.gl/core';
 import Supercluster from 'supercluster';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
+import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import {
   extractPositions,
   OVER_BLEND,
@@ -102,7 +102,7 @@ export class ClusterLayer implements Layer {
     this.applyClusters(0);
   }
 
-  build(device: Device): void {
+  build({ device }: LayerContext): void {
     this.modelResources.destroy();
     this.device = device;
     this.model = this.createModel(device);

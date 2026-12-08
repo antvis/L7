@@ -1,7 +1,7 @@
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { RenderPass } from '@luma.gl/core';
 import { Model } from '@luma.gl/engine';
 import type { Viewport } from '../../engine';
-import type { BaseLayerOptions, Layer } from '../layer';
+import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
   buildPointCloudAttributes,
   buildPointCloudChunks,
@@ -94,7 +94,7 @@ export class PointCloudLayer implements Layer {
     this.lod = options.lod ?? false;
   }
 
-  async build(device: Device, signal?: AbortSignal): Promise<void> {
+  async build({ device }: LayerContext, signal?: AbortSignal): Promise<void> {
     this.resources.destroy();
     const data = typeof this.input === 'string'
       ? await loadPointCloud(this.input, signal)

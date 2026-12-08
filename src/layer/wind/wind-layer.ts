@@ -1,8 +1,8 @@
-import { Buffer, type Device, type RenderPass } from '@luma.gl/core';
+import { Buffer, type RenderPass } from '@luma.gl/core';
 import { Model } from '@luma.gl/engine';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { BaseLayerOptions, Layer } from '../layer';
+import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
   extractPositions,
   OVER_BLEND,
@@ -109,7 +109,6 @@ export class WindLayer implements Layer {
   readonly pickable = false;
   onHover?: never;
   onClick?: never;
-  needsRedraw = true;
   private readonly field: WindField;
   private readonly positions: Float32Array;
   private readonly velocities: Float32Array;
@@ -127,6 +126,7 @@ export class WindLayer implements Layer {
   private velocityBuffer: Buffer | null = null;
   private opacityBuffer: Buffer | null = null;
   private model: Model | null = null;
+  private invalidate: () => void = () => {};
 
   constructor(data: DataTable, options: WindOptions = {}) {
     this.id = resolveLayerId(options, 'wind-layer');
@@ -161,7 +161,8 @@ export class WindLayer implements Layer {
     this.trailLength = options.trailLengthPixels ?? 12;
   }
 
-  build(device: Device): void {
+  build({ device, invalidate }: LayerContext): void {
+    this.invalidate = invalidate;
     this.resources.destroy();
     this.positionBuffer = this.resources.add(device.createBuffer({
       data: this.positions,
@@ -208,7 +209,7 @@ export class WindLayer implements Layer {
       u_trail_length: this.trailLength,
     };
     model.draw(renderPass);
-    this.needsRedraw = true;
+    this.invalidate();
   }
 
   pick(): number | null {
@@ -221,7 +222,7 @@ export class WindLayer implements Layer {
     this.positionBuffer = null;
     this.velocityBuffer = null;
     this.opacityBuffer = null;
-    this.needsRedraw = false;
+    this.invalidate = () => {};
   }
 
   private advance(now: number): void {

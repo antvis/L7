@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { NullDevice } from '@luma.gl/core/test-utils';
+import { describe, expect, it, vi } from 'vitest';
+import { WebMercatorViewport } from '../../../../src/engine';
 import { WindLayer } from '../../../../src/layer/wind/wind-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
 
@@ -29,12 +31,25 @@ const data = tableFromGeoJSON({
 });
 
 describe('WindLayer', () => {
-  it('默认读取 u/v 字段并持续请求重绘', () => {
+  it('默认读取 u/v 字段并通过 context 请求重绘', () => {
+    const device = new NullDevice({});
     const layer = new WindLayer(data);
+    const invalidate = vi.fn();
+    const viewport = new WebMercatorViewport(
+      { longitude: 116.5, latitude: 39.5, zoom: 5, bearing: 0, pitch: 0 },
+      640,
+      480,
+    );
     expect(layer.id).toBe('wind-layer');
     expect(layer.visible).toBe(true);
     expect(layer.pickable).toBe(false);
-    expect(layer.needsRedraw).toBe(true);
+    layer.build({ device, viewport, invalidate });
+    const renderPass = device.beginRenderPass({});
+    layer.draw(renderPass, viewport);
+    renderPass.end();
+    expect(invalidate).toHaveBeenCalledOnce();
+    layer.destroy();
+    device.destroy();
   });
 
   it('支持声明式粒子样式通道', () => {

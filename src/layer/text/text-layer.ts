@@ -1,8 +1,8 @@
 import { Model } from '@luma.gl/engine';
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import type { Layer, PickInfo, PickableLayerOptions } from '../layer';
+import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import {
   extractPositions,
   OVER_BLEND,
@@ -125,7 +125,7 @@ export class TextLayer implements Layer {
   }
 
   /** SDF 图集依赖 canvas 2D，故 build 为异步（Map 会 await）。 */
-  async build(device: Device): Promise<void> {
+  async build({ device }: LayerContext): Promise<void> {
     if (this.positions.length === 0) return;
     this.resources.destroy();
     const atlas = buildTextAtlas(this.charSet, {

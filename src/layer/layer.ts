@@ -2,6 +2,14 @@ import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../engine';
 import type { DataTable } from '../source';
 
+/** 图层构建时可用的运行时能力。 */
+export interface LayerContext {
+  readonly device: Device;
+  readonly viewport: Viewport;
+  /** 数据、动画或异步资源变化后请求下一帧。 */
+  invalidate(): void;
+}
+
 /** 拾取信息。 */
 export interface PickInfo {
   layer: Layer;
@@ -58,7 +66,7 @@ export interface Layer {
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   /** 异构资源（如图片纹理）的图层可为异步；Map 会 await。 */
-  build(device: Device, signal?: AbortSignal, viewport?: Viewport): void | Promise<void>;
+  build(context: LayerContext, signal?: AbortSignal): void | Promise<void>;
   draw(renderPass: RenderPass, viewport: Viewport): void;
   /** MaskLayer 裁剪目标；普通图层不实现。 */
   readonly maskTargets?: readonly string[];
@@ -70,10 +78,6 @@ export interface Layer {
   containsMaskPoint?(pixel: [number, number], viewport: Viewport): boolean;
   /** 返回命中要素索引；未命中返回 null */
   pick(pixel: [number, number], viewport: Viewport): number | null;
-  /**
-   * 请求重绘：异步资源（瓦片等）就绪时置位，Map 渲染循环消费后复位。
-   */
-  needsRedraw?: boolean;
   /**
    * 拾取要素的属性（PickInfo.properties 的来源）。
    * 聚合图层返回单元格统计；默认从 data 行取非几何属性。
