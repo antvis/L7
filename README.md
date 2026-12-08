@@ -161,7 +161,7 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 
 [Browse all live examples](https://l7.antv.vision/examples/) · [Migrate from L7 2.x](https://l7.antv.vision/documentation/migration/)
 
-## 🧩 Ecosystem
+## 🧩 Who uses L7?
 
 - [PrettyMaps](https://prettymaps.hust.cc/) — An online map-making tool.
 - [Ant Design Charts](https://github.com/ant-design/ant-design-charts) — A React chart library that uses L7 for maps.

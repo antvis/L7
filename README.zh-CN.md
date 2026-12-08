@@ -161,7 +161,7 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 
 [浏览全部在线示例](https://l7.antv.vision/zh/examples/) · [从 L7 2.x 迁移](https://l7.antv.vision/zh/documentation/migration/)
 
-## 🧩 生态周边
+## 🧩 谁在使用 L7？
 
 - [PrettyMaps](https://prettymaps.hust.cc/) — 在线地图制作工具。
 - [Ant Design Charts](https://github.com/ant-design/ant-design-charts) — React 图表库，使用 L7 实现地图可视化。
