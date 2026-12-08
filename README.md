@@ -147,8 +147,6 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 | Data source | glTF, GLB, and in-memory meshes | Supply a model URL or mesh data and a geographic anchor for `model`. |
 | Data source | PLY, LAS, LAZ, and in-memory point clouds | Supply a point cloud URL or point coordinates with optional colors, and a geographic anchor for `point-cloud`. |
 
-<a name="examples"></a>
-
 ## 🌍 Examples
 
 <table width="100%">
@@ -159,7 +157,11 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
   </tr>
 </table>
 
+<div align="center">
+
 [Browse all live examples](https://l7.antv.vision/examples/) · [Migrate from L7 2.x](https://l7.antv.vision/documentation/migration/)
+
+</div>
 
 ## 🧩 Who uses L7?
 

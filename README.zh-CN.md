@@ -147,8 +147,6 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 | 数据源 | glTF、GLB 与内存网格 | 为 `model` 提供模型 URL 或网格数据，并指定地理锚点。 |
 | 数据源 | PLY、LAS、LAZ 与内存点云 | 为 `point-cloud` 提供点云 URL 或点坐标及可选颜色，并指定地理锚点。 |
 
-<a name="examples"></a>
-
 ## 🌍 示例
 
 <table width="100%">
@@ -159,7 +157,11 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
   </tr>
 </table>
 
+<div align="center">
+
 [浏览全部在线示例](https://l7.antv.vision/zh/examples/) · [从 L7 2.x 迁移](https://l7.antv.vision/zh/documentation/migration/)
+
+</div>
 
 ## 🧩 谁在使用 L7？
 
