@@ -29,7 +29,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Landsat vegetation index and pixel query","item":"https://l7.antv.vision/examples/raster-ndvi/"}]}</script>
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/styles-DUFxotpM.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DppHPYFS.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-CP590N8J.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/styles-ChHtRjBm.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -299,6 +299,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             </div>
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
+import &#39;@antv/l7/loaders/cog&#39;;
 
 // Landsat 8 sample from the L7 2.x NDVI example. Source bands contain digital numbers.
 // AMap.convertFrom with &#39;gps&#39; gives the GCJ-02 center and bounds for this crop.
