@@ -1,0 +1,51 @@
+site/content/docs/zh/data-formats.md
+  s_db9d156790617f::t_ff19c9388f5bdd 22
+  s_db9d156790617f::t_5f3b5963e437d3 20-21,23-29
+skills/antv-l7/references/layers.md
+  s_db9d156790617f::t_5f3b5963e437d3 10-19
+skills/antv-l7/SKILL.md
+  s_db9d156790617f::t_72bc9dfc47580f 31
+  s_db9d156790617f::t_5f3b5963e437d3 32
+site/content/docs/en/data-formats.md
+  s_db9d156790617f::t_ff19c9388f5bdd 22
+  s_db9d156790617f::t_5f3b5963e437d3 20-21,23-29
+site/content/docs/zh/layers-imagery.md
+  s_db9d156790617f::t_72bc9dfc47580f 48
+  s_db9d156790617f::t_5f3b5963e437d3 49
+site/content/docs/zh/layers-3d.md
+  s_db9d156790617f::t_72bc9dfc47580f 28
+  s_db9d156790617f::t_5f3b5963e437d3 29,50-55
+  s_db9d156790617f::t_2a68434ad0e404 56
+site/content/docs/en/layers-3d.md
+  s_db9d156790617f::t_5f3b5963e437d3 29,50-55
+  s_db9d156790617f::t_72bc9dfc47580f 28
+  s_db9d156790617f::t_075b857253e8b1 56
+site/content/docs/en/layers-imagery.md
+  s_db9d156790617f::t_5f3b5963e437d3 49
+  s_db9d156790617f::t_72bc9dfc47580f 48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fc74691e049dccdcfa6dff5fa45ee9bbdc6063df",
+  "prompts": {},
+  "sessions": {
+    "s_db9d156790617f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25332-0fc0-7641-add1-e07e907648a1",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_00b100dfd7ddfd": 9,
+    "t_5b2eeafd79c142": 8,
+    "t_5e08bf7d18820d": 7,
+    "t_5f3b5963e437d3": 20,
+    "t_72bc9dfc47580f": 20,
+    "t_72fd6289e0f66e": 7,
+    "t_ff19c9388f5bdd": 20
+  }
+}
