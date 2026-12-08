@@ -99,6 +99,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>The example uses <code>points</code> from the <a href="/documentation/data/">GeoJSON guide</a>. Pitching the camera reveals the sides. Choose a height scale that fits your data.</p>
 <h2 id="terrain"><a class="docs-heading-link" href="#terrain">Terrain</a></h2><p><code>terrain</code> accepts a WGS84 elevation COG URL or <code>{ bounds, width, height, elevations }</code> as <code>data</code>. Supply <code>elevations</code> in meters, one row at a time from north to south and west to east within each row. The array has <code>width * height</code> values. <code>elevationScale</code> defaults to 1. <code>maxSize</code> defaults to 128 and caps the long side when sampling a COG.</p>
+<p>Before using a DEM COG URL, install <code>geotiff</code> and add <code>import &#39;@antv/l7/loaders/cog&#39;;</code> once in the application entry. In-memory elevation grids do not need it.</p>
 <p>Use <code>image</code> to drape imagery of the same area, or <code>color</code> for a solid mesh. The texture can be a URL or decoded <code>{ width, height, pixels }</code> RGBA data. Ordinary vector overlays keep their own coordinates and heights. See the <a href="/examples/terrain-relief-texture/">Alps terrain example</a>.</p>
 <p>These files are from the Alps terrain example.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -125,7 +126,13 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>pointSize</code> is the diameter, defaulting to 2 CSS pixels. <code>color</code> is used when no point colors are provided. <code>lod: true</code> draws fewer points at a distance.</td>
 </tr>
 </tbody></table>
-</div><p>For in-memory point clouds, flatten local east, north, and up meter offsets into XYZ <code>positions</code>. Optional <code>colors</code> contains per-point RGB or RGBA channels from 0 to 255. When loading a point-cloud file, L7 recenters XY on the file’s bounds and uses the lowest Z as the base. Use the geographic position of that local origin as <code>coordinates</code>. See <a href="/documentation/data/formats/">data formats</a> and the <a href="/api/layers/">layer API</a> for more about inputs.</p>
+</div><p>URL file inputs need the matching loader registered in the application entry:</p>
+<ul>
+<li>glTF and GLB: install <code>@loaders.gl/core</code> and <code>@loaders.gl/gltf</code>, then import <code>@antv/l7/loaders/model</code>.</li>
+<li>PLY, LAS, and LAZ: install <code>@loaders.gl/core</code>, <code>@loaders.gl/las</code>, and <code>@loaders.gl/ply</code>, then import <code>@antv/l7/loaders/point-cloud</code>.</li>
+</ul>
+<p>Triangle meshes and in-memory point clouds do not need these optional dependencies. See <a href="/documentation/data/formats/">data formats</a> for the complete mapping.</p>
+<p>For in-memory point clouds, flatten local east, north, and up meter offsets into XYZ <code>positions</code>. Optional <code>colors</code> contains per-point RGB or RGBA channels from 0 to 255. When loading a point-cloud file, L7 recenters XY on the file’s bounds and uses the lowest Z as the base. Use the geographic position of that local origin as <code>coordinates</code>. See <a href="/documentation/data/formats/">data formats</a> and the <a href="/api/layers/">layer API</a> for more about inputs.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'airplane'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'model'</span><span style="color:#24292E">,</span></span>
@@ -162,6 +169,8 @@ The example uses `points` from the [GeoJSON guide](/documentation/data/). Pitchi
 
 `terrain` accepts a WGS84 elevation COG URL or `{ bounds, width, height, elevations }` as `data`. Supply `elevations` in meters, one row at a time from north to south and west to east within each row. The array has `width * height` values. `elevationScale` defaults to 1. `maxSize` defaults to 128 and caps the long side when sampling a COG.
 
+Before using a DEM COG URL, install `geotiff` and add `import &#39;@antv/l7/loaders/cog&#39;;` once in the application entry. In-memory elevation grids do not need it.
+
 Use `image` to drape imagery of the same area, or `color` for a solid mesh. The texture can be a URL or decoded `{ width, height, pixels }` RGBA data. Ordinary vector overlays keep their own coordinates and heights. See the [Alps terrain example](/examples/terrain-relief-texture/).
 
 These files are from the Alps terrain example.
@@ -181,6 +190,13 @@ await map.addLayer({
 | --- | --- | --- |
 | `model` | glTF or GLB URL or a triangle mesh. `coordinates` is `[longitude, latitude, altitude?]`. | `scale` gives meters per model unit, optionally per axis. `rotation` gives local XYZ rotation in degrees. `animation` loops a named clip from the model. |
 | `point-cloud` | PLY, LAS, LAZ URL or `{ positions, colors? }`, with the same `coordinates` anchor. | `pointSize` is the diameter, defaulting to 2 CSS pixels. `color` is used when no point colors are provided. `lod: true` draws fewer points at a distance. |
+
+URL file inputs need the matching loader registered in the application entry:
+
+- glTF and GLB: install `@loaders.gl/core` and `@loaders.gl/gltf`, then import `@antv/l7/loaders/model`.
+- PLY, LAS, and LAZ: install `@loaders.gl/core`, `@loaders.gl/las`, and `@loaders.gl/ply`, then import `@antv/l7/loaders/point-cloud`.
+
+Triangle meshes and in-memory point clouds do not need these optional dependencies. See [data formats](/documentation/data/formats/) for the complete mapping.
 
 For in-memory point clouds, flatten local east, north, and up meter offsets into XYZ `positions`. Optional `colors` contains per-point RGB or RGBA channels from 0 to 255. When loading a point-cloud file, L7 recenters XY on the file’s bounds and uses the lowest Z as the base. Use the geographic position of that local origin as `coordinates`. See [data formats](/documentation/data/formats/) and the [layer API](/api/layers/) for more about inputs.
 

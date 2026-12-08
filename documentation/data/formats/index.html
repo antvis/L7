@@ -85,7 +85,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">Choose a <code>map.addLayer</code> type based on the input format. The sections below show required fields and a minimal example for each format.</p>
       <details class="docs-inline-toc">
         <summary>On this page</summary>
-        <nav aria-label="On this page"><a href="#choose-a-layer-by-format">Choose a layer by format</a><a href="#geojson" class="docs-toc-nested">GeoJSON</a><a href="#bitmap" class="docs-toc-nested">Bitmap</a><a href="#xyz" class="docs-toc-nested">XYZ</a><a href="#mvt" class="docs-toc-nested">MVT</a><a href="#cog" class="docs-toc-nested">COG</a><a href="#dem" class="docs-toc-nested">DEM</a><a href="#gltf-glb" class="docs-toc-nested">glTF / GLB</a><a href="#ply-las-laz" class="docs-toc-nested">PLY / LAS / LAZ</a><a href="#make-data-accessible-from-the-browser">Make data accessible from the browser</a></nav>
+        <nav aria-label="On this page"><a href="#choose-a-layer-by-format">Choose a layer by format</a><a href="#install-optional-file-loaders" class="docs-toc-nested">Install optional file loaders</a><a href="#geojson" class="docs-toc-nested">GeoJSON</a><a href="#bitmap" class="docs-toc-nested">Bitmap</a><a href="#xyz" class="docs-toc-nested">XYZ</a><a href="#mvt" class="docs-toc-nested">MVT</a><a href="#cog" class="docs-toc-nested">COG</a><a href="#dem" class="docs-toc-nested">DEM</a><a href="#gltf-glb" class="docs-toc-nested">glTF / GLB</a><a href="#ply-las-laz" class="docs-toc-nested">PLY / LAS / LAZ</a><a href="#make-data-accessible-from-the-browser">Make data accessible from the browser</a></nav>
       </details>
       <article class="docs-prose"><h2 id="choose-a-layer-by-format"><a class="docs-heading-link" href="#choose-a-layer-by-format">Choose a layer by format</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
@@ -137,7 +137,32 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </tbody></table>
 </div><p>The snippets use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>. Get <code>/example-data/</code> assets from the <a href="/examples/">examples</a> and replace <code>/tiles/</code> with your tile service. Use <a href="/api/map/#fitbounds"><code>fitBounds</code></a> or <a href="/api/map/#setcenter"><code>setCenter</code></a> to view the loaded data.</p>
-<h3 id="geojson"><a class="docs-heading-link" href="#geojson">GeoJSON</a></h3><p><code>data</code> accepts a GeoJSON object, URL, UTF-8 bytes, or <code>DataTable</code>. Use <code>point</code>, <code>line</code>, or <code>polygon</code> depending on the geometry. Match the input geometry to the layer.</p>
+<h3 id="install-optional-file-loaders"><a class="docs-heading-link" href="#install-optional-file-loaders">Install optional file loaders</a></h3><p>File parsers for COG, DEM COG, models, and point clouds are not included in the main L7 entry or standalone UMD bundle. In npm projects, when <code>data</code> is a file URL, install the matching optional peer dependencies and import the registration entry once before adding the layer. Standalone UMD applications can instead pass decoded or in-memory inputs, which do not need these dependencies.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>File URL</th>
+<th>Install</th>
+<th>Import in the application entry</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>COG, DEM COG</td>
+<td><code>npm install geotiff</code></td>
+<td><code>import &#39;@antv/l7/loaders/cog&#39;;</code></td>
+</tr>
+<tr>
+<td>glTF, GLB</td>
+<td><code>npm install @loaders.gl/core @loaders.gl/gltf</code></td>
+<td><code>import &#39;@antv/l7/loaders/model&#39;;</code></td>
+</tr>
+<tr>
+<td>PLY, LAS, LAZ</td>
+<td><code>npm install @loaders.gl/core @loaders.gl/las @loaders.gl/ply</code></td>
+<td><code>import &#39;@antv/l7/loaders/point-cloud&#39;;</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="geojson"><a class="docs-heading-link" href="#geojson">GeoJSON</a></h3><p><code>data</code> accepts a GeoJSON object, URL, UTF-8 bytes, or <code>DataTable</code>. Use <code>point</code>, <code>line</code>, or <code>polygon</code> depending on the geometry. Match the input geometry to the layer.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
@@ -202,6 +227,16 @@ Choose a `map.addLayer` type based on the input format. The sections below show 
 | [PLY / LAS / LAZ](#ply-las-laz) | Point cloud | [`point-cloud`](/api/layer-types/#point-cloud) |
 
 The snippets use `map` from the [quick start](/documentation/quickstart/). Get `/example-data/` assets from the [examples](/examples/) and replace `/tiles/` with your tile service. Use [`fitBounds`](/api/map/#fitbounds) or [`setCenter`](/api/map/#setcenter) to view the loaded data.
+
+### Install optional file loaders
+
+File parsers for COG, DEM COG, models, and point clouds are not included in the main L7 entry or standalone UMD bundle. In npm projects, when `data` is a file URL, install the matching optional peer dependencies and import the registration entry once before adding the layer. Standalone UMD applications can instead pass decoded or in-memory inputs, which do not need these dependencies.
+
+| File URL | Install | Import in the application entry |
+| --- | --- | --- |
+| COG, DEM COG | `npm install geotiff` | `import &#39;@antv/l7/loaders/cog&#39;;` |
+| glTF, GLB | `npm install @loaders.gl/core @loaders.gl/gltf` | `import &#39;@antv/l7/loaders/model&#39;;` |
+| PLY, LAS, LAZ | `npm install @loaders.gl/core @loaders.gl/las @loaders.gl/ply` | `import &#39;@antv/l7/loaders/point-cloud&#39;;` |
 
 ### GeoJSON
 
@@ -309,7 +344,7 @@ If a GeoJSON file takes too long to download or parse, simplify the geometry, sp
     <aside class="docs-toc">
       <nav aria-label="On this page">
         <p><span aria-hidden="true">≡</span> On this page</p>
-        <a href="#choose-a-layer-by-format">Choose a layer by format</a><a href="#geojson" class="docs-toc-nested">GeoJSON</a><a href="#bitmap" class="docs-toc-nested">Bitmap</a><a href="#xyz" class="docs-toc-nested">XYZ</a><a href="#mvt" class="docs-toc-nested">MVT</a><a href="#cog" class="docs-toc-nested">COG</a><a href="#dem" class="docs-toc-nested">DEM</a><a href="#gltf-glb" class="docs-toc-nested">glTF / GLB</a><a href="#ply-las-laz" class="docs-toc-nested">PLY / LAS / LAZ</a><a href="#make-data-accessible-from-the-browser">Make data accessible from the browser</a>
+        <a href="#choose-a-layer-by-format">Choose a layer by format</a><a href="#install-optional-file-loaders" class="docs-toc-nested">Install optional file loaders</a><a href="#geojson" class="docs-toc-nested">GeoJSON</a><a href="#bitmap" class="docs-toc-nested">Bitmap</a><a href="#xyz" class="docs-toc-nested">XYZ</a><a href="#mvt" class="docs-toc-nested">MVT</a><a href="#cog" class="docs-toc-nested">COG</a><a href="#dem" class="docs-toc-nested">DEM</a><a href="#gltf-glb" class="docs-toc-nested">glTF / GLB</a><a href="#ply-las-laz" class="docs-toc-nested">PLY / LAS / LAZ</a><a href="#make-data-accessible-from-the-browser">Make data accessible from the browser</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
     </aside>

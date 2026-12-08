@@ -85,7 +85,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">按输入格式选择 <code>map.addLayer</code> 的 <code>type</code>。每种输入需要的字段和最小示例如下。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#按格式选图层">按格式选图层</a><a href="#geojson" class="docs-toc-nested">GeoJSON</a><a href="#bitmap" class="docs-toc-nested">Bitmap</a><a href="#xyz" class="docs-toc-nested">XYZ</a><a href="#mvt" class="docs-toc-nested">MVT</a><a href="#cog" class="docs-toc-nested">COG</a><a href="#dem" class="docs-toc-nested">DEM</a><a href="#gltf-glb" class="docs-toc-nested">glTF / GLB</a><a href="#ply-las-laz" class="docs-toc-nested">PLY / LAS / LAZ</a><a href="#准备可访问的数据地址">准备可访问的数据地址</a></nav>
+        <nav aria-label="本页内容"><a href="#按格式选图层">按格式选图层</a><a href="#安装可选文件-loader" class="docs-toc-nested">安装可选文件 Loader</a><a href="#geojson" class="docs-toc-nested">GeoJSON</a><a href="#bitmap" class="docs-toc-nested">Bitmap</a><a href="#xyz" class="docs-toc-nested">XYZ</a><a href="#mvt" class="docs-toc-nested">MVT</a><a href="#cog" class="docs-toc-nested">COG</a><a href="#dem" class="docs-toc-nested">DEM</a><a href="#gltf-glb" class="docs-toc-nested">glTF / GLB</a><a href="#ply-las-laz" class="docs-toc-nested">PLY / LAS / LAZ</a><a href="#准备可访问的数据地址">准备可访问的数据地址</a></nav>
       </details>
       <article class="docs-prose"><h2 id="按格式选图层"><a class="docs-heading-link" href="#按格式选图层">按格式选图层</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
@@ -137,7 +137,32 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </tbody></table>
 </div><p>代码中的 <code>map</code> 来自<a href="/zh/documentation/quickstart/">快速开始</a>。<code>/example-data/</code> 文件可从<a href="/zh/examples/">示例站</a>获取，<code>/tiles/</code> 模板换成实际服务。加载后可用 <a href="/zh/api/map/#fitbounds"><code>fitBounds</code></a> 或 <a href="/zh/api/map/#setcenter"><code>setCenter</code></a> 对准数据。</p>
-<h3 id="geojson"><a class="docs-heading-link" href="#geojson">GeoJSON</a></h3><p><code>data</code> 接收 GeoJSON 对象、URL、UTF-8 字节或 <code>DataTable</code>。点用 <code>point</code>，线用 <code>line</code>，面用 <code>polygon</code>。输入的几何和图层必须匹配。</p>
+<h3 id="安装可选文件-loader"><a class="docs-heading-link" href="#安装可选文件-loader">安装可选文件 Loader</a></h3><p>COG、DEM COG、模型和点云的文件解析器不包含在 L7 主入口和独立 UMD 中。npm 项目的 <code>data</code> 使用文件 URL 时，需要安装对应的可选 peer dependency，并在添加图层前导入一次注册入口。直接使用 UMD 时可改为传入已解码或内存数据，这些输入不需要额外依赖。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件 URL</th>
+<th>安装依赖</th>
+<th>应用入口导入</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>COG、DEM COG</td>
+<td><code>npm install geotiff</code></td>
+<td><code>import &#39;@antv/l7/loaders/cog&#39;;</code></td>
+</tr>
+<tr>
+<td>glTF、GLB</td>
+<td><code>npm install @loaders.gl/core @loaders.gl/gltf</code></td>
+<td><code>import &#39;@antv/l7/loaders/model&#39;;</code></td>
+</tr>
+<tr>
+<td>PLY、LAS、LAZ</td>
+<td><code>npm install @loaders.gl/core @loaders.gl/las @loaders.gl/ply</code></td>
+<td><code>import &#39;@antv/l7/loaders/point-cloud&#39;;</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="geojson"><a class="docs-heading-link" href="#geojson">GeoJSON</a></h3><p><code>data</code> 接收 GeoJSON 对象、URL、UTF-8 字节或 <code>DataTable</code>。点用 <code>point</code>，线用 <code>line</code>，面用 <code>polygon</code>。输入的几何和图层必须匹配。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
@@ -202,6 +227,16 @@ gtag('config', 'G-VNKSY21YXT');</script>
 | [PLY / LAS / LAZ](#ply-las-laz) | 点云 | [`point-cloud`](/api/layer-types/#point-cloud) |
 
 代码中的 `map` 来自[快速开始](/documentation/quickstart/)。`/example-data/` 文件可从[示例站](/examples/)获取，`/tiles/` 模板换成实际服务。加载后可用 [`fitBounds`](/api/map/#fitbounds) 或 [`setCenter`](/api/map/#setcenter) 对准数据。
+
+### 安装可选文件 Loader
+
+COG、DEM COG、模型和点云的文件解析器不包含在 L7 主入口和独立 UMD 中。npm 项目的 `data` 使用文件 URL 时，需要安装对应的可选 peer dependency，并在添加图层前导入一次注册入口。直接使用 UMD 时可改为传入已解码或内存数据，这些输入不需要额外依赖。
+
+| 文件 URL | 安装依赖 | 应用入口导入 |
+| --- | --- | --- |
+| COG、DEM COG | `npm install geotiff` | `import &#39;@antv/l7/loaders/cog&#39;;` |
+| glTF、GLB | `npm install @loaders.gl/core @loaders.gl/gltf` | `import &#39;@antv/l7/loaders/model&#39;;` |
+| PLY、LAS、LAZ | `npm install @loaders.gl/core @loaders.gl/las @loaders.gl/ply` | `import &#39;@antv/l7/loaders/point-cloud&#39;;` |
 
 ### GeoJSON
 
@@ -309,7 +344,7 @@ await map.addLayer({
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#按格式选图层">按格式选图层</a><a href="#geojson" class="docs-toc-nested">GeoJSON</a><a href="#bitmap" class="docs-toc-nested">Bitmap</a><a href="#xyz" class="docs-toc-nested">XYZ</a><a href="#mvt" class="docs-toc-nested">MVT</a><a href="#cog" class="docs-toc-nested">COG</a><a href="#dem" class="docs-toc-nested">DEM</a><a href="#gltf-glb" class="docs-toc-nested">glTF / GLB</a><a href="#ply-las-laz" class="docs-toc-nested">PLY / LAS / LAZ</a><a href="#准备可访问的数据地址">准备可访问的数据地址</a>
+        <a href="#按格式选图层">按格式选图层</a><a href="#安装可选文件-loader" class="docs-toc-nested">安装可选文件 Loader</a><a href="#geojson" class="docs-toc-nested">GeoJSON</a><a href="#bitmap" class="docs-toc-nested">Bitmap</a><a href="#xyz" class="docs-toc-nested">XYZ</a><a href="#mvt" class="docs-toc-nested">MVT</a><a href="#cog" class="docs-toc-nested">COG</a><a href="#dem" class="docs-toc-nested">DEM</a><a href="#gltf-glb" class="docs-toc-nested">glTF / GLB</a><a href="#ply-las-laz" class="docs-toc-nested">PLY / LAS / LAZ</a><a href="#准备可访问的数据地址">准备可访问的数据地址</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>
