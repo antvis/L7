@@ -78,13 +78,10 @@ export const additionalExamples = [
     id: 'google-maps-basic', category: 'basemap', size: [800, 480], background: '#203a40',
     requiresSameOrigin: true,
     topic: { zh: 'Google 地图', en: 'Google Maps' },
-    data: { sources: [
-      ['Golden Gate National Parks Conservancy · Battery Spencer', 'https://www.parksconservancy.org/trails/battery-spencer-trail'],
-      ['National Park Service · Fort Point', 'https://www.nps.gov/fopo/planyourvisit/directions.htm'],
-    ] },
+    data: { sources: [['National Park Service · Fort Point', 'https://www.nps.gov/fopo/planyourvisit/directions.htm']] },
     copy: {
-      zh: ['Google 地图 · 金门海峡', '在卫星影像上查看金门大桥、南岸滨水路径和两岸观景点。'],
-      en: ['Golden Gate on Google Maps', 'Trace the bridge and southern waterfront on satellite imagery, with viewpoints labeled on both shores.'],
+      zh: ['Google 地图 · 金门海峡', '在卫星影像上查看金门大桥与南岸滨水步道，两段路线在南桥头相接。'],
+      en: ['Golden Gate on Google Maps', 'Trace the bridge and southern waterfront on satellite imagery, where the two paths meet at the south bridgehead.'],
     },
   },
   {
