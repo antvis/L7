@@ -25,6 +25,8 @@ The example uses `points` from the [GeoJSON guide](/documentation/data/). Pitchi
 
 `terrain` accepts a WGS84 elevation COG URL or `{ bounds, width, height, elevations }` as `data`. Supply `elevations` in meters, one row at a time from north to south and west to east within each row. The array has `width * height` values. `elevationScale` defaults to 1. `maxSize` defaults to 128 and caps the long side when sampling a COG.
 
+Before using a DEM COG URL, install `geotiff` and add `import '@antv/l7/loaders/cog';` once in the application entry. In-memory elevation grids do not need it.
+
 Use `image` to drape imagery of the same area, or `color` for a solid mesh. The texture can be a URL or decoded `{ width, height, pixels }` RGBA data. Ordinary vector overlays keep their own coordinates and heights. See the [Alps terrain example](/examples/terrain-relief-texture/).
 
 These files are from the Alps terrain example.
@@ -44,6 +46,13 @@ await map.addLayer({
 | --- | --- | --- |
 | `model` | glTF or GLB URL or a triangle mesh. `coordinates` is `[longitude, latitude, altitude?]`. | `scale` gives meters per model unit, optionally per axis. `rotation` gives local XYZ rotation in degrees. `animation` loops a named clip from the model. |
 | `point-cloud` | PLY, LAS, LAZ URL or `{ positions, colors? }`, with the same `coordinates` anchor. | `pointSize` is the diameter, defaulting to 2 CSS pixels. `color` is used when no point colors are provided. `lod: true` draws fewer points at a distance. |
+
+URL file inputs need the matching loader registered in the application entry:
+
+- glTF and GLB: install `@loaders.gl/core` and `@loaders.gl/gltf`, then import `@antv/l7/loaders/model`.
+- PLY, LAS, and LAZ: install `@loaders.gl/core`, `@loaders.gl/las`, and `@loaders.gl/ply`, then import `@antv/l7/loaders/point-cloud`.
+
+Triangle meshes and in-memory point clouds do not need these optional dependencies. See [data formats](/documentation/data/formats/) for the complete mapping.
 
 For in-memory point clouds, flatten local east, north, and up meter offsets into XYZ `positions`. Optional `colors` contains per-point RGB or RGBA channels from 0 to 255. When loading a point-cloud file, L7 recenters XY on the file’s bounds and uses the lowest Z as the base. Use the geographic position of that local origin as `coordinates`. See [data formats](/documentation/data/formats/) and the [layer API](/api/layers/) for more about inputs.
 

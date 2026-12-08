@@ -45,6 +45,8 @@ await map.addLayer({ id: 'imagery-tiles', type: 'raster-tile', data: '/tiles/{z}
 
 `cog` 的 `data` 可使用 WGS84 COG 地址，例如 `'/lake.tif'`。`maxSize` 将解码后的影像长边限制在指定尺寸内，默认 2048 像素。如果已经解码，也可传 `{ bounds, width, height, pixels }`，其中 `pixels` 是 `Uint8Array` 的 RGBA 像素。要用高程构建网格并贴图，请使用[地形图层](/documentation/layers/3d/)。
 
+使用 COG URL 前，安装 `geotiff`，并在应用入口执行一次 `import '@antv/l7/loaders/cog';`。传入已解码数据时不需要。完整依赖说明见[数据格式](/documentation/data/formats/)。
+
 浏览器访问瓦片和影像时的跨域和 Range 要求见[数据格式](/documentation/data/formats/)。
 
 ```javascript

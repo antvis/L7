@@ -17,6 +17,16 @@ Choose a `map.addLayer` type based on the input format. The sections below show 
 
 The snippets use `map` from the [quick start](/documentation/quickstart/). Get `/example-data/` assets from the [examples](/examples/) and replace `/tiles/` with your tile service. Use [`fitBounds`](/api/map/#fitbounds) or [`setCenter`](/api/map/#setcenter) to view the loaded data.
 
+### Install optional file loaders
+
+File parsers for COG, DEM COG, models, and point clouds are not included in the main L7 entry or standalone UMD bundle. In npm projects, when `data` is a file URL, install the matching optional peer dependencies and import the registration entry once before adding the layer. Standalone UMD applications can instead pass decoded or in-memory inputs, which do not need these dependencies.
+
+| File URL | Install | Import in the application entry |
+| --- | --- | --- |
+| COG, DEM COG | `npm install geotiff` | `import '@antv/l7/loaders/cog';` |
+| glTF, GLB | `npm install @loaders.gl/core @loaders.gl/gltf` | `import '@antv/l7/loaders/model';` |
+| PLY, LAS, LAZ | `npm install @loaders.gl/core @loaders.gl/las @loaders.gl/ply` | `import '@antv/l7/loaders/point-cloud';` |
+
 ### GeoJSON
 
 `data` accepts a GeoJSON object, URL, UTF-8 bytes, or `DataTable`. Use `point`, `line`, or `polygon` depending on the geometry. Match the input geometry to the layer.

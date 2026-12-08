@@ -17,6 +17,16 @@
 
 代码中的 `map` 来自[快速开始](/documentation/quickstart/)。`/example-data/` 文件可从[示例站](/examples/)获取，`/tiles/` 模板换成实际服务。加载后可用 [`fitBounds`](/api/map/#fitbounds) 或 [`setCenter`](/api/map/#setcenter) 对准数据。
 
+### 安装可选文件 Loader
+
+COG、DEM COG、模型和点云的文件解析器不包含在 L7 主入口和独立 UMD 中。npm 项目的 `data` 使用文件 URL 时，需要安装对应的可选 peer dependency，并在添加图层前导入一次注册入口。直接使用 UMD 时可改为传入已解码或内存数据，这些输入不需要额外依赖。
+
+| 文件 URL | 安装依赖 | 应用入口导入 |
+| --- | --- | --- |
+| COG、DEM COG | `npm install geotiff` | `import '@antv/l7/loaders/cog';` |
+| glTF、GLB | `npm install @loaders.gl/core @loaders.gl/gltf` | `import '@antv/l7/loaders/model';` |
+| PLY、LAS、LAZ | `npm install @loaders.gl/core @loaders.gl/las @loaders.gl/ply` | `import '@antv/l7/loaders/point-cloud';` |
+
 ### GeoJSON
 
 `data` 接收 GeoJSON 对象、URL、UTF-8 字节或 `DataTable`。点用 `point`，线用 `line`，面用 `polygon`。输入的几何和图层必须匹配。

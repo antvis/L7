@@ -28,6 +28,8 @@ To load the UMD bundle directly in a browser, place these scripts after the map 
 </script>
 ```
 
+Optional file parsers are not embedded in the UMD bundle. For npm-based code that passes a COG or DEM COG, glTF or GLB, or PLY, LAS, or LAZ URL to a layer, include the matching optional peer dependencies and side-effect loader import. Standalone UMD applications can use decoded or in-memory inputs instead. Use the mapping in [Data and layers](references/layers.md).
+
 ## Choose the view deliberately
 
 - Use a real basemap when the user expects roads, place names, imagery, or geographic context. Prefer the provider the user names and use supplied credentials without repeating them in generated explanations or logs.
