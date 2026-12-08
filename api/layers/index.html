@@ -172,8 +172,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>build(device, signal?, viewport?)</code></td>
-<td>Allocates GPU resources. May return a Promise. Use <code>signal</code> to cancel pending resource loads.</td>
+<td><code>build(context, signal?)</code></td>
+<td>Allocates GPU resources with <code>context.device</code> and <code>context.viewport</code>. May return a Promise. Use <code>signal</code> to cancel pending resource loads.</td>
 </tr>
 <tr>
 <td><code>draw(renderPass, viewport)</code></td>
@@ -192,8 +192,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Supplies derived attributes for a picked feature.</td>
 </tr>
 <tr>
-<td><code>needsRedraw?</code></td>
-<td>Set to <code>true</code> when async resources are ready. The render loop consumes it.</td>
+<td><code>context.invalidate()</code></td>
+<td>Requests a frame after animation, data, or asynchronous resources change.</td>
 </tr>
 </tbody></table>
 </div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#D73A49"> type</span><span style="color:#24292E"> { Layer } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
@@ -334,12 +334,12 @@ The `Layer` interface requires `id`, `visible`, `pickable`, and the methods belo
 
 | Member | Usage |
 | --- | --- |
-| `build(device, signal?, viewport?)` | Allocates GPU resources. May return a Promise. Use `signal` to cancel pending resource loads. |
+| `build(context, signal?)` | Allocates GPU resources with `context.device` and `context.viewport`. May return a Promise. Use `signal` to cancel pending resource loads. |
 | `draw(renderPass, viewport)` | Submits drawing commands on each redraw. |
 | `pick(pixel, viewport)` | Returns a hit index or `null`. |
 | `destroy()` | Releases layer resources. |
 | `getFeatureProperties?(index)` | Supplies derived attributes for a picked feature. |
-| `needsRedraw?` | Set to `true` when async resources are ready. The render loop consumes it. |
+| `context.invalidate()` | Requests a frame after animation, data, or asynchronous resources change. |
 
 ```typescript
 import type { Layer } from &#39;@antv/l7&#39;;
