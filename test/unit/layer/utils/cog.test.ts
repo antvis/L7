@@ -18,6 +18,7 @@ vi.mock('geotiff', () => ({
   })),
 }));
 
+import '../../../../src/loader/cog';
 import { loadCogImage, loadCogRaster, loadCogTerrain } from '../../../../src/layer/utils/cog';
 import { rasterValue, renderRaster } from '../../../../src/layer/utils/raster';
 

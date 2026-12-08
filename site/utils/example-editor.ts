@@ -102,7 +102,7 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
   });
 
   try {
-    const { engineSource } = await import('virtual:l7-example-engine');
+    const { engineSources } = await import('virtual:l7-example-engine');
     runButton.disabled = reset.disabled = false;
     let run = 0;
     const load = async () => {
@@ -114,7 +114,7 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
       try {
         const assets = await loadExampleAssets(source);
         if (request !== run) return;
-        const html = createExampleDocument(source, engineSource, request, { ...preview, assets });
+        const html = createExampleDocument(source, engineSources, request, { ...preview, assets });
         // AMap checks the page's origin. Only the checked-in demo may use the site's origin.
         const sameOrigin = preview.requiresAMap && source === original;
         if (frame.sandbox.contains('allow-same-origin') !== sameOrigin) {

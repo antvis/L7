@@ -1,4 +1,5 @@
 import { parseColor } from '../../utils/color';
+import { getLoaderRegistry } from '../../loader';
 import type { ColorValue } from './attributes';
 
 /** 单 buffer 点云数据：位置为锚点附近的东、北、上米制坐标。 */
@@ -106,19 +107,25 @@ interface PointCloudMesh {
   };
 }
 
+type LoadPointCloud = (
+  url: string,
+  loaders: unknown[],
+  options: { core: { worker: boolean; fetch: { signal?: AbortSignal } } },
+) => Promise<PointCloudMesh>;
+
 /** 浏览器中由 loaders.gl Worker 解析 PLY / LAS / LAZ。 */
 export async function loadPointCloud(
   url: string,
   signal?: AbortSignal,
 ): Promise<PointCloudData> {
-  const [{ load }, { LASLoader }, { PLYLoader }] = await Promise.all([
-    import('@loaders.gl/core'),
-    import('@loaders.gl/las'),
-    import('@loaders.gl/ply'),
-  ]);
-  const mesh = await load(url, [PLYLoader, LASLoader], {
+  const dependencies = getLoaderRegistry().pointCloud;
+  if (!dependencies) {
+    throw new Error('[l7] 使用点云 URL 前请先 import "@antv/l7/loaders/point-cloud"');
+  }
+  const load = dependencies.load as LoadPointCloud;
+  const mesh = await load(url, [dependencies.PLYLoader, dependencies.LASLoader], {
     core: { worker: true, fetch: { signal } },
-  }) as PointCloudMesh;
+  });
   const positions = mesh.attributes.POSITION?.value;
   if (!positions) throw new Error('[l7] 点云文件缺少 POSITION 属性');
   const bounds = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];

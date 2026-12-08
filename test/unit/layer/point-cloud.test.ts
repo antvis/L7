@@ -3,6 +3,7 @@ import { Model } from '@luma.gl/engine';
 import { describe, expect, it, vi } from 'vitest';
 import { WebMercatorViewport } from '../../../src/engine';
 import { PointCloudLayer } from '../../../src/layer/point-cloud';
+import '../../../src/loader/point-cloud';
 import {
   buildPointCloudAttributes,
   buildPointCloudChunks,

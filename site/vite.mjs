@@ -9,7 +9,13 @@ import { generateExamples } from './utils/example-pages.mjs';
 import { generateSiteSeo } from './utils/seo.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
-const l7Entry = resolve(root, 'node_modules/@antv/l7/src/index.ts');
+const l7Source = resolve(root, 'node_modules/@antv/l7/src');
+const l7Entries = {
+  '@antv/l7': resolve(l7Source, 'index.ts'),
+  '@antv/l7/loaders/cog': resolve(l7Source, 'loader/cog.ts'),
+  '@antv/l7/loaders/model': resolve(l7Source, 'loader/model.ts'),
+  '@antv/l7/loaders/point-cloud': resolve(l7Source, 'loader/point-cloud.ts'),
+};
 const host = '127.0.0.1';
 const docs = generateDocumentation(root);
 const examples = generateExamples(root);
@@ -47,17 +53,21 @@ const enginePlugin = {
   },
   async load(id) {
     if (id !== '\0' + engineId) return;
-    const { outputFiles } = await bundle({
-      entryPoints: [l7Entry],
-      bundle: true,
-      minify: true,
-      write: false,
-      format: 'esm',
-      target: 'es2022',
-      loader: { '.wasm': 'dataurl' },
-      logLevel: 'error',
-    });
-    return 'export const engineSource = ' + JSON.stringify(outputFiles[0].text);
+    const sources = {};
+    for (const [name, entry] of Object.entries(l7Entries)) {
+      const { outputFiles } = await bundle({
+        entryPoints: [entry],
+        bundle: true,
+        minify: true,
+        write: false,
+        format: 'esm',
+        target: 'es2022',
+        loader: { '.wasm': 'dataurl' },
+        logLevel: 'error',
+      });
+      sources[name] = outputFiles[0].text;
+    }
+    return 'export const engineSources = ' + JSON.stringify(sources);
   },
 };
 
@@ -87,7 +97,7 @@ const config = {
   plugins: [docs.plugin, examples.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin],
   server: { host },
   preview: { host },
-  resolve: { alias: { '@antv/l7': l7Entry } },
+  resolve: { alias: { '@antv/l7': l7Entries['@antv/l7'] } },
   build: { rollupOptions: { input: [...seo.input, ...docs.input, ...examples.input] } },
 };
 

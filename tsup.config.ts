@@ -1,7 +1,12 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-  entry: ['src/index.ts'],
+  entry: [
+    'src/index.ts',
+    'src/loader/cog.ts',
+    'src/loader/model.ts',
+    'src/loader/point-cloud.ts',
+  ],
   format: ['esm', 'cjs'],
   dts: true,
   sourcemap: true,

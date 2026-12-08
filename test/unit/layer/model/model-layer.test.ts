@@ -4,6 +4,7 @@ import { Matrix4 } from '@math.gl/core/matrix';
 import { describe, expect, it, vi } from 'vitest';
 import { WebMercatorViewport } from '../../../../src/engine';
 import { ModelLayer } from '../../../../src/layer/model';
+import '../../../../src/loader/model';
 
 const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 12, bearing: 0, pitch: 40 }, 640, 480);
 
