@@ -75,4 +75,4 @@ await map.addLayer({
 - Style mappings, layer updates, JSON configuration, and picking. [Styling and interaction](references/styling-and-interaction.md)
 - Controls, scale bars, popups, and component updates. [Map components](references/components.md)
 
-For exact option names, use the installed TypeScript declarations. In the L7 repo, see `src/index.ts` for public exports, `src/layer/factory.ts` for layer inputs, and `site/demos/` for runnable code. [API reference](https://l7.antv.vision/api/) · [Live examples](https://l7.antv.vision/examples/)
+For exact option names, use the installed TypeScript declarations. [API reference](https://l7.antv.vision/api/) · [Live examples](https://l7.antv.vision/examples/)

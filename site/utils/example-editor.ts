@@ -45,6 +45,7 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
     attribution: frame.dataset.attribution,
     requiresAMap: frame.hasAttribute('data-requires-amap'),
   };
+  const requiresSameOrigin = preview.requiresAMap || frame.hasAttribute('data-requires-same-origin');
   let view: EditorView | undefined;
   const currentSource = () => view?.state.doc.toString() ?? original;
 
@@ -115,8 +116,8 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
         const assets = await loadExampleAssets(source);
         if (request !== run) return;
         const html = createExampleDocument(source, engineSources, request, { ...preview, assets });
-        // AMap checks the page's origin. Only the checked-in demo may use the site's origin.
-        const sameOrigin = preview.requiresAMap && source === original;
+        // Some basemap SDKs check the page's origin. Only checked-in code may use the site's origin.
+        const sameOrigin = requiresSameOrigin && source === original;
         if (frame.sandbox.contains('allow-same-origin') !== sameOrigin) {
           const next = frame.cloneNode(false) as HTMLIFrameElement;
           next.sandbox.toggle('allow-same-origin', sameOrigin);

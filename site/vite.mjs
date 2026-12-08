@@ -9,6 +9,7 @@ import { generateExamples } from './utils/example-pages.mjs';
 import { generateSiteSeo } from './utils/seo.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
+const localL7Source = fileURLToPath(new URL('../src/', import.meta.url));
 const l7Source = resolve(root, 'node_modules/@antv/l7/src');
 const l7Entries = {
   '@antv/l7': resolve(l7Source, 'index.ts'),
@@ -48,6 +49,17 @@ gtag('config', '${analyticsId}');`,
 const engineId = 'virtual:l7-example-engine';
 const enginePlugin = {
   name: 'l7-example-engine',
+  configureServer(server) {
+    server.watcher.add(localL7Source);
+  },
+  handleHotUpdate({ file, server }) {
+    if (!file.startsWith(localL7Source)) return;
+    const engine = server.moduleGraph.getModuleById('\0' + engineId);
+    if (!engine) return;
+    server.moduleGraph.invalidateModule(engine);
+    server.ws.send({ type: 'full-reload' });
+    return [];
+  },
   resolveId(id) {
     if (id === engineId) return '\0' + id;
   },

@@ -8,7 +8,7 @@ npm run dev
 
 中文首页位于 `/zh/`，英文首页位于 `/`。`npm run check` 检查 TypeScript，`npm run build` 生成 `dist/`，`npm run preview` 预览构建产物。
 
-页面文案在 `content/index.ts`，共享页面结构在 `utils/`。首页使用当前仓库的 L7 3.0 渲染地图，引擎作为本地依赖安装在 `site/`，更新引擎源码后运行 `npm install` 重新安装。底图来自 [Natural Earth](https://www.naturalearthdata.com/)。
+页面文案在 `content/index.ts`，共享页面结构在 `utils/`。首页使用当前仓库的 L7 3.0 渲染地图，底图来自 [Natural Earth](https://www.naturalearthdata.com/)。开发服务会在仓库的 `src/` 改动时刷新案例页面。
 
 示例目录位于 `/examples/` 和 `/zh/examples/`。每个示例在两种语言下各有一个静态页面，例如 `/examples/arcs/` 和 `/zh/examples/arcs/`。页面 HTML 包含标题、描述和完整源码。
 
@@ -18,7 +18,7 @@ npm run dev
 
 在自己的 Vite 项目中，将示例保存为 JavaScript 入口模块，例如 `main.js`。在页面中提供有实际高度的 `#map` 容器，并安装已构建的 L7 3.0。使用 `maplibre-gl` 的案例还需要安装 MapLibre GL JS，并在入口导入 `maplibre-gl/dist/maplibre-gl.css`。若源码引用 `/example-data/` 或 `/world-land.geojson`，将相应文件放到项目的 `public/` 目录。数据来源及署名见 [案例数据](public/example-data/README.md)。
 
-中国视图使用高德或天地图，国际案例主要使用 [OpenFreeMap](https://openfreemap.org/)。站点使用 L7 2.x 的公开浏览器配置，在高德案例的预览 iframe 内预先加载 SDK。复制高德示例到自己的项目时，先用自己申请的 Key 和安全配置加载高德 JS API。天地图示例可直接替换代码中的 Key。Mapbox 案例通过表单接收公开 Token。复用底图时保留对应服务的署名。
+中国视图主要使用高德或天地图，国际案例主要使用 [OpenFreeMap](https://openfreemap.org/)。高德、百度、腾讯和 Google 底图案例使用 L7 2.x 的公开浏览器配置。官网在高德案例的预览 iframe 内预先加载 SDK，百度、腾讯和 Google 案例在源码中加载各自的 SDK。复制案例到自己的项目时使用自己申请的 Key。Mapbox 案例通过表单接收公开 Token。复用底图时保留对应服务的署名。
 
 浙江、杭州和西湖区的行政地图在详情页使用高德 JS API 的 `DistrictLayer.Province` 和街道底图，保留 SDK 显示的版权标识与审图号。部署到其他站点时使用该站点申请的 Key 和安全配置，并按部署用途确认授权。[高德 JS API 文档](https://lbs.amap.com/api/jsapi-v2/documentation#districtlayer) · [高德开放平台服务协议](https://lbs.amap.com/home/terms/)
 

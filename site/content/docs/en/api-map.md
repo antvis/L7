@@ -20,7 +20,7 @@ const map = new Map({
 });
 ```
 
-`StandaloneBasemap` supports `none`, `simple`, and `globe`, with `center`, `zoom`, `bearing`, and `pitch` options. `NoneBasemap` also accepts `wrapLongitude`, which defaults to `true`. A `BasemapFactory` receives the container and returns a `BasemapInstance` (`MapLibreInstance` or `GaodeInstance`) synchronously or asynchronously. See [basemap providers](/documentation/basemaps/providers/).
+`StandaloneBasemap` supports `none`, `simple`, and `globe`, with `center`, `zoom`, `bearing`, and `pitch` options. `NoneBasemap` also accepts `wrapLongitude`, which defaults to `true`. A `BasemapFactory` receives the container and returns a `BasemapInstance` synchronously or asynchronously. L7 accepts instances of MapLibre GL, Mapbox GL, AMap, Baidu Maps, Tencent Maps, and Google Maps. See [basemap providers](/documentation/basemaps/providers/).
 
 | API | Reference |
 | --- | --- |
@@ -79,7 +79,7 @@ map.destroy();
 
 `map.exportImage(): Promise<Blob>`
 
-Returns a PNG at device-pixel resolution, composited from the basemap canvas and visible layers. Wait for the basemap and tiles to load first. DOM controls and popups stay on the page. Mapbox GL requires `preserveDrawingBuffer`. AMap and custom camera providers need a readable canvas. See the [PNG export example](/examples/map-export-png/).
+Returns a PNG at device-pixel resolution, composited from the basemap canvas and visible layers. Export works with built-in views and basemaps that expose a readable canvas, such as MapLibre GL, Mapbox GL, and AMap. Wait for the basemap and tiles to load. Mapbox GL requires `preserveDrawingBuffer`. DOM controls and popups stay on the page. See the [PNG export example](/examples/map-export-png/).
 
 ```typescript
 const png = await map.exportImage();
@@ -134,7 +134,7 @@ map.setCenter([120.148, 30.249]);
 
 `map.getZoom(): number`
 
-Returns the L7 zoom level. The AMap SDK zoom is one level higher than the L7 value.
+Returns the L7 zoom level. See [basemap providers](/documentation/basemaps/providers/) for SDK zoom conversions.
 
 ```typescript
 const zoom = map.getZoom();

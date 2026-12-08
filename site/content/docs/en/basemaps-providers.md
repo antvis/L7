@@ -76,6 +76,18 @@ const map = new Map({
 });
 ```
 
+## Baidu, Tencent, and Google Maps
+
+Load the SDK with your browser key, then return an initialized map from the factory. Use the basemap’s coordinate system for overlay data.
+
+| Service | Initialization | Layer coordinates | L7 zoom |
+| --- | --- | --- | --- |
+| Baidu Maps WebGL | Create `new BMapGL.Map(container)`, then call `centerAndZoom(new BMapGL.Point(lng, lat), zoom)`. See [Beijing’s Central Axis](/examples/baidu-basic/). | BD-09 | SDK zoom minus 1.75 |
+| Tencent Maps JavaScript API GL | Use `new TMap.Map(container, { center: new TMap.LatLng(lat, lng), zoom })`. See [West Lake’s causeways](/examples/tencent-basic/). | GCJ-02 | SDK zoom minus 1 |
+| Google Maps JavaScript API | Use `new google.maps.Map(container, { center: { lat, lng }, zoom })`. See [Golden Gate](/examples/google-maps-basic/). | Follow the basemap coordinates. The example uses WGS84. | SDK zoom minus 1 |
+
+Bearing and pitch depend on the SDK’s rendering mode. The Google example uses top-down satellite imagery, and L7 layers follow the basemap’s zoom animation.
+
 ## Reuse an existing basemap
 
 If your SDK map is already mounted, use `new Map({ map: existingMap })`. L7 gets its container from the instance. With a factory, use `map.instance` after `map.ready` resolves to access the SDK map. When removing both maps, call `map.destroy()` first and then use the SDK’s teardown method. If the basemap should stay on the page, only destroy the L7 overlay.

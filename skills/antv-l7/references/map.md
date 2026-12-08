@@ -48,6 +48,9 @@ map.fitBounds([[2, 44], [16, 52]], { padding: 24 });
 - **Mapbox GL JS** uses the same factory pattern with `mapbox-gl`, its CSS, and your public access token and style.
 - **Tianditu** uses MapLibre with `style: tdtStyle(key, 'vector')` from `@antv/l7`. `image` and `terrain` are also supported presets.
 - **AMap** uses a factory returning `new AMap.Map(container, options)` after the app loads the SDK with its key and security settings. Align the overlay with the SDK's GCJ-02 coordinates for mainland China. An AMap SDK zoom of 12 corresponds to L7 zoom 11.
+- **Baidu Maps** uses `new BMapGL.Map(container)` followed by `centerAndZoom(new BMapGL.Point(lng, lat), zoom)`. Use BD-09 for overlays. L7 zoom is SDK zoom minus 1.75. [Beijing example](https://l7.antv.vision/examples/baidu-basic/)
+- **Tencent Maps** uses `new TMap.Map(container, { center: new TMap.LatLng(lat, lng), zoom })`. Use GCJ-02 for overlays. L7 zoom is SDK zoom minus 1. [West Lake example](https://l7.antv.vision/examples/tencent-basic/)
+- **Google Maps** uses `new google.maps.Map(container, { center: { lat, lng }, zoom })`. Match the basemap's coordinates. L7 zoom is SDK zoom minus 1. [Golden Gate example](https://l7.antv.vision/examples/google-maps-basic/)
 
 The application manages SDK credentials, attribution, and lifecycle. Access the SDK instance via `map.instance` after `await map.ready` if needed. When removing both maps, call `map.destroy()` first, then the SDK's teardown method. [Basemap providers](https://l7.antv.vision/documentation/basemaps/providers/)
 
@@ -84,7 +87,7 @@ Use the SDK's terminology when initializing its camera: AMap `rotation` correspo
 
 ### Keep coordinates aligned
 
-- Treat coordinates passed to an AMap basemap in mainland China as GCJ-02. Convert WGS84 source data once during data preparation before adding L7 layers; do not convert coordinates inside per-feature style accessors.
+- Match the provider's coordinate system. Convert source data once during preparation before adding L7 layers.
 - Do not convert local `simple` coordinates or blindly convert data outside mainland China. Record the coordinate system at the data boundary when the source is ambiguous.
 - If roads and labels look correct but every L7 feature has a similar offset, check the coordinate system before changing camera, bounds, or layer styles.
 
@@ -107,7 +110,7 @@ sdkMap?.destroy?.();
 - Within one provider, use the SDK's style API through `map.instance`; keep the L7 map and its layers mounted.
 - To change provider or built-in view, save camera state and serializable layer configurations, destroy both maps, create the new L7 map, then restore data and layers.
 - Reattach runtime callbacks, function accessors, typed arrays, and other `LayerConfig` values that are not JSON-safe.
-- A switch involving `simple` or AMap may also require coordinate conversion. Do not reuse geographic coordinates as planar XY or WGS84 as mainland GCJ-02.
+- Check coordinate compatibility when switching providers or moving between geographic and planar views.
 
 ### Diagnose basemap failures
 
@@ -115,7 +118,7 @@ sdkMap?.destroy?.();
 | --- | --- |
 | Entire map is blank | Container size, SDK load, credentials or allowed domain, then WebGL 2 |
 | Basemap is visible but L7 is missing | Rejected layer promise, nonempty compatible geometry, camera coverage, and layer zoom bounds |
-| Every overlay has a similar offset | WGS84 versus GCJ-02; do not compensate with camera changes |
+| Every overlay has a similar offset | Check WGS84, GCJ-02, or BD-09 alignment before changing the camera |
 | One style or imagery mode is blank | SDK style or tile-layer configuration, asset responses, and CORS |
 | Early maps work but later maps are blank | WebGL context exhaustion, maps left mounted, or incomplete SDK teardown |
 | Export omits the basemap | Canvas readability, tile CORS, load completion, and provider-specific drawing-buffer requirements |
@@ -125,4 +128,4 @@ sdkMap?.destroy?.();
 - Use `map.setCenter([lng, lat])` or `map.setCamera({ longitude, latitude, zoom, bearing, pitch })`. Pass `[[west, south], [east, north]]` and optional CSS-pixel `{ padding }` to `map.fitBounds`. In `simple`, use the corresponding XY pairs.
 - `map.project()` and `map.unproject()` use CSS pixels relative to the container. Handle `null`, for example when projecting a point behind the globe or unprojecting a pixel outside it.
 - In React or Vue, initialize in a mounted effect or lifecycle hook, reuse the map while data changes, and clean up on unmount. Guard async work against unmount or effect restart, including React Strict Mode. [React and Vue examples](https://l7.antv.vision/documentation/frameworks/)
-- For image export, wait for the basemap and tiles to load, then call `await map.exportImage()` for a PNG `Blob` of the basemap and visible L7 layers. Mapbox GL needs `preserveDrawingBuffer`, and external canvas contents must be readable. DOM controls and popups are outside the rendered canvas. [Map API](https://l7.antv.vision/api/map/)
+- `await map.exportImage()` returns a PNG `Blob` for a built-in view or a basemap with a readable canvas. Wait for tiles to load and enable `preserveDrawingBuffer` for Mapbox GL. [Map API](https://l7.antv.vision/api/map/)

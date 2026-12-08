@@ -11,6 +11,7 @@ export const exampleCategories = /** @type {const} */ (['scene', 'basemap', 'dat
  *   background: string,
  *   attribution?: string,
  *   requiresAMap?: boolean,
+ *   requiresSameOrigin?: boolean,
  *   allowDownloads?: boolean,
  *   topic?: { zh: string, en: string },
  *   data?: { sources: [string, string][], files?: string[] },

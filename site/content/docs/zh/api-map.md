@@ -20,7 +20,7 @@ const map = new Map({
 });
 ```
 
-`StandaloneBasemap` 支持 `none`、`simple` 和 `globe`，可设置 `center`、`zoom`、`bearing`、`pitch`。`NoneBasemap` 还可设置 `wrapLongitude`，默认 `true`。`BasemapFactory` 接收容器，可同步或异步返回 `BasemapInstance`（`MapLibreInstance` 或 `GaodeInstance`）。参见[底图接入](/documentation/basemaps/providers/)。
+`StandaloneBasemap` 支持 `none`、`simple` 和 `globe`，可设置 `center`、`zoom`、`bearing`、`pitch`。`NoneBasemap` 还可设置 `wrapLongitude`，默认 `true`。`BasemapFactory` 接收容器，可同步或异步返回 `BasemapInstance`。支持 MapLibre GL、Mapbox GL、高德、百度、腾讯和 Google 地图实例。参见[底图接入](/documentation/basemaps/providers/)。
 
 | API | 参考 |
 | --- | --- |
@@ -79,7 +79,7 @@ map.destroy();
 
 `map.exportImage(): Promise<Blob>`
 
-以设备像素分辨率导出 PNG，合成当前底图画布和可见图层。导出前等待底图和瓦片加载。DOM 控件与弹窗留在页面上。Mapbox GL 需启用 `preserveDrawingBuffer`，高德和自定义 `CameraProvider` 需提供可读取的画布。参见 [PNG 导出示例](/examples/map-export-png/)。
+以设备像素分辨率导出 PNG，合成当前底图画布和可见图层。支持 L7 内置视图和能提供可读画布的底图，例如 MapLibre GL、Mapbox GL 和高德。导出前等待底图和瓦片加载，Mapbox GL 需启用 `preserveDrawingBuffer`。DOM 控件与弹窗留在页面上。参见 [PNG 导出示例](/examples/map-export-png/)。
 
 ```typescript
 const png = await map.exportImage();
@@ -134,7 +134,7 @@ map.setCenter([120.148, 30.249]);
 
 `map.getZoom(): number`
 
-读取 L7 的缩放级别。高德 SDK 的级别比 L7 的级别大 1。
+读取 L7 的缩放级别。各服务的级别换算参见[底图接入](/documentation/basemaps/providers/)。
 
 ```typescript
 const zoom = map.getZoom();

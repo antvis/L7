@@ -76,6 +76,18 @@ const map = new Map({
 });
 ```
 
+## 百度、腾讯与 Google 地图
+
+应用使用自己的浏览器 Key 加载 SDK，再从底图工厂返回已初始化的地图实例。叠加数据沿用底图的坐标基准。
+
+| 服务 | 初始化 | 图层坐标 | L7 缩放 |
+| --- | --- | --- | --- |
+| 百度地图 WebGL | `new BMapGL.Map(container)` 后调用 `centerAndZoom(new BMapGL.Point(lng, lat), zoom)`。见[北京中轴线](/examples/baidu-basic/)。 | BD-09 | SDK 缩放减 1.75 |
+| 腾讯地图 JavaScript API GL | `new TMap.Map(container, { center: new TMap.LatLng(lat, lng), zoom })`。见[西湖双堤](/examples/tencent-basic/)。 | GCJ-02 | SDK 缩放减 1 |
+| Google Maps JavaScript API | `new google.maps.Map(container, { center: { lat, lng }, zoom })`。见[金门海峡](/examples/google-maps-basic/)。 | 使用底图经纬度，示例使用 WGS84 | SDK 缩放减 1 |
+
+旋转和俯仰取决于 SDK 的渲染模式。Google 示例使用俯视卫星影像，L7 图层跟随底图的缩放动画。
+
 ## 复用现有底图
 
 已有挂载好的 SDK 地图时，直接写 `new Map({ map: existingMap })`，L7 会从实例获取容器。使用工厂时，等 `map.ready` 完成后可通过 `map.instance` 访问返回的底图实例。卸载整个地图时，先调用 `map.destroy()`，再按 SDK 的方法销毁底图。如果底图还需在页面上继续使用，只销毁 L7 即可。

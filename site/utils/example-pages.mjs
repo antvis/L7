@@ -111,7 +111,7 @@ function detail(locale, example, source) {
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts${example.allowDownloads ? ' allow-downloads' : ''}" title="${title}" data-example-frame style="background-color: ${example.background}"${example.attribution ? ` data-attribution="${escapeHtml(example.attribution)}"` : ''}${example.requiresAMap ? ' data-requires-amap' : ''} tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts${example.allowDownloads ? ' allow-downloads' : ''}" title="${title}" data-example-frame style="background-color: ${example.background}"${example.attribution ? ` data-attribution="${escapeHtml(example.attribution)}"` : ''}${example.requiresAMap ? ' data-requires-amap' : ''}${example.requiresSameOrigin ? ' data-requires-same-origin' : ''} tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">${t.loading}</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>

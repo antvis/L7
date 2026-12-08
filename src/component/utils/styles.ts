@@ -1,5 +1,5 @@
 export const componentStyles = `
-.l7-ui { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+.l7-ui { position: absolute; inset: 0; z-index: 1001; overflow: hidden; pointer-events: none; }
 .l7-control-host { position: absolute; width: max-content; pointer-events: auto; }
 .l7-control-toolbar { display: flex; gap: 6px; }
 .l7-control-group, .l7-popup { border: 1px solid #d5dce4; border-radius: 5px; background: #fff; }
