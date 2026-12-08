@@ -94,7 +94,7 @@ await map.addLayer({
 });
 ```
 
-## 在 AI 中使用
+## 🤖 在 AI 中使用
 
 在项目目录安装 L7 3.x Skill。
 
@@ -104,7 +104,7 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 
 对编程智能体说“用 `$antv-l7` 绘制这份 GeoJSON，点击要素时显示弹窗”。
 
-## 功能清单
+## 📋 功能清单
 
 | 分类 | 名称 | 用途和说明 |
 | --- | --- | --- |
@@ -160,6 +160,12 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 </table>
 
 [浏览全部在线示例](https://l7.antv.vision/zh/examples/) · [从 L7 2.x 迁移](https://l7.antv.vision/zh/documentation/migration/)
+
+## 🧩 生态周边
+
+- [PrettyMaps](https://prettymaps.hust.cc/) — 在线地图制作工具。
+- [Ant Design Charts](https://github.com/ant-design/ant-design-charts) — React 图表库，使用 L7 实现地图可视化。
+- [DataEase](https://github.com/dataease/dataease) — 用于数据分析和制作仪表板的开源 BI 工具。
 
 ## ⚖️ 开源协议
 

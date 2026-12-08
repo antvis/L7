@@ -94,7 +94,7 @@ await map.addLayer({
 });
 ```
 
-## Using in AI
+## 🤖 Using in AI
 
 Install the L7 3.x skill in your project directory.
 
@@ -104,7 +104,7 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 
 Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a popup on click.”
 
-## Supported basemaps, layers, and data sources
+## 📋 Supported basemaps, layers, and data sources
 
 | Category | Name | Use and notes |
 | --- | --- | --- |
@@ -160,6 +160,12 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 </table>
 
 [Browse all live examples](https://l7.antv.vision/examples/) · [Migrate from L7 2.x](https://l7.antv.vision/documentation/migration/)
+
+## 🧩 Ecosystem
+
+- [PrettyMaps](https://prettymaps.hust.cc/) — An online map-making tool.
+- [Ant Design Charts](https://github.com/ant-design/ant-design-charts) — A React chart library that uses L7 for maps.
+- [DataEase](https://github.com/dataease/dataease) — An open-source BI tool for data analysis and dashboard creation.
 
 ## ⚖️ License
 
