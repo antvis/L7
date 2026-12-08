@@ -1,4 +1,4 @@
-export const version = '3.0.0-alpha.0';
+export const version = '3.0.0-alpha.1';
 
 export { Map } from './map';
 export { tdtStyle } from './basemap';
