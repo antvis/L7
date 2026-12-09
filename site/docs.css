@@ -304,6 +304,8 @@ SOFTWARE.
   overflow-x: auto;
   line-height: 1.85;
   font-size: 12px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   tab-size: 2;
 }
 .docs-code-block code {
