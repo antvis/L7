@@ -1,0 +1,3 @@
+# yaml-language-server: $schema=https://visualci.com/visualci.schema.json
+# How different a pixel may be before it counts as changed (0.1 is the usual setting for browser screenshots).
+threshold: 0.1
