@@ -77,6 +77,22 @@ export const exampleCatalog = [
     },
   },
   {
+    id: 'scene-germany-fuel-prices', category: 'scene', size: [800, 500], background: '#f7f8f5',
+    topic: { zh: '动态地图', en: 'Animated maps' },
+    data: {
+      sources: [
+        ['OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright'],
+        ['Postcode boundaries (2026.02)', 'https://github.com/yetzt/postleitzahlen/releases/tag/2026.02'],
+        openFreeMap,
+      ],
+      files: ['/example-data/germany-postal-regions.geojson', '/example-data/germany-fuel-prices.json'],
+    },
+    copy: {
+      zh: ['德国油价区域差异回放', '播放各两位邮编区的每日油价差异，点击分区查看当天相对全国均值的价差。油价为模拟数据。'],
+      en: ['Germany fuel price replay', 'Replay simulated daily fuel price differences by two-digit postal area. Select an area to compare its price with the national average.'],
+    },
+  },
+  {
     id: 'terrain-relief-texture', category: 'scene', size: [800, 500], background: '#14252d',
     topic: { zh: '三维地图与地球', en: '3D maps and globes' },
     data: { sources: [['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'], openFreeMap] },
