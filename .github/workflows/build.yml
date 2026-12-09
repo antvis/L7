@@ -9,7 +9,8 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Playwright's --with-deps names Ubuntu 24.04 packages, and a new OS changes the fonts in every screenshot.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
