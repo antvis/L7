@@ -31,6 +31,12 @@ export function setupScreenshotMatcher(): void {
       const baselinePath = resolve(baselineDirectory, name);
       mkdirSync(baselineDirectory, { recursive: true });
 
+      // CI saves every screenshot here for VisualCI, which shows the ones that changed.
+      if (process.env.VISUALCI_SCREENSHOTS) {
+        mkdirSync(process.env.VISUALCI_SCREENSHOTS, { recursive: true });
+        writeFileSync(resolve(process.env.VISUALCI_SCREENSHOTS, name), received);
+      }
+
       if (process.env.UPDATE_SCREENSHOTS === '1') {
         writeFileSync(baselinePath, received);
         return {

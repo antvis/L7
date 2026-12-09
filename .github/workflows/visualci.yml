@@ -1,10 +1,11 @@
 name: VisualCI
 
-# Sends the screenshots saved by "VisualCI screenshots" to VisualCI. It never checks out or runs
-# code from a pull request: it only uploads the artifact, so it can use the token for forks too.
+# Sends the screenshots the build workflow saved to VisualCI. A pull_request job from a fork gets no
+# secrets, so build can't send them itself. This one never checks out or runs code from a pull request:
+# it only uploads the artifact, so it can hold the token.
 on:
   workflow_run: # zizmor: ignore[dangerous-triggers] runs no code from the pull request, only uploads its artifact
-    workflows: [VisualCI screenshots]
+    workflows: [build]
     types: [completed]
 
 permissions:
@@ -15,7 +16,11 @@ permissions:
 jobs:
   visualci:
     name: Send screenshots
-    if: github.event.workflow_run.conclusion == 'success'
+    # build runs on every push: send only pull requests and v3. It also runs when Test failed.
+    if: >-
+      github.event.workflow_run.conclusion != 'cancelled' &&
+      (github.event.workflow_run.event == 'pull_request' ||
+       (github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'v3'))
     runs-on: ubuntu-latest
     env:
       VISUALCI_VERSION: 0.2.49
@@ -26,7 +31,10 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: actions/download-artifact@v4
+      # Missing when build failed before the screenshots were rendered (an install error, say).
+      - id: download
+        uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
           name: visualci
           path: screenshots
@@ -34,6 +42,7 @@ jobs:
           github-token: ${{ github.token }}
 
       - name: Install VisualCI
+        if: steps.download.outcome == 'success'
         run: |
           curl -fsSLo visualci.tar.gz "https://github.com/DocSpring/visualci/releases/download/v${VISUALCI_VERSION}/visualci-x86_64-unknown-linux-musl.tar.gz"
           echo "${VISUALCI_SHA256}  visualci.tar.gz" | sha256sum -c
@@ -41,6 +50,7 @@ jobs:
 
       # The screenshots belong to the commit that run tested, not to v3: send them with its branch and pull request.
       - name: Send the screenshots
+        if: steps.download.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           VISUALCI_TOKEN: ${{ secrets.VISUALCI_TOKEN }}
