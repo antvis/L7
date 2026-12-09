@@ -93,6 +93,22 @@ export const exampleCatalog = [
     },
   },
   {
+    id: 'scene-typhoon-yagi-replay', category: 'scene', size: [800, 500], background: '#eaf0f1',
+    requiresAMap: true,
+    topic: { zh: '动态地图', en: 'Animated maps' },
+    data: {
+      sources: [
+        ['JMA RSMC Tokyo Best Track Data', 'https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/besttrack.html'],
+        ['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary'],
+      ],
+      files: ['/example-data/typhoon-yagi.geojson', '/example-data/typhoon-yagi-playback.json'],
+    },
+    copy: {
+      zh: ['台风摩羯路径回放', '沿历史最佳路径回放 2024 年台风摩羯，查看台风中心的位置和最大持续风速。'],
+      en: ['Typhoon Yagi track replay', 'Replay Typhoon Yagi in 2024 to see the storm center and maximum sustained wind along its historical track.'],
+    },
+  },
+  {
     id: 'terrain-relief-texture', category: 'scene', size: [800, 500], background: '#14252d',
     topic: { zh: '三维地图与地球', en: '3D maps and globes' },
     data: { sources: [['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'], openFreeMap] },
