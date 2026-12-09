@@ -115,7 +115,7 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
       try {
         const assets = await loadExampleAssets(source);
         if (request !== run) return;
-        const html = createExampleDocument(source, engineSources, request, { ...preview, assets });
+        const html = createExampleDocument(source, engineSources, request, { ...preview, assets, locale });
         // Some basemap SDKs check the page's origin. Only checked-in code may use the site's origin.
         const sameOrigin = requiresSameOrigin && source === original;
         if (frame.sandbox.contains('allow-same-origin') !== sameOrigin) {

@@ -43,17 +43,18 @@ export function createExampleDocument(
   source: string,
   engines: Record<string, string>,
   run: number,
-  { background, attribution, requiresAMap, assets = {} }: {
+  { background, attribution, requiresAMap, locale, assets = {} }: {
     background: string;
     attribution?: string;
     requiresAMap?: boolean;
+    locale: 'en' | 'zh';
     assets?: Record<string, string>;
   },
 ): string {
   const scriptString = (value: string) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
   return `<!doctype html>
-<html>
+<html lang="${locale === 'zh' ? 'zh-CN' : 'en'}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
