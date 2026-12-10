@@ -138,14 +138,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>getFillColor</code></td>
 <td>填充色，默认 <code>#3873d9</code>。</td>
 </tr>
-<tr>
-<td><code>getStrokeWidth</code></td>
-<td>向内绘制的描边宽度，单位为 CSS 像素，默认 0。</td>
-</tr>
-<tr>
-<td><code>getStrokeColor</code></td>
-<td>描边颜色，默认黑色。</td>
-</tr>
 </tbody></table>
 </div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-example'</span><span style="color:#24292E">,</span></span>
@@ -279,18 +271,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>getColor</code></td>
 <td>乘色，默认白色。</td>
 </tr>
-<tr>
-<td><code>getAnchor</code></td>
-<td>归一化 <code>[x, y]</code> 锚点，从左上角 <code>[0, 0]</code> 到右下角 <code>[1, 1]</code>。默认使用图集锚点，单张图片默认居中。</td>
-</tr>
-<tr>
-<td><code>getOffset</code></td>
-<td><code>[x, y]</code> 偏移量，单位为 CSS 像素，向右和向下为正，默认 <code>[0, 0]</code>。</td>
-</tr>
-<tr>
-<td><code>getRotation</code></td>
-<td>围绕锚点顺时针旋转的角度，单位为度，默认 0。</td>
-</tr>
 </tbody></table>
 </div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'icon-example'</span><span style="color:#24292E">,</span></span>
@@ -332,14 +312,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td><code>outlineColor</code></td>
 <td>描边颜色，默认透明。</td>
-</tr>
-<tr>
-<td><code>getAnchor</code></td>
-<td>文字的归一化 <code>[x, y]</code> 锚点。<code>[0, 0]</code> 将左上角对齐到点，默认 <code>[0.5, 0.5]</code> 居中。</td>
-</tr>
-<tr>
-<td><code>getOffset</code></td>
-<td><code>[x, y]</code> 偏移量，单位为 CSS 像素，向右和向下为正，默认 <code>[0, 0]</code>。</td>
 </tr>
 </tbody></table>
 </div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -915,8 +887,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
 | `data` | 必填。`Point` 的 `DataInput`。 |
 | `getRadius` | 半径，CSS 像素。默认 5。 |
 | `getFillColor` | 填充色，默认 `#3873d9`。 |
-| `getStrokeWidth` | 向内绘制的描边宽度，单位为 CSS 像素，默认 0。 |
-| `getStrokeColor` | 描边颜色，默认黑色。 |
 
 ```typescript
 await map.addLayer({
@@ -1002,9 +972,6 @@ await map.addLayer({
 | `getIcon` | 选择映射键，默认使用第一项。 |
 | `getSize` | 图标显示高度，默认 16 CSS 像素。 |
 | `getColor` | 乘色，默认白色。 |
-| `getAnchor` | 归一化 `[x, y]` 锚点，从左上角 `[0, 0]` 到右下角 `[1, 1]`。默认使用图集锚点，单张图片默认居中。 |
-| `getOffset` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正，默认 `[0, 0]`。 |
-| `getRotation` | 围绕锚点顺时针旋转的角度，单位为度，默认 0。 |
 
 ```typescript
 await map.addLayer({
@@ -1028,8 +995,6 @@ await map.addLayer({
 | `fontWeight` | 字重，默认 `normal`。 |
 | `getColor` | 文字颜色，默认 `#333333`。 |
 | `outlineColor` | 描边颜色，默认透明。 |
-| `getAnchor` | 文字的归一化 `[x, y]` 锚点。`[0, 0]` 将左上角对齐到点，默认 `[0.5, 0.5]` 居中。 |
-| `getOffset` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正，默认 `[0, 0]`。 |
 
 ```typescript
 await map.addLayer({

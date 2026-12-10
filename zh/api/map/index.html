@@ -85,7 +85,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">从 <code>@antv/l7</code> 导入 <code>Map</code>，在已有的 HTML 容器中管理底图、相机、图层和组件。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#mapoptions">MapOptions</a><a href="#实例生命周期">实例生命周期</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#导出地图">导出地图</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#相机和坐标">相机和坐标</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-和-tdtstyle">CameraProvider 和 tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a></nav>
+        <nav aria-label="本页内容"><a href="#mapoptions">MapOptions</a><a href="#实例生命周期">实例生命周期</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#导出地图">导出地图</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#相机和坐标">相机和坐标</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-和-tdtstyle">CameraProvider 和 tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a></nav>
       </details>
       <article class="docs-prose"><h2 id="mapoptions"><a class="docs-heading-link" href="#mapoptions">MapOptions</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
@@ -130,10 +130,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><a href="#%E7%9B%B8%E6%9C%BA%E5%92%8C%E5%9D%90%E6%A0%87">相机和坐标</a></td>
 </tr>
 <tr>
-<td><code>getProjection</code>、<code>setProjection</code></td>
-<td><a href="#setprojection">投影切换</a></td>
-</tr>
-<tr>
 <td><code>addLayer</code>、<code>getLayer</code>、<code>updateLayer</code>、<code>setData</code>、<code>removeLayer</code>、<code>pick</code></td>
 <td><a href="/zh/api/layers/">图层 API</a></td>
 </tr>
@@ -155,10 +151,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <p>以设备像素分辨率导出 PNG，合成当前底图画布和可见图层。支持 L7 内置视图和能提供可读画布的底图，例如 MapLibre GL、Mapbox GL 和高德。导出前等待底图和瓦片加载，Mapbox GL 需启用 <code>preserveDrawingBuffer</code>。DOM 控件与弹窗留在页面上。参见 <a href="/zh/examples/map-export-png/">PNG 导出示例</a>。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> png</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">exportImage</span><span style="color:#24292E">();</span></span>
 <span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(png.type); </span><span style="color:#6A737D">// image/png</span></span></code></pre></div><h2 id="相机和坐标"><a class="docs-heading-link" href="#相机和坐标">相机和坐标</a></h2><p>先执行 <code>await map.ready</code>。<code>project</code> 和 <code>unproject</code> 使用 CSS 像素，<a href="/zh/api/layers/#pick">拾取</a>使用物理像素。</p>
-<h3 id="setprojection"><a class="docs-heading-link" href="#setprojection"><code>setProjection</code></a></h3><p><code>map.setProjection(projection: &#39;mercator&#39; | &#39;globe&#39;): void</code></p>
-<p>内置 <code>none</code> 和 <code>globe</code> 视图可在 Web Mercator 平面与球面之间切换。图层实例、瓦片缓存和相机参数继续使用。切到平面时，极区中心纬度会限制到 Web Mercator 的有效范围。<code>raster-tile</code> 和 <code>mvt</code> 使用同一套 XYZ 地址，球面的极区覆盖范围取决于瓦片数据。外部底图通过各自的 SDK 管理投影。</p>
-<h3 id="getprojection"><a class="docs-heading-link" href="#getprojection"><code>getProjection</code></a></h3><p><code>map.getProjection(): &#39;mercator&#39; | &#39;globe&#39; | &#39;simple&#39;</code></p>
-<p>读取 L7 图层当前使用的投影。见<a href="/zh/examples/camera-globe-cities/">球面和平面切换示例</a>。</p>
 <h3 id="getcamera"><a class="docs-heading-link" href="#getcamera"><code>getCamera</code></a></h3><p><code>map.getCamera(): CameraState</code></p>
 <p>读取 <code>longitude</code>、<code>latitude</code>、<code>zoom</code>、<code>bearing</code> 和 <code>pitch</code>。角度单位为度。<code>simple</code> 视图的 <code>longitude</code> 和 <code>latitude</code> 表示 X 和 Y。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> camera</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getCamera</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setcamera"><a class="docs-heading-link" href="#setcamera"><code>setCamera</code></a></h3><p><code>map.setCamera(patch: Partial&lt;CameraState&gt;): void</code></p>
@@ -237,7 +229,6 @@ const map = new Map({
 | `ready`、`instance`、`getContainer`、`destroy` | [实例生命周期](#实例生命周期) |
 | `exportImage` | [导出地图](#导出地图) |
 | `getCamera`、`setCamera`、`getCenter`、`setCenter`、`getZoom`、`setZoom`、`getBearing`、`setBearing`、`getPitch`、`setPitch`、`fitBounds`、`project`、`unproject` | [相机和坐标](#相机和坐标) |
-| `getProjection`、`setProjection` | [投影切换](#setprojection) |
 | `addLayer`、`getLayer`、`updateLayer`、`setData`、`removeLayer`、`pick` | [图层 API](/api/layers/) |
 | `addComponent`、`getComponent`、`updateComponent`、`removeComponent` | [组件 API](/api/components/) |
 
@@ -300,18 +291,6 @@ console.log(png.type); // image/png
 ## 相机和坐标
 
 先执行 `await map.ready`。`project` 和 `unproject` 使用 CSS 像素，[拾取](/api/layers/#pick)使用物理像素。
-
-### `setProjection`
-
-`map.setProjection(projection: &#39;mercator&#39; | &#39;globe&#39;): void`
-
-内置 `none` 和 `globe` 视图可在 Web Mercator 平面与球面之间切换。图层实例、瓦片缓存和相机参数继续使用。切到平面时，极区中心纬度会限制到 Web Mercator 的有效范围。`raster-tile` 和 `mvt` 使用同一套 XYZ 地址，球面的极区覆盖范围取决于瓦片数据。外部底图通过各自的 SDK 管理投影。
-
-### `getProjection`
-
-`map.getProjection(): &#39;mercator&#39; | &#39;globe&#39; | &#39;simple&#39;`
-
-读取 L7 图层当前使用的投影。见[球面和平面切换示例](/examples/camera-globe-cities/)。
 
 ### `getCamera`
 
@@ -483,7 +462,7 @@ const style = tdtStyle(&#39;YOUR_TOKEN&#39;, &#39;image&#39;);
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#mapoptions">MapOptions</a><a href="#实例生命周期">实例生命周期</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#导出地图">导出地图</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#相机和坐标">相机和坐标</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-和-tdtstyle">CameraProvider 和 tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a>
+        <a href="#mapoptions">MapOptions</a><a href="#实例生命周期">实例生命周期</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#导出地图">导出地图</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#相机和坐标">相机和坐标</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-和-tdtstyle">CameraProvider 和 tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>

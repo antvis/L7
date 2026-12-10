@@ -138,14 +138,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>getFillColor</code></td>
 <td>Fill color. Defaults to <code>#3873d9</code>.</td>
 </tr>
-<tr>
-<td><code>getStrokeWidth</code></td>
-<td>Inset stroke width in CSS pixels. Defaults to 0.</td>
-</tr>
-<tr>
-<td><code>getStrokeColor</code></td>
-<td>Stroke color. Defaults to black.</td>
-</tr>
 </tbody></table>
 </div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-example'</span><span style="color:#24292E">,</span></span>
@@ -279,18 +271,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>getColor</code></td>
 <td>Multiplicative tint. Defaults to white.</td>
 </tr>
-<tr>
-<td><code>getAnchor</code></td>
-<td>Normalized <code>[x, y]</code> anchor from <code>[0, 0]</code> at the top left to <code>[1, 1]</code> at the bottom right. Defaults to the atlas anchor, or the center for a single image.</td>
-</tr>
-<tr>
-<td><code>getOffset</code></td>
-<td><code>[x, y]</code> offset in CSS pixels. Positive values move right and down. Defaults to <code>[0, 0]</code>.</td>
-</tr>
-<tr>
-<td><code>getRotation</code></td>
-<td>Clockwise rotation in degrees about the anchor. Defaults to 0.</td>
-</tr>
 </tbody></table>
 </div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'icon-example'</span><span style="color:#24292E">,</span></span>
@@ -332,14 +312,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td><code>outlineColor</code></td>
 <td>Outline color. Defaults to transparent.</td>
-</tr>
-<tr>
-<td><code>getAnchor</code></td>
-<td>Normalized <code>[x, y]</code> anchor for the label. <code>[0, 0]</code> aligns its top left to the point and <code>[0.5, 0.5]</code> centers it by default.</td>
-</tr>
-<tr>
-<td><code>getOffset</code></td>
-<td><code>[x, y]</code> offset in CSS pixels. Positive values move right and down. Defaults to <code>[0, 0]</code>.</td>
 </tr>
 </tbody></table>
 </div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -915,8 +887,6 @@ See the [vectors and labels guide](/documentation/layers/vector/).
 | `data` | Required. `DataInput` with points. |
 | `getRadius` | Radius in CSS pixels. Defaults to 5. |
 | `getFillColor` | Fill color. Defaults to `#3873d9`. |
-| `getStrokeWidth` | Inset stroke width in CSS pixels. Defaults to 0. |
-| `getStrokeColor` | Stroke color. Defaults to black. |
 
 ```typescript
 await map.addLayer({
@@ -1002,9 +972,6 @@ await map.addLayer({
 | `getIcon` | Selects a mapping key. Defaults to the first entry. |
 | `getSize` | Icon height on screen. Defaults to 16 CSS pixels. |
 | `getColor` | Multiplicative tint. Defaults to white. |
-| `getAnchor` | Normalized `[x, y]` anchor from `[0, 0]` at the top left to `[1, 1]` at the bottom right. Defaults to the atlas anchor, or the center for a single image. |
-| `getOffset` | `[x, y]` offset in CSS pixels. Positive values move right and down. Defaults to `[0, 0]`. |
-| `getRotation` | Clockwise rotation in degrees about the anchor. Defaults to 0. |
 
 ```typescript
 await map.addLayer({
@@ -1028,8 +995,6 @@ await map.addLayer({
 | `fontWeight` | Font weight. Defaults to `normal`. |
 | `getColor` | Text color. Defaults to `#333333`. |
 | `outlineColor` | Outline color. Defaults to transparent. |
-| `getAnchor` | Normalized `[x, y]` anchor for the label. `[0, 0]` aligns its top left to the point and `[0.5, 0.5]` centers it by default. |
-| `getOffset` | `[x, y]` offset in CSS pixels. Positive values move right and down. Defaults to `[0, 0]`. |
 
 ```typescript
 await map.addLayer({
