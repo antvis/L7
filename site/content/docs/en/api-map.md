@@ -27,6 +27,7 @@ const map = new Map({
 | `ready`, `instance`, `getContainer`, `destroy` | [Instance lifecycle](#instance-lifecycle) |
 | `exportImage` | [Export a map](#export-a-map) |
 | `getCamera`, `setCamera`, `getCenter`, `setCenter`, `getZoom`, `setZoom`, `getBearing`, `setBearing`, `getPitch`, `setPitch`, `fitBounds`, `project`, `unproject` | [Camera and coordinates](#camera-and-coordinates) |
+| `getProjection`, `setProjection` | [Projection switching](#setprojection) |
 | `addLayer`, `getLayer`, `updateLayer`, `setData`, `removeLayer`, `pick` | [Layer API](/api/layers/) |
 | `addComponent`, `getComponent`, `updateComponent`, `removeComponent` | [Component API](/api/components/) |
 
@@ -89,6 +90,28 @@ console.log(png.type); // image/png
 ## Camera and coordinates
 
 First await `map.ready`. `project` and `unproject` use CSS pixels. [Picking](/api/layers/#pick) uses physical pixels.
+
+### `setProjection`
+
+`map.setProjection(projection: 'mercator' | 'globe'): void`
+
+Built-in `none` and `globe` views can switch between Web Mercator and a globe. L7 retains layers, cached tiles, and camera settings. When switching to Mercator, L7 clamps the center latitude to the valid Mercator range. `raster-tile` and `mvt` use the same XYZ URLs in both views. Polar coverage depends on the source tiles. External basemaps manage projection through their own SDKs.
+
+```typescript
+await map.ready;
+map.setProjection('globe');
+```
+
+### `getProjection`
+
+`map.getProjection(): 'mercator' | 'globe' | 'simple'`
+
+Returns the projection L7 layers use. See the [globe and Mercator example](/examples/camera-globe-cities/).
+
+```typescript
+await map.ready;
+console.log(map.getProjection()); // 'mercator' for the initial 'none' view
+```
 
 ### `getCamera`
 

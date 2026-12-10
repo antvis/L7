@@ -1,5 +1,6 @@
-import type { RenderViewport } from '../../engine';
-import type { Point } from '../utils';
+import { GlobeViewport, type RenderViewport } from '../../engine';
+import type { Point } from './geometry';
+import { buildImageQuad } from './quad';
 
 /** XYZ 瓦片。 */
 export interface Tile {
@@ -25,10 +26,19 @@ export function tileCorners(z: number, x: number, y: number): [Point, Point, Poi
   ];
 }
 
-/** 视口可见瓦片：四角 unproject 外包盒 + 一圈余量（含旋转视口）。 */
+/** 球面纹理按 Mercator 行采样，使瓦片内的 UV 与原图一致。 */
+export function buildTileQuad({ z, x, y }: Tile, globe: boolean): ReturnType<typeof buildImageQuad> {
+  const corners = tileCorners(z, x, y);
+  if (!globe) return buildImageQuad(corners);
+  const divisions = 2 ** Math.max(0, 6 - z);
+  return buildImageQuad(corners, divisions, (v) => tileLat(y + v, z));
+}
+
+/** 平面按视口外包盒选瓦片，球面按地平线和屏幕范围裁剪。 */
 export function visibleTiles(viewport: RenderViewport, maxZoom = 22, worldCopies = false): Tile[] {
-  if (viewport.projection) return [];
   const z = Math.max(0, Math.min(maxZoom, Math.floor(viewport.zoom)));
+  if (viewport instanceof GlobeViewport) return visibleGlobeTiles(viewport, z);
+  if (viewport.projection) return [];
   const n = 2 ** z;
   let west = Infinity;
   let east = -Infinity;
@@ -62,6 +72,33 @@ export function visibleTiles(viewport: RenderViewport, maxZoom = 22, worldCopies
   for (const x of columns) {
     for (let y = y0; y <= y1; y++) tiles.push({ z, x, y });
   }
+  return tiles;
+}
+
+function visibleGlobeTiles(viewport: GlobeViewport, targetZoom: number): Tile[] {
+  const tiles: Tile[] = [];
+  const visit = (z: number, x: number, y: number): void => {
+    const [northwest, , southeast] = tileCorners(z, x, y);
+    const [west, north] = northwest;
+    const [east, south] = southeast;
+    const latitude = (north + south) / 2;
+    const center: Point = [(west + east) / 2, latitude];
+    // 先沿中心纬线、再沿经线给出角距离上界，覆盖整个瓦片及其曲边。
+    const angle = (north - south + (east - west) * Math.cos(latitude * Math.PI / 180)) * Math.PI / 360;
+    const chord = 2 * Math.sin(Math.min(Math.PI, angle) / 2) + 1e-12;
+    if (viewport.projectDepth(center) > 1 + chord) return;
+    const [px, py] = viewport.project(center);
+    const radius = chord * viewport.radius;
+    if (px + radius < 0 || px - radius > viewport.width || py + radius < 0 || py - radius > viewport.height) return;
+    if (z === targetZoom) {
+      tiles.push({ z, x, y });
+      return;
+    }
+    for (let dy = 0; dy < 2; dy++) {
+      for (let dx = 0; dx < 2; dx++) visit(z + 1, x * 2 + dx, y * 2 + dy);
+    }
+  };
+  visit(0, 0, 0);
   return tiles;
 }
 

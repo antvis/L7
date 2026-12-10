@@ -188,8 +188,8 @@ export const additionalExamples = [
     id: 'camera-globe-cities', category: 'basemap', size: [800, 480], background: '#0a1526',
     topic: { zh: '视图与坐标', en: 'Views and coordinates' },
     copy: {
-      zh: ['地球上的首都', '旋转球面查看各地首都。'],
-      en: ['Capitals on a globe', 'Rotate the globe to explore capital cities.'],
+      zh: ['球面和平面切换', '在两种投影间切换，查看同一套影像瓦片和矢量城市。'],
+      en: ['Globe and Mercator views', 'Switch projections with the same raster and vector tiles.'],
     },
   },
   {

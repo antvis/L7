@@ -6,15 +6,18 @@ import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../lay
 import { LineLayer } from '../line';
 import { PointLayer } from '../point';
 import { PolygonLayer } from '../polygon';
-import { tileFromId, tileId, visibleTiles, type Tile } from '../raster-tile/tile';
 import {
   decodeMvtTile,
   resolveLayerId,
   resolvePickable,
   resolveVisible,
+  tileFromId,
+  tileId,
+  visibleTiles,
   type AccessorValue,
   type ColorValue,
   type MvtFeatureGroups,
+  type Tile,
 } from '../utils';
 
 interface ChildLayer {
@@ -87,7 +90,7 @@ export class MvtLayer implements Layer {
     const context = this.context;
     if (!context) return;
     const vp = viewport as RenderViewport;
-    const tiles = vp.zoom < this.minZoom ? [] : visibleTiles(vp, this.maxZoom);
+    const tiles = Math.max(0, vp.zoom) < this.minZoom ? [] : visibleTiles(vp, this.maxZoom);
     this.source.setVisible(tiles.map(tileId));
     for (const tile of tiles) this.source.ensure(tileId(tile));
     const key = tiles.map((tile) => `${tileId(tile)}:${this.source.has(tileId(tile)) ? 1 : 0}`).join('|');
@@ -119,6 +122,7 @@ export class MvtLayer implements Layer {
   destroy(): void {
     this.source.clear();
     this.destroyChildren();
+    this.lastKey = '';
     this.context = null;
   }
 

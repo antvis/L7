@@ -1,7 +1,7 @@
 import { VectorTile } from '@mapbox/vector-tile';
 import { PbfReader } from 'pbf';
 import type { Feature } from '../../source';
-import type { Tile } from '../raster-tile/tile';
+import type { Tile } from './tile';
 
 export interface MvtFeatureGroups {
   points: Feature[];

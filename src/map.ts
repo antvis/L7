@@ -1,6 +1,7 @@
 import {
   isBasemapInstance,
   resolveBasemap,
+  StandaloneCameraProvider,
   type CameraProvider,
   type MapInput,
 } from './basemap';
@@ -22,6 +23,7 @@ import {
   WebGLRenderer,
   WebMercatorViewport,
   type CameraState,
+  type GeographicProjection,
   type RenderViewport,
 } from './engine';
 import {
@@ -207,6 +209,20 @@ export class Map {
   getCamera(): CameraState {
     if (!this.provider) throw new Error('[l7] 相机尚不可用，请等待 map.ready');
     return this.provider.getCameraState();
+  }
+
+  getProjection(): GeographicProjection | 'simple' {
+    if (!this.viewport) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
+    return this.viewport.projection ?? 'mercator';
+  }
+
+  /** 切换内置经纬度视图的投影，保留相机参数和已添加的图层。 */
+  setProjection(projection: GeographicProjection): void {
+    if (!this.provider) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
+    if (!(this.provider instanceof StandaloneCameraProvider)) {
+      throw new Error('[l7] setProjection 仅支持 L7 内置经纬度视图');
+    }
+    this.provider.setProjection(projection);
   }
 
   setCamera(patch: Partial<CameraState>): void {
@@ -471,23 +487,40 @@ export class Map {
     const touchAction = container.style.touchAction;
     container.style.touchAction = 'none';
     let drag: { id: number; pixel: [number, number] } | null = null;
-    const onDown = (event: PointerEvent): void => {
-      if (event.button !== 0 || drag) return;
-      drag = { id: event.pointerId, pixel: eventPixel(event, container, this.canvas) };
-      container.setPointerCapture(event.pointerId);
-    };
-    const onMove = (event: PointerEvent): void => {
+    let globeDrag: { from: [number, number]; to: [number, number] } | null = null;
+    const move = (from: [number, number], to: [number, number]): void => {
       const viewport = this.viewport;
-      if (!viewport || drag?.id !== event.pointerId) return;
-      const pixel = eventPixel(event, container, this.canvas);
-      const [x, y] = viewport.unproject(drag.pixel);
-      const [nextX, nextY] = viewport.unproject(pixel);
-      drag.pixel = pixel;
+      if (!viewport) return;
+      const [x, y] = viewport.unproject(from);
+      const [nextX, nextY] = viewport.unproject(to);
       if (!Number.isFinite(x) || !Number.isFinite(nextX)) return;
       const [centerX, centerY] = this.getCenter();
       let dx = x - nextX;
       if (viewport.projection === 'globe') dx -= 360 * Math.round(dx / 360);
       this.setCenter([centerX + dx, centerY + y - nextY]);
+    };
+    const globeDragFrame = new FrameScheduler(() => {
+      const pending = globeDrag;
+      globeDrag = null;
+      if (pending && this.viewport?.projection === 'globe') move(pending.from, pending.to);
+    });
+    const onDown = (event: PointerEvent): void => {
+      if (event.button !== 0 || drag) return;
+      if (globeDrag) globeDragFrame.renderNow();
+      drag = { id: event.pointerId, pixel: eventPixel(event, container, this.canvas) };
+      container.setPointerCapture(event.pointerId);
+    };
+    const onMove = (event: PointerEvent): void => {
+      if (!this.viewport || drag?.id !== event.pointerId) return;
+      const pixel = eventPixel(event, container, this.canvas);
+      if (this.viewport.projection === 'globe') {
+        // 同一帧中的拖拽事件只用首尾坐标更新一次相机。
+        globeDrag = { from: globeDrag?.from ?? drag.pixel, to: pixel };
+        globeDragFrame.invalidate();
+      } else {
+        move(drag.pixel, pixel);
+      }
+      drag.pixel = pixel;
     };
     const onEnd = (event: PointerEvent): void => {
       if (drag?.id === event.pointerId) drag = null;
@@ -503,6 +536,7 @@ export class Map {
     container.addEventListener('lostpointercapture', onEnd);
     container.addEventListener('wheel', onWheel, { passive: false });
     this.detach.push(() => {
+      globeDragFrame.destroy();
       if (drag) container.releasePointerCapture(drag.id);
       container.removeEventListener('pointerdown', onDown);
       container.removeEventListener('pointermove', onMove);

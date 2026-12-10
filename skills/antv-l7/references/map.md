@@ -108,9 +108,21 @@ sdkMap?.destroy?.();
 ### Switch basemaps
 
 - Within one provider, use the SDK's style API through `map.instance`; keep the L7 map and its layers mounted.
-- To change provider or built-in view, save camera state and serializable layer configurations, destroy both maps, create the new L7 map, then restore data and layers.
+- To change providers or move between local XY and geographic views, save camera state and serializable layer configurations, destroy the existing map and any SDK basemap, then recreate and restore the map.
 - Reattach runtime callbacks, function accessors, typed arrays, and other `LayerConfig` values that are not JSON-safe.
 - Check coordinate compatibility when switching providers or moving between geographic and planar views.
+
+### Switch geographic projections
+
+On an L7 built-in `none` (Web Mercator) or `globe` view, call `map.setProjection('mercator')` or `map.setProjection('globe')` after `await map.ready`. The argument type `GeographicProjection` is exported by `@antv/l7`. Use `map.getProjection()` to read the active projection (`'mercator'`, `'globe'`, or `'simple'`). `setProjection` does not support `simple` views or external providers; external basemaps manage projection through their SDKs.
+
+```javascript
+// Use with a built-in none or globe map.
+await map.ready;
+map.setProjection(map.getProjection() === 'globe' ? 'mercator' : 'globe');
+```
+
+Keep the map and its layers mounted. L7 preserves camera settings subject to the target projection's bounds, including clamping latitude to the Mercator limit when switching back. `polygon`, `mask`, `bitmap`, and `cog` adapt on redraw. [XYZ tile layers](layers.md#use-xyz-tiles-on-a-globe) keep their URLs and reuse cached tiles; check projection compatibility for other layers.
 
 ### Diagnose basemap failures
 

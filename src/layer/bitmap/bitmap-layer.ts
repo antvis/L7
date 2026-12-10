@@ -1,5 +1,5 @@
 import type { Model } from '@luma.gl/engine';
-import type { RenderPass } from '@luma.gl/core';
+import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../../engine';
 import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
@@ -33,6 +33,9 @@ export class BitmapLayer implements Layer {
   private readonly opacity: number;
   private readonly coordinates: ReturnType<typeof boundsToCoordinates>;
   private readonly resources = new ResourceTracker();
+  private device: Device | null = null;
+  private image: HTMLImageElement | null = null;
+  private globe = false;
   private model: Model | null = null;
 
   constructor(options: BitmapOptions) {
@@ -45,13 +48,23 @@ export class BitmapLayer implements Layer {
 
   /** 图片纹理异步加载，故 build 为异步（Map 会 await）。 */
   async build({ device, viewport }: LayerContext, signal?: AbortSignal): Promise<void> {
-    this.resources.destroy();
-    const quad = buildImageQuad(this.coordinates, viewport.projection === 'globe' ? 64 : 1);
+    this.destroy();
     const image = await loadImage(this.url, signal);
+    this.device = device;
+    this.image = image;
+    this.buildModel(device, image, viewport.projection === 'globe');
+  }
+
+  private buildModel(device: Device, image: HTMLImageElement, globe: boolean): void {
+    this.resources.destroy();
+    this.globe = globe;
+    const quad = buildImageQuad(this.coordinates, globe ? 64 : 1);
     this.model = createImageQuadModel(device, this.resources, this.id, quad, image);
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
+    const globe = viewport.projection === 'globe';
+    if (this.device && this.image && globe !== this.globe) this.buildModel(this.device, this.image, globe);
     if (this.model) drawImageQuad(this.model, renderPass, viewport, this.opacity);
   }
 
@@ -62,6 +75,8 @@ export class BitmapLayer implements Layer {
 
   destroy(): void {
     this.resources.destroy();
+    this.device = null;
+    this.image = null;
     this.model = null;
   }
 }
