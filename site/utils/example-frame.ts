@@ -39,6 +39,21 @@ const amapLoader = `
   }
 `;
 
+export async function getAMapRunnerUrl(origin: string): Promise<URL | undefined> {
+  const url = new URL('/example-runner.html', origin);
+  if (url.hostname === '127.0.0.1') {
+    const response = await fetch(new URL('/example-runner-url', origin));
+    if (!response.ok) return;
+    const runner = new URL(await response.text());
+    if (runner.hostname === url.hostname && runner.origin !== origin) return runner;
+    return;
+  }
+  // A trailing DNS dot serves the same static files on a different browser origin.
+  if (url.hostname.endsWith('.')) return;
+  url.hostname += '.';
+  if (url.origin !== origin) return url;
+}
+
 export function createExampleDocument(
   source: string,
   engines: Record<string, string>,

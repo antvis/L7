@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="l7-editor-origin">
+<title>L7 example preview</title>
+<script>
+  const { hostname } = location;
+  const editorUrl = new URL(location.origin);
+  if (hostname.endsWith('.')) editorUrl.hostname = hostname.slice(0, -1);
+  const editorOrigin = hostname === '127.0.0.1'
+    ? document.querySelector('[name="l7-editor-origin"]').content
+    : editorUrl.origin;
+  // Never accept executable HTML on the canonical site origin.
+  if (parent !== window && editorOrigin && editorOrigin !== location.origin) {
+    const onRun = (event) => {
+      if (event.source !== parent || event.origin !== editorOrigin ||
+          event.data?.type !== 'l7-example-run' || typeof event.data.html !== 'string') return;
+      removeEventListener('message', onRun);
+      parent.postMessage({ type: 'l7-example-runner', run: event.data.run }, event.origin);
+      document.open();
+      document.write(event.data.html);
+      document.close();
+    };
+    addEventListener('message', onRun);
+  }
+</script>
+</html>
