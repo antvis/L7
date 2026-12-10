@@ -28,6 +28,10 @@ export interface PointOptions extends PickableLayerOptions {
   getRadius?: AccessorValue<number>;
   /** #rgb/#rrggbb/#rrggbbaa 或 RGBA 0-1 元组；支持 accessor / ChannelSpec。 */
   getFillColor?: AccessorValue<ColorValue>;
+  /** 向内绘制的描边宽度（CSS px），默认 0。 */
+  getStrokeWidth?: AccessorValue<number>;
+  /** 描边颜色，默认黑色。 */
+  getStrokeColor?: AccessorValue<ColorValue>;
 }
 
 /** 点图层：GeoArrow Point → gl.POINTS，尺寸/颜色支持逐要素映射。 */
@@ -41,6 +45,7 @@ export class PointLayer implements Layer {
   private readonly positions: Float32Array;
   private readonly sizes: Float32Array;
   private readonly colors: Float32Array;
+  private readonly stroke?: { widths: Float32Array; colors: Float32Array };
   private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
@@ -58,6 +63,12 @@ export class PointLayer implements Layer {
       options.getFillColor ?? '#3873d9',
       resolveOpacity(options),
     );
+    if (options.getStrokeWidth !== undefined) {
+      this.stroke = {
+        widths: resolveFloats(data, options.getStrokeWidth),
+        colors: resolveColors(data, options.getStrokeColor ?? '#000000', resolveOpacity(options)),
+      };
+    }
     this.visible = resolveVisible(options);
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
@@ -66,22 +77,32 @@ export class PointLayer implements Layer {
 
   build({ device }: LayerContext): void {
     this.resources.destroy();
+    const stroke = this.stroke;
     this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: SPRITE_VERTEX,
       fs: SPRITE_FRAGMENT,
+      defines: stroke ? { POINT_STROKE: true } : {},
       topology: 'point-list',
       // v10 要求显式声明 buffer 内存布局，否则属性绑定静默失败（读到默认值 0）
       bufferLayout: [
         { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
         { name: 'a_size', stepMode: 'vertex', format: 'float32' },
         { name: 'a_color', stepMode: 'vertex', format: 'float32x4' },
+        ...(stroke ? [
+          { name: 'a_stroke_width', format: 'float32' },
+          { name: 'a_stroke_color', format: 'float32x4' },
+        ] as const : []),
       ],
       vertexCount: this.positions.length / 2,
       attributes: {
         a_pos: this.resources.add(device.createBuffer({ data: this.positions })),
         a_size: this.resources.add(device.createBuffer({ data: this.sizes })),
         a_color: this.resources.add(device.createBuffer({ data: this.colors })),
+        ...(stroke && {
+          a_stroke_width: this.resources.add(device.createBuffer({ data: stroke.widths })),
+          a_stroke_color: this.resources.add(device.createBuffer({ data: stroke.colors })),
+        }),
       },
       parameters: OVER_BLEND,
     }));

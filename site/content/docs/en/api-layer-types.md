@@ -29,6 +29,8 @@ See the [vectors and labels guide](/documentation/layers/vector/).
 | `data` | Required. `DataInput` with points. |
 | `getRadius` | Radius in CSS pixels. Defaults to 5. |
 | `getFillColor` | Fill color. Defaults to `#3873d9`. |
+| `getStrokeWidth` | Inset stroke width in CSS pixels. Defaults to 0. |
+| `getStrokeColor` | Stroke color. Defaults to black. |
 
 ```typescript
 await map.addLayer({
@@ -114,6 +116,9 @@ await map.addLayer({
 | `getIcon` | Selects a mapping key. Defaults to the first entry. |
 | `getSize` | Icon height on screen. Defaults to 16 CSS pixels. |
 | `getColor` | Multiplicative tint. Defaults to white. |
+| `getAnchor` | Normalized `[x, y]` anchor from `[0, 0]` at the top left to `[1, 1]` at the bottom right. Defaults to the atlas anchor, or the center for a single image. |
+| `getOffset` | `[x, y]` offset in CSS pixels. Positive values move right and down. Defaults to `[0, 0]`. |
+| `getRotation` | Clockwise rotation in degrees about the anchor. Defaults to 0. |
 
 ```typescript
 await map.addLayer({
@@ -137,6 +142,8 @@ await map.addLayer({
 | `fontWeight` | Font weight. Defaults to `normal`. |
 | `getColor` | Text color. Defaults to `#333333`. |
 | `outlineColor` | Outline color. Defaults to transparent. |
+| `getAnchor` | Normalized `[x, y]` anchor for the label. `[0, 0]` aligns its top left to the point and `[0.5, 0.5]` centers it by default. |
+| `getOffset` | `[x, y]` offset in CSS pixels. Positive values move right and down. Defaults to `[0, 0]`. |
 
 ```typescript
 await map.addLayer({

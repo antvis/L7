@@ -4,6 +4,7 @@ import { chromium, type Browser, type Page } from 'playwright';
 import { PNG } from 'pngjs';
 import { createServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import type { LayerSpec } from '../../src';
 import { visualCaseNames } from './fixture/cases';
 import { setupScreenshotMatcher } from './utils';
 
@@ -127,6 +128,140 @@ describe.sequential('visual regression', () => {
     expect(actual).toMatchScreenshot(`${name}.png`, {
       maxDiffPixelRatio: 0.001,
     });
+  }, 30_000);
+
+  test.each([1, 2])('renders and picks styled points and labels at DPR %i', async (dpr) => {
+    const probe = await browser.newPage({ deviceScaleFactor: dpr });
+    try {
+      const map = await openRuntimeMap(probe);
+      const image = new PNG({ width: 30, height: 10 });
+      image.data.fill(255);
+      const iconUrl = `data:image/png;base64,${PNG.sync.write(image).toString('base64')}`;
+      const result = await map.evaluate(async (map, iconUrl) => {
+        const coordinates: [number, number] = [0, 0];
+        map.setCenter(coordinates);
+        const data = {
+          type: 'FeatureCollection' as const,
+          features: [{
+            geometry: { type: 'Point' as const, coordinates },
+            properties: { width: 4, rotation: 90 },
+          }],
+        };
+        const layers: LayerSpec[] = [
+          {
+            id: 'point', type: 'point', data, getRadius: 10, getFillColor: '#ff0000',
+            getStrokeWidth: { field: 'width' }, getStrokeColor: '#00ff00', pickable: true,
+          },
+          {
+            id: 'icon', type: 'icon', data, iconUrl, getSize: 10, getColor: '#0000ff',
+            getAnchor: [0, 0], getOffset: [-35, -35], getRotation: { field: 'rotation' }, pickable: true,
+          },
+          {
+            id: 'text', type: 'text', data, getText: 'H', getSize: 24, getColor: '#ff00ff',
+            getAnchor: [0, 0], getOffset: [25, -15], pickable: true,
+          },
+        ];
+        const restored: LayerSpec[] = JSON.parse(JSON.stringify(layers));
+        for (const layer of restored) await map.addLayer(layer);
+        await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        const [x, y] = map.project(coordinates)!;
+        const pick = (dx: number, dy: number) =>
+          map.pick([(x + dx) * devicePixelRatio, (y + dy) * devicePixelRatio])?.layer.id ?? null;
+        return { x, y, picks: [pick(8, 0), pick(-40, -14), pick(32, -8), pick(-14, -30)] };
+      }, iconUrl);
+      expect(result.picks).toEqual(['point', 'icon', 'text', null]);
+
+      const screenshot = PNG.sync.read(await probe.locator('canvas').screenshot({ scale: 'css' }));
+      const rgb = (dx: number, dy: number) => {
+        const offset = ((Math.round(result.y) + dy) * screenshot.width + Math.round(result.x) + dx) * 4;
+        return Array.from(screenshot.data.subarray(offset, offset + 3));
+      };
+      expect(rgb(0, 0)).toEqual([255, 0, 0]);
+      expect(rgb(8, 0)).toEqual([0, 255, 0]);
+      expect(rgb(-40, -14)).toEqual([0, 0, 255]);
+      const textPixels = Array.from({ length: 20 }, (_, y) =>
+        Array.from({ length: 20 }, (_, x) => rgb(x + 25, y - 15)),
+      ).flat();
+      expect(textPixels.some(([red, green, blue]) => red > 200 && green < 25 && blue > 200)).toBe(true);
+      const updated = await map.evaluate(async (map, { x, y }) => {
+        await map.updateLayer('icon', { getOffset: [-65, -35] });
+        const pick = (dx: number) =>
+          map.pick([(x + dx) * devicePixelRatio, (y - 14) * devicePixelRatio])?.layer.id ?? null;
+        const results = [pick(-40), pick(-70)];
+        map.destroy();
+        return results;
+      }, result);
+      expect(updated).toEqual([null, 'icon']);
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('switches globe and Mercator with the same raster and vector tiles', async () => {
+    const probe = await browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await openRuntimeMap(probe);
+      const image = new PNG({ width: 16, height: 16 });
+      for (let index = 0; index < image.data.length; index += 4) {
+        image.data.set([27, 137, 70, 255], index);
+      }
+      const requests: string[] = [];
+      await probe.route('**/tiles/0/0/0.*', (route) => {
+        const url = new URL(route.request().url());
+        requests.push(url.pathname);
+        if (url.pathname.endsWith('.png')) {
+          return route.fulfill({ contentType: 'image/png', body: PNG.sync.write(image) });
+        }
+        return route.fulfill({
+          contentType: 'application/x-protobuf',
+          path: fileURLToPath(new URL('../../site/public/example-data/world.pbf', import.meta.url)),
+        });
+      });
+      const camera = await map.evaluate(async (map) => {
+        map.setCamera({ longitude: 2.37, latitude: 48.86, zoom: -0.05, bearing: 17 });
+        await map.addLayer({ id: 'raster', type: 'raster-tile', data: '/tiles/{z}/{x}/{y}.png', maxZoom: 0 });
+        await map.addLayer({
+          id: 'cities', type: 'mvt', data: '/tiles/{z}/{x}/{y}.pbf', maxZoom: 0,
+          sourceLayer: 'cities', getPointRadius: 3, pickable: true,
+        });
+        return map.getCamera();
+      });
+      const city = () => map.evaluate((map) => {
+        const pixel = map.project([2.373, 48.8647]);
+        return pixel && map.pick(pixel)?.properties?.name;
+      });
+      await expect.poll(city).toBe('Paris');
+      const layers = await map.evaluateHandle((map) => ['raster', 'cities'].map((id) => map.getLayer(id)));
+
+      for (const projection of ['globe', 'mercator'] as const) {
+        const state = await map.evaluate((map, { projection, layers }) => {
+          map.setProjection(projection);
+          return {
+            projection: map.getProjection(),
+            camera: map.getCamera(),
+            sameLayers: ['raster', 'cities'].every((id, index) => map.getLayer(id) === layers[index]),
+            antipode: map.project([-177.63, -48.86]),
+          };
+        }, { projection, layers });
+        expect(state.projection).toBe(projection);
+        expect(state.camera).toEqual(camera);
+        expect(state.sameLayers).toBe(true);
+        if (projection === 'globe') expect(state.antipode).toBeNull();
+        else expect(state.antipode).not.toBeNull();
+        await expect.poll(city).toBe('Paris');
+        await expect.poll(async () => {
+          const screenshot = PNG.sync.read(await probe.locator('canvas').screenshot());
+          return [180, 190, 200, 210, 220].some((x) => {
+            const offset = (165 * screenshot.width + x) * 4;
+            return screenshot.data[offset] === 27 && screenshot.data[offset + 1] === 137 && screenshot.data[offset + 2] === 70;
+          });
+        }).toBe(true);
+      }
+      expect(requests.sort()).toEqual(['/tiles/0/0/0.pbf', '/tiles/0/0/0.png']);
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
   }, 30_000);
 
   test.each(['simple', 'globe', 'none', 'default'] as const)('renders and resizes a %s map at DPR 2', async (type) => {

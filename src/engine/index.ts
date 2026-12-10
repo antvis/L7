@@ -1,4 +1,4 @@
-export type { CameraState, RenderViewport, Viewport } from './camera';
+export type { CameraState, GeographicProjection, RenderViewport, Viewport } from './camera';
 export { WebMercatorViewport } from './web-mercator';
 export { SimpleViewport } from './simple-viewport';
 export { GlobeViewport } from './globe-viewport';

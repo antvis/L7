@@ -28,4 +28,5 @@ await map.addLayer({
   getIcon: { field: 'kind' },
   getSize: ({ properties }) => (properties.kind === 'Major airport' ? 20 : 10),
   getColor: ({ properties }) => (properties.kind === 'Major airport' ? '#ffd293' : '#9bdbc8'),
+  getRotation: ({ properties }) => (properties.kind === 'Major airport' ? 30 : 0),
 });

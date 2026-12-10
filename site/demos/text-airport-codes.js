@@ -2,6 +2,12 @@ import { Map } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
 const data = await fetch('/example-data/airports.geojson').then((response) => response.json());
+const majorAirports = {
+  ...data,
+  features: data.features.filter(
+    ({ properties }) => properties.code && properties.kind === 'Major airport',
+  ),
+};
 
 const map = new Map({
   container: 'map',
@@ -19,16 +25,20 @@ const map = new Map({
 });
 
 await map.addLayer({
+  id: 'airports',
+  type: 'point',
+  data: majorAirports,
+  getRadius: 2.5,
+  getFillColor: '#243d53',
+});
+await map.addLayer({
   id: 'text',
   type: 'text',
-  data: {
-    ...data,
-    features: data.features.filter(
-      ({ properties }) => properties.code && properties.kind === 'Major airport',
-    ),
-  },
+  data: majorAirports,
   getText: { field: 'code' },
   getSize: 14,
   getColor: '#243d53',
+  getAnchor: [0, 0.5],
+  getOffset: [6, 0],
   outlineColor: '#eff5ec',
 });
