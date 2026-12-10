@@ -75,4 +75,28 @@ describe('LineLayer', () => {
     expect(layer.visible).toBe(false);
   });
 
+  it('虚线在折点延续，并在 MultiLineString 的下一条路径重置', () => {
+    const data = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [{
+        geometry: {
+          type: 'MultiLineString',
+          coordinates: [
+            [[10, 10], [27, 10], [27, 10], [27, 30]],
+            [[40, 40], [60, 40]],
+          ],
+        },
+      }],
+    });
+    const layer = new LineLayer(data, { dashArray: [5, 5], getWidth: 1.5 });
+    expect(layer.pick([27, 12], identityViewport)).toBeNull();
+    expect(layer.pick([27, 15], identityViewport)).toBe(0);
+    expect(layer.pick([42, 40], identityViewport)).toBe(0);
+    expect(layer.pick([47, 40], identityViewport)).toBeNull();
+  });
+
+  it('要求虚线的线段与间隔长度均为正有限值', () => {
+    expect(() => new LineLayer(lineString, { dashArray: [0, 5] })).toThrow(RangeError);
+    expect(() => new LineLayer(lineString, { dashArray: [5, Infinity] })).toThrow(RangeError);
+  });
 });

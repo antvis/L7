@@ -48,6 +48,9 @@ await map.addLayer({
 | `data` | Required. `LineString` or `MultiLineString`. |
 | `getWidth` | Line width in CSS pixels. Defaults to 1. |
 | `getColor` | Line color. Defaults to `#1890ff`. |
+| `dashArray` | `[dash length, gap length]` in CSS pixels. Both values must be finite and positive. Defaults to a solid line. |
+
+Paths use butt caps and bounded miter joins. The dash pattern continues across bends and restarts at the start of each path in a `MultiLineString`. Picking a dashed line hits only the drawn parts.
 
 ```typescript
 await map.addLayer({
@@ -55,6 +58,7 @@ await map.addLayer({
   type: 'line',
   data: '/example-data/rivers.geojson',
   getWidth: 2,
+  dashArray: [5, 5],
 });
 ```
 
@@ -67,6 +71,7 @@ await map.addLayer({
 | `data` | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. |
 | `getWidth` | Same as [`line`](#line). Defaults to 1 CSS pixel. |
 | `getColor` | Same as [`line`](#line). Defaults to `#1890ff`. |
+| `dashArray` | Same as [`line`](#line). Defaults to a solid line. |
 
 ```typescript
 await map.addLayer({

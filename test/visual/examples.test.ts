@@ -48,7 +48,7 @@ describe.sequential('visual regression', () => {
     await server?.close();
   });
 
-  async function openRuntimeMap(probe: Page) {
+  async function openRuntimeMap(probe: Page, options?: import('../../src').MapOptions['map']) {
     const url = `${baseUrl}/runtime-test`;
     await probe.route(url, (route) => route.fulfill({
       contentType: 'text/html',
@@ -59,12 +59,63 @@ describe.sequential('visual regression', () => {
     const l7 = await probe.evaluateHandle<typeof import('../../src')>(
       `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
     );
-    return probe.evaluateHandle(async ({ Map }) => {
-      const map = new Map({ container: 'map' });
+    return probe.evaluateHandle(async ({ l7: { Map }, options }) => {
+      const map = new Map({ container: 'map', map: options });
       await map.ready;
       return map;
-    }, l7);
+    }, { l7, options });
   }
+
+  test.each([1, 2])('renders continuous line dashes and joined corners at DPR %i', async (dpr) => {
+    const probe = await browser.newPage({ deviceScaleFactor: dpr });
+    try {
+      const map = await openRuntimeMap(probe, { type: 'simple', center: [0, 0], zoom: 0 });
+      await map.evaluate(async (map) => {
+        const line = (coordinates: [number, number][]) => ({
+          type: 'FeatureCollection' as const,
+          features: [{ geometry: { type: 'LineString' as const, coordinates } }],
+        });
+        await map.addLayer({
+          id: 'dash', type: 'line', data: line([[-60, 0], [-23, 0], [-23, -36]]),
+          getWidth: 1.5, getColor: '#ff0000', dashArray: [5, 5], pickable: true,
+        });
+        await map.addLayer({
+          id: 'solid', type: 'line', data: line([[20, 50], [60, 50], [60, 20]]),
+          getWidth: 20, getColor: '#00ff00', opacity: 0.5, pickable: true,
+        });
+      });
+      const canvas = probe.locator('canvas');
+      const screenshot = async () => PNG.sync.read(await canvas.screenshot({ scale: 'css' }));
+      const colorAt = (image: PNG, x: number, y: number) =>
+        [...image.data.subarray((y * image.width + x) * 4, (y * image.width + x) * 4 + 4)];
+      const hit = (x: number, y: number) => map.evaluate(
+        (map, pixel) => map.pick(pixel)?.layer.id ?? null, [x * dpr, y * dpr] as [number, number],
+      );
+
+      const original = await screenshot();
+      const background = colorAt(original, 10, 10);
+      expect(colorAt(original, 177, 151)[1]).toBeGreaterThan(230);
+      expect(colorAt(original, 177, 155)[1]).toBeLessThan(200);
+      expect(colorAt(original, 268, 91)).toEqual(colorAt(original, 240, 100));
+      expect(colorAt(original, 268, 91)[0]).toBeLessThan(200);
+      expect(colorAt(original, 216, 100)).toEqual(background);
+      expect(await hit(177, 151)).toBeNull();
+      expect(await hit(177, 155)).toBe('dash');
+      expect(await hit(268, 91)).toBe('solid');
+
+      await map.evaluate(async (map) => {
+        map.setZoom(1);
+        await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      });
+      const zoomed = await screenshot();
+      expect(colorAt(zoomed, 154, 153)[1]).toBeGreaterThan(230);
+      expect(colorAt(zoomed, 154, 157)[1]).toBeLessThan(200);
+      expect(await hit(154, 153)).toBeNull();
+      expect(await hit(154, 157)).toBe('dash');
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
 
   test.each(visualCaseNames)('renders the %s case', async (name) => {
     await page.goto(`${baseUrl}/?case=${name}`);
