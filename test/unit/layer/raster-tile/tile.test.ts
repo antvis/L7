@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { buildTileQuad, sourceTile, tileCorners, visibleTiles } from '../../../../src/layer/utils/tile';
-import { GlobeViewport, type WebMercatorViewport } from '../../../../src/engine';
+import { sourceTile, tileCorners, visibleTiles } from '../../../../src/layer/raster-tile/tile';
+import type { WebMercatorViewport } from '../../../../src/engine';
 import { WebMercatorViewport as Viewport } from '../../../../src/engine/web-mercator';
 
 // zoom 0 视口假体：unproject 四角固定，覆盖全球
@@ -62,25 +62,5 @@ describe('visibleTiles', () => {
     expect(tileCorners(2, 4, 1)[0][0]).toBe(180);
     expect(sourceTile({ z: 2, x: 4, y: 1 })).toEqual({ z: 2, x: 0, y: 1 });
     expect(sourceTile({ z: 2, x: -1, y: 1 })).toEqual({ z: 2, x: 3, y: 1 });
-  });
-
-  it('球面高缩放时保留跨日期变更线的可见瓦片，并跳过背面', () => {
-    const viewport = new GlobeViewport(
-      { longitude: 179, latitude: 0, zoom: 8, bearing: 25, pitch: 0 }, 1024, 768, 1,
-    );
-    const tiles = visibleTiles(viewport, 22, true);
-    expect(tiles).toContainEqual({ z: 8, x: 255, y: 127 });
-    expect(tiles).toContainEqual({ z: 8, x: 0, y: 127 });
-    expect(tiles.length).toBeLessThan(40);
-    expect(tiles.every(({ x }) => x >= 0 && x < 256)).toBe(true);
-  });
-
-  it('球面瓦片的半高 UV 沿墨卡托行分布', () => {
-    const tile = { z: 2, x: 1, y: 0 };
-    const plane = buildTileQuad(tile, false);
-    const globe = buildTileQuad(tile, true);
-    expect(plane.positions.length).toBe(12);
-    const middle = globe.uvs.findIndex((uv, index) => index % 2 === 1 && uv === 0.5);
-    expect(globe.positions[middle]).toBeCloseTo(79.17133464, 4);
   });
 });

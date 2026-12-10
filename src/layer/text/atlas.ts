@@ -107,8 +107,8 @@ export function totalAdvance(text: string, cells: Map<string, GlyphCell>): numbe
   return width;
 }
 
-/** 将整行字形的可见包围盒对齐到垂直锚点，返回基线 y。 */
-export function centeredBaseline(text: string, cells: Map<string, GlyphCell>, anchor = 0.5): number {
+/** 将整行字形的可见包围盒垂直居中到锚点，返回基线 y。 */
+export function centeredBaseline(text: string, cells: Map<string, GlyphCell>): number {
   let top = 0;
   let bottom = 0;
   for (const character of text) {
@@ -117,5 +117,5 @@ export function centeredBaseline(text: string, cells: Map<string, GlyphCell>, an
     top = Math.max(top, cell.glyphTop);
     bottom = Math.max(bottom, cell.glyphHeight - cell.glyphTop);
   }
-  return top - (top + bottom) * anchor;
+  return (top - bottom) / 2;
 }

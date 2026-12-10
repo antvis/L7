@@ -14,10 +14,10 @@ const root = fileURLToPath(new URL('.', import.meta.url));
 const localL7Source = fileURLToPath(new URL('../src/', import.meta.url));
 const l7Source = resolve(root, 'node_modules/@antv/l7/src');
 const l7Entries = {
-  '@antv/l7': resolve(localL7Source, 'index.ts'),
-  '@antv/l7/loaders/cog': resolve(localL7Source, 'loader/cog.ts'),
-  '@antv/l7/loaders/model': resolve(localL7Source, 'loader/model.ts'),
-  '@antv/l7/loaders/point-cloud': resolve(localL7Source, 'loader/point-cloud.ts'),
+  '@antv/l7': resolve(l7Source, 'index.ts'),
+  '@antv/l7/loaders/cog': resolve(l7Source, 'loader/cog.ts'),
+  '@antv/l7/loaders/model': resolve(l7Source, 'loader/model.ts'),
+  '@antv/l7/loaders/point-cloud': resolve(l7Source, 'loader/point-cloud.ts'),
 };
 const host = '127.0.0.1';
 const { values: args } = parseArgs({ args: process.argv.slice(3), options: { port: { type: 'string' } } });
@@ -78,7 +78,6 @@ const enginePlugin = {
         write: false,
         format: 'esm',
         target: 'es2022',
-        nodePaths: [resolve(root, 'node_modules')],
         loader: { '.wasm': 'dataurl' },
         logLevel: 'error',
       });
@@ -114,7 +113,7 @@ const config = {
   plugins: [docs.plugin, examples.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin, localExampleRunner(root, host)],
   server: { host, port },
   preview: { host, port },
-  resolve: { alias: { '@antv/l7': resolve(l7Source, 'index.ts') } },
+  resolve: { alias: { '@antv/l7': l7Entries['@antv/l7'] } },
   build: { rollupOptions: { input: [...seo.input, ...docs.input, ...examples.input] } },
 };
 

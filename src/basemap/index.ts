@@ -7,4 +7,3 @@ export type { BaiduInstance } from './baidu';
 export type { TencentInstance } from './tencent';
 export type { GoogleInstance } from './google';
 export { tdtStyle } from './tdt';
-export { StandaloneCameraProvider } from './standalone-provider';

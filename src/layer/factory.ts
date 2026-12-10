@@ -11,7 +11,6 @@ import { ClusterLayer, type ClusterOptions } from './cluster';
 import { BitmapLayer, type BitmapOptions } from './bitmap';
 import { IconLayer, type IconOptions } from './icon';
 import { TextLayer, type TextOptions } from './text';
-import type { ScreenPair } from './utils/symbol-layout';
 import { MaskLayer, type MaskOptions } from './mask';
 import { RasterTileLayer, type RasterTileOptions } from './raster-tile';
 import { MvtLayer, type MvtOptions } from './mvt';
@@ -223,13 +222,11 @@ type SerializableInteraction<T> = Omit<T, 'onHover' | 'onClick'>;
 
 export type PointLayerSpec = Omit<
   SerializableInteraction<PointLayerConfig>,
-  'data' | 'getRadius' | 'getFillColor' | 'getStrokeWidth' | 'getStrokeColor'
+  'data' | 'getRadius' | 'getFillColor'
 > & {
   data: SerializableDataInput;
   getRadius?: SerializableAccessorValue<number>;
   getFillColor?: SerializableAccessorValue<ColorValue>;
-  getStrokeWidth?: SerializableAccessorValue<number>;
-  getStrokeColor?: SerializableAccessorValue<ColorValue>;
 };
 
 export type LineLayerSpec = Omit<
@@ -306,27 +303,22 @@ export type BitmapLayerSpec = BitmapLayerConfig;
 
 export type IconLayerSpec = Omit<
   SerializableInteraction<IconLayerConfig>,
-  'data' | 'getIcon' | 'getSize' | 'getColor' | 'getAnchor' | 'getOffset' | 'getRotation'
+  'data' | 'getIcon' | 'getSize' | 'getColor'
 > & {
   data: SerializableDataInput;
   getIcon?: SerializableAccessorValue<string>;
   getSize?: SerializableAccessorValue<number>;
   getColor?: SerializableAccessorValue<ColorValue>;
-  getAnchor?: SerializableAccessorValue<ScreenPair>;
-  getOffset?: SerializableAccessorValue<ScreenPair>;
-  getRotation?: SerializableAccessorValue<number>;
 };
 
 export type TextLayerSpec = Omit<
   SerializableInteraction<TextLayerConfig>,
-  'data' | 'getText' | 'getSize' | 'getColor' | 'getAnchor' | 'getOffset'
+  'data' | 'getText' | 'getSize' | 'getColor'
 > & {
   data: SerializableDataInput;
   getText: SerializableAccessorValue<string>;
   getSize?: SerializableAccessorValue<number>;
   getColor?: SerializableAccessorValue<ColorValue>;
-  getAnchor?: SerializableAccessorValue<ScreenPair>;
-  getOffset?: SerializableAccessorValue<ScreenPair>;
 };
 
 export type MaskLayerSpec = Omit<MaskLayerConfig, 'data'> & {

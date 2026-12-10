@@ -1,5 +1,5 @@
 import { Model } from '@luma.gl/engine';
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../../engine';
 import type { DataTable } from '../../source';
 import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
@@ -67,8 +67,6 @@ export class PolygonLayer implements Layer {
   private readonly elevations: Float32Array;
   private readonly extruded: boolean;
   private readonly resources = new ResourceTracker();
-  private device: Device | null = null;
-  private globe = false;
   private model: Model | null = null;
 
   constructor(data: DataTable, options: PolygonOptions = {}) {
@@ -89,21 +87,14 @@ export class PolygonLayer implements Layer {
   }
 
   build({ device, viewport }: LayerContext): void {
-    this.device = device;
-    this.buildModel(device, viewport.projection === 'globe');
-  }
-
-  private buildModel(device: Device, globe: boolean): void {
-    this.resources.destroy();
-    this.model = null;
-    this.globe = globe;
-    const mesh = buildPolygonMesh(this.polygons, this.elevations, this.extruded, globe);
+    const mesh = buildPolygonMesh(this.polygons, this.elevations, this.extruded, viewport.projection === 'globe');
     if (mesh.positions.length === 0) return;
     const vertColors = new Float32Array(mesh.featureIndexes.length * 4);
     for (let index = 0; index < mesh.featureIndexes.length; index++) {
       const featureIndex = mesh.featureIndexes[index];
       vertColors.set(this.colors.subarray(featureIndex * 4, featureIndex * 4 + 4), index * 4);
     }
+    this.resources.destroy();
     this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: VERTEX,
@@ -129,8 +120,6 @@ export class PolygonLayer implements Layer {
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
-    const globe = viewport.projection === 'globe';
-    if (this.device && globe !== this.globe) this.buildModel(this.device, globe);
     const model = this.model;
     if (!model) return;
     (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
@@ -152,7 +141,6 @@ export class PolygonLayer implements Layer {
 
   destroy(): void {
     this.resources.destroy();
-    this.device = null;
     this.model = null;
   }
 }

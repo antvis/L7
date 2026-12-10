@@ -1,7 +1,6 @@
 import {
   isBasemapInstance,
   resolveBasemap,
-  StandaloneCameraProvider,
   type CameraProvider,
   type MapInput,
 } from './basemap';
@@ -23,7 +22,6 @@ import {
   WebGLRenderer,
   WebMercatorViewport,
   type CameraState,
-  type GeographicProjection,
   type RenderViewport,
 } from './engine';
 import {
@@ -209,20 +207,6 @@ export class Map {
   getCamera(): CameraState {
     if (!this.provider) throw new Error('[l7] 相机尚不可用，请等待 map.ready');
     return this.provider.getCameraState();
-  }
-
-  getProjection(): GeographicProjection | 'simple' {
-    if (!this.viewport) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
-    return this.viewport.projection ?? 'mercator';
-  }
-
-  /** 切换内置经纬度视图的投影，保留相机参数和已添加的图层。 */
-  setProjection(projection: GeographicProjection): void {
-    if (!this.provider) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
-    if (!(this.provider instanceof StandaloneCameraProvider)) {
-      throw new Error('[l7] setProjection 仅支持 L7 内置经纬度视图');
-    }
-    this.provider.setProjection(projection);
   }
 
   setCamera(patch: Partial<CameraState>): void {

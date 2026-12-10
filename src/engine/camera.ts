@@ -7,9 +7,6 @@ export interface CameraState {
   pitch: number;
 }
 
-/** 内置经纬度视图可切换的投影。 */
-export type GeographicProjection = 'mercator' | 'globe';
-
 /** 视口：经纬度与屏幕像素的双向投影。width/height 为物理像素。 */
 export interface Viewport {
   readonly width: number;

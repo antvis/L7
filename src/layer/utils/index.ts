@@ -81,7 +81,6 @@ export {
 
 export type { QuadCoordinates, BitmapBounds } from './quad';
 export { boundsToCoordinates, buildImageQuad, createImageQuadModel, drawImageQuad, RASTER_TILE_VERTEX } from './quad';
-export { buildTileQuad, sourceTile, tileFromId, tileId, visibleTiles, type Tile } from './tile';
 
 export {
   resolveLayerId,

@@ -4,7 +4,7 @@ import type { RenderViewport, Viewport } from '../../engine';
 import { TileSource } from '../../source';
 import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
-  buildTileQuad,
+  buildImageQuad,
   createImageQuadModel,
   drawImageQuad,
   loadImage,
@@ -12,13 +12,9 @@ import {
   resolveLayerId,
   resolveOpacity,
   resolveVisible,
-  sourceTile,
-  tileFromId,
-  tileId,
-  visibleTiles,
-  type Tile,
 } from '../utils';
 import { ResourceTracker } from '../utils/resource-tracker';
+import { sourceTile, tileCorners, tileFromId, tileId, visibleTiles, type Tile } from './tile';
 
 interface TileModel {
   model: Model;
@@ -93,8 +89,7 @@ export class RasterTileLayer implements Layer {
     const device = this.device;
     if (!device) return;
     const vp = viewport as RenderViewport;
-    const globe = vp.projection === 'globe';
-    const tiles = Math.max(0, vp.zoom) < this.minZoom ? [] : visibleTiles(vp, this.maxZoom, true);
+    const tiles = vp.zoom < this.minZoom ? [] : visibleTiles(vp, this.maxZoom, true);
     const sources = tiles.map(sourceTile);
     this.source.setVisible(sources.map(tileId));
     for (const tile of sources) {
@@ -102,12 +97,12 @@ export class RasterTileLayer implements Layer {
       if (Date.now() >= (this.retryAt.get(id) ?? 0)) this.source.ensure(id);
     }
     // 可见集合或其加载状态变化时同步模型集
-    const key = `${globe}:` + tiles
+    const key = tiles
       .map((tile, index) => `${tileId(tile)}:${this.source.has(tileId(sources[index])) ? 1 : 0}`)
       .join('|');
     if (key !== this.lastKey) {
       this.lastKey = key;
-      this.syncModels(device, tiles, globe);
+      this.syncModels(device, tiles);
     }
     for (const { model } of this.models.values()) {
       drawImageQuad(model, renderPass, viewport, this.opacity);
@@ -153,15 +148,15 @@ export class RasterTileLayer implements Layer {
   }
 
   /** 模型集与可见+已加载瓦片集对齐。 */
-  private syncModels(device: Device, tiles: Tile[], globe: boolean): void {
+  private syncModels(device: Device, tiles: Tile[]): void {
     const wanted = new Set<string>();
     for (const tile of tiles) {
-      const id = `${globe}:${tileId(tile)}`;
+      const id = tileId(tile);
       const img = this.source.get(tileId(sourceTile(tile)));
       if (!img) continue;
       wanted.add(id);
       if (!this.models.has(id)) {
-        this.models.set(id, this.createModel(device, tile, img, id, globe));
+        this.models.set(id, this.createModel(device, tile, img, id));
       }
     }
     for (const [id, entry] of this.models) {
@@ -172,10 +167,10 @@ export class RasterTileLayer implements Layer {
     }
   }
 
-  private createModel(device: Device, tile: Tile, img: HTMLImageElement, id: string, globe: boolean): TileModel {
+  private createModel(device: Device, tile: Tile, img: HTMLImageElement, id: string): TileModel {
     const resources = new ResourceTracker();
     try {
-      const quad = buildTileQuad(tile, globe);
+      const quad = buildImageQuad(tileCorners(tile.z, tile.x, tile.y));
       const model = createImageQuadModel(device, resources, `${this.id}-${id}`, quad, img, RASTER_TILE_VERTEX);
       return { model, resources };
     } catch (error) {

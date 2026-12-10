@@ -30,7 +30,7 @@ export type {
   GoogleInstance,
 } from './basemap';
 export type { CameraProvider } from './basemap';
-export type { CameraState, GeographicProjection, Viewport } from './engine';
+export type { CameraState, Viewport } from './engine';
 export type { DataTable, FeatureCollection, Feature, Geometry, DataInput } from './source';
 export type {
   Layer,

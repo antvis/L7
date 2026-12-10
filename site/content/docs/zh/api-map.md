@@ -27,7 +27,6 @@ const map = new Map({
 | `ready`、`instance`、`getContainer`、`destroy` | [实例生命周期](#实例生命周期) |
 | `exportImage` | [导出地图](#导出地图) |
 | `getCamera`、`setCamera`、`getCenter`、`setCenter`、`getZoom`、`setZoom`、`getBearing`、`setBearing`、`getPitch`、`setPitch`、`fitBounds`、`project`、`unproject` | [相机和坐标](#相机和坐标) |
-| `getProjection`、`setProjection` | [投影切换](#setprojection) |
 | `addLayer`、`getLayer`、`updateLayer`、`setData`、`removeLayer`、`pick` | [图层 API](/api/layers/) |
 | `addComponent`、`getComponent`、`updateComponent`、`removeComponent` | [组件 API](/api/components/) |
 
@@ -90,18 +89,6 @@ console.log(png.type); // image/png
 ## 相机和坐标
 
 先执行 `await map.ready`。`project` 和 `unproject` 使用 CSS 像素，[拾取](/api/layers/#pick)使用物理像素。
-
-### `setProjection`
-
-`map.setProjection(projection: 'mercator' | 'globe'): void`
-
-内置 `none` 和 `globe` 视图可在 Web Mercator 平面与球面之间切换。图层实例、瓦片缓存和相机参数继续使用。切到平面时，极区中心纬度会限制到 Web Mercator 的有效范围。`raster-tile` 和 `mvt` 使用同一套 XYZ 地址，球面的极区覆盖范围取决于瓦片数据。外部底图通过各自的 SDK 管理投影。
-
-### `getProjection`
-
-`map.getProjection(): 'mercator' | 'globe' | 'simple'`
-
-读取 L7 图层当前使用的投影。见[球面和平面切换示例](/examples/camera-globe-cities/)。
 
 ### `getCamera`
 

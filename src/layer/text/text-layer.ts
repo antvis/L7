@@ -22,7 +22,6 @@ import { parseColor } from '../../utils/color';
 import { pickNearest } from '../point/pick';
 import { buildTextAtlas, centeredBaseline, totalAdvance } from './atlas';
 import { ResourceTracker } from '../utils/resource-tracker';
-import { pickSymbol, type ScreenPair, type SymbolBounds } from '../utils/symbol-layout';
 
 // 每字符 6 顶点（2 三角形）的 UV 角序列
 const CHAR_UVS = new Float32Array([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1]);
@@ -34,7 +33,7 @@ in vec2 a_pos;
 in vec4 a_rect;   // 相对锚点 [x, y, w, h]（atlas 字号系）
 in vec2 a_uv;     // 角点 0/1
 in vec4 a_tlbr;   // 图集 UV
-in vec3 a_transform;
+in float a_scale;
 in vec4 a_color;
 out vec2 v_uv;
 out vec4 v_color;
@@ -42,7 +41,7 @@ ${PROJECT_GLSL}
 void main(void) {
   vec2 px = a_rect.xy + a_uv * a_rect.zw;
   vec3 screen = projectToScreen(a_pos);
-  screen.xy += (px * a_transform.z + a_transform.xy) * u_dpr;
+  screen.xy += px * a_scale * u_dpr;
   gl_Position = screenToNdc(screen);
   v_uv = mix(a_tlbr.xy, a_tlbr.zw, a_uv);
   v_color = a_color;
@@ -82,10 +81,6 @@ export interface TextOptions extends PickableLayerOptions {
   getColor?: AccessorValue<ColorValue>;
   /** 描边颜色（halo，深色描边保证文字在影像/热力背景上可读），默认无描边；v1 图层级常量 */
   outlineColor?: ColorValue;
-  /** 归一化锚点 [x, y]，从左上角 [0, 0] 到右下角 [1, 1]，默认居中。 */
-  getAnchor?: AccessorValue<ScreenPair>;
-  /** CSS 像素偏移 [x, y]，向右和向下为正。 */
-  getOffset?: AccessorValue<ScreenPair>;
 }
 
 /** 文字图层：tiny-sdf 生成 SDF 图集，逐字符屏幕空间 quad（deck.gl TextLayer 同款方案）。 */
@@ -103,10 +98,6 @@ export class TextLayer implements Layer {
   private readonly positions: Float32Array;
   private readonly sizes: Float32Array;
   private readonly colors: Float32Array;
-  private readonly anchors: ScreenPair[];
-  private readonly offsets: ScreenPair[];
-  private readonly customLayout: boolean;
-  private bounds: (SymbolBounds | undefined)[] = [];
   /** 描边色（halo），[0,0,0,0] 表示无描边 */
   private readonly outline: [number, number, number, number];
   private readonly resources = new ResourceTracker();
@@ -128,9 +119,6 @@ export class TextLayer implements Layer {
     this.positions = extractPositions(data);
     this.sizes = resolveFloats(data, options.getSize ?? 14);
     this.colors = resolveColors(data, options.getColor ?? '#333333', resolveOpacity(options));
-    this.anchors = resolveAccessor<ScreenPair>(data, options.getAnchor ?? [0.5, 0.5]);
-    this.offsets = resolveAccessor<ScreenPair>(data, options.getOffset ?? [0, 0]);
-    this.customLayout = options.getAnchor !== undefined || options.getOffset !== undefined;
     this.outline = parseColor(options.outlineColor ?? '#00000000');
     // 文本涉及的全部字符（图集按需生成）
     this.charSet = [...new Set(this.texts.join(''))];
@@ -153,19 +141,16 @@ export class TextLayer implements Layer {
       sampler: { magFilter: 'linear', minFilter: 'linear' },
     }));
 
-    // 逐字符布局：水平按推进量排布，垂直按字形边界对齐。
+    // 逐字符布局：单元垂直居中于锚点，水平按推进量排布、总宽居中
     const pos: number[] = [];
     const rect: number[] = [];
     const tlbr: number[] = [];
-    const transforms: number[] = [];
+    const scale: number[] = [];
     const color: number[] = [];
-    this.bounds = [];
     for (let f = 0; f < this.texts.length; f++) {
       const text = this.texts[f];
       if (!text) continue;
-      const scale = this.sizes[f] / ATLAS_FONT_SIZE;
-      const [anchorX, anchorY] = this.anchors[f];
-      const [offsetX, offsetY] = this.offsets[f];
+      const s = this.sizes[f];
       const [r, g, b, a] = [
         this.colors[f * 4],
         this.colors[f * 4 + 1],
@@ -173,9 +158,8 @@ export class TextLayer implements Layer {
         this.colors[f * 4 + 3],
       ];
       const advance = totalAdvance(text, atlas.cells);
-      const baseline = centeredBaseline(text, atlas.cells, anchorY);
-      let cursor = -advance * anchorX;
-      const bounds: SymbolBounds = [Infinity, Infinity, -Infinity, -Infinity];
+      const baseline = centeredBaseline(text, atlas.cells);
+      let cursor = -advance / 2;
       for (const ch of text) {
         const gr = atlas.cells.get(ch)!;
         const x = cursor + gr.glyphLeft - atlas.buffer;
@@ -187,17 +171,10 @@ export class TextLayer implements Layer {
         pos.push(this.positions[f * 2], this.positions[f * 2 + 1]);
         rect.push(x, y, gr.width, gr.height);
         tlbr.push(u0, v0, u1, v1);
-        transforms.push(offsetX, offsetY, scale);
+        scale.push(s / ATLAS_FONT_SIZE);
         color.push(r, g, b, a);
-        if (this.customLayout && gr.glyphHeight > 0) {
-          bounds[0] = Math.min(bounds[0], (x + atlas.buffer) * scale + offsetX);
-          bounds[1] = Math.min(bounds[1], (y + atlas.buffer) * scale + offsetY);
-          bounds[2] = Math.max(bounds[2], (x + gr.width - atlas.buffer) * scale + offsetX);
-          bounds[3] = Math.max(bounds[3], (y + gr.height - atlas.buffer) * scale + offsetY);
-        }
         cursor += gr.advance;
       }
-      if (bounds[0] !== Infinity) this.bounds[f] = bounds;
     }
 
     this.model = this.resources.add(new Model(device, {
@@ -211,17 +188,17 @@ export class TextLayer implements Layer {
         { name: 'a_rect', stepMode: 'instance', format: 'float32x4' },
         { name: 'a_uv', stepMode: 'vertex', format: 'float32x2' },
         { name: 'a_tlbr', stepMode: 'instance', format: 'float32x4' },
-        { name: 'a_transform', stepMode: 'instance', format: 'float32x3' },
+        { name: 'a_scale', stepMode: 'instance', format: 'float32' },
         { name: 'a_color', stepMode: 'instance', format: 'float32x4' },
       ],
       vertexCount: 6,
-      instanceCount: transforms.length / 3,
+      instanceCount: scale.length,
       attributes: {
         a_pos: this.resources.add(device.createBuffer({ data: Float32Array.from(pos) })),
         a_rect: this.resources.add(device.createBuffer({ data: Float32Array.from(rect) })),
         a_uv: this.resources.add(device.createBuffer({ data: CHAR_UVS })),
         a_tlbr: this.resources.add(device.createBuffer({ data: Float32Array.from(tlbr) })),
-        a_transform: this.resources.add(device.createBuffer({ data: Float32Array.from(transforms) })),
+        a_scale: this.resources.add(device.createBuffer({ data: Float32Array.from(scale) })),
         a_color: this.resources.add(device.createBuffer({ data: Float32Array.from(color) })),
       },
       bindings: { u_atlas: texture },
@@ -240,13 +217,11 @@ export class TextLayer implements Layer {
   }
 
   pick(pixel: [number, number], viewport: Viewport): number | null {
-    if (this.customLayout) return pickSymbol(this.positions, this.bounds, pixel, viewport);
     return pickNearest(this.positions, pixel, viewport, this.sizes);
   }
 
   destroy(): void {
     this.resources.destroy();
     this.model = null;
-    this.bounds = [];
   }
 }

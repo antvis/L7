@@ -62,7 +62,6 @@ export function boundsToCoordinates(bounds: BitmapBounds): QuadCoordinates {
 export function buildImageQuad(
   coordinates: QuadCoordinates,
   divisions = 1,
-  latitudeAt?: (v: number) => number,
 ): { positions: Float32Array; uvs: Float32Array } {
   const [tl, tr, br, bl] = coordinates;
   const positions = new Float32Array(divisions * divisions * 12);
@@ -77,7 +76,7 @@ export function buildImageQuad(
         const left = (1 - v) * (1 - u);
         const right = (1 - v) * u;
         positions[index] = left * tl[0] + right * tr[0] + v * (u * br[0] + (1 - u) * bl[0]);
-        positions[index + 1] = latitudeAt?.(v) ?? left * tl[1] + right * tr[1] + v * (u * br[1] + (1 - u) * bl[1]);
+        positions[index + 1] = left * tl[1] + right * tr[1] + v * (u * br[1] + (1 - u) * bl[1]);
         uvs[index] = u;
         uvs[index + 1] = v;
         index += 2;

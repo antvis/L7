@@ -8,20 +8,20 @@ const map = new Map({
 });
 
 await map.addLayer({
-  id: 'world',
-  type: 'raster-tile',
-  data: '/example-data/world-tile.png' + '#{z}/{x}/{y}',
-  maxZoom: 0,
+  id: 'land',
+  type: 'polygon',
+  data: '/world-land.geojson',
+  getFillColor: '#246968',
 });
 
+const data = await fetch('/example-data/cities.geojson').then((response) => response.json());
+
 await map.addLayer({
-  id: 'cities',
-  type: 'mvt',
-  data: '/example-data/world.pbf' + '#{z}/{x}/{y}',
-  maxZoom: 0,
-  sourceLayer: 'cities',
-  getPointRadius: 3,
-  getPointColor: '#ffd186',
+  id: 'point',
+  type: 'point',
+  data: { ...data, features: data.features.filter(({ properties }) => properties.capital) },
+  getRadius: 4,
+  getFillColor: '#ffd186',
 });
 
 await map.addComponent({
@@ -30,10 +30,5 @@ await map.addComponent({
   position: 'top-right',
   offsetX: -14,
   offsetY: 14,
-  buttons: ['zoom-in', 'zoom-out', 'reset-view', {
-    id: 'projection',
-    label: 'Switch projection',
-    icon: '⇄',
-    onClick: ({ map }) => map.setProjection(map.getProjection() === 'globe' ? 'mercator' : 'globe'),
-  }],
+  buttons: ['zoom-in', 'zoom-out', 'reset-view'],
 });

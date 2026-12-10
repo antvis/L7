@@ -29,8 +29,6 @@
 | `data` | 必填。`Point` 的 `DataInput`。 |
 | `getRadius` | 半径，CSS 像素。默认 5。 |
 | `getFillColor` | 填充色，默认 `#3873d9`。 |
-| `getStrokeWidth` | 向内绘制的描边宽度，单位为 CSS 像素，默认 0。 |
-| `getStrokeColor` | 描边颜色，默认黑色。 |
 
 ```typescript
 await map.addLayer({
@@ -116,9 +114,6 @@ await map.addLayer({
 | `getIcon` | 选择映射键，默认使用第一项。 |
 | `getSize` | 图标显示高度，默认 16 CSS 像素。 |
 | `getColor` | 乘色，默认白色。 |
-| `getAnchor` | 归一化 `[x, y]` 锚点，从左上角 `[0, 0]` 到右下角 `[1, 1]`。默认使用图集锚点，单张图片默认居中。 |
-| `getOffset` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正，默认 `[0, 0]`。 |
-| `getRotation` | 围绕锚点顺时针旋转的角度，单位为度，默认 0。 |
 
 ```typescript
 await map.addLayer({
@@ -142,8 +137,6 @@ await map.addLayer({
 | `fontWeight` | 字重，默认 `normal`。 |
 | `getColor` | 文字颜色，默认 `#333333`。 |
 | `outlineColor` | 描边颜色，默认透明。 |
-| `getAnchor` | 文字的归一化 `[x, y]` 锚点。`[0, 0]` 将左上角对齐到点，默认 `[0.5, 0.5]` 居中。 |
-| `getOffset` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正，默认 `[0, 0]`。 |
 
 ```typescript
 await map.addLayer({

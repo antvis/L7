@@ -1,5 +1,5 @@
 import { Model } from '@luma.gl/engine';
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../../engine';
 import type { DataTable } from '../../source';
 import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
@@ -76,8 +76,6 @@ export class MaskLayer implements Layer {
   private readonly polygons: Point[][][];
   private readonly veil: [number, number, number, number];
   private readonly resources = new ResourceTracker();
-  private device: Device | null = null;
-  private globe = false;
   private veilModel: Model | null = null;
   private maskModel: Model | null = null;
 
@@ -103,16 +101,10 @@ export class MaskLayer implements Layer {
   }
 
   build({ device, viewport }: LayerContext): void {
-    this.device = device;
-    this.buildModels(device, viewport.projection === 'globe');
-  }
-
-  private buildModels(device: Device, globe: boolean): void {
     this.resources.destroy();
-    this.globe = globe;
     // 聚光沿用首个多边形外环，裁剪保留首要素的所有面和洞。
     const shape = this.maskTargets ? this.polygons : [[this.polygons[0][0]]];
-    const { positions } = buildPolygonMesh([shape], [0], false, globe);
+    const { positions } = buildPolygonMesh([shape], [0], false, viewport.projection === 'globe');
     this.maskModel = this.resources.add(new Model(device, {
       id: `${this.id}-stencil`,
       vs: MASK_VERTEX,
@@ -154,8 +146,6 @@ export class MaskLayer implements Layer {
   }
 
   drawMask(renderPass: RenderPass, viewport: Viewport): void {
-    const globe = viewport.projection === 'globe';
-    if (this.device && globe !== this.globe) this.buildModels(this.device, globe);
     if (!this.maskModel) return;
     (this.maskModel as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
       projectionUniforms(viewport);
@@ -173,7 +163,6 @@ export class MaskLayer implements Layer {
 
   destroy(): void {
     this.resources.destroy();
-    this.device = null;
     this.veilModel = null;
     this.maskModel = null;
   }
