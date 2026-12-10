@@ -164,12 +164,18 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>getColor</code></td>
 <td>Line color. Defaults to <code>#1890ff</code>.</td>
 </tr>
+<tr>
+<td><code>getDashArray</code></td>
+<td>Layer-wide <code>[dash length, gap length]</code> in CSS pixels. Both values must be finite and positive. Defaults to a solid line.</td>
+</tr>
 </tbody></table>
-</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+</div><p>Paths use butt caps and bounded miter joins. The dash pattern continues across bends and restarts at the start of each path in a <code>MultiLineString</code>. Picking a dashed line hits only the drawn parts.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'line-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'line'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/rivers.geojson'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  getWidth: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getDashArray: [</span><span style="color:#005CC5">5</span><span style="color:#24292E">, </span><span style="color:#005CC5">5</span><span style="color:#24292E">],</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="arc"><a class="docs-heading-link" href="#arc"><code>arc</code></a></h3><p><code>ArcLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -189,6 +195,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td><code>getColor</code></td>
 <td>Same as <a href="#line"><code>line</code></a>. Defaults to <code>#1890ff</code>.</td>
+</tr>
+<tr>
+<td><code>getDashArray</code></td>
+<td>Same as <a href="#line"><code>line</code></a>. Defaults to a solid line.</td>
 </tr>
 </tbody></table>
 </div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -896,6 +906,9 @@ await map.addLayer({
 | `data` | Required. `LineString` or `MultiLineString`. |
 | `getWidth` | Line width in CSS pixels. Defaults to 1. |
 | `getColor` | Line color. Defaults to `#1890ff`. |
+| `getDashArray` | Layer-wide `[dash length, gap length]` in CSS pixels. Both values must be finite and positive. Defaults to a solid line. |
+
+Paths use butt caps and bounded miter joins. The dash pattern continues across bends and restarts at the start of each path in a `MultiLineString`. Picking a dashed line hits only the drawn parts.
 
 ```typescript
 await map.addLayer({
@@ -903,6 +916,7 @@ await map.addLayer({
   type: &#39;line&#39;,
   data: &#39;/example-data/rivers.geojson&#39;,
   getWidth: 2,
+  getDashArray: [5, 5],
 });
 ```
 
@@ -915,6 +929,7 @@ await map.addLayer({
 | `data` | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. |
 | `getWidth` | Same as [`line`](#line). Defaults to 1 CSS pixel. |
 | `getColor` | Same as [`line`](#line). Defaults to `#1890ff`. |
+| `getDashArray` | Same as [`line`](#line). Defaults to a solid line. |
 
 ```typescript
 await map.addLayer({

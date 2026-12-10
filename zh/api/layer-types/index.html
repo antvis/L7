@@ -164,12 +164,18 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>getColor</code></td>
 <td>线色，默认 <code>#1890ff</code>。</td>
 </tr>
+<tr>
+<td><code>getDashArray</code></td>
+<td>整层统一的虚线 <code>[线段长度, 间隔长度]</code>，单位为 CSS 像素，两个值都须为正有限值。默认实线。</td>
+</tr>
 </tbody></table>
-</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+</div><p>路径使用平头端帽和有长度限制的斜接。虚线在同一路径的折点处延续，<code>MultiLineString</code> 中的每条路径独立起算。拾取虚线时，仅绘制的线段可以命中。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'line-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'line'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/rivers.geojson'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  getWidth: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getDashArray: [</span><span style="color:#005CC5">5</span><span style="color:#24292E">, </span><span style="color:#005CC5">5</span><span style="color:#24292E">],</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="arc"><a class="docs-heading-link" href="#arc"><code>arc</code></a></h3><p><code>ArcLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -189,6 +195,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td><code>getColor</code></td>
 <td>同 <a href="#line"><code>line</code></a>，默认 <code>#1890ff</code>。</td>
+</tr>
+<tr>
+<td><code>getDashArray</code></td>
+<td>同 <a href="#line"><code>line</code></a>，默认实线。</td>
 </tr>
 </tbody></table>
 </div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -896,6 +906,9 @@ await map.addLayer({
 | `data` | 必填。`LineString` 或 `MultiLineString`。 |
 | `getWidth` | 线宽，CSS 像素。默认 1。 |
 | `getColor` | 线色，默认 `#1890ff`。 |
+| `getDashArray` | 整层统一的虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。默认实线。 |
+
+路径使用平头端帽和有长度限制的斜接。虚线在同一路径的折点处延续，`MultiLineString` 中的每条路径独立起算。拾取虚线时，仅绘制的线段可以命中。
 
 ```typescript
 await map.addLayer({
@@ -903,6 +916,7 @@ await map.addLayer({
   type: &#39;line&#39;,
   data: &#39;/example-data/rivers.geojson&#39;,
   getWidth: 2,
+  getDashArray: [5, 5],
 });
 ```
 
@@ -915,6 +929,7 @@ await map.addLayer({
 | `data` | 必填。`LineString` 或 `MultiLineString`，相邻点通过大圆路径连接。 |
 | `getWidth` | 同 [`line`](#line)，默认 1 CSS 像素。 |
 | `getColor` | 同 [`line`](#line)，默认 `#1890ff`。 |
+| `getDashArray` | 同 [`line`](#line)，默认实线。 |
 
 ```typescript
 await map.addLayer({
