@@ -1,4 +1,4 @@
-import { GlobeViewport, SimpleViewport, WebMercatorViewport, type CameraState } from '../engine';
+import { GlobeViewport, SimpleViewport, WebMercatorViewport, type CameraState, type GeographicProjection } from '../engine';
 import type { CameraProvider } from './camera-provider';
 
 export class StandaloneCameraProvider implements CameraProvider {
@@ -6,7 +6,7 @@ export class StandaloneCameraProvider implements CameraProvider {
 
   constructor(
     private state: CameraState,
-    private readonly mode: 'none' | 'simple' | 'globe',
+    private mode: 'none' | 'simple' | 'globe',
     private readonly wrapLongitude = true,
   ) {
     this.setCameraState(state);
@@ -14,6 +14,14 @@ export class StandaloneCameraProvider implements CameraProvider {
 
   getCameraState(): CameraState {
     return { ...this.state };
+  }
+
+  setProjection(projection: GeographicProjection): void {
+    if (this.mode === 'simple') throw new Error('[l7] simple 视图使用平面 XY 坐标，无法切换地理投影');
+    const mode = projection === 'globe' ? 'globe' : 'none';
+    if (mode === this.mode) return;
+    this.mode = mode;
+    this.setCameraState({});
   }
 
   setCameraState(patch: Partial<CameraState>): void {

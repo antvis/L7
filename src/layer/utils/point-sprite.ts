@@ -6,11 +6,21 @@ in vec2 a_pos;
 in float a_size;
 in vec4 a_color;
 out vec4 v_color;
+#ifdef POINT_STROKE
+in float a_stroke_width;
+in vec4 a_stroke_color;
+out float v_inner_radius;
+out vec4 v_stroke_color;
+#endif
 ${PROJECT_GLSL}
 void main(void) {
   gl_Position = screenToNdc(projectToScreen(a_pos));
   gl_PointSize = a_size * u_dpr;
   v_color = a_color;
+#ifdef POINT_STROKE
+  v_inner_radius = max(0.0, 0.5 - a_stroke_width / max(a_size, 0.001));
+  v_stroke_color = a_stroke_color;
+#endif
 }
 `;
 
@@ -18,9 +28,18 @@ void main(void) {
 export const SPRITE_FRAGMENT = `#version 300 es
 precision highp float;
 in vec4 v_color;
+#ifdef POINT_STROKE
+in float v_inner_radius;
+in vec4 v_stroke_color;
+#endif
 out vec4 fragColor;
 void main(void) {
-  if (length(gl_PointCoord - 0.5) > 0.5) discard;
+  float radius = length(gl_PointCoord - 0.5);
+  if (radius > 0.5) discard;
+#ifdef POINT_STROKE
+  fragColor = radius > v_inner_radius ? v_stroke_color : v_color;
+#else
   fragColor = v_color;
+#endif
 }
 `;
