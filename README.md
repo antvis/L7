@@ -17,7 +17,7 @@ L7 is AntV’s open-source geospatial visualization engine. Use WebGL 2 to bring
 In L7, L stands for Location and 7 represents the seven continents, reflecting its ability to provide visual analytics for location data around the world.
 
 <p align="center">
-  <img src="./site/public/readme-hero.webp" width="100%" alt="Two L7 maps showing transpacific routes on a globe and 3D buildings in New York City" />
+  <img src=".github/assets/readme/l7-map.webp" width="100%" alt="Eleven light and dark L7 map examples, including 3D buildings, a 3D aircraft, migration arcs, a heatmap, and wind particles" />
 </p>
 
 <p align="center">
