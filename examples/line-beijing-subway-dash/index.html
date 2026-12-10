@@ -291,7 +291,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <p class="example-description">Color historical subway routes by name. Zoom in to see 5-pixel dashes and gaps continue through bends.</p>
             <details class="example-data">
     <summary>Data sources</summary>
-    <ul><li><a href="https://github.com/antvis/L7/blob/master/site/examples/line/path/demo/road_dark_dash.js">L7 2.x · road_dark_dash</a></li><li><a href="https://openfreemap.org/">OpenFreeMap</a></li></ul>
+    <ul><li><a href="https://github.com/antvis/L7/blob/master/site/examples/line/path/demo/road-dark-dash.js">L7 2.x · road-dark-dash</a></li><li><a href="https://lbs.amap.com/api/javascript-api-v2/summary">AMap JS API</a></li></ul>
     
   </details>
           </div>
@@ -304,7 +304,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="Dashed Beijing subway lines" data-example-frame style="background-color: #101e30" tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="Dashed Beijing subway lines" data-example-frame style="background-color: #101e30" data-requires-amap tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">Loading the map…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -318,19 +318,19 @@ gtag('config', 'G-VNKSY21YXT');</script>
             </div>
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
-import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
 
+// Load the AMap JS API with your own key and security configuration when running this example standalone.
 const map = new Map({
   container: &#39;map&#39;,
   map: (container) =&gt;
-    new MapLibreMap({
-      container,
-      bounds: [[116.10, 39.67], [116.69, 40.21]],
-      fitBoundsOptions: { padding: 24 },
-      renderWorldCopies: false,
-      style: &#39;https://tiles.openfreemap.org/styles/dark&#39;,
+    new window.AMap.Map(container, {
+      center: [116.3956, 39.9392],
+      viewMode: &#39;2D&#39;,
+      mapStyle: &#39;amap://styles/dark&#39;,
     }),
 });
+await map.ready;
+map.fitBounds([[116.10, 39.67], [116.69, 40.21]], { padding: 24 });
 
 await map.addLayer({
   id: &#39;subway-lines&#39;,
