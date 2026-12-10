@@ -1,0 +1,29 @@
+site/content/docs/en/api-map.md
+  s_68be0f8e088d6b::t_c5647d97cc9ca3 100-104,111-115
+site/content/docs/zh/api-map.md
+  s_68be0f8e088d6b::t_4f688c0251a7c9 100-104,111-115
+skills/antv-l7/SKILL.md
+  s_68be0f8e088d6b::t_cbe9aa9b0896d9 73,75,78
+skills/antv-l7/references/layers.md
+  s_68be0f8e088d6b::t_bf1e25cdf0637a 46,49,55,65-68
+skills/antv-l7/references/map.md
+  s_68be0f8e088d6b::t_9842fb2f16b3b0 111,115-126
+skills/antv-l7/references/styling-and-interaction.md
+  s_68be0f8e088d6b::t_062cdb40ac2b71 23-40,75-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "669650ec6f9340846cc0eb0d4b3c9c837c6e05a8",
+  "prompts": {},
+  "sessions": {
+    "s_68be0f8e088d6b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25f9f-422e-7550-b363-b222c49cf6b9",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
