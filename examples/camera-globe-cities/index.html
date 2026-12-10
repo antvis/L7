@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
-  <title>Capitals on a globe · L7 Examples</title>
-  <meta name="description" content="Rotate the globe to explore capital cities.">
+  <title>Globe and Mercator views · L7 Examples</title>
+  <meta name="description" content="Switch projections with the same raster and vector tiles.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/examples/camera-globe-cities/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/camera-globe-cities/">
@@ -16,20 +16,20 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:title" content="Capitals on a globe · L7 Examples">
-  <meta property="og:description" content="Rotate the globe to explore capital cities.">
+  <meta property="og:title" content="Globe and Mercator views · L7 Examples">
+  <meta property="og:description" content="Switch projections with the same raster and vector tiles.">
   <meta property="og:url" content="https://l7.antv.vision/examples/camera-globe-cities/">
   <meta property="og:image" content="https://l7.antv.vision/examples/camera-globe-cities.webp">
-  <meta property="og:image:alt" content="Capitals on a globe">
+  <meta property="og:image:alt" content="Globe and Mercator views">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Capitals on a globe · L7 Examples">
-  <meta name="twitter:description" content="Rotate the globe to explore capital cities.">
+  <meta name="twitter:title" content="Globe and Mercator views · L7 Examples">
+  <meta name="twitter:description" content="Switch projections with the same raster and vector tiles.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/camera-globe-cities.webp">
-  <meta name="twitter:image:alt" content="Capitals on a globe">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Capitals on a globe","item":"https://l7.antv.vision/examples/camera-globe-cities/"}]}</script>
+  <meta name="twitter:image:alt" content="Globe and Mercator views">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Globe and Mercator views","item":"https://l7.antv.vision/examples/camera-globe-cities/"}]}</script>
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/styles-DUFxotpM.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-H2j2p3yG.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-D_xT3X74.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/styles-ChHtRjBm.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -153,7 +153,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>Views and coordinates</h2>
           <ul>
-            <li><a href="/examples/camera-coordinate-readout/">Pointer coordinates</a></li><li><a href="/examples/camera-screen-projection/">Project a location</a></li><li><a href="/examples/camera-globe-cities/" aria-current="page">Capitals on a globe</a></li><li><a href="/examples/camera-planar-distance/">Local metric view</a></li><li><a href="/examples/camera-dateline/">Wrap the date line</a></li><li><a href="/examples/floor-plan/">Indoor exhibition map</a></li>
+            <li><a href="/examples/camera-coordinate-readout/">Pointer coordinates</a></li><li><a href="/examples/camera-screen-projection/">Project a location</a></li><li><a href="/examples/camera-globe-cities/" aria-current="page">Globe and Mercator views</a></li><li><a href="/examples/camera-planar-distance/">Local metric view</a></li><li><a href="/examples/camera-dateline/">Wrap the date line</a></li><li><a href="/examples/floor-plan/">Indoor exhibition map</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           
@@ -286,9 +286,9 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <div>
             <div class="example-title">
               <span class="example-category">Basemaps</span>
-              <h1>Capitals on a globe</h1>
+              <h1>Globe and Mercator views</h1>
             </div>
-            <p class="example-description">Rotate the globe to explore capital cities.</p>
+            <p class="example-description">Switch projections with the same raster and vector tiles.</p>
             
           </div>
           <div class="example-heading-actions">
@@ -300,7 +300,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="Capitals on a globe" data-example-frame style="background-color: #0a1526" tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="Globe and Mercator views" data-example-frame style="background-color: #0a1526" tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">Loading the map…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -323,20 +323,20 @@ const map = new Map({
 });
 
 await map.addLayer({
-  id: &#39;land&#39;,
-  type: &#39;polygon&#39;,
-  data: &#39;/world-land.geojson&#39;,
-  getFillColor: &#39;#246968&#39;,
+  id: &#39;world&#39;,
+  type: &#39;raster-tile&#39;,
+  data: &#39;/example-data/world-tile.png&#39; + &#39;#{z}/{x}/{y}&#39;,
+  maxZoom: 0,
 });
 
-const data = await fetch(&#39;/example-data/cities.geojson&#39;).then((response) =&gt; response.json());
-
 await map.addLayer({
-  id: &#39;point&#39;,
-  type: &#39;point&#39;,
-  data: { ...data, features: data.features.filter(({ properties }) =&gt; properties.capital) },
-  getRadius: 4,
-  getFillColor: &#39;#ffd186&#39;,
+  id: &#39;cities&#39;,
+  type: &#39;mvt&#39;,
+  data: &#39;/example-data/world.pbf&#39; + &#39;#{z}/{x}/{y}&#39;,
+  maxZoom: 0,
+  sourceLayer: &#39;cities&#39;,
+  getPointRadius: 3,
+  getPointColor: &#39;#ffd186&#39;,
 });
 
 await map.addComponent({
@@ -345,7 +345,12 @@ await map.addComponent({
   position: &#39;top-right&#39;,
   offsetX: -14,
   offsetY: 14,
-  buttons: [&#39;zoom-in&#39;, &#39;zoom-out&#39;, &#39;reset-view&#39;],
+  buttons: [&#39;zoom-in&#39;, &#39;zoom-out&#39;, &#39;reset-view&#39;, {
+    id: &#39;projection&#39;,
+    label: &#39;Switch projection&#39;,
+    icon: &#39;⇄&#39;,
+    onClick: ({ map }) =&gt; map.setProjection(map.getProjection() === &#39;globe&#39; ? &#39;mercator&#39; : &#39;globe&#39;),
+  }],
 });
 </code></pre>
             </div>
