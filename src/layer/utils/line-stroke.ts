@@ -1,5 +1,19 @@
-import type { RenderViewport, Viewport } from '../../engine';
+import { WebMercatorViewport, type RenderViewport, type Viewport } from '../../engine';
 import type { Point } from './geometry';
+
+export const LINE_WRAP_GLSL = /* glsl */ `
+bool crossesWrapCut(vec2 a, vec2 b) {
+  if (u_projection != 0.0 || !u_wrap_longitude) return false;
+  float center = (u_center_world_x / 512.0 - 0.5) * 360.0;
+  return floor((a.x - center) / 360.0 + 0.5) != floor((b.x - center) / 360.0 + 0.5);
+}
+`;
+
+export function crossesWrapCut(a: Point, b: Point, viewport: Viewport): boolean {
+  if (!(viewport instanceof WebMercatorViewport) || !viewport.wrapLongitude) return false;
+  const center = (viewport.centerWorld[0] / 512 - 0.5) * 360;
+  return Math.round((a[0] - center) / 360) !== Math.round((b[0] - center) / 360);
+}
 
 export const LINE_JOIN_GLSL = /* glsl */ `
 vec2 lineJoin(vec2 incoming, vec2 outgoing, vec2 direction, float radius) {
@@ -40,7 +54,8 @@ export function updateDashDistances(
       let start = viewport.project(path[0]);
       for (let index = 1; index < path.length; index++) {
         const end = viewport.project(path[index]);
-        const length = Math.hypot(end[0] - start[0], end[1] - start[1]) / viewport.dpr;
+        const length = crossesWrapCut(path[index - 1], path[index], viewport)
+          ? 0 : Math.hypot(end[0] - start[0], end[1] - start[1]) / viewport.dpr;
         distances[offset++] = distance;
         distances[offset++] = length;
         distance = (distance + length) % period;
@@ -94,6 +109,7 @@ export function hitsStrokePath(
   const period = dash ? dash[0] + dash[1] : 1;
   let offset = 0;
   for (let index = 0; index < projected.length - 1; index++) {
+    if (crossesWrapCut(path[index], path[index + 1], viewport)) continue;
     const start = projected[index];
     const end = projected[index + 1];
     const dx = end[0] - start[0];
@@ -110,8 +126,10 @@ export function hitsStrokePath(
       pixel[1] > Math.max(start[1], end[1]) + margin
     ) continue;
     const direction: Point = [dx / length, dy / length];
-    const previous = projected[index - 1] ?? start;
-    const next = projected[index + 2] ?? end;
+    const previous = index > 0 && !crossesWrapCut(path[index - 1], path[index], viewport)
+      ? projected[index - 1] : start;
+    const next = index + 2 < projected.length && !crossesWrapCut(path[index + 1], path[index + 2], viewport)
+      ? projected[index + 2] : end;
     const segment: Point = [dx, dy];
     const a = lineJoin([start[0] - previous[0], start[1] - previous[1]], segment, direction, radius);
     const b = lineJoin(segment, [next[0] - end[0], next[1] - end[1]], direction, radius);

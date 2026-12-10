@@ -1,4 +1,4 @@
-import type { RenderPass } from '@luma.gl/core';
+import type { Device, RenderPass } from '@luma.gl/core';
 import { Model } from '@luma.gl/engine';
 import type { Viewport } from '../engine';
 import type { DataTable } from '../source';
@@ -65,8 +65,9 @@ export class CellLayer implements Layer {
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   private readonly cells: AggregatedCell[];
-  private readonly positions: Float32Array;
-  private readonly vertColors: Float32Array;
+  private readonly colors: Float32Array;
+  private device: Device | null = null;
+  private globe = false;
   private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
@@ -83,20 +84,25 @@ export class CellLayer implements Layer {
       layout.key,
       layout.ring,
     );
-    const colors = resolveColorsFrom(
+    this.colors = resolveColorsFrom(
       (i) => this.cells[i].stats,
       this.cells.length,
       options.getFillColor ?? '#1890ff',
       resolveOpacity(options),
     );
-    const vertices = buildCellVertices(this.cells, colors);
-    this.positions = vertices.positions;
-    this.vertColors = vertices.vertColors;
   }
 
-  build({ device }: LayerContext): void {
-    if (this.positions.length === 0) return;
+  build({ device, viewport }: LayerContext): void {
+    this.device = device;
+    this.buildModel(device, viewport.projection === 'globe');
+  }
+
+  private buildModel(device: Device, globe: boolean): void {
     this.resources.destroy();
+    this.model = null;
+    this.globe = globe;
+    const { positions, vertColors } = buildCellVertices(this.cells, this.colors, globe);
+    if (positions.length === 0) return;
     this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: VERTEX,
@@ -106,16 +112,18 @@ export class CellLayer implements Layer {
         { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
         { name: 'a_color', stepMode: 'vertex', format: 'float32x4' },
       ],
-      vertexCount: this.positions.length / 2,
+      vertexCount: positions.length / 2,
       attributes: {
-        a_pos: this.resources.add(device.createBuffer({ data: this.positions })),
-        a_color: this.resources.add(device.createBuffer({ data: this.vertColors })),
+        a_pos: this.resources.add(device.createBuffer({ data: positions })),
+        a_color: this.resources.add(device.createBuffer({ data: vertColors })),
       },
       parameters: OVER_BLEND,
     }));
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
+    const globe = viewport.projection === 'globe';
+    if (this.device && globe !== this.globe) this.buildModel(this.device, globe);
     const model = this.model;
     if (!model) return;
     (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
@@ -133,6 +141,7 @@ export class CellLayer implements Layer {
 
   destroy(): void {
     this.resources.destroy();
+    this.device = null;
     this.model = null;
   }
 }

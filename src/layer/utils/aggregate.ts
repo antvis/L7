@@ -1,6 +1,6 @@
 import type { Point } from './geometry';
 import type { Viewport } from '../../engine';
-import { containsProjectedRing } from './polygon';
+import { containsProjectedRing, containsRing, subdivideGlobeTriangle } from './polygon';
 
 /** Web Mercator 赤道周长（米） */
 export const EARTH_WIDTH = 40075016.686;
@@ -35,6 +35,7 @@ export type CellStats = {
 export interface AggregatedCell {
   ring: Point[];
   stats: CellStats;
+  centerLongitude: number;
 }
 
 /**
@@ -59,7 +60,8 @@ export function aggregateCells(
   const cells: AggregatedCell[] = [];
   for (const [key, stats] of statsByKey) {
     const ring = keyRing(key).map(([x, y]) => fromMercatorMeters(x, y));
-    cells.push({ ring, stats });
+    const centerLongitude = ring.reduce((sum, [longitude]) => sum + longitude, 0) / ring.length;
+    cells.push({ ring, stats, centerLongitude });
   }
   return cells;
 }
@@ -68,16 +70,23 @@ export function aggregateCells(
 export function buildCellVertices(
   cells: AggregatedCell[],
   colors: Float32Array,
+  globe = false,
 ): { positions: Float32Array; vertColors: Float32Array } {
   const pos: number[] = [];
   const col: number[] = [];
   for (let f = 0; f < cells.length; f++) {
     const ring = cells[f].ring;
     const c = [colors[f * 4], colors[f * 4 + 1], colors[f * 4 + 2], colors[f * 4 + 3]];
+    const write = (v: Point) => {
+      pos.push(v[0], v[1]);
+      col.push(c[0], c[1], c[2], c[3]);
+    };
     for (let i = 1; i < ring.length - 1; i++) {
-      for (const v of [ring[0], ring[i], ring[i + 1]]) {
-        pos.push(v[0], v[1]);
-        col.push(c[0], c[1], c[2], c[3]);
+      if (globe) subdivideGlobeTriangle(ring[0], ring[i], ring[i + 1], write);
+      else {
+        write(ring[0]);
+        write(ring[i]);
+        write(ring[i + 1]);
       }
     }
   }
@@ -93,6 +102,16 @@ export function pickCell(
   pixel: [number, number],
   viewport: Viewport,
 ): number | null {
+  if (viewport.projection === 'globe') {
+    const [longitude, latitude] = viewport.unproject(pixel);
+    if (!Number.isFinite(longitude)) return null;
+    for (let f = 0; f < cells.length; f++) {
+      const { ring, centerLongitude } = cells[f];
+      const x = longitude + 360 * Math.round((centerLongitude - longitude) / 360);
+      if (containsRing(ring, [x, latitude])) return f;
+    }
+    return null;
+  }
   for (let f = 0; f < cells.length; f++) {
     if (containsProjectedRing(cells[f].ring, pixel, viewport)) return f;
   }

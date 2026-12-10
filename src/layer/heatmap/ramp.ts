@@ -27,9 +27,12 @@ precision highp float;
 in vec2 v_uv;
 uniform sampler2D u_density;
 uniform float u_opacity;
+uniform vec2 u_viewport;
+uniform float u_globe_radius;
 out vec4 fragColor;
 ${declares}
 void main(void) {
+  if (u_globe_radius > 0.0 && distance(gl_FragCoord.xy, u_viewport * 0.5) > u_globe_radius) discard;
   float density = texture(u_density, v_uv).r;
   if (density <= 0.0) discard;
   float s = clamp(density, 0.0, 1.0) * ${colors.length - 1}.0;
