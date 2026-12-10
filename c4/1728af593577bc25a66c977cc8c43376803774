@@ -1,0 +1,21 @@
+.github/workflows/build.yml
+  s_120bb6fbfbc456::t_dac56623fec188 44
+test/visual/examples.test.ts
+  s_120bb6fbfbc456::t_714409b9eeda57 75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c41728af593577bc25a66c977cc8c43376803774",
+  "prompts": {},
+  "sessions": {
+    "s_120bb6fbfbc456": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25da9-dd5b-7b30-83c8-2f2317f26465",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
