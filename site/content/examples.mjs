@@ -292,6 +292,7 @@ export const exampleCopy = {
     loading: '正在加载地图…',
     loaded: '预览已载入',
     error: '运行失败',
+    amapRunnerUnavailable: '无法连接高德示例的独立预览页。',
   },
   en: {
     galleryTitle: 'Interactive Map Examples',
@@ -314,5 +315,6 @@ export const exampleCopy = {
     loading: 'Loading the map…',
     loaded: 'Preview loaded',
     error: 'Could not run the example',
+    amapRunnerUnavailable: 'Could not connect to the isolated AMap preview.',
   },
 };

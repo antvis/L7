@@ -1,11 +1,13 @@
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { readFile } from 'node:fs/promises';
+import { parseArgs } from 'node:util';
 import { build as bundle } from 'esbuild';
 import { build, createServer, preview } from 'vite';
 import { codeToHtml } from 'shiki';
 import { generateDocumentation } from './utils/documentation.mjs';
 import { generateExamples } from './utils/example-pages.mjs';
+import { localExampleRunner } from './utils/local-example-runner.mjs';
 import { generateSiteSeo } from './utils/seo.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
@@ -18,6 +20,8 @@ const l7Entries = {
   '@antv/l7/loaders/point-cloud': resolve(l7Source, 'loader/point-cloud.ts'),
 };
 const host = '127.0.0.1';
+const { values: args } = parseArgs({ args: process.argv.slice(3), options: { port: { type: 'string' } } });
+const port = args.port === undefined ? undefined : Number(args.port);
 const docs = generateDocumentation(root);
 const examples = generateExamples(root);
 const seo = generateSiteSeo(root, [...docs.paths, ...examples.paths]);
@@ -106,9 +110,9 @@ const quickstartPlugin = {
 const config = {
   root,
   appType: 'mpa',
-  plugins: [docs.plugin, examples.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin],
-  server: { host },
-  preview: { host },
+  plugins: [docs.plugin, examples.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin, localExampleRunner(root, host)],
+  server: { host, port },
+  preview: { host, port },
   resolve: { alias: { '@antv/l7': l7Entries['@antv/l7'] } },
   build: { rollupOptions: { input: [...seo.input, ...docs.input, ...examples.input] } },
 };

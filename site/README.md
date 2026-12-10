@@ -20,6 +20,8 @@ npm run dev
 
 中国视图主要使用高德或天地图，国际案例主要使用 [OpenFreeMap](https://openfreemap.org/)。高德、百度、腾讯和 Google 底图案例使用 L7 2.x 的公开浏览器配置。官网在高德案例的预览 iframe 内预先加载 SDK，百度、腾讯和 Google 案例在源码中加载各自的 SDK。复制案例到自己的项目时使用自己申请的 Key。Mapbox 案例通过表单接收公开 Token。复用底图时保留对应服务的署名。
 
+编辑过的高德案例在独立来源的 `/example-runner.html` 中运行。官网部署需要保留带尾点的 DNS 主机名（`l7.antv.vision.`），不要重定向到主站来源。本地请使用 `npm run dev` 或 `npm run preview` 输出的 `127.0.0.1` 地址，预览服务会另开一个本地端口运行编辑后的代码。
+
 浙江、杭州和西湖区的行政地图在详情页使用高德 JS API 的 `DistrictLayer.Province` 和街道底图，保留 SDK 显示的版权标识与审图号。部署到其他站点时使用该站点申请的 Key 和安全配置，并按部署用途确认授权。[高德 JS API 文档](https://lbs.amap.com/api/jsapi-v2/documentation#districtlayer) · [高德开放平台服务协议](https://lbs.amap.com/home/terms/)
 
 ```sh
