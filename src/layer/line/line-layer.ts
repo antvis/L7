@@ -93,8 +93,8 @@ export interface LineOptions extends PickableLayerOptions {
   getWidth?: AccessorValue<number>;
   /** 十六进制颜色或 RGBA 0-1 元组；支持按要素映射 */
   getColor?: AccessorValue<ColorValue>;
-  /** 虚线的 [线段长度, 间隔长度]，单位为 CSS 像素，均为正有限值。默认实线。 */
-  dashArray?: readonly [dash: number, gap: number];
+  /** 整层统一的虚线 [线段长度, 间隔长度]，单位为 CSS 像素，均为正有限值。默认实线。 */
+  getDashArray?: readonly [dash: number, gap: number];
   /** 类式 API 的路径插值方式；配置式 API 使用独立的 type: 'arc'。 */
   curve?: 'linear' | 'great-circle';
 }
@@ -148,10 +148,10 @@ export class LineLayer implements Layer {
     this.neighbors = new Float32Array(segCount * 4);
     this.segmentColors = new Float32Array(segCount * 4);
     this.segmentWidths = new Float32Array(segCount);
-    if (options.dashArray) {
-      const [dash, gap] = options.dashArray;
+    if (options.getDashArray) {
+      const [dash, gap] = options.getDashArray;
       if (!(dash > 0 && gap > 0 && Number.isFinite(dash + gap))) {
-        throw new RangeError('dashArray requires two positive finite lengths');
+        throw new RangeError('getDashArray requires two positive finite lengths');
       }
       this.dashArray = [dash, gap];
       this.dashDistances = new Float32Array(segCount * 2);

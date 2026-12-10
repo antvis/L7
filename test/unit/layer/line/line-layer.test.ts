@@ -88,7 +88,7 @@ describe('LineLayer', () => {
         },
       }],
     });
-    const layer = new LineLayer(data, { dashArray: [5, 5], getWidth: 1.5 });
+    const layer = new LineLayer(data, { getDashArray: [5, 5], getWidth: 1.5 });
     expect(layer.pick([27, 12], identityViewport)).toBeNull();
     expect(layer.pick([27, 15], identityViewport)).toBe(0);
     expect(layer.pick([42, 40], identityViewport)).toBe(0);
@@ -96,7 +96,7 @@ describe('LineLayer', () => {
   });
 
   it('要求虚线的线段与间隔长度均为正有限值', () => {
-    expect(() => new LineLayer(lineString, { dashArray: [0, 5] })).toThrow(RangeError);
-    expect(() => new LineLayer(lineString, { dashArray: [5, Infinity] })).toThrow(RangeError);
+    expect(() => new LineLayer(lineString, { getDashArray: [0, 5] })).toThrow(RangeError);
+    expect(() => new LineLayer(lineString, { getDashArray: [5, Infinity] })).toThrow(RangeError);
   });
 });

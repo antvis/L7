@@ -44,7 +44,7 @@ await map.addLayer({ id: 'visit-points', type: 'point', data: points, getRadius:
 | `type` | Input and options to check |
 | --- | --- |
 | `point` | `Point`. Use `getRadius` in CSS pixels and `getFillColor`. |
-| `line`, `arc` | `LineString` or `MultiLineString`. Use `getWidth` and `getColor`. `arc` joins consecutive points along great circles. |
+| `line`, `arc` | `LineString` or `MultiLineString`. Use `getWidth` and `getColor`. `arc` joins consecutive points along great circles. For dashes, see [line styling](styling-and-interaction.md#style-dashed-lines). |
 | `polygon` | `Polygon` or `MultiPolygon`. Use `getFillColor`. For buildings use `getElevation` in meters and `extruded`. |
 | `icon`, `text` | `Point`. Specify `iconUrl` or `iconAtlas` with `iconMapping` for icons, and `getText` for labels. |
 | `mask` | `Polygon` or `MultiPolygon`. `targetIds` clips layers by ID with `clipMode: 'inside'` or `'outside'`. Omit `targetIds` for a veil outside the area. |

@@ -77,7 +77,7 @@ describe.sequential('visual regression', () => {
         });
         await map.addLayer({
           id: 'dash', type: 'line', data: line([[-60, 0], [-23, 0], [-23, -36]]),
-          getWidth: 1.5, getColor: '#ff0000', dashArray: [5, 5], pickable: true,
+          getWidth: 1.5, getColor: '#ff0000', getDashArray: [5, 5], pickable: true,
         });
         await map.addLayer({
           id: 'solid', type: 'line', data: line([[20, 50], [60, 50], [60, 20]]),

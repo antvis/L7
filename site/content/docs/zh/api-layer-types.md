@@ -48,7 +48,7 @@ await map.addLayer({
 | `data` | 必填。`LineString` 或 `MultiLineString`。 |
 | `getWidth` | 线宽，CSS 像素。默认 1。 |
 | `getColor` | 线色，默认 `#1890ff`。 |
-| `dashArray` | 虚线的 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。默认实线。 |
+| `getDashArray` | 整层统一的虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。默认实线。 |
 
 路径使用平头端帽和有长度限制的斜接。虚线在同一路径的折点处延续，`MultiLineString` 中的每条路径独立起算。拾取虚线时，仅绘制的线段可以命中。
 
@@ -58,7 +58,7 @@ await map.addLayer({
   type: 'line',
   data: '/example-data/rivers.geojson',
   getWidth: 2,
-  dashArray: [5, 5],
+  getDashArray: [5, 5],
 });
 ```
 
@@ -71,7 +71,7 @@ await map.addLayer({
 | `data` | 必填。`LineString` 或 `MultiLineString`，相邻点通过大圆路径连接。 |
 | `getWidth` | 同 [`line`](#line)，默认 1 CSS 像素。 |
 | `getColor` | 同 [`line`](#line)，默认 `#1890ff`。 |
-| `dashArray` | 同 [`line`](#line)，默认实线。 |
+| `getDashArray` | 同 [`line`](#line)，默认实线。 |
 
 ```typescript
 await map.addLayer({
