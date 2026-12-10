@@ -1,0 +1,25 @@
+site/content/example-catalog.mjs
+  s_c80cccccf01416::t_1f65196c6946ca 420-432
+  s_c80cccccf01416::t_058c14f6926b79 419
+site/demos/line-beijing-subway-dash.js
+  s_c80cccccf01416::t_1f65196c6946ca 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9bed0b910dc9a01d9c2053a622ceac4950c5fc8e",
+  "prompts": {},
+  "sessions": {
+    "s_c80cccccf01416": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25b85-2f5c-7cd1-a372-1b76eefda3a0",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1f65196c6946ca": 8
+  }
+}
