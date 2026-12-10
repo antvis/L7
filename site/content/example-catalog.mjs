@@ -418,11 +418,12 @@ export const additionalExamples = [
   },
   {
     id: 'line-beijing-subway-dash', category: 'layer', size: [800, 480], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '线与弧线', en: 'Lines and arcs' },
     data: {
       sources: [
-        ['L7 2.x · road_dark_dash', 'https://github.com/antvis/L7/blob/master/site/examples/line/path/demo/road_dark_dash.js'],
-        ['OpenFreeMap', 'https://openfreemap.org/'],
+        ['L7 2.x · road-dark-dash', 'https://github.com/antvis/L7/blob/master/site/examples/line/path/demo/road-dark-dash.js'],
+        ['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary'],
       ],
     },
     copy: {
