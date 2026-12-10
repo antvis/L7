@@ -1,0 +1,16 @@
+README.md
+  h_63dffd5e80151f 20
+README.zh-CN.md
+  h_63dffd5e80151f 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "09a06ee463c1aed59266f5170964f3467fe58c80",
+  "prompts": {},
+  "humans": {
+    "h_63dffd5e80151f": {
+      "author": "hustcc <i@hust.cc>"
+    }
+  }
+}
