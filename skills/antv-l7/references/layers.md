@@ -43,16 +43,16 @@ await map.addLayer({ id: 'visit-points', type: 'point', data: points, getRadius:
 
 | `type` | Input and options to check |
 | --- | --- |
-| `point` | `Point`. Use `getRadius` in CSS pixels and `getFillColor`. |
+| `point` | `Point`. Use `getRadius`, `getFillColor`, and optional [inset strokes](styling-and-interaction.md#style-points-icons-and-labels). |
 | `line`, `arc` | `LineString` or `MultiLineString`. Use `getWidth` and `getColor`. `arc` joins consecutive points along great circles. For dashes, see [line styling](styling-and-interaction.md#style-dashed-lines). |
 | `polygon` | `Polygon` or `MultiPolygon`. Use `getFillColor`. For buildings use `getElevation` in meters and `extruded`. |
-| `icon`, `text` | `Point`. Specify `iconUrl` or `iconAtlas` with `iconMapping` for icons, and `getText` for labels. |
+| `icon`, `text` | `Point`. Specify `iconUrl` or `iconAtlas` with `iconMapping` for icons, and `getText` for labels. See [symbol layout](styling-and-interaction.md#style-points-icons-and-labels). |
 | `mask` | `Polygon` or `MultiPolygon`. `targetIds` clips layers by ID with `clipMode: 'inside'` or `'outside'`. Omit `targetIds` for a veil outside the area. |
 | `heatmap` | `Point`. Density uses `radiusPixels`, `getWeight`, and `colorRange`. |
 | `grid`, `hexagon` | `Point`. Fixed cells use `cellSizeMeters` or `radiusMeters` in Mercator meters. `getWeight` reads input points. The cell's `getFillColor` reads statistics such as `count` and `weightSum`. |
 | `cluster` | `Point`. Groups nearby points by zoom. Style using rendered attributes such as `isCluster` and `pointCount`. |
 | `bitmap` | One georeferenced image. Pass `image` and `bounds` as `[west, south, east, north]` or named corners. |
-| `raster-tile`, `mvt` | XYZ templates in `data` with `{z}`, `{x}`, `{y}`. Use a Web Mercator view. For vector PBF tiles, `sourceLayer` selects the internal layer and `getPointColor`, `getLineColor`, and `getFillColor` style the geometries. |
+| `raster-tile`, `mvt` | XYZ templates in `data` with `{z}`, `{x}`, `{y}`. Use a Web Mercator or built-in globe view. For vector PBF tiles, `sourceLayer` selects the internal layer and `getPointColor`, `getLineColor`, and `getFillColor` style the geometries. |
 | `cog` | WGS84 COG URL or decoded raster data. Configure `analysis` for band operations. Call `queryPixel([lng, lat])` on the layer returned by `await map.addLayer(config)`. Band indices are zero-based. |
 | `column` | `Point`. `getRadius` and `getElevation` are in meters. |
 | `terrain` | WGS84 DEM COG or `{ bounds, width, height, elevations }` in meters. Add `image` for a coextensive texture. |
@@ -61,6 +61,10 @@ await map.addLayer({ id: 'visit-points', type: 'point', data: points, getRadius:
 | `wind` | Gridded `Point` samples with eastward `u` and northward `v` in m/s. Supply at least one grid cell with all four corners and use `getU`/`getV` for alternate field names. |
 
 Tile `minZoom` and `maxZoom` describe available tile levels. Use `minVisibleZoom` and `maxVisibleZoom` to control when an entire layer is drawn. For exact options and layer-specific examples, see [Layer configurations](https://l7.antv.vision/api/layer-types/).
+
+### Use XYZ tiles on a globe
+
+Use the same Web Mercator XYZ URLs for `raster-tile` imagery and `mvt` vector data in both projections. L7 selects tiles for the visible side of the globe and reprojects them; no globe-specific tile service is required. Polar coverage is limited by the tile source. A view zoom below `0` still uses tile level `0` when `minZoom` is `0`. To switch the view without re-adding tile layers, use [`setProjection`](map.md#switch-geographic-projections).
 
 ### Aggregate points into hexagons
 

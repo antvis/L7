@@ -97,11 +97,21 @@ console.log(png.type); // image/png
 
 内置 `none` 和 `globe` 视图可在 Web Mercator 平面与球面之间切换。图层实例、瓦片缓存和相机参数继续使用。切到平面时，极区中心纬度会限制到 Web Mercator 的有效范围。`raster-tile` 和 `mvt` 使用同一套 XYZ 地址，球面的极区覆盖范围取决于瓦片数据。外部底图通过各自的 SDK 管理投影。
 
+```typescript
+await map.ready;
+map.setProjection('globe');
+```
+
 ### `getProjection`
 
 `map.getProjection(): 'mercator' | 'globe' | 'simple'`
 
 读取 L7 图层当前使用的投影。见[球面和平面切换示例](/examples/camera-globe-cities/)。
+
+```typescript
+await map.ready;
+console.log(map.getProjection()); // 初始的 none 视图输出 'mercator'
+```
 
 ### `getCamera`
 
