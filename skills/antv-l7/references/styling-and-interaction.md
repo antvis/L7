@@ -2,7 +2,7 @@
 
 ## Style and update an existing layer
 
-Set supported `get*` properties directly on the layer configuration. Use a constant for uniform styling, `{ field, scale, fallback }` for field-driven styling, or a function receiving `{ properties, index }` for custom runtime logic. Fields can be nested dot paths. Colors accept hex strings or normalized `[r, g, b, a]` tuples.
+Set data-driven `get*` properties directly on the layer configuration. Use a constant for uniform styling, `{ field, scale, fallback }` for field-driven styling, or a function receiving `{ properties, index }` for custom runtime logic. Fields can be nested dot paths. Colors accept hex strings or normalized `[r, g, b, a]` tuples.
 
 Using the `places` layer from the skill's example, map visit counts to a bounded radius and keep a fallback for missing values.
 
@@ -19,6 +19,10 @@ await map.updateLayer('places', {
 Choose `ordinal` for named categories, `quantize` for equal numeric intervals, and `threshold` for explicit breaks. A threshold range needs one more item than its strictly increasing domain. A `log` domain must be positive. Missing and unmapped values use `fallback` then `scale.unknown`, and can throw if neither is supplied. [Data-driven styling](https://l7.antv.vision/documentation/layers/style/)
 
 Use stable IDs with `map.setData(id, data)`, `map.updateLayer(id, patch)`, and `map.removeLayer(id)`. Higher `zIndex` values draw above lower values, and equal values follow add order. A config update can rebuild and replace the runtime layer, so use the returned instance or look it up again by ID. [Layer API](https://l7.antv.vision/api/layers/)
+
+## Style dashed lines
+
+For `line` and `arc`, set `getDashArray: [8, 4]` to draw 8 CSS pixels and leave a 4 CSS pixel gap. Both lengths must be positive and finite. Omit it for a solid line. Despite the `get` prefix, this option accepts only a layer-wide tuple, not a field mapping or a function. Use separate layers for solid and dashed features.
 
 ## Save layers as JSON
 

@@ -417,6 +417,20 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'line-beijing-subway-dash', category: 'layer', size: [800, 480], background: '#101e30',
+    topic: { zh: '线与弧线', en: 'Lines and arcs' },
+    data: {
+      sources: [
+        ['L7 2.x · road_dark_dash', 'https://github.com/antvis/L7/blob/master/site/examples/line/path/demo/road_dark_dash.js'],
+        ['OpenFreeMap', 'https://openfreemap.org/'],
+      ],
+    },
+    copy: {
+      zh: ['北京地铁虚线', '按线路名称为历史地铁数据着色。缩放地图，观察虚线跨折点延续，并保持 5 像素线段和 5 像素间隔。'],
+      en: ['Dashed Beijing subway lines', 'Color historical subway routes by name. Zoom in to see 5-pixel dashes and gaps continue through bends.'],
+    },
+  },
+  {
     id: 'arc-pacific', category: 'layer', size: [800, 480], background: '#0a1222',
     topic: { zh: '线与弧线', en: 'Lines and arcs' },
     copy: {
