@@ -1,0 +1,45 @@
+test/unit/layer/line/line-layer.test.ts
+  s_c80cccccf01416::t_1b38b2de7cd95a 78-101
+site/content/docs/en/api-layer-types.md
+  s_c80cccccf01416::t_1b38b2de7cd95a 51-53,61,74
+src/layer/utils/line-stroke.ts
+  s_c80cccccf01416::t_995f4306137edc 53,60-63,88-89,93-94,102-104,106-111,125
+  s_c80cccccf01416::t_88093e2b1185dc 1-30,34,36-42,47-52,54-59,64-87,90-92,95-101,105,112-124,126-132
+  s_c80cccccf01416::t_4048109e138601 31-33,35,43-46
+src/layer/line/line-layer.ts
+  s_c80cccccf01416::t_4048109e138601 23-28,44,70,120,157,192-193,210,221,231,234-235
+  s_c80cccccf01416::t_53ef8dca7e230f 2-3,38,43,45-46,48,55-66,69,71,78-81,84-86,96-97,102,116,119,123-124,134-138,148,151-156,158,175-176,191,194-195,200,206,217,230,232-233,236-239,241,249-251,260-261
+test/visual/examples.test.ts
+  s_c80cccccf01416::t_5574140a68cf66 51,62-63,66,69-95,99,103-110,113-118
+  s_c80cccccf01416::t_a124f34e765ec1 97-98,102,111-112
+  s_c80cccccf01416::t_53ababaed80933 96,100-101
+  s_c80cccccf01416::t_2fcec6f69a962c 119
+site/content/docs/zh/api-layer-types.md
+  s_c80cccccf01416::t_1b38b2de7cd95a 51-53,61,74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c50ec24a1856316591ae02e67e69113954c4543b",
+  "prompts": {},
+  "sessions": {
+    "s_c80cccccf01416": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25b85-2f5c-7cd1-a372-1b76eefda3a0",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1b38b2de7cd95a": 6,
+    "t_4048109e138601": 6,
+    "t_53ababaed80933": 6,
+    "t_53ef8dca7e230f": 6,
+    "t_5574140a68cf66": 6,
+    "t_88093e2b1185dc": 6,
+    "t_995f4306137edc": 6,
+    "t_a124f34e765ec1": 6
+  }
+}
