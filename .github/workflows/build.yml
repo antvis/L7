@@ -13,6 +13,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          # VisualCI finds the baseline through the commit's history, and wants the pull request's own commit.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -31,14 +35,13 @@ jobs:
           # The visual tests also save each screenshot here, for VisualCI.
           VISUALCI_SCREENSHOTS: test-results/visualci
 
-      # Also when Test fails, since a changed screenshot is what VisualCI shows. The VisualCI workflow sends them.
-      - name: Save the screenshots for VisualCI
+      # Also when Test fails, since a changed screenshot is what VisualCI shows. Sends what visualci.yml lists.
+      # Pull requests from forks get no secrets, so the action skips them with a notice.
+      - name: Send the screenshots to VisualCI
         if: ${{ !cancelled() && (github.event_name == 'pull_request' || github.ref == 'refs/heads/v3') }}
-        uses: actions/upload-artifact@v4
+        uses: DocSpring/visualci-action@0f1174841dad4593384602c96107983cedc0ff13 # v1.0.18
         with:
-          name: visualci
-          path: test-results/visualci
-          if-no-files-found: error
+          token: ${{ secrets.VISUALCI_TOKEN }}
 
       - name: Build
         run: npm run build
