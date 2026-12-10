@@ -1,17 +1,17 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
+// Load the AMap JS API with your own key and security configuration when running this example standalone.
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
-      bounds: [[116.10, 39.67], [116.69, 40.21]],
-      fitBoundsOptions: { padding: 24 },
-      renderWorldCopies: false,
-      style: 'https://tiles.openfreemap.org/styles/dark',
+    new window.AMap.Map(container, {
+      center: [116.3956, 39.9392],
+      viewMode: '2D',
+      mapStyle: 'amap://styles/dark',
     }),
 });
+await map.ready;
+map.fitBounds([[116.10, 39.67], [116.69, 40.21]], { padding: 24 });
 
 await map.addLayer({
   id: 'subway-lines',
