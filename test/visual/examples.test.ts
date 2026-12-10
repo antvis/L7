@@ -72,7 +72,7 @@ describe.sequential('visual regression', () => {
     if (process.env.CAPTURE_SCREENSHOTS === '1') {
       await example.screenshot({
         animations: 'disabled',
-        path: `test/visual/screenshots/${name}.png`,
+        path: `test-results/visual/screenshots/${name}.png`,
       });
     }
   }, 30_000);

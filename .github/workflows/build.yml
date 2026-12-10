@@ -41,7 +41,7 @@ jobs:
         with:
           token: ${{ secrets.VISUALCI_TOKEN }}
           upload: |
-            test/visual/screenshots --platform chromium-linux --threshold 0.1
+            test-results/visual/screenshots --platform chromium-linux --threshold 0.1
 
       - name: Build
         run: npm run build
