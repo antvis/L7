@@ -1,10 +1,16 @@
 import { describe, it, expect, vi } from 'vitest';
 import type { Device } from '@luma.gl/core';
+import { NullDevice } from '@luma.gl/core/test-utils';
 import { PolygonLayer } from '../../../../src/layer/polygon/polygon-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
 import type { Viewport } from '../../../../src/engine/camera';
 import { buildPolygonMesh } from '../../../../src/layer/utils/polygon';
 import { FeatureStyles } from '../../../../src/layer/utils/feature-styles';
+
+vi.mock('../../../../src/layer/utils', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../../../../src/layer/utils')>(),
+  loadImage: async () => ({ width: 2, height: 2, data: new Uint8Array(16) }),
+}));
 
 // 单位视口：经纬度数值即像素值
 const identityViewport: Viewport = {
@@ -105,5 +111,31 @@ describe('PolygonLayer', () => {
   it('提供 getElevation 时自动开启 3D 挤出', () => {
     const layer = new PolygonLayer(data, { getElevation: 80 });
     expect((layer as unknown as { extruded: boolean }).extruded).toBe(true);
+  });
+
+  it('为纹理填充和描边构建模型，隐藏要素时填充和描边都不可拾取', async () => {
+    const device = new NullDevice({});
+    const invalidate = vi.fn();
+    const layer = new PolygonLayer(data, {
+      fillPattern: 'test.png', getStrokeColor: '#336699', getStrokeWidth: 6,
+    });
+
+    try {
+      await layer.build({ device, viewport: identityViewport, invalidate });
+      expect(layer.pick([5, 5], identityViewport)).toBe(0);
+      expect(layer.pick([11, 5], identityViewport)).toBe(0);
+
+      layer.setFeatureStates(new Map([[0, { visible: false }]]));
+      expect(layer.pick([5, 5], identityViewport)).toBeNull();
+      expect(layer.pick([11, 5], identityViewport)).toBeNull();
+      expect(layer.pick([55, 55], identityViewport)).toBe(1);
+
+      layer.setFeatureStates(new Map([[0, null]]));
+      expect(layer.pick([11, 5], identityViewport)).toBe(0);
+      expect(invalidate).toHaveBeenCalled();
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
   });
 });
