@@ -9,9 +9,8 @@
  * alpha 通道用 (ONE, 1-SRC_ALPHA) 保证目标不透明度单调不减——
  * 已不透明的区域保持不透明，后续图层只能增不透明度。
  *
- * 画布按 luma 默认 premultipliedAlpha: false 创建，配合直出 alpha 的
- * fragment 输出即为正确合成。累积型混合（如 heatmap splat 的 FBO 累积）
- * 不适用本参数，需单独配置。
+ * 画布使用 premultipliedAlpha: true，混合后的 RGB 已乘过 alpha，
+ * 可与底图或页面背景合成。累积型混合（如 heatmap splat 的 FBO 累积）需单独配置。
  */
 export const OVER_BLEND = {
   blend: true,

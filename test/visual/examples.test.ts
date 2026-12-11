@@ -72,6 +72,36 @@ describe.sequential('visual regression', () => {
     }, { l7, options });
   }
 
+  test.each([
+    { name: 'opaque', backgroundColor: '#20242b', screen: [32, 36, 43, 255], exported: [32, 36, 43, 255] },
+    { name: 'translucent', backgroundColor: '#20406080', screen: [143, 159, 175, 255], exported: [32, 64, 96, 128] },
+    { name: 'unset', backgroundColor: undefined, screen: [255, 255, 255, 255], exported: [0, 0, 0, 0] },
+  ] as const)('renders and exports the $name none view background', async ({ backgroundColor, screen, exported }) => {
+    const map = await openRuntimeMap(page, { type: 'none', backgroundColor });
+    try {
+      const bytes = await map.evaluate(async (map) => {
+        map.getContainer().style.backgroundColor = '#fff';
+        await map.addLayer({
+          id: 'point', type: 'point', getRadius: 10, getFillColor: '#ff0000',
+          data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Point', coordinates: [0, 0] } }] },
+        });
+        const image = await map.exportImage();
+        return Array.from(new Uint8Array(await image.arrayBuffer()));
+      });
+      const pixelAt = (image: PNG, x: number, y: number) => {
+        const offset = (y * image.width + x) * 4;
+        return [...image.data.subarray(offset, offset + 4)];
+      };
+      const screenshot = PNG.sync.read(await page.locator('#map').screenshot());
+      const png = PNG.sync.read(Buffer.from(bytes));
+      expect(pixelAt(screenshot, 4, 4)).toEqual(screen);
+      expect(pixelAt(png, 4, 4)).toEqual(exported);
+      expect(pixelAt(png, 200, 150)).toEqual([255, 0, 0, 255]);
+    } finally {
+      await map.evaluate((map) => map.destroy());
+    }
+  }, 30_000);
+
   test.each([1, 2])('renders continuous line dashes and joined corners at DPR %i', async (dpr) => {
     const probe = await browser.newPage({ deviceScaleFactor: dpr });
     try {

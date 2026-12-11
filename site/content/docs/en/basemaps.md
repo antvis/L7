@@ -14,6 +14,14 @@ The `map` option of `Map` controls how coordinates are projected, how the view m
 
 The three built-in views accept `center`, `zoom`, `bearing`, and `pitch` and support panning and wheel zoom. The default center is `[0, 0]`. The default zoom is `3` for `none` and `0` for `simple` and `globe`.
 
+## Set a background without a basemap
+
+The `none` canvas is transparent by default. Set `backgroundColor` to a hex color or a 0–1 RGBA tuple to fill the canvas and include the color in exported PNGs. Use container CSS for a page-only background; CSS backgrounds are not exported.
+
+```javascript
+const map = new Map({ container: 'map', map: { type: 'none', backgroundColor: '#20242b' } });
+```
+
 ## Draw a floor plan with planar coordinates
 
 ```javascript

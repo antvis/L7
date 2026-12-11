@@ -14,6 +14,14 @@
 
 三种内置视图都接受 `center`、`zoom`、`bearing` 和 `pitch`，支持拖动和滚轮缩放。`none` 默认以 `[0, 0]` 为中心，缩放级别为 `3`。`simple` 和 `globe` 的默认缩放级别为 `0`。
 
+## 设置无底图背景色
+
+`none` 的画布默认透明。设置 `backgroundColor` 可为画布填色，颜色支持十六进制或 0–1 的 RGBA 元组，导出的 PNG 也会保留该颜色。只想修改页面底色时，仍可用容器 CSS；CSS 背景不会被导出。
+
+```javascript
+const map = new Map({ container: 'map', map: { type: 'none', backgroundColor: '#20242b' } });
+```
+
 ## 用平面坐标绘制室内图
 
 ```javascript

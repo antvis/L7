@@ -307,7 +307,7 @@ export class Map {
     // 部分 SDK 初始化时会清空容器，在底图工厂完成后挂载画布。
     this.container.appendChild(this.canvas);
     [this.canvas.width, this.canvas.height] = this.canvasSize();
-    const renderer = await WebGLRenderer.create(this.canvas);
+    const renderer = await WebGLRenderer.create(this.canvas, basemap.backgroundColor);
     if (this.destroyed) {
       renderer.device.destroy();
       if (basemap.ownsProvider) basemap.provider.destroy?.();

@@ -20,7 +20,10 @@ const map = new Map({
 });
 ```
 
-`StandaloneBasemap` 支持 `none`、`simple` 和 `globe`，可设置 `center`、`zoom`、`bearing`、`pitch`。`NoneBasemap` 还可设置 `wrapLongitude`，默认 `true`。`BasemapFactory` 接收容器，可同步或异步返回 `BasemapInstance`。支持 MapLibre GL、Mapbox GL、高德、百度、腾讯和 Google 地图实例。参见[底图接入](/documentation/basemaps/providers/)。
+- `StandaloneBasemap`：`none`、`simple` 和 `globe` 都可设置 `center`、`zoom`、`bearing`、`pitch`。
+- `NoneBasemap`：还可设置 `wrapLongitude`（默认 `true`）和[画布背景色 `backgroundColor`](/documentation/basemaps/#设置无底图背景色)（默认透明）。
+- `BasemapFactory`：接收容器，可同步或异步返回 `BasemapInstance`。
+- `BasemapInstance`：可传入已有的 MapLibre GL、Mapbox GL、高德、百度、腾讯或 Google 地图实例。参见[底图接入](/documentation/basemaps/providers/)。
 
 | API | 参考 |
 | --- | --- |

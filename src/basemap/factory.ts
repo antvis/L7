@@ -1,4 +1,5 @@
 import type { CameraState } from '../engine';
+import type { ColorValue } from '../layer/utils/attributes';
 import {
   isBaiduInstance,
   isBasemapInstance,
@@ -39,12 +40,14 @@ export interface NoneBasemap {
   zoom?: number;
   bearing?: number;
   pitch?: number;
+  /** 画布背景色，会随 PNG 一同导出。默认透明。 */
+  backgroundColor?: ColorValue;
   /** 默认投影到最近的世界副本。关闭后保留固定世界，几何应在日期变更线处拆分。 */
   wrapLongitude?: boolean;
 }
 
 /** L7 内置视图。simple 使用平面坐标，globe 使用经纬度。 */
-export type StandaloneBasemap = NoneBasemap | (Omit<NoneBasemap, 'type' | 'wrapLongitude'> & {
+export type StandaloneBasemap = NoneBasemap | (Omit<NoneBasemap, 'type' | 'wrapLongitude' | 'backgroundColor'> & {
   type: 'simple' | 'globe';
 });
 
@@ -56,6 +59,7 @@ export type MapInput = BasemapFactory | BasemapInstance | CameraProvider | Stand
 
 export interface ResolvedBasemap {
   provider: CameraProvider;
+  backgroundColor?: ColorValue;
   /** 外置底图实例；无底图或自带 Provider 时为 null */
   instance: unknown;
   /** provider 是否由 L7 创建（destroy 时一并销毁） */
@@ -114,6 +118,7 @@ export async function resolveBasemap(
         bearing: map.bearing ?? 0,
         pitch: map.pitch ?? 0,
       }, map.type, map.type === 'none' ? map.wrapLongitude : undefined),
+      backgroundColor: map.type === 'none' ? map.backgroundColor : undefined,
       instance: null,
       ownsProvider: true,
     };

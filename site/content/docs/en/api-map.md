@@ -20,7 +20,10 @@ const map = new Map({
 });
 ```
 
-`StandaloneBasemap` supports `none`, `simple`, and `globe`, with `center`, `zoom`, `bearing`, and `pitch` options. `NoneBasemap` also accepts `wrapLongitude`, which defaults to `true`. A `BasemapFactory` receives the container and returns a `BasemapInstance` synchronously or asynchronously. L7 accepts instances of MapLibre GL, Mapbox GL, AMap, Baidu Maps, Tencent Maps, and Google Maps. See [basemap providers](/documentation/basemaps/providers/).
+- `StandaloneBasemap`: `none`, `simple`, and `globe` all accept `center`, `zoom`, `bearing`, and `pitch`.
+- `NoneBasemap`: also accepts `wrapLongitude` (default `true`) and [canvas `backgroundColor`](/documentation/basemaps/#set-a-background-without-a-basemap) (transparent by default).
+- `BasemapFactory`: receives the container and returns a `BasemapInstance` synchronously or asynchronously.
+- `BasemapInstance`: accepts an existing MapLibre GL, Mapbox GL, AMap, Baidu Maps, Tencent Maps, or Google Maps instance. See [basemap providers](/documentation/basemaps/providers/).
 
 | API | Reference |
 | --- | --- |
