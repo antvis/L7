@@ -7,8 +7,13 @@ const visualCase = createVisualCase(name);
 const container = document.querySelector<HTMLElement>('#map')!;
 const map = new Map({
   container,
-  map: (element) => createVisualBasemap(element, visualCase.camera),
+  map: visualCase.map ?? ((element) => createVisualBasemap(element, visualCase.camera)),
 });
+
+if (visualCase.map) {
+  await map.ready;
+  container.setAttribute('data-basemap-ready', 'true');
+}
 
 for (const layer of visualCase.layers) await map.addLayer(layer);
 await visualCase.afterAdd?.(map);

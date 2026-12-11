@@ -3,8 +3,10 @@ import { tableFromGeoJSON } from '../../../../src/source/geojson';
 import {
   resolveAccessor,
   resolveColors,
+  resolveColorsFrom,
   resolveFloats,
   resolveValuesFrom,
+  type ScaleSpec,
 } from '../../../../src/layer/utils/attributes';
 
 const data = tableFromGeoJSON({
@@ -13,6 +15,84 @@ const data = tableFromGeoJSON({
     { type: 'Feature', geometry: { type: 'Point', coordinates: [0, 0] }, properties: { v: 5 } },
     { type: 'Feature', geometry: { type: 'Point', coordinates: [1, 1] }, properties: { v: 10 } },
   ],
+});
+
+describe('data-driven scales', () => {
+  const numericCases: Array<{
+    name: string;
+    values: unknown[];
+    scale: ScaleSpec<number>;
+    expected: number[];
+  }> = [
+    {
+      name: 'log spacing and non-positive inputs',
+      values: [0, 1, 10, 100],
+      scale: { type: 'log', domain: [1, 100], range: [0, 2], unknown: -1 },
+      expected: [-1, 0, 1, 2],
+    },
+    {
+      name: 'signed square-root spacing',
+      values: [-9, -4, 0, 4, 9],
+      scale: { type: 'sqrt', domain: [-9, 9], range: [0, 6] },
+      expected: [0, 1, 3, 5, 6],
+    },
+    {
+      name: 'quantize cutoffs and values outside the domain',
+      values: [-10, 0, 24, 25, 49, 50, 75, 100, 110],
+      scale: { type: 'quantize', domain: [0, 100], range: [1, 2, 3, 4] },
+      expected: [1, 1, 1, 2, 2, 3, 4, 4, 4],
+    },
+    {
+      name: 'threshold cutoffs and invalid measurements',
+      values: [-1, 0, 9, 10, 19, 20, NaN],
+      scale: { type: 'threshold', domain: [0, 10, 20], range: [1, 2, 3, 4], unknown: 0 },
+      expected: [1, 2, 2, 3, 3, 4, 0],
+    },
+    {
+      name: 'inferred ordinal categories in encounter order',
+      values: ['west', 'east', 'west', 'north', null],
+      scale: { type: 'ordinal', range: [1, 2], unknown: 0 },
+      expected: [1, 2, 1, 1, 0],
+    },
+    {
+      name: 'the midpoint of a degenerate numeric domain',
+      values: [8, 8],
+      scale: { type: 'linear', range: [0, 10] },
+      expected: [5, 5],
+    },
+  ];
+
+  it.each(numericCases)('handles $name', ({ values, scale, expected }) => {
+    const mapped = resolveValuesFrom((index) => ({ value: values[index] }), values.length, { field: 'value', scale });
+    expect(mapped).toEqual(expected.map((value) => expect.closeTo(value, 8)));
+  });
+
+  it('uses the channel fallback for a missing nested field before the scale unknown', () => {
+    const rows = [{ stats: { count: 0 } }, { stats: null }, null];
+    expect(resolveValuesFrom((index) => rows[index], rows.length, {
+      field: 'properties.stats.count', fallback: 7, scale: { type: 'identity', unknown: -1 },
+    })).toEqual([0, 7, 7]);
+  });
+
+  it('interpolates RGB and alpha across multiple color stops before applying opacity', () => {
+    const colors = resolveColorsFrom((index) => ({ value: index * 25 }), 5, {
+      field: 'value',
+      scale: { type: 'linear', domain: [0, 100], range: ['#ff0000', [0, 0, 1, 0.5], '#00ff00'] },
+    }, 0.5);
+
+    expect([...colors]).toEqual([
+      1, 0, 0, 0.5, 0.5, 0, 0.5, 0.375, 0, 0, 1, 0.25, 0, 0.5, 0.5, 0.375, 0, 1, 0, 0.5,
+    ]);
+  });
+
+  it.each<{ scale: ScaleSpec<number>; error: string }>([
+    { scale: { type: 'log', domain: [0, 10], range: [0, 1] }, error: '大于 0' },
+    { scale: { type: 'linear', domain: [0, Infinity], range: [0, 1] }, error: '有限数字' },
+    { scale: { type: 'quantize', domain: [0, 10], range: [] }, error: '非空 range' },
+    { scale: { type: 'threshold', domain: [5], range: [0] }, error: 'domain 长度 + 1' },
+  ])('rejects an invalid $scale.type scale', ({ scale, error }) => {
+    expect(() => resolveValuesFrom(() => ({ value: 5 }), 1, { field: 'value', scale })).toThrow(error);
+  });
 });
 
 describe('值映射（deck.gl accessor 模式）', () => {

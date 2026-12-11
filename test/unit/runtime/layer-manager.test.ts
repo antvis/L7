@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { Layer, LayerContext } from '../../src/layer';
-import { LayerManager } from '../../src/runtime';
+import type { Layer, LayerContext } from '../../../src/layer';
+import { LayerManager } from '../../../src/runtime';
 
 const context = {
   device: {} as LayerContext['device'],
