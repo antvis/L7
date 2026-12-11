@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { measureScale } from '../../../src/component/utils/scale';
-import { GlobeViewport } from '../../../src/engine/globe-viewport';
-import { SimpleViewport } from '../../../src/engine/simple-viewport';
-import { WebMercatorViewport } from '../../../src/engine/web-mercator';
-import type { CameraState } from '../../../src/engine';
+import { measureScale } from '../../../../src/component/utils/scale';
+import { GlobeViewport } from '../../../../src/engine/globe-viewport';
+import { SimpleViewport } from '../../../../src/engine/simple-viewport';
+import { WebMercatorViewport } from '../../../../src/engine/web-mercator';
+import type { CameraState } from '../../../../src/engine';
 
 const camera: CameraState = { longitude: 0, latitude: 0, zoom: 0, pitch: 0, bearing: 0 };
 

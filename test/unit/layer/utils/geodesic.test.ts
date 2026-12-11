@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { densifyArc } from '../../../../src/layer/utils/geodesic';
+import { densifyArc, densifyPath, sampleGlobeSegment } from '../../../../src/layer/utils/geodesic';
+import type { Point } from '../../../../src/layer/utils/geometry';
 
 describe('大圆插值 densifyArc', () => {
   it('端点保持不变', () => {
@@ -32,5 +33,25 @@ describe('大圆插值 densifyArc', () => {
     for (let index = 1; index < points.length; index++) {
       expect(Math.abs(points[index][0] - points[index - 1][0])).toBeLessThan(180);
     }
+  });
+});
+
+describe('path sampling', () => {
+  it('keeps each shared endpoint once when joining densified arcs', () => {
+    const path: Point[] = [[0, 0], [10, 0], [10, 10]];
+    const samples = densifyPath(path);
+
+    expect(samples[0]).toEqual(path[0]);
+    expect(samples.at(-1)).toEqual(path[2]);
+    expect(samples).toHaveLength(densifyArc(path[0], path[1]).length + densifyArc(path[1], path[2]).length - 1);
+    expect(samples.filter(([x, y]) => Math.abs(x - 10) < 1e-8 && Math.abs(y) < 1e-8)).toHaveLength(1);
+    expect(densifyPath([path[0]])).toEqual([path[0]]);
+  });
+
+  it('emits globe samples with their interpolation fraction and no duplicate end', () => {
+    const samples: Array<[Point, number]> = [];
+    sampleGlobeSegment([10, 20], [16, 20], (point, t) => samples.push([point, t]));
+
+    expect(samples).toEqual([[[10, 20], 0], [[12, 20], 1 / 3], [[14, 20], 2 / 3]]);
   });
 });
