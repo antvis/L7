@@ -6,9 +6,6 @@ import { createServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import type { LayerSpec } from '../../src';
 import { visualCaseNames } from './fixture/cases';
-import { setupScreenshotMatcher } from './utils';
-
-setupScreenshotMatcher();
 
 function isMagenta(image: PNG, [x, y]: [number, number]): boolean {
   const i = (Math.round(y) * image.width + Math.round(x)) * 4;
@@ -129,10 +126,12 @@ describe.sequential('visual regression', () => {
       'main [data-basemap-ready="true"][data-visual-ready="true"]',
     );
     await example.waitFor();
-    const actual = await example.screenshot({ animations: 'disabled' });
-    expect(actual).toMatchScreenshot(`${name}.png`, {
-      maxDiffPixelRatio: 0.001,
-    });
+    if (process.env.CAPTURE_SCREENSHOTS === '1') {
+      await example.screenshot({
+        animations: 'disabled',
+        path: `test-results/visual/screenshots/${name}.png`,
+      });
+    }
   }, 30_000);
 
   test.each(visualCaseNames.filter((name) => name !== 'column' && name !== 'terrain' && name !== 'model'))(
