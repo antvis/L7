@@ -1,0 +1,138 @@
+src/layer/utils/model-scene.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 2,61
+src/index.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 25,123,147
+site/content/blog-l7-3-0-preview.en.md
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1-81
+site/public/example-data/hangzhou-terrain-route.geojson
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1-50
+test/unit/source/tile-source.test.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 49-68
+src/layer/index.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 63,87
+site/demos/hangzhou-terrain-route.js
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1-187
+src/layer/terrain-tile/index.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1
+site/content/index.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1,29,77
+src/layer/factory.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 17,139-142,172,200,405-406,441,508-509
+  s_69df91ea5a4fd1::t_005e0afa52df41 510
+site/utils/code-block.mjs
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1-23
+src/utils/index.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 2
+src/layer/terrain-tile/terrain-tile-layer.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1-249
+site/content/docs/zh/layers-3d.md
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 30,32,43
+  s_69df91ea5a4fd1::t_9e1534f9552933 44
+src/map.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 39,42,44,46,328-334,404,514,529
+site/demos/terrain-relief-texture.js
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 3,7-16,19-43,51-52
+  s_69df91ea5a4fd1::t_336a5e8b0252db 2
+src/basemap/standalone-provider.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 41,44,46,48
+site/utils/home.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1,24
+src/basemap/index.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 2-4
+site/content/blog-l7-3-0-preview.zh.md
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1-81
+site/content/docs/en/api-layer-types.md
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 16,432-442
+  s_69df91ea5a4fd1::t_6c27ce8f479bc3 443
+site/README.md
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 40-41
+src/layer/utils/tile.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 55-56,78-91,143
+README.zh-CN.md
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 137,149
+site/utils/blog.mjs
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1-149
+src/layer/utils/terrain-model.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1-123
+test/unit/basemap/factory.test.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 9-10,72-132
+  s_69df91ea5a4fd1::t_2c609877ced791 133-134
+site/content/docs/en/layers-3d.md
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 30,32,43
+  s_69df91ea5a4fd1::t_92c2ef1a18f335 44
+test/unit/engine/web-mercator.test.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 60-68
+test/unit/layer/factory.test.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 66
+test/unit/layer/terrain/terrain-layer.test.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1-3,6-8,25-27,30,33-96
+test/visual/pixels.test.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1,738-1012
+  s_69df91ea5a4fd1::t_4438c186b97f35 1013
+site/index.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1-2,7,16-21
+src/layer/terrain/terrain-layer.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1,3,17,19,67,72
+site/content/docs/en/basemaps.md
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 49-54
+src/layer/utils/terrain-tile.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1-131
+test/unit/runtime/standalone-navigation.test.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1-147
+site/content/examples.mjs
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 126-130,132-146
+site/blog.css
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1-64
+site/content/docs/zh/api-layer-types.md
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 16,432-442
+  s_69df91ea5a4fd1::t_890825a65b1882 443
+src/utils/camera.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1,3-33
+src/engine/web-mercator.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 69-77,86,93
+src/source/tile-source.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 3,44,53,61-63
+src/runtime/index.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 3
+site/content/docs/zh/basemaps.md
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 49-54
+src/runtime/standalone-navigation.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1-248
+test/unit/layer/terrain/terrain-tile-layer.test.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 1-132
+test/unit/layer/utils/tile.test.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 67-86
+README.md
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 137,149
+src/basemap/factory.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 36-47,49,79,110,138
+site/utils/documentation.mjs
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 7,63-64,162
+test/unit/utils/camera.test.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 4-5,33-62
+  s_69df91ea5a4fd1::t_3da0a1e8e791ec 63
+src/utils/dom.ts
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 28-33
+site/vite.mjs
+  s_69df91ea5a4fd1::t_d3d9c817eb9329 8,28-29,116,120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b51f99b8bf304fb1eb58e3825f86739e6057b15f",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_518582b30598ee": 25,
+    "t_d3d9c817eb9329": 25
+  }
+}
