@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { build } from 'esbuild';
 import { exampleCatalog, exampleCategories, exampleCopy } from '../content/examples.mjs';
 import { navigation } from '../content/navigation.mjs';
 import { header, href } from './header.mjs';
@@ -194,8 +195,21 @@ export function generateExamples(root) {
   async function render({ locale, example, legacy }, watch) {
     if (legacy) return renderLegacy(locale);
     if (!example) return renderPage(locale, null);
-    const file = resolve(demos, example.id + '.js');
+    const file = resolve(demos, example.id + '.' + (example.source ?? 'js'));
     watch?.(file);
+    if (example.source === 'ts') {
+      const { outputFiles, metafile } = await build({
+        entryPoints: [file],
+        bundle: true,
+        external: ['@antv/l7'],
+        format: 'esm',
+        target: 'es2022',
+        write: false,
+        metafile: true,
+      });
+      for (const input of Object.keys(metafile.inputs)) watch?.(resolve(input));
+      return renderPage(locale, example, outputFiles[0].text);
+    }
     return renderPage(locale, example, await readFile(file, 'utf8'));
   }
 
@@ -213,7 +227,7 @@ export function generateExamples(root) {
       },
       configureServer(server) {
         server.watcher.on('change', (file) => {
-          if (file.startsWith(demos + '/') && file.endsWith('.js')) server.ws.send({ type: 'full-reload' });
+          if (file.startsWith(demos + '/') && /\.[jt]s$/.test(file)) server.ws.send({ type: 'full-reload' });
         });
         server.middlewares.use(async (req, res, next) => {
           if (req.method !== 'GET' && req.method !== 'HEAD') return next();

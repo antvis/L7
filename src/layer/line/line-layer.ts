@@ -1,10 +1,11 @@
 import { Model } from '@luma.gl/engine';
 import { Buffer, type Device, type RenderPass } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
-import type { DataTable } from '../../source';
-import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
+import type { DataTable, FeatureId } from '../../source';
+import type { FeatureState, FeatureStyleOptions, Layer, LayerContext, PickInfo } from '../layer';
 import {
   resolveColors,
+  resolveAccessor,
   resolveFloats,
   type ColorValue,
   type AccessorValue,
@@ -22,13 +23,18 @@ import {
 import { hitsProjectedPath } from '../utils/path';
 import {
   hitsStrokePath,
+  isClosedPath,
   LINE_JOIN_GLSL,
   LINE_WRAP_GLSL,
   sameLineProjection,
   updateDashDistances,
+  type LineCap,
+  type LineJoin,
 } from '../utils/line-stroke';
 import { densifyPath, sampleGlobeSegment } from '../utils/geodesic';
 import { ResourceTracker } from '../utils/resource-tracker';
+import { FeatureStyles } from '../utils/feature-styles';
+import type { ScreenPair } from '../utils/symbol-layout';
 
 // 每段 6 顶点（2 个三角形），角点编码 [端点 0/1, 侧向 ±1]
 const SEG_CORNERS = new Float32Array([0, -1, 1, -1, 0, 1, 1, -1, 1, 1, 0, 1]);
@@ -41,9 +47,14 @@ in vec2 a_corner;
 in vec4 a_color;
 in float a_width;
 out vec4 v_color;
+#ifdef ROUND_CAP
+out vec2 v_cap;
+#endif
 #ifdef DASHED
 in vec2 a_dash_distance;
+in vec2 a_dash_array;
 out float v_distance;
+flat out vec2 v_dash_array;
 #endif
 ${PROJECT_GLSL}
 ${LINE_JOIN_GLSL}
@@ -61,19 +72,51 @@ void main(void) {
   float segmentLength = length(dir);
   vec2 direction = dir / max(segmentLength, 1e-6);
   float radius = a_width * 0.5 * u_dpr;
-  vec2 offset;
-  if (a_corner.x == 0.0) {
-    vec2 previous = crossesWrapCut(a_neighbors.xy, a_start) ? s : projectToScreen(a_neighbors.xy).xy;
-    offset = lineJoin(s - previous, dir, direction, radius);
-  } else {
-    vec2 next = crossesWrapCut(a_end, a_neighbors.zw) ? e : projectToScreen(a_neighbors.zw).xy;
-    offset = lineJoin(dir, next - e, direction, radius);
+  vec2 previous = crossesWrapCut(a_neighbors.xy, a_start) ? s : projectToScreen(a_neighbors.xy).xy;
+  vec2 next = crossesWrapCut(a_end, a_neighbors.zw) ? e : projectToScreen(a_neighbors.zw).xy;
+  float progress = a_corner.x;
+  vec2 incoming = progress == 0.0 ? s - previous : dir;
+  vec2 outgoing = progress == 0.0 ? dir : next - e;
+  vec2 normal = vec2(direction.y, -direction.x) * radius;
+  vec2 offset = lineJoin(incoming, outgoing, direction, radius);
+#ifdef CUSTOM_JOIN
+  if (cross2(incoming, outgoing) * a_corner.y > 0.0) offset = normal;
+#endif
+  vec2 pos = mix(s, e, progress) + a_corner.y * offset;
+#ifdef ROUND_CAP
+  v_cap = vec2(0.0);
+#endif
+#ifdef CUSTOM_CAP
+  if (gl_VertexID >= 6 && gl_VertexID < 18) {
+    progress = gl_VertexID < 12 ? 0.0 : 1.0;
+    bool endpoint = progress == 0.0 ? all(equal(a_neighbors.xy, a_start)) : all(equal(a_neighbors.zw, a_end));
+    float extension = endpoint && segmentLength > 1e-6 ? a_corner.x : 0.0;
+    pos = mix(s, e, progress) + a_corner.y * normal + (2.0 * progress - 1.0) * extension * direction * radius;
+#ifdef ROUND_CAP
+    v_cap = vec2(extension, a_corner.y);
+#endif
   }
-  vec2 pos = mix(s, e, a_corner.x) + a_corner.y * offset;
-  gl_Position = screenToNdc(vec3(pos, mix(start.z, end.z, a_corner.x)));
+#endif
+#ifdef CUSTOM_JOIN
+  if (gl_VertexID >= JOIN_START) {
+    progress = 0.0;
+    pos = s;
+    vec2 from = s - previous;
+    float side = sign(cross2(from, dir));
+    if (side != 0.0) {
+      vec2 normalFrom = side * normalize(vec2(from.y, -from.x));
+      vec2 normalTo = side * vec2(direction.y, -direction.x);
+      float angle = atan(cross2(normalFrom, normalTo), dot(normalFrom, normalTo)) * a_corner.x;
+      vec2 arc = mat2(cos(angle), sin(angle), -sin(angle), cos(angle)) * normalFrom * radius;
+      pos += a_corner.y == 0.0 ? -side * lineJoin(from, dir, direction, radius) : arc;
+    }
+  }
+#endif
+  gl_Position = screenToNdc(vec3(pos, mix(start.z, end.z, progress)));
   v_color = a_color;
 #ifdef DASHED
-  v_distance = a_dash_distance.x + a_corner.x * a_dash_distance.y;
+  v_distance = a_dash_distance.x + progress * a_dash_distance.y;
+  v_dash_array = a_dash_array;
 #endif
 }
 `;
@@ -81,26 +124,37 @@ void main(void) {
 const FRAGMENT = `#version 300 es
 precision highp float;
 in vec4 v_color;
+#ifdef ROUND_CAP
+in vec2 v_cap;
+#endif
 #ifdef DASHED
-uniform vec2 u_dash_array;
 in float v_distance;
+flat in vec2 v_dash_array;
 #endif
 out vec4 fragColor;
 void main(void) {
+  if (v_color.a < 0.0) discard;
+#ifdef ROUND_CAP
+  if (dot(v_cap, v_cap) > 1.0) discard;
+#endif
 #ifdef DASHED
-  if (mod(v_distance, u_dash_array.x + u_dash_array.y) >= u_dash_array.x) discard;
+  if (v_dash_array.x > 0.0 && mod(v_distance, v_dash_array.x + v_dash_array.y) >= v_dash_array.x) discard;
 #endif
   fragColor = v_color;
 }
 `;
 
-export interface LineOptions extends PickableLayerOptions {
+export interface LineOptions extends FeatureStyleOptions {
   /** 线宽（px），默认 1；支持按要素映射 */
   getWidth?: AccessorValue<number>;
   /** 十六进制颜色或 RGBA 0-1 元组；支持按要素映射 */
   getColor?: AccessorValue<ColorValue>;
-  /** 整层统一的虚线 [线段长度, 间隔长度]，单位为 CSS 像素，均为正有限值。默认实线。 */
-  getDashArray?: readonly [dash: number, gap: number];
+  /** 虚线 [线段长度, 间隔长度]，单位为 CSS 像素。null 或省略表示实线。 */
+  getDashArray?: AccessorValue<ScreenPair | null>;
+  /** 路径端点样式，默认 butt。 */
+  lineCap?: LineCap;
+  /** 路径折角样式，默认 miter。 */
+  lineJoin?: LineJoin;
   /** 类式 API 的路径插值方式；配置式 API 使用独立的 type: 'arc'。 */
   curve?: 'linear' | 'great-circle';
 }
@@ -118,13 +172,16 @@ export class LineLayer implements Layer {
   private paths: Point[][][];
   private readonly greatCircle: boolean;
   private readonly widths: Float32Array;
-  private readonly colors: Float32Array;
-  private readonly dashArray?: readonly [number, number];
+  private readonly styles: FeatureStyles;
+  private readonly cap: LineCap;
+  private readonly join: LineJoin;
+  private readonly dashArrays?: (ScreenPair | null)[];
   private dashDistances?: Float32Array;
   private device: Device | null = null;
   private globe = false;
   private readonly resources = new ResourceTracker();
   private model: Model | null = null;
+  private invalidate?: () => void;
   private dashBuffer?: Buffer;
   private dashViewport?: RenderViewport;
 
@@ -135,6 +192,8 @@ export class LineLayer implements Layer {
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
+    this.cap = options.lineCap ?? 'butt';
+    this.join = options.lineJoin ?? 'miter';
     const paths = readPaths(data);
     this.greatCircle = options.curve === 'great-circle';
     this.sourcePaths = paths.map((feature) => feature.map((path) => {
@@ -144,24 +203,30 @@ export class LineLayer implements Layer {
     }));
     this.paths = this.sourcePaths;
     this.widths = resolveFloats(data, options.getWidth ?? 1);
-    this.colors = resolveColors(data, options.getColor ?? '#1890ff', resolveOpacity(options));
+    const opacity = resolveOpacity(options);
+    this.styles = new FeatureStyles(data, options.getFeatureId, resolveColors(data, options.getColor ?? '#1890ff', opacity), opacity);
 
     if (options.getDashArray) {
-      const [dash, gap] = options.getDashArray;
-      if (!(dash > 0 && gap > 0 && Number.isFinite(dash + gap))) {
-        throw new RangeError('getDashArray requires two positive finite lengths');
-      }
-      this.dashArray = [dash, gap];
+      this.dashArrays = resolveAccessor(data, options.getDashArray).map((pattern) => {
+        if (pattern == null) return null;
+        const [dash, gap] = pattern;
+        if (!(dash > 0 && gap > 0 && Number.isFinite(dash + gap))) {
+          throw new RangeError('getDashArray requires two positive finite lengths');
+        }
+        return [dash, gap];
+      });
     }
   }
 
-  build({ device, viewport }: LayerContext): void {
+  build({ device, viewport, invalidate }: LayerContext): void {
+    this.invalidate = invalidate;
     this.device = device;
     this.buildModel(device, viewport.projection === 'globe');
   }
 
   private buildModel(device: Device, globe: boolean): void {
     this.resources.destroy();
+    this.styles.detach();
     this.model = null;
     this.dashBuffer = undefined;
     this.dashViewport = undefined;
@@ -183,17 +248,15 @@ export class LineLayer implements Layer {
     const starts = new Float32Array(segCount * 2);
     const ends = new Float32Array(segCount * 2);
     const neighbors = new Float32Array(segCount * 4);
-    const segmentColors = new Float32Array(segCount * 4);
     const segmentWidths = new Float32Array(segCount);
-    this.dashDistances = this.dashArray && new Float32Array(segCount * 2);
+    const offsets = new Uint32Array(this.paths.length + 1);
+    const segmentDashes = this.dashArrays && new Float32Array(segCount * 2);
+    this.dashDistances = this.dashArrays && new Float32Array(segCount * 2);
     let segmentIndex = 0;
     for (let f = 0; f < this.paths.length; f++) {
-      const cr = this.colors[f * 4];
-      const cg = this.colors[f * 4 + 1];
-      const cb = this.colors[f * 4 + 2];
-      const ca = this.colors[f * 4 + 3];
       const width = this.widths[f];
       for (const path of this.paths[f]) {
+        const closed = isClosedPath(path);
         for (let j = 0; j < path.length - 1; j++) {
           const positionOffset = segmentIndex * 2;
           starts[positionOffset] = path[j][0];
@@ -201,26 +264,37 @@ export class LineLayer implements Layer {
           ends[positionOffset] = path[j + 1][0];
           ends[positionOffset + 1] = path[j + 1][1];
           const colorOffset = segmentIndex * 4;
-          neighbors.set(path[j - 1] ?? path[j], colorOffset);
-          neighbors.set(path[j + 2] ?? path[j + 1], colorOffset + 2);
-          segmentColors[colorOffset] = cr;
-          segmentColors[colorOffset + 1] = cg;
-          segmentColors[colorOffset + 2] = cb;
-          segmentColors[colorOffset + 3] = ca;
+          neighbors.set(path[j - 1] ?? (closed ? path[path.length - 2] : path[j]), colorOffset);
+          neighbors.set(path[j + 2] ?? (closed ? path[1] : path[j + 1]), colorOffset + 2);
           segmentWidths[segmentIndex] = width;
+          const dash = this.dashArrays?.[f];
+          if (dash) segmentDashes!.set(dash, positionOffset);
           segmentIndex++;
         }
       }
+      offsets[f + 1] = segmentIndex;
     }
     this.dashBuffer = this.dashDistances && this.resources.add(device.createBuffer({
       data: this.dashDistances,
       usage: Buffer.VERTEX | Buffer.COPY_DST,
     }));
+    const corners = [...SEG_CORNERS];
+    if (this.cap !== 'butt') corners.push(...SEG_CORNERS, ...SEG_CORNERS);
+    const joinStart = corners.length / 2;
+    if (this.join !== 'miter') {
+      const steps = this.join === 'round' ? 8 : 1;
+      for (let step = 0; step < steps; step++) corners.push(0, 0, step / steps, 1, (step + 1) / steps, 1);
+    }
     this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: VERTEX,
       fs: FRAGMENT,
-      defines: this.dashBuffer ? { DASHED: true } : {},
+      defines: {
+        ...(this.dashBuffer && { DASHED: true }),
+        ...(this.cap !== 'butt' && { CUSTOM_CAP: true }),
+        ...(this.cap === 'round' && { ROUND_CAP: true }),
+        ...(this.join !== 'miter' && { CUSTOM_JOIN: true, JOIN_START: joinStart }),
+      },
       topology: 'triangle-list',
       isInstanced: true,
       bufferLayout: [
@@ -230,18 +304,24 @@ export class LineLayer implements Layer {
         { name: 'a_corner', stepMode: 'vertex', format: 'float32x2' },
         { name: 'a_color', stepMode: 'instance', format: 'float32x4' },
         { name: 'a_width', stepMode: 'instance', format: 'float32' },
-        ...(this.dashBuffer ? [{ name: 'a_dash_distance', stepMode: 'instance', format: 'float32x2' } as const] : []),
+        ...(this.dashBuffer ? [
+          { name: 'a_dash_distance', stepMode: 'instance', format: 'float32x2' },
+          { name: 'a_dash_array', stepMode: 'instance', format: 'float32x2' },
+        ] as const : []),
       ],
-      vertexCount: 6,
+      vertexCount: corners.length / 2,
       instanceCount: segCount,
       attributes: {
         a_start: this.resources.add(device.createBuffer({ data: starts })),
         a_end: this.resources.add(device.createBuffer({ data: ends })),
         a_neighbors: this.resources.add(device.createBuffer({ data: neighbors })),
-        a_corner: this.resources.add(device.createBuffer({ data: SEG_CORNERS })),
-        a_color: this.resources.add(device.createBuffer({ data: segmentColors })),
+        a_corner: this.resources.add(device.createBuffer({ data: Float32Array.from(corners) })),
+        a_color: this.resources.add(this.styles.build(device, offsets)),
         a_width: this.resources.add(device.createBuffer({ data: segmentWidths })),
-        ...(this.dashBuffer && { a_dash_distance: this.dashBuffer }),
+        ...(this.dashBuffer && {
+          a_dash_distance: this.dashBuffer,
+          a_dash_array: this.resources.add(device.createBuffer({ data: segmentDashes! })),
+        }),
       },
       parameters: OVER_BLEND,
     }));
@@ -253,14 +333,13 @@ export class LineLayer implements Layer {
     const model = this.model;
     if (!model) return;
     const uniforms = projectionUniforms(viewport);
-    if (this.dashArray && this.dashDistances && this.dashBuffer) {
+    if (this.dashArrays && this.dashDistances && this.dashBuffer) {
       const next = viewport as RenderViewport;
       if (!sameLineProjection(this.dashViewport, next)) {
-        updateDashDistances(this.paths, this.dashDistances, this.dashArray[0] + this.dashArray[1], viewport);
+        updateDashDistances(this.paths, this.dashDistances, this.dashArrays, viewport);
         this.dashBuffer.write(this.dashDistances);
         this.dashViewport = next;
       }
-      uniforms.u_dash_array = this.dashArray;
     }
     (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
       uniforms;
@@ -269,20 +348,33 @@ export class LineLayer implements Layer {
 
   pick(pixel: [number, number], viewport: Viewport): number | null {
     for (let f = 0; f < this.paths.length; f++) {
+      if (!this.styles.visibleAt(f) || this.widths[f] <= 0) continue;
+      const dash = this.dashArrays?.[f] ?? undefined;
+      const styled = this.cap !== 'butt' || this.join !== 'miter';
       const tolSq = ((this.widths[f] / 2 + 2) * viewport.dpr) ** 2;
       for (const path of this.paths[f]) {
-        if (!this.dashArray && hitsProjectedPath(path, pixel, tolSq, viewport)) return f;
-        if ((this.dashArray || path.length > 2) &&
-          hitsStrokePath(path, pixel, this.widths[f], viewport, this.dashArray)) return f;
+        if (!styled && !dash && hitsProjectedPath(path, pixel, tolSq, viewport)) return f;
+        if ((styled || dash || path.length > 2) && hitsStrokePath(path, pixel, this.widths[f], viewport, dash, this.cap, this.join)) return f;
       }
     }
     return null;
   }
 
+  getFeatureId(index: number): FeatureId {
+    return this.styles.idAt(index);
+  }
+
+  setFeatureStates(updates: ReadonlyMap<FeatureId, FeatureState | null>): void {
+    this.styles.set(updates);
+    this.invalidate?.();
+  }
+
   destroy(): void {
     this.resources.destroy();
     this.device = null;
+    this.styles.detach();
     this.model = null;
+    this.invalidate = undefined;
     this.dashBuffer = undefined;
     this.dashViewport = undefined;
   }

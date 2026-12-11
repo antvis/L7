@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { geojsonLoader, tableFromGeoJSON } from '../../../src/source/geojson';
+import { geojsonLoader, tableFromGeoJSON, type FeatureCollection } from '../../../src/source/geojson';
+import { readPaths, readPolygons } from '../../../src/layer/utils/geometry';
 
 const collection = {
   type: 'FeatureCollection',
@@ -43,9 +44,49 @@ describe('geojsonLoader', () => {
     expect(coords.get(2)).toBe(116.4);
     expect(coords.get(3)).toBe(39.9);
   });
+
+  it('MultiPoint 展开为独立点行并保留原要素 ID 和属性', () => {
+    const data = tableFromGeoJSON({ type: 'FeatureCollection', features: [
+      { id: 'site', geometry: { type: 'MultiPoint', coordinates: [[1, 2], [3, 4]] }, properties: { name: 'site' } },
+      { id: 0, geometry: { type: 'Point', coordinates: [5, 6] }, properties: { name: 'other' } },
+    ] });
+    expect(data.featureIds).toEqual(['site', 'site', 0]);
+    expect([...data.arrow.getChild('geometry')!.getChildAt(0)!]).toEqual([1, 2, 3, 4, 5, 6]);
+    expect([...data.arrow.getChild('properties')!].map((row) => row?.name)).toEqual(['site', 'site', 'other']);
+  });
+
+  it('拒绝当前未支持的 GeoJSON 几何', () => {
+    expect(() => tableFromGeoJSON({ type: 'FeatureCollection', features: [
+      { geometry: { type: 'GeometryCollection', geometries: [] } },
+    ] })).toThrow(/GeometryCollection/);
+  });
 });
 
 describe('线/面几何解析', () => {
+  it('同类单几何和多几何按原行号读取并保留 ID', () => {
+    const path: [number, number][] = [[0, 0], [2, 1], [2, 2], [0, 0]];
+    const lines = tableFromGeoJSON({ type: 'FeatureCollection', features: [
+      { id: 'a', geometry: { type: 'LineString', coordinates: path } },
+      { id: 0, geometry: { type: 'MultiLineString', coordinates: [path, path] } },
+      { geometry: { type: 'LineString', coordinates: path } },
+    ] });
+    expect(lines.featureIds).toEqual(['a', 0, undefined]);
+    expect(readPaths(lines)).toEqual([[path], [path, path], [path]]);
+    const polygons: FeatureCollection = { type: 'FeatureCollection', features: [
+      { geometry: { type: 'MultiPolygon', coordinates: [[path], [path]] } },
+      { geometry: { type: 'Polygon', coordinates: [path] } },
+    ] };
+    expect(readPolygons(tableFromGeoJSON(polygons))).toEqual([[[path], [path]], [[path]]]);
+    expect(() => tableFromGeoJSON({ ...polygons, features: [...polygons.features, { geometry: { type: 'Point', coordinates: [0, 0] } }] })).toThrow('同类几何');
+  });
+
+  it('空集合可以经 UTF-8 数据入口载入', async () => {
+    const table = await geojsonLoader(new TextEncoder().encode('{"type":"FeatureCollection","features":[]}'));
+    expect(table.arrow.numRows).toBe(0);
+    expect(readPaths(table)).toEqual([]);
+    expect(readPolygons(table)).toEqual([]);
+  });
+
   it('LineString → 嵌套 List 行可原样读回', () => {
     const data = tableFromGeoJSON({
       type: 'FeatureCollection',

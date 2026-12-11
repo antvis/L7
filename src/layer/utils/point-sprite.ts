@@ -34,7 +34,14 @@ in vec4 v_stroke_color;
 #endif
 out vec4 fragColor;
 void main(void) {
-  float radius = length(gl_PointCoord - 0.5);
+  vec2 offset = gl_PointCoord - 0.5;
+#if defined(POINT_SQUARE)
+  float radius = max(abs(offset.x), abs(offset.y));
+#elif defined(POINT_DIAMOND)
+  float radius = abs(offset.x) + abs(offset.y);
+#else
+  float radius = length(offset);
+#endif
   if (radius > 0.5) discard;
 #ifdef POINT_STROKE
   fragColor = radius > v_inner_radius ? v_stroke_color : v_color;

@@ -24,6 +24,7 @@ import { pickNearest } from './pick';
 import { ResourceTracker } from '../utils/resource-tracker';
 
 export interface PointOptions extends PickableLayerOptions {
+  shape?: 'circle' | 'square' | 'diamond';
   /** 点半径（CSS px），默认 5；支持常量、accessor 或可序列化 ChannelSpec。 */
   getRadius?: AccessorValue<number>;
   /** #rgb/#rrggbb/#rrggbbaa 或 RGBA 0-1 元组；支持 accessor / ChannelSpec。 */
@@ -44,6 +45,7 @@ export class PointLayer implements Layer {
   onClick?: (info: PickInfo) => void;
   private readonly positions: Float32Array;
   private readonly sizes: Float32Array;
+  private readonly shape: NonNullable<PointOptions['shape']>;
   private readonly colors: Float32Array;
   private readonly stroke?: { widths: Float32Array; colors: Float32Array };
   private readonly resources = new ResourceTracker();
@@ -52,6 +54,7 @@ export class PointLayer implements Layer {
   constructor(data: DataTable, options: PointOptions = {}) {
     this.id = resolveLayerId(options, 'point-layer');
     this.data = data;
+    this.shape = options.shape ?? 'circle';
     this.positions = extractPositions(data);
     const radii = resolveFloats(data, options.getRadius ?? 5);
     for (let index = 0; index < radii.length; index++) {
@@ -83,7 +86,11 @@ export class PointLayer implements Layer {
       id: this.id,
       vs: SPRITE_VERTEX,
       fs: SPRITE_FRAGMENT,
-      defines: stroke ? { POINT_STROKE: true } : {},
+      defines: {
+        ...(stroke && { POINT_STROKE: true }),
+        ...(this.shape === 'square' && { POINT_SQUARE: true }),
+        ...(this.shape === 'diamond' && { POINT_DIAMOND: true }),
+      },
       topology: 'point-list',
       // v10 要求显式声明 buffer 内存布局，否则属性绑定静默失败（读到默认值 0）
       bufferLayout: [
@@ -119,7 +126,7 @@ export class PointLayer implements Layer {
   }
 
   pick(pixel: [number, number], viewport: Viewport): number | null {
-    return pickNearest(this.positions, pixel, viewport, this.sizes);
+    return pickNearest(this.positions, pixel, viewport, this.sizes, this.shape);
   }
 
   destroy(): void {

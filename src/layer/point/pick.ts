@@ -10,6 +10,7 @@ export function pickNearest(
   pixel: [number, number],
   viewport: Viewport,
   radius: number | Float32Array,
+  shape: 'circle' | 'square' | 'diamond' = 'circle',
 ): number | null {
   let best = -1;
   let bestDist = Infinity;
@@ -22,7 +23,10 @@ export function pickNearest(
     const dx = x - pixel[0];
     const dy = y - pixel[1];
     const dist = dx * dx + dy * dy;
-    if (dist <= r * r && dist < bestDist) {
+    const hit = shape === 'square' ? Math.max(Math.abs(dx), Math.abs(dy)) <= r
+      : shape === 'diamond' ? Math.abs(dx) + Math.abs(dy) <= r
+      : dist <= r * r;
+    if (hit && dist < bestDist) {
       best = i / 2;
       bestDist = dist;
     }

@@ -13,6 +13,7 @@ export const exampleCategories = /** @type {const} */ (['scene', 'basemap', 'dat
  *   requiresAMap?: boolean,
  *   requiresSameOrigin?: boolean,
  *   allowDownloads?: boolean,
+ *   source?: 'ts',
  *   topic?: { zh: string, en: string },
  *   data?: { sources: [string, string][], files?: string[] },
  *   copy: Record<Locale, [string, string]>,
@@ -30,6 +31,17 @@ const amapDistrictSources = [
 
 /** @type {Example[]} */
 export const exampleCatalog = [
+  {
+    id: 'scene-administrative-divisions', category: 'scene', size: [960, 596], background: '#ffffff',
+    source: 'ts',
+    topic: { zh: '行政地图', en: 'Administrative maps' },
+    data: { sources: [['民政部全国行政区划信息查询平台', 'https://xzqh.mca.gov.cn/map']] },
+    attribution: '数据来源 <a href="https://xzqh.mca.gov.cn/map" target="_blank" rel="noopener">民政部全国行政区划信息查询平台</a>',
+    copy: {
+      zh: ['全国行政区划地图', '双击省份查看县级区划，双击县级区划查看详情。单击地图空白处返回上一级。'],
+      en: ['China administrative divisions', 'Double-click a province to see its county-level divisions, then double-click a division to view it. Click an empty area to go up one level.'],
+    },
+  },
   {
     id: 'scene-zhejiang-province', category: 'scene', size: [960, 639], background: '#f0eff7',
     requiresAMap: true,

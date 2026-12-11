@@ -27,6 +27,7 @@
 | 字段 | 类型约束与默认值 |
 | --- | --- |
 | `data` | 必填。`Point` 的 `DataInput`。 |
+| `shape` | `circle`（默认）、`square` 或 `diamond`。 |
 | `getRadius` | 半径，CSS 像素。默认 5。 |
 | `getFillColor` | 填充色，默认 `#3873d9`。 |
 | `getStrokeWidth` | 向内绘制的描边宽度，单位为 CSS 像素，默认 0。 |
@@ -50,9 +51,11 @@ await map.addLayer({
 | `data` | 必填。`LineString` 或 `MultiLineString`。 |
 | `getWidth` | 线宽，CSS 像素。默认 1。 |
 | `getColor` | 线色，默认 `#1890ff`。 |
-| `getDashArray` | 整层统一的虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。默认实线。 |
+| `getDashArray` | 支持常量或逐要素设置虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。设为 `null` 或省略时绘制实线。 |
+| `lineCap` | 路径端点样式，可选 `butt`（默认）、`square` 或 `round`。 |
+| `lineJoin` | 路径折角样式，可选 `miter`（默认，有长度限制）、`bevel` 或 `round`。 |
 
-路径使用平头端帽和有长度限制的斜接。虚线在同一路径的折点处延续，`MultiLineString` 中的每条路径独立起算。拾取虚线时，仅绘制的线段可以命中。
+虚线在同一路径的折点处延续，`MultiLineString` 中的每条路径独立起算。端帽应用于路径端点。拾取虚线时，仅绘制的线段可以命中。
 
 ```typescript
 await map.addLayer({
@@ -74,6 +77,7 @@ await map.addLayer({
 | `getWidth` | 同 [`line`](#line)，默认 1 CSS 像素。 |
 | `getColor` | 同 [`line`](#line)，默认 `#1890ff`。 |
 | `getDashArray` | 同 [`line`](#line)，默认实线。 |
+| `lineCap`、`lineJoin` | 同 [`line`](#line)。 |
 
 ```typescript
 await map.addLayer({
@@ -91,6 +95,8 @@ await map.addLayer({
 | --- | --- |
 | `data` | 必填。`Polygon` 或 `MultiPolygon`。 |
 | `getFillColor` | 填充色，默认 `#1890ff`。 |
+| `getStrokeWidth`、`getStrokeColor` | 平面多边形及其孔洞的描边宽度和颜色，默认 0 CSS 像素和黑色。 |
+| `fillPattern`、`patternSize` | 平面多边形的图案 URL 与重复尺寸 `[宽, 高]`，单位为 CSS 像素。默认采用图案的原始尺寸。图案在屏幕空间重复，可通过 `getFillColor` 着色。 |
 | `getElevation` | 挤出高度，单位为米，默认 0。 |
 | `extruded` | 是否绘制顶面与侧墙。提供 `getElevation` 时默认开启。 |
 
@@ -119,6 +125,9 @@ await map.addLayer({
 | `getAnchor` | 归一化 `[x, y]` 锚点，从左上角 `[0, 0]` 到右下角 `[1, 1]`。默认使用图集锚点，单张图片默认居中。 |
 | `getOffset` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正，默认 `[0, 0]`。 |
 | `getRotation` | 围绕锚点顺时针旋转的角度，单位为度，默认 0。 |
+| `collision` | 隐藏同图层中相互重叠的图标，默认 `false`。 |
+| `collisionGroup` | 与同名组的图标和文字共享避让空间，设置后启用避让。 |
+| `getPriority` | 数值越大越优先，默认 0。同优先级按图层及数据顺序放置。 |
 
 ```typescript
 await map.addLayer({
@@ -135,7 +144,8 @@ await map.addLayer({
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。`Point`。 |
+| `data` | 必填。点标注使用 `Point` 或 `MultiPoint`，沿线标注使用 `LineString` 或 `MultiLineString`。 |
+| `placement` | `point`（默认）或 `line`。沿线文字放在最长的可见路径段上，长度不足时隐藏。 |
 | `getText` | 必填，返回标签字符串。 |
 | `getSize` | 字号，默认 14 CSS 像素。 |
 | `fontFamily` | 字体族，默认 `sans-serif`。 |
@@ -144,6 +154,15 @@ await map.addLayer({
 | `outlineColor` | 描边颜色，默认透明。 |
 | `getAnchor` | 文字的归一化 `[x, y]` 锚点。`[0, 0]` 将左上角对齐到点，默认 `[0.5, 0.5]` 居中。 |
 | `getOffset` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正，默认 `[0, 0]`。 |
+| `collision` | 同一图层内隐藏相互重叠的文字，默认 `false`。 |
+| `maxWidth`、`lineHeight` | 点标注保留手动换行。指定 CSS 像素最大宽度可自动折行，基线间距默认为字号的 1.2 倍。 |
+| `anchorCandidates` | 点标注的其他归一化锚点，主锚点发生碰撞时按顺序尝试。设置后启用避让。 |
+| `collisionGroup` | 与同名组的图标和文字共享避让空间，设置后启用避让。 |
+| `getPriority` | 开启避让时优先保留数值较大的文字，默认 `0`。同优先级按数据顺序。 |
+
+同一避让组内具有相同 GeoJSON 要素 ID 和点坐标的符号会一起参与放置，使用组内这些符号的最高优先级。参见[机场图标与代码](/zh/examples/icon-text-airports/)。
+
+沿线模式将文字作为单行放在路径中央。锚点的纵向值决定基线与路径的对齐方式，偏移按路径的局部方向计算。
 
 ```typescript
 await map.addLayer({

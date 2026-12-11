@@ -32,7 +32,7 @@ export type {
 } from './basemap';
 export type { CameraProvider } from './basemap';
 export type { CameraState, GeographicProjection, Viewport } from './engine';
-export type { DataTable, FeatureCollection, Feature, Geometry, DataInput } from './source';
+export type { DataTable, FeatureCollection, Feature, FeatureId, Geometry, DataInput } from './source';
 export type {
   Layer,
   LayerContext,
@@ -40,6 +40,8 @@ export type {
   BaseLayerOptions,
   LayerDisplayOptions,
   PickableLayerOptions,
+  FeatureState,
+  FeatureStyleOptions,
   CommonLayerOptions,
   RGBA,
   HexColor,

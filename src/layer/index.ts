@@ -5,6 +5,8 @@ export type {
   BaseLayerOptions,
   LayerDisplayOptions,
   PickableLayerOptions,
+  FeatureState,
+  FeatureStyleOptions,
   CommonLayerOptions,
 } from './layer';
 export type { PointOptions } from './point';

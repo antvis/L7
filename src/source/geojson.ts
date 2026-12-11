@@ -1,12 +1,13 @@
 import { FixedSizeList, Float64, Field, List, vectorFromArray, tableFromArrays } from 'apache-arrow';
 import type { Loader } from './loader';
-import type { DataTable } from './table';
+import type { DataTable, FeatureId } from './table';
 
 export type Position = [number, number];
 
 /** GeoJSON 几何（L7 当前支持的子集）。 */
 export type Geometry =
   | { type: 'Point'; coordinates: Position }
+  | { type: 'MultiPoint'; coordinates: Position[] }
   | { type: 'LineString'; coordinates: Position[] }
   | { type: 'MultiLineString'; coordinates: Position[][] }
   | { type: 'Polygon'; coordinates: Position[][] }
@@ -14,6 +15,7 @@ export type Geometry =
 
 export type Feature = {
   type?: 'Feature';
+  id?: FeatureId;
   geometry: Geometry;
   properties?: Record<string, unknown> | null;
 };
@@ -44,21 +46,28 @@ function arrowTypeFor(type: Geometry['type']) {
       return RINGS;
     case 'MultiPolygon':
       return POLYGON;
+    default:
+      throw new Error(`[l7] 不支持的 GeoJSON 几何：${type}`);
   }
 }
 
 /** GeoJSON FeatureCollection → GeoArrow 列存（geometry + properties）。 */
 export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
-  const features = geojson.features;
+  const features = geojson.features.flatMap((feature): Feature[] =>
+    feature.geometry.type === 'MultiPoint'
+      ? feature.geometry.coordinates.map((coordinates) => ({ ...feature, geometry: { type: 'Point', coordinates } }))
+      : [feature],
+  );
   if (features.length === 0) return { arrow: tableFromArrays({}), length: 0 };
-  const type = features[0].geometry.type;
+  let type = features[0].geometry.type;
   for (const f of features) {
-    if (f.geometry.type !== type) {
-      throw new Error(`[l7] 一个集合一种几何类型：${type} 与 ${f.geometry.type} 混用`);
-    }
+    const next = f.geometry.type;
+    if (next === type || `Multi${next}` === type) continue;
+    if (next === `Multi${type}`) type = next;
+    else throw new Error(`[l7] 一个集合只能包含同类几何：${type} 与 ${next} 混用`);
   }
   const geometry = vectorFromArray(
-    features.map((f) => f.geometry.coordinates),
+    features.map(({ geometry }) => geometry.type === type ? geometry.coordinates : [geometry.coordinates]),
     arrowTypeFor(type),
   );
   const arrow = tableFromArrays({
@@ -66,7 +75,8 @@ export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
     geometry: geometry as unknown as readonly unknown[],
     properties: features.map((f) => f.properties ?? {}),
   });
-  return { arrow, geometryColumn: 'geometry', length: arrow.numRows };
+  const featureIds = features.some(({ id }) => id !== undefined) ? features.map(({ id }) => id) : undefined;
+  return { arrow, geometryColumn: 'geometry', length: arrow.numRows, ...(featureIds && { featureIds }) };
 }
 
 export const geojsonLoader: Loader = async (input) => {

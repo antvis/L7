@@ -36,7 +36,7 @@ describe('stroke dashes and picking', () => {
     const viewport = new SimpleViewport(camera, 800, 600, 2);
     const distances = new Float32Array(8);
 
-    updateDashDistances([[[[0, 0], [6, 0], [6, -8], [11, -8]], [[20, 0]], [[20, 0], [23, 0]]]], distances, 10, viewport);
+    updateDashDistances([[[[0, 0], [6, 0], [6, -8], [11, -8]], [[20, 0]], [[20, 0], [23, 0]]]], distances, [[5, 5]], viewport);
 
     expect([...distances]).toEqual([0, 6, 6, 8, 4, 5, 0, 3]);
   });

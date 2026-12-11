@@ -10,6 +10,7 @@ Use `Map` to add, update, remove, and pick layers. The examples use `map` and th
 | [`getLayer`](#getlayer) | Looks up a layer by ID |
 | [`updateLayer`](#updatelayer) | Updates layer configuration |
 | [`setData`](#setdata) | Replaces layer data |
+| [`setFeatureStates`](#setfeaturestates) | Overrides feature color or visibility in a batch |
 | [`removeLayer`](#removelayer) | Removes a layer |
 | [`pick`](#pick) | Picks a feature at a canvas pixel |
 
@@ -51,6 +52,19 @@ Replaces `data` on a configuration-based layer and returns the updated layer. Th
 
 ```typescript
 await map.setData('places', '/example-data/cities.geojson');
+```
+
+### `setFeatureStates`
+
+`map.setFeatureStates(layerId: string, updates: ReadonlyMap<FeatureId, FeatureState | null>): void`
+
+Applies to `polygon`, `line`, and `arc` layers. The layer looks up IDs using `getFeatureId`, then the GeoJSON `feature.id`, then the row index. Features with the same ID share state. Each entry replaces the override for its ID and accepts `color` and `visible`. Pass `null` to restore the base style. Hidden features are skipped during rendering and picking. Overrides belong to the current layer instance and can be reapplied after replacing its data.
+
+```typescript
+map.setFeatureStates('areas', new Map([
+  ['selected', { color: '#00aaff' }],
+  ['excluded', { visible: false }],
+]));
 ```
 
 ### `removeLayer`

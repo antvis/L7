@@ -44,10 +44,8 @@ export function readPaths(data: DataTable): Point[][][] {
   const out: Point[][][] = [];
   for (let i = 0; i < data.length; i++) {
     const row = geometry.get(i) as Row | null;
-    if (!row) continue;
-    out.push(
-      childType instanceof FixedSizeList ? [readPathRow(row)] : readPathsRow(row),
-    );
+    if (row) out.push(childType instanceof FixedSizeList ? [readPathRow(row)] : readPathsRow(row));
+    else out.push([]);
   }
   return out;
 }
@@ -76,8 +74,8 @@ export function readPolygons(data: DataTable): Point[][][][] {
   const out: Point[][][][] = [];
   for (let i = 0; i < data.length; i++) {
     const row = geometry.get(i) as Row | null;
-    if (!row) continue;
-    out.push(isPolygon ? [readPathsRow(row)] : readPolygonsRow(row));
+    if (row) out.push(isPolygon ? [readPathsRow(row)] : readPolygonsRow(row));
+    else out.push([]);
   }
   return out;
 }

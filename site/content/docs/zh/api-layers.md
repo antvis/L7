@@ -10,6 +10,7 @@
 | [`getLayer`](#getlayer) | 按 ID 查找图层 |
 | [`updateLayer`](#updatelayer) | 更新图层配置 |
 | [`setData`](#setdata) | 替换图层数据 |
+| [`setFeatureStates`](#setfeaturestates) | 批量覆盖要素的颜色或可见性 |
 | [`removeLayer`](#removelayer) | 移除图层 |
 | [`pick`](#pick) | 按画布像素拾取 |
 
@@ -53,6 +54,19 @@ const layer = await map.updateLayer('places', { getRadius: 12 });
 await map.setData('places', '/example-data/cities.geojson');
 ```
 
+### `setFeatureStates`
+
+`map.setFeatureStates(layerId: string, updates: ReadonlyMap<FeatureId, FeatureState | null>): void`
+
+适用于 `polygon`、`line` 和 `arc`。图层使用 `getFeatureId`、GeoJSON `feature.id` 或行号识别要素，按此顺序取值。相同 ID 的要素共享状态。每项更新替换该 ID 的覆盖值，可指定 `color` 和 `visible`，传入 `null` 恢复默认样式。`visible: false` 同时影响渲染和拾取。覆盖值属于当前图层实例，替换数据后可按需重新应用。
+
+```typescript
+map.setFeatureStates('areas', new Map([
+  ['selected', { color: '#00aaff' }],
+  ['excluded', { visible: false }],
+]));
+```
+
 ### `removeLayer`
 
 `map.removeLayer(id: string): boolean`
@@ -67,7 +81,7 @@ const removed = map.removeLayer('places');
 
 `map.pick(pixel: [number, number]): PickInfo | null`
 
-使用相对于画布左上角的物理像素，从叠放顶层向下找首个可见、可拾取且位于遮罩范围内的命中。`PickInfo` 包含 `layer`、`featureIndex`、`x`、`y` 和可能为 `null` 的 `properties`。无命中时返回 `null`。
+使用相对于画布左上角的物理像素，从叠放顶层向下找首个可见、可拾取且位于遮罩范围内的命中。`PickInfo` 包含 `layer`、`featureIndex`、`x`、`y` 和可能为 `null` 的 `properties`。图层提供要素标识时还返回 `featureId`。无命中时返回 `null`。
 
 ```typescript
 await map.addLayer({ id: 'pickable-places', type: 'point', data: points, pickable: true });

@@ -1,8 +1,15 @@
-import { describe, it, expect } from 'vitest';
+import { NullDevice } from '@luma.gl/core/test-utils';
+import { describe, it, expect, vi } from 'vitest';
 import { IconLayer } from '../../../../src/layer/icon/icon-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
 import type { Viewport } from '../../../../src/engine/camera';
 import { buildIconFrames } from '../../../../src/layer/utils/icon';
+import { placeSymbolLayers } from '../../../../src/layer/utils/symbol-layout';
+
+vi.mock('../../../../src/layer/utils', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../../../../src/layer/utils')>(),
+  loadImage: async () => ({ width: 32, height: 16, data: new Uint8Array(32 * 16 * 4) }),
+}));
 
 const identityViewport: Viewport = {
   width: 1000,
@@ -29,9 +36,9 @@ describe('IconLayer', () => {
     expect(layer.colors.length).toBe(3 * 4);
   });
 
-  it('图标范围内命中、范围外未命中', () => {
+  it('纹理与图标布局准备前不会拾取', () => {
     const layer = new IconLayer(data, { iconUrl: 'x', getSize: 12 });
-    expect(layer.pick([100, 0], identityViewport)).toBe(0);
+    expect(layer.pick([100, 0], identityViewport)).toBeNull();
     expect(layer.pick([100, 10], identityViewport)).toBeNull();
   });
 
@@ -59,5 +66,25 @@ describe('IconLayer', () => {
 
   it('iconAtlas 必须提供 iconMapping', () => {
     expect(() => new IconLayer(data, { iconAtlas: 'x' })).toThrow('iconMapping');
+  });
+
+  it('以旋转、偏移后的真实边界避让，隐藏的图标不可拾取', async () => {
+    const device = new NullDevice({});
+    const layer = new IconLayer(data, {
+      iconUrl: 'test.png', getSize: 16, getRotation: 90, getOffset: [0, 30], getAnchor: [0, 0],
+      collisionGroup: 'icons', getPriority: (_, index) => 3 - index,
+    });
+
+    try {
+      await layer.build({ device, viewport: identityViewport, invalidate: () => {} });
+      expect(layer.pick([101, 40], identityViewport)).toBe(1);
+      placeSymbolLayers([layer], identityViewport);
+      expect(layer.pick([95, 40], identityViewport)).toBe(0);
+      expect(layer.pick([101, 40], identityViewport)).toBeNull();
+      expect(layer.pick([116, 40], identityViewport)).toBe(2);
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
   });
 });
