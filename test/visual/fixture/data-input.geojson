@@ -1,0 +1,9 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type":"Feature","id":"west","geometry":{"type":"Point","coordinates":[-105,24]},"properties":{"value":2}},
+    {"type":"Feature","id":"north","geometry":{"type":"MultiPoint","coordinates":[[-58,49],[-25,52]]},"properties":{"value":7}},
+    {"type":"Feature","id":"south","geometry":{"type":"Point","coordinates":[-42,-23]},"properties":{"value":4}},
+    {"type":"Feature","id":"east","geometry":{"type":"Point","coordinates":[40,11]},"properties":{"value":9}}
+  ]
+}
