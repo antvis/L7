@@ -1,5 +1,5 @@
-import { tableFromGeoJSON } from '@antv/l7';
 import { WindLayer } from '../../../../src/layer/wind';
+import { tableFromGeoJSON } from '../../../../src/source';
 import { waitForVisual } from '../utils';
 import type { VisualCase } from './types';
 
