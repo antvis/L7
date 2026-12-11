@@ -346,6 +346,20 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'night-lights-globe', category: 'data', size: [800, 480], background: '#0a1026',
+    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    data: {
+      sources: [
+        ['NPP-VIIRS-like nighttime light data (Version 2)', 'https://doi.org/10.7910/DVN/YGIVCD'],
+      ],
+      files: ['/example-data/night-lights-2024.png'],
+    },
+    copy: {
+      zh: ['全球夜光地球', '在地球视图上贴全球夜间灯光影像并自动旋转，拖动或缩放时暂停。'],
+      en: ['Night lights globe', 'Drape global nighttime lights on a slowly rotating globe; drag or zoom to pause.'],
+    },
+  },
+  {
     id: 'raster-ndvi', category: 'data', size: [800, 480], background: '#182623',
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     requiresAMap: true,
