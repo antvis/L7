@@ -123,10 +123,27 @@ export const exampleCatalog = [
   {
     id: 'terrain-relief-texture', category: 'scene', size: [800, 500], background: '#14252d',
     topic: { zh: '三维地图与地球', en: '3D maps and globes' },
-    data: { sources: [['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'], openFreeMap] },
+    attribution: 'Mapzen Terrain Tiles · Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community',
+    data: { sources: [
+      ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
+      ['Esri World Imagery', 'https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9'],
+    ] },
     copy: {
-      zh: ['勃朗峰三维地形', '把整张底图贴合高程瓦片，从斜视或俯视观察勃朗峰周边的山脊、山谷与道路。'],
-      en: ['Mont Blanc in 3D', 'Drape the basemap over tiled elevations and explore ridges, valleys and roads around Mont Blanc.'],
+      zh: ['勃朗峰三维地形与卫星影像', '在当前地图位置和缩放级别切换二维卫星影像与三维地形，观察勃朗峰的冰川、山脊和山谷。'],
+      en: ['Mont Blanc in 3D with satellite imagery', 'Switch between flat satellite imagery and 3D terrain at the current map center and zoom to explore Mont Blanc’s glaciers, ridges, and valleys.'],
+    },
+  },
+  {
+    id: 'hangzhou-terrain-route', category: 'scene', size: [800, 500], background: '#14251e',
+    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    attribution: 'Mapzen Terrain Tiles · Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community',
+    data: { sources: [
+      ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
+      ['Esri World Imagery', 'https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9'],
+    ], files: ['/example-data/hangzhou-terrain-route.geojson'] },
+    copy: {
+      zh: ['三堤十里琅珰九溪路 · 3D 路书', '在三维地形与卫星影像中播放杭州步行轨迹。进度按 KML 路线的累计距离推进。'],
+      en: ['Three Causeways to Jiuxi', 'Replay the Hangzhou walking route on 3D terrain with satellite imagery. Playback follows cumulative distance along the KML route.'],
     },
   },
   {

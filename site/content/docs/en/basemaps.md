@@ -46,6 +46,12 @@ By default, `none` projects longitude to the nearest world copy. For a fixed wor
 const map = new Map({ container: 'map', map: { type: 'none', wrapLongitude: false } });
 ```
 
+In standalone views, drag with the primary mouse button or one finger to pan. Right-drag or Ctrl-drag to rotate and tilt. Use the wheel or double-click to zoom. On touchscreens, pinch to zoom, twist to rotate, slide two fingers vertically together to tilt, or double-tap to zoom.
+
+Set `interactive: false` in the `map` configuration to disable all gestures. To disable individual gestures, set `dragPan`, `dragRotate`, `scrollZoom`, `doubleClickZoom`, `touchZoomRotate`, or `touchPitch` to `false`. `doubleClickZoom` covers mouse double-clicks and touch double-taps.
+
+Set `cooperativeGestures: true` on scrollable pages to keep unmodified wheel scrolling and one-finger swipes available to the page. Hold Ctrl or ⌘ to zoom with the wheel, or use two fingers to drag the map on touchscreens. Add `data-l7-no-gesture` to a custom overlay, such as a playback panel, to keep its input separate from map gestures.
+
 To add streets and labels, see [basemap providers](/documentation/basemaps/providers/). To set the view or convert a point to pixels, see [camera and coordinate conversion](/documentation/basemaps/camera/).
 
 Try the [floor plan](/examples/floor-plan/) and [interactive globe](/examples/globe/) examples.

@@ -13,7 +13,7 @@ The snippets use `map` from the [quick start](/documentation/quickstart/). For e
 | Vectors and labels | [`point`](#point), [`line`](#line), [`arc`](#arc), [`polygon`](#polygon), [`icon`](#icon), [`text`](#text), [`mask`](#mask) |
 | Spatial aggregation | [`heatmap`](#heatmap), [`grid`](#grid), [`hexagon`](#hexagon), [`cluster`](#cluster) |
 | Imagery and tiles | [`bitmap`](#bitmap), [`raster-tile`](#raster-tile), [`mvt`](#mvt), [`cog`](#cog) |
-| 3D layers | [`column`](#column), [`terrain`](#terrain), [`model`](#model), [`point-cloud`](#point-cloud) |
+| 3D layers | [`column`](#column), [`terrain`](#terrain), [`terrain-tile`](#terrain-tile), [`model`](#model), [`point-cloud`](#point-cloud) |
 | Trips and wind | [`trips`](#trips), [`wind`](#wind) |
 
 ## Vectors and labels
@@ -428,6 +428,18 @@ await map.addLayer({
   image: '/example-data/alps-relief.png',
 });
 ```
+
+### `terrain-tile`
+
+`TerrainTileLayerConfig` renders XYZ terrain meshes in a Web Mercator view.
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. Terrarium PNG URL template with `{z}`, `{x}`, and `{y}`. |
+| `image` | Optional imagery URL template in the same XYZ grid. |
+| `maxZoom` | Highest tile level supported by both sources. Defaults to 15. |
+| `elevationScale` | Elevation multiplier. Defaults to 1. |
+| `color` | Color without imagery. Defaults to `#6c9f5d`. |
 
 ### `model`
 

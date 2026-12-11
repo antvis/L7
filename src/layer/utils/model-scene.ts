@@ -1,5 +1,5 @@
 import type { Device, RenderPass } from '@luma.gl/core';
-import { ModelNode, type Material } from '@luma.gl/engine';
+import { ModelNode } from '@luma.gl/engine';
 import { createScenegraphsFromGLTF, postProcessGLTF, type GLTFWithBuffers } from '@luma.gl/engine/gltf';
 import { Matrix4 } from '@math.gl/core/matrix';
 import { lngLatToWorld, MAX_LATITUDE } from '@math.gl/geospatial/web-mercator';
@@ -58,7 +58,7 @@ export async function loadModelScene(
   const [x, y] = lngLatToWorld([longitude, Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, latitude))]);
   const [rx, ry, rz] = options.rotation;
   const transform = new Matrix4().rotateX(Math.PI / 2).rotateZ(rz).rotateY(ry).rotateX(rx).scale(options.scale);
-  const materials = new Set<Material>();
+  const materials = new Set<NonNullable<ModelNode['model']['material']>>();
   root.traverse((node) => {
     if (!(node instanceof ModelNode)) return;
     if (node.model.material) materials.add(node.model.material);

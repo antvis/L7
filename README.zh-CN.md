@@ -134,6 +134,7 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 | 图层 | COG 影像（`cog`） | 直接读取并展示云优化 GeoTIFF 影像。 |
 | 图层 | 三维柱（`column`） | 用柱体高度比较各点位的数值。 |
 | 图层 | 地形（`terrain`） | 用高程数据构建地表，可叠加影像贴图。 |
+| 图层 | 地形瓦片（`terrain-tile`） | 在内置 Web 墨卡托视图中随相机移动加载高程瓦片，可叠加卫星影像。 |
 | 图层 | 三维模型（`model`） | 在指定地理位置放置三维模型。 |
 | 图层 | 点云（`point-cloud`） | 展示 LiDAR 扫描等三维点云。 |
 | 图层 | 轨迹（`trips`） | 按时间戳回放车辆、航班等移动轨迹。 |
@@ -145,6 +146,7 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 | 数据源 | MVT 矢量瓦片（PBF） | 为 `mvt` 提供瓦片 URL 模板，可用 `sourceLayer` 选择瓦片中的图层。 |
 | 数据源 | COG 影像（WGS84） | 为 `cog` 提供云优化 GeoTIFF 的 URL 或解码后的 RGBA 像素数据。 |
 | 数据源 | DEM COG（WGS84）与高程网格 | 为 `terrain` 提供 DEM COG 的 URL 或规则高程网格。 |
+| 数据源 | Terrarium 高程瓦片（PNG） | 将 XYZ URL 模板作为 `terrain-tile` 的 `data`，可通过 `image` 配置同一 XYZ 网格的影像模板。 |
 | 数据源 | glTF、GLB 与内存网格 | 为 `model` 提供模型 URL 或网格数据，并指定地理锚点。 |
 | 数据源 | PLY、LAS、LAZ 与内存点云 | 为 `point-cloud` 提供点云 URL 或点坐标及可选颜色，并指定地理锚点。 |
 

@@ -64,6 +64,26 @@ describe('visibleTiles', () => {
     expect(sourceTile({ z: 2, x: -1, y: 1 })).toEqual({ z: 2, x: 3, y: 1 });
   });
 
+  it('降低瓦片层级并裁去单世界视图之外的列以满足预算', () => {
+    const viewport = new Viewport(
+      { longitude: 179, latitude: 0, zoom: 4, bearing: 0, pitch: 0 }, 1000, 700, 1, false,
+    );
+    const tiles = visibleTiles(viewport, 22, true, 12, 1);
+    expect(tiles.length).toBeGreaterThan(0);
+    expect(tiles.length).toBeLessThanOrEqual(12);
+    expect(tiles[0].z).toBeLessThan(5);
+    expect(tiles.every(({ x, z }) => x >= 0 && x < 2 ** z)).toBe(true);
+  });
+
+  it('在零级缩放限制世界副本数量并保留中心列', () => {
+    const viewport = new Viewport(
+      { longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 2500, 600,
+    );
+    expect(visibleTiles(viewport, 22, true, 3)).toEqual([
+      { z: 0, x: -1, y: 0 }, { z: 0, x: 0, y: 0 }, { z: 0, x: 1, y: 0 },
+    ]);
+  });
+
   it('球面高缩放时保留跨日期变更线的可见瓦片，并跳过背面', () => {
     const viewport = new GlobeViewport(
       { longitude: 179, latitude: 0, zoom: 8, bearing: 25, pitch: 0 }, 1024, 768, 1,

@@ -1,0 +1,64 @@
+@import './styles.css';
+@import './docs.css';
+
+.blog-site { --content-max-width: 1280px; }
+.blog-main { min-height: 65vh; padding-block: 56px 64px; }
+.blog-main h1 {
+  margin: 0 0 14px;
+  font-size: 34px;
+  font-weight: 650;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.blog-main a { color: var(--accent); text-underline-offset: 4px; }
+.blog-main :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.blog-main time { color: var(--muted); }
+.blog-item {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  padding-block: 24px;
+  border-block-start: 1px solid var(--border);
+}
+.blog-item h2 { margin: 6px 0 8px; font-size: 22px; line-height: 1.35; }
+.blog-item h2 a { color: var(--text); text-decoration: none; }
+.blog-item h2 a:hover { color: var(--accent); text-decoration: underline; }
+.blog-item p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
+.blog-item img, .blog-cover img, .blog-chart img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.blog-back { display: inline-block; margin-bottom: 24px; }
+.blog-heading time { display: block; margin-bottom: 9px; text-align: end; }
+.blog-detail article img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.blog-detail figcaption { margin-top: 10px; text-align: center; }
+.blog-cover { width: min(100%, 800px); margin: 0 auto 32px; }
+.blog-back:hover, .blog-cover a:hover { text-decoration: underline; }
+.blog-chart { margin: 24px 0; }
+.blog-chart img { background: var(--surface); }
+.blog-chart figcaption { color: var(--muted); font-size: 14px; }
+.blog-detail .docs-prose { font-size: 16px; }
+.blog-detail .docs-prose h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  letter-spacing: 0;
+}
+.blog-detail .docs-prose h2::before {
+  content: '';
+  flex: 0 0 4px;
+  height: 0.85em;
+  margin-top: 0.25em;
+  border-radius: 2px;
+  background: #cf455e;
+}
+.blog-detail .docs-code-block { border: 1px solid var(--border); }
+.blog-detail .docs-code-toolbar { background: var(--surface-raised); }
+.blog-detail .docs-code-block pre { color: var(--text); font-size: 13px; }
+.blog-detail .docs-code-block pre:focus-visible { outline-offset: -2px; }
+@media (max-width: 600px) {
+  .blog-main { padding-block: 32px 48px; }
+  .blog-main h1 { font-size: 28px; }
+  .blog-item { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}

@@ -36,12 +36,14 @@ import {
   type LayerUpdate,
   type Layer,
   type PickInfo,
+  type TerrainTileLayerConfig,
 } from './layer';
 import type { CogLayer } from './layer/cog';
+import type { TerrainTileLayer } from './layer/terrain-tile';
 import { placeSymbolLayers } from './layer/utils/symbol-layout';
-import { FrameScheduler, LayerManager } from './runtime';
+import { FrameScheduler, LayerManager, StandaloneNavigation } from './runtime';
 import type { FeatureId } from './source';
-import { cameraForBounds, eventPixel, getBasemapContainer, getProperties, resolveContainer } from './utils';
+import { cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, resolveContainer } from './utils';
 
 export interface MapOptions {
   /**
@@ -323,7 +325,13 @@ export class Map {
     this.renderer = renderer;
     this.provider.onCameraChange(this.onCameraChange);
     this.scheduler.renderNow();
-    if (basemap.ownsProvider && basemap.instance === null) this.attachNavigation();
+    if (basemap.provider instanceof StandaloneCameraProvider && basemap.navigation
+        && basemap.navigation.interactive !== false) {
+      const navigation = new StandaloneNavigation(
+        this.container, this.canvas, basemap.provider, () => this.viewport, basemap.navigation,
+      );
+      this.detach.push(() => navigation.destroy());
+    }
     this.resizeObserver = new ResizeObserver(() => this.scheduler.renderNow());
     this.resizeObserver.observe(this.canvas);
 
@@ -393,6 +401,7 @@ export class Map {
 
   /** 添加图层：按调用顺序串行构建，返回图层实例并向调用者传播错误。 */
   addLayer(config: CogLayerConfig, display?: LayerDisplayOptions): Promise<Layer & Pick<CogLayer, 'queryPixel'>>;
+  addLayer(config: TerrainTileLayerConfig, display?: LayerDisplayOptions): Promise<Layer & Pick<TerrainTileLayer, 'setElevationScale' | 'queryElevation'>>;
   addLayer(layerOrConfig: Layer | LayerConfig, display?: LayerDisplayOptions): Promise<Layer>;
   addLayer(layerOrConfig: Layer | LayerConfig, display: LayerDisplayOptions = {}): Promise<Layer> {
     return this.layerManager.add(layerOrConfig, display);
@@ -499,74 +508,10 @@ export class Map {
     layer.onHover?.(null);
   };
 
-  private attachNavigation(): void {
-    const container = this.container;
-    const touchAction = container.style.touchAction;
-    container.style.touchAction = 'none';
-    let drag: { id: number; pixel: [number, number] } | null = null;
-    let globeDrag: { from: [number, number]; to: [number, number] } | null = null;
-    const move = (from: [number, number], to: [number, number]): void => {
-      const viewport = this.viewport;
-      if (!viewport) return;
-      const [x, y] = viewport.unproject(from);
-      const [nextX, nextY] = viewport.unproject(to);
-      if (!Number.isFinite(x) || !Number.isFinite(nextX)) return;
-      const [centerX, centerY] = this.getCenter();
-      let dx = x - nextX;
-      if (viewport.projection === 'globe') dx -= 360 * Math.round(dx / 360);
-      this.setCenter([centerX + dx, centerY + y - nextY]);
-    };
-    const globeDragFrame = new FrameScheduler(() => {
-      const pending = globeDrag;
-      globeDrag = null;
-      if (pending && this.viewport?.projection === 'globe') move(pending.from, pending.to);
-    });
-    const onDown = (event: PointerEvent): void => {
-      if (event.button !== 0 || drag) return;
-      if (globeDrag) globeDragFrame.renderNow();
-      drag = { id: event.pointerId, pixel: eventPixel(event, container, this.canvas) };
-      container.setPointerCapture(event.pointerId);
-    };
-    const onMove = (event: PointerEvent): void => {
-      if (!this.viewport || drag?.id !== event.pointerId) return;
-      const pixel = eventPixel(event, container, this.canvas);
-      if (this.viewport.projection === 'globe') {
-        // 同一帧中的拖拽事件只用首尾坐标更新一次相机。
-        globeDrag = { from: globeDrag?.from ?? drag.pixel, to: pixel };
-        globeDragFrame.invalidate();
-      } else {
-        move(drag.pixel, pixel);
-      }
-      drag.pixel = pixel;
-    };
-    const onEnd = (event: PointerEvent): void => {
-      if (drag?.id === event.pointerId) drag = null;
-    };
-    const onWheel = (event: WheelEvent): void => {
-      event.preventDefault();
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? container.clientHeight : 1;
-      const pixels = event.deltaY * unit;
-      this.setZoom(Math.max(-10, Math.min(24, this.getZoom() - pixels * 0.002)));
-    };
-    container.addEventListener('pointerdown', onDown);
-    container.addEventListener('pointermove', onMove);
-    container.addEventListener('lostpointercapture', onEnd);
-    container.addEventListener('wheel', onWheel, { passive: false });
-    this.detach.push(() => {
-      globeDragFrame.destroy();
-      if (drag) container.releasePointerCapture(drag.id);
-      container.removeEventListener('pointerdown', onDown);
-      container.removeEventListener('pointermove', onMove);
-      container.removeEventListener('lostpointercapture', onEnd);
-      container.removeEventListener('wheel', onWheel);
-      container.style.touchAction = touchAction;
-    });
-  }
-
   /** hover / click 事件代理（overlay canvas 不接事件，监听挂容器） */
   private attachEvents(): void {
     const onMove = (e: MouseEvent): void => {
-      if (e.target instanceof Node && this.controlOverlay?.contains(e.target)) {
+      if (isMapControlTarget(e.target, this.container)) {
         onLeave();
         return;
       }
@@ -581,6 +526,7 @@ export class Map {
       info?.layer.onHover?.(info);
     };
     const onClick = (e: MouseEvent): void => {
+      if (isMapControlTarget(e.target, this.container)) return;
       const info = this.pick(eventPixel(e, this.container, this.canvas));
       if (info) info.layer.onClick?.(info);
     };

@@ -6,6 +6,8 @@ import {
   resolveBasemap,
 } from '../../../src/basemap/factory';
 import { MapLibreCameraProvider } from '../../../src/basemap/maplibre';
+import { StandaloneCameraProvider } from '../../../src/basemap/standalone-provider';
+import { GlobeViewport, SimpleViewport, WebMercatorViewport } from '../../../src/engine';
 import { projectionUniforms } from '../../../src/layer/utils/shader';
 import { getBasemapContainer } from '../../../src/utils/basemap';
 
@@ -64,6 +66,69 @@ describe('底图实例形状判别', () => {
     expect(isBasemapInstance(null)).toBe(false);
     expect(isBasemapInstance(undefined)).toBe(false);
     expect(isBasemapInstance('map')).toBe(false);
+  });
+});
+
+describe('独立无底图视图', () => {
+  it('globe 仅创建 L7 相机，默认缩放级别为 0', async () => {
+    const { instance, ownsProvider, provider } = await resolveBasemap({} as HTMLElement, {
+      type: 'globe', center: [120, 30],
+    });
+
+    expect(instance).toBeNull();
+    expect(ownsProvider).toBe(true);
+    expect(provider).toBeInstanceOf(StandaloneCameraProvider);
+    expect(provider.getCameraState()).toEqual({
+      longitude: 120, latitude: 30, zoom: 0, bearing: 0, pitch: 0,
+    });
+    const viewport = provider.createViewport!(1600, 960, 2) as GlobeViewport;
+    expect(viewport).toBeInstanceOf(GlobeViewport);
+    const [x, y] = viewport.project([120, 30]);
+    expect(x).toBeCloseTo(800);
+    expect(y).toBeCloseTo(480);
+    expect(viewport.projectDepth([120, 30])).toBeLessThan(1);
+    expect(viewport.projectDepth([-60, -30])).toBeGreaterThan(1);
+  });
+
+  it('在 globe 和 Mercator 间往返时保留相机，并只在投影变化时通知', () => {
+    const camera = { longitude: 120, latitude: 30, zoom: 4, bearing: 20, pitch: 10 };
+    const provider = new StandaloneCameraProvider(camera, 'globe');
+    const onChange = vi.fn();
+    provider.onCameraChange(onChange);
+
+    provider.setProjection('globe');
+    expect(onChange).not.toHaveBeenCalled();
+
+    provider.setProjection('mercator');
+    expect(provider.createViewport(800, 480, 1)).toBeInstanceOf(WebMercatorViewport);
+    expect(provider.getCameraState()).toEqual(camera);
+
+    provider.setProjection('globe');
+    expect(provider.createViewport(800, 480, 1)).toBeInstanceOf(GlobeViewport);
+    expect(provider.getCameraState()).toEqual(camera);
+    expect(onChange.mock.calls).toEqual([[camera], [camera]]);
+  });
+
+  it.each([-1, 1])('切到 Mercator 时限制极区中心纬度（方向 %i）', (sign) => {
+    const camera = { longitude: 120, latitude: sign * 90, zoom: 4, bearing: 20, pitch: 10 };
+    const provider = new StandaloneCameraProvider(camera, 'globe');
+    expect(provider.getCameraState().latitude).toBe(sign * 90);
+
+    provider.setProjection('mercator');
+
+    expect(provider.getCameraState()).toEqual({ ...camera, latitude: sign * 85.05112878 });
+  });
+
+  it('simple 平面坐标视图拒绝切换到地理投影', () => {
+    const camera = { longitude: 200, latitude: 120, zoom: 0, bearing: 0, pitch: 0 };
+    const provider = new StandaloneCameraProvider(camera, 'simple');
+    const onChange = vi.fn();
+    provider.onCameraChange(onChange);
+
+    expect(() => provider.setProjection('globe')).toThrow(/平面 XY 坐标/);
+    expect(provider.createViewport(800, 480, 1)).toBeInstanceOf(SimpleViewport);
+    expect(provider.getCameraState()).toEqual(camera);
+    expect(onChange).not.toHaveBeenCalled();
   });
 });
 

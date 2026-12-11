@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 import { describe, expect, test } from 'vitest';
@@ -730,6 +731,282 @@ describe.sequential('rendered pixels', () => {
       await expect.poll(centerColor).toEqual([25, 75, 205]);
     } finally {
       releaseTiles();
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('keeps terrain coverage when jumping between zoom levels while tiles load', async () => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    let releaseTiles!: () => void;
+    let gate = new Promise<void>((resolve) => { releaseTiles = resolve; });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [7, 46], zoom: 8 });
+      const tileImage = (rgba: number[]) => {
+        const image = new PNG({ width: 1, height: 1 });
+        image.data.set(rgba);
+        return PNG.sync.write(image);
+      };
+      const dem = tileImage([128, 0, 0, 255]);
+      const overview = tileImage([20, 200, 20, 255]);
+      const intermediate = tileImage([200, 90, 25, 255]);
+      const detail = tileImage([30, 45, 225, 255]);
+      await probe.route('**/terrain-progressive/**/*.png', async (route) => {
+        const { pathname } = new URL(route.request().url());
+        const isDem = pathname.includes('/dem/');
+        const level = Number(pathname.split('/').at(-3));
+        if (level > 0) await gate;
+        const image = level === 0 ? overview : level <= 9 ? intermediate : detail;
+        await route.fulfill({ contentType: 'image/png', body: isDem ? dem : image });
+      });
+      await map.evaluate((map) => map.addLayer({
+        id: 'terrain', type: 'terrain-tile', data: '/terrain-progressive/dem/{z}/{x}/{y}.png',
+        image: '/terrain-progressive/imagery/{z}/{x}/{y}.png',
+      }).then(() => undefined));
+      const centerColor = async () => {
+        const image = PNG.sync.read(await probe.locator('canvas').screenshot());
+        const offset = (150 * image.width + 200) * 4;
+        return [...image.data.subarray(offset, offset + 3)];
+      };
+      await expect.poll(centerColor).toEqual([18, 183, 18]);
+      releaseTiles();
+      await expect.poll(centerColor).toEqual([183, 82, 23]);
+
+      gate = new Promise<void>((resolve) => { releaseTiles = resolve; });
+      await map.evaluate((map) => map.setZoom(3));
+      await expect.poll(centerColor).toEqual([18, 183, 18]);
+      await map.evaluate((map) => map.setZoom(12));
+      await expect.poll(centerColor).toEqual([183, 82, 23]);
+      releaseTiles();
+      await expect.poll(centerColor).toEqual([27, 41, 206]);
+    } finally {
+      releaseTiles();
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('switches the terrain demo around the current view after panning and zooming', async () => {
+    const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 500 }, deviceScaleFactor: 1 });
+    try {
+      const source = await readFile(new URL('../../site/demos/terrain-relief-texture.js', import.meta.url), 'utf8');
+      const modulePath = fileURLToPath(new URL('../../src/index.ts', import.meta.url));
+      const script = source.replace("'@antv/l7'", JSON.stringify(`/@fs${encodeURI(modulePath)}`))
+        .replace('const map = new Map', 'const map = window.terrainDemo = new Map');
+      const demoUrl = `${runtime.baseUrl}/runtime-terrain-demo`;
+      await probe.route(demoUrl, (route) => route.fulfill({
+        contentType: 'text/html',
+        body: `<div id="map" style="width:100%;height:100vh"></div><script type="module">${script}</script>`,
+      }));
+      const tile = new PNG({ width: 1, height: 1 });
+      tile.data.set([143, 160, 0, 255]);
+      const dem = PNG.sync.write(tile);
+      tile.data.set([22, 180, 105, 255]);
+      const imagery = PNG.sync.write(tile);
+      await probe.route(/terrarium|World_Imagery\/MapServer\/tile/, (route) => route.fulfill({
+        contentType: 'image/png',
+        headers: { 'access-control-allow-origin': '*' },
+        body: route.request().url().includes('terrarium') ? dem : imagery,
+      }));
+      await probe.goto(demoUrl);
+      const top = probe.getByRole('button', { name: 'Top-down view' });
+      await top.waitFor();
+      const map = await probe.evaluateHandle<import('../../src').Map>('window.terrainDemo');
+      const camera = () => map.evaluate((map) => map.getCamera());
+      const original = await camera();
+      await probe.mouse.move(390, 240);
+      await probe.mouse.down();
+      await probe.mouse.move(460, 275, { steps: 5 });
+      await probe.mouse.up();
+      await probe.mouse.wheel(0, -200);
+      await expect.poll(async () => (await camera()).zoom).toBeGreaterThan(original.zoom);
+      await map.evaluate((map) => map.setCamera({ bearing: 24, pitch: 42 }));
+      const current = await camera();
+      expect(current.longitude).not.toBe(original.longitude);
+      const colors = async () => {
+        const png = PNG.sync.read(await probe.locator('canvas').screenshot());
+        return [[10, 5], [png.width / 2, png.height / 2], [png.width - 10, png.height - 10]].map(([x, y]) => {
+          const offset = (Math.floor(y) * png.width + Math.floor(x)) * 4;
+          return [...png.data.subarray(offset, offset + 3)];
+        });
+      };
+      await top.click();
+      await expect.poll(camera).toEqual({ ...current, pitch: 0 });
+      await expect.poll(colors).toEqual(Array(3).fill([22, 180, 105]));
+      await probe.mouse.move(390, 240);
+      await probe.mouse.down();
+      await probe.mouse.move(340, 275, { steps: 5 });
+      await probe.mouse.up();
+      await probe.mouse.wheel(0, -200);
+      await expect.poll(async () => (await camera()).zoom).toBeGreaterThan(current.zoom);
+      const flat = await camera();
+      expect(flat.longitude).not.toBe(current.longitude);
+      await probe.getByRole('button', { name: 'Oblique view' }).click();
+      await expect.poll(camera).toEqual({ ...flat, pitch: current.pitch });
+      await expect.poll(colors).toEqual(Array(3).fill([20, 165, 96]));
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('anchors desktop zoom and separates standalone map drags from control clicks', async () => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: 2 });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [7, 46], zoom: 10, pitch: 40 });
+      const { left, top } = await map.evaluate((map) => {
+        const container = map.getContainer();
+        const button = document.createElement('button');
+        button.textContent = 'Playback';
+        container.append(button);
+        const { left, top } = container.getBoundingClientRect();
+        return { left, top };
+      });
+      const camera = () => map.evaluate((map) => map.getCamera());
+      const anchor: [number, number] = [280, 80];
+      const coordinate = await map.evaluate((map, pixel) => map.unproject(pixel)!, anchor);
+      await probe.mouse.move(left + anchor[0], top + anchor[1]);
+      await probe.mouse.wheel(0, -200);
+      await expect.poll(async () => (await camera()).zoom).toBeGreaterThan(10);
+      const wheelZoom = (await camera()).zoom;
+      await probe.mouse.dblclick(left + anchor[0], top + anchor[1]);
+      await expect.poll(async () => (await camera()).zoom).toBeCloseTo(wheelZoom + 1);
+      const actual = await map.evaluate((map, point) => map.project(point)!, coordinate);
+      expect(actual[0]).toBeCloseTo(anchor[0]);
+      expect(actual[1]).toBeCloseTo(anchor[1]);
+
+      const clicked = await map.evaluateHandle((map) => {
+        const result = { clicks: 0 };
+        map.getContainer().addEventListener('click', () => { result.clicks++; });
+        return result;
+      });
+      await probe.mouse.move(left + 150, top + 160);
+      await probe.mouse.down({ button: 'right' });
+      await probe.mouse.move(left + 195, top + 125, { steps: 5 });
+      await probe.mouse.up({ button: 'right' });
+      await expect.poll(async () => (await camera()).pitch).toBeGreaterThan(40);
+      expect((await camera()).bearing).toBeGreaterThan(0);
+
+      await probe.mouse.move(left + 160, top + 160);
+      await probe.mouse.down();
+      await probe.mouse.move(left + 205, top + 160, { steps: 5 });
+      await probe.mouse.up();
+      expect((await clicked.jsonValue()).clicks).toBe(0);
+      const before = await camera();
+      await probe.getByRole('button', { name: 'Playback' }).click();
+      expect((await clicked.jsonValue()).clicks).toBe(1);
+      expect(await camera()).toEqual(before);
+
+      await map.evaluate((map) => map.setCamera({ pitch: 85 }));
+      const tilted = await camera();
+      await probe.mouse.move(left + 280, top + 4);
+      await probe.mouse.wheel(0, -200);
+      await expect.poll(async () => (await camera()).zoom).toBeGreaterThan(tilted.zoom);
+      expect((await camera()).longitude).toBe(tilted.longitude);
+      expect((await camera()).latitude).toBe(tilted.latitude);
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('supports cooperative wheel zoom and disables individual or all standalone gestures', async () => {
+    const probe = await runtime.browser.newPage();
+    try {
+      const map = await runtime.openMap(probe, {
+        type: 'none', zoom: 9, cooperativeGestures: true, dragRotate: false, doubleClickZoom: false,
+      });
+      const camera = () => map.evaluate((map) => map.getCamera());
+      await probe.evaluate(() => { document.body.style.height = '200vh'; });
+      await probe.mouse.move(200, 150);
+      await probe.mouse.wheel(0, 100);
+      await expect.poll(() => probe.evaluate(() => scrollY)).toBeGreaterThan(0);
+      expect((await camera()).zoom).toBe(9);
+      await probe.evaluate(() => scrollTo(0, 0));
+      await probe.keyboard.down('Control');
+      await probe.mouse.wheel(0, -100);
+      await probe.keyboard.up('Control');
+      await expect.poll(async () => (await camera()).zoom).toBeCloseTo(9.2);
+      await probe.mouse.dblclick(200, 150);
+      expect((await camera()).zoom).toBeCloseTo(9.2);
+      await probe.mouse.down({ button: 'right' });
+      await probe.mouse.move(230, 110);
+      await probe.mouse.up({ button: 'right' });
+      expect((await camera()).bearing).toBe(0);
+      expect((await camera()).pitch).toBe(0);
+
+      const fixed = await runtime.openMap(probe, { type: 'none', zoom: 6, interactive: false });
+      await probe.mouse.dblclick(200, 150);
+      expect(await fixed.evaluate((map) => map.getZoom())).toBe(6);
+      expect(await fixed.evaluate((map) => map.getContainer().style.touchAction)).toBe('');
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test.each([false, true])('handles standalone touch gestures with cooperativeGestures=%s', async (cooperativeGestures) => {
+    const probe = await runtime.browser.newPage({ hasTouch: true, deviceScaleFactor: 2 });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [7, 46], zoom: 10, cooperativeGestures });
+      const session = await probe.context().newCDPSession(probe);
+      const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: number[][] = []) =>
+        session.send('Input.dispatchTouchEvent', { type, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
+      const camera = () => map.evaluate((map) => map.getCamera());
+      if (cooperativeGestures) {
+        await probe.evaluate(() => { document.body.style.height = '200vh'; });
+        await touch('touchStart', [[208, 240]]);
+        await touch('touchMove', [[208, 215]]);
+        await touch('touchMove', [[208, 160]]);
+        await touch('touchMove', [[208, 110]]);
+        await expect.poll(() => probe.evaluate(() => scrollY)).toBeGreaterThan(0);
+        await touch('touchEnd');
+        expect((await camera()).latitude).toBe(46);
+        await probe.evaluate(() => scrollTo(0, 0));
+      }
+      await touch('touchStart', [[148, 158], [268, 158]]);
+      await touch('touchMove', [[118, 138], [298, 178]]);
+      await touch('touchEnd');
+      await expect.poll(async () => (await camera()).zoom).toBeGreaterThan(10.5);
+      const pinched = await camera();
+      expect(pinched.bearing).toBeLessThan(-5);
+      expect(pinched.pitch).toBe(0);
+
+      await touch('touchStart', [[148, 180], [268, 180]]);
+      await touch('touchMove', [[148, 135], [268, 135]]);
+      await touch('touchEnd');
+      await expect.poll(async () => (await camera()).pitch).toBeGreaterThan(10);
+      expect((await camera()).zoom).toBe(pinched.zoom);
+      expect((await camera()).bearing).toBe(pinched.bearing);
+
+      await probe.touchscreen.tap(208, 158);
+      await probe.touchscreen.tap(208, 158);
+      await expect.poll(async () => (await camera()).zoom).toBeCloseTo(pinched.zoom + 1);
+
+      if (!cooperativeGestures) {
+        const ids = await map.evaluateHandle((map) => {
+          const ids: number[] = [];
+          map.getContainer().addEventListener('pointerdown', (event) => ids.push(event.pointerId));
+          return ids;
+        });
+        const beforeDrag = await camera();
+        await touch('touchStart', [[148, 158]]);
+        await touch('touchMove', [[158, 158]]);
+        await expect.poll(async () => (await camera()).longitude).not.toBe(beforeDrag.longitude);
+        const dragged = await camera();
+        await touch('touchStart', [[158, 158], [268, 158]]);
+        expect(await camera()).toEqual(dragged);
+        await touch('touchMove', [[128, 158], [288, 158]]);
+        await expect.poll(async () => (await camera()).zoom).toBeGreaterThan(dragged.zoom);
+        const twoFinger = await camera();
+        const [first, second] = await ids.jsonValue();
+        await map.evaluate((map, second) => map.getContainer().dispatchEvent(
+          new PointerEvent('pointerup', { pointerId: second, pointerType: 'touch' }),
+        ), second);
+        expect(await camera()).toEqual(twoFinger);
+        await map.evaluate((map, first) => map.getContainer().dispatchEvent(
+          new PointerEvent('pointermove', { pointerId: first, pointerType: 'touch', clientX: 138, clientY: 158 }),
+        ), first);
+        await expect.poll(async () => (await camera()).longitude).not.toBe(twoFinger.longitude);
+        expect((await camera()).zoom).toBe(twoFinger.zoom);
+        await touch('touchEnd');
+      }
+    } finally {
       await probe.close();
     }
   }, 30_000);

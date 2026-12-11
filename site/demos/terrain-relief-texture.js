@@ -1,42 +1,45 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
+
+let obliquePitch = 47;
 
 const map = new Map({
   container: 'map',
-  map: async (container) => {
-    const basemap = new MapLibreMap({
-      container,
-      center: [6.86, 45.84],
-      zoom: 9.55,
-      pitch: 53,
-      bearing: -36,
-      attributionControl: { compact: false },
-      maxBounds: [[-5, 36], [23, 54]],
-      minZoom: 6,
-      maxPitch: 53,
-      renderWorldCopies: false,
-      style: 'https://tiles.openfreemap.org/styles/liberty',
-    });
-    await basemap.once('style.load');
-    basemap.addSource('elevation', {
-      type: 'raster-dem',
-      tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
-      tileSize: 256,
-      maxzoom: 15,
-      encoding: 'terrarium',
-      attribution: '<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>',
-    });
-    basemap.setTerrain({ source: 'elevation', exaggeration: 1 });
-    const firstLabel = basemap.getStyle().layers.find(({ type }) => type === 'symbol');
-    basemap.addLayer({
-      id: 'hillshade',
-      type: 'hillshade',
-      source: 'elevation',
-      paint: { 'hillshade-exaggeration': 0.35 },
-    }, firstLabel?.id);
-    return basemap;
-  },
+  map: { type: 'none', center: [6.86, 45.84], zoom: 10.3, pitch: obliquePitch, bearing: -36 },
 });
+
+const terrain = await map.addLayer({
+  id: 'terrain',
+  type: 'terrain-tile',
+  data: 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png',
+  image: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+  maxZoom: 15,
+  centerOnTerrain: true,
+});
+
+let elevationScale = 1;
+let frame = 0;
+let is3D = true;
+function switchView(next3D) {
+  if (next3D === is3D) return;
+  if (is3D && frame === 0) obliquePitch = map.getPitch() || obliquePitch;
+  is3D = next3D;
+  cancelAnimationFrame(frame);
+  const fromPitch = map.getPitch();
+  const targetPitch = is3D ? obliquePitch : 0;
+  const fromScale = elevationScale;
+  const targetScale = is3D ? 1 : 0;
+  const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300;
+  const start = performance.now();
+  const animate = (now) => {
+    const t = duration ? Math.min(1, (now - start) / duration) : 1;
+    const progress = t * t * (3 - 2 * t);
+    elevationScale = fromScale + (targetScale - fromScale) * progress;
+    terrain.setElevationScale(elevationScale);
+    map.setPitch(fromPitch + (targetPitch - fromPitch) * progress);
+    frame = t < 1 ? requestAnimationFrame(animate) : 0;
+  };
+  animate(start);
+}
 
 await map.addComponent({
   id: 'views',
@@ -45,7 +48,7 @@ await map.addComponent({
   offsetX: 12,
   offsetY: 12,
   buttons: [
-    { id: 'oblique', label: 'Oblique view', icon: '3D', onClick: () => map.setCamera({ pitch: 53, bearing: -36 }) },
-    { id: 'top', label: 'Top-down view', icon: '2D', onClick: () => map.setCamera({ pitch: 0, bearing: 0 }) },
+    { id: 'oblique', label: 'Oblique view', icon: '3D', onClick: () => switchView(true) },
+    { id: 'top', label: 'Top-down view', icon: '2D', onClick: () => switchView(false) },
   ],
 });
