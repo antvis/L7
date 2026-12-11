@@ -170,10 +170,6 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 - [Ant Design Charts](https://github.com/ant-design/ant-design-charts) — A React chart library that uses L7 for maps.
 - [DataEase](https://github.com/dataease/dataease) — An open-source BI tool for data analysis and dashboard creation.
 
-## Test coverage
-
-After installing Chromium with `npx playwright install chromium`, run `npm run test:coverage` to run the full test suite. Vitest reports coverage for `src` code executed in Node.js, not in Chromium, and writes `coverage/lcov.info` and `coverage/lcov-report/index.html`. GitHub Actions uploads the LCOV report to Coveralls.
-
 ## ⚖️ License
 
 [MIT](https://github.com/antvis/L7/blob/master/LICENSE.md)

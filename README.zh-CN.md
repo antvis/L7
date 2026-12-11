@@ -170,10 +170,6 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 - [Ant Design Charts](https://github.com/ant-design/ant-design-charts) — React 图表库，使用 L7 实现地图可视化。
 - [DataEase](https://github.com/dataease/dataease) — 用于数据分析和制作仪表板的开源 BI 工具。
 
-## 测试覆盖率
-
-用 `npx playwright install chromium` 安装 Chromium 后，运行 `npm run test:coverage` 执行全部测试。Vitest 统计 `src` 中在 Node.js 执行的代码，不统计 Chromium 中的执行，并生成 `coverage/lcov.info` 和 `coverage/lcov-report/index.html`。GitHub Actions 会将 LCOV 报告上传到 Coveralls。
-
 ## ⚖️ 开源协议
 
 [MIT](https://github.com/antvis/L7/blob/master/LICENSE.md)
