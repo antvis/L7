@@ -187,9 +187,10 @@ export const additionalExamples = [
   {
     id: 'camera-globe-cities', category: 'basemap', size: [800, 480], background: '#0a1526',
     topic: { zh: '视图与坐标', en: 'Views and coordinates' },
+    attribution: 'Imagery: Esri, Vantor, Earthstar Geographics, and the GIS User Community',
     copy: {
-      zh: ['球面和平面切换', '在两种投影间切换，查看同一套影像瓦片和矢量城市。'],
-      en: ['Globe and Mercator views', 'Switch projections with the same raster and vector tiles.'],
+      zh: ['卫星地球上的美国州界', '浏览美国州界和城市线路，点击 ↘ 从卫星地球飞到芝加哥的平面地图。'],
+      en: ['U.S. state boundaries on the globe', 'Explore state boundaries and the city route, or select ↘ to fly from the globe to Chicago in Mercator.'],
     },
   },
   {

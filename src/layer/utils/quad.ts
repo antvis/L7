@@ -1,4 +1,4 @@
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { Device, RenderPass, Texture } from '@luma.gl/core';
 import { Model } from '@luma.gl/engine';
 import type { Viewport } from '../../engine';
 import { OVER_BLEND } from './blend';
@@ -128,14 +128,29 @@ export function createImageQuadModel(
   image: QuadImage,
   vs = QUAD_VERTEX,
 ): Model {
-  const texture = resources.add(device.createTexture({
-    id: `${id}-texture`,
+  const texture = resources.add(createQuadTexture(device, `${id}-texture`, image));
+  return createTexturedQuadModel(device, resources, id, quad, texture, vs);
+}
+
+export function createQuadTexture(device: Device, id: string, image: QuadImage): Texture {
+  return device.createTexture({
+    id,
     data: 'pixels' in image ? image.pixels : image,
     width: image.width,
     height: image.height,
     format: 'rgba8unorm',
     sampler: { magFilter: 'linear', minFilter: 'linear' },
-  }));
+  });
+}
+
+export function createTexturedQuadModel(
+  device: Device,
+  resources: ResourceTracker,
+  id: string,
+  quad: ReturnType<typeof buildImageQuad>,
+  texture: Texture,
+  vs: string,
+): Model {
   return resources.add(new Model(device, {
     id,
     vs,

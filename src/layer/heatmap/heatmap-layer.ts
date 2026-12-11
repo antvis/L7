@@ -1,6 +1,6 @@
 import { Model } from '@luma.gl/engine';
 import type { Device, Framebuffer, RenderPass } from '@luma.gl/core';
-import type { Viewport, WebMercatorViewport } from '../../engine';
+import { GlobeViewport, type Viewport } from '../../engine';
 import type { DataTable } from '../../source';
 import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import { resolveFloats, type AccessorValue, type ColorValue } from '../utils';
@@ -139,7 +139,7 @@ export class HeatmapLayer implements Layer {
     const device = this.device;
     const splat = this.splatModel;
     if (!device || !splat) return;
-    const vp = viewport as WebMercatorViewport;
+    const vp = viewport;
 
     // 画布尺寸变化时重建离屏目标。
     if (!this.fbo || this.fbo.width !== vp.width || this.fbo.height !== vp.height) {
@@ -160,6 +160,8 @@ export class HeatmapLayer implements Layer {
     const colorize = this.colorizeModel!;
     (colorize as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
       u_opacity: this.opacity,
+      u_viewport: [vp.width, vp.height],
+      u_globe_radius: vp instanceof GlobeViewport ? vp.radius : 0,
     };
     colorize.draw(renderPass);
   }

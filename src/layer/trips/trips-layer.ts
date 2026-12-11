@@ -1,6 +1,6 @@
 import { Model } from '@luma.gl/engine';
-import type { RenderPass } from '@luma.gl/core';
-import type { Viewport, WebMercatorViewport } from '../../engine';
+import type { Device, RenderPass } from '@luma.gl/core';
+import type { Viewport } from '../../engine';
 import type { DataTable } from '../../source';
 import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import {
@@ -20,7 +20,9 @@ import {
   type ColorValue,
   type Point,
 } from '../utils';
+import { sampleGlobeSegment } from '../utils/geodesic';
 import { hitsProjectedPath } from '../utils/path';
+import { LINE_WRAP_GLSL } from '../utils/line-stroke';
 import { ResourceTracker } from '../utils/resource-tracker';
 
 const SEG_CORNERS = new Float32Array([0, -1, 1, -1, 0, 1, 1, -1, 1, 1, 0, 1]);
@@ -48,6 +50,7 @@ flat out float v_segment_end_time;
 flat out float v_start_cap;
 flat out float v_end_cap;
 ${PROJECT_GLSL}
+${LINE_WRAP_GLSL}
 
 vec2 joinOffset(vec2 incoming, vec2 outgoing, float side, float radius) {
   vec2 incomingNormal = vec2(incoming.y, -incoming.x);
@@ -59,6 +62,10 @@ vec2 joinOffset(vec2 incoming, vec2 outgoing, float side, float radius) {
 }
 
 void main(void) {
+  if (crossesWrapCut(a_start, a_end)) {
+    gl_Position = vec4(0.0, 0.0, 2.0, 1.0);
+    return;
+  }
   vec3 startScreen = projectToScreen(a_start);
   vec3 endScreen = projectToScreen(a_end);
   vec2 s = startScreen.xy;
@@ -70,10 +77,10 @@ void main(void) {
   vec2 unitDir = dir / max(lengthPx, 1e-6);
   vec2 incomingVector = s - previous;
   vec2 outgoingVector = next - e;
-  vec2 incoming = a_start_cap > 0.5
+  vec2 incoming = a_start_cap > 0.5 || crossesWrapCut(a_previous, a_start)
     ? unitDir
     : normalize(incomingVector);
-  vec2 outgoing = a_end_cap > 0.5
+  vec2 outgoing = a_end_cap > 0.5 || crossesWrapCut(a_end, a_next)
     ? unitDir
     : normalize(outgoingVector);
   float radius = a_width * 0.5 * u_dpr;
@@ -180,18 +187,13 @@ export class TripsLayer implements Layer {
   readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
-  private readonly paths: Point[][][];
+  private readonly sourcePaths: Point[][][];
+  private readonly timestamps: number[][];
   private readonly widths: Float32Array;
-  private readonly previous: Float32Array;
-  private readonly starts: Float32Array;
-  private readonly ends: Float32Array;
-  private readonly next: Float32Array;
-  private readonly colors: Float32Array;
-  private readonly segmentWidths: Float32Array;
-  private readonly startTimes: Float32Array;
-  private readonly endTimes: Float32Array;
-  private readonly startCaps: Float32Array;
-  private readonly endCaps: Float32Array;
+  private readonly featureColors: Float32Array;
+  private paths: Point[][][];
+  private device: Device | null = null;
+  private globe = false;
   private readonly minTime: number;
   private readonly loopLength: number;
   private readonly trailLength: number;
@@ -209,15 +211,15 @@ export class TripsLayer implements Layer {
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
-    this.paths = readPaths(data);
+    this.sourcePaths = readPaths(data);
+    this.paths = this.sourcePaths;
     this.widths = resolveFloats(data, options.getWidth ?? 2);
-    const featureColors = resolveColors(data, options.getColor ?? '#47a3ff', resolveOpacity(options));
-    const timestampValues = resolveAccessor(
+    this.featureColors = resolveColors(data, options.getColor ?? '#47a3ff', resolveOpacity(options));
+    this.timestamps = resolveAccessor(
       data,
       options.getTimestamps ?? { field: 'timestamps', fallback: [] },
     ).map(toNumberArray);
 
-    let segmentCount = 0;
     let minTime = Infinity;
     let maxTime = -Infinity;
     for (let index = 0; index < this.paths.length; index++) {
@@ -225,11 +227,10 @@ export class TripsLayer implements Layer {
         throw new Error('[l7] TripsLayer v1 仅支持 LineString');
       }
       const path = this.paths[index][0];
-      const times = timestampValues[index];
+      const times = this.timestamps[index];
       if (times.length !== path.length) {
         throw new Error('[l7] trips 时间数组长度必须与路径点数一致');
       }
-      segmentCount += Math.max(0, path.length - 1);
       for (const time of times) {
         minTime = Math.min(minTime, time);
         maxTime = Math.max(maxTime, time);
@@ -240,35 +241,6 @@ export class TripsLayer implements Layer {
     this.trailLength = options.trailLength ?? this.loopLength * 0.2;
     this.speed = options.speed ?? 1;
     this.manualTime = options.currentTime;
-
-    this.previous = new Float32Array(segmentCount * 2);
-    this.starts = new Float32Array(segmentCount * 2);
-    this.ends = new Float32Array(segmentCount * 2);
-    this.next = new Float32Array(segmentCount * 2);
-    this.colors = new Float32Array(segmentCount * 4);
-    this.segmentWidths = new Float32Array(segmentCount);
-    this.startTimes = new Float32Array(segmentCount);
-    this.endTimes = new Float32Array(segmentCount);
-    this.startCaps = new Float32Array(segmentCount);
-    this.endCaps = new Float32Array(segmentCount);
-    let segment = 0;
-    for (let feature = 0; feature < this.paths.length; feature++) {
-      const path = this.paths[feature][0];
-      const times = timestampValues[feature];
-      for (let index = 0; index < path.length - 1; index++) {
-        this.previous.set(path[Math.max(0, index - 1)], segment * 2);
-        this.starts.set(path[index], segment * 2);
-        this.ends.set(path[index + 1], segment * 2);
-        this.next.set(path[Math.min(path.length - 1, index + 2)], segment * 2);
-        this.colors.set(featureColors.subarray(feature * 4, feature * 4 + 4), segment * 4);
-        this.segmentWidths[segment] = this.widths[feature];
-        this.startTimes[segment] = times[index];
-        this.endTimes[segment] = times[index + 1];
-        this.startCaps[segment] = index === 0 ? 1 : 0;
-        this.endCaps[segment] = index === path.length - 2 ? 1 : 0;
-        segment++;
-      }
-    }
   }
 
   /** 设置固定时间；传 undefined 恢复自动循环。 */
@@ -277,11 +249,63 @@ export class TripsLayer implements Layer {
     this.invalidate();
   }
 
-  build({ device, invalidate }: LayerContext): void {
+  build({ device, viewport, invalidate }: LayerContext): void {
     this.invalidate = invalidate;
+    this.device = device;
+    this.buildModel(device, viewport.projection === 'globe');
+  }
+
+  private buildModel(device: Device, globe: boolean): void {
     this.resources.destroy();
     this.model = null;
-    if (this.starts.length === 0) return;
+    this.globe = globe;
+    const timestampValues = this.timestamps.slice();
+    this.paths = globe ? this.sourcePaths.map(([path], feature) => {
+      if (path.length < 2) return [path];
+      const sampled: Point[] = [];
+      const times = this.timestamps[feature];
+      const sampledTimes: number[] = [];
+      for (let i = 1; i < path.length; i++) {
+        sampleGlobeSegment(path[i - 1], path[i], (point, t) => {
+          sampled.push(point);
+          sampledTimes.push(times[i - 1] + (times[i] - times[i - 1]) * t);
+        });
+      }
+      sampled.push(path[path.length - 1]);
+      sampledTimes.push(times[times.length - 1]);
+      timestampValues[feature] = sampledTimes;
+      return [sampled];
+    }) : this.sourcePaths;
+    const segmentCount = this.paths.reduce((count, [path]) => count + Math.max(0, path.length - 1), 0);
+    if (segmentCount === 0) return;
+    const previous = new Float32Array(segmentCount * 2);
+    const starts = new Float32Array(segmentCount * 2);
+    const ends = new Float32Array(segmentCount * 2);
+    const next = new Float32Array(segmentCount * 2);
+    const colors = new Float32Array(segmentCount * 4);
+    const segmentWidths = new Float32Array(segmentCount);
+    const startTimes = new Float32Array(segmentCount);
+    const endTimes = new Float32Array(segmentCount);
+    const startCaps = new Float32Array(segmentCount);
+    const endCaps = new Float32Array(segmentCount);
+    let segment = 0;
+    for (let feature = 0; feature < this.paths.length; feature++) {
+      const path = this.paths[feature][0];
+      const times = timestampValues[feature];
+      for (let index = 0; index < path.length - 1; index++) {
+        previous.set(path[Math.max(0, index - 1)], segment * 2);
+        starts.set(path[index], segment * 2);
+        ends.set(path[index + 1], segment * 2);
+        next.set(path[Math.min(path.length - 1, index + 2)], segment * 2);
+        colors.set(this.featureColors.subarray(feature * 4, feature * 4 + 4), segment * 4);
+        segmentWidths[segment] = this.widths[feature];
+        startTimes[segment] = times[index];
+        endTimes[segment] = times[index + 1];
+        startCaps[segment] = index === 0 ? 1 : 0;
+        endCaps[segment] = index === path.length - 2 ? 1 : 0;
+        segment++;
+      }
+    }
     this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: VERTEX,
@@ -302,30 +326,32 @@ export class TripsLayer implements Layer {
         { name: 'a_end_cap', stepMode: 'instance', format: 'float32' },
       ],
       vertexCount: 6,
-      instanceCount: this.starts.length / 2,
+      instanceCount: segmentCount,
       attributes: {
-        a_previous: this.resources.add(device.createBuffer({ data: this.previous })),
-        a_start: this.resources.add(device.createBuffer({ data: this.starts })),
-        a_end: this.resources.add(device.createBuffer({ data: this.ends })),
-        a_next: this.resources.add(device.createBuffer({ data: this.next })),
+        a_previous: this.resources.add(device.createBuffer({ data: previous })),
+        a_start: this.resources.add(device.createBuffer({ data: starts })),
+        a_end: this.resources.add(device.createBuffer({ data: ends })),
+        a_next: this.resources.add(device.createBuffer({ data: next })),
         a_corner: this.resources.add(device.createBuffer({ data: SEG_CORNERS })),
-        a_color: this.resources.add(device.createBuffer({ data: this.colors })),
-        a_width: this.resources.add(device.createBuffer({ data: this.segmentWidths })),
-        a_start_time: this.resources.add(device.createBuffer({ data: this.startTimes })),
-        a_end_time: this.resources.add(device.createBuffer({ data: this.endTimes })),
-        a_start_cap: this.resources.add(device.createBuffer({ data: this.startCaps })),
-        a_end_cap: this.resources.add(device.createBuffer({ data: this.endCaps })),
+        a_color: this.resources.add(device.createBuffer({ data: colors })),
+        a_width: this.resources.add(device.createBuffer({ data: segmentWidths })),
+        a_start_time: this.resources.add(device.createBuffer({ data: startTimes })),
+        a_end_time: this.resources.add(device.createBuffer({ data: endTimes })),
+        a_start_cap: this.resources.add(device.createBuffer({ data: startCaps })),
+        a_end_cap: this.resources.add(device.createBuffer({ data: endCaps })),
       },
       parameters: OVER_BLEND,
     }));
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
+    const globe = viewport.projection === 'globe';
+    if (this.device && globe !== this.globe) this.buildModel(this.device, globe);
     if (!this.model) return;
     const elapsed = ((performance.now() - this.startedAt) / 1000) * this.speed;
     const current = this.manualTime ?? this.minTime + (elapsed % this.loopLength);
     const uniforms = {
-      ...projectionUniforms(viewport as WebMercatorViewport),
+      ...projectionUniforms(viewport),
       u_current_time: current,
       u_loop_length: this.loopLength,
       u_trail_length: Math.max(this.trailLength, 1e-6),
@@ -347,6 +373,7 @@ export class TripsLayer implements Layer {
 
   destroy(): void {
     this.resources.destroy();
+    this.device = null;
     this.model = null;
     this.invalidate = () => {};
   }
