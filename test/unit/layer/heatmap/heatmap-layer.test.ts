@@ -26,4 +26,9 @@ describe('HeatmapLayer', () => {
   it('visible: false 不参与渲染', () => {
     expect(new HeatmapLayer(points, { visible: false }).visible).toBe(false);
   });
+
+  it('固定色域必须为递增的有限范围', () => {
+    expect(() => new HeatmapLayer(points, { colorDomain: [1, 1] })).toThrow('colorDomain');
+    expect(() => new HeatmapLayer(points, { colorDomain: [0, Infinity] })).toThrow('colorDomain');
+  });
 });

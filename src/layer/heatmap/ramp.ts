@@ -24,18 +24,19 @@ export function buildColorizeFragment(ramp: ColorValue[]): string {
     .join('\n  ');
   return `#version 300 es
 precision highp float;
-in vec2 v_uv;
-uniform sampler2D u_density;
+uniform highp sampler2D u_density;
+uniform highp sampler2D u_max_density;
 uniform float u_opacity;
-uniform vec2 u_viewport;
-uniform float u_globe_radius;
+uniform float u_intensity;
+uniform vec2 u_color_domain;
 out vec4 fragColor;
 ${declares}
 void main(void) {
-  if (u_globe_radius > 0.0 && distance(gl_FragCoord.xy, u_viewport * 0.5) > u_globe_radius) discard;
-  float density = texture(u_density, v_uv).r;
-  if (density <= 0.0) discard;
-  float s = clamp(density, 0.0, 1.0) * ${colors.length - 1}.0;
+  float density = texelFetch(u_density, ivec2(gl_FragCoord.xy), 0).r;
+  if (density <= 0.0 || u_intensity <= 0.0) discard;
+  float low = u_color_domain.x;
+  float high = u_color_domain.y > low ? u_color_domain.y : texelFetch(u_max_density, ivec2(0), 0).r;
+  float s = clamp((density - low) * u_intensity / (high - low), 0.0, 1.0) * ${colors.length - 1}.0;
   vec4 c = RAMP_0;
   ${mixes}
   fragColor = vec4(c.rgb, c.a * u_opacity);

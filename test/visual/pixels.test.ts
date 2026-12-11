@@ -1,0 +1,715 @@
+import { fileURLToPath } from 'node:url';
+import { PNG } from 'pngjs';
+import { describe, expect, test } from 'vitest';
+import type { Geometry, LayerSpec } from '../../src';
+import { visualCaseNames } from './fixture/cases';
+import { isMagenta, setupBrowserTests } from './utils';
+
+describe.sequential('rendered pixels', () => {
+  const runtime = setupBrowserTests();
+
+  test.each([
+    { name: 'opaque', backgroundColor: '#20242b', screen: [32, 36, 43, 255], exported: [32, 36, 43, 255] },
+    { name: 'translucent', backgroundColor: '#20406080', screen: [143, 159, 175, 255], exported: [32, 64, 96, 128] },
+    { name: 'unset', backgroundColor: undefined, screen: [255, 255, 255, 255], exported: [0, 0, 0, 0] },
+  ] as const)('renders and exports the $name none view background', async ({ backgroundColor, screen, exported }) => {
+    const map = await runtime.openMap(runtime.page, { type: 'none', backgroundColor });
+    try {
+      const bytes = await map.evaluate(async (map) => {
+        map.getContainer().style.backgroundColor = '#fff';
+        await map.addLayer({
+          id: 'point', type: 'point', getRadius: 10, getFillColor: '#ff0000',
+          data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Point', coordinates: [0, 0] } }] },
+        });
+        const image = await map.exportImage();
+        return Array.from(new Uint8Array(await image.arrayBuffer()));
+      });
+      const pixelAt = (image: PNG, x: number, y: number) => {
+        const offset = (y * image.width + x) * 4;
+        return [...image.data.subarray(offset, offset + 4)];
+      };
+      const screenshot = PNG.sync.read(await runtime.page.locator('#map').screenshot());
+      const png = PNG.sync.read(Buffer.from(bytes));
+      expect(pixelAt(screenshot, 4, 4)).toEqual(screen);
+      expect(pixelAt(png, 4, 4)).toEqual(exported);
+      expect(pixelAt(png, 200, 150)).toEqual([255, 0, 0, 255]);
+    } finally {
+      await map.evaluate((map) => map.destroy());
+    }
+  }, 30_000);
+
+  test.each([1, 2])('renders continuous line dashes and joined corners at DPR %i', async (dpr) => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: dpr });
+    try {
+      const map = await runtime.openMap(probe, { type: 'simple', center: [0, 0], zoom: 0 });
+      await map.evaluate(async (map) => {
+        const line = (coordinates: [number, number][]) => ({
+          type: 'FeatureCollection' as const,
+          features: [{ geometry: { type: 'LineString' as const, coordinates } }],
+        });
+        await map.addLayer({
+          id: 'dash', type: 'line', data: line([[-60, 0], [-23, 0], [-23, -36]]),
+          getWidth: 1.5, getColor: '#ff0000', getDashArray: [5, 5], pickable: true,
+        });
+        await map.addLayer({
+          id: 'solid', type: 'line', data: line([[20, 50], [60, 50], [60, 20]]),
+          getWidth: 20, getColor: '#00ff00', opacity: 0.5, pickable: true,
+        });
+      });
+      const canvas = probe.locator('canvas');
+      const screenshot = async () => PNG.sync.read(await canvas.screenshot({ scale: 'css' }));
+      const colorAt = (image: PNG, x: number, y: number) =>
+        [...image.data.subarray((y * image.width + x) * 4, (y * image.width + x) * 4 + 4)];
+      const hit = (x: number, y: number) => map.evaluate(
+        (map, pixel) => map.pick(pixel)?.layer.id ?? null, [x * dpr, y * dpr] as [number, number],
+      );
+
+      const original = await screenshot();
+      const background = colorAt(original, 10, 10);
+      expect(colorAt(original, 177, 151)[1]).toBeGreaterThan(230);
+      expect(colorAt(original, 177, 155)[1]).toBeLessThan(200);
+      expect(colorAt(original, 268, 91)).toEqual(colorAt(original, 240, 100));
+      expect(colorAt(original, 268, 91)[0]).toBeLessThan(200);
+      expect(colorAt(original, 216, 100)).toEqual(background);
+      expect(await hit(177, 151)).toBeNull();
+      expect(await hit(177, 155)).toBe('dash');
+      expect(await hit(268, 91)).toBe('solid');
+
+      await map.evaluate(async (map) => {
+        map.setZoom(1);
+        await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      });
+      const zoomed = await screenshot();
+      expect(colorAt(zoomed, 154, 153)[1]).toBeGreaterThan(230);
+      expect(colorAt(zoomed, 154, 157)[1]).toBeLessThan(200);
+      expect(await hit(154, 153)).toBeNull();
+      expect(await hit(154, 157)).toBe('dash');
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test.each(visualCaseNames.filter((name) => name !== 'column' && name !== 'terrain' && name !== 'model'))(
+    'renders the %s case through a standalone projection round trip', async (name) => {
+      const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
+      try {
+        const map = await runtime.openMap(probe);
+        const fixture = await probe.evaluateHandle<ReturnType<typeof import('./fixture/cases').createVisualCase>>(
+          `import('/cases/index.ts').then(({ createVisualCase }) => createVisualCase(${JSON.stringify(name)}))`,
+        );
+        await map.evaluate((map, { camera }) => map.setCamera({
+          longitude: camera.center[0], latitude: camera.center[1], zoom: camera.zoom,
+          bearing: camera.bearing ?? 0, pitch: camera.pitch ?? 0,
+        }), fixture);
+        const canvas = probe.locator('canvas');
+        const capture = async () => PNG.sync.read(await canvas.screenshot()).data;
+        const projections = ['mercator', 'globe', 'mercator'] as const;
+        const backgrounds: Buffer[] = [];
+        for (const projection of projections.slice(0, 2)) {
+          await map.evaluate((map, projection) => map.setProjection(projection), projection);
+          backgrounds.push(await capture());
+        }
+        await map.evaluate(async (map, fixture) => {
+          for (const layer of fixture.layers) await map.addLayer(layer);
+          await fixture.afterAdd?.(map);
+        }, fixture);
+        for (const [index, projection] of projections.entries()) {
+          await map.evaluate((map, projection) => map.setProjection(projection), projection);
+          const background = backgrounds[index % 2];
+          const actual = await capture();
+          let changed = 0;
+          for (let i = 0; i < actual.length; i += 4) {
+            if (Math.abs(actual[i] - background[i]) +
+                Math.abs(actual[i + 1] - background[i + 1]) +
+                Math.abs(actual[i + 2] - background[i + 2]) > 20) changed++;
+          }
+          expect(changed, `${name} at ${projection}`).toBeGreaterThan(20);
+        }
+      } finally {
+        await probe.close();
+      }
+    }, 30_000,
+  );
+
+  test.each([1, 2])('renders and picks styled points and labels at DPR %i', async (dpr) => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: dpr });
+    try {
+      const map = await runtime.openMap(probe);
+      const image = new PNG({ width: 30, height: 10 });
+      image.data.fill(255);
+      const iconUrl = `data:image/png;base64,${PNG.sync.write(image).toString('base64')}`;
+      const result = await map.evaluate(async (map, iconUrl) => {
+        const coordinates: [number, number] = [0, 0];
+        map.setCenter(coordinates);
+        const data = {
+          type: 'FeatureCollection' as const,
+          features: [{
+            geometry: { type: 'Point' as const, coordinates },
+            properties: { width: 4, rotation: 90 },
+          }],
+        };
+        const layers: LayerSpec[] = [
+          {
+            id: 'point', type: 'point', data, getRadius: 10, getFillColor: '#ff0000',
+            getStrokeWidth: { field: 'width' }, getStrokeColor: '#00ff00', pickable: true,
+          },
+          {
+            id: 'icon', type: 'icon', data, iconUrl, getSize: 10, getColor: '#0000ff',
+            getAnchor: [0, 0], getOffset: [-35, -35], getRotation: { field: 'rotation' }, pickable: true,
+          },
+          {
+            id: 'text', type: 'text', data, getText: 'H', getSize: 24, getColor: '#ff00ff',
+            getAnchor: [0, 0], getOffset: [25, -15], pickable: true,
+          },
+        ];
+        const restored: LayerSpec[] = JSON.parse(JSON.stringify(layers));
+        for (const layer of restored) await map.addLayer(layer);
+        await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        const [x, y] = map.project(coordinates)!;
+        const pick = (dx: number, dy: number) =>
+          map.pick([(x + dx) * devicePixelRatio, (y + dy) * devicePixelRatio])?.layer.id ?? null;
+        return { x, y, picks: [pick(8, 0), pick(-40, -14), pick(32, -8), pick(-14, -30)] };
+      }, iconUrl);
+      expect(result.picks).toEqual(['point', 'icon', 'text', null]);
+
+      const screenshot = PNG.sync.read(await probe.locator('canvas').screenshot({ scale: 'css' }));
+      const rgb = (dx: number, dy: number) => {
+        const offset = ((Math.round(result.y) + dy) * screenshot.width + Math.round(result.x) + dx) * 4;
+        return Array.from(screenshot.data.subarray(offset, offset + 3));
+      };
+      expect(rgb(0, 0)).toEqual([255, 0, 0]);
+      expect(rgb(8, 0)).toEqual([0, 255, 0]);
+      expect(rgb(-40, -14)).toEqual([0, 0, 255]);
+      const textPixels = Array.from({ length: 20 }, (_, y) =>
+        Array.from({ length: 20 }, (_, x) => rgb(x + 25, y - 15)),
+      ).flat();
+      expect(textPixels.some(([red, green, blue]) => red > 200 && green < 25 && blue > 200)).toBe(true);
+      const updated = await map.evaluate(async (map, { x, y }) => {
+        await map.updateLayer('icon', { getOffset: [-65, -35] });
+        const pick = (dx: number) =>
+          map.pick([(x + dx) * devicePixelRatio, (y - 14) * devicePixelRatio])?.layer.id ?? null;
+        const results = [pick(-40), pick(-70)];
+        map.destroy();
+        return results;
+      }, result);
+      expect(updated).toEqual([null, 'icon']);
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('switches globe and Mercator with the same raster and vector tiles', async () => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(probe);
+      const image = new PNG({ width: 16, height: 16 });
+      for (let index = 0; index < image.data.length; index += 4) {
+        image.data.set([27, 137, 70, 255], index);
+      }
+      const requests: string[] = [];
+      await probe.route('**/tiles/0/0/0.*', (route) => {
+        const url = new URL(route.request().url());
+        requests.push(url.pathname);
+        if (url.pathname.endsWith('.png')) {
+          return route.fulfill({ contentType: 'image/png', body: PNG.sync.write(image) });
+        }
+        return route.fulfill({
+          contentType: 'application/x-protobuf',
+          path: fileURLToPath(new URL('../../site/public/example-data/world.pbf', import.meta.url)),
+        });
+      });
+      const camera = await map.evaluate(async (map) => {
+        map.setCamera({ longitude: 2.37, latitude: 48.86, zoom: -0.05, bearing: 17 });
+        await map.addLayer({ id: 'raster', type: 'raster-tile', data: '/tiles/{z}/{x}/{y}.png', maxZoom: 0 });
+        await map.addLayer({
+          id: 'vector', type: 'mvt', data: '/tiles/{z}/{x}/{y}.pbf', maxZoom: 0,
+          sourceLayer: ['cities', 'rivers', 'lakes'], getPointRadius: 3,
+          getLineWidth: 3, getLineColor: '#ff00ff', getFillColor: '#ffff00', pickable: true,
+        });
+        return map.getCamera();
+      });
+      const features = () => map.evaluate((map) => {
+        const samples: { coordinates: [number, number]; center: [number, number] }[] = [
+          { coordinates: [2.373, 48.8647], center: [2.37, 48.86] },
+          { coordinates: [51.943359375, 55.677584411089526], center: [51.94, 55.68] },
+          { coordinates: [108.6, 53.6], center: [108.6, 53.6] },
+        ];
+        const names = samples.map(({ coordinates, center }) => {
+          map.setCamera({ longitude: center[0], latitude: center[1], zoom: 2.5 });
+          const pixel = map.project(coordinates);
+          return pixel && map.pick(pixel)?.properties?.name;
+        });
+        map.setCamera({ longitude: 2.37, latitude: 48.86, zoom: -0.05 });
+        return names;
+      });
+      await expect.poll(features).toEqual(['Paris', 'Kama', 'Baikal']);
+      const layers = await map.evaluateHandle((map) => ['raster', 'vector'].map((id) => map.getLayer(id)));
+
+      for (const projection of ['globe', 'mercator'] as const) {
+        const state = await map.evaluate((map, { projection, layers }) => {
+          map.setProjection(projection);
+          return {
+            projection: map.getProjection(),
+            camera: map.getCamera(),
+            sameLayers: ['raster', 'vector'].every((id, index) => map.getLayer(id) === layers[index]),
+            antipode: map.project([-177.63, -48.86]),
+          };
+        }, { projection, layers });
+        expect(state.projection).toBe(projection);
+        expect(state.camera).toEqual(camera);
+        expect(state.sameLayers).toBe(true);
+        if (projection === 'globe') expect(state.antipode).toBeNull();
+        else expect(state.antipode).not.toBeNull();
+        await expect.poll(features).toEqual(['Paris', 'Kama', 'Baikal']);
+        await expect.poll(async () => {
+          const screenshot = PNG.sync.read(await probe.locator('canvas').screenshot());
+          return [180, 190, 200, 210, 220].some((x) => {
+            const offset = (165 * screenshot.width + x) * 4;
+            return screenshot.data[offset] === 27 && screenshot.data[offset + 1] === 137 && screenshot.data[offset + 2] === 70;
+          });
+        }).toBe(true);
+      }
+      expect(requests.sort()).toEqual(['/tiles/0/0/0.pbf', '/tiles/0/0/0.png']);
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test.each(['line', 'trips'] as const)('follows the globe surface for sparse %s paths when switching projection', async (type) => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(probe, { type: 'globe', center: [0, 50], zoom: 0 });
+      await map.evaluate(async (map, type) => {
+        await map.addLayer({
+          id: 'parallel', type, getColor: '#ff00ff', getWidth: 5, pickable: true,
+          ...(type === 'trips' ? { currentTime: 50, trailLength: 40 } : {}),
+          data: { type: 'FeatureCollection', features: [{
+            geometry: { type: 'LineString', coordinates: [[-70, 50], [70, 50]] },
+            properties: { timestamps: [0, 100] },
+          }] },
+        });
+      }, type);
+      for (const projection of ['globe', 'mercator', 'globe'] as const) {
+        const { surface, chord, hit, chordHit } = await map.evaluate((map, projection) => {
+          map.setProjection(projection);
+          const surface = map.project([0, 50])!;
+          const start = map.project([-70, 50])!;
+          const end = map.project([70, 50])!;
+          const chord: [number, number] = [(start[0] + end[0]) / 2, (start[1] + end[1]) / 2];
+          return { surface, chord, hit: map.pick(surface)?.layer.id, chordHit: map.pick(chord)?.layer.id };
+        }, projection);
+        const image = PNG.sync.read(await probe.locator('canvas').screenshot());
+        expect(isMagenta(image, surface)).toBe(true);
+        expect(hit).toBe('parallel');
+        expect(isMagenta(image, chord)).toBe(projection === 'mercator');
+        expect(chordHit).toBe(projection === 'mercator' ? 'parallel' : undefined);
+      }
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('renders a large globe grid cell within its geographic boundary', async () => {
+    const probe = await runtime.browser.newPage();
+    try {
+      const map = await runtime.openMap(probe, { type: 'globe', center: [45, 60], zoom: 0 });
+      const pixels = await map.evaluate(async (map) => {
+        await map.addLayer({
+          id: 'grid', type: 'grid', cellSizeMeters: 40075016.686 / 4, getFillColor: '#ff00ff', pickable: true,
+          data: { type: 'FeatureCollection', features: [{
+            geometry: { type: 'Point', coordinates: [45, 50] },
+          }] },
+        });
+        return ([65, 70]).map((latitude) => {
+          const pixel = map.project([45, latitude])!;
+          return { pixel, hit: map.pick(pixel)?.properties?.count ?? null };
+        });
+      });
+      const image = PNG.sync.read(await probe.locator('canvas').screenshot());
+      const samples = pixels.map(({ pixel, hit }) => ({ drawn: isMagenta(image, pixel), hit }));
+      expect(samples).toEqual([{ drawn: true, hit: 1 }, { drawn: false, hit: null }]);
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('picks the part of a globe grid cell across the antimeridian', async () => {
+    const probe = await runtime.browser.newPage();
+    try {
+      const map = await runtime.openMap(probe, { type: 'globe', center: [180, 0], zoom: 1 });
+      const { pixel, hit } = await map.evaluate(async (map) => {
+        await map.addLayer({
+          id: 'grid', type: 'grid', cellSizeMeters: 40075016.686 * 80 / 360,
+          getFillColor: '#ff00ff', pickable: true,
+          data: { type: 'FeatureCollection', features: [{
+            geometry: { type: 'Point', coordinates: [172, 8] },
+          }] },
+        });
+        const pixel = map.project([-172, 8])!;
+        return { pixel, hit: map.pick(pixel)?.properties?.count };
+      });
+      expect(isMagenta(PNG.sync.read(await probe.locator('canvas').screenshot()), pixel)).toBe(true);
+      expect(hit).toBe(1);
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('clips surface heat density at the globe silhouette', async () => {
+    const probe = await runtime.browser.newPage();
+    try {
+      const map = await runtime.openMap(probe, { type: 'globe', center: [0, 0], zoom: 0 });
+      const canvas = probe.locator('canvas');
+      const capture = async () => PNG.sync.read(await canvas.screenshot());
+      const baseline = await capture();
+      await map.evaluate(async (map) => {
+        await map.addLayer({
+          id: 'limb-heat', type: 'heatmap', radiusPixels: 30, intensity: 1,
+          colorRange: ['#ff00ff', '#ff00ff'],
+          data: { type: 'FeatureCollection', features: [{
+            geometry: { type: 'Point', coordinates: [80, 0] },
+          }] },
+        });
+      });
+      const image = await capture();
+      const outside = (150 * image.width + 345) * 4;
+      expect(isMagenta(image, [330, 150])).toBe(true);
+      expect(image.data.subarray(outside, outside + 4)).toEqual(baseline.data.subarray(outside, outside + 4));
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test.each([false, true])('normalizes heatmap density (8-bit fallback: %s)', async (fallback) => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: fallback ? 1 : 2 });
+    try {
+      if (fallback) {
+        await probe.addInitScript(() => {
+          const getExtension = WebGL2RenderingContext.prototype.getExtension;
+          WebGL2RenderingContext.prototype.getExtension = function (name: string) {
+            if (['EXT_color_buffer_float', 'EXT_color_buffer_half_float', 'EXT_float_blend'].includes(name)) return null;
+            return getExtension.call(this, name);
+          };
+        });
+      }
+      const map = await runtime.openMap(probe, { type: 'simple' });
+      const result = await map.evaluate(async (map, fallback) => {
+        const peaks: [number, number][] = [[-100, 0], [100, 0]];
+        const data = (count: number) => ({
+          type: 'FeatureCollection' as const,
+          features: peaks.flatMap((coordinates, index) => Array.from({ length: count * (index + 1) }, () => ({
+            geometry: { type: 'Point' as const, coordinates },
+          }))),
+        });
+        const context = new OffscreenCanvas(1, 1).getContext('2d')!;
+        const sample = async () => {
+          const image = await createImageBitmap(await map.exportImage());
+          const values = peaks.map((coordinates) => {
+            const [x, y] = map.project(coordinates)!;
+            context.clearRect(0, 0, 1, 1);
+            context.drawImage(image, -Math.round(x * devicePixelRatio), -Math.round(y * devicePixelRatio));
+            return context.getImageData(0, 0, 1, 1).data[0];
+          });
+          image.close();
+          return values;
+        };
+        await map.addLayer({
+          id: 'heat', type: 'heatmap', data: data(1), colorRange: ['#000000', '#ffffff'],
+        });
+        const sparse = await sample();
+        const count = fallback ? 40 : 300;
+        await map.setData('heat', data(count));
+        const dense = await sample();
+        map.setCenter([-200, 0]);
+        const panned = await sample();
+        map.setCenter([0, 0]);
+        await map.updateLayer('heat', { intensity: 0.5 });
+        const dimmed = await sample();
+        await map.updateLayer('heat', { colorDomain: [0, count * 4], intensity: 1 });
+        const fixed = await sample();
+        map.destroy();
+        return { sparse, dense, panned, dimmed, fixed };
+      }, fallback);
+      for (const [low, high] of [result.sparse, result.dense]) {
+        expect(low).toBeGreaterThan(110);
+        expect(low).toBeLessThan(145);
+        expect(high).toBeGreaterThan(245);
+      }
+      expect(result.panned[0]).toBeGreaterThan(245);
+      expect(result.dimmed[1]).toBeGreaterThan(115);
+      expect(result.dimmed[1]).toBeLessThan(140);
+      expect(result.fixed[0]).toBeGreaterThan(55);
+      expect(result.fixed[0]).toBeLessThan(70);
+      expect(result.fixed[1]).toBeGreaterThan(115);
+      expect(result.fixed[1]).toBeLessThan(135);
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('clips and picks points through a globe mask with a hole across projection changes', async () => {
+    const probe = await runtime.browser.newPage();
+    try {
+      const map = await runtime.openMap(probe, { type: 'globe', center: [0, 0], zoom: 0 });
+      const coordinates: [number, number][] = [[-12, 0], [0, 0], [28, 0]];
+      await map.evaluate(async (map, coordinates) => {
+        await map.addLayer({
+          id: 'masked', type: 'point', getFillColor: '#ff00ff', getRadius: 5, pickable: true,
+          data: { type: 'FeatureCollection', features: coordinates.map((coordinates) => ({
+            geometry: { type: 'Point', coordinates },
+          })) },
+        });
+        await map.addLayer({
+          id: 'clip', type: 'mask', targetIds: ['masked'],
+          data: { type: 'FeatureCollection', features: [{
+            geometry: { type: 'Polygon', coordinates: [
+              [[-22, -15], [22, -15], [22, 15], [-22, 15], [-22, -15]],
+              [[-5, -5], [-5, 5], [5, 5], [5, -5], [-5, -5]],
+            ] },
+          }] },
+        });
+      }, coordinates);
+      for (const projection of ['globe', 'mercator', 'globe'] as const) {
+        const samples = await map.evaluate((map, { coordinates, projection }) => {
+          map.setProjection(projection);
+          return coordinates.map((coordinates) => {
+            const pixel = map.project(coordinates)!;
+            return { pixel, hit: map.pick(pixel)?.featureIndex ?? null };
+          });
+        }, { coordinates, projection });
+        const image = PNG.sync.read(await probe.locator('canvas').screenshot());
+        expect(samples.map(({ pixel, hit }) => ({ drawn: isMagenta(image, pixel), hit })))
+          .toEqual([{ drawn: true, hit: 0 }, { drawn: false, hit: null }, { drawn: false, hit: null }]);
+      }
+      for (const clipMode of ['inside', 'outside'] as const) {
+        const { pixel, hit } = await map.evaluate(async (map, clipMode) => {
+          await map.updateLayer('clip', { clipMode, data: { type: 'FeatureCollection', features: [] } });
+          const pixel = map.project([-12, 0])!;
+          return { pixel, hit: map.pick(pixel)?.featureIndex ?? null };
+        }, clipMode);
+        const image = PNG.sync.read(await probe.locator('canvas').screenshot());
+        expect(isMagenta(image, pixel)).toBe(clipMode === 'outside');
+        expect(hit).toBe(clipMode === 'outside' ? 0 : null);
+      }
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('renders wind on the visible globe hemisphere and in Mercator', async () => {
+    const probe = await runtime.browser.newPage();
+    try {
+      const map = await runtime.openMap(probe, { type: 'globe', center: [0, 0], zoom: 0 });
+      const canvas = probe.locator('canvas');
+      const countParticles = async () => {
+        const { data } = PNG.sync.read(await canvas.screenshot());
+        let colored = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i] > data[i + 1] + 30 && data[i + 2] > data[i + 1] + 30) colored++;
+        }
+        return colored;
+      };
+      await map.evaluate(async (map) => {
+        await map.addLayer({
+          id: 'wind', type: 'wind', getColor: '#ff00ff', getSize: 4, particleCount: 240,
+          data: { type: 'FeatureCollection', features: [-18, 18].flatMap((longitude) =>
+            [-18, 18].map((latitude) => ({
+              geometry: { type: 'Point' as const, coordinates: [longitude, latitude] },
+              properties: { u: 5, v: 1 },
+            }))) },
+        });
+      });
+      await expect.poll(countParticles).toBeGreaterThan(100);
+      await map.evaluate((map) => map.setCenter([180, 0]));
+      expect(await countParticles()).toBe(0);
+      await map.evaluate((map) => {
+        map.setCenter([0, 0]);
+        map.setProjection('mercator');
+      });
+      await expect.poll(countParticles).toBeGreaterThan(100);
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('shows the correct parent raster region while detailed globe tiles load', async () => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    let releaseTiles!: () => void;
+    const tileGate = new Promise<void>((resolve) => { releaseTiles = resolve; });
+    try {
+      const map = await runtime.openMap(probe, { type: 'globe', center: [60, 30], zoom: 0 });
+      const parent = new PNG({ width: 16, height: 16 });
+      const detail = new PNG({ width: 16, height: 16 });
+      for (let index = 0; index < parent.data.length; index += 4) {
+        const topRight = index / 4 % 16 >= 8 && index / 4 < 128;
+        parent.data.set(topRight ? [20, 180, 60, 255] : [160, 30, 30, 255], index);
+        detail.data.set([25, 75, 205, 255], index);
+      }
+      const preview = PNG.sync.write(parent);
+      const detailed = PNG.sync.write(detail);
+      await probe.route('**/progressive/**/*.png', async (route) => {
+        const coarse = new URL(route.request().url()).pathname === '/progressive/0/0/0.png';
+        if (!coarse) await tileGate;
+        await route.fulfill({ contentType: 'image/png', body: coarse ? preview : detailed });
+      });
+      await map.evaluate((map) => map.addLayer({
+        id: 'progressive', type: 'raster-tile', data: '/progressive/{z}/{x}/{y}.png', maxZoom: 2,
+      }).then(() => undefined));
+      const centerColor = async () => {
+        const image = PNG.sync.read(await probe.locator('canvas').screenshot());
+        const offset = (150 * image.width + 200) * 4;
+        return [...image.data.subarray(offset, offset + 3)];
+      };
+      await expect.poll(centerColor).toEqual([20, 180, 60]);
+      releaseTiles();
+      await expect.poll(centerColor).toEqual([25, 75, 205]);
+    } finally {
+      releaseTiles();
+      await probe.close();
+    }
+  }, 30_000);
+
+  test.each(['simple', 'globe', 'none', 'default'] as const)('renders and resizes a %s map at DPR 2', async (type) => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: 2 });
+    try {
+      const url = `${runtime.baseUrl}/camera-test`;
+      await probe.route(url, (route) => route.fulfill({
+        contentType: 'text/html',
+        body: '<div id="map" style="width: 400px; height: 300px"></div>',
+      }));
+      await probe.goto(url);
+      const modulePath = fileURLToPath(new URL('../../src/index.ts', import.meta.url));
+      const l7 = await probe.evaluateHandle<typeof import('../../src')>(
+        `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
+      );
+      const result = await probe.evaluate(async ({ type, l7 }) => {
+        const { Map } = l7;
+        const container = document.querySelector<HTMLDivElement>('#map')!;
+        const center: [number, number] = type === 'simple' ? [500, 300] : [20, 10];
+        const position: [number, number] = [center[0] + 20, center[1] + 10];
+        const behind: [number, number] = [center[0] + 180, -center[1]];
+        const map = new Map({ container, map: type === 'default' ? undefined : { type, center } });
+        await map.ready;
+        if (type === 'default') map.setCenter(center);
+        const point = (coordinates: [number, number]) => ({
+          type: 'FeatureCollection' as const,
+          features: [{ geometry: { type: 'Point' as const, coordinates } }],
+        });
+        await map.addLayer({ id: 'front', type: 'point', data: point(center), getFillColor: '#ff0000', getRadius: 10, pickable: true });
+        if (type === 'globe') {
+          await map.addLayer({ id: 'back', type: 'point', data: point(behind), getFillColor: '#00ff00', getRadius: 10, pickable: true });
+        }
+        const frames = () => new Promise<void>((resolveFrame) => requestAnimationFrame(() => requestAnimationFrame(() => resolveFrame())));
+        map.setCamera({ bearing: 27, pitch: 20, zoom: 0.5 });
+        const roundTrip = map.unproject(map.project(position)!);
+        const hidden = type === 'globe' ? map.project(behind) : null;
+        map.fitBounds([
+          [center[0] - 20, center[1] - 10], [center[0] + 20, center[1] + 10],
+        ], { padding: 10 });
+        const fitted = map.project(position)!;
+        map.setCamera({ longitude: center[0], latitude: center[1], zoom: 0 });
+        container.style.width = '500px';
+        container.style.height = '360px';
+        await frames();
+        const canvas = container.querySelector('canvas')!;
+        const afterResize = map.project(center)!;
+        const pick = map.pick([afterResize[0] * 2, afterResize[1] * 2])?.layer.id;
+        const offGlobe = type === 'globe' ? map.unproject([0, 0]) : null;
+        if (type === 'none' || type === 'default') {
+          container.addEventListener('pointerup', () => {
+            container.dataset.panLongitude = String(map.getCenter()[0]);
+          }, { once: true });
+          container.addEventListener('wheel', () => {
+            container.dataset.navigationZoom = String(map.getZoom());
+          }, { once: true });
+        }
+        return {
+          coordinates: position, roundTrip, hidden, fitted, afterResize, pick, offGlobe,
+          size: [canvas.width, canvas.height],
+        };
+      }, { type, l7 });
+
+      expect(result.roundTrip![0]).toBeCloseTo(result.coordinates[0]);
+      expect(result.roundTrip![1]).toBeCloseTo(result.coordinates[1]);
+      expect(result.hidden).toBeNull();
+      expect(result.offGlobe).toBeNull();
+      expect(result.fitted[0]).toBeLessThanOrEqual(390.5);
+      expect(result.fitted[1]).toBeGreaterThanOrEqual(9.5);
+      expect(result.size).toEqual([1000, 720]);
+      expect(result.afterResize[0]).toBeCloseTo(250);
+      expect(result.afterResize[1]).toBeCloseTo(180);
+      expect(result.pick).toBe('front');
+
+      const screenshot = PNG.sync.read(await probe.locator('canvas').screenshot({ scale: 'css' }));
+      const center = (180 * screenshot.width + 250) * 4;
+      expect(Array.from(screenshot.data.subarray(center, center + 3))).toEqual([255, 0, 0]);
+      if (type === 'globe') {
+        const surface = center + 50 * 4;
+        expect(screenshot.data[surface + 2]).toBeGreaterThan(screenshot.data[surface]);
+      }
+      if (type === 'none' || type === 'default') {
+        await probe.mouse.move(160, 120);
+        await probe.mouse.down();
+        await probe.mouse.move(220, 120, { steps: 3 });
+        await probe.mouse.up();
+        const container = probe.locator('#map');
+        expect(Number(await container.getAttribute('data-pan-longitude') ?? 'NaN')).toBeLessThan(20);
+
+        await probe.mouse.wheel(0, -120);
+        await probe.waitForFunction(() => document.querySelector<HTMLElement>('#map')?.dataset.navigationZoom);
+        expect(Number(await container.getAttribute('data-navigation-zoom'))).toBeGreaterThan(0);
+      }
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test.each(['point', 'line', 'polygon', 'column'] as const)('clears and restores %s through empty GeoJSON', async (type) => {
+    const map = await runtime.openMap(runtime.page, { type: 'simple' });
+    try {
+      const result = await map.evaluate(async (map, type) => {
+        const geometries: Record<typeof type, Geometry> = {
+          point: { type: 'Point', coordinates: [0, 0] },
+          column: { type: 'Point', coordinates: [0, 0] },
+          line: { type: 'LineString', coordinates: [[-20, 0], [20, 0]] },
+          polygon: { type: 'Polygon', coordinates: [[[-12, -12], [12, -12], [12, 12], [-12, 12], [-12, -12]]] },
+        };
+        const data = {
+          type: 'FeatureCollection' as const,
+          features: [{ geometry: geometries[type], properties: { size: 10 } }],
+        };
+        const empty = { ...data, features: [] };
+        const [x, y] = map.project([0, 0])!;
+        const pixel = [x * devicePixelRatio, y * devicePixelRatio] as [number, number];
+        const context = new OffscreenCanvas(1, 1).getContext('2d')!;
+        const sample = async () => {
+          const image = await createImageBitmap(await map.exportImage());
+          context.clearRect(0, 0, 1, 1);
+          context.drawImage(image, -pixel[0], -pixel[1]);
+          image.close();
+          return [context.getImageData(0, 0, 1, 1).data[3] > 0, map.pick(pixel)?.layer.id ?? null];
+        };
+
+        const config = { id: type, data: empty, pickable: true };
+        await map.addLayer(type === 'point' ? {
+          ...config, type, getRadius: { field: 'size', scale: { type: 'linear', range: [5, 15] } },
+        } : { ...config, type });
+        const initial = await sample();
+        await map.setData(type, data);
+        const filled = await sample();
+        const cleared = await map.setData(type, empty);
+        const sameId = map.getLayer(type) === cleared;
+        const afterClear = await sample();
+        await map.setData(type, data);
+        return { initial, filled, sameId, afterClear, restored: await sample() };
+      }, type);
+      expect(result).toEqual({
+        initial: [false, null], filled: [true, type], sameId: true,
+        afterClear: [false, null], restored: [true, type],
+      });
+    } finally {
+      await map.evaluate((map) => map.destroy());
+    }
+  }, 30_000);
+});

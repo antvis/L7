@@ -185,7 +185,8 @@ See the [spatial aggregation guide](/documentation/layers/aggregation/).
 | --- | --- |
 | `data` | Required. `Point`. |
 | `radiusPixels` | Heat point radius. Defaults to 30 CSS pixels. |
-| `intensity` | Density multiplier. Defaults to 0.05. |
+| `intensity` | Multiplier applied after density normalization. Defaults to `1`. |
+| `colorDomain` | Fixed density range `[min, max]`. Defaults to `[0, viewport maximum density]`. |
 | `getWeight` | Point weight. Defaults to 1. |
 | `colorRange` | Color ramp from low to high. Defaults to transparent through blue, cyan, green, yellow, and red. |
 

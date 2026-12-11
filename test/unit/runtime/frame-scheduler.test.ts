@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FrameScheduler } from '../../src/runtime';
+import { FrameScheduler } from '../../../src/runtime';
 
 describe('FrameScheduler', () => {
   const requestFrame = vi.fn<typeof requestAnimationFrame>();

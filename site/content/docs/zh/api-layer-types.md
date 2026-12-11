@@ -185,7 +185,8 @@ await map.addLayer({
 | --- | --- |
 | `data` | 必填。`Point`。 |
 | `radiusPixels` | 热力点半径，默认 30 CSS 像素。 |
-| `intensity` | 密度强度，默认 0.05。 |
+| `intensity` | 归一化后的密度倍率，默认 `1`。 |
+| `colorDomain` | 固定密度范围 `[min, max]`，默认 `[0, 当前视口的最大密度]`。 |
 | `getWeight` | 点权重，默认 1。 |
 | `colorRange` | 由低到高的颜色数组，默认从透明过渡到蓝、青、绿、黄、红。 |
 
