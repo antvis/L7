@@ -1,4 +1,4 @@
-import { tableFromGeoJSON } from '@antv/l7';
+import { tableFromGeoJSON } from '../../../../src';
 import type { VisualCase } from '../types';
 
 export function createCase(): VisualCase {

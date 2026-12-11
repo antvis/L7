@@ -9,8 +9,11 @@ const destinations: [number, number, string][] = [
 ];
 
 export function createCase() {
+  const camera = { center: [72, 38] as [number, number], zoom: 1.25 };
+
   return {
-    camera: { center: [72, 38], zoom: 1.25 },
+    camera,
+    map: { ...camera, type: 'none', backgroundColor: '#e0edf3', interactive: false },
     layers: [
       {
         id: 'arc',

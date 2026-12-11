@@ -1,4 +1,4 @@
-import type { TextLayerSpec } from '@antv/l7';
+import type { TextLayerSpec } from '../../../../src';
 import type { VisualCase } from '../types';
 
 export function createCase(): VisualCase {

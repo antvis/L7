@@ -1,10 +1,11 @@
-import type { PopupConfig } from '@antv/l7';
+import type { PopupConfig } from '../../../../src';
 import type { VisualCase } from '../types';
 
 export function createCase(): VisualCase {
   const camera = { center: [111, 33] as [number, number], zoom: 4.2 };
   return {
     camera,
+    map: { ...camera, type: 'none', backgroundColor: '#e8eff1', interactive: false },
     layers: [],
     async afterAdd(map) {
       await map.addLayer({

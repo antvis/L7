@@ -1,5 +1,4 @@
-import type { FullLayerConfig } from '../utils';
-import type { VisualCase } from '../types';
+import type { FullLayerConfig, VisualCase } from '../types';
 
 export function createCase(): VisualCase {
   const camera = { center: [143, 38] as [number, number], zoom: 4.25 };

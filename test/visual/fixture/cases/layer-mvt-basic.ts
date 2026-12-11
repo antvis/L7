@@ -1,4 +1,3 @@
-import { waitForVisual } from '../utils';
 import type { VisualCase } from '../types';
 
 export function createCase() {
@@ -24,7 +23,11 @@ export function createCase() {
     ],
     async afterAdd(map) {
       const paris = map.project([2.373, 48.8647])!;
-      await waitForVisual('MVT city', () => map.pick(paris)?.properties?.name === 'Paris');
+      for (let frame = 0; frame < 120; frame++) {
+        if (map.pick(paris)?.properties?.name === 'Paris') return;
+        await new Promise(requestAnimationFrame);
+      }
+      throw new Error('Paris was not rendered by the world vector tile');
     },
   } satisfies VisualCase;
 }

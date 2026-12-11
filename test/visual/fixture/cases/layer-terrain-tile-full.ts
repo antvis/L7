@@ -1,5 +1,4 @@
-import { waitForVisual, type FullLayerConfig } from '../utils';
-import type { VisualCase } from '../types';
+import type { FullLayerConfig, VisualCase } from '../types';
 
 export function createCase(): VisualCase {
   const camera = { center: [22.5, -21.94] as [number, number], zoom: 4.7, pitch: 49, bearing: 14 };
@@ -58,10 +57,11 @@ export function createCase(): VisualCase {
         elevationScale: 34,
         fill: '#5c9084',
       } satisfies FullLayerConfig<'terrain-tile'>);
-      await waitForVisual(
-        'textured terrain tile at z3',
-        () => (terrain.queryElevation(camera.center) ?? 0) > 3750,
-      );
+      for (let frame = 0; frame < 120; frame++) {
+        if ((terrain.queryElevation(camera.center) ?? 0) > 3750) return;
+        await new Promise(requestAnimationFrame);
+      }
+      throw new Error('The textured terrain crest did not load at z3');
     },
   };
 }

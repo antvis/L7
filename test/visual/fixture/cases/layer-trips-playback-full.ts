@@ -1,5 +1,4 @@
-import { freezeVisualTime, type FullLayerConfig } from '../utils';
-import type { VisualCase } from '../types';
+import type { FullLayerConfig, VisualCase } from '../types';
 
 export function createCase(): VisualCase {
   const camera = { center: [0, 0] as [number, number], zoom: 0.24, bearing: -12 };
@@ -8,8 +7,10 @@ export function createCase(): VisualCase {
     map: { ...camera, type: 'simple' },
     layers: [],
     async afterAdd(map) {
-      await freezeVisualTime(18_000, () =>
-        map.addLayer({
+      const realNow = performance.now;
+      performance.now = () => 1000;
+      try {
+        await map.addLayer({
           id: 'commuter-playback',
           type: 'trips',
           visible: true,
@@ -42,8 +43,12 @@ export function createCase(): VisualCase {
           strokeWidth: 14,
           timestamps: { field: 'timestamps' },
           pickable: true,
-        } satisfies FullLayerConfig<'trips', 'currentTime'>),
-      );
+        } satisfies FullLayerConfig<'trips', 'currentTime'>);
+      } finally {
+        performance.now = realNow;
+      }
+      // Capture automatic playback after 18 seconds, with the configured speed applied.
+      performance.now = () => 19_000;
     },
   };
 }

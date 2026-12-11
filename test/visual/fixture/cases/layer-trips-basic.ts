@@ -41,8 +41,11 @@ export function createCase() {
   ];
   const colors = ['#00bcd4', '#e11d8a', '#f59e0b', '#16a34a'];
 
+  const camera = { center: [121.49, 31.24] as [number, number], zoom: 10.6 };
+
   return {
-    camera: { center: [121.49, 31.24], zoom: 10.6 },
+    camera,
+    map: { ...camera, type: 'none', backgroundColor: '#f3efdc', interactive: false },
     layers: [
       {
         id: 'trips',

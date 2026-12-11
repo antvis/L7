@@ -1,8 +1,8 @@
-import type { FullLayerConfig } from '../utils';
-import type { VisualCase } from '../types';
+import type { FullLayerConfig, VisualCase } from '../types';
 
 export function createCase(): VisualCase {
   const camera = { center: [0, 0] as [number, number], zoom: 0.14, bearing: -8 };
+  const routeColors = ['#c7476b', '#18817c', '#4a63a7', '#c67b25'] as const;
   const paths: [number, number][][] = [
     [
       [-250, 110],
@@ -46,7 +46,7 @@ export function createCase(): VisualCase {
         maxVisibleZoom: 4,
         pickable: true,
         featureId: (_, i) => `line-${i}`,
-        stroke: (_, i) => ['#c7476b', '#18817c', '#4a63a7', '#c67b25'][i],
+        stroke: (_, i) => routeColors[i],
         data: {
           type: 'FeatureCollection',
           features: paths.map((coordinates, i) => ({

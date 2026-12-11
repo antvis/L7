@@ -1,5 +1,4 @@
-import type { TerrainTileLayerConfig } from '@antv/l7';
-import { waitForVisual } from '../utils';
+import type { TerrainTileLayerConfig } from '../../../../src';
 import type { VisualCase } from '../types';
 
 export function createCase(): VisualCase {
@@ -45,10 +44,11 @@ export function createCase(): VisualCase {
     async afterAdd(map) {
       const layer = await map.addLayer(terrain);
       // The center is on the peak at z3, but on the slope of the lower-resolution fallback tiles.
-      await waitForVisual(
-        'terrain tile at z3',
-        () => (layer.queryElevation(camera.center) ?? 0) > 3500,
-      );
+      for (let frame = 0; frame < 120; frame++) {
+        if ((layer.queryElevation(camera.center) ?? 0) > 3500) return;
+        await new Promise(requestAnimationFrame);
+      }
+      throw new Error('The untextured terrain ridge did not load at z3');
     },
   };
 }

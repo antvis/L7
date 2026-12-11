@@ -10,8 +10,11 @@ export function createCase() {
     [108.9, 34.3, 'Xian'],
   ];
 
+  const camera = { center: [113, 32] as [number, number], zoom: 3.7 };
+
   return {
-    camera: { center: [113, 32], zoom: 3.7 },
+    camera,
+    map: { ...camera, type: 'none', backgroundColor: '#dfead4', interactive: false },
     layers: [
       {
         id: 'text',
@@ -25,7 +28,7 @@ export function createCase() {
           })),
         },
         text: { field: 'name', fallback: '' },
-        fontSize: 18,
+        fontSize: 22,
         fill: '#0f766e',
         fontWeight: '700',
       },

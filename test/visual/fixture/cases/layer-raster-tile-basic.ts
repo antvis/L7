@@ -1,4 +1,3 @@
-import { waitForVisual } from '../utils';
 import type { VisualCase } from '../types';
 
 export function createCase() {
@@ -35,12 +34,14 @@ export function createCase() {
     ],
     async afterAdd(map) {
       const pixel = new OffscreenCanvas(1, 1).getContext('2d')!;
-      await waitForVisual('raster tile', async () => {
+      for (let frame = 0; frame < 120; frame++) {
         const image = await createImageBitmap(await map.exportImage(), 420, 320, 1, 1);
         pixel.drawImage(image, 0, 0);
         image.close();
-        return pixel.getImageData(0, 0, 1, 1).data[3] > 0;
-      });
+        if (pixel.getImageData(0, 0, 1, 1).data[3] === 255) return;
+        await new Promise(requestAnimationFrame);
+      }
+      throw new Error('The grid raster tile did not reach the sample pixel');
     },
   } satisfies VisualCase;
 }

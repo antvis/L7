@@ -8,7 +8,34 @@ export function createCase(): VisualCase {
       onCameraChange() {},
       offCameraChange() {},
     },
-    layers: [],
+    layers: [
+      {
+        id: 'read-only-stations',
+        type: 'point',
+        fill: '#327275',
+        stroke: '#cbe6dc',
+        strokeWidth: 3,
+        radius: 16,
+        shape: 'square',
+        data: {
+          type: 'FeatureCollection',
+          features: [
+            {
+              geometry: {
+                type: 'MultiPoint',
+                coordinates: [
+                  [-19, 8],
+                  [-10, -4],
+                  [-2, 7],
+                  [6, -7],
+                  [17, 5],
+                ],
+              },
+            },
+          ],
+        },
+      },
+    ],
     async afterAdd(map) {
       map.getContainer().style.backgroundColor = '#e9f0f6';
       await map.addComponent({

@@ -1,6 +1,5 @@
 import { PbfWriter } from 'pbf';
-import { waitForVisual, type FullLayerConfig } from '../utils';
-import type { VisualCase } from '../types';
+import type { FullLayerConfig, VisualCase } from '../types';
 
 export function createCase(): VisualCase {
   const districts = [
@@ -112,10 +111,11 @@ export function createCase(): VisualCase {
     ],
     async afterAdd(map) {
       const center = map.project([0, 0])!;
-      await waitForVisual(
-        'vector tile at map center',
-        () => map.pick(center)?.properties?.sourceLayer === 'districts',
-      );
+      for (let frame = 0; frame < 120; frame++) {
+        if (map.pick(center)?.properties?.sourceLayer === 'districts') return;
+        await new Promise(requestAnimationFrame);
+      }
+      throw new Error('The districts tile did not render at the map center');
     },
   };
 }

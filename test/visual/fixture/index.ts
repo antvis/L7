@@ -1,17 +1,13 @@
-import { Map } from '@antv/l7';
+import { Map } from '../../../src';
 import { createVisualCase, type VisualCaseName } from './cases';
-import { createVisualBasemap } from './visual-basemap';
 
 const name = new URLSearchParams(window.location.search).get('case') as VisualCaseName;
 const visualCase = createVisualCase(name);
 const container = document.querySelector<HTMLElement>('#map')!;
-const map = new Map({
-  container,
-  map: visualCase.map ?? ((element) => createVisualBasemap(element, visualCase.camera)),
-});
+const map = new Map({ container, map: visualCase.map });
 
 await map.ready;
-if (visualCase.map && typeof visualCase.map !== 'function') {
+if (typeof visualCase.map !== 'function') {
   container.setAttribute('data-basemap-ready', 'true');
 }
 

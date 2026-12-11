@@ -15,8 +15,11 @@ export function createCase(): VisualCase {
     [103, 43],
     [103, 28],
   ];
+  const camera = { center: [115, 35] as [number, number], zoom: 4.25, bearing: -7 };
+
   return {
-    camera: { center: [115, 35], zoom: 4.25, bearing: -7 },
+    camera,
+    map: { ...camera, type: 'none', backgroundColor: '#eef1de', interactive: false },
     layers: [
       {
         id: 'darken-region',

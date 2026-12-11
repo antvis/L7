@@ -19,8 +19,11 @@ export function createCase() {
     context.fillRect(x - radius, y - radius, radius * 2, radius * 2);
   }
 
+  const camera = { center: [112.5, 36] as [number, number], zoom: 4.4 };
+
   return {
-    camera: { center: [112.5, 36], zoom: 4.4 },
+    camera,
+    map: { ...camera, type: 'none', backgroundColor: '#e7e9db', interactive: false },
     layers: [
       {
         id: 'bitmap',

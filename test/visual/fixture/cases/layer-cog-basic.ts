@@ -30,8 +30,11 @@ export function createCase(): VisualCase {
     }
   }
 
+  const camera = { center: [111, 31.5] as [number, number], zoom: 4.8 };
+
   return {
-    camera: { center: [111, 31.5], zoom: 4.8 },
+    camera,
+    map: { ...camera, type: 'none', backgroundColor: '#e9ebf6', interactive: false },
     layers: [
       {
         id: 'cog',

@@ -26,8 +26,11 @@ export function createCase() {
     }),
   );
 
+  const camera = { center: [112, 30] as [number, number], zoom: 4.05, bearing: -9 };
+
   return {
-    camera: { center: [113, 32], zoom: 3.7 },
+    camera,
+    map: { ...camera, type: 'none', backgroundColor: '#f0e7eb', interactive: false },
     layers: [
       {
         id: 'hexagon',

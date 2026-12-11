@@ -26,8 +26,16 @@ export function createCase() {
     }
   }
 
+  const camera = {
+    center: [101.5, 30.45] as [number, number],
+    zoom: 7.45,
+    pitch: 55,
+    bearing: -28,
+  };
+
   return {
-    camera: { center: [101.5, 30.45], zoom: 7.45, pitch: 55, bearing: -28 },
+    camera,
+    map: { ...camera, type: 'none', backgroundColor: '#eaf1f2', interactive: false },
     layers: [
       {
         id: 'terrain',

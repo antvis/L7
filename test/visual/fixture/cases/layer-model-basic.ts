@@ -1,4 +1,4 @@
-import type { ModelPrimitiveData } from '@antv/l7';
+import type { ModelPrimitiveData } from '../../../../src';
 import type { VisualCase } from '../types';
 
 function box(width: number, depth: number, bottom: number, top: number): number[] {
@@ -49,8 +49,16 @@ export function createCase(): VisualCase {
     { positions: box(3.2, 3.2, 8, 12), color: '#9edfff' },
     { positions: pyramid(3.2, 3.2, 12, 17), color: '#ff6b2c' },
   ];
+  const camera = {
+    center: [121.49, 31.24] as [number, number],
+    zoom: 13.4,
+    pitch: 62,
+    bearing: -24,
+  };
+
   return {
-    camera: { center: [121.49, 31.24], zoom: 13.4, pitch: 62, bearing: -24 },
+    camera,
+    map: { ...camera, type: 'none', backgroundColor: '#e7eaf3', interactive: false },
     layers: [
       {
         id: 'model',

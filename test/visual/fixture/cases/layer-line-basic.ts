@@ -8,8 +8,11 @@ const cities: [number, number][] = [
 ];
 
 export function createCase() {
+  const camera = { center: [112, 32] as [number, number], zoom: 3.5 };
+
   return {
-    camera: { center: [112, 32], zoom: 3.5 },
+    camera,
+    map: { ...camera, type: 'none', backgroundColor: '#edf2f3', interactive: false },
     layers: [
       {
         id: 'line',

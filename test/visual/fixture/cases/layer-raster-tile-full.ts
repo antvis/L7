@@ -1,5 +1,4 @@
-import { waitForVisual, type FullLayerConfig } from '../utils';
-import type { VisualCase } from '../types';
+import type { FullLayerConfig, VisualCase } from '../types';
 
 export function createCase(): VisualCase {
   const camera = { center: [0, 0] as [number, number], zoom: 0.65, bearing: -13 };
@@ -35,12 +34,15 @@ export function createCase(): VisualCase {
     ],
     async afterAdd(map) {
       const pixel = new OffscreenCanvas(1, 1).getContext('2d')!;
-      await waitForVisual('ring raster tile', async () => {
+      for (let frame = 0; frame < 120; frame++) {
         const image = await createImageBitmap(await map.exportImage(), 400, 300, 1, 1);
         pixel.drawImage(image, 0, 0);
         image.close();
-        return pixel.getImageData(0, 0, 1, 1).data[3] > 0;
-      });
+        const alpha = pixel.getImageData(0, 0, 1, 1).data[3];
+        if (alpha > 0 && alpha < 255) return;
+        await new Promise(requestAnimationFrame);
+      }
+      throw new Error('The translucent ring tile did not render at the map center');
     },
   };
 }

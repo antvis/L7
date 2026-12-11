@@ -1,4 +1,4 @@
-import type { NoneBasemap } from '@antv/l7';
+import type { NoneBasemap } from '../../../../src';
 import type { VisualCase } from '../types';
 
 export function createCase(): VisualCase {

@@ -1,4 +1,4 @@
-import type { StandaloneBasemap } from '@antv/l7';
+import type { StandaloneBasemap } from '../../../../src';
 import type { VisualCase } from '../types';
 
 export function createCase(): VisualCase {

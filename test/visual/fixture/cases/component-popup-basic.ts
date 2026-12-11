@@ -5,8 +5,11 @@ export function createCase(): VisualCase {
     [109, 34],
     [117, 40],
   ];
+  const camera = { center: [113, 37] as [number, number], zoom: 4.5 };
+
   return {
-    camera: { center: [113, 37], zoom: 4.5 },
+    camera,
+    map: { ...camera, type: 'none', backgroundColor: '#f5eadd', interactive: false },
     layers: [
       {
         id: 'landmarks',

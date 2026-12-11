@@ -1,4 +1,4 @@
-import type { FeatureCollection } from '@antv/l7';
+import type { FeatureCollection } from '../../../../src';
 import type { VisualCase } from '../types';
 
 export function createCase(): VisualCase {

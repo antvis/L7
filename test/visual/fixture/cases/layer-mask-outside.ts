@@ -9,8 +9,11 @@ export function createCase(): VisualCase {
     [117, 30],
     [109, 32],
   ];
+  const camera = { center: [116, 35] as [number, number], zoom: 4.4, bearing: 9 };
+
   return {
-    camera: { center: [116, 35], zoom: 4.4, bearing: 9 },
+    camera,
+    map: { ...camera, type: 'none', backgroundColor: '#f4ecdd', interactive: false },
     layers: [
       {
         id: 'observations',

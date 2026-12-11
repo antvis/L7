@@ -797,7 +797,8 @@ describe.sequential('rendered pixels', () => {
     try {
       const source = await readFile(new URL('../../site/demos/terrain-relief-texture.js', import.meta.url), 'utf8');
       const modulePath = fileURLToPath(new URL('../../src/index.ts', import.meta.url));
-      const script = source.replace("'@antv/l7'", JSON.stringify(`/@fs${encodeURI(modulePath)}`))
+      const localImport = `import { Map } from ${JSON.stringify(`/@fs${encodeURI(modulePath)}`)};`;
+      const script = source.replace(/^import \{ Map \} from '[^']+';/m, localImport)
         .replace('const map = new Map', 'const map = window.terrainDemo = new Map');
       const demoUrl = `${runtime.baseUrl}/runtime-terrain-demo`;
       await probe.route(demoUrl, (route) => route.fulfill({

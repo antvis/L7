@@ -1,5 +1,4 @@
-import { freezeVisualTime, type FullLayerConfig } from '../utils';
-import type { VisualCase } from '../types';
+import type { FullLayerConfig, VisualCase } from '../types';
 
 export function createCase(): VisualCase {
   const camera = {
@@ -14,8 +13,10 @@ export function createCase(): VisualCase {
     layers: [],
     async afterAdd(map) {
       await import('../../../../src/loader/model');
-      await freezeVisualTime(480, () =>
-        map.addLayer({
+      const realNow = performance.now;
+      performance.now = () => 1000;
+      try {
+        await map.addLayer({
           id: 'animated-model',
           type: 'model',
           visible: true,
@@ -29,8 +30,12 @@ export function createCase(): VisualCase {
           tint: '#ffd9bd',
           animation: 'Idle',
           data: new URL('../../../../site/public/example-data/ant.glb', import.meta.url).href,
-        } satisfies FullLayerConfig<'model'>),
-      );
+        } satisfies FullLayerConfig<'model'>);
+      } finally {
+        performance.now = realNow;
+      }
+      // Keep the clip 480 ms into playback for the capture.
+      performance.now = () => 1480;
     },
   };
 }

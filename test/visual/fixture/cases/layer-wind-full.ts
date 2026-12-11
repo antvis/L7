@@ -1,9 +1,9 @@
-import { addFrozenWindLayer, type FullLayerConfig } from '../utils';
-import type { VisualCase } from '../types';
+import { createLayer } from '../../../../src/layer';
+import type { FullLayerConfig, VisualCase } from '../types';
 
 export function createCase(): VisualCase {
   const camera = { center: [134, 28] as [number, number], zoom: 2.3, bearing: 11 };
-  const layer = {
+  const config = {
     id: 'pacific-vortex',
     type: 'wind',
     visible: true,
@@ -33,7 +33,37 @@ export function createCase(): VisualCase {
     map: { ...camera, type: 'none', backgroundColor: '#f3e8dc' },
     layers: [],
     async afterAdd(map) {
-      await addFrozenWindLayer(map, layer, 12);
+      const layer = await createLayer(config);
+      const build = layer.build.bind(layer);
+      const draw = layer.draw.bind(layer);
+      const lastFrame = 14;
+      let frame = 0;
+
+      // Simulate the vortex at 40 ms intervals and leave the final frame on screen.
+      layer.build = (context) =>
+        build({
+          ...context,
+          invalidate: () => {
+            if (frame < lastFrame) context.invalidate();
+          },
+        });
+      layer.draw = (pass, viewport) => {
+        const realNow = performance.now;
+        const time = 1000 + 40 * frame++;
+        performance.now = () => time;
+        try {
+          draw(pass, viewport);
+        } finally {
+          performance.now = realNow;
+        }
+      };
+
+      await map.addLayer(layer, config);
+      for (let i = 0; i < 120; i++) {
+        if (frame >= lastFrame) return;
+        await new Promise(requestAnimationFrame);
+      }
+      throw new Error('The Pacific vortex did not reach the chosen render frame');
     },
   };
 }

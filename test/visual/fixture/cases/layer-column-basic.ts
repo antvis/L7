@@ -11,8 +11,11 @@ export function createCase() {
     [120.2, 31.42, 14_000, 5_000, '#722ed1'],
   ];
 
+  const camera = { center: [119.9, 31.22] as [number, number], zoom: 8.1, pitch: 50, bearing: -20 };
+
   return {
-    camera: { center: [119.9, 31.22], zoom: 8.1, pitch: 50, bearing: -20 },
+    camera,
+    map: { ...camera, type: 'none', backgroundColor: '#e7efed', interactive: false },
     layers: [
       {
         id: 'column',

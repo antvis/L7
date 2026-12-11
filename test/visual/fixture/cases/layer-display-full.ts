@@ -1,6 +1,5 @@
-import type { PointLayerSpec } from '@antv/l7';
-import type { FullLayerConfig } from '../utils';
-import type { VisualCase } from '../types';
+import type { PointLayerSpec } from '../../../../src';
+import type { FullLayerConfig, VisualCase } from '../types';
 
 export function createCase(): VisualCase {
   const camera = { center: [0, 0] as [number, number], zoom: 2 };
