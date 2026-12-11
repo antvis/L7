@@ -836,10 +836,12 @@ describe.sequential('visual regression', () => {
       const camera = () => map.evaluate((map) => map.getCamera());
       if (cooperativeGestures) {
         await probe.evaluate(() => { document.body.style.height = '200vh'; });
-        await session.send('Input.synthesizeScrollGesture', {
-          x: 208, y: 240, yDistance: -130, speed: 450, gestureSourceType: 'touch',
-        });
+        await touch('touchStart', [[208, 240]]);
+        await touch('touchMove', [[208, 215]]);
+        await touch('touchMove', [[208, 160]]);
+        await touch('touchMove', [[208, 110]]);
         await expect.poll(() => probe.evaluate(() => scrollY)).toBeGreaterThan(0);
+        await touch('touchEnd');
         expect((await camera()).latitude).toBe(46);
         await probe.evaluate(() => scrollTo(0, 0));
       }
