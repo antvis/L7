@@ -52,8 +52,8 @@ export function ancestorTile(tile: Tile, z: number): Tile {
 }
 
 /** 平面按视口外包盒选瓦片，球面按地平线和屏幕范围裁剪。 */
-export function visibleTiles(viewport: RenderViewport, maxZoom = 22, worldCopies = false): Tile[] {
-  const z = Math.max(0, Math.min(maxZoom, Math.floor(viewport.zoom)));
+export function visibleTiles(viewport: RenderViewport, maxZoom = 22, worldCopies = false, maxTiles = Infinity, zoomOffset = 0): Tile[] {
+  const z = Math.max(0, Math.min(maxZoom, Math.floor(viewport.zoom) + zoomOffset));
   if (viewport instanceof GlobeViewport) return visibleGlobeTiles(viewport, z);
   if (viewport.projection) return [];
   const n = 2 ** z;
@@ -75,8 +75,20 @@ export function visibleTiles(viewport: RenderViewport, maxZoom = 22, worldCopies
   }
   const y0 = Math.max(0, Math.floor(latToRow(north, n)) - 1);
   const y1 = Math.min(n - 1, Math.floor(latToRow(south, n)) + 1);
-  const x0 = Math.floor(((west + 180) / 360) * n) - 1;
-  const x1 = Math.floor(((east + 180) / 360) * n) + 1;
+  let x0 = Math.floor(((west + 180) / 360) * n) - 1;
+  let x1 = Math.floor(((east + 180) / 360) * n) + 1;
+  if (Number.isFinite(maxTiles)) {
+    if (viewport.wrapLongitude === false) {
+      x0 = Math.max(0, x0);
+      x1 = Math.min(n - 1, x1);
+    }
+    if ((x1 - x0 + 1) * (y1 - y0 + 1) > maxTiles) {
+      if (z > 0) return visibleTiles(viewport, z - 1, worldCopies, maxTiles, zoomOffset);
+      const centerColumn = Math.floor(viewport.centerWorld[0] / 512);
+      x0 = Math.max(x0, centerColumn - Math.floor(maxTiles / 2));
+      x1 = Math.min(x1, x0 + maxTiles - 1);
+    }
+  }
   const columns = new Set<number>();
   if (worldCopies) {
     for (let x = x0; x <= x1; x++) columns.add(x);
@@ -128,7 +140,7 @@ function visibleGlobeTiles(viewport: GlobeViewport, targetZoom: number): Tile[] 
 }
 
 /** 瓦片行顶部纬度（Web Mercator 标准公式）。 */
-function tileLat(y: number, z: number): number {
+export function tileLat(y: number, z: number): number {
   return (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / 2 ** z))) * 180) / Math.PI;
 }
 

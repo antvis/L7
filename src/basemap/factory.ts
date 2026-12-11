@@ -33,8 +33,20 @@ export type BasemapFactory = (
   container: HTMLElement,
 ) => BasemapInstance | Promise<BasemapInstance>;
 
+/** L7 独立视图手势选项。各项手势默认开启，协作手势默认关闭。 */
+export interface StandaloneInteractionOptions {
+  interactive?: boolean;
+  dragPan?: boolean;
+  dragRotate?: boolean;
+  scrollZoom?: boolean;
+  doubleClickZoom?: boolean;
+  touchZoomRotate?: boolean;
+  touchPitch?: boolean;
+  cooperativeGestures?: boolean;
+}
+
 /** 可拖动和缩放的无底图墨卡托视图。 */
-export interface NoneBasemap {
+export interface NoneBasemap extends StandaloneInteractionOptions {
   type: 'none';
   center?: [number, number];
   zoom?: number;
@@ -64,6 +76,7 @@ export interface ResolvedBasemap {
   instance: unknown;
   /** provider 是否由 L7 创建（destroy 时一并销毁） */
   ownsProvider: boolean;
+  navigation?: StandaloneInteractionOptions;
 }
 
 function isCameraProvider(value: unknown): value is CameraProvider {
@@ -94,6 +107,7 @@ export async function resolveBasemap(
       provider: new StandaloneCameraProvider(DEFAULT_CAMERA, 'none'),
       instance: null,
       ownsProvider: true,
+      navigation: {},
     };
   }
   if (isCameraProvider(map)) {
@@ -121,6 +135,7 @@ export async function resolveBasemap(
       backgroundColor: map.type === 'none' ? map.backgroundColor : undefined,
       instance: null,
       ownsProvider: true,
+      navigation: map,
     };
   }
   throw new Error(
