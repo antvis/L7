@@ -20,26 +20,6 @@ const l7Entries = {
   '@antv/l7/loaders/point-cloud': resolve(localL7Source, 'loader/point-cloud.ts'),
 };
 const host = '127.0.0.1';
-const proxy = {
-  '^/mca/(?:map$|data/[a-zA-Z0-9_]+\\.(?:json|geojson)$|images/map/\\d{6}\\.png$|getInfo\\?code=\\d{6}&type=1$)': {
-    target: 'http://xzqh.mca.gov.cn',
-    changeOrigin: true,
-    rewrite: (path) => path.slice(4),
-    proxyTimeout: 12_000,
-    configure(server) {
-      server.on('proxyReq', (request) => {
-        for (const name of request.getHeaderNames()) {
-          if (!['host', 'accept', 'connection'].includes(name)) request.removeHeader(name);
-        }
-      });
-      server.on('proxyRes', (response) => {
-        delete response.headers['set-cookie'];
-        // Demo previews run in a sandboxed iframe with an opaque origin.
-        response.headers['access-control-allow-origin'] = '*';
-      });
-    },
-  },
-};
 const { values: args } = parseArgs({ args: process.argv.slice(3), options: { port: { type: 'string' } } });
 const port = args.port === undefined ? undefined : Number(args.port);
 const docs = generateDocumentation(root);
@@ -132,8 +112,8 @@ const config = {
   root,
   appType: 'mpa',
   plugins: [docs.plugin, examples.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin, localExampleRunner(root, host)],
-  server: { host, port, proxy },
-  preview: { host, port, proxy },
+  server: { host, port },
+  preview: { host, port },
   resolve: { alias: { '@antv/l7': resolve(l7Source, 'index.ts') } },
   build: { rollupOptions: { input: [...seo.input, ...docs.input, ...examples.input] } },
 };

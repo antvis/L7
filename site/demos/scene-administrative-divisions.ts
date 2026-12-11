@@ -1,8 +1,7 @@
 import { Map as L7Map, type Feature, type FeatureId, type FeatureState, type PickInfo } from '@antv/l7';
 import {
-  annotations, bounds, categoryFromName, codeOf, collection, colorOf, countyColors, countyDetails, dataset, districtIndex,
-  isArea, isPrefecture, isProvince, mapAnnotations, national, outline, parentOf, provinceOf, sourceUrl,
-  type CountyDetails, type District,
+  bounds, codeOf, collection, colorOf, countyCategory, countyColor, dataset, isArea, mapAnnotations,
+  nameOf, national, outline, sourceUrl, topologyFeatures,
 } from './utils';
 const element = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const frame = element('map');
@@ -16,11 +15,6 @@ frame.innerHTML = `
     <button id="zoom-in" type="button" aria-label="放大">+</button>
     <button id="zoom-out" type="button" aria-label="缩小">−</button>
     <button id="reset" type="button" aria-label="重置视图">↺</button>
-    <button id="county-mode" type="button" aria-pressed="false">显示<br />县级</button>
-    <details id="legend" hidden>
-      <summary>图层</summary>
-      <fieldset id="categories"><legend>县级行政区分类</legend><small id="category-source" hidden>原站属性暂缺，分类按名称推断。</small></fieldset>
-    </details>
   </div>
   <div id="tooltip" role="tooltip" hidden></div>
   <aside id="details" aria-label="区划详情" hidden></aside>
@@ -38,14 +32,8 @@ style.textContent = `
   #breadcrumb button { color: #155585; background: transparent; border: 0; padding: 2px 0; }
   #breadcrumb button[aria-current] { color: inherit; cursor: default; }
   .district-tools { position: absolute; z-index: 3; left: 10px; top: 50px; display: grid; gap: 5px; justify-items: start; }
-  .district-tools > button, #legend summary { min-width: 38px; min-height: 32px; border: 1px solid #d4dce2; color: #24455e; background: #fff; border-radius: 4px; }
-  .district-tools > button:hover, #legend summary:hover { background: #edf5fa; }
-  .district-tools > button:nth-child(-n+3) { font-size: 19px; line-height: 1; }
-  #legend summary { list-style: none; display: grid; place-items: center; }
-  #categories { position: absolute; top: 82px; left: 42px; width: max-content; border: 1px solid #d4dce2; background: #fff; padding: 5px 10px 9px; }
-  #category-source { display: block; margin-bottom: 4px; color: #587084; }
-  #categories label { display: flex; align-items: center; gap: 5px; padding-block: 2px; }
-  .swatch { width: 13px; height: 13px; border: 1px solid #6a727a55; }
+  .district-tools > button { min-width: 38px; min-height: 32px; border: 1px solid #d4dce2; color: #24455e; background: #fff; border-radius: 4px; font-size: 19px; line-height: 1; }
+  .district-tools > button:hover { background: #edf5fa; }
   #tooltip, #status, #details, #inset { position: absolute; z-index: 3; border: 1px solid #bacbd9; background: #fff; box-shadow: 0 2px 10px #253e581a; }
   #tooltip { pointer-events: none; font-size: 12px; padding: 5px 8px; border-radius: 3px; white-space: nowrap; }
   #details { top: 50px; right: 10px; padding: 10px 13px; max-width: min(260px, calc(100% - 74px)); }
@@ -68,35 +56,20 @@ const tooltip = element('tooltip');
 const status = element('status');
 const detailPanel = element('details');
 const breadcrumb = element('breadcrumb');
-const legend = element<HTMLDetailsElement>('legend');
-const countyMode = element<HTMLButtonElement>('county-mode');
 
 const map = new L7Map({ container: mapElement, map: { type: 'none', center: [104.2, 32], zoom: 3, wrapLongitude: false } });
 let insetMap: L7Map | undefined;
-const districts = new Map<string, District>();
-const enabled = new Set(Object.keys(countyColors));
+const names = new Map<string, string>();
 const images = new Set(['710000', '810000', '820000']);
-const childless = new Set(['441900', '442000', '460300', '460400', '620200']);
-const countyInfoCache = new Map<string, Promise<CountyDetails>>();
-let current = { region: national, showCounties: false, selected: '' };
+const datasets = new Map<string, Awaited<ReturnType<typeof dataset>>>();
+let current = { region: national, selected: '' };
 let areasByCode = new Map<string, Feature[]>();
 let regionFeatures: Feature[] = [];
-let currentDetails: CountyDetails = {};
 let pending = Promise.resolve();
 let hoverCode = '';
 
 function name(code: string) {
-  return code === national ? '全国' : districts.get(code)?.cName ?? code;
-}
-
-function detailsFor(code: string) {
-  if (!countyInfoCache.has(code)) {
-    countyInfoCache.set(code, countyDetails(code).catch((error: unknown) => {
-      countyInfoCache.delete(code);
-      throw error;
-    }));
-  }
-  return countyInfoCache.get(code)!;
+  return code === national ? '全国' : names.get(code) ?? code;
 }
 
 function setStatus(message = '', retry?: () => void) {
@@ -110,7 +83,7 @@ function setStatus(message = '', retry?: () => void) {
   }
 }
 
-function showDetails(code: string, row?: string[]) {
+function showDetails(code: string) {
   const heading = document.createElement('strong');
   heading.textContent = name(code);
   const close = document.createElement('button');
@@ -118,13 +91,9 @@ function showDetails(code: string, row?: string[]) {
   close.setAttribute('aria-label', '关闭区划详情');
   close.onclick = () => { detailPanel.hidden = true; };
   const list = document.createElement('dl');
-  const fields = [['行政区划代码', code], ['类别', row?.[6]], ['政府驻地', row?.[1]],
-    ['人口（万人）', row?.[2]], ['陆地面积（平方公里）', row?.[3]], ['区号', row?.[4]], ['邮政编码', row?.[5]],
-    ['地级归属', row?.[8]], ['省级归属', row?.[7]]];
-  for (const [key, value] of fields) {
-    if (!value) continue;
+  for (const [key, value] of [['行政区划代码', code], ['类别', countyCategory(name(code))]]) {
     const term = document.createElement('dt');
-    term.textContent = key!;
+    term.textContent = key;
     const description = document.createElement('dd');
     description.textContent = value;
     list.append(term, description);
@@ -134,10 +103,9 @@ function showDetails(code: string, row?: string[]) {
 }
 
 function updateNavigation() {
-  const { region, selected, showCounties } = current;
+  const { region, selected } = current;
   const path = [national];
-  if (region !== national) path.push(provinceOf(region));
-  if (isPrefecture(region)) path.push(region);
+  if (region !== national) path.push(region);
   if (selected) path.push(selected);
   breadcrumb.replaceChildren();
   for (const code of path) {
@@ -148,11 +116,6 @@ function updateNavigation() {
     else button.onclick = () => navigate(code);
     breadcrumb.append(button);
   }
-  countyMode.hidden = images.has(region) || childless.has(region);
-  countyMode.innerHTML = showCounties ? '返回<br />区划' : '显示<br />县级';
-  countyMode.setAttribute('aria-pressed', String(showCounties));
-  legend.hidden = !showCounties;
-  legend.open = false;
   for (const id of ['zoom-in', 'zoom-out', 'reset']) element(id).hidden = images.has(region);
 }
 
@@ -181,35 +144,27 @@ function highlight(info: PickInfo | null) {
   paintStates([previous, code]);
 }
 
-function paintStates(codes: Iterable<string>, updateLines = false) {
+function paintStates(codes: Iterable<string>) {
   const areas = new Map<FeatureId, FeatureState | null>();
-  const lines = new Map<FeatureId, FeatureState | null>();
   for (const code of codes) {
-    const feature = areasByCode.get(code)?.[0];
-    if (!feature) continue;
-    const type = String(feature.properties?.category ?? '');
-    const visible = !type || enabled.has(type);
+    if (!areasByCode.has(code)) continue;
     const color = code === hoverCode ? '#99ffff' : code === current.selected ? '#efbb6d' : undefined;
-    areas.set(code, !visible || color ? { visible, color } : null);
-    if (updateLines) lines.set(code, visible ? null : { visible });
+    areas.set(code, color ? { color } : null);
   }
   map.setFeatureStates('areas', areas);
-  if (updateLines) map.setFeatureStates('lines', lines);
 }
 
-async function drawInset(region: string, showCounties: boolean) {
-  const source = region === '460000' ? (showCounties ? 'nanhai_xian' : 'hainan') : region === '441500' ? '441500_Futu' : '';
+async function drawInset(source: Feature[]) {
   const inset = element('inset');
   inset.hidden = true;
-  if (!source) return;
-  const features = (await dataset(source)).filter((feature) => {
+  const features = source.filter((feature) => {
     const code = codeOf(feature);
     return isArea(feature) && (code === 'daodian' || /^\d{6}$/.test(code));
   });
   if (!features.length) return;
   const land = features.map((feature) => ({ ...feature, properties: { color: colorOf(feature) || '#c6e1d4' } }));
   inset.hidden = false;
-  element('inset-label').textContent = region === '460000' ? '南海诸岛' : '东沙群岛';
+  element('inset-label').textContent = '南海诸岛';
   if (!insetMap) {
     insetMap = new L7Map({ container: 'inset-map', map: { type: 'none', wrapLongitude: false } });
     await insetMap.addLayer({ id: 'land', type: 'polygon', data: collection(), getFillColor: { field: 'color' } });
@@ -223,27 +178,30 @@ async function drawInset(region: string, showCounties: boolean) {
 }
 
 async function drawView(next: typeof current) {
-  const { region, selected, showCounties } = next;
+  const { region, selected } = next;
   const country = region === national;
   const image = images.has(region);
+  let inset: Feature[] = [];
   if (image) {
-    const src = sourceUrl(`images/map/${region}.png`);
+    const src = sourceUrl(region);
     const picture = new Image();
     picture.src = src;
     await picture.decode();
+    highlight(null);
     regionalImage.src = src;
     regionalImage.alt = `${name(region)}行政区划图`;
   } else {
-    const source = country ? (showCounties ? 'xian_quanguo' : 'quanguo') : showCounties ? `${provinceOf(region)}_xian` : region;
-    const [raw, paths, centers, info] = await Promise.all([
-      dataset(source),
-      showCounties ? Promise.resolve([]) : annotations(`${source}_Line`).catch(() => []),
-      showCounties ? Promise.resolve([]) : annotations(`${source}_Point`).catch(() => []),
-      showCounties || selected ? detailsFor(country ? national : provinceOf(region)).catch(() => ({} as CountyDetails)) : Promise.resolve({} as CountyDetails),
-    ]);
-    currentDetails = info;
-    element('category-source').hidden = Object.keys(info).length > 0;
-    const matches = (code: string) => country || code.startsWith(region.slice(0, isProvince(region) ? 2 : 4));
+    let data = datasets.get(region);
+    if (!data) {
+      data = await dataset(region);
+      datasets.set(region, data);
+    }
+    if (data.names) {
+      for (const [code, label] of Object.entries(data.names)) names.set(code, label);
+    }
+    const raw = topologyFeatures(data.geometry);
+    const centers = data.centers ?? [];
+    if (data.inset) inset = topologyFeatures(data.inset);
     const areas: Feature[] = [];
     const context: Feature[] = [];
     const outlines: Feature[] = [];
@@ -253,26 +211,28 @@ async function drawView(next: typeof current) {
     for (const feature of raw) {
       if (!isArea(feature)) continue;
       const code = codeOf(feature);
-      const district = districts.get(code);
-      const local = district && matches(code);
-      if (local) regionFeatures.push(feature);
-      if (local && (selected ? code === selected : code !== region || childless.has(region))) {
-        const category = showCounties ? info[code]?.[6] ?? categoryFromName(district) : '';
-        const color = (showCounties && countyColors[category]) || colorOf(feature) || '#d3dfd7';
-        const styled = { ...feature, id: code, properties: { code, category, color } };
+      const local = country
+        ? names.has(code) && /^\d{2}0000$/.test(code)
+        : /^\d{6}$/.test(code) && code.startsWith(region.slice(0, 2)) && code !== region && code !== '632899';
+      if (local) {
+        regionFeatures.push(feature);
+        if (!country && nameOf(feature)) names.set(code, nameOf(feature));
+      }
+      if (local && (!selected || code === selected)) {
+        const color = (country ? colorOf(feature) : countyColor(countyCategory(name(code)))) || '#d3dfd7';
+        const styled = { ...feature, id: code, properties: { code, color } };
         areas.push(styled);
         const group = areasByCode.get(code) ?? [];
         group.push(styled);
         areasByCode.set(code, group);
-        outlines.push(...outline(feature, showCounties ? '#a3a6a5' : '#ffffff', showCounties ? 0.52 : 0.82)
-          .map((line) => ({ ...line, id: code })));
+        outlines.push(...outline(feature, country ? '#ffffff' : '#a3a6a5', country ? 0.82 : 0.52));
       } else if (code === 'daodian' || code === 'shuimian' || code === '632899') {
         context.push({ ...feature, properties: { color: code === 'daodian' ? '#006fbd' : code === 'shuimian' ? '#98c9f7' : '#d3d3d3' } });
-      } else if (district || code === 'fanwei' || code === '000000') {
+      } else if (/^\d{6}$/.test(code) || code === 'fanwei') {
         outlines.push(...outline(feature, '#828b91', code === region ? 1 : 0.65));
       }
     }
-    const notes = mapAnnotations(paths, centers, country, mapElement.clientWidth < 600);
+    const notes = mapAnnotations(data.paths ?? [], centers, country, mapElement.clientWidth < 600);
     await Promise.all([
       map.setData('areas', collection(areas)),
       map.setData('lines', collection([...outlines, ...notes.lines])),
@@ -287,18 +247,17 @@ async function drawView(next: typeof current) {
   mapElement.style.visibility = image ? 'hidden' : '';
   updateNavigation();
   if (!image) {
-    paintStates(areasByCode.keys(), true);
+    if (selected) paintStates([selected]);
     fitView();
   }
   detailPanel.hidden = !selected;
-  if (selected) showDetails(selected, currentDetails[selected]);
-  await drawInset(region, showCounties).catch(() => { element('inset').hidden = true; });
+  if (selected) showDetails(selected);
+  await drawInset(inset).catch(() => { element('inset').hidden = true; });
 }
 
-function navigate(code: string, showCounties = false) {
-  if (code !== national && !districts.has(code)) return;
-  const selected = code.endsWith('00') ? '' : code;
-  const next = { region: selected ? parentOf(code, districts) : code, showCounties, selected };
+function navigate(code: string) {
+  const selected = /^\d{2}0000$/.test(code) ? '' : code;
+  const next = { region: selected ? `${code.slice(0, 2)}0000` : code, selected };
   pending = pending.then(async () => {
     frame.setAttribute('aria-busy', 'true');
     setStatus('正在加载地图…');
@@ -307,7 +266,7 @@ function navigate(code: string, showCounties = false) {
       setStatus();
     } catch (error) {
       console.error(error);
-      setStatus(`暂无法加载${name(code)}，请检查原站连接。`, () => navigate(code, showCounties));
+      setStatus(`暂无法加载${name(code)}，请检查网络连接。`, () => navigate(code));
     } finally {
       frame.removeAttribute('aria-busy');
     }
@@ -316,8 +275,8 @@ function navigate(code: string, showCounties = false) {
 
 function goUp() {
   if (frame.hasAttribute('aria-busy')) return;
-  if (current.selected) navigate(current.region, current.showCounties);
-  else if (current.region !== national) navigate(parentOf(current.region, districts));
+  if (current.selected) navigate(current.region);
+  else if (current.region !== national) navigate(national);
 }
 
 function pickCode(event: MouseEvent) {
@@ -331,9 +290,7 @@ function pickCode(event: MouseEvent) {
 }
 
 async function initialize() {
-  setStatus('正在加载行政区划索引…');
-  const [index] = await Promise.all([districtIndex(), map.ready]);
-  for (const district of index) districts.set(district.code, district);
+  await map.ready;
   await Promise.all([
     map.addLayer({ id: 'context', type: 'polygon', data: collection(), getFillColor: { field: 'color' } }),
     map.addLayer({ id: 'areas', type: 'polygon', data: collection(), getFillColor: { field: 'color' }, onHover: highlight }),
@@ -370,7 +327,7 @@ mapElement.addEventListener('dblclick', (event) => {
   if (!firstClick || dragged || frame.hasAttribute('aria-busy')) return;
   const code = pickCode(event);
   if (code === firstClick && code !== (current.selected || current.region)) {
-    navigate(code, current.showCounties && !code.endsWith('00'));
+    navigate(code);
   }
 });
 frame.addEventListener('click', (event) => {
@@ -379,25 +336,6 @@ frame.addEventListener('click', (event) => {
 element('zoom-in').onclick = () => map.setZoom(Math.min(24, map.getZoom() + 0.75));
 element('zoom-out').onclick = () => map.setZoom(Math.max(-10, map.getZoom() - 0.75));
 element('reset').onclick = fitView;
-countyMode.onclick = () => navigate(current.selected || current.region, !current.showCounties);
-for (const [category, color] of Object.entries(countyColors)) {
-  const box = document.createElement('input');
-  box.type = 'checkbox';
-  box.checked = true;
-  const swatch = document.createElement('span');
-  swatch.className = 'swatch';
-  swatch.style.background = color;
-  const label = document.createElement('label');
-  label.append(box, swatch, category);
-  element('categories').append(label);
-  box.onchange = () => {
-    if (box.checked) enabled.add(category);
-    else enabled.delete(category);
-    highlight(null);
-    const codes = [...areasByCode].filter(([, features]) => features[0].properties?.category === category).map(([code]) => code);
-    paintStates(codes, true);
-  };
-}
 
 void initialize().catch((error: unknown) => {
   console.error(error);

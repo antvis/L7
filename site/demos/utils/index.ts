@@ -13,11 +13,54 @@ type Topology = {
   objects: Record<string, { geometries: TopologyGeometry[] }>;
 };
 
-export type District = { cName: string; code: string };
-export type CountyDetails = Record<string, string[]>;
+type Dataset = {
+  geometry: Topology;
+  paths?: Feature[];
+  centers?: Feature[];
+  inset?: Topology;
+  names?: Record<string, string>;
+};
+
+const fileIds: Record<string, string> = {
+  '100000': 'mqDwR4vHGhYAAAAAWfAAAAgAetugAQFr',
+  '110000': 'qxFiQIpX2BIAAAAAQMAAAAgAetugAQFr',
+  '120000': 'PhPJSbeDB8wAAAAAQLAAAAgAetugAQFr',
+  '130000': '2zCQRb5TGpAAAAAAR6AAAAgAetugAQFr',
+  '140000': 'iFJrQaSuu6wAAAAARQAAAAgAetugAQFr',
+  '150000': 'Tc18R5CWMEYAAAAASLAAAAgAetugAQFr',
+  '210000': 'F_n2SrI0eH4AAAAARbAAAAgAetugAQFr',
+  '220000': 'RbIfQo9LLZ0AAAAARHAAAAgAetugAQFr',
+  '230000': 'H9pUQJ0m0xYAAAAAR4AAAAgAetugAQFr',
+  '310000': 'jdF7Q51FRi4AAAAAQHAAAAgAetugAQFr',
+  '320000': 'yFjnTbErkC4AAAAARBAAAAgAetugAQFr',
+  '330000': '9n8vTaBMu_gAAAAARMAAAAgAetugAQFr',
+  '340000': '4lvdQIGoUu8AAAAARYAAAAgAetugAQFr',
+  '350000': 'oiRlQZLJDsMAAAAARNAAAAgAetugAQFr',
+  '360000': 'bEXWQ7uQXW8AAAAARRAAAAgAetugAQFr',
+  '370000': 'MpqxTo8AYMAAAAAARjAAAAgAetugAQFr',
+  '410000': 'AYQTSIZhHEkAAAAARpAAAAgAetugAQFr',
+  '420000': 'EgMvQ6P56LEAAAAARZAAAAgAetugAQFr',
+  '430000': 'SzPeSqq9dHgAAAAARnAAAAgAetugAQFr',
+  '440000': 'uQZfR5Ni2l8AAAAARqAAAAgAetugAQFr',
+  '450000': 'voJ4RIbabz8AAAAARsAAAAgAetugAQFr',
+  '460000': 'bSijQIzPxUkAAAAAUkAAAAgAetugAQFr',
+  '500000': 'azqGRK5wFYYAAAAAQnAAAAgAetugAQFr',
+  '510000': '65hcRq8SsLIAAAAASuAAAAgAetugAQFr',
+  '520000': 'fgo4Roo1WAoAAAAARUAAAAgAetugAQFr',
+  '530000': 'HmPAQaUmQSgAAAAASIAAAAgAetugAQFr',
+  '540000': 'c3dVRp7S2BQAAAAASVAAAAgAetugAQFr',
+  '610000': '0wM_QZoVy6gAAAAARZAAAAgAetugAQFr',
+  '620000': 'VlMnQ7d1G4EAAAAARkAAAAgAetugAQFr',
+  '630000': 'GWCEQKlNlV0AAAAARVAAAAgAetugAQFr',
+  '640000': 'YSNrQbEz82cAAAAAQWAAAAgAetugAQFr',
+  '650000': 'OTcwRZHX6KMAAAAASuAAAAgAetugAQFr',
+  '710000': 'DzxkQ68S_VcAAAAAQFAAAAgAetugAQFr',
+  '810000': '-oYbQZQ7HzoAAAAARpAAAAgAetugAQFr',
+  '820000': 'Us7YSY7h1vMAAAAAQoAAAAgAetugAQFr',
+};
 
 export const national = '100000';
-export const countyColors: Record<string, string> = {
+const countyColors: Record<string, string> = {
   县: '#ee8b94', 县级市: '#f6f67b', 市辖区: '#f8c67d', 旗: '#fcdfbf',
   林区: '#d4ecb2', 特区: '#bcc6e1', 自治县: '#fbe6ef', 自治旗: '#fffcd4',
 };
@@ -25,23 +68,14 @@ export const countyColors: Record<string, string> = {
 export const isArea = (feature: Feature) => feature.geometry.type === 'Polygon' || feature.geometry.type === 'MultiPolygon';
 
 export const collection = (features: Feature[] = []): FeatureCollection => ({ type: 'FeatureCollection', features });
-export const provinceOf = (code: string) => `${code.slice(0, 2)}0000`;
-export const isProvince = (code: string) => code.endsWith('0000');
-export const isPrefecture = (code: string) => code.endsWith('00') && !isProvince(code);
-export function categoryFromName(district: District) {
-  if (district.code.endsWith('00')) return '';
-  const name = district.cName;
+export function countyCategory(name: string) {
   return ['自治县', '自治旗', '林区', '特区', '县', '旗'].find((suffix) => name.endsWith(suffix))
     ?? (name.endsWith('市') ? '县级市' : '市辖区');
 }
 
-export const parentOf = (code: string, districts: Map<string, District>) => {
-  if (isProvince(code)) return national;
-  const city = `${code.slice(0, 4)}00`;
-  return !isPrefecture(code) && districts.has(city) ? city : provinceOf(code);
-};
+export const countyColor = (category: string) => countyColors[category];
 
-function topologyFeatures(topology: Topology, name: string): Feature[] {
+export function topologyFeatures(topology: Topology): Feature[] {
   const transform = topology.transform;
   const arcs = topology.arcs.map((arc) => {
     if (!transform) return arc;
@@ -62,7 +96,7 @@ function topologyFeatures(topology: Topology, name: string): Feature[] {
     return points;
   };
   const features: Feature[] = [];
-  for (const item of topology.objects[name].geometries) {
+  for (const item of Object.values(topology.objects)[0].geometries) {
     let geometry: Geometry;
     switch (item.type) {
       case 'Polygon': geometry = { type: item.type, coordinates: item.arcs.map(stitch) }; break;
@@ -76,41 +110,12 @@ function topologyFeatures(topology: Topology, name: string): Feature[] {
   return features;
 }
 
-export const sourceUrl = (path: string) => new URL(`/mca/${path}`, document.baseURI).href;
+export const sourceUrl = (code: string) => `https://mdn.alipay.com/afts/file/${fileIds[code]}`;
 
-export async function dataset(name: string): Promise<Feature[]> {
-  const response = await fetch(sourceUrl(`data/${name}.json`));
-  if (!response.ok) throw new Error(`${name}.json (${response.status})`);
-  return topologyFeatures(await response.json(), name);
-}
-
-export async function annotations(name: string): Promise<Feature[]> {
-  const response = await fetch(sourceUrl(`data/${name}.geojson`));
-  return response.ok ? ((await response.json()) as FeatureCollection).features : [];
-}
-
-export async function districtIndex(): Promise<District[]> {
-  const response = await fetch(sourceUrl('map'));
-  if (!response.ok) throw new Error(`行政区划索引 (${response.status})`);
-  const body = await response.arrayBuffer();
-  let html: string;
-  try {
-    html = new TextDecoder('utf-8', { fatal: true }).decode(body);
-  } catch {
-    html = new TextDecoder('gbk').decode(body);
-  }
-  const document = new DOMParser().parseFromString(html, 'text/html');
-  const value = document.querySelector<HTMLInputElement>('#pyArr')?.value;
-  if (!value) throw new Error('原站页面缺少行政区划索引');
-  return JSON.parse(value);
-}
-
-export async function countyDetails(code: string): Promise<CountyDetails> {
-  const response = await fetch(sourceUrl(`getInfo?code=${code}&type=1`));
-  if (!response.ok) throw new Error(`县级资料 (${response.status})`);
-  const text = await response.text();
-  if (!text.trim()) throw new Error('原站返回空白的县级资料');
-  return JSON.parse(text);
+export async function dataset(code: string): Promise<Dataset> {
+  const response = await fetch(sourceUrl(code));
+  if (!response.ok) throw new Error(`${code} (${response.status})`);
+  return response.json();
 }
 
 export const codeOf = (feature: Feature) => String(feature.properties?.QUHUADAIMA ?? '');

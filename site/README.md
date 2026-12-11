@@ -16,7 +16,7 @@ npm run dev
 
 案例源文件位于 `demos/`。官网展示和复制可运行的 JavaScript，TypeScript 案例会先编译为单个模块。运行时在隔离 iframe 中提供 `#map` 容器、预览样式及 `@antv/l7` 模块。列表信息在 `content/examples.mjs` 和 `content/example-catalog.mjs`，地图缩略图存放在 `public/examples/`。
 
-全国行政区划地图位于 `/zh/examples/scene-administrative-divisions/`。双击区划下钻，单击空白处返回上一级。开发和预览服务通过 `/mca/` 按需转发民政部的公开数据。静态部署需要提供等效路由，去掉请求路径中的 `/mca` 前缀，并允许隔离 iframe 跨域读取这些数据。
+全国行政区划地图位于 `/zh/examples/scene-administrative-divisions/`。双击省份查看县级区划，双击县级区划查看该区划，单击空白处返回上一级。示例从 AFTS 的公开 HTTPS 地址按需加载民政部的地图数据。
 
 在自己的 Vite 项目中，将示例保存为 JavaScript 入口模块，例如 `main.js`。在页面中提供有实际高度的 `#map` 容器，并安装已构建的 L7 3.0。使用 `maplibre-gl` 的案例还需要安装 MapLibre GL JS，并在入口导入 `maplibre-gl/dist/maplibre-gl.css`。若源码引用 `/example-data/` 或 `/world-land.geojson`，将相应文件放到项目的 `public/` 目录。数据来源及署名见 [案例数据](public/example-data/README.md)。
 
