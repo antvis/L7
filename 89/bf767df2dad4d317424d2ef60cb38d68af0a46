@@ -1,0 +1,158 @@
+test/visual/fixture/cases/layer-model-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 58,60-61
+  s_11b83e11073a35::t_f748b4f49463e9 1
+  s_11b83e11073a35::t_9ccda04905d392 52-57
+test/visual/fixture/cases/component-control-full.ts
+  s_11b83e11073a35::t_4c2fd9f8ee7a81 10-36
+  s_11b83e11073a35::t_f748b4f49463e9 1
+  s_11b83e11073a35::t_3267afecc21c78 5-6,8-9
+test/visual/fixture/cases/layer-wind-basic.ts
+  s_11b83e11073a35::t_9ccda04905d392 1,21-61
+test/visual/fixture/cases/layer-icon-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/layer-arc-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 12-13,15-16
+test/visual/pixels.test.ts
+  s_11b83e11073a35::t_8f9815523d5bc2 800-801
+test/visual/fixture/cases/layer-hexagon-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 29-30,32-33
+test/visual/fixture/cases/layer-mask-spotlight-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/types.ts
+  s_11b83e11073a35::t_f748b4f49463e9 1
+  s_11b83e11073a35::t_734f1419219c15 2-8,12,16-22
+test/visual/fixture/cases/layer-trips-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 44-45,47-48
+test/visual/fixture/cases/layer-bitmap-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/layer-trips-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/layer-heatmap-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 29-30,32-33
+test/visual/fixture/cases/basemap-globe-full.ts
+  s_11b83e11073a35::t_f748b4f49463e9 1
+test/visual/fixture/cases/component-popup-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 8-9,11-12
+test/visual/fixture/cases/layer-point-cloud-solid-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/basemap-simple-full.ts
+  s_11b83e11073a35::t_f748b4f49463e9 1
+test/visual/fixture/cases/layer-cog-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 33-34,36-37
+test/visual/fixture/cases/layer-line-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 11-12,14-15
+test/visual/fixture/cases/layer-hexagon-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/data-geoarrow-table.ts
+  s_11b83e11073a35::t_f748b4f49463e9 1
+test/visual/fixture/cases/layer-cluster-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/layer-grid-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/layer-mask-spotlight.ts
+  s_11b83e11073a35::t_3267afecc21c78 18-19,21-22
+test/visual/fixture/cases/layer-terrain-tile-basic.ts
+  s_11b83e11073a35::t_f748b4f49463e9 1
+  s_11b83e11073a35::t_60057aa3db609f 47-51
+test/visual/fixture/cases/data-geojson-bytes.ts
+  s_11b83e11073a35::t_f748b4f49463e9 1
+test/visual/fixture/cases/component-popup-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 8
+  s_11b83e11073a35::t_f748b4f49463e9 1
+test/visual/fixture/cases/layer-line-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+  s_11b83e11073a35::t_8f9815523d5bc2 5,49
+test/visual/fixture/cases/layer-mask-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/layer-bitmap-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 22-23,25-26
+test/visual/fixture/cases/layer-cog-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/layer-point-cloud-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/layer-display-full.ts
+  s_11b83e11073a35::t_f748b4f49463e9 1
+  s_11b83e11073a35::t_3267afecc21c78 2
+test/visual/fixture/cases/layer-polygon-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 12-13,15-16
+test/visual/fixture/cases/layer-terrain-solid-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/layer-cluster-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 29-30,32-33
+test/visual/fixture/cases/layer-text-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 13-14,16
+  s_11b83e11073a35::t_65a6d9e1a46c24 17,31
+test/visual/fixture/cases/layer-text-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/layer-mask-outside.ts
+  s_11b83e11073a35::t_3267afecc21c78 12-13,15-16
+test/visual/fixture/cases/layer-arc-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/layer-grid-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 29-30,32-33
+test/visual/fixture/cases/layer-column-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 14-15,17-18
+test/visual/fixture/cases/data-layer-spec-roundtrip.ts
+  s_11b83e11073a35::t_f748b4f49463e9 1
+test/visual/fixture/cases/component-control-read-only.ts
+  s_11b83e11073a35::t_4c2fd9f8ee7a81 11-38
+test/visual/fixture/cases/component-scale-full.ts
+  s_11b83e11073a35::t_f748b4f49463e9 1
+  s_11b83e11073a35::t_3267afecc21c78 5-6,8-9
+  s_11b83e11073a35::t_4c2fd9f8ee7a81 19-62
+  s_11b83e11073a35::t_888468c7b73ebd 10-18,63-65
+test/visual/fixture/cases/layer-mask-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 12-13,15-16
+test/visual/fixture/cases/layer-polygon-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/layer-heatmap-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/component-control-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 4-5,7-8
+test/visual/fixture/cases/layer-wind-full.ts
+  s_11b83e11073a35::t_9ccda04905d392 1-2,6,36-66
+test/visual/fixture/index.ts
+  s_11b83e11073a35::t_f748b4f49463e9 1
+  s_11b83e11073a35::t_e1c768a6737962 7,10
+test/visual/fixture/cases/layer-point-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/layer-icon-basic.ts
+  s_11b83e11073a35::t_3267afecc21c78 39-40,42-43
+test/visual/fixture/cases/basemap-maplibre-basic.ts
+  s_11b83e11073a35::t_9ccda04905d392 16-88
+  s_11b83e11073a35::t_db6f3d685b0c3d 1-2,7-15,89-108
+test/visual/fixture/cases/layer-terrain-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/visual/fixture/cases/basemap-none-full.ts
+  s_11b83e11073a35::t_f748b4f49463e9 1
+test/visual/fixture/cases/layer-terrain-basic.ts
+  s_11b83e11073a35::t_9ccda04905d392 29-34
+  s_11b83e11073a35::t_3267afecc21c78 35,37-38
+test/visual/fixture/cases/layer-column-full.ts
+  s_11b83e11073a35::t_3267afecc21c78 1
+test/readme.md
+  s_11b83e11073a35::t_7596c6eb03ed2a 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "89bf767df2dad4d317424d2ef60cb38d68af0a46",
+  "prompts": {},
+  "sessions": {
+    "s_11b83e11073a35": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a264d4-802e-79e2-a4e4-4650da7b1056",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_3267afecc21c78": 16,
+    "t_4c2fd9f8ee7a81": 17,
+    "t_8f9815523d5bc2": 17,
+    "t_9ccda04905d392": 16,
+    "t_f748b4f49463e9": 17
+  }
+}
