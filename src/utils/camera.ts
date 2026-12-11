@@ -1,6 +1,36 @@
-import { WebMercatorViewport as MathViewport } from '@math.gl/geospatial/web-mercator';
+import { WebMercatorViewport as MathViewport, lngLatToWorld, worldToLngLat } from '@math.gl/geospatial/web-mercator';
 import { GlobeViewport } from '../engine/globe-viewport';
-import type { CameraState, Viewport } from '../engine/camera';
+import type { CameraState, RenderViewport, Viewport } from '../engine/camera';
+
+/** Correct camera center so the coordinate at `from` moves to `to`. */
+export function centerForAnchor(
+  current: RenderViewport,
+  next: RenderViewport,
+  from: [number, number],
+  to: [number, number],
+  { longitude, latitude }: CameraState,
+): Partial<CameraState> {
+  const anchor = current.unproject(from);
+  const destination = next.unproject(to);
+  if (![...anchor, ...destination].every(Number.isFinite)) return {};
+  if (!current.projection) {
+    const [x, y] = lngLatToWorld(anchor);
+    const [nextX, nextY] = lngLatToWorld(destination);
+    // Above the horizon, unproject intersects the ground behind the camera.
+    if (!isGroundAnchor(current, x, y) || !isGroundAnchor(next, nextX, nextY)) return {};
+    const [centerX, centerY] = lngLatToWorld([longitude, latitude]);
+    [longitude, latitude] = worldToLngLat([centerX + x - nextX, centerY + y - nextY]);
+    return { longitude, latitude };
+  }
+  let dx = anchor[0] - destination[0];
+  if (current.projection === 'globe') dx -= 360 * Math.round(dx / 360);
+  return { longitude: longitude + dx, latitude: latitude + anchor[1] - destination[1] };
+}
+
+function isGroundAnchor(viewport: RenderViewport, x: number, y: number): boolean {
+  const matrix = viewport.viewProjectionMatrix;
+  return y >= 0 && y <= 512 && matrix[3] * x + matrix[7] * y + matrix[15] > 0;
+}
 
 export function cameraForBounds(
   [[west, south], [east, north]]: [[number, number], [number, number]],
