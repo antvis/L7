@@ -7,7 +7,7 @@ Import `Map` from `@antv/l7` to manage a basemap, camera, layers, and components
 | Field | Usage |
 | --- | --- |
 | `container?: string \| HTMLElement` | A container ID or DOM element. Required unless you pass an existing basemap SDK instance. |
-| `map?: MapInput` | A built-in view, basemap factory, external SDK instance, or `CameraProvider`. Defaults to `none`. |
+| `map?: MapInput` | [Choose a built-in view or connect an external map or camera](#map-inputs). |
 
 `new Map(options)` returns the instance synchronously. The page needs a `#map` element with a height.
 
@@ -20,7 +20,22 @@ const map = new Map({
 });
 ```
 
-`StandaloneBasemap` supports `none`, `simple`, and `globe`, with `center`, `zoom`, `bearing`, and `pitch` options. `NoneBasemap` also accepts `wrapLongitude`, which defaults to `true`. A `BasemapFactory` receives the container and returns a `BasemapInstance` synchronously or asynchronously. L7 accepts instances of MapLibre GL, Mapbox GL, AMap, Baidu Maps, Tencent Maps, and Google Maps. See [basemap providers](/documentation/basemaps/providers/).
+### `map` inputs
+
+All three built-in views accept `center` (default `[0, 0]`), `bearing`, and `pitch` (both default `0°`). The default `zoom` depends on the view.
+
+| Pass as `map` | Use it for | Configuration |
+| --- | --- | --- |
+| `{ type: 'none' }`, or omit `map` | A Web Mercator view without a basemap. `center` is `[longitude, latitude]`. | `zoom` defaults to `3`, `wrapLongitude` to `true`, and [canvas `backgroundColor`](/documentation/basemaps/#set-a-background-without-a-basemap) to transparent. |
+| `{ type: 'simple' }` | A local plane, such as a floor plan. `center` is `[x, y]`. | `zoom` defaults to `0`. |
+| `{ type: 'globe' }` | A 3D globe. `center` is `[longitude, latitude]`. | `zoom` defaults to `0`. |
+| A factory function `(container) => …` | Create an external basemap in the L7 container. | Set options in the SDK constructor and return the map instance or a promise for it. |
+| An existing SDK map instance | Overlay L7 on a map that is already mounted. | Configure it through its SDK. L7 uses the instance’s container. |
+| A custom [`CameraProvider`](#cameraprovider) | Use an application-managed camera. | Pass the provider as `map` and set `container` on `new Map(...)`. |
+
+Supported SDKs include MapLibre GL, Mapbox GL, AMap, Baidu Maps, Tencent Maps, and Google Maps. See [basemap setup examples](/documentation/basemaps/providers/).
+
+## API overview
 
 | API | Reference |
 | --- | --- |

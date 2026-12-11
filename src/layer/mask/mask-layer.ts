@@ -86,10 +86,10 @@ export class MaskLayer implements Layer {
     this.data = data;
     this.visible = resolveVisible(options);
     const polygons = readPolygons(data);
-    if (polygons.length === 0 || polygons[0].length === 0) {
+    if (data.length > 0 && !polygons[0]?.length) {
       throw new Error('[l7] mask 图层需要至少一个 Polygon 要素');
     }
-    this.polygons = polygons[0];
+    this.polygons = polygons[0] ?? [];
     this.veil = parseColor(options.color ?? '#00000080');
     const opacity = resolveOpacity(options);
     this.veil[3] *= opacity;
@@ -103,6 +103,7 @@ export class MaskLayer implements Layer {
   }
 
   build({ device, viewport }: LayerContext): void {
+    if (this.polygons.length === 0) return;
     this.device = device;
     this.buildModels(device, viewport.projection === 'globe');
   }

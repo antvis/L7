@@ -23,7 +23,7 @@ Geographic coordinates are in WGS84 decimal degrees, ordered `[longitude, latitu
 | `Polygon` | An outer ring and optional interior rings for holes | `polygon`, `mask` |
 | `MultiPolygon` | Multiple polygons | `polygon`, `mask` |
 
-Supply a nonempty `FeatureCollection` with one geometry type. If your roads mix `LineString` with `MultiLineString`, wrap each single path in a `MultiLineString` with one path. You can do the same for `Polygon` and `MultiPolygon`. Split `MultiPoint` into individual `Point` features and keep the properties you need on each. The first and last coordinates of a polygon ring should match.
+Supply a `FeatureCollection`. It can be empty; otherwise, use one geometry type per collection. If your roads mix `LineString` with `MultiLineString`, wrap each single path in a `MultiLineString` with one path. You can do the same for `Polygon` and `MultiPolygon`. Split `MultiPoint` into individual `Point` features and keep the properties you need on each. The first and last coordinates of a polygon ring should match.
 
 ## Convert rows to points
 
@@ -55,7 +55,7 @@ Layers that support GeoJSON take `DataInput`. The examples use `map` from the [q
 
 | Input | Usage |
 | --- | --- |
-| `FeatureCollection` | Pass a nonempty collection directly. |
+| `FeatureCollection` | Pass the collection directly, including `features: []`. |
 | `string` | A GeoJSON URL accessible from the browser. |
 | `Uint8Array` | GeoJSON encoded as UTF-8 bytes. |
 | `DataTable` | A converted columnar table that can be shared by layers. |
@@ -87,16 +87,11 @@ await map.addLayer({ id: 'from-table', type: 'point', data: table });
 
 ### `setData`
 
-[`map.setData(id, data)`](/api/layers/#setdata) replaces the data on an existing config-based layer. Use [`updateLayer`](/api/layers/#updatelayer) to hide an empty filter result and show the layer when data is available. This example uses the quick start’s `places` layer.
+[`map.setData(id, data)`](/api/layers/#setdata) replaces the data on a config-based layer. Pass the filter result even if it is empty: this clears the previous features and keeps the layer configuration. This example uses the quick start’s `places` layer.
 
 ```javascript
 const filtered = { ...points, features: points.features.filter(f => f.properties.visits >= 60) };
-if (filtered.features.length) {
-  await map.setData('places', filtered);
-  await map.updateLayer('places', { visible: true });
-} else {
-  await map.updateLayer('places', { visible: false });
-}
+await map.setData('places', filtered);
 ```
 
 See [data formats](/documentation/data/formats/) for additional inputs or the [GeoJSON to GeoArrow example](/examples/geoarrow/) for the full conversion flow.

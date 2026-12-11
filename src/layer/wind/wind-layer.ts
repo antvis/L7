@@ -109,7 +109,7 @@ export class WindLayer implements Layer {
   readonly pickable = false;
   onHover?: never;
   onClick?: never;
-  private readonly field: WindField;
+  private readonly field: WindField | null;
   private readonly positions: Float32Array;
   private readonly velocities: Float32Array;
   private readonly sizes: Float32Array;
@@ -141,8 +141,8 @@ export class WindLayer implements Layer {
       options.getColor ?? '#47a3ff',
       resolveOpacity(options),
     );
-    this.field = buildWindField(sourcePositions, u, v);
-    const particleCount = options.particleCount ?? 1200;
+    this.field = data.length === 0 ? null : buildWindField(sourcePositions, u, v);
+    const particleCount = this.field ? (options.particleCount ?? 1200) : 0;
     this.positions = new Float32Array(particleCount * 2);
     this.velocities = new Float32Array(particleCount * 2);
     this.sizes = new Float32Array(particleCount);
@@ -150,18 +150,20 @@ export class WindLayer implements Layer {
     this.opacities = new Float32Array(particleCount);
     this.ages = new Float32Array(particleCount);
     this.maxAges = new Float32Array(particleCount);
+    this.speedFactor = options.speedFactor ?? 10_000;
+    this.trailLength = options.trailLengthPixels ?? 12;
+    if (!this.field) return;
     for (let index = 0; index < particleCount; index++) {
       const sourceIndex = index % data.length;
       this.sizes[index] = sourceSizes[sourceIndex];
       this.colors.set(sourceColors.subarray(sourceIndex * 4, sourceIndex * 4 + 4), index * 4);
       this.maxAges[index] = 4 + random01(index, 3) * 8;
-      this.seedParticle(index);
+      this.seedParticle(index, this.field);
     }
-    this.speedFactor = options.speedFactor ?? 10_000;
-    this.trailLength = options.trailLengthPixels ?? 12;
   }
 
   build({ device, invalidate }: LayerContext): void {
+    if (!this.field) return;
     this.invalidate = invalidate;
     this.resources.destroy();
     this.positionBuffer = this.resources.add(device.createBuffer({
@@ -202,8 +204,8 @@ export class WindLayer implements Layer {
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
     const model = this.model;
-    if (!model) return;
-    this.advance(performance.now());
+    if (!model || !this.field) return;
+    this.advance(performance.now(), this.field);
     (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
       ...projectionUniforms(viewport as WebMercatorViewport),
       u_trail_length: this.trailLength,
@@ -225,7 +227,7 @@ export class WindLayer implements Layer {
     this.invalidate = () => {};
   }
 
-  private advance(now: number): void {
+  private advance(now: number, field: WindField): void {
     if (this.lastFrame === 0) {
       this.lastFrame = now;
       return;
@@ -236,17 +238,17 @@ export class WindLayer implements Layer {
       if (this.ages[index] < 0) {
         this.ages[index] -= delta;
         this.opacities[index] = Math.max(0, 1 + this.ages[index] / 0.8);
-        if (this.ages[index] <= -0.8) this.seedParticle(index);
+        if (this.ages[index] <= -0.8) this.seedParticle(index, field);
         continue;
       }
       const offset = index * 2;
-      const wind = sampleWind(this.field, this.positions[offset], this.positions[offset + 1]);
+      const wind = sampleWind(field, this.positions[offset], this.positions[offset + 1]);
       if (!wind || Math.hypot(wind[0], wind[1]) < 0.01) {
         this.startFadeOut(index);
         continue;
       }
       const next = advectWind(
-        this.field,
+        field,
         this.positions[offset],
         this.positions[offset + 1],
         delta,
@@ -265,21 +267,21 @@ export class WindLayer implements Layer {
         0,
         Math.min(this.ages[index] / 0.3, (this.maxAges[index] - this.ages[index]) / 0.8),
       );
-      if (this.ages[index] >= this.maxAges[index]) this.seedParticle(index);
+      if (this.ages[index] >= this.maxAges[index]) this.seedParticle(index, field);
     }
     this.positionBuffer?.write(this.positions);
     this.velocityBuffer?.write(this.velocities);
     this.opacityBuffer?.write(this.opacities);
   }
 
-  private seedParticle(index: number): void {
+  private seedParticle(index: number, field: WindField): void {
     const offset = index * 2;
     const seed = this.seedIndex++;
     this.positions[offset] =
-      this.field.west + (this.field.east - this.field.west) * random01(seed, 1);
+      field.west + (field.east - field.west) * random01(seed, 1);
     this.positions[offset + 1] =
-      this.field.south + (this.field.north - this.field.south) * random01(seed, 2);
-    const wind = sampleWind(this.field, this.positions[offset], this.positions[offset + 1]);
+      field.south + (field.north - field.south) * random01(seed, 2);
+    const wind = sampleWind(field, this.positions[offset], this.positions[offset + 1]);
     const direction = wind
       ? addMetersToLngLat(this.positions[offset], this.positions[offset + 1], wind[0], wind[1])
       : null;

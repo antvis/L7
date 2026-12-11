@@ -42,6 +42,8 @@ await map.addLayer({
 
 `mask` 接收多边形，`targetIds` 指向要裁剪的图层 ID。默认 `clipMode: 'inside'` 保留区域内的内容，`'outside'` 保留区域外。未提供 `targetIds` 时，遮罩会在区域外绘制暗幕，可用 `color` 调整。给同一目标设置多个遮罩时，当前实现只采用找到的第一个可见遮罩。
 
+遮罩数据为空时，`inside` 不保留任何目标内容，`outside` 保留全部；不裁剪的遮罩不绘制暗幕。
+
 ```javascript
 await map.addLayer({
   id: 'west-lake-mask',

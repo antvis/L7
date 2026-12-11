@@ -288,6 +288,7 @@ export function resolveValuesFrom<T>(
   length: number,
   value: AccessorValue<T>,
 ): T[] {
+  if (length === 0) return [];
   if (typeof value === 'function') {
     return Array.from({ length }, (_, index) => {
       const properties = propertiesOf(index) ?? {};

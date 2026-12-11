@@ -15,7 +15,7 @@ await map.ready.catch(console.error);
 
 ## Why is my layer invisible after adding it?
 
-Check that `center` is near your data. Geographic coordinates are ordered `[longitude, latitude]`. Use [`fitBounds`](/documentation/basemaps/camera/) to frame your data if needed. Then check visibility, opacity, overlapping layers, and masks. A GeoJSON collection must have features and use the geometry type required by the layer. See [the data guide](/documentation/data/).
+Check that `center` is near your data. Geographic coordinates are ordered `[longitude, latitude]`. Use [`fitBounds`](/documentation/basemaps/camera/) to frame your data if needed. Then check visibility, opacity, overlapping layers, and masks. For GeoJSON, check whether any features remain after filtering and whether their geometry matches the layer. See [the data guide](/documentation/data/).
 
 ```javascript
 console.log(map.getLayer('places')?.visible, map.getCenter(), map.getZoom());

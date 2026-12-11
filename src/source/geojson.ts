@@ -50,7 +50,7 @@ function arrowTypeFor(type: Geometry['type']) {
 /** GeoJSON FeatureCollection → GeoArrow 列存（geometry + properties）。 */
 export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
   const features = geojson.features;
-  if (features.length === 0) throw new Error('[l7] FeatureCollection 不能为空');
+  if (features.length === 0) return { arrow: tableFromArrays({}), length: 0 };
   const type = features[0].geometry.type;
   for (const f of features) {
     if (f.geometry.type !== type) {

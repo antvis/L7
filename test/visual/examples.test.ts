@@ -4,7 +4,7 @@ import { chromium, type Browser, type Page } from 'playwright';
 import { PNG } from 'pngjs';
 import { createServer, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
-import type { LayerSpec } from '../../src';
+import type { Geometry, LayerSpec } from '../../src';
 import { visualCaseNames } from './fixture/cases';
 
 function isMagenta(image: PNG, [x, y]: [number, number]): boolean {
@@ -68,6 +68,36 @@ describe.sequential('visual regression', () => {
       return map;
     }, { l7, options });
   }
+
+  test.each([
+    { name: 'opaque', backgroundColor: '#20242b', screen: [32, 36, 43, 255], exported: [32, 36, 43, 255] },
+    { name: 'translucent', backgroundColor: '#20406080', screen: [143, 159, 175, 255], exported: [32, 64, 96, 128] },
+    { name: 'unset', backgroundColor: undefined, screen: [255, 255, 255, 255], exported: [0, 0, 0, 0] },
+  ] as const)('renders and exports the $name none view background', async ({ backgroundColor, screen, exported }) => {
+    const map = await openRuntimeMap(page, { type: 'none', backgroundColor });
+    try {
+      const bytes = await map.evaluate(async (map) => {
+        map.getContainer().style.backgroundColor = '#fff';
+        await map.addLayer({
+          id: 'point', type: 'point', getRadius: 10, getFillColor: '#ff0000',
+          data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Point', coordinates: [0, 0] } }] },
+        });
+        const image = await map.exportImage();
+        return Array.from(new Uint8Array(await image.arrayBuffer()));
+      });
+      const pixelAt = (image: PNG, x: number, y: number) => {
+        const offset = (y * image.width + x) * 4;
+        return [...image.data.subarray(offset, offset + 4)];
+      };
+      const screenshot = PNG.sync.read(await page.locator('#map').screenshot());
+      const png = PNG.sync.read(Buffer.from(bytes));
+      expect(pixelAt(screenshot, 4, 4)).toEqual(screen);
+      expect(pixelAt(png, 4, 4)).toEqual(exported);
+      expect(pixelAt(png, 200, 150)).toEqual([255, 0, 0, 255]);
+    } finally {
+      await map.evaluate((map) => map.destroy());
+    }
+  }, 30_000);
 
   test.each([1, 2])('renders continuous line dashes and joined corners at DPR %i', async (dpr) => {
     const probe = await browser.newPage({ deviceScaleFactor: dpr });
@@ -460,6 +490,16 @@ describe.sequential('visual regression', () => {
         expect(samples.map(({ pixel, hit }) => ({ drawn: isMagenta(image, pixel), hit })))
           .toEqual([{ drawn: true, hit: 0 }, { drawn: false, hit: null }, { drawn: false, hit: null }]);
       }
+      for (const clipMode of ['inside', 'outside'] as const) {
+        const { pixel, hit } = await map.evaluate(async (map, clipMode) => {
+          await map.updateLayer('clip', { clipMode, data: { type: 'FeatureCollection', features: [] } });
+          const pixel = map.project([-12, 0])!;
+          return { pixel, hit: map.pick(pixel)?.featureIndex ?? null };
+        }, clipMode);
+        const image = PNG.sync.read(await probe.locator('canvas').screenshot());
+        expect(isMagenta(image, pixel)).toBe(clipMode === 'outside');
+        expect(hit).toBe(clipMode === 'outside' ? 0 : null);
+      }
     } finally {
       await probe.close();
     }
@@ -760,6 +800,54 @@ describe.sequential('visual regression', () => {
       return { entered, leaveBeforeReplacement, replaced };
     });
     expect(result).toEqual({ entered: true, leaveBeforeReplacement: [true], replaced: true });
+  }, 30_000);
+
+  test.each(['point', 'line', 'polygon', 'column'] as const)('clears and restores %s through empty GeoJSON', async (type) => {
+    const map = await openRuntimeMap(page, { type: 'simple' });
+    try {
+      const result = await map.evaluate(async (map, type) => {
+        const geometries: Record<typeof type, Geometry> = {
+          point: { type: 'Point', coordinates: [0, 0] },
+          column: { type: 'Point', coordinates: [0, 0] },
+          line: { type: 'LineString', coordinates: [[-20, 0], [20, 0]] },
+          polygon: { type: 'Polygon', coordinates: [[[-12, -12], [12, -12], [12, 12], [-12, 12], [-12, -12]]] },
+        };
+        const data = {
+          type: 'FeatureCollection' as const,
+          features: [{ geometry: geometries[type], properties: { size: 10 } }],
+        };
+        const empty = { ...data, features: [] };
+        const [x, y] = map.project([0, 0])!;
+        const pixel = [x * devicePixelRatio, y * devicePixelRatio] as [number, number];
+        const context = new OffscreenCanvas(1, 1).getContext('2d')!;
+        const sample = async () => {
+          const image = await createImageBitmap(await map.exportImage());
+          context.clearRect(0, 0, 1, 1);
+          context.drawImage(image, -pixel[0], -pixel[1]);
+          image.close();
+          return [context.getImageData(0, 0, 1, 1).data[3] > 0, map.pick(pixel)?.layer.id ?? null];
+        };
+
+        const config = { id: type, data: empty, pickable: true };
+        await map.addLayer(type === 'point' ? {
+          ...config, type, getRadius: { field: 'size', scale: { type: 'linear', range: [5, 15] } },
+        } : { ...config, type });
+        const initial = await sample();
+        await map.setData(type, data);
+        const filled = await sample();
+        const cleared = await map.setData(type, empty);
+        const sameId = map.getLayer(type) === cleared;
+        const afterClear = await sample();
+        await map.setData(type, data);
+        return { initial, filled, sameId, afterClear, restored: await sample() };
+      }, type);
+      expect(result).toEqual({
+        initial: [false, null], filled: [true, type], sameId: true,
+        afterClear: [false, null], restored: [true, type],
+      });
+    } finally {
+      await map.evaluate((map) => map.destroy());
+    }
   }, 30_000);
 
   test('renders and updates HTML controls', async () => {

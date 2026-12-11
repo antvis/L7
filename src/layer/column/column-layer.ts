@@ -85,6 +85,7 @@ export class ColumnLayer implements Layer {
   }
 
   build({ device }: LayerContext): void {
+    if (this.positions.length === 0) return;
     this.resources.destroy();
     const geometry = buildColumnVertices();
     this.model = this.resources.add(new Model(device, {

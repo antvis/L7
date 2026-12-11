@@ -129,7 +129,7 @@ Keep the map and its layers mounted. L7 preserves camera settings subject to the
 | Symptom | Check first |
 | --- | --- |
 | Entire map is blank | Container size, SDK load, credentials or allowed domain, then WebGL 2 |
-| Basemap is visible but L7 is missing | Rejected layer promise, nonempty compatible geometry, camera coverage, and layer zoom bounds |
+| Basemap is visible but L7 is missing | Rejected layer promise, features left after filtering, matching geometry, camera coverage, and layer zoom bounds |
 | Every overlay has a similar offset | Check WGS84, GCJ-02, or BD-09 alignment before changing the camera |
 | One style or imagery mode is blank | SDK style or tile-layer configuration, asset responses, and CORS |
 | Early maps work but later maps are blank | WebGL context exhaustion, maps left mounted, or incomplete SDK teardown |

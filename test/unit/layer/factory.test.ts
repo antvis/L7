@@ -32,6 +32,16 @@ const lines = {
 };
 
 describe('canonical LayerConfig factory', () => {
+  it.each(['point', 'column'] as const)('%s 拒绝 Polygon 几何', async (type) => {
+    await expect(createLayer({
+      id: 'wrong-geometry', type,
+      data: {
+        type: 'FeatureCollection',
+        features: [{ geometry: { type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] } }],
+      },
+    })).rejects.toThrow('需要 Point 几何');
+  });
+
   it('公开唯一 canonical type 清单供 UI / Schema / AI 工具消费', () => {
     expect(LAYER_TYPES).toEqual([
       'point',

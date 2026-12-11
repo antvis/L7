@@ -42,6 +42,8 @@ await map.addLayer({
 
 `mask` takes polygons and uses `targetIds` to identify the layers to clip. The default `clipMode: 'inside'` keeps content within the polygons. Use `'outside'` to keep the exterior. Omit `targetIds` to dim the exterior instead, and use `color` to set the dimming color. For a target with multiple masks, L7 uses the first visible mask it finds.
 
+An empty mask keeps none of the target in `inside` mode and all of it in `outside` mode. Without targets, an empty mask does not dim the map.
+
 ```javascript
 await map.addLayer({
   id: 'west-lake-mask',
