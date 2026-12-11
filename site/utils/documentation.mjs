@@ -1,16 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { Lexer, Marked, Parser, Renderer, TextRenderer } from 'marked';
-import { createHighlighter } from 'shiki';
 import groups from '../content/chapters.json' with { type: 'json' };
 import { github } from '../content/navigation.mjs';
 import { documentationSeoDescriptions } from '../content/seo.mjs';
+import { copyButton, createCodeHighlighter, renderCodeBlock } from './code-block.mjs';
 import { header } from './header.mjs';
 import { escapeHtml } from './html.mjs';
 import { renderSeo } from './seo.mjs';
 
-const theme = 'github-light';
-const languages = ['javascript', 'typescript', 'html', 'json', 'bash', 'jsx', 'vue'];
 const skillRoute = '/documentation/skill/';
 const textParser = new Parser();
 const textRenderer = new TextRenderer();
@@ -29,16 +27,9 @@ const localeCopy = {
     previous: 'Previous', next: 'Next', footer: 'AntV · L7 Docs',
   },
 };
-const icons = {
-  copy: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
-};
 
 function localized(root, path) {
   return root === '/' ? path : root.slice(0, -1) + path;
-}
-
-function copyButton(label, copied, target) {
-  return `<button class="docs-copy" type="button" data-copy="${target}" data-copied="${copied}">${icons.copy}<span aria-live="polite">${label}</span></button>`;
 }
 
 function renderPage(page, chapters, highlighter) {
@@ -69,13 +60,8 @@ function renderPage(page, chapters, highlighter) {
         toc.push({ id, level, text: text.replaceAll('`', '') });
         return `<h${level} id="${id}"><a class="docs-heading-link" href="#${id}">${this.parser.parseInline(tokens)}</a></h${level}>`;
       },
-      code({ text, lang }) {
-        const code = highlighter.codeToHtml(text, {
-          lang: languages.includes(lang) ? lang : 'text',
-          theme,
-          transformers: [{ pre(node) { delete node.properties.style; } }],
-        });
-        return `<div class="docs-code-block"><div class="docs-code-toolbar"><span>${escapeHtml(lang || 'text')}</span>${copyButton(t.copy, t.copied, 'code')}</div>${code}</div>`;
+      code(token) {
+        return renderCodeBlock(token, highlighter, t);
       },
       blockquote({ tokens }) {
         return `<aside class="docs-callout"><span aria-hidden="true">i</span><div>${this.parser.parse(tokens)}</div></aside>`;
@@ -173,7 +159,7 @@ export function generateDocumentation(root) {
       const [heading, description, ...body] = source.split(/\n\n/);
       return { ...chapter, source, title: heading.slice(2), description, body: body.join('\n\n') };
     }));
-    highlighter ??= createHighlighter({ themes: [theme], langs: languages });
+    highlighter ??= createCodeHighlighter();
     return renderPage(chapters.find(({ href }) => href === page.href), chapters, await highlighter);
   }
 
