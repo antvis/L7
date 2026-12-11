@@ -150,29 +150,28 @@ export function bounds(features: Feature[]): [Position, Position] {
   return [min, max];
 }
 
-export function mapAnnotations(paths: Feature[], centers: Feature[], country: boolean, compact: boolean) {
+export function mapAnnotations(paths: Feature[], centers: Feature[]) {
   const lines: Feature[] = [];
-  const labels: Feature[] = [];
   const placeLabels: Feature[] = [];
+  const centerNames = new Set(centers.map(nameOf));
   for (const feature of paths) {
     const code = codeOf(feature);
     const name = nameOf(feature);
     if (feature.geometry.type !== 'LineString') continue;
     const coordinates = feature.geometry.coordinates;
     if (name && name.length === coordinates.length) {
-      if (country && compact) {
-        if (code.length === 7 || code.startsWith('hai')) {
-          const label = name.replace(/(维吾尔自治区|回族自治区|壮族自治区|特别行政区|自治区|[省市])$/, '');
-          placeLabels.push({ geometry: { type: 'Point', coordinates: coordinates[Math.floor(coordinates.length / 2)] },
-            properties: { label, color: '#323b42', size: 8, anchor: [0.5, 0.5], offset: [0, -7], priority: 0 } });
-        }
-        continue;
-      }
-      for (const [index, character] of Array.from(name).entries()) {
-        labels.push({ geometry: { type: 'Point', coordinates: coordinates[index] }, properties: {
-          label: character, color: code.length === (country ? 4 : 2) ? '#006fbd' : '#323b42', size: country ? 11 : 12,
-        } });
-      }
+      const province = /^\d{2}0000\d$/.test(code);
+      const label = province ? name.replace(/(维吾尔自治区|回族自治区|壮族自治区|特别行政区|自治区|[省市])$/, '') : name;
+      if (province && centerNames.has(label)) continue;
+      const left = coordinates[Math.floor((coordinates.length - 1) / 2)];
+      const right = coordinates[Math.floor(coordinates.length / 2)];
+      placeLabels.push({
+        geometry: { type: 'Point', coordinates: [(left[0] + right[0]) / 2, (left[1] + right[1]) / 2] },
+        properties: {
+          label, color: code.length === 4 ? '#006fbd' : '#323b42', size: province ? 11 : 9,
+          anchor: [0.5, 0.5], offset: [0, -7], priority: province ? 2 : 0,
+        },
+      });
     } else {
       const coastal = code.length === 9 || /hai|shui/i.test(code + name);
       lines.push({ ...feature, properties: { color: coastal ? '#4190da' : '#737a80', width: coastal ? 0.8 : 1 } });
@@ -184,12 +183,11 @@ export function mapAnnotations(paths: Feature[], centers: Feature[], country: bo
     const alignment = Number(feature.properties?.Alignment ?? 2);
     const column = (location - 1) % 3;
     const row = Math.floor((location - 1) / 3);
-    const gap = country ? 3 : 4;
     placeLabels.push({ ...feature, properties: {
-      label: nameOf(feature), color: '#3e4246', size: country ? 9 : 11, priority: 1,
+      label: nameOf(feature), color: '#3e4246', size: 9, priority: 1,
       anchor: [(alignment - 1) / 2, 1 - row / 2],
-      offset: [(column - 1) * gap, (row - 1) * gap],
+      offset: [(column - 1) * 3, (row - 1) * 3],
     } });
   }
-  return { lines, labels, placeLabels };
+  return { lines, placeLabels };
 }

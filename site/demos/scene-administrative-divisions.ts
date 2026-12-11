@@ -232,13 +232,12 @@ async function drawView(next: typeof current) {
         outlines.push(...outline(feature, '#828b91', code === region ? 1 : 0.65));
       }
     }
-    const notes = mapAnnotations(data.paths ?? [], centers, country, mapElement.clientWidth < 600);
+    const notes = mapAnnotations(data.paths ?? [], centers);
     await Promise.all([
       map.setData('areas', collection(areas)),
       map.setData('lines', collection([...outlines, ...notes.lines])),
       map.setData('context', collection(context)),
       map.setData('centers', collection(centers)),
-      map.setData('labels', collection(notes.labels)),
       map.setData('place-labels', collection(notes.placeLabels)),
     ]);
   }
@@ -296,8 +295,6 @@ async function initialize() {
     map.addLayer({ id: 'areas', type: 'polygon', data: collection(), getFillColor: { field: 'color' }, onHover: highlight }),
     map.addLayer({ id: 'lines', type: 'line', data: collection(), getColor: { field: 'color' }, getWidth: { field: 'width' } }),
     map.addLayer({ id: 'centers', type: 'point', data: collection(), getRadius: 2, getFillColor: '#344e69' }),
-    map.addLayer({ id: 'labels', type: 'text', data: collection(), getText: { field: 'label' }, getSize: { field: 'size' },
-      getColor: { field: 'color' }, fontFamily: 'sans-serif', getOffset: [0, -7], outlineColor: '#ffffff' }),
     map.addLayer({ id: 'place-labels', type: 'text', data: collection(), getText: { field: 'label' }, getSize: { field: 'size' },
       getColor: { field: 'color' }, fontFamily: 'sans-serif', outlineColor: '#ffffff', collision: true,
       getAnchor: { field: 'anchor' }, getOffset: { field: 'offset' }, getPriority: { field: 'priority' } }),
