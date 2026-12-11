@@ -163,6 +163,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </tbody></table>
 </div><h3 id="geojson"><a class="docs-heading-link" href="#geojson">GeoJSON</a></h3><p><code>data</code> accepts a GeoJSON object, URL, UTF-8 bytes, or <code>DataTable</code>. Use <code>point</code>, <code>line</code>, or <code>polygon</code> depending on the geometry. Match the input geometry to the layer.</p>
+<p>GeoJSON <code>MultiPoint</code> expands to one row per coordinate. Each point inherits the feature&#39;s ID and properties.</p>
+<p>A collection can mix <code>LineString</code> with <code>MultiLineString</code> or <code>Polygon</code> with <code>MultiPolygon</code>. Conversion preserves feature order and IDs. Layers such as <code>line</code>, <code>polygon</code>, <code>point</code>, and <code>text</code> also accept an empty <code>FeatureCollection</code>.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
@@ -241,6 +243,10 @@ File parsers for COG, DEM COG, models, and point clouds are not included in the 
 ### GeoJSON
 
 `data` accepts a GeoJSON object, URL, UTF-8 bytes, or `DataTable`. Use `point`, `line`, or `polygon` depending on the geometry. Match the input geometry to the layer.
+
+GeoJSON `MultiPoint` expands to one row per coordinate. Each point inherits the feature&#39;s ID and properties.
+
+A collection can mix `LineString` with `MultiLineString` or `Polygon` with `MultiPolygon`. Conversion preserves feature order and IDs. Layers such as `line`, `polygon`, `point`, and `text` also accept an empty `FeatureCollection`.
 
 ```javascript
 await map.addLayer({

@@ -163,6 +163,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </tbody></table>
 </div><h3 id="geojson"><a class="docs-heading-link" href="#geojson">GeoJSON</a></h3><p><code>data</code> 接收 GeoJSON 对象、URL、UTF-8 字节或 <code>DataTable</code>。点用 <code>point</code>，线用 <code>line</code>，面用 <code>polygon</code>。输入的几何和图层必须匹配。</p>
+<p>GeoJSON <code>MultiPoint</code> 的每个坐标展开为一行，各点继承原要素 ID 和属性。</p>
+<p>一个集合可以混用 <code>LineString</code> 和 <code>MultiLineString</code>，或混用 <code>Polygon</code> 和 <code>MultiPolygon</code>。转换时保留原来的行序和要素 ID。暂时没有要素时，可给 <code>line</code>、<code>polygon</code>、<code>point</code> 和 <code>text</code> 等图层传入空的 <code>FeatureCollection</code>。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
@@ -241,6 +243,10 @@ COG、DEM COG、模型和点云的文件解析器不包含在 L7 主入口和独
 ### GeoJSON
 
 `data` 接收 GeoJSON 对象、URL、UTF-8 字节或 `DataTable`。点用 `point`，线用 `line`，面用 `polygon`。输入的几何和图层必须匹配。
+
+GeoJSON `MultiPoint` 的每个坐标展开为一行，各点继承原要素 ID 和属性。
+
+一个集合可以混用 `LineString` 和 `MultiLineString`，或混用 `Polygon` 和 `MultiPolygon`。转换时保留原来的行序和要素 ID。暂时没有要素时，可给 `line`、`polygon`、`point` 和 `text` 等图层传入空的 `FeatureCollection`。
 
 ```javascript
 await map.addLayer({

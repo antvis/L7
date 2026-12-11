@@ -131,6 +131,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>必填。<code>Point</code> 的 <code>DataInput</code>。</td>
 </tr>
 <tr>
+<td><code>shape</code></td>
+<td><code>circle</code>（默认）、<code>square</code> 或 <code>diamond</code>。</td>
+</tr>
+<tr>
 <td><code>getRadius</code></td>
 <td>半径，CSS 像素。默认 5。</td>
 </tr>
@@ -174,10 +178,18 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td><code>getDashArray</code></td>
-<td>整层统一的虚线 <code>[线段长度, 间隔长度]</code>，单位为 CSS 像素，两个值都须为正有限值。默认实线。</td>
+<td>支持常量或逐要素设置虚线 <code>[线段长度, 间隔长度]</code>，单位为 CSS 像素，两个值都须为正有限值。设为 <code>null</code> 或省略时绘制实线。</td>
+</tr>
+<tr>
+<td><code>lineCap</code></td>
+<td>路径端点样式，可选 <code>butt</code>（默认）、<code>square</code> 或 <code>round</code>。</td>
+</tr>
+<tr>
+<td><code>lineJoin</code></td>
+<td>路径折角样式，可选 <code>miter</code>（默认，有长度限制）、<code>bevel</code> 或 <code>round</code>。</td>
 </tr>
 </tbody></table>
-</div><p>路径使用平头端帽和有长度限制的斜接。虚线在同一路径的折点处延续，<code>MultiLineString</code> 中的每条路径独立起算。拾取虚线时，仅绘制的线段可以命中。</p>
+</div><p>虚线在同一路径的折点处延续，<code>MultiLineString</code> 中的每条路径独立起算。端帽应用于路径端点。拾取虚线时，仅绘制的线段可以命中。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'line-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'line'</span><span style="color:#24292E">,</span></span>
@@ -208,6 +220,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>getDashArray</code></td>
 <td>同 <a href="#line"><code>line</code></a>，默认实线。</td>
 </tr>
+<tr>
+<td><code>lineCap</code>、<code>lineJoin</code></td>
+<td>同 <a href="#line"><code>line</code></a>。</td>
+</tr>
 </tbody></table>
 </div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'arc-example'</span><span style="color:#24292E">,</span></span>
@@ -228,6 +244,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td><code>getFillColor</code></td>
 <td>填充色，默认 <code>#1890ff</code>。</td>
+</tr>
+<tr>
+<td><code>getStrokeWidth</code>、<code>getStrokeColor</code></td>
+<td>平面多边形及其孔洞的描边宽度和颜色，默认 0 CSS 像素和黑色。</td>
+</tr>
+<tr>
+<td><code>fillPattern</code>、<code>patternSize</code></td>
+<td>平面多边形的图案 URL 与重复尺寸 <code>[宽, 高]</code>，单位为 CSS 像素。默认采用图案的原始尺寸。图案在屏幕空间重复，可通过 <code>getFillColor</code> 着色。</td>
 </tr>
 <tr>
 <td><code>getElevation</code></td>
@@ -291,6 +315,18 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>getRotation</code></td>
 <td>围绕锚点顺时针旋转的角度，单位为度，默认 0。</td>
 </tr>
+<tr>
+<td><code>collision</code></td>
+<td>隐藏同图层中相互重叠的图标，默认 <code>false</code>。</td>
+</tr>
+<tr>
+<td><code>collisionGroup</code></td>
+<td>与同名组的图标和文字共享避让空间，设置后启用避让。</td>
+</tr>
+<tr>
+<td><code>getPriority</code></td>
+<td>数值越大越优先，默认 0。同优先级按图层及数据顺序放置。</td>
+</tr>
 </tbody></table>
 </div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'icon-example'</span><span style="color:#24292E">,</span></span>
@@ -307,7 +343,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </thead>
 <tbody><tr>
 <td><code>data</code></td>
-<td>必填。<code>Point</code>。</td>
+<td>必填。点标注使用 <code>Point</code> 或 <code>MultiPoint</code>，沿线标注使用 <code>LineString</code> 或 <code>MultiLineString</code>。</td>
+</tr>
+<tr>
+<td><code>placement</code></td>
+<td><code>point</code>（默认）或 <code>line</code>。沿线文字放在最长的可见路径段上，长度不足时隐藏。</td>
 </tr>
 <tr>
 <td><code>getText</code></td>
@@ -341,8 +381,30 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>getOffset</code></td>
 <td><code>[x, y]</code> 偏移量，单位为 CSS 像素，向右和向下为正，默认 <code>[0, 0]</code>。</td>
 </tr>
+<tr>
+<td><code>collision</code></td>
+<td>同一图层内隐藏相互重叠的文字，默认 <code>false</code>。</td>
+</tr>
+<tr>
+<td><code>maxWidth</code>、<code>lineHeight</code></td>
+<td>点标注保留手动换行。指定 CSS 像素最大宽度可自动折行，基线间距默认为字号的 1.2 倍。</td>
+</tr>
+<tr>
+<td><code>anchorCandidates</code></td>
+<td>点标注的其他归一化锚点，主锚点发生碰撞时按顺序尝试。设置后启用避让。</td>
+</tr>
+<tr>
+<td><code>collisionGroup</code></td>
+<td>与同名组的图标和文字共享避让空间，设置后启用避让。</td>
+</tr>
+<tr>
+<td><code>getPriority</code></td>
+<td>开启避让时优先保留数值较大的文字，默认 <code>0</code>。同优先级按数据顺序。</td>
+</tr>
 </tbody></table>
-</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+</div><p>同一避让组内具有相同 GeoJSON 要素 ID 和点坐标的符号会一起参与放置，使用组内这些符号的最高优先级。参见<a href="/zh/examples/icon-text-airports/">机场图标与代码</a>。</p>
+<p>沿线模式将文字作为单行放在路径中央。锚点的纵向值决定基线与路径的对齐方式，偏移按路径的局部方向计算。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'text-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'text'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
@@ -942,6 +1004,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 | 字段 | 类型约束与默认值 |
 | --- | --- |
 | `data` | 必填。`Point` 的 `DataInput`。 |
+| `shape` | `circle`（默认）、`square` 或 `diamond`。 |
 | `getRadius` | 半径，CSS 像素。默认 5。 |
 | `getFillColor` | 填充色，默认 `#3873d9`。 |
 | `getStrokeWidth` | 向内绘制的描边宽度，单位为 CSS 像素，默认 0。 |
@@ -965,9 +1028,11 @@ await map.addLayer({
 | `data` | 必填。`LineString` 或 `MultiLineString`。 |
 | `getWidth` | 线宽，CSS 像素。默认 1。 |
 | `getColor` | 线色，默认 `#1890ff`。 |
-| `getDashArray` | 整层统一的虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。默认实线。 |
+| `getDashArray` | 支持常量或逐要素设置虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。设为 `null` 或省略时绘制实线。 |
+| `lineCap` | 路径端点样式，可选 `butt`（默认）、`square` 或 `round`。 |
+| `lineJoin` | 路径折角样式，可选 `miter`（默认，有长度限制）、`bevel` 或 `round`。 |
 
-路径使用平头端帽和有长度限制的斜接。虚线在同一路径的折点处延续，`MultiLineString` 中的每条路径独立起算。拾取虚线时，仅绘制的线段可以命中。
+虚线在同一路径的折点处延续，`MultiLineString` 中的每条路径独立起算。端帽应用于路径端点。拾取虚线时，仅绘制的线段可以命中。
 
 ```typescript
 await map.addLayer({
@@ -989,6 +1054,7 @@ await map.addLayer({
 | `getWidth` | 同 [`line`](#line)，默认 1 CSS 像素。 |
 | `getColor` | 同 [`line`](#line)，默认 `#1890ff`。 |
 | `getDashArray` | 同 [`line`](#line)，默认实线。 |
+| `lineCap`、`lineJoin` | 同 [`line`](#line)。 |
 
 ```typescript
 await map.addLayer({
@@ -1006,6 +1072,8 @@ await map.addLayer({
 | --- | --- |
 | `data` | 必填。`Polygon` 或 `MultiPolygon`。 |
 | `getFillColor` | 填充色，默认 `#1890ff`。 |
+| `getStrokeWidth`、`getStrokeColor` | 平面多边形及其孔洞的描边宽度和颜色，默认 0 CSS 像素和黑色。 |
+| `fillPattern`、`patternSize` | 平面多边形的图案 URL 与重复尺寸 `[宽, 高]`，单位为 CSS 像素。默认采用图案的原始尺寸。图案在屏幕空间重复，可通过 `getFillColor` 着色。 |
 | `getElevation` | 挤出高度，单位为米，默认 0。 |
 | `extruded` | 是否绘制顶面与侧墙。提供 `getElevation` 时默认开启。 |
 
@@ -1034,6 +1102,9 @@ await map.addLayer({
 | `getAnchor` | 归一化 `[x, y]` 锚点，从左上角 `[0, 0]` 到右下角 `[1, 1]`。默认使用图集锚点，单张图片默认居中。 |
 | `getOffset` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正，默认 `[0, 0]`。 |
 | `getRotation` | 围绕锚点顺时针旋转的角度，单位为度，默认 0。 |
+| `collision` | 隐藏同图层中相互重叠的图标，默认 `false`。 |
+| `collisionGroup` | 与同名组的图标和文字共享避让空间，设置后启用避让。 |
+| `getPriority` | 数值越大越优先，默认 0。同优先级按图层及数据顺序放置。 |
 
 ```typescript
 await map.addLayer({
@@ -1050,7 +1121,8 @@ await map.addLayer({
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。`Point`。 |
+| `data` | 必填。点标注使用 `Point` 或 `MultiPoint`，沿线标注使用 `LineString` 或 `MultiLineString`。 |
+| `placement` | `point`（默认）或 `line`。沿线文字放在最长的可见路径段上，长度不足时隐藏。 |
 | `getText` | 必填，返回标签字符串。 |
 | `getSize` | 字号，默认 14 CSS 像素。 |
 | `fontFamily` | 字体族，默认 `sans-serif`。 |
@@ -1059,6 +1131,15 @@ await map.addLayer({
 | `outlineColor` | 描边颜色，默认透明。 |
 | `getAnchor` | 文字的归一化 `[x, y]` 锚点。`[0, 0]` 将左上角对齐到点，默认 `[0.5, 0.5]` 居中。 |
 | `getOffset` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正，默认 `[0, 0]`。 |
+| `collision` | 同一图层内隐藏相互重叠的文字，默认 `false`。 |
+| `maxWidth`、`lineHeight` | 点标注保留手动换行。指定 CSS 像素最大宽度可自动折行，基线间距默认为字号的 1.2 倍。 |
+| `anchorCandidates` | 点标注的其他归一化锚点，主锚点发生碰撞时按顺序尝试。设置后启用避让。 |
+| `collisionGroup` | 与同名组的图标和文字共享避让空间，设置后启用避让。 |
+| `getPriority` | 开启避让时优先保留数值较大的文字，默认 `0`。同优先级按数据顺序。 |
+
+同一避让组内具有相同 GeoJSON 要素 ID 和点坐标的符号会一起参与放置，使用组内这些符号的最高优先级。参见[机场图标与代码](/zh/examples/icon-text-airports/)。
+
+沿线模式将文字作为单行放在路径中央。锚点的纵向值决定基线与路径的对齐方式，偏移按路径的局部方向计算。
 
 ```typescript
 await map.addLayer({

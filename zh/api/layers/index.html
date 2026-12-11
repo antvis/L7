@@ -85,7 +85,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">通过 <code>Map</code> 添加、更新、移除和拾取图层。本页示例复用<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>map</code> 和点集合，后者在这里称为 <code>points</code>。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#map-上的图层方法">Map 上的图层方法</a><a href="#addlayer" class="docs-toc-nested">addLayer</a><a href="#getlayer" class="docs-toc-nested">getLayer</a><a href="#updatelayer" class="docs-toc-nested">updateLayer</a><a href="#setdata" class="docs-toc-nested">setData</a><a href="#removelayer" class="docs-toc-nested">removeLayer</a><a href="#pick" class="docs-toc-nested">pick</a><a href="#从-type-查找选项">从 type 查找选项</a><a href="#layerdisplayoptions" class="docs-toc-nested">LayerDisplayOptions</a><a href="#accessorvalue" class="docs-toc-nested">AccessorValue</a><a href="#layerspec" class="docs-toc-nested">LayerSpec</a><a href="#自定义图层">自定义图层</a></nav>
+        <nav aria-label="本页内容"><a href="#map-上的图层方法">Map 上的图层方法</a><a href="#addlayer" class="docs-toc-nested">addLayer</a><a href="#getlayer" class="docs-toc-nested">getLayer</a><a href="#updatelayer" class="docs-toc-nested">updateLayer</a><a href="#setdata" class="docs-toc-nested">setData</a><a href="#setfeaturestates" class="docs-toc-nested">setFeatureStates</a><a href="#removelayer" class="docs-toc-nested">removeLayer</a><a href="#pick" class="docs-toc-nested">pick</a><a href="#从-type-查找选项">从 type 查找选项</a><a href="#layerdisplayoptions" class="docs-toc-nested">LayerDisplayOptions</a><a href="#accessorvalue" class="docs-toc-nested">AccessorValue</a><a href="#layerspec" class="docs-toc-nested">LayerSpec</a><a href="#自定义图层">自定义图层</a></nav>
       </details>
       <article class="docs-prose"><h2 id="map-上的图层方法"><a class="docs-heading-link" href="#map-上的图层方法">Map 上的图层方法</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
@@ -111,6 +111,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>替换图层数据</td>
 </tr>
 <tr>
+<td><a href="#setfeaturestates"><code>setFeatureStates</code></a></td>
+<td>批量覆盖要素的颜色或可见性</td>
+</tr>
+<tr>
 <td><a href="#removelayer"><code>removeLayer</code></a></td>
 <td>移除图层</td>
 </tr>
@@ -127,10 +131,15 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <p>浅合并配置，保留 <code>id</code> 和 <code>type</code>。嵌套字段传入完整的新值。一般先构建新图层，成功后在原位置替换旧实例。只更新 <code>zIndex</code>、<code>minVisibleZoom</code> 或 <code>maxVisibleZoom</code> 时直接更新，配置式和实例式图层都支持。ID 不存在或更新失败时 Promise 拒绝。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> layer</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, { getRadius: </span><span style="color:#005CC5">12</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="setdata"><a class="docs-heading-link" href="#setdata"><code>setData</code></a></h3><p><code>map.setData(id: string, data: LayerDataInput): Promise&lt;Layer&gt;</code></p>
 <p>替换配置式图层的 <code>data</code> 并返回更新后的图层。数据类型由图层决定，例如点图层可用 <code>DataInput</code>，矢量瓦片用 URL 模板。<code>bitmap</code> 使用 <code>updateLayer(id, { image })</code> 替换影像。</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="removelayer"><a class="docs-heading-link" href="#removelayer"><code>removeLayer</code></a></h3><p><code>map.removeLayer(id: string): boolean</code></p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="setfeaturestates"><a class="docs-heading-link" href="#setfeaturestates"><code>setFeatureStates</code></a></h3><p><code>map.setFeatureStates(layerId: string, updates: ReadonlyMap&lt;FeatureId, FeatureState | null&gt;): void</code></p>
+<p>适用于 <code>polygon</code>、<code>line</code> 和 <code>arc</code>。图层使用 <code>getFeatureId</code>、GeoJSON <code>feature.id</code> 或行号识别要素，按此顺序取值。相同 ID 的要素共享状态。每项更新替换该 ID 的覆盖值，可指定 <code>color</code> 和 <code>visible</code>，传入 <code>null</code> 恢复默认样式。<code>visible: false</code> 同时影响渲染和拾取。覆盖值属于当前图层实例，替换数据后可按需重新应用。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setFeatureStates</span><span style="color:#24292E">(</span><span style="color:#032F62">'areas'</span><span style="color:#24292E">, </span><span style="color:#D73A49">new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">([</span></span>
+<span class="line"><span style="color:#24292E">  [</span><span style="color:#032F62">'selected'</span><span style="color:#24292E">, { color: </span><span style="color:#032F62">'#00aaff'</span><span style="color:#24292E"> }],</span></span>
+<span class="line"><span style="color:#24292E">  [</span><span style="color:#032F62">'excluded'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> }],</span></span>
+<span class="line"><span style="color:#24292E">]));</span></span></code></pre></div><h3 id="removelayer"><a class="docs-heading-link" href="#removelayer"><code>removeLayer</code></a></h3><p><code>map.removeLayer(id: string): boolean</code></p>
 <p>按 ID 移除并销毁已添加的图层。找到时返回 <code>true</code>，ID 不存在时返回 <code>false</code>。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> removed</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">removeLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="pick"><a class="docs-heading-link" href="#pick"><code>pick</code></a></h3><p><code>map.pick(pixel: [number, number]): PickInfo | null</code></p>
-<p>使用相对于画布左上角的物理像素，从叠放顶层向下找首个可见、可拾取且位于遮罩范围内的命中。<code>PickInfo</code> 包含 <code>layer</code>、<code>featureIndex</code>、<code>x</code>、<code>y</code> 和可能为 <code>null</code> 的 <code>properties</code>。无命中时返回 <code>null</code>。</p>
+<p>使用相对于画布左上角的物理像素，从叠放顶层向下找首个可见、可拾取且位于遮罩范围内的命中。<code>PickInfo</code> 包含 <code>layer</code>、<code>featureIndex</code>、<code>x</code>、<code>y</code> 和可能为 <code>null</code> 的 <code>properties</code>。图层提供要素标识时还返回 <code>featureId</code>。无命中时返回 <code>null</code>。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'pickable-places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: points, pickable: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> });</span></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> pixel</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">project</span><span style="color:#24292E">([</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">]);</span></span>
 <span class="line"><span style="color:#D73A49">if</span><span style="color:#24292E"> (pixel) {</span></span>
@@ -223,6 +232,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 | [`getLayer`](#getlayer) | 按 ID 查找图层 |
 | [`updateLayer`](#updatelayer) | 更新图层配置 |
 | [`setData`](#setdata) | 替换图层数据 |
+| [`setFeatureStates`](#setfeaturestates) | 批量覆盖要素的颜色或可见性 |
 | [`removeLayer`](#removelayer) | 移除图层 |
 | [`pick`](#pick) | 按画布像素拾取 |
 
@@ -266,6 +276,19 @@ const layer = await map.updateLayer(&#39;places&#39;, { getRadius: 12 });
 await map.setData(&#39;places&#39;, &#39;/example-data/cities.geojson&#39;);
 ```
 
+### `setFeatureStates`
+
+`map.setFeatureStates(layerId: string, updates: ReadonlyMap&lt;FeatureId, FeatureState | null&gt;): void`
+
+适用于 `polygon`、`line` 和 `arc`。图层使用 `getFeatureId`、GeoJSON `feature.id` 或行号识别要素，按此顺序取值。相同 ID 的要素共享状态。每项更新替换该 ID 的覆盖值，可指定 `color` 和 `visible`，传入 `null` 恢复默认样式。`visible: false` 同时影响渲染和拾取。覆盖值属于当前图层实例，替换数据后可按需重新应用。
+
+```typescript
+map.setFeatureStates(&#39;areas&#39;, new Map([
+  [&#39;selected&#39;, { color: &#39;#00aaff&#39; }],
+  [&#39;excluded&#39;, { visible: false }],
+]));
+```
+
 ### `removeLayer`
 
 `map.removeLayer(id: string): boolean`
@@ -280,7 +303,7 @@ const removed = map.removeLayer(&#39;places&#39;);
 
 `map.pick(pixel: [number, number]): PickInfo | null`
 
-使用相对于画布左上角的物理像素，从叠放顶层向下找首个可见、可拾取且位于遮罩范围内的命中。`PickInfo` 包含 `layer`、`featureIndex`、`x`、`y` 和可能为 `null` 的 `properties`。无命中时返回 `null`。
+使用相对于画布左上角的物理像素，从叠放顶层向下找首个可见、可拾取且位于遮罩范围内的命中。`PickInfo` 包含 `layer`、`featureIndex`、`x`、`y` 和可能为 `null` 的 `properties`。图层提供要素标识时还返回 `featureId`。无命中时返回 `null`。
 
 ```typescript
 await map.addLayer({ id: &#39;pickable-places&#39;, type: &#39;point&#39;, data: points, pickable: true });
@@ -359,7 +382,7 @@ await map.addLayer(layer);
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#map-上的图层方法">Map 上的图层方法</a><a href="#addlayer" class="docs-toc-nested">addLayer</a><a href="#getlayer" class="docs-toc-nested">getLayer</a><a href="#updatelayer" class="docs-toc-nested">updateLayer</a><a href="#setdata" class="docs-toc-nested">setData</a><a href="#removelayer" class="docs-toc-nested">removeLayer</a><a href="#pick" class="docs-toc-nested">pick</a><a href="#从-type-查找选项">从 type 查找选项</a><a href="#layerdisplayoptions" class="docs-toc-nested">LayerDisplayOptions</a><a href="#accessorvalue" class="docs-toc-nested">AccessorValue</a><a href="#layerspec" class="docs-toc-nested">LayerSpec</a><a href="#自定义图层">自定义图层</a>
+        <a href="#map-上的图层方法">Map 上的图层方法</a><a href="#addlayer" class="docs-toc-nested">addLayer</a><a href="#getlayer" class="docs-toc-nested">getLayer</a><a href="#updatelayer" class="docs-toc-nested">updateLayer</a><a href="#setdata" class="docs-toc-nested">setData</a><a href="#setfeaturestates" class="docs-toc-nested">setFeatureStates</a><a href="#removelayer" class="docs-toc-nested">removeLayer</a><a href="#pick" class="docs-toc-nested">pick</a><a href="#从-type-查找选项">从 type 查找选项</a><a href="#layerdisplayoptions" class="docs-toc-nested">LayerDisplayOptions</a><a href="#accessorvalue" class="docs-toc-nested">AccessorValue</a><a href="#layerspec" class="docs-toc-nested">LayerSpec</a><a href="#自定义图层">自定义图层</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>

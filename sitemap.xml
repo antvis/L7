@@ -87,6 +87,7 @@
   <url><loc>https://l7.antv.vision/examples/hexbin-earthquakes/</loc></url>
   <url><loc>https://l7.antv.vision/examples/icon-airport-atlas/</loc></url>
   <url><loc>https://l7.antv.vision/examples/icon-airport-symbols/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/icon-text-airports/</loc></url>
   <url><loc>https://l7.antv.vision/examples/json-row-data/</loc></url>
   <url><loc>https://l7.antv.vision/examples/layer-class-point/</loc></url>
   <url><loc>https://l7.antv.vision/examples/layer-class-trips/</loc></url>
@@ -139,6 +140,7 @@
   <url><loc>https://l7.antv.vision/examples/scale-metric/</loc></url>
   <url><loc>https://l7.antv.vision/examples/scale-switch-unit/</loc></url>
   <url><loc>https://l7.antv.vision/examples/scale-vertical/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/scene-administrative-divisions/</loc></url>
   <url><loc>https://l7.antv.vision/examples/scene-china-migration-glow/</loc></url>
   <url><loc>https://l7.antv.vision/examples/scene-germany-fuel-prices/</loc></url>
   <url><loc>https://l7.antv.vision/examples/scene-hangzhou-districts/</loc></url>
@@ -257,6 +259,7 @@
   <url><loc>https://l7.antv.vision/zh/examples/hexbin-earthquakes/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/icon-airport-atlas/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/icon-airport-symbols/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/icon-text-airports/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/json-row-data/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/layer-class-point/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/layer-class-trips/</loc></url>
@@ -309,6 +312,7 @@
   <url><loc>https://l7.antv.vision/zh/examples/scale-metric/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/scale-switch-unit/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/scale-vertical/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/scene-administrative-divisions/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/scene-china-migration-glow/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/scene-germany-fuel-prices/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/scene-hangzhou-districts/</loc></url>

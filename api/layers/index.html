@@ -85,7 +85,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">Use <code>Map</code> to add, update, remove, and pick layers. The examples use <code>map</code> and the point collection from the <a href="/documentation/quickstart/">quick start</a>, called <code>points</code> below.</p>
       <details class="docs-inline-toc">
         <summary>On this page</summary>
-        <nav aria-label="On this page"><a href="#map-methods-for-layers">Map methods for layers</a><a href="#addlayer" class="docs-toc-nested">addLayer</a><a href="#getlayer" class="docs-toc-nested">getLayer</a><a href="#updatelayer" class="docs-toc-nested">updateLayer</a><a href="#setdata" class="docs-toc-nested">setData</a><a href="#removelayer" class="docs-toc-nested">removeLayer</a><a href="#pick" class="docs-toc-nested">pick</a><a href="#find-options-by-type">Find options by type</a><a href="#layerdisplayoptions" class="docs-toc-nested">LayerDisplayOptions</a><a href="#accessorvalue" class="docs-toc-nested">AccessorValue</a><a href="#layerspec" class="docs-toc-nested">LayerSpec</a><a href="#custom-layers">Custom layers</a></nav>
+        <nav aria-label="On this page"><a href="#map-methods-for-layers">Map methods for layers</a><a href="#addlayer" class="docs-toc-nested">addLayer</a><a href="#getlayer" class="docs-toc-nested">getLayer</a><a href="#updatelayer" class="docs-toc-nested">updateLayer</a><a href="#setdata" class="docs-toc-nested">setData</a><a href="#setfeaturestates" class="docs-toc-nested">setFeatureStates</a><a href="#removelayer" class="docs-toc-nested">removeLayer</a><a href="#pick" class="docs-toc-nested">pick</a><a href="#find-options-by-type">Find options by type</a><a href="#layerdisplayoptions" class="docs-toc-nested">LayerDisplayOptions</a><a href="#accessorvalue" class="docs-toc-nested">AccessorValue</a><a href="#layerspec" class="docs-toc-nested">LayerSpec</a><a href="#custom-layers">Custom layers</a></nav>
       </details>
       <article class="docs-prose"><h2 id="map-methods-for-layers"><a class="docs-heading-link" href="#map-methods-for-layers">Map methods for layers</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
@@ -111,6 +111,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Replaces layer data</td>
 </tr>
 <tr>
+<td><a href="#setfeaturestates"><code>setFeatureStates</code></a></td>
+<td>Overrides feature color or visibility in a batch</td>
+</tr>
+<tr>
 <td><a href="#removelayer"><code>removeLayer</code></a></td>
 <td>Removes a layer</td>
 </tr>
@@ -127,7 +131,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <p>Shallow-merges config while retaining <code>id</code> and <code>type</code>. Supply complete replacement values for nested fields. It generally builds a new layer, then replaces the old instance in place after success. Display-only updates to <code>zIndex</code>, <code>minVisibleZoom</code>, and <code>maxVisibleZoom</code> update in place for both config-based and custom layers. The Promise rejects if the ID is missing or the update fails.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> layer</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, { getRadius: </span><span style="color:#005CC5">12</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="setdata"><a class="docs-heading-link" href="#setdata"><code>setData</code></a></h3><p><code>map.setData(id: string, data: LayerDataInput): Promise&lt;Layer&gt;</code></p>
 <p>Replaces <code>data</code> on a configuration-based layer and returns the updated layer. The input depends on the layer type. For example, point layers accept <code>DataInput</code> and vector tiles use a URL template. Use <code>updateLayer(id, { image })</code> to replace bitmap imagery.</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="removelayer"><a class="docs-heading-link" href="#removelayer"><code>removeLayer</code></a></h3><p><code>map.removeLayer(id: string): boolean</code></p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="setfeaturestates"><a class="docs-heading-link" href="#setfeaturestates"><code>setFeatureStates</code></a></h3><p><code>map.setFeatureStates(layerId: string, updates: ReadonlyMap&lt;FeatureId, FeatureState | null&gt;): void</code></p>
+<p>Applies to <code>polygon</code>, <code>line</code>, and <code>arc</code> layers. The layer looks up IDs using <code>getFeatureId</code>, then the GeoJSON <code>feature.id</code>, then the row index. Features with the same ID share state. Each entry replaces the override for its ID and accepts <code>color</code> and <code>visible</code>. Pass <code>null</code> to restore the base style. Hidden features are skipped during rendering and picking. Overrides belong to the current layer instance and can be reapplied after replacing its data.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setFeatureStates</span><span style="color:#24292E">(</span><span style="color:#032F62">'areas'</span><span style="color:#24292E">, </span><span style="color:#D73A49">new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">([</span></span>
+<span class="line"><span style="color:#24292E">  [</span><span style="color:#032F62">'selected'</span><span style="color:#24292E">, { color: </span><span style="color:#032F62">'#00aaff'</span><span style="color:#24292E"> }],</span></span>
+<span class="line"><span style="color:#24292E">  [</span><span style="color:#032F62">'excluded'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> }],</span></span>
+<span class="line"><span style="color:#24292E">]));</span></span></code></pre></div><h3 id="removelayer"><a class="docs-heading-link" href="#removelayer"><code>removeLayer</code></a></h3><p><code>map.removeLayer(id: string): boolean</code></p>
 <p>Removes and destroys the layer by ID. Returns <code>true</code> when it was present and <code>false</code> when the ID is absent.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> removed</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">removeLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="pick"><a class="docs-heading-link" href="#pick"><code>pick</code></a></h3><p><code>map.pick(pixel: [number, number]): PickInfo | null</code></p>
 <p>Uses physical pixels relative to the top-left of the canvas. Searches the stack from top to bottom for the first visible, pickable hit allowed by the mask. <code>PickInfo</code> contains <code>layer</code>, <code>featureIndex</code>, <code>x</code>, <code>y</code>, and nullable <code>properties</code>. Returns <code>null</code> if nothing is hit.</p>
@@ -223,6 +232,7 @@ Use `Map` to add, update, remove, and pick layers. The examples use `map` and th
 | [`getLayer`](#getlayer) | Looks up a layer by ID |
 | [`updateLayer`](#updatelayer) | Updates layer configuration |
 | [`setData`](#setdata) | Replaces layer data |
+| [`setFeatureStates`](#setfeaturestates) | Overrides feature color or visibility in a batch |
 | [`removeLayer`](#removelayer) | Removes a layer |
 | [`pick`](#pick) | Picks a feature at a canvas pixel |
 
@@ -264,6 +274,19 @@ Replaces `data` on a configuration-based layer and returns the updated layer. Th
 
 ```typescript
 await map.setData(&#39;places&#39;, &#39;/example-data/cities.geojson&#39;);
+```
+
+### `setFeatureStates`
+
+`map.setFeatureStates(layerId: string, updates: ReadonlyMap&lt;FeatureId, FeatureState | null&gt;): void`
+
+Applies to `polygon`, `line`, and `arc` layers. The layer looks up IDs using `getFeatureId`, then the GeoJSON `feature.id`, then the row index. Features with the same ID share state. Each entry replaces the override for its ID and accepts `color` and `visible`. Pass `null` to restore the base style. Hidden features are skipped during rendering and picking. Overrides belong to the current layer instance and can be reapplied after replacing its data.
+
+```typescript
+map.setFeatureStates(&#39;areas&#39;, new Map([
+  [&#39;selected&#39;, { color: &#39;#00aaff&#39; }],
+  [&#39;excluded&#39;, { visible: false }],
+]));
 ```
 
 ### `removeLayer`
@@ -359,7 +382,7 @@ await map.addLayer(layer);
     <aside class="docs-toc">
       <nav aria-label="On this page">
         <p><span aria-hidden="true">≡</span> On this page</p>
-        <a href="#map-methods-for-layers">Map methods for layers</a><a href="#addlayer" class="docs-toc-nested">addLayer</a><a href="#getlayer" class="docs-toc-nested">getLayer</a><a href="#updatelayer" class="docs-toc-nested">updateLayer</a><a href="#setdata" class="docs-toc-nested">setData</a><a href="#removelayer" class="docs-toc-nested">removeLayer</a><a href="#pick" class="docs-toc-nested">pick</a><a href="#find-options-by-type">Find options by type</a><a href="#layerdisplayoptions" class="docs-toc-nested">LayerDisplayOptions</a><a href="#accessorvalue" class="docs-toc-nested">AccessorValue</a><a href="#layerspec" class="docs-toc-nested">LayerSpec</a><a href="#custom-layers">Custom layers</a>
+        <a href="#map-methods-for-layers">Map methods for layers</a><a href="#addlayer" class="docs-toc-nested">addLayer</a><a href="#getlayer" class="docs-toc-nested">getLayer</a><a href="#updatelayer" class="docs-toc-nested">updateLayer</a><a href="#setdata" class="docs-toc-nested">setData</a><a href="#setfeaturestates" class="docs-toc-nested">setFeatureStates</a><a href="#removelayer" class="docs-toc-nested">removeLayer</a><a href="#pick" class="docs-toc-nested">pick</a><a href="#find-options-by-type">Find options by type</a><a href="#layerdisplayoptions" class="docs-toc-nested">LayerDisplayOptions</a><a href="#accessorvalue" class="docs-toc-nested">AccessorValue</a><a href="#layerspec" class="docs-toc-nested">LayerSpec</a><a href="#custom-layers">Custom layers</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
     </aside>

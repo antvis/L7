@@ -131,6 +131,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Required. <code>DataInput</code> with points.</td>
 </tr>
 <tr>
+<td><code>shape</code></td>
+<td><code>circle</code>, <code>square</code>, or <code>diamond</code>. Defaults to <code>circle</code>.</td>
+</tr>
+<tr>
 <td><code>getRadius</code></td>
 <td>Radius in CSS pixels. Defaults to 5.</td>
 </tr>
@@ -174,10 +178,18 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td><code>getDashArray</code></td>
-<td>Layer-wide <code>[dash length, gap length]</code> in CSS pixels. Both values must be finite and positive. Defaults to a solid line.</td>
+<td>Constant or per-feature <code>[dash length, gap length]</code> in CSS pixels. Both lengths must be finite and positive. Use <code>null</code> for a solid feature. Defaults to solid.</td>
+</tr>
+<tr>
+<td><code>lineCap</code></td>
+<td>Path endpoint shape. <code>butt</code> (default), <code>square</code>, or <code>round</code>.</td>
+</tr>
+<tr>
+<td><code>lineJoin</code></td>
+<td>Path corner shape. <code>miter</code> (default, length bounded), <code>bevel</code>, or <code>round</code>.</td>
 </tr>
 </tbody></table>
-</div><p>Paths use butt caps and bounded miter joins. The dash pattern continues across bends and restarts at the start of each path in a <code>MultiLineString</code>. Picking a dashed line hits only the drawn parts.</p>
+</div><p>The dash pattern continues across bends and restarts at the start of each path in a <code>MultiLineString</code>. Caps apply to path endpoints. Picking a dashed line hits only the drawn parts.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'line-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'line'</span><span style="color:#24292E">,</span></span>
@@ -208,6 +220,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>getDashArray</code></td>
 <td>Same as <a href="#line"><code>line</code></a>. Defaults to a solid line.</td>
 </tr>
+<tr>
+<td><code>lineCap</code>, <code>lineJoin</code></td>
+<td>Same as <a href="#line"><code>line</code></a>.</td>
+</tr>
 </tbody></table>
 </div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'arc-example'</span><span style="color:#24292E">,</span></span>
@@ -228,6 +244,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td><code>getFillColor</code></td>
 <td>Fill color. Defaults to <code>#1890ff</code>.</td>
+</tr>
+<tr>
+<td><code>getStrokeWidth</code>, <code>getStrokeColor</code></td>
+<td>Outline width in CSS pixels and color for flat polygons, including holes. Defaults to width 0 and black.</td>
+</tr>
+<tr>
+<td><code>fillPattern</code>, <code>patternSize</code></td>
+<td>Image URL and optional repeat size <code>[width, height]</code> in CSS pixels for flat polygons. Defaults to the image dimensions. The pattern repeats in screen space and uses <code>getFillColor</code> as a tint when supplied.</td>
 </tr>
 <tr>
 <td><code>getElevation</code></td>
@@ -291,6 +315,18 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>getRotation</code></td>
 <td>Clockwise rotation in degrees about the anchor. Defaults to 0.</td>
 </tr>
+<tr>
+<td><code>collision</code></td>
+<td>Hide overlapping icons in this layer. Defaults to <code>false</code>.</td>
+</tr>
+<tr>
+<td><code>collisionGroup</code></td>
+<td>Share collision placement with icon and text layers using the same name. Enables collision.</td>
+</tr>
+<tr>
+<td><code>getPriority</code></td>
+<td>Higher values place first. Defaults to 0. Ties follow layer and feature order.</td>
+</tr>
 </tbody></table>
 </div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'icon-example'</span><span style="color:#24292E">,</span></span>
@@ -307,7 +343,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </thead>
 <tbody><tr>
 <td><code>data</code></td>
-<td>Required. <code>Point</code>.</td>
+<td>Required. <code>Point</code> or <code>MultiPoint</code> for point placement. <code>LineString</code> or <code>MultiLineString</code> for line placement.</td>
+</tr>
+<tr>
+<td><code>placement</code></td>
+<td><code>point</code> (default) or <code>line</code>. Line placement follows the longest visible path section and hides labels that do not fit.</td>
 </tr>
 <tr>
 <td><code>getText</code></td>
@@ -341,8 +381,30 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>getOffset</code></td>
 <td><code>[x, y]</code> offset in CSS pixels. Positive values move right and down. Defaults to <code>[0, 0]</code>.</td>
 </tr>
+<tr>
+<td><code>collision</code></td>
+<td>Hides overlapping labels within the layer. Defaults to <code>false</code>.</td>
+</tr>
+<tr>
+<td><code>maxWidth</code>, <code>lineHeight</code></td>
+<td>Point labels preserve newlines. A maximum width in CSS pixels enables wrapping. Baseline spacing defaults to 1.2 times the font size.</td>
+</tr>
+<tr>
+<td><code>anchorCandidates</code></td>
+<td>Extra normalized anchors for point labels, tried in order after the primary anchor collides. Enables collision.</td>
+</tr>
+<tr>
+<td><code>collisionGroup</code></td>
+<td>Share placement with icon and text layers using the same name. Enables collision.</td>
+</tr>
+<tr>
+<td><code>getPriority</code></td>
+<td>Higher values place first when collision is enabled. Defaults to <code>0</code>. Ties follow data order.</td>
+</tr>
 </tbody></table>
-</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+</div><p>Symbols in the same collision group with the same GeoJSON feature ID and point coordinates are placed as a unit. The pair uses the highest priority among its symbols. See <a href="/examples/icon-text-airports/">Airport icons and codes</a>.</p>
+<p>Line placement centers one line of text along the path. The vertical anchor sets its baseline relative to the path. Offsets follow the local path direction.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'text-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'text'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
@@ -942,6 +1004,7 @@ See the [vectors and labels guide](/documentation/layers/vector/).
 | Field | Constraints and default |
 | --- | --- |
 | `data` | Required. `DataInput` with points. |
+| `shape` | `circle`, `square`, or `diamond`. Defaults to `circle`. |
 | `getRadius` | Radius in CSS pixels. Defaults to 5. |
 | `getFillColor` | Fill color. Defaults to `#3873d9`. |
 | `getStrokeWidth` | Inset stroke width in CSS pixels. Defaults to 0. |
@@ -965,9 +1028,11 @@ await map.addLayer({
 | `data` | Required. `LineString` or `MultiLineString`. |
 | `getWidth` | Line width in CSS pixels. Defaults to 1. |
 | `getColor` | Line color. Defaults to `#1890ff`. |
-| `getDashArray` | Layer-wide `[dash length, gap length]` in CSS pixels. Both values must be finite and positive. Defaults to a solid line. |
+| `getDashArray` | Constant or per-feature `[dash length, gap length]` in CSS pixels. Both lengths must be finite and positive. Use `null` for a solid feature. Defaults to solid. |
+| `lineCap` | Path endpoint shape. `butt` (default), `square`, or `round`. |
+| `lineJoin` | Path corner shape. `miter` (default, length bounded), `bevel`, or `round`. |
 
-Paths use butt caps and bounded miter joins. The dash pattern continues across bends and restarts at the start of each path in a `MultiLineString`. Picking a dashed line hits only the drawn parts.
+The dash pattern continues across bends and restarts at the start of each path in a `MultiLineString`. Caps apply to path endpoints. Picking a dashed line hits only the drawn parts.
 
 ```typescript
 await map.addLayer({
@@ -989,6 +1054,7 @@ await map.addLayer({
 | `getWidth` | Same as [`line`](#line). Defaults to 1 CSS pixel. |
 | `getColor` | Same as [`line`](#line). Defaults to `#1890ff`. |
 | `getDashArray` | Same as [`line`](#line). Defaults to a solid line. |
+| `lineCap`, `lineJoin` | Same as [`line`](#line). |
 
 ```typescript
 await map.addLayer({
@@ -1006,6 +1072,8 @@ await map.addLayer({
 | --- | --- |
 | `data` | Required. `Polygon` or `MultiPolygon`. |
 | `getFillColor` | Fill color. Defaults to `#1890ff`. |
+| `getStrokeWidth`, `getStrokeColor` | Outline width in CSS pixels and color for flat polygons, including holes. Defaults to width 0 and black. |
+| `fillPattern`, `patternSize` | Image URL and optional repeat size `[width, height]` in CSS pixels for flat polygons. Defaults to the image dimensions. The pattern repeats in screen space and uses `getFillColor` as a tint when supplied. |
 | `getElevation` | Extrusion height in meters. Defaults to 0. |
 | `extruded` | Whether to draw tops and walls. Enabled by default when `getElevation` is specified. |
 
@@ -1034,6 +1102,9 @@ await map.addLayer({
 | `getAnchor` | Normalized `[x, y]` anchor from `[0, 0]` at the top left to `[1, 1]` at the bottom right. Defaults to the atlas anchor, or the center for a single image. |
 | `getOffset` | `[x, y]` offset in CSS pixels. Positive values move right and down. Defaults to `[0, 0]`. |
 | `getRotation` | Clockwise rotation in degrees about the anchor. Defaults to 0. |
+| `collision` | Hide overlapping icons in this layer. Defaults to `false`. |
+| `collisionGroup` | Share collision placement with icon and text layers using the same name. Enables collision. |
+| `getPriority` | Higher values place first. Defaults to 0. Ties follow layer and feature order. |
 
 ```typescript
 await map.addLayer({
@@ -1050,7 +1121,8 @@ await map.addLayer({
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. `Point`. |
+| `data` | Required. `Point` or `MultiPoint` for point placement. `LineString` or `MultiLineString` for line placement. |
+| `placement` | `point` (default) or `line`. Line placement follows the longest visible path section and hides labels that do not fit. |
 | `getText` | Required. Supplies the label string. |
 | `getSize` | Font size. Defaults to 14 CSS pixels. |
 | `fontFamily` | Font family. Defaults to `sans-serif`. |
@@ -1059,6 +1131,15 @@ await map.addLayer({
 | `outlineColor` | Outline color. Defaults to transparent. |
 | `getAnchor` | Normalized `[x, y]` anchor for the label. `[0, 0]` aligns its top left to the point and `[0.5, 0.5]` centers it by default. |
 | `getOffset` | `[x, y]` offset in CSS pixels. Positive values move right and down. Defaults to `[0, 0]`. |
+| `collision` | Hides overlapping labels within the layer. Defaults to `false`. |
+| `maxWidth`, `lineHeight` | Point labels preserve newlines. A maximum width in CSS pixels enables wrapping. Baseline spacing defaults to 1.2 times the font size. |
+| `anchorCandidates` | Extra normalized anchors for point labels, tried in order after the primary anchor collides. Enables collision. |
+| `collisionGroup` | Share placement with icon and text layers using the same name. Enables collision. |
+| `getPriority` | Higher values place first when collision is enabled. Defaults to `0`. Ties follow data order. |
+
+Symbols in the same collision group with the same GeoJSON feature ID and point coordinates are placed as a unit. The pair uses the highest priority among its symbols. See [Airport icons and codes](/examples/icon-text-airports/).
+
+Line placement centers one line of text along the path. The vertical anchor sets its baseline relative to the path. Offsets follow the local path direction.
 
 ```typescript
 await map.addLayer({
