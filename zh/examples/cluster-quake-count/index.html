@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -339,8 +339,8 @@ await map.addLayer({
   type: &#39;cluster&#39;,
   data: &#39;/example-data/earthquakes.geojson&#39;,
   clusterRadiusPixels: 34,
-  getRadius: ({ properties }) =&gt; (properties.isCluster ? 6 + Math.sqrt(properties.pointCount) : 3),
-  getFillColor: ({ properties }) =&gt; (properties.isCluster ? &#39;#85e6bd&#39; : &#39;#ffcf7d&#39;),
+  radius: ({ properties }) =&gt; (properties.isCluster ? 6 + Math.sqrt(properties.pointCount) : 3),
+  fill: ({ properties }) =&gt; (properties.isCluster ? &#39;#85e6bd&#39; : &#39;#ffcf7d&#39;),
 
   onClick: ({ x, y, properties }) =&gt; {
     const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);

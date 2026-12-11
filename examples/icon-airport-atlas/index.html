@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -336,15 +336,15 @@ await map.addLayer({
   id: &#39;icon&#39;,
   type: &#39;icon&#39;,
   data: &#39;/example-data/airports.geojson&#39;,
-  iconAtlas: &#39;/example-data/transport-icons.png&#39;,
+  iconAtlasUrl: &#39;/example-data/transport-icons.png&#39;,
   iconMapping: {
     &#39;Major airport&#39;: { x: 0, y: 0, width: 64, height: 64 },
     &#39;Regional airport&#39;: { x: 64, y: 0, width: 64, height: 64 },
   },
-  getIcon: { field: &#39;kind&#39; },
-  getSize: ({ properties }) =&gt; (properties.kind === &#39;Major airport&#39; ? 20 : 10),
-  getColor: ({ properties }) =&gt; (properties.kind === &#39;Major airport&#39; ? &#39;#ffd293&#39; : &#39;#9bdbc8&#39;),
-  getRotation: ({ properties }) =&gt; (properties.kind === &#39;Major airport&#39; ? 30 : 0),
+  iconKey: { field: &#39;kind&#39; },
+  height: ({ properties }) =&gt; (properties.kind === &#39;Major airport&#39; ? 20 : 10),
+  tint: ({ properties }) =&gt; (properties.kind === &#39;Major airport&#39; ? &#39;#ffd293&#39; : &#39;#9bdbc8&#39;),
+  rotation: ({ properties }) =&gt; (properties.kind === &#39;Major airport&#39; ? 30 : 0),
 });
 </code></pre>
             </div>

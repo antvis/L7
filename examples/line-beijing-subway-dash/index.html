@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -337,9 +337,9 @@ await map.addLayer({
   id: &#39;subway-lines&#39;,
   type: &#39;line&#39;,
   data: &#39;https://gw.alipayobjects.com/os/basement_prod/0d2f0113-f48b-4db9-8adc-a3937243d5a3.json&#39;,
-  getWidth: 1.5,
-  getDashArray: [5, 5],
-  getColor: {
+  strokeWidth: 1.5,
+  strokeDasharray: [5, 5],
+  stroke: {
     field: &#39;标准名称&#39;,
     scale: { type: &#39;ordinal&#39;, range: [&#39;#5B8FF9&#39;, &#39;#5CCEA1&#39;, &#39;#F6BD16&#39;] },
   },

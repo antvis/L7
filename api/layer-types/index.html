@@ -87,7 +87,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <summary>On this page</summary>
         <nav aria-label="On this page"><a href="#shared-options">Shared options</a><a href="#vectors-and-labels">Vectors and labels</a><a href="#point" class="docs-toc-nested">point</a><a href="#line" class="docs-toc-nested">line</a><a href="#arc" class="docs-toc-nested">arc</a><a href="#polygon" class="docs-toc-nested">polygon</a><a href="#icon" class="docs-toc-nested">icon</a><a href="#text" class="docs-toc-nested">text</a><a href="#mask" class="docs-toc-nested">mask</a><a href="#spatial-aggregation">Spatial aggregation</a><a href="#heatmap" class="docs-toc-nested">heatmap</a><a href="#grid" class="docs-toc-nested">grid</a><a href="#hexagon" class="docs-toc-nested">hexagon</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#imagery-and-tiles">Imagery and tiles</a><a href="#bitmap" class="docs-toc-nested">bitmap</a><a href="#raster-tile" class="docs-toc-nested">raster-tile</a><a href="#mvt" class="docs-toc-nested">mvt</a><a href="#cog" class="docs-toc-nested">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#3d-layers">3D layers</a><a href="#column" class="docs-toc-nested">column</a><a href="#terrain" class="docs-toc-nested">terrain</a><a href="#terrain-tile" class="docs-toc-nested">terrain-tile</a><a href="#model" class="docs-toc-nested">model</a><a href="#point-cloud" class="docs-toc-nested">point-cloud</a><a href="#trips-and-wind">Trips and wind</a><a href="#trips" class="docs-toc-nested">trips</a><a href="#wind" class="docs-toc-nested">wind</a></nav>
       </details>
-      <article class="docs-prose"><h2 id="shared-options"><a class="docs-heading-link" href="#shared-options">Shared options</a></h2><p><code>id</code> and <code>type</code> are required. <code>opacity</code> ranges from 0 to 1 and defaults to 1. <code>visible</code> defaults to <code>true</code>. See <a href="/api/layers/#layerdisplayoptions">display options</a> for <code>zIndex</code>, <code>minVisibleZoom</code>, and <code>maxVisibleZoom</code>. Pickable layers accept <code>pickable</code>, <code>onClick</code>, and <code>onHover</code>. See <a href="/api/layers/#accessorvalue">data-driven options</a> for <code>get*</code> styling fields.</p>
+      <article class="docs-prose"><h2 id="shared-options"><a class="docs-heading-link" href="#shared-options">Shared options</a></h2><p><code>id</code> and <code>type</code> are required. <code>opacity</code> ranges from 0 to 1 and defaults to 1. <code>visible</code> defaults to <code>true</code>. See <a href="/api/layers/#layerdisplayoptions">display options</a> for <code>zIndex</code>, <code>minVisibleZoom</code>, and <code>maxVisibleZoom</code>. Pickable layers accept <code>pickable</code>, <code>onClick</code>, and <code>onHover</code>. See <a href="/api/layers/#accessorvalue">data-driven options</a> for fields that support mappings.</p>
 <p>The snippets use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>. For examples under <code>/example-data/</code>, put the <a href="/examples/">sample files</a> in your app’s static asset directory and move the camera to the data. Replace tile URL templates with your own service.</p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -135,19 +135,19 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>circle</code>, <code>square</code>, or <code>diamond</code>. Defaults to <code>circle</code>.</td>
 </tr>
 <tr>
-<td><code>getRadius</code></td>
+<td><code>radius</code></td>
 <td>Radius in CSS pixels. Defaults to 5.</td>
 </tr>
 <tr>
-<td><code>getFillColor</code></td>
+<td><code>fill</code></td>
 <td>Fill color. Defaults to <code>#3873d9</code>.</td>
 </tr>
 <tr>
-<td><code>getStrokeWidth</code></td>
+<td><code>strokeWidth</code></td>
 <td>Inset stroke width in CSS pixels. Defaults to 0.</td>
 </tr>
 <tr>
-<td><code>getStrokeColor</code></td>
+<td><code>stroke</code></td>
 <td>Stroke color. Defaults to black.</td>
 </tr>
 </tbody></table>
@@ -155,7 +155,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getRadius: </span><span style="color:#005CC5">6</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  radius: </span><span style="color:#005CC5">6</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="line"><a class="docs-heading-link" href="#line"><code>line</code></a></h3><p><code>LineLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -169,23 +169,23 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Required. <code>LineString</code> or <code>MultiLineString</code>.</td>
 </tr>
 <tr>
-<td><code>getWidth</code></td>
+<td><code>strokeWidth</code></td>
 <td>Line width in CSS pixels. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>getColor</code></td>
+<td><code>stroke</code></td>
 <td>Line color. Defaults to <code>#1890ff</code>.</td>
 </tr>
 <tr>
-<td><code>getDashArray</code></td>
+<td><code>strokeDasharray</code></td>
 <td>Constant or per-feature <code>[dash length, gap length]</code> in CSS pixels. Both lengths must be finite and positive. Use <code>null</code> for a solid feature. Defaults to solid.</td>
 </tr>
 <tr>
-<td><code>lineCap</code></td>
+<td><code>strokeLinecap</code></td>
 <td>Path endpoint shape. <code>butt</code> (default), <code>square</code>, or <code>round</code>.</td>
 </tr>
 <tr>
-<td><code>lineJoin</code></td>
+<td><code>strokeLinejoin</code></td>
 <td>Path corner shape. <code>miter</code> (default, length bounded), <code>bevel</code>, or <code>round</code>.</td>
 </tr>
 </tbody></table>
@@ -194,8 +194,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'line-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'line'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/rivers.geojson'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getWidth: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getDashArray: [</span><span style="color:#005CC5">5</span><span style="color:#24292E">, </span><span style="color:#005CC5">5</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">  strokeWidth: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  strokeDasharray: [</span><span style="color:#005CC5">5</span><span style="color:#24292E">, </span><span style="color:#005CC5">5</span><span style="color:#24292E">],</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="arc"><a class="docs-heading-link" href="#arc"><code>arc</code></a></h3><p><code>ArcLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -209,19 +209,19 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Required. <code>LineString</code> or <code>MultiLineString</code>. Consecutive points are joined along great circles.</td>
 </tr>
 <tr>
-<td><code>getWidth</code></td>
+<td><code>strokeWidth</code></td>
 <td>Same as <a href="#line"><code>line</code></a>. Defaults to 1 CSS pixel.</td>
 </tr>
 <tr>
-<td><code>getColor</code></td>
+<td><code>stroke</code></td>
 <td>Same as <a href="#line"><code>line</code></a>. Defaults to <code>#1890ff</code>.</td>
 </tr>
 <tr>
-<td><code>getDashArray</code></td>
+<td><code>strokeDasharray</code></td>
 <td>Same as <a href="#line"><code>line</code></a>. Defaults to a solid line.</td>
 </tr>
 <tr>
-<td><code>lineCap</code>, <code>lineJoin</code></td>
+<td><code>strokeLinecap</code>, <code>strokeLinejoin</code></td>
 <td>Same as <a href="#line"><code>line</code></a>.</td>
 </tr>
 </tbody></table>
@@ -242,31 +242,31 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Required. <code>Polygon</code> or <code>MultiPolygon</code>.</td>
 </tr>
 <tr>
-<td><code>getFillColor</code></td>
+<td><code>fill</code></td>
 <td>Fill color. Defaults to <code>#1890ff</code>.</td>
 </tr>
 <tr>
-<td><code>getStrokeWidth</code>, <code>getStrokeColor</code></td>
+<td><code>strokeWidth</code>, <code>stroke</code></td>
 <td>Outline width in CSS pixels and color for flat polygons, including holes. Defaults to width 0 and black.</td>
 </tr>
 <tr>
-<td><code>fillPattern</code>, <code>patternSize</code></td>
-<td>Image URL and optional repeat size <code>[width, height]</code> in CSS pixels for flat polygons. Defaults to the image dimensions. The pattern repeats in screen space and uses <code>getFillColor</code> as a tint when supplied.</td>
+<td><code>fillPatternUrl</code>, <code>fillPatternSize</code></td>
+<td>Image URL and optional repeat size <code>[width, height]</code> in CSS pixels for flat polygons. Defaults to the image dimensions. The pattern repeats in screen space and uses <code>fill</code> as a tint when supplied.</td>
 </tr>
 <tr>
-<td><code>getElevation</code></td>
+<td><code>heightMeters</code></td>
 <td>Extrusion height in meters. Defaults to 0.</td>
 </tr>
 <tr>
 <td><code>extruded</code></td>
-<td>Whether to draw tops and walls. Enabled by default when <code>getElevation</code> is specified.</td>
+<td>Whether to draw tops and walls. Enabled by default when <code>heightMeters</code> is specified.</td>
 </tr>
 </tbody></table>
 </div><div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'polygon-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'polygon'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/countries.geojson'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getFillColor: </span><span style="color:#032F62">'#65a98d'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#65a98d'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="icon"><a class="docs-heading-link" href="#icon"><code>icon</code></a></h3><p><code>IconLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -281,10 +281,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td><code>iconUrl</code></td>
-<td>Single-icon URL. Use either this or <code>iconAtlas</code>.</td>
+<td>Single-icon URL. Use either this or <code>iconAtlasUrl</code>.</td>
 </tr>
 <tr>
-<td><code>iconAtlas</code></td>
+<td><code>iconAtlasUrl</code></td>
 <td>Sprite atlas URL. Requires a non-empty <code>iconMapping</code>.</td>
 </tr>
 <tr>
@@ -292,27 +292,27 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Each entry takes pixel values <code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, and optional <code>anchorX</code> and <code>anchorY</code>.</td>
 </tr>
 <tr>
-<td><code>getIcon</code></td>
+<td><code>iconKey</code></td>
 <td>Selects a mapping key. Defaults to the first entry.</td>
 </tr>
 <tr>
-<td><code>getSize</code></td>
+<td><code>height</code></td>
 <td>Icon height on screen. Defaults to 16 CSS pixels.</td>
 </tr>
 <tr>
-<td><code>getColor</code></td>
+<td><code>tint</code></td>
 <td>Multiplicative tint. Defaults to white.</td>
 </tr>
 <tr>
-<td><code>getAnchor</code></td>
+<td><code>anchor</code></td>
 <td>Normalized <code>[x, y]</code> anchor from <code>[0, 0]</code> at the top left to <code>[1, 1]</code> at the bottom right. Defaults to the atlas anchor, or the center for a single image.</td>
 </tr>
 <tr>
-<td><code>getOffset</code></td>
+<td><code>offset</code></td>
 <td><code>[x, y]</code> offset in CSS pixels. Positive values move right and down. Defaults to <code>[0, 0]</code>.</td>
 </tr>
 <tr>
-<td><code>getRotation</code></td>
+<td><code>rotation</code></td>
 <td>Clockwise rotation in degrees about the anchor. Defaults to 0.</td>
 </tr>
 <tr>
@@ -324,7 +324,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Share collision placement with icon and text layers using the same name. Enables collision.</td>
 </tr>
 <tr>
-<td><code>getPriority</code></td>
+<td><code>collisionPriority</code></td>
 <td>Higher values place first. Defaults to 0. Ties follow layer and feature order.</td>
 </tr>
 </tbody></table>
@@ -350,11 +350,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>point</code> (default) or <code>line</code>. Line placement follows the longest visible path section and hides labels that do not fit.</td>
 </tr>
 <tr>
-<td><code>getText</code></td>
+<td><code>text</code></td>
 <td>Required. Supplies the label string.</td>
 </tr>
 <tr>
-<td><code>getSize</code></td>
+<td><code>fontSize</code></td>
 <td>Font size. Defaults to 14 CSS pixels.</td>
 </tr>
 <tr>
@@ -366,19 +366,19 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Font weight. Defaults to <code>normal</code>.</td>
 </tr>
 <tr>
-<td><code>getColor</code></td>
+<td><code>fill</code></td>
 <td>Text color. Defaults to <code>#333333</code>.</td>
 </tr>
 <tr>
-<td><code>outlineColor</code></td>
+<td><code>haloColor</code></td>
 <td>Outline color. Defaults to transparent.</td>
 </tr>
 <tr>
-<td><code>getAnchor</code></td>
+<td><code>anchor</code></td>
 <td>Normalized <code>[x, y]</code> anchor for the label. <code>[0, 0]</code> aligns its top left to the point and <code>[0.5, 0.5]</code> centers it by default.</td>
 </tr>
 <tr>
-<td><code>getOffset</code></td>
+<td><code>offset</code></td>
 <td><code>[x, y]</code> offset in CSS pixels. Positive values move right and down. Defaults to <code>[0, 0]</code>.</td>
 </tr>
 <tr>
@@ -386,7 +386,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Hides overlapping labels within the layer. Defaults to <code>false</code>.</td>
 </tr>
 <tr>
-<td><code>maxWidth</code>, <code>lineHeight</code></td>
+<td><code>wrapWidth</code>, <code>lineHeight</code></td>
 <td>Point labels preserve newlines. A maximum width in CSS pixels enables wrapping. Baseline spacing defaults to 1.2 times the font size.</td>
 </tr>
 <tr>
@@ -398,7 +398,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Share placement with icon and text layers using the same name. Enables collision.</td>
 </tr>
 <tr>
-<td><code>getPriority</code></td>
+<td><code>collisionPriority</code></td>
 <td>Higher values place first when collision is enabled. Defaults to <code>0</code>. Ties follow data order.</td>
 </tr>
 </tbody></table>
@@ -408,7 +408,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'text-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'text'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getText: { field: </span><span style="color:#032F62">'name'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  text: { field: </span><span style="color:#032F62">'name'</span><span style="color:#24292E"> },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="mask"><a class="docs-heading-link" href="#mask"><code>mask</code></a></h3><p><code>MaskLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -422,7 +422,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Required. <code>Polygon</code> or <code>MultiPolygon</code>.</td>
 </tr>
 <tr>
-<td><code>targetIds</code></td>
+<td><code>targetLayerIds</code></td>
 <td>IDs of layers to clip. Omit to draw a veil outside the area.</td>
 </tr>
 <tr>
@@ -430,7 +430,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Keeps the <code>inside</code> (default) or <code>outside</code>.</td>
 </tr>
 <tr>
-<td><code>color</code></td>
+<td><code>overlayColor</code></td>
 <td>Veil color. Defaults to <code>#00000080</code>.</td>
 </tr>
 </tbody></table>
@@ -460,11 +460,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Density multiplier. Defaults to 0.05.</td>
 </tr>
 <tr>
-<td><code>getWeight</code></td>
+<td><code>weight</code></td>
 <td>Point weight. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>colorRange</code></td>
+<td><code>colorRamp</code></td>
 <td>Color ramp from low to high. Defaults to transparent through blue, cyan, green, yellow, and red.</td>
 </tr>
 </tbody></table>
@@ -490,11 +490,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Cell side in Mercator meters. Defaults to 50000.</td>
 </tr>
 <tr>
-<td><code>getWeight</code></td>
+<td><code>weight</code></td>
 <td>Input point weight. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>getFillColor</code></td>
+<td><code>fill</code></td>
 <td>Colors cells by <code>count</code> or <code>weightSum</code>. Defaults to <code>#1890ff</code>.</td>
 </tr>
 </tbody></table>
@@ -520,11 +520,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Circumscribed radius in Mercator meters. Defaults to 50000.</td>
 </tr>
 <tr>
-<td><code>getWeight</code></td>
+<td><code>weight</code></td>
 <td>Same as <a href="#grid"><code>grid</code></a>. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>getFillColor</code></td>
+<td><code>fill</code></td>
 <td>Same as <a href="#grid"><code>grid</code></a>. Defaults to <code>#1890ff</code>.</td>
 </tr>
 </tbody></table>
@@ -554,15 +554,15 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Minimum points per cluster. Defaults to 2.</td>
 </tr>
 <tr>
-<td><code>maxZoom</code></td>
+<td><code>maxClusterZoom</code></td>
 <td>Highest zoom for clustering. Defaults to 16.</td>
 </tr>
 <tr>
-<td><code>getRadius</code></td>
+<td><code>radius</code></td>
 <td>Point radius. Defaults to 5 CSS pixels. Can read <code>isCluster</code> or <code>pointCount</code>.</td>
 </tr>
 <tr>
-<td><code>getFillColor</code></td>
+<td><code>fill</code></td>
 <td>Fill color. Defaults to <code>#3873d9</code> and can read the same properties.</td>
 </tr>
 </tbody></table>
@@ -607,11 +607,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Required. An XYZ URL template with <code>{z}</code>, <code>{x}</code>, and <code>{y}</code>, or an array of templates.</td>
 </tr>
 <tr>
-<td><code>minZoom</code></td>
+<td><code>minTileZoom</code></td>
 <td>Minimum tile level. Defaults to 0. Tiles are skipped below this level.</td>
 </tr>
 <tr>
-<td><code>maxZoom</code></td>
+<td><code>maxTileZoom</code></td>
 <td>Maximum tile level. Defaults to 20. Its tiles can stay visible as the map zooms further in.</td>
 </tr>
 <tr>
@@ -640,11 +640,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>A source-layer name or array. Includes all by default.</td>
 </tr>
 <tr>
-<td><code>minZoom</code></td>
+<td><code>minTileZoom</code></td>
 <td>Minimum tile level. Defaults to 0.</td>
 </tr>
 <tr>
-<td><code>maxZoom</code></td>
+<td><code>maxTileZoom</code></td>
 <td>Maximum tile level. Defaults to 20.</td>
 </tr>
 <tr>
@@ -652,23 +652,23 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Tile cache size. Defaults to 64.</td>
 </tr>
 <tr>
-<td><code>getPointRadius</code></td>
+<td><code>pointRadius</code></td>
 <td>Point radius. Defaults to 3 CSS pixels.</td>
 </tr>
 <tr>
-<td><code>getPointColor</code></td>
+<td><code>pointFill</code></td>
 <td>Point color. Defaults to <code>#3873d9</code>.</td>
 </tr>
 <tr>
-<td><code>getLineWidth</code></td>
+<td><code>lineStrokeWidth</code></td>
 <td>Line width. Defaults to 1 CSS pixel.</td>
 </tr>
 <tr>
-<td><code>getLineColor</code></td>
+<td><code>lineStroke</code></td>
 <td>Line color. Defaults to <code>#667788</code>.</td>
 </tr>
 <tr>
-<td><code>getFillColor</code></td>
+<td><code>polygonFill</code></td>
 <td>Polygon fill. Defaults to <code>#6f8faf</code>.</td>
 </tr>
 </tbody></table>
@@ -677,7 +677,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getLineColor: </span><span style="color:#032F62">'#45748b'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  lineStroke: </span><span style="color:#032F62">'#45748b'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="cog"><a class="docs-heading-link" href="#cog"><code>cog</code></a></h3><p><code>CogLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -730,15 +730,15 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Required. <code>Point</code>.</td>
 </tr>
 <tr>
-<td><code>getElevation</code></td>
+<td><code>heightMeters</code></td>
 <td>Column height. Defaults to 100 meters.</td>
 </tr>
 <tr>
-<td><code>getRadius</code></td>
+<td><code>halfWidthMeters</code></td>
 <td>Column half-width. Defaults to 50 meters.</td>
 </tr>
 <tr>
-<td><code>getFillColor</code></td>
+<td><code>fill</code></td>
 <td>Fill color. Defaults to <code>#1890ff</code>.</td>
 </tr>
 </tbody></table>
@@ -746,7 +746,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'column-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'column'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getElevation: </span><span style="color:#005CC5">5000</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  heightMeters: </span><span style="color:#005CC5">5000</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="terrain"><a class="docs-heading-link" href="#terrain"><code>terrain</code></a></h3><p><code>TerrainLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -772,7 +772,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Texture URL or <code>TerrainImageData</code> with <code>width</code>, <code>height</code>, and RGBA <code>pixels</code>.</td>
 </tr>
 <tr>
-<td><code>color</code></td>
+<td><code>fill</code></td>
 <td>Color without a texture. Defaults to <code>#6c9f5d</code>.</td>
 </tr>
 </tbody></table>
@@ -798,7 +798,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Optional imagery URL template in the same XYZ grid.</td>
 </tr>
 <tr>
-<td><code>maxZoom</code></td>
+<td><code>maxTileZoom</code></td>
 <td>Highest tile level supported by both sources. Defaults to 15.</td>
 </tr>
 <tr>
@@ -806,7 +806,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Elevation multiplier. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>color</code></td>
+<td><code>fill</code></td>
 <td>Color without imagery. Defaults to <code>#6c9f5d</code>.</td>
 </tr>
 </tbody></table>
@@ -835,7 +835,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Rotation in degrees on the model’s XYZ axes. Defaults to zero.</td>
 </tr>
 <tr>
-<td><code>color</code></td>
+<td><code>tint</code></td>
 <td>Multiplicative tint. Defaults to white.</td>
 </tr>
 <tr>
@@ -865,11 +865,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Required. <code>[longitude, latitude, altitude?]</code> of the local origin.</td>
 </tr>
 <tr>
-<td><code>pointSize</code></td>
+<td><code>pointDiameter</code></td>
 <td>Point diameter. Defaults to 2 CSS pixels.</td>
 </tr>
 <tr>
-<td><code>color</code></td>
+<td><code>fill</code></td>
 <td>Fallback when per-point colors are absent. Defaults to <code>#61dafb</code>.</td>
 </tr>
 <tr>
@@ -896,19 +896,19 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Required. <code>LineString</code>.</td>
 </tr>
 <tr>
-<td><code>getTimestamps</code></td>
+<td><code>timestamps</code></td>
 <td>Defaults to an increasing <code>timestamps</code> array with one value per coordinate.</td>
 </tr>
 <tr>
-<td><code>getWidth</code></td>
+<td><code>strokeWidth</code></td>
 <td>Line width. Defaults to 2 CSS pixels.</td>
 </tr>
 <tr>
-<td><code>getColor</code></td>
+<td><code>stroke</code></td>
 <td>Line color. Defaults to <code>#47a3ff</code>.</td>
 </tr>
 <tr>
-<td><code>trailLength</code></td>
+<td><code>trailDuration</code></td>
 <td>Trail duration in timestamp units. Defaults to 20% of the total duration.</td>
 </tr>
 <tr>
@@ -938,19 +938,19 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Required. <code>Point</code> samples on a longitude/latitude grid.</td>
 </tr>
 <tr>
-<td><code>getU</code></td>
+<td><code>u</code></td>
 <td>Eastward wind in m/s. Defaults to property <code>u</code>.</td>
 </tr>
 <tr>
-<td><code>getV</code></td>
+<td><code>v</code></td>
 <td>Northward wind in m/s. Defaults to property <code>v</code>.</td>
 </tr>
 <tr>
-<td><code>getSize</code></td>
+<td><code>strokeWidth</code></td>
 <td>Particle width. Defaults to 2 CSS pixels.</td>
 </tr>
 <tr>
-<td><code>getColor</code></td>
+<td><code>stroke</code></td>
 <td>Particle color. Defaults to <code>#47a3ff</code>.</td>
 </tr>
 <tr>
@@ -981,7 +981,7 @@ Each `type` corresponds to a `*LayerConfig`. Find its inputs, options, and minim
 
 ## Shared options
 
-`id` and `type` are required. `opacity` ranges from 0 to 1 and defaults to 1. `visible` defaults to `true`. See [display options](/api/layers/#layerdisplayoptions) for `zIndex`, `minVisibleZoom`, and `maxVisibleZoom`. Pickable layers accept `pickable`, `onClick`, and `onHover`. See [data-driven options](/api/layers/#accessorvalue) for `get*` styling fields.
+`id` and `type` are required. `opacity` ranges from 0 to 1 and defaults to 1. `visible` defaults to `true`. See [display options](/api/layers/#layerdisplayoptions) for `zIndex`, `minVisibleZoom`, and `maxVisibleZoom`. Pickable layers accept `pickable`, `onClick`, and `onHover`. See [data-driven options](/api/layers/#accessorvalue) for fields that support mappings.
 
 The snippets use `map` from the [quick start](/documentation/quickstart/). For examples under `/example-data/`, put the [sample files](/examples/) in your app’s static asset directory and move the camera to the data. Replace tile URL templates with your own service.
 
@@ -1005,17 +1005,17 @@ See the [vectors and labels guide](/documentation/layers/vector/).
 | --- | --- |
 | `data` | Required. `DataInput` with points. |
 | `shape` | `circle`, `square`, or `diamond`. Defaults to `circle`. |
-| `getRadius` | Radius in CSS pixels. Defaults to 5. |
-| `getFillColor` | Fill color. Defaults to `#3873d9`. |
-| `getStrokeWidth` | Inset stroke width in CSS pixels. Defaults to 0. |
-| `getStrokeColor` | Stroke color. Defaults to black. |
+| `radius` | Radius in CSS pixels. Defaults to 5. |
+| `fill` | Fill color. Defaults to `#3873d9`. |
+| `strokeWidth` | Inset stroke width in CSS pixels. Defaults to 0. |
+| `stroke` | Stroke color. Defaults to black. |
 
 ```typescript
 await map.addLayer({
   id: &#39;point-example&#39;,
   type: &#39;point&#39;,
   data: &#39;/example-data/cities.geojson&#39;,
-  getRadius: 6,
+  radius: 6,
 });
 ```
 
@@ -1026,11 +1026,11 @@ await map.addLayer({
 | Field | Constraints and default |
 | --- | --- |
 | `data` | Required. `LineString` or `MultiLineString`. |
-| `getWidth` | Line width in CSS pixels. Defaults to 1. |
-| `getColor` | Line color. Defaults to `#1890ff`. |
-| `getDashArray` | Constant or per-feature `[dash length, gap length]` in CSS pixels. Both lengths must be finite and positive. Use `null` for a solid feature. Defaults to solid. |
-| `lineCap` | Path endpoint shape. `butt` (default), `square`, or `round`. |
-| `lineJoin` | Path corner shape. `miter` (default, length bounded), `bevel`, or `round`. |
+| `strokeWidth` | Line width in CSS pixels. Defaults to 1. |
+| `stroke` | Line color. Defaults to `#1890ff`. |
+| `strokeDasharray` | Constant or per-feature `[dash length, gap length]` in CSS pixels. Both lengths must be finite and positive. Use `null` for a solid feature. Defaults to solid. |
+| `strokeLinecap` | Path endpoint shape. `butt` (default), `square`, or `round`. |
+| `strokeLinejoin` | Path corner shape. `miter` (default, length bounded), `bevel`, or `round`. |
 
 The dash pattern continues across bends and restarts at the start of each path in a `MultiLineString`. Caps apply to path endpoints. Picking a dashed line hits only the drawn parts.
 
@@ -1039,8 +1039,8 @@ await map.addLayer({
   id: &#39;line-example&#39;,
   type: &#39;line&#39;,
   data: &#39;/example-data/rivers.geojson&#39;,
-  getWidth: 2,
-  getDashArray: [5, 5],
+  strokeWidth: 2,
+  strokeDasharray: [5, 5],
 });
 ```
 
@@ -1051,10 +1051,10 @@ await map.addLayer({
 | Field | Constraints and default |
 | --- | --- |
 | `data` | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. |
-| `getWidth` | Same as [`line`](#line). Defaults to 1 CSS pixel. |
-| `getColor` | Same as [`line`](#line). Defaults to `#1890ff`. |
-| `getDashArray` | Same as [`line`](#line). Defaults to a solid line. |
-| `lineCap`, `lineJoin` | Same as [`line`](#line). |
+| `strokeWidth` | Same as [`line`](#line). Defaults to 1 CSS pixel. |
+| `stroke` | Same as [`line`](#line). Defaults to `#1890ff`. |
+| `strokeDasharray` | Same as [`line`](#line). Defaults to a solid line. |
+| `strokeLinecap`, `strokeLinejoin` | Same as [`line`](#line). |
 
 ```typescript
 await map.addLayer({
@@ -1071,18 +1071,18 @@ await map.addLayer({
 | Field | Constraints and default |
 | --- | --- |
 | `data` | Required. `Polygon` or `MultiPolygon`. |
-| `getFillColor` | Fill color. Defaults to `#1890ff`. |
-| `getStrokeWidth`, `getStrokeColor` | Outline width in CSS pixels and color for flat polygons, including holes. Defaults to width 0 and black. |
-| `fillPattern`, `patternSize` | Image URL and optional repeat size `[width, height]` in CSS pixels for flat polygons. Defaults to the image dimensions. The pattern repeats in screen space and uses `getFillColor` as a tint when supplied. |
-| `getElevation` | Extrusion height in meters. Defaults to 0. |
-| `extruded` | Whether to draw tops and walls. Enabled by default when `getElevation` is specified. |
+| `fill` | Fill color. Defaults to `#1890ff`. |
+| `strokeWidth`, `stroke` | Outline width in CSS pixels and color for flat polygons, including holes. Defaults to width 0 and black. |
+| `fillPatternUrl`, `fillPatternSize` | Image URL and optional repeat size `[width, height]` in CSS pixels for flat polygons. Defaults to the image dimensions. The pattern repeats in screen space and uses `fill` as a tint when supplied. |
+| `heightMeters` | Extrusion height in meters. Defaults to 0. |
+| `extruded` | Whether to draw tops and walls. Enabled by default when `heightMeters` is specified. |
 
 ```typescript
 await map.addLayer({
   id: &#39;polygon-example&#39;,
   type: &#39;polygon&#39;,
   data: &#39;/example-data/countries.geojson&#39;,
-  getFillColor: &#39;#65a98d&#39;,
+  fill: &#39;#65a98d&#39;,
 });
 ```
 
@@ -1093,18 +1093,18 @@ await map.addLayer({
 | Field | Constraints and default |
 | --- | --- |
 | `data` | Required. `Point`. |
-| `iconUrl` | Single-icon URL. Use either this or `iconAtlas`. |
-| `iconAtlas` | Sprite atlas URL. Requires a non-empty `iconMapping`. |
+| `iconUrl` | Single-icon URL. Use either this or `iconAtlasUrl`. |
+| `iconAtlasUrl` | Sprite atlas URL. Requires a non-empty `iconMapping`. |
 | `iconMapping` | Each entry takes pixel values `x`, `y`, `width`, `height`, and optional `anchorX` and `anchorY`. |
-| `getIcon` | Selects a mapping key. Defaults to the first entry. |
-| `getSize` | Icon height on screen. Defaults to 16 CSS pixels. |
-| `getColor` | Multiplicative tint. Defaults to white. |
-| `getAnchor` | Normalized `[x, y]` anchor from `[0, 0]` at the top left to `[1, 1]` at the bottom right. Defaults to the atlas anchor, or the center for a single image. |
-| `getOffset` | `[x, y]` offset in CSS pixels. Positive values move right and down. Defaults to `[0, 0]`. |
-| `getRotation` | Clockwise rotation in degrees about the anchor. Defaults to 0. |
+| `iconKey` | Selects a mapping key. Defaults to the first entry. |
+| `height` | Icon height on screen. Defaults to 16 CSS pixels. |
+| `tint` | Multiplicative tint. Defaults to white. |
+| `anchor` | Normalized `[x, y]` anchor from `[0, 0]` at the top left to `[1, 1]` at the bottom right. Defaults to the atlas anchor, or the center for a single image. |
+| `offset` | `[x, y]` offset in CSS pixels. Positive values move right and down. Defaults to `[0, 0]`. |
+| `rotation` | Clockwise rotation in degrees about the anchor. Defaults to 0. |
 | `collision` | Hide overlapping icons in this layer. Defaults to `false`. |
 | `collisionGroup` | Share collision placement with icon and text layers using the same name. Enables collision. |
-| `getPriority` | Higher values place first. Defaults to 0. Ties follow layer and feature order. |
+| `collisionPriority` | Higher values place first. Defaults to 0. Ties follow layer and feature order. |
 
 ```typescript
 await map.addLayer({
@@ -1123,19 +1123,19 @@ await map.addLayer({
 | --- | --- |
 | `data` | Required. `Point` or `MultiPoint` for point placement. `LineString` or `MultiLineString` for line placement. |
 | `placement` | `point` (default) or `line`. Line placement follows the longest visible path section and hides labels that do not fit. |
-| `getText` | Required. Supplies the label string. |
-| `getSize` | Font size. Defaults to 14 CSS pixels. |
+| `text` | Required. Supplies the label string. |
+| `fontSize` | Font size. Defaults to 14 CSS pixels. |
 | `fontFamily` | Font family. Defaults to `sans-serif`. |
 | `fontWeight` | Font weight. Defaults to `normal`. |
-| `getColor` | Text color. Defaults to `#333333`. |
-| `outlineColor` | Outline color. Defaults to transparent. |
-| `getAnchor` | Normalized `[x, y]` anchor for the label. `[0, 0]` aligns its top left to the point and `[0.5, 0.5]` centers it by default. |
-| `getOffset` | `[x, y]` offset in CSS pixels. Positive values move right and down. Defaults to `[0, 0]`. |
+| `fill` | Text color. Defaults to `#333333`. |
+| `haloColor` | Outline color. Defaults to transparent. |
+| `anchor` | Normalized `[x, y]` anchor for the label. `[0, 0]` aligns its top left to the point and `[0.5, 0.5]` centers it by default. |
+| `offset` | `[x, y]` offset in CSS pixels. Positive values move right and down. Defaults to `[0, 0]`. |
 | `collision` | Hides overlapping labels within the layer. Defaults to `false`. |
-| `maxWidth`, `lineHeight` | Point labels preserve newlines. A maximum width in CSS pixels enables wrapping. Baseline spacing defaults to 1.2 times the font size. |
+| `wrapWidth`, `lineHeight` | Point labels preserve newlines. A maximum width in CSS pixels enables wrapping. Baseline spacing defaults to 1.2 times the font size. |
 | `anchorCandidates` | Extra normalized anchors for point labels, tried in order after the primary anchor collides. Enables collision. |
 | `collisionGroup` | Share placement with icon and text layers using the same name. Enables collision. |
-| `getPriority` | Higher values place first when collision is enabled. Defaults to `0`. Ties follow data order. |
+| `collisionPriority` | Higher values place first when collision is enabled. Defaults to `0`. Ties follow data order. |
 
 Symbols in the same collision group with the same GeoJSON feature ID and point coordinates are placed as a unit. The pair uses the highest priority among its symbols. See [Airport icons and codes](/examples/icon-text-airports/).
 
@@ -1146,7 +1146,7 @@ await map.addLayer({
   id: &#39;text-example&#39;,
   type: &#39;text&#39;,
   data: &#39;/example-data/cities.geojson&#39;,
-  getText: { field: &#39;name&#39; },
+  text: { field: &#39;name&#39; },
 });
 ```
 
@@ -1157,9 +1157,9 @@ await map.addLayer({
 | Field | Constraints and default |
 | --- | --- |
 | `data` | Required. `Polygon` or `MultiPolygon`. |
-| `targetIds` | IDs of layers to clip. Omit to draw a veil outside the area. |
+| `targetLayerIds` | IDs of layers to clip. Omit to draw a veil outside the area. |
 | `clipMode` | Keeps the `inside` (default) or `outside`. |
-| `color` | Veil color. Defaults to `#00000080`. |
+| `overlayColor` | Veil color. Defaults to `#00000080`. |
 
 ```typescript
 await map.addLayer({
@@ -1182,8 +1182,8 @@ See the [spatial aggregation guide](/documentation/layers/aggregation/).
 | `data` | Required. `Point`. |
 | `radiusPixels` | Heat point radius. Defaults to 30 CSS pixels. |
 | `intensity` | Density multiplier. Defaults to 0.05. |
-| `getWeight` | Point weight. Defaults to 1. |
-| `colorRange` | Color ramp from low to high. Defaults to transparent through blue, cyan, green, yellow, and red. |
+| `weight` | Point weight. Defaults to 1. |
+| `colorRamp` | Color ramp from low to high. Defaults to transparent through blue, cyan, green, yellow, and red. |
 
 ```typescript
 await map.addLayer({
@@ -1202,8 +1202,8 @@ await map.addLayer({
 | --- | --- |
 | `data` | Required. `Point`. |
 | `cellSizeMeters` | Cell side in Mercator meters. Defaults to 50000. |
-| `getWeight` | Input point weight. Defaults to 1. |
-| `getFillColor` | Colors cells by `count` or `weightSum`. Defaults to `#1890ff`. |
+| `weight` | Input point weight. Defaults to 1. |
+| `fill` | Colors cells by `count` or `weightSum`. Defaults to `#1890ff`. |
 
 ```typescript
 await map.addLayer({
@@ -1222,8 +1222,8 @@ await map.addLayer({
 | --- | --- |
 | `data` | Required. `Point`. |
 | `radiusMeters` | Circumscribed radius in Mercator meters. Defaults to 50000. |
-| `getWeight` | Same as [`grid`](#grid). Defaults to 1. |
-| `getFillColor` | Same as [`grid`](#grid). Defaults to `#1890ff`. |
+| `weight` | Same as [`grid`](#grid). Defaults to 1. |
+| `fill` | Same as [`grid`](#grid). Defaults to `#1890ff`. |
 
 ```typescript
 await map.addLayer({
@@ -1243,9 +1243,9 @@ await map.addLayer({
 | `data` | Required. `Point`. |
 | `clusterRadiusPixels` | Radius on a 512-pixel tile grid. Defaults to 40. |
 | `minPoints` | Minimum points per cluster. Defaults to 2. |
-| `maxZoom` | Highest zoom for clustering. Defaults to 16. |
-| `getRadius` | Point radius. Defaults to 5 CSS pixels. Can read `isCluster` or `pointCount`. |
-| `getFillColor` | Fill color. Defaults to `#3873d9` and can read the same properties. |
+| `maxClusterZoom` | Highest zoom for clustering. Defaults to 16. |
+| `radius` | Point radius. Defaults to 5 CSS pixels. Can read `isCluster` or `pointCount`. |
+| `fill` | Fill color. Defaults to `#3873d9` and can read the same properties. |
 
 ```typescript
 await map.addLayer({
@@ -1285,8 +1285,8 @@ await map.addLayer({
 | Field | Constraints and default |
 | --- | --- |
 | `data` | Required. An XYZ URL template with `{z}`, `{x}`, and `{y}`, or an array of templates. |
-| `minZoom` | Minimum tile level. Defaults to 0. Tiles are skipped below this level. |
-| `maxZoom` | Maximum tile level. Defaults to 20. Its tiles can stay visible as the map zooms further in. |
+| `minTileZoom` | Minimum tile level. Defaults to 0. Tiles are skipped below this level. |
+| `maxTileZoom` | Maximum tile level. Defaults to 20. Its tiles can stay visible as the map zooms further in. |
 | `maxCacheSize` | Tile cache size. Defaults to 128. |
 
 ```typescript
@@ -1305,14 +1305,14 @@ await map.addLayer({
 | --- | --- |
 | `data` | Required. XYZ PBF URL template. |
 | `sourceLayer` | A source-layer name or array. Includes all by default. |
-| `minZoom` | Minimum tile level. Defaults to 0. |
-| `maxZoom` | Maximum tile level. Defaults to 20. |
+| `minTileZoom` | Minimum tile level. Defaults to 0. |
+| `maxTileZoom` | Maximum tile level. Defaults to 20. |
 | `maxCacheSize` | Tile cache size. Defaults to 64. |
-| `getPointRadius` | Point radius. Defaults to 3 CSS pixels. |
-| `getPointColor` | Point color. Defaults to `#3873d9`. |
-| `getLineWidth` | Line width. Defaults to 1 CSS pixel. |
-| `getLineColor` | Line color. Defaults to `#667788`. |
-| `getFillColor` | Polygon fill. Defaults to `#6f8faf`. |
+| `pointRadius` | Point radius. Defaults to 3 CSS pixels. |
+| `pointFill` | Point color. Defaults to `#3873d9`. |
+| `lineStrokeWidth` | Line width. Defaults to 1 CSS pixel. |
+| `lineStroke` | Line color. Defaults to `#667788`. |
+| `polygonFill` | Polygon fill. Defaults to `#6f8faf`. |
 
 ```typescript
 await map.addLayer({
@@ -1320,7 +1320,7 @@ await map.addLayer({
   type: &#39;mvt&#39;,
   data: &#39;/tiles/{z}/{x}/{y}.pbf&#39;,
   sourceLayer: &#39;roads&#39;,
-  getLineColor: &#39;#45748b&#39;,
+  lineStroke: &#39;#45748b&#39;,
 });
 ```
 
@@ -1372,16 +1372,16 @@ See the [3d layers guide](/documentation/layers/3d/).
 | Field | Constraints and default |
 | --- | --- |
 | `data` | Required. `Point`. |
-| `getElevation` | Column height. Defaults to 100 meters. |
-| `getRadius` | Column half-width. Defaults to 50 meters. |
-| `getFillColor` | Fill color. Defaults to `#1890ff`. |
+| `heightMeters` | Column height. Defaults to 100 meters. |
+| `halfWidthMeters` | Column half-width. Defaults to 50 meters. |
+| `fill` | Fill color. Defaults to `#1890ff`. |
 
 ```typescript
 await map.addLayer({
   id: &#39;column-example&#39;,
   type: &#39;column&#39;,
   data: &#39;/example-data/cities.geojson&#39;,
-  getElevation: 5000,
+  heightMeters: 5000,
 });
 ```
 
@@ -1395,7 +1395,7 @@ await map.addLayer({
 | `elevationScale` | Elevation multiplier. Defaults to 1. |
 | `maxSize` | Long-side COG sampling limit. Defaults to 128. |
 | `image` | Texture URL or `TerrainImageData` with `width`, `height`, and RGBA `pixels`. |
-| `color` | Color without a texture. Defaults to `#6c9f5d`. |
+| `fill` | Color without a texture. Defaults to `#6c9f5d`. |
 
 ```typescript
 await map.addLayer({
@@ -1414,9 +1414,9 @@ await map.addLayer({
 | --- | --- |
 | `data` | Required. Terrarium PNG URL template with `{z}`, `{x}`, and `{y}`. |
 | `image` | Optional imagery URL template in the same XYZ grid. |
-| `maxZoom` | Highest tile level supported by both sources. Defaults to 15. |
+| `maxTileZoom` | Highest tile level supported by both sources. Defaults to 15. |
 | `elevationScale` | Elevation multiplier. Defaults to 1. |
-| `color` | Color without imagery. Defaults to `#6c9f5d`. |
+| `fill` | Color without imagery. Defaults to `#6c9f5d`. |
 
 ### `model`
 
@@ -1428,7 +1428,7 @@ await map.addLayer({
 | `coordinates` | Required. `[longitude, latitude, altitude?]` with altitude in meters. |
 | `scale` | Defaults to 1 meter per model unit. Can specify XYZ values. |
 | `rotation` | Rotation in degrees on the model’s XYZ axes. Defaults to zero. |
-| `color` | Multiplicative tint. Defaults to white. |
+| `tint` | Multiplicative tint. Defaults to white. |
 | `animation` | Loops a named glTF animation. |
 
 ```typescript
@@ -1448,8 +1448,8 @@ await map.addLayer({
 | --- | --- |
 | `data` | Required. A PLY, LAS, or LAZ URL, or `PointCloudData`. In-memory `positions` are east, north, and up coordinates in meters. Optional `colors` are RGB or RGBA bytes per point. |
 | `coordinates` | Required. `[longitude, latitude, altitude?]` of the local origin. |
-| `pointSize` | Point diameter. Defaults to 2 CSS pixels. |
-| `color` | Fallback when per-point colors are absent. Defaults to `#61dafb`. |
+| `pointDiameter` | Point diameter. Defaults to 2 CSS pixels. |
+| `fill` | Fallback when per-point colors are absent. Defaults to `#61dafb`. |
 | `lod` | Draws fewer points at a distance. Defaults to `false`. |
 
 ```typescript
@@ -1472,10 +1472,10 @@ See the [trips and wind guide](/documentation/layers/animation/).
 | Field | Constraints and default |
 | --- | --- |
 | `data` | Required. `LineString`. |
-| `getTimestamps` | Defaults to an increasing `timestamps` array with one value per coordinate. |
-| `getWidth` | Line width. Defaults to 2 CSS pixels. |
-| `getColor` | Line color. Defaults to `#47a3ff`. |
-| `trailLength` | Trail duration in timestamp units. Defaults to 20% of the total duration. |
+| `timestamps` | Defaults to an increasing `timestamps` array with one value per coordinate. |
+| `strokeWidth` | Line width. Defaults to 2 CSS pixels. |
+| `stroke` | Line color. Defaults to `#47a3ff`. |
+| `trailDuration` | Trail duration in timestamp units. Defaults to 20% of the total duration. |
 | `speed` | Timestamp units advanced per second. Defaults to 1. |
 | `currentTime` | Freezes at the specified time. Omit to loop playback. |
 
@@ -1495,10 +1495,10 @@ await map.addLayer({
 | Field | Constraints and default |
 | --- | --- |
 | `data` | Required. `Point` samples on a longitude/latitude grid. |
-| `getU` | Eastward wind in m/s. Defaults to property `u`. |
-| `getV` | Northward wind in m/s. Defaults to property `v`. |
-| `getSize` | Particle width. Defaults to 2 CSS pixels. |
-| `getColor` | Particle color. Defaults to `#47a3ff`. |
+| `u` | Eastward wind in m/s. Defaults to property `u`. |
+| `v` | Northward wind in m/s. Defaults to property `v`. |
+| `strokeWidth` | Particle width. Defaults to 2 CSS pixels. |
+| `stroke` | Particle color. Defaults to `#47a3ff`. |
 | `speedFactor` | Simulation time multiplier. Defaults to 10000. |
 | `trailLengthPixels` | Particle trail length. Defaults to 12 CSS pixels. |
 | `particleCount` | Particle count. Defaults to 1200. |

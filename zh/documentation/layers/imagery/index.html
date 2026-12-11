@@ -95,16 +95,16 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  bounds: [</span><span style="color:#005CC5">120.11</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.22</span><span style="color:#24292E">, </span><span style="color:#005CC5">120.17</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.27</span><span style="color:#24292E">],</span></span>
 <span class="line"><span style="color:#24292E">  opacity: </span><span style="color:#005CC5">0.65</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="使用-xyz-瓦片"><a class="docs-heading-link" href="#使用-xyz-瓦片">使用 XYZ 瓦片</a></h2><ul>
-<li>栅格瓦片用 <code>raster-tile</code>。它的 <code>data</code> 接受一个 URL 模板或多个模板组成的数组。模板含 <code>{z}</code>、<code>{x}</code>、<code>{y}</code>。数组会轮流选用模板。<code>minZoom</code>、<code>maxZoom</code> 描述瓦片源的可用层级，默认 0 至 20。<code>maxCacheSize</code> 默认缓存 128 张。</li>
-<li>矢量瓦片用 <code>mvt</code>。它的 <code>data</code> 是 MVT PBF 模板。可选的 <code>sourceLayer</code> 是瓦片内的图层名称或名称数组。点、线、面分别使用 <code>getPointRadius</code> / <code>getPointColor</code>、<code>getLineWidth</code> / <code>getLineColor</code> 和 <code>getFillColor</code>。</li>
+<li>栅格瓦片用 <code>raster-tile</code>。它的 <code>data</code> 接受一个 URL 模板或多个模板组成的数组。模板含 <code>{z}</code>、<code>{x}</code>、<code>{y}</code>。数组会轮流选用模板。<code>minTileZoom</code>、<code>maxTileZoom</code> 描述瓦片源的可用层级，默认 0 至 20。<code>maxCacheSize</code> 默认缓存 128 张。</li>
+<li>矢量瓦片用 <code>mvt</code>。它的 <code>data</code> 是 MVT PBF 模板。可选的 <code>sourceLayer</code> 是瓦片内的图层名称或名称数组。点、线、面分别使用 <code>pointRadius</code> / <code>pointFill</code>、<code>lineStrokeWidth</code> / <code>lineStroke</code> 和 <code>polygonFill</code>。</li>
 </ul>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'road-tiles'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getLineColor: </span><span style="color:#032F62">'#45748b'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getLineWidth: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  lineStroke: </span><span style="color:#032F62">'#45748b'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  lineStrokeWidth: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#6F42C1">  onClick</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(properties),</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>将模板和 <code>sourceLayer</code> 换成服务实际提供的值。若瓦片只是用于街道或影像背景，可以放进<a href="/zh/documentation/basemaps/providers/">底图 SDK</a>的样式。</p>
 <p>叠加栅格瓦片时，直接提供 XYZ 模板。</p>
@@ -147,8 +147,8 @@ await map.addLayer({
 
 ## 使用 XYZ 瓦片
 
-- 栅格瓦片用 `raster-tile`。它的 `data` 接受一个 URL 模板或多个模板组成的数组。模板含 `{z}`、`{x}`、`{y}`。数组会轮流选用模板。`minZoom`、`maxZoom` 描述瓦片源的可用层级，默认 0 至 20。`maxCacheSize` 默认缓存 128 张。
-- 矢量瓦片用 `mvt`。它的 `data` 是 MVT PBF 模板。可选的 `sourceLayer` 是瓦片内的图层名称或名称数组。点、线、面分别使用 `getPointRadius` / `getPointColor`、`getLineWidth` / `getLineColor` 和 `getFillColor`。
+- 栅格瓦片用 `raster-tile`。它的 `data` 接受一个 URL 模板或多个模板组成的数组。模板含 `{z}`、`{x}`、`{y}`。数组会轮流选用模板。`minTileZoom`、`maxTileZoom` 描述瓦片源的可用层级，默认 0 至 20。`maxCacheSize` 默认缓存 128 张。
+- 矢量瓦片用 `mvt`。它的 `data` 是 MVT PBF 模板。可选的 `sourceLayer` 是瓦片内的图层名称或名称数组。点、线、面分别使用 `pointRadius` / `pointFill`、`lineStrokeWidth` / `lineStroke` 和 `polygonFill`。
 
 ```javascript
 await map.addLayer({
@@ -156,8 +156,8 @@ await map.addLayer({
   type: &#39;mvt&#39;,
   data: &#39;/tiles/{z}/{x}/{y}.pbf&#39;,
   sourceLayer: &#39;roads&#39;,
-  getLineColor: &#39;#45748b&#39;,
-  getLineWidth: 2,
+  lineStroke: &#39;#45748b&#39;,
+  lineStrokeWidth: 2,
   onClick: ({ properties }) =&gt; console.log(properties),
 });
 ```

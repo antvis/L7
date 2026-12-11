@@ -175,7 +175,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'bitmap'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  bounds: [</span><span style="color:#005CC5">6.6796875</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.583289756</span><span style="color:#24292E">, </span><span style="color:#005CC5">7.03125</span><span style="color:#24292E">, </span><span style="color:#005CC5">46.073230625</span><span style="color:#24292E">],</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="xyz"><a class="docs-heading-link" href="#xyz">XYZ</a></h3><p><code>data</code> 为含 <code>{z}</code>、<code>{x}</code>、<code>{y}</code> 的 URL 模板。需要时用 <code>minZoom</code> 和 <code>maxZoom</code> 匹配服务能提供的层级。</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="xyz"><a class="docs-heading-link" href="#xyz">XYZ</a></h3><p><code>data</code> 为含 <code>{z}</code>、<code>{x}</code>、<code>{y}</code> 的 URL 模板。需要时用 <code>minTileZoom</code> 和 <code>maxTileZoom</code> 匹配服务能提供的层级。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'raster-tile-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'raster-tile'</span><span style="color:#24292E">,</span></span>
@@ -271,7 +271,7 @@ await map.addLayer({
 
 ### XYZ
 
-`data` 为含 `{z}`、`{x}`、`{y}` 的 URL 模板。需要时用 `minZoom` 和 `maxZoom` 匹配服务能提供的层级。
+`data` 为含 `{z}`、`{x}`、`{y}` 的 URL 模板。需要时用 `minTileZoom` 和 `maxTileZoom` 匹配服务能提供的层级。
 
 ```javascript
 await map.addLayer({

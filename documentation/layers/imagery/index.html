@@ -95,16 +95,16 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  bounds: [</span><span style="color:#005CC5">120.11</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.22</span><span style="color:#24292E">, </span><span style="color:#005CC5">120.17</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.27</span><span style="color:#24292E">],</span></span>
 <span class="line"><span style="color:#24292E">  opacity: </span><span style="color:#005CC5">0.65</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="use-xyz-tiles"><a class="docs-heading-link" href="#use-xyz-tiles">Use XYZ tiles</a></h2><ul>
-<li>For raster tiles, <code>raster-tile</code> accepts one URL template or an array of templates as <code>data</code>. Include <code>{z}</code>, <code>{x}</code>, and <code>{y}</code>. With multiple templates, L7 rotates through them. <code>minZoom</code> and <code>maxZoom</code> describe the source’s zoom levels, defaulting to 0 through 20. <code>maxCacheSize</code> defaults to 128 tiles.</li>
-<li>For vector tiles, <code>mvt</code> takes an MVT PBF URL template as <code>data</code>. Optional <code>sourceLayer</code> selects one or more layer names within the tile. Style points with <code>getPointRadius</code> and <code>getPointColor</code>, lines with <code>getLineWidth</code> and <code>getLineColor</code>, and polygons with <code>getFillColor</code>.</li>
+<li>For raster tiles, <code>raster-tile</code> accepts one URL template or an array of templates as <code>data</code>. Include <code>{z}</code>, <code>{x}</code>, and <code>{y}</code>. With multiple templates, L7 rotates through them. <code>minTileZoom</code> and <code>maxTileZoom</code> describe the source’s zoom levels, defaulting to 0 through 20. <code>maxCacheSize</code> defaults to 128 tiles.</li>
+<li>For vector tiles, <code>mvt</code> takes an MVT PBF URL template as <code>data</code>. Optional <code>sourceLayer</code> selects one or more layer names within the tile. Style points with <code>pointRadius</code> and <code>pointFill</code>, lines with <code>lineStrokeWidth</code> and <code>lineStroke</code>, and polygons with <code>polygonFill</code>.</li>
 </ul>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'road-tiles'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getLineColor: </span><span style="color:#032F62">'#45748b'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getLineWidth: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  lineStroke: </span><span style="color:#032F62">'#45748b'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  lineStrokeWidth: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#6F42C1">  onClick</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(properties),</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>Use the template and <code>sourceLayer</code> names provided by your service. If your tiles just provide a street or imagery background, you can put them in the <a href="/documentation/basemaps/providers/">basemap SDK</a> style.</p>
 <p>For a raster overlay, provide an XYZ template.</p>
@@ -147,8 +147,8 @@ await map.addLayer({
 
 ## Use XYZ tiles
 
-- For raster tiles, `raster-tile` accepts one URL template or an array of templates as `data`. Include `{z}`, `{x}`, and `{y}`. With multiple templates, L7 rotates through them. `minZoom` and `maxZoom` describe the source’s zoom levels, defaulting to 0 through 20. `maxCacheSize` defaults to 128 tiles.
-- For vector tiles, `mvt` takes an MVT PBF URL template as `data`. Optional `sourceLayer` selects one or more layer names within the tile. Style points with `getPointRadius` and `getPointColor`, lines with `getLineWidth` and `getLineColor`, and polygons with `getFillColor`.
+- For raster tiles, `raster-tile` accepts one URL template or an array of templates as `data`. Include `{z}`, `{x}`, and `{y}`. With multiple templates, L7 rotates through them. `minTileZoom` and `maxTileZoom` describe the source’s zoom levels, defaulting to 0 through 20. `maxCacheSize` defaults to 128 tiles.
+- For vector tiles, `mvt` takes an MVT PBF URL template as `data`. Optional `sourceLayer` selects one or more layer names within the tile. Style points with `pointRadius` and `pointFill`, lines with `lineStrokeWidth` and `lineStroke`, and polygons with `polygonFill`.
 
 ```javascript
 await map.addLayer({
@@ -156,8 +156,8 @@ await map.addLayer({
   type: &#39;mvt&#39;,
   data: &#39;/tiles/{z}/{x}/{y}.pbf&#39;,
   sourceLayer: &#39;roads&#39;,
-  getLineColor: &#39;#45748b&#39;,
-  getLineWidth: 2,
+  lineStroke: &#39;#45748b&#39;,
+  lineStrokeWidth: 2,
   onClick: ({ properties }) =&gt; console.log(properties),
 });
 ```

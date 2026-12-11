@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -348,10 +348,10 @@ const airports = await fetch(&#39;/example-data/airports.geojson&#39;).then((res
 const codes = new Set([&#39;LHR&#39;, &#39;CDG&#39;, &#39;AMS&#39;, &#39;FRA&#39;, &#39;MAD&#39;, &#39;FCO&#39;, &#39;VIE&#39;, &#39;CPH&#39;, &#39;LIS&#39;, &#39;BCN&#39;]);
 const data = { ...airports, features: airports.features.filter(({ properties }) =&gt; codes.has(properties.code)) };
 
-await map.addLayer({ id: &#39;markers&#39;, type: &#39;point&#39;, data, getRadius: 14, getFillColor: &#39;#9cd7d1&#39; });
+await map.addLayer({ id: &#39;markers&#39;, type: &#39;point&#39;, data, radius: 14, fill: &#39;#9cd7d1&#39; });
 await map.addLayer({
-  id: &#39;airport-codes&#39;, type: &#39;text&#39;, data, getText: { field: &#39;code&#39; },
-  getSize: 11, fontWeight: &#39;bold&#39;, getColor: &#39;#1f3b48&#39;,
+  id: &#39;airport-codes&#39;, type: &#39;text&#39;, data, text: { field: &#39;code&#39; },
+  fontSize: 11, fontWeight: &#39;bold&#39;, fill: &#39;#1f3b48&#39;,
 });
 await loaded;
 await map.addComponent({

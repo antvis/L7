@@ -87,13 +87,13 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <summary>本页内容</summary>
         <nav aria-label="本页内容"><a href="#保存并恢复图层">保存并恢复图层</a><a href="#选用-layerspec-或-layerconfig">选用 LayerSpec 或 LayerConfig</a></nav>
       </details>
-      <article class="docs-prose"><h2 id="保存并恢复图层"><a class="docs-heading-link" href="#保存并恢复图层">保存并恢复图层</a></h2><p>可以把下面的对象保存为 <code>places.json</code>。<code>data</code> 指向应用提供的 GeoJSON 文件，<code>getFillColor</code> 使用<a href="/zh/documentation/layers/style/">字段映射</a>。</p>
+      <article class="docs-prose"><h2 id="保存并恢复图层"><a class="docs-heading-link" href="#保存并恢复图层">保存并恢复图层</a></h2><p>可以把下面的对象保存为 <code>places.json</code>。<code>data</code> 指向应用提供的 GeoJSON 文件，<code>fill</code> 使用<a href="/zh/documentation/layers/style/">字段映射</a>。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>json</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">{</span></span>
 <span class="line"><span style="color:#005CC5">  "id"</span><span style="color:#24292E">: </span><span style="color:#032F62">"saved-places"</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#005CC5">  "type"</span><span style="color:#24292E">: </span><span style="color:#032F62">"point"</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#005CC5">  "data"</span><span style="color:#24292E">: </span><span style="color:#032F62">"/places.geojson"</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#005CC5">  "getRadius"</span><span style="color:#24292E">: </span><span style="color:#005CC5">8</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#005CC5">  "getFillColor"</span><span style="color:#24292E">: {</span></span>
+<span class="line"><span style="color:#005CC5">  "radius"</span><span style="color:#24292E">: </span><span style="color:#005CC5">8</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">  "fill"</span><span style="color:#24292E">: {</span></span>
 <span class="line"><span style="color:#005CC5">    "field"</span><span style="color:#24292E">: </span><span style="color:#032F62">"category"</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#005CC5">    "scale"</span><span style="color:#24292E">: {</span></span>
 <span class="line"><span style="color:#005CC5">      "type"</span><span style="color:#24292E">: </span><span style="color:#032F62">"ordinal"</span><span style="color:#24292E">,</span></span>
@@ -140,15 +140,15 @@ gtag('config', 'G-VNKSY21YXT');</script>
 
 ## 保存并恢复图层
 
-可以把下面的对象保存为 `places.json`。`data` 指向应用提供的 GeoJSON 文件，`getFillColor` 使用[字段映射](/documentation/layers/style/)。
+可以把下面的对象保存为 `places.json`。`data` 指向应用提供的 GeoJSON 文件，`fill` 使用[字段映射](/documentation/layers/style/)。
 
 ```json
 {
   &quot;id&quot;: &quot;saved-places&quot;,
   &quot;type&quot;: &quot;point&quot;,
   &quot;data&quot;: &quot;/places.geojson&quot;,
-  &quot;getRadius&quot;: 8,
-  &quot;getFillColor&quot;: {
+  &quot;radius&quot;: 8,
+  &quot;fill&quot;: {
     &quot;field&quot;: &quot;category&quot;,
     &quot;scale&quot;: {
       &quot;type&quot;: &quot;ordinal&quot;,

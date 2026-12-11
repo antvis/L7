@@ -87,27 +87,27 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <summary>On this page</summary>
         <nav aria-label="On this page"><a href="#columns-and-extruded-polygons">Columns and extruded polygons</a><a href="#terrain">Terrain</a><a href="#models-and-point-clouds">Models and point clouds</a></nav>
       </details>
-      <article class="docs-prose"><h2 id="columns-and-extruded-polygons"><a class="docs-heading-link" href="#columns-and-extruded-polygons">Columns and extruded polygons</a></h2><p><code>column</code> draws a square column at each <code>Point</code>. <code>getElevation</code> sets its height, defaulting to 100 meters. <code>getRadius</code> is the half-width, defaulting to 50 meters. <code>getFillColor</code> sets its color. To extrude a building footprint, use <code>getElevation</code> on a <a href="/documentation/layers/vector/"><code>polygon</code></a> layer.</p>
+      <article class="docs-prose"><h2 id="columns-and-extruded-polygons"><a class="docs-heading-link" href="#columns-and-extruded-polygons">Columns and extruded polygons</a></h2><p><code>column</code> draws a square column at each <code>Point</code>. <code>heightMeters</code> sets its height, defaulting to 100 meters. <code>halfWidthMeters</code> is the half-width, defaulting to 50 meters. <code>fill</code> sets its color. To extrude a building footprint, use <code>heightMeters</code> on a <a href="/documentation/layers/vector/"><code>polygon</code></a> layer.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
 <span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setPitch</span><span style="color:#24292E">(</span><span style="color:#005CC5">45</span><span style="color:#24292E">);</span></span>
 <span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'visit-columns'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'column'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: points,</span></span>
-<span class="line"><span style="color:#6F42C1">  getElevation</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#6F42C1"> Number</span><span style="color:#24292E">(properties.visits) </span><span style="color:#D73A49">*</span><span style="color:#005CC5"> 5</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getRadius: </span><span style="color:#005CC5">35</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  heightMeters</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#6F42C1"> Number</span><span style="color:#24292E">(properties.visits) </span><span style="color:#D73A49">*</span><span style="color:#005CC5"> 5</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  halfWidthMeters: </span><span style="color:#005CC5">35</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>The example uses <code>points</code> from the <a href="/documentation/data/">GeoJSON guide</a>. Pitching the camera reveals the sides. Choose a height scale that fits your data.</p>
 <h2 id="terrain"><a class="docs-heading-link" href="#terrain">Terrain</a></h2><p><code>terrain</code> accepts a WGS84 elevation COG URL or <code>{ bounds, width, height, elevations }</code> as <code>data</code>. Supply <code>elevations</code> in meters, one row at a time from north to south and west to east within each row. The array has <code>width * height</code> values. <code>elevationScale</code> defaults to 1. <code>maxSize</code> defaults to 128 and caps the long side when sampling a COG.</p>
 <p>Before using a DEM COG URL, install <code>geotiff</code> and add <code>import &#39;@antv/l7/loaders/cog&#39;;</code> once in the application entry. In-memory elevation grids do not need it.</p>
-<p>Use <code>image</code> to drape imagery of the same area, or <code>color</code> for a solid mesh. The texture can be a URL or decoded <code>{ width, height, pixels }</code> RGBA data. Ordinary vector overlays keep their own coordinates and heights.</p>
+<p>Use <code>image</code> to drape imagery of the same area, or <code>fill</code> for a solid mesh. The texture can be a URL or decoded <code>{ width, height, pixels }</code> RGBA data. Ordinary vector overlays keep their own coordinates and heights.</p>
 <p>This example uses the Alps DEM and imagery files included with the site.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'alps-dem'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'terrain'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-dem.tif'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>terrain-tile</code> loads tiles for the camera in L7&#39;s built-in Mercator view (<code>map: { type: &#39;none&#39; }</code>). Use a Terrarium PNG XYZ URL template for <code>data</code> and an optional satellite imagery template in the same XYZ grid for <code>image</code>. <code>maxZoom</code> defaults to 15 and is the highest tile level supported by both sources. See <a href="/examples/terrain-relief-texture/">Mont Blanc in 3D with satellite imagery</a>.</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>terrain-tile</code> loads tiles for the camera in L7&#39;s built-in Mercator view (<code>map: { type: &#39;none&#39; }</code>). Use a Terrarium PNG XYZ URL template for <code>data</code> and an optional satellite imagery template in the same XYZ grid for <code>image</code>. <code>maxTileZoom</code> defaults to 15 and is the highest tile level supported by both sources. See <a href="/examples/terrain-relief-texture/">Mont Blanc in 3D with satellite imagery</a>.</p>
 <h2 id="models-and-point-clouds"><a class="docs-heading-link" href="#models-and-point-clouds">Models and point clouds</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
 <tr>
@@ -124,7 +124,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td><code>point-cloud</code></td>
 <td>PLY, LAS, LAZ URL or <code>{ positions, colors? }</code>, with the same <code>coordinates</code> anchor.</td>
-<td><code>pointSize</code> is the diameter, defaulting to 2 CSS pixels. <code>color</code> is used when no point colors are provided. <code>lod: true</code> draws fewer points at a distance.</td>
+<td><code>pointDiameter</code> is the diameter, defaulting to 2 CSS pixels. <code>fill</code> is used when no point colors are provided. <code>lod: true</code> draws fewer points at a distance.</td>
 </tr>
 </tbody></table>
 </div><p>URL file inputs need the matching loader registered in the application entry:</p>
@@ -149,7 +149,7 @@ Use columns or extruded polygons to represent values with height. For ground sur
 
 ## Columns and extruded polygons
 
-`column` draws a square column at each `Point`. `getElevation` sets its height, defaulting to 100 meters. `getRadius` is the half-width, defaulting to 50 meters. `getFillColor` sets its color. To extrude a building footprint, use `getElevation` on a [`polygon`](/documentation/layers/vector/) layer.
+`column` draws a square column at each `Point`. `heightMeters` sets its height, defaulting to 100 meters. `halfWidthMeters` is the half-width, defaulting to 50 meters. `fill` sets its color. To extrude a building footprint, use `heightMeters` on a [`polygon`](/documentation/layers/vector/) layer.
 
 ```javascript
 await map.ready;
@@ -158,9 +158,9 @@ await map.addLayer({
   id: &#39;visit-columns&#39;,
   type: &#39;column&#39;,
   data: points,
-  getElevation: ({ properties }) =&gt; Number(properties.visits) * 5,
-  getRadius: 35,
-  getFillColor: &#39;#1677ff&#39;,
+  heightMeters: ({ properties }) =&gt; Number(properties.visits) * 5,
+  halfWidthMeters: 35,
+  fill: &#39;#1677ff&#39;,
 });
 ```
 
@@ -172,7 +172,7 @@ The example uses `points` from the [GeoJSON guide](/documentation/data/). Pitchi
 
 Before using a DEM COG URL, install `geotiff` and add `import &#39;@antv/l7/loaders/cog&#39;;` once in the application entry. In-memory elevation grids do not need it.
 
-Use `image` to drape imagery of the same area, or `color` for a solid mesh. The texture can be a URL or decoded `{ width, height, pixels }` RGBA data. Ordinary vector overlays keep their own coordinates and heights.
+Use `image` to drape imagery of the same area, or `fill` for a solid mesh. The texture can be a URL or decoded `{ width, height, pixels }` RGBA data. Ordinary vector overlays keep their own coordinates and heights.
 
 This example uses the Alps DEM and imagery files included with the site.
 
@@ -185,14 +185,14 @@ await map.addLayer({
 });
 ```
 
-`terrain-tile` loads tiles for the camera in L7&#39;s built-in Mercator view (`map: { type: &#39;none&#39; }`). Use a Terrarium PNG XYZ URL template for `data` and an optional satellite imagery template in the same XYZ grid for `image`. `maxZoom` defaults to 15 and is the highest tile level supported by both sources. See [Mont Blanc in 3D with satellite imagery](/examples/terrain-relief-texture/).
+`terrain-tile` loads tiles for the camera in L7&#39;s built-in Mercator view (`map: { type: &#39;none&#39; }`). Use a Terrarium PNG XYZ URL template for `data` and an optional satellite imagery template in the same XYZ grid for `image`. `maxTileZoom` defaults to 15 and is the highest tile level supported by both sources. See [Mont Blanc in 3D with satellite imagery](/examples/terrain-relief-texture/).
 
 ## Models and point clouds
 
 | `type` | Input and location | Display options |
 | --- | --- | --- |
 | `model` | glTF or GLB URL or a triangle mesh. `coordinates` is `[longitude, latitude, altitude?]`. | `scale` gives meters per model unit, optionally per axis. `rotation` gives local XYZ rotation in degrees. `animation` loops a named clip from the model. |
-| `point-cloud` | PLY, LAS, LAZ URL or `{ positions, colors? }`, with the same `coordinates` anchor. | `pointSize` is the diameter, defaulting to 2 CSS pixels. `color` is used when no point colors are provided. `lod: true` draws fewer points at a distance. |
+| `point-cloud` | PLY, LAS, LAZ URL or `{ positions, colors? }`, with the same `coordinates` anchor. | `pointDiameter` is the diameter, defaulting to 2 CSS pixels. `fill` is used when no point colors are provided. `lod: true` draws fewer points at a distance. |
 
 URL file inputs need the matching loader registered in the application entry:
 

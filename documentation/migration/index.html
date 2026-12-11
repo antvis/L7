@@ -104,7 +104,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td><code>new PointLayer().source(...).shape(...).size(...).color(...)</code></td>
-<td><code>await map.addLayer({ id, type: &#39;point&#39;, data, getRadius, getFillColor })</code>. See the <a href="/documentation/layers/">layer catalog</a> for other geometries and styles.</td>
+<td><code>await map.addLayer({ id, type: &#39;point&#39;, data, radius, fill })</code>. See the <a href="/documentation/layers/">layer catalog</a> for other geometries and styles.</td>
 </tr>
 <tr>
 <td><code>source(data, { parser: ... })</code></td>
@@ -131,7 +131,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E"> });</span></span>
-<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: points, getRadius: </span><span style="color:#005CC5">5</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="verify-before-rolling-out"><a class="docs-heading-link" href="#verify-before-rolling-out">Verify before rolling out</a></h2><p>Check container dimensions and the coordinate system first, then compare layer colors, sizes, and opacity. Use <code>zIndex</code> to stack layers. Layers with the same value follow their add order. Call <code>map.destroy()</code> when the UI component unmounts and manage external basemap instances in your application.</p>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: points, radius: </span><span style="color:#005CC5">5</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="verify-before-rolling-out"><a class="docs-heading-link" href="#verify-before-rolling-out">Verify before rolling out</a></h2><p>Check container dimensions and the coordinate system first, then compare layer colors, sizes, and opacity. Use <code>zIndex</code> to stack layers. Layers with the same value follow their add order. Call <code>map.destroy()</code> when the UI component unmounts and manage external basemap instances in your application.</p>
 <p>Check the <a href="/api/">API reference</a> and <a href="/api/layers/">layer options</a> against the methods and configuration your project uses, especially legends, DOM markers, and map event subscriptions.</p>
 </article>
       <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/migration.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
@@ -147,7 +147,7 @@ L7 3.0 uses `Map` to manage the camera, layers, and components. Start by migrati
 | --- | --- |
 | `new Scene({ id, map })` | `new Map({ container, map })`. See the [quick start](/documentation/quickstart/). |
 | `scene.on(&#39;loaded&#39;, callback)` | Await `map.ready` for camera operations. `map.addLayer` and `map.addComponent` already await initialization. |
-| `new PointLayer().source(...).shape(...).size(...).color(...)` | `await map.addLayer({ id, type: &#39;point&#39;, data, getRadius, getFillColor })`. See the [layer catalog](/documentation/layers/) for other geometries and styles. |
+| `new PointLayer().source(...).shape(...).size(...).color(...)` | `await map.addLayer({ id, type: &#39;point&#39;, data, radius, fill })`. See the [layer catalog](/documentation/layers/) for other geometries and styles. |
 | `source(data, { parser: ... })` | Prepare inputs as described in [the data guide](/documentation/data/). Convert CSV and JSON rows to GeoJSON first. |
 | `layer.setData(...)`, `layer.hide()`, `layer.show()` | For configuration-based layers, use `map.setData(id, data)` or `map.updateLayer(id, { visible })`. |
 | `layer.on(&#39;click&#39;, handler)` | Use `onClick` and `onHover` for [picking](/documentation/advanced/picking/). |
@@ -160,7 +160,7 @@ Here is the minimal 3.0 version of creating a map and adding points. `points` is
 import { Map } from &#39;@antv/l7&#39;;
 
 const map = new Map({ container: &#39;map&#39; });
-await map.addLayer({ id: &#39;places&#39;, type: &#39;point&#39;, data: points, getRadius: 5 });
+await map.addLayer({ id: &#39;places&#39;, type: &#39;point&#39;, data: points, radius: 5 });
 ```
 
 ## Verify before rolling out

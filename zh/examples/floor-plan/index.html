@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -339,7 +339,7 @@ await map.addLayer({
   id: &#39;floor&#39;,
   type: &#39;polygon&#39;,
   data: floor,
-  getFillColor: { field: &#39;color&#39; },
+  fill: { field: &#39;color&#39; },
 });
 
 const labels = floor.features
@@ -357,10 +357,10 @@ await map.addLayer({
   id: &#39;labels&#39;,
   type: &#39;text&#39;,
   data: { type: &#39;FeatureCollection&#39;, features: labels },
-  getText: { field: &#39;label&#39; },
-  getColor: &#39;#ffffff&#39;,
-  outlineColor: &#39;#253648&#39;,
-  getSize: 13,
+  text: { field: &#39;label&#39; },
+  fill: &#39;#ffffff&#39;,
+  haloColor: &#39;#253648&#39;,
+  fontSize: 13,
 });
 
 await map.addComponent({ id: &#39;scale&#39;, type: &#39;scale&#39;, position: &#39;bottom-left&#39;, offsetX: 12, offsetY: -12 });

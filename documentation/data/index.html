@@ -160,7 +160,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">    geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#6F42C1">Number</span><span style="color:#24292E">(lng), </span><span style="color:#6F42C1">Number</span><span style="color:#24292E">(lat)] },</span></span>
 <span class="line"><span style="color:#24292E">    properties: { name, visits },</span></span>
 <span class="line"><span style="color:#24292E">  })),</span></span>
-<span class="line"><span style="color:#24292E">};</span></span></code></pre></div><p>Use <code>getRadius: { field: &#39;visits&#39; }</code> to read the raw number, or use <a href="/documentation/layers/style/">a scale</a> to map visits to a useful range of pixel sizes.</p>
+<span class="line"><span style="color:#24292E">};</span></span></code></pre></div><p>Use <code>radius: { field: &#39;visits&#39; }</code> to read the raw number, or use <a href="/documentation/layers/style/">a scale</a> to map visits to a useful range of pixel sizes.</p>
 <h2 id="load-from-a-file-and-refresh-data"><a class="docs-heading-link" href="#load-from-a-file-and-refresh-data">Load from a file and refresh data</a></h2><h3 id="data"><a class="docs-heading-link" href="#data"><code>data</code></a></h3><p>Layers that support GeoJSON take <code>DataInput</code>. The examples use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a> and <code>points</code> from the row conversion above.</p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -248,7 +248,7 @@ const points = {
 };
 ```
 
-Use `getRadius: { field: &#39;visits&#39; }` to read the raw number, or use [a scale](/documentation/layers/style/) to map visits to a useful range of pixel sizes.
+Use `radius: { field: &#39;visits&#39; }` to read the raw number, or use [a scale](/documentation/layers/style/) to map visits to a useful range of pixel sizes.
 
 ## Load from a file and refresh data
 

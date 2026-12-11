@@ -87,7 +87,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <summary>本页内容</summary>
         <nav aria-label="本页内容"><a href="#回放轨迹">回放轨迹</a><a href="#显示风场">显示风场</a></nav>
       </details>
-      <article class="docs-prose"><h2 id="回放轨迹"><a class="docs-heading-link" href="#回放轨迹">回放轨迹</a></h2><p>每个要素是一个 <code>LineString</code>。时间数组与路径坐标逐项对应，按时间递增。默认从 <code>properties.timestamps</code> 读取，也可用 <code>getTimestamps</code> 指向其他字段。建议将时间戳减去统一起点，转为相对时间。下面用秒表示。</p>
+      <article class="docs-prose"><h2 id="回放轨迹"><a class="docs-heading-link" href="#回放轨迹">回放轨迹</a></h2><p>每个要素是一个 <code>LineString</code>。时间数组与路径坐标逐项对应，按时间递增。默认从 <code>properties.timestamps</code> 读取，也可用 <code>timestamps</code> 指向其他字段。建议将时间戳减去统一起点，转为相对时间。下面用秒表示。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'bus-trip'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'trips'</span><span style="color:#24292E">,</span></span>
@@ -102,12 +102,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">      properties: { timestamps: [</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">10</span><span style="color:#24292E">, </span><span style="color:#005CC5">25</span><span style="color:#24292E">] },</span></span>
 <span class="line"><span style="color:#24292E">    }],</span></span>
 <span class="line"><span style="color:#24292E">  },</span></span>
-<span class="line"><span style="color:#24292E">  trailLength: </span><span style="color:#005CC5">8</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  trailDuration: </span><span style="color:#005CC5">8</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  speed: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getWidth: </span><span style="color:#005CC5">4</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>trailLength</code> 和时间戳使用同一单位，<code>speed</code> 是每秒推进的时间单位数。上例每秒推进 2 秒，保留 8 秒尾迹。设置 <code>currentTime</code> 可固定在某个时刻，省略则循环播放。添加图层后，可用 <code>map.updateLayer(id, { currentTime })</code> 跳到指定时刻，用 <code>map.updateLayer(id, { currentTime: undefined })</code> 恢复循环。要显示整条静态路线，可改用 <a href="/zh/documentation/layers/vector/"><code>line</code></a>。</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'bus-trip'</span><span style="color:#24292E">, { currentTime: </span><span style="color:#005CC5">10</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="显示风场"><a class="docs-heading-link" href="#显示风场">显示风场</a></h2><p>输入<a href="/zh/documentation/data/">点集合</a>，采样点应能构成经度和纬度网格。至少需要两个不同的经度和两个不同的纬度，并有一个四角数据齐全的网格。<code>u</code>、<code>v</code> 分别表示向东和向北的风速，单位是米/秒。字段名不同时用 <code>getU</code>、<code>getV</code> 指定。</p>
+<span class="line"><span style="color:#24292E">  strokeWidth: </span><span style="color:#005CC5">4</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  stroke: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>trailDuration</code> 和时间戳使用同一单位，<code>speed</code> 是每秒推进的时间单位数。上例每秒推进 2 秒，保留 8 秒尾迹。设置 <code>currentTime</code> 可固定在某个时刻，省略则循环播放。添加图层后，可用 <code>map.updateLayer(id, { currentTime })</code> 跳到指定时刻，用 <code>map.updateLayer(id, { currentTime: undefined })</code> 恢复循环。要显示整条静态路线，可改用 <a href="/zh/documentation/layers/vector/"><code>line</code></a>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'bus-trip'</span><span style="color:#24292E">, { currentTime: </span><span style="color:#005CC5">10</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="显示风场"><a class="docs-heading-link" href="#显示风场">显示风场</a></h2><p>输入<a href="/zh/documentation/data/">点集合</a>，采样点应能构成经度和纬度网格。至少需要两个不同的经度和两个不同的纬度，并有一个四角数据齐全的网格。<code>u</code>、<code>v</code> 分别表示向东和向北的风速，单位是米/秒。字段名不同时用 <code>u</code>、<code>v</code> 指定。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'wind'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'wind'</span><span style="color:#24292E">,</span></span>
@@ -115,7 +115,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  particleCount: </span><span style="color:#005CC5">800</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  trailLengthPixels: </span><span style="color:#005CC5">14</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  speedFactor: </span><span style="color:#005CC5">10000</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  stroke: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>/wind-grid.geojson</code> 是应用提供的采样点文件。<code>speedFactor</code> 控制模拟时间倍率，原始风速仍以米/秒填写。可从较少的 <code>particleCount</code> 开始，再按设备表现调整。可在线试用<a href="/zh/examples/trips-scrubber/">轨迹回放</a>和<a href="/zh/examples/wind-pacific/">太平洋风场</a>。</p>
 </article>
       <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/layers-animation.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
@@ -127,7 +127,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 
 ## 回放轨迹
 
-每个要素是一个 `LineString`。时间数组与路径坐标逐项对应，按时间递增。默认从 `properties.timestamps` 读取，也可用 `getTimestamps` 指向其他字段。建议将时间戳减去统一起点，转为相对时间。下面用秒表示。
+每个要素是一个 `LineString`。时间数组与路径坐标逐项对应，按时间递增。默认从 `properties.timestamps` 读取，也可用 `timestamps` 指向其他字段。建议将时间戳减去统一起点，转为相对时间。下面用秒表示。
 
 ```javascript
 await map.addLayer({
@@ -144,14 +144,14 @@ await map.addLayer({
       properties: { timestamps: [0, 10, 25] },
     }],
   },
-  trailLength: 8,
+  trailDuration: 8,
   speed: 2,
-  getWidth: 4,
-  getColor: &#39;#1677ff&#39;,
+  strokeWidth: 4,
+  stroke: &#39;#1677ff&#39;,
 });
 ```
 
-`trailLength` 和时间戳使用同一单位，`speed` 是每秒推进的时间单位数。上例每秒推进 2 秒，保留 8 秒尾迹。设置 `currentTime` 可固定在某个时刻，省略则循环播放。添加图层后，可用 `map.updateLayer(id, { currentTime })` 跳到指定时刻，用 `map.updateLayer(id, { currentTime: undefined })` 恢复循环。要显示整条静态路线，可改用 [`line`](/documentation/layers/vector/)。
+`trailDuration` 和时间戳使用同一单位，`speed` 是每秒推进的时间单位数。上例每秒推进 2 秒，保留 8 秒尾迹。设置 `currentTime` 可固定在某个时刻，省略则循环播放。添加图层后，可用 `map.updateLayer(id, { currentTime })` 跳到指定时刻，用 `map.updateLayer(id, { currentTime: undefined })` 恢复循环。要显示整条静态路线，可改用 [`line`](/documentation/layers/vector/)。
 
 ```javascript
 await map.updateLayer(&#39;bus-trip&#39;, { currentTime: 10 });
@@ -159,7 +159,7 @@ await map.updateLayer(&#39;bus-trip&#39;, { currentTime: 10 });
 
 ## 显示风场
 
-输入[点集合](/documentation/data/)，采样点应能构成经度和纬度网格。至少需要两个不同的经度和两个不同的纬度，并有一个四角数据齐全的网格。`u`、`v` 分别表示向东和向北的风速，单位是米/秒。字段名不同时用 `getU`、`getV` 指定。
+输入[点集合](/documentation/data/)，采样点应能构成经度和纬度网格。至少需要两个不同的经度和两个不同的纬度，并有一个四角数据齐全的网格。`u`、`v` 分别表示向东和向北的风速，单位是米/秒。字段名不同时用 `u`、`v` 指定。
 
 ```javascript
 await map.addLayer({
@@ -169,7 +169,7 @@ await map.addLayer({
   particleCount: 800,
   trailLengthPixels: 14,
   speedFactor: 10000,
-  getColor: &#39;#1677ff&#39;,
+  stroke: &#39;#1677ff&#39;,
 });
 ```
 

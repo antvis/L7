@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -343,10 +343,10 @@ await map.addLayer({
     ...data,
     features: data.features.filter(({ properties }) =&gt; properties.population &gt; 3_800_000),
   },
-  getText: { field: &#39;name&#39; },
-  getSize: { field: &#39;population&#39;, scale: { type: &#39;sqrt&#39;, range: [12, 22] } },
-  getColor: &#39;#cceea5&#39;,
-  outlineColor: &#39;#1d322a&#39;,
+  text: { field: &#39;name&#39; },
+  fontSize: { field: &#39;population&#39;, scale: { type: &#39;sqrt&#39;, range: [12, 22] } },
+  fill: &#39;#cceea5&#39;,
+  haloColor: &#39;#1d322a&#39;,
   fontWeight: &#39;bold&#39;,
 });
 </code></pre>

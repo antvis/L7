@@ -101,8 +101,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'clickable-places'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: points,</span></span>
-<span class="line"><span style="color:#24292E">  getRadius: </span><span style="color:#005CC5">9</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  radius: </span><span style="color:#005CC5">9</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#6F42C1">  onClick</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">featureIndex</span><span style="color:#24292E">, </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
 <span class="line"><span style="color:#D73A49">    const</span><span style="color:#005CC5"> coordinates</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> points.features[featureIndex].geometry.coordinates;</span></span>
 <span class="line"><span style="color:#D73A49">    void</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'details'</span><span style="color:#24292E">, {</span></span>
@@ -149,8 +149,8 @@ await map.addLayer({
   id: &#39;clickable-places&#39;,
   type: &#39;point&#39;,
   data: points,
-  getRadius: 9,
-  getFillColor: &#39;#1677ff&#39;,
+  radius: 9,
+  fill: &#39;#1677ff&#39;,
   onClick: ({ featureIndex, properties }) =&gt; {
     const coordinates = points.features[featureIndex].geometry.coordinates;
     void map.updateComponent(&#39;details&#39;, {

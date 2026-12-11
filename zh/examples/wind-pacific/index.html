@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -338,7 +338,7 @@ await map.addLayer({
   id: &#39;wind&#39;,
   type: &#39;wind&#39;,
   data: &#39;/example-data/wind-pacific.geojson&#39;,
-  getColor: {
+  stroke: {
     field: &#39;speed&#39;,
     scale: {
       type: &#39;threshold&#39;,
@@ -346,7 +346,7 @@ await map.addLayer({
       range: [&#39;#62c3c0&#39;, &#39;#ace3a8&#39;, &#39;#f4cf85&#39;, &#39;#ff8b74&#39;],
     },
   },
-  getSize: { field: &#39;speed&#39;, scale: { type: &#39;linear&#39;, range: [0.8, 2.6] } },
+  strokeWidth: { field: &#39;speed&#39;, scale: { type: &#39;linear&#39;, range: [0.8, 2.6] } },
   particleCount: 1400,
   trailLengthPixels: 18,
   speedFactor: 21_000,

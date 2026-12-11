@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -354,10 +354,10 @@ await map.addLayer({
   id: &#39;airports&#39;,
   type: &#39;point&#39;,
   data: { type: &#39;FeatureCollection&#39;, features },
-  getRadius: ({ properties }) =&gt; properties.kind === &#39;Major airport&#39; ? 5.5 : 3,
-  getFillColor: ({ properties }) =&gt; properties.kind === &#39;Major airport&#39; ? &#39;#ffce83&#39; : &#39;#8bcbd4&#39;,
-  getStrokeWidth: ({ properties }) =&gt; properties.kind === &#39;Major airport&#39; ? 1.5 : 1,
-  getStrokeColor: &#39;#172842&#39;,
+  radius: ({ properties }) =&gt; properties.kind === &#39;Major airport&#39; ? 5.5 : 3,
+  fill: ({ properties }) =&gt; properties.kind === &#39;Major airport&#39; ? &#39;#ffce83&#39; : &#39;#8bcbd4&#39;,
+  strokeWidth: ({ properties }) =&gt; properties.kind === &#39;Major airport&#39; ? 1.5 : 1,
+  stroke: &#39;#172842&#39;,
   onClick: ({ featureIndex, properties }) =&gt; {
     void map.updateComponent(&#39;airport-details&#39;, {
       coordinates: features[featureIndex].geometry.coordinates,

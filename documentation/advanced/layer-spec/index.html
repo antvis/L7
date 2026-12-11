@@ -87,13 +87,13 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <summary>On this page</summary>
         <nav aria-label="On this page"><a href="#save-and-restore-a-layer">Save and restore a layer</a><a href="#choose-layerspec-or-layerconfig">Choose LayerSpec or LayerConfig</a></nav>
       </details>
-      <article class="docs-prose"><h2 id="save-and-restore-a-layer"><a class="docs-heading-link" href="#save-and-restore-a-layer">Save and restore a layer</a></h2><p>Save this object as <code>places.json</code>. <code>data</code> points to a GeoJSON file served by your app, and <code>getFillColor</code> uses a <a href="/documentation/layers/style/">field mapping</a>.</p>
+      <article class="docs-prose"><h2 id="save-and-restore-a-layer"><a class="docs-heading-link" href="#save-and-restore-a-layer">Save and restore a layer</a></h2><p>Save this object as <code>places.json</code>. <code>data</code> points to a GeoJSON file served by your app, and <code>fill</code> uses a <a href="/documentation/layers/style/">field mapping</a>.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>json</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">{</span></span>
 <span class="line"><span style="color:#005CC5">  "id"</span><span style="color:#24292E">: </span><span style="color:#032F62">"saved-places"</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#005CC5">  "type"</span><span style="color:#24292E">: </span><span style="color:#032F62">"point"</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#005CC5">  "data"</span><span style="color:#24292E">: </span><span style="color:#032F62">"/places.geojson"</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#005CC5">  "getRadius"</span><span style="color:#24292E">: </span><span style="color:#005CC5">8</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#005CC5">  "getFillColor"</span><span style="color:#24292E">: {</span></span>
+<span class="line"><span style="color:#005CC5">  "radius"</span><span style="color:#24292E">: </span><span style="color:#005CC5">8</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">  "fill"</span><span style="color:#24292E">: {</span></span>
 <span class="line"><span style="color:#005CC5">    "field"</span><span style="color:#24292E">: </span><span style="color:#032F62">"category"</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#005CC5">    "scale"</span><span style="color:#24292E">: {</span></span>
 <span class="line"><span style="color:#005CC5">      "type"</span><span style="color:#24292E">: </span><span style="color:#032F62">"ordinal"</span><span style="color:#24292E">,</span></span>
@@ -140,15 +140,15 @@ Use `LayerSpec` for a layer configuration that can be written to JSON, for examp
 
 ## Save and restore a layer
 
-Save this object as `places.json`. `data` points to a GeoJSON file served by your app, and `getFillColor` uses a [field mapping](/documentation/layers/style/).
+Save this object as `places.json`. `data` points to a GeoJSON file served by your app, and `fill` uses a [field mapping](/documentation/layers/style/).
 
 ```json
 {
   &quot;id&quot;: &quot;saved-places&quot;,
   &quot;type&quot;: &quot;point&quot;,
   &quot;data&quot;: &quot;/places.geojson&quot;,
-  &quot;getRadius&quot;: 8,
-  &quot;getFillColor&quot;: {
+  &quot;radius&quot;: 8,
+  &quot;fill&quot;: {
     &quot;field&quot;: &quot;category&quot;,
     &quot;scale&quot;: {
       &quot;type&quot;: &quot;ordinal&quot;,

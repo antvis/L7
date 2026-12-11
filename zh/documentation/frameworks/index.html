@@ -113,8 +113,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">          geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates },</span></span>
 <span class="line"><span style="color:#24292E">        }],</span></span>
 <span class="line"><span style="color:#24292E">      },</span></span>
-<span class="line"><span style="color:#24292E">      getRadius: </span><span style="color:#005CC5">10</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">      getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      radius: </span><span style="color:#005CC5">10</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      fill: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">    }).</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">((</span><span style="color:#E36209">error</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
 <span class="line"><span style="color:#D73A49">      if</span><span style="color:#24292E"> (</span><span style="color:#D73A49">!</span><span style="color:#24292E">disposed) console.</span><span style="color:#6F42C1">error</span><span style="color:#24292E">(error);</span></span>
 <span class="line"><span style="color:#24292E">    });</span></span>
@@ -151,8 +151,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">        geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates },</span></span>
 <span class="line"><span style="color:#24292E">      }],</span></span>
 <span class="line"><span style="color:#24292E">    },</span></span>
-<span class="line"><span style="color:#24292E">    getRadius: </span><span style="color:#005CC5">10</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">    getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    radius: </span><span style="color:#005CC5">10</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    fill: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  }).</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">((</span><span style="color:#E36209">error</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
 <span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (map) console.</span><span style="color:#6F42C1">error</span><span style="color:#24292E">(error);</span></span>
 <span class="line"><span style="color:#24292E">  });</span></span>
@@ -206,8 +206,8 @@ export function WestLakeMap() {
           geometry: { type: &#39;Point&#39;, coordinates },
         }],
       },
-      getRadius: 10,
-      getFillColor: &#39;#1677ff&#39;,
+      radius: 10,
+      fill: &#39;#1677ff&#39;,
     }).catch((error) =&gt; {
       if (!disposed) console.error(error);
     });
@@ -251,8 +251,8 @@ onMounted(() =&gt; {
         geometry: { type: &#39;Point&#39;, coordinates },
       }],
     },
-    getRadius: 10,
-    getFillColor: &#39;#1677ff&#39;,
+    radius: 10,
+    fill: &#39;#1677ff&#39;,
   }).catch((error) =&gt; {
     if (map) console.error(error);
   });

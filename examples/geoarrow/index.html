@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -372,11 +372,11 @@ await map.addLayer({
   id: &#39;locations&#39;,
   type: &#39;point&#39;,
   data,
-  getRadius: {
+  radius: {
     field: &#39;value&#39;,
     scale: { type: &#39;sqrt&#39;, domain: [8, 26], range: [7, 22] },
   },
-  getFillColor: &#39;#f4be74&#39;,
+  fill: &#39;#f4be74&#39;,
   opacity: 0.82,
 });
 </code></pre>

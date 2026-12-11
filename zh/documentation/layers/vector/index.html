@@ -98,46 +98,46 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tbody><tr>
 <td><code>point</code></td>
 <td><code>Point</code></td>
-<td><code>getRadius</code> 为半径，默认 5 CSS 像素。<code>getFillColor</code> 设置填充色。</td>
+<td><code>radius</code> 为半径，默认 5 CSS 像素。<code>fill</code> 设置填充色。</td>
 </tr>
 <tr>
 <td><code>line</code></td>
 <td><code>LineString</code>、<code>MultiLineString</code></td>
-<td><code>getWidth</code> 为线宽，默认 1 像素。<code>getColor</code> 设置线色。</td>
+<td><code>strokeWidth</code> 为线宽，默认 1 像素。<code>stroke</code> 设置线色。</td>
 </tr>
 <tr>
 <td><code>arc</code></td>
 <td><code>LineString</code>、<code>MultiLineString</code></td>
-<td>用大圆路径连接相邻坐标。<code>getWidth</code>、<code>getColor</code> 与线图层相同。</td>
+<td>用大圆路径连接相邻坐标。<code>strokeWidth</code>、<code>stroke</code> 与线图层相同。</td>
 </tr>
 <tr>
 <td><code>polygon</code></td>
 <td><code>Polygon</code>、<code>MultiPolygon</code></td>
-<td><code>getFillColor</code> 设置填充色。<code>getElevation</code> 为挤出高度，单位是米。提供高度时默认挤出，可用 <code>extruded: false</code> 只绘制平面。</td>
+<td><code>fill</code> 设置填充色。<code>heightMeters</code> 为挤出高度，单位是米。提供高度时默认挤出，可用 <code>extruded: false</code> 只绘制平面。</td>
 </tr>
 </tbody></table>
-</div><p>绘制城市之间的航线时，用两个端点构成一条 <code>LineString</code>，然后选择 <code>arc</code>。绘制按实际形状采样的道路时，通常用 <code>line</code>。行政区着色可以给 <code>getFillColor</code> 配置<a href="/zh/documentation/layers/style/">字段与比例尺</a>。</p>
+</div><p>绘制城市之间的航线时，用两个端点构成一条 <code>LineString</code>，然后选择 <code>arc</code>。绘制按实际形状采样的道路时，通常用 <code>line</code>。行政区着色可以给 <code>fill</code> 配置<a href="/zh/documentation/layers/style/">字段与比例尺</a>。</p>
 <p>这里的 <code>routes</code> 是非空的 <code>LineString</code> 集合。各类型的完整用法见<a href="/zh/api/layer-types/">图层配置</a>。</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'routes'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'arc'</span><span style="color:#24292E">, data: routes, getWidth: </span><span style="color:#005CC5">2</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="图标与文字"><a class="docs-heading-link" href="#图标与文字">图标与文字</a></h2><ul>
-<li><code>icon</code> 接受 <code>iconUrl</code> 作为单图标地址。使用雪碧图时，填写 <code>iconAtlas</code>、<code>iconMapping</code> 和 <code>getIcon</code>。<code>iconMapping</code> 给每个名称提供 <code>x</code>、<code>y</code>、<code>width</code>、<code>height</code> 像素区域和可选的 <code>anchorX</code>、<code>anchorY</code>。<code>getSize</code> 控制屏幕上的图标高度，默认 16 像素。</li>
-<li><code>text</code> 的 <code>getText</code> 必填。<code>getSize</code> 默认 14 像素。可用 <code>fontFamily</code>、<code>fontWeight</code> 设置字体，用 <code>getColor</code> 和 <code>outlineColor</code> 设置文字与描边色。</li>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'routes'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'arc'</span><span style="color:#24292E">, data: routes, strokeWidth: </span><span style="color:#005CC5">2</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="图标与文字"><a class="docs-heading-link" href="#图标与文字">图标与文字</a></h2><ul>
+<li><code>icon</code> 接受 <code>iconUrl</code> 作为单图标地址。使用雪碧图时，填写 <code>iconAtlasUrl</code>、<code>iconMapping</code> 和 <code>iconKey</code>。<code>iconMapping</code> 给每个名称提供 <code>x</code>、<code>y</code>、<code>width</code>、<code>height</code> 像素区域和可选的 <code>anchorX</code>、<code>anchorY</code>。<code>height</code> 控制屏幕上的图标高度，默认 16 像素。</li>
+<li><code>text</code> 的 <code>text</code> 必填。<code>fontSize</code> 默认 14 像素。可用 <code>fontFamily</code>、<code>fontWeight</code> 设置字体，用 <code>fill</code> 和 <code>haloColor</code> 设置文字与描边色。</li>
 </ul>
 <p>以下示例复用<a href="/zh/documentation/data/">表格转 GeoJSON</a>中的 <code>points</code>。如果已有点图层，标签可以在点图层之后添加。密集数据可先用<a href="/zh/documentation/layers/aggregation/">聚类</a>减少同时展示的点，或在应用中筛选需要标注的要素。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'place-labels'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'text'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: points,</span></span>
-<span class="line"><span style="color:#24292E">  getText: { field: </span><span style="color:#032F62">'name'</span><span style="color:#24292E"> },</span></span>
-<span class="line"><span style="color:#24292E">  getSize: </span><span style="color:#005CC5">16</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getColor: </span><span style="color:#032F62">'#163047'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  outlineColor: </span><span style="color:#032F62">'#ffffff'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="用区域遮罩裁剪"><a class="docs-heading-link" href="#用区域遮罩裁剪">用区域遮罩裁剪</a></h2><p><code>mask</code> 接收多边形，<code>targetIds</code> 指向要裁剪的图层 ID。默认 <code>clipMode: &#39;inside&#39;</code> 保留区域内的内容，<code>&#39;outside&#39;</code> 保留区域外。未提供 <code>targetIds</code> 时，遮罩会在区域外绘制暗幕，可用 <code>color</code> 调整。给同一目标设置多个遮罩时，当前实现只采用找到的第一个可见遮罩。</p>
+<span class="line"><span style="color:#24292E">  text: { field: </span><span style="color:#032F62">'name'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  fontSize: </span><span style="color:#005CC5">16</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#163047'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  haloColor: </span><span style="color:#032F62">'#ffffff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="用区域遮罩裁剪"><a class="docs-heading-link" href="#用区域遮罩裁剪">用区域遮罩裁剪</a></h2><p><code>mask</code> 接收多边形，<code>targetLayerIds</code> 指向要裁剪的图层 ID。默认 <code>clipMode: &#39;inside&#39;</code> 保留区域内的内容，<code>&#39;outside&#39;</code> 保留区域外。未提供 <code>targetLayerIds</code> 时，遮罩会在区域外绘制暗幕，可用 <code>overlayColor</code> 调整。给同一目标设置多个遮罩时，当前实现只采用找到的第一个可见遮罩。</p>
 <p>遮罩数据为空时，<code>inside</code> 不保留任何目标内容，<code>outside</code> 保留全部；不裁剪的遮罩不绘制暗幕。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'west-lake-mask'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mask'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: boundary,</span></span>
-<span class="line"><span style="color:#24292E">  targetIds: [</span><span style="color:#032F62">'places'</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">  targetLayerIds: [</span><span style="color:#032F62">'places'</span><span style="color:#24292E">],</span></span>
 <span class="line"><span style="color:#24292E">  clipMode: </span><span style="color:#032F62">'inside'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>这里的 <code>boundary</code> 是<a href="/zh/documentation/data/">多边形集合</a>，<code>places</code> 是已有的图层 ID。裁剪也会影响目标图层的<a href="/zh/documentation/advanced/picking/">拾取</a>。</p>
 <p>可在<a href="/zh/examples/arcs/">大圆航线示例</a>中修改端点和颜色，观察路径变化。</p>
@@ -153,23 +153,23 @@ gtag('config', 'G-VNKSY21YXT');</script>
 
 | `type` | GeoJSON 几何 | 常用配置 |
 | --- | --- | --- |
-| `point` | `Point` | `getRadius` 为半径，默认 5 CSS 像素。`getFillColor` 设置填充色。 |
-| `line` | `LineString`、`MultiLineString` | `getWidth` 为线宽，默认 1 像素。`getColor` 设置线色。 |
-| `arc` | `LineString`、`MultiLineString` | 用大圆路径连接相邻坐标。`getWidth`、`getColor` 与线图层相同。 |
-| `polygon` | `Polygon`、`MultiPolygon` | `getFillColor` 设置填充色。`getElevation` 为挤出高度，单位是米。提供高度时默认挤出，可用 `extruded: false` 只绘制平面。 |
+| `point` | `Point` | `radius` 为半径，默认 5 CSS 像素。`fill` 设置填充色。 |
+| `line` | `LineString`、`MultiLineString` | `strokeWidth` 为线宽，默认 1 像素。`stroke` 设置线色。 |
+| `arc` | `LineString`、`MultiLineString` | 用大圆路径连接相邻坐标。`strokeWidth`、`stroke` 与线图层相同。 |
+| `polygon` | `Polygon`、`MultiPolygon` | `fill` 设置填充色。`heightMeters` 为挤出高度，单位是米。提供高度时默认挤出，可用 `extruded: false` 只绘制平面。 |
 
-绘制城市之间的航线时，用两个端点构成一条 `LineString`，然后选择 `arc`。绘制按实际形状采样的道路时，通常用 `line`。行政区着色可以给 `getFillColor` 配置[字段与比例尺](/documentation/layers/style/)。
+绘制城市之间的航线时，用两个端点构成一条 `LineString`，然后选择 `arc`。绘制按实际形状采样的道路时，通常用 `line`。行政区着色可以给 `fill` 配置[字段与比例尺](/documentation/layers/style/)。
 
 这里的 `routes` 是非空的 `LineString` 集合。各类型的完整用法见[图层配置](/api/layer-types/)。
 
 ```javascript
-await map.addLayer({ id: &#39;routes&#39;, type: &#39;arc&#39;, data: routes, getWidth: 2 });
+await map.addLayer({ id: &#39;routes&#39;, type: &#39;arc&#39;, data: routes, strokeWidth: 2 });
 ```
 
 ## 图标与文字
 
-- `icon` 接受 `iconUrl` 作为单图标地址。使用雪碧图时，填写 `iconAtlas`、`iconMapping` 和 `getIcon`。`iconMapping` 给每个名称提供 `x`、`y`、`width`、`height` 像素区域和可选的 `anchorX`、`anchorY`。`getSize` 控制屏幕上的图标高度，默认 16 像素。
-- `text` 的 `getText` 必填。`getSize` 默认 14 像素。可用 `fontFamily`、`fontWeight` 设置字体，用 `getColor` 和 `outlineColor` 设置文字与描边色。
+- `icon` 接受 `iconUrl` 作为单图标地址。使用雪碧图时，填写 `iconAtlasUrl`、`iconMapping` 和 `iconKey`。`iconMapping` 给每个名称提供 `x`、`y`、`width`、`height` 像素区域和可选的 `anchorX`、`anchorY`。`height` 控制屏幕上的图标高度，默认 16 像素。
+- `text` 的 `text` 必填。`fontSize` 默认 14 像素。可用 `fontFamily`、`fontWeight` 设置字体，用 `fill` 和 `haloColor` 设置文字与描边色。
 
 以下示例复用[表格转 GeoJSON](/documentation/data/)中的 `points`。如果已有点图层，标签可以在点图层之后添加。密集数据可先用[聚类](/documentation/layers/aggregation/)减少同时展示的点，或在应用中筛选需要标注的要素。
 
@@ -178,16 +178,16 @@ await map.addLayer({
   id: &#39;place-labels&#39;,
   type: &#39;text&#39;,
   data: points,
-  getText: { field: &#39;name&#39; },
-  getSize: 16,
-  getColor: &#39;#163047&#39;,
-  outlineColor: &#39;#ffffff&#39;,
+  text: { field: &#39;name&#39; },
+  fontSize: 16,
+  fill: &#39;#163047&#39;,
+  haloColor: &#39;#ffffff&#39;,
 });
 ```
 
 ## 用区域遮罩裁剪
 
-`mask` 接收多边形，`targetIds` 指向要裁剪的图层 ID。默认 `clipMode: &#39;inside&#39;` 保留区域内的内容，`&#39;outside&#39;` 保留区域外。未提供 `targetIds` 时，遮罩会在区域外绘制暗幕，可用 `color` 调整。给同一目标设置多个遮罩时，当前实现只采用找到的第一个可见遮罩。
+`mask` 接收多边形，`targetLayerIds` 指向要裁剪的图层 ID。默认 `clipMode: &#39;inside&#39;` 保留区域内的内容，`&#39;outside&#39;` 保留区域外。未提供 `targetLayerIds` 时，遮罩会在区域外绘制暗幕，可用 `overlayColor` 调整。给同一目标设置多个遮罩时，当前实现只采用找到的第一个可见遮罩。
 
 遮罩数据为空时，`inside` 不保留任何目标内容，`outside` 保留全部；不裁剪的遮罩不绘制暗幕。
 
@@ -196,7 +196,7 @@ await map.addLayer({
   id: &#39;west-lake-mask&#39;,
   type: &#39;mask&#39;,
   data: boundary,
-  targetIds: [&#39;places&#39;],
+  targetLayerIds: [&#39;places&#39;],
   clipMode: &#39;inside&#39;,
 });
 ```

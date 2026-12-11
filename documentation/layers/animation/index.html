@@ -87,7 +87,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <summary>On this page</summary>
         <nav aria-label="On this page"><a href="#play-a-trip">Play a trip</a><a href="#draw-a-wind-field">Draw a wind field</a></nav>
       </details>
-      <article class="docs-prose"><h2 id="play-a-trip"><a class="docs-heading-link" href="#play-a-trip">Play a trip</a></h2><p>Each feature is a <code>LineString</code>. Supply one timestamp per coordinate in increasing order. L7 reads <code>properties.timestamps</code> by default, and <code>getTimestamps</code> can point to another field. Subtract a common starting time so the values stay small. The example uses seconds.</p>
+      <article class="docs-prose"><h2 id="play-a-trip"><a class="docs-heading-link" href="#play-a-trip">Play a trip</a></h2><p>Each feature is a <code>LineString</code>. Supply one timestamp per coordinate in increasing order. L7 reads <code>properties.timestamps</code> by default, and <code>timestamps</code> can point to another field. Subtract a common starting time so the values stay small. The example uses seconds.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'bus-trip'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'trips'</span><span style="color:#24292E">,</span></span>
@@ -102,12 +102,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">      properties: { timestamps: [</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">10</span><span style="color:#24292E">, </span><span style="color:#005CC5">25</span><span style="color:#24292E">] },</span></span>
 <span class="line"><span style="color:#24292E">    }],</span></span>
 <span class="line"><span style="color:#24292E">  },</span></span>
-<span class="line"><span style="color:#24292E">  trailLength: </span><span style="color:#005CC5">8</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  trailDuration: </span><span style="color:#005CC5">8</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  speed: </span><span style="color:#005CC5">2</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getWidth: </span><span style="color:#005CC5">4</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>trailLength</code> uses the same units as the timestamps. <code>speed</code> is the number of timestamp units to advance per second. The example advances two seconds per second with an eight-second trail. Set <code>currentTime</code> to freeze the display at a timestamp, or omit it to loop. After adding the layer, use <code>map.updateLayer(id, { currentTime })</code> to seek and <code>map.updateLayer(id, { currentTime: undefined })</code> to resume looping. Use <a href="/documentation/layers/vector/"><code>line</code></a> for a static view of the whole route.</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'bus-trip'</span><span style="color:#24292E">, { currentTime: </span><span style="color:#005CC5">10</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="draw-a-wind-field"><a class="docs-heading-link" href="#draw-a-wind-field">Draw a wind field</a></h2><p>Supply a <a href="/documentation/data/">collection of points</a> sampled on a longitude/latitude grid. You need at least two distinct longitudes, two distinct latitudes, and one grid cell with data at all four corners. <code>u</code> and <code>v</code> are eastward and northward wind velocities in meters per second. Set <code>getU</code> and <code>getV</code> if your fields have different names.</p>
+<span class="line"><span style="color:#24292E">  strokeWidth: </span><span style="color:#005CC5">4</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  stroke: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>trailDuration</code> uses the same units as the timestamps. <code>speed</code> is the number of timestamp units to advance per second. The example advances two seconds per second with an eight-second trail. Set <code>currentTime</code> to freeze the display at a timestamp, or omit it to loop. After adding the layer, use <code>map.updateLayer(id, { currentTime })</code> to seek and <code>map.updateLayer(id, { currentTime: undefined })</code> to resume looping. Use <a href="/documentation/layers/vector/"><code>line</code></a> for a static view of the whole route.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'bus-trip'</span><span style="color:#24292E">, { currentTime: </span><span style="color:#005CC5">10</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="draw-a-wind-field"><a class="docs-heading-link" href="#draw-a-wind-field">Draw a wind field</a></h2><p>Supply a <a href="/documentation/data/">collection of points</a> sampled on a longitude/latitude grid. You need at least two distinct longitudes, two distinct latitudes, and one grid cell with data at all four corners. <code>u</code> and <code>v</code> are eastward and northward wind velocities in meters per second. Set <code>u</code> and <code>v</code> if your fields have different names.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'wind'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'wind'</span><span style="color:#24292E">,</span></span>
@@ -115,7 +115,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  particleCount: </span><span style="color:#005CC5">800</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  trailLengthPixels: </span><span style="color:#005CC5">14</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  speedFactor: </span><span style="color:#005CC5">10000</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  stroke: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>Serve your samples at <code>/wind-grid.geojson</code>. <code>speedFactor</code> changes the simulation time multiplier while input velocities stay in meters per second. Start with a low <code>particleCount</code> and adjust it for the devices you support. Try the <a href="/examples/trips-scrubber/">trip playback</a> and <a href="/examples/wind-pacific/">Pacific wind field</a> examples.</p>
 </article>
       <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/layers-animation.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
@@ -127,7 +127,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 
 ## Play a trip
 
-Each feature is a `LineString`. Supply one timestamp per coordinate in increasing order. L7 reads `properties.timestamps` by default, and `getTimestamps` can point to another field. Subtract a common starting time so the values stay small. The example uses seconds.
+Each feature is a `LineString`. Supply one timestamp per coordinate in increasing order. L7 reads `properties.timestamps` by default, and `timestamps` can point to another field. Subtract a common starting time so the values stay small. The example uses seconds.
 
 ```javascript
 await map.addLayer({
@@ -144,14 +144,14 @@ await map.addLayer({
       properties: { timestamps: [0, 10, 25] },
     }],
   },
-  trailLength: 8,
+  trailDuration: 8,
   speed: 2,
-  getWidth: 4,
-  getColor: &#39;#1677ff&#39;,
+  strokeWidth: 4,
+  stroke: &#39;#1677ff&#39;,
 });
 ```
 
-`trailLength` uses the same units as the timestamps. `speed` is the number of timestamp units to advance per second. The example advances two seconds per second with an eight-second trail. Set `currentTime` to freeze the display at a timestamp, or omit it to loop. After adding the layer, use `map.updateLayer(id, { currentTime })` to seek and `map.updateLayer(id, { currentTime: undefined })` to resume looping. Use [`line`](/documentation/layers/vector/) for a static view of the whole route.
+`trailDuration` uses the same units as the timestamps. `speed` is the number of timestamp units to advance per second. The example advances two seconds per second with an eight-second trail. Set `currentTime` to freeze the display at a timestamp, or omit it to loop. After adding the layer, use `map.updateLayer(id, { currentTime })` to seek and `map.updateLayer(id, { currentTime: undefined })` to resume looping. Use [`line`](/documentation/layers/vector/) for a static view of the whole route.
 
 ```javascript
 await map.updateLayer(&#39;bus-trip&#39;, { currentTime: 10 });
@@ -159,7 +159,7 @@ await map.updateLayer(&#39;bus-trip&#39;, { currentTime: 10 });
 
 ## Draw a wind field
 
-Supply a [collection of points](/documentation/data/) sampled on a longitude/latitude grid. You need at least two distinct longitudes, two distinct latitudes, and one grid cell with data at all four corners. `u` and `v` are eastward and northward wind velocities in meters per second. Set `getU` and `getV` if your fields have different names.
+Supply a [collection of points](/documentation/data/) sampled on a longitude/latitude grid. You need at least two distinct longitudes, two distinct latitudes, and one grid cell with data at all four corners. `u` and `v` are eastward and northward wind velocities in meters per second. Set `u` and `v` if your fields have different names.
 
 ```javascript
 await map.addLayer({
@@ -169,7 +169,7 @@ await map.addLayer({
   particleCount: 800,
   trailLengthPixels: 14,
   speedFactor: 10000,
-  getColor: &#39;#1677ff&#39;,
+  stroke: &#39;#1677ff&#39;,
 });
 ```
 

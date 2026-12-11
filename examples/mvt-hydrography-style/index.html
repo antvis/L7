@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -339,11 +339,11 @@ await map.addLayer({
   id: &#39;mvt&#39;,
   type: &#39;mvt&#39;,
   data: tiles,
-  maxZoom: 0,
+  maxTileZoom: 0,
   sourceLayer: [&#39;rivers&#39;, &#39;lakes&#39;],
-  getLineWidth: 2.8,
-  getLineColor: &#39;#67d1e2&#39;,
-  getFillColor: &#39;#499bbf&#39;,
+  lineStrokeWidth: 2.8,
+  lineStroke: &#39;#67d1e2&#39;,
+  polygonFill: &#39;#499bbf&#39;,
 });
 </code></pre>
             </div>

@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -355,7 +355,7 @@ await map.addLayer({
   id: &#39;lakes&#39;,
   type: &#39;polygon&#39;,
   data: lakes,
-  getFillColor: &#39;#287b9e&#39;,
+  fill: &#39;#287b9e&#39;,
   opacity: 0.76,
   onClick: ({ properties }) =&gt; {
     void map.updateComponent(&#39;lake-details&#39;, {
@@ -373,11 +373,11 @@ await map.addLayer({
       type: &#39;Feature&#39;, properties: { name }, geometry: { type: &#39;Point&#39;, coordinates },
     })),
   },
-  getText: { field: &#39;name&#39; },
-  getColor: &#39;#ffffff&#39;,
-  getSize: 12,
+  text: { field: &#39;name&#39; },
+  fill: &#39;#ffffff&#39;,
+  fontSize: 12,
   fontWeight: &#39;600&#39;,
-  outlineColor: &#39;#175678&#39;,
+  haloColor: &#39;#175678&#39;,
 });
 </code></pre>
             </div>

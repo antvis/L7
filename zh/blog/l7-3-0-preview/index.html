@@ -117,14 +117,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'earthquakes'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/earthquakes.geojson'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getRadius: {</span></span>
+<span class="line"><span style="color:#24292E">  radius: {</span></span>
 <span class="line"><span style="color:#24292E">    field: </span><span style="color:#032F62">'magnitude'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">    scale: { type: </span><span style="color:#032F62">'sqrt'</span><span style="color:#24292E">, domain: [</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">7</span><span style="color:#24292E">], range: [</span><span style="color:#005CC5">2</span><span style="color:#24292E">, </span><span style="color:#005CC5">14</span><span style="color:#24292E">], clamp: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> },</span></span>
 <span class="line"><span style="color:#24292E">  },</span></span>
-<span class="line"><span style="color:#24292E">  getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'earthquakes'</span><span style="color:#24292E">, { getFillColor: </span><span style="color:#032F62">'#ea580c'</span><span style="color:#24292E"> });</span></span></code></pre></div><p>一个对象就能看清数据、样式和图层类型；改颜色时也不用重写整段初始化代码。需要保存或分享配置时，可用 JSON 可表达的 <a href="/zh/documentation/advanced/layer-spec/"><code>LayerSpec</code></a>；点击回调等运行时逻辑仍由应用代码提供。</p>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'earthquakes'</span><span style="color:#24292E">, { fill: </span><span style="color:#032F62">'#ea580c'</span><span style="color:#24292E"> });</span></span></code></pre></div><p>一个对象就能看清数据、样式和图层类型；改颜色时也不用重写整段初始化代码。需要保存或分享配置时，可用 JSON 可表达的 <a href="/zh/documentation/advanced/layer-spec/"><code>LayerSpec</code></a>；点击回调等运行时逻辑仍由应用代码提供。</p>
 <p>现有应用不必为了试用预览版就整体升级。可以先挑一张业务地图，把底图、一个图层和一次点击交互迁过去，再检查坐标、样式和图层顺序。对应的新旧写法见<a href="/zh/documentation/migration/">迁移指南</a>。</p>
 <h2>正式发布前，最想验证什么</h2>
 <p>讨论里有一个直接的问题：如果项目已经在用 ArcGIS、Cesium、OpenLayers 或 ECharts，为什么还需要 L7？3.0 不打算替代完整 GIS 平台，也不是让每张简单的地图图表都换引擎。我们想先验证一个更具体的场景：已有底图的业务应用，能不能用更少的接入工作，把空间数据叠加成可交互的地图，并和统计图表一起使用。</p>

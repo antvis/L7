@@ -160,7 +160,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">    geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#6F42C1">Number</span><span style="color:#24292E">(lng), </span><span style="color:#6F42C1">Number</span><span style="color:#24292E">(lat)] },</span></span>
 <span class="line"><span style="color:#24292E">    properties: { name, visits },</span></span>
 <span class="line"><span style="color:#24292E">  })),</span></span>
-<span class="line"><span style="color:#24292E">};</span></span></code></pre></div><p>现在可以用 <code>getRadius: { field: &#39;visits&#39; }</code> 读取数值，或用<a href="/zh/documentation/layers/style/">样式映射</a>把访问量映射到合适的像素范围。</p>
+<span class="line"><span style="color:#24292E">};</span></span></code></pre></div><p>现在可以用 <code>radius: { field: &#39;visits&#39; }</code> 读取数值，或用<a href="/zh/documentation/layers/style/">样式映射</a>把访问量映射到合适的像素范围。</p>
 <h2 id="从文件读取和更新"><a class="docs-heading-link" href="#从文件读取和更新">从文件读取和更新</a></h2><h3 id="data"><a class="docs-heading-link" href="#data"><code>data</code></a></h3><p>支持 GeoJSON 的图层使用 <code>DataInput</code>。示例中的 <code>map</code> 来自<a href="/zh/documentation/quickstart/">快速开始</a>，<code>points</code> 来自上面的表格转换。</p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -248,7 +248,7 @@ const points = {
 };
 ```
 
-现在可以用 `getRadius: { field: &#39;visits&#39; }` 读取数值，或用[样式映射](/documentation/layers/style/)把访问量映射到合适的像素范围。
+现在可以用 `radius: { field: &#39;visits&#39; }` 读取数值，或用[样式映射](/documentation/layers/style/)把访问量映射到合适的像素范围。
 
 ## 从文件读取和更新
 

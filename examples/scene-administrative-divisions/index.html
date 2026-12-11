@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>China administrative divisions · L7 Examples</title>
-  <meta name="description" content="Double-click a province to see its county-level divisions, then double-click a division to view it. Click an empty area to go up one level.">
+  <meta name="description" content="View the boundaries of China’s provincial-level divisions, colored on the AMap basemap.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/examples/scene-administrative-divisions/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/scene-administrative-divisions/">
@@ -17,20 +17,20 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="China administrative divisions · L7 Examples">
-  <meta property="og:description" content="Double-click a province to see its county-level divisions, then double-click a division to view it. Click an empty area to go up one level.">
+  <meta property="og:description" content="View the boundaries of China’s provincial-level divisions, colored on the AMap basemap.">
   <meta property="og:url" content="https://l7.antv.vision/examples/scene-administrative-divisions/">
   <meta property="og:image" content="https://l7.antv.vision/examples/scene-administrative-divisions.webp">
   <meta property="og:image:alt" content="China administrative divisions">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="China administrative divisions · L7 Examples">
-  <meta name="twitter:description" content="Double-click a province to see its county-level divisions, then double-click a division to view it. Click an empty area to go up one level.">
+  <meta name="twitter:description" content="View the boundaries of China’s provincial-level divisions, colored on the AMap basemap.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-administrative-divisions.webp">
   <meta name="twitter:image:alt" content="China administrative divisions">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"China administrative divisions","item":"https://l7.antv.vision/examples/scene-administrative-divisions/"}]}</script>
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -289,10 +289,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
               <span class="example-category">Map scenes</span>
               <h1>China administrative divisions</h1>
             </div>
-            <p class="example-description">Double-click a province to see its county-level divisions, then double-click a division to view it. Click an empty area to go up one level.</p>
+            <p class="example-description">View the boundaries of China’s provincial-level divisions, colored on the AMap basemap.</p>
             <details class="example-data">
     <summary>Data sources</summary>
-    <ul><li><a href="https://xzqh.mca.gov.cn/map">民政部全国行政区划信息查询平台</a></li></ul>
+    <ul><li><a href="https://lbs.amap.com/api/jsapi-v2/documentation#districtlayer">AMap JS API · DistrictLayer</a></li><li><a href="https://lbs.amap.com/home/terms/">AMap Service Terms</a></li></ul>
     
   </details>
           </div>
@@ -305,7 +305,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="China administrative divisions" data-example-frame style="background-color: #ffffff" data-attribution="数据来源 &lt;a href=&quot;https://xzqh.mca.gov.cn/map&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;民政部全国行政区划信息查询平台&lt;/a&gt;" tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="China administrative divisions" data-example-frame style="background-color: #f0eff7" data-requires-amap tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">Loading the map…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -318,523 +318,52 @@ gtag('config', 'G-VNKSY21YXT');</script>
               </div>
             </div>
             <div class="example-editor-code" id="example-source">
-              <pre><code data-example-source>// demos/scene-administrative-divisions.ts
-import { Map as L7Map } from &quot;@antv/l7&quot;;
+              <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
 
-// demos/utils/index.ts
-var fileIds = {
-  &quot;100000&quot;: &quot;mqDwR4vHGhYAAAAAWfAAAAgAetugAQFr&quot;,
-  &quot;110000&quot;: &quot;qxFiQIpX2BIAAAAAQMAAAAgAetugAQFr&quot;,
-  &quot;120000&quot;: &quot;PhPJSbeDB8wAAAAAQLAAAAgAetugAQFr&quot;,
-  &quot;130000&quot;: &quot;2zCQRb5TGpAAAAAAR6AAAAgAetugAQFr&quot;,
-  &quot;140000&quot;: &quot;iFJrQaSuu6wAAAAARQAAAAgAetugAQFr&quot;,
-  &quot;150000&quot;: &quot;Tc18R5CWMEYAAAAASLAAAAgAetugAQFr&quot;,
-  &quot;210000&quot;: &quot;F_n2SrI0eH4AAAAARbAAAAgAetugAQFr&quot;,
-  &quot;220000&quot;: &quot;RbIfQo9LLZ0AAAAARHAAAAgAetugAQFr&quot;,
-  &quot;230000&quot;: &quot;H9pUQJ0m0xYAAAAAR4AAAAgAetugAQFr&quot;,
-  &quot;310000&quot;: &quot;jdF7Q51FRi4AAAAAQHAAAAgAetugAQFr&quot;,
-  &quot;320000&quot;: &quot;yFjnTbErkC4AAAAARBAAAAgAetugAQFr&quot;,
-  &quot;330000&quot;: &quot;9n8vTaBMu_gAAAAARMAAAAgAetugAQFr&quot;,
-  &quot;340000&quot;: &quot;4lvdQIGoUu8AAAAARYAAAAgAetugAQFr&quot;,
-  &quot;350000&quot;: &quot;oiRlQZLJDsMAAAAARNAAAAgAetugAQFr&quot;,
-  &quot;360000&quot;: &quot;bEXWQ7uQXW8AAAAARRAAAAgAetugAQFr&quot;,
-  &quot;370000&quot;: &quot;MpqxTo8AYMAAAAAARjAAAAgAetugAQFr&quot;,
-  &quot;410000&quot;: &quot;AYQTSIZhHEkAAAAARpAAAAgAetugAQFr&quot;,
-  &quot;420000&quot;: &quot;EgMvQ6P56LEAAAAARZAAAAgAetugAQFr&quot;,
-  &quot;430000&quot;: &quot;SzPeSqq9dHgAAAAARnAAAAgAetugAQFr&quot;,
-  &quot;440000&quot;: &quot;uQZfR5Ni2l8AAAAARqAAAAgAetugAQFr&quot;,
-  &quot;450000&quot;: &quot;voJ4RIbabz8AAAAARsAAAAgAetugAQFr&quot;,
-  &quot;460000&quot;: &quot;bSijQIzPxUkAAAAAUkAAAAgAetugAQFr&quot;,
-  &quot;500000&quot;: &quot;azqGRK5wFYYAAAAAQnAAAAgAetugAQFr&quot;,
-  &quot;510000&quot;: &quot;65hcRq8SsLIAAAAASuAAAAgAetugAQFr&quot;,
-  &quot;520000&quot;: &quot;fgo4Roo1WAoAAAAARUAAAAgAetugAQFr&quot;,
-  &quot;530000&quot;: &quot;HmPAQaUmQSgAAAAASIAAAAgAetugAQFr&quot;,
-  &quot;540000&quot;: &quot;c3dVRp7S2BQAAAAASVAAAAgAetugAQFr&quot;,
-  &quot;610000&quot;: &quot;0wM_QZoVy6gAAAAARZAAAAgAetugAQFr&quot;,
-  &quot;620000&quot;: &quot;VlMnQ7d1G4EAAAAARkAAAAgAetugAQFr&quot;,
-  &quot;630000&quot;: &quot;GWCEQKlNlV0AAAAARVAAAAgAetugAQFr&quot;,
-  &quot;640000&quot;: &quot;YSNrQbEz82cAAAAAQWAAAAgAetugAQFr&quot;,
-  &quot;650000&quot;: &quot;OTcwRZHX6KMAAAAASuAAAAgAetugAQFr&quot;,
-  &quot;710000&quot;: &quot;DzxkQ68S_VcAAAAAQFAAAAgAetugAQFr&quot;,
-  &quot;810000&quot;: &quot;-oYbQZQ7HzoAAAAARpAAAAgAetugAQFr&quot;,
-  &quot;820000&quot;: &quot;Us7YSY7h1vMAAAAAQoAAAAgAetugAQFr&quot;
-};
-var national = &quot;100000&quot;;
-var countyColors = {
-  \u53BF: &quot;#ee8b94&quot;,
-  \u53BF\u7EA7\u5E02: &quot;#f6f67b&quot;,
-  \u5E02\u8F96\u533A: &quot;#f8c67d&quot;,
-  \u65D7: &quot;#fcdfbf&quot;,
-  \u6797\u533A: &quot;#d4ecb2&quot;,
-  \u7279\u533A: &quot;#bcc6e1&quot;,
-  \u81EA\u6CBB\u53BF: &quot;#fbe6ef&quot;,
-  \u81EA\u6CBB\u65D7: &quot;#fffcd4&quot;
-};
-var isArea = (feature) =&gt; feature.geometry.type === &quot;Polygon&quot; || feature.geometry.type === &quot;MultiPolygon&quot;;
-var collection = (features = []) =&gt; ({ type: &quot;FeatureCollection&quot;, features });
-function countyCategory(name2) {
-  return [&quot;\u81EA\u6CBB\u53BF&quot;, &quot;\u81EA\u6CBB\u65D7&quot;, &quot;\u6797\u533A&quot;, &quot;\u7279\u533A&quot;, &quot;\u53BF&quot;, &quot;\u65D7&quot;].find((suffix) =&gt; name2.endsWith(suffix)) ?? (name2.endsWith(&quot;\u5E02&quot;) ? &quot;\u53BF\u7EA7\u5E02&quot; : &quot;\u5E02\u8F96\u533A&quot;);
-}
-var countyColor = (category) =&gt; countyColors[category];
-function topologyFeatures(topology) {
-  const transform = topology.transform;
-  const arcs = topology.arcs.map((arc) =&gt; {
-    if (!transform) return arc;
-    let x = 0;
-    let y = 0;
-    return arc.map(([dx, dy]) =&gt; [
-      (x += dx) * transform.scale[0] + transform.translate[0],
-      (y += dy) * transform.scale[1] + transform.translate[1]
-    ]);
-  });
-  const stitch = (ids) =&gt; {
-    const points = [];
-    for (const id of ids) {
-      const arc = id &lt; 0 ? arcs[~id].slice().reverse() : arcs[id];
-      if (points.length) points.pop();
-      for (const point of arc) points.push(point);
-    }
-    return points;
-  };
-  const features = [];
-  for (const item of Object.values(topology.objects)[0].geometries) {
-    let geometry;
-    switch (item.type) {
-      case &quot;Polygon&quot;:
-        geometry = { type: item.type, coordinates: item.arcs.map(stitch) };
-        break;
-      case &quot;MultiPolygon&quot;:
-        geometry = { type: item.type, coordinates: item.arcs.map((rings) =&gt; rings.map(stitch)) };
-        break;
-      case &quot;LineString&quot;:
-        geometry = { type: item.type, coordinates: stitch(item.arcs) };
-        break;
-      case &quot;MultiLineString&quot;:
-        geometry = { type: item.type, coordinates: item.arcs.map(stitch) };
-        break;
-      default:
-        continue;
-    }
-    features.push({ type: &quot;Feature&quot;, geometry, properties: item.properties });
-  }
-  return features;
-}
-var sourceUrl = (code) =&gt; `https://mdn.alipay.com/afts/file/${fileIds[code]}`;
-async function dataset(code) {
-  const response = await fetch(sourceUrl(code));
-  if (!response.ok) throw new Error(`${code} (${response.status})`);
-  return response.json();
-}
-var codeOf = (feature) =&gt; String(feature.properties?.QUHUADAIMA ?? &quot;&quot;);
-var nameOf = (feature) =&gt; String(feature.properties?.Name ?? feature.properties?.NAME ?? &quot;&quot;);
-var colorOf = (feature) =&gt; String(feature.properties?.FillColor || feature.properties?.FILLCOLOR || &quot;&quot;);
-function outline(feature, color, width) {
-  const { geometry } = feature;
-  const properties = { color, width };
-  if (geometry.type === &quot;Polygon&quot; || geometry.type === &quot;MultiPolygon&quot;) {
-    return [{ geometry: { type: &quot;MultiLineString&quot;, coordinates: geometry.type === &quot;Polygon&quot; ? geometry.coordinates : geometry.coordinates.flat() }, properties }];
-  }
-  return [];
-}
-function bounds(features) {
-  const min = [Infinity, Infinity];
-  const max = [-Infinity, -Infinity];
-  for (const { geometry } of features) {
-    if (geometry.type !== &quot;Polygon&quot; &amp;&amp; geometry.type !== &quot;MultiPolygon&quot;) continue;
-    const rings = geometry.type === &quot;Polygon&quot; ? geometry.coordinates : geometry.coordinates.flat();
-    for (const ring of rings) {
-      for (const [x, y] of ring) {
-        min[0] = Math.min(min[0], x);
-        min[1] = Math.min(min[1], y);
-        max[0] = Math.max(max[0], x);
-        max[1] = Math.max(max[1], y);
-      }
-    }
-  }
-  if (!Number.isFinite(min[0])) throw new Error(&quot;\u672A\u627E\u5230\u53EF\u5B9A\u4F4D\u7684\u8FB9\u754C&quot;);
-  return [min, max];
-}
-function mapAnnotations(paths, centers) {
-  const lines = [];
-  const placeLabels = [];
-  const centerNames = new Set(centers.map(nameOf));
-  for (const feature of paths) {
-    const code = codeOf(feature);
-    const name2 = nameOf(feature);
-    if (feature.geometry.type !== &quot;LineString&quot;) continue;
-    const coordinates = feature.geometry.coordinates;
-    if (name2 &amp;&amp; name2.length === coordinates.length) {
-      const province = /^\d{2}0000\d$/.test(code);
-      const label = province ? name2.replace(/(维吾尔自治区|回族自治区|壮族自治区|特别行政区|自治区|[省市])$/, &quot;&quot;) : name2;
-      if (province &amp;&amp; centerNames.has(label)) continue;
-      const left = coordinates[Math.floor((coordinates.length - 1) / 2)];
-      const right = coordinates[Math.floor(coordinates.length / 2)];
-      placeLabels.push({
-        geometry: { type: &quot;Point&quot;, coordinates: [(left[0] + right[0]) / 2, (left[1] + right[1]) / 2] },
-        properties: {
-          label,
-          color: code.length === 4 ? &quot;#006fbd&quot; : &quot;#323b42&quot;,
-          size: province ? 11 : 9,
-          anchor: [0.5, 0.5],
-          offset: [0, -7],
-          priority: province ? 2 : 0
-        }
-      });
-    } else {
-      const coastal = code.length === 9 || /hai|shui/i.test(code + name2);
-      lines.push({ ...feature, properties: { color: coastal ? &quot;#4190da&quot; : &quot;#737a80&quot;, width: coastal ? 0.8 : 1 } });
-    }
-  }
-  for (const feature of centers) {
-    const location = Number(feature.properties?.Location ?? 2);
-    const alignment = Number(feature.properties?.Alignment ?? 2);
-    const column = (location - 1) % 3;
-    const row = Math.floor((location - 1) / 3);
-    placeLabels.push({ ...feature, properties: {
-      label: nameOf(feature),
-      color: &quot;#3e4246&quot;,
-      size: 9,
-      priority: 1,
-      anchor: [(alignment - 1) / 2, 1 - row / 2],
-      offset: [(column - 1) * 3, (row - 1) * 3]
-    } });
-  }
-  return { lines, placeLabels };
-}
+// 独立运行时请先加载高德 JS API，生产环境请切换为自己的 Key 和对应的安全配置。
+const { AMap } = window;
+const colors = [&#39;#bbc9ea&#39;, &#39;#abd8d0&#39;, &#39;#f3cdab&#39;, &#39;#cdc0eb&#39;, &#39;#cbdba9&#39;, &#39;#f1bec1&#39;];
+const provinces = new AMap.DistrictLayer.Country({
+  SOC: &#39;CHN&#39;,
+  depth: 1,
+  zIndex: 12,
+  styles: {
+    &#39;nation-stroke&#39;: &#39;#485875&#39;,
+    &#39;coastline-stroke&#39;: &#39;#637b99&#39;,
+    &#39;province-stroke&#39;: &#39;#697b96&#39;,
+    fill: ({ adcode_pro }) =&gt; colors[Math.floor(adcode_pro / 10000) % colors.length],
+  },
+});
 
-// demos/scene-administrative-divisions.ts
-var element = (id) =&gt; document.getElementById(id);
-var frame = element(&quot;map&quot;);
-frame.setAttribute(&quot;aria-label&quot;, &quot;\u4EA4\u4E92\u5F0F\u884C\u653F\u533A\u5212\u5730\u56FE&quot;);
-frame.innerHTML = `
-  &lt;div id=&quot;district-map&quot;&gt;&lt;/div&gt;
-  &lt;img id=&quot;regional-image&quot; alt=&quot;&quot; hidden /&gt;
-  &lt;nav id=&quot;breadcrumb&quot; aria-label=&quot;\u5730\u56FE\u5C42\u7EA7&quot;&gt;&lt;/nav&gt;
-  &lt;aside id=&quot;inset&quot; aria-label=&quot;\u7FA4\u5C9B\u9644\u56FE&quot; hidden&gt;&lt;div id=&quot;inset-map&quot;&gt;&lt;/div&gt;&lt;span id=&quot;inset-label&quot;&gt;&lt;/span&gt;&lt;/aside&gt;
-  &lt;div class=&quot;district-tools&quot; aria-label=&quot;\u5730\u56FE\u5DE5\u5177&quot;&gt;
-    &lt;button id=&quot;zoom-in&quot; type=&quot;button&quot; aria-label=&quot;\u653E\u5927&quot;&gt;+&lt;/button&gt;
-    &lt;button id=&quot;zoom-out&quot; type=&quot;button&quot; aria-label=&quot;\u7F29\u5C0F&quot;&gt;\u2212&lt;/button&gt;
-    &lt;button id=&quot;reset&quot; type=&quot;button&quot; aria-label=&quot;\u91CD\u7F6E\u89C6\u56FE&quot;&gt;\u21BA&lt;/button&gt;
-  &lt;/div&gt;
-  &lt;div id=&quot;tooltip&quot; role=&quot;tooltip&quot; hidden&gt;&lt;/div&gt;
-  &lt;aside id=&quot;details&quot; aria-label=&quot;\u533A\u5212\u8BE6\u60C5&quot; hidden&gt;&lt;/aside&gt;
-  &lt;div id=&quot;status&quot; role=&quot;status&quot; hidden&gt;&lt;/div&gt;
-`;
-var style = document.createElement(&quot;style&quot;);
-style.textContent = `
-  #map { position: relative; isolation: isolate; overflow: hidden; font: 13px system-ui, sans-serif; color: #22384b; }
-  #map [hidden] { display: none !important; }
-  #map button, #map summary { font: inherit; cursor: pointer; }
-  #district-map { position: absolute; inset: 0; cursor: grab; }
-  #district-map:active { cursor: grabbing; }
-  #regional-image { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: calc(100% - 44px); max-height: calc(100% - 96px); }
-  #breadcrumb { position: absolute; z-index: 2; top: 10px; left: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: calc(100% - 36px); padding: 4px 8px; background: #fffffff2; border-radius: 4px; }
-  #breadcrumb button { color: #155585; background: transparent; border: 0; padding: 2px 0; }
-  #breadcrumb button[aria-current] { color: inherit; cursor: default; }
-  .district-tools { position: absolute; z-index: 3; left: 10px; top: 50px; display: grid; gap: 5px; justify-items: start; }
-  .district-tools &gt; button { min-width: 38px; min-height: 32px; border: 1px solid #d4dce2; color: #24455e; background: #fff; border-radius: 4px; font-size: 19px; line-height: 1; }
-  .district-tools &gt; button:hover { background: #edf5fa; }
-  #tooltip, #status, #details, #inset { position: absolute; z-index: 3; border: 1px solid #bacbd9; background: #fff; box-shadow: 0 2px 10px #253e581a; }
-  #tooltip { pointer-events: none; font-size: 12px; padding: 5px 8px; border-radius: 3px; white-space: nowrap; }
-  #details { top: 50px; right: 10px; padding: 10px 13px; max-width: min(260px, calc(100% - 74px)); }
-  #details strong { display: block; padding-right: 23px; font-size: 16px; }
-  #details button { position: absolute; right: 5px; top: 5px; border: 0; background: transparent; color: inherit; }
-  #details dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 8px 0 0; }
-  #details dt { color: #587084; }
-  #details dd { margin: 0; }
-  #status { top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 9px 14px; text-align: center; border-radius: 4px; }
-  #status button { margin-left: 8px; }
-  #inset { right: 10px; bottom: 28px; width: clamp(78px, 16%, 145px); height: clamp(100px, 25%, 185px); }
-  #inset-map { position: absolute; inset: 0 0 20px; pointer-events: none; }
-  #inset-label { position: absolute; inset: auto 0 4px; text-align: center; font-size: 11px; }
-`;
-document.head.append(style);
-var mapElement = element(&quot;district-map&quot;);
-var regionalImage = element(&quot;regional-image&quot;);
-var tooltip = element(&quot;tooltip&quot;);
-var status = element(&quot;status&quot;);
-var detailPanel = element(&quot;details&quot;);
-var breadcrumb = element(&quot;breadcrumb&quot;);
-var map = new L7Map({ container: mapElement, map: { type: &quot;none&quot;, center: [104.2, 32], zoom: 3, wrapLongitude: false } });
-var insetMap;
-var names = /* @__PURE__ */ new Map();
-var images = /* @__PURE__ */ new Set([&quot;710000&quot;, &quot;810000&quot;, &quot;820000&quot;]);
-var datasets = /* @__PURE__ */ new Map();
-var current = { region: national, selected: &quot;&quot; };
-var areasByCode = /* @__PURE__ */ new Map();
-var regionFeatures = [];
-var pending = Promise.resolve();
-var hoverCode = &quot;&quot;;
-function name(code) {
-  return code === national ? &quot;\u5168\u56FD&quot; : names.get(code) ?? code;
-}
-function setStatus(message = &quot;&quot;, retry) {
-  status.replaceChildren(message);
-  status.hidden = !message;
-  if (retry) {
-    const button = document.createElement(&quot;button&quot;);
-    button.textContent = &quot;\u91CD\u8BD5&quot;;
-    button.onclick = retry;
-    status.append(button);
-  }
-}
-function showDetails(code) {
-  const heading = document.createElement(&quot;strong&quot;);
-  heading.textContent = name(code);
-  const close = document.createElement(&quot;button&quot;);
-  close.textContent = &quot;\xD7&quot;;
-  close.setAttribute(&quot;aria-label&quot;, &quot;\u5173\u95ED\u533A\u5212\u8BE6\u60C5&quot;);
-  close.onclick = () =&gt; {
-    detailPanel.hidden = true;
-  };
-  const list = document.createElement(&quot;dl&quot;);
-  for (const [key, value] of [[&quot;\u884C\u653F\u533A\u5212\u4EE3\u7801&quot;, code], [&quot;\u7C7B\u522B&quot;, countyCategory(name(code))]]) {
-    const term = document.createElement(&quot;dt&quot;);
-    term.textContent = key;
-    const description = document.createElement(&quot;dd&quot;);
-    description.textContent = value;
-    list.append(term, description);
-  }
-  detailPanel.replaceChildren(heading, close, list);
-  detailPanel.hidden = false;
-}
-function updateNavigation() {
-  const { region, selected } = current;
-  const path = [national];
-  if (region !== national) path.push(region);
-  if (selected) path.push(selected);
-  breadcrumb.replaceChildren();
-  for (const code of path) {
-    if (code !== national) breadcrumb.append(&quot;\u203A&quot;);
-    const button = document.createElement(&quot;button&quot;);
-    button.textContent = name(code);
-    if (code === (selected || region)) button.setAttribute(&quot;aria-current&quot;, &quot;location&quot;);
-    else button.onclick = () =&gt; navigate(code);
-    breadcrumb.append(button);
-  }
-  for (const id of [&quot;zoom-in&quot;, &quot;zoom-out&quot;, &quot;reset&quot;]) element(id).hidden = images.has(region);
-}
-function fitView() {
-  if (current.region === national) {
-    map.fitBounds([[73, 3], [135.5, 54]], { padding: mapElement.clientWidth &lt; 600 ? 24 : 28 });
-  } else if (regionFeatures.length) {
-    const selected = areasByCode.get(current.selected);
-    map.fitBounds(bounds(selected?.length ? selected : regionFeatures), { padding: 45 });
-  }
-}
-function highlight(info) {
-  const code = String(info?.properties?.code ?? &quot;&quot;);
-  if (code === hoverCode) return;
-  const previous = hoverCode;
-  hoverCode = code;
-  tooltip.hidden = !info;
-  mapElement.style.cursor = info ? &quot;pointer&quot; : &quot;&quot;;
-  if (info) {
-    tooltip.textContent = `${name(code)} \xB7 ${code}`;
-    const x = info.x / window.devicePixelRatio + 12;
-    tooltip.style.left = `${Math.max(0, Math.min(x, frame.clientWidth - tooltip.offsetWidth - 8))}px`;
-    tooltip.style.top = `${Math.max(0, Math.min(info.y / window.devicePixelRatio + 12, frame.clientHeight - tooltip.offsetHeight))}px`;
-  }
-  paintStates([previous, code]);
-}
-function paintStates(codes) {
-  const areas = /* @__PURE__ */ new Map();
-  for (const code of codes) {
-    if (!areasByCode.has(code)) continue;
-    const color = code === hoverCode ? &quot;#99ffff&quot; : code === current.selected ? &quot;#efbb6d&quot; : void 0;
-    areas.set(code, color ? { color } : null);
-  }
-  map.setFeatureStates(&quot;areas&quot;, areas);
-}
-async function drawInset(source) {
-  const inset = element(&quot;inset&quot;);
-  inset.hidden = true;
-  const features = source.filter((feature) =&gt; {
-    const code = codeOf(feature);
-    return isArea(feature) &amp;&amp; (code === &quot;daodian&quot; || /^\d{6}$/.test(code));
-  });
-  if (!features.length) return;
-  const land = features.map((feature) =&gt; ({ ...feature, properties: { color: colorOf(feature) || &quot;#c6e1d4&quot; } }));
-  inset.hidden = false;
-  element(&quot;inset-label&quot;).textContent = &quot;\u5357\u6D77\u8BF8\u5C9B&quot;;
-  if (!insetMap) {
-    insetMap = new L7Map({ container: &quot;inset-map&quot;, map: { type: &quot;none&quot;, wrapLongitude: false } });
-    await insetMap.addLayer({ id: &quot;land&quot;, type: &quot;polygon&quot;, data: collection(), getFillColor: { field: &quot;color&quot; } });
-    await insetMap.addLayer({ id: &quot;coasts&quot;, type: &quot;line&quot;, data: collection(), getColor: &quot;#4d8ab6&quot;, getWidth: 0.7 });
-  }
-  await Promise.all([
-    insetMap.setData(&quot;land&quot;, collection(land)),
-    insetMap.setData(&quot;coasts&quot;, collection(land.flatMap((feature) =&gt; outline(feature, &quot;#4d8ab6&quot;, 0.7))))
-  ]);
-  insetMap.fitBounds(bounds(features), { padding: 6 });
-}
-async function drawView(next) {
-  const { region, selected } = next;
-  const country = region === national;
-  const image = images.has(region);
-  let inset = [];
-  if (image) {
-    const src = sourceUrl(region);
-    const picture = new Image();
-    picture.src = src;
-    await picture.decode();
-    highlight(null);
-    regionalImage.src = src;
-    regionalImage.alt = `${name(region)}\u884C\u653F\u533A\u5212\u56FE`;
-  } else {
-    let data = datasets.get(region);
-    if (!data) {
-      data = await dataset(region);
-      datasets.set(region, data);
-    }
-    if (data.names) {
-      for (const [code, label] of Object.entries(data.names)) names.set(code, label);
-    }
-    const raw = topologyFeatures(data.geometry);
-    const centers = data.centers ?? [];
-    if (data.inset) inset = topologyFeatures(data.inset);
-    const areas = [];
-    const context = [];
-    const outlines = [];
-    highlight(null);
-    areasByCode = /* @__PURE__ */ new Map();
-    regionFeatures = [];
-    for (const feature of raw) {
-      if (!isArea(feature)) continue;
-      const code = codeOf(feature);
-      const local = country ? names.has(code) &amp;&amp; /^\d{2}0000$/.test(code) : /^\d{6}$/.test(code) &amp;&amp; code.startsWith(region.slice(0, 2)) &amp;&amp; code !== region &amp;&amp; code !== &quot;632899&quot;;
-      if (local) {
-        regionFeatures.push(feature);
-        if (!country &amp;&amp; nameOf(feature)) names.set(code, nameOf(feature));
-      }
-      if (local &amp;&amp; (!selected || code === selected)) {
-        const color = (country ? colorOf(feature) : countyColor(countyCategory(name(code)))) || &quot;#d3dfd7&quot;;
-        const styled = { ...feature, id: code, properties: { code, color } };
-        areas.push(styled);
-        const group = areasByCode.get(code) ?? [];
-        group.push(styled);
-        areasByCode.set(code, group);
-        outlines.push(...outline(feature, country ? &quot;#ffffff&quot; : &quot;#a3a6a5&quot;, country ? 0.82 : 0.52));
-      } else if (code === &quot;daodian&quot; || code === &quot;shuimian&quot; || code === &quot;632899&quot;) {
-        context.push({ ...feature, properties: { color: code === &quot;daodian&quot; ? &quot;#006fbd&quot; : code === &quot;shuimian&quot; ? &quot;#98c9f7&quot; : &quot;#d3d3d3&quot; } });
-      } else if (/^\d{6}$/.test(code) || code === &quot;fanwei&quot;) {
-        outlines.push(...outline(feature, &quot;#828b91&quot;, code === region ? 1 : 0.65));
-      }
-    }
-    const notes = mapAnnotations(data.paths ?? [], centers);
-    await Promise.all([
-      map.setData(&quot;areas&quot;, collection(areas)),
-      map.setData(&quot;lines&quot;, collection([...outlines, ...notes.lines])),
-      map.setData(&quot;context&quot;, collection(context)),
-      map.setData(&quot;centers&quot;, collection(centers)),
-      map.setData(&quot;place-labels&quot;, collection(notes.placeLabels))
-    ]);
-  }
-  current = next;
-  regionalImage.hidden = !image;
-  mapElement.style.visibility = image ? &quot;hidden&quot; : &quot;&quot;;
-  updateNavigation();
-  if (!image) {
-    if (selected) paintStates([selected]);
-    fitView();
-  }
-  detailPanel.hidden = !selected;
-  if (selected) showDetails(selected);
-  await drawInset(inset).catch(() =&gt; {
-    element(&quot;inset&quot;).hidden = true;
-  });
-}
-function navigate(code) {
-  const selected = /^\d{2}0000$/.test(code) ? &quot;&quot; : code;
-  const next = { region: selected ? `${code.slice(0, 2)}0000` : code, selected };
-  pending = pending.then(async () =&gt; {
-    frame.setAttribute(&quot;aria-busy&quot;, &quot;true&quot;);
-    setStatus(&quot;\u6B63\u5728\u52A0\u8F7D\u5730\u56FE\u2026&quot;);
-    try {
-      await drawView(next);
-      setStatus();
-    } catch (error) {
-      console.error(error);
-      setStatus(`\u6682\u65E0\u6CD5\u52A0\u8F7D${name(code)}\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u8FDE\u63A5\u3002`, () =&gt; navigate(code));
-    } finally {
-      frame.removeAttribute(&quot;aria-busy&quot;);
-    }
-  });
-}
-function goUp() {
-  if (frame.hasAttribute(&quot;aria-busy&quot;)) return;
-  if (current.selected) navigate(current.region);
-  else if (current.region !== national) navigate(national);
-}
-function pickCode(event) {
-  const rect = mapElement.getBoundingClientRect();
-  const canvas = mapElement.querySelector(&quot;canvas&quot;);
-  const info = map.pick([
-    (event.clientX - rect.left) * canvas.width / rect.width,
-    (event.clientY - rect.top) * canvas.height / rect.height
-  ]);
-  return info?.layer.id === &quot;areas&quot; ? String(info.featureId) : &quot;&quot;;
-}
-async function initialize() {
-  await map.ready;
-  await Promise.all([
-    map.addLayer({ id: &quot;context&quot;, type: &quot;polygon&quot;, data: collection(), getFillColor: { field: &quot;color&quot; } }),
-    map.addLayer({ id: &quot;areas&quot;, type: &quot;polygon&quot;, data: collection(), getFillColor: { field: &quot;color&quot; }, onHover: highlight }),
-    map.addLayer({ id: &quot;lines&quot;, type: &quot;line&quot;, data: collection(), getColor: { field: &quot;color&quot; }, getWidth: { field: &quot;width&quot; } }),
-    map.addLayer({ id: &quot;centers&quot;, type: &quot;point&quot;, data: collection(), getRadius: 2, getFillColor: &quot;#344e69&quot; }),
-    map.addLayer({
-      id: &quot;place-labels&quot;,
-      type: &quot;text&quot;,
-      data: collection(),
-      getText: { field: &quot;label&quot; },
-      getSize: { field: &quot;size&quot; },
-      getColor: { field: &quot;color&quot; },
-      fontFamily: &quot;sans-serif&quot;,
-      outlineColor: &quot;#ffffff&quot;,
-      collision: true,
-      getAnchor: { field: &quot;anchor&quot; },
-      getOffset: { field: &quot;offset&quot; },
-      getPriority: { field: &quot;priority&quot; }
-    })
-  ]);
-  navigate(national);
-}
-var press;
-var dragged = false;
-var firstClick = &quot;&quot;;
-mapElement.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
-  press = [event.clientX, event.clientY];
-  dragged = false;
+const map = new Map({
+  container: &#39;map&#39;,
+  map: (container) =&gt; {
+    const basemap = new AMap.Map(container, {
+      center: [104.2, 32],
+      zoom: 3,
+      viewMode: &#39;2D&#39;,
+      mapStyle: &#39;amap://styles/whitesmoke&#39;,
+    });
+    basemap.add(provinces);
+    return basemap;
+  },
 });
-mapElement.addEventListener(&quot;pointermove&quot;, (event) =&gt; {
-  if (press &amp;&amp; Math.hypot(event.clientX - press[0], event.clientY - press[1]) &gt; 5) dragged = true;
-});
-mapElement.addEventListener(&quot;lostpointercapture&quot;, () =&gt; {
-  press = void 0;
-});
-mapElement.addEventListener(&quot;click&quot;, (event) =&gt; {
-  if (event.detail &gt; 1) return;
-  firstClick = &quot;&quot;;
-  if (dragged || frame.hasAttribute(&quot;aria-busy&quot;)) return;
-  firstClick = pickCode(event);
-  if (!firstClick) goUp();
-});
-mapElement.addEventListener(&quot;dblclick&quot;, (event) =&gt; {
-  if (!firstClick || dragged || frame.hasAttribute(&quot;aria-busy&quot;)) return;
-  const code = pickCode(event);
-  if (code === firstClick &amp;&amp; code !== (current.selected || current.region)) {
-    navigate(code);
-  }
-});
-frame.addEventListener(&quot;click&quot;, (event) =&gt; {
-  if (event.target === frame &amp;&amp; !regionalImage.hidden &amp;&amp; event.detail &lt;= 1) goUp();
-});
-element(&quot;zoom-in&quot;).onclick = () =&gt; map.setZoom(Math.min(24, map.getZoom() + 0.75));
-element(&quot;zoom-out&quot;).onclick = () =&gt; map.setZoom(Math.max(-10, map.getZoom() - 0.75));
-element(&quot;reset&quot;).onclick = fitView;
-void initialize().catch((error) =&gt; {
-  console.error(error);
-  setStatus(&quot;\u5730\u56FE\u521D\u59CB\u5316\u5931\u8D25\u3002&quot;, () =&gt; window.location.reload());
+await map.ready;
+const bounds = [[73, 3], [135.5, 54]];
+const fit = () =&gt; map.fitBounds(bounds, { padding: 24 });
+fit();
+
+await map.addComponent({
+  id: &#39;navigation&#39;,
+  type: &#39;control&#39;,
+  position: &#39;top-right&#39;,
+  offsetX: -12,
+  offsetY: 12,
+  buttons: [
+    &#39;zoom-in&#39;,
+    &#39;zoom-out&#39;,
+    { id: &#39;fit&#39;, label: &#39;返回全国视图&#39;, icon: &#39;↺&#39;, onClick: fit },
+  ],
 });
 </code></pre>
             </div>

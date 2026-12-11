@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -336,10 +336,10 @@ await map.addLayer({
   id: &#39;heatmap&#39;,
   type: &#39;heatmap&#39;,
   data: &#39;/example-data/earthquakes.geojson&#39;,
-  getWeight: ({ properties }) =&gt; Math.max(0, properties.magnitude),
+  weight: ({ properties }) =&gt; Math.max(0, properties.magnitude),
   radiusPixels: 28,
   intensity: 0.042,
-  colorRange: [&#39;#28163800&#39;, &#39;#704083&#39;, &#39;#d3678e&#39;, &#39;#ffb57d&#39;, &#39;#fff0ab&#39;],
+  colorRamp: [&#39;#28163800&#39;, &#39;#704083&#39;, &#39;#d3678e&#39;, &#39;#ffb57d&#39;, &#39;#fff0ab&#39;],
 });
 </code></pre>
             </div>

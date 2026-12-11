@@ -98,7 +98,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tbody><tr>
 <td><code>heatmap</code></td>
 <td>Continuous density colors</td>
-<td><code>radiusPixels</code> defaults to 30 and <code>getWeight</code> to 1. Lower <code>intensity</code> for very dense data. <code>colorRange</code> runs from low to high.</td>
+<td><code>radiusPixels</code> defaults to 30 and <code>weight</code> to 1. Lower <code>intensity</code> for very dense data. <code>colorRamp</code> runs from low to high.</td>
 </tr>
 <tr>
 <td><code>grid</code></td>
@@ -113,23 +113,23 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td><code>cluster</code></td>
 <td>Zoom-dependent clusters and individual points</td>
-<td><code>clusterRadiusPixels</code> defaults to 40 on a 512-pixel tile grid. <code>minPoints</code> defaults to 2. Above <code>maxZoom</code>, which defaults to 16, points are shown individually.</td>
+<td><code>clusterRadiusPixels</code> defaults to 40 on a 512-pixel tile grid. <code>minPoints</code> defaults to 2. Above <code>maxClusterZoom</code> (default 16), the last clustering level stays visible.</td>
 </tr>
 </tbody></table>
 </div><p>All four take <a href="/documentation/data/">GeoJSON point data</a>. For a city grid, try a cell size of a few hundred or a few thousand meters.</p>
-<h2 id="style-by-cell-statistics"><a class="docs-heading-link" href="#style-by-cell-statistics">Style by cell statistics</a></h2><p>For <code>grid</code> and <code>hexagon</code>, <code>getWeight</code> reads each original point’s weight, defaulting to 1. <code>getFillColor</code> reads aggregated cell properties instead. <code>count</code> is the number of points and <code>weightSum</code> is their total weight. Both are available when a cell is picked.</p>
+<h2 id="style-by-cell-statistics"><a class="docs-heading-link" href="#style-by-cell-statistics">Style by cell statistics</a></h2><p>For <code>grid</code> and <code>hexagon</code>, <code>weight</code> reads each original point’s weight, defaulting to 1. <code>fill</code> reads aggregated cell properties instead. <code>count</code> is the number of points and <code>weightSum</code> is their total weight. Both are available when a cell is picked.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'visit-grid'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'grid'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: points,</span></span>
 <span class="line"><span style="color:#24292E">  cellSizeMeters: </span><span style="color:#005CC5">1000</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getWeight: { field: </span><span style="color:#032F62">'visits'</span><span style="color:#24292E">, fallback: </span><span style="color:#005CC5">0</span><span style="color:#24292E"> },</span></span>
-<span class="line"><span style="color:#24292E">  getFillColor: {</span></span>
+<span class="line"><span style="color:#24292E">  weight: { field: </span><span style="color:#032F62">'visits'</span><span style="color:#24292E">, fallback: </span><span style="color:#005CC5">0</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  fill: {</span></span>
 <span class="line"><span style="color:#24292E">    field: </span><span style="color:#032F62">'weightSum'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">    scale: { type: </span><span style="color:#032F62">'threshold'</span><span style="color:#24292E">, domain: [</span><span style="color:#005CC5">50</span><span style="color:#24292E">, </span><span style="color:#005CC5">100</span><span style="color:#24292E">], range: [</span><span style="color:#032F62">'#deebf7'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#6baed6'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#08519c'</span><span style="color:#24292E">] },</span></span>
 <span class="line"><span style="color:#24292E">  },</span></span>
 <span class="line"><span style="color:#6F42C1">  onClick</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(properties),</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>Here <code>points</code> comes from <a href="/documentation/data/">converting rows to GeoJSON</a>. In a cluster layer, use <code>isCluster</code> and <code>pointCount</code> in <code>getRadius</code> or <code>getFillColor</code> to distinguish groups from individual points. Individual points retain their source properties. A cluster’s <code>pointCount</code> is the number of points it contains. See <a href="/documentation/layers/style/">data-driven styling</a> for other channel forms.</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>Here <code>points</code> comes from <a href="/documentation/data/">converting rows to GeoJSON</a>. In a cluster layer, use <code>isCluster</code> and <code>pointCount</code> in <code>radius</code> or <code>fill</code> to distinguish groups from individual points. Individual points retain their source properties. A cluster’s <code>pointCount</code> is the number of points it contains. See <a href="/documentation/layers/style/">data-driven styling</a> for other channel forms.</p>
 <p>To try a heatmap, open the <a href="/examples/density/">city heatmap example</a> and experiment with the weights or radius.</p>
 </article>
       <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/layers-aggregation.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
@@ -143,16 +143,16 @@ When points overlap, use a heatmap to see density, a grid or hexagons to compare
 
 | `type` | Output | Common options |
 | --- | --- | --- |
-| `heatmap` | Continuous density colors | `radiusPixels` defaults to 30 and `getWeight` to 1. Lower `intensity` for very dense data. `colorRange` runs from low to high. |
+| `heatmap` | Continuous density colors | `radiusPixels` defaults to 30 and `weight` to 1. Lower `intensity` for very dense data. `colorRamp` runs from low to high. |
 | `grid` | Fixed square cells | `cellSizeMeters` sets the edge length in Mercator meters, defaulting to 50,000. |
 | `hexagon` | Fixed hexagonal cells | `radiusMeters` sets the outer radius in Mercator meters, defaulting to 50,000. |
-| `cluster` | Zoom-dependent clusters and individual points | `clusterRadiusPixels` defaults to 40 on a 512-pixel tile grid. `minPoints` defaults to 2. Above `maxZoom`, which defaults to 16, points are shown individually. |
+| `cluster` | Zoom-dependent clusters and individual points | `clusterRadiusPixels` defaults to 40 on a 512-pixel tile grid. `minPoints` defaults to 2. Above `maxClusterZoom` (default 16), the last clustering level stays visible. |
 
 All four take [GeoJSON point data](/documentation/data/). For a city grid, try a cell size of a few hundred or a few thousand meters.
 
 ## Style by cell statistics
 
-For `grid` and `hexagon`, `getWeight` reads each original point’s weight, defaulting to 1. `getFillColor` reads aggregated cell properties instead. `count` is the number of points and `weightSum` is their total weight. Both are available when a cell is picked.
+For `grid` and `hexagon`, `weight` reads each original point’s weight, defaulting to 1. `fill` reads aggregated cell properties instead. `count` is the number of points and `weightSum` is their total weight. Both are available when a cell is picked.
 
 ```javascript
 await map.addLayer({
@@ -160,8 +160,8 @@ await map.addLayer({
   type: &#39;grid&#39;,
   data: points,
   cellSizeMeters: 1000,
-  getWeight: { field: &#39;visits&#39;, fallback: 0 },
-  getFillColor: {
+  weight: { field: &#39;visits&#39;, fallback: 0 },
+  fill: {
     field: &#39;weightSum&#39;,
     scale: { type: &#39;threshold&#39;, domain: [50, 100], range: [&#39;#deebf7&#39;, &#39;#6baed6&#39;, &#39;#08519c&#39;] },
   },
@@ -169,7 +169,7 @@ await map.addLayer({
 });
 ```
 
-Here `points` comes from [converting rows to GeoJSON](/documentation/data/). In a cluster layer, use `isCluster` and `pointCount` in `getRadius` or `getFillColor` to distinguish groups from individual points. Individual points retain their source properties. A cluster’s `pointCount` is the number of points it contains. See [data-driven styling](/documentation/layers/style/) for other channel forms.
+Here `points` comes from [converting rows to GeoJSON](/documentation/data/). In a cluster layer, use `isCluster` and `pointCount` in `radius` or `fill` to distinguish groups from individual points. Individual points retain their source properties. A cluster’s `pointCount` is the number of points it contains. See [data-driven styling](/documentation/layers/style/) for other channel forms.
 
 To try a heatmap, open the [city heatmap example](/examples/density/) and experiment with the weights or radius.</textarea>
     </main>

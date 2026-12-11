@@ -87,27 +87,27 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <summary>本页内容</summary>
         <nav aria-label="本页内容"><a href="#柱体和挤出面">柱体和挤出面</a><a href="#地形">地形</a><a href="#模型与点云">模型与点云</a></nav>
       </details>
-      <article class="docs-prose"><h2 id="柱体和挤出面"><a class="docs-heading-link" href="#柱体和挤出面">柱体和挤出面</a></h2><p><code>column</code> 在每个 <code>Point</code> 上画一个方柱。<code>getElevation</code> 是高度，默认 100 米。<code>getRadius</code> 是半宽，默认 50 米。用 <code>getFillColor</code> 设置颜色。想用建筑轮廓作为底面时，在 <a href="/zh/documentation/layers/vector/"><code>polygon</code></a> 中使用 <code>getElevation</code>。</p>
+      <article class="docs-prose"><h2 id="柱体和挤出面"><a class="docs-heading-link" href="#柱体和挤出面">柱体和挤出面</a></h2><p><code>column</code> 在每个 <code>Point</code> 上画一个方柱。<code>heightMeters</code> 是高度，默认 100 米。<code>halfWidthMeters</code> 是半宽，默认 50 米。用 <code>fill</code> 设置颜色。想用建筑轮廓作为底面时，在 <a href="/zh/documentation/layers/vector/"><code>polygon</code></a> 中使用 <code>heightMeters</code>。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
 <span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setPitch</span><span style="color:#24292E">(</span><span style="color:#005CC5">45</span><span style="color:#24292E">);</span></span>
 <span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'visit-columns'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'column'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: points,</span></span>
-<span class="line"><span style="color:#6F42C1">  getElevation</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#6F42C1"> Number</span><span style="color:#24292E">(properties.visits) </span><span style="color:#D73A49">*</span><span style="color:#005CC5"> 5</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getRadius: </span><span style="color:#005CC5">35</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  heightMeters</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#6F42C1"> Number</span><span style="color:#24292E">(properties.visits) </span><span style="color:#D73A49">*</span><span style="color:#005CC5"> 5</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  halfWidthMeters: </span><span style="color:#005CC5">35</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>示例中的 <code>points</code> 来自 <a href="/zh/documentation/data/">GeoJSON 指南</a>。提高俯仰角后能看到侧面。按实际业务选择合适的数值到高度的换算关系。</p>
 <h2 id="地形"><a class="docs-heading-link" href="#地形">地形</a></h2><p><code>terrain</code> 的 <code>data</code> 可传 WGS84 高程 COG 地址，也可传 <code>{ bounds, width, height, elevations }</code>。<code>elevations</code> 按行从北到南、每行从西到东排列，单位是米，长度为 <code>width * height</code>。<code>elevationScale</code> 默认 1。<code>maxSize</code> 默认 128，限制从 COG 采样的最大边长。</p>
 <p>使用 DEM COG URL 前，安装 <code>geotiff</code>，并在应用入口执行一次 <code>import &#39;@antv/l7/loaders/cog&#39;;</code>。传入内存高程网格时不需要。</p>
-<p>可以用 <code>image</code> 给地形贴上同一区域的图片，或用 <code>color</code> 显示单色网格。贴图可以是 URL，或 <code>{ width, height, pixels }</code> 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。</p>
+<p>可以用 <code>image</code> 给地形贴上同一区域的图片，或用 <code>fill</code> 显示单色网格。贴图可以是 URL，或 <code>{ width, height, pixels }</code> 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。</p>
 <p>下面使用站点中的阿尔卑斯山 DEM 和影像文件。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'alps-dem'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'terrain'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-dem.tif'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>terrain-tile</code> 在 L7 内置墨卡托视图（<code>map: { type: &#39;none&#39; }</code>）中按相机加载地形瓦片。<code>data</code> 接受 Terrarium PNG XYZ URL 模板，<code>image</code> 可使用同一 XYZ 网格的卫星影像模板。<code>maxZoom</code> 指两个数据源共同支持的最高瓦片层级，默认 15。参见<a href="/zh/examples/terrain-relief-texture/">勃朗峰三维地形与卫星影像</a>。</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>terrain-tile</code> 在 L7 内置墨卡托视图（<code>map: { type: &#39;none&#39; }</code>）中按相机加载地形瓦片。<code>data</code> 接受 Terrarium PNG XYZ URL 模板，<code>image</code> 可使用同一 XYZ 网格的卫星影像模板。<code>maxTileZoom</code> 指两个数据源共同支持的最高瓦片层级，默认 15。参见<a href="/zh/examples/terrain-relief-texture/">勃朗峰三维地形与卫星影像</a>。</p>
 <h2 id="模型与点云"><a class="docs-heading-link" href="#模型与点云">模型与点云</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
 <tr>
@@ -124,7 +124,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td><code>point-cloud</code></td>
 <td>PLY、LAS、LAZ URL 或 <code>{ positions, colors? }</code>，同样用 <code>coordinates</code> 定位</td>
-<td><code>pointSize</code> 是直径，默认 2 CSS 像素。<code>color</code> 用作没有逐点颜色时的颜色。<code>lod: true</code> 随视距减少绘制的点数。</td>
+<td><code>pointDiameter</code> 是直径，默认 2 CSS 像素。<code>fill</code> 用作没有逐点颜色时的颜色。<code>lod: true</code> 随视距减少绘制的点数。</td>
 </tr>
 </tbody></table>
 </div><p>URL 文件输入需要在应用入口注册对应 loader：</p>
@@ -149,7 +149,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 
 ## 柱体和挤出面
 
-`column` 在每个 `Point` 上画一个方柱。`getElevation` 是高度，默认 100 米。`getRadius` 是半宽，默认 50 米。用 `getFillColor` 设置颜色。想用建筑轮廓作为底面时，在 [`polygon`](/documentation/layers/vector/) 中使用 `getElevation`。
+`column` 在每个 `Point` 上画一个方柱。`heightMeters` 是高度，默认 100 米。`halfWidthMeters` 是半宽，默认 50 米。用 `fill` 设置颜色。想用建筑轮廓作为底面时，在 [`polygon`](/documentation/layers/vector/) 中使用 `heightMeters`。
 
 ```javascript
 await map.ready;
@@ -158,9 +158,9 @@ await map.addLayer({
   id: &#39;visit-columns&#39;,
   type: &#39;column&#39;,
   data: points,
-  getElevation: ({ properties }) =&gt; Number(properties.visits) * 5,
-  getRadius: 35,
-  getFillColor: &#39;#1677ff&#39;,
+  heightMeters: ({ properties }) =&gt; Number(properties.visits) * 5,
+  halfWidthMeters: 35,
+  fill: &#39;#1677ff&#39;,
 });
 ```
 
@@ -172,7 +172,7 @@ await map.addLayer({
 
 使用 DEM COG URL 前，安装 `geotiff`，并在应用入口执行一次 `import &#39;@antv/l7/loaders/cog&#39;;`。传入内存高程网格时不需要。
 
-可以用 `image` 给地形贴上同一区域的图片，或用 `color` 显示单色网格。贴图可以是 URL，或 `{ width, height, pixels }` 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。
+可以用 `image` 给地形贴上同一区域的图片，或用 `fill` 显示单色网格。贴图可以是 URL，或 `{ width, height, pixels }` 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。
 
 下面使用站点中的阿尔卑斯山 DEM 和影像文件。
 
@@ -185,14 +185,14 @@ await map.addLayer({
 });
 ```
 
-`terrain-tile` 在 L7 内置墨卡托视图（`map: { type: &#39;none&#39; }`）中按相机加载地形瓦片。`data` 接受 Terrarium PNG XYZ URL 模板，`image` 可使用同一 XYZ 网格的卫星影像模板。`maxZoom` 指两个数据源共同支持的最高瓦片层级，默认 15。参见[勃朗峰三维地形与卫星影像](/zh/examples/terrain-relief-texture/)。
+`terrain-tile` 在 L7 内置墨卡托视图（`map: { type: &#39;none&#39; }`）中按相机加载地形瓦片。`data` 接受 Terrarium PNG XYZ URL 模板，`image` 可使用同一 XYZ 网格的卫星影像模板。`maxTileZoom` 指两个数据源共同支持的最高瓦片层级，默认 15。参见[勃朗峰三维地形与卫星影像](/zh/examples/terrain-relief-texture/)。
 
 ## 模型与点云
 
 | `type` | 数据与定位 | 显示选项 |
 | --- | --- | --- |
 | `model` | glTF、GLB URL 或三角网格，`coordinates` 为 `[经度, 纬度, 高度?]` | `scale` 指每模型单位对应的米数，可分 XYZ 三轴。`rotation` 按模型 XYZ 轴给度数。`animation` 可循环播放模型中对应名称的动画。 |
-| `point-cloud` | PLY、LAS、LAZ URL 或 `{ positions, colors? }`，同样用 `coordinates` 定位 | `pointSize` 是直径，默认 2 CSS 像素。`color` 用作没有逐点颜色时的颜色。`lod: true` 随视距减少绘制的点数。 |
+| `point-cloud` | PLY、LAS、LAZ URL 或 `{ positions, colors? }`，同样用 `coordinates` 定位 | `pointDiameter` 是直径，默认 2 CSS 像素。`fill` 用作没有逐点颜色时的颜色。`lod: true` 随视距减少绘制的点数。 |
 
 URL 文件输入需要在应用入口注册对应 loader：
 

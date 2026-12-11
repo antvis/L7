@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -362,8 +362,8 @@ await map.addLayer({
       geometry: { type: &#39;LineString&#39;, coordinates: [origin, coordinates] },
     })),
   },
-  getColor: { field: &#39;color&#39; },
-  getWidth: 2.5,
+  stroke: { field: &#39;color&#39; },
+  strokeWidth: 2.5,
 });
 
 await map.addLayer({
@@ -376,8 +376,8 @@ await map.addLayer({
       geometry: { type: &#39;Point&#39;, coordinates },
     })),
   },
-  getFillColor: &#39;#183c74&#39;,
-  getRadius: 4,
+  fill: &#39;#183c74&#39;,
+  radius: 4,
 });
 </code></pre>
             </div>

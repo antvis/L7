@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -349,9 +349,9 @@ await map.addLayer({
   id: &#39;column&#39;,
   type: &#39;column&#39;,
   data: { type: &#39;FeatureCollection&#39;, features },
-  getElevation: { field: &#39;height&#39; },
-  getRadius: 12,
-  getFillColor: { field: &#39;height&#39;, scale: { type: &#39;linear&#39;, range: [&#39;#2d769e&#39;, &#39;#a4f5dc&#39;] } },
+  heightMeters: { field: &#39;height&#39; },
+  halfWidthMeters: 12,
+  fill: { field: &#39;height&#39;, scale: { type: &#39;linear&#39;, range: [&#39;#2d769e&#39;, &#39;#a4f5dc&#39;] } },
 });
 </code></pre>
             </div>

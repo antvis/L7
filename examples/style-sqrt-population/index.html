@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -336,11 +336,11 @@ await map.addLayer({
   id: &#39;point&#39;,
   type: &#39;point&#39;,
   data: &#39;/example-data/cities.geojson&#39;,
-  getRadius: {
+  radius: {
     field: &#39;population&#39;,
     scale: { type: &#39;sqrt&#39;, domain: [0, 30_000_000], range: [1.5, 23], clamp: true },
   },
-  getFillColor: &#39;#ffc285&#39;,
+  fill: &#39;#ffc285&#39;,
   opacity: 0.76,
 });
 </code></pre>

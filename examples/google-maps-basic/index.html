@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -363,8 +363,8 @@ const paths = {
     type: &#39;Feature&#39;, properties: { color }, geometry: { type: &#39;LineString&#39;, coordinates },
   })),
 };
-await map.addLayer({ id: &#39;path-outline&#39;, type: &#39;line&#39;, data: paths, getWidth: 8, getColor: &#39;#172e39&#39; });
-await map.addLayer({ id: &#39;paths&#39;, type: &#39;line&#39;, data: paths, getWidth: 4.5, getColor: { field: &#39;color&#39; } });
+await map.addLayer({ id: &#39;path-outline&#39;, type: &#39;line&#39;, data: paths, strokeWidth: 8, stroke: &#39;#172e39&#39; });
+await map.addLayer({ id: &#39;paths&#39;, type: &#39;line&#39;, data: paths, strokeWidth: 4.5, stroke: { field: &#39;color&#39; } });
 await map.addComponent({ id: &#39;zoom&#39;, type: &#39;control&#39;, offsetX: -12, offsetY: 12 });
 </code></pre>
             </div>

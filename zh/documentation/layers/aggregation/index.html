@@ -98,7 +98,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tbody><tr>
 <td><code>heatmap</code></td>
 <td>连续的密度色带</td>
-<td><code>radiusPixels</code> 默认 30。<code>getWeight</code> 默认 1。点过密时可调低 <code>intensity</code>，用 <code>colorRange</code> 设置从低到高的颜色。</td>
+<td><code>radiusPixels</code> 默认 30。<code>weight</code> 默认 1。点过密时可调低 <code>intensity</code>，用 <code>colorRamp</code> 设置从低到高的颜色。</td>
 </tr>
 <tr>
 <td><code>grid</code></td>
@@ -113,23 +113,23 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td><code>cluster</code></td>
 <td>随缩放变化的点簇和原始点</td>
-<td><code>clusterRadiusPixels</code> 默认 40，基于 512 像素的世界瓦片网格。<code>minPoints</code> 默认 2，<code>maxZoom</code> 默认 16，超过后逐点显示。</td>
+<td><code>clusterRadiusPixels</code> 默认 40，基于 512 像素的世界瓦片网格。<code>minPoints</code> 默认 2，<code>maxClusterZoom</code> 默认 16，超过后沿用最后一级聚合结果。</td>
 </tr>
 </tbody></table>
 </div><p>四种图层都输入 <a href="/zh/documentation/data/">GeoJSON 点数据</a>。城市范围的网格一般需要比默认值更细，可以从几百米或几千米试起。</p>
-<h2 id="用统计结果着色"><a class="docs-heading-link" href="#用统计结果着色">用统计结果着色</a></h2><p><code>grid</code> 和 <code>hexagon</code> 的 <code>getWeight</code> 读取每个原始点的权重，默认是 1。<code>getFillColor</code> 则读取聚合后的单元格属性。<code>count</code> 是点数，<code>weightSum</code> 是权重和，两者也会出现在单元格拾取结果中。</p>
+<h2 id="用统计结果着色"><a class="docs-heading-link" href="#用统计结果着色">用统计结果着色</a></h2><p><code>grid</code> 和 <code>hexagon</code> 的 <code>weight</code> 读取每个原始点的权重，默认是 1。<code>fill</code> 则读取聚合后的单元格属性。<code>count</code> 是点数，<code>weightSum</code> 是权重和，两者也会出现在单元格拾取结果中。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'visit-grid'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'grid'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: points,</span></span>
 <span class="line"><span style="color:#24292E">  cellSizeMeters: </span><span style="color:#005CC5">1000</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  getWeight: { field: </span><span style="color:#032F62">'visits'</span><span style="color:#24292E">, fallback: </span><span style="color:#005CC5">0</span><span style="color:#24292E"> },</span></span>
-<span class="line"><span style="color:#24292E">  getFillColor: {</span></span>
+<span class="line"><span style="color:#24292E">  weight: { field: </span><span style="color:#032F62">'visits'</span><span style="color:#24292E">, fallback: </span><span style="color:#005CC5">0</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  fill: {</span></span>
 <span class="line"><span style="color:#24292E">    field: </span><span style="color:#032F62">'weightSum'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">    scale: { type: </span><span style="color:#032F62">'threshold'</span><span style="color:#24292E">, domain: [</span><span style="color:#005CC5">50</span><span style="color:#24292E">, </span><span style="color:#005CC5">100</span><span style="color:#24292E">], range: [</span><span style="color:#032F62">'#deebf7'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#6baed6'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#08519c'</span><span style="color:#24292E">] },</span></span>
 <span class="line"><span style="color:#24292E">  },</span></span>
 <span class="line"><span style="color:#6F42C1">  onClick</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(properties),</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>这里的 <code>points</code> 来自<a href="/zh/documentation/data/">表格转 GeoJSON</a>。聚类图层的 <code>getRadius</code> 和 <code>getFillColor</code> 可以依据 <code>isCluster</code>、<code>pointCount</code> 区分簇和原始点。原始点保留业务属性，簇的 <code>pointCount</code> 表示合并的点数。更多通道写法见<a href="/zh/documentation/layers/style/">数据驱动样式</a>。</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>这里的 <code>points</code> 来自<a href="/zh/documentation/data/">表格转 GeoJSON</a>。聚类图层的 <code>radius</code> 和 <code>fill</code> 可以依据 <code>isCluster</code>、<code>pointCount</code> 区分簇和原始点。原始点保留业务属性，簇的 <code>pointCount</code> 表示合并的点数。更多通道写法见<a href="/zh/documentation/layers/style/">数据驱动样式</a>。</p>
 <p>想先看效果，可以打开<a href="/zh/examples/density/">城市热力图示例</a>，修改数据权重或点半径。</p>
 </article>
       <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/layers-aggregation.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
@@ -143,16 +143,16 @@ gtag('config', 'G-VNKSY21YXT');</script>
 
 | `type` | 输出 | 常用配置 |
 | --- | --- | --- |
-| `heatmap` | 连续的密度色带 | `radiusPixels` 默认 30。`getWeight` 默认 1。点过密时可调低 `intensity`，用 `colorRange` 设置从低到高的颜色。 |
+| `heatmap` | 连续的密度色带 | `radiusPixels` 默认 30。`weight` 默认 1。点过密时可调低 `intensity`，用 `colorRamp` 设置从低到高的颜色。 |
 | `grid` | 固定大小的方格 | `cellSizeMeters` 是墨卡托米制下的边长，默认 50,000。 |
 | `hexagon` | 固定大小的六边形 | `radiusMeters` 是墨卡托米制下的外接圆半径，默认 50,000。 |
-| `cluster` | 随缩放变化的点簇和原始点 | `clusterRadiusPixels` 默认 40，基于 512 像素的世界瓦片网格。`minPoints` 默认 2，`maxZoom` 默认 16，超过后逐点显示。 |
+| `cluster` | 随缩放变化的点簇和原始点 | `clusterRadiusPixels` 默认 40，基于 512 像素的世界瓦片网格。`minPoints` 默认 2，`maxClusterZoom` 默认 16，超过后沿用最后一级聚合结果。 |
 
 四种图层都输入 [GeoJSON 点数据](/documentation/data/)。城市范围的网格一般需要比默认值更细，可以从几百米或几千米试起。
 
 ## 用统计结果着色
 
-`grid` 和 `hexagon` 的 `getWeight` 读取每个原始点的权重，默认是 1。`getFillColor` 则读取聚合后的单元格属性。`count` 是点数，`weightSum` 是权重和，两者也会出现在单元格拾取结果中。
+`grid` 和 `hexagon` 的 `weight` 读取每个原始点的权重，默认是 1。`fill` 则读取聚合后的单元格属性。`count` 是点数，`weightSum` 是权重和，两者也会出现在单元格拾取结果中。
 
 ```javascript
 await map.addLayer({
@@ -160,8 +160,8 @@ await map.addLayer({
   type: &#39;grid&#39;,
   data: points,
   cellSizeMeters: 1000,
-  getWeight: { field: &#39;visits&#39;, fallback: 0 },
-  getFillColor: {
+  weight: { field: &#39;visits&#39;, fallback: 0 },
+  fill: {
     field: &#39;weightSum&#39;,
     scale: { type: &#39;threshold&#39;, domain: [50, 100], range: [&#39;#deebf7&#39;, &#39;#6baed6&#39;, &#39;#08519c&#39;] },
   },
@@ -169,7 +169,7 @@ await map.addLayer({
 });
 ```
 
-这里的 `points` 来自[表格转 GeoJSON](/documentation/data/)。聚类图层的 `getRadius` 和 `getFillColor` 可以依据 `isCluster`、`pointCount` 区分簇和原始点。原始点保留业务属性，簇的 `pointCount` 表示合并的点数。更多通道写法见[数据驱动样式](/documentation/layers/style/)。
+这里的 `points` 来自[表格转 GeoJSON](/documentation/data/)。聚类图层的 `radius` 和 `fill` 可以依据 `isCluster`、`pointCount` 区分簇和原始点。原始点保留业务属性，簇的 `pointCount` 表示合并的点数。更多通道写法见[数据驱动样式](/documentation/layers/style/)。
 
 想先看效果，可以打开[城市热力图示例](/examples/density/)，修改数据权重或点半径。</textarea>
     </main>

@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -344,19 +344,19 @@ await map.addLayer({
   id: &#39;airports&#39;,
   type: &#39;point&#39;,
   data: majorAirports,
-  getRadius: 2.5,
-  getFillColor: &#39;#243d53&#39;,
+  radius: 2.5,
+  fill: &#39;#243d53&#39;,
 });
 await map.addLayer({
   id: &#39;text&#39;,
   type: &#39;text&#39;,
   data: majorAirports,
-  getText: { field: &#39;code&#39; },
-  getSize: 14,
-  getColor: &#39;#243d53&#39;,
-  getAnchor: [0, 0.5],
-  getOffset: [6, 0],
-  outlineColor: &#39;#eff5ec&#39;,
+  text: { field: &#39;code&#39; },
+  fontSize: 14,
+  fill: &#39;#243d53&#39;,
+  anchor: [0, 0.5],
+  offset: [6, 0],
+  haloColor: &#39;#eff5ec&#39;,
 });
 </code></pre>
             </div>

@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -334,9 +334,9 @@ await map.addLayer({
   id: &#39;land&#39;,
   type: &#39;polygon&#39;,
   data: &#39;/example-data/countries.geojson&#39;,
-  getFillColor: &#39;#f8f9f4&#39;,
-  getStrokeColor: &#39;#b8c9ce&#39;,
-  getStrokeWidth: 1,
+  fill: &#39;#f8f9f4&#39;,
+  stroke: &#39;#b8c9ce&#39;,
+  strokeWidth: 1,
 });
 
 const selection = document.createElement(&#39;output&#39;);
@@ -347,7 +347,7 @@ container.append(selection);
 const symbols = {
   data,
   collisionGroup: &#39;airports&#39;,
-  getPriority: ({ properties }) =&gt; properties.kind === &#39;Major airport&#39; ? 1 : 0,
+  collisionPriority: ({ properties }) =&gt; properties.kind === &#39;Major airport&#39; ? 1 : 0,
   pickable: true,
   onClick: ({ properties }) =&gt; {
     selection.textContent = `${properties.code} · ${properties.name}`;
@@ -359,20 +359,20 @@ await map.addLayer({
   id: &#39;airport-icons&#39;,
   type: &#39;icon&#39;,
   iconUrl: &#39;/example-data/airport-icon.png&#39;,
-  getSize: ({ properties }) =&gt; properties.kind === &#39;Major airport&#39; ? 16 : 10,
-  getColor: &#39;#1d5d79&#39;,
+  height: ({ properties }) =&gt; properties.kind === &#39;Major airport&#39; ? 16 : 10,
+  tint: &#39;#1d5d79&#39;,
 });
 await map.addLayer({
   ...symbols,
   id: &#39;airport-codes&#39;,
   type: &#39;text&#39;,
-  getText: { field: &#39;code&#39; },
-  getSize: 12,
+  text: { field: &#39;code&#39; },
+  fontSize: 12,
   fontWeight: &#39;bold&#39;,
-  getColor: &#39;#1a3d53&#39;,
-  outlineColor: &#39;#ffffff&#39;,
-  getAnchor: [0, 0.5],
-  getOffset: ({ properties }) =&gt; [properties.kind === &#39;Major airport&#39; ? 11 : 7, 0],
+  fill: &#39;#1a3d53&#39;,
+  haloColor: &#39;#ffffff&#39;,
+  anchor: [0, 0.5],
+  offset: ({ properties }) =&gt; [properties.kind === &#39;Major airport&#39; ? 11 : 7, 0],
   anchorCandidates: [[0, 1], [0, 0]],
 });
 </code></pre>

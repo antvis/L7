@@ -175,7 +175,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'bitmap'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  bounds: [</span><span style="color:#005CC5">6.6796875</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.583289756</span><span style="color:#24292E">, </span><span style="color:#005CC5">7.03125</span><span style="color:#24292E">, </span><span style="color:#005CC5">46.073230625</span><span style="color:#24292E">],</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="xyz"><a class="docs-heading-link" href="#xyz">XYZ</a></h3><p><code>data</code> is a URL template with <code>{z}</code>, <code>{x}</code>, and <code>{y}</code>. Use <code>minZoom</code> and <code>maxZoom</code> to match the levels available from your tile server.</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="xyz"><a class="docs-heading-link" href="#xyz">XYZ</a></h3><p><code>data</code> is a URL template with <code>{z}</code>, <code>{x}</code>, and <code>{y}</code>. Use <code>minTileZoom</code> and <code>maxTileZoom</code> to match the levels available from your tile server.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'raster-tile-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'raster-tile'</span><span style="color:#24292E">,</span></span>
@@ -271,7 +271,7 @@ await map.addLayer({
 
 ### XYZ
 
-`data` is a URL template with `{z}`, `{x}`, and `{y}`. Use `minZoom` and `maxZoom` to match the levels available from your tile server.
+`data` is a URL template with `{z}`, `{x}`, and `{y}`. Use `minTileZoom` and `maxTileZoom` to match the levels available from your tile server.
 
 ```javascript
 await map.addLayer({

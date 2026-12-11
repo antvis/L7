@@ -104,7 +104,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td><code>new PointLayer().source(...).shape(...).size(...).color(...)</code></td>
-<td><code>await map.addLayer({ id, type: &#39;point&#39;, data, getRadius, getFillColor })</code>。不同几何和样式看<a href="/zh/documentation/layers/">图层总览</a>。</td>
+<td><code>await map.addLayer({ id, type: &#39;point&#39;, data, radius, fill })</code>。不同几何和样式看<a href="/zh/documentation/layers/">图层总览</a>。</td>
 </tr>
 <tr>
 <td><code>source(data, { parser: ... })</code></td>
@@ -131,7 +131,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E"> });</span></span>
-<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: points, getRadius: </span><span style="color:#005CC5">5</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="上线前核对"><a class="docs-heading-link" href="#上线前核对">上线前核对</a></h2><p>先核对容器尺寸和坐标基准，再比较图层颜色、大小及透明度。用 <code>zIndex</code> 控制图层叠放，同值时按添加顺序。框架组件卸载时调用 <code>map.destroy()</code>。使用外部底图 SDK 时，按应用的生命周期处理底图实例。</p>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: points, radius: </span><span style="color:#005CC5">5</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="上线前核对"><a class="docs-heading-link" href="#上线前核对">上线前核对</a></h2><p>先核对容器尺寸和坐标基准，再比较图层颜色、大小及透明度。用 <code>zIndex</code> 控制图层叠放，同值时按添加顺序。框架组件卸载时调用 <code>map.destroy()</code>。使用外部底图 SDK 时，按应用的生命周期处理底图实例。</p>
 <p>迁移前对照 <a href="/zh/api/">API 参考</a>和<a href="/zh/api/layers/">图层选项</a>，核对项目所用的方法和配置，尤其是图例、DOM 标记和地图事件订阅。</p>
 </article>
       <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/migration.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
@@ -147,7 +147,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 | --- | --- |
 | `new Scene({ id, map })` | `new Map({ container, map })`，参见[快速开始](/documentation/quickstart/)。 |
 | `scene.on(&#39;loaded&#39;, callback)` | 等待 `map.ready` 再操作相机。`map.addLayer` 和 `map.addComponent` 会等待地图初始化。 |
-| `new PointLayer().source(...).shape(...).size(...).color(...)` | `await map.addLayer({ id, type: &#39;point&#39;, data, getRadius, getFillColor })`。不同几何和样式看[图层总览](/documentation/layers/)。 |
+| `new PointLayer().source(...).shape(...).size(...).color(...)` | `await map.addLayer({ id, type: &#39;point&#39;, data, radius, fill })`。不同几何和样式看[图层总览](/documentation/layers/)。 |
 | `source(data, { parser: ... })` | 按[数据指南](/documentation/data/)先准备输入。CSV 和普通 JSON 行可先转换为 GeoJSON。 |
 | `layer.setData(...)`、`layer.hide()`、`layer.show()` | 配置式图层通过 ID 调用 `map.setData(id, data)` 或 `map.updateLayer(id, { visible })`。 |
 | `layer.on(&#39;click&#39;, handler)` | 用 `onClick` 和 `onHover` 配置[拾取交互](/documentation/advanced/picking/)。 |
@@ -160,7 +160,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 import { Map } from &#39;@antv/l7&#39;;
 
 const map = new Map({ container: &#39;map&#39; });
-await map.addLayer({ id: &#39;places&#39;, type: &#39;point&#39;, data: points, getRadius: 5 });
+await map.addLayer({ id: &#39;places&#39;, type: &#39;point&#39;, data: points, radius: 5 });
 ```
 
 ## 上线前核对

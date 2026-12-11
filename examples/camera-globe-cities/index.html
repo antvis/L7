@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -341,7 +341,7 @@ await map.addLayer({
   id: &#39;us-states&#39;,
   type: &#39;polygon&#39;,
   data: states,
-  getFillColor: &#39;#39c0d8&#39;,
+  fill: &#39;#39c0d8&#39;,
   opacity: 0.28,
 });
 
@@ -355,15 +355,15 @@ await map.addLayer({
       geometry: { type: &#39;MultiLineString&#39;, coordinates: geometry.coordinates.flat() },
     })),
   },
-  getColor: &#39;#b5eff6&#39;,
-  getWidth: 1,
+  stroke: &#39;#b5eff6&#39;,
+  strokeWidth: 1,
 });
 
 await map.addLayer({
   id: &#39;lakes&#39;,
   type: &#39;polygon&#39;,
   data: &#39;/example-data/great-lakes.geojson&#39;,
-  getFillColor: &#39;#52e5f7&#39;,
+  fill: &#39;#52e5f7&#39;,
   opacity: 0.32,
 });
 
@@ -371,10 +371,10 @@ await map.addLayer({
   id: &#39;cities&#39;,
   type: &#39;mvt&#39;,
   data: &#39;/example-data/world.pbf&#39; + &#39;#{z}/{x}/{y}&#39;,
-  maxZoom: 0,
+  maxTileZoom: 0,
   sourceLayer: &#39;cities&#39;,
-  getPointRadius: 2,
-  getPointColor: &#39;#a8d9ed&#39;,
+  pointRadius: 2,
+  pointFill: &#39;#a8d9ed&#39;,
 });
 
 await map.addLayer({
@@ -384,8 +384,8 @@ await map.addLayer({
     type: &#39;FeatureCollection&#39;,
     features: [{ type: &#39;Feature&#39;, geometry: { type: &#39;LineString&#39;, coordinates: route } }],
   },
-  getColor: &#39;#ffd34d&#39;,
-  getWidth: 4,
+  stroke: &#39;#ffd34d&#39;,
+  strokeWidth: 4,
 });
 
 await map.addLayer({
@@ -397,10 +397,10 @@ await map.addLayer({
       type: &#39;Feature&#39;, geometry: { type: &#39;Point&#39;, coordinates },
     })),
   },
-  getRadius: 4,
-  getFillColor: &#39;#fff5df&#39;,
-  getStrokeColor: &#39;#143c4b&#39;,
-  getStrokeWidth: 0.8,
+  radius: 4,
+  fill: &#39;#fff5df&#39;,
+  stroke: &#39;#143c4b&#39;,
+  strokeWidth: 0.8,
 });
 
 let flight = 0;

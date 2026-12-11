@@ -30,7 +30,7 @@
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DqrE0Gyf.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -337,8 +337,8 @@ await map.addLayer({
   id: &#39;streets&#39;,
   type: &#39;line&#39;,
   data,
-  getColor: &#39;#314561&#39;,
-  getWidth: 1,
+  stroke: &#39;#314561&#39;,
+  strokeWidth: 1,
   opacity: 0.7,
 });
 
@@ -348,9 +348,9 @@ await map.addLayer({
   id: &#39;playback&#39;,
   type: &#39;trips&#39;,
   data: tableFromGeoJSON(trips),
-  getColor: &#39;#bbabff&#39;,
-  getWidth: 3.6,
-  trailLength: 95,
+  stroke: &#39;#bbabff&#39;,
+  strokeWidth: 3.6,
+  trailDuration: 95,
   currentTime: 520,
   speed: 18,
 });

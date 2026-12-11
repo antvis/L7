@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/hero-map-CBLjpSp-.js","assets/preload-helper-BnwrxaLI.js","assets/preload-helper-DqOury4E.css","assets/shell-CnbE7zei.js","assets/header-C6gmSd1x.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/hero-map-zAgmOTak.js","assets/preload-helper-BnwrxaLI.js","assets/preload-helper-DqOury4E.css","assets/shell-CnbE7zei.js","assets/header-C6gmSd1x.js"])))=>i.map(i=>d[i]);
 import{_ as d}from"./preload-helper-BnwrxaLI.js";import{c as y,f as h}from"./shell-CnbE7zei.js";import{h as t,a as m,i as u}from"./header-C6gmSd1x.js";const F=`<pre class="shiki github-dark" tabindex="0"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { Map } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> '@antv/l7'</span><span style="color:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> map</span><span style="color:#F97583"> =</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> Map</span><span style="color:#E1E4E8">({</span></span>
@@ -16,7 +16,7 @@ import{_ as d}from"./preload-helper-BnwrxaLI.js";import{c as y,f as h}from"./she
 <span class="line"><span style="color:#E1E4E8">      geometry: { type: </span><span style="color:#9ECBFF">'Point'</span><span style="color:#E1E4E8">, coordinates: [</span><span style="color:#79B8FF">120.2</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">30.3</span><span style="color:#E1E4E8">] },</span></span>
 <span class="line"><span style="color:#E1E4E8">    }],</span></span>
 <span class="line"><span style="color:#E1E4E8">  },</span></span>
-<span class="line"><span style="color:#E1E4E8">  getFillColor: </span><span style="color:#9ECBFF">'#47d7f4'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">  fill: </span><span style="color:#9ECBFF">'#47d7f4'</span><span style="color:#E1E4E8">,</span></span>
 <span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>`,f={GeoJSON:"geojson",MVT:"mvt",XYZ:"xyz",COG:"cog",glTF:"gltf-glb",PLY:"ply-las-laz",LAS:"ply-las-laz",LAZ:"ply-las-laz"};function $(s){const a=y[s],e=t(s,"documentation"),c=t(s,"examples"),p=`${e}data/formats/`;return`<main id="main" class="home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-map" id="preview" data-hero-map role="region" aria-label="${a.mapTitle}"></div>
@@ -70,4 +70,4 @@ import{_ as d}from"./preload-helper-BnwrxaLI.js";import{c as y,f as h}from"./she
         </div>
       </div>
     </section>
-  </main>`}const o=document.documentElement.lang==="zh-CN"?"zh":"en",g=document.querySelector("#site");g.innerHTML=m(o,"home")+$(o)+h(o,"home");const r=document.querySelector("[data-hero-map]");r&&d(async()=>{const{mountHeroMap:s}=await import("./hero-map-CBLjpSp-.js").then(a=>a.z);return{mountHeroMap:s}},__vite__mapDeps([0,1,2,3,4])).then(({mountHeroMap:s})=>s(r)).catch(s=>console.warn("Could not render the L7 hero map",s));const v=document.querySelector("header"),i=()=>{v.dataset.scrolled=String(window.scrollY>24)};i();window.addEventListener("scroll",i,{passive:!0});u();location.hash&&document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  </main>`}const o=document.documentElement.lang==="zh-CN"?"zh":"en",g=document.querySelector("#site");g.innerHTML=m(o,"home")+$(o)+h(o,"home");const r=document.querySelector("[data-hero-map]");r&&d(async()=>{const{mountHeroMap:s}=await import("./hero-map-zAgmOTak.js").then(a=>a.z);return{mountHeroMap:s}},__vite__mapDeps([0,1,2,3,4])).then(({mountHeroMap:s})=>s(r)).catch(s=>console.warn("Could not render the L7 hero map",s));const v=document.querySelector("header"),i=()=>{v.dataset.scrolled=String(window.scrollY>24)};i();window.addEventListener("scroll",i,{passive:!0});u();location.hash&&document.getElementById(location.hash.slice(1))?.scrollIntoView();
