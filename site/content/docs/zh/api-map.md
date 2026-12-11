@@ -7,7 +7,7 @@
 | 字段 | 用法 |
 | --- | --- |
 | `container?: string \| HTMLElement` | 容器 ID 或 DOM 元素。除直接传入底图 SDK 实例外，此字段必填。 |
-| `map?: MapInput` | 内置视图、底图工厂、外部 SDK 实例或 `CameraProvider`。省略时使用 `none`。 |
+| `map?: MapInput` | [选择内置视图，或接入外部底图或相机](#map-的传入方式)。 |
 
 调用 `new Map(options)` 同步取得实例。下面假设页面有一个带高度的 `#map` 容器。
 
@@ -20,10 +20,22 @@ const map = new Map({
 });
 ```
 
-- `StandaloneBasemap`：`none`、`simple` 和 `globe` 都可设置 `center`、`zoom`、`bearing`、`pitch`。
-- `NoneBasemap`：还可设置 `wrapLongitude`（默认 `true`）和[画布背景色 `backgroundColor`](/documentation/basemaps/#设置无底图背景色)（默认透明）。
-- `BasemapFactory`：接收容器，可同步或异步返回 `BasemapInstance`。
-- `BasemapInstance`：可传入已有的 MapLibre GL、Mapbox GL、高德、百度、腾讯或 Google 地图实例。参见[底图接入](/documentation/basemaps/providers/)。
+### `map` 的传入方式
+
+三个内置视图都支持 `center`（默认 `[0, 0]`）、`bearing` 和 `pitch`（都默认 `0°`）。`zoom` 默认值因视图而异。
+
+| `map` 传入值 | 适用场景 | 配置与默认值 |
+| --- | --- | --- |
+| `{ type: 'none' }`，或省略 `map` | 不加载底图，只在 Web 墨卡托视图中绘制图层。`center` 是 `[经度, 纬度]`。 | `zoom` 默认 `3`，`wrapLongitude` 默认 `true`，[画布背景色 `backgroundColor`](/documentation/basemaps/#设置无底图背景色)默认透明。 |
+| `{ type: 'simple' }` | 楼层图等本地平面图。`center` 是 `[x, y]`。 | `zoom` 默认 `0`。 |
+| `{ type: 'globe' }` | 三维地球。`center` 是 `[经度, 纬度]`。 | `zoom` 默认 `0`。 |
+| 工厂函数 `(container) => …` | 在 L7 提供的容器中创建外部底图。 | 在 SDK 构造函数中配置底图，同步或异步返回地图实例。 |
+| 已挂载的 SDK 地图实例 | 在已有底图上叠加 L7 图层。 | 通过 SDK 配置底图；L7 使用实例的容器。 |
+| 自定义 [`CameraProvider`](#cameraprovider) | 使用应用管理的相机。 | 将提供者传给 `map`，并在 `new Map(...)` 中设置 `container`。 |
+
+支持 MapLibre GL、Mapbox GL、高德、百度、腾讯和 Google 地图。参见[底图接入示例](/documentation/basemaps/providers/)。
+
+## API 速查
 
 | API | 参考 |
 | --- | --- |
