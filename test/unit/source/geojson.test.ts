@@ -10,6 +10,16 @@ const collection = {
 };
 
 describe('geojsonLoader', () => {
+  it('空集合转换为没有几何类型的零行表', async () => {
+    const empty = { type: 'FeatureCollection' as const, features: [] };
+    const input = new TextEncoder().encode(JSON.stringify(empty));
+    for (const data of [tableFromGeoJSON(empty), await geojsonLoader(input)]) {
+      expect(data.length).toBe(0);
+      expect(data.arrow.numRows).toBe(0);
+      expect(data.geometryColumn).toBeUndefined();
+    }
+  });
+
   it('tableFromGeoJSON 直接接受 GeoJSON 对象', () => {
     const data = tableFromGeoJSON(collection);
     expect(data.length).toBe(2);

@@ -4,7 +4,7 @@
 
 - GeoJSON-backed layers accept a collection object, a fetchable URL, UTF-8 `Uint8Array`, or a `DataTable`. Use `tableFromGeoJSON(collection)` to share parsed data across compatible layers.
 - Convert CSV or JSON rows to GeoJSON first. Parse coordinate columns to finite numbers and keep the fields used for labels, styling, and picking in `properties`. Split mixed geometry collections or normalize compatible single and multi geometries. Explode `MultiPoint` into `Point` features and close polygon rings.
-- If filtering yields zero features, hide the existing layer with `map.updateLayer(id, { visible: false })`. When data returns, await `map.setData(id, data)` and show it again. For a large vector dataset, consider simplifying it or serving pre-generated MVT tiles.
+- Pass the filtered `FeatureCollection` to `map.setData(id, data)` even if `features` is empty. This clears old features without changing layer visibility. For a large vector dataset, consider simplifying it or serving pre-generated MVT tiles.
 - Use real URLs or put local assets in the application's static directory. Paths such as `/example-data/…` belong to the example site until those files are copied into the application. Verify CORS on remote data and HTTP Range support for partial COG reads. [Data formats](https://l7.antv.vision/documentation/data/formats/)
 
 ## Register optional file loaders

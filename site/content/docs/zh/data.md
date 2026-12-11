@@ -23,7 +23,7 @@
 | `Polygon` | 一个外环，可附带内环作为孔 | `polygon`、`mask` |
 | `MultiPolygon` | 多个多边形 | `polygon`、`mask` |
 
-以非空的 `FeatureCollection` 传入数据。同一个集合只使用一种几何类型。道路同时含 `LineString` 和 `MultiLineString` 时，可以把单条路径包成只有一条路径的 `MultiLineString`；`Polygon` 和 `MultiPolygon` 也能用相同方式统一。`MultiPoint` 可拆成多个 `Point`，为每个点保留需要的属性。多边形环的首尾坐标应相同。
+用 `FeatureCollection` 传入数据。同一个集合只使用一种几何类型，也可以没有要素。道路同时含 `LineString` 和 `MultiLineString` 时，可以把单条路径包成只有一条路径的 `MultiLineString`；`Polygon` 和 `MultiPolygon` 也能用相同方式统一。`MultiPoint` 可拆成多个 `Point`，为每个点保留需要的属性。多边形环的首尾坐标应相同。
 
 ## 将表格行转成点
 
@@ -55,7 +55,7 @@ const points = {
 
 | 输入 | 用法 |
 | --- | --- |
-| `FeatureCollection` | 直接传入非空集合。 |
+| `FeatureCollection` | 直接传入集合，允许 `features: []`。 |
 | `string` | 可在浏览器访问的 GeoJSON URL。 |
 | `Uint8Array` | UTF-8 编码的 GeoJSON。 |
 | `DataTable` | 转换后的列存表，可供多个图层复用。 |
@@ -87,16 +87,11 @@ await map.addLayer({ id: 'from-table', type: 'point', data: table });
 
 ### `setData`
 
-[`map.setData(id, data)`](/api/layers/#setdata) 替换已添加的配置式图层的数据。筛选结果为空时用 [`updateLayer`](/api/layers/#updatelayer) 隐藏图层，恢复数据时再显示。下面以快速开始中的 `places` 图层为例。
+[`map.setData(id, data)`](/api/layers/#setdata) 替换配置式图层的数据。筛选结果为空也可直接传入：它会清除旧要素，保留图层配置。下面以快速开始中的 `places` 图层为例。
 
 ```javascript
 const filtered = { ...points, features: points.features.filter(f => f.properties.visits >= 60) };
-if (filtered.features.length) {
-  await map.setData('places', filtered);
-  await map.updateLayer('places', { visible: true });
-} else {
-  await map.updateLayer('places', { visible: false });
-}
+await map.setData('places', filtered);
 ```
 
 更多输入见[数据格式](/documentation/data/formats/)，完整转换流程见 [GeoJSON 转 GeoArrow 示例](/examples/geoarrow/)。

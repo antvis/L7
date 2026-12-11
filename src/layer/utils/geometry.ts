@@ -34,6 +34,7 @@ function readPathsRow(row: Row): Point[][] {
 
 /** 读取每要素的路径列表：LineString → 单路径；MultiLineString → 多路径。 */
 export function readPaths(data: DataTable): Point[][][] {
+  if (data.length === 0) return [];
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
   if (!geometry) throw new Error('[l7] 图层需要含几何列的数据');
   const childType = geometry.type.children[0].type;
@@ -64,6 +65,7 @@ function readPolygonsRow(row: Row): Point[][][] {
 
 /** 读取每要素的多边形列表：Polygon → 单多边形；MultiPolygon → 多多边形。 */
 export function readPolygons(data: DataTable): Point[][][][] {
+  if (data.length === 0) return [];
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
   if (!geometry) throw new Error('[l7] 图层需要含几何列的数据');
   const childType = geometry.type.children[0].type;
@@ -82,9 +84,12 @@ export function readPolygons(data: DataTable): Point[][][][] {
 
 /** 从 GeoArrow Point 列提取平面坐标（仅支持 Point）。 */
 export function extractPositions(data: DataTable): Float32Array {
+  if (data.length === 0) return new Float32Array(0);
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
+  if (!(geometry?.type instanceof FixedSizeList) || geometry.type.listSize !== 2) {
+    throw new Error('[l7] 点图层需要 Point 几何');
+  }
   const out = new Float32Array(data.length * 2);
-  if (!geometry) return out;
   // FixedSizeList 的唯一子列是交织的平面坐标
   const coords = geometry.getChildAt(0)!;
   for (let i = 0; i < data.length * 2; i++) {

@@ -30,7 +30,7 @@ console.log(version);
 
 `tableFromGeoJSON(collection: FeatureCollection): DataTable`
 
-同步把非空、同一几何类型的 `FeatureCollection` 转成 Apache Arrow 列存表。`length` 为行数，`arrow` 是底层表，`geometryColumn` 为几何列名。可将同一张表传给多个兼容图层的 `data`。
+同步把 `FeatureCollection` 转成 Apache Arrow 列存表。非空集合只支持一种几何类型。`length` 为行数，`arrow` 是底层表，`geometryColumn` 为几何列名。空集合返回零行表，不设置 `geometryColumn`。可将同一张表传给多个兼容图层的 `data`。
 
 ```typescript
 import { tableFromGeoJSON, type FeatureCollection } from '@antv/l7';

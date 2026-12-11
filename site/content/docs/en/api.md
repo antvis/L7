@@ -30,7 +30,7 @@ console.log(version);
 
 `tableFromGeoJSON(collection: FeatureCollection): DataTable`
 
-Synchronously converts a non-empty `FeatureCollection` with one geometry type to an Apache Arrow table. `length` is the row count, `arrow` is the underlying table, and `geometryColumn` names the geometry column. Reuse the same table as `data` for compatible layers.
+Synchronously converts a `FeatureCollection` to an Apache Arrow table. A collection with features must use one geometry type. `length` is the row count, `arrow` is the underlying table, and `geometryColumn` names the geometry column. An empty collection returns a zero-row table with no `geometryColumn`. Reuse the same table as `data` for compatible layers.
 
 ```typescript
 import { tableFromGeoJSON, type FeatureCollection } from '@antv/l7';

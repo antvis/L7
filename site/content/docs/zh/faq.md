@@ -15,7 +15,7 @@ await map.ready.catch(console.error);
 
 ## 图层添加成功，为什么看不到数据
 
-检查 `center` 是否在数据附近。地理数据以 `[经度, 纬度]` 排列，必要时用 [`fitBounds`](/documentation/basemaps/camera/) 对准范围。再检查图层是否可见、透明度是否大于零、是否被后加入的图层盖住或被遮罩裁剪。一个 GeoJSON 集合应非空，且几何类型符合图层要求，详见[数据指南](/documentation/data/)。
+检查 `center` 是否在数据附近。地理数据以 `[经度, 纬度]` 排列，必要时用 [`fitBounds`](/documentation/basemaps/camera/) 对准范围。再检查图层是否可见、透明度是否大于零、是否被后加入的图层盖住或被遮罩裁剪。用 GeoJSON 时，检查筛选后是否还有要素，以及几何类型是否符合图层要求，详见[数据指南](/documentation/data/)。
 
 ```javascript
 console.log(map.getLayer('places')?.visible, map.getCenter(), map.getZoom());

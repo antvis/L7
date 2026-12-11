@@ -76,6 +76,7 @@ export class PointLayer implements Layer {
   }
 
   build({ device }: LayerContext): void {
+    if (this.positions.length === 0) return;
     this.resources.destroy();
     const stroke = this.stroke;
     this.model = this.resources.add(new Model(device, {
@@ -109,7 +110,8 @@ export class PointLayer implements Layer {
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
-    const model = this.model!;
+    const model = this.model;
+    if (!model) return;
     // luma v10 draw 时读取 props.uniforms，暂无公开 setter（待上游提供后替换）
     (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
       projectionUniforms(viewport as WebMercatorViewport);

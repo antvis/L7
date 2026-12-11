@@ -31,7 +31,10 @@ const data = tableFromGeoJSON({
 });
 
 describe('WindLayer', () => {
-  it('默认读取 u/v 字段并通过 context 请求重绘', () => {
+  it.each([
+    { name: '默认读取 u/v 字段并通过 context 请求重绘', data, frames: 1 },
+    { name: '空数据不请求重绘', data: tableFromGeoJSON({ type: 'FeatureCollection', features: [] }), frames: 0 },
+  ])('$name', ({ data, frames }) => {
     const device = new NullDevice({});
     const layer = new WindLayer(data);
     const invalidate = vi.fn();
@@ -47,7 +50,7 @@ describe('WindLayer', () => {
     const renderPass = device.beginRenderPass({});
     layer.draw(renderPass, viewport);
     renderPass.end();
-    expect(invalidate).toHaveBeenCalledOnce();
+    expect(invalidate).toHaveBeenCalledTimes(frames);
     layer.destroy();
     device.destroy();
   });

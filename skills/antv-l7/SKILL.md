@@ -65,7 +65,7 @@ await map.addLayer({
 ```
 
 - Await layer and component additions and updates. `addLayer` and `addComponent` wait for initialization internally. Use `await map.ready` before camera calls. Destroy the map with `map.destroy()` on unmount.
-- Match the layer to its input. For GeoJSON inputs, use a nonempty `FeatureCollection` with one supported geometry type. Coordinates are `[longitude, latitude]` in geographic views and `[x, y]` in `simple`. Use `properties` for fields read by styles and interactions.
+- Match the layer to its input. Use one supported geometry type per GeoJSON `FeatureCollection`. Coordinates are `[longitude, latitude]` in geographic views and `[x, y]` in `simple`. Use `properties` for fields read by styles and interactions.
 - If the map is blank, check container size, WebGL 2, rejected setup or layer promises, and whether the camera covers the data. Then check asset responses and CORS, layer visibility and zoom bounds, and mask or layer order.
 
 ## Read only the reference relevant to the task
