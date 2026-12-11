@@ -34,6 +34,7 @@ import {
   resolveData,
   type DataInput,
   type Feature,
+  type FeatureId,
   type FeatureCollection,
 } from '../source';
 import type { ColorValue, SerializableAccessorValue } from './utils';
@@ -234,29 +235,36 @@ export type PointLayerSpec = Omit<
 
 export type LineLayerSpec = Omit<
   SerializableInteraction<LineLayerConfig>,
-  'data' | 'getWidth' | 'getColor'
+  'data' | 'getWidth' | 'getColor' | 'getDashArray' | 'getFeatureId'
 > & {
   data: SerializableDataInput;
   getWidth?: SerializableAccessorValue<number>;
   getColor?: SerializableAccessorValue<ColorValue>;
+  getDashArray?: SerializableAccessorValue<ScreenPair | null>;
+  getFeatureId?: SerializableAccessorValue<FeatureId>;
 };
 
 export type ArcLayerSpec = Omit<
   SerializableInteraction<ArcLayerConfig>,
-  'data' | 'getWidth' | 'getColor'
+  'data' | 'getWidth' | 'getColor' | 'getDashArray' | 'getFeatureId'
 > & {
   data: SerializableDataInput;
   getWidth?: SerializableAccessorValue<number>;
   getColor?: SerializableAccessorValue<ColorValue>;
+  getDashArray?: SerializableAccessorValue<ScreenPair | null>;
+  getFeatureId?: SerializableAccessorValue<FeatureId>;
 };
 
 export type PolygonLayerSpec = Omit<
   SerializableInteraction<PolygonLayerConfig>,
-  'data' | 'getFillColor' | 'getElevation'
+  'data' | 'getFillColor' | 'getStrokeWidth' | 'getStrokeColor' | 'getElevation' | 'getFeatureId'
 > & {
   data: SerializableDataInput;
   getFillColor?: SerializableAccessorValue<ColorValue>;
+  getStrokeWidth?: SerializableAccessorValue<number>;
+  getStrokeColor?: SerializableAccessorValue<ColorValue>;
   getElevation?: SerializableAccessorValue<number>;
+  getFeatureId?: SerializableAccessorValue<FeatureId>;
 };
 
 export type HeatmapLayerSpec = Omit<HeatmapLayerConfig, 'data' | 'getWeight'> & {
@@ -306,7 +314,7 @@ export type BitmapLayerSpec = BitmapLayerConfig;
 
 export type IconLayerSpec = Omit<
   SerializableInteraction<IconLayerConfig>,
-  'data' | 'getIcon' | 'getSize' | 'getColor' | 'getAnchor' | 'getOffset' | 'getRotation'
+  'data' | 'getIcon' | 'getSize' | 'getColor' | 'getAnchor' | 'getOffset' | 'getRotation' | 'getPriority'
 > & {
   data: SerializableDataInput;
   getIcon?: SerializableAccessorValue<string>;
@@ -315,11 +323,12 @@ export type IconLayerSpec = Omit<
   getAnchor?: SerializableAccessorValue<ScreenPair>;
   getOffset?: SerializableAccessorValue<ScreenPair>;
   getRotation?: SerializableAccessorValue<number>;
+  getPriority?: SerializableAccessorValue<number>;
 };
 
 export type TextLayerSpec = Omit<
   SerializableInteraction<TextLayerConfig>,
-  'data' | 'getText' | 'getSize' | 'getColor' | 'getAnchor' | 'getOffset'
+  'data' | 'getText' | 'getSize' | 'getColor' | 'getAnchor' | 'getOffset' | 'getPriority'
 > & {
   data: SerializableDataInput;
   getText: SerializableAccessorValue<string>;
@@ -327,6 +336,7 @@ export type TextLayerSpec = Omit<
   getColor?: SerializableAccessorValue<ColorValue>;
   getAnchor?: SerializableAccessorValue<ScreenPair>;
   getOffset?: SerializableAccessorValue<ScreenPair>;
+  getPriority?: SerializableAccessorValue<number>;
 };
 
 export type MaskLayerSpec = Omit<MaskLayerConfig, 'data'> & {

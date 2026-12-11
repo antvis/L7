@@ -497,6 +497,14 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'icon-text-airports', category: 'layer', size: [800, 480], background: '#e8f0f5',
+    topic: { zh: '图标与文字', en: 'Icons and text' },
+    copy: {
+      zh: ['机场图标与代码', '图标和机场代码成组避让，优先保留主要机场。单击图标或文字查看机场名称。'],
+      en: ['Airport icons and codes', 'Place icons and airport codes together, giving major airports priority. Click an icon or label to see the airport name.'],
+    },
+  },
+  {
     id: 'text-capital-labels', category: 'layer', size: [800, 480], background: '#111728',
     topic: { zh: '图标与文字', en: 'Icons and text' },
     copy: {

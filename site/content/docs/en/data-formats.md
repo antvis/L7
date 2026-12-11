@@ -31,6 +31,10 @@ File parsers for COG, DEM COG, models, and point clouds are not included in the 
 
 `data` accepts a GeoJSON object, URL, UTF-8 bytes, or `DataTable`. Use `point`, `line`, or `polygon` depending on the geometry. Match the input geometry to the layer.
 
+GeoJSON `MultiPoint` expands to one row per coordinate. Each point inherits the feature's ID and properties.
+
+A collection can mix `LineString` with `MultiLineString` or `Polygon` with `MultiPolygon`. Conversion preserves feature order and IDs. Layers such as `line`, `polygon`, `point`, and `text` also accept an empty `FeatureCollection`.
+
 ```javascript
 await map.addLayer({
   id: 'point-data',

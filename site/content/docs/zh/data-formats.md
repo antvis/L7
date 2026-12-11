@@ -31,6 +31,10 @@ COG、DEM COG、模型和点云的文件解析器不包含在 L7 主入口和独
 
 `data` 接收 GeoJSON 对象、URL、UTF-8 字节或 `DataTable`。点用 `point`，线用 `line`，面用 `polygon`。输入的几何和图层必须匹配。
 
+GeoJSON `MultiPoint` 的每个坐标展开为一行，各点继承原要素 ID 和属性。
+
+一个集合可以混用 `LineString` 和 `MultiLineString`，或混用 `Polygon` 和 `MultiPolygon`。转换时保留原来的行序和要素 ID。暂时没有要素时，可给 `line`、`polygon`、`point` 和 `text` 等图层传入空的 `FeatureCollection`。
+
 ```javascript
 await map.addLayer({
   id: 'point-data',

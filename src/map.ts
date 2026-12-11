@@ -28,6 +28,7 @@ import {
 } from './engine';
 import {
   type CogLayerConfig,
+  type FeatureState,
   type LayerConfig,
   type LayerContext,
   type LayerDataInput,
@@ -37,7 +38,9 @@ import {
   type PickInfo,
 } from './layer';
 import type { CogLayer } from './layer/cog';
+import { placeSymbolLayers } from './layer/utils/symbol-layout';
 import { FrameScheduler, LayerManager } from './runtime';
+import type { FeatureId } from './source';
 import { cameraForBounds, eventPixel, getBasemapContainer, getProperties, resolveContainer } from './utils';
 
 export interface MapOptions {
@@ -353,6 +356,7 @@ export class Map {
       : new WebMercatorViewport(provider.getCameraState(), width, height, this.dpr);
     this.viewport = viewport;
     const layers = this.layerManager.visible(viewport.zoom);
+    placeSymbolLayers(layers, viewport);
     for (const component of this.components.values()) {
       component.refresh(viewport);
     }
@@ -407,6 +411,17 @@ export class Map {
     return this.updateLayer(id, { data } as LayerUpdate);
   }
 
+  /** 批量覆盖线或面要素的颜色和可见性，保留现有几何。null 清除覆盖。 */
+  setFeatureStates(id: string, updates: ReadonlyMap<FeatureId, FeatureState | null>): void {
+    const layer = this.getLayer(id);
+    if (!layer?.setFeatureStates) throw new Error(`[l7] 图层不存在或不支持要素状态：${id}`);
+    layer.setFeatureStates(updates);
+    const hovered = this.hovered;
+    if (hovered?.layer === layer && hovered.featureId !== undefined && updates.get(hovered.featureId)?.visible === false) {
+      this.beforeLayerDestroy(layer);
+    }
+  }
+
   removeLayer(id: string): boolean {
     return this.layerManager.remove(id);
   }
@@ -428,9 +443,11 @@ export class Map {
       }
       const featureIndex = layer.pick(pixel, this.viewport);
       if (featureIndex !== null) {
+        const featureId = layer.getFeatureId?.(featureIndex) ?? layer.data?.featureIds?.[featureIndex];
         return {
           layer,
           featureIndex,
+          ...(featureId !== undefined && { featureId }),
           x: pixel[0],
           y: pixel[1],
           properties: layer.getFeatureProperties

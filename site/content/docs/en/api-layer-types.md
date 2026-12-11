@@ -27,6 +27,7 @@ See the [vectors and labels guide](/documentation/layers/vector/).
 | Field | Constraints and default |
 | --- | --- |
 | `data` | Required. `DataInput` with points. |
+| `shape` | `circle`, `square`, or `diamond`. Defaults to `circle`. |
 | `getRadius` | Radius in CSS pixels. Defaults to 5. |
 | `getFillColor` | Fill color. Defaults to `#3873d9`. |
 | `getStrokeWidth` | Inset stroke width in CSS pixels. Defaults to 0. |
@@ -50,9 +51,11 @@ await map.addLayer({
 | `data` | Required. `LineString` or `MultiLineString`. |
 | `getWidth` | Line width in CSS pixels. Defaults to 1. |
 | `getColor` | Line color. Defaults to `#1890ff`. |
-| `getDashArray` | Layer-wide `[dash length, gap length]` in CSS pixels. Both values must be finite and positive. Defaults to a solid line. |
+| `getDashArray` | Constant or per-feature `[dash length, gap length]` in CSS pixels. Both lengths must be finite and positive. Use `null` for a solid feature. Defaults to solid. |
+| `lineCap` | Path endpoint shape. `butt` (default), `square`, or `round`. |
+| `lineJoin` | Path corner shape. `miter` (default, length bounded), `bevel`, or `round`. |
 
-Paths use butt caps and bounded miter joins. The dash pattern continues across bends and restarts at the start of each path in a `MultiLineString`. Picking a dashed line hits only the drawn parts.
+The dash pattern continues across bends and restarts at the start of each path in a `MultiLineString`. Caps apply to path endpoints. Picking a dashed line hits only the drawn parts.
 
 ```typescript
 await map.addLayer({
@@ -74,6 +77,7 @@ await map.addLayer({
 | `getWidth` | Same as [`line`](#line). Defaults to 1 CSS pixel. |
 | `getColor` | Same as [`line`](#line). Defaults to `#1890ff`. |
 | `getDashArray` | Same as [`line`](#line). Defaults to a solid line. |
+| `lineCap`, `lineJoin` | Same as [`line`](#line). |
 
 ```typescript
 await map.addLayer({
@@ -91,6 +95,8 @@ await map.addLayer({
 | --- | --- |
 | `data` | Required. `Polygon` or `MultiPolygon`. |
 | `getFillColor` | Fill color. Defaults to `#1890ff`. |
+| `getStrokeWidth`, `getStrokeColor` | Outline width in CSS pixels and color for flat polygons, including holes. Defaults to width 0 and black. |
+| `fillPattern`, `patternSize` | Image URL and optional repeat size `[width, height]` in CSS pixels for flat polygons. Defaults to the image dimensions. The pattern repeats in screen space and uses `getFillColor` as a tint when supplied. |
 | `getElevation` | Extrusion height in meters. Defaults to 0. |
 | `extruded` | Whether to draw tops and walls. Enabled by default when `getElevation` is specified. |
 
@@ -119,6 +125,9 @@ await map.addLayer({
 | `getAnchor` | Normalized `[x, y]` anchor from `[0, 0]` at the top left to `[1, 1]` at the bottom right. Defaults to the atlas anchor, or the center for a single image. |
 | `getOffset` | `[x, y]` offset in CSS pixels. Positive values move right and down. Defaults to `[0, 0]`. |
 | `getRotation` | Clockwise rotation in degrees about the anchor. Defaults to 0. |
+| `collision` | Hide overlapping icons in this layer. Defaults to `false`. |
+| `collisionGroup` | Share collision placement with icon and text layers using the same name. Enables collision. |
+| `getPriority` | Higher values place first. Defaults to 0. Ties follow layer and feature order. |
 
 ```typescript
 await map.addLayer({
@@ -135,7 +144,8 @@ await map.addLayer({
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. `Point`. |
+| `data` | Required. `Point` or `MultiPoint` for point placement. `LineString` or `MultiLineString` for line placement. |
+| `placement` | `point` (default) or `line`. Line placement follows the longest visible path section and hides labels that do not fit. |
 | `getText` | Required. Supplies the label string. |
 | `getSize` | Font size. Defaults to 14 CSS pixels. |
 | `fontFamily` | Font family. Defaults to `sans-serif`. |
@@ -144,6 +154,15 @@ await map.addLayer({
 | `outlineColor` | Outline color. Defaults to transparent. |
 | `getAnchor` | Normalized `[x, y]` anchor for the label. `[0, 0]` aligns its top left to the point and `[0.5, 0.5]` centers it by default. |
 | `getOffset` | `[x, y]` offset in CSS pixels. Positive values move right and down. Defaults to `[0, 0]`. |
+| `collision` | Hides overlapping labels within the layer. Defaults to `false`. |
+| `maxWidth`, `lineHeight` | Point labels preserve newlines. A maximum width in CSS pixels enables wrapping. Baseline spacing defaults to 1.2 times the font size. |
+| `anchorCandidates` | Extra normalized anchors for point labels, tried in order after the primary anchor collides. Enables collision. |
+| `collisionGroup` | Share placement with icon and text layers using the same name. Enables collision. |
+| `getPriority` | Higher values place first when collision is enabled. Defaults to `0`. Ties follow data order. |
+
+Symbols in the same collision group with the same GeoJSON feature ID and point coordinates are placed as a unit. The pair uses the highest priority among its symbols. See [Airport icons and codes](/examples/icon-text-airports/).
+
+Line placement centers one line of text along the path. The vertical anchor sets its baseline relative to the path. Offsets follow the local path direction.
 
 ```typescript
 await map.addLayer({

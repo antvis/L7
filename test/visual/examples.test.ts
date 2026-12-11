@@ -99,6 +99,234 @@ describe.sequential('visual regression', () => {
     }
   }, 30_000);
 
+  test('picks actual symbol layouts and hides colliding icon and text pairs together', async () => {
+    const probe = await browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await openRuntimeMap(probe, { type: 'none' });
+      const image = new PNG({ width: 60, height: 20 });
+      image.data.fill(255);
+      const atlas = `data:image/png;base64,${PNG.sync.write(image).toString('base64')}`;
+      const result = await map.evaluate(async (map, iconAtlas) => {
+        const point = (x: number, y: number, id = '') => ({
+          id, geometry: { type: 'Point' as const, coordinates: map.unproject([x, y])! },
+        });
+        const collection = (features: ReturnType<typeof point>[]) => ({ type: 'FeatureCollection' as const, features });
+        const icon = {
+          type: 'icon' as const, iconAtlas, getSize: 20, pickable: true,
+          iconMapping: { pin: { x: 0, y: 0, width: 60, height: 20, anchorX: 0, anchorY: 10 } },
+        };
+        await map.addLayer({ ...icon, id: 'wide-icon', data: collection([point(80, 60)]) });
+        await map.addLayer({ id: 'long-label', type: 'text', data: collection([point(210, 70)]),
+          getText: 'LONG LABEL', getSize: 20, pickable: true });
+        await map.addLayer({ id: 'multiline-label', type: 'text', data: collection([point(210, 140)]),
+          getText: 'ABCD\nEFGH', getSize: 20, pickable: true });
+        await map.addLayer({ id: 'wrapped-label', type: 'text', data: collection([point(325, 78)]),
+          getText: 'ABCD EFGH', getSize: 20, maxWidth: 65, pickable: true });
+        await map.addLayer({ id: 'candidates', type: 'text', data: collection([point(260, 155, 'first'), point(256, 151, 'second')]),
+          getText: 'NAME', getAnchor: [0, 0], anchorCandidates: [[1, 1]], getSize: 20, pickable: true,
+          getColor: (_, index) => index ? '#ff0000' : '#333333' });
+        const places = collection([point(95, 207, 'high'), point(105, 207, 'low')]);
+        const getPriority = (_: unknown, index: number) => 1 - index;
+        await map.addLayer({ ...icon, id: 'pins', data: places, collisionGroup: 'places', getPriority });
+        await map.addLayer({ id: 'names', type: 'text', data: places, collisionGroup: 'places',
+          getText: 'NAME', getAnchor: [0, 0], getOffset: [1, 15], getSize: 18, pickable: true, getPriority });
+        await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+        const hit = (x: number, y: number) => map.pick([x, y]);
+        return {
+          icon: hit(110, 60)?.layer.id, empty: hit(72, 60),
+          label: hit(245, 70)?.layer.id,
+          firstLine: hit(210, 128)?.layer.id, secondLine: hit(210, 152)?.layer.id,
+          wrapFirst: hit(325, 66)?.layer.id, wrapSecond: hit(325, 90)?.layer.id,
+          firstCandidate: hit(275, 163)?.featureId, secondCandidate: hit(240, 143)?.featureId,
+          groupIcon: hit(140, 207)?.featureId, groupText: hit(110, 230)?.featureId,
+          hiddenIconExtent: hit(160, 207), hiddenTextExtent: hit(153, 230),
+        };
+      }, atlas);
+      expect(result).toEqual({
+        icon: 'wide-icon', empty: null, label: 'long-label',
+        firstLine: 'multiline-label', secondLine: 'multiline-label',
+        wrapFirst: 'wrapped-label', wrapSecond: 'wrapped-label', firstCandidate: 'first', secondCandidate: 'second',
+        groupIcon: 'high', groupText: 'high', hiddenIconExtent: null, hiddenTextExtent: null,
+      });
+      const rendered = PNG.sync.read(await probe.locator('canvas').screenshot());
+      let alternativePixels = 0;
+      for (let y = 130; y < 151; y++) {
+        for (let x = 215; x < 256; x++) {
+          const index = (y * rendered.width + x) * 4;
+          if (rendered.data[index] === 255 && rendered.data[index + 1] < 64) alternativePixels++;
+        }
+      }
+      expect(alternativePixels).toBeGreaterThan(30);
+    } finally {
+      await probe.close();
+    }
+  });
+
+  test('renders and picks line caps, joins and curved path labels', async () => {
+    const probe = await browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await openRuntimeMap(probe, { type: 'none' });
+      const hits = await map.evaluate(async (map) => {
+        const data = (points: [number, number][]) => ({ type: 'FeatureCollection' as const, features: [{
+          id: 'route', geometry: { type: 'MultiLineString' as const, coordinates: [points.map((point) => map.unproject(point)!)] },
+        }] });
+        await map.addLayer({ id: 'square', type: 'line', lineCap: 'square', lineJoin: 'bevel', getWidth: 20,
+          getColor: '#ff0000', pickable: true, data: data([[50, 100], [110, 100], [110, 40]]) });
+        await map.addLayer({ id: 'round', type: 'line', lineCap: 'round', lineJoin: 'round', getWidth: 20,
+          getColor: '#ff0000', pickable: true, data: data([[50, 200], [110, 200], [110, 140]]) });
+        await map.addLayer({ id: 'route-label', type: 'text', placement: 'line', collision: true, getText: 'CURVED STREET',
+          getSize: 20, getColor: '#008000', pickable: true, data: data([[365, 180], [275, 175], [185, 230]]) });
+        await map.addLayer({ id: 'short-label', type: 'text', placement: 'line', getText: 'TOO LONG',
+          getSize: 24, getColor: '#ff00ff', pickable: true, data: data([[290, 80], [300, 80]]) });
+        await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+        const hit = (x: number, y: number) => map.pick([x, y])?.layer.id ?? null;
+        let labels = 0;
+        for (let y = 145; y < 223; y += 2) {
+          for (let x = 205; x < 345; x += 2) if (hit(x, y) === 'route-label') labels++;
+        }
+        return { styled: [[42, 92], [116, 103], [117, 107], [42, 199], [42, 192], [116, 206], [295, 80]]
+          .map(([x, y]) => hit(x, y)), labels };
+      });
+      expect(hits.styled).toEqual(['square', 'square', null, 'round', null, 'round', null]);
+      expect(hits.labels).toBeGreaterThan(100);
+      const image = PNG.sync.read(await probe.locator('canvas').screenshot());
+      const pixel = (x: number, y: number) => [...image.data.subarray((y * image.width + x) * 4, (y * image.width + x) * 4 + 3)];
+      const red = [255, 0, 0];
+      expect(pixel(42, 92)).toEqual(red);
+      expect(pixel(115, 103)).toEqual(red);
+      expect(pixel(117, 107)).toEqual(pixel(20, 20));
+      expect(pixel(42, 199)).toEqual(red);
+      expect(pixel(42, 192)).toEqual(pixel(20, 20));
+      expect(pixel(116, 206)).toEqual(red);
+      let green = 0;
+      for (let y = 145; y < 223; y++) {
+        for (let x = 205; x < 345; x++) if (pixel(x, y).join(',') === '0,128,0') green++;
+      }
+      expect(green).toBeGreaterThan(150);
+    } finally {
+      await probe.close();
+    }
+  });
+
+  test('renders point shapes, polygon outline and per-feature dash styles', async () => {
+    const probe = await browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await openRuntimeMap(probe, { type: 'none' });
+      const pattern = new PNG({ width: 4, height: 1 });
+      pattern.data.set([255, 0, 0, 255, 255, 0, 0, 255, 0, 0, 255, 255, 0, 0, 255, 255]);
+      const fillPattern = `data:image/png;base64,${PNG.sync.write(pattern).toString('base64')}`;
+      await map.evaluate(async (map, fillPattern) => {
+        const point = (x: number, y: number) => map.unproject([x, y])!;
+        await map.addLayer({ id: 'shapes', type: 'point', shape: 'square', getRadius: 14, getFillColor: '#ff0000',
+          data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Point', coordinates: point(60, 60) } }] } });
+        await map.addLayer({ id: 'diamond', type: 'point', shape: 'diamond', getRadius: 14, getFillColor: '#ff0000',
+          data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Point', coordinates: point(110, 60) } }] } });
+        await map.addLayer({ id: 'outline', type: 'polygon', getFillColor: '#0000ff', getStrokeColor: '#00ff00', getStrokeWidth: 6,
+          data: { type: 'FeatureCollection', features: [{ id: 'area', geometry: { type: 'Polygon', coordinates: [
+            [point(145, 40), point(225, 40), point(225, 110), point(145, 110), point(145, 40)],
+          ] } }] } });
+        await map.addLayer({ id: 'pattern', type: 'polygon', fillPattern, patternSize: [40, 12],
+          data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Polygon', coordinates: [
+            [point(240, 40), point(360, 40), point(360, 110), point(240, 110), point(240, 40)],
+          ] } }] } });
+        await map.addLayer({ id: 'mixed-dash', type: 'line', getColor: '#ff00ff', getWidth: 6,
+          getDashArray: (_, index) => index ? null : [8, 12], pickable: true,
+          data: { type: 'FeatureCollection', features: [130, 155].map((y) => ({
+            geometry: { type: 'LineString', coordinates: [point(70, y), point(230, y)] },
+          })) } });
+        await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+      }, fillPattern);
+      const snapshot = async () => {
+        const image = PNG.sync.read(await probe.locator('canvas').screenshot());
+        return (x: number, y: number) => Array.from(image.data.subarray((y * image.width + x) * 4, (y * image.width + x) * 4 + 4));
+      };
+      const pixel = await snapshot();
+      expect(pixel(71, 71)).toEqual([255, 0, 0, 255]);
+      expect(pixel(121, 71)).toEqual(pixel(20, 20));
+      expect(pixel(110, 60)).toEqual([255, 0, 0, 255]);
+      expect(pixel(184, 40)).toEqual([0, 255, 0, 255]);
+      expect(pixel(184, 70)).toEqual([0, 0, 255, 255]);
+      expect(pixel(74, 130)).toEqual([255, 0, 255, 255]);
+      expect(pixel(82, 130)).toEqual(pixel(20, 20));
+      expect(pixel(82, 155)).toEqual([255, 0, 255, 255]);
+      expect(pixel(250, 70)).toEqual([255, 0, 0, 255]);
+      expect(pixel(270, 70)).toEqual([0, 0, 255, 255]);
+      expect(pixel(290, 70)).toEqual(pixel(250, 70));
+      await map.evaluate(async (map) => {
+        map.setFeatureStates('outline', new Map([['area', { visible: false }]]));
+        await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+      });
+      expect((await snapshot())(184, 40)).toEqual(pixel(20, 20));
+    } finally {
+      await probe.close();
+    }
+  });
+
+  test('updates feature styles and resolves text collisions in the runtime map', async () => {
+    const probe = await browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await openRuntimeMap(probe, { type: 'simple', center: [0, 0], zoom: 0 });
+      const points = await map.evaluate(async (map) => {
+        const ring: [number, number][] = [[-50, -10], [-10, -10], [-10, 10], [-50, 10], [-50, -10]];
+        const path: [number, number][] = [[10, 20], [60, 20]];
+        await map.addLayer({ id: 'areas', type: 'polygon', data: { type: 'FeatureCollection', features: [] }, getFillColor: '#ff0000', pickable: true });
+        await map.setData('areas', { type: 'FeatureCollection', features: [
+          { id: 'box', geometry: { type: 'Polygon', coordinates: [ring] } },
+        ] });
+        await map.addLayer({ id: 'lines', type: 'line', data: { type: 'FeatureCollection', features: [
+          { id: 'a', geometry: { type: 'LineString', coordinates: path } },
+          { id: 'a', geometry: { type: 'MultiLineString', coordinates: [[[10, 30], [60, 30]]] } },
+        ] }, getWidth: 5, getColor: '#0000ff', pickable: true });
+        await map.addLayer({ id: 'labels', type: 'text', collision: true, getPriority: { field: 'priority' }, getText: { field: 'label' },
+          getSize: 24, pickable: true, data: { type: 'FeatureCollection', features: [
+            { geometry: { type: 'Point', coordinates: [0, -50] }, properties: { priority: 1, label: 'LOW' } },
+            { geometry: { type: 'Point', coordinates: [0, -50] }, properties: { priority: 2, label: 'HIGH' } },
+          ] },
+        });
+        return { polygon: map.project([-30, 0])!, line: map.project([35, 20])!, secondLine: map.project([35, 30])!, text: map.project([0, -50])! };
+      });
+      const canvas = probe.locator('canvas');
+      const snapshot = async () => PNG.sync.read(await canvas.screenshot());
+      const color = (image: PNG, [x, y]: [number, number]) => {
+        const offset = (Math.round(y) * image.width + Math.round(x)) * 4;
+        return Array.from(image.data.subarray(offset, offset + 3));
+      };
+      const original = await snapshot();
+      expect(color(original, points.polygon)).toEqual([255, 0, 0]);
+      expect(color(original, points.line)).toEqual([0, 0, 255]);
+      expect(color(original, points.secondLine)).toEqual([0, 0, 255]);
+      expect(await map.evaluate((map, p) => map.pick(p)?.properties?.label, points.text)).toBe('HIGH');
+
+      const sameLayers = await map.evaluate((map) => {
+        const area = map.getLayer('areas');
+        const line = map.getLayer('lines');
+        map.setFeatureStates('areas', new Map([['box', { color: '#00ff00' }]]));
+        map.setFeatureStates('lines', new Map([['a', { visible: false }]]));
+        return map.getLayer('areas') === area && map.getLayer('lines') === line;
+      });
+      const changed = await snapshot();
+      expect(sameLayers).toBe(true);
+      expect(color(changed, points.polygon)).toEqual([0, 255, 0]);
+      expect(color(changed, points.line)).toEqual(color(changed, [10, 10]));
+      expect(color(changed, points.secondLine)).toEqual(color(changed, [10, 10]));
+      expect(await map.evaluate((map, p) => map.pick(p), points.line)).toBeNull();
+      expect(await map.evaluate((map, p) => map.pick(p)?.featureId, points.polygon)).toBe('box');
+
+      await map.evaluate((map) => {
+        map.setFeatureStates('areas', new Map([['box', null]]));
+        map.setFeatureStates('lines', new Map([['a', null]]));
+      });
+      expect(color(await snapshot(), points.polygon)).toEqual([255, 0, 0]);
+      expect(await map.evaluate((map, p) => map.pick(p)?.featureId, points.line)).toBe('a');
+    } finally {
+      await probe.close();
+    }
+  });
+
   test.each([1, 2])('renders continuous line dashes and joined corners at DPR %i', async (dpr) => {
     const probe = await browser.newPage({ deviceScaleFactor: dpr });
     try {

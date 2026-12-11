@@ -1,6 +1,8 @@
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../engine';
-import type { DataTable } from '../source';
+import type { DataTable, FeatureId } from '../source';
+import type { AccessorValue, ColorValue } from './utils/attributes';
+import type { CollisionSymbol } from './utils/symbol-layout';
 
 /** 图层构建时可用的运行时能力。 */
 export interface LayerContext {
@@ -14,6 +16,8 @@ export interface LayerContext {
 export interface PickInfo {
   layer: Layer;
   featureIndex: number;
+  /** 稳定要素标识（图层提供时）。 */
+  featureId?: FeatureId;
   /** 画布物理像素坐标 */
   x: number;
   y: number;
@@ -49,6 +53,16 @@ export interface PickableLayerOptions extends BaseLayerOptions {
   onClick?: (info: PickInfo) => void;
 }
 
+export interface FeatureStyleOptions extends PickableLayerOptions {
+  /** 默认使用 GeoJSON feature.id，缺失时使用行号。相同 ID 的要素共享状态。 */
+  getFeatureId?: AccessorValue<FeatureId>;
+}
+
+export interface FeatureState {
+  visible?: boolean;
+  color?: ColorValue;
+}
+
 /** @deprecated 使用 BaseLayerOptions 或 PickableLayerOptions。 */
 export type CommonLayerOptions = PickableLayerOptions;
 
@@ -78,10 +92,16 @@ export interface Layer {
   containsMaskPoint?(pixel: [number, number], viewport: Viewport): boolean;
   /** 返回命中要素索引；未命中返回 null */
   pick(pixel: [number, number], viewport: Viewport): number | null;
+  readonly collisionGroup?: string;
+  getCollisionSymbols?(viewport: Viewport): CollisionSymbol[];
+  applyCollisionSymbols?(visible: ReadonlyMap<number, number>, viewport: Viewport): void;
   /**
    * 拾取要素的属性（PickInfo.properties 的来源）。
    * 聚合图层返回单元格统计；默认从 data 行取非几何属性。
    */
   getFeatureProperties?(index: number): Record<string, unknown> | null;
+  getFeatureId?(index: number): FeatureId;
+  /** 按 ID 替换状态；null 清除覆盖。 */
+  setFeatureStates?(updates: ReadonlyMap<FeatureId, FeatureState | null>): void;
   destroy(): void;
 }

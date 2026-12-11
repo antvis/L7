@@ -1,8 +1,10 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+import type { Device } from '@luma.gl/core';
 import { PolygonLayer } from '../../../../src/layer/polygon/polygon-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
 import type { Viewport } from '../../../../src/engine/camera';
 import { buildPolygonMesh } from '../../../../src/layer/utils/polygon';
+import { FeatureStyles } from '../../../../src/layer/utils/feature-styles';
 
 // 单位视口：经纬度数值即像素值
 const identityViewport: Viewport = {
@@ -39,6 +41,31 @@ describe('PolygonLayer', () => {
   it('点在多边形外未命中', () => {
     const layer = new PolygonLayer(data);
     expect(layer.pick([20, 5], identityViewport)).toBeNull();
+  });
+
+  it('使用业务 ID 隐藏和恢复要素，保持行号', () => {
+    const layer = new PolygonLayer(data, { getFeatureId: (_, index) => `feature-${index}` });
+    expect(layer.getFeatureId(0)).toBe('feature-0');
+    layer.setFeatureStates(new Map([['feature-0', { visible: false }]]));
+    expect(layer.pick([5, 5], identityViewport)).toBeNull();
+    expect(layer.pick([55, 55], identityViewport)).toBe(1);
+    layer.setFeatureStates(new Map([['feature-0', null]]));
+    expect(layer.pick([5, 5], identityViewport)).toBe(0);
+  });
+
+  it('仅写入覆盖颜色的缓冲范围，清除时恢复默认颜色', () => {
+    const write = vi.fn((values: Float32Array, start: number) => ({ values: Array.from(values), start }));
+    const createBuffer = vi.fn(() => ({ write }));
+    const device = { createBuffer } as unknown as Device;
+    const styles = new FeatureStyles(data, undefined, new Float32Array([1, 0, 0, 0.5, 0, 1, 0, 0.5]), 0.5);
+    styles.build(device, new Uint32Array([0, 2, 3]));
+    styles.set(new Map([[1, { color: '#0000ff', visible: false }]]));
+    styles.set(new Map([[1, null]]));
+    expect(createBuffer).toHaveBeenCalledTimes(1);
+    expect(write.mock.results.map(({ value }) => value)).toEqual([
+      { values: [0, 0, 1, -1], start: 32 },
+      { values: [0, 1, 0, 0.5], start: 32 },
+    ]);
   });
 
   it('洞内不命中（偶奇规则）', () => {

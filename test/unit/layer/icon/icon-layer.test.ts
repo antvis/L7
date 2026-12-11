@@ -29,9 +29,9 @@ describe('IconLayer', () => {
     expect(layer.colors.length).toBe(3 * 4);
   });
 
-  it('图标范围内命中、范围外未命中', () => {
+  it('纹理与图标布局准备前不会拾取', () => {
     const layer = new IconLayer(data, { iconUrl: 'x', getSize: 12 });
-    expect(layer.pick([100, 0], identityViewport)).toBe(0);
+    expect(layer.pick([100, 0], identityViewport)).toBeNull();
     expect(layer.pick([100, 10], identityViewport)).toBeNull();
   });
 

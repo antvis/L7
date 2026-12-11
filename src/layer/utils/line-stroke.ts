@@ -16,6 +16,10 @@ export function crossesWrapCut(a: Point, b: Point, viewport: Viewport): boolean 
 }
 
 export const LINE_JOIN_GLSL = /* glsl */ `
+float cross2(vec2 a, vec2 b) {
+  return a.x * b.y - a.y * b.x;
+}
+
 vec2 lineJoin(vec2 incoming, vec2 outgoing, vec2 direction, float radius) {
   vec2 normal = vec2(direction.y, -direction.x);
   float incomingLength = length(incoming);
@@ -34,6 +38,14 @@ vec2 lineJoin(vec2 incoming, vec2 outgoing, vec2 direction, float radius) {
 }
 `;
 
+export type LineCap = 'butt' | 'square' | 'round';
+export type LineJoin = 'miter' | 'bevel' | 'round';
+
+export function isClosedPath(path: Point[]): boolean {
+  const last = path[path.length - 1];
+  return path.length > 2 && path[0][0] === last[0] && path[0][1] === last[1];
+}
+
 export function sameLineProjection(previous: RenderViewport | undefined, next: RenderViewport): boolean {
   return previous !== undefined &&
     previous.width === next.width && previous.height === next.height && previous.dpr === next.dpr &&
@@ -44,12 +56,18 @@ export function sameLineProjection(previous: RenderViewport | undefined, next: R
 
 /** Reuse the same projected lengths for the dash phase and interpolation across each join. */
 export function updateDashDistances(
-  paths: Point[][][], distances: Float32Array, period: number, viewport: Viewport,
+  paths: Point[][][], distances: Float32Array, dashArrays: readonly (readonly [number, number] | null)[], viewport: Viewport,
 ): void {
   let offset = 0;
-  for (const feature of paths) {
+  for (const [index, feature] of paths.entries()) {
+    const dash = dashArrays[index];
     for (const path of feature) {
       if (path.length < 2) continue;
+      if (!dash) {
+        offset += (path.length - 1) * 2;
+        continue;
+      }
+      const period = dash[0] + dash[1];
       let distance = 0;
       let start = viewport.project(path[0]);
       for (let index = 1; index < path.length; index++) {
@@ -102,11 +120,13 @@ function triangleProgress(pixel: Point, a: Point, b: Point, c: Point): number | 
 
 export function hitsStrokePath(
   path: Point[], pixel: Point, width: number, viewport: Viewport, dash?: readonly [number, number],
+  cap: LineCap = 'butt', join: LineJoin = 'miter',
 ): boolean {
   const projected = path.map((position) => viewport.project(position));
   const radius = width * viewport.dpr * 0.5;
   const margin = 4 * Math.abs(radius);
   const period = dash ? dash[0] + dash[1] : 1;
+  const closed = isClosedPath(path);
   let offset = 0;
   for (let index = 0; index < projected.length - 1; index++) {
     if (crossesWrapCut(path[index], path[index + 1], viewport)) continue;
@@ -126,20 +146,57 @@ export function hitsStrokePath(
       pixel[1] > Math.max(start[1], end[1]) + margin
     ) continue;
     const direction: Point = [dx / length, dy / length];
-    const previous = index > 0 && !crossesWrapCut(path[index - 1], path[index], viewport)
-      ? projected[index - 1] : start;
-    const next = index + 2 < projected.length && !crossesWrapCut(path[index + 1], path[index + 2], viewport)
-      ? projected[index + 2] : end;
+    const previousIndex = index > 0 ? index - 1 : closed ? projected.length - 2 : -1;
+    const nextIndex = index + 2 < projected.length ? index + 2 : closed ? 1 : -1;
+    const previous = previousIndex >= 0 && !crossesWrapCut(path[previousIndex], path[index], viewport)
+      ? projected[previousIndex] : start;
+    const next = nextIndex >= 0 && !crossesWrapCut(path[index + 1], path[nextIndex], viewport)
+      ? projected[nextIndex] : end;
     const segment: Point = [dx, dy];
-    const a = lineJoin([start[0] - previous[0], start[1] - previous[1]], segment, direction, radius);
-    const b = lineJoin(segment, [next[0] - end[0], next[1] - end[1]], direction, radius);
-    const startMinus: Point = [start[0] - a[0], start[1] - a[1]];
-    const startPlus: Point = [start[0] + a[0], start[1] + a[1]];
-    const endMinus: Point = [end[0] - b[0], end[1] - b[1]];
-    const endPlus: Point = [end[0] + b[0], end[1] + b[1]];
+    const incoming: Point = [start[0] - previous[0], start[1] - previous[1]];
+    const outgoing: Point = [next[0] - end[0], next[1] - end[1]];
+    const a = lineJoin(incoming, segment, direction, radius);
+    const b = lineJoin(segment, outgoing, direction, radius);
+    const startTurn = incoming[0] * dy - incoming[1] * dx;
+    const endTurn = dx * outgoing[1] - dy * outgoing[0];
+    const normal: Point = [direction[1] * radius, -direction[0] * radius];
+    const corner = (center: Point, offset: Point, turn: number, side: number): Point => {
+      const v = join !== 'miter' && turn * side > 0 ? normal : offset;
+      return [center[0] + side * v[0], center[1] + side * v[1]];
+    };
+    const startMinus = corner(start, a, startTurn, -1);
+    const startPlus = corner(start, a, startTurn, 1);
+    const endMinus = corner(end, b, endTurn, -1);
+    const endPlus = corner(end, b, endTurn, 1);
     const first = triangleProgress(pixel, startMinus, startPlus, endMinus);
     const second = first === undefined ? triangleProgress(pixel, endMinus, endPlus, startPlus) : undefined;
-    const progress = first ?? (second === undefined ? undefined : 1 - second);
+    let progress = first ?? (second === undefined ? undefined : 1 - second);
+    if (progress === undefined && cap !== 'butt') {
+      for (const [center, endPosition] of [[start, 0], [end, 1]] as const) {
+        if ((endPosition === 0 ? previousIndex >= 0 : nextIndex >= 0)) continue;
+        const x = pixel[0] - center[0];
+        const y = pixel[1] - center[1];
+        const along = (x * direction[0] + y * direction[1]) * (endPosition === 0 ? -1 : 1);
+        const across = x * direction[1] - y * direction[0];
+        if (along >= 0 && along <= radius && Math.abs(across) <= radius &&
+            (cap === 'square' || Math.hypot(x, y) <= radius)) progress = endPosition;
+      }
+    }
+    if (progress === undefined && join !== 'miter' && startTurn !== 0) {
+      const side = Math.sign(startTurn);
+      const from = Math.atan2(-incoming[0] * side, incoming[1] * side);
+      const to = Math.atan2(-dx * side, dy * side);
+      const sweep = Math.atan2(Math.sin(to - from), Math.cos(to - from));
+      const inner = corner(start, a, startTurn, -side);
+      const steps = join === 'round' ? 8 : 1;
+      for (let step = 0; step < steps; step++) {
+        const at = (fraction: number): Point => [
+          start[0] + Math.cos(from + sweep * fraction) * radius,
+          start[1] + Math.sin(from + sweep * fraction) * radius,
+        ];
+        if (triangleProgress(pixel, inner, at(step / steps), at((step + 1) / steps)) !== undefined) progress = 0;
+      }
+    }
     if (progress !== undefined && (!dash || (segmentOffset + progress * cssLength) % period < dash[0])) {
       const startDepth = viewport.projectDepth?.(path[index]) ?? 0;
       const endDepth = viewport.projectDepth?.(path[index + 1]) ?? 0;
