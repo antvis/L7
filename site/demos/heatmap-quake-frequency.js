@@ -23,5 +23,6 @@ await map.addLayer({
   type: 'heatmap',
   data: '/example-data/earthquakes.geojson',
   radiusPixels: 24,
+  intensity: 0.08,
   colorRange: ['#16436400', '#3476ab', '#71d5ce', '#fee891', '#fa826a'],
 });

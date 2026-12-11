@@ -30,6 +30,7 @@ export function createHeatmapCase(): VisualCase {
       type: 'heatmap',
       data: { type: 'FeatureCollection', features },
       radiusPixels: 32,
+      intensity: 0.025,
       getWeight: { field: 'weight', fallback: 1 },
     }],
   };
