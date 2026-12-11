@@ -1,0 +1,29 @@
+test/unit/layer/icon/icon-layer.test.ts
+  s_69df91ea5a4fd1::t_fb8acbe878dfad 1-2,7-12,70-79,81-82,84-88
+  s_69df91ea5a4fd1::t_6a5dc18e15a9cd 80,83,89
+test/unit/layer/polygon/polygon-layer.test.ts
+  s_69df91ea5a4fd1::t_fb8acbe878dfad 3,10-14,115-139
+  s_69df91ea5a4fd1::t_0d64b0a0f461ba 140
+test/unit/layer/text/text-layer.test.ts
+  s_69df91ea5a4fd1::t_fb8acbe878dfad 1-2,6-19,66-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "abc9f2d505454b20f166060befbf5ab04965856e",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_7ec7fdae005554": 20,
+    "t_fb8acbe878dfad": 20
+  }
+}
