@@ -85,7 +85,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">每个 <code>type</code> 对应一个 <code>*LayerConfig</code>。本页以 <a href="/zh/api/layers/#addlayer"><code>map.addLayer</code></a> 为入口，按类型列出输入、选项和最简用法。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#公用选项">公用选项</a><a href="#点线面与标注">点线面与标注</a><a href="#point" class="docs-toc-nested">point</a><a href="#line" class="docs-toc-nested">line</a><a href="#arc" class="docs-toc-nested">arc</a><a href="#polygon" class="docs-toc-nested">polygon</a><a href="#icon" class="docs-toc-nested">icon</a><a href="#text" class="docs-toc-nested">text</a><a href="#mask" class="docs-toc-nested">mask</a><a href="#空间聚合">空间聚合</a><a href="#heatmap" class="docs-toc-nested">heatmap</a><a href="#grid" class="docs-toc-nested">grid</a><a href="#hexagon" class="docs-toc-nested">hexagon</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#影像与瓦片">影像与瓦片</a><a href="#bitmap" class="docs-toc-nested">bitmap</a><a href="#raster-tile" class="docs-toc-nested">raster-tile</a><a href="#mvt" class="docs-toc-nested">mvt</a><a href="#cog" class="docs-toc-nested">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#三维图层">三维图层</a><a href="#column" class="docs-toc-nested">column</a><a href="#terrain" class="docs-toc-nested">terrain</a><a href="#model" class="docs-toc-nested">model</a><a href="#point-cloud" class="docs-toc-nested">point-cloud</a><a href="#轨迹与风场">轨迹与风场</a><a href="#trips" class="docs-toc-nested">trips</a><a href="#wind" class="docs-toc-nested">wind</a></nav>
+        <nav aria-label="本页内容"><a href="#公用选项">公用选项</a><a href="#点线面与标注">点线面与标注</a><a href="#point" class="docs-toc-nested">point</a><a href="#line" class="docs-toc-nested">line</a><a href="#arc" class="docs-toc-nested">arc</a><a href="#polygon" class="docs-toc-nested">polygon</a><a href="#icon" class="docs-toc-nested">icon</a><a href="#text" class="docs-toc-nested">text</a><a href="#mask" class="docs-toc-nested">mask</a><a href="#空间聚合">空间聚合</a><a href="#heatmap" class="docs-toc-nested">heatmap</a><a href="#grid" class="docs-toc-nested">grid</a><a href="#hexagon" class="docs-toc-nested">hexagon</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#影像与瓦片">影像与瓦片</a><a href="#bitmap" class="docs-toc-nested">bitmap</a><a href="#raster-tile" class="docs-toc-nested">raster-tile</a><a href="#mvt" class="docs-toc-nested">mvt</a><a href="#cog" class="docs-toc-nested">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#三维图层">三维图层</a><a href="#column" class="docs-toc-nested">column</a><a href="#terrain" class="docs-toc-nested">terrain</a><a href="#terrain-tile" class="docs-toc-nested">terrain-tile</a><a href="#model" class="docs-toc-nested">model</a><a href="#point-cloud" class="docs-toc-nested">point-cloud</a><a href="#轨迹与风场">轨迹与风场</a><a href="#trips" class="docs-toc-nested">trips</a><a href="#wind" class="docs-toc-nested">wind</a></nav>
       </details>
       <article class="docs-prose"><h2 id="公用选项"><a class="docs-heading-link" href="#公用选项">公用选项</a></h2><p><code>id</code> 和 <code>type</code> 必填。<code>opacity</code> 范围为 0 到 1，默认 1。<code>visible</code> 默认 <code>true</code>。<code>zIndex</code>、<code>minVisibleZoom</code>、<code>maxVisibleZoom</code> 见<a href="/zh/api/layers/#layerdisplayoptions">显示选项</a>。支持拾取的图层接受 <code>pickable</code>、<code>onClick</code> 和 <code>onHover</code>。<code>get*</code> 样式字段见<a href="/zh/api/layers/#accessorvalue">数据驱动选项</a>。</p>
 <p>示例复用<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>map</code>。使用 <code>/example-data/</code> 的示例时，将<a href="/zh/examples/">数据文件</a>放进应用的静态资源目录，并将相机移到数据范围内。瓦片模板换成应用自己的服务。</p>
@@ -110,7 +110,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td>三维图层</td>
-<td><a href="#column"><code>column</code></a>, <a href="#terrain"><code>terrain</code></a>, <a href="#model"><code>model</code></a>, <a href="#point-cloud"><code>point-cloud</code></a></td>
+<td><a href="#column"><code>column</code></a>, <a href="#terrain"><code>terrain</code></a>, <a href="#terrain-tile"><code>terrain-tile</code></a>, <a href="#model"><code>model</code></a>, <a href="#point-cloud"><code>point-cloud</code></a></td>
 </tr>
 <tr>
 <td>轨迹与风场</td>
@@ -719,7 +719,36 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'terrain'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-dem.tif'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="model"><a class="docs-heading-link" href="#model"><code>model</code></a></h3><p><code>ModelLayerConfig</code></p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="terrain-tile"><a class="docs-heading-link" href="#terrain-tile"><code>terrain-tile</code></a></h3><p><code>TerrainTileLayerConfig</code> 在 Web Mercator 视图中渲染 XYZ 地形网格。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型约束与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>必填。含 <code>{z}</code>、<code>{x}</code>、<code>{y}</code> 的 Terrarium PNG URL 模板。</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>可选。同一 XYZ 网格的影像 URL 模板。</td>
+</tr>
+<tr>
+<td><code>maxZoom</code></td>
+<td>两个数据源共同支持的最高瓦片层级，默认 15。</td>
+</tr>
+<tr>
+<td><code>elevationScale</code></td>
+<td>高程倍率，默认 1。</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>无影像时的颜色，默认 <code>#6c9f5d</code>。</td>
+</tr>
+</tbody></table>
+</div><h3 id="model"><a class="docs-heading-link" href="#model"><code>model</code></a></h3><p><code>ModelLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
 <tr>
@@ -899,7 +928,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 | 点线面与标注 | [`point`](#point), [`line`](#line), [`arc`](#arc), [`polygon`](#polygon), [`icon`](#icon), [`text`](#text), [`mask`](#mask) |
 | 空间聚合 | [`heatmap`](#heatmap), [`grid`](#grid), [`hexagon`](#hexagon), [`cluster`](#cluster) |
 | 影像与瓦片 | [`bitmap`](#bitmap), [`raster-tile`](#raster-tile), [`mvt`](#mvt), [`cog`](#cog) |
-| 三维图层 | [`column`](#column), [`terrain`](#terrain), [`model`](#model), [`point-cloud`](#point-cloud) |
+| 三维图层 | [`column`](#column), [`terrain`](#terrain), [`terrain-tile`](#terrain-tile), [`model`](#model), [`point-cloud`](#point-cloud) |
 | 轨迹与风场 | [`trips`](#trips), [`wind`](#wind) |
 
 ## 点线面与标注
@@ -1296,6 +1325,18 @@ await map.addLayer({
 });
 ```
 
+### `terrain-tile`
+
+`TerrainTileLayerConfig` 在 Web Mercator 视图中渲染 XYZ 地形网格。
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。含 `{z}`、`{x}`、`{y}` 的 Terrarium PNG URL 模板。 |
+| `image` | 可选。同一 XYZ 网格的影像 URL 模板。 |
+| `maxZoom` | 两个数据源共同支持的最高瓦片层级，默认 15。 |
+| `elevationScale` | 高程倍率，默认 1。 |
+| `color` | 无影像时的颜色，默认 `#6c9f5d`。 |
+
 ### `model`
 
 `ModelLayerConfig`
@@ -1393,7 +1434,7 @@ await map.addLayer({
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#公用选项">公用选项</a><a href="#点线面与标注">点线面与标注</a><a href="#point" class="docs-toc-nested">point</a><a href="#line" class="docs-toc-nested">line</a><a href="#arc" class="docs-toc-nested">arc</a><a href="#polygon" class="docs-toc-nested">polygon</a><a href="#icon" class="docs-toc-nested">icon</a><a href="#text" class="docs-toc-nested">text</a><a href="#mask" class="docs-toc-nested">mask</a><a href="#空间聚合">空间聚合</a><a href="#heatmap" class="docs-toc-nested">heatmap</a><a href="#grid" class="docs-toc-nested">grid</a><a href="#hexagon" class="docs-toc-nested">hexagon</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#影像与瓦片">影像与瓦片</a><a href="#bitmap" class="docs-toc-nested">bitmap</a><a href="#raster-tile" class="docs-toc-nested">raster-tile</a><a href="#mvt" class="docs-toc-nested">mvt</a><a href="#cog" class="docs-toc-nested">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#三维图层">三维图层</a><a href="#column" class="docs-toc-nested">column</a><a href="#terrain" class="docs-toc-nested">terrain</a><a href="#model" class="docs-toc-nested">model</a><a href="#point-cloud" class="docs-toc-nested">point-cloud</a><a href="#轨迹与风场">轨迹与风场</a><a href="#trips" class="docs-toc-nested">trips</a><a href="#wind" class="docs-toc-nested">wind</a>
+        <a href="#公用选项">公用选项</a><a href="#点线面与标注">点线面与标注</a><a href="#point" class="docs-toc-nested">point</a><a href="#line" class="docs-toc-nested">line</a><a href="#arc" class="docs-toc-nested">arc</a><a href="#polygon" class="docs-toc-nested">polygon</a><a href="#icon" class="docs-toc-nested">icon</a><a href="#text" class="docs-toc-nested">text</a><a href="#mask" class="docs-toc-nested">mask</a><a href="#空间聚合">空间聚合</a><a href="#heatmap" class="docs-toc-nested">heatmap</a><a href="#grid" class="docs-toc-nested">grid</a><a href="#hexagon" class="docs-toc-nested">hexagon</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#影像与瓦片">影像与瓦片</a><a href="#bitmap" class="docs-toc-nested">bitmap</a><a href="#raster-tile" class="docs-toc-nested">raster-tile</a><a href="#mvt" class="docs-toc-nested">mvt</a><a href="#cog" class="docs-toc-nested">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#三维图层">三维图层</a><a href="#column" class="docs-toc-nested">column</a><a href="#terrain" class="docs-toc-nested">terrain</a><a href="#terrain-tile" class="docs-toc-nested">terrain-tile</a><a href="#model" class="docs-toc-nested">model</a><a href="#point-cloud" class="docs-toc-nested">point-cloud</a><a href="#轨迹与风场">轨迹与风场</a><a href="#trips" class="docs-toc-nested">trips</a><a href="#wind" class="docs-toc-nested">wind</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>

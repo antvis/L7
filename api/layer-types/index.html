@@ -85,7 +85,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">Each <code>type</code> corresponds to a <code>*LayerConfig</code>. Find its inputs, options, and minimal usage with <a href="/api/layers/#addlayer"><code>map.addLayer</code></a>.</p>
       <details class="docs-inline-toc">
         <summary>On this page</summary>
-        <nav aria-label="On this page"><a href="#shared-options">Shared options</a><a href="#vectors-and-labels">Vectors and labels</a><a href="#point" class="docs-toc-nested">point</a><a href="#line" class="docs-toc-nested">line</a><a href="#arc" class="docs-toc-nested">arc</a><a href="#polygon" class="docs-toc-nested">polygon</a><a href="#icon" class="docs-toc-nested">icon</a><a href="#text" class="docs-toc-nested">text</a><a href="#mask" class="docs-toc-nested">mask</a><a href="#spatial-aggregation">Spatial aggregation</a><a href="#heatmap" class="docs-toc-nested">heatmap</a><a href="#grid" class="docs-toc-nested">grid</a><a href="#hexagon" class="docs-toc-nested">hexagon</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#imagery-and-tiles">Imagery and tiles</a><a href="#bitmap" class="docs-toc-nested">bitmap</a><a href="#raster-tile" class="docs-toc-nested">raster-tile</a><a href="#mvt" class="docs-toc-nested">mvt</a><a href="#cog" class="docs-toc-nested">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#3d-layers">3D layers</a><a href="#column" class="docs-toc-nested">column</a><a href="#terrain" class="docs-toc-nested">terrain</a><a href="#model" class="docs-toc-nested">model</a><a href="#point-cloud" class="docs-toc-nested">point-cloud</a><a href="#trips-and-wind">Trips and wind</a><a href="#trips" class="docs-toc-nested">trips</a><a href="#wind" class="docs-toc-nested">wind</a></nav>
+        <nav aria-label="On this page"><a href="#shared-options">Shared options</a><a href="#vectors-and-labels">Vectors and labels</a><a href="#point" class="docs-toc-nested">point</a><a href="#line" class="docs-toc-nested">line</a><a href="#arc" class="docs-toc-nested">arc</a><a href="#polygon" class="docs-toc-nested">polygon</a><a href="#icon" class="docs-toc-nested">icon</a><a href="#text" class="docs-toc-nested">text</a><a href="#mask" class="docs-toc-nested">mask</a><a href="#spatial-aggregation">Spatial aggregation</a><a href="#heatmap" class="docs-toc-nested">heatmap</a><a href="#grid" class="docs-toc-nested">grid</a><a href="#hexagon" class="docs-toc-nested">hexagon</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#imagery-and-tiles">Imagery and tiles</a><a href="#bitmap" class="docs-toc-nested">bitmap</a><a href="#raster-tile" class="docs-toc-nested">raster-tile</a><a href="#mvt" class="docs-toc-nested">mvt</a><a href="#cog" class="docs-toc-nested">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#3d-layers">3D layers</a><a href="#column" class="docs-toc-nested">column</a><a href="#terrain" class="docs-toc-nested">terrain</a><a href="#terrain-tile" class="docs-toc-nested">terrain-tile</a><a href="#model" class="docs-toc-nested">model</a><a href="#point-cloud" class="docs-toc-nested">point-cloud</a><a href="#trips-and-wind">Trips and wind</a><a href="#trips" class="docs-toc-nested">trips</a><a href="#wind" class="docs-toc-nested">wind</a></nav>
       </details>
       <article class="docs-prose"><h2 id="shared-options"><a class="docs-heading-link" href="#shared-options">Shared options</a></h2><p><code>id</code> and <code>type</code> are required. <code>opacity</code> ranges from 0 to 1 and defaults to 1. <code>visible</code> defaults to <code>true</code>. See <a href="/api/layers/#layerdisplayoptions">display options</a> for <code>zIndex</code>, <code>minVisibleZoom</code>, and <code>maxVisibleZoom</code>. Pickable layers accept <code>pickable</code>, <code>onClick</code>, and <code>onHover</code>. See <a href="/api/layers/#accessorvalue">data-driven options</a> for <code>get*</code> styling fields.</p>
 <p>The snippets use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>. For examples under <code>/example-data/</code>, put the <a href="/examples/">sample files</a> in your app’s static asset directory and move the camera to the data. Replace tile URL templates with your own service.</p>
@@ -110,7 +110,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td>3D layers</td>
-<td><a href="#column"><code>column</code></a>, <a href="#terrain"><code>terrain</code></a>, <a href="#model"><code>model</code></a>, <a href="#point-cloud"><code>point-cloud</code></a></td>
+<td><a href="#column"><code>column</code></a>, <a href="#terrain"><code>terrain</code></a>, <a href="#terrain-tile"><code>terrain-tile</code></a>, <a href="#model"><code>model</code></a>, <a href="#point-cloud"><code>point-cloud</code></a></td>
 </tr>
 <tr>
 <td>Trips and wind</td>
@@ -719,7 +719,36 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'terrain'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-dem.tif'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="model"><a class="docs-heading-link" href="#model"><code>model</code></a></h3><p><code>ModelLayerConfig</code></p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="terrain-tile"><a class="docs-heading-link" href="#terrain-tile"><code>terrain-tile</code></a></h3><p><code>TerrainTileLayerConfig</code> renders XYZ terrain meshes in a Web Mercator view.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Constraints and default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>data</code></td>
+<td>Required. Terrarium PNG URL template with <code>{z}</code>, <code>{x}</code>, and <code>{y}</code>.</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>Optional imagery URL template in the same XYZ grid.</td>
+</tr>
+<tr>
+<td><code>maxZoom</code></td>
+<td>Highest tile level supported by both sources. Defaults to 15.</td>
+</tr>
+<tr>
+<td><code>elevationScale</code></td>
+<td>Elevation multiplier. Defaults to 1.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>Color without imagery. Defaults to <code>#6c9f5d</code>.</td>
+</tr>
+</tbody></table>
+</div><h3 id="model"><a class="docs-heading-link" href="#model"><code>model</code></a></h3><p><code>ModelLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
 <tr>
@@ -899,7 +928,7 @@ The snippets use `map` from the [quick start](/documentation/quickstart/). For e
 | Vectors and labels | [`point`](#point), [`line`](#line), [`arc`](#arc), [`polygon`](#polygon), [`icon`](#icon), [`text`](#text), [`mask`](#mask) |
 | Spatial aggregation | [`heatmap`](#heatmap), [`grid`](#grid), [`hexagon`](#hexagon), [`cluster`](#cluster) |
 | Imagery and tiles | [`bitmap`](#bitmap), [`raster-tile`](#raster-tile), [`mvt`](#mvt), [`cog`](#cog) |
-| 3D layers | [`column`](#column), [`terrain`](#terrain), [`model`](#model), [`point-cloud`](#point-cloud) |
+| 3D layers | [`column`](#column), [`terrain`](#terrain), [`terrain-tile`](#terrain-tile), [`model`](#model), [`point-cloud`](#point-cloud) |
 | Trips and wind | [`trips`](#trips), [`wind`](#wind) |
 
 ## Vectors and labels
@@ -1296,6 +1325,18 @@ await map.addLayer({
 });
 ```
 
+### `terrain-tile`
+
+`TerrainTileLayerConfig` renders XYZ terrain meshes in a Web Mercator view.
+
+| Field | Constraints and default |
+| --- | --- |
+| `data` | Required. Terrarium PNG URL template with `{z}`, `{x}`, and `{y}`. |
+| `image` | Optional imagery URL template in the same XYZ grid. |
+| `maxZoom` | Highest tile level supported by both sources. Defaults to 15. |
+| `elevationScale` | Elevation multiplier. Defaults to 1. |
+| `color` | Color without imagery. Defaults to `#6c9f5d`. |
+
 ### `model`
 
 `ModelLayerConfig`
@@ -1393,7 +1434,7 @@ await map.addLayer({
     <aside class="docs-toc">
       <nav aria-label="On this page">
         <p><span aria-hidden="true">≡</span> On this page</p>
-        <a href="#shared-options">Shared options</a><a href="#vectors-and-labels">Vectors and labels</a><a href="#point" class="docs-toc-nested">point</a><a href="#line" class="docs-toc-nested">line</a><a href="#arc" class="docs-toc-nested">arc</a><a href="#polygon" class="docs-toc-nested">polygon</a><a href="#icon" class="docs-toc-nested">icon</a><a href="#text" class="docs-toc-nested">text</a><a href="#mask" class="docs-toc-nested">mask</a><a href="#spatial-aggregation">Spatial aggregation</a><a href="#heatmap" class="docs-toc-nested">heatmap</a><a href="#grid" class="docs-toc-nested">grid</a><a href="#hexagon" class="docs-toc-nested">hexagon</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#imagery-and-tiles">Imagery and tiles</a><a href="#bitmap" class="docs-toc-nested">bitmap</a><a href="#raster-tile" class="docs-toc-nested">raster-tile</a><a href="#mvt" class="docs-toc-nested">mvt</a><a href="#cog" class="docs-toc-nested">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#3d-layers">3D layers</a><a href="#column" class="docs-toc-nested">column</a><a href="#terrain" class="docs-toc-nested">terrain</a><a href="#model" class="docs-toc-nested">model</a><a href="#point-cloud" class="docs-toc-nested">point-cloud</a><a href="#trips-and-wind">Trips and wind</a><a href="#trips" class="docs-toc-nested">trips</a><a href="#wind" class="docs-toc-nested">wind</a>
+        <a href="#shared-options">Shared options</a><a href="#vectors-and-labels">Vectors and labels</a><a href="#point" class="docs-toc-nested">point</a><a href="#line" class="docs-toc-nested">line</a><a href="#arc" class="docs-toc-nested">arc</a><a href="#polygon" class="docs-toc-nested">polygon</a><a href="#icon" class="docs-toc-nested">icon</a><a href="#text" class="docs-toc-nested">text</a><a href="#mask" class="docs-toc-nested">mask</a><a href="#spatial-aggregation">Spatial aggregation</a><a href="#heatmap" class="docs-toc-nested">heatmap</a><a href="#grid" class="docs-toc-nested">grid</a><a href="#hexagon" class="docs-toc-nested">hexagon</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#imagery-and-tiles">Imagery and tiles</a><a href="#bitmap" class="docs-toc-nested">bitmap</a><a href="#raster-tile" class="docs-toc-nested">raster-tile</a><a href="#mvt" class="docs-toc-nested">mvt</a><a href="#cog" class="docs-toc-nested">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#3d-layers">3D layers</a><a href="#column" class="docs-toc-nested">column</a><a href="#terrain" class="docs-toc-nested">terrain</a><a href="#terrain-tile" class="docs-toc-nested">terrain-tile</a><a href="#model" class="docs-toc-nested">model</a><a href="#point-cloud" class="docs-toc-nested">point-cloud</a><a href="#trips-and-wind">Trips and wind</a><a href="#trips" class="docs-toc-nested">trips</a><a href="#wind" class="docs-toc-nested">wind</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
     </aside>

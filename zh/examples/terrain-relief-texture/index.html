@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
-  <title>勃朗峰三维地形 · L7 示例</title>
-  <meta name="description" content="把整张底图贴合高程瓦片，从斜视或俯视观察勃朗峰周边的山脊、山谷与道路。">
+  <title>勃朗峰三维地形与卫星影像 · L7 示例</title>
+  <meta name="description" content="在当前地图位置和缩放级别切换二维卫星影像与三维地形，观察勃朗峰的冰川、山脊和山谷。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/zh/examples/terrain-relief-texture/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/terrain-relief-texture/">
@@ -16,21 +16,21 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="勃朗峰三维地形 · L7 示例">
-  <meta property="og:description" content="把整张底图贴合高程瓦片，从斜视或俯视观察勃朗峰周边的山脊、山谷与道路。">
+  <meta property="og:title" content="勃朗峰三维地形与卫星影像 · L7 示例">
+  <meta property="og:description" content="在当前地图位置和缩放级别切换二维卫星影像与三维地形，观察勃朗峰的冰川、山脊和山谷。">
   <meta property="og:url" content="https://l7.antv.vision/zh/examples/terrain-relief-texture/">
   <meta property="og:image" content="https://l7.antv.vision/examples/terrain-relief-texture.webp">
-  <meta property="og:image:alt" content="勃朗峰三维地形">
+  <meta property="og:image:alt" content="勃朗峰三维地形与卫星影像">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="勃朗峰三维地形 · L7 示例">
-  <meta name="twitter:description" content="把整张底图贴合高程瓦片，从斜视或俯视观察勃朗峰周边的山脊、山谷与道路。">
+  <meta name="twitter:title" content="勃朗峰三维地形与卫星影像 · L7 示例">
+  <meta name="twitter:description" content="在当前地图位置和缩放级别切换二维卫星影像与三维地形，观察勃朗峰的冰川、山脊和山谷。">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/terrain-relief-texture.webp">
-  <meta name="twitter:image:alt" content="勃朗峰三维地形">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"示例","item":"https://l7.antv.vision/zh/examples/"},{"@type":"ListItem","position":3,"name":"勃朗峰三维地形","item":"https://l7.antv.vision/zh/examples/terrain-relief-texture/"}]}</script>
+  <meta name="twitter:image:alt" content="勃朗峰三维地形与卫星影像">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"示例","item":"https://l7.antv.vision/zh/examples/"},{"@type":"ListItem","position":3,"name":"勃朗峰三维地形与卫星影像","item":"https://l7.antv.vision/zh/examples/terrain-relief-texture/"}]}</script>
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
   <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-CxKfCson.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-Ch8qU4Ww.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -94,7 +94,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>三维地图与地球</h2>
           <ul>
-            <li><a href="/zh/examples/terrain-relief-texture/" aria-current="page">勃朗峰三维地形</a></li><li><a href="/zh/examples/globe/">交互式地球</a></li><li><a href="/zh/examples/model-animated-ant/">加载 3D 模型</a></li>
+            <li><a href="/zh/examples/terrain-relief-texture/" aria-current="page">勃朗峰三维地形与卫星影像</a></li><li><a href="/zh/examples/hangzhou-terrain-route/">三堤十里琅珰九溪路 · 3D 路书</a></li><li><a href="/zh/examples/globe/">交互式地球</a></li><li><a href="/zh/examples/model-animated-ant/">加载 3D 模型</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>点、线、面地图</h2>
@@ -287,12 +287,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <div>
             <div class="example-title">
               <span class="example-category">场景地图</span>
-              <h1>勃朗峰三维地形</h1>
+              <h1>勃朗峰三维地形与卫星影像</h1>
             </div>
-            <p class="example-description">把整张底图贴合高程瓦片，从斜视或俯视观察勃朗峰周边的山脊、山谷与道路。</p>
+            <p class="example-description">在当前地图位置和缩放级别切换二维卫星影像与三维地形，观察勃朗峰的冰川、山脊和山谷。</p>
             <details class="example-data">
     <summary>数据来源</summary>
-    <ul><li><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a></li><li><a href="https://openfreemap.org/">OpenFreeMap</a></li></ul>
+    <ul><li><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a></li><li><a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9">Esri World Imagery</a></li></ul>
     
   </details>
           </div>
@@ -305,7 +305,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="勃朗峰三维地形" data-example-frame style="background-color: #14252d" tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="勃朗峰三维地形与卫星影像" data-example-frame style="background-color: #14252d" data-attribution="Mapzen Terrain Tiles · Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community" tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">正在加载地图…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -319,44 +319,47 @@ gtag('config', 'G-VNKSY21YXT');</script>
             </div>
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
-import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
+
+let obliquePitch = 47;
 
 const map = new Map({
   container: &#39;map&#39;,
-  map: async (container) =&gt; {
-    const basemap = new MapLibreMap({
-      container,
-      center: [6.86, 45.84],
-      zoom: 9.55,
-      pitch: 53,
-      bearing: -36,
-      attributionControl: { compact: false },
-      maxBounds: [[-5, 36], [23, 54]],
-      minZoom: 6,
-      maxPitch: 53,
-      renderWorldCopies: false,
-      style: &#39;https://tiles.openfreemap.org/styles/liberty&#39;,
-    });
-    await basemap.once(&#39;style.load&#39;);
-    basemap.addSource(&#39;elevation&#39;, {
-      type: &#39;raster-dem&#39;,
-      tiles: [&#39;https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png&#39;],
-      tileSize: 256,
-      maxzoom: 15,
-      encoding: &#39;terrarium&#39;,
-      attribution: &#39;&lt;a href=&quot;https://registry.opendata.aws/terrain-tiles/&quot;&gt;Mapzen Terrain Tiles&lt;/a&gt;&#39;,
-    });
-    basemap.setTerrain({ source: &#39;elevation&#39;, exaggeration: 1 });
-    const firstLabel = basemap.getStyle().layers.find(({ type }) =&gt; type === &#39;symbol&#39;);
-    basemap.addLayer({
-      id: &#39;hillshade&#39;,
-      type: &#39;hillshade&#39;,
-      source: &#39;elevation&#39;,
-      paint: { &#39;hillshade-exaggeration&#39;: 0.35 },
-    }, firstLabel?.id);
-    return basemap;
-  },
+  map: { type: &#39;none&#39;, center: [6.86, 45.84], zoom: 10.3, pitch: obliquePitch, bearing: -36 },
 });
+
+const terrain = await map.addLayer({
+  id: &#39;terrain&#39;,
+  type: &#39;terrain-tile&#39;,
+  data: &#39;https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png&#39;,
+  image: &#39;https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}&#39;,
+  maxZoom: 15,
+  centerOnTerrain: true,
+});
+
+let elevationScale = 1;
+let frame = 0;
+let is3D = true;
+function switchView(next3D) {
+  if (next3D === is3D) return;
+  if (is3D &amp;&amp; frame === 0) obliquePitch = map.getPitch() || obliquePitch;
+  is3D = next3D;
+  cancelAnimationFrame(frame);
+  const fromPitch = map.getPitch();
+  const targetPitch = is3D ? obliquePitch : 0;
+  const fromScale = elevationScale;
+  const targetScale = is3D ? 1 : 0;
+  const duration = matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches ? 0 : 300;
+  const start = performance.now();
+  const animate = (now) =&gt; {
+    const t = duration ? Math.min(1, (now - start) / duration) : 1;
+    const progress = t * t * (3 - 2 * t);
+    elevationScale = fromScale + (targetScale - fromScale) * progress;
+    terrain.setElevationScale(elevationScale);
+    map.setPitch(fromPitch + (targetPitch - fromPitch) * progress);
+    frame = t &lt; 1 ? requestAnimationFrame(animate) : 0;
+  };
+  animate(start);
+}
 
 await map.addComponent({
   id: &#39;views&#39;,
@@ -365,8 +368,8 @@ await map.addComponent({
   offsetX: 12,
   offsetY: 12,
   buttons: [
-    { id: &#39;oblique&#39;, label: &#39;Oblique view&#39;, icon: &#39;3D&#39;, onClick: () =&gt; map.setCamera({ pitch: 53, bearing: -36 }) },
-    { id: &#39;top&#39;, label: &#39;Top-down view&#39;, icon: &#39;2D&#39;, onClick: () =&gt; map.setCamera({ pitch: 0, bearing: 0 }) },
+    { id: &#39;oblique&#39;, label: &#39;Oblique view&#39;, icon: &#39;3D&#39;, onClick: () =&gt; switchView(true) },
+    { id: &#39;top&#39;, label: &#39;Top-down view&#39;, icon: &#39;2D&#39;, onClick: () =&gt; switchView(false) },
   ],
 });
 </code></pre>

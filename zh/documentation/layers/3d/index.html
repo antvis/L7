@@ -100,14 +100,15 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>示例中的 <code>points</code> 来自 <a href="/zh/documentation/data/">GeoJSON 指南</a>。提高俯仰角后能看到侧面。按实际业务选择合适的数值到高度的换算关系。</p>
 <h2 id="地形"><a class="docs-heading-link" href="#地形">地形</a></h2><p><code>terrain</code> 的 <code>data</code> 可传 WGS84 高程 COG 地址，也可传 <code>{ bounds, width, height, elevations }</code>。<code>elevations</code> 按行从北到南、每行从西到东排列，单位是米，长度为 <code>width * height</code>。<code>elevationScale</code> 默认 1。<code>maxSize</code> 默认 128，限制从 COG 采样的最大边长。</p>
 <p>使用 DEM COG URL 前，安装 <code>geotiff</code>，并在应用入口执行一次 <code>import &#39;@antv/l7/loaders/cog&#39;;</code>。传入内存高程网格时不需要。</p>
-<p>可以用 <code>image</code> 给地形贴上同一区域的图片，或用 <code>color</code> 显示单色网格。贴图可以是 URL，或 <code>{ width, height, pixels }</code> 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。参见<a href="/zh/examples/terrain-relief-texture/">阿尔卑斯山地形示例</a>。</p>
-<p>下面的文件来自阿尔卑斯山地形示例。</p>
+<p>可以用 <code>image</code> 给地形贴上同一区域的图片，或用 <code>color</code> 显示单色网格。贴图可以是 URL，或 <code>{ width, height, pixels }</code> 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。</p>
+<p>下面使用站点中的阿尔卑斯山 DEM 和影像文件。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'alps-dem'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'terrain'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-dem.tif'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="模型与点云"><a class="docs-heading-link" href="#模型与点云">模型与点云</a></h2><div class="docs-table" tabindex="0"><table>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>terrain-tile</code> 在 L7 内置墨卡托视图（<code>map: { type: &#39;none&#39; }</code>）中按相机加载地形瓦片。<code>data</code> 接受 Terrarium PNG XYZ URL 模板，<code>image</code> 可使用同一 XYZ 网格的卫星影像模板。<code>maxZoom</code> 指两个数据源共同支持的最高瓦片层级，默认 15。参见<a href="/zh/examples/terrain-relief-texture/">勃朗峰三维地形与卫星影像</a>。</p>
+<h2 id="模型与点云"><a class="docs-heading-link" href="#模型与点云">模型与点云</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
 <tr>
 <th><code>type</code></th>
@@ -171,9 +172,9 @@ await map.addLayer({
 
 使用 DEM COG URL 前，安装 `geotiff`，并在应用入口执行一次 `import &#39;@antv/l7/loaders/cog&#39;;`。传入内存高程网格时不需要。
 
-可以用 `image` 给地形贴上同一区域的图片，或用 `color` 显示单色网格。贴图可以是 URL，或 `{ width, height, pixels }` 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。参见[阿尔卑斯山地形示例](/examples/terrain-relief-texture/)。
+可以用 `image` 给地形贴上同一区域的图片，或用 `color` 显示单色网格。贴图可以是 URL，或 `{ width, height, pixels }` 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。
 
-下面的文件来自阿尔卑斯山地形示例。
+下面使用站点中的阿尔卑斯山 DEM 和影像文件。
 
 ```javascript
 await map.addLayer({
@@ -183,6 +184,8 @@ await map.addLayer({
   image: &#39;/example-data/alps-relief.png&#39;,
 });
 ```
+
+`terrain-tile` 在 L7 内置墨卡托视图（`map: { type: &#39;none&#39; }`）中按相机加载地形瓦片。`data` 接受 Terrarium PNG XYZ URL 模板，`image` 可使用同一 XYZ 网格的卫星影像模板。`maxZoom` 指两个数据源共同支持的最高瓦片层级，默认 15。参见[勃朗峰三维地形与卫星影像](/zh/examples/terrain-relief-texture/)。
 
 ## 模型与点云
 

@@ -1,0 +1,518 @@
+<!doctype html>
+<html class="inner-site example-preview-page" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>Three Causeways to Jiuxi · L7 Examples</title>
+  <meta name="description" content="Replay the Hangzhou walking route on 3D terrain with satellite imagery. Playback follows cumulative distance along the KML route.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/examples/hangzhou-terrain-route/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/hangzhou-terrain-route/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/examples/hangzhou-terrain-route/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/examples/hangzhou-terrain-route/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Three Causeways to Jiuxi · L7 Examples">
+  <meta property="og:description" content="Replay the Hangzhou walking route on 3D terrain with satellite imagery. Playback follows cumulative distance along the KML route.">
+  <meta property="og:url" content="https://l7.antv.vision/examples/hangzhou-terrain-route/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/hangzhou-terrain-route.webp">
+  <meta property="og:image:alt" content="Three Causeways to Jiuxi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Three Causeways to Jiuxi · L7 Examples">
+  <meta name="twitter:description" content="Replay the Hangzhou walking route on 3D terrain with satellite imagery. Playback follows cumulative distance along the KML route.">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/hangzhou-terrain-route.webp">
+  <meta name="twitter:image:alt" content="Three Causeways to Jiuxi">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Three Causeways to Jiuxi","item":"https://l7.antv.vision/examples/hangzhou-terrain-route/"}]}</script>
+  <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
+  <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
+  <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-Ch8qU4Ww.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
+  <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/api/">API</a><a href="/examples/" aria-current="page">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/examples/hangzhou-terrain-route/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/api/">API</a><a href="/examples/" aria-current="page">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <main id="main" class="example-layout">
+    <aside class="example-sidebar">
+      <div class="example-sidebar-top">
+        <a class="example-back" href="/examples/"><span aria-hidden="true">←</span> All examples</a>
+        <button class="example-action example-switcher" type="button" aria-expanded="true" aria-controls="example-navigation" hidden>
+          Switch example <span aria-hidden="true">⌄</span>
+        </button>
+      </div>
+      <nav id="example-navigation" aria-label="Switch example">
+        <details class="example-sidebar-group" open>
+      <summary>Map scenes</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>Administrative maps</h2>
+          <ul>
+            <li><a href="/examples/scene-zhejiang-province/">Zhejiang administrative map</a></li><li><a href="/examples/scene-hangzhou-districts/">Hangzhou’s county-level divisions</a></li><li><a href="/examples/scene-xihu-district/">Xihu District, Hangzhou</a></li><li><a href="/examples/scene-us-states/">State boundaries in the contiguous US</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Animated maps</h2>
+          <ul>
+            <li><a href="/examples/scene-germany-fuel-prices/">Germany fuel price replay</a></li><li><a href="/examples/scene-typhoon-yagi-replay/">Typhoon Yagi track replay</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>3D maps and globes</h2>
+          <ul>
+            <li><a href="/examples/terrain-relief-texture/">Mont Blanc in 3D with satellite imagery</a></li><li><a href="/examples/hangzhou-terrain-route/" aria-current="page">Three Causeways to Jiuxi</a></li><li><a href="/examples/globe/">Interactive globe</a></li><li><a href="/examples/model-animated-ant/">Load a 3D model</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Point, line and area maps</h2>
+          <ul>
+            <li><a href="/examples/scene-nyc-taxi-glow/">New York taxi trails</a></li><li><a href="/examples/scene-world-river-glow/">Glowing rivers of North America</a></li><li><a href="/examples/scene-china-migration-glow/">City migration arcs</a></li><li><a href="/examples/scene-world-population-bubbles/">World city population bubbles</a></li><li><a href="/examples/point-major-airports/">European airports</a></li><li><a href="/examples/line-rivers/">Major rivers of Europe</a></li><li><a href="/examples/polygon-lakes/">North American Great Lakes</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group">
+      <summary>Basemaps</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>AMap</h2>
+          <ul>
+            <li><a href="/examples/amap-basic/">AMap streets</a></li><li><a href="/examples/amap-dark-blue/">AMap dark blue</a></li><li><a href="/examples/amap-whitesmoke/">AMap whitesmoke</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Tianditu</h2>
+          <ul>
+            <li><a href="/examples/tianditu-vector/">Tianditu vector basemap</a></li><li><a href="/examples/tianditu-image/">Tianditu satellite basemap</a></li><li><a href="/examples/tianditu-terrain/">Tianditu terrain basemap</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Baidu Maps</h2>
+          <ul>
+            <li><a href="/examples/baidu-basic/">Beijing’s Central Axis on Baidu Maps</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Tencent Maps</h2>
+          <ul>
+            <li><a href="/examples/tencent-basic/">West Lake’s causeways on Tencent Maps</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Google Maps</h2>
+          <ul>
+            <li><a href="/examples/google-maps-basic/">Golden Gate on Google Maps</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>MapLibre</h2>
+          <ul>
+            <li><a href="/examples/maplibre-basic/">MapLibre vector basemap</a></li><li><a href="/examples/maplibre-night/">Cities of peninsular India at night</a></li><li><a href="/examples/maplibre-terrain-style/">MapLibre light style</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Mapbox</h2>
+          <ul>
+            <li><a href="/examples/mapbox-streets/">Mapbox streets basemap</a></li><li><a href="/examples/mapbox-satellite/">Mapbox satellite streets basemap</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Standalone view</h2>
+          <ul>
+            <li><a href="/examples/basemap-none/">No basemap</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Camera</h2>
+          <ul>
+            <li><a href="/examples/camera-fit-bounds/">Fit the Great Lakes</a></li><li><a href="/examples/camera-bookmarks/">European city bookmarks</a></li><li><a href="/examples/camera-orientation/">Harbor orientation</a></li><li><a href="/examples/camera-zoom/">Zoom across US cities</a></li><li><a href="/examples/camera-responsive/">Responsive map sizes</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Views and coordinates</h2>
+          <ul>
+            <li><a href="/examples/camera-coordinate-readout/">Pointer coordinates</a></li><li><a href="/examples/camera-screen-projection/">Project a location</a></li><li><a href="/examples/camera-globe-cities/">U.S. state boundaries on the globe</a></li><li><a href="/examples/camera-planar-distance/">Local metric view</a></li><li><a href="/examples/camera-dateline/">Wrap the date line</a></li><li><a href="/examples/floor-plan/">Indoor exhibition map</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          
+          <ul>
+            <li><a href="/examples/xyz/">XYZ raster basemap</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group">
+      <summary>Data</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>GeoJSON</h2>
+          <ul>
+            <li><a href="/examples/geojson-url/">Load GeoJSON from a URL</a></li><li><a href="/examples/geojson-inline/">Inline port GeoJSON</a></li><li><a href="/examples/geojson-multiline/">Merge river lines</a></li><li><a href="/examples/geojson-multipolygon/">Island multipolygons</a></li><li><a href="/examples/geojson-feature-filter/">Filter major cities</a></li><li><a href="/examples/geojson-bounds/">Fit selected data</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Tables and columnar data</h2>
+          <ul>
+            <li><a href="/examples/csv-city-population/">City population from CSV</a></li><li><a href="/examples/json-row-data/">JSON rows to GeoJSON</a></li><li><a href="/examples/arrow-urban-labels/">City labels from GeoArrow</a></li><li><a href="/examples/arrow-reuse-table/">Reuse a GeoArrow table</a></li><li><a href="/examples/layer-spec-restore/">Load a layer specification from JSON</a></li><li><a href="/examples/layer-spec-roundtrip/">Round-trip a layer style</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Specialized formats</h2>
+          <ul>
+            <li><a href="/examples/mvt-source-layers/">Select MVT source layers</a></li><li><a href="/examples/mvt-point-features/">Points from vector tiles</a></li><li><a href="/examples/bitmap-georeference/">Georeference an image</a></li><li><a href="/examples/cog-file/">Load a WGS84 COG</a></li><li><a href="/examples/raster-ndvi/">Landsat vegetation index and pixel query</a></li><li><a href="/examples/dem-grid/">Read an elevation grid</a></li><li><a href="/examples/dem-geotiff/">Build terrain from a COG</a></li><li><a href="/examples/model-binary-gltf/">Load a binary glTF model</a></li><li><a href="/examples/point-cloud-ply/">Load an elevation point cloud from PLY</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          
+          <ul>
+            <li><a href="/examples/geoarrow/">GeoJSON to GeoArrow</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group">
+      <summary>Layers</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>Points</h2>
+          <ul>
+            <li><a href="/examples/point-coastal-ports/">European ports</a></li><li><a href="/examples/point-quake-magnitude/">Earthquake magnitude</a></li><li><a href="/examples/layer-class-point/">GeoArrow scatterplot</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Lines and arcs</h2>
+          <ul>
+            <li><a href="/examples/line-river-rank/">North American river hierarchy</a></li><li><a href="/examples/line-beijing-subway-dash/">Dashed Beijing subway lines</a></li><li><a href="/examples/arc-pacific/">Pacific great circles</a></li><li><a href="/examples/arc-atlantic/">North Atlantic airport links</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Polygons and masks</h2>
+          <ul>
+            <li><a href="/examples/polygon-us-density/">US population density</a></li><li><a href="/examples/mask-california/">Earthquakes within California</a></li><li><a href="/examples/mask-exclude-lakes/">Exclude points over lakes</a></li><li><a href="/examples/mask-spotlight/">Earthquake spotlight</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Icons and text</h2>
+          <ul>
+            <li><a href="/examples/icon-airport-symbols/">Airport symbols</a></li><li><a href="/examples/icon-airport-atlas/">Airport sprite atlas</a></li><li><a href="/examples/text-capital-labels/">European capital labels</a></li><li><a href="/examples/text-population-labels/">Population-sized labels</a></li><li><a href="/examples/text-airport-codes/">Airport codes</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Aggregation</h2>
+          <ul>
+            <li><a href="/examples/heatmap-quake-frequency/">Alaska earthquake density</a></li><li><a href="/examples/heatmap-quake-weight/">Magnitude-weighted earthquakes</a></li><li><a href="/examples/grid-ports/">Coastal port grid</a></li><li><a href="/examples/grid-city-population/">City population by grid cell</a></li><li><a href="/examples/hexbin-earthquakes/">Earthquake hexagons</a></li><li><a href="/examples/hexbin-airports/">Airport hexagon density</a></li><li><a href="/examples/cluster-airports/">Airport clusters</a></li><li><a href="/examples/cluster-quake-count/">Clickable earthquake clusters</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Terrain and 3D</h2>
+          <ul>
+            <li><a href="/examples/column-building-heights/">NYC building height columns</a></li><li><a href="/examples/column-earthquake-depth/">Alaska earthquake depth columns</a></li><li><a href="/examples/polygon-extruded-buildings/">Extruded Manhattan buildings</a></li><li><a href="/examples/polygon-extrusion-toggle/">Flat and extruded footprints</a></li><li><a href="/examples/terrain-elevation-scale/">Terrain elevation scale</a></li><li><a href="/examples/model-airport-aircraft/">Aircraft model at an airport</a></li><li><a href="/examples/model-rotation/">Rotate a 3D model</a></li><li><a href="/examples/point-cloud-lod/">Point cloud level of detail</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Imagery and tiles</h2>
+          <ul>
+            <li><a href="/examples/bitmap-opacity/">Adjust image opacity</a></li><li><a href="/examples/raster-tile-overzoom/">Raster tile overzoom</a></li><li><a href="/examples/mvt-hydrography-style/">Style vector-tile hydrography</a></li><li><a href="/examples/mvt-city-picking/">Pick cities in vector tiles</a></li><li><a href="/examples/cog-overlay/">COG shaded relief overlay</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Animation</h2>
+          <ul>
+            <li><a href="/examples/trips-taxi-replay/">NYC taxi playback</a></li><li><a href="/examples/trips-scrubber/">Scrub taxi timestamps</a></li><li><a href="/examples/wind-atlantic/">North Atlantic wind</a></li><li><a href="/examples/wind-pacific/">North Pacific wind speeds</a></li><li><a href="/examples/layer-class-trips/">Pause and resume trip playback</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Data-driven styling</h2>
+          <ul>
+            <li><a href="/examples/style-linear-depth/">Linear focal-depth colors</a></li><li><a href="/examples/style-sqrt-population/">Population-proportional circles</a></li><li><a href="/examples/style-log-population/">Log-scaled city populations</a></li><li><a href="/examples/style-ordinal-continent/">Categorical continents</a></li><li><a href="/examples/style-field-fallback/">Airport label fallbacks</a></li><li><a href="/examples/style-function-capitals/">Highlight capitals with an accessor</a></li><li><a href="/examples/style-threshold-magnitude/">Earthquake magnitude thresholds</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Picking and updates</h2>
+          <ul>
+            <li><a href="/examples/pick-airport-click/">Click an airport</a></li><li><a href="/examples/pick-manual/">Pick a lake manually</a></li><li><a href="/examples/layer-data-filter/">Filter a layer by magnitude</a></li><li><a href="/examples/layer-visibility/">Toggle geographic overlays</a></li><li><a href="/examples/layer-lifecycle/">Add and remove an airport layer</a></li><li><a href="/examples/layer-update-color/">Update layer colors</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Layer management</h2>
+          <ul>
+            <li><a href="/examples/layer-order-zoom/">Great Lakes layer order and zoom visibility</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          
+          <ul>
+            <li><a href="/examples/arcs/">Great-circle routes</a></li><li><a href="/examples/density/">City population heatmap</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group">
+      <summary>Components</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>Map tools</h2>
+          <ul>
+            <li><a href="/examples/map-export-png/">Export a map of European airports</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Map controls</h2>
+          <ul>
+            <li><a href="/examples/control-zoom/">Zoom controls</a></li><li><a href="/examples/control-reset/">Reset the initial view</a></li><li><a href="/examples/control-vertical-groups/">Vertical control groups</a></li><li><a href="/examples/control-custom-position/">Custom location button</a></li><li><a href="/examples/control-update-position/">Move a toolbar</a></li><li><a href="/examples/component-lifecycle/">Add and remove a scale bar</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Popups</h2>
+          <ul>
+            <li><a href="/examples/popup-landmark/">Landmark popup</a></li><li><a href="/examples/popup-dom-content/">Popup information card</a></li><li><a href="/examples/popup-switch-places/">Move a reusable popup</a></li><li><a href="/examples/popup-close-reopen/">Reopen a closed popup</a></li><li><a href="/examples/popup-globe-visibility/">Globe popup visibility</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Scale bars</h2>
+          <ul>
+            <li><a href="/examples/scale-metric/">Metric scale bar</a></li><li><a href="/examples/scale-dual-units/">Metric and imperial scales</a></li><li><a href="/examples/scale-vertical/">Vertical scale bar</a></li><li><a href="/examples/scale-switch-unit/">Switch scale units</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+      </nav>
+    </aside>
+    <article class="example-workbench">
+      <div class="example-preview">
+        <div class="example-heading">
+          <div>
+            <div class="example-title">
+              <span class="example-category">Map scenes</span>
+              <h1>Three Causeways to Jiuxi</h1>
+            </div>
+            <p class="example-description">Replay the Hangzhou walking route on 3D terrain with satellite imagery. Playback follows cumulative distance along the KML route.</p>
+            <details class="example-data">
+    <summary>Data sources and downloads</summary>
+    <ul><li><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a></li><li><a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9">Esri World Imagery</a></li></ul>
+    <p>To reuse the code, save the downloads at the paths shown below inside your project’s public directory.</p>
+    <ul><li><a href="/example-data/hangzhou-terrain-route.geojson" download><code>/example-data/hangzhou-terrain-route.geojson</code></a></li></ul>
+  </details>
+          </div>
+          <div class="example-heading-actions">
+            <button class="example-action example-primary" type="button" data-example-code aria-expanded="false" aria-controls="example-editor" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>
+              <span>Show code</span>
+            </button>
+          </div>
+        </div>
+        <div class="example-stage">
+          <div class="example-map-surface">
+            <iframe sandbox="allow-scripts" title="Three Causeways to Jiuxi" data-example-frame style="background-color: #14251e" data-attribution="Mapzen Terrain Tiles · Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community" tabindex="-1"></iframe>
+            <p class="example-map-status" data-example-status role="status">Loading the map…</p>
+          </div>
+          <div class="example-editor" id="example-editor" hidden>
+            <div class="example-editor-toolbar">
+              <span id="example-editor-filename">hangzhou-terrain-route.js</span>
+              <div class="example-editor-actions">
+                <button class="example-action" type="button" data-example-reset disabled>Restore original</button>
+                <button class="example-action" type="button" data-example-copy>Copy code</button>
+                <button class="example-action example-primary" type="button" data-example-run disabled>Run</button>
+              </div>
+            </div>
+            <div class="example-editor-code" id="example-source">
+              <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
+
+const zh = document.documentElement.lang.startsWith(&#39;zh&#39;);
+const response = await fetch(&#39;/example-data/hangzhou-terrain-route.geojson&#39;);
+if (!response.ok) throw new Error(&#39;Could not load the route.&#39;);
+const { geometry, properties } = await response.json();
+const coordinates = geometry.coordinates;
+const radians = Math.PI / 180;
+const interpolate = (a, b, t) =&gt; a.map((value, axis) =&gt; value + (b[axis] - value) * t);
+const samples = [{ point: coordinates[0], distance: 0 }];
+let total = 0;
+for (let i = 1; i &lt; coordinates.length; i++) {
+  const a = coordinates[i - 1];
+  const b = coordinates[i];
+  const sinLat = Math.sin((b[1] - a[1]) * radians / 2);
+  const sinLng = Math.sin((b[0] - a[0]) * radians / 2);
+  const length = 2 * 6371008.8 * Math.asin(Math.sqrt(sinLat ** 2
+    + Math.cos(a[1] * radians) * Math.cos(b[1] * radians) * sinLng ** 2));
+  const steps = Math.ceil(length / 30);
+  for (let step = 1; step &lt;= steps; step++) {
+    const fraction = step / steps;
+    samples.push({ point: interpolate(a, b, fraction), distance: total + length * fraction });
+  }
+  total += length;
+}
+const lng = coordinates.map((point) =&gt; point[0]);
+const lat = coordinates.map((point) =&gt; point[1]);
+const bounds = [[Math.min(...lng), Math.min(...lat)], [Math.max(...lng), Math.max(...lat)]];
+const map = new Map({ container: &#39;map&#39;, map: { type: &#39;none&#39;, center: interpolate(...bounds, 0.5) } });
+await map.ready;
+const terrain = await map.addLayer({
+  id: &#39;terrain&#39;,
+  type: &#39;terrain-tile&#39;,
+  data: &#39;https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png&#39;,
+  image: &#39;https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}&#39;,
+  maxZoom: 15,
+});
+
+const container = map.getContainer();
+container.insertAdjacentHTML(&#39;beforeend&#39;, `
+  &lt;style&gt;
+    #route-overlay { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; }
+    #route-overlay path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .roadbook { color:#f3f0df; font:14px &quot;Source Sans 3&quot;,sans-serif; background:#15241ff2; border:1px solid #82968179;
+      border-radius:10px; box-shadow:0 5px 24px #10181155; box-sizing:border-box; }
+    .roadbook button { color:inherit; font:inherit; cursor:pointer; padding:6px 10px; border-radius:5px;
+      border:1px solid #74897699; background:#34443a; white-space:nowrap; }
+    .roadbook button:hover { background:#4c604e; }
+    .roadbook-view { position:absolute; z-index:4; right:12px; top:12px; padding:5px; display:flex; gap:4px; }
+    .roadbook-player { position:absolute; z-index:4; left:12px; bottom:25px; width:min(345px,calc(100% - 24px)); padding:12px; }
+    .roadbook-player strong { font-size:16px; }
+    .roadbook-player output { display:block; color:#dfebc6; margin:4px 0; font-variant-numeric:tabular-nums; }
+    .roadbook-player input[type=range] { width:100%; accent-color:#d8fb71; margin:4px 0 9px; cursor:pointer; }
+    .roadbook-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .roadbook-actions button:first-child { background:#d8fb71; color:#1b2a16; border-color:#d8fb71; min-width:68px; }
+    .roadbook-actions label { display:flex; align-items:center; gap:4px; cursor:pointer; accent-color:#d8fb71; }
+    @media (max-width:450px) { .roadbook-player { bottom:37px; } }
+  &lt;/style&gt;
+  &lt;svg id=&quot;route-overlay&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;path id=&quot;route-outline&quot; stroke=&quot;#17231b&quot; stroke-width=&quot;8&quot;/&gt;
+    &lt;path id=&quot;route-full&quot; stroke=&quot;#eef4dc&quot; stroke-width=&quot;3.5&quot;/&gt;
+    &lt;path id=&quot;route-played&quot; stroke=&quot;#d8fb71&quot; stroke-width=&quot;4.5&quot;/&gt;
+    &lt;circle id=&quot;route-start&quot; r=&quot;5.5&quot; fill=&quot;#eef4dc&quot; stroke=&quot;#18221c&quot; stroke-width=&quot;2&quot;/&gt;
+    &lt;circle id=&quot;route-end&quot; r=&quot;6.5&quot; fill=&quot;#18221c&quot; stroke=&quot;#eef4dc&quot; stroke-width=&quot;2&quot;/&gt;
+    &lt;circle id=&quot;route-head&quot; r=&quot;7&quot; fill=&quot;#d8fb71&quot; stroke=&quot;#18221c&quot; stroke-width=&quot;2.5&quot;/&gt;
+  &lt;/svg&gt;
+  &lt;div class=&quot;roadbook roadbook-view&quot; data-l7-no-gesture&gt;
+    &lt;button id=&quot;route-rotate&quot; aria-label=&quot;${zh ? &#39;旋转视角&#39; : &#39;Rotate view&#39;}&quot; type=&quot;button&quot;&gt;↻&lt;/button&gt;
+    &lt;button id=&quot;route-pitch&quot; type=&quot;button&quot;&gt;2D&lt;/button&gt;
+    &lt;button id=&quot;route-overview&quot; type=&quot;button&quot;&gt;${zh ? &#39;全程&#39; : &#39;Overview&#39;}&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;section class=&quot;roadbook roadbook-player&quot; data-l7-no-gesture aria-label=&quot;${zh ? &#39;路书播放&#39; : &#39;Route playback&#39;}&quot;&gt;
+    &lt;strong id=&quot;route-name&quot;&gt;&lt;/strong&gt;
+    &lt;output id=&quot;route-distance&quot;&gt;&lt;/output&gt;
+    &lt;input id=&quot;route-progress&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;${total}&quot; step=&quot;any&quot; value=&quot;0&quot;
+      aria-label=&quot;${zh ? &#39;路书进度&#39; : &#39;Route progress&#39;}&quot;&gt;
+    &lt;div class=&quot;roadbook-actions&quot;&gt;
+      &lt;button id=&quot;route-play&quot; type=&quot;button&quot;&gt;&lt;/button&gt;
+      &lt;label&gt;&lt;input id=&quot;route-follow&quot; type=&quot;checkbox&quot;&gt; ${zh ? &#39;镜头跟随&#39; : &#39;Follow&#39;}&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+`);
+const element = (id) =&gt; document.getElementById(&#39;route-&#39; + id);
+element(&#39;name&#39;).textContent = zh ? properties.name : &#39;Three Causeways to Jiuxi&#39;;
+const progress = element(&#39;progress&#39;);
+const follow = element(&#39;follow&#39;);
+const play = element(&#39;play&#39;);
+const pitch = element(&#39;pitch&#39;);
+const overview = () =&gt; {
+  follow.checked = false;
+  terrain.setElevationScale(1);
+  map.fitBounds(bounds, { padding: Math.min(container.clientWidth * 0.28, container.clientHeight / 5, 100) });
+  map.setCamera({ bearing: -23, pitch: 47 });
+  pitch.textContent = &#39;2D&#39;;
+};
+overview();
+
+let distance = 0;
+let frame = 0;
+let viewport;
+let projected = [];
+const pathData = (points) =&gt; &#39;M&#39; + points.map(([x, y]) =&gt; `${x.toFixed(2)},${y.toFixed(2)}`).join(&#39;L&#39;);
+const setMarker = (id, [x, y]) =&gt; {
+  element(id).setAttribute(&#39;cx&#39;, x);
+  element(id).setAttribute(&#39;cy&#39;, y);
+};
+const project = (point, view, oblique) =&gt;
+  view.project(point, oblique ? (terrain.queryElevation(point) ?? 0) + 2 : 0)
+    .map((value) =&gt; value / view.dpr);
+function updatePosition() {
+  const end = Math.max(1, samples.findIndex((sample) =&gt; sample.distance &gt;= distance));
+  const a = samples[end - 1];
+  const b = samples[end];
+  const point = interpolate(a.point, b.point, (distance - a.distance) / (b.distance - a.distance));
+  if (viewport) {
+    const head = project(point, viewport, map.getPitch() !== 0);
+    setMarker(&#39;head&#39;, head);
+    element(&#39;played&#39;).setAttribute(&#39;d&#39;, pathData([...projected.slice(0, end), head]));
+  }
+  const km = `${(distance / 1000).toFixed(2)} / ${(total / 1000).toFixed(2)} km`;
+  element(&#39;distance&#39;).textContent = km;
+  progress.value = distance;
+  progress.setAttribute(&#39;aria-valuetext&#39;, km);
+  return point;
+}
+function seek(next) {
+  distance = Math.max(0, Math.min(total, next));
+  const point = updatePosition();
+  if (follow.checked) map.setCenter(point);
+}
+function updatePlayButton() {
+  play.textContent = frame ? (zh ? &#39;暂停&#39; : &#39;Pause&#39;) : (zh ? &#39;播放&#39; : &#39;Play&#39;);
+}
+play.addEventListener(&#39;click&#39;, () =&gt; {
+  if (frame) {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  } else {
+    if (distance &gt;= total) seek(0);
+    let previous = performance.now();
+    const tick = (now) =&gt; {
+      seek(distance + (now - previous) * total / 45000);
+      previous = now;
+      frame = distance &lt; total ? requestAnimationFrame(tick) : 0;
+      if (!frame) updatePlayButton();
+    };
+    frame = requestAnimationFrame(tick);
+  }
+  updatePlayButton();
+});
+progress.addEventListener(&#39;input&#39;, () =&gt; seek(progress.valueAsNumber));
+follow.addEventListener(&#39;change&#39;, () =&gt; {
+  if (!follow.checked) return;
+  const [longitude, latitude] = updatePosition();
+  map.setCamera({ zoom: 14, longitude, latitude });
+});
+element(&#39;overview&#39;).addEventListener(&#39;click&#39;, overview);
+element(&#39;rotate&#39;).addEventListener(&#39;click&#39;, () =&gt; map.setBearing((map.getBearing() + 30) % 360));
+pitch.addEventListener(&#39;click&#39;, () =&gt; {
+  const flat = map.getPitch() === 0;
+  terrain.setElevationScale(flat ? 1 : 0);
+  map.setPitch(flat ? 47 : 0);
+  pitch.textContent = flat ? &#39;2D&#39; : &#39;3D&#39;;
+});
+updatePlayButton();
+await map.addLayer({
+  id: &#39;roadbook&#39;,
+  visible: true,
+  pickable: false,
+  build() {},
+  draw(_pass, view) {
+    viewport = view;
+    const oblique = map.getPitch() !== 0;
+    projected = samples.map(({ point }) =&gt; project(point, view, oblique));
+    const path = pathData(projected);
+    element(&#39;outline&#39;).setAttribute(&#39;d&#39;, path);
+    element(&#39;full&#39;).setAttribute(&#39;d&#39;, path);
+    setMarker(&#39;start&#39;, projected[0]);
+    setMarker(&#39;end&#39;, projected.at(-1));
+    updatePosition();
+  },
+  pick: () =&gt; null,
+  destroy() {
+    cancelAnimationFrame(frame);
+    element(&#39;overlay&#39;).remove();
+  },
+});
+</code></pre>
+            </div>
+            <output class="example-feedback" data-example-feedback aria-live="polite"></output>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
