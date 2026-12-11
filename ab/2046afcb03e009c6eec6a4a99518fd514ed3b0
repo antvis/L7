@@ -1,0 +1,32 @@
+site/demos/scene-administrative-divisions.ts
+  s_69df91ea5a4fd1::t_3f782394f0e56a 3-4,35-36,62,64-65,72,86,94,96,106,108,147,150,152,157,160,167,181,184,186,190,194-204,214-223,228,231,235,250,254-255,258-260,269,278-279,293,330
+site/README.md
+  s_69df91ea5a4fd1::t_3f782394f0e56a 19
+site/content/examples.mjs
+  s_69df91ea5a4fd1::t_3f782394f0e56a 38-39,41-42
+site/demos/utils/index.ts
+  s_69df91ea5a4fd1::t_949f37b5d14a1b 24-60
+  s_69df91ea5a4fd1::t_3f782394f0e56a 16-23,63,71,76,78,99,113,115-118
+site/vite.mjs
+  s_69df91ea5a4fd1::t_3f782394f0e56a 115-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ab2046afcb03e009c6eec6a4a99518fd514ed3b0",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3f782394f0e56a": 17,
+    "t_949f37b5d14a1b": 17
+  }
+}
