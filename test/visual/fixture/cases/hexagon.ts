@@ -30,7 +30,7 @@ export function createHexagonCase(): VisualCase {
       type: 'hexagon',
       data: { type: 'FeatureCollection', features },
       radiusMeters: 90_000,
-      getFillColor: {
+      fill: {
         field: 'count',
         scale: {
           type: 'sqrt',

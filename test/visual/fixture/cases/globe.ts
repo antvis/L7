@@ -12,13 +12,13 @@ export function createGlobeCase(): VisualCase {
     camera,
     map: { ...camera, type: 'globe' },
     layers: [{
-      id: 'routes', type: 'arc', getWidth: 3, getColor: '#f28c28',
+      id: 'routes', type: 'arc', strokeWidth: 3, stroke: '#f28c28',
       data: {
         type: 'FeatureCollection',
         features: routes.map((coordinates) => ({ geometry: { type: 'LineString', coordinates } })),
       },
     }, {
-      id: 'stations', type: 'point', getRadius: 7, getFillColor: '#6b295f', getStrokeWidth: 2, getStrokeColor: '#ffffff',
+      id: 'stations', type: 'point', radius: 7, fill: '#6b295f', strokeWidth: 2, stroke: '#ffffff',
       data: {
         type: 'FeatureCollection',
         features: stations.map((coordinates) => ({

@@ -149,7 +149,7 @@ function paintStates(codes: Iterable<string>) {
   for (const code of codes) {
     if (!areasByCode.has(code)) continue;
     const color = code === hoverCode ? '#99ffff' : code === current.selected ? '#efbb6d' : undefined;
-    areas.set(code, color ? { color } : null);
+    areas.set(code, color ? { fill: color } : null);
   }
   map.setFeatureStates('areas', areas);
 }
@@ -167,8 +167,8 @@ async function drawInset(source: Feature[]) {
   element('inset-label').textContent = '南海诸岛';
   if (!insetMap) {
     insetMap = new L7Map({ container: 'inset-map', map: { type: 'none', wrapLongitude: false } });
-    await insetMap.addLayer({ id: 'land', type: 'polygon', data: collection(), getFillColor: { field: 'color' } });
-    await insetMap.addLayer({ id: 'coasts', type: 'line', data: collection(), getColor: '#4d8ab6', getWidth: 0.7 });
+    await insetMap.addLayer({ id: 'land', type: 'polygon', data: collection(), fill: { field: 'color' } });
+    await insetMap.addLayer({ id: 'coasts', type: 'line', data: collection(), stroke: '#4d8ab6', strokeWidth: 0.7 });
   }
   await Promise.all([
     insetMap.setData('land', collection(land)),
@@ -291,13 +291,13 @@ function pickCode(event: MouseEvent) {
 async function initialize() {
   await map.ready;
   await Promise.all([
-    map.addLayer({ id: 'context', type: 'polygon', data: collection(), getFillColor: { field: 'color' } }),
-    map.addLayer({ id: 'areas', type: 'polygon', data: collection(), getFillColor: { field: 'color' }, onHover: highlight }),
-    map.addLayer({ id: 'lines', type: 'line', data: collection(), getColor: { field: 'color' }, getWidth: { field: 'width' } }),
-    map.addLayer({ id: 'centers', type: 'point', data: collection(), getRadius: 2, getFillColor: '#344e69' }),
-    map.addLayer({ id: 'place-labels', type: 'text', data: collection(), getText: { field: 'label' }, getSize: { field: 'size' },
-      getColor: { field: 'color' }, fontFamily: 'sans-serif', outlineColor: '#ffffff', collision: true,
-      getAnchor: { field: 'anchor' }, getOffset: { field: 'offset' }, getPriority: { field: 'priority' } }),
+    map.addLayer({ id: 'context', type: 'polygon', data: collection(), fill: { field: 'color' } }),
+    map.addLayer({ id: 'areas', type: 'polygon', data: collection(), fill: { field: 'color' }, onHover: highlight }),
+    map.addLayer({ id: 'lines', type: 'line', data: collection(), stroke: { field: 'color' }, strokeWidth: { field: 'width' } }),
+    map.addLayer({ id: 'centers', type: 'point', data: collection(), radius: 2, fill: '#344e69' }),
+    map.addLayer({ id: 'place-labels', type: 'text', data: collection(), text: { field: 'label' }, fontSize: { field: 'size' },
+      fill: { field: 'color' }, fontFamily: 'sans-serif', haloColor: '#ffffff', collision: true,
+      anchor: { field: 'anchor' }, offset: { field: 'offset' }, collisionPriority: { field: 'priority' } }),
   ]);
   navigate(national);
 }

@@ -23,8 +23,8 @@ await map.addLayer({
   id: 'streets',
   type: 'line',
   data,
-  getColor: '#314561',
-  getWidth: 1,
+  stroke: '#314561',
+  strokeWidth: 1,
   opacity: 0.7,
 });
 
@@ -33,9 +33,9 @@ await map.addLayer({
   type: 'trips',
   data,
   currentTime: 540,
-  getWidth: 4,
-  getColor: '#ffd178',
-  trailLength: 140,
+  strokeWidth: 4,
+  stroke: '#ffd178',
+  trailDuration: 140,
 });
 
 await map.addComponent({

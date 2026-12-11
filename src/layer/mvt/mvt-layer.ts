@@ -31,14 +31,14 @@ export interface MvtOptions extends PickableLayerOptions {
   data: string;
   /** 只渲染指定 source-layer；默认渲染全部。 */
   sourceLayer?: string | string[];
-  minZoom?: number;
-  maxZoom?: number;
+  minTileZoom?: number;
+  maxTileZoom?: number;
   maxCacheSize?: number;
-  getPointRadius?: AccessorValue<number>;
-  getPointColor?: AccessorValue<ColorValue>;
-  getLineWidth?: AccessorValue<number>;
-  getLineColor?: AccessorValue<ColorValue>;
-  getFillColor?: AccessorValue<ColorValue>;
+  pointRadius?: AccessorValue<number>;
+  pointFill?: AccessorValue<ColorValue>;
+  lineStrokeWidth?: AccessorValue<number>;
+  lineStroke?: AccessorValue<ColorValue>;
+  polygonFill?: AccessorValue<ColorValue>;
 }
 
 /** MVT 矢量瓦片图层：解码后按点/线/面复用现有渲染实现。 */
@@ -70,8 +70,8 @@ export class MvtLayer implements Layer {
         ? options.sourceLayer
         : [options.sourceLayer]
       : undefined;
-    this.minZoom = options.minZoom ?? 0;
-    this.maxZoom = options.maxZoom ?? 20;
+    this.minZoom = options.minTileZoom ?? 0;
+    this.maxZoom = options.maxTileZoom ?? 20;
     this.options = options;
     this.source = new TileSource({
       maxCacheSize: options.maxCacheSize ?? 64,
@@ -160,7 +160,7 @@ export class MvtLayer implements Layer {
     const layer = new PolygonLayer(data, {
       id: `${this.id}-polygons`,
       pickable: this.pickable,
-      getFillColor: this.options.getFillColor ?? '#6f8faf',
+      fill: this.options.polygonFill ?? '#6f8faf',
     });
     layer.build(context);
     this.children.push({ layer, data, offset });
@@ -173,8 +173,8 @@ export class MvtLayer implements Layer {
     const layer = new LineLayer(data, {
       id: `${this.id}-lines`,
       pickable: this.pickable,
-      getWidth: this.options.getLineWidth ?? 1,
-      getColor: this.options.getLineColor ?? '#667788',
+      strokeWidth: this.options.lineStrokeWidth ?? 1,
+      stroke: this.options.lineStroke ?? '#667788',
     });
     layer.build(context);
     this.children.push({ layer, data, offset });
@@ -187,8 +187,8 @@ export class MvtLayer implements Layer {
     const layer = new PointLayer(data, {
       id: `${this.id}-points`,
       pickable: this.pickable,
-      getRadius: this.options.getPointRadius ?? 3,
-      getFillColor: this.options.getPointColor ?? '#3873d9',
+      radius: this.options.pointRadius ?? 3,
+      fill: this.options.pointFill ?? '#3873d9',
     });
     layer.build(context);
     this.children.push({ layer, data, offset });

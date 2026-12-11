@@ -12,7 +12,7 @@ const terrain = await map.addLayer({
   type: 'terrain-tile',
   data: 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png',
   image: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-  maxZoom: 15,
+  maxTileZoom: 15,
   centerOnTerrain: true,
 });
 

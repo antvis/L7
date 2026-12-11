@@ -76,11 +76,11 @@ describe('canonical LayerConfig factory', () => {
       type: 'point',
       data: points,
       pickable: true,
-      getRadius: {
+      radius: {
         field: 'value',
         scale: { type: 'sqrt', domain: [0, 100], range: [2, 10], clamp: true },
       },
-      getFillColor: { value: '#ff0000' },
+      fill: { value: '#ff0000' },
     });
     expect(layer.id).toBe('ai-points');
     expect(layer.pickable).toBe(true);
@@ -91,7 +91,7 @@ describe('canonical LayerConfig factory', () => {
       id: 'great-circle-route',
       type: 'arc',
       data: lines,
-      getWidth: 2,
+      strokeWidth: 2,
     });
     expect(layer).toBeInstanceOf(ArcLayer);
     expect(layer.id).toBe('great-circle-route');
@@ -123,7 +123,7 @@ describe('canonical LayerConfig factory', () => {
       id: 'density',
       type: 'heatmap',
       data: points,
-      getWeight: { field: 'value' },
+      weight: { field: 'value' },
     });
     expect(heatmap.id).toBe('density');
     expect(heatmap.pickable).toBe(false);
@@ -147,7 +147,7 @@ describe('canonical LayerConfig factory', () => {
       id: 'columns',
       type: 'column',
       data: points,
-      getElevation: { field: 'value' },
+      heightMeters: { field: 'value' },
     });
     expect(trips).toBeInstanceOf(TripsLayer);
     expect(column).toBeInstanceOf(ColumnLayer);

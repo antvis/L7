@@ -18,7 +18,7 @@ export function createWindCase(): VisualCase {
         }))),
       });
       const layer = new WindLayer(data, {
-        id: 'wind', particleCount: 500, getSize: 3, getColor: '#6ee7dc', trailLengthPixels: 22,
+        id: 'wind', particleCount: 500, strokeWidth: 3, stroke: '#6ee7dc', trailLengthPixels: 22,
       });
 
       // Advance the simulation by fixed steps and stop scheduling at the capture frame.

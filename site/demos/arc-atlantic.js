@@ -39,6 +39,6 @@ await map.addLayer({
   id: 'arc',
   type: 'arc',
   data,
-  getColor: { field: 'color' },
-  getWidth: 2.5,
+  stroke: { field: 'color' },
+  strokeWidth: 2.5,
 });

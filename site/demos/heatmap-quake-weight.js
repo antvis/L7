@@ -20,8 +20,8 @@ await map.addLayer({
   id: 'heatmap',
   type: 'heatmap',
   data: '/example-data/earthquakes.geojson',
-  getWeight: ({ properties }) => Math.max(0, properties.magnitude),
+  weight: ({ properties }) => Math.max(0, properties.magnitude),
   radiusPixels: 28,
   intensity: 0.042,
-  colorRange: ['#28163800', '#704083', '#d3678e', '#ffb57d', '#fff0ab'],
+  colorRamp: ['#28163800', '#704083', '#d3678e', '#ffb57d', '#fff0ab'],
 });

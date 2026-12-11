@@ -36,8 +36,8 @@ await map.addLayer({
     ...data,
     features: data.features.filter(({ properties }) => properties.kind === 'Major airport'),
   },
-  getRadius: 7,
-  getFillColor: '#ffd08b',
+  radius: 7,
+  fill: '#ffd08b',
   onClick: ({ x, y, properties }) => {
     const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);
     if (!coordinates) return;

@@ -22,7 +22,7 @@ map.fitBounds([[104.8, 13.0], [125.2, 21.4]], { padding: 30 });
 
 await map.addLayer({
   id: 'track', type: 'line', data: { type: 'FeatureCollection', features: [track] },
-  pickable: false, getColor: '#8499a0', getWidth: 1.5,
+  pickable: false, stroke: '#8499a0', strokeWidth: 1.5,
 });
 
 // Pad the time range without drawing another segment, so the tail never wraps into the future route.
@@ -33,8 +33,8 @@ const trailData = { type: 'FeatureCollection', features: [track, padding] };
 const trails = [];
 for (const [id, getWidth, opacity] of [['glow', 13, 0.18], ['trail', 4.5, 1]]) {
   trails.push(await map.addLayer({
-    id, type: 'trips', data: trailData, currentTime: 0, trailLength: last, pickable: false,
-    getColor: '#087b95', getWidth, opacity,
+    id, type: 'trips', data: trailData, currentTime: 0, trailDuration: last, pickable: false,
+    stroke: '#087b95', strokeWidth: getWidth, opacity,
   }));
 }
 const eye = (coordinates, phase) => ({
@@ -46,8 +46,8 @@ const eye = (coordinates, phase) => ({
 });
 await map.addLayer({
   id: 'eye', type: 'point', data: eye(frames[0].coordinates, 0), pickable: false,
-  getRadius: { field: 'radius' },
-  getFillColor: ({ index, properties: { alpha } }) => index === 2 ? '#fff' : [0.03, 0.5, 0.6, alpha],
+  radius: { field: 'radius' },
+  fill: ({ index, properties: { alpha } }) => index === 2 ? '#fff' : [0.03, 0.5, 0.6, alpha],
 });
 
 const dateLabel = container.querySelector('time');

@@ -6,7 +6,7 @@ export function createScaleCase(): VisualCase {
     camera,
     map: { ...camera, type: 'simple' },
     layers: [{
-      id: 'floor-plan', type: 'polygon', getFillColor: '#d8e9ee',
+      id: 'floor-plan', type: 'polygon', fill: '#d8e9ee',
       data: { type: 'FeatureCollection', features: [{
         geometry: {
           type: 'Polygon', coordinates: [[[-220, -130], [220, -130], [220, 125], [0, 125], [0, 45], [-220, 45], [-220, -130]]],

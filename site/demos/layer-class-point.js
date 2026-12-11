@@ -22,6 +22,6 @@ await map.addLayer({
   id: 'cities',
   type: 'point',
   data: tableFromGeoJSON(data),
-  getRadius: ({ properties }) => (properties.capital ? 7 : 4),
-  getFillColor: '#97d9ef',
+  radius: ({ properties }) => (properties.capital ? 7 : 4),
+  fill: '#97d9ef',
 });

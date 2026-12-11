@@ -34,7 +34,7 @@ export function createTerrainCase(): VisualCase {
       data: { bounds: [100.5, 29.7, 102.5, 31.3], width, height, elevations },
       elevationScale: 10,
       image: { width, height, pixels },
-      color: '#ffffff',
+      fill: '#ffffff',
     }],
   };
 }

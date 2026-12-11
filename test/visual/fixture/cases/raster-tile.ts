@@ -25,7 +25,7 @@ export function createRasterTileCase(): VisualCase {
   return {
     camera,
     map: { ...camera, type: 'none' },
-    layers: [{ id: 'raster-tile', type: 'raster-tile', data: `${tile.toDataURL()}#{z}/{x}/{y}`, maxZoom: 0 }],
+    layers: [{ id: 'raster-tile', type: 'raster-tile', data: `${tile.toDataURL()}#{z}/{x}/{y}`, maxTileZoom: 0 }],
     async afterAdd(map) {
       const pixel = new OffscreenCanvas(1, 1).getContext('2d')!;
       await waitForVisual('raster tile', async () => {

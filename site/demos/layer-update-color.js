@@ -35,8 +35,8 @@ await map.addLayer({
   id: 'ports',
   type: 'point',
   data: nearby,
-  getRadius: 4,
-  getFillColor: '#8ee8e3',
+  radius: 4,
+  fill: '#8ee8e3',
 });
 
 await map.addComponent({
@@ -50,13 +50,13 @@ await map.addComponent({
       id: 'warm',
       label: 'Warm palette',
       icon: 'Amber',
-      onClick: ({ map }) => map.updateLayer('ports', { getFillColor: '#ffd185', getRadius: 6 }),
+      onClick: ({ map }) => map.updateLayer('ports', { fill: '#ffd185', radius: 6 }),
     },
     {
       id: 'cool',
       label: 'Cool palette',
       icon: 'Aqua',
-      onClick: ({ map }) => map.updateLayer('ports', { getFillColor: '#8ee8e3', getRadius: 4 }),
+      onClick: ({ map }) => map.updateLayer('ports', { fill: '#8ee8e3', radius: 4 }),
     },
   ],
 });

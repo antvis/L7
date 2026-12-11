@@ -33,7 +33,7 @@ describe('PointCloudLayer', () => {
         positions: new Float32Array([0, 0, 0, 10, 20, 30]),
         colors: new Uint8Array([255, 0, 0, 0, 255, 0]),
       },
-      pointSize: 3,
+      pointDiameter: 3,
     });
     const viewport = new WebMercatorViewport(
       { longitude: 121.49, latitude: 31.24, zoom: 14, bearing: 0, pitch: 45 },

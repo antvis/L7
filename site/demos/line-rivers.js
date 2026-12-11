@@ -30,8 +30,8 @@ await map.addLayer({
   id: 'rivers',
   type: 'line',
   data,
-  getColor: ({ properties }) => properties.name === 'Danube' ? '#f4c77b' : '#80dcd3',
-  getWidth: ({ properties }) => properties.name === 'Danube' ? 3.5 : 2.6,
+  stroke: ({ properties }) => properties.name === 'Danube' ? '#f4c77b' : '#80dcd3',
+  strokeWidth: ({ properties }) => properties.name === 'Danube' ? 3.5 : 2.6,
   onClick: ({ x, y, properties }) => {
     const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);
     if (coordinates) void map.updateComponent('river-details', {
@@ -55,8 +55,8 @@ await map.addLayer({
       type: 'Feature', properties: { name }, geometry: { type: 'Point', coordinates },
     })),
   },
-  getText: { field: 'name' },
-  getColor: '#effaf6',
-  getSize: 12,
-  outlineColor: '#172f38',
+  text: { field: 'name' },
+  fill: '#effaf6',
+  fontSize: 12,
+  haloColor: '#172f38',
 });

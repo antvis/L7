@@ -20,10 +20,10 @@ await map.addLayer({
   id: 'point',
   type: 'point',
   data: '/example-data/cities.geojson',
-  getRadius: {
+  radius: {
     field: 'population',
     scale: { type: 'sqrt', domain: [0, 30_000_000], range: [1.5, 23], clamp: true },
   },
-  getFillColor: '#ffc285',
+  fill: '#ffc285',
   opacity: 0.76,
 });

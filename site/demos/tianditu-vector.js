@@ -19,6 +19,6 @@ await map.addLayer({
   id: 'cities',
   type: 'point',
   data: '/example-data/cities.geojson',
-  getRadius: 3,
-  getFillColor: '#266f74',
+  radius: 3,
+  fill: '#266f74',
 });

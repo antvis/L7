@@ -34,7 +34,7 @@ await map.addLayer({
   id: 'lakes',
   type: 'polygon',
   data: lakes,
-  getFillColor: '#287b9e',
+  fill: '#287b9e',
   opacity: 0.76,
   onClick: ({ properties }) => {
     void map.updateComponent('lake-details', {
@@ -52,9 +52,9 @@ await map.addLayer({
       type: 'Feature', properties: { name }, geometry: { type: 'Point', coordinates },
     })),
   },
-  getText: { field: 'name' },
-  getColor: '#ffffff',
-  getSize: 12,
+  text: { field: 'name' },
+  fill: '#ffffff',
+  fontSize: 12,
   fontWeight: '600',
-  outlineColor: '#175678',
+  haloColor: '#175678',
 });

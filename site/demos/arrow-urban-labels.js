@@ -27,8 +27,8 @@ await map.addLayer({
   id: 'text',
   type: 'text',
   data: table,
-  getText: { field: 'name' },
-  getSize: 15,
-  getColor: '#f7e7b7',
-  outlineColor: '#1d2e45',
+  text: { field: 'name' },
+  fontSize: 15,
+  fill: '#f7e7b7',
+  haloColor: '#1d2e45',
 });

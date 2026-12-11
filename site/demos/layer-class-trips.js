@@ -21,8 +21,8 @@ await map.addLayer({
   id: 'streets',
   type: 'line',
   data,
-  getColor: '#314561',
-  getWidth: 1,
+  stroke: '#314561',
+  strokeWidth: 1,
   opacity: 0.7,
 });
 
@@ -32,9 +32,9 @@ await map.addLayer({
   id: 'playback',
   type: 'trips',
   data: tableFromGeoJSON(trips),
-  getColor: '#bbabff',
-  getWidth: 3.6,
-  trailLength: 95,
+  stroke: '#bbabff',
+  strokeWidth: 3.6,
+  trailDuration: 95,
   currentTime: 520,
   speed: 18,
 });

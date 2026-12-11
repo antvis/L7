@@ -45,7 +45,7 @@ const points = {
 };
 ```
 
-Use `getRadius: { field: 'visits' }` to read the raw number, or use [a scale](/documentation/layers/style/) to map visits to a useful range of pixel sizes.
+Use `radius: { field: 'visits' }` to read the raw number, or use [a scale](/documentation/layers/style/) to map visits to a useful range of pixel sizes.
 
 ## Load from a file and refresh data
 

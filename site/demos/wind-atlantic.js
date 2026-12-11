@@ -22,7 +22,7 @@ await map.addLayer({
   id: 'wind',
   type: 'wind',
   data: '/example-data/wind-atlantic.geojson',
-  getColor: '#82dded',
+  stroke: '#82dded',
   particleCount: 1600,
   trailLengthPixels: 16,
   speedFactor: 20_000,

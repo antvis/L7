@@ -50,7 +50,7 @@ describe('PolygonLayer', () => {
   });
 
   it('使用业务 ID 隐藏和恢复要素，保持行号', () => {
-    const layer = new PolygonLayer(data, { getFeatureId: (_, index) => `feature-${index}` });
+    const layer = new PolygonLayer(data, { featureId: (_, index) => `feature-${index}` });
     expect(layer.getFeatureId(0)).toBe('feature-0');
     layer.setFeatureStates(new Map([['feature-0', { visible: false }]]));
     expect(layer.pick([5, 5], identityViewport)).toBeNull();
@@ -65,8 +65,8 @@ describe('PolygonLayer', () => {
     const device = { createBuffer } as unknown as Device;
     const styles = new FeatureStyles(data, undefined, new Float32Array([1, 0, 0, 0.5, 0, 1, 0, 0.5]), 0.5);
     styles.build(device, new Uint32Array([0, 2, 3]));
-    styles.set(new Map([[1, { color: '#0000ff', visible: false }]]));
-    styles.set(new Map([[1, null]]));
+    styles.set(new Map([[1, { fill: '#0000ff', visible: false }]]), 'fill');
+    styles.set(new Map([[1, null]]), 'fill');
     expect(createBuffer).toHaveBeenCalledTimes(1);
     expect(write.mock.results.map(({ value }) => value)).toEqual([
       { values: [0, 0, 1, -1], start: 32 },
@@ -108,8 +108,8 @@ describe('PolygonLayer', () => {
     expect(Math.max(...mesh.positions.filter((_, index) => index % 3 === 2))).toBe(120);
   });
 
-  it('提供 getElevation 时自动开启 3D 挤出', () => {
-    const layer = new PolygonLayer(data, { getElevation: 80 });
+  it('提供 heightMeters 时自动开启 3D 挤出', () => {
+    const layer = new PolygonLayer(data, { heightMeters: 80 });
     expect((layer as unknown as { extruded: boolean }).extruded).toBe(true);
   });
 
@@ -117,7 +117,7 @@ describe('PolygonLayer', () => {
     const device = new NullDevice({});
     const invalidate = vi.fn();
     const layer = new PolygonLayer(data, {
-      fillPattern: 'test.png', getStrokeColor: '#336699', getStrokeWidth: 6,
+      fillPatternUrl: 'test.png', stroke: '#336699', strokeWidth: 6,
     });
 
     try {

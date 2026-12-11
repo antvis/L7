@@ -23,7 +23,7 @@ await map.addLayer({
   type: 'hexagon',
   data: '/example-data/earthquakes.geojson',
   radiusMeters: 63_000,
-  getFillColor: {
+  fill: {
     field: 'count',
     scale: {
       type: 'threshold',

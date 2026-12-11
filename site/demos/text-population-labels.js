@@ -27,9 +27,9 @@ await map.addLayer({
     ...data,
     features: data.features.filter(({ properties }) => properties.population > 3_800_000),
   },
-  getText: { field: 'name' },
-  getSize: { field: 'population', scale: { type: 'sqrt', range: [12, 22] } },
-  getColor: '#cceea5',
-  outlineColor: '#1d322a',
+  text: { field: 'name' },
+  fontSize: { field: 'population', scale: { type: 'sqrt', range: [12, 22] } },
+  fill: '#cceea5',
+  haloColor: '#1d322a',
   fontWeight: 'bold',
 });

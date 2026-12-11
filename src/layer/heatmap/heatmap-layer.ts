@@ -59,9 +59,9 @@ export interface HeatmapOptions extends BaseLayerOptions {
   /** 热力强度（密度归一化缩放），默认 0.05；点密集时调低 */
   intensity?: number;
   /** 按要素的热力权重，默认 1 */
-  getWeight?: AccessorValue<number>;
+  weight?: AccessorValue<number>;
   /** 色带（低→高的颜色序列），默认 deck.gl 风格透明渐入蓝→青→绿→黄→红 */
-  colorRange?: ColorValue[];
+  colorRamp?: ColorValue[];
 }
 
 /**
@@ -92,12 +92,12 @@ export class HeatmapLayer implements Layer {
     this.id = resolveLayerId(options, 'heatmap-layer');
     this.data = data;
     this.positions = extractPositions(data);
-    this.weights = resolveFloats(data, options.getWeight ?? 1);
+    this.weights = resolveFloats(data, options.weight ?? 1);
     this.radius = options.radiusPixels ?? 30;
     this.intensity = options.intensity ?? 0.05;
     this.opacity = resolveOpacity(options);
     this.visible = resolveVisible(options);
-    this.colorizeFragment = buildColorizeFragment(options.colorRange ?? DEFAULT_RAMP);
+    this.colorizeFragment = buildColorizeFragment(options.colorRamp ?? DEFAULT_RAMP);
   }
 
   build({ device }: LayerContext): void {

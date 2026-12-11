@@ -28,11 +28,11 @@ await map.addLayer({
   id: 'density',
   type: 'heatmap',
   data: '/example-data/cities.geojson',
-  getWeight: {
+  weight: {
     field: 'population',
     scale: { type: 'sqrt', domain: [0, 20_000_000], range: [1, 10], clamp: true },
   },
   radiusPixels: 32,
   intensity: 0.05,
-  colorRange: ['#34599500', '#3a7eae', '#57c79f', '#ffe285', '#f68358'],
+  colorRamp: ['#34599500', '#3a7eae', '#57c79f', '#ffe285', '#f68358'],
 });

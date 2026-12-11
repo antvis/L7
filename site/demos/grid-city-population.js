@@ -21,8 +21,8 @@ await map.addLayer({
   type: 'grid',
   data: '/example-data/cities.geojson',
   cellSizeMeters: 220_000,
-  getWeight: { field: 'population' },
-  getFillColor: {
+  weight: { field: 'population' },
+  fill: {
     field: 'weightSum',
     scale: {
       type: 'threshold',

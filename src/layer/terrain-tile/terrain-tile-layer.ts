@@ -21,11 +21,11 @@ export interface TerrainTileOptions extends BaseLayerOptions {
   /** Optional imagery XYZ URL template, using the same tile coordinates as the DEM. */
   image?: string;
   /** Highest available level shared by both sources. Defaults to 15. */
-  maxZoom?: number;
+  maxTileZoom?: number;
   elevationScale?: number;
   /** Use the terrain under the camera center as this layer's vertical reference. */
   centerOnTerrain?: boolean;
-  color?: ColorValue;
+  fill?: ColorValue;
 }
 
 interface TerrainTileData {
@@ -55,7 +55,7 @@ export class TerrainTileLayer implements Layer {
     this.id = resolveLayerId(options, 'terrain-tile-layer');
     this.visible = resolveVisible(options);
     this.elevationScale = options.elevationScale ?? 1;
-    const [r, g, b, a] = parseColor(options.color ?? '#6c9f5d');
+    const [r, g, b, a] = parseColor(options.fill ?? '#6c9f5d');
     this.color = [r, g, b, a * resolveOpacity(options)];
     this.source = new TileSource({
       maxCacheSize: 128,
@@ -90,7 +90,7 @@ export class TerrainTileLayer implements Layer {
     if (!this.context) return;
     const mercator = viewport instanceof WebMercatorViewport ? viewport : null;
     // The imagery has 256 px per tile, while the camera zoom uses a 512 px world.
-    const tiles = mercator ? visibleTiles(mercator, this.options.maxZoom ?? 15, true, 96, 1) : [];
+    const tiles = mercator ? visibleTiles(mercator, this.options.maxTileZoom ?? 15, true, 96, 1) : [];
     const key = tiles.map(tileId).join('|');
     if (key !== this.tileKey) this.updateRequests(tiles, key, mercator?.centerWorld);
     if (!mercator) return;

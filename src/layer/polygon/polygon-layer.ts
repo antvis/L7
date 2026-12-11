@@ -62,17 +62,17 @@ void main(void) {
 
 export interface PolygonOptions extends FeatureStyleOptions {
   /** 十六进制颜色或 RGBA 0-1 元组；支持按要素映射 */
-  getFillColor?: AccessorValue<ColorValue>;
+  fill?: AccessorValue<ColorValue>;
   /** 平面轮廓宽度，单位为 CSS 像素。 */
-  getStrokeWidth?: AccessorValue<number>;
-  getStrokeColor?: AccessorValue<ColorValue>;
+  strokeWidth?: AccessorValue<number>;
+  stroke?: AccessorValue<ColorValue>;
   /** 重复填充图案的图片 URL。 */
-  fillPattern?: string;
+  fillPatternUrl?: string;
   /** 图案的 CSS 像素宽高。默认使用图片本身的尺寸。 */
-  patternSize?: ScreenPair;
+  fillPatternSize?: ScreenPair;
   /** 挤出高度（米）；提供该配置时默认开启挤出。 */
-  getElevation?: AccessorValue<number>;
-  /** 是否生成顶面与侧墙；默认在配置 getElevation 时开启。 */
+  heightMeters?: AccessorValue<number>;
+  /** 是否生成顶面与侧墙；默认在配置 heightMeters 时开启。 */
   extruded?: boolean;
 }
 
@@ -107,16 +107,16 @@ export class PolygonLayer implements Layer {
     this.onHover = options.onHover;
     this.onClick = options.onClick;
     this.polygons = readPolygons(data);
-    this.extruded = options.extruded ?? options.getElevation !== undefined;
+    this.extruded = options.extruded ?? options.heightMeters !== undefined;
     const opacity = resolveOpacity(options);
-    this.patternUrl = this.extruded ? undefined : options.fillPattern;
-    this.patternSize = options.patternSize;
-    this.styles = new FeatureStyles(data, options.getFeatureId, resolveColors(data,
-      options.getFillColor ?? (this.patternUrl ? '#ffffff' : '#1890ff'), opacity), opacity);
-    this.elevations = resolveFloats(data, options.getElevation ?? 0);
-    if (!this.extruded && options.getStrokeWidth !== undefined) {
-      const widths = resolveFloats(data, options.getStrokeWidth);
-      const colors = resolveAccessor(data, options.getStrokeColor ?? '#000000');
+    this.patternUrl = this.extruded ? undefined : options.fillPatternUrl;
+    this.patternSize = options.fillPatternSize;
+    this.styles = new FeatureStyles(data, options.featureId, resolveColors(data,
+      options.fill ?? (this.patternUrl ? '#ffffff' : '#1890ff'), opacity), opacity);
+    this.elevations = resolveFloats(data, options.heightMeters ?? 0);
+    if (!this.extruded && options.strokeWidth !== undefined) {
+      const widths = resolveFloats(data, options.strokeWidth);
+      const colors = resolveAccessor(data, options.stroke ?? '#000000');
       const outlineData = tableFromGeoJSON({
         type: 'FeatureCollection',
         features: this.polygons.map((polygon, index) => ({
@@ -126,8 +126,8 @@ export class PolygonLayer implements Layer {
       });
       this.outline = new LineLayer(outlineData, {
         id: this.id + '-outline', opacity,
-        getWidth: (_, index) => widths[index],
-        getColor: (_, index) => colors[index],
+        strokeWidth: (_, index) => widths[index],
+        stroke: (_, index) => colors[index],
       });
     }
   }
@@ -220,7 +220,7 @@ export class PolygonLayer implements Layer {
   }
 
   setFeatureStates(updates: ReadonlyMap<FeatureId, FeatureState | null>): void {
-    this.styles.set(updates);
+    this.styles.set(updates, 'fill');
     this.outline?.setFeatureStates(new Map([...updates].map(([id, state]) =>
       [id, state?.visible === false ? { visible: false } : null],
     )));

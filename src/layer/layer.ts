@@ -55,12 +55,13 @@ export interface PickableLayerOptions extends BaseLayerOptions {
 
 export interface FeatureStyleOptions extends PickableLayerOptions {
   /** 默认使用 GeoJSON feature.id，缺失时使用行号。相同 ID 的要素共享状态。 */
-  getFeatureId?: AccessorValue<FeatureId>;
+  featureId?: AccessorValue<FeatureId>;
 }
 
 export interface FeatureState {
   visible?: boolean;
-  color?: ColorValue;
+  fill?: ColorValue;
+  stroke?: ColorValue;
 }
 
 /** @deprecated 使用 BaseLayerOptions 或 PickableLayerOptions。 */

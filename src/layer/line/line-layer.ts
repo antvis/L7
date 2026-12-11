@@ -146,15 +146,15 @@ void main(void) {
 
 export interface LineOptions extends FeatureStyleOptions {
   /** 线宽（px），默认 1；支持按要素映射 */
-  getWidth?: AccessorValue<number>;
+  strokeWidth?: AccessorValue<number>;
   /** 十六进制颜色或 RGBA 0-1 元组；支持按要素映射 */
-  getColor?: AccessorValue<ColorValue>;
+  stroke?: AccessorValue<ColorValue>;
   /** 虚线 [线段长度, 间隔长度]，单位为 CSS 像素。null 或省略表示实线。 */
-  getDashArray?: AccessorValue<ScreenPair | null>;
+  strokeDasharray?: AccessorValue<ScreenPair | null>;
   /** 路径端点样式，默认 butt。 */
-  lineCap?: LineCap;
+  strokeLinecap?: LineCap;
   /** 路径折角样式，默认 miter。 */
-  lineJoin?: LineJoin;
+  strokeLinejoin?: LineJoin;
   /** 类式 API 的路径插值方式；配置式 API 使用独立的 type: 'arc'。 */
   curve?: 'linear' | 'great-circle';
 }
@@ -192,8 +192,8 @@ export class LineLayer implements Layer {
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
-    this.cap = options.lineCap ?? 'butt';
-    this.join = options.lineJoin ?? 'miter';
+    this.cap = options.strokeLinecap ?? 'butt';
+    this.join = options.strokeLinejoin ?? 'miter';
     const paths = readPaths(data);
     this.greatCircle = options.curve === 'great-circle';
     this.sourcePaths = paths.map((feature) => feature.map((path) => {
@@ -202,16 +202,16 @@ export class LineLayer implements Layer {
       return this.greatCircle ? densifyPath(distinct) : distinct;
     }));
     this.paths = this.sourcePaths;
-    this.widths = resolveFloats(data, options.getWidth ?? 1);
+    this.widths = resolveFloats(data, options.strokeWidth ?? 1);
     const opacity = resolveOpacity(options);
-    this.styles = new FeatureStyles(data, options.getFeatureId, resolveColors(data, options.getColor ?? '#1890ff', opacity), opacity);
+    this.styles = new FeatureStyles(data, options.featureId, resolveColors(data, options.stroke ?? '#1890ff', opacity), opacity);
 
-    if (options.getDashArray) {
-      this.dashArrays = resolveAccessor(data, options.getDashArray).map((pattern) => {
+    if (options.strokeDasharray) {
+      this.dashArrays = resolveAccessor(data, options.strokeDasharray).map((pattern) => {
         if (pattern == null) return null;
         const [dash, gap] = pattern;
         if (!(dash > 0 && gap > 0 && Number.isFinite(dash + gap))) {
-          throw new RangeError('getDashArray requires two positive finite lengths');
+          throw new RangeError('strokeDasharray requires two positive finite lengths');
         }
         return [dash, gap];
       });
@@ -365,7 +365,7 @@ export class LineLayer implements Layer {
   }
 
   setFeatureStates(updates: ReadonlyMap<FeatureId, FeatureState | null>): void {
-    this.styles.set(updates);
+    this.styles.set(updates, 'stroke');
     this.invalidate?.();
   }
 

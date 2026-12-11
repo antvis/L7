@@ -27,6 +27,6 @@ await map.addLayer({
   id: 'point',
   type: 'point',
   data: largeCities,
-  getRadius: 6,
-  getFillColor: '#ff9c6b',
+  radius: 6,
+  fill: '#ff9c6b',
 });

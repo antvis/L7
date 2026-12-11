@@ -30,7 +30,7 @@ export function createGridCase(): VisualCase {
       type: 'grid',
       data: { type: 'FeatureCollection', features },
       cellSizeMeters: 100_000,
-      getFillColor: {
+      fill: {
         field: 'count',
         scale: {
           type: 'sqrt',

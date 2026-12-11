@@ -53,9 +53,9 @@ void main(void) {
 
 export interface MaskOptions extends BaseLayerOptions {
   /** 暗幕颜色（含透明度），默认 #00000080 */
-  color?: ColorValue;
+  overlayColor?: ColorValue;
   /** 开启裁剪时指定目标图层 id；不配置时保持暗幕聚光模式。 */
-  targetIds?: string[];
+  targetLayerIds?: string[];
   /** 保留目标图层在多边形内部或外部的部分，默认 inside。 */
   clipMode?: 'inside' | 'outside';
 }
@@ -90,14 +90,14 @@ export class MaskLayer implements Layer {
       throw new Error('[l7] mask 图层需要至少一个 Polygon 要素');
     }
     this.polygons = polygons[0] ?? [];
-    this.veil = parseColor(options.color ?? '#00000080');
+    this.veil = parseColor(options.overlayColor ?? '#00000080');
     const opacity = resolveOpacity(options);
     this.veil[3] *= opacity;
-    if (options.targetIds) {
-      if (options.targetIds.length === 0 || options.targetIds.some((id) => id.trim().length === 0)) {
-        throw new Error('[l7] mask.targetIds 需要至少一个非空图层 id');
+    if (options.targetLayerIds) {
+      if (options.targetLayerIds.length === 0 || options.targetLayerIds.some((id) => id.trim().length === 0)) {
+        throw new Error('[l7] mask.targetLayerIds 需要至少一个非空图层 id');
       }
-      this.maskTargets = [...new Set(options.targetIds)];
+      this.maskTargets = [...new Set(options.targetLayerIds)];
       this.maskMode = options.clipMode ?? 'inside';
     }
   }

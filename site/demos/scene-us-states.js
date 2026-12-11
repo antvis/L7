@@ -43,7 +43,7 @@ await map.addLayer({
   id: 'states',
   type: 'polygon',
   data: { type: 'FeatureCollection', features },
-  getFillColor: { field: 'color' },
+  fill: { field: 'color' },
   opacity: 0.64,
   onClick: ({ x, y, properties }) => {
     const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);
@@ -63,8 +63,8 @@ await map.addLayer({
       geometry: { type: 'MultiLineString', coordinates: geometry.coordinates.flat() },
     })),
   },
-  getColor: '#567482',
-  getWidth: 0.9,
+  stroke: '#567482',
+  strokeWidth: 0.9,
 });
 
 const legend = document.createElement('div');

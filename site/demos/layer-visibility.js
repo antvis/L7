@@ -22,15 +22,15 @@ await map.addLayer({
   id: 'rivers',
   type: 'line',
   data: '/example-data/rivers.geojson',
-  getColor: '#237eac',
-  getWidth: 2.4,
+  stroke: '#237eac',
+  strokeWidth: 2.4,
 });
 
 await map.addLayer({
   id: 'lakes',
   type: 'polygon',
   data: '/example-data/lakes.geojson',
-  getFillColor: '#58a5c7',
+  fill: '#58a5c7',
 });
 
 const buttons = ['rivers', 'lakes'].map((id) => {

@@ -26,8 +26,8 @@ await map.addLayer({
   id: 'river-halo',
   type: 'point',
   data: points,
-  getRadius: 2.2,
-  getFillColor: '#1fb6d0',
+  radius: 2.2,
+  fill: '#1fb6d0',
   opacity: 0.07,
 });
 
@@ -35,7 +35,7 @@ await map.addLayer({
   id: 'river-points',
   type: 'point',
   data: points,
-  getRadius: 0.68,
-  getFillColor: '#87fae7',
+  radius: 0.68,
+  fill: '#87fae7',
   opacity: 0.39,
 });

@@ -22,8 +22,8 @@ export function createArcCase(): VisualCase {
           properties: { color },
         })),
       },
-      getWidth: 4,
-      getColor: { field: 'color' },
+      strokeWidth: 4,
+      stroke: { field: 'color' },
     }],
   };
 }

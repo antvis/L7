@@ -26,13 +26,13 @@ import { ResourceTracker } from '../utils/resource-tracker';
 export interface PointOptions extends PickableLayerOptions {
   shape?: 'circle' | 'square' | 'diamond';
   /** 点半径（CSS px），默认 5；支持常量、accessor 或可序列化 ChannelSpec。 */
-  getRadius?: AccessorValue<number>;
+  radius?: AccessorValue<number>;
   /** #rgb/#rrggbb/#rrggbbaa 或 RGBA 0-1 元组；支持 accessor / ChannelSpec。 */
-  getFillColor?: AccessorValue<ColorValue>;
+  fill?: AccessorValue<ColorValue>;
   /** 向内绘制的描边宽度（CSS px），默认 0。 */
-  getStrokeWidth?: AccessorValue<number>;
+  strokeWidth?: AccessorValue<number>;
   /** 描边颜色，默认黑色。 */
-  getStrokeColor?: AccessorValue<ColorValue>;
+  stroke?: AccessorValue<ColorValue>;
 }
 
 /** 点图层：GeoArrow Point → gl.POINTS，尺寸/颜色支持逐要素映射。 */
@@ -56,20 +56,20 @@ export class PointLayer implements Layer {
     this.data = data;
     this.shape = options.shape ?? 'circle';
     this.positions = extractPositions(data);
-    const radii = resolveFloats(data, options.getRadius ?? 5);
+    const radii = resolveFloats(data, options.radius ?? 5);
     for (let index = 0; index < radii.length; index++) {
       radii[index] = radii[index] * 2;
     }
     this.sizes = radii;
     this.colors = resolveColors(
       data,
-      options.getFillColor ?? '#3873d9',
+      options.fill ?? '#3873d9',
       resolveOpacity(options),
     );
-    if (options.getStrokeWidth !== undefined) {
+    if (options.strokeWidth !== undefined) {
       this.stroke = {
-        widths: resolveFloats(data, options.getStrokeWidth),
-        colors: resolveColors(data, options.getStrokeColor ?? '#000000', resolveOpacity(options)),
+        widths: resolveFloats(data, options.strokeWidth),
+        colors: resolveColors(data, options.stroke ?? '#000000', resolveOpacity(options)),
       };
     }
     this.visible = resolveVisible(options);

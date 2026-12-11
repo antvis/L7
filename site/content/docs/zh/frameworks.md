@@ -33,8 +33,8 @@ export function WestLakeMap() {
           geometry: { type: 'Point', coordinates },
         }],
       },
-      getRadius: 10,
-      getFillColor: '#1677ff',
+      radius: 10,
+      fill: '#1677ff',
     }).catch((error) => {
       if (!disposed) console.error(error);
     });
@@ -78,8 +78,8 @@ onMounted(() => {
         geometry: { type: 'Point', coordinates },
       }],
     },
-    getRadius: 10,
-    getFillColor: '#1677ff',
+    radius: 10,
+    fill: '#1677ff',
   }).catch((error) => {
     if (map) console.error(error);
   });

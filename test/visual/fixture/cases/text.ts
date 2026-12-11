@@ -23,9 +23,9 @@ export function createTextCase(): VisualCase {
           properties: { name },
         })),
       },
-      getText: { field: 'name', fallback: '' },
-      getSize: 18,
-      getColor: '#0f766e',
+      text: { field: 'name', fallback: '' },
+      fontSize: 18,
+      fill: '#0f766e',
       fontWeight: '700',
     }],
   };

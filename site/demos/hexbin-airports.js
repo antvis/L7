@@ -21,7 +21,7 @@ await map.addLayer({
   type: 'hexagon',
   data: '/example-data/airports.geojson',
   radiusMeters: 92_000,
-  getFillColor: {
+  fill: {
     field: 'count',
     scale: {
       type: 'threshold',

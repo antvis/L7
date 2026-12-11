@@ -92,23 +92,23 @@ void main(void) {
 
 export interface TextOptions extends PickableLayerOptions {
   /** 文本内容；支持按要素映射 */
-  getText: AccessorValue<string>;
+  text: AccessorValue<string>;
   /** 字号（px），默认 14；支持按要素映射 */
-  getSize?: AccessorValue<number>;
+  fontSize?: AccessorValue<number>;
   /** 字体族，默认 sans-serif */
   fontFamily?: string;
   /** 字重，默认 normal */
   fontWeight?: string;
   /** 十六进制颜色或 RGBA 0-1 元组，默认 #333333；支持按要素映射 */
-  getColor?: AccessorValue<ColorValue>;
+  fill?: AccessorValue<ColorValue>;
   /** 描边颜色（halo，深色描边保证文字在影像/热力背景上可读），默认无描边；v1 图层级常量 */
-  outlineColor?: ColorValue;
+  haloColor?: ColorValue;
   /** 归一化锚点 [x, y]，从左上角 [0, 0] 到右下角 [1, 1]，默认居中。 */
-  getAnchor?: AccessorValue<ScreenPair>;
+  anchor?: AccessorValue<ScreenPair>;
   /** CSS 像素偏移 [x, y]，向右和向下为正。 */
-  getOffset?: AccessorValue<ScreenPair>;
+  offset?: AccessorValue<ScreenPair>;
   /** CSS 像素最大行宽。默认只处理显式换行。 */
-  maxWidth?: number;
+  wrapWidth?: number;
   /** 多行基线间距相对字号的倍数。 */
   lineHeight?: number;
   /** point 使用点锚点；line 在 LineString / MultiLineString 上沿路径排布单行文字。 */
@@ -119,7 +119,7 @@ export interface TextOptions extends PickableLayerOptions {
   /** 默认锚点发生碰撞时按顺序尝试的其他锚点。 */
   anchorCandidates?: readonly ScreenPair[];
   /** 避让优先级，较大的值优先。同优先级按数据顺序。 */
-  getPriority?: AccessorValue<number>;
+  collisionPriority?: AccessorValue<number>;
 }
 
 /** 文字图层：tiny-sdf 生成 SDF 图集，逐字符屏幕空间 quad（deck.gl TextLayer 同款方案）。 */
@@ -174,26 +174,26 @@ export class TextLayer implements Layer {
     this.onClick = options.onClick;
     this.fontFamily = options.fontFamily ?? 'sans-serif';
     this.fontWeight = options.fontWeight ?? 'normal';
-    this.texts = resolveAccessor<string>(data, options.getText);
+    this.texts = resolveAccessor<string>(data, options.text);
     if (this.texts.some((text) => typeof text !== 'string')) {
-      throw new Error('[l7] text.getText 只能产生字符串');
+      throw new Error('[l7] text.text 只能产生字符串');
     }
     this.paths = options.placement === 'line' ? readPaths(data) : undefined;
     this.positions = this.paths ? new Float32Array(data.length * 2) : extractPositions(data);
     this.pathWidths = new Float32Array(this.paths ? data.length : 0);
     if (this.paths) this.texts = this.texts.map((text) => text.replace(/[\r\n]+/g, ' '));
-    this.sizes = resolveFloats(data, options.getSize ?? 14);
-    this.colors = resolveColors(data, options.getColor ?? '#333333', resolveOpacity(options));
-    this.anchors = resolveAccessor<ScreenPair>(data, options.getAnchor ?? [0.5, 0.5]);
-    this.offsets = resolveAccessor<ScreenPair>(data, options.getOffset ?? [0, 0]);
-    this.maxWidth = options.maxWidth ?? Infinity;
+    this.sizes = resolveFloats(data, options.fontSize ?? 14);
+    this.colors = resolveColors(data, options.fill ?? '#333333', resolveOpacity(options));
+    this.anchors = resolveAccessor<ScreenPair>(data, options.anchor ?? [0.5, 0.5]);
+    this.offsets = resolveAccessor<ScreenPair>(data, options.offset ?? [0, 0]);
+    this.maxWidth = options.wrapWidth ?? Infinity;
     this.lineHeight = options.lineHeight ?? 1.2;
     this.anchorCandidates = this.paths ? undefined : options.anchorCandidates;
     this.collisionGroup = options.collisionGroup;
     const collision = options.collision || this.collisionGroup !== undefined || this.anchorCandidates?.length;
     this.glyphOffsets = new Uint32Array(collision || this.paths ? data.length + 1 : 0);
     if (collision) {
-      const priority = resolveFloats(data, options.getPriority ?? 0);
+      const priority = resolveFloats(data, options.collisionPriority ?? 0);
       this.collisionOrder = Array.from(priority.keys()).sort((a, b) => priority[b] - priority[a]);
       if (this.collisionGroup !== undefined || this.anchorCandidates?.length) {
         this.getCollisionSymbols = (viewport) => {
@@ -207,7 +207,7 @@ export class TextLayer implements Layer {
         };
       }
     }
-    this.outline = parseColor(options.outlineColor ?? '#00000000');
+    this.outline = parseColor(options.haloColor ?? '#00000000');
     // 文本涉及的全部字符（图集按需生成）
     this.charSet = [...new Set(this.texts.join('').replace(/[\r\n]/g, ''))];
   }

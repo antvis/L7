@@ -37,7 +37,7 @@ describe('IconLayer', () => {
   });
 
   it('纹理与图标布局准备前不会拾取', () => {
-    const layer = new IconLayer(data, { iconUrl: 'x', getSize: 12 });
+    const layer = new IconLayer(data, { iconUrl: 'x', height: 12 });
     expect(layer.pick([100, 0], identityViewport)).toBeNull();
     expect(layer.pick([100, 10], identityViewport)).toBeNull();
   });
@@ -64,15 +64,15 @@ describe('IconLayer', () => {
     expect(Array.from(frames.layouts.slice(3, 6))).toEqual([2, 0.5, 0.5]);
   });
 
-  it('iconAtlas 必须提供 iconMapping', () => {
-    expect(() => new IconLayer(data, { iconAtlas: 'x' })).toThrow('iconMapping');
+  it('iconAtlasUrl 必须提供 iconMapping', () => {
+    expect(() => new IconLayer(data, { iconAtlasUrl: 'x' })).toThrow('iconMapping');
   });
 
   it('以旋转、偏移后的真实边界避让，隐藏的图标不可拾取', async () => {
     const device = new NullDevice({});
     const layer = new IconLayer(data, {
-      iconUrl: 'test.png', getSize: 16, getRotation: 90, getOffset: [0, 30], getAnchor: [0, 0],
-      collisionGroup: 'icons', getPriority: (_, index) => 3 - index,
+      iconUrl: 'test.png', height: 16, rotation: 90, offset: [0, 30], anchor: [0, 0],
+      collisionGroup: 'icons', collisionPriority: (_, index) => 3 - index,
     });
 
     try {

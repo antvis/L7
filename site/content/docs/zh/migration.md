@@ -8,7 +8,7 @@
 | --- | --- |
 | `new Scene({ id, map })` | `new Map({ container, map })`，参见[快速开始](/documentation/quickstart/)。 |
 | `scene.on('loaded', callback)` | 等待 `map.ready` 再操作相机。`map.addLayer` 和 `map.addComponent` 会等待地图初始化。 |
-| `new PointLayer().source(...).shape(...).size(...).color(...)` | `await map.addLayer({ id, type: 'point', data, getRadius, getFillColor })`。不同几何和样式看[图层总览](/documentation/layers/)。 |
+| `new PointLayer().source(...).shape(...).size(...).color(...)` | `await map.addLayer({ id, type: 'point', data, radius, fill })`。不同几何和样式看[图层总览](/documentation/layers/)。 |
 | `source(data, { parser: ... })` | 按[数据指南](/documentation/data/)先准备输入。CSV 和普通 JSON 行可先转换为 GeoJSON。 |
 | `layer.setData(...)`、`layer.hide()`、`layer.show()` | 配置式图层通过 ID 调用 `map.setData(id, data)` 或 `map.updateLayer(id, { visible })`。 |
 | `layer.on('click', handler)` | 用 `onClick` 和 `onHover` 配置[拾取交互](/documentation/advanced/picking/)。 |
@@ -21,7 +21,7 @@
 import { Map } from '@antv/l7';
 
 const map = new Map({ container: 'map' });
-await map.addLayer({ id: 'places', type: 'point', data: points, getRadius: 5 });
+await map.addLayer({ id: 'places', type: 'point', data: points, radius: 5 });
 ```
 
 ## 上线前核对

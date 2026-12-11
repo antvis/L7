@@ -27,16 +27,16 @@ await map.addLayer({
   id: 'point',
   type: 'point',
   data: table,
-  getRadius: 8,
-  getFillColor: '#db7f50',
+  radius: 8,
+  fill: '#db7f50',
 });
 
 await map.addLayer({
   id: 'text',
   type: 'text',
   data: table,
-  getText: { field: 'name' },
-  getSize: 13,
-  getColor: '#fff2c9',
-  outlineColor: '#39252b',
+  text: { field: 'name' },
+  fontSize: 13,
+  fill: '#fff2c9',
+  haloColor: '#39252b',
 });

@@ -20,8 +20,8 @@ await map.addLayer({
   id: 'point',
   type: 'point',
   data: '/example-data/cities.geojson',
-  getRadius: 4,
-  getFillColor: '#8be8d5',
+  radius: 4,
+  fill: '#8be8d5',
 });
 
 await map.addComponent({

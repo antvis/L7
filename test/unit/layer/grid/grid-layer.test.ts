@@ -22,7 +22,7 @@ const data = tableFromGeoJSON({
 
 describe('GridLayer', () => {
   it('同格点聚合：count / weightSum 统计正确', () => {
-    const layer = new GridLayer(data, { getWeight: 2 });
+    const layer = new GridLayer(data, { weight: 2 });
     expect(layer.getFeatureProperties(0)).toEqual({ count: 10, weightSum: 20 });
   });
 
@@ -35,7 +35,7 @@ describe('GridLayer', () => {
   it('颜色 accessor 收到单元格统计', () => {
     const seen: number[] = [];
     new GridLayer(data, {
-      getFillColor: (d) => {
+      fill: (d) => {
         seen.push((d.properties as { count: number }).count);
         return '#fff';
       },
