@@ -9,6 +9,8 @@ import { createHexagonCase } from './hexagon';
 import { createIconCase } from './icon';
 import { createLineCase } from './line';
 import { createMaskCase } from './mask';
+import { createMaskOutsideCase } from './mask-outside';
+import { createMaskSpotlightCase } from './mask-spotlight';
 import { createModelCase } from './model';
 import { createPolygonCase } from './polygon';
 import { createTerrainCase } from './terrain';
@@ -16,49 +18,29 @@ import { createTextCase } from './text';
 import { createTripsCase } from './trips';
 import type { VisualCase } from './types';
 
-export const visualCaseNames = [
-  'line',
-  'polygon',
-  'arc',
-  'heatmap',
-  'grid',
-  'hexagon',
-  'cluster',
-  'bitmap',
-  'icon',
-  'text',
-  'mask',
-  'mask-outside',
-  'mask-spotlight',
-  'cog',
-  'trips',
-  'column',
-  'terrain',
-  'model',
-] as const;
-
-export type VisualCaseName = (typeof visualCaseNames)[number];
-
-const cases: Record<VisualCaseName, () => VisualCase> = {
-  arc: createArcCase,
-  bitmap: createBitmapCase,
-  cluster: createClusterCase,
-  cog: createCogCase,
-  column: createColumnCase,
-  grid: createGridCase,
-  heatmap: createHeatmapCase,
-  hexagon: createHexagonCase,
-  icon: createIconCase,
+const cases = {
   line: createLineCase,
-  mask: createMaskCase,
-  'mask-outside': () => createMaskCase('outside'),
-  'mask-spotlight': () => createMaskCase('spotlight'),
-  model: createModelCase,
   polygon: createPolygonCase,
-  terrain: createTerrainCase,
+  arc: createArcCase,
+  heatmap: createHeatmapCase,
+  grid: createGridCase,
+  hexagon: createHexagonCase,
+  cluster: createClusterCase,
+  bitmap: createBitmapCase,
+  icon: createIconCase,
   text: createTextCase,
+  mask: createMaskCase,
+  'mask-outside': createMaskOutsideCase,
+  'mask-spotlight': createMaskSpotlightCase,
+  cog: createCogCase,
   trips: createTripsCase,
+  column: createColumnCase,
+  terrain: createTerrainCase,
+  model: createModelCase,
 };
+
+export type VisualCaseName = keyof typeof cases;
+export const visualCaseNames = Object.keys(cases) as VisualCaseName[];
 
 export function createVisualCase(name: VisualCaseName): VisualCase {
   return cases[name]();
