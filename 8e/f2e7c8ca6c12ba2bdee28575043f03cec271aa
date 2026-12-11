@@ -1,0 +1,24 @@
+site/demos/utils/index.ts
+  s_69df91ea5a4fd1::t_480f278d9c40c7 153,156,163-174,187,189,192
+site/demos/scene-administrative-divisions.ts
+  s_69df91ea5a4fd1::t_480f278d9c40c7 235
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8ef2e7c8ca6c12ba2bdee28575043f03cec271aa",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_480f278d9c40c7": 19
+  }
+}
