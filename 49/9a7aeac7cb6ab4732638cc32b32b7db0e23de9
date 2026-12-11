@@ -1,0 +1,66 @@
+site/content/docs/en/api.md
+  s_ecb6b48c65cc40::t_d4f987f8ac8621 33
+site/content/docs/en/data.md
+  s_ecb6b48c65cc40::t_513173b1a7b58d 26,58,90,94
+site/content/docs/en/faq.md
+  s_ecb6b48c65cc40::t_31601b32a76dc2 18
+site/content/docs/en/layers-vector.md
+  s_ecb6b48c65cc40::t_deefbb35abe9b9 45-46
+site/content/docs/zh/api.md
+  s_ecb6b48c65cc40::t_fb2900a5c5c02d 33
+site/content/docs/zh/data.md
+  s_ecb6b48c65cc40::t_ade387be187273 26,58,90,94
+site/content/docs/zh/faq.md
+  s_ecb6b48c65cc40::t_39fe4d92192f31 18
+site/content/docs/zh/layers-vector.md
+  s_ecb6b48c65cc40::t_18e78dff0e66b9 45-46
+skills/antv-l7/SKILL.md
+  s_ecb6b48c65cc40::t_bb81a7e030a11b 68
+skills/antv-l7/references/layers.md
+  s_ecb6b48c65cc40::t_1522080c496d26 7
+skills/antv-l7/references/map.md
+  s_ecb6b48c65cc40::t_0fe5018d5c29cd 132
+src/layer/column/column-layer.ts
+  s_ecb6b48c65cc40::t_b240215fe3ed88 88
+src/layer/mask/mask-layer.ts
+  s_ecb6b48c65cc40::t_740ad14c0b9dea 89,92,106
+src/layer/point/point-layer.ts
+  s_ecb6b48c65cc40::t_d4909722b3ae62 79,113-114
+src/layer/utils/attributes.ts
+  s_ecb6b48c65cc40::t_17333de01f5e77 291
+src/layer/utils/geometry.ts
+  s_ecb6b48c65cc40::t_f5fd5892760811 37,68,87,89-91
+src/layer/wind/wind-layer.ts
+  s_ecb6b48c65cc40::t_5062102a4c7ad5 112,144-145,153-155,161,166,207-208,230,241,245,251,270,277,281,283-284
+src/source/geojson.ts
+  s_ecb6b48c65cc40::t_8b679f8f9cc302 53
+test/unit/layer/factory.test.ts
+  s_ecb6b48c65cc40::t_086b0567bdc71d 35-44
+test/unit/layer/wind/wind-layer.test.ts
+  s_ecb6b48c65cc40::t_9d7bbe1b3f2ca1 34-37,53
+test/unit/source/geojson.test.ts
+  s_ecb6b48c65cc40::t_28c21aa18f91fb 13-22
+test/visual/examples.test.ts
+  s_ecb6b48c65cc40::t_2da5e912b2abd4 7,464-473,776-823
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "499a7aeac7cb6ab4732638cc32b32b7db0e23de9",
+  "prompts": {},
+  "sessions": {
+    "s_ecb6b48c65cc40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262ae-4c0e-7b00-a3d7-711e74219872",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_2493f9a3bcff0a": 4,
+    "t_3aa2ce656f2fc9": 2,
+    "t_b66c5ff3770156": 2
+  }
+}

@@ -1,0 +1,21 @@
+site/content/docs/en/api-map.md
+  s_ecb6b48c65cc40::t_4c298dd786276e 10,23-38
+site/content/docs/zh/api-map.md
+  s_ecb6b48c65cc40::t_3ff81a429b4fbc 10,23-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5699eb7cdac0fcd2058781f08983e7c52e51018c",
+  "prompts": {},
+  "sessions": {
+    "s_ecb6b48c65cc40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262ae-4c0e-7b00-a3d7-711e74219872",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
