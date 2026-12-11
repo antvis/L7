@@ -20,7 +20,7 @@ await map.addLayer({
   id: 'line',
   type: 'line',
   data: '/example-data/rivers.geojson',
-  getWidth: { field: 'rank', scale: { type: 'threshold', domain: [3, 6], range: [4, 2, 0.9] } },
-  getColor: '#79d4ff',
+  strokeWidth: { field: 'rank', scale: { type: 'threshold', domain: [3, 6], range: [4, 2, 0.9] } },
+  stroke: '#79d4ff',
   opacity: 0.86,
 });

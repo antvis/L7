@@ -24,6 +24,6 @@ await map.addLayer({
   id: 'terrain',
   type: 'terrain',
   data: terrain,
-  color: '#99c5bd',
+  fill: '#99c5bd',
   elevationScale: 1.6,
 });

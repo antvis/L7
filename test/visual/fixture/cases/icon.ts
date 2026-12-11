@@ -41,14 +41,14 @@ export function createIconCase(): VisualCase {
     layers: [{
       id: 'icon',
       type: 'icon',
-      iconAtlas: canvas.toDataURL(),
+      iconAtlasUrl: canvas.toDataURL(),
       iconMapping: {
         capital: { x: 0, y: 0, width: 64, height: 64, anchorX: 32, anchorY: 62 },
         coast: { x: 64, y: 0, width: 64, height: 64, anchorX: 32, anchorY: 62 },
         inland: { x: 128, y: 0, width: 64, height: 64, anchorX: 32, anchorY: 62 },
       },
-      getIcon: { field: 'kind', fallback: 'inland' },
-      getSize: 36,
+      iconKey: { field: 'kind', fallback: 'inland' },
+      height: 36,
       data: {
         type: 'FeatureCollection',
         features: cities.map((coordinates, index) => ({

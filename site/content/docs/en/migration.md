@@ -8,7 +8,7 @@ L7 3.0 uses `Map` to manage the camera, layers, and components. Start by migrati
 | --- | --- |
 | `new Scene({ id, map })` | `new Map({ container, map })`. See the [quick start](/documentation/quickstart/). |
 | `scene.on('loaded', callback)` | Await `map.ready` for camera operations. `map.addLayer` and `map.addComponent` already await initialization. |
-| `new PointLayer().source(...).shape(...).size(...).color(...)` | `await map.addLayer({ id, type: 'point', data, getRadius, getFillColor })`. See the [layer catalog](/documentation/layers/) for other geometries and styles. |
+| `new PointLayer().source(...).shape(...).size(...).color(...)` | `await map.addLayer({ id, type: 'point', data, radius, fill })`. See the [layer catalog](/documentation/layers/) for other geometries and styles. |
 | `source(data, { parser: ... })` | Prepare inputs as described in [the data guide](/documentation/data/). Convert CSV and JSON rows to GeoJSON first. |
 | `layer.setData(...)`, `layer.hide()`, `layer.show()` | For configuration-based layers, use `map.setData(id, data)` or `map.updateLayer(id, { visible })`. |
 | `layer.on('click', handler)` | Use `onClick` and `onHover` for [picking](/documentation/advanced/picking/). |
@@ -21,7 +21,7 @@ Here is the minimal 3.0 version of creating a map and adding points. `points` is
 import { Map } from '@antv/l7';
 
 const map = new Map({ container: 'map' });
-await map.addLayer({ id: 'places', type: 'point', data: points, getRadius: 5 });
+await map.addLayer({ id: 'places', type: 'point', data: points, radius: 5 });
 ```
 
 ## Verify before rolling out

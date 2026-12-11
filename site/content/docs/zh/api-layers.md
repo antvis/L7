@@ -41,7 +41,7 @@ const visible = map.getLayer('places')?.visible;
 浅合并配置，保留 `id` 和 `type`。嵌套字段传入完整的新值。一般先构建新图层，成功后在原位置替换旧实例。只更新 `zIndex`、`minVisibleZoom` 或 `maxVisibleZoom` 时直接更新，配置式和实例式图层都支持。ID 不存在或更新失败时 Promise 拒绝。
 
 ```typescript
-const layer = await map.updateLayer('places', { getRadius: 12 });
+const layer = await map.updateLayer('places', { radius: 12 });
 ```
 
 ### `setData`
@@ -58,11 +58,11 @@ await map.setData('places', '/example-data/cities.geojson');
 
 `map.setFeatureStates(layerId: string, updates: ReadonlyMap<FeatureId, FeatureState | null>): void`
 
-适用于 `polygon`、`line` 和 `arc`。图层使用 `getFeatureId`、GeoJSON `feature.id` 或行号识别要素，按此顺序取值。相同 ID 的要素共享状态。每项更新替换该 ID 的覆盖值，可指定 `color` 和 `visible`，传入 `null` 恢复默认样式。`visible: false` 同时影响渲染和拾取。覆盖值属于当前图层实例，替换数据后可按需重新应用。
+适用于 `polygon`、`line` 和 `arc`。图层使用 `featureId`、GeoJSON `feature.id` 或行号识别要素，按此顺序取值。相同 ID 的要素共享状态。每项更新替换该 ID 的覆盖值，可指定 `visible`，以及面的 `fill` 或线和弧线的 `stroke`。传入 `null` 恢复默认样式。`visible: false` 同时影响渲染和拾取。覆盖值属于当前图层实例，替换数据后可按需重新应用。
 
 ```typescript
 map.setFeatureStates('areas', new Map([
-  ['selected', { color: '#00aaff' }],
+  ['selected', { fill: '#00aaff' }],
   ['excluded', { visible: false }],
 ]));
 ```
@@ -104,7 +104,7 @@ if (pixel) {
 | `minVisibleZoom` | 最低可见级别，包含端点。省略表示无下限。 |
 | `maxVisibleZoom` | 最高可见级别，包含端点。省略表示无上限。 |
 
-绘制、遮罩与拾取使用同一可见范围。瓦片配置中的 `minZoom` 和 `maxZoom` 用于选择瓦片层级。
+绘制、遮罩与拾取使用同一可见范围。瓦片配置中的 `minTileZoom` 和 `maxTileZoom` 用于选择瓦片层级。
 
 ```typescript
 await map.updateLayer('places', { zIndex: 10, minVisibleZoom: 6, maxVisibleZoom: 18 });
@@ -112,10 +112,10 @@ await map.updateLayer('places', { zIndex: 10, minVisibleZoom: 6, maxVisibleZoom:
 
 ### `AccessorValue`
 
-图层的 `getRadius`、`getFillColor` 等字段可接收常量、`({ properties, index }) => value` 函数，或由 `field`、`scale`、`fallback` 组成的 `ChannelSpec`。颜色用十六进制字符串或 0 到 1 的 RGBA 元组。比例尺支持 `identity`、`linear`、`sqrt`、`log`、`quantize`、`threshold`、`ordinal`。详见[数据驱动样式](/documentation/layers/style/)。
+图层的 `radius`、`fill` 等字段可接收常量、`({ properties, index }) => value` 函数，或由 `field`、`scale`、`fallback` 组成的 `ChannelSpec`。颜色用十六进制字符串或 0 到 1 的 RGBA 元组。比例尺支持 `identity`、`linear`、`sqrt`、`log`、`quantize`、`threshold`、`ordinal`。详见[数据驱动样式](/documentation/layers/style/)。
 
 ```typescript
-await map.updateLayer('places', { getRadius: { field: 'radius', fallback: 5 } });
+await map.updateLayer('places', { radius: { field: 'radius', fallback: 5 } });
 ```
 
 ### `LayerSpec`

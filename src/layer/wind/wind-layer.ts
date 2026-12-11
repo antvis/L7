@@ -86,13 +86,13 @@ void main(void) {
 
 export interface WindOptions extends BaseLayerOptions {
   /** 东向风速，单位 m/s；默认读取 properties.u。 */
-  getU?: AccessorValue<number>;
+  u?: AccessorValue<number>;
   /** 北向风速，单位 m/s；默认读取 properties.v。 */
-  getV?: AccessorValue<number>;
+  v?: AccessorValue<number>;
   /** 粒子宽度（CSS px），默认 2。 */
-  getSize?: AccessorValue<number>;
+  strokeWidth?: AccessorValue<number>;
   /** 粒子颜色，默认 #47a3ff。 */
-  getColor?: AccessorValue<ColorValue>;
+  stroke?: AccessorValue<ColorValue>;
   /** 模拟时间倍率，默认 10000；不改变 u/v 的 m/s 单位。 */
   speedFactor?: number;
   /** 粒子尾迹长度（CSS px），默认 12。 */
@@ -133,12 +133,12 @@ export class WindLayer implements Layer {
     this.data = data;
     this.visible = resolveVisible(options);
     const sourcePositions = extractPositions(data);
-    const u = resolveFloats(data, options.getU ?? { field: 'u', fallback: 0 });
-    const v = resolveFloats(data, options.getV ?? { field: 'v', fallback: 0 });
-    const sourceSizes = resolveFloats(data, options.getSize ?? 2);
+    const u = resolveFloats(data, options.u ?? { field: 'u', fallback: 0 });
+    const v = resolveFloats(data, options.v ?? { field: 'v', fallback: 0 });
+    const sourceSizes = resolveFloats(data, options.strokeWidth ?? 2);
     const sourceColors = resolveColors(
       data,
-      options.getColor ?? '#47a3ff',
+      options.stroke ?? '#47a3ff',
       resolveOpacity(options),
     );
     this.field = data.length === 0 ? null : buildWindField(sourcePositions, u, v);

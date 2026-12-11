@@ -9,9 +9,9 @@ export function createMvtCase(): VisualCase {
     map: { ...camera, type: 'none', backgroundColor: '#eff6fa' },
     layers: [{
       id: 'mvt', type: 'mvt', data: `${tile}#{z}/{x}/{y}`,
-      sourceLayer: ['cities', 'rivers', 'lakes'], maxZoom: 0, pickable: true,
-      getPointRadius: 5, getPointColor: '#bf4939',
-      getLineWidth: 2, getLineColor: '#167b98', getFillColor: '#249d9b',
+      sourceLayer: ['cities', 'rivers', 'lakes'], maxTileZoom: 0, pickable: true,
+      pointRadius: 5, pointFill: '#bf4939',
+      lineStrokeWidth: 2, lineStroke: '#167b98', polygonFill: '#249d9b',
     }],
     async afterAdd(map) {
       const paris = map.project([2.373, 48.8647])!;

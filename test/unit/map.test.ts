@@ -125,7 +125,7 @@ describe.sequential('map', () => {
       const container = map.getContainer();
       const { left, top, width, height } = container.getBoundingClientRect();
       container.dispatchEvent(new MouseEvent('mousemove', { clientX: left + width / 2, clientY: top + height / 2 }));
-      const replacement = await map.updateLayer('point', { getRadius: 12 });
+      const replacement = await map.updateLayer('point', { radius: 12 });
       const replaced = replacement !== previous && map.getLayer('point') === replacement;
       map.destroy();
       return { entered, leaveBeforeReplacement, replaced };

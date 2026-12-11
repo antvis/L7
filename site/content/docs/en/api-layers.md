@@ -41,7 +41,7 @@ const visible = map.getLayer('places')?.visible;
 Shallow-merges config while retaining `id` and `type`. Supply complete replacement values for nested fields. It generally builds a new layer, then replaces the old instance in place after success. Display-only updates to `zIndex`, `minVisibleZoom`, and `maxVisibleZoom` update in place for both config-based and custom layers. The Promise rejects if the ID is missing or the update fails.
 
 ```typescript
-const layer = await map.updateLayer('places', { getRadius: 12 });
+const layer = await map.updateLayer('places', { radius: 12 });
 ```
 
 ### `setData`
@@ -58,11 +58,11 @@ await map.setData('places', '/example-data/cities.geojson');
 
 `map.setFeatureStates(layerId: string, updates: ReadonlyMap<FeatureId, FeatureState | null>): void`
 
-Applies to `polygon`, `line`, and `arc` layers. The layer looks up IDs using `getFeatureId`, then the GeoJSON `feature.id`, then the row index. Features with the same ID share state. Each entry replaces the override for its ID and accepts `color` and `visible`. Pass `null` to restore the base style. Hidden features are skipped during rendering and picking. Overrides belong to the current layer instance and can be reapplied after replacing its data.
+Applies to `polygon`, `line`, and `arc` layers. The layer looks up IDs using `featureId`, then the GeoJSON `feature.id`, then the row index. Features with the same ID share state. Each entry replaces the override for its ID and accepts `visible` and either `fill` for a polygon or `stroke` for a line or arc. Pass `null` to restore the base style. Hidden features are skipped during rendering and picking. Overrides belong to the current layer instance and can be reapplied after replacing its data.
 
 ```typescript
 map.setFeatureStates('areas', new Map([
-  ['selected', { color: '#00aaff' }],
+  ['selected', { fill: '#00aaff' }],
   ['excluded', { visible: false }],
 ]));
 ```
@@ -104,7 +104,7 @@ if (pixel) {
 | `minVisibleZoom` | Inclusive minimum zoom. Omit for no lower limit. |
 | `maxVisibleZoom` | Inclusive maximum zoom. Omit for no upper limit. |
 
-Rendering, masks, and picking use the same visible range. Tile options `minZoom` and `maxZoom` control tile selection.
+Rendering, masks, and picking use the same visible range. Tile options `minTileZoom` and `maxTileZoom` control tile selection.
 
 ```typescript
 await map.updateLayer('places', { zIndex: 10, minVisibleZoom: 6, maxVisibleZoom: 18 });
@@ -112,10 +112,10 @@ await map.updateLayer('places', { zIndex: 10, minVisibleZoom: 6, maxVisibleZoom:
 
 ### `AccessorValue`
 
-Fields such as `getRadius` and `getFillColor` accept constants, a `({ properties, index }) => value` function, or a `ChannelSpec` with `field`, `scale`, and `fallback`. Colors are hex strings or RGBA tuples with channels from 0 to 1. Scales include `identity`, `linear`, `sqrt`, `log`, `quantize`, `threshold`, and `ordinal`. See [data-driven styling](/documentation/layers/style/).
+Fields such as `radius` and `fill` accept constants, a `({ properties, index }) => value` function, or a `ChannelSpec` with `field`, `scale`, and `fallback`. Colors are hex strings or RGBA tuples with channels from 0 to 1. Scales include `identity`, `linear`, `sqrt`, `log`, `quantize`, `threshold`, and `ordinal`. See [data-driven styling](/documentation/layers/style/).
 
 ```typescript
-await map.updateLayer('places', { getRadius: { field: 'radius', fallback: 5 } });
+await map.updateLayer('places', { radius: { field: 'radius', fallback: 5 } });
 ```
 
 ### `LayerSpec`

@@ -40,6 +40,6 @@ await map.addLayer({
   id: 'point',
   type: 'point',
   data: { ...data, features },
-  getRadius: 4,
-  getFillColor: '#087882',
+  radius: 4,
+  fill: '#087882',
 });

@@ -17,7 +17,7 @@ await map.addLayer({
   id: 'floor',
   type: 'polygon',
   data: '/example-data/indoor-floor.geojson',
-  getFillColor: { field: 'color' },
+  fill: { field: 'color' },
 });
 
 await map.addComponent({

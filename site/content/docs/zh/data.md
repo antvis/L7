@@ -45,7 +45,7 @@ const points = {
 };
 ```
 
-现在可以用 `getRadius: { field: 'visits' }` 读取数值，或用[样式映射](/documentation/layers/style/)把访问量映射到合适的像素范围。
+现在可以用 `radius: { field: 'visits' }` 读取数值，或用[样式映射](/documentation/layers/style/)把访问量映射到合适的像素范围。
 
 ## 从文件读取和更新
 

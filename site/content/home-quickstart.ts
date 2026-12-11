@@ -15,5 +15,5 @@ await map.addLayer({
       geometry: { type: 'Point', coordinates: [120.2, 30.3] },
     }],
   },
-  getFillColor: '#47d7f4',
+  fill: '#47d7f4',
 });

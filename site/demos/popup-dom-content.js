@@ -20,7 +20,7 @@ await map.addLayer({
   id: 'lakes',
   type: 'polygon',
   data: '/example-data/lakes.geojson',
-  getFillColor: '#5199b8',
+  fill: '#5199b8',
 });
 
 const card = document.createElement('div');

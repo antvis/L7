@@ -52,14 +52,14 @@ await map.addLayer({
   id: 'earthquakes',
   type: 'point',
   data: '/example-data/earthquakes.geojson',
-  getRadius: {
+  radius: {
     field: 'magnitude',
     scale: { type: 'sqrt', domain: [0, 7], range: [2, 14], clamp: true },
   },
-  getFillColor: '#1677ff',
+  fill: '#1677ff',
 });
 
-await map.updateLayer('earthquakes', { getFillColor: '#ea580c' });
+await map.updateLayer('earthquakes', { fill: '#ea580c' });
 ```
 
 一个对象就能看清数据、样式和图层类型；改颜色时也不用重写整段初始化代码。需要保存或分享配置时，可用 JSON 可表达的 [`LayerSpec`](/documentation/advanced/layer-spec/)；点击回调等运行时逻辑仍由应用代码提供。

@@ -28,5 +28,5 @@ await map.addLayer({
   type: 'polygon',
   opacity: 0.76,
   data: islands,
-  getFillColor: '#4bb8a7',
+  fill: '#4bb8a7',
 });

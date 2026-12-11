@@ -16,7 +16,7 @@ export function createPointCloudCase(): VisualCase {
     map: { ...camera, type: 'simple' },
     layers: [{
       id: 'point-cloud', type: 'point-cloud', coordinates: [0, 0],
-      data: { positions, colors }, pointSize: 5, lod: true,
+      data: { positions, colors }, pointDiameter: 5, lod: true,
     }],
   };
 }

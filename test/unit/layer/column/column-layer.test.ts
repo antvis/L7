@@ -17,8 +17,8 @@ describe('ColumnLayer', () => {
     const layer = new ColumnLayer(data, {
       id: 'columns',
       pickable: true,
-      getElevation: { field: 'height' },
-      getRadius: { field: 'radius' },
+      heightMeters: { field: 'height' },
+      halfWidthMeters: { field: 'radius' },
     });
     expect(layer.id).toBe('columns');
     expect(layer.pickable).toBe(true);

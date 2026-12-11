@@ -39,7 +39,7 @@ await map.addLayer({
     type: 'FeatureCollection',
     features: [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [palace] } }],
   },
-  getFillColor: '#e4a43c65',
+  fill: '#e4a43c65',
 });
 await map.addLayer({
   id: 'central-axis',
@@ -51,8 +51,8 @@ await map.addLayer({
       geometry: { type: 'LineString', coordinates: landmarks.map(([, coordinates]) => coordinates) },
     }],
   },
-  getWidth: 4,
-  getColor: '#ad382a',
+  strokeWidth: 4,
+  stroke: '#ad382a',
 });
 await map.addLayer({
   id: 'landmarks',
@@ -63,10 +63,10 @@ await map.addLayer({
       type: 'Feature', properties: { name }, geometry: { type: 'Point', coordinates },
     })),
   },
-  getRadius: 6.5,
-  getFillColor: '#ad382a',
-  getStrokeColor: '#fff4d2',
-  getStrokeWidth: 2.5,
+  radius: 6.5,
+  fill: '#ad382a',
+  stroke: '#fff4d2',
+  strokeWidth: 2.5,
 });
 await map.addLayer({
   id: 'labels',
@@ -78,10 +78,10 @@ await map.addLayer({
       geometry: { type: 'Point', coordinates: [lng + 0.008, lat] },
     })),
   },
-  getText: { field: 'name' },
-  getSize: 15,
+  text: { field: 'name' },
+  fontSize: 15,
   fontWeight: 'bold',
-  getColor: '#6b201a',
-  outlineColor: '#fff8e8',
+  fill: '#6b201a',
+  haloColor: '#fff8e8',
 });
 await map.addComponent({ id: 'zoom', type: 'control', offsetX: -12, offsetY: 12 });

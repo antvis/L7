@@ -31,11 +31,11 @@ export function createPolygonCase(): VisualCase {
           properties: { group: index % 2, elevation: 80_000 + index * 35_000 },
         })),
       },
-      getFillColor: {
+      fill: {
         field: 'group',
         scale: { type: 'ordinal', domain: [0, 1], range: ['#5b8ff9', '#e8684a'] },
       },
-      getElevation: { field: 'elevation' },
+      heightMeters: { field: 'elevation' },
       extruded: true,
       opacity: 0.82,
     }],

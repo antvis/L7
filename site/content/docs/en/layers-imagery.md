@@ -18,8 +18,8 @@ await map.addLayer({
 
 ## Use XYZ tiles
 
-- For raster tiles, `raster-tile` accepts one URL template or an array of templates as `data`. Include `{z}`, `{x}`, and `{y}`. With multiple templates, L7 rotates through them. `minZoom` and `maxZoom` describe the source’s zoom levels, defaulting to 0 through 20. `maxCacheSize` defaults to 128 tiles.
-- For vector tiles, `mvt` takes an MVT PBF URL template as `data`. Optional `sourceLayer` selects one or more layer names within the tile. Style points with `getPointRadius` and `getPointColor`, lines with `getLineWidth` and `getLineColor`, and polygons with `getFillColor`.
+- For raster tiles, `raster-tile` accepts one URL template or an array of templates as `data`. Include `{z}`, `{x}`, and `{y}`. With multiple templates, L7 rotates through them. `minTileZoom` and `maxTileZoom` describe the source’s zoom levels, defaulting to 0 through 20. `maxCacheSize` defaults to 128 tiles.
+- For vector tiles, `mvt` takes an MVT PBF URL template as `data`. Optional `sourceLayer` selects one or more layer names within the tile. Style points with `pointRadius` and `pointFill`, lines with `lineStrokeWidth` and `lineStroke`, and polygons with `polygonFill`.
 
 ```javascript
 await map.addLayer({
@@ -27,8 +27,8 @@ await map.addLayer({
   type: 'mvt',
   data: '/tiles/{z}/{x}/{y}.pbf',
   sourceLayer: 'roads',
-  getLineColor: '#45748b',
-  getLineWidth: 2,
+  lineStroke: '#45748b',
+  lineStrokeWidth: 2,
   onClick: ({ properties }) => console.log(properties),
 });
 ```

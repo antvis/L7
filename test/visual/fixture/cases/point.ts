@@ -14,10 +14,10 @@ export function createPointCase(): VisualCase {
           properties: { size: index % 8, group: index % 3 },
         })),
       },
-      getRadius: { field: 'size', scale: { type: 'linear', domain: [0, 7], range: [5, 19] } },
-      getFillColor: { field: 'group', scale: { type: 'ordinal', domain: [0, 1, 2], range: ['#50d5c9', '#ffd166', '#f6879c'] } },
-      getStrokeWidth: 2,
-      getStrokeColor: '#f4f9ff',
+      radius: { field: 'size', scale: { type: 'linear', domain: [0, 7], range: [5, 19] } },
+      fill: { field: 'group', scale: { type: 'ordinal', domain: [0, 1, 2], range: ['#50d5c9', '#ffd166', '#f6879c'] } },
+      strokeWidth: 2,
+      stroke: '#f4f9ff',
     }],
   };
 }

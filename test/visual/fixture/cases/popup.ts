@@ -5,7 +5,7 @@ export function createPopupCase(): VisualCase {
   return {
     camera: { center: [113, 37], zoom: 4.5 },
     layers: [{
-      id: 'landmarks', type: 'point', getRadius: 8, getFillColor: '#d23c67',
+      id: 'landmarks', type: 'point', radius: 8, fill: '#d23c67',
       data: {
         type: 'FeatureCollection',
         features: landmarks.map((coordinates) => ({ geometry: { type: 'Point', coordinates } })),

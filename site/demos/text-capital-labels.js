@@ -22,8 +22,8 @@ await map.addLayer({
   id: 'text',
   type: 'text',
   data: { ...data, features: data.features.filter(({ properties }) => properties.capital) },
-  getText: { field: 'name' },
-  getSize: 13,
-  getColor: '#f9dbaf',
-  outlineColor: '#233346',
+  text: { field: 'name' },
+  fontSize: 13,
+  fill: '#f9dbaf',
+  haloColor: '#233346',
 });

@@ -19,7 +19,7 @@ const map = new Map({
 const config = {
   id: 'airports',
   type: 'point',
-  getFillColor: {
+  fill: {
     field: 'kind',
     scale: {
       type: 'ordinal',
@@ -27,7 +27,7 @@ const config = {
       range: ['#ffbf69', '#63e7e2'],
     },
   },
-  getRadius: {
+  radius: {
     field: 'kind',
     scale: { type: 'ordinal', domain: ['Major airport', 'Regional airport'], range: [7, 3] },
   },

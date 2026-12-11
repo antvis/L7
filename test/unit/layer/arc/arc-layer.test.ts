@@ -34,7 +34,7 @@ describe('ArcLayer', () => {
   });
 
   it('沿大圆路径拾取', () => {
-    const layer = new ArcLayer(data, { getWidth: 4 });
+    const layer = new ArcLayer(data, { strokeWidth: 4 });
     expect(layer.pick([50, 10], identityViewport)).toBe(0);
     expect(layer.pick([50, 1], identityViewport)).toBeNull();
   });

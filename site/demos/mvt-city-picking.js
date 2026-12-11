@@ -23,10 +23,10 @@ await map.addLayer({
   id: 'mvt',
   type: 'mvt',
   data: tiles,
-  maxZoom: 0,
+  maxTileZoom: 0,
   sourceLayer: 'cities',
-  getPointRadius: 6,
-  getPointColor: '#f6c997',
+  pointRadius: 6,
+  pointFill: '#f6c997',
   onClick: ({ x, y, properties }) => {
     const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);
     if (coordinates)

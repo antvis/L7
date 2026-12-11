@@ -29,7 +29,7 @@ describe('ClusterLayer（supercluster）', () => {
   });
 
   it('簇心可拾取', () => {
-    const layer = new ClusterLayer(data, { getRadius: 10 });
+    const layer = new ClusterLayer(data, { radius: 10 });
     expect(layer.pick([100, 0], identityViewport)).toBe(0);
     expect(layer.pick([115, 0], identityViewport)).toBeNull();
   });
@@ -37,7 +37,7 @@ describe('ClusterLayer（supercluster）', () => {
   it('尺寸/颜色 accessor 收到簇属性', () => {
     const seen = [];
     const layer = new ClusterLayer(data, {
-      getRadius: (d) => {
+      radius: (d) => {
         seen.push(d.properties.pointCount);
         return 10;
       },

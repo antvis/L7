@@ -11,7 +11,7 @@ export function createMaskFixture(mode: 'inside' | 'outside' | 'spotlight'): Vis
   const clipSpotlight: VisualCase['layers'] = mode === 'spotlight' ? [{
     id: 'clip-spotlight',
     type: 'mask',
-    targetIds: ['mask'],
+    targetLayerIds: ['mask'],
     data: {
       type: 'FeatureCollection',
       features: [{
@@ -31,13 +31,13 @@ export function createMaskFixture(mode: 'inside' | 'outside' | 'spotlight'): Vis
         id: 'masked-points',
         type: 'point',
         data: { type: 'FeatureCollection', features: points },
-        getRadius: 7,
-        getFillColor: '#16a34a',
+        radius: 7,
+        fill: '#16a34a',
       },
       {
         id: 'mask',
         type: 'mask',
-        ...(mode === 'spotlight' ? {} : { targetIds: ['masked-points'], clipMode: mode }),
+        ...(mode === 'spotlight' ? {} : { targetLayerIds: ['masked-points'], clipMode: mode }),
         data: {
           type: 'FeatureCollection',
           features: [{

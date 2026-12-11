@@ -18,8 +18,8 @@ await map.addLayer({
 
 ## 使用 XYZ 瓦片
 
-- 栅格瓦片用 `raster-tile`。它的 `data` 接受一个 URL 模板或多个模板组成的数组。模板含 `{z}`、`{x}`、`{y}`。数组会轮流选用模板。`minZoom`、`maxZoom` 描述瓦片源的可用层级，默认 0 至 20。`maxCacheSize` 默认缓存 128 张。
-- 矢量瓦片用 `mvt`。它的 `data` 是 MVT PBF 模板。可选的 `sourceLayer` 是瓦片内的图层名称或名称数组。点、线、面分别使用 `getPointRadius` / `getPointColor`、`getLineWidth` / `getLineColor` 和 `getFillColor`。
+- 栅格瓦片用 `raster-tile`。它的 `data` 接受一个 URL 模板或多个模板组成的数组。模板含 `{z}`、`{x}`、`{y}`。数组会轮流选用模板。`minTileZoom`、`maxTileZoom` 描述瓦片源的可用层级，默认 0 至 20。`maxCacheSize` 默认缓存 128 张。
+- 矢量瓦片用 `mvt`。它的 `data` 是 MVT PBF 模板。可选的 `sourceLayer` 是瓦片内的图层名称或名称数组。点、线、面分别使用 `pointRadius` / `pointFill`、`lineStrokeWidth` / `lineStroke` 和 `polygonFill`。
 
 ```javascript
 await map.addLayer({
@@ -27,8 +27,8 @@ await map.addLayer({
   type: 'mvt',
   data: '/tiles/{z}/{x}/{y}.pbf',
   sourceLayer: 'roads',
-  getLineColor: '#45748b',
-  getLineWidth: 2,
+  lineStroke: '#45748b',
+  lineStrokeWidth: 2,
   onClick: ({ properties }) => console.log(properties),
 });
 ```

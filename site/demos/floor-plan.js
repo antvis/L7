@@ -18,7 +18,7 @@ await map.addLayer({
   id: 'floor',
   type: 'polygon',
   data: floor,
-  getFillColor: { field: 'color' },
+  fill: { field: 'color' },
 });
 
 const labels = floor.features
@@ -36,10 +36,10 @@ await map.addLayer({
   id: 'labels',
   type: 'text',
   data: { type: 'FeatureCollection', features: labels },
-  getText: { field: 'label' },
-  getColor: '#ffffff',
-  outlineColor: '#253648',
-  getSize: 13,
+  text: { field: 'label' },
+  fill: '#ffffff',
+  haloColor: '#253648',
+  fontSize: 13,
 });
 
 await map.addComponent({ id: 'scale', type: 'scale', position: 'bottom-left', offsetX: 12, offsetY: -12 });

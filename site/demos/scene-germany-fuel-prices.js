@@ -62,7 +62,7 @@ function updateReadout() {
 
 await map.addLayer({
   id: 'fuel-prices', type: 'polygon', data: frame(dates[day]), opacity: 0.78,
-  getFillColor: { field: 'difference', scale: { type: 'linear', domain: [-7, 7], range: colors, clamp: true } },
+  fill: { field: 'difference', scale: { type: 'linear', domain: [-7, 7], range: colors, clamp: true } },
   onClick: ({ properties: { postal } }) => {
     selectedArea = selectedArea === postal ? undefined : postal;
     updateReadout();

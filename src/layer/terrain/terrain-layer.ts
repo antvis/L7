@@ -27,7 +27,7 @@ export interface TerrainOptions extends BaseLayerOptions {
   maxSize?: number;
   /** 贴地影像 URL/data URL，或已解码 RGBA 像素。 */
   image?: string | TerrainImageData;
-  color?: ColorValue;
+  fill?: ColorValue;
 }
 
 /** 规则 DEM 地形图层：坡面阴影与可选影像贴地。 */
@@ -50,7 +50,7 @@ export class TerrainLayer implements Layer {
     this.elevationScale = options.elevationScale ?? 1;
     this.maxSize = options.maxSize ?? 128;
     this.image = options.image;
-    const color = parseColor(options.color ?? '#6c9f5d');
+    const color = parseColor(options.fill ?? '#6c9f5d');
     this.color = [color[0], color[1], color[2], color[3] * resolveOpacity(options)];
   }
 

@@ -33,10 +33,10 @@ await map.addLayer({
   id: 'airports',
   type: 'point',
   data: { type: 'FeatureCollection', features },
-  getRadius: ({ properties }) => properties.kind === 'Major airport' ? 5.5 : 3,
-  getFillColor: ({ properties }) => properties.kind === 'Major airport' ? '#ffce83' : '#8bcbd4',
-  getStrokeWidth: ({ properties }) => properties.kind === 'Major airport' ? 1.5 : 1,
-  getStrokeColor: '#172842',
+  radius: ({ properties }) => properties.kind === 'Major airport' ? 5.5 : 3,
+  fill: ({ properties }) => properties.kind === 'Major airport' ? '#ffce83' : '#8bcbd4',
+  strokeWidth: ({ properties }) => properties.kind === 'Major airport' ? 1.5 : 1,
+  stroke: '#172842',
   onClick: ({ featureIndex, properties }) => {
     void map.updateComponent('airport-details', {
       coordinates: features[featureIndex].geometry.coordinates,

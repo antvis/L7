@@ -30,12 +30,12 @@ export function createClusterCase(): VisualCase {
       type: 'cluster',
       data: { type: 'FeatureCollection', features },
       clusterRadiusPixels: 45,
-      getRadius: {
+      radius: {
         field: 'pointCount',
         scale: { type: 'sqrt', domain: [1, 120], range: [8, 30], clamp: true },
         fallback: 8,
       },
-      getFillColor: {
+      fill: {
         field: 'pointCount',
         scale: {
           type: 'sqrt',

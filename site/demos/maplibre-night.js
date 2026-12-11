@@ -39,8 +39,8 @@ await map.addLayer({
       type: 'Feature', properties: { name }, geometry: { type: 'Point', coordinates },
     })),
   },
-  getRadius: 5,
-  getFillColor: '#ffd185',
+  radius: 5,
+  fill: '#ffd185',
   onClick: ({ featureIndex, properties }) => {
     void map.updateComponent('city-name', {
       coordinates: cities[featureIndex][1], content: properties.name, visible: true,

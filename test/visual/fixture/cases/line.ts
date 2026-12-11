@@ -24,11 +24,11 @@ export function createLineCase(): VisualCase {
           properties: { width: index + 1 },
         })),
       },
-      getWidth: {
+      strokeWidth: {
         field: 'width',
         scale: { type: 'linear', domain: [1, 4], range: [2, 7] },
       },
-      getColor: '#333333',
+      stroke: '#333333',
     }],
   };
 }

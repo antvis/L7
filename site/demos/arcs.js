@@ -46,8 +46,8 @@ await map.addLayer({
       geometry: { type: 'LineString', coordinates: [origin, coordinates] },
     })),
   },
-  getColor: { field: 'color' },
-  getWidth: 2.5,
+  stroke: { field: 'color' },
+  strokeWidth: 2.5,
 });
 
 await map.addLayer({
@@ -60,6 +60,6 @@ await map.addLayer({
       geometry: { type: 'Point', coordinates },
     })),
   },
-  getFillColor: '#183c74',
-  getRadius: 4,
+  fill: '#183c74',
+  radius: 4,
 });

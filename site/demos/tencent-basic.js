@@ -44,8 +44,8 @@ const paths = {
     type: 'Feature', properties: { color }, geometry: { type: 'LineString', coordinates },
   })),
 };
-await map.addLayer({ id: 'causeway-outline', type: 'line', data: paths, getWidth: 8, getColor: '#fffdf1' });
-await map.addLayer({ id: 'causeways', type: 'line', data: paths, getWidth: 4.5, getColor: { field: 'color' } });
+await map.addLayer({ id: 'causeway-outline', type: 'line', data: paths, strokeWidth: 8, stroke: '#fffdf1' });
+await map.addLayer({ id: 'causeways', type: 'line', data: paths, strokeWidth: 4.5, stroke: { field: 'color' } });
 await map.addLayer({
   id: 'landmarks',
   type: 'point',
@@ -55,10 +55,10 @@ await map.addLayer({
       type: 'Feature', properties: { name }, geometry: { type: 'Point', coordinates },
     })),
   },
-  getRadius: 5.5,
-  getFillColor: '#146c61',
-  getStrokeColor: '#fffdf1',
-  getStrokeWidth: 2.5,
+  radius: 5.5,
+  fill: '#146c61',
+  stroke: '#fffdf1',
+  strokeWidth: 2.5,
 });
 await map.addLayer({
   id: 'labels',
@@ -69,10 +69,10 @@ await map.addLayer({
       type: 'Feature', properties: { name }, geometry: { type: 'Point', coordinates },
     })),
   },
-  getText: { field: 'name' },
-  getSize: 15,
+  text: { field: 'name' },
+  fontSize: 15,
   fontWeight: 'bold',
-  getColor: '#144e49',
-  outlineColor: '#fffdf1',
+  fill: '#144e49',
+  haloColor: '#fffdf1',
 });
 await map.addComponent({ id: 'zoom', type: 'control', offsetX: -12, offsetY: 12 });

@@ -23,7 +23,7 @@ await map.addLayer({
   type: 'grid',
   data: '/example-data/ports.geojson',
   cellSizeMeters: 125_000,
-  getFillColor: {
+  fill: {
     field: 'count',
     scale: {
       type: 'threshold',

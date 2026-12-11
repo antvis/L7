@@ -28,6 +28,6 @@ await map.addLayer({
     features: data.features.filter(({ properties }) => properties.kind === 'Major airport'),
   },
   iconUrl: '/example-data/airport-icon.png',
-  getSize: 19,
-  getColor: '#a8f6e7',
+  height: 19,
+  tint: '#a8f6e7',
 });

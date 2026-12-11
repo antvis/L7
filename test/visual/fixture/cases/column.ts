@@ -24,9 +24,9 @@ export function createColumnCase(): VisualCase {
           properties: { height, radius, color },
         })),
       },
-      getElevation: { field: 'height' },
-      getRadius: { field: 'radius' },
-      getFillColor: { field: 'color' },
+      heightMeters: { field: 'height' },
+      halfWidthMeters: { field: 'radius' },
+      fill: { field: 'color' },
     }],
   };
 }

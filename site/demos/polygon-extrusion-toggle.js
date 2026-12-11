@@ -22,8 +22,8 @@ await map.addLayer({
   id: 'polygon',
   type: 'polygon',
   data: '/example-data/nyc-buildings.geojson',
-  getElevation: { field: 'height' },
-  getFillColor: '#d29884',
+  heightMeters: { field: 'height' },
+  fill: '#d29884',
 });
 
 await map.addComponent({

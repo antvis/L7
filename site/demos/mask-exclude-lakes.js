@@ -20,14 +20,14 @@ await map.addLayer({
   id: 'point',
   type: 'point',
   data: '/example-data/ports.geojson',
-  getRadius: 6,
-  getFillColor: '#ffc981',
+  radius: 6,
+  fill: '#ffc981',
 });
 
 await map.addLayer({
   id: 'mask',
   type: 'mask',
   data: '/example-data/lakes.geojson',
-  targetIds: ['point'],
+  targetLayerIds: ['point'],
   clipMode: 'outside',
 });

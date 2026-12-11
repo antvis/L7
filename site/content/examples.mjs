@@ -32,14 +32,13 @@ const amapDistrictSources = [
 /** @type {Example[]} */
 export const exampleCatalog = [
   {
-    id: 'scene-administrative-divisions', category: 'scene', size: [960, 596], background: '#ffffff',
-    source: 'ts',
+    id: 'scene-administrative-divisions', category: 'scene', size: [960, 596], background: '#f0eff7',
+    requiresAMap: true,
     topic: { zh: '行政地图', en: 'Administrative maps' },
-    data: { sources: [['民政部全国行政区划信息查询平台', 'https://xzqh.mca.gov.cn/map']] },
-    attribution: '数据来源 <a href="https://xzqh.mca.gov.cn/map" target="_blank" rel="noopener">民政部全国行政区划信息查询平台</a>',
+    data: { sources: amapDistrictSources },
     copy: {
-      zh: ['全国行政区划地图', '双击省份查看县级区划，双击县级区划查看详情。单击地图空白处返回上一级。'],
-      en: ['China administrative divisions', 'Double-click a province to see its county-level divisions, then double-click a division to view it. Click an empty area to go up one level.'],
+      zh: ['全国行政区划地图', '在高德底图上按省级行政区着色，查看中国各省级行政区的边界。'],
+      en: ['China administrative divisions', 'View the boundaries of China’s provincial-level divisions, colored on the AMap basemap.'],
     },
   },
   {

@@ -20,8 +20,8 @@ await map.addLayer({
   id: 'clickable-places',
   type: 'point',
   data: points,
-  getRadius: 9,
-  getFillColor: '#1677ff',
+  radius: 9,
+  fill: '#1677ff',
   onClick: ({ featureIndex, properties }) => {
     const coordinates = points.features[featureIndex].geometry.coordinates;
     void map.updateComponent('details', {

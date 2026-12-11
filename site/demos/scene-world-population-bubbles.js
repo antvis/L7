@@ -15,7 +15,7 @@ await map.addLayer({
   id: 'land',
   type: 'polygon',
   data: '/world-land.geojson',
-  getFillColor: '#1b3340',
+  fill: '#1b3340',
 });
 
 await map.addComponent({
@@ -28,11 +28,11 @@ await map.addLayer({
   id: 'city-population',
   type: 'point',
   data: { type: 'FeatureCollection', features: cities },
-  getRadius: {
+  radius: {
     field: 'population',
     scale: { type: 'sqrt', domain, range: [2.6, 17], clamp: true },
   },
-  getFillColor: {
+  fill: {
     field: 'population',
     scale: { type: 'sqrt', domain, range: ['#34b6b7', '#74dfad', '#cef8d6'], clamp: true },
   },

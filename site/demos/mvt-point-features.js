@@ -23,9 +23,9 @@ await map.addLayer({
   id: 'mvt',
   type: 'mvt',
   data: tiles,
-  maxZoom: 0,
+  maxTileZoom: 0,
 
   sourceLayer: 'cities',
-  getPointRadius: 4,
-  getPointColor: '#e2a5ee',
+  pointRadius: 4,
+  pointFill: '#e2a5ee',
 });

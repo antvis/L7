@@ -25,9 +25,9 @@ export function createTripsCase(): VisualCase {
           },
         })),
       },
-      getColor: { field: 'color' },
-      getWidth: 8,
-      trailLength: 38,
+      stroke: { field: 'color' },
+      strokeWidth: 8,
+      trailDuration: 38,
       currentTime: 45,
     }],
   };

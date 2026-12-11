@@ -20,7 +20,7 @@ await map.addLayer({
   id: 'raster-tile',
   type: 'raster-tile',
   data: '/example-data/world-tile.png' + '#{z}/{x}/{y}',
-  maxZoom: 0,
+  maxTileZoom: 0,
   opacity: 0.52,
 });
 

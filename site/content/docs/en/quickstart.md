@@ -48,7 +48,7 @@ await map.addLayer({
   id: 'places',
   type: 'point',
   data: places,
-  getRadius: 10,
-  getFillColor: '#1677ff',
+  radius: 10,
+  fill: '#1677ff',
 });
 ```

@@ -23,7 +23,7 @@ await map.addLayer({
   type: 'polygon',
   opacity: 0.76,
   data: '/example-data/us-states.geojson',
-  getFillColor: {
+  fill: {
     field: 'density',
     scale: {
       type: 'threshold',

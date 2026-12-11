@@ -32,22 +32,22 @@ export async function mountHeroMap(container: HTMLElement): Promise<void> {
       id: 'hero-land',
       type: 'polygon',
       data: '/world-land.geojson',
-      getFillColor: '#28292a',
+      fill: '#28292a',
     });
     await map.addLayer({
       id: 'hero-routes',
       type: 'arc',
       data: routeData,
-      getColor: '#86cabb',
-      getWidth: 1.1,
+      stroke: '#86cabb',
+      strokeWidth: 1.1,
       opacity: 0.63,
     });
     await map.addLayer({
       id: 'hero-cities',
       type: 'point',
       data: cityData,
-      getFillColor: '#c1f2e4',
-      getRadius: 2.7,
+      fill: '#c1f2e4',
+      radius: 2.7,
     });
     await map.addComponent({
       id: 'hero-control',
