@@ -85,7 +85,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">The <code>map</code> option of <code>Map</code> controls how coordinates are projected, how the view moves, and whether there is a basemap behind your layers.</p>
       <details class="docs-inline-toc">
         <summary>On this page</summary>
-        <nav aria-label="On this page"><a href="#choose-a-view">Choose a view</a><a href="#draw-a-floor-plan-with-planar-coordinates">Draw a floor plan with planar coordinates</a><a href="#keep-a-fixed-longitude-range">Keep a fixed longitude range</a></nav>
+        <nav aria-label="On this page"><a href="#choose-a-view">Choose a view</a><a href="#set-a-background-without-a-basemap">Set a background without a basemap</a><a href="#draw-a-floor-plan-with-planar-coordinates">Draw a floor plan with planar coordinates</a><a href="#keep-a-fixed-longitude-range">Keep a fixed longitude range</a></nav>
       </details>
       <article class="docs-prose"><h2 id="choose-a-view"><a class="docs-heading-link" href="#choose-a-view">Choose a view</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
@@ -122,7 +122,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </tbody></table>
 </div><p>The three built-in views accept <code>center</code>, <code>zoom</code>, <code>bearing</code>, and <code>pitch</code> and support panning and wheel zoom. The default center is <code>[0, 0]</code>. The default zoom is <code>3</code> for <code>none</code> and <code>0</code> for <code>simple</code> and <code>globe</code>.</p>
-<h2 id="draw-a-floor-plan-with-planar-coordinates"><a class="docs-heading-link" href="#draw-a-floor-plan-with-planar-coordinates">Draw a floor plan with planar coordinates</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<h2 id="set-a-background-without-a-basemap"><a class="docs-heading-link" href="#set-a-background-without-a-basemap">Set a background without a basemap</a></h2><p>The <code>none</code> canvas is transparent by default. Set <code>backgroundColor</code> to a hex color or a 0–1 RGBA tuple to fill the canvas and include the color in exported PNGs. Use container CSS for a page-only background; CSS backgrounds are not exported.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, backgroundColor: </span><span style="color:#032F62">'#20242b'</span><span style="color:#24292E"> } });</span></span></code></pre></div><h2 id="draw-a-floor-plan-with-planar-coordinates"><a class="docs-heading-link" href="#draw-a-floor-plan-with-planar-coordinates">Draw a floor plan with planar coordinates</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
@@ -153,6 +154,14 @@ The `map` option of `Map` controls how coordinates are projected, how the view m
 | Custom `CameraProvider` | Synchronize L7 with an existing camera | Set by the provider, with Web Mercator as the default |
 
 The three built-in views accept `center`, `zoom`, `bearing`, and `pitch` and support panning and wheel zoom. The default center is `[0, 0]`. The default zoom is `3` for `none` and `0` for `simple` and `globe`.
+
+## Set a background without a basemap
+
+The `none` canvas is transparent by default. Set `backgroundColor` to a hex color or a 0–1 RGBA tuple to fill the canvas and include the color in exported PNGs. Use container CSS for a page-only background; CSS backgrounds are not exported.
+
+```javascript
+const map = new Map({ container: &#39;map&#39;, map: { type: &#39;none&#39;, backgroundColor: &#39;#20242b&#39; } });
+```
 
 ## Draw a floor plan with planar coordinates
 
@@ -185,7 +194,7 @@ Try the [floor plan](/examples/floor-plan/) and [interactive globe](/examples/gl
     <aside class="docs-toc">
       <nav aria-label="On this page">
         <p><span aria-hidden="true">≡</span> On this page</p>
-        <a href="#choose-a-view">Choose a view</a><a href="#draw-a-floor-plan-with-planar-coordinates">Draw a floor plan with planar coordinates</a><a href="#keep-a-fixed-longitude-range">Keep a fixed longitude range</a>
+        <a href="#choose-a-view">Choose a view</a><a href="#set-a-background-without-a-basemap">Set a background without a basemap</a><a href="#draw-a-floor-plan-with-planar-coordinates">Draw a floor plan with planar coordinates</a><a href="#keep-a-fixed-longitude-range">Keep a fixed longitude range</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
     </aside>

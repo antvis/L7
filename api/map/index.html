@@ -85,7 +85,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">Import <code>Map</code> from <code>@antv/l7</code> to manage a basemap, camera, layers, and components in an existing HTML container.</p>
       <details class="docs-inline-toc">
         <summary>On this page</summary>
-        <nav aria-label="On this page"><a href="#mapoptions">MapOptions</a><a href="#instance-lifecycle">Instance lifecycle</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#export-a-map">Export a map</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#camera-and-coordinates">Camera and coordinates</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-and-tdtstyle">CameraProvider and tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a></nav>
+        <nav aria-label="On this page"><a href="#mapoptions">MapOptions</a><a href="#map-inputs" class="docs-toc-nested">map inputs</a><a href="#api-overview">API overview</a><a href="#instance-lifecycle">Instance lifecycle</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#export-a-map">Export a map</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#camera-and-coordinates">Camera and coordinates</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-and-tdtstyle">CameraProvider and tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a></nav>
       </details>
       <article class="docs-prose"><h2 id="mapoptions"><a class="docs-heading-link" href="#mapoptions">MapOptions</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
@@ -100,7 +100,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td><code>map?: MapInput</code></td>
-<td>A built-in view, basemap factory, external SDK instance, or <code>CameraProvider</code>. Defaults to <code>none</code>.</td>
+<td><a href="#map-inputs">Choose a built-in view or connect an external map or camera</a>.</td>
 </tr>
 </tbody></table>
 </div><p><code>new Map(options)</code> returns the instance synchronously. The page needs a <code>#map</code> element with a height.</p>
@@ -109,8 +109,48 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, center: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E"> },</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>StandaloneBasemap</code> supports <code>none</code>, <code>simple</code>, and <code>globe</code>, with <code>center</code>, <code>zoom</code>, <code>bearing</code>, and <code>pitch</code> options. <code>NoneBasemap</code> also accepts <code>wrapLongitude</code>, which defaults to <code>true</code>. A <code>BasemapFactory</code> receives the container and returns a <code>BasemapInstance</code> synchronously or asynchronously. L7 accepts instances of MapLibre GL, Mapbox GL, AMap, Baidu Maps, Tencent Maps, and Google Maps. See <a href="/documentation/basemaps/providers/">basemap providers</a>.</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="map-inputs"><a class="docs-heading-link" href="#map-inputs"><code>map</code> inputs</a></h3><p>All three built-in views accept <code>center</code> (default <code>[0, 0]</code>), <code>bearing</code>, and <code>pitch</code> (both default <code>0°</code>). The default <code>zoom</code> depends on the view.</p>
 <div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pass as <code>map</code></th>
+<th>Use it for</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{ type: &#39;none&#39; }</code>, or omit <code>map</code></td>
+<td>A Web Mercator view without a basemap. <code>center</code> is <code>[longitude, latitude]</code>.</td>
+<td><code>zoom</code> defaults to <code>3</code>, <code>wrapLongitude</code> to <code>true</code>, and <a href="/documentation/basemaps/#set-a-background-without-a-basemap">canvas <code>backgroundColor</code></a> to transparent.</td>
+</tr>
+<tr>
+<td><code>{ type: &#39;simple&#39; }</code></td>
+<td>A local plane, such as a floor plan. <code>center</code> is <code>[x, y]</code>.</td>
+<td><code>zoom</code> defaults to <code>0</code>.</td>
+</tr>
+<tr>
+<td><code>{ type: &#39;globe&#39; }</code></td>
+<td>A 3D globe. <code>center</code> is <code>[longitude, latitude]</code>.</td>
+<td><code>zoom</code> defaults to <code>0</code>.</td>
+</tr>
+<tr>
+<td>A factory function <code>(container) =&gt; …</code></td>
+<td>Create an external basemap in the L7 container.</td>
+<td>Set options in the SDK constructor and return the map instance or a promise for it.</td>
+</tr>
+<tr>
+<td>An existing SDK map instance</td>
+<td>Overlay L7 on a map that is already mounted.</td>
+<td>Configure it through its SDK. L7 uses the instance’s container.</td>
+</tr>
+<tr>
+<td>A custom <a href="#cameraprovider"><code>CameraProvider</code></a></td>
+<td>Use an application-managed camera.</td>
+<td>Pass the provider as <code>map</code> and set <code>container</code> on <code>new Map(...)</code>.</td>
+</tr>
+</tbody></table>
+</div><p>Supported SDKs include MapLibre GL, Mapbox GL, AMap, Baidu Maps, Tencent Maps, and Google Maps. See <a href="/documentation/basemaps/providers/">basemap setup examples</a>.</p>
+<h2 id="api-overview"><a class="docs-heading-link" href="#api-overview">API overview</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
 <tr>
 <th>API</th>
@@ -219,7 +259,7 @@ Import `Map` from `@antv/l7` to manage a basemap, camera, layers, and components
 | Field | Usage |
 | --- | --- |
 | `container?: string \| HTMLElement` | A container ID or DOM element. Required unless you pass an existing basemap SDK instance. |
-| `map?: MapInput` | A built-in view, basemap factory, external SDK instance, or `CameraProvider`. Defaults to `none`. |
+| `map?: MapInput` | [Choose a built-in view or connect an external map or camera](#map-inputs). |
 
 `new Map(options)` returns the instance synchronously. The page needs a `#map` element with a height.
 
@@ -232,7 +272,22 @@ const map = new Map({
 });
 ```
 
-`StandaloneBasemap` supports `none`, `simple`, and `globe`, with `center`, `zoom`, `bearing`, and `pitch` options. `NoneBasemap` also accepts `wrapLongitude`, which defaults to `true`. A `BasemapFactory` receives the container and returns a `BasemapInstance` synchronously or asynchronously. L7 accepts instances of MapLibre GL, Mapbox GL, AMap, Baidu Maps, Tencent Maps, and Google Maps. See [basemap providers](/documentation/basemaps/providers/).
+### `map` inputs
+
+All three built-in views accept `center` (default `[0, 0]`), `bearing`, and `pitch` (both default `0°`). The default `zoom` depends on the view.
+
+| Pass as `map` | Use it for | Configuration |
+| --- | --- | --- |
+| `{ type: &#39;none&#39; }`, or omit `map` | A Web Mercator view without a basemap. `center` is `[longitude, latitude]`. | `zoom` defaults to `3`, `wrapLongitude` to `true`, and [canvas `backgroundColor`](/documentation/basemaps/#set-a-background-without-a-basemap) to transparent. |
+| `{ type: &#39;simple&#39; }` | A local plane, such as a floor plan. `center` is `[x, y]`. | `zoom` defaults to `0`. |
+| `{ type: &#39;globe&#39; }` | A 3D globe. `center` is `[longitude, latitude]`. | `zoom` defaults to `0`. |
+| A factory function `(container) =&gt; …` | Create an external basemap in the L7 container. | Set options in the SDK constructor and return the map instance or a promise for it. |
+| An existing SDK map instance | Overlay L7 on a map that is already mounted. | Configure it through its SDK. L7 uses the instance’s container. |
+| A custom [`CameraProvider`](#cameraprovider) | Use an application-managed camera. | Pass the provider as `map` and set `container` on `new Map(...)`. |
+
+Supported SDKs include MapLibre GL, Mapbox GL, AMap, Baidu Maps, Tencent Maps, and Google Maps. See [basemap setup examples](/documentation/basemaps/providers/).
+
+## API overview
 
 | API | Reference |
 | --- | --- |
@@ -495,7 +550,7 @@ const style = tdtStyle(&#39;YOUR_TOKEN&#39;, &#39;image&#39;);
     <aside class="docs-toc">
       <nav aria-label="On this page">
         <p><span aria-hidden="true">≡</span> On this page</p>
-        <a href="#mapoptions">MapOptions</a><a href="#instance-lifecycle">Instance lifecycle</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#export-a-map">Export a map</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#camera-and-coordinates">Camera and coordinates</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-and-tdtstyle">CameraProvider and tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a>
+        <a href="#mapoptions">MapOptions</a><a href="#map-inputs" class="docs-toc-nested">map inputs</a><a href="#api-overview">API overview</a><a href="#instance-lifecycle">Instance lifecycle</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#export-a-map">Export a map</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#camera-and-coordinates">Camera and coordinates</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-and-tdtstyle">CameraProvider and tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
     </aside>

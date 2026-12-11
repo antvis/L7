@@ -146,7 +146,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>polygon</code>, <code>mask</code></td>
 </tr>
 </tbody></table>
-</div><p>Supply a nonempty <code>FeatureCollection</code> with one geometry type. If your roads mix <code>LineString</code> with <code>MultiLineString</code>, wrap each single path in a <code>MultiLineString</code> with one path. You can do the same for <code>Polygon</code> and <code>MultiPolygon</code>. Split <code>MultiPoint</code> into individual <code>Point</code> features and keep the properties you need on each. The first and last coordinates of a polygon ring should match.</p>
+</div><p>Supply a <code>FeatureCollection</code>. It can be empty; otherwise, use one geometry type per collection. If your roads mix <code>LineString</code> with <code>MultiLineString</code>, wrap each single path in a <code>MultiLineString</code> with one path. You can do the same for <code>Polygon</code> and <code>MultiPolygon</code>. Split <code>MultiPoint</code> into individual <code>Point</code> features and keep the properties you need on each. The first and last coordinates of a polygon ring should match.</p>
 <h2 id="convert-rows-to-points"><a class="docs-heading-link" href="#convert-rows-to-points">Convert rows to points</a></h2><p>After reading rows from JSON or CSV, convert coordinates to finite numbers and put the fields you want to use in <code>properties</code>. Use <code>points</code> below as the <code>data</code> in the <a href="/documentation/quickstart/">quick start</a>.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> rows</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> [</span></span>
 <span class="line"><span style="color:#24292E">  { lng: </span><span style="color:#032F62">'120.148'</span><span style="color:#24292E">, lat: </span><span style="color:#032F62">'30.249'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'West Lake'</span><span style="color:#24292E">, visits: </span><span style="color:#005CC5">82</span><span style="color:#24292E"> },</span></span>
@@ -171,7 +171,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </thead>
 <tbody><tr>
 <td><code>FeatureCollection</code></td>
-<td>Pass a nonempty collection directly.</td>
+<td>Pass the collection directly, including <code>features: []</code>.</td>
 </tr>
 <tr>
 <td><code>string</code></td>
@@ -194,14 +194,9 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { tableFromGeoJSON } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> table</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> tableFromGeoJSON</span><span style="color:#24292E">(points);</span></span>
-<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'from-table'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: table });</span></span></code></pre></div><h3 id="setdata"><a class="docs-heading-link" href="#setdata"><code>setData</code></a></h3><p><a href="/api/layers/#setdata"><code>map.setData(id, data)</code></a> replaces the data on an existing config-based layer. Use <a href="/api/layers/#updatelayer"><code>updateLayer</code></a> to hide an empty filter result and show the layer when data is available. This example uses the quick start’s <code>places</code> layer.</p>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'from-table'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: table });</span></span></code></pre></div><h3 id="setdata"><a class="docs-heading-link" href="#setdata"><code>setData</code></a></h3><p><a href="/api/layers/#setdata"><code>map.setData(id, data)</code></a> replaces the data on a config-based layer. Pass the filter result even if it is empty: this clears the previous features and keeps the layer configuration. This example uses the quick start’s <code>places</code> layer.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> filtered</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> { </span><span style="color:#D73A49">...</span><span style="color:#24292E">points, features: points.features.</span><span style="color:#6F42C1">filter</span><span style="color:#24292E">(</span><span style="color:#E36209">f</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> f.properties.visits </span><span style="color:#D73A49">>=</span><span style="color:#005CC5"> 60</span><span style="color:#24292E">) };</span></span>
-<span class="line"><span style="color:#D73A49">if</span><span style="color:#24292E"> (filtered.features.</span><span style="color:#005CC5">length</span><span style="color:#24292E">) {</span></span>
-<span class="line"><span style="color:#D73A49">  await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, filtered);</span></span>
-<span class="line"><span style="color:#D73A49">  await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> });</span></span>
-<span class="line"><span style="color:#24292E">} </span><span style="color:#D73A49">else</span><span style="color:#24292E"> {</span></span>
-<span class="line"><span style="color:#D73A49">  await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> });</span></span>
-<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><p>See <a href="/documentation/data/formats/">data formats</a> for additional inputs or the <a href="/examples/geoarrow/">GeoJSON to GeoArrow example</a> for the full conversion flow.</p>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, filtered);</span></span></code></pre></div><p>See <a href="/documentation/data/formats/">data formats</a> for additional inputs or the <a href="/examples/geoarrow/">GeoJSON to GeoArrow example</a> for the full conversion flow.</p>
 </article>
       <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/data.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
       <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/frameworks/"><span>Previous</span><strong>Using L7 with React and Vue</strong></a><a href="/documentation/data/formats/" class="docs-next"><span>Next</span><strong>Data formats</strong></a></nav>
@@ -231,7 +226,7 @@ Geographic coordinates are in WGS84 decimal degrees, ordered `[longitude, latitu
 | `Polygon` | An outer ring and optional interior rings for holes | `polygon`, `mask` |
 | `MultiPolygon` | Multiple polygons | `polygon`, `mask` |
 
-Supply a nonempty `FeatureCollection` with one geometry type. If your roads mix `LineString` with `MultiLineString`, wrap each single path in a `MultiLineString` with one path. You can do the same for `Polygon` and `MultiPolygon`. Split `MultiPoint` into individual `Point` features and keep the properties you need on each. The first and last coordinates of a polygon ring should match.
+Supply a `FeatureCollection`. It can be empty; otherwise, use one geometry type per collection. If your roads mix `LineString` with `MultiLineString`, wrap each single path in a `MultiLineString` with one path. You can do the same for `Polygon` and `MultiPolygon`. Split `MultiPoint` into individual `Point` features and keep the properties you need on each. The first and last coordinates of a polygon ring should match.
 
 ## Convert rows to points
 
@@ -263,7 +258,7 @@ Layers that support GeoJSON take `DataInput`. The examples use `map` from the [q
 
 | Input | Usage |
 | --- | --- |
-| `FeatureCollection` | Pass a nonempty collection directly. |
+| `FeatureCollection` | Pass the collection directly, including `features: []`. |
 | `string` | A GeoJSON URL accessible from the browser. |
 | `Uint8Array` | GeoJSON encoded as UTF-8 bytes. |
 | `DataTable` | A converted columnar table that can be shared by layers. |
@@ -295,16 +290,11 @@ await map.addLayer({ id: &#39;from-table&#39;, type: &#39;point&#39;, data: tabl
 
 ### `setData`
 
-[`map.setData(id, data)`](/api/layers/#setdata) replaces the data on an existing config-based layer. Use [`updateLayer`](/api/layers/#updatelayer) to hide an empty filter result and show the layer when data is available. This example uses the quick start’s `places` layer.
+[`map.setData(id, data)`](/api/layers/#setdata) replaces the data on a config-based layer. Pass the filter result even if it is empty: this clears the previous features and keeps the layer configuration. This example uses the quick start’s `places` layer.
 
 ```javascript
 const filtered = { ...points, features: points.features.filter(f =&gt; f.properties.visits &gt;= 60) };
-if (filtered.features.length) {
-  await map.setData(&#39;places&#39;, filtered);
-  await map.updateLayer(&#39;places&#39;, { visible: true });
-} else {
-  await map.updateLayer(&#39;places&#39;, { visible: false });
-}
+await map.setData(&#39;places&#39;, filtered);
 ```
 
 See [data formats](/documentation/data/formats/) for additional inputs or the [GeoJSON to GeoArrow example](/examples/geoarrow/) for the full conversion flow.</textarea>

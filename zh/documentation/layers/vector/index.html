@@ -132,6 +132,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  getColor: </span><span style="color:#032F62">'#163047'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  outlineColor: </span><span style="color:#032F62">'#ffffff'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="用区域遮罩裁剪"><a class="docs-heading-link" href="#用区域遮罩裁剪">用区域遮罩裁剪</a></h2><p><code>mask</code> 接收多边形，<code>targetIds</code> 指向要裁剪的图层 ID。默认 <code>clipMode: &#39;inside&#39;</code> 保留区域内的内容，<code>&#39;outside&#39;</code> 保留区域外。未提供 <code>targetIds</code> 时，遮罩会在区域外绘制暗幕，可用 <code>color</code> 调整。给同一目标设置多个遮罩时，当前实现只采用找到的第一个可见遮罩。</p>
+<p>遮罩数据为空时，<code>inside</code> 不保留任何目标内容，<code>outside</code> 保留全部；不裁剪的遮罩不绘制暗幕。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'west-lake-mask'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mask'</span><span style="color:#24292E">,</span></span>
@@ -187,6 +188,8 @@ await map.addLayer({
 ## 用区域遮罩裁剪
 
 `mask` 接收多边形，`targetIds` 指向要裁剪的图层 ID。默认 `clipMode: &#39;inside&#39;` 保留区域内的内容，`&#39;outside&#39;` 保留区域外。未提供 `targetIds` 时，遮罩会在区域外绘制暗幕，可用 `color` 调整。给同一目标设置多个遮罩时，当前实现只采用找到的第一个可见遮罩。
+
+遮罩数据为空时，`inside` 不保留任何目标内容，`outside` 保留全部；不裁剪的遮罩不绘制暗幕。
 
 ```javascript
 await map.addLayer({

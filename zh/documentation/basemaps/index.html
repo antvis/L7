@@ -85,7 +85,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description"><code>Map</code> 的 <code>map</code> 选项决定坐标怎样投影、地图怎样移动，以及图层后面是否有底图。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#选择视图">选择视图</a><a href="#用平面坐标绘制室内图">用平面坐标绘制室内图</a><a href="#固定经度范围">固定经度范围</a></nav>
+        <nav aria-label="本页内容"><a href="#选择视图">选择视图</a><a href="#设置无底图背景色">设置无底图背景色</a><a href="#用平面坐标绘制室内图">用平面坐标绘制室内图</a><a href="#固定经度范围">固定经度范围</a></nav>
       </details>
       <article class="docs-prose"><h2 id="选择视图"><a class="docs-heading-link" href="#选择视图">选择视图</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
@@ -122,7 +122,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </tbody></table>
 </div><p>三种内置视图都接受 <code>center</code>、<code>zoom</code>、<code>bearing</code> 和 <code>pitch</code>，支持拖动和滚轮缩放。<code>none</code> 默认以 <code>[0, 0]</code> 为中心，缩放级别为 <code>3</code>。<code>simple</code> 和 <code>globe</code> 的默认缩放级别为 <code>0</code>。</p>
-<h2 id="用平面坐标绘制室内图"><a class="docs-heading-link" href="#用平面坐标绘制室内图">用平面坐标绘制室内图</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<h2 id="设置无底图背景色"><a class="docs-heading-link" href="#设置无底图背景色">设置无底图背景色</a></h2><p><code>none</code> 的画布默认透明。设置 <code>backgroundColor</code> 可为画布填色，颜色支持十六进制或 0–1 的 RGBA 元组，导出的 PNG 也会保留该颜色。只想修改页面底色时，仍可用容器 CSS；CSS 背景不会被导出。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, backgroundColor: </span><span style="color:#032F62">'#20242b'</span><span style="color:#24292E"> } });</span></span></code></pre></div><h2 id="用平面坐标绘制室内图"><a class="docs-heading-link" href="#用平面坐标绘制室内图">用平面坐标绘制室内图</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
@@ -153,6 +154,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
 | 自定义 `CameraProvider` | 将 L7 与已有的相机状态同步 | 由提供者决定，默认使用 Web 墨卡托 |
 
 三种内置视图都接受 `center`、`zoom`、`bearing` 和 `pitch`，支持拖动和滚轮缩放。`none` 默认以 `[0, 0]` 为中心，缩放级别为 `3`。`simple` 和 `globe` 的默认缩放级别为 `0`。
+
+## 设置无底图背景色
+
+`none` 的画布默认透明。设置 `backgroundColor` 可为画布填色，颜色支持十六进制或 0–1 的 RGBA 元组，导出的 PNG 也会保留该颜色。只想修改页面底色时，仍可用容器 CSS；CSS 背景不会被导出。
+
+```javascript
+const map = new Map({ container: &#39;map&#39;, map: { type: &#39;none&#39;, backgroundColor: &#39;#20242b&#39; } });
+```
 
 ## 用平面坐标绘制室内图
 
@@ -185,7 +194,7 @@ const map = new Map({ container: &#39;map&#39;, map: { type: &#39;none&#39;, wra
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#选择视图">选择视图</a><a href="#用平面坐标绘制室内图">用平面坐标绘制室内图</a><a href="#固定经度范围">固定经度范围</a>
+        <a href="#选择视图">选择视图</a><a href="#设置无底图背景色">设置无底图背景色</a><a href="#用平面坐标绘制室内图">用平面坐标绘制室内图</a><a href="#固定经度范围">固定经度范围</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>

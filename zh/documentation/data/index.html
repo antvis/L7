@@ -146,7 +146,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>polygon</code>、<code>mask</code></td>
 </tr>
 </tbody></table>
-</div><p>以非空的 <code>FeatureCollection</code> 传入数据。同一个集合只使用一种几何类型。道路同时含 <code>LineString</code> 和 <code>MultiLineString</code> 时，可以把单条路径包成只有一条路径的 <code>MultiLineString</code>；<code>Polygon</code> 和 <code>MultiPolygon</code> 也能用相同方式统一。<code>MultiPoint</code> 可拆成多个 <code>Point</code>，为每个点保留需要的属性。多边形环的首尾坐标应相同。</p>
+</div><p>用 <code>FeatureCollection</code> 传入数据。同一个集合只使用一种几何类型，也可以没有要素。道路同时含 <code>LineString</code> 和 <code>MultiLineString</code> 时，可以把单条路径包成只有一条路径的 <code>MultiLineString</code>；<code>Polygon</code> 和 <code>MultiPolygon</code> 也能用相同方式统一。<code>MultiPoint</code> 可拆成多个 <code>Point</code>，为每个点保留需要的属性。多边形环的首尾坐标应相同。</p>
 <h2 id="将表格行转成点"><a class="docs-heading-link" href="#将表格行转成点">将表格行转成点</a></h2><p>从 JSON 表格或 CSV 读取行数据后，把经纬度转成有限的数字，并将需要显示的字段放入 <code>properties</code>。下面的 <code>points</code> 可以直接替换<a href="/zh/documentation/quickstart/">快速开始</a>里的 <code>data</code>。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> rows</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> [</span></span>
 <span class="line"><span style="color:#24292E">  { lng: </span><span style="color:#032F62">'120.148'</span><span style="color:#24292E">, lat: </span><span style="color:#032F62">'30.249'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'西湖'</span><span style="color:#24292E">, visits: </span><span style="color:#005CC5">82</span><span style="color:#24292E"> },</span></span>
@@ -171,7 +171,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </thead>
 <tbody><tr>
 <td><code>FeatureCollection</code></td>
-<td>直接传入非空集合。</td>
+<td>直接传入集合，允许 <code>features: []</code>。</td>
 </tr>
 <tr>
 <td><code>string</code></td>
@@ -194,14 +194,9 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { tableFromGeoJSON } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> table</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> tableFromGeoJSON</span><span style="color:#24292E">(points);</span></span>
-<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'from-table'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: table });</span></span></code></pre></div><h3 id="setdata"><a class="docs-heading-link" href="#setdata"><code>setData</code></a></h3><p><a href="/zh/api/layers/#setdata"><code>map.setData(id, data)</code></a> 替换已添加的配置式图层的数据。筛选结果为空时用 <a href="/zh/api/layers/#updatelayer"><code>updateLayer</code></a> 隐藏图层，恢复数据时再显示。下面以快速开始中的 <code>places</code> 图层为例。</p>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'from-table'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: table });</span></span></code></pre></div><h3 id="setdata"><a class="docs-heading-link" href="#setdata"><code>setData</code></a></h3><p><a href="/zh/api/layers/#setdata"><code>map.setData(id, data)</code></a> 替换配置式图层的数据。筛选结果为空也可直接传入：它会清除旧要素，保留图层配置。下面以快速开始中的 <code>places</code> 图层为例。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> filtered</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> { </span><span style="color:#D73A49">...</span><span style="color:#24292E">points, features: points.features.</span><span style="color:#6F42C1">filter</span><span style="color:#24292E">(</span><span style="color:#E36209">f</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> f.properties.visits </span><span style="color:#D73A49">>=</span><span style="color:#005CC5"> 60</span><span style="color:#24292E">) };</span></span>
-<span class="line"><span style="color:#D73A49">if</span><span style="color:#24292E"> (filtered.features.</span><span style="color:#005CC5">length</span><span style="color:#24292E">) {</span></span>
-<span class="line"><span style="color:#D73A49">  await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, filtered);</span></span>
-<span class="line"><span style="color:#D73A49">  await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> });</span></span>
-<span class="line"><span style="color:#24292E">} </span><span style="color:#D73A49">else</span><span style="color:#24292E"> {</span></span>
-<span class="line"><span style="color:#D73A49">  await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> });</span></span>
-<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><p>更多输入见<a href="/zh/documentation/data/formats/">数据格式</a>，完整转换流程见 <a href="/zh/examples/geoarrow/">GeoJSON 转 GeoArrow 示例</a>。</p>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, filtered);</span></span></code></pre></div><p>更多输入见<a href="/zh/documentation/data/formats/">数据格式</a>，完整转换流程见 <a href="/zh/examples/geoarrow/">GeoJSON 转 GeoArrow 示例</a>。</p>
 </article>
       <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/data.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
       <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/frameworks/"><span>上一页</span><strong>在 React 和 Vue 中使用</strong></a><a href="/zh/documentation/data/formats/" class="docs-next"><span>下一页</span><strong>数据格式</strong></a></nav>
@@ -231,7 +226,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 | `Polygon` | 一个外环，可附带内环作为孔 | `polygon`、`mask` |
 | `MultiPolygon` | 多个多边形 | `polygon`、`mask` |
 
-以非空的 `FeatureCollection` 传入数据。同一个集合只使用一种几何类型。道路同时含 `LineString` 和 `MultiLineString` 时，可以把单条路径包成只有一条路径的 `MultiLineString`；`Polygon` 和 `MultiPolygon` 也能用相同方式统一。`MultiPoint` 可拆成多个 `Point`，为每个点保留需要的属性。多边形环的首尾坐标应相同。
+用 `FeatureCollection` 传入数据。同一个集合只使用一种几何类型，也可以没有要素。道路同时含 `LineString` 和 `MultiLineString` 时，可以把单条路径包成只有一条路径的 `MultiLineString`；`Polygon` 和 `MultiPolygon` 也能用相同方式统一。`MultiPoint` 可拆成多个 `Point`，为每个点保留需要的属性。多边形环的首尾坐标应相同。
 
 ## 将表格行转成点
 
@@ -263,7 +258,7 @@ const points = {
 
 | 输入 | 用法 |
 | --- | --- |
-| `FeatureCollection` | 直接传入非空集合。 |
+| `FeatureCollection` | 直接传入集合，允许 `features: []`。 |
 | `string` | 可在浏览器访问的 GeoJSON URL。 |
 | `Uint8Array` | UTF-8 编码的 GeoJSON。 |
 | `DataTable` | 转换后的列存表，可供多个图层复用。 |
@@ -295,16 +290,11 @@ await map.addLayer({ id: &#39;from-table&#39;, type: &#39;point&#39;, data: tabl
 
 ### `setData`
 
-[`map.setData(id, data)`](/api/layers/#setdata) 替换已添加的配置式图层的数据。筛选结果为空时用 [`updateLayer`](/api/layers/#updatelayer) 隐藏图层，恢复数据时再显示。下面以快速开始中的 `places` 图层为例。
+[`map.setData(id, data)`](/api/layers/#setdata) 替换配置式图层的数据。筛选结果为空也可直接传入：它会清除旧要素，保留图层配置。下面以快速开始中的 `places` 图层为例。
 
 ```javascript
 const filtered = { ...points, features: points.features.filter(f =&gt; f.properties.visits &gt;= 60) };
-if (filtered.features.length) {
-  await map.setData(&#39;places&#39;, filtered);
-  await map.updateLayer(&#39;places&#39;, { visible: true });
-} else {
-  await map.updateLayer(&#39;places&#39;, { visible: false });
-}
+await map.setData(&#39;places&#39;, filtered);
 ```
 
 更多输入见[数据格式](/documentation/data/formats/)，完整转换流程见 [GeoJSON 转 GeoArrow 示例](/examples/geoarrow/)。</textarea>

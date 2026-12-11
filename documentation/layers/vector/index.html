@@ -132,6 +132,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  getColor: </span><span style="color:#032F62">'#163047'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  outlineColor: </span><span style="color:#032F62">'#ffffff'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="clip-layers-to-an-area"><a class="docs-heading-link" href="#clip-layers-to-an-area">Clip layers to an area</a></h2><p><code>mask</code> takes polygons and uses <code>targetIds</code> to identify the layers to clip. The default <code>clipMode: &#39;inside&#39;</code> keeps content within the polygons. Use <code>&#39;outside&#39;</code> to keep the exterior. Omit <code>targetIds</code> to dim the exterior instead, and use <code>color</code> to set the dimming color. For a target with multiple masks, L7 uses the first visible mask it finds.</p>
+<p>An empty mask keeps none of the target in <code>inside</code> mode and all of it in <code>outside</code> mode. Without targets, an empty mask does not dim the map.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'west-lake-mask'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mask'</span><span style="color:#24292E">,</span></span>
@@ -187,6 +188,8 @@ await map.addLayer({
 ## Clip layers to an area
 
 `mask` takes polygons and uses `targetIds` to identify the layers to clip. The default `clipMode: &#39;inside&#39;` keeps content within the polygons. Use `&#39;outside&#39;` to keep the exterior. Omit `targetIds` to dim the exterior instead, and use `color` to set the dimming color. For a target with multiple masks, L7 uses the first visible mask it finds.
+
+An empty mask keeps none of the target in `inside` mode and all of it in `outside` mode. Without targets, an empty mask does not dim the map.
 
 ```javascript
 await map.addLayer({

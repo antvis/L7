@@ -85,7 +85,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">从 <code>@antv/l7</code> 导入 <code>Map</code>，在已有的 HTML 容器中管理底图、相机、图层和组件。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#mapoptions">MapOptions</a><a href="#实例生命周期">实例生命周期</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#导出地图">导出地图</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#相机和坐标">相机和坐标</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-和-tdtstyle">CameraProvider 和 tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a></nav>
+        <nav aria-label="本页内容"><a href="#mapoptions">MapOptions</a><a href="#map-的传入方式" class="docs-toc-nested">map 的传入方式</a><a href="#api-速查">API 速查</a><a href="#实例生命周期">实例生命周期</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#导出地图">导出地图</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#相机和坐标">相机和坐标</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-和-tdtstyle">CameraProvider 和 tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a></nav>
       </details>
       <article class="docs-prose"><h2 id="mapoptions"><a class="docs-heading-link" href="#mapoptions">MapOptions</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
@@ -100,7 +100,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td><code>map?: MapInput</code></td>
-<td>内置视图、底图工厂、外部 SDK 实例或 <code>CameraProvider</code>。省略时使用 <code>none</code>。</td>
+<td><a href="#map-%E7%9A%84%E4%BC%A0%E5%85%A5%E6%96%B9%E5%BC%8F">选择内置视图，或接入外部底图或相机</a>。</td>
 </tr>
 </tbody></table>
 </div><p>调用 <code>new Map(options)</code> 同步取得实例。下面假设页面有一个带高度的 <code>#map</code> 容器。</p>
@@ -109,8 +109,48 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, center: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E"> },</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>StandaloneBasemap</code> 支持 <code>none</code>、<code>simple</code> 和 <code>globe</code>，可设置 <code>center</code>、<code>zoom</code>、<code>bearing</code>、<code>pitch</code>。<code>NoneBasemap</code> 还可设置 <code>wrapLongitude</code>，默认 <code>true</code>。<code>BasemapFactory</code> 接收容器，可同步或异步返回 <code>BasemapInstance</code>。支持 MapLibre GL、Mapbox GL、高德、百度、腾讯和 Google 地图实例。参见<a href="/zh/documentation/basemaps/providers/">底图接入</a>。</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="map-的传入方式"><a class="docs-heading-link" href="#map-的传入方式"><code>map</code> 的传入方式</a></h3><p>三个内置视图都支持 <code>center</code>（默认 <code>[0, 0]</code>）、<code>bearing</code> 和 <code>pitch</code>（都默认 <code>0°</code>）。<code>zoom</code> 默认值因视图而异。</p>
 <div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>map</code> 传入值</th>
+<th>适用场景</th>
+<th>配置与默认值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{ type: &#39;none&#39; }</code>，或省略 <code>map</code></td>
+<td>不加载底图，只在 Web 墨卡托视图中绘制图层。<code>center</code> 是 <code>[经度, 纬度]</code>。</td>
+<td><code>zoom</code> 默认 <code>3</code>，<code>wrapLongitude</code> 默认 <code>true</code>，<a href="/zh/documentation/basemaps/#%E8%AE%BE%E7%BD%AE%E6%97%A0%E5%BA%95%E5%9B%BE%E8%83%8C%E6%99%AF%E8%89%B2">画布背景色 <code>backgroundColor</code></a>默认透明。</td>
+</tr>
+<tr>
+<td><code>{ type: &#39;simple&#39; }</code></td>
+<td>楼层图等本地平面图。<code>center</code> 是 <code>[x, y]</code>。</td>
+<td><code>zoom</code> 默认 <code>0</code>。</td>
+</tr>
+<tr>
+<td><code>{ type: &#39;globe&#39; }</code></td>
+<td>三维地球。<code>center</code> 是 <code>[经度, 纬度]</code>。</td>
+<td><code>zoom</code> 默认 <code>0</code>。</td>
+</tr>
+<tr>
+<td>工厂函数 <code>(container) =&gt; …</code></td>
+<td>在 L7 提供的容器中创建外部底图。</td>
+<td>在 SDK 构造函数中配置底图，同步或异步返回地图实例。</td>
+</tr>
+<tr>
+<td>已挂载的 SDK 地图实例</td>
+<td>在已有底图上叠加 L7 图层。</td>
+<td>通过 SDK 配置底图；L7 使用实例的容器。</td>
+</tr>
+<tr>
+<td>自定义 <a href="#cameraprovider"><code>CameraProvider</code></a></td>
+<td>使用应用管理的相机。</td>
+<td>将提供者传给 <code>map</code>，并在 <code>new Map(...)</code> 中设置 <code>container</code>。</td>
+</tr>
+</tbody></table>
+</div><p>支持 MapLibre GL、Mapbox GL、高德、百度、腾讯和 Google 地图。参见<a href="/zh/documentation/basemaps/providers/">底图接入示例</a>。</p>
+<h2 id="api-速查"><a class="docs-heading-link" href="#api-速查">API 速查</a></h2><div class="docs-table" tabindex="0"><table>
 <thead>
 <tr>
 <th>API</th>
@@ -219,7 +259,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 | 字段 | 用法 |
 | --- | --- |
 | `container?: string \| HTMLElement` | 容器 ID 或 DOM 元素。除直接传入底图 SDK 实例外，此字段必填。 |
-| `map?: MapInput` | 内置视图、底图工厂、外部 SDK 实例或 `CameraProvider`。省略时使用 `none`。 |
+| `map?: MapInput` | [选择内置视图，或接入外部底图或相机](#map-的传入方式)。 |
 
 调用 `new Map(options)` 同步取得实例。下面假设页面有一个带高度的 `#map` 容器。
 
@@ -232,7 +272,22 @@ const map = new Map({
 });
 ```
 
-`StandaloneBasemap` 支持 `none`、`simple` 和 `globe`，可设置 `center`、`zoom`、`bearing`、`pitch`。`NoneBasemap` 还可设置 `wrapLongitude`，默认 `true`。`BasemapFactory` 接收容器，可同步或异步返回 `BasemapInstance`。支持 MapLibre GL、Mapbox GL、高德、百度、腾讯和 Google 地图实例。参见[底图接入](/documentation/basemaps/providers/)。
+### `map` 的传入方式
+
+三个内置视图都支持 `center`（默认 `[0, 0]`）、`bearing` 和 `pitch`（都默认 `0°`）。`zoom` 默认值因视图而异。
+
+| `map` 传入值 | 适用场景 | 配置与默认值 |
+| --- | --- | --- |
+| `{ type: &#39;none&#39; }`，或省略 `map` | 不加载底图，只在 Web 墨卡托视图中绘制图层。`center` 是 `[经度, 纬度]`。 | `zoom` 默认 `3`，`wrapLongitude` 默认 `true`，[画布背景色 `backgroundColor`](/documentation/basemaps/#设置无底图背景色)默认透明。 |
+| `{ type: &#39;simple&#39; }` | 楼层图等本地平面图。`center` 是 `[x, y]`。 | `zoom` 默认 `0`。 |
+| `{ type: &#39;globe&#39; }` | 三维地球。`center` 是 `[经度, 纬度]`。 | `zoom` 默认 `0`。 |
+| 工厂函数 `(container) =&gt; …` | 在 L7 提供的容器中创建外部底图。 | 在 SDK 构造函数中配置底图，同步或异步返回地图实例。 |
+| 已挂载的 SDK 地图实例 | 在已有底图上叠加 L7 图层。 | 通过 SDK 配置底图；L7 使用实例的容器。 |
+| 自定义 [`CameraProvider`](#cameraprovider) | 使用应用管理的相机。 | 将提供者传给 `map`，并在 `new Map(...)` 中设置 `container`。 |
+
+支持 MapLibre GL、Mapbox GL、高德、百度、腾讯和 Google 地图。参见[底图接入示例](/documentation/basemaps/providers/)。
+
+## API 速查
 
 | API | 参考 |
 | --- | --- |
@@ -495,7 +550,7 @@ const style = tdtStyle(&#39;YOUR_TOKEN&#39;, &#39;image&#39;);
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#mapoptions">MapOptions</a><a href="#实例生命周期">实例生命周期</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#导出地图">导出地图</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#相机和坐标">相机和坐标</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-和-tdtstyle">CameraProvider 和 tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a>
+        <a href="#mapoptions">MapOptions</a><a href="#map-的传入方式" class="docs-toc-nested">map 的传入方式</a><a href="#api-速查">API 速查</a><a href="#实例生命周期">实例生命周期</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#导出地图">导出地图</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#相机和坐标">相机和坐标</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a><a href="#cameraprovider-和-tdtstyle">CameraProvider 和 tdtStyle</a><a href="#cameraprovider" class="docs-toc-nested">CameraProvider</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>

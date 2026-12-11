@@ -120,7 +120,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { version } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(version);</span></span></code></pre></div><h2 id="数据类型"><a class="docs-heading-link" href="#数据类型">数据类型</a></h2><h3 id="tablefromgeojson"><a class="docs-heading-link" href="#tablefromgeojson"><code>tableFromGeoJSON</code></a></h3><p><code>tableFromGeoJSON(collection: FeatureCollection): DataTable</code></p>
-<p>同步把非空、同一几何类型的 <code>FeatureCollection</code> 转成 Apache Arrow 列存表。<code>length</code> 为行数，<code>arrow</code> 是底层表，<code>geometryColumn</code> 为几何列名。可将同一张表传给多个兼容图层的 <code>data</code>。</p>
+<p>同步把 <code>FeatureCollection</code> 转成 Apache Arrow 列存表。非空集合只支持一种几何类型。<code>length</code> 为行数，<code>arrow</code> 是底层表，<code>geometryColumn</code> 为几何列名。空集合返回零行表，不设置 <code>geometryColumn</code>。可将同一张表传给多个兼容图层的 <code>data</code>。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { tableFromGeoJSON, </span><span style="color:#D73A49">type</span><span style="color:#24292E"> FeatureCollection } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> collection</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> FeatureCollection</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> {</span></span>
@@ -167,7 +167,7 @@ console.log(version);
 
 `tableFromGeoJSON(collection: FeatureCollection): DataTable`
 
-同步把非空、同一几何类型的 `FeatureCollection` 转成 Apache Arrow 列存表。`length` 为行数，`arrow` 是底层表，`geometryColumn` 为几何列名。可将同一张表传给多个兼容图层的 `data`。
+同步把 `FeatureCollection` 转成 Apache Arrow 列存表。非空集合只支持一种几何类型。`length` 为行数，`arrow` 是底层表，`geometryColumn` 为几何列名。空集合返回零行表，不设置 `geometryColumn`。可将同一张表传给多个兼容图层的 `data`。
 
 ```typescript
 import { tableFromGeoJSON, type FeatureCollection } from &#39;@antv/l7&#39;;
