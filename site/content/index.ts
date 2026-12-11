@@ -1,16 +1,13 @@
-import { github, navigation, type Locale, type Page } from './navigation.mjs';
+import { navigation, type Locale, type Page } from './navigation.mjs';
 
 export { cities, routes } from './routes';
 export { github, type Locale, type Page } from './navigation.mjs';
-
-export const branch = github + '/tree/v3';
 
 type Copy = {
   pages: Record<Page, string>;
   tagline: string;
   intro: string;
   release: string;
-  releaseNote: string;
   quickstart: string;
   exploreExamples: string;
   mapTitle: string;
@@ -22,8 +19,6 @@ type Copy = {
   codeHeading: string;
   codeIntro: string;
   footer: [string, string, string];
-  blogIntro: string;
-  browseSource: string;
 };
 
 export const copy: Record<Locale, Copy> = {
@@ -31,8 +26,7 @@ export const copy: Record<Locale, Copy> = {
     pages: navigation.zh.pages,
     tagline: '地理空间数据可视化引擎',
     intro: 'L7 中的 L 代表 Location，7 代表世界七大洲，寓意 L7 能为全球位置数据提供可视分析能力。用 AntV 开源地理空间可视化引擎在 Web 上构建交互式地图，探索空间数据。',
-    release: 'L7 v3 版本全新发布',
-    releaseNote: 'L7 3.0 使用 Map 管理底图、图层和组件。',
+    release: 'L7 3.0 发布在即',
     quickstart: '快速开始',
     exploreExamples: '探索示例',
     mapTitle: '全球航线',
@@ -75,15 +69,12 @@ export const copy: Record<Locale, Copy> = {
     codeHeading: '从第一个图层开始',
     codeIntro: '用地图容器和图层配置搭建可视化。首个示例使用内置视图绘制散点。',
     footer: ['开发者', '社区', '相关'],
-    blogIntro: 'L7 版本更新。',
-    browseSource: '浏览源码',
   },
   en: {
     pages: navigation.en.pages,
     tagline: 'Geospatial Visualization Engine',
     intro: 'In L7, L stands for Location and 7 represents the seven continents, reflecting its ability to provide visual analytics for location data worldwide. Build interactive maps and explore spatial data on the web with AntV’s open-source engine.',
-    release: 'L7 v3 is here',
-    releaseNote: 'L7 3.0 uses Map to manage basemaps, layers, and components.',
+    release: 'L7 3.0 is coming',
     quickstart: 'Quick start',
     exploreExamples: 'Explore examples',
     mapTitle: 'Global routes',
@@ -126,7 +117,5 @@ export const copy: Record<Locale, Copy> = {
     codeHeading: 'Start with a single layer',
     codeIntro: 'Configure a map and add a layer. The first example plots points in a built-in view.',
     footer: ['Developers', 'Community', 'Related'],
-    blogIntro: 'Release notes for L7.',
-    browseSource: 'Browse the source',
   },
 };
