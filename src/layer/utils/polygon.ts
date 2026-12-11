@@ -13,7 +13,7 @@ function samePoint(a: Point, b: Point): boolean {
 }
 
 /** 足够细的三角形可以沿球面弯曲而不跨过地平线。 */
-function subdivide(a: Point, b: Point, c: Point, write: (point: Point) => void): void {
+export function subdivideGlobeTriangle(a: Point, b: Point, c: Point, write: (point: Point) => void): void {
   const ab = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const bc = Math.hypot(c[0] - b[0], c[1] - b[1]);
   const ca = Math.hypot(a[0] - c[0], a[1] - c[1]);
@@ -23,11 +23,11 @@ function subdivide(a: Point, b: Point, c: Point, write: (point: Point) => void):
     write(c);
     return;
   }
-  if (bc > ab && bc >= ca) return subdivide(b, c, a, write);
-  if (ca > ab) return subdivide(c, a, b, write);
+  if (bc > ab && bc >= ca) return subdivideGlobeTriangle(b, c, a, write);
+  if (ca > ab) return subdivideGlobeTriangle(c, a, b, write);
   const middle: Point = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-  subdivide(a, middle, c, write);
-  subdivide(middle, b, c, write);
+  subdivideGlobeTriangle(a, middle, c, write);
+  subdivideGlobeTriangle(middle, b, c, write);
 }
 
 /** Polygon / MultiPolygon → 可选挤出的顶面与侧墙三角形。 */
@@ -52,7 +52,7 @@ export function buildPolygonMesh(
     for (const rings of polygons[featureIndex]) {
       for (const triangle of triangulate(rings)) {
         if (globe) {
-          subdivide(triangle[0], triangle[1], triangle[2], (point) => write(point, elevation, featureIndex, 1));
+          subdivideGlobeTriangle(triangle[0], triangle[1], triangle[2], (point) => write(point, elevation, featureIndex, 1));
         } else {
           for (const point of triangle) write(point, elevation, featureIndex, 1);
         }
@@ -91,7 +91,7 @@ export function containsProjectedRing(ring: Point[], pixel: Point, viewport: Vie
   return containsRing(ring, pixel, (point) => viewport.project(point));
 }
 
-function containsRing(ring: Point[], pixel: Point, project?: (point: Point) => Point): boolean {
+export function containsRing(ring: Point[], pixel: Point, project?: (point: Point) => Point): boolean {
   if (ring.length < 3) return false;
   let inside = false;
   const last = ring[ring.length - 1];

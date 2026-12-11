@@ -126,7 +126,6 @@
     "geotiff": "^3.0.5",
     "limit-size": "^0.1.4",
     "maplibre-gl": "^6.20.0",
-    "pixelmatch": "^8.0.0",
     "playwright": "^1.65.2",
     "pngjs": "^7.0.0",
     "tsup": "^8.0.0",

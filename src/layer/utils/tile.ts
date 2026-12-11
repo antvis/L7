@@ -10,6 +10,7 @@ export interface Tile {
 }
 
 const MERCATOR_MAX_LAT = 85.05112878;
+const XYZ_TILE_SIZE = 256;
 
 /** 瓦片四角经纬度：[左上, 右上, 右下, 左下]（与 buildImageQuad 约定一致）。 */
 export function tileCorners(z: number, x: number, y: number): [Point, Point, Point, Point] {
@@ -27,11 +28,27 @@ export function tileCorners(z: number, x: number, y: number): [Point, Point, Poi
 }
 
 /** 球面纹理按 Mercator 行采样，使瓦片内的 UV 与原图一致。 */
-export function buildTileQuad({ z, x, y }: Tile, globe: boolean): ReturnType<typeof buildImageQuad> {
+export function buildTileQuad(
+  { z, x, y }: Tile, globe: boolean, sourceZoom = z,
+): ReturnType<typeof buildImageQuad> {
   const corners = tileCorners(z, x, y);
-  if (!globe) return buildImageQuad(corners);
   const divisions = 2 ** Math.max(0, 6 - z);
-  return buildImageQuad(corners, divisions, (v) => tileLat(y + v, z));
+  const quad = globe ? buildImageQuad(corners, divisions, (v) => tileLat(y + v, z)) : buildImageQuad(corners);
+  if (sourceZoom < z) {
+    const scale = 2 ** (z - sourceZoom);
+    const column = wrapColumn(x, scale);
+    const row = y % scale;
+    for (let index = 0; index < quad.uvs.length; index += 2) {
+      quad.uvs[index] = (column + quad.uvs[index]) / scale;
+      quad.uvs[index + 1] = (row + quad.uvs[index + 1]) / scale;
+    }
+  }
+  return quad;
+}
+
+export function ancestorTile(tile: Tile, z: number): Tile {
+  const scale = 2 ** (tile.z - z);
+  return { z, x: Math.floor(tile.x / scale), y: Math.floor(tile.y / scale) };
 }
 
 /** 平面按视口外包盒选瓦片，球面按地平线和屏幕范围裁剪。 */
@@ -73,6 +90,14 @@ export function visibleTiles(viewport: RenderViewport, maxZoom = 22, worldCopies
     for (let y = y0; y <= y1; y++) tiles.push({ z, x, y });
   }
   return tiles;
+}
+
+export function visibleRasterTiles(viewport: RenderViewport, maxZoom: number): Tile[] {
+  if (!(viewport instanceof GlobeViewport)) return visibleTiles(viewport, maxZoom, true);
+  // 球面相机缩放以视口尺寸为基准，按赤道周长匹配屏幕像素和瓦片像素。
+  const worldPixels = 2 * Math.PI * viewport.radius;
+  const z = Math.max(0, Math.min(Math.floor(maxZoom), Math.round(Math.log2(worldPixels / XYZ_TILE_SIZE))));
+  return visibleGlobeTiles(viewport, z);
 }
 
 function visibleGlobeTiles(viewport: GlobeViewport, targetZoom: number): Tile[] {

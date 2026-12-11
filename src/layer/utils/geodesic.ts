@@ -25,3 +25,15 @@ export function densifyPath(path: Point[]): Point[] {
   out.push(path[path.length - 1]);
   return out;
 }
+
+/** 经纬度线性插值，写入每段的起点与中间点，末点由调用方补齐。 */
+export function sampleGlobeSegment(a: Point, b: Point, write: (point: Point, t: number) => void): void {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 2));
+  write(a, 0);
+  for (let i = 1; i < steps; i++) {
+    const t = i / steps;
+    write([a[0] + dx * t, a[1] + dy * t], t);
+  }
+}

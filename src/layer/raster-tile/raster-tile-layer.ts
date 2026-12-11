@@ -1,11 +1,13 @@
 import type { Model } from '@luma.gl/engine';
-import type { Device, RenderPass } from '@luma.gl/core';
+import type { Device, RenderPass, Texture } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
 import { TileSource } from '../../source';
 import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
+  ancestorTile,
   buildTileQuad,
-  createImageQuadModel,
+  createQuadTexture,
+  createTexturedQuadModel,
   drawImageQuad,
   loadImage,
   RASTER_TILE_VERTEX,
@@ -15,7 +17,7 @@ import {
   sourceTile,
   tileFromId,
   tileId,
-  visibleTiles,
+  visibleRasterTiles,
   type Tile,
 } from '../utils';
 import { ResourceTracker } from '../utils/resource-tracker';
@@ -23,6 +25,11 @@ import { ResourceTracker } from '../utils/resource-tracker';
 interface TileModel {
   model: Model;
   resources: ResourceTracker;
+}
+
+interface TilePlacement {
+  tile: Tile;
+  source: Tile;
 }
 
 export interface RasterTileOptions extends BaseLayerOptions {
@@ -53,6 +60,7 @@ export class RasterTileLayer implements Layer {
   private readonly retryAt = new Map<string, number>();
   private readonly retryTimers = new Map<string, ReturnType<typeof setTimeout>>();
   private readonly models = new Map<string, TileModel>();
+  private readonly textures = new Map<string, Texture>();
   private device: Device | null = null;
   private lastKey = '';
   private invalidate: () => void = () => {};
@@ -94,20 +102,34 @@ export class RasterTileLayer implements Layer {
     if (!device) return;
     const vp = viewport as RenderViewport;
     const globe = vp.projection === 'globe';
-    const tiles = Math.max(0, vp.zoom) < this.minZoom ? [] : visibleTiles(vp, this.maxZoom, true);
+    const tiles = Math.max(0, vp.zoom) < this.minZoom ? [] : visibleRasterTiles(vp, this.maxZoom);
     const sources = tiles.map(sourceTile);
-    this.source.setVisible(sources.map(tileId));
-    for (const tile of sources) {
-      const id = tileId(tile);
-      if (Date.now() >= (this.retryAt.get(id) ?? 0)) this.source.ensure(id);
+    const requested = new Set<string>();
+    const visible = new Set(sources.map(tileId));
+    const placements: TilePlacement[] = [];
+    const minLevel = Math.max(0, Math.floor(this.minZoom));
+    for (let index = 0; index < tiles.length; index++) {
+      const target = sources[index];
+      const fallback = this.loadedAncestor(target, minLevel);
+      if (fallback) {
+        visible.add(tileId(fallback));
+        placements.push({ tile: tiles[index], source: fallback });
+      } else if (target.z > minLevel) {
+        const preview = tileId(ancestorTile(target, minLevel));
+        requested.add(preview);
+        visible.add(preview);
+      }
     }
-    // 可见集合或其加载状态变化时同步模型集
-    const key = `${globe}:` + tiles
-      .map((tile, index) => `${tileId(tile)}:${this.source.has(tileId(sources[index])) ? 1 : 0}`)
-      .join('|');
+    this.source.setVisible(visible);
+    for (const tile of sources) requested.add(tileId(tile));
+    const now = Date.now();
+    for (const id of requested) {
+      if (now >= (this.retryAt.get(id) ?? 0)) this.source.ensure(id);
+    }
+    const key = `${globe}:` + placements.map(({ tile, source }) => `${tileId(tile)}:${tileId(source)}`).join('|');
     if (key !== this.lastKey) {
+      this.syncModels(device, placements, globe);
       this.lastKey = key;
-      this.syncModels(device, tiles, globe);
     }
     for (const { model } of this.models.values()) {
       drawImageQuad(model, renderPass, viewport, this.opacity);
@@ -125,6 +147,8 @@ export class RasterTileLayer implements Layer {
     this.retryTimers.clear();
     for (const { resources } of this.models.values()) resources.destroy();
     this.models.clear();
+    for (const texture of this.textures.values()) texture.destroy();
+    this.textures.clear();
     this.retryAt.clear();
     this.lastKey = '';
     this.device = null;
@@ -152,16 +176,30 @@ export class RasterTileLayer implements Layer {
     console.warn('[l7] 瓦片加载失败:', id, error);
   }
 
-  /** 模型集与可见+已加载瓦片集对齐。 */
-  private syncModels(device: Device, tiles: Tile[], globe: boolean): void {
+  private loadedAncestor(tile: Tile, minLevel: number): Tile | undefined {
+    for (let z = tile.z; z >= Math.min(minLevel, tile.z); z--) {
+      const ancestor = ancestorTile(tile, z);
+      if (this.source.has(tileId(ancestor))) return ancestor;
+    }
+  }
+
+  /** 每个位置只绘制一个纹理，缺失瓦片使用已加载祖先瓦片的对应区域。 */
+  private syncModels(device: Device, placements: TilePlacement[], globe: boolean): void {
     const wanted = new Set<string>();
-    for (const tile of tiles) {
-      const id = `${globe}:${tileId(tile)}`;
-      const img = this.source.get(tileId(sourceTile(tile)));
-      if (!img) continue;
+    const usedTextures = new Set<string>();
+    for (const { tile, source } of placements) {
+      const sourceId = tileId(source);
+      const id = `${globe}:${tileId(tile)}:${sourceId}`;
       wanted.add(id);
+      usedTextures.add(sourceId);
       if (!this.models.has(id)) {
-        this.models.set(id, this.createModel(device, tile, img, id, globe));
+        let texture = this.textures.get(sourceId);
+        if (!texture) {
+          texture = createQuadTexture(device, `${this.id}-${sourceId}-texture`, this.source.get(sourceId)!)
+            .transferOwnershipTo(null);
+          this.textures.set(sourceId, texture);
+        }
+        this.models.set(id, this.createModel(device, tile, texture, source.z, id, globe));
       }
     }
     for (const [id, entry] of this.models) {
@@ -170,13 +208,19 @@ export class RasterTileLayer implements Layer {
         this.models.delete(id);
       }
     }
+    for (const [id, texture] of this.textures) {
+      if (!usedTextures.has(id)) {
+        texture.destroy();
+        this.textures.delete(id);
+      }
+    }
   }
 
-  private createModel(device: Device, tile: Tile, img: HTMLImageElement, id: string, globe: boolean): TileModel {
+  private createModel(device: Device, tile: Tile, texture: Texture, sourceZoom: number, id: string, globe: boolean): TileModel {
     const resources = new ResourceTracker();
     try {
-      const quad = buildTileQuad(tile, globe);
-      const model = createImageQuadModel(device, resources, `${this.id}-${id}`, quad, img, RASTER_TILE_VERTEX);
+      const quad = buildTileQuad(tile, globe, sourceZoom);
+      const model = createTexturedQuadModel(device, resources, `${this.id}-${id}`, quad, texture, RASTER_TILE_VERTEX);
       return { model, resources };
     } catch (error) {
       resources.destroy();

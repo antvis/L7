@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildTileQuad, sourceTile, tileCorners, visibleTiles } from '../../../../src/layer/utils/tile';
+import { buildTileQuad, sourceTile, tileCorners, visibleRasterTiles, visibleTiles } from '../../../../src/layer/utils/tile';
 import { GlobeViewport, type WebMercatorViewport } from '../../../../src/engine';
 import { WebMercatorViewport as Viewport } from '../../../../src/engine/web-mercator';
 
@@ -57,7 +57,7 @@ describe('visibleTiles', () => {
       1760,
       950,
     );
-    const tiles = visibleTiles(viewport, 20, true);
+    const tiles = visibleRasterTiles(viewport, 20);
     expect(tiles).toContainEqual({ z: 2, x: 4, y: 1 });
     expect(tileCorners(2, 4, 1)[0][0]).toBe(180);
     expect(sourceTile({ z: 2, x: 4, y: 1 })).toEqual({ z: 2, x: 0, y: 1 });
@@ -82,5 +82,19 @@ describe('visibleTiles', () => {
     expect(plane.positions.length).toBe(12);
     const middle = globe.uvs.findIndex((uv, index) => index % 2 === 1 && uv === 0.5);
     expect(globe.positions[middle]).toBeCloseTo(79.17133464, 4);
+  });
+});
+
+describe('visibleRasterTiles', () => {
+  it('球面按设备像素选择影像层级，并保留矢量瓦片的相机层级', () => {
+    const camera = { longitude: -100, latitude: 40, zoom: 0.1, bearing: 0, pitch: 0 };
+    const viewport = new GlobeViewport(camera, 800, 480, 1);
+    const highDpi = new GlobeViewport(camera, 1600, 960, 2);
+    const levels = (tiles: ReturnType<typeof visibleTiles>) => [...new Set(tiles.map(({ z }) => z))];
+
+    expect(levels(visibleRasterTiles(viewport, 20))).toEqual([3]);
+    expect(levels(visibleRasterTiles(highDpi, 20))).toEqual([4]);
+    expect(levels(visibleRasterTiles(highDpi, 1))).toEqual([1]);
+    expect(levels(visibleTiles(viewport, 20))).toEqual([0]);
   });
 });

@@ -10,8 +10,16 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      CAPTURE_SCREENSHOTS: >-
+        ${{ !github.event.repository.fork && github.actor != 'dependabot[bot]' &&
+            ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+             github.ref == 'refs/heads/v3' || github.ref == 'refs/heads/main') && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0 # VisualCI uses commit ancestry to find the baseline.
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -26,6 +34,14 @@ jobs:
 
       - name: Test
         run: npm test
+
+      - name: Upload test screenshots to VisualCI
+        if: env.CAPTURE_SCREENSHOTS == '1'
+        uses: DocSpring/visualci-action@v1
+        with:
+          token: ${{ secrets.VISUALCI_TOKEN }}
+          upload: |
+            test-results/visual/screenshots --platform chromium-linux --threshold 0.1
 
       - name: Build
         run: npm run build
