@@ -4,19 +4,11 @@ export const staticPageSeo = {
       title: 'AntV L7 3.0 · Web Geospatial Visualization Engine',
       description: 'Build interactive web maps with AntV L7, an open-source WebGL 2 engine for visualizing GeoJSON, satellite imagery, terrain, and 3D data.',
     },
-    blog: {
-      title: 'L7 Release Notes · AntV',
-      description: 'Follow AntV L7 releases and learn how L7 3.0 uses the Map API to manage basemaps, layers, and map components.',
-    },
   },
   zh: {
     home: {
       title: 'AntV L7 3.0 · 地理空间数据可视化引擎',
       description: 'L7 是 AntV 开源的 WebGL 2 地理空间数据可视化引擎，可在浏览器中叠加 GeoJSON、卫星影像、三维地形和点云，构建交互式地图。',
-    },
-    blog: {
-      title: 'L7 版本更新 · AntV',
-      description: '查看 AntV L7 的版本更新，了解 L7 3.0 如何使用 Map API 管理底图、图层和地图组件。',
     },
   },
 };

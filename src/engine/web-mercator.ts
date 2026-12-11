@@ -66,6 +66,15 @@ export class WebMercatorViewport {
     return this.viewport.viewProjectionMatrix;
   }
 
+  /** Keep slopes below the camera's target elevation inside the far plane. */
+  terrainViewProjectionMatrix(): number[] {
+    const { longitude, latitude, zoom, bearing, pitch, fovy } = this.viewport;
+    return new MathViewport({
+      width: this.width, height: this.height, longitude, latitude, zoom, bearing, pitch, fovy,
+      farZMultiplier: 10,
+    }).viewProjectionMatrix;
+  }
+
   get centerWorld(): number[] {
     return this.viewport.center;
   }
@@ -74,13 +83,14 @@ export class WebMercatorViewport {
     return this.viewport.distanceScales.unitsPerMeter[2];
   }
 
-  project(lngLat: [number, number]): [number, number] {
+  project(lngLat: [number, number], elevation = 0): [number, number] {
     const longitude = this.wrapLongitude
       ? lngLat[0] - Math.round((lngLat[0] - this.camera.longitude) / 360) * 360
       : lngLat[0];
     const [x, y] = this.viewport.project([
       longitude,
       Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, lngLat[1])),
+      elevation,
     ]);
     return [x, y];
   }

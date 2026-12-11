@@ -35,3 +35,5 @@ npm run dev
 ```
 
 中文文档从 `/zh/documentation/` 进入，英文文档从 `/documentation/` 进入。章节与顺序定义在 `content/chapters.json`，两套 Markdown 放在 `content/docs/zh/` 和 `content/docs/en/`。每篇从一级标题和一段简介开始，正文使用二级或三级标题。跨文档链接使用英文路径（例如 `/documentation/quickstart/`），构建时会为中文页面补上 `/zh/`。生产构建为每篇生成单独的 HTML。
+
+博客从 `/zh/blog/` 和 `/blog/` 进入。文章顺序和封面定义在 `utils/blog.mjs`，双语正文放在 `content/blog-<slug>.<locale>.md`，与文档一样以一级标题和一段简介开头。列表和文章都在构建时生成 HTML。
