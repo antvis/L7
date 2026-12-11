@@ -1,0 +1,55 @@
+.github/workflows/build.yml
+  s_7076ab2cf1ae8d::t_0ad4963970900d 13-17,20-22,38-45
+site/content/example-catalog.mjs
+  s_7076ab2cf1ae8d::t_602273f9e5e5db 190,192-193
+site/demos/camera-globe-cities.js
+  s_7076ab2cf1ae8d::t_bff15c973c66a2 3-10,14,18,20-51,60-61,64-144,151-158
+src/layer/cell-layer.ts
+  s_7076ab2cf1ae8d::t_41132e32ac706d 1,68-70,87,95-100,102-105,115,117-118,125-126,144
+src/layer/heatmap/heatmap-layer.ts
+  s_7076ab2cf1ae8d::t_adc92a397dedd3 3,142,163-164
+src/layer/heatmap/ramp.ts
+  s_7076ab2cf1ae8d::t_4ced30237c6880 30-31,35
+src/layer/line/line-layer.ts
+  s_7076ab2cf1ae8d::t_a862b434ff851f 2,26,30,50,52-55,66,69,117-119,123-125,139-140,143,145,156,158-188,199-202,204-210,236,238-240,242-243,251-252,284
+src/layer/raster-tile/raster-tile-layer.ts
+  s_7076ab2cf1ae8d::t_ac7dc474c2fc60 2,7,9-10,20,30-34,63,105,107-121,123-129,131,150-151,179-187,189-192,194,196-202,211-216,219,222-223
+src/layer/trips/trips-layer.ts
+  s_7076ab2cf1ae8d::t_4c69dd7662dba4 2-3,23,25,53,65-68,80,83,190-191,193-196,214-215,217-218,230,252,254-258,261-308,329,331-334,336-341,348-349,354,376
+src/layer/utils/aggregate.ts
+  s_7076ab2cf1ae8d::t_4fc08221386dbb 3,38,63-64,73,80-83,85-89,105-114
+src/layer/utils/geodesic.ts
+  s_7076ab2cf1ae8d::t_d684d07d028791 28-39
+src/layer/utils/index.ts
+  s_7076ab2cf1ae8d::t_988e0350d5c47d 83-84
+src/layer/utils/line-stroke.ts
+  s_7076ab2cf1ae8d::t_489711797f7df7 1,4-17,57-58,112,129-132
+src/layer/utils/path.ts
+  s_7076ab2cf1ae8d::t_eaba6ff553e640 4,14
+src/layer/utils/polygon.ts
+  s_7076ab2cf1ae8d::t_ef297247326dc4 16,26-27,29-30,55,94
+src/layer/utils/quad.ts
+  s_7076ab2cf1ae8d::t_86a76440e59f9f 1,131-137,143-153
+src/layer/utils/tile.ts
+  s_7076ab2cf1ae8d::t_9246dc6268902b 13,31-33,36-51,93-100
+test/unit/layer/raster-tile/tile.test.ts
+  s_7076ab2cf1ae8d::t_ecb08c7cb8257a 2,60,87-100
+test/visual/examples.test.ts
+  s_7076ab2cf1ae8d::t_f0569fd50b91b5 10-13,129-134,137-178,270-272,276-288,290-291,299,308,324-540
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0aa69a4f257c3a85807e70f775399fb388d8abba",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+src/layer/heatmap/ramp.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 30-31,35
+src/layer/line/line-layer.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 2,26,30,50,52-55,66,69,117-119,123-125,139-140,143,145,156,158-188,199-202,204-210,236,238-240,242-243,251-252,284
+src/layer/raster-tile/raster-tile-layer.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 2,7,9-10,20,30-34,63,105,107-121,123-129,131,150-151,179-187,189-192,194,196-202,211-216,219,222-223
+src/layer/utils/aggregate.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 3,38,63-64,73,80-83,85-89,105-114
+test/visual/examples.test.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 10-13,129-580
+site/demos/camera-globe-cities.js
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 3-10,14,18,20-51,60-61,64-144,151-158
+.github/workflows/build.yml
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 13-17,20-22,38-44
+  s_69df91ea5a4fd1::t_5a1fd352d7f6d1 45
+site/content/example-catalog.mjs
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 190,192-193
+src/layer/utils/geodesic.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 28-39
+test/unit/layer/raster-tile/tile.test.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 2,60,87-99
+  s_69df91ea5a4fd1::t_87d04fc163bba2 100
+src/layer/utils/index.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 83-84
+src/layer/utils/path.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 4,14
+src/layer/utils/polygon.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 16,26-27,29-30,55,94
+src/layer/utils/quad.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 1,131-137,143-153
+src/layer/utils/line-stroke.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 1,4-17,57-58,112,129-132
+src/layer/utils/tile.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 13,31-33,36-51,93-100
+src/layer/heatmap/heatmap-layer.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 3,142,163-164
+src/layer/trips/trips-layer.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 2-3,23,25,53,65-68,80,83,190-191,193-196,214-215,217-218,230,252,254-258,261-308,329,331-334,336-341,348-349,354,376
+src/layer/cell-layer.ts
+  s_69df91ea5a4fd1::t_69690ba6f2d2d4 1,68-70,87,95-100,102-105,115,117-118,125-126,144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b98044b4ae61a73a69e461a83e55fe91e7c7be49",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_69690ba6f2d2d4": 14
+  }
+}
