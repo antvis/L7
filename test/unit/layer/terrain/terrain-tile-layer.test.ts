@@ -72,6 +72,34 @@ describe('TerrainTileLayer', () => {
     expect(layer.queryElevation([7, 46])).toBeNull();
   });
 
+  it('aborts both requests when a terrain tile is removed mid-load', async () => {
+    const device = new NullDevice({});
+    const pass = device.beginRenderPass({});
+    const view = new WebMercatorViewport({ longitude: 7, latitude: 46, zoom: 1, bearing: 0, pitch: 0 }, 400, 300);
+    const layer = new TerrainTileLayer({ data: '/dem/{z}/{x}/{y}', image: '/image/{z}/{x}/{y}', maxZoom: 0 });
+    const aborted = vi.fn();
+    const invalidate = vi.fn();
+    vi.mocked(loadImage).mockImplementation((url, signal) => new Promise((_, reject) => {
+      signal!.addEventListener('abort', () => {
+        aborted(url);
+        reject(signal!.reason);
+      }, { once: true });
+    }));
+    try {
+      layer.build({ device, viewport: view, invalidate });
+      layer.draw(pass, view);
+      expect(loadImage).toHaveBeenCalledTimes(2);
+      layer.destroy();
+      await setImmediate();
+      expect(aborted.mock.calls).toEqual([['/dem/0/0/0'], ['/image/0/0/0']]);
+      expect(invalidate).not.toHaveBeenCalled();
+    } finally {
+      layer.destroy();
+      pass.end();
+      device.destroy();
+    }
+  });
+
   it('waits before retrying a failed tile and cancels the retry on destroy', async () => {
     vi.useFakeTimers();
     const device = new NullDevice({});

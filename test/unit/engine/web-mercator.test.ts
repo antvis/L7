@@ -57,6 +57,15 @@ describe('WebMercatorViewport', () => {
     expect(d2).toBeGreaterThan(d1);
   });
 
+  it('在倾斜视图中将高处的点投影到地面点上方', () => {
+    const viewport = new WebMercatorViewport(camera({ zoom: 14, pitch: 55 }), 800, 600);
+    const point: [number, number] = [121.47, 31.23];
+    const ground = viewport.project(point, 0);
+    const elevated = viewport.project(point, 300);
+    expect(elevated[0]).toBeCloseTo(ground[0]);
+    expect(elevated[1]).toBeLessThan(ground[1]);
+  });
+
   it('跨日期变更线时投影到最近的世界副本', () => {
     const viewport = new WebMercatorViewport(camera({ longitude: 179, latitude: 0, zoom: 2 }), 800, 600);
     const [x] = viewport.project([-179, 0]);

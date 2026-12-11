@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { NullDevice } from '@luma.gl/core/test-utils';
+import { Model } from '@luma.gl/engine';
+import { describe, expect, it, vi } from 'vitest';
 import { TerrainLayer } from '../../../../src/layer/terrain';
 import { buildTerrainMesh } from '../../../../src/layer/utils/terrain';
 import { buildTerrainTileMesh, sampleTerrarium, selectTerrainTiles, terrainHeight } from '../../../../src/layer/utils/terrain-tile';
@@ -20,18 +22,39 @@ describe('TerrainLayer', () => {
     expect(Array.from(uvs.slice(0, 6))).toEqual([0, 0, 1, 0, 1, 1]);
   });
 
-  it('支持预解码 DEM 网格', () => {
-    const layer = new TerrainLayer({ data, elevationScale: 2 });
-    expect(layer.id).toBe('terrain-layer');
-    expect(layer.pickable).toBe(false);
-  });
-
-  it('支持已解码贴地影像', () => {
+  it('构建和绘制预解码 DEM 与贴地影像，销毁后停止绘制', async () => {
+    const device = new NullDevice({});
+    const view = new WebMercatorViewport({ longitude: 101, latitude: 21, zoom: 6, bearing: 0, pitch: 30 }, 400, 300);
     const layer = new TerrainLayer({
       data,
+      elevationScale: 2,
       image: { width: 1, height: 1, pixels: [255, 0, 0, 255] },
     });
-    expect(layer.id).toBe('terrain-layer');
+    const pass = device.beginRenderPass({});
+    const texture = vi.spyOn(device, 'createTexture');
+    const draw = vi.spyOn(Model.prototype, 'draw');
+    try {
+      expect(layer.id).toBe('terrain-layer');
+      expect(layer.pickable).toBe(false);
+      expect(layer.pick()).toBeNull();
+      layer.draw(pass, view);
+      expect(draw).not.toHaveBeenCalled();
+      await layer.build({ device, viewport: view, invalidate: vi.fn() });
+      expect(texture).toHaveBeenCalledWith(expect.objectContaining({ data: new Uint8Array([255, 0, 0, 255]) }));
+      layer.draw(pass, view);
+      expect(draw).toHaveBeenCalledOnce();
+      expect(draw.mock.contexts[0].props).toMatchObject({
+        uniforms: { u_elevation_scale: 2, u_has_image: 1 },
+      });
+      layer.destroy();
+      layer.draw(pass, view);
+      expect(draw).toHaveBeenCalledOnce();
+    } finally {
+      draw.mockRestore();
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
   });
 });
 
