@@ -5,6 +5,7 @@
   <p>A high-performance engine for geospatial visual analytics, built for compliance, simplicity, and clarity.</p>
 
   <a href="https://github.com/antvis/L7/actions/workflows/build.yml?query=branch%3Av3"><img src="https://github.com/antvis/L7/actions/workflows/build.yml/badge.svg?branch=v3" alt="v3 build status" /></a>
+  <a href="https://coveralls.io/github/antvis/L7?branch=v3"><img src="https://coveralls.io/repos/github/antvis/L7/badge.svg?branch=v3" alt="v3 test coverage" /></a>
   <a href="https://www.npmjs.com/package/@antv/l7?activeTab=versions"><img src="https://img.shields.io/npm/v/@antv/l7?style=flat&amp;label=npm%20latest" alt="Latest version on npm" /></a>
   <a href="https://www.npmjs.com/package/@antv/l7"><img src="https://img.shields.io/npm/dm/@antv/l7?style=flat" alt="Monthly npm downloads" /></a>
   <a href="https://github.com/antvis/L7/blob/master/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="MIT license" /></a>
@@ -168,6 +169,10 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 - [PrettyMaps](https://prettymaps.hust.cc/) — An online map-making tool.
 - [Ant Design Charts](https://github.com/ant-design/ant-design-charts) — A React chart library that uses L7 for maps.
 - [DataEase](https://github.com/dataease/dataease) — An open-source BI tool for data analysis and dashboard creation.
+
+## Test coverage
+
+After installing Chromium with `npx playwright install chromium`, run `npm run test:coverage` to run the full test suite. Vitest reports coverage for `src` code executed in Node.js, not in Chromium, and writes `coverage/lcov.info` and `coverage/lcov-report/index.html`. GitHub Actions uploads the LCOV report to Coveralls.
 
 ## ⚖️ License
 

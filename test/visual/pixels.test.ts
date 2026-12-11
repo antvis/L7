@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 import { describe, expect, test } from 'vitest';
 import type { Geometry, LayerSpec } from '../../src';
-import { visualCaseNames } from './fixture/cases';
+import type { VisualCaseName } from './fixture/cases';
 import { isMagenta, setupBrowserTests } from './utils';
 
 describe.sequential('rendered pixels', () => {
@@ -89,7 +89,10 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
-  test.each(visualCaseNames.filter((name) => name !== 'column' && name !== 'terrain' && name !== 'model'))(
+  test.each([
+    'line', 'polygon', 'arc', 'heatmap', 'grid', 'hexagon', 'cluster', 'bitmap',
+    'icon', 'text', 'mask', 'mask-outside', 'mask-spotlight', 'cog', 'trips',
+  ] satisfies VisualCaseName[])(
     'renders the %s case through a standalone projection round trip', async (name) => {
       const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
       try {
