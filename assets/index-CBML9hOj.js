@@ -1,5 +1,5 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/hero-map-2Ag3e14j.js","assets/styles-DUFxotpM.js","assets/header-C6gmSd1x.js","assets/styles-ChHtRjBm.css"])))=>i.map(i=>d[i]);
-import{c,b as y,f as h,_ as m}from"./styles-DUFxotpM.js";import{g as u,h as r,a as g,i as F}from"./header-C6gmSd1x.js";const $=`<pre class="shiki github-dark" tabindex="0"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { Map } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> '@antv/l7'</span><span style="color:#E1E4E8">;</span></span>
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/hero-map-CDIgUH3p.js","assets/preload-helper-BnwrxaLI.js","assets/preload-helper-DqOury4E.css","assets/shell-CnbE7zei.js","assets/header-C6gmSd1x.js"])))=>i.map(i=>d[i]);
+import{_ as d}from"./preload-helper-BnwrxaLI.js";import{c as y,f as h}from"./shell-CnbE7zei.js";import{h as t,a as m,i as u}from"./header-C6gmSd1x.js";const F=`<pre class="shiki github-dark" tabindex="0"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { Map } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> '@antv/l7'</span><span style="color:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> map</span><span style="color:#F97583"> =</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> Map</span><span style="color:#E1E4E8">({</span></span>
 <span class="line"><span style="color:#E1E4E8">  container: </span><span style="color:#9ECBFF">'map'</span><span style="color:#E1E4E8">,</span></span>
@@ -17,11 +17,11 @@ import{c,b as y,f as h,_ as m}from"./styles-DUFxotpM.js";import{g as u,h as r,a 
 <span class="line"><span style="color:#E1E4E8">    }],</span></span>
 <span class="line"><span style="color:#E1E4E8">  },</span></span>
 <span class="line"><span style="color:#E1E4E8">  getFillColor: </span><span style="color:#9ECBFF">'#47d7f4'</span><span style="color:#E1E4E8">,</span></span>
-<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>`,f={GeoJSON:"geojson",MVT:"mvt",XYZ:"xyz",COG:"cog",glTF:"gltf-glb",PLY:"ply-las-laz",LAS:"ply-las-laz",LAZ:"ply-las-laz"};function v(s){const a=c[s],e=r(s,"documentation"),d=r(s,"examples"),p=`${e}data/formats/`;return`<main id="main" class="home">
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>`,f={GeoJSON:"geojson",MVT:"mvt",XYZ:"xyz",COG:"cog",glTF:"gltf-glb",PLY:"ply-las-laz",LAS:"ply-las-laz",LAZ:"ply-las-laz"};function $(s){const a=y[s],e=t(s,"documentation"),c=t(s,"examples"),p=`${e}data/formats/`;return`<main id="main" class="home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-map" id="preview" data-hero-map role="region" aria-label="${a.mapTitle}"></div>
       <div class="hero-intro container">
-        <a class="release-pill" href="${u}"><span aria-hidden="true"></span>${a.release} <span aria-hidden="true">→</span></a>
+        <a class="release-pill" href="${t(s,"blog")}#v3"><span aria-hidden="true"></span>${a.release} <span aria-hidden="true">→</span></a>
         <h1 id="hero-title">
           <span class="hero-title-line" lang="en">
             <span class="hero-version">L7 3.0</span>
@@ -31,7 +31,7 @@ import{c,b as y,f as h,_ as m}from"./styles-DUFxotpM.js";import{g as u,h as r,a 
         </h1>
         <p>${a.intro}</p>
         <div class="hero-actions">
-          <a class="button primary" href="${d}">${a.exploreExamples} <span aria-hidden="true">→</span></a>
+          <a class="button primary" href="${c}">${a.exploreExamples} <span aria-hidden="true">→</span></a>
           <a class="button secondary" href="${e}quickstart/">${a.quickstart} <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -66,16 +66,8 @@ import{c,b as y,f as h,_ as m}from"./styles-DUFxotpM.js";import{g as u,h as r,a 
         </div>
         <div class="code-panel">
           <div class="panel-title">main.ts</div>
-          ${$}
+          ${F}
         </div>
       </div>
     </section>
-  </main>`}function b(s){const a=c[s];return`<main id="main" class="listing container">
-    <h1>${a.pages.blog}</h1>
-    <p class="page-intro">${a.blogIntro}</p>
-    <article class="post" id="v3">
-      <h2>${a.release}</h2>
-      <p>${a.releaseNote}</p>
-      <a class="text-link" href="${y}">${a.browseSource} <span aria-hidden="true">↗</span></a>
-    </article>
-  </main>`}const o=document.documentElement.lang==="zh-CN"?"zh":"en",t=location.pathname.split("/").includes("blog")?"blog":"home",B=t==="blog"?b:v,C=document.querySelector("#site");C.innerHTML=g(o,t)+B(o)+h(o,t);const i=document.querySelector("[data-hero-map]");i&&m(async()=>{const{mountHeroMap:s}=await import("./hero-map-2Ag3e14j.js").then(a=>a.z);return{mountHeroMap:s}},__vite__mapDeps([0,1,2,3])).then(({mountHeroMap:s})=>s(i)).catch(s=>console.warn("Could not render the L7 hero map",s));if(t==="home"){const s=document.querySelector("header"),a=()=>{s.dataset.scrolled=String(window.scrollY>24)};a(),window.addEventListener("scroll",a,{passive:!0})}F();location.hash&&document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  </main>`}const o=document.documentElement.lang==="zh-CN"?"zh":"en",g=document.querySelector("#site");g.innerHTML=m(o,"home")+$(o)+h(o,"home");const r=document.querySelector("[data-hero-map]");r&&d(async()=>{const{mountHeroMap:s}=await import("./hero-map-CDIgUH3p.js").then(a=>a.z);return{mountHeroMap:s}},__vite__mapDeps([0,1,2,3,4])).then(({mountHeroMap:s})=>s(r)).catch(s=>console.warn("Could not render the L7 hero map",s));const v=document.querySelector("header"),i=()=>{v.dataset.scrolled=String(window.scrollY>24)};i();window.addEventListener("scroll",i,{passive:!0});u();location.hash&&document.getElementById(location.hash.slice(1))?.scrollIntoView();

@@ -7,6 +7,7 @@
   <url><loc>https://l7.antv.vision/api/layers/</loc></url>
   <url><loc>https://l7.antv.vision/api/map/</loc></url>
   <url><loc>https://l7.antv.vision/blog/</loc></url>
+  <url><loc>https://l7.antv.vision/blog/l7-3-0-preview/</loc></url>
   <url><loc>https://l7.antv.vision/documentation/</loc></url>
   <url><loc>https://l7.antv.vision/documentation/advanced/layer-spec/</loc></url>
   <url><loc>https://l7.antv.vision/documentation/advanced/picking/</loc></url>
@@ -175,6 +176,7 @@
   <url><loc>https://l7.antv.vision/zh/api/layers/</loc></url>
   <url><loc>https://l7.antv.vision/zh/api/map/</loc></url>
   <url><loc>https://l7.antv.vision/zh/blog/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/blog/l7-3-0-preview/</loc></url>
   <url><loc>https://l7.antv.vision/zh/documentation/</loc></url>
   <url><loc>https://l7.antv.vision/zh/documentation/advanced/layer-spec/</loc></url>
   <url><loc>https://l7.antv.vision/zh/documentation/advanced/picking/</loc></url>

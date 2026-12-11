@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site blog-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>L7 3.0 发布在即：为什么重做，又保留了什么？ · AntV L7</title>
+  <meta name="description" content="从多包和链式 API 到以 Map 为中心的设计：回顾 L7 2.x 遇到的问题，以及 3.0 对地图合规、生态合作和迁移成本的取舍。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/blog/l7-3-0-preview/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/blog/l7-3-0-preview/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/blog/l7-3-0-preview/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/blog/l7-3-0-preview/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="L7 3.0 发布在即：为什么重做，又保留了什么？ · AntV L7">
+  <meta property="og:description" content="从多包和链式 API 到以 Map 为中心的设计：回顾 L7 2.x 遇到的问题，以及 3.0 对地图合规、生态合作和迁移成本的取舍。">
+  <meta property="og:url" content="https://l7.antv.vision/zh/blog/l7-3-0-preview/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-china-migration-glow.webp">
+  <meta property="og:image:alt" content="在高德底图上绘制的城市迁徙弧线">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="L7 3.0 发布在即：为什么重做，又保留了什么？ · AntV L7">
+  <meta name="twitter:description" content="从多包和链式 API 到以 Map 为中心的设计：回顾 L7 2.x 遇到的问题，以及 3.0 对地图合规、生态合作和迁移成本的取舍。">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-china-migration-glow.webp">
+  <meta name="twitter:image:alt" content="在高德底图上绘制的城市迁徙弧线">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://l7.antv.vision/zh/blog/"},{"@type":"ListItem","position":3,"name":"L7 3.0 发布在即：为什么重做，又保留了什么？","item":"https://l7.antv.vision/zh/blog/l7-3-0-preview/"}]}</script>
+  <script type="module" crossorigin src="/assets/index-Dn8GouRV.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/header-C6gmSd1x.js">
+  <link rel="modulepreload" crossorigin href="/assets/docs-HEV99pEN.js">
+  <link rel="modulepreload" crossorigin href="/assets/shell-CnbE7zei.js">
+  <link rel="stylesheet" crossorigin href="/assets/blog-DL3x5a0e.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/" aria-current="page">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/blog/l7-3-0-preview/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/" aria-current="page">博客</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <main id="main" class="blog-main container blog-detail"><article>
+      <a class="blog-back" href="/zh/blog/"><span aria-hidden="true">&larr;</span> 博客</a>
+      <header class="blog-heading">
+        <h1>L7 3.0 发布在即：为什么重做，又保留了什么？</h1>
+        <time datetime="2026-12-11">2026 年 12 月 11 日</time>
+        <p class="docs-description">从多包和链式 API 到以 <code>Map</code> 为中心的设计：回顾 L7 2.x 遇到的问题，以及 3.0 对地图合规、生态合作和迁移成本的取舍。</p>
+      </header>
+      <figure class="blog-cover">
+        <img src="/examples/scene-china-migration-glow.webp" alt="在高德底图上绘制的城市迁徙弧线" width="800" height="500">
+        <figcaption><a href="/zh/examples/scene-china-migration-glow/">查看示例：城市迁徙弧线图 <span aria-hidden="true">&nearr;</span></a></figcaption>
+      </figure>
+      <div class="docs-prose"><p>2017 年，AntV 开始开源。随后形成的 G2、G6 和 L7，分别服务于统计图表、关系图和地理空间数据。L7 要解决的问题一直没变：当位置是数据的一部分，怎样把它放回地图，做成能探索、能交互的可视化？变化的是，我们需要重新解释：在已经有不少地图工具的今天，什么场景值得用 L7？</p>
+<h2>AntV 的 AI 研究与进展</h2>
+<p>过去，AntV 主要为前端开发者提供可视化组件。现在我们也在探索，怎样让 AI 助手参与数据分析，并把结果变成可检查、可交互的图表。工作分布在四个层面：</p>
+<ul>
+<li><strong>从官网找答案，到生成可运行的示例。</strong> AntV 在官网探索 AI 问答与代码生成，也通过搜索和生成式检索优化（SEO、GEO）、<code>llms.txt</code> 等方式，让助手更容易找到官方的 API 与示例。</li>
+<li><strong>让 AI 的回答用图表和分析结果说话。</strong> <a href="https://gpt-vis.antv.vision/">GPT-Vis</a> 用于在 AI 对话中呈现可视化内容；<a href="https://ava.antv.vision/zh/">AVA</a> 则为构建数据分析助手提供分析和可视化能力。</li>
+<li><strong>把可视化能力接入智能体。</strong> 可视化 MCP 服务让助手能调用制图工具；可视化 Skills 则把选图、用库和验证结果的方法整理成可复用的工作步骤。</li>
+<li><strong>把这些能力放进真实的分析产品。</strong> 开源桌面工具 <a href="https://sive.antv.vision/">Sive</a> 把 AI 与已有的可视化技术放进同一个工作流，供用户导入数据、提出问题并查看结果。</li>
+</ul>
+<p>这给 L7 提出了一个更具体的问题：人和助手能不能从同一份文档里找到正确版本的 API，并写出开发者可以检查和维护的地图代码？</p>
+<h2>为什么不在 2.x 上继续加功能</h2>
+<p>在 <a href="https://github.com/antvis/L7/issues/2927">3.0 的公开讨论</a>里，我们对比了 G2、G6 和 L7 的 npm 下载趋势。图中 G2 和 G6 在后段明显上升，L7 则在较低区间波动，没有呈现同样的增长。下载次数不是用户人数，这张图也不能说明三者差异由什么造成。</p>
+<figure class="blog-chart">
+  <img src="/l7-npm-download-trend.png" width="2560" height="900" loading="lazy" alt="2022 至 2026 年 AntV npm 下载趋势：G2（蓝线）和 G6（橙线）在后段明显上升，L7（绿线）在较低区间波动。">
+  <figcaption>G2、G6 和 L7 的 npm 下载趋势。来源：<a href="https://github.com/antvis/L7/issues/2927">GitHub #2927</a> · <a href="/l7-npm-download-trend.png">查看原图</a></figcaption>
+</figure><p>更具体的问题在工程里：迭代不够连续；做一张地图要先弄清楚该从哪个包导入底图和图层；包拆得多，却没有换来相应的体积收益；一些核心实现也变得难以改动。上一轮 3.0 预览没有走到正式版，这些问题并没有随版本号消失。</p>
+<p>链式 API 曾经让图层样式读起来很顺。但当同一个图层既要从配置加载，又要被编辑器或 AI 助手修改时，<code>.source().size().color()</code> 这样的调用序列，不像一个对象那样容易检查、保存和局部更新。我们需要改的是调用方与引擎之间的接口，而不只是再加一种图层。</p>
+<h2>L7 3.0 的五条原则</h2>
+<ol>
+<li><strong>常用能力只从一个 npm 包导入。</strong> 用 <code>@antv/l7</code> 就能创建地图、添加图层和组件。COG、模型和点云等解码能力通过同一个包的子路径按需加载，不让所有项目都承担可选依赖的成本。</li>
+<li><strong>拥抱社区生态，专注地理可视化。</strong> 3.0 不把 AntV G 作为底层渲染引擎，而是用 luma.gl 管理 WebGL 2 渲染资源，复用现有底图 SDK。应用仍负责底图的样式、密钥和生命周期；L7 跟随底图视角绘制业务图层。没有底图服务时，也可以用内置视图。</li>
+<li><strong>让 API、文档和示例对 AI 友好。</strong> 用清晰的配置对象表达数据和样式，配合官网可检索的文档、<a href="/llms.txt">llms.txt</a> 和 <a href="/zh/documentation/skill/">Agent Skill</a>，减少助手混用 2.x 和 3.x 写法的机会。坐标和业务逻辑是否正确，仍由开发者验证。</li>
+<li><strong>国内地图合规优先。</strong> 从一开始就考虑如何接入高德、天地图等服务，在其底图和注记之上叠加业务数据。项目仍需核对坐标基准，按部署用途确认授权并保留服务方标识。L7 提供接入能力，不替应用完成合规判断。具体接法见<a href="/zh/documentation/basemaps/providers/">底图服务</a>。</li>
+<li><strong>不追求兼容 2.x API。</strong> 如果继续保留旧的 <code>Scene</code> 和链式接口，新旧两套概念仍要一起理解、测试和维护。3.0 选择以 <code>Map</code> 和图层配置重新组织 API，接受需要主动迁移的代价。</li>
+</ol>
+<h2>从 Scene 到 Map，变的是组织方式</h2>
+<p><code>Map</code> 是应用的入口。<strong>底图</strong>决定地图的空间参考和背景；<strong>数据</strong>描述要呈现的要素；<strong>图层</strong>决定数据怎么画、怎么响应交互；<strong>组件</strong>则是控件、比例尺、弹窗这类应用界面。下例用官网示例数据绘制地震点，把震级映射为点半径，再通过 ID 更新同一图层的颜色：</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, center: [</span><span style="color:#D73A49">-</span><span style="color:#005CC5">151</span><span style="color:#24292E">, </span><span style="color:#005CC5">62</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">3.5</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'earthquakes'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/earthquakes.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getRadius: {</span></span>
+<span class="line"><span style="color:#24292E">    field: </span><span style="color:#032F62">'magnitude'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    scale: { type: </span><span style="color:#032F62">'sqrt'</span><span style="color:#24292E">, domain: [</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">7</span><span style="color:#24292E">], range: [</span><span style="color:#005CC5">2</span><span style="color:#24292E">, </span><span style="color:#005CC5">14</span><span style="color:#24292E">], clamp: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">  getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'earthquakes'</span><span style="color:#24292E">, { getFillColor: </span><span style="color:#032F62">'#ea580c'</span><span style="color:#24292E"> });</span></span></code></pre></div><p>一个对象就能看清数据、样式和图层类型；改颜色时也不用重写整段初始化代码。需要保存或分享配置时，可用 JSON 可表达的 <a href="/zh/documentation/advanced/layer-spec/"><code>LayerSpec</code></a>；点击回调等运行时逻辑仍由应用代码提供。</p>
+<p>现有应用不必为了试用预览版就整体升级。可以先挑一张业务地图，把底图、一个图层和一次点击交互迁过去，再检查坐标、样式和图层顺序。对应的新旧写法见<a href="/zh/documentation/migration/">迁移指南</a>。</p>
+<h2>正式发布前，最想验证什么</h2>
+<p>讨论里有一个直接的问题：如果项目已经在用 ArcGIS、Cesium、OpenLayers 或 ECharts，为什么还需要 L7？3.0 不打算替代完整 GIS 平台，也不是让每张简单的地图图表都换引擎。我们想先验证一个更具体的场景：已有底图的业务应用，能不能用更少的接入工作，把空间数据叠加成可交互的地图，并和统计图表一起使用。</p>
+<p>社区也提出了空间分析、统计查询等需求。这些用例值得通过真实业务拆解，看看哪些属于 L7，哪些更适合留在应用或服务层。它们不是 3.0 正式版已经承诺的功能。</p>
+<p>截至 2026 年 12 月 11 日，3.0 Alpha 已可试用，正式版计划在 2026 年 12 月底前发布，实际进度以 <a href="https://github.com/antvis/L7/releases">GitHub Releases</a> 为准。可以从<a href="/zh/documentation/quickstart/">快速开始</a>或<a href="/zh/examples/">可运行示例</a>挑一张接近自己业务的地图。欢迎在 <a href="https://github.com/antvis/L7/issues/2927">#2927</a> 里告诉我们：你现在用什么做地图、最难接入的是哪一步、什么会让你愿意试试 L7？</p>
+<h2>新春活动：一起共建 L7 3.0</h2>
+<p>春节前，欢迎带一项实际成果来参加：<strong>提交 PR</strong>（代码、文档、示例或测试都可以）、<strong>分享可复用的地图案例</strong>，或者<strong>在真实项目中接入或迁移到 L7 3.0</strong>。项目不必开源，也不要求全量上线。</p>
+<p><strong>登记截止：2027 年 1 月 30 日 23:59</strong>（北京时间）。请在<a href="https://github.com/antvis/L7/issues/2955">活动帖 #2955</a>评论区登记参与方式、成果链接或证明，以及简短的贡献说明。活动设有 AntV 周边贡献礼；有至少一项有效贡献的参与者可获得一次 Redmi 手环 3 抽奖机会。详细规则和后续更新以活动帖为准。</p>
+</div>
+    </article></main>
+</body>
+</html>

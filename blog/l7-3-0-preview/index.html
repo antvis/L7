@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site blog-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>L7 3.0 is coming: Why we rebuilt it and what we kept · AntV L7</title>
+  <meta name="description" content="From multiple packages and chained calls to an API centered on Map: what we learned from L7 2.x and how 3.0 approaches basemap compliance, open-source collaboration, and migration.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/blog/l7-3-0-preview/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/blog/l7-3-0-preview/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/blog/l7-3-0-preview/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/blog/l7-3-0-preview/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="L7 3.0 is coming: Why we rebuilt it and what we kept · AntV L7">
+  <meta property="og:description" content="From multiple packages and chained calls to an API centered on Map: what we learned from L7 2.x and how 3.0 approaches basemap compliance, open-source collaboration, and migration.">
+  <meta property="og:url" content="https://l7.antv.vision/blog/l7-3-0-preview/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-china-migration-glow.webp">
+  <meta property="og:image:alt" content="City migration arcs drawn over an AMap basemap">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="L7 3.0 is coming: Why we rebuilt it and what we kept · AntV L7">
+  <meta name="twitter:description" content="From multiple packages and chained calls to an API centered on Map: what we learned from L7 2.x and how 3.0 approaches basemap compliance, open-source collaboration, and migration.">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-china-migration-glow.webp">
+  <meta name="twitter:image:alt" content="City migration arcs drawn over an AMap basemap">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://l7.antv.vision/blog/"},{"@type":"ListItem","position":3,"name":"L7 3.0 is coming: Why we rebuilt it and what we kept","item":"https://l7.antv.vision/blog/l7-3-0-preview/"}]}</script>
+  <script type="module" crossorigin src="/assets/index-BgOYgw85.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/header-C6gmSd1x.js">
+  <link rel="modulepreload" crossorigin href="/assets/docs-HEV99pEN.js">
+  <link rel="modulepreload" crossorigin href="/assets/shell-CnbE7zei.js">
+  <link rel="stylesheet" crossorigin href="/assets/blog-DL3x5a0e.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/" aria-current="page">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/blog/l7-3-0-preview/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/" aria-current="page">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <main id="main" class="blog-main container blog-detail"><article>
+      <a class="blog-back" href="/blog/"><span aria-hidden="true">&larr;</span> Blog</a>
+      <header class="blog-heading">
+        <h1>L7 3.0 is coming: Why we rebuilt it and what we kept</h1>
+        <time datetime="2026-12-11">December 11, 2026</time>
+        <p class="docs-description">From multiple packages and chained calls to an API centered on <code>Map</code>: what we learned from L7 2.x and how 3.0 approaches basemap compliance, open-source collaboration, and migration.</p>
+      </header>
+      <figure class="blog-cover">
+        <img src="/examples/scene-china-migration-glow.webp" alt="City migration arcs drawn over an AMap basemap" width="800" height="500">
+        <figcaption><a href="/examples/scene-china-migration-glow/">Explore the example: City migration arcs <span aria-hidden="true">&nearr;</span></a></figcaption>
+      </figure>
+      <div class="docs-prose"><p>AntV went open source in 2017. G2, G6, and L7 emerged as its tools for statistical charts, relationship graphs, and geospatial data. The original problem for L7 still stands: when location is part of the data, how do you put it back on a map that people can explore? The question we have to answer again is where L7 fits now that teams have so many ways to build maps.</p>
+<h2>What AntV has been exploring with AI</h2>
+<p>AntV started by building visualization components for front-end developers. We&#39;re also exploring how AI assistants can help analyze data and turn the results into charts that people can inspect and interact with. That work spans four areas:</p>
+<ul>
+<li><strong>Website Q&amp;A, example generation, and discoverability.</strong> AntV has explored AI-assisted answers and code generation on its sites, alongside search and generative discovery improvements (SEO and GEO) and <code>llms.txt</code> indexes to help assistants find official APIs and examples.</li>
+<li><strong>Visualization and analysis for data assistants.</strong> <a href="https://gpt-vis.antv.vision/">GPT-Vis</a> presents visualizations in AI conversations, while <a href="https://ava.antv.vision/zh/">AVA</a> provides analysis and visualization building blocks for data assistants.</li>
+<li><strong>Tools that agents can use.</strong> A visualization MCP service lets assistants call charting tools. Visualization skills capture reusable guidance for choosing a chart, using a library, and checking the result.</li>
+<li><strong>A real desktop analysis workflow.</strong> The open-source <a href="https://sive.antv.vision/">Sive</a> desktop app brings AI and existing visualization technology together so people can bring in data, ask questions, and inspect the results.</li>
+</ul>
+<p>For L7, that raises a practical question: can both a developer and an assistant find the right version of the API in the same docs and produce map code that a team can review and maintain?</p>
+<h2>Why we didn&#39;t just add more features to 2.x</h2>
+<p>In the <a href="https://github.com/antvis/L7/issues/2927">public discussion about 3.0</a>, we compared npm downloads for G2, G6, and L7. G2 and G6 rise markedly toward the end of the chart, while L7 fluctuates in a lower range without the same growth. Downloads are not a user count, and the chart doesn&#39;t explain what caused the difference.</p>
+<figure class="blog-chart">
+  <img src="/l7-npm-download-trend.png" width="2560" height="900" loading="lazy" alt="AntV npm downloads from 2022 to 2026: G2 (blue) and G6 (orange) rise markedly toward the end, while L7 (green) fluctuates in a lower range.">
+  <figcaption>npm download trends for G2, G6, and L7. Source: <a href="https://github.com/antvis/L7/issues/2927">GitHub #2927</a> · <a href="/l7-npm-download-trend.png">View full-size image</a></figcaption>
+</figure><p>The engineering problems were easier to see: releases were too far apart, even a simple map required knowing which package held each feature, and splitting the library did not deliver a corresponding reduction in bundle size. Some core code had also become hard to change. An earlier 3.0 preview never reached a stable release, and the problems remained.</p>
+<p>Chaining made layer styles pleasant to read. But when the same layer has to come from a file and then be edited by a UI or an AI assistant, a sequence like <code>.source().size().color()</code> is harder to inspect, save, or update in part than an object. The interface between the application and the engine had to change.</p>
+<h2>Five principles for L7 3.0</h2>
+<ol>
+<li><strong>Use one npm package for common features.</strong> Create a map and add its layers and components from <code>@antv/l7</code>. Loaders for COG, 3D models, and point clouds are available through optional imports from the same package, so apps don&#39;t pay for dependencies they don&#39;t use.</li>
+<li><strong>Build on the open-source ecosystem and focus on geospatial visualization.</strong> L7 3.0 uses luma.gl for WebGL 2 resources instead of using AntV G as its rendering foundation. It works with existing basemap SDKs: the app manages styles, credentials, and lifecycle, and L7 follows the basemap&#39;s camera and draws data layers. It also has built-in views for apps without a basemap service.</li>
+<li><strong>Make the API, docs, and examples accessible to AI assistants.</strong> Configuration objects make data and styles explicit. Searchable docs, an <a href="/llms.txt">llms.txt</a> index, and an <a href="/documentation/skill/">Agent Skill</a> help assistants avoid mixing 2.x and 3.x APIs. Developers still have to validate the coordinates and application behavior.</li>
+<li><strong>Prioritize requirements for maps in China.</strong> Design for integrations with services such as AMap and Tianditu from the start, so their backgrounds and labels can sit below application layers. Apps still need to check coordinate systems, provider terms, and attribution. L7 offers the integration, not a guarantee of compliance. See <a href="/documentation/basemaps/providers/">basemap providers</a>.</li>
+<li><strong>Don&#39;t carry over 2.x API compatibility.</strong> Maintaining the old <code>Scene</code> and chained calls would mean keeping two sets of concepts for users to learn and for maintainers to test. L7 3.0 adopts <code>Map</code> and layer configuration as its API, at the cost of an explicit migration.</li>
+</ol>
+<h2>From Scene to Map: a different way to put a map together</h2>
+<p><code>Map</code> is the application&#39;s entry point. The <strong>basemap</strong> supplies the spatial reference and background. <strong>Data</strong> describes the features. <strong>Layers</strong> determine how to draw them and how they respond to interaction. <strong>Components</strong> are controls, scale bars, popups, and similar UI. This example uses the site&#39;s earthquake data, maps magnitude to point radius, and updates the same layer&#39;s color by ID:</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, center: [</span><span style="color:#D73A49">-</span><span style="color:#005CC5">151</span><span style="color:#24292E">, </span><span style="color:#005CC5">62</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">3.5</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'earthquakes'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/earthquakes.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  getRadius: {</span></span>
+<span class="line"><span style="color:#24292E">    field: </span><span style="color:#032F62">'magnitude'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    scale: { type: </span><span style="color:#032F62">'sqrt'</span><span style="color:#24292E">, domain: [</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">7</span><span style="color:#24292E">], range: [</span><span style="color:#005CC5">2</span><span style="color:#24292E">, </span><span style="color:#005CC5">14</span><span style="color:#24292E">], clamp: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">  getFillColor: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'earthquakes'</span><span style="color:#24292E">, { getFillColor: </span><span style="color:#032F62">'#ea580c'</span><span style="color:#24292E"> });</span></span></code></pre></div><p>One object shows the data, style, and layer type. Changing the color doesn&#39;t require rewriting setup code. A JSON-compatible <a href="/documentation/advanced/layer-spec/"><code>LayerSpec</code></a> lets you save or share a layer, while runtime logic such as click handlers stays in application code.</p>
+<p>Existing apps don&#39;t need to upgrade in place to try the preview. Pick one map, migrate its basemap, a single layer, and one click interaction, then check coordinates, styles, and layer order. The <a href="/documentation/migration/">migration guide</a> shows the old and new APIs side by side.</p>
+<h2>What we want to learn before the stable release</h2>
+<p>The discussion raised a direct question: if a project already uses ArcGIS, Cesium, OpenLayers, or ECharts, why does it need L7? We don&#39;t intend to replace a full GIS platform or ask every simple map chart to switch engines. We want to test a more specific use case: can a team with an existing basemap spend less time integrating spatial data, turn it into an interactive map, and use it alongside statistical charts?</p>
+<p>Community members also raised spatial analysis and statistical queries. Real projects can help us work out which of those capabilities belong in L7 and which are better left to the application or a service. They are not promises for the stable 3.0 release.</p>
+<p>As of December 11, 2026, an Alpha is available on <a href="https://github.com/antvis/L7/releases">GitHub Releases</a>. The stable release is planned for the end of December 2026; check Releases for the actual status. Pick a map close to your use case from the <a href="/documentation/quickstart/">quick start</a> or the <a href="/examples/">runnable examples</a>. Then tell us in <a href="https://github.com/antvis/L7/issues/2927">#2927</a>: what do you use today, what&#39;s the hardest part to integrate, and what would make L7 worth trying?</p>
+<h2>Lunar New Year event: Help build L7 3.0</h2>
+<p>Join with a contribution before Lunar New Year. <strong>Submit a pull request</strong> for code, docs, examples, or tests; <strong>share a reusable map example</strong>; or <strong>adopt L7 3.0 in a real project</strong>, including by migrating from an older version. Your project doesn&#39;t have to be open source or fully rolled out.</p>
+<p>Register in the <a href="https://github.com/antvis/L7/issues/2955">event thread, #2955</a>, by <strong>January 30, 2027, at 23:59 Beijing time (UTC+8)</strong>. Include the type of contribution, a link or proof of the work, and a short description. AntV has merchandise for contributions, and anyone with at least one qualifying contribution gets one entry in a draw for a Redmi Band 3. See the event thread for the full rules and updates.</p>
+</div>
+    </article></main>
+</body>
+</html>
