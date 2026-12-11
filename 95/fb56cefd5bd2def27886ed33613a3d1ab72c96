@@ -1,0 +1,19 @@
+test/visual/fixture/cases/wind.ts
+  s_3089bf6efb253e::t_7ddbe7394e5be4 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "95fb56cefd5bd2def27886ed33613a3d1ab72c96",
+  "prompts": {},
+  "sessions": {
+    "s_3089bf6efb253e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26319-3cfb-7003-9e2c-a532f1d0fa02",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
