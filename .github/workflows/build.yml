@@ -32,8 +32,16 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Test
-        run: npm test
+      - name: Test with coverage
+        run: npm run test:coverage
+
+      - name: Upload coverage to Coveralls
+        if: ${{ !github.event.repository.fork }}
+        continue-on-error: true
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          file: coverage/lcov.info
 
       - name: Upload test screenshots to VisualCI
         if: env.CAPTURE_SCREENSHOTS == '1'
