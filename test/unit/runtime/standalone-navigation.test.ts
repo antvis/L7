@@ -122,6 +122,19 @@ describe('StandaloneNavigation', () => {
     expect(provider.getCameraState()).toMatchObject({ zoom: pinched.zoom, bearing: pinched.bearing, pitch: 18 });
   });
 
+  it('waits for the second contact to move before classifying a small pinch', () => {
+    const { send, frame, provider } = setup();
+    send('pointerdown', { pointerType: 'touch', clientX: 140 });
+    send('pointerdown', { pointerId: 2, pointerType: 'touch', clientX: 260 });
+    send('pointermove', { pointerId: 2, pointerType: 'touch', clientX: 270 });
+    frame();
+    expect(provider.getCameraState()).toEqual(center);
+
+    send('pointermove', { pointerType: 'touch', clientX: 126 });
+    frame();
+    expect(provider.getCameraState().zoom).toBeCloseTo(10 + Math.log2(144 / 120));
+  });
+
   it('zooms once for a double tap followed by a browser double click', () => {
     const { send, provider } = setup();
     for (const type of ['pointerdown', 'pointerup', 'pointerdown', 'pointerup']) {
