@@ -1,0 +1,32 @@
+import type { PopupConfig } from '@antv/l7';
+import type { VisualCase } from '../types';
+
+export function createCase(): VisualCase {
+  const camera = { center: [111, 33] as [number, number], zoom: 4.2 };
+  return {
+    camera,
+    layers: [],
+    async afterAdd(map) {
+      await map.addLayer({
+        id: 'station',
+        type: 'point',
+        radius: 12,
+        fill: '#b43564',
+        data: {
+          type: 'FeatureCollection',
+          features: [{ geometry: { type: 'Point', coordinates: camera.center } }],
+        },
+      });
+      await map.addComponent({
+        id: 'station-label',
+        type: 'popup',
+        coordinates: camera.center,
+        content: 'Central station',
+        visible: true,
+        closeButton: false,
+        offsetX: 16,
+        offsetY: -18,
+      } satisfies Required<PopupConfig>);
+    },
+  };
+}

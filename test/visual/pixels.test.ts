@@ -326,8 +326,9 @@ describe.sequential('rendered pixels', () => {
   }, 30_000);
 
   test.each([
-    'line', 'polygon', 'arc', 'heatmap', 'grid', 'hexagon', 'cluster', 'bitmap',
-    'icon', 'text', 'mask', 'mask-outside', 'mask-spotlight', 'cog', 'trips',
+    'layer-line-basic', 'layer-polygon-basic', 'layer-arc-basic', 'layer-heatmap-basic', 'layer-grid-basic',
+    'layer-hexagon-basic', 'layer-cluster-basic', 'layer-bitmap-basic', 'layer-icon-basic', 'layer-text-basic',
+    'layer-mask-basic', 'layer-mask-outside', 'layer-mask-spotlight', 'layer-cog-basic', 'layer-trips-basic',
   ] satisfies VisualCaseName[])(
     'renders the %s case through a standalone projection round trip', async (name) => {
       const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });

@@ -10,8 +10,8 @@ const map = new Map({
   map: visualCase.map ?? ((element) => createVisualBasemap(element, visualCase.camera)),
 });
 
-if (visualCase.map) {
-  await map.ready;
+await map.ready;
+if (visualCase.map && typeof visualCase.map !== 'function') {
   container.setAttribute('data-basemap-ready', 'true');
 }
 
