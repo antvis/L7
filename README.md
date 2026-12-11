@@ -134,6 +134,7 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 | Layer | COG (`cog`) | Display imagery directly from a Cloud Optimized GeoTIFF. |
 | Layer | Column (`column`) | Use 3D columns to compare values at point locations. |
 | Layer | Terrain (`terrain`) | Build a surface from elevation data and optionally drape imagery over it. |
+| Layer | Terrain tiles (`terrain-tile`) | Load 3D terrain by tile in the built-in Web Mercator view and optionally drape satellite imagery over it. |
 | Layer | Model (`model`) | Place 3D models at geographic locations. |
 | Layer | Point cloud (`point-cloud`) | Display LiDAR scans and other 3D point clouds. |
 | Layer | Trips (`trips`) | Replay timestamped vehicle or flight paths. |
@@ -145,6 +146,7 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 | Data source | MVT vector tiles (PBF) | Supply a tile URL template for `mvt`. Use `sourceLayer` to select layers within a tile. |
 | Data source | COG imagery (WGS84) | Supply a Cloud Optimized GeoTIFF URL or decoded RGBA pixels for `cog`. |
 | Data source | DEM COG (WGS84) and elevation grids | Supply a DEM COG URL or a regular elevation grid for `terrain`. |
+| Data source | Terrarium DEM tiles (PNG) | Supply a Terrarium XYZ URL template for `terrain-tile`, with an optional XYZ imagery template. |
 | Data source | glTF, GLB, and in-memory meshes | Supply a model URL or mesh data and a geographic anchor for `model`. |
 | Data source | PLY, LAS, LAZ, and in-memory point clouds | Supply a point cloud URL or point coordinates with optional colors, and a geographic anchor for `point-cloud`. |
 
