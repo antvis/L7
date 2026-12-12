@@ -144,4 +144,78 @@ describe('StandaloneNavigation', () => {
     send('dblclick');
     expect(provider.getCameraState().zoom).toBe(11);
   });
+
+  it('ignores gesture events when the corresponding interactions are disabled', () => {
+    const { send, provider, container } = setup({
+      dragPan: false, dragRotate: false, scrollZoom: false, doubleClickZoom: false,
+      touchZoomRotate: false, touchPitch: false, cooperativeGestures: true,
+    });
+    send('pointerdown', { pointerType: 'touch' });
+    send('pointerdown');
+    send('pointerdown', { button: 2 });
+    send('pointermove', { clientX: 240 });
+    expect(send('touchmove')).toBe(false);
+    expect(send('wheel', { deltaY: -100, ctrlKey: true })).toBe(false);
+    expect(send('dblclick')).toBe(false);
+    expect(send('contextmenu')).toBe(false);
+    expect(container.style.touchAction).toBe('auto');
+    expect(container.captures.size).toBe(0);
+    expect(requestFrame).not.toHaveBeenCalled();
+    expect(provider.getCameraState()).toEqual(center);
+  });
+
+  it('permits two-finger tilt when pinch zoom and rotation are disabled', () => {
+    const { send, frame, provider } = setup({ touchZoomRotate: false });
+    send('pointerdown', { pointerType: 'touch', clientX: 140 });
+    send('pointerdown', { pointerId: 2, pointerType: 'touch', clientX: 260 });
+    send('pointermove', { pointerId: 2, pointerType: 'touch', clientX: 290 });
+    frame();
+    expect(provider.getCameraState()).toEqual(center);
+
+    send('pointermove', { pointerType: 'touch', clientX: 140, clientY: 90 });
+    send('pointermove', { pointerId: 2, pointerType: 'touch', clientX: 260, clientY: 90 });
+    frame();
+    expect(provider.getCameraState()).toMatchObject({ zoom: 10, bearing: 0, pitch: 24 });
+  });
+
+  it.each(['pointercancel', 'lostpointercapture'])('clears the pending double tap after %s', (cancellation) => {
+    const { send, provider } = setup();
+    const now = vi.spyOn(performance, 'now').mockReturnValue(1000);
+    const touch = (type: string) => send(type, { pointerType: 'touch' });
+    const tap = () => { touch('pointerdown'); touch('pointerup'); };
+
+    try {
+      tap();
+      now.mockReturnValue(1080);
+      touch('pointerdown');
+      touch(cancellation);
+      touch('pointerup');
+      now.mockReturnValue(1160);
+      tap();
+      expect(provider.getCameraState().zoom).toBe(10);
+      now.mockReturnValue(1240);
+      tap();
+      expect(provider.getCameraState().zoom).toBe(11);
+    } finally {
+      now.mockRestore();
+    }
+  });
+
+  it('cancels pending camera updates and releases active contacts on destroy', () => {
+    const { send, frame, provider, container } = setup();
+    send('pointerdown', { pointerType: 'touch', clientX: 140 });
+    send('pointerdown', { pointerId: 2, pointerType: 'touch', clientX: 260 });
+    send('pointermove', { pointerId: 2, pointerType: 'touch', clientX: 300 });
+    expect(container.captures.size).toBe(2);
+    expect(requestFrame).toHaveBeenCalledOnce();
+
+    navigation!.destroy();
+    navigation = undefined;
+    expect(cancelAnimationFrame).toHaveBeenCalledWith(1);
+    expect(container.captures.size).toBe(0);
+    expect(container.style.touchAction).toBe('auto');
+    frame();
+    expect(send('wheel', { deltaY: -100 })).toBe(false);
+    expect(provider.getCameraState()).toEqual(center);
+  });
 });

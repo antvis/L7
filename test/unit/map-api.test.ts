@@ -1,0 +1,405 @@
+import { NullDevice } from '@luma.gl/core/test-utils';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { CameraProvider } from '../../src/basemap';
+import { WebGLRenderer } from '../../src/engine';
+import type { FeatureCollection } from '../../src/source';
+import { Map as L7Map } from '../../src/map';
+
+class TestElement extends EventTarget {
+  readonly style = { position: '', cssText: '', setProperty: vi.fn() };
+  readonly dataset: Record<string, string> = {};
+  readonly children: (TestElement | string)[] = [];
+  className = '';
+  hidden = false;
+  disabled = false;
+  textContent = '';
+  readonly setAttribute = vi.fn();
+
+  get childElementCount(): number {
+    return this.children.filter((child) => child instanceof TestElement).length;
+  }
+
+  append(...children: (TestElement | string)[]): void {
+    this.children.push(...children);
+  }
+
+  replaceChildren(...children: (TestElement | string)[]): void {
+    this.children.splice(0, this.children.length, ...children);
+  }
+
+  readonly clientWidth = 400;
+  readonly clientHeight = 300;
+  width = 0;
+  height = 0;
+  readonly appendChild = vi.fn();
+  readonly remove = vi.fn();
+  readonly closest = () => null;
+  readonly getBoundingClientRect = () => ({ left: 20, top: 10, width: 400, height: 300 });
+}
+
+const roads: FeatureCollection = {
+  type: 'FeatureCollection',
+  features: [{
+    id: 'main-road', properties: { name: 'Main Road' },
+    geometry: { type: 'LineString', coordinates: [[-10, 0], [10, 0]] },
+  }],
+};
+
+describe('Map API', () => {
+  let container: TestElement;
+  let canvas: TestElement;
+  let map: L7Map | undefined;
+
+  beforeEach(() => {
+    container = new TestElement();
+    canvas = new TestElement();
+    vi.stubGlobal('HTMLElement', TestElement);
+    vi.stubGlobal('Element', TestElement);
+    vi.stubGlobal('document', { createElement: () => canvas });
+    vi.stubGlobal('getComputedStyle', () => ({ position: 'static' }));
+    vi.stubGlobal('window', Object.assign(new EventTarget(), {
+      devicePixelRatio: 2, matchMedia: () => new EventTarget(),
+    }));
+    vi.stubGlobal('ResizeObserver', vi.fn(function () {
+      return { observe: vi.fn(), disconnect: vi.fn() };
+    }));
+    vi.stubGlobal('requestAnimationFrame', vi.fn(() => 1));
+    vi.stubGlobal('cancelAnimationFrame', vi.fn());
+
+    vi.spyOn(WebGLRenderer, 'create').mockImplementation(async () => {
+      const device = new NullDevice({});
+      const render: WebGLRenderer['render'] = (draw) => {
+        const pass = device.beginRenderPass({});
+        draw(pass);
+        pass.end();
+      };
+      return { device, render } as unknown as WebGLRenderer;
+    });
+  });
+
+  afterEach(() => {
+    map?.destroy();
+    map = undefined;
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  function createMap(provider: 'none' | CameraProvider = 'none') {
+    map = new L7Map({
+      container: container as unknown as HTMLElement,
+      map: provider === 'none' ? { type: 'none', center: [0, 0], zoom: 2, interactive: false } : provider,
+    });
+    return map;
+  }
+
+  it('初始化前排队添加图层，就绪后可替换数据并拾取，销毁后清理画布', async () => {
+    const map = createMap();
+    const pending = map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true });
+    expect(map.pick([400, 300])).toBeNull();
+    expect(map.project([0, 0])).toBeNull();
+    expect(() => map.getCamera()).toThrow('等待 map.ready');
+
+    expect(await pending).toBe(map.getLayer('roads'));
+    expect(canvas).toMatchObject({ width: 800, height: 600 });
+    expect(map.project([0, 0])).toEqual([200, 150]);
+    expect(map.unproject([200, 150])).toEqual([expect.closeTo(0), expect.closeTo(0)]);
+    expect(map.pick([400, 300])).toMatchObject({ featureId: 'main-road', properties: { name: 'Main Road' } });
+    await map.setData('roads', { type: 'FeatureCollection', features: [] });
+    expect(map.pick([400, 300])).toBeNull();
+    expect(map.removeLayer('roads')).toBe(true);
+
+    map.destroy();
+    map.destroy();
+    expect(canvas.remove).toHaveBeenCalledOnce();
+    expect(map.unproject([200, 150])).toBeNull();
+  });
+
+  it('使用物理像素拾取，隐藏悬停要素时发送一次离开事件', async () => {
+    const map = createMap();
+    const onHover = vi.fn();
+    const onClick = vi.fn();
+    const moveOrClick = (type: string) => container.dispatchEvent(Object.assign(new Event(type), { clientX: 220, clientY: 160 }));
+    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true, onHover, onClick });
+    await map.addLayer({ id: 'hidden-from-picking', type: 'line', data: roads, pickable: false });
+
+    moveOrClick('mousemove');
+    moveOrClick('mousemove');
+    moveOrClick('click');
+    expect(onHover).toHaveBeenCalledOnce();
+    expect(onClick).toHaveBeenCalledWith(expect.objectContaining({ featureId: 'main-road', x: 400, y: 300 }));
+    map.setFeatureStates('roads', new Map([['main-road', { visible: false }]]));
+    moveOrClick('mousemove');
+    moveOrClick('click');
+    expect(onHover).toHaveBeenCalledTimes(2);
+    expect(onHover).toHaveBeenLastCalledWith(null);
+    expect(onClick).toHaveBeenCalledOnce();
+    map.setFeatureStates('roads', new Map([['main-road', null]]));
+    expect(map.pick([400, 300])?.featureId).toBe('main-road');
+    expect(() => map.setFeatureStates('missing', new Map())).toThrow('图层不存在');
+  });
+
+  it('使用外部只读相机并在销毁时只注销订阅', async () => {
+    const provider = {
+      getCameraState: () => ({ longitude: 15, latitude: 30, zoom: 3, bearing: 0, pitch: 0 }),
+      onCameraChange: vi.fn(), offCameraChange: vi.fn(), destroy: vi.fn(),
+    } satisfies CameraProvider;
+    const map = createMap(provider);
+    await map.ready;
+    expect(map.getCenter()).toEqual([15, 30]);
+    expect(map.canSetCamera()).toBe(false);
+    expect(() => map.setZoom(5)).toThrow('不支持设置相机');
+    expect(() => map.setProjection('globe')).toThrow('仅支持');
+    map.destroy();
+    expect(provider.offCameraChange).toHaveBeenCalledWith(provider.onCameraChange.mock.calls[0][0]);
+    expect(provider.destroy).not.toHaveBeenCalled();
+  });
+
+  it.each(['inside', 'outside'] as const)('拾取遵守 %s 遮罩，并回退到未被遮罩的下层', async (maskMode) => {
+    const map = createMap();
+    const data: FeatureCollection = {
+      type: 'FeatureCollection',
+      features: [{ geometry: { type: 'Polygon', coordinates: [[[-5, -4], [5, -4], [5, 4], [-5, 4], [-5, -4]]] } }],
+    };
+    await map.addLayer({ id: 'lower', type: 'line', data: roads, pickable: true });
+    await map.addLayer({ id: 'upper', type: 'line', data: roads, pickable: true });
+    await map.addLayer({ id: 'mask', type: 'mask', data, targetLayerIds: ['upper'], clipMode: maskMode });
+
+    const pickAt = (coordinates: [number, number]) => {
+      const [x, y] = map.project(coordinates)!;
+      return map.pick([x * 2, y * 2]);
+    };
+    map.setZoom(3);
+    const inside = pickAt([0, 0]);
+    const outside = pickAt([8, 0]);
+    expect(inside?.layer.id).toBe(maskMode === 'inside' ? 'upper' : 'lower');
+    expect(outside?.layer.id).toBe(maskMode === 'inside' ? 'lower' : 'upper');
+  });
+
+  it('内置和自定义控件可以更新，旧按钮事件在替换后释放', async () => {
+    vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
+    const map = createMap();
+    const control = await map.addComponent({ id: 'toolbar', type: 'control' });
+    const [overlay] = container.children as TestElement[];
+    const [, host] = overlay.children as TestElement[];
+    const [toolbar] = host.children as TestElement[];
+    const [group] = toolbar.children as TestElement[];
+    const [zoomIn, zoomOut] = group.children as TestElement[];
+    expect(host.hidden).toBe(false);
+    zoomIn.dispatchEvent(new Event('click'));
+    expect(map.getZoom()).toBe(3);
+    zoomOut.dispatchEvent(new Event('click'));
+    expect(map.getZoom()).toBe(2);
+
+    const custom = vi.fn();
+    const icon = new TestElement();
+    await map.updateComponent('toolbar', {
+      position: 'left', offsetX: 7, offsetY: 8,
+      buttons: [[], ['reset-view', { id: 'custom', label: '定位', icon: icon as unknown as HTMLElement, onClick: custom }]],
+    });
+    expect(toolbar.childElementCount).toBe(1);
+    expect(host.dataset.direction).toBe('vertical');
+    expect(host.style).toMatchObject({ left: '0%', top: '50%' });
+    zoomIn.dispatchEvent(new Event('click'));
+    expect(map.getZoom()).toBe(2);
+    const [updatedGroup] = toolbar.children as TestElement[];
+    const [reset, action] = updatedGroup.children as TestElement[];
+    map.setZoom(4);
+    reset.dispatchEvent(new Event('click'));
+    expect(map.getZoom()).toBe(2);
+    action.dispatchEvent(new Event('click'));
+    expect(custom).toHaveBeenCalledWith({ map, event: expect.any(Event) });
+
+    await map.updateComponent('toolbar', { visible: false });
+    expect(host.hidden).toBe(true);
+    await map.updateComponent('toolbar', { visible: true, buttons: [] });
+    expect(host.hidden).toBe(true);
+    expect(map.getComponent('toolbar')).toBe(control);
+    expect(map.removeComponent('toolbar')).toBe(true);
+    expect(host.remove).toHaveBeenCalledOnce();
+    expect(map.removeComponent('toolbar')).toBe(false);
+    await expect(map.updateComponent('toolbar', { visible: true })).rejects.toThrow('组件不存在');
+  });
+
+  it('球面相机变化刷新弹窗，比例尺隐藏无法测量的范围', async () => {
+    vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
+    const map = createMap();
+    await map.addComponent({ id: 'scale', type: 'scale' });
+    const popup = await map.addComponent({ id: 'popup', type: 'popup', coordinates: [0, 0], content: '城市' });
+    const [overlay] = container.children as TestElement[];
+    const [, scale, host] = overlay.children as TestElement[];
+    const [label] = scale.children as TestElement[];
+    const [content, close] = host.children as TestElement[];
+    expect(host.hidden).toBe(false);
+    expect(label.textContent).toMatch(/ km$/);
+    expect(content.children).toEqual(['城市']);
+
+    map.setProjection('globe');
+    map.setCenter([180, 0]);
+    expect(host.hidden).toBe(true);
+    map.setCenter([0, 0]);
+    expect(host.hidden).toBe(false);
+    close.dispatchEvent(new Event('click'));
+    expect(popup.options.visible).toBe(false);
+    const custom = new TestElement();
+    await map.updateComponent('popup', { content: custom as unknown as HTMLElement, visible: true, closeButton: false, offsetX: 10, offsetY: -5 });
+    expect(close.hidden).toBe(true);
+    expect(content.children).toEqual([custom]);
+    expect(host.style).toMatchObject({ left: '210px', top: '145px' });
+
+    await map.updateComponent('scale', { position: 'right', unit: 'imperial', offsetX: -10, offsetY: 5 });
+    expect(scale.dataset.side).toBe('right');
+    expect(label.textContent).toMatch(/ mi$/);
+    await map.updateComponent('scale', { maxWidth: 0 });
+    expect(scale.hidden).toBe(true);
+    await expect(map.addComponent({ id: 'scale', type: 'scale' })).rejects.toThrow('重复');
+    map.destroy();
+    close.dispatchEvent(new Event('click'));
+    expect(popup.options.visible).toBe(true);
+    expect(overlay.remove).toHaveBeenCalledOnce();
+    await expect(map.addComponent({ id: 'scale', type: 'scale' })).rejects.toThrow('Map 已销毁');
+  });
+
+  it('切换内置球面投影后保留相机，隐藏球背坐标', async () => {
+    const map = createMap();
+    expect(() => map.getProjection()).toThrow('等待 map.ready');
+    await map.ready;
+    expect(map.getProjection()).toBe('mercator');
+    map.setZoom(0);
+    map.setProjection('globe');
+    expect(map.getProjection()).toBe('globe');
+    expect(map.getCamera()).toMatchObject({ longitude: 0, latitude: 0, zoom: 0 });
+    expect(map.project([180, 0])).toBeNull();
+    expect(map.unproject([0, 0])).toBeNull();
+    map.setProjection('mercator');
+    expect(map.getProjection()).toBe('mercator');
+  });
+
+  it('使用外部底图容器，重绘后读取底图画布，销毁时取消订阅', async () => {
+    const baseCanvas = Object.assign(new TestElement(), { width: 400, height: 300 });
+    const basemap = {
+      getCenter: () => ({ lng: 15, lat: 20 }), getZoom: () => 2,
+      getBearing: () => 0, getPitch: () => 0, getContainer: () => container as unknown as HTMLElement,
+      getCanvas: vi.fn(() => baseCanvas as unknown as HTMLCanvasElement), redraw: vi.fn(), on: vi.fn(), off: vi.fn(),
+    };
+    map = new L7Map({ map: basemap });
+    await map.ready;
+    expect(map.instance).toBe(basemap);
+    expect(map.getContainer()).toBe(container);
+    expect(() => map?.setBearing(10)).toThrow('不支持设置相机');
+    const onMove = basemap.on.mock.calls[0][1];
+    expect(() => onMove()).not.toThrow();
+
+    baseCanvas.width = 0;
+    await expect(map.exportImage()).rejects.toThrow('底图画布不可用');
+    expect(basemap.redraw).toHaveBeenCalledBefore(basemap.getCanvas);
+    map.destroy();
+    expect(basemap.off.mock.calls).toEqual(basemap.on.mock.calls);
+  });
+
+  it('对不发送相机事件的 provider 主动刷新，并保留边距适配范围', async () => {
+    const camera = { longitude: 0, latitude: 0, zoom: 2, bearing: 0, pitch: 0 };
+    const provider = {
+      getCameraState: () => ({ ...camera }),
+      setCameraState: vi.fn((patch) => { Object.assign(camera, patch); }),
+      onCameraChange: vi.fn(), offCameraChange: vi.fn(),
+    } satisfies CameraProvider;
+    const map = createMap(provider);
+    expect(() => map.fitBounds([[-2, -2], [2, 2]])).toThrow('等待 map.ready');
+    await map.ready;
+    map.setCenter([120, 20]);
+    expect(map.project([120, 20])).toEqual([expect.closeTo(200), expect.closeTo(150)]);
+    map.setBearing(12);
+    map.setPitch(15);
+    expect(map.getBearing()).toBe(12);
+    expect(map.getPitch()).toBe(15);
+    map.fitBounds([[110, 15], [130, 25]], { padding: 20 });
+    expect(map.getCenter()[0]).toBeCloseTo(120);
+    expect(provider.setCameraState).toHaveBeenCalledTimes(4);
+  });
+
+  it('缩放越过图层范围时清除悬停，鼠标离开后重新进入可拾取', async () => {
+    const map = createMap();
+    const onHover = vi.fn();
+    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true, onHover, maxVisibleZoom: 2 });
+    const move = () => container.dispatchEvent(Object.assign(new Event('mousemove'), { clientX: 220, clientY: 160 }));
+    move();
+    expect(onHover).toHaveBeenLastCalledWith(expect.objectContaining({ featureId: 'main-road' }));
+    map.setZoom(3);
+    expect(onHover).toHaveBeenLastCalledWith(null);
+    expect(map.pick([400, 300])).toBeNull();
+    map.setZoom(2);
+    move();
+    container.dispatchEvent(new Event('mouseleave'));
+    expect(onHover).toHaveBeenCalledTimes(4);
+    expect(onHover).toHaveBeenLastCalledWith(null);
+  });
+
+  it('就绪前销毁地图，已排队的图层会拒绝且不挂载画布', async () => {
+    const map = createMap();
+    const rejected = expect(map.addLayer({ id: 'roads', type: 'line', data: roads })).rejects.toThrow('Map 已销毁');
+
+    map.destroy();
+    await map.ready;
+    await rejected;
+    expect(container.appendChild).not.toHaveBeenCalled();
+    expect(WebGLRenderer.create).not.toHaveBeenCalled();
+    expect(map.getLayer('roads')).toBeUndefined();
+  });
+
+  it('创建渲染器期间销毁地图，释放随后返回的 GPU 设备', async () => {
+    let finish!: (renderer: WebGLRenderer) => void;
+    vi.mocked(WebGLRenderer.create).mockReturnValueOnce(new Promise((resolve) => { finish = resolve; }));
+    const map = createMap();
+    await Promise.resolve();
+    expect(WebGLRenderer.create).toHaveBeenCalledOnce();
+    expect(container.appendChild).toHaveBeenCalledWith(canvas);
+
+    map.destroy();
+    const render = vi.fn();
+    const device = new NullDevice({});
+    const destroy = vi.spyOn(device, 'destroy');
+    finish({ device, render } as unknown as WebGLRenderer);
+    await map.ready;
+    expect(destroy).toHaveBeenCalledOnce();
+    expect(render).not.toHaveBeenCalled();
+    expect(canvas.remove).toHaveBeenCalledOnce();
+  });
+
+  it('以设备像素分辨率先合成底图，再合成覆盖层并导出 PNG', async () => {
+    const baseCanvas = new TestElement();
+    const provider = {
+      getCameraState: () => ({ longitude: 0, latitude: 0, zoom: 2, bearing: 0, pitch: 0 }),
+      onCameraChange: vi.fn(), offCameraChange: vi.fn(),
+      getCanvas: () => baseCanvas as unknown as HTMLCanvasElement,
+    } satisfies CameraProvider;
+    const png = new Blob(['pixels'], { type: 'image/png' });
+    const drawImage = vi.fn();
+    const image = Object.assign(new TestElement(), {
+      getContext: vi.fn(() => ({ drawImage })),
+      toBlob: vi.fn((callback: BlobCallback) => callback(png)),
+    });
+    vi.stubGlobal('document', { createElement: vi.fn().mockReturnValueOnce(canvas).mockReturnValue(image) });
+
+    const map = createMap(provider);
+    await expect(map.exportImage()).resolves.toBe(png);
+    expect(image).toMatchObject({ width: 800, height: 600 });
+    expect(image.getContext).toHaveBeenCalledWith('2d');
+    expect(drawImage.mock.calls).toEqual([[baseCanvas, 0, 0, 800, 600], [canvas, 0, 0]]);
+    expect(image.toBlob).toHaveBeenCalledWith(expect.any(Function), 'image/png');
+  });
+
+  it.each([
+    { context: null, message: '无法创建图片导出画布' },
+    { context: { drawImage: vi.fn() }, message: '无法编码 PNG 图片' },
+  ])('导出失败时返回错误：$message', async ({ context, message }) => {
+    const image = Object.assign(new TestElement(), {
+      getContext: () => context, toBlob: (callback: BlobCallback) => callback(null),
+    });
+    vi.stubGlobal('document', { createElement: vi.fn().mockReturnValueOnce(canvas).mockReturnValue(image) });
+    const map = createMap();
+    await expect(map.exportImage()).rejects.toThrow(message);
+
+    map.destroy();
+    await expect(map.exportImage()).rejects.toThrow('Map 已销毁');
+  });
+});

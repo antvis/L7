@@ -1,4 +1,6 @@
+import { WebMercatorViewport } from '../../../../src/engine';
 import { NullDevice } from '@luma.gl/core/test-utils';
+import { Model } from '@luma.gl/engine';
 import { describe, it, expect, vi } from 'vitest';
 import { IconLayer } from '../../../../src/layer/icon/icon-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
@@ -28,14 +30,9 @@ const data = tableFromGeoJSON({
   ],
 });
 
-describe('IconLayer', () => {
-  it('保留逐要素属性，不在 CPU 展开六份顶点', () => {
-    const layer = new IconLayer(data, { iconUrl: 'x' });
-    expect(layer.positions.length).toBe(3 * 2);
-    expect(layer.sizes.length).toBe(3);
-    expect(layer.colors.length).toBe(3 * 4);
-  });
+const renderViewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 3, bearing: 0, pitch: 0 }, 400, 300);
 
+describe('IconLayer', () => {
   it('纹理与图标布局准备前不会拾取', () => {
     const layer = new IconLayer(data, { iconUrl: 'x', height: 12 });
     expect(layer.pick([100, 0], identityViewport)).toBeNull();
@@ -66,6 +63,52 @@ describe('IconLayer', () => {
 
   it('iconAtlasUrl 必须提供 iconMapping', () => {
     expect(() => new IconLayer(data, { iconAtlasUrl: 'x' })).toThrow('iconMapping');
+  });
+
+  it.each([
+    [{}, 'iconUrl'],
+    [{ iconAtlasUrl: 'x', iconMapping: {} }, 'iconMapping'],
+    [{ iconUrl: 'x', iconKey: '' }, '非空字符串'],
+  ] as const)('拒绝非法图标配置 %#', (options, message) => {
+    expect(() => new IconLayer(data, options)).toThrow(message);
+  });
+
+  it('映射 sprite atlas，空数据不上传纹理', async () => {
+    const device = new NullDevice({});
+    const context = { device, viewport: renderViewport, invalidate: vi.fn() };
+    const createTexture = vi.spyOn(device, 'createTexture');
+    const draw = vi.spyOn(Model.prototype, 'draw');
+    const pass = device.beginRenderPass({});
+    const options = {
+      iconAtlasUrl: 'atlas.png',
+      iconMapping: { pin: { x: 0, y: 0, width: 8, height: 16 } },
+      height: 16,
+    };
+    const empty = new IconLayer(tableFromGeoJSON({ type: 'FeatureCollection', features: [] }), options);
+    const layer = new IconLayer(data, options);
+    try {
+      await empty.build(context);
+      empty.draw(pass, renderViewport);
+      expect(createTexture).not.toHaveBeenCalled();
+      expect(draw).not.toHaveBeenCalled();
+
+      await layer.build(context);
+      layer.applyCollisionSymbols(new Map());
+      layer.draw(pass, renderViewport);
+      expect(draw).toHaveBeenCalledOnce();
+      const model = draw.mock.contexts[0] as Model;
+      expect(model.instanceCount).toBe(data.length);
+      expect(model.vertexCount).toBe(6);
+      expect(createTexture).toHaveBeenCalledOnce();
+      expect(layer.pick([103, 0], identityViewport)).toBe(0);
+      expect(layer.pick([105, 0], identityViewport)).toBeNull();
+    } finally {
+      draw.mockRestore();
+      pass.end();
+      empty.destroy();
+      layer.destroy();
+      device.destroy();
+    }
   });
 
   it('以旋转、偏移后的真实边界避让，隐藏的图标不可拾取', async () => {
