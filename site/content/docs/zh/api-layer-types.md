@@ -97,8 +97,8 @@ await map.addLayer({
 | `fill` | 填充色，默认 `#1890ff`。 |
 | `strokeWidth`、`stroke` | 平面多边形及其孔洞的描边宽度和颜色，默认 0 CSS 像素和黑色。 |
 | `fillPatternUrl`、`fillPatternSize` | 平面多边形的图案 URL 与重复尺寸 `[宽, 高]`，单位为 CSS 像素。默认采用图案的原始尺寸。图案在屏幕空间重复，可通过 `fill` 着色。 |
-| `heightMeters` | 挤出高度，单位为米，默认 0。 |
-| `extruded` | 是否绘制顶面与侧墙。提供 `heightMeters` 时默认开启。 |
+| `elevation` | 顶面高程，单位为米，默认 0。底面固定在 `Z=0`。 |
+| `extruded` | 是否绘制顶面与侧墙。提供 `elevation` 时默认开启。 |
 
 ```typescript
 await map.addLayer({
@@ -395,8 +395,8 @@ console.log(raster.queryPixel([130.565, 47.004])?.value);
 | 字段 | 类型约束与默认值 |
 | --- | --- |
 | `data` | 必填。`Point`。 |
-| `heightMeters` | 方柱高度，默认 100 米。 |
-| `halfWidthMeters` | 方柱半宽，默认 50 米。 |
+| `elevation` | 方柱顶面高程，默认 100 米。底面固定在 `Z=0`。 |
+| `radius` | 方形底面从中心到边的距离，单位为米，默认 50 米。 |
 | `fill` | 填充色，默认 `#1890ff`。 |
 
 ```typescript
@@ -404,7 +404,8 @@ await map.addLayer({
   id: 'column-example',
   type: 'column',
   data: '/example-data/cities.geojson',
-  heightMeters: 5000,
+  elevation: 5000,
+  radius: 2500,
 });
 ```
 

@@ -27,6 +27,8 @@ Supply a `FeatureCollection`. It can be empty; otherwise, use one geometry type 
 
 ## Convert rows to points
 
+If your rows have city names or administrative codes but no coordinates, see the [sample China city coordinates](/documentation/data/china-city-coordinates/).
+
 After reading rows from JSON or CSV, convert coordinates to finite numbers and put the fields you want to use in `properties`. Use `points` below as the `data` in the [quick start](/documentation/quickstart/).
 
 ```javascript

@@ -70,9 +70,9 @@ export interface PolygonOptions extends FeatureStyleOptions {
   fillPatternUrl?: string;
   /** 图案的 CSS 像素宽高。默认使用图片本身的尺寸。 */
   fillPatternSize?: ScreenPair;
-  /** 挤出高度（米）；提供该配置时默认开启挤出。 */
-  heightMeters?: AccessorValue<number>;
-  /** 是否生成顶面与侧墙；默认在配置 heightMeters 时开启。 */
+  /** 挤出顶面高程（米），默认 0；底面固定在 Z=0。 */
+  elevation?: AccessorValue<number>;
+  /** 是否生成顶面与侧墙；默认在配置 elevation 时开启。 */
   extruded?: boolean;
 }
 
@@ -107,13 +107,13 @@ export class PolygonLayer implements Layer {
     this.onHover = options.onHover;
     this.onClick = options.onClick;
     this.polygons = readPolygons(data);
-    this.extruded = options.extruded ?? options.heightMeters !== undefined;
+    this.extruded = options.extruded ?? options.elevation !== undefined;
     const opacity = resolveOpacity(options);
     this.patternUrl = this.extruded ? undefined : options.fillPatternUrl;
     this.patternSize = options.fillPatternSize;
     this.styles = new FeatureStyles(data, options.featureId, resolveColors(data,
       options.fill ?? (this.patternUrl ? '#ffffff' : '#1890ff'), opacity), opacity);
-    this.elevations = resolveFloats(data, options.heightMeters ?? 0);
+    this.elevations = resolveFloats(data, options.elevation ?? 0);
     if (!this.extruded && options.strokeWidth !== undefined) {
       const widths = resolveFloats(data, options.strokeWidth);
       const colors = resolveAccessor(data, options.stroke ?? '#000000');

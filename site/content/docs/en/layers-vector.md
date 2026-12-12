@@ -9,7 +9,7 @@ Point layers show positions, line layers connect paths, and polygon layers fill 
 | `point` | `Point` | `radius` is the radius, defaulting to 5 CSS pixels. `fill` sets the fill. |
 | `line` | `LineString`, `MultiLineString` | `strokeWidth` defaults to 1 pixel. `stroke` sets the line color. |
 | `arc` | `LineString`, `MultiLineString` | Joins consecutive coordinates using great-circle segments. `strokeWidth` and `stroke` work as for lines. |
-| `polygon` | `Polygon`, `MultiPolygon` | `fill` sets the fill. `heightMeters` is the extrusion height in meters. Extrusion is enabled when height is supplied. Use `extruded: false` for a flat fill. |
+| `polygon` | `Polygon`, `MultiPolygon` | `fill` sets the fill. Setting `elevation` extrudes the footprint from `Z=0` to that elevation in meters. Use `extruded: false` for a flat fill. |
 
 For a route between cities, make a `LineString` with two endpoints and use `arc`. For a road traced with its actual shape, use `line`. To color districts by a value, configure a [field and scale](/documentation/layers/style/) for `fill`.
 

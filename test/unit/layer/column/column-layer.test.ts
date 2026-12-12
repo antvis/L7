@@ -13,14 +13,15 @@ const data = tableFromGeoJSON({
 });
 
 describe('ColumnLayer', () => {
-  it('支持高度和半宽字段通道', () => {
+  it('支持高程和半径字段通道', () => {
     const layer = new ColumnLayer(data, {
       id: 'columns',
       pickable: true,
-      heightMeters: { field: 'height' },
-      halfWidthMeters: { field: 'radius' },
+      elevation: { field: 'height' },
+      radius: { field: 'radius' },
     });
     expect(layer.id).toBe('columns');
     expect(layer.pickable).toBe(true);
+    expect(layer).toMatchObject({ elevations: Float32Array.of(300), radii: Float32Array.of(80) });
   });
 });

@@ -108,9 +108,9 @@ describe('PolygonLayer', () => {
     expect(Math.max(...mesh.positions.filter((_, index) => index % 3 === 2))).toBe(120);
   });
 
-  it('提供 heightMeters 时自动开启 3D 挤出', () => {
-    const layer = new PolygonLayer(data, { heightMeters: 80 });
-    expect((layer as unknown as { extruded: boolean }).extruded).toBe(true);
+  it('提供 elevation 时自动开启 3D 挤出', () => {
+    const layer = new PolygonLayer(data, { elevation: 80 });
+    expect(layer).toMatchObject({ extruded: true, elevations: Float32Array.of(80, 80) });
   });
 
   it('为纹理填充和描边构建模型，隐藏要素时填充和描边都不可拾取', async () => {
