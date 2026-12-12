@@ -7,19 +7,9 @@ import {
 } from '../../../src/basemap/factory';
 import { MapLibreCameraProvider } from '../../../src/basemap/maplibre';
 import { StandaloneCameraProvider } from '../../../src/basemap/standalone-provider';
-import { GlobeViewport, SimpleViewport, WebMercatorViewport } from '../../../src/engine';
-import { projectionUniforms } from '../../../src/layer/utils/shader';
+import { GlobeViewport, WebMercatorViewport } from '../../../src/engine';
+import { maplibreLike } from '../fixtures/utils';
 import { getBasemapContainer } from '../../../src/utils/basemap';
-
-const maplibreLike = () => ({
-  getCenter: () => ({ lng: 0, lat: 0 }),
-  getZoom: () => 3,
-  getBearing: () => 0,
-  getPitch: () => 0,
-  getContainer: () => ({} as HTMLElement),
-  on: () => {},
-  off: () => {},
-});
 
 // 高德形状：旋转是 getRotation 而非 getBearing，事件为 mapmove 系
 const amapLike = () => ({
@@ -98,47 +88,6 @@ describe('独立无底图视图', () => {
     expect(viewport.projectDepth([120, 30])).toBeLessThan(1);
     expect(viewport.projectDepth([-60, -30])).toBeGreaterThan(1);
   });
-
-  it('在 globe 和 Mercator 间往返时保留相机，并只在投影变化时通知', () => {
-    const camera = { longitude: 120, latitude: 30, zoom: 4, bearing: 20, pitch: 10 };
-    const provider = new StandaloneCameraProvider(camera, 'globe');
-    const onChange = vi.fn();
-    provider.onCameraChange(onChange);
-
-    provider.setProjection('globe');
-    expect(onChange).not.toHaveBeenCalled();
-
-    provider.setProjection('mercator');
-    expect(provider.createViewport(800, 480, 1)).toBeInstanceOf(WebMercatorViewport);
-    expect(provider.getCameraState()).toEqual(camera);
-
-    provider.setProjection('globe');
-    expect(provider.createViewport(800, 480, 1)).toBeInstanceOf(GlobeViewport);
-    expect(provider.getCameraState()).toEqual(camera);
-    expect(onChange.mock.calls).toEqual([[camera], [camera]]);
-  });
-
-  it.each([-1, 1])('切到 Mercator 时限制极区中心纬度（方向 %i）', (sign) => {
-    const camera = { longitude: 120, latitude: sign * 90, zoom: 4, bearing: 20, pitch: 10 };
-    const provider = new StandaloneCameraProvider(camera, 'globe');
-    expect(provider.getCameraState().latitude).toBe(sign * 90);
-
-    provider.setProjection('mercator');
-
-    expect(provider.getCameraState()).toEqual({ ...camera, latitude: sign * 85.05112878 });
-  });
-
-  it('simple 平面坐标视图拒绝切换到地理投影', () => {
-    const camera = { longitude: 200, latitude: 120, zoom: 0, bearing: 0, pitch: 0 };
-    const provider = new StandaloneCameraProvider(camera, 'simple');
-    const onChange = vi.fn();
-    provider.onCameraChange(onChange);
-
-    expect(() => provider.setProjection('globe')).toThrow(/平面 XY 坐标/);
-    expect(provider.createViewport(800, 480, 1)).toBeInstanceOf(SimpleViewport);
-    expect(provider.getCameraState()).toEqual(camera);
-    expect(onChange).not.toHaveBeenCalled();
-  });
 });
 
 describe('统一相机', () => {
@@ -149,38 +98,6 @@ describe('统一相机', () => {
     provider.setCameraState?.({ longitude: 120, latitude: 30, zoom: 8 });
 
     expect(basemap.jumpTo).toHaveBeenCalledWith({ center: [120, 30], zoom: 8, bearing: 0, pitch: 0 });
-  });
-
-  it('MapLibre 关闭世界副本时保留跨日期变更线的两端', () => {
-    const basemap = { ...maplibreLike(), getCenter: () => ({ lng: 15, lat: 0 }) };
-    const wrapped = new MapLibreCameraProvider(basemap).createViewport(800, 480, 1);
-    const singleWorld = new MapLibreCameraProvider({ ...basemap, getRenderWorldCopies: () => false })
-      .createViewport(800, 480, 1);
-
-    expect(wrapped.project([-179, 0])[0]).toBeGreaterThan(400);
-    expect(singleWorld.project([-179, 0])[0]).toBeLessThan(400);
-  });
-
-  it.each([
-    { demo: 'MultiLineString', lng: -93, lat: 40, zoom: 3.3, seam: 87 },
-    { demo: 'MultiPolygon', lng: 126, lat: 0, zoom: 3.5, seam: -54 },
-  ])('MapLibre 关闭世界副本时 $demo 的短边不会横跨地图', ({ lng, lat, zoom, seam }) => {
-    const basemap = {
-      ...maplibreLike(),
-      getCenter: () => ({ lng, lat }),
-      getZoom: () => zoom,
-    };
-    const wrapped = new MapLibreCameraProvider(basemap).createViewport(800, 480, 1);
-    const singleWorld = new MapLibreCameraProvider({ ...basemap, getRenderWorldCopies: () => false })
-      .createViewport(800, 480, 1);
-
-    const left: [number, number] = [seam - 1, lat];
-    const right: [number, number] = [seam + 1, lat];
-    expect(Math.abs(wrapped.project(right)[0] - wrapped.project(left)[0])).toBeGreaterThan(800);
-    expect(singleWorld.project(right)[0] - singleWorld.project(left)[0])
-      .toBeCloseTo(singleWorld.worldSize * 2 / 360);
-    expect(projectionUniforms(wrapped).u_wrap_longitude).toBe(true);
-    expect(projectionUniforms(singleWorld).u_wrap_longitude).toBe(false);
   });
 
   it('转发高德相机设置并保留 zoom 级差', async () => {

@@ -1,9 +1,9 @@
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { Model } from '@luma.gl/engine';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GlobeViewport, WebMercatorViewport } from '../../../src/engine';
-import { BitmapLayer } from '../../../src/layer/bitmap';
-import { MockImage } from '../fixtures';
+import { GlobeViewport, WebMercatorViewport } from '../../../../src/engine';
+import { BitmapLayer } from '../../../../src/layer/bitmap';
+import { MockImage } from '../../fixtures';
 
 const camera = { longitude: 116, latitude: 39, zoom: 3, bearing: 0, pitch: 0 };
 const viewport = new WebMercatorViewport(camera, 400, 300);

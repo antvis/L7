@@ -95,6 +95,13 @@ describe('visibleTiles', () => {
     expect(tiles.every(({ x }) => x >= 0 && x < 256)).toBe(true);
   });
 
+  it('bounds the terrain tile count at high pitch and zoom', () => {
+    const viewport = new Viewport({ longitude: 7, latitude: 46, zoom: 18, pitch: 75, bearing: 40 }, 1600, 1000);
+    const tiles = visibleTiles(viewport, 18, true, 48);
+    expect(tiles.length).toBeGreaterThan(0);
+    expect(tiles.length).toBeLessThanOrEqual(48);
+  });
+
   it('球面瓦片的半高 UV 沿墨卡托行分布', () => {
     const tile = { z: 2, x: 1, y: 0 };
     const plane = buildTileQuad(tile, false);
