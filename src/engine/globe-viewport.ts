@@ -1,6 +1,9 @@
 import { Matrix4 } from '@math.gl/core/matrix';
 import type { CameraState, RenderViewport } from './camera';
-import { globePosition, projectToPixels, unprojectFromPixels } from '../utils/viewport';
+import { globePosition, projectToPixels, unprojectFromPixels, invertProjection } from '../utils/viewport';
+import type { WebMercatorViewport } from './web-mercator';
+
+export const GLOBE_RADIUS_FACTOR = 0.45;
 
 /** 正交地球视口。用远裁剪面截掉地球背面。 */
 export class GlobeViewport implements RenderViewport {
@@ -13,9 +16,17 @@ export class GlobeViewport implements RenderViewport {
   private readonly inverse: Matrix4;
   private readonly normal: [number, number, number];
 
-  constructor(camera: CameraState, readonly width: number, readonly height: number, readonly dpr: number) {
+  constructor(
+    camera: CameraState,
+    readonly width: number,
+    readonly height: number,
+    readonly dpr: number,
+    readonly mercator?: WebMercatorViewport,
+    readonly mercatorWeight = 0,
+    readonly isFlying = false,
+  ) {
     this.zoom = camera.zoom;
-    this.radius = Math.min(width, height) * 0.45 * 2 ** camera.zoom;
+    this.radius = Math.min(width, height) * GLOBE_RADIUS_FACTOR * 2 ** camera.zoom;
     const lon = camera.longitude * Math.PI / 180;
     const lat = camera.latitude * Math.PI / 180;
     const x = Math.cos(lon);
@@ -45,16 +56,32 @@ export class GlobeViewport implements RenderViewport {
     return projectToPixels(this.viewProjectionMatrix, [0, 0, 0], this.width, this.height);
   }
 
-  project(lngLat: [number, number]): [number, number] {
-    return projectToPixels(this.viewProjectionMatrix, globePosition(lngLat), this.width, this.height);
+  project(lngLat: [number, number], elevation = 0): [number, number] {
+    const [x, y] = this.projectGlobe(lngLat, elevation);
+    if (!this.mercator) return [x, y];
+    const [mx, my] = this.mercator.project(lngLat, elevation);
+    return [x + (mx - x) * this.mercatorWeight, y + (my - y) * this.mercatorWeight];
   }
 
-  projectDepth(lngLat: [number, number]): number {
+  projectGlobe(lngLat: [number, number], elevation = 0): [number, number] {
     const [x, y, z] = globePosition(lngLat);
-    return 1 - (x * this.normal[0] + y * this.normal[1] + z * this.normal[2]);
+    const radius = 1 + elevation * this.unitsPerMeter;
+    return projectToPixels(this.viewProjectionMatrix, [x * radius, y * radius, z * radius], this.width, this.height);
+  }
+
+  projectDepth(lngLat: [number, number], elevation = 0): number {
+    const [x, y, z] = globePosition(lngLat);
+    return 1 - (1 + elevation * this.unitsPerMeter) * (x * this.normal[0] + y * this.normal[1] + z * this.normal[2]);
   }
 
   unproject(pixel: [number, number]): [number, number] {
+    const seed = this.mercatorWeight >= 0.5 ? this.mercator!.unproject(pixel) : this.unprojectGlobe(pixel);
+    if (!this.mercator) return seed;
+    const result = invertProjection(pixel, seed, (coordinates) => this.project(coordinates), this.zoom);
+    return this.projectDepth(result) <= 1 ? result : [NaN, NaN];
+  }
+
+  private unprojectGlobe(pixel: [number, number]): [number, number] {
     const [x, y, z] = unprojectFromPixels(this.inverse, pixel, 1, this.width, this.height);
     const distanceSquared = 1 - (x * x + y * y + z * z);
     if (distanceSquared < -1e-12) return [NaN, NaN];

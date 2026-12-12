@@ -1,7 +1,7 @@
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Model } from '@luma.gl/engine';
 import { lngLatToWorld, MAX_LATITUDE } from '@math.gl/geospatial/web-mercator';
-import { WebMercatorViewport, type Viewport } from '../../engine';
+import { GlobeViewport, WebMercatorViewport, type Viewport } from '../../engine';
 import { FrameScheduler } from '../../runtime/frame-scheduler';
 import { TileSource } from '../../source';
 import { parseColor } from '../../utils/color';
@@ -9,8 +9,8 @@ import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import { loadImage, resolveLayerId, resolveOpacity, resolveVisible, type ColorValue } from '../utils';
 import { ResourceTracker } from '../utils/resource-tracker';
 import { createTerrainModel, drawTerrainModel } from '../utils/terrain-model';
-import { buildTerrainTileMesh, sampleTerrarium, selectTerrainTiles, terrainHeight, terrainTileMatrix } from '../utils/terrain-tile';
-import { ancestorTile, sourceTile, tileFromId, tileId, visibleTiles, type Tile } from '../utils/tile';
+import { buildTerrainTileMesh, sampleTerrarium, selectTerrainTiles, terrainHeight, terrainTileMatrix, terrainTileOrigin } from '../utils/terrain-tile';
+import { ancestorTile, sourceTile, tileFromId, tileId, visibleRasterTiles, visibleTiles, type Tile } from '../utils/tile';
 
 const MAX_MODELS = 128;
 const UPLOADS_PER_FRAME = 3;
@@ -25,6 +25,8 @@ export interface TerrainTileOptions extends BaseLayerOptions {
   elevationScale?: number;
   /** Use the terrain under the camera center as this layer's vertical reference. */
   centerOnTerrain?: boolean;
+  /** Disable depth writes when this terrain should sit beneath map overlays. Defaults to true. */
+  depthWrite?: boolean;
   fill?: ColorValue;
 }
 
@@ -41,7 +43,6 @@ export class TerrainTileLayer implements Layer {
   private readonly source: TileSource<TerrainTileData>;
   private readonly models = new Map<string, { model: Model; resources: ResourceTracker; elevations: Float32Array }>();
   private readonly retries = new Map<string, ReturnType<typeof setTimeout>>();
-  private readonly candidates = new Map<string, Tile>();
   private readonly requests = new Set<string>();
   private tileKey = '';
   private displayed: Tile[] = [];
@@ -75,7 +76,7 @@ export class TerrainTileLayer implements Layer {
   build(context: LayerContext): void {
     this.context = context;
     this.uploadFrame = new FrameScheduler(() => {
-      this.prepareModels(context.device, this.candidates);
+      this.prepareModels(context.device);
       context.invalidate();
     });
   }
@@ -88,45 +89,55 @@ export class TerrainTileLayer implements Layer {
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
     if (!this.context) return;
-    const mercator = viewport instanceof WebMercatorViewport ? viewport : null;
+    const globe = viewport instanceof GlobeViewport ? viewport : undefined;
+    const mercator = viewport instanceof WebMercatorViewport ? viewport : globe?.mercator;
     // The imagery has 256 px per tile, while the camera zoom uses a 512 px world.
-    const tiles = mercator ? visibleTiles(mercator, this.options.maxTileZoom ?? 15, true, 96, 1) : [];
-    const key = tiles.map(tileId).join('|');
-    if (key !== this.tileKey) this.updateRequests(tiles, key, mercator?.centerWorld);
-    if (!mercator) return;
+    const maxZoom = this.options.maxTileZoom ?? 15;
+    const tiles = globe ? visibleRasterTiles(globe, maxZoom)
+      : mercator ? visibleTiles(mercator, maxZoom, true, 96, 1) : [];
+    const isFlying = globe?.isFlying ?? false;
+    const key = `${isFlying}:${tiles.map(tileId).join('|')}`;
+    if (key !== this.tileKey) {
+      const centerWorld = mercator?.centerWorld ?? (globe && lngLatToWorld(globe.unproject([viewport.width / 2, viewport.height / 2])));
+      this.updateRequests(tiles, key, centerWorld, isFlying);
+    }
+    if (!globe && !mercator) return;
     for (const id of this.requests) {
       if (!this.retries.has(id)) this.source.ensure(id);
     }
-    for (const [id, tile] of this.candidates) {
-      if (this.models.has(id) || !this.source.has(tileId(sourceTile(tile)))) continue;
+    for (const id of this.requests) {
+      if (this.models.has(id) || !this.source.has(id)) continue;
       this.uploadFrame?.invalidate();
       break;
     }
     if (this.selectionDirty) {
-      this.displayed = selectTerrainTiles(tiles, (id) => this.models.has(id));
+      this.displayed = selectTerrainTiles(tiles, (id) => this.models.has(tileId(sourceTile(tileFromId(id)))));
       this.selectionDirty = false;
       for (const tile of this.displayed) {
-        const id = tileId(tile);
+        const id = tileId(sourceTile(tile));
         const entry = this.models.get(id)!;
         this.models.delete(id);
         this.models.set(id, entry);
       }
     }
-    const referenceElevation = this.options.centerOnTerrain && this.elevationScale !== 0
+    const referenceElevation = mercator && this.options.centerOnTerrain && this.elevationScale !== 0
       ? this.elevationAtWorld(mercator.centerWorld[0], mercator.centerWorld[1]) ?? 0 : 0;
     const lighting = Math.min(1, Math.abs(this.elevationScale));
-    const projection = this.options.centerOnTerrain && lighting > 0
-      ? mercator.terrainViewProjectionMatrix() : mercator.viewProjectionMatrix;
+    const projection = mercator && this.options.centerOnTerrain && lighting > 0
+      ? mercator.terrainViewProjectionMatrix() : mercator?.viewProjectionMatrix;
     for (const tile of this.displayed) {
-      const { model } = this.models.get(tileId(tile))!;
+      const { model } = this.models.get(tileId(sourceTile(tile)))!;
       drawTerrainModel(model, renderPass, viewport, this.elevationScale, this.color, Boolean(this.options.image),
-        referenceElevation, lighting, terrainTileMatrix(projection, tile));
+        referenceElevation, lighting, {
+          origin: terrainTileOrigin(tile),
+          matrix: projection && terrainTileMatrix(projection, tile),
+        });
     }
     if (this.models.size > MAX_MODELS) {
-      const drawn = new Set(this.displayed.map(tileId));
+      const drawn = new Set(this.displayed.map((tile) => tileId(sourceTile(tile))));
       for (const [id, entry] of this.models) {
         if (this.models.size <= MAX_MODELS) break;
-        if (this.candidates.has(id) || drawn.has(id)) continue;
+        if (this.requests.has(id) || drawn.has(id)) continue;
         entry.resources.destroy();
         this.models.delete(id);
       }
@@ -146,7 +157,7 @@ export class TerrainTileLayer implements Layer {
       const u = column - tile.x + (wrap ? Math.round((tile.x + 0.5 - column) / n) * n : 0);
       const v = (1 - y / 512) * n - tile.y;
       if (u < 0 || u > 1 || v < 0 || v > 1) continue;
-      return terrainHeight(this.models.get(tileId(tile))!.elevations, u, v);
+      return terrainHeight(this.models.get(tileId(sourceTile(tile)))!.elevations, u, v);
     }
     return null;
   }
@@ -160,7 +171,6 @@ export class TerrainTileLayer implements Layer {
     this.demContext = null;
     this.uploadFrame?.destroy();
     this.uploadFrame = null;
-    this.candidates.clear();
     this.requests.clear();
     this.tileKey = '';
     this.displayed = [];
@@ -172,10 +182,9 @@ export class TerrainTileLayer implements Layer {
     this.models.clear();
   }
 
-  private updateRequests(tiles: Tile[], key: string, centerWorld?: number[]): void {
+  private updateRequests(tiles: Tile[], key: string, centerWorld: number[] | undefined, isFlying: boolean): void {
     this.tileKey = key;
     this.selectionDirty = true;
-    this.candidates.clear();
     this.requests.clear();
     // Load global coverage first, then progressively finer tiles for this view.
     const zoom = tiles[0]?.z ?? 0;
@@ -185,10 +194,11 @@ export class TerrainTileLayer implements Layer {
       const distance = ({ x, y }: Tile): number => (x + 0.5 - centerX) ** 2 + (y + 0.5 - centerY) ** 2;
       tiles.sort((a, b) => distance(a) - distance(b));
     }
-    for (const level of new Set([0, Math.max(0, zoom - 3), Math.max(0, zoom - 1), zoom])) {
+    // During a flight, retain loaded detail and request coarser tiles along the route.
+    const levels = isFlying ? [0, Math.max(0, zoom - 3)] : [0, Math.max(0, zoom - 3), Math.max(0, zoom - 1), zoom];
+    for (const level of new Set(levels)) {
       for (const tile of tiles) {
         const candidate = ancestorTile(tile, level);
-        this.candidates.set(tileId(candidate), candidate);
         this.requests.add(tileId(sourceTile(candidate)));
       }
     }
@@ -225,18 +235,16 @@ export class TerrainTileLayer implements Layer {
     }
   }
 
-  private prepareModels(device: Device, tiles: ReadonlyMap<string, Tile>): void {
+  private prepareModels(device: Device): void {
     let uploads = 0;
-    for (const [id, tile] of tiles) {
-      if (this.models.has(id)) continue;
-      const sourceId = tileId(sourceTile(tile));
-      if (!this.source.has(sourceId)) continue;
+    for (const id of this.requests) {
+      if (this.models.has(id) || !this.source.has(id)) continue;
       if (uploads === UPLOADS_PER_FRAME) break;
-      const data = this.source.get(sourceId)!;
+      const data = this.source.get(id)!;
       const resources = new ResourceTracker();
       try {
-        const mesh = buildTerrainTileMesh(tile, data.elevations);
-        const model = createTerrainModel(device, resources, `${this.id}-${id}`, mesh, data.image);
+        const mesh = buildTerrainTileMesh(tileFromId(id), data.elevations);
+        const model = createTerrainModel(device, resources, `${this.id}-${id}`, mesh, data.image, this.options.depthWrite);
         this.models.set(id, { model, resources, elevations: data.elevations });
         this.selectionDirty = true;
         uploads++;

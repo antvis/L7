@@ -40,7 +40,7 @@ await map.addLayer({
 });
 ```
 
-`terrain-tile` 在 L7 内置墨卡托视图（`map: { type: 'none' }`）中按相机加载地形瓦片。`data` 接受 Terrarium PNG XYZ URL 模板，`image` 可使用同一 XYZ 网格的卫星影像模板。`maxTileZoom` 指两个数据源共同支持的最高瓦片层级，默认 15。参见[勃朗峰三维地形与卫星影像](/zh/examples/terrain-relief-texture/)。
+`terrain-tile` 在 L7 内置墨卡托和球面视图中按相机加载地形瓦片。`data` 接受 Terrarium PNG XYZ URL 模板，`image` 可使用同一 XYZ 网格的卫星影像模板。`maxTileZoom` 指两个数据源共同支持的最高瓦片层级，默认 15。参见[勃朗峰三维地形与卫星影像](/zh/examples/terrain-relief-texture/)。
 
 ## 模型与点云
 

@@ -1,7 +1,7 @@
 import { setImmediate } from 'node:timers/promises';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { WebMercatorViewport } from '../../../../src/engine';
+import { GlobeViewport, WebMercatorViewport } from '../../../../src/engine';
 import { TerrainTileLayer } from '../../../../src/layer/terrain-tile';
 import { loadImage } from '../../../../src/layer/utils';
 
@@ -17,7 +17,11 @@ describe('TerrainTileLayer', () => {
     vi.resetAllMocks();
   });
 
-  it.each([false, true])('loads, draws and queries a Terrarium tile with imagery set to %s', async (withImagery) => {
+  it.each([
+    ['Mercator', false],
+    ['Mercator', true],
+    ['Globe', true],
+  ] as const)('loads, draws and queries a Terrarium tile in %s with imagery set to %s', async (projection, withImagery) => {
     const device = new NullDevice({});
     const layer = new TerrainTileLayer({
       data: '/dem/{z}/{x}/{y}.png',
@@ -25,7 +29,10 @@ describe('TerrainTileLayer', () => {
       centerOnTerrain: true,
       maxTileZoom: 0,
     });
-    const view = new WebMercatorViewport({ longitude: 7, latitude: 46, zoom: 1, bearing: 0, pitch: 30 }, 400, 300);
+    const camera = { longitude: 7, latitude: 46, zoom: 1, bearing: 0, pitch: 30 };
+    const view = projection === 'Globe'
+      ? new GlobeViewport(camera, 400, 300)
+      : new WebMercatorViewport(camera, 400, 300);
     const dem = { width: 2, height: 2, naturalWidth: 2, naturalHeight: 2 } as HTMLImageElement;
     const pixels = new Uint8ClampedArray([128, 42, 0, 255, 128, 42, 0, 255, 128, 42, 0, 255, 128, 42, 0, 255]);
     const canvasContext = {
@@ -64,6 +71,11 @@ describe('TerrainTileLayer', () => {
       expect(invalidate).toHaveBeenCalledOnce();
       expect(layer.queryElevation([7, 46])).toBeCloseTo(42);
       expect(layer.pick()).toBeNull();
+      if (projection === 'Globe') {
+        layer.draw(pass, new WebMercatorViewport(camera, 400, 300));
+        expect(layer.queryElevation([7, 46])).toBeCloseTo(42);
+        expect(loadImage).toHaveBeenCalledTimes(2);
+      }
     } finally {
       pass.end();
       layer.destroy();

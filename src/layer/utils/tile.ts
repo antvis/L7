@@ -109,7 +109,11 @@ export function visibleRasterTiles(viewport: RenderViewport, maxZoom: number): T
   // 球面相机缩放以视口尺寸为基准，按赤道周长匹配屏幕像素和瓦片像素。
   const worldPixels = 2 * Math.PI * viewport.radius;
   const z = Math.max(0, Math.min(Math.floor(maxZoom), Math.round(Math.log2(worldPixels / XYZ_TILE_SIZE))));
-  return visibleGlobeTiles(viewport, z);
+  const tiles = visibleGlobeTiles(viewport, z);
+  if (!viewport.mercator?.wrapLongitude) return tiles;
+  const n = 2 ** z;
+  const center = viewport.mercator.centerWorld[0] * n / 512;
+  return tiles.map((tile) => ({ ...tile, x: tile.x - Math.round((tile.x + 0.5 - center) / n) * n }));
 }
 
 function visibleGlobeTiles(viewport: GlobeViewport, targetZoom: number): Tile[] {
@@ -124,7 +128,7 @@ function visibleGlobeTiles(viewport: GlobeViewport, targetZoom: number): Tile[] 
     const angle = (north - south + (east - west) * Math.cos(latitude * Math.PI / 180)) * Math.PI / 360;
     const chord = 2 * Math.sin(Math.min(Math.PI, angle) / 2) + 1e-12;
     if (viewport.projectDepth(center) > 1 + chord) return;
-    const [px, py] = viewport.project(center);
+    const [px, py] = viewport.projectGlobe(center);
     const radius = chord * viewport.radius;
     if (px + radius < 0 || px - radius > viewport.width || py + radius < 0 || py - radius > viewport.height) return;
     if (z === targetZoom) {

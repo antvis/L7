@@ -40,7 +40,7 @@ await map.addLayer({
 });
 ```
 
-`terrain-tile` loads tiles for the camera in L7's built-in Mercator view (`map: { type: 'none' }`). Use a Terrarium PNG XYZ URL template for `data` and an optional satellite imagery template in the same XYZ grid for `image`. `maxTileZoom` defaults to 15 and is the highest tile level supported by both sources. See [Mont Blanc in 3D with satellite imagery](/examples/terrain-relief-texture/).
+`terrain-tile` loads tiles for the camera in L7's built-in Mercator and Globe views. Use a Terrarium PNG XYZ URL template for `data` and an optional satellite imagery template in the same XYZ grid for `image`. `maxTileZoom` defaults to 15 and is the highest tile level supported by both sources. See [Mont Blanc in 3D with satellite imagery](/examples/terrain-relief-texture/).
 
 ## Models and point clouds
 

@@ -119,7 +119,7 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 | 底图 | 自定义 XYZ 瓦片 | 在 MapLibre 中配置自己的栅格瓦片源，用于离线或内网底图。 |
 | 图层 | 点（`point`） | 用圆点表示站点、事件等地理位置。 |
 | 图层 | 线（`line`） | 绘制道路、河流等路径。 |
-| 图层 | 大圆弧线（`arc`） | 沿大圆路径连接地点，例如绘制城市间的航线。 |
+| 图层 | 大圆弧线（`arc`） | 沿大圆路径连接地点，可在 Mercator 和 Globe 上设置弧高。 |
 | 图层 | 面（`polygon`） | 为区域填色，或将建筑轮廓从 `Z=0` 挤出至 `elevation` 指定的高程（米）。 |
 | 图层 | 图标（`icon`） | 使用单张图标或图标图集标记地点。 |
 | 图层 | 文字（`text`） | 在地图上标注地点名称、数值或其他属性。 |
@@ -134,7 +134,7 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 | 图层 | COG 影像（`cog`） | 直接读取并展示云优化 GeoTIFF 影像。 |
 | 图层 | 三维柱（`column`） | 用方柱比较各点位的数值。`elevation` 为柱顶高程，`radius` 为底面中心到边的距离，均以米为单位。 |
 | 图层 | 地形（`terrain`） | 用高程数据构建地表，可叠加影像贴图。 |
-| 图层 | 地形瓦片（`terrain-tile`） | 在内置 Web 墨卡托视图中随相机移动加载高程瓦片，可叠加卫星影像。 |
+| 图层 | 地形瓦片（`terrain-tile`） | 在内置 Globe 和 Web 墨卡托视图中随相机移动加载高程瓦片，可叠加卫星影像。 |
 | 图层 | 三维模型（`model`） | 在指定地理位置放置三维模型。 |
 | 图层 | 点云（`point-cloud`） | 展示 LiDAR 扫描等三维点云。 |
 | 图层 | 轨迹（`trips`） | 按时间戳回放车辆、航班等移动轨迹。 |

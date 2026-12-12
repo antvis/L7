@@ -73,16 +73,23 @@ await map.addLayer({
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. |
+| `data` | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. A third coordinate sets waypoint elevation in meters and defaults to 0. |
+| `arcHeight` | Midpoint lift above the linearly interpolated endpoint elevations, in meters. Defaults to 0. |
+| `arcHeightScale` | Relative height multiplier matching deck.gl `getHeight` in great-circle mode. Accepts a nonnegative number, field, or function. Takes precedence over `arcHeight`. Zero interpolates linearly between endpoint elevations. |
 | `strokeWidth` | Same as [`line`](#line). Defaults to 1 CSS pixel. |
 | `stroke` | Same as [`line`](#line). Defaults to `#1890ff`. |
 | `strokeDasharray` | Same as [`line`](#line). Defaults to a solid line. |
 | `strokeLinecap`, `strokeLinejoin` | Same as [`line`](#line). |
 
+Tilt the camera in Mercator to see the height. On the globe, the arc rises radially from the surface.
+
+With equal endpoint elevations, `arcHeightScale: 1` lifts the midpoint by half the great-circle distance. Both height modes work in Mercator and standalone Globe.
+
 ```typescript
 await map.addLayer({
   id: 'arc-example',
   type: 'arc',
+  arcHeightScale: 0.5,
   data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
 });
 ```
@@ -432,7 +439,7 @@ await map.addLayer({
 
 ### `terrain-tile`
 
-`TerrainTileLayerConfig` renders XYZ terrain meshes in a Web Mercator view.
+`TerrainTileLayerConfig` renders XYZ terrain meshes in the built-in Globe and Web Mercator views.
 
 | Field | Constraints and default |
 | --- | --- |
@@ -441,6 +448,7 @@ await map.addLayer({
 | `maxTileZoom` | Highest tile level supported by both sources. Defaults to 15. |
 | `elevationScale` | Elevation multiplier. Defaults to 1. |
 | `fill` | Color without imagery. Defaults to `#6c9f5d`. |
+| `depthWrite` | Defaults to `true`. Set to `false` to draw later layers over the terrain. |
 
 ### `model`
 

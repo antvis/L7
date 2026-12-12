@@ -133,6 +133,19 @@ export const exampleCatalog = [
     },
   },
   {
+    id: 'globe-to-city', category: 'scene', size: [800, 500], background: '#101926',
+    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    attribution: 'Mapzen Terrain Tiles · Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community',
+    data: { sources: [
+      ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
+      ['Esri World Imagery', 'https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9'],
+    ], files: ['/example-data/world-tile.png'] },
+    copy: {
+      zh: ['从卫星地球飞到霞慕尼', '在独立地球和城市地图之间往返，观察卫星地形、贴地路线、空中弧线和区域叠加如何随投影平滑变化。'],
+      en: ['Fly from the globe to Chamonix', 'Fly between the satellite globe and the city map with elevation tiles, ground and aerial routes, and a valley overlay.'],
+    },
+  },
+  {
     id: 'hangzhou-terrain-route', category: 'scene', size: [800, 500], background: '#14251e',
     topic: { zh: '三维地图与地球', en: '3D maps and globes' },
     attribution: 'Mapzen Terrain Tiles · Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community',

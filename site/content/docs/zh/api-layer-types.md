@@ -73,16 +73,23 @@ await map.addLayer({
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。`LineString` 或 `MultiLineString`，相邻点通过大圆路径连接。 |
+| `data` | 必填。`LineString` 或 `MultiLineString`，相邻点通过大圆路径连接。坐标第三项是端点高度，单位为米，省略时为 0。 |
+| `arcHeight` | 每对相邻坐标之间的弧线中点相对端点高度基线的抬升量，单位为米，默认 0。 |
+| `arcHeightScale` | 与 deck.gl `getHeight` 的大圆模式一致的相对弧高系数。支持非负数、字段或函数。设置后优先于 `arcHeight`，设为 0 时按两端高度线性过渡。 |
 | `strokeWidth` | 同 [`line`](#line)，默认 1 CSS 像素。 |
 | `stroke` | 同 [`line`](#line)，默认 `#1890ff`。 |
 | `strokeDasharray` | 同 [`line`](#line)，默认实线。 |
 | `strokeLinecap`、`strokeLinejoin` | 同 [`line`](#line)。 |
 
+在 Mercator 中，可倾斜相机查看弧高。在 Globe 中，弧线沿径向抬高。
+
+两端等高时，`arcHeightScale: 1` 的中点抬升量为大圆距离的一半。两种弧高模式都支持 Mercator 和独立 Globe。
+
 ```typescript
 await map.addLayer({
   id: 'arc-example',
   type: 'arc',
+  arcHeightScale: 0.5,
   data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
 });
 ```
@@ -432,7 +439,7 @@ await map.addLayer({
 
 ### `terrain-tile`
 
-`TerrainTileLayerConfig` 在 Web Mercator 视图中渲染 XYZ 地形网格。
+`TerrainTileLayerConfig` 在内置 Globe 和 Web Mercator 视图中渲染 XYZ 地形网格。
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
@@ -441,6 +448,7 @@ await map.addLayer({
 | `maxTileZoom` | 两个数据源共同支持的最高瓦片层级，默认 15。 |
 | `elevationScale` | 高程倍率，默认 1。 |
 | `fill` | 无影像时的颜色，默认 `#6c9f5d`。 |
+| `depthWrite` | 默认 `true`。设为 `false` 时，后绘制的图层可叠加在地形上。 |
 
 ### `model`
 
