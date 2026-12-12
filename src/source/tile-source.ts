@@ -1,3 +1,13 @@
+/** Canonical XYZ coordinates supplied to a tile loader. */
+export interface TileCoordinates {
+  readonly z: number;
+  readonly x: number;
+  readonly y: number;
+}
+
+/** Resolve null for a missing tile, or reject on a load failure. */
+export type TileLoader<T> = (tile: TileCoordinates, signal: AbortSignal) => Promise<T | null>;
+
 export interface TileSourceOptions<T> {
   maxCacheSize: number;
   maxConcurrentRequests?: number;
