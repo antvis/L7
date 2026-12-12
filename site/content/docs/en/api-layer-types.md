@@ -97,8 +97,8 @@ await map.addLayer({
 | `fill` | Fill color. Defaults to `#1890ff`. |
 | `strokeWidth`, `stroke` | Outline width in CSS pixels and color for flat polygons, including holes. Defaults to width 0 and black. |
 | `fillPatternUrl`, `fillPatternSize` | Image URL and optional repeat size `[width, height]` in CSS pixels for flat polygons. Defaults to the image dimensions. The pattern repeats in screen space and uses `fill` as a tint when supplied. |
-| `heightMeters` | Extrusion height in meters. Defaults to 0. |
-| `extruded` | Whether to draw tops and walls. Enabled by default when `heightMeters` is specified. |
+| `elevation` | Top elevation in meters. The base is fixed at `Z=0`. Defaults to 0. |
+| `extruded` | Whether to draw tops and walls. Enabled by default when `elevation` is specified. |
 
 ```typescript
 await map.addLayer({
@@ -395,8 +395,8 @@ See the [3d layers guide](/documentation/layers/3d/).
 | Field | Constraints and default |
 | --- | --- |
 | `data` | Required. `Point`. |
-| `heightMeters` | Column height. Defaults to 100 meters. |
-| `halfWidthMeters` | Column half-width. Defaults to 50 meters. |
+| `elevation` | Column top elevation in meters. The base is fixed at `Z=0`. Defaults to 100 meters. |
+| `radius` | Distance from the center of the square base to an edge, in meters. Defaults to 50 meters. |
 | `fill` | Fill color. Defaults to `#1890ff`. |
 
 ```typescript
@@ -404,7 +404,8 @@ await map.addLayer({
   id: 'column-example',
   type: 'column',
   data: '/example-data/cities.geojson',
-  heightMeters: 5000,
+  elevation: 5000,
+  radius: 2500,
 });
 ```
 

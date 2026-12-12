@@ -24,7 +24,7 @@ await map.addLayer({
   id: 'polygon',
   type: 'polygon',
   data: '/example-data/nyc-buildings.geojson',
-  heightMeters: { field: 'height' },
+  elevation: { field: 'height' },
   fill: {
     field: 'height',
     scale: {

@@ -147,7 +147,8 @@ describe('canonical LayerConfig factory', () => {
       id: 'columns',
       type: 'column',
       data: points,
-      heightMeters: { field: 'value' },
+      elevation: { field: 'value' },
+      radius: 50,
     });
     expect(trips).toBeInstanceOf(TripsLayer);
     expect(column).toBeInstanceOf(ColumnLayer);

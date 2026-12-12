@@ -33,7 +33,7 @@ await map.addLayer({
   id: 'column',
   type: 'column',
   data: { type: 'FeatureCollection', features },
-  heightMeters: { field: 'height' },
-  halfWidthMeters: 12,
+  elevation: { field: 'height' },
+  radius: 12,
   fill: { field: 'height', scale: { type: 'linear', range: ['#2d769e', '#a4f5dc'] } },
 });

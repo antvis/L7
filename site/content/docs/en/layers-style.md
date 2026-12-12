@@ -8,8 +8,8 @@ Use constants for uniform styling, field mappings to map attributes through a sc
 | --- | --- | --- |
 | [`point`](/api/layer-types/#point), [`cluster`](/api/layer-types/#cluster) | `radius`, `fill` | Point size and fill |
 | [`line`](/api/layer-types/#line), [`arc`](/api/layer-types/#arc) | `strokeWidth`, `stroke` | Stroke width and color |
-| [`polygon`](/api/layer-types/#polygon) | `fill`, `heightMeters` | Polygon fill and extrusion height |
-| [`column`](/api/layer-types/#column) | `halfWidthMeters`, `heightMeters`, `fill` | Column half-width, height, and fill |
+| [`polygon`](/api/layer-types/#polygon) | `fill`, `elevation` | Polygon fill and top elevation |
+| [`column`](/api/layer-types/#column) | `radius`, `elevation`, `fill` | Column center-to-edge radius and top elevation in meters, and fill |
 | [`icon`](/api/layer-types/#icon) | `iconKey`, `height`, `tint` | Icon key, size, and tint |
 | [`text`](/api/layer-types/#text) | `text`, `fontSize`, `fill` | Text, font size, and color |
 | [`heatmap`](/api/layer-types/#heatmap) | `weight` | Point contribution to density |

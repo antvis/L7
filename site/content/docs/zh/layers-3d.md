@@ -4,7 +4,7 @@
 
 ## 柱体和挤出面
 
-`column` 在每个 `Point` 上画一个方柱。`heightMeters` 是高度，默认 100 米。`halfWidthMeters` 是半宽，默认 50 米。用 `fill` 设置颜色。想用建筑轮廓作为底面时，在 [`polygon`](/documentation/layers/vector/) 中使用 `heightMeters`。
+`column` 在每个 `Point` 上画一个方柱。底面固定在 `Z=0`，`elevation` 设置柱顶高程，默认 100 米。`radius` 是方形底面从中心到边的距离，单位为米，默认 50 米。例如 `radius: 35` 对应边长 70 米的方形底面。想用建筑轮廓作为底面时，在 [`polygon`](/documentation/layers/vector/) 中设置 `elevation`。
 
 ```javascript
 await map.ready;
@@ -13,8 +13,8 @@ await map.addLayer({
   id: 'visit-columns',
   type: 'column',
   data: points,
-  heightMeters: ({ properties }) => Number(properties.visits) * 5,
-  halfWidthMeters: 35,
+  elevation: ({ properties }) => Number(properties.visits) * 5,
+  radius: 35,
   fill: '#1677ff',
 });
 ```

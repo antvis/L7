@@ -264,13 +264,13 @@ export type ArcLayerSpec = Omit<
 
 export type PolygonLayerSpec = Omit<
   SerializableInteraction<PolygonLayerConfig>,
-  'data' | 'fill' | 'strokeWidth' | 'stroke' | 'heightMeters' | 'featureId'
+  'data' | 'fill' | 'strokeWidth' | 'stroke' | 'elevation' | 'featureId'
 > & {
   data: SerializableDataInput;
   fill?: SerializableAccessorValue<ColorValue>;
   strokeWidth?: SerializableAccessorValue<number>;
   stroke?: SerializableAccessorValue<ColorValue>;
-  heightMeters?: SerializableAccessorValue<number>;
+  elevation?: SerializableAccessorValue<number>;
   featureId?: SerializableAccessorValue<FeatureId>;
 };
 
@@ -381,11 +381,11 @@ export type TripsLayerSpec = Omit<
 
 export type ColumnLayerSpec = Omit<
   SerializableInteraction<ColumnLayerConfig>,
-  'data' | 'heightMeters' | 'halfWidthMeters' | 'fill'
+  'data' | 'elevation' | 'radius' | 'fill'
 > & {
   data: SerializableDataInput;
-  heightMeters?: SerializableAccessorValue<number>;
-  halfWidthMeters?: SerializableAccessorValue<number>;
+  elevation?: SerializableAccessorValue<number>;
+  radius?: SerializableAccessorValue<number>;
   fill?: SerializableAccessorValue<ColorValue>;
 };
 
