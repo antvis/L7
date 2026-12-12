@@ -5,7 +5,6 @@ import { setupBrowserTests } from '../../visual/utils';
 describe.sequential('Popup', () => {
   const runtime = setupBrowserTests();
 
-
   test('positions and updates popup components', async () => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 2, viewport: { width: 800, height: 600 } });
     try {

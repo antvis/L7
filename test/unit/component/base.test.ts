@@ -5,7 +5,6 @@ import { setupBrowserTests } from '../../visual/utils';
 describe.sequential('BaseComponent', () => {
   const runtime = setupBrowserTests();
 
-
   test('shares component lifecycle and preserves identity on updates', async () => {
     const url = `${runtime.baseUrl}/component-base-test`;
     await runtime.page.route(url, (route) => route.fulfill({

@@ -5,7 +5,6 @@ import { setupBrowserTests } from '../../visual/utils';
 describe.sequential('Control', () => {
   const runtime = setupBrowserTests();
 
-
   test('renders and updates HTML controls', async () => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 2 });
     try {

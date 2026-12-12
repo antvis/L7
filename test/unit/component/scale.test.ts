@@ -5,7 +5,6 @@ import { setupBrowserTests } from '../../visual/utils';
 describe.sequential('Scale', () => {
   const runtime = setupBrowserTests();
 
-
   test('renders and updates a scale component', async () => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 2 });
     try {
