@@ -431,7 +431,7 @@ await map.addLayer({
 
 ### `terrain-tile`
 
-`TerrainTileLayerConfig` renders XYZ terrain meshes in a Web Mercator view.
+`TerrainTileLayerConfig` renders XYZ terrain meshes in the built-in Globe and Web Mercator views.
 
 | Field | Constraints and default |
 | --- | --- |
@@ -440,6 +440,7 @@ await map.addLayer({
 | `maxZoom` | Highest tile level supported by both sources. Defaults to 15. |
 | `elevationScale` | Elevation multiplier. Defaults to 1. |
 | `color` | Color without imagery. Defaults to `#6c9f5d`. |
+| `depthWrite` | Defaults to `true`. Set to `false` to draw later layers over the terrain. |
 
 ### `model`
 

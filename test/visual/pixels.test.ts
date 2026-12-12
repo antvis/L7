@@ -508,6 +508,121 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
+  test('flies from satellite globe terrain to Mercator with point, line and polygon overlays', async () => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(probe, { type: 'globe', center: [6, 45], zoom: 0 });
+      const tile = (rgba: number[]) => {
+        const image = new PNG({ width: 1, height: 1 });
+        image.data.set(rgba);
+        return PNG.sync.write(image);
+      };
+      const requests: string[] = [];
+      await probe.route('**/flight-tiles/**/*.png', (route) => {
+        const path = new URL(route.request().url()).pathname;
+        requests.push(path);
+        return route.fulfill({ contentType: 'image/png', body: tile(
+          path.includes('/dem/') ? [131, 232, 0, 255] : [25, 125, 50, 255],
+        ) });
+      });
+      const elevation = await map.evaluateHandle(async (map) => {
+        const terrain = await map.addLayer({
+          id: 'terrain', type: 'terrain-tile', data: '/flight-tiles/dem/{z}/{x}/{y}.png',
+          image: '/flight-tiles/image/{z}/{x}/{y}.png', maxZoom: 0, depthWrite: false,
+        });
+        const add = (id: string, type: 'point' | 'line' | 'polygon', geometry: Geometry) => map.addLayer({
+          id, type, data: { type: 'FeatureCollection', features: [{ geometry }] },
+          getFillColor: type === 'point' ? '#ff00ff' : '#ffff00', getRadius: 5, getColor: '#00ffff',
+          getWidth: 4, pickable: true,
+        });
+        await add('park', 'polygon', { type: 'Polygon', coordinates: [[[4, 45], [5.6, 45], [5.6, 46.8], [4, 46.8], [4, 45]]] });
+        await add('route', 'line', { type: 'LineString', coordinates: [[6.8, 44], [6.8, 46]] });
+        await add('city', 'point', { type: 'Point', coordinates: [6, 45] });
+        return { sample: () => terrain.queryElevation([6, 45]), scale: (value: number) => terrain.setElevationScale(value) };
+      });
+      await expect.poll(() => elevation.evaluate((terrain) => terrain.sample())).toBeCloseTo(1000);
+      const inspect = async () => {
+        const state = await map.evaluate(async (map) => {
+          const coordinates: [number, number][] = [[6, 45], [6.8, 45], [4.8, 46], [6, 44]];
+          const pixels = coordinates.map((point) => map.project(point)!);
+          const roundtrip = map.unproject(pixels[1]);
+          const image = await map.exportImage();
+          return {
+            pixels, roundtrip,
+            picks: pixels.slice(0, 3).map((pixel) => map.pick(pixel)?.layer.id),
+            bytes: [...new Uint8Array(await image.arrayBuffer())],
+          };
+        });
+        const image = PNG.sync.read(Buffer.from(state.bytes));
+        const samples = state.pixels.map(([x, y]) => {
+          const offset = (Math.floor(y) * image.width + Math.floor(x)) * 4;
+          return [...image.data.subarray(offset, offset + 4)];
+        });
+        return { ...state, samples };
+      };
+      const limb = async () => {
+        const bytes = await map.evaluate(async (map) => [...new Uint8Array(await (await map.exportImage()).arrayBuffer())]);
+        const image = PNG.sync.read(Buffer.from(bytes));
+        return image.data[(150 * image.width + 342) * 4 + 3];
+      };
+      expect(await limb()).toBe(0);
+      await elevation.evaluate((terrain) => terrain.scale(600));
+      expect(await limb()).toBe(255);
+      await elevation.evaluate((terrain) => terrain.scale(1));
+      const overview = await inspect();
+      expect(overview.samples[0]).toEqual([255, 0, 255, 255]);
+      const step = await map.evaluateHandle((map) => {
+        const request = window.requestAnimationFrame;
+        const cancel = window.cancelAnimationFrame;
+        let next: FrameRequestCallback | undefined;
+        window.requestAnimationFrame = (callback) => { next = callback; return 1; };
+        window.cancelAnimationFrame = () => { next = undefined; };
+        const start = performance.now();
+        const finished = map.flyTo({ projection: 'mercator', longitude: 6.1, zoom: 5, duration: 10_000 });
+        return {
+          advance(progress: number) { next?.(start + 10_000 * progress); },
+          async finish() {
+            next?.(start + 10_001);
+            window.requestAnimationFrame = request;
+            window.cancelAnimationFrame = cancel;
+            return finished;
+          },
+        };
+      });
+      for (const progress of [0.8, 0.9, 0.99]) {
+        await step.evaluate((clock, time) => clock.advance(time), progress);
+        const frame = await inspect();
+        expect(frame.samples.slice(0, 3)).toEqual([[255, 0, 255, 255], [0, 255, 255, 255], [255, 255, 0, 255]]);
+        expect(frame.samples[3][1]).toBeGreaterThan(65);
+        expect(frame.picks).toEqual(['city', 'route', 'park']);
+        expect(frame.roundtrip?.[0]).toBeCloseTo(6.8, 3);
+        expect(frame.roundtrip?.[1]).toBeCloseTo(45, 3);
+      }
+      const beforeEnd = await inspect();
+      expect(await step.evaluate((clock) => clock.finish())).toBe(true);
+      expect(await map.evaluate((map) => [map.getProjection(), map.getZoom(), map.getCenter()])).toEqual(['mercator', 5, [6.1, 45]]);
+      const city = await inspect();
+      expect(city.samples.slice(0, 3)).toEqual(beforeEnd.samples.slice(0, 3));
+      expect(Math.abs(city.pixels[1][0] - beforeEnd.pixels[1][0])).toBeLessThan(1);
+      expect(await elevation.evaluate((terrain) => terrain.sample())).toBeCloseTo(1000);
+      expect(requests.sort()).toEqual(['/flight-tiles/dem/0/0/0.png', '/flight-tiles/image/0/0/0.png']);
+      const canceled = await map.evaluate(async (map) => {
+        const flight = map.flyTo({ projection: 'globe', zoom: 0 });
+        map.setZoom(4);
+        return [await flight, map.getZoom()];
+      });
+      expect(canceled).toEqual([false, 4]);
+      const returned = await map.evaluate(async (map) => {
+        const completed = await map.flyTo({ projection: 'globe', latitude: 45, longitude: 6, zoom: 0, duration: 300 });
+        return [completed, map.getProjection(), map.getZoom()];
+      });
+      expect(returned).toEqual([true, 'globe', 0]);
+      expect((await inspect()).samples[0]).toEqual(overview.samples[0]);
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
   test.each(['line', 'trips'] as const)('follows the globe surface for sparse %s paths when switching projection', async (type) => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
     try {

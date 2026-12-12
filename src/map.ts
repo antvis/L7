@@ -22,6 +22,7 @@ import {
   GlobeViewport,
   WebGLRenderer,
   WebMercatorViewport,
+  type CameraFlightOptions,
   type CameraState,
   type GeographicProjection,
   type RenderViewport,
@@ -228,6 +229,17 @@ export class Map {
       throw new Error('[l7] setProjection 仅支持 L7 内置经纬度视图');
     }
     this.provider.setProjection(projection);
+  }
+
+  /** 飞到内置经纬度视图中的目标相机，可同时平滑切换投影。被打断时返回 false。 */
+  flyTo(options: CameraFlightOptions): Promise<boolean> {
+    if (!(this.provider instanceof StandaloneCameraProvider)) {
+      throw new Error('[l7] flyTo 仅支持已就绪的 L7 内置经纬度视图');
+    }
+    return this.provider.flyTo(options, () => {
+      const { width, height, dpr } = this.viewport!;
+      return [width, height, dpr];
+    });
   }
 
   setCamera(patch: Partial<CameraState>): void {

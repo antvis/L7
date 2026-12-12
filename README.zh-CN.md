@@ -134,7 +134,7 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 | 图层 | COG 影像（`cog`） | 直接读取并展示云优化 GeoTIFF 影像。 |
 | 图层 | 三维柱（`column`） | 用柱体高度比较各点位的数值。 |
 | 图层 | 地形（`terrain`） | 用高程数据构建地表，可叠加影像贴图。 |
-| 图层 | 地形瓦片（`terrain-tile`） | 在内置 Web 墨卡托视图中随相机移动加载高程瓦片，可叠加卫星影像。 |
+| 图层 | 地形瓦片（`terrain-tile`） | 在内置 Globe 和 Web 墨卡托视图中随相机移动加载高程瓦片，可叠加卫星影像。 |
 | 图层 | 三维模型（`model`） | 在指定地理位置放置三维模型。 |
 | 图层 | 点云（`point-cloud`） | 展示 LiDAR 扫描等三维点云。 |
 | 图层 | 轨迹（`trips`） | 按时间戳回放车辆、航班等移动轨迹。 |

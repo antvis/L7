@@ -1,6 +1,6 @@
 import { WebMercatorViewport as MathViewport, lngLatToWorld, worldToLngLat } from '@math.gl/geospatial/web-mercator';
-import { GlobeViewport } from '../engine/globe-viewport';
-import type { CameraState, RenderViewport, Viewport } from '../engine/camera';
+import { GLOBE_RADIUS_FACTOR, GlobeViewport } from '../engine/globe-viewport';
+import type { CameraState, GeographicProjection, RenderViewport, Viewport } from '../engine/camera';
 
 /** Correct camera center so the coordinate at `from` moves to `to`. */
 export function centerForAnchor(
@@ -70,4 +70,45 @@ export function cameraForBounds(
     Math.max(1, height - padding * 2) / spanY,
   )));
   return camera;
+}
+
+function shortestAngle(from: number, to: number): number {
+  const delta = to - from;
+  return delta - 360 * Math.round(delta / 360);
+}
+
+export function flightCamera(
+  start: CameraState,
+  target: CameraState,
+  from: GeographicProjection,
+  to: GeographicProjection,
+  progress: number,
+  width: number,
+  height: number,
+  dpr: number,
+): { camera: CameraState; mercatorZoom: number; mercatorWeight: number } {
+  const ease = (t: number) => t * t * (3 - 2 * t);
+  const time = ease(progress);
+  const mix = (a: number, b: number) => a + (b - a) * time;
+  // Match local screen scale along the center latitude, where the projections meet.
+  const scale = (latitude: number) => Math.log2(2 * Math.PI * Math.min(width, height) * GLOBE_RADIUS_FACTOR
+    * Math.max(0.087, Math.cos(latitude * Math.PI / 180)) / (512 * dpr));
+  const latitude = mix(start.latitude, target.latitude);
+  const mercatorZoom = mix(
+    start.zoom + (from === 'globe' ? scale(start.latitude) : 0),
+    target.zoom + (to === 'globe' ? scale(target.latitude) : 0),
+  );
+  const phase = to === 'mercator' ? (progress - 0.5) * 2 : (0.5 - progress) * 2;
+  const mercatorWeight = from === to ? Number(to === 'mercator') : ease(Math.max(0, Math.min(1, phase)));
+  return {
+    camera: {
+      longitude: start.longitude + shortestAngle(start.longitude, target.longitude) * time,
+      latitude,
+      zoom: from === to ? mix(start.zoom, target.zoom) : mercatorZoom - scale(latitude),
+      bearing: start.bearing + shortestAngle(start.bearing, target.bearing) * time,
+      pitch: mix(start.pitch, target.pitch),
+    },
+    mercatorZoom,
+    mercatorWeight,
+  };
 }

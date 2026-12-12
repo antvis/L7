@@ -134,7 +134,7 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 | Layer | COG (`cog`) | Display imagery directly from a Cloud Optimized GeoTIFF. |
 | Layer | Column (`column`) | Use 3D columns to compare values at point locations. |
 | Layer | Terrain (`terrain`) | Build a surface from elevation data and optionally drape imagery over it. |
-| Layer | Terrain tiles (`terrain-tile`) | Load elevation tiles as the camera moves in the built-in Web Mercator view, with optional satellite imagery draped over the surface. |
+| Layer | Terrain tiles (`terrain-tile`) | Load elevation tiles as the camera moves in the built-in Globe and Web Mercator views, with optional satellite imagery draped over the surface. |
 | Layer | Model (`model`) | Place 3D models at geographic locations. |
 | Layer | Point cloud (`point-cloud`) | Display LiDAR scans and other 3D point clouds. |
 | Layer | Trips (`trips`) | Replay timestamped vehicle or flight paths. |

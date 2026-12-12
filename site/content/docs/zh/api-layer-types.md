@@ -431,7 +431,7 @@ await map.addLayer({
 
 ### `terrain-tile`
 
-`TerrainTileLayerConfig` 在 Web Mercator 视图中渲染 XYZ 地形网格。
+`TerrainTileLayerConfig` 在内置 Globe 和 Web Mercator 视图中渲染 XYZ 地形网格。
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
@@ -440,6 +440,7 @@ await map.addLayer({
 | `maxZoom` | 两个数据源共同支持的最高瓦片层级，默认 15。 |
 | `elevationScale` | 高程倍率，默认 1。 |
 | `color` | 无影像时的颜色，默认 `#6c9f5d`。 |
+| `depthWrite` | 默认 `true`。设为 `false` 时，后绘制的图层可叠加在地形上。 |
 
 ### `model`
 
