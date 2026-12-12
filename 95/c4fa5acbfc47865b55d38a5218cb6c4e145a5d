@@ -1,9 +1,11 @@
 test/visual/pixels.test.ts
   s_7076ab2cf1ae8d::t_7113c651a1a22f 441,461,465-470,472-475,480,529-540,542-548,550-581,1015-1054
   s_7076ab2cf1ae8d::t_577b8d59033483 1055-1059
+  s_7076ab2cf1ae8d::t_e52d74f37a567f 464,471,541,549
 site/content/docs/zh/api-layer-types.md
   s_7076ab2cf1ae8d::t_7113c651a1a22f 350-361
   s_7076ab2cf1ae8d::t_6a2c84dfcde280 362-364
+  s_7076ab2cf1ae8d::t_e52d74f37a567f 310,329
 site/content/docs/en/api-layer-types.md
   s_7076ab2cf1ae8d::t_7113c651a1a22f 310,329,350-361
   s_7076ab2cf1ae8d::t_0bba2d5a9fc19b 362-364
@@ -48,6 +50,7 @@ src/source/tile-source.ts
     }
   },
   "trace_turns": {
-    "t_7113c651a1a22f": 39
+    "t_7113c651a1a22f": 39,
+    "t_e52d74f37a567f": 39
   }
 }
