@@ -55,7 +55,7 @@ await map.addLayer({
 | `linear`、`sqrt`、`log` | 将数值映射到连续的像素大小或颜色。可省略 `domain` 让 L7 从当前数据求范围。`log` 定义域为正数。给 `clamp: true` 可截断超出定义域的值。 |
 | `quantize` | 将数值范围等分为 `range.length` 个区间，每段取一个值。 |
 | `threshold` | 自行指定分界点。`domain` 严格递增，`range` 比 `domain` 多一个值。等于阈值时归入右侧区间。 |
-| `ordinal` | 将字符串或数字类别依次映射到 `range`。省略 `domain` 时按数据首次出现的顺序分配。 |
+| `ordinal` | 将字符串、有限数字或布尔值类别依次映射到 `range`。省略 `domain` 时按数据首次出现的顺序分配。 |
 
 字段为空或无法映射时，优先使用通道的 `fallback`，其次使用 `scale.unknown`，都未配置时会报错。自动数值定义域需要至少一个有效数值。
 

@@ -55,7 +55,7 @@ await map.addLayer({
 | `linear`, `sqrt`, `log` | Map numbers to continuous sizes or colors. Omit `domain` to infer it from the data. A `log` domain must be positive. Use `clamp: true` to clamp values to the domain. |
 | `quantize` | Divide the numeric span into `range.length` equal intervals and assign one value to each interval. |
 | `threshold` | Set your own breakpoints. `domain` must strictly increase and `range` must contain one more value than `domain`. A value equal to a breakpoint goes in the interval to its right. |
-| `ordinal` | Map string or number categories to `range` in order. Omit `domain` to use the categories in first-seen order. |
+| `ordinal` | Map string, finite number, or boolean categories to `range` in order. Omit `domain` to use the categories in first-seen order. |
 
 For a missing or unmapped value, L7 uses the channel’s `fallback`, then `scale.unknown`. If neither is set, it throws. Inferring a numeric domain requires at least one usable numeric value.
 
