@@ -1,0 +1,52 @@
+src/layer/utils/geodesic.ts
+  s_7076ab2cf1ae8d::t_a7569ce5557dba 3-4,7-9,36,39-41,46-89
+src/layer/arc/arc-layer.ts
+  s_7076ab2cf1ae8d::t_a7569ce5557dba 3-5,8,10-11,17-25,27,30
+site/demos/globe-to-city.js
+  s_7076ab2cf1ae8d::t_ab9009807da1b7 45
+test/visual/pixels.test.ts
+  s_7076ab2cf1ae8d::t_f2673088237b7d 526-528,531-533,535,537-539
+  s_7076ab2cf1ae8d::t_ab9009807da1b7 521,562-576
+  s_7076ab2cf1ae8d::t_abcc4557601cc9 577-582
+src/layer/factory.ts
+  s_7076ab2cf1ae8d::t_a7569ce5557dba 256,259
+site/content/docs/en/api-layer-types.md
+  s_7076ab2cf1ae8d::t_ab9009807da1b7 76-78,86-87,92
+test/unit/layer/arc/arc-layer.test.ts
+  s_7076ab2cf1ae8d::t_f2673088237b7d 3,5,48-104
+  s_7076ab2cf1ae8d::t_7fa6db0443cdf3 105
+src/layer/line/line-layer.ts
+  s_7076ab2cf1ae8d::t_a7569ce5557dba 5,35,203,213,216-219
+  s_7076ab2cf1ae8d::t_f2673088237b7d 124-129
+site/content/docs/zh/api-layer-types.md
+  s_7076ab2cf1ae8d::t_ab9009807da1b7 76-78,86-87,92
+src/layer/utils/geometry.ts
+  s_7076ab2cf1ae8d::t_c5ab5dc5ebd646 3,15-26,28,35-36,40,47-54,62,65,77,95
+src/layer/utils/line-stroke.ts
+  s_7076ab2cf1ae8d::t_6f37efee4b3871 2,56
+src/layer/utils/path.ts
+  s_7076ab2cf1ae8d::t_555b16b0aa3ead 3,5
+src/source/geojson.ts
+  s_7076ab2cf1ae8d::t_95f527396929eb 6,12-13,36-38,73-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d6a2f0d2199bbbbb759a0b3a4f591110c5d722b5",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_a7569ce5557dba": 49,
+    "t_ab9009807da1b7": 49,
+    "t_f2673088237b7d": 49
+  }
+}
