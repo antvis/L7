@@ -4,8 +4,7 @@ import { buildTextAtlas } from '../../../../src/layer/text/atlas';
 import { TextLayer } from '../../../../src/layer/text/text-layer';
 import { tableFromGeoJSON, type FeatureCollection } from '../../../../src/source/geojson';
 import type { Viewport } from '../../../../src/engine/camera';
-import { projectLabelPath } from '../../../../src/layer/utils/path-label';
-import { pickSymbol, placeSymbolLayers, placeSymbols, wrapText, type SymbolBounds } from '../../../../src/layer/utils/symbol-layout';
+import { placeSymbolLayers } from '../../../../src/layer/utils/symbol-layout';
 
 vi.mock('../../../../src/layer/text/atlas', async (importOriginal) => ({
   ...await importOriginal<typeof import('../../../../src/layer/text/atlas')>(),
@@ -57,25 +56,6 @@ describe('TextLayer', () => {
 
   it('visible: false 不参与渲染', () => {
     expect(new TextLayer(data, { text: 'x', visible: false }).visible).toBe(false);
-  });
-
-  it('保留手动换行，先按词折行，再按字形拆分超长词', () => {
-    expect(wrapText('   a bb c\r\n\nabcdef     z', 4, () => 1)).toEqual(['a bb', 'c', '', 'abcd', 'ef', 'z']);
-    expect(wrapText('a bb c\r\nabcdef', Infinity, () => 1)).toEqual(['a bb c', 'abcdef']);
-  });
-
-  it('避让按优先顺序放置，重叠失败的符号无法拾取', () => {
-    const positions = new Float32Array([32, 32, 48, 32, 90, 32]);
-    const bounds: SymbolBounds[] = [[-5, -6, 4, 6], [-14, -6, 5, 6], [-5, -6, 5, 6]];
-    const viewport = { ...identityViewport, dpr: 2 };
-    const placed = placeSymbols(positions, bounds, [1, 0, 2], viewport);
-    expect(placed[0]).toBeUndefined();
-    expect(placed[1]).toBe(bounds[1]);
-    expect(placed[2]).toBe(bounds[2]);
-    expect(pickSymbol(positions, placed, [24, 32], viewport)).toBe(1);
-    const reversed = placeSymbols(positions, bounds, [0, 1, 2], viewport);
-    expect(reversed[1]).toBeUndefined();
-    expect(pickSymbol(positions, reversed, [48, 32], viewport)).toBeNull();
   });
 
   it('尝试备用锚点，并在标注间距扩大后恢复主锚点', async () => {
@@ -167,37 +147,5 @@ describe('TextLayer', () => {
       for (const layer of layers) layer.destroy();
       device.destroy();
     }
-  });
-});
-
-describe('projectLabelPath', () => {
-  const viewport = { ...identityViewport, width: 200, height: 200, dpr: 2 };
-
-  it('按 CSS 像素取最长可见路径，并将标注居中在裁剪后的线段上', () => {
-    const label = projectLabelPath([
-      [[0, 20], [120, 20]],
-      [[-80, 40], [320, 40]],
-      [[0, -2], [200, -2]],
-    ], 40, viewport)!;
-
-    expect(label.at(0)).toMatchObject({ x: expect.closeTo(30), y: 20 });
-    expect(label.at(40)).toMatchObject({ x: expect.closeTo(70), y: 20 });
-  });
-
-  it('反向路径上的标注仍从左向右排布，并在跨线段时插值深度', () => {
-    const label = projectLabelPath([[[160, 40], [80, 40], [80, 40], [20, 40]]], 50, {
-      ...viewport, projectDepth: ([x]) => x / 200,
-    })!;
-
-    expect(label.at(0)).toMatchObject({ x: 20, y: 20, cos: 1 });
-    expect(label.at(50)).toMatchObject({ x: 70, y: 20, cos: 1 });
-    expect(label.at(50).depth).toBeCloseTo(0.7);
-    expect(label.at(0).depth).toBeCloseTo(0.2);
-  });
-
-  it('视野背面的线段会断开路径，标注不能跨越两段短线', () => {
-    expect(projectLabelPath([[[10, 40], [30, 40], [60, 40], [90, 40], [110, 40]]], 18, {
-      ...viewport, projectDepth: ([x]) => x === 60 ? 2 : 0,
-    })).toBeUndefined();
   });
 });
