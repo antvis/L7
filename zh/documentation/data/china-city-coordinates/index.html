@@ -1,0 +1,2765 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>中国城市经纬度（示例数据） · L7 3.0 文档</title>
+  <meta name="description" content="这份表收录 361 个地区代表点：333 个地级行政区（含地级市、自治州、地区和盟）、4 个直辖市、香港和澳门，以及台湾的 22 个市县。代表点用于城市级展示，不是事件发生地点，也不是行政区边界。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/data/china-city-coordinates/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/data/china-city-coordinates/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/data/china-city-coordinates/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/data/china-city-coordinates/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="中国城市经纬度（示例数据） · L7 3.0 文档">
+  <meta property="og:description" content="这份表收录 361 个地区代表点：333 个地级行政区（含地级市、自治州、地区和盟）、4 个直辖市、香港和澳门，以及台湾的 22 个市县。代表点用于城市级展示，不是事件发生地点，也不是行政区边界。">
+  <meta property="og:url" content="https://l7.antv.vision/zh/documentation/data/china-city-coordinates/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/globe.webp">
+  <meta property="og:image:alt" content="使用 AntV L7 渲染的交互式地球">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="中国城市经纬度（示例数据） · L7 3.0 文档">
+  <meta name="twitter:description" content="这份表收录 361 个地区代表点：333 个地级行政区（含地级市、自治州、地区和盟）、4 个直辖市、香港和澳门，以及台湾的 22 个市县。代表点用于城市级展示，不是事件发生地点，也不是行政区边界。">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/globe.webp">
+  <meta name="twitter:image:alt" content="使用 AntV L7 渲染的交互式地球">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"中国城市经纬度（示例数据）","item":"https://l7.antv.vision/zh/documentation/data/china-city-coordinates/"}]}</script>
+  <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
+  <script type="module" crossorigin src="/assets/docs-HEV99pEN.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-NVn8VFzK.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/data/china-city-coordinates/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/api/">API</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/" aria-current="page">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/formats/">数据格式</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/" aria-current="page">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">内置视图与底图</a><a href="/zh/documentation/basemaps/providers/">接入底图服务</a><a href="/zh/documentation/basemaps/camera/">相机与坐标转换</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/style/">数据驱动样式</a><a href="/zh/documentation/layers/vector/">点线面与标注</a><a href="/zh/documentation/layers/aggregation/">空间聚合</a><a href="/zh/documentation/layers/imagery/">影像与瓦片</a><a href="/zh/documentation/layers/3d/">三维图层</a><a href="/zh/documentation/layers/animation/">轨迹与风场</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">地图组件</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a></div><div class="docs-nav-group"><p>API 参考</p><a href="/zh/api/">API 参考</a><a href="/zh/api/map/">Map</a><a href="/zh/api/layers/">图层 API</a><a href="/zh/api/layer-types/">图层配置</a><a href="/zh/api/components/">组件 API</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">数据</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+      </div>
+      <h1>中国城市经纬度（示例数据）</h1>
+      <p class="docs-description">这份表收录 361 个地区代表点：333 个地级行政区（含地级市、自治州、地区和盟）、4 个直辖市、香港和澳门，以及台湾的 22 个市县。代表点用于城市级展示，不是事件发生地点，也不是行政区边界。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#用于地图数据">用于地图数据</a><a href="#数据来源">数据来源</a><a href="#分地区坐标表">分地区坐标表</a><a href="#北京市" class="docs-toc-nested">北京市</a><a href="#天津市" class="docs-toc-nested">天津市</a><a href="#河北省" class="docs-toc-nested">河北省</a><a href="#山西省" class="docs-toc-nested">山西省</a><a href="#内蒙古自治区" class="docs-toc-nested">内蒙古自治区</a><a href="#辽宁省" class="docs-toc-nested">辽宁省</a><a href="#吉林省" class="docs-toc-nested">吉林省</a><a href="#黑龙江省" class="docs-toc-nested">黑龙江省</a><a href="#上海市" class="docs-toc-nested">上海市</a><a href="#江苏省" class="docs-toc-nested">江苏省</a><a href="#浙江省" class="docs-toc-nested">浙江省</a><a href="#安徽省" class="docs-toc-nested">安徽省</a><a href="#福建省" class="docs-toc-nested">福建省</a><a href="#江西省" class="docs-toc-nested">江西省</a><a href="#山东省" class="docs-toc-nested">山东省</a><a href="#河南省" class="docs-toc-nested">河南省</a><a href="#湖北省" class="docs-toc-nested">湖北省</a><a href="#湖南省" class="docs-toc-nested">湖南省</a><a href="#广东省" class="docs-toc-nested">广东省</a><a href="#广西壮族自治区" class="docs-toc-nested">广西壮族自治区</a><a href="#海南省" class="docs-toc-nested">海南省</a><a href="#重庆市" class="docs-toc-nested">重庆市</a><a href="#四川省" class="docs-toc-nested">四川省</a><a href="#贵州省" class="docs-toc-nested">贵州省</a><a href="#云南省" class="docs-toc-nested">云南省</a><a href="#西藏自治区" class="docs-toc-nested">西藏自治区</a><a href="#陕西省" class="docs-toc-nested">陕西省</a><a href="#甘肃省" class="docs-toc-nested">甘肃省</a><a href="#青海省" class="docs-toc-nested">青海省</a><a href="#宁夏回族自治区" class="docs-toc-nested">宁夏回族自治区</a><a href="#新疆维吾尔自治区" class="docs-toc-nested">新疆维吾尔自治区</a><a href="#台湾省" class="docs-toc-nested">台湾省</a><a href="#香港特别行政区" class="docs-toc-nested">香港特别行政区</a><a href="#澳门特别行政区" class="docs-toc-nested">澳门特别行政区</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="用于地图数据"><a class="docs-heading-link" href="#用于地图数据">用于地图数据</a></h2><p>坐标为 WGS84 十进制度，写入 GeoJSON 时按 <code>[经度, 纬度]</code> 排列。按代码匹配时，台湾组保留来源的五位 <code>COUNTYCODE</code>，其他组使用六位行政区划代码，两者不要互相换算。只有名称时，结合省级地区确认，必要时先统一「台 / 臺」等异体写法。无法确认的记录保留为未匹配，不用附近地区代替。参见<a href="/zh/documentation/data/#%E5%B0%86%E8%A1%A8%E6%A0%BC%E8%A1%8C%E8%BD%AC%E6%88%90%E7%82%B9">将表格行转成点</a>。叠加<a href="/zh/documentation/basemaps/providers/">高德底图</a>前，先将坐标与底图的 GCJ-02 基准对齐。</p>
+<h2 id="数据来源"><a class="docs-heading-link" href="#数据来源">数据来源</a></h2><ul>
+<li>区划内部代表点：从源区划最大面中选取内部代表点，不表示行政驻地。地级行政区、直辖市及香港、澳门采用 Ri Qing、Shangshang Wen、Fangyuan Jiang 的 <a href="https://doi.org/10.5281/zenodo.22179207">CTAmap v2.0（2026 地级图层）</a>，授权为 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>；不收录省直辖县级单位。台湾通过 Daniel Kao 的 <a href="https://cdn.jsdelivr.net/npm/taiwan-atlas@2021.9.20/counties-10t.json">Taiwan Atlas v2021.9.20</a> 使用国土测绘中心的<a href="https://data.gov.tw/en/datasets/7442">县市界线数据</a>，坐标从 TWD97 转为 WGS84，遵循<a href="https://data.gov.tw/en/license">政府资料开放授权条款第 1 版</a>。</li>
+<li>原有城市点：保留原示例中取自 <a href="https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_10m_populated_places_simple.geojson">Natural Earth v5.1.2</a> 且位于对应区划内的 36 个城市点，<a href="https://www.naturalearthdata.com/about/terms-of-use/">公有领域</a>。</li>
+</ul>
+<h2 id="分地区坐标表"><a class="docs-heading-link" href="#分地区坐标表">分地区坐标表</a></h2><h3 id="北京市"><a class="docs-heading-link" href="#北京市">北京市</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>北京市</td>
+<td><code>110000</code></td>
+<td><code>[116.386340, 39.930838]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="天津市"><a class="docs-heading-link" href="#天津市">天津市</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>天津市</td>
+<td><code>120000</code></td>
+<td><code>[117.198073, 39.131972]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="河北省"><a class="docs-heading-link" href="#河北省">河北省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>石家庄市</td>
+<td><code>130100</code></td>
+<td><code>[114.478033, 38.051961]</code></td>
+</tr>
+<tr>
+<td>唐山市</td>
+<td><code>130200</code></td>
+<td><code>[118.216480, 39.689657]</code></td>
+</tr>
+<tr>
+<td>秦皇岛市</td>
+<td><code>130300</code></td>
+<td><code>[119.354732, 40.016056]</code></td>
+</tr>
+<tr>
+<td>邯郸市</td>
+<td><code>130400</code></td>
+<td><code>[114.424419, 36.534636]</code></td>
+</tr>
+<tr>
+<td>邢台市</td>
+<td><code>130500</code></td>
+<td><code>[114.751860, 37.281653]</code></td>
+</tr>
+<tr>
+<td>保定市</td>
+<td><code>130600</code></td>
+<td><code>[115.327013, 39.092717]</code></td>
+</tr>
+<tr>
+<td>张家口市</td>
+<td><code>130700</code></td>
+<td><code>[115.228977, 40.850087]</code></td>
+</tr>
+<tr>
+<td>承德市</td>
+<td><code>130800</code></td>
+<td><code>[117.189411, 41.402290]</code></td>
+</tr>
+<tr>
+<td>沧州市</td>
+<td><code>130900</code></td>
+<td><code>[116.837933, 38.211967]</code></td>
+</tr>
+<tr>
+<td>廊坊市</td>
+<td><code>131000</code></td>
+<td><code>[116.530201, 39.046854]</code></td>
+</tr>
+<tr>
+<td>衡水市</td>
+<td><code>131100</code></td>
+<td><code>[115.891515, 37.714764]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="山西省"><a class="docs-heading-link" href="#山西省">山西省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>太原市</td>
+<td><code>140100</code></td>
+<td><code>[112.543112, 37.876958]</code></td>
+</tr>
+<tr>
+<td>大同市</td>
+<td><code>140200</code></td>
+<td><code>[113.758795, 39.895830]</code></td>
+</tr>
+<tr>
+<td>阳泉市</td>
+<td><code>140300</code></td>
+<td><code>[113.535681, 38.090403]</code></td>
+</tr>
+<tr>
+<td>长治市</td>
+<td><code>140400</code></td>
+<td><code>[112.875772, 36.473537]</code></td>
+</tr>
+<tr>
+<td>晋城市</td>
+<td><code>140500</code></td>
+<td><code>[112.748525, 35.627404]</code></td>
+</tr>
+<tr>
+<td>朔州市</td>
+<td><code>140600</code></td>
+<td><code>[112.671266, 39.692478]</code></td>
+</tr>
+<tr>
+<td>晋中市</td>
+<td><code>140700</code></td>
+<td><code>[113.090921, 37.367003]</code></td>
+</tr>
+<tr>
+<td>运城市</td>
+<td><code>140800</code></td>
+<td><code>[111.198908, 35.202749]</code></td>
+</tr>
+<tr>
+<td>忻州市</td>
+<td><code>140900</code></td>
+<td><code>[112.388258, 38.900744]</code></td>
+</tr>
+<tr>
+<td>临汾市</td>
+<td><code>141000</code></td>
+<td><code>[111.494210, 36.164650]</code></td>
+</tr>
+<tr>
+<td>吕梁市</td>
+<td><code>141100</code></td>
+<td><code>[111.338846, 37.735006]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="内蒙古自治区"><a class="docs-heading-link" href="#内蒙古自治区">内蒙古自治区</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>呼和浩特市</td>
+<td><code>150100</code></td>
+<td><code>[111.658050, 40.821921]</code></td>
+</tr>
+<tr>
+<td>包头市</td>
+<td><code>150200</code></td>
+<td><code>[110.551764, 41.488562]</code></td>
+</tr>
+<tr>
+<td>乌海市</td>
+<td><code>150300</code></td>
+<td><code>[106.791856, 39.477375]</code></td>
+</tr>
+<tr>
+<td>赤峰市</td>
+<td><code>150400</code></td>
+<td><code>[118.495761, 43.270903]</code></td>
+</tr>
+<tr>
+<td>通辽市</td>
+<td><code>150500</code></td>
+<td><code>[122.072359, 43.947935]</code></td>
+</tr>
+<tr>
+<td>鄂尔多斯市</td>
+<td><code>150600</code></td>
+<td><code>[108.493267, 39.250885]</code></td>
+</tr>
+<tr>
+<td>呼伦贝尔市</td>
+<td><code>150700</code></td>
+<td><code>[122.380814, 50.214076]</code></td>
+</tr>
+<tr>
+<td>巴彦淖尔市</td>
+<td><code>150800</code></td>
+<td><code>[107.437653, 41.314067]</code></td>
+</tr>
+<tr>
+<td>乌兰察布市</td>
+<td><code>150900</code></td>
+<td><code>[112.656913, 41.770201]</code></td>
+</tr>
+<tr>
+<td>兴安盟</td>
+<td><code>152200</code></td>
+<td><code>[120.810978, 45.954322]</code></td>
+</tr>
+<tr>
+<td>锡林郭勒盟</td>
+<td><code>152500</code></td>
+<td><code>[114.330377, 44.171691]</code></td>
+</tr>
+<tr>
+<td>阿拉善盟</td>
+<td><code>152900</code></td>
+<td><code>[103.374742, 40.100849]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="辽宁省"><a class="docs-heading-link" href="#辽宁省">辽宁省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>沈阳市</td>
+<td><code>210100</code></td>
+<td><code>[123.448028, 41.806925]</code></td>
+</tr>
+<tr>
+<td>大连市</td>
+<td><code>210200</code></td>
+<td><code>[121.627885, 38.924784]</code></td>
+</tr>
+<tr>
+<td>鞍山市</td>
+<td><code>210300</code></td>
+<td><code>[122.796279, 40.783827]</code></td>
+</tr>
+<tr>
+<td>抚顺市</td>
+<td><code>210400</code></td>
+<td><code>[124.510848, 41.858353]</code></td>
+</tr>
+<tr>
+<td>本溪市</td>
+<td><code>210500</code></td>
+<td><code>[124.673847, 41.189981]</code></td>
+</tr>
+<tr>
+<td>丹东市</td>
+<td><code>210600</code></td>
+<td><code>[124.316688, 40.451298]</code></td>
+</tr>
+<tr>
+<td>锦州市</td>
+<td><code>210700</code></td>
+<td><code>[121.530754, 41.456444]</code></td>
+</tr>
+<tr>
+<td>营口市</td>
+<td><code>210800</code></td>
+<td><code>[122.613312, 40.429879]</code></td>
+</tr>
+<tr>
+<td>阜新市</td>
+<td><code>210900</code></td>
+<td><code>[121.896255, 42.266921]</code></td>
+</tr>
+<tr>
+<td>辽阳市</td>
+<td><code>211000</code></td>
+<td><code>[123.380565, 41.160710]</code></td>
+</tr>
+<tr>
+<td>盘锦市</td>
+<td><code>211100</code></td>
+<td><code>[122.035387, 41.063982]</code></td>
+</tr>
+<tr>
+<td>铁岭市</td>
+<td><code>211200</code></td>
+<td><code>[124.275403, 42.737278]</code></td>
+</tr>
+<tr>
+<td>朝阳市</td>
+<td><code>211300</code></td>
+<td><code>[120.143057, 41.494555]</code></td>
+</tr>
+<tr>
+<td>葫芦岛市</td>
+<td><code>211400</code></td>
+<td><code>[120.009452, 40.594253]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="吉林省"><a class="docs-heading-link" href="#吉林省">吉林省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长春市</td>
+<td><code>220100</code></td>
+<td><code>[125.338042, 43.866954]</code></td>
+</tr>
+<tr>
+<td>吉林市</td>
+<td><code>220200</code></td>
+<td><code>[126.864240, 43.604074]</code></td>
+</tr>
+<tr>
+<td>四平市</td>
+<td><code>220300</code></td>
+<td><code>[124.271212, 43.464049]</code></td>
+</tr>
+<tr>
+<td>辽源市</td>
+<td><code>220400</code></td>
+<td><code>[125.410830, 42.764660]</code></td>
+</tr>
+<tr>
+<td>通化市</td>
+<td><code>220500</code></td>
+<td><code>[125.736351, 41.937005]</code></td>
+</tr>
+<tr>
+<td>白山市</td>
+<td><code>220600</code></td>
+<td><code>[127.196922, 42.102471]</code></td>
+</tr>
+<tr>
+<td>松原市</td>
+<td><code>220700</code></td>
+<td><code>[124.238376, 44.761483]</code></td>
+</tr>
+<tr>
+<td>白城市</td>
+<td><code>220800</code></td>
+<td><code>[123.155187, 45.265131]</code></td>
+</tr>
+<tr>
+<td>延边朝鲜族自治州</td>
+<td><code>222400</code></td>
+<td><code>[129.441061, 43.255066]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="黑龙江省"><a class="docs-heading-link" href="#黑龙江省">黑龙江省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>哈尔滨市</td>
+<td><code>230100</code></td>
+<td><code>[126.648039, 45.751930]</code></td>
+</tr>
+<tr>
+<td>齐齐哈尔市</td>
+<td><code>230200</code></td>
+<td><code>[124.605347, 47.575881]</code></td>
+</tr>
+<tr>
+<td>鸡西市</td>
+<td><code>230300</code></td>
+<td><code>[132.460804, 45.731943]</code></td>
+</tr>
+<tr>
+<td>鹤岗市</td>
+<td><code>230400</code></td>
+<td><code>[130.441524, 47.706744]</code></td>
+</tr>
+<tr>
+<td>双鸭山市</td>
+<td><code>230500</code></td>
+<td><code>[132.374202, 46.679928]</code></td>
+</tr>
+<tr>
+<td>大庆市</td>
+<td><code>230600</code></td>
+<td><code>[124.420652, 46.427566]</code></td>
+</tr>
+<tr>
+<td>伊春市</td>
+<td><code>230700</code></td>
+<td><code>[128.912523, 47.959533]</code></td>
+</tr>
+<tr>
+<td>佳木斯市</td>
+<td><code>230800</code></td>
+<td><code>[132.332752, 47.202751]</code></td>
+</tr>
+<tr>
+<td>七台河市</td>
+<td><code>230900</code></td>
+<td><code>[130.857375, 45.918283]</code></td>
+</tr>
+<tr>
+<td>牡丹江市</td>
+<td><code>231000</code></td>
+<td><code>[129.920864, 44.703330]</code></td>
+</tr>
+<tr>
+<td>黑河市</td>
+<td><code>231100</code></td>
+<td><code>[127.195860, 49.293232]</code></td>
+</tr>
+<tr>
+<td>绥化市</td>
+<td><code>231200</code></td>
+<td><code>[126.533190, 46.801605]</code></td>
+</tr>
+<tr>
+<td>大兴安岭地区</td>
+<td><code>232700</code></td>
+<td><code>[124.532486, 52.231002]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="上海市"><a class="docs-heading-link" href="#上海市">上海市</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>上海市</td>
+<td><code>310000</code></td>
+<td><code>[121.434559, 31.218398]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="江苏省"><a class="docs-heading-link" href="#江苏省">江苏省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>南京市</td>
+<td><code>320100</code></td>
+<td><code>[118.778029, 32.051965]</code></td>
+</tr>
+<tr>
+<td>无锡市</td>
+<td><code>320200</code></td>
+<td><code>[120.344543, 31.549771]</code></td>
+</tr>
+<tr>
+<td>徐州市</td>
+<td><code>320300</code></td>
+<td><code>[117.802935, 34.347026]</code></td>
+</tr>
+<tr>
+<td>常州市</td>
+<td><code>320400</code></td>
+<td><code>[119.430692, 31.607171]</code></td>
+</tr>
+<tr>
+<td>苏州市</td>
+<td><code>320500</code></td>
+<td><code>[120.618071, 31.302424]</code></td>
+</tr>
+<tr>
+<td>南通市</td>
+<td><code>320600</code></td>
+<td><code>[120.880038, 32.175361]</code></td>
+</tr>
+<tr>
+<td>连云港市</td>
+<td><code>320700</code></td>
+<td><code>[119.036137, 34.554187]</code></td>
+</tr>
+<tr>
+<td>淮安市</td>
+<td><code>320800</code></td>
+<td><code>[119.102311, 33.407483]</code></td>
+</tr>
+<tr>
+<td>盐城市</td>
+<td><code>320900</code></td>
+<td><code>[120.037144, 33.521616]</code></td>
+</tr>
+<tr>
+<td>扬州市</td>
+<td><code>321000</code></td>
+<td><code>[119.557169, 32.819332]</code></td>
+</tr>
+<tr>
+<td>镇江市</td>
+<td><code>321100</code></td>
+<td><code>[119.437791, 31.973174]</code></td>
+</tr>
+<tr>
+<td>泰州市</td>
+<td><code>321200</code></td>
+<td><code>[120.034330, 32.574732]</code></td>
+</tr>
+<tr>
+<td>宿迁市</td>
+<td><code>321300</code></td>
+<td><code>[118.480717, 33.779687]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="浙江省"><a class="docs-heading-link" href="#浙江省">浙江省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>杭州市</td>
+<td><code>330100</code></td>
+<td><code>[120.168073, 30.251920]</code></td>
+</tr>
+<tr>
+<td>宁波市</td>
+<td><code>330200</code></td>
+<td><code>[121.548092, 29.881917]</code></td>
+</tr>
+<tr>
+<td>温州市</td>
+<td><code>330300</code></td>
+<td><code>[120.354150, 27.891044]</code></td>
+</tr>
+<tr>
+<td>嘉兴市</td>
+<td><code>330400</code></td>
+<td><code>[120.796430, 30.648304]</code></td>
+</tr>
+<tr>
+<td>湖州市</td>
+<td><code>330500</code></td>
+<td><code>[119.999984, 30.779397]</code></td>
+</tr>
+<tr>
+<td>绍兴市</td>
+<td><code>330600</code></td>
+<td><code>[120.489264, 29.758988]</code></td>
+</tr>
+<tr>
+<td>金华市</td>
+<td><code>330700</code></td>
+<td><code>[120.001992, 29.101907]</code></td>
+</tr>
+<tr>
+<td>衢州市</td>
+<td><code>330800</code></td>
+<td><code>[118.806850, 28.871432]</code></td>
+</tr>
+<tr>
+<td>舟山市</td>
+<td><code>330900</code></td>
+<td><code>[122.132636, 30.062620]</code></td>
+</tr>
+<tr>
+<td>台州市</td>
+<td><code>331000</code></td>
+<td><code>[120.905008, 28.693406]</code></td>
+</tr>
+<tr>
+<td>丽水市</td>
+<td><code>331100</code></td>
+<td><code>[119.593847, 28.186595]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="安徽省"><a class="docs-heading-link" href="#安徽省">安徽省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>合肥市</td>
+<td><code>340100</code></td>
+<td><code>[117.278068, 31.851977]</code></td>
+</tr>
+<tr>
+<td>芜湖市</td>
+<td><code>340200</code></td>
+<td><code>[118.327211, 31.089306]</code></td>
+</tr>
+<tr>
+<td>蚌埠市</td>
+<td><code>340300</code></td>
+<td><code>[117.416543, 33.109833]</code></td>
+</tr>
+<tr>
+<td>淮南市</td>
+<td><code>340400</code></td>
+<td><code>[116.770265, 32.454152]</code></td>
+</tr>
+<tr>
+<td>马鞍山市</td>
+<td><code>340500</code></td>
+<td><code>[118.285883, 31.677432]</code></td>
+</tr>
+<tr>
+<td>淮北市</td>
+<td><code>340600</code></td>
+<td><code>[116.703930, 33.691093]</code></td>
+</tr>
+<tr>
+<td>铜陵市</td>
+<td><code>340700</code></td>
+<td><code>[117.596791, 30.886679]</code></td>
+</tr>
+<tr>
+<td>安庆市</td>
+<td><code>340800</code></td>
+<td><code>[116.568174, 30.526453]</code></td>
+</tr>
+<tr>
+<td>黄山市</td>
+<td><code>341000</code></td>
+<td><code>[118.043855, 29.955964]</code></td>
+</tr>
+<tr>
+<td>滁州市</td>
+<td><code>341100</code></td>
+<td><code>[117.897766, 32.533104]</code></td>
+</tr>
+<tr>
+<td>阜阳市</td>
+<td><code>341200</code></td>
+<td><code>[115.464685, 32.996295]</code></td>
+</tr>
+<tr>
+<td>宿州市</td>
+<td><code>341300</code></td>
+<td><code>[117.320104, 33.964040]</code></td>
+</tr>
+<tr>
+<td>六安市</td>
+<td><code>341500</code></td>
+<td><code>[116.299893, 31.810376]</code></td>
+</tr>
+<tr>
+<td>亳州市</td>
+<td><code>341600</code></td>
+<td><code>[116.164371, 33.469916]</code></td>
+</tr>
+<tr>
+<td>池州市</td>
+<td><code>341700</code></td>
+<td><code>[117.364636, 30.205564]</code></td>
+</tr>
+<tr>
+<td>宣城市</td>
+<td><code>341800</code></td>
+<td><code>[118.710095, 30.642644]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="福建省"><a class="docs-heading-link" href="#福建省">福建省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>福州市</td>
+<td><code>350100</code></td>
+<td><code>[119.298100, 26.081942]</code></td>
+</tr>
+<tr>
+<td>厦门市</td>
+<td><code>350200</code></td>
+<td><code>[118.078071, 24.451938]</code></td>
+</tr>
+<tr>
+<td>莆田市</td>
+<td><code>350300</code></td>
+<td><code>[118.802647, 25.434249]</code></td>
+</tr>
+<tr>
+<td>三明市</td>
+<td><code>350400</code></td>
+<td><code>[117.508603, 26.306907]</code></td>
+</tr>
+<tr>
+<td>泉州市</td>
+<td><code>350500</code></td>
+<td><code>[118.147409, 25.231503]</code></td>
+</tr>
+<tr>
+<td>漳州市</td>
+<td><code>350600</code></td>
+<td><code>[117.496128, 24.391722]</code></td>
+</tr>
+<tr>
+<td>南平市</td>
+<td><code>350700</code></td>
+<td><code>[118.182760, 27.282401]</code></td>
+</tr>
+<tr>
+<td>龙岩市</td>
+<td><code>350800</code></td>
+<td><code>[116.695237, 25.208850]</code></td>
+</tr>
+<tr>
+<td>宁德市</td>
+<td><code>350900</code></td>
+<td><code>[119.498573, 26.979125]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="江西省"><a class="docs-heading-link" href="#江西省">江西省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>南昌市</td>
+<td><code>360100</code></td>
+<td><code>[115.878050, 28.681938]</code></td>
+</tr>
+<tr>
+<td>景德镇市</td>
+<td><code>360200</code></td>
+<td><code>[117.255331, 29.328248]</code></td>
+</tr>
+<tr>
+<td>萍乡市</td>
+<td><code>360300</code></td>
+<td><code>[113.901886, 27.485553]</code></td>
+</tr>
+<tr>
+<td>九江市</td>
+<td><code>360400</code></td>
+<td><code>[115.680636, 29.384453]</code></td>
+</tr>
+<tr>
+<td>新余市</td>
+<td><code>360500</code></td>
+<td><code>[114.955652, 27.823160]</code></td>
+</tr>
+<tr>
+<td>鹰潭市</td>
+<td><code>360600</code></td>
+<td><code>[116.993041, 28.239053]</code></td>
+</tr>
+<tr>
+<td>赣州市</td>
+<td><code>360700</code></td>
+<td><code>[115.057350, 25.817328]</code></td>
+</tr>
+<tr>
+<td>吉安市</td>
+<td><code>360800</code></td>
+<td><code>[114.924390, 26.973019]</code></td>
+</tr>
+<tr>
+<td>宜春市</td>
+<td><code>360900</code></td>
+<td><code>[115.051979, 28.322516]</code></td>
+</tr>
+<tr>
+<td>抚州市</td>
+<td><code>361000</code></td>
+<td><code>[116.356419, 27.501641]</code></td>
+</tr>
+<tr>
+<td>上饶市</td>
+<td><code>361100</code></td>
+<td><code>[117.842244, 28.752451]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="山东省"><a class="docs-heading-link" href="#山东省">山东省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>济南市</td>
+<td><code>370100</code></td>
+<td><code>[116.993073, 36.676928]</code></td>
+</tr>
+<tr>
+<td>青岛市</td>
+<td><code>370200</code></td>
+<td><code>[120.328063, 36.091925]</code></td>
+</tr>
+<tr>
+<td>淄博市</td>
+<td><code>370300</code></td>
+<td><code>[117.937779, 36.603949]</code></td>
+</tr>
+<tr>
+<td>枣庄市</td>
+<td><code>370400</code></td>
+<td><code>[117.417033, 34.889051]</code></td>
+</tr>
+<tr>
+<td>东营市</td>
+<td><code>370500</code></td>
+<td><code>[118.541680, 37.542044]</code></td>
+</tr>
+<tr>
+<td>烟台市</td>
+<td><code>370600</code></td>
+<td><code>[120.800728, 37.201115]</code></td>
+</tr>
+<tr>
+<td>潍坊市</td>
+<td><code>370700</code></td>
+<td><code>[119.061109, 36.506419]</code></td>
+</tr>
+<tr>
+<td>济宁市</td>
+<td><code>370800</code></td>
+<td><code>[116.641512, 35.214623]</code></td>
+</tr>
+<tr>
+<td>泰安市</td>
+<td><code>370900</code></td>
+<td><code>[117.044184, 36.054560]</code></td>
+</tr>
+<tr>
+<td>威海市</td>
+<td><code>371000</code></td>
+<td><code>[122.115986, 37.148703]</code></td>
+</tr>
+<tr>
+<td>日照市</td>
+<td><code>371100</code></td>
+<td><code>[119.180594, 35.558444]</code></td>
+</tr>
+<tr>
+<td>临沂市</td>
+<td><code>371300</code></td>
+<td><code>[118.305909, 35.294104]</code></td>
+</tr>
+<tr>
+<td>德州市</td>
+<td><code>371400</code></td>
+<td><code>[116.464763, 37.210195]</code></td>
+</tr>
+<tr>
+<td>聊城市</td>
+<td><code>371500</code></td>
+<td><code>[115.922544, 36.406322]</code></td>
+</tr>
+<tr>
+<td>滨州市</td>
+<td><code>371600</code></td>
+<td><code>[117.695836, 37.478709]</code></td>
+</tr>
+<tr>
+<td>菏泽市</td>
+<td><code>371700</code></td>
+<td><code>[115.601024, 35.216701]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="河南省"><a class="docs-heading-link" href="#河南省">河南省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>郑州市</td>
+<td><code>410100</code></td>
+<td><code>[113.663147, 34.756942]</code></td>
+</tr>
+<tr>
+<td>开封市</td>
+<td><code>410200</code></td>
+<td><code>[114.521667, 34.611918]</code></td>
+</tr>
+<tr>
+<td>洛阳市</td>
+<td><code>410300</code></td>
+<td><code>[111.886178, 34.317638]</code></td>
+</tr>
+<tr>
+<td>平顶山市</td>
+<td><code>410400</code></td>
+<td><code>[112.854258, 33.738650]</code></td>
+</tr>
+<tr>
+<td>安阳市</td>
+<td><code>410500</code></td>
+<td><code>[113.910317, 35.786027]</code></td>
+</tr>
+<tr>
+<td>鹤壁市</td>
+<td><code>410600</code></td>
+<td><code>[114.395485, 35.747600]</code></td>
+</tr>
+<tr>
+<td>新乡市</td>
+<td><code>410700</code></td>
+<td><code>[113.928949, 35.359741]</code></td>
+</tr>
+<tr>
+<td>焦作市</td>
+<td><code>410800</code></td>
+<td><code>[113.138105, 35.154062]</code></td>
+</tr>
+<tr>
+<td>濮阳市</td>
+<td><code>410900</code></td>
+<td><code>[115.296587, 35.770482]</code></td>
+</tr>
+<tr>
+<td>许昌市</td>
+<td><code>411000</code></td>
+<td><code>[113.791856, 34.048452]</code></td>
+</tr>
+<tr>
+<td>漯河市</td>
+<td><code>411100</code></td>
+<td><code>[113.907210, 33.696661]</code></td>
+</tr>
+<tr>
+<td>三门峡市</td>
+<td><code>411200</code></td>
+<td><code>[110.824415, 34.317791]</code></td>
+</tr>
+<tr>
+<td>南阳市</td>
+<td><code>411300</code></td>
+<td><code>[112.193212, 33.036973]</code></td>
+</tr>
+<tr>
+<td>商丘市</td>
+<td><code>411400</code></td>
+<td><code>[115.632479, 34.285486]</code></td>
+</tr>
+<tr>
+<td>信阳市</td>
+<td><code>411500</code></td>
+<td><code>[114.847456, 32.024294]</code></td>
+</tr>
+<tr>
+<td>周口市</td>
+<td><code>411600</code></td>
+<td><code>[114.920216, 33.694090]</code></td>
+</tr>
+<tr>
+<td>驻马店市</td>
+<td><code>411700</code></td>
+<td><code>[114.108765, 32.907393]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="湖北省"><a class="docs-heading-link" href="#湖北省">湖北省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>武汉市</td>
+<td><code>420100</code></td>
+<td><code>[114.268071, 30.581977]</code></td>
+</tr>
+<tr>
+<td>黄石市</td>
+<td><code>420200</code></td>
+<td><code>[115.030344, 29.918830]</code></td>
+</tr>
+<tr>
+<td>十堰市</td>
+<td><code>420300</code></td>
+<td><code>[110.412189, 32.390681]</code></td>
+</tr>
+<tr>
+<td>宜昌市</td>
+<td><code>420500</code></td>
+<td><code>[111.244087, 30.753300]</code></td>
+</tr>
+<tr>
+<td>襄阳市</td>
+<td><code>420600</code></td>
+<td><code>[111.998769, 31.931785]</code></td>
+</tr>
+<tr>
+<td>鄂州市</td>
+<td><code>420700</code></td>
+<td><code>[114.943900, 30.317964]</code></td>
+</tr>
+<tr>
+<td>荆门市</td>
+<td><code>420800</code></td>
+<td><code>[112.699832, 31.004103]</code></td>
+</tr>
+<tr>
+<td>孝感市</td>
+<td><code>420900</code></td>
+<td><code>[113.837980, 31.119358]</code></td>
+</tr>
+<tr>
+<td>荆州市</td>
+<td><code>421000</code></td>
+<td><code>[112.630308, 30.047551]</code></td>
+</tr>
+<tr>
+<td>黄冈市</td>
+<td><code>421100</code></td>
+<td><code>[115.309583, 30.664110]</code></td>
+</tr>
+<tr>
+<td>咸宁市</td>
+<td><code>421200</code></td>
+<td><code>[114.269266, 29.667111]</code></td>
+</tr>
+<tr>
+<td>随州市</td>
+<td><code>421300</code></td>
+<td><code>[113.389853, 31.881282]</code></td>
+</tr>
+<tr>
+<td>恩施土家族苗族自治州</td>
+<td><code>422800</code></td>
+<td><code>[109.458430, 30.258580]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="湖南省"><a class="docs-heading-link" href="#湖南省">湖南省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>长沙市</td>
+<td><code>430100</code></td>
+<td><code>[112.968047, 28.201916]</code></td>
+</tr>
+<tr>
+<td>株洲市</td>
+<td><code>430200</code></td>
+<td><code>[113.518984, 27.038386]</code></td>
+</tr>
+<tr>
+<td>湘潭市</td>
+<td><code>430300</code></td>
+<td><code>[112.630667, 27.710102]</code></td>
+</tr>
+<tr>
+<td>衡阳市</td>
+<td><code>430400</code></td>
+<td><code>[112.494566, 26.789400]</code></td>
+</tr>
+<tr>
+<td>邵阳市</td>
+<td><code>430500</code></td>
+<td><code>[110.682592, 26.814969]</code></td>
+</tr>
+<tr>
+<td>岳阳市</td>
+<td><code>430600</code></td>
+<td><code>[113.293357, 29.139309]</code></td>
+</tr>
+<tr>
+<td>常德市</td>
+<td><code>430700</code></td>
+<td><code>[111.720350, 29.268669]</code></td>
+</tr>
+<tr>
+<td>张家界市</td>
+<td><code>430800</code></td>
+<td><code>[110.594452, 29.340487]</code></td>
+</tr>
+<tr>
+<td>益阳市</td>
+<td><code>430900</code></td>
+<td><code>[112.436681, 28.753184]</code></td>
+</tr>
+<tr>
+<td>郴州市</td>
+<td><code>431000</code></td>
+<td><code>[113.182787, 25.868914]</code></td>
+</tr>
+<tr>
+<td>永州市</td>
+<td><code>431100</code></td>
+<td><code>[111.886119, 25.755579]</code></td>
+</tr>
+<tr>
+<td>怀化市</td>
+<td><code>431200</code></td>
+<td><code>[109.997538, 27.454583]</code></td>
+</tr>
+<tr>
+<td>娄底市</td>
+<td><code>431300</code></td>
+<td><code>[111.446553, 27.722806]</code></td>
+</tr>
+<tr>
+<td>湘西土家族苗族自治州</td>
+<td><code>433100</code></td>
+<td><code>[109.765715, 28.680297]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="广东省"><a class="docs-heading-link" href="#广东省">广东省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>广州市</td>
+<td><code>440100</code></td>
+<td><code>[113.323064, 23.146927]</code></td>
+</tr>
+<tr>
+<td>韶关市</td>
+<td><code>440200</code></td>
+<td><code>[113.583907, 24.704685]</code></td>
+</tr>
+<tr>
+<td>深圳市</td>
+<td><code>440300</code></td>
+<td><code>[114.120177, 22.554316]</code></td>
+</tr>
+<tr>
+<td>珠海市</td>
+<td><code>440400</code></td>
+<td><code>[113.239594, 22.147027]</code></td>
+</tr>
+<tr>
+<td>汕头市</td>
+<td><code>440500</code></td>
+<td><code>[116.569814, 23.345789]</code></td>
+</tr>
+<tr>
+<td>佛山市</td>
+<td><code>440600</code></td>
+<td><code>[112.997849, 23.109607]</code></td>
+</tr>
+<tr>
+<td>江门市</td>
+<td><code>440700</code></td>
+<td><code>[112.610429, 22.281951]</code></td>
+</tr>
+<tr>
+<td>湛江市</td>
+<td><code>440800</code></td>
+<td><code>[109.958398, 21.071584]</code></td>
+</tr>
+<tr>
+<td>茂名市</td>
+<td><code>440900</code></td>
+<td><code>[110.816793, 22.061330]</code></td>
+</tr>
+<tr>
+<td>肇庆市</td>
+<td><code>441200</code></td>
+<td><code>[112.138960, 23.584553]</code></td>
+</tr>
+<tr>
+<td>惠州市</td>
+<td><code>441300</code></td>
+<td><code>[114.338809, 23.253615]</code></td>
+</tr>
+<tr>
+<td>梅州市</td>
+<td><code>441400</code></td>
+<td><code>[116.144039, 24.158464]</code></td>
+</tr>
+<tr>
+<td>汕尾市</td>
+<td><code>441500</code></td>
+<td><code>[115.592674, 23.064556]</code></td>
+</tr>
+<tr>
+<td>河源市</td>
+<td><code>441600</code></td>
+<td><code>[114.913047, 23.982348]</code></td>
+</tr>
+<tr>
+<td>阳江市</td>
+<td><code>441700</code></td>
+<td><code>[111.719010, 22.097788]</code></td>
+</tr>
+<tr>
+<td>清远市</td>
+<td><code>441800</code></td>
+<td><code>[113.117116, 24.322557]</code></td>
+</tr>
+<tr>
+<td>东莞市</td>
+<td><code>441900</code></td>
+<td><code>[113.907922, 22.902004]</code></td>
+</tr>
+<tr>
+<td>中山市</td>
+<td><code>442000</code></td>
+<td><code>[113.406456, 22.489764]</code></td>
+</tr>
+<tr>
+<td>潮州市</td>
+<td><code>445100</code></td>
+<td><code>[116.770459, 23.831189]</code></td>
+</tr>
+<tr>
+<td>揭阳市</td>
+<td><code>445200</code></td>
+<td><code>[116.061792, 23.333064]</code></td>
+</tr>
+<tr>
+<td>云浮市</td>
+<td><code>445300</code></td>
+<td><code>[111.805184, 22.848442]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="广西壮族自治区"><a class="docs-heading-link" href="#广西壮族自治区">广西壮族自治区</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>南宁市</td>
+<td><code>450100</code></td>
+<td><code>[108.318099, 22.821934]</code></td>
+</tr>
+<tr>
+<td>柳州市</td>
+<td><code>450200</code></td>
+<td><code>[109.313822, 24.981706]</code></td>
+</tr>
+<tr>
+<td>桂林市</td>
+<td><code>450300</code></td>
+<td><code>[110.447348, 25.325252]</code></td>
+</tr>
+<tr>
+<td>梧州市</td>
+<td><code>450400</code></td>
+<td><code>[111.035934, 23.508199]</code></td>
+</tr>
+<tr>
+<td>北海市</td>
+<td><code>450500</code></td>
+<td><code>[109.307309, 21.661983]</code></td>
+</tr>
+<tr>
+<td>防城港市</td>
+<td><code>450600</code></td>
+<td><code>[107.906800, 21.936514]</code></td>
+</tr>
+<tr>
+<td>钦州市</td>
+<td><code>450700</code></td>
+<td><code>[108.865683, 22.144989]</code></td>
+</tr>
+<tr>
+<td>贵港市</td>
+<td><code>450800</code></td>
+<td><code>[110.078582, 23.350830]</code></td>
+</tr>
+<tr>
+<td>玉林市</td>
+<td><code>450900</code></td>
+<td><code>[110.280983, 22.379534]</code></td>
+</tr>
+<tr>
+<td>百色市</td>
+<td><code>451000</code></td>
+<td><code>[106.644833, 23.980541]</code></td>
+</tr>
+<tr>
+<td>贺州市</td>
+<td><code>451100</code></td>
+<td><code>[111.514834, 24.402829]</code></td>
+</tr>
+<tr>
+<td>河池市</td>
+<td><code>451200</code></td>
+<td><code>[107.834241, 24.584798]</code></td>
+</tr>
+<tr>
+<td>来宾市</td>
+<td><code>451300</code></td>
+<td><code>[109.294374, 23.870390]</code></td>
+</tr>
+<tr>
+<td>崇左市</td>
+<td><code>451400</code></td>
+<td><code>[107.309915, 22.475804]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="海南省"><a class="docs-heading-link" href="#海南省">海南省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>海口市</td>
+<td><code>460100</code></td>
+<td><code>[110.426207, 19.807897]</code></td>
+</tr>
+<tr>
+<td>三亚市</td>
+<td><code>460200</code></td>
+<td><code>[109.276125, 18.392095]</code></td>
+</tr>
+<tr>
+<td>三沙市</td>
+<td><code>460300</code></td>
+<td><code>[114.270537, 7.744658]</code></td>
+</tr>
+<tr>
+<td>儋州市</td>
+<td><code>460400</code></td>
+<td><code>[109.365560, 19.547879]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="重庆市"><a class="docs-heading-link" href="#重庆市">重庆市</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>重庆市</td>
+<td><code>500000</code></td>
+<td><code>[106.593036, 29.566923]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="四川省"><a class="docs-heading-link" href="#四川省">四川省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>成都市</td>
+<td><code>510100</code></td>
+<td><code>[104.068074, 30.671946]</code></td>
+</tr>
+<tr>
+<td>自贡市</td>
+<td><code>510300</code></td>
+<td><code>[104.636267, 29.283162]</code></td>
+</tr>
+<tr>
+<td>攀枝花市</td>
+<td><code>510400</code></td>
+<td><code>[101.735897, 26.716091]</code></td>
+</tr>
+<tr>
+<td>泸州市</td>
+<td><code>510500</code></td>
+<td><code>[105.425845, 28.497429]</code></td>
+</tr>
+<tr>
+<td>德阳市</td>
+<td><code>510600</code></td>
+<td><code>[104.403035, 31.113941]</code></td>
+</tr>
+<tr>
+<td>绵阳市</td>
+<td><code>510700</code></td>
+<td><code>[104.589207, 31.877147]</code></td>
+</tr>
+<tr>
+<td>广元市</td>
+<td><code>510800</code></td>
+<td><code>[105.910832, 32.231834]</code></td>
+</tr>
+<tr>
+<td>遂宁市</td>
+<td><code>510900</code></td>
+<td><code>[105.469987, 30.670055]</code></td>
+</tr>
+<tr>
+<td>内江市</td>
+<td><code>511000</code></td>
+<td><code>[104.873010, 29.616436]</code></td>
+</tr>
+<tr>
+<td>乐山市</td>
+<td><code>511100</code></td>
+<td><code>[103.562200, 29.175922]</code></td>
+</tr>
+<tr>
+<td>南充市</td>
+<td><code>511300</code></td>
+<td><code>[106.327772, 31.158077]</code></td>
+</tr>
+<tr>
+<td>眉山市</td>
+<td><code>511400</code></td>
+<td><code>[104.098394, 29.883728]</code></td>
+</tr>
+<tr>
+<td>宜宾市</td>
+<td><code>511500</code></td>
+<td><code>[104.761545, 28.556666]</code></td>
+</tr>
+<tr>
+<td>广安市</td>
+<td><code>511600</code></td>
+<td><code>[106.599312, 30.430488]</code></td>
+</tr>
+<tr>
+<td>达州市</td>
+<td><code>511700</code></td>
+<td><code>[107.614891, 31.332355]</code></td>
+</tr>
+<tr>
+<td>雅安市</td>
+<td><code>511800</code></td>
+<td><code>[102.682959, 29.896343]</code></td>
+</tr>
+<tr>
+<td>巴中市</td>
+<td><code>511900</code></td>
+<td><code>[107.034803, 31.995447]</code></td>
+</tr>
+<tr>
+<td>资阳市</td>
+<td><code>512000</code></td>
+<td><code>[104.999652, 30.154386]</code></td>
+</tr>
+<tr>
+<td>阿坝藏族羌族自治州</td>
+<td><code>513200</code></td>
+<td><code>[102.262222, 32.454947]</code></td>
+</tr>
+<tr>
+<td>甘孜藏族自治州</td>
+<td><code>513300</code></td>
+<td><code>[100.368612, 31.088203]</code></td>
+</tr>
+<tr>
+<td>凉山彝族自治州</td>
+<td><code>513400</code></td>
+<td><code>[102.090478, 27.676946]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="贵州省"><a class="docs-heading-link" href="#贵州省">贵州省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>贵阳市</td>
+<td><code>520100</code></td>
+<td><code>[106.718093, 26.581989]</code></td>
+</tr>
+<tr>
+<td>六盘水市</td>
+<td><code>520200</code></td>
+<td><code>[104.762740, 26.124681]</code></td>
+</tr>
+<tr>
+<td>遵义市</td>
+<td><code>520300</code></td>
+<td><code>[106.829053, 28.181205]</code></td>
+</tr>
+<tr>
+<td>安顺市</td>
+<td><code>520400</code></td>
+<td><code>[105.775811, 25.992846]</code></td>
+</tr>
+<tr>
+<td>毕节市</td>
+<td><code>520500</code></td>
+<td><code>[105.033011, 27.070053]</code></td>
+</tr>
+<tr>
+<td>铜仁市</td>
+<td><code>520600</code></td>
+<td><code>[108.549583, 28.110246]</code></td>
+</tr>
+<tr>
+<td>黔西南布依族苗族自治州</td>
+<td><code>522300</code></td>
+<td><code>[105.535485, 25.400485]</code></td>
+</tr>
+<tr>
+<td>黔东南苗族侗族自治州</td>
+<td><code>522600</code></td>
+<td><code>[108.413858, 26.418359]</code></td>
+</tr>
+<tr>
+<td>黔南布依族苗族自治州</td>
+<td><code>522700</code></td>
+<td><code>[107.319778, 26.275351]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="云南省"><a class="docs-heading-link" href="#云南省">云南省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>昆明市</td>
+<td><code>530100</code></td>
+<td><code>[102.678029, 25.071926]</code></td>
+</tr>
+<tr>
+<td>曲靖市</td>
+<td><code>530300</code></td>
+<td><code>[103.916240, 25.703321]</code></td>
+</tr>
+<tr>
+<td>玉溪市</td>
+<td><code>530400</code></td>
+<td><code>[102.234527, 24.136402]</code></td>
+</tr>
+<tr>
+<td>保山市</td>
+<td><code>530500</code></td>
+<td><code>[99.069886, 24.994107]</code></td>
+</tr>
+<tr>
+<td>昭通市</td>
+<td><code>530600</code></td>
+<td><code>[104.290740, 27.604018]</code></td>
+</tr>
+<tr>
+<td>丽江市</td>
+<td><code>530700</code></td>
+<td><code>[100.643445, 26.957433]</code></td>
+</tr>
+<tr>
+<td>普洱市</td>
+<td><code>530800</code></td>
+<td><code>[100.940214, 23.426162]</code></td>
+</tr>
+<tr>
+<td>临沧市</td>
+<td><code>530900</code></td>
+<td><code>[99.603636, 24.056423]</code></td>
+</tr>
+<tr>
+<td>楚雄彝族自治州</td>
+<td><code>532300</code></td>
+<td><code>[101.699182, 25.362840]</code></td>
+</tr>
+<tr>
+<td>红河哈尼族彝族自治州</td>
+<td><code>532500</code></td>
+<td><code>[102.962974, 23.608341]</code></td>
+</tr>
+<tr>
+<td>文山壮族苗族自治州</td>
+<td><code>532600</code></td>
+<td><code>[104.859595, 23.579111]</code></td>
+</tr>
+<tr>
+<td>西双版纳傣族自治州</td>
+<td><code>532800</code></td>
+<td><code>[100.845460, 21.870910]</code></td>
+</tr>
+<tr>
+<td>大理白族自治州</td>
+<td><code>532900</code></td>
+<td><code>[99.916439, 25.682457]</code></td>
+</tr>
+<tr>
+<td>德宏傣族景颇族自治州</td>
+<td><code>533100</code></td>
+<td><code>[98.015434, 24.596791]</code></td>
+</tr>
+<tr>
+<td>怒江傈僳族自治州</td>
+<td><code>533300</code></td>
+<td><code>[99.044283, 26.975745]</code></td>
+</tr>
+<tr>
+<td>迪庆藏族自治州</td>
+<td><code>533400</code></td>
+<td><code>[99.429605, 28.049115]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="西藏自治区"><a class="docs-heading-link" href="#西藏自治区">西藏自治区</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>拉萨市</td>
+<td><code>540100</code></td>
+<td><code>[91.100010, 29.645024]</code></td>
+</tr>
+<tr>
+<td>日喀则市</td>
+<td><code>540200</code></td>
+<td><code>[86.539569, 29.510862]</code></td>
+</tr>
+<tr>
+<td>昌都市</td>
+<td><code>540300</code></td>
+<td><code>[97.320296, 30.514903]</code></td>
+</tr>
+<tr>
+<td>林芝市</td>
+<td><code>540400</code></td>
+<td><code>[95.126357, 29.115336]</code></td>
+</tr>
+<tr>
+<td>山南市</td>
+<td><code>540500</code></td>
+<td><code>[92.131894, 28.340503]</code></td>
+</tr>
+<tr>
+<td>那曲市</td>
+<td><code>540600</code></td>
+<td><code>[88.303086, 33.211962]</code></td>
+</tr>
+<tr>
+<td>阿里地区</td>
+<td><code>542500</code></td>
+<td><code>[82.620955, 32.767210]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="陕西省"><a class="docs-heading-link" href="#陕西省">陕西省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>西安市</td>
+<td><code>610100</code></td>
+<td><code>[108.893050, 34.276971]</code></td>
+</tr>
+<tr>
+<td>铜川市</td>
+<td><code>610200</code></td>
+<td><code>[108.989701, 35.193795]</code></td>
+</tr>
+<tr>
+<td>宝鸡市</td>
+<td><code>610300</code></td>
+<td><code>[107.366756, 34.342997]</code></td>
+</tr>
+<tr>
+<td>咸阳市</td>
+<td><code>610400</code></td>
+<td><code>[108.283524, 34.872071]</code></td>
+</tr>
+<tr>
+<td>渭南市</td>
+<td><code>610500</code></td>
+<td><code>[109.766669, 35.037722]</code></td>
+</tr>
+<tr>
+<td>延安市</td>
+<td><code>610600</code></td>
+<td><code>[109.555187, 36.422028]</code></td>
+</tr>
+<tr>
+<td>汉中市</td>
+<td><code>610700</code></td>
+<td><code>[107.024662, 33.014719]</code></td>
+</tr>
+<tr>
+<td>榆林市</td>
+<td><code>610800</code></td>
+<td><code>[109.725113, 38.201954]</code></td>
+</tr>
+<tr>
+<td>安康市</td>
+<td><code>610900</code></td>
+<td><code>[109.136279, 32.774623]</code></td>
+</tr>
+<tr>
+<td>商洛市</td>
+<td><code>611000</code></td>
+<td><code>[109.865039, 33.764040]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="甘肃省"><a class="docs-heading-link" href="#甘肃省">甘肃省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>兰州市</td>
+<td><code>620100</code></td>
+<td><code>[103.790054, 36.057974]</code></td>
+</tr>
+<tr>
+<td>嘉峪关市</td>
+<td><code>620200</code></td>
+<td><code>[98.244477, 39.825638]</code></td>
+</tr>
+<tr>
+<td>金昌市</td>
+<td><code>620300</code></td>
+<td><code>[102.040862, 38.504513]</code></td>
+</tr>
+<tr>
+<td>白银市</td>
+<td><code>620400</code></td>
+<td><code>[104.675775, 36.522178]</code></td>
+</tr>
+<tr>
+<td>天水市</td>
+<td><code>620500</code></td>
+<td><code>[105.531186, 34.626415]</code></td>
+</tr>
+<tr>
+<td>武威市</td>
+<td><code>620600</code></td>
+<td><code>[102.822223, 38.107306]</code></td>
+</tr>
+<tr>
+<td>张掖市</td>
+<td><code>620700</code></td>
+<td><code>[100.372072, 38.756802]</code></td>
+</tr>
+<tr>
+<td>平凉市</td>
+<td><code>620800</code></td>
+<td><code>[107.105555, 35.315334]</code></td>
+</tr>
+<tr>
+<td>酒泉市</td>
+<td><code>620900</code></td>
+<td><code>[96.545673, 40.479971]</code></td>
+</tr>
+<tr>
+<td>庆阳市</td>
+<td><code>621000</code></td>
+<td><code>[107.763794, 36.197935]</code></td>
+</tr>
+<tr>
+<td>定西市</td>
+<td><code>621100</code></td>
+<td><code>[104.565384, 35.085523]</code></td>
+</tr>
+<tr>
+<td>陇南市</td>
+<td><code>621200</code></td>
+<td><code>[105.240077, 33.565277]</code></td>
+</tr>
+<tr>
+<td>临夏回族自治州</td>
+<td><code>622900</code></td>
+<td><code>[103.298655, 35.561748]</code></td>
+</tr>
+<tr>
+<td>甘南藏族自治州</td>
+<td><code>623000</code></td>
+<td><code>[102.989167, 34.347757]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="青海省"><a class="docs-heading-link" href="#青海省">青海省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>西宁市</td>
+<td><code>630100</code></td>
+<td><code>[101.768059, 36.621945]</code></td>
+</tr>
+<tr>
+<td>海东市</td>
+<td><code>630200</code></td>
+<td><code>[102.367530, 36.302502]</code></td>
+</tr>
+<tr>
+<td>海北藏族自治州</td>
+<td><code>632200</code></td>
+<td><code>[100.248886, 37.918395]</code></td>
+</tr>
+<tr>
+<td>黄南藏族自治州</td>
+<td><code>632300</code></td>
+<td><code>[101.507407, 35.126486]</code></td>
+</tr>
+<tr>
+<td>海南藏族自治州</td>
+<td><code>632500</code></td>
+<td><code>[100.417835, 35.907163]</code></td>
+</tr>
+<tr>
+<td>果洛藏族自治州</td>
+<td><code>632600</code></td>
+<td><code>[99.631706, 34.073489]</code></td>
+</tr>
+<tr>
+<td>玉树藏族自治州</td>
+<td><code>632700</code></td>
+<td><code>[95.175709, 33.940874]</code></td>
+</tr>
+<tr>
+<td>海西蒙古族藏族自治州</td>
+<td><code>632800</code></td>
+<td><code>[95.310189, 37.234386]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="宁夏回族自治区"><a class="docs-heading-link" href="#宁夏回族自治区">宁夏回族自治区</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>银川市</td>
+<td><code>640100</code></td>
+<td><code>[106.271092, 38.469920]</code></td>
+</tr>
+<tr>
+<td>石嘴山市</td>
+<td><code>640200</code></td>
+<td><code>[106.515951, 38.993211]</code></td>
+</tr>
+<tr>
+<td>吴忠市</td>
+<td><code>640300</code></td>
+<td><code>[106.573836, 37.421536]</code></td>
+</tr>
+<tr>
+<td>固原市</td>
+<td><code>640400</code></td>
+<td><code>[106.102094, 35.879239]</code></td>
+</tr>
+<tr>
+<td>中卫市</td>
+<td><code>640500</code></td>
+<td><code>[105.483542, 36.930685]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="新疆维吾尔自治区"><a class="docs-heading-link" href="#新疆维吾尔自治区">新疆维吾尔自治区</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>乌鲁木齐市</td>
+<td><code>650100</code></td>
+<td><code>[87.573060, 43.806958]</code></td>
+</tr>
+<tr>
+<td>克拉玛依市</td>
+<td><code>650200</code></td>
+<td><code>[85.088660, 45.481465]</code></td>
+</tr>
+<tr>
+<td>吐鲁番市</td>
+<td><code>650400</code></td>
+<td><code>[89.790757, 42.399507]</code></td>
+</tr>
+<tr>
+<td>哈密市</td>
+<td><code>650500</code></td>
+<td><code>[93.811848, 42.984468]</code></td>
+</tr>
+<tr>
+<td>昌吉回族自治州</td>
+<td><code>652300</code></td>
+<td><code>[89.574627, 44.449436]</code></td>
+</tr>
+<tr>
+<td>博尔塔拉蒙古自治州</td>
+<td><code>652700</code></td>
+<td><code>[83.005294, 44.694180]</code></td>
+</tr>
+<tr>
+<td>巴音郭楞蒙古自治州</td>
+<td><code>652800</code></td>
+<td><code>[88.112327, 39.608218]</code></td>
+</tr>
+<tr>
+<td>阿克苏地区</td>
+<td><code>652900</code></td>
+<td><code>[81.425393, 41.055487]</code></td>
+</tr>
+<tr>
+<td>克孜勒苏柯尔克孜自治州</td>
+<td><code>653000</code></td>
+<td><code>[74.630984, 39.531139]</code></td>
+</tr>
+<tr>
+<td>喀什地区</td>
+<td><code>653100</code></td>
+<td><code>[77.199317, 37.853746]</code></td>
+</tr>
+<tr>
+<td>和田地区</td>
+<td><code>653200</code></td>
+<td><code>[80.731796, 36.977448]</code></td>
+</tr>
+<tr>
+<td>伊犁哈萨克自治州</td>
+<td><code>654000</code></td>
+<td><code>[82.806547, 43.537584]</code></td>
+</tr>
+<tr>
+<td>塔城地区</td>
+<td><code>654200</code></td>
+<td><code>[86.290287, 45.353975]</code></td>
+</tr>
+<tr>
+<td>阿勒泰地区</td>
+<td><code>654300</code></td>
+<td><code>[88.852278, 47.091761]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="台湾省"><a class="docs-heading-link" href="#台湾省">台湾省</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>連江縣</td>
+<td><code>09007</code></td>
+<td><code>[119.949166, 26.156761]</code></td>
+</tr>
+<tr>
+<td>金門縣</td>
+<td><code>09020</code></td>
+<td><code>[118.381556, 24.459553]</code></td>
+</tr>
+<tr>
+<td>宜蘭縣</td>
+<td><code>10002</code></td>
+<td><code>[121.647054, 24.649886]</code></td>
+</tr>
+<tr>
+<td>新竹縣</td>
+<td><code>10004</code></td>
+<td><code>[121.149500, 24.687108]</code></td>
+</tr>
+<tr>
+<td>苗栗縣</td>
+<td><code>10005</code></td>
+<td><code>[120.873411, 24.514997]</code></td>
+</tr>
+<tr>
+<td>彰化縣</td>
+<td><code>10007</code></td>
+<td><code>[120.475768, 23.996958]</code></td>
+</tr>
+<tr>
+<td>南投縣</td>
+<td><code>10008</code></td>
+<td><code>[120.932945, 23.840708]</code></td>
+</tr>
+<tr>
+<td>雲林縣</td>
+<td><code>10009</code></td>
+<td><code>[120.393375, 23.685520]</code></td>
+</tr>
+<tr>
+<td>嘉義縣</td>
+<td><code>10010</code></td>
+<td><code>[120.509397, 23.425243]</code></td>
+</tr>
+<tr>
+<td>屏東縣</td>
+<td><code>10013</code></td>
+<td><code>[120.653898, 22.390214]</code></td>
+</tr>
+<tr>
+<td>台東縣</td>
+<td><code>10014</code></td>
+<td><code>[121.026642, 22.836604]</code></td>
+</tr>
+<tr>
+<td>花蓮縣</td>
+<td><code>10015</code></td>
+<td><code>[121.395376, 23.734087]</code></td>
+</tr>
+<tr>
+<td>澎湖縣</td>
+<td><code>10016</code></td>
+<td><code>[119.615885, 23.592588]</code></td>
+</tr>
+<tr>
+<td>基隆市</td>
+<td><code>10017</code></td>
+<td><code>[121.707557, 25.114653]</code></td>
+</tr>
+<tr>
+<td>新竹市</td>
+<td><code>10018</code></td>
+<td><code>[120.959499, 24.783524]</code></td>
+</tr>
+<tr>
+<td>嘉義市</td>
+<td><code>10020</code></td>
+<td><code>[120.451044, 23.479217]</code></td>
+</tr>
+<tr>
+<td>台北市</td>
+<td><code>63000</code></td>
+<td><code>[121.564442, 25.085665]</code></td>
+</tr>
+<tr>
+<td>高雄市</td>
+<td><code>64000</code></td>
+<td><code>[120.635284, 22.970586]</code></td>
+</tr>
+<tr>
+<td>新北市</td>
+<td><code>65000</code></td>
+<td><code>[121.771813, 24.986842]</code></td>
+</tr>
+<tr>
+<td>台中市</td>
+<td><code>66000</code></td>
+<td><code>[120.817539, 24.220028]</code></td>
+</tr>
+<tr>
+<td>台南市</td>
+<td><code>67000</code></td>
+<td><code>[120.333683, 23.150121]</code></td>
+</tr>
+<tr>
+<td>桃園市</td>
+<td><code>68000</code></td>
+<td><code>[121.256591, 24.854751]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="香港特别行政区"><a class="docs-heading-link" href="#香港特别行政区">香港特别行政区</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>香港特别行政区</td>
+<td><code>810000</code></td>
+<td><code>[114.060128, 22.411863]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="澳门特别行政区"><a class="docs-heading-link" href="#澳门特别行政区">澳门特别行政区</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>城市或地区</th>
+<th>区划代码</th>
+<th>坐标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>澳门特别行政区</td>
+<td><code>820000</code></td>
+<td><code>[113.566730, 22.139629]</code></td>
+</tr>
+</tbody></table>
+</div></article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/data-china-city-coordinates.md">在 GitHub 上编辑此页 <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/data/china-administrative-geojson/"><span>上一页</span><strong>中国行政区划 GeoJSON</strong></a><a href="/zh/documentation/basemaps/" class="docs-next"><span>下一页</span><strong>内置视图与底图</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 中国城市经纬度（示例数据）
+
+这份表收录 361 个地区代表点：333 个地级行政区（含地级市、自治州、地区和盟）、4 个直辖市、香港和澳门，以及台湾的 22 个市县。代表点用于城市级展示，不是事件发生地点，也不是行政区边界。
+
+## 用于地图数据
+
+坐标为 WGS84 十进制度，写入 GeoJSON 时按 `[经度, 纬度]` 排列。按代码匹配时，台湾组保留来源的五位 `COUNTYCODE`，其他组使用六位行政区划代码，两者不要互相换算。只有名称时，结合省级地区确认，必要时先统一「台 / 臺」等异体写法。无法确认的记录保留为未匹配，不用附近地区代替。参见[将表格行转成点](/documentation/data/#将表格行转成点)。叠加[高德底图](/documentation/basemaps/providers/)前，先将坐标与底图的 GCJ-02 基准对齐。
+
+## 数据来源
+
+- 区划内部代表点：从源区划最大面中选取内部代表点，不表示行政驻地。地级行政区、直辖市及香港、澳门采用 Ri Qing、Shangshang Wen、Fangyuan Jiang 的 [CTAmap v2.0（2026 地级图层）](https://doi.org/10.5281/zenodo.22179207)，授权为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；不收录省直辖县级单位。台湾通过 Daniel Kao 的 [Taiwan Atlas v2021.9.20](https://cdn.jsdelivr.net/npm/taiwan-atlas@2021.9.20/counties-10t.json) 使用国土测绘中心的[县市界线数据](https://data.gov.tw/en/datasets/7442)，坐标从 TWD97 转为 WGS84，遵循[政府资料开放授权条款第 1 版](https://data.gov.tw/en/license)。
+- 原有城市点：保留原示例中取自 [Natural Earth v5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_10m_populated_places_simple.geojson) 且位于对应区划内的 36 个城市点，[公有领域](https://www.naturalearthdata.com/about/terms-of-use/)。
+
+## 分地区坐标表
+
+### 北京市
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 北京市 | `110000` | `[116.386340, 39.930838]` |
+
+### 天津市
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 天津市 | `120000` | `[117.198073, 39.131972]` |
+
+### 河北省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 石家庄市 | `130100` | `[114.478033, 38.051961]` |
+| 唐山市 | `130200` | `[118.216480, 39.689657]` |
+| 秦皇岛市 | `130300` | `[119.354732, 40.016056]` |
+| 邯郸市 | `130400` | `[114.424419, 36.534636]` |
+| 邢台市 | `130500` | `[114.751860, 37.281653]` |
+| 保定市 | `130600` | `[115.327013, 39.092717]` |
+| 张家口市 | `130700` | `[115.228977, 40.850087]` |
+| 承德市 | `130800` | `[117.189411, 41.402290]` |
+| 沧州市 | `130900` | `[116.837933, 38.211967]` |
+| 廊坊市 | `131000` | `[116.530201, 39.046854]` |
+| 衡水市 | `131100` | `[115.891515, 37.714764]` |
+
+### 山西省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 太原市 | `140100` | `[112.543112, 37.876958]` |
+| 大同市 | `140200` | `[113.758795, 39.895830]` |
+| 阳泉市 | `140300` | `[113.535681, 38.090403]` |
+| 长治市 | `140400` | `[112.875772, 36.473537]` |
+| 晋城市 | `140500` | `[112.748525, 35.627404]` |
+| 朔州市 | `140600` | `[112.671266, 39.692478]` |
+| 晋中市 | `140700` | `[113.090921, 37.367003]` |
+| 运城市 | `140800` | `[111.198908, 35.202749]` |
+| 忻州市 | `140900` | `[112.388258, 38.900744]` |
+| 临汾市 | `141000` | `[111.494210, 36.164650]` |
+| 吕梁市 | `141100` | `[111.338846, 37.735006]` |
+
+### 内蒙古自治区
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 呼和浩特市 | `150100` | `[111.658050, 40.821921]` |
+| 包头市 | `150200` | `[110.551764, 41.488562]` |
+| 乌海市 | `150300` | `[106.791856, 39.477375]` |
+| 赤峰市 | `150400` | `[118.495761, 43.270903]` |
+| 通辽市 | `150500` | `[122.072359, 43.947935]` |
+| 鄂尔多斯市 | `150600` | `[108.493267, 39.250885]` |
+| 呼伦贝尔市 | `150700` | `[122.380814, 50.214076]` |
+| 巴彦淖尔市 | `150800` | `[107.437653, 41.314067]` |
+| 乌兰察布市 | `150900` | `[112.656913, 41.770201]` |
+| 兴安盟 | `152200` | `[120.810978, 45.954322]` |
+| 锡林郭勒盟 | `152500` | `[114.330377, 44.171691]` |
+| 阿拉善盟 | `152900` | `[103.374742, 40.100849]` |
+
+### 辽宁省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 沈阳市 | `210100` | `[123.448028, 41.806925]` |
+| 大连市 | `210200` | `[121.627885, 38.924784]` |
+| 鞍山市 | `210300` | `[122.796279, 40.783827]` |
+| 抚顺市 | `210400` | `[124.510848, 41.858353]` |
+| 本溪市 | `210500` | `[124.673847, 41.189981]` |
+| 丹东市 | `210600` | `[124.316688, 40.451298]` |
+| 锦州市 | `210700` | `[121.530754, 41.456444]` |
+| 营口市 | `210800` | `[122.613312, 40.429879]` |
+| 阜新市 | `210900` | `[121.896255, 42.266921]` |
+| 辽阳市 | `211000` | `[123.380565, 41.160710]` |
+| 盘锦市 | `211100` | `[122.035387, 41.063982]` |
+| 铁岭市 | `211200` | `[124.275403, 42.737278]` |
+| 朝阳市 | `211300` | `[120.143057, 41.494555]` |
+| 葫芦岛市 | `211400` | `[120.009452, 40.594253]` |
+
+### 吉林省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 长春市 | `220100` | `[125.338042, 43.866954]` |
+| 吉林市 | `220200` | `[126.864240, 43.604074]` |
+| 四平市 | `220300` | `[124.271212, 43.464049]` |
+| 辽源市 | `220400` | `[125.410830, 42.764660]` |
+| 通化市 | `220500` | `[125.736351, 41.937005]` |
+| 白山市 | `220600` | `[127.196922, 42.102471]` |
+| 松原市 | `220700` | `[124.238376, 44.761483]` |
+| 白城市 | `220800` | `[123.155187, 45.265131]` |
+| 延边朝鲜族自治州 | `222400` | `[129.441061, 43.255066]` |
+
+### 黑龙江省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 哈尔滨市 | `230100` | `[126.648039, 45.751930]` |
+| 齐齐哈尔市 | `230200` | `[124.605347, 47.575881]` |
+| 鸡西市 | `230300` | `[132.460804, 45.731943]` |
+| 鹤岗市 | `230400` | `[130.441524, 47.706744]` |
+| 双鸭山市 | `230500` | `[132.374202, 46.679928]` |
+| 大庆市 | `230600` | `[124.420652, 46.427566]` |
+| 伊春市 | `230700` | `[128.912523, 47.959533]` |
+| 佳木斯市 | `230800` | `[132.332752, 47.202751]` |
+| 七台河市 | `230900` | `[130.857375, 45.918283]` |
+| 牡丹江市 | `231000` | `[129.920864, 44.703330]` |
+| 黑河市 | `231100` | `[127.195860, 49.293232]` |
+| 绥化市 | `231200` | `[126.533190, 46.801605]` |
+| 大兴安岭地区 | `232700` | `[124.532486, 52.231002]` |
+
+### 上海市
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 上海市 | `310000` | `[121.434559, 31.218398]` |
+
+### 江苏省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 南京市 | `320100` | `[118.778029, 32.051965]` |
+| 无锡市 | `320200` | `[120.344543, 31.549771]` |
+| 徐州市 | `320300` | `[117.802935, 34.347026]` |
+| 常州市 | `320400` | `[119.430692, 31.607171]` |
+| 苏州市 | `320500` | `[120.618071, 31.302424]` |
+| 南通市 | `320600` | `[120.880038, 32.175361]` |
+| 连云港市 | `320700` | `[119.036137, 34.554187]` |
+| 淮安市 | `320800` | `[119.102311, 33.407483]` |
+| 盐城市 | `320900` | `[120.037144, 33.521616]` |
+| 扬州市 | `321000` | `[119.557169, 32.819332]` |
+| 镇江市 | `321100` | `[119.437791, 31.973174]` |
+| 泰州市 | `321200` | `[120.034330, 32.574732]` |
+| 宿迁市 | `321300` | `[118.480717, 33.779687]` |
+
+### 浙江省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 杭州市 | `330100` | `[120.168073, 30.251920]` |
+| 宁波市 | `330200` | `[121.548092, 29.881917]` |
+| 温州市 | `330300` | `[120.354150, 27.891044]` |
+| 嘉兴市 | `330400` | `[120.796430, 30.648304]` |
+| 湖州市 | `330500` | `[119.999984, 30.779397]` |
+| 绍兴市 | `330600` | `[120.489264, 29.758988]` |
+| 金华市 | `330700` | `[120.001992, 29.101907]` |
+| 衢州市 | `330800` | `[118.806850, 28.871432]` |
+| 舟山市 | `330900` | `[122.132636, 30.062620]` |
+| 台州市 | `331000` | `[120.905008, 28.693406]` |
+| 丽水市 | `331100` | `[119.593847, 28.186595]` |
+
+### 安徽省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 合肥市 | `340100` | `[117.278068, 31.851977]` |
+| 芜湖市 | `340200` | `[118.327211, 31.089306]` |
+| 蚌埠市 | `340300` | `[117.416543, 33.109833]` |
+| 淮南市 | `340400` | `[116.770265, 32.454152]` |
+| 马鞍山市 | `340500` | `[118.285883, 31.677432]` |
+| 淮北市 | `340600` | `[116.703930, 33.691093]` |
+| 铜陵市 | `340700` | `[117.596791, 30.886679]` |
+| 安庆市 | `340800` | `[116.568174, 30.526453]` |
+| 黄山市 | `341000` | `[118.043855, 29.955964]` |
+| 滁州市 | `341100` | `[117.897766, 32.533104]` |
+| 阜阳市 | `341200` | `[115.464685, 32.996295]` |
+| 宿州市 | `341300` | `[117.320104, 33.964040]` |
+| 六安市 | `341500` | `[116.299893, 31.810376]` |
+| 亳州市 | `341600` | `[116.164371, 33.469916]` |
+| 池州市 | `341700` | `[117.364636, 30.205564]` |
+| 宣城市 | `341800` | `[118.710095, 30.642644]` |
+
+### 福建省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 福州市 | `350100` | `[119.298100, 26.081942]` |
+| 厦门市 | `350200` | `[118.078071, 24.451938]` |
+| 莆田市 | `350300` | `[118.802647, 25.434249]` |
+| 三明市 | `350400` | `[117.508603, 26.306907]` |
+| 泉州市 | `350500` | `[118.147409, 25.231503]` |
+| 漳州市 | `350600` | `[117.496128, 24.391722]` |
+| 南平市 | `350700` | `[118.182760, 27.282401]` |
+| 龙岩市 | `350800` | `[116.695237, 25.208850]` |
+| 宁德市 | `350900` | `[119.498573, 26.979125]` |
+
+### 江西省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 南昌市 | `360100` | `[115.878050, 28.681938]` |
+| 景德镇市 | `360200` | `[117.255331, 29.328248]` |
+| 萍乡市 | `360300` | `[113.901886, 27.485553]` |
+| 九江市 | `360400` | `[115.680636, 29.384453]` |
+| 新余市 | `360500` | `[114.955652, 27.823160]` |
+| 鹰潭市 | `360600` | `[116.993041, 28.239053]` |
+| 赣州市 | `360700` | `[115.057350, 25.817328]` |
+| 吉安市 | `360800` | `[114.924390, 26.973019]` |
+| 宜春市 | `360900` | `[115.051979, 28.322516]` |
+| 抚州市 | `361000` | `[116.356419, 27.501641]` |
+| 上饶市 | `361100` | `[117.842244, 28.752451]` |
+
+### 山东省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 济南市 | `370100` | `[116.993073, 36.676928]` |
+| 青岛市 | `370200` | `[120.328063, 36.091925]` |
+| 淄博市 | `370300` | `[117.937779, 36.603949]` |
+| 枣庄市 | `370400` | `[117.417033, 34.889051]` |
+| 东营市 | `370500` | `[118.541680, 37.542044]` |
+| 烟台市 | `370600` | `[120.800728, 37.201115]` |
+| 潍坊市 | `370700` | `[119.061109, 36.506419]` |
+| 济宁市 | `370800` | `[116.641512, 35.214623]` |
+| 泰安市 | `370900` | `[117.044184, 36.054560]` |
+| 威海市 | `371000` | `[122.115986, 37.148703]` |
+| 日照市 | `371100` | `[119.180594, 35.558444]` |
+| 临沂市 | `371300` | `[118.305909, 35.294104]` |
+| 德州市 | `371400` | `[116.464763, 37.210195]` |
+| 聊城市 | `371500` | `[115.922544, 36.406322]` |
+| 滨州市 | `371600` | `[117.695836, 37.478709]` |
+| 菏泽市 | `371700` | `[115.601024, 35.216701]` |
+
+### 河南省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 郑州市 | `410100` | `[113.663147, 34.756942]` |
+| 开封市 | `410200` | `[114.521667, 34.611918]` |
+| 洛阳市 | `410300` | `[111.886178, 34.317638]` |
+| 平顶山市 | `410400` | `[112.854258, 33.738650]` |
+| 安阳市 | `410500` | `[113.910317, 35.786027]` |
+| 鹤壁市 | `410600` | `[114.395485, 35.747600]` |
+| 新乡市 | `410700` | `[113.928949, 35.359741]` |
+| 焦作市 | `410800` | `[113.138105, 35.154062]` |
+| 濮阳市 | `410900` | `[115.296587, 35.770482]` |
+| 许昌市 | `411000` | `[113.791856, 34.048452]` |
+| 漯河市 | `411100` | `[113.907210, 33.696661]` |
+| 三门峡市 | `411200` | `[110.824415, 34.317791]` |
+| 南阳市 | `411300` | `[112.193212, 33.036973]` |
+| 商丘市 | `411400` | `[115.632479, 34.285486]` |
+| 信阳市 | `411500` | `[114.847456, 32.024294]` |
+| 周口市 | `411600` | `[114.920216, 33.694090]` |
+| 驻马店市 | `411700` | `[114.108765, 32.907393]` |
+
+### 湖北省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 武汉市 | `420100` | `[114.268071, 30.581977]` |
+| 黄石市 | `420200` | `[115.030344, 29.918830]` |
+| 十堰市 | `420300` | `[110.412189, 32.390681]` |
+| 宜昌市 | `420500` | `[111.244087, 30.753300]` |
+| 襄阳市 | `420600` | `[111.998769, 31.931785]` |
+| 鄂州市 | `420700` | `[114.943900, 30.317964]` |
+| 荆门市 | `420800` | `[112.699832, 31.004103]` |
+| 孝感市 | `420900` | `[113.837980, 31.119358]` |
+| 荆州市 | `421000` | `[112.630308, 30.047551]` |
+| 黄冈市 | `421100` | `[115.309583, 30.664110]` |
+| 咸宁市 | `421200` | `[114.269266, 29.667111]` |
+| 随州市 | `421300` | `[113.389853, 31.881282]` |
+| 恩施土家族苗族自治州 | `422800` | `[109.458430, 30.258580]` |
+
+### 湖南省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 长沙市 | `430100` | `[112.968047, 28.201916]` |
+| 株洲市 | `430200` | `[113.518984, 27.038386]` |
+| 湘潭市 | `430300` | `[112.630667, 27.710102]` |
+| 衡阳市 | `430400` | `[112.494566, 26.789400]` |
+| 邵阳市 | `430500` | `[110.682592, 26.814969]` |
+| 岳阳市 | `430600` | `[113.293357, 29.139309]` |
+| 常德市 | `430700` | `[111.720350, 29.268669]` |
+| 张家界市 | `430800` | `[110.594452, 29.340487]` |
+| 益阳市 | `430900` | `[112.436681, 28.753184]` |
+| 郴州市 | `431000` | `[113.182787, 25.868914]` |
+| 永州市 | `431100` | `[111.886119, 25.755579]` |
+| 怀化市 | `431200` | `[109.997538, 27.454583]` |
+| 娄底市 | `431300` | `[111.446553, 27.722806]` |
+| 湘西土家族苗族自治州 | `433100` | `[109.765715, 28.680297]` |
+
+### 广东省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 广州市 | `440100` | `[113.323064, 23.146927]` |
+| 韶关市 | `440200` | `[113.583907, 24.704685]` |
+| 深圳市 | `440300` | `[114.120177, 22.554316]` |
+| 珠海市 | `440400` | `[113.239594, 22.147027]` |
+| 汕头市 | `440500` | `[116.569814, 23.345789]` |
+| 佛山市 | `440600` | `[112.997849, 23.109607]` |
+| 江门市 | `440700` | `[112.610429, 22.281951]` |
+| 湛江市 | `440800` | `[109.958398, 21.071584]` |
+| 茂名市 | `440900` | `[110.816793, 22.061330]` |
+| 肇庆市 | `441200` | `[112.138960, 23.584553]` |
+| 惠州市 | `441300` | `[114.338809, 23.253615]` |
+| 梅州市 | `441400` | `[116.144039, 24.158464]` |
+| 汕尾市 | `441500` | `[115.592674, 23.064556]` |
+| 河源市 | `441600` | `[114.913047, 23.982348]` |
+| 阳江市 | `441700` | `[111.719010, 22.097788]` |
+| 清远市 | `441800` | `[113.117116, 24.322557]` |
+| 东莞市 | `441900` | `[113.907922, 22.902004]` |
+| 中山市 | `442000` | `[113.406456, 22.489764]` |
+| 潮州市 | `445100` | `[116.770459, 23.831189]` |
+| 揭阳市 | `445200` | `[116.061792, 23.333064]` |
+| 云浮市 | `445300` | `[111.805184, 22.848442]` |
+
+### 广西壮族自治区
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 南宁市 | `450100` | `[108.318099, 22.821934]` |
+| 柳州市 | `450200` | `[109.313822, 24.981706]` |
+| 桂林市 | `450300` | `[110.447348, 25.325252]` |
+| 梧州市 | `450400` | `[111.035934, 23.508199]` |
+| 北海市 | `450500` | `[109.307309, 21.661983]` |
+| 防城港市 | `450600` | `[107.906800, 21.936514]` |
+| 钦州市 | `450700` | `[108.865683, 22.144989]` |
+| 贵港市 | `450800` | `[110.078582, 23.350830]` |
+| 玉林市 | `450900` | `[110.280983, 22.379534]` |
+| 百色市 | `451000` | `[106.644833, 23.980541]` |
+| 贺州市 | `451100` | `[111.514834, 24.402829]` |
+| 河池市 | `451200` | `[107.834241, 24.584798]` |
+| 来宾市 | `451300` | `[109.294374, 23.870390]` |
+| 崇左市 | `451400` | `[107.309915, 22.475804]` |
+
+### 海南省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 海口市 | `460100` | `[110.426207, 19.807897]` |
+| 三亚市 | `460200` | `[109.276125, 18.392095]` |
+| 三沙市 | `460300` | `[114.270537, 7.744658]` |
+| 儋州市 | `460400` | `[109.365560, 19.547879]` |
+
+### 重庆市
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 重庆市 | `500000` | `[106.593036, 29.566923]` |
+
+### 四川省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 成都市 | `510100` | `[104.068074, 30.671946]` |
+| 自贡市 | `510300` | `[104.636267, 29.283162]` |
+| 攀枝花市 | `510400` | `[101.735897, 26.716091]` |
+| 泸州市 | `510500` | `[105.425845, 28.497429]` |
+| 德阳市 | `510600` | `[104.403035, 31.113941]` |
+| 绵阳市 | `510700` | `[104.589207, 31.877147]` |
+| 广元市 | `510800` | `[105.910832, 32.231834]` |
+| 遂宁市 | `510900` | `[105.469987, 30.670055]` |
+| 内江市 | `511000` | `[104.873010, 29.616436]` |
+| 乐山市 | `511100` | `[103.562200, 29.175922]` |
+| 南充市 | `511300` | `[106.327772, 31.158077]` |
+| 眉山市 | `511400` | `[104.098394, 29.883728]` |
+| 宜宾市 | `511500` | `[104.761545, 28.556666]` |
+| 广安市 | `511600` | `[106.599312, 30.430488]` |
+| 达州市 | `511700` | `[107.614891, 31.332355]` |
+| 雅安市 | `511800` | `[102.682959, 29.896343]` |
+| 巴中市 | `511900` | `[107.034803, 31.995447]` |
+| 资阳市 | `512000` | `[104.999652, 30.154386]` |
+| 阿坝藏族羌族自治州 | `513200` | `[102.262222, 32.454947]` |
+| 甘孜藏族自治州 | `513300` | `[100.368612, 31.088203]` |
+| 凉山彝族自治州 | `513400` | `[102.090478, 27.676946]` |
+
+### 贵州省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 贵阳市 | `520100` | `[106.718093, 26.581989]` |
+| 六盘水市 | `520200` | `[104.762740, 26.124681]` |
+| 遵义市 | `520300` | `[106.829053, 28.181205]` |
+| 安顺市 | `520400` | `[105.775811, 25.992846]` |
+| 毕节市 | `520500` | `[105.033011, 27.070053]` |
+| 铜仁市 | `520600` | `[108.549583, 28.110246]` |
+| 黔西南布依族苗族自治州 | `522300` | `[105.535485, 25.400485]` |
+| 黔东南苗族侗族自治州 | `522600` | `[108.413858, 26.418359]` |
+| 黔南布依族苗族自治州 | `522700` | `[107.319778, 26.275351]` |
+
+### 云南省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 昆明市 | `530100` | `[102.678029, 25.071926]` |
+| 曲靖市 | `530300` | `[103.916240, 25.703321]` |
+| 玉溪市 | `530400` | `[102.234527, 24.136402]` |
+| 保山市 | `530500` | `[99.069886, 24.994107]` |
+| 昭通市 | `530600` | `[104.290740, 27.604018]` |
+| 丽江市 | `530700` | `[100.643445, 26.957433]` |
+| 普洱市 | `530800` | `[100.940214, 23.426162]` |
+| 临沧市 | `530900` | `[99.603636, 24.056423]` |
+| 楚雄彝族自治州 | `532300` | `[101.699182, 25.362840]` |
+| 红河哈尼族彝族自治州 | `532500` | `[102.962974, 23.608341]` |
+| 文山壮族苗族自治州 | `532600` | `[104.859595, 23.579111]` |
+| 西双版纳傣族自治州 | `532800` | `[100.845460, 21.870910]` |
+| 大理白族自治州 | `532900` | `[99.916439, 25.682457]` |
+| 德宏傣族景颇族自治州 | `533100` | `[98.015434, 24.596791]` |
+| 怒江傈僳族自治州 | `533300` | `[99.044283, 26.975745]` |
+| 迪庆藏族自治州 | `533400` | `[99.429605, 28.049115]` |
+
+### 西藏自治区
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 拉萨市 | `540100` | `[91.100010, 29.645024]` |
+| 日喀则市 | `540200` | `[86.539569, 29.510862]` |
+| 昌都市 | `540300` | `[97.320296, 30.514903]` |
+| 林芝市 | `540400` | `[95.126357, 29.115336]` |
+| 山南市 | `540500` | `[92.131894, 28.340503]` |
+| 那曲市 | `540600` | `[88.303086, 33.211962]` |
+| 阿里地区 | `542500` | `[82.620955, 32.767210]` |
+
+### 陕西省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 西安市 | `610100` | `[108.893050, 34.276971]` |
+| 铜川市 | `610200` | `[108.989701, 35.193795]` |
+| 宝鸡市 | `610300` | `[107.366756, 34.342997]` |
+| 咸阳市 | `610400` | `[108.283524, 34.872071]` |
+| 渭南市 | `610500` | `[109.766669, 35.037722]` |
+| 延安市 | `610600` | `[109.555187, 36.422028]` |
+| 汉中市 | `610700` | `[107.024662, 33.014719]` |
+| 榆林市 | `610800` | `[109.725113, 38.201954]` |
+| 安康市 | `610900` | `[109.136279, 32.774623]` |
+| 商洛市 | `611000` | `[109.865039, 33.764040]` |
+
+### 甘肃省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 兰州市 | `620100` | `[103.790054, 36.057974]` |
+| 嘉峪关市 | `620200` | `[98.244477, 39.825638]` |
+| 金昌市 | `620300` | `[102.040862, 38.504513]` |
+| 白银市 | `620400` | `[104.675775, 36.522178]` |
+| 天水市 | `620500` | `[105.531186, 34.626415]` |
+| 武威市 | `620600` | `[102.822223, 38.107306]` |
+| 张掖市 | `620700` | `[100.372072, 38.756802]` |
+| 平凉市 | `620800` | `[107.105555, 35.315334]` |
+| 酒泉市 | `620900` | `[96.545673, 40.479971]` |
+| 庆阳市 | `621000` | `[107.763794, 36.197935]` |
+| 定西市 | `621100` | `[104.565384, 35.085523]` |
+| 陇南市 | `621200` | `[105.240077, 33.565277]` |
+| 临夏回族自治州 | `622900` | `[103.298655, 35.561748]` |
+| 甘南藏族自治州 | `623000` | `[102.989167, 34.347757]` |
+
+### 青海省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 西宁市 | `630100` | `[101.768059, 36.621945]` |
+| 海东市 | `630200` | `[102.367530, 36.302502]` |
+| 海北藏族自治州 | `632200` | `[100.248886, 37.918395]` |
+| 黄南藏族自治州 | `632300` | `[101.507407, 35.126486]` |
+| 海南藏族自治州 | `632500` | `[100.417835, 35.907163]` |
+| 果洛藏族自治州 | `632600` | `[99.631706, 34.073489]` |
+| 玉树藏族自治州 | `632700` | `[95.175709, 33.940874]` |
+| 海西蒙古族藏族自治州 | `632800` | `[95.310189, 37.234386]` |
+
+### 宁夏回族自治区
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 银川市 | `640100` | `[106.271092, 38.469920]` |
+| 石嘴山市 | `640200` | `[106.515951, 38.993211]` |
+| 吴忠市 | `640300` | `[106.573836, 37.421536]` |
+| 固原市 | `640400` | `[106.102094, 35.879239]` |
+| 中卫市 | `640500` | `[105.483542, 36.930685]` |
+
+### 新疆维吾尔自治区
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 乌鲁木齐市 | `650100` | `[87.573060, 43.806958]` |
+| 克拉玛依市 | `650200` | `[85.088660, 45.481465]` |
+| 吐鲁番市 | `650400` | `[89.790757, 42.399507]` |
+| 哈密市 | `650500` | `[93.811848, 42.984468]` |
+| 昌吉回族自治州 | `652300` | `[89.574627, 44.449436]` |
+| 博尔塔拉蒙古自治州 | `652700` | `[83.005294, 44.694180]` |
+| 巴音郭楞蒙古自治州 | `652800` | `[88.112327, 39.608218]` |
+| 阿克苏地区 | `652900` | `[81.425393, 41.055487]` |
+| 克孜勒苏柯尔克孜自治州 | `653000` | `[74.630984, 39.531139]` |
+| 喀什地区 | `653100` | `[77.199317, 37.853746]` |
+| 和田地区 | `653200` | `[80.731796, 36.977448]` |
+| 伊犁哈萨克自治州 | `654000` | `[82.806547, 43.537584]` |
+| 塔城地区 | `654200` | `[86.290287, 45.353975]` |
+| 阿勒泰地区 | `654300` | `[88.852278, 47.091761]` |
+
+### 台湾省
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 連江縣 | `09007` | `[119.949166, 26.156761]` |
+| 金門縣 | `09020` | `[118.381556, 24.459553]` |
+| 宜蘭縣 | `10002` | `[121.647054, 24.649886]` |
+| 新竹縣 | `10004` | `[121.149500, 24.687108]` |
+| 苗栗縣 | `10005` | `[120.873411, 24.514997]` |
+| 彰化縣 | `10007` | `[120.475768, 23.996958]` |
+| 南投縣 | `10008` | `[120.932945, 23.840708]` |
+| 雲林縣 | `10009` | `[120.393375, 23.685520]` |
+| 嘉義縣 | `10010` | `[120.509397, 23.425243]` |
+| 屏東縣 | `10013` | `[120.653898, 22.390214]` |
+| 台東縣 | `10014` | `[121.026642, 22.836604]` |
+| 花蓮縣 | `10015` | `[121.395376, 23.734087]` |
+| 澎湖縣 | `10016` | `[119.615885, 23.592588]` |
+| 基隆市 | `10017` | `[121.707557, 25.114653]` |
+| 新竹市 | `10018` | `[120.959499, 24.783524]` |
+| 嘉義市 | `10020` | `[120.451044, 23.479217]` |
+| 台北市 | `63000` | `[121.564442, 25.085665]` |
+| 高雄市 | `64000` | `[120.635284, 22.970586]` |
+| 新北市 | `65000` | `[121.771813, 24.986842]` |
+| 台中市 | `66000` | `[120.817539, 24.220028]` |
+| 台南市 | `67000` | `[120.333683, 23.150121]` |
+| 桃園市 | `68000` | `[121.256591, 24.854751]` |
+
+### 香港特别行政区
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 香港特别行政区 | `810000` | `[114.060128, 22.411863]` |
+
+### 澳门特别行政区
+
+| 城市或地区 | 区划代码 | 坐标 |
+| --- | --- | --- |
+| 澳门特别行政区 | `820000` | `[113.566730, 22.139629]` |</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#用于地图数据">用于地图数据</a><a href="#数据来源">数据来源</a><a href="#分地区坐标表">分地区坐标表</a><a href="#北京市" class="docs-toc-nested">北京市</a><a href="#天津市" class="docs-toc-nested">天津市</a><a href="#河北省" class="docs-toc-nested">河北省</a><a href="#山西省" class="docs-toc-nested">山西省</a><a href="#内蒙古自治区" class="docs-toc-nested">内蒙古自治区</a><a href="#辽宁省" class="docs-toc-nested">辽宁省</a><a href="#吉林省" class="docs-toc-nested">吉林省</a><a href="#黑龙江省" class="docs-toc-nested">黑龙江省</a><a href="#上海市" class="docs-toc-nested">上海市</a><a href="#江苏省" class="docs-toc-nested">江苏省</a><a href="#浙江省" class="docs-toc-nested">浙江省</a><a href="#安徽省" class="docs-toc-nested">安徽省</a><a href="#福建省" class="docs-toc-nested">福建省</a><a href="#江西省" class="docs-toc-nested">江西省</a><a href="#山东省" class="docs-toc-nested">山东省</a><a href="#河南省" class="docs-toc-nested">河南省</a><a href="#湖北省" class="docs-toc-nested">湖北省</a><a href="#湖南省" class="docs-toc-nested">湖南省</a><a href="#广东省" class="docs-toc-nested">广东省</a><a href="#广西壮族自治区" class="docs-toc-nested">广西壮族自治区</a><a href="#海南省" class="docs-toc-nested">海南省</a><a href="#重庆市" class="docs-toc-nested">重庆市</a><a href="#四川省" class="docs-toc-nested">四川省</a><a href="#贵州省" class="docs-toc-nested">贵州省</a><a href="#云南省" class="docs-toc-nested">云南省</a><a href="#西藏自治区" class="docs-toc-nested">西藏自治区</a><a href="#陕西省" class="docs-toc-nested">陕西省</a><a href="#甘肃省" class="docs-toc-nested">甘肃省</a><a href="#青海省" class="docs-toc-nested">青海省</a><a href="#宁夏回族自治区" class="docs-toc-nested">宁夏回族自治区</a><a href="#新疆维吾尔自治区" class="docs-toc-nested">新疆维吾尔自治区</a><a href="#台湾省" class="docs-toc-nested">台湾省</a><a href="#香港特别行政区" class="docs-toc-nested">香港特别行政区</a><a href="#澳门特别行政区" class="docs-toc-nested">澳门特别行政区</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

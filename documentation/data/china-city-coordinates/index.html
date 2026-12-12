@@ -1,0 +1,3160 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>China city coordinates (sample data) · L7 3.0 Docs</title>
+  <meta name="description" content="This table contains 361 representative points: 333 prefecture-level areas (cities, autonomous prefectures, prefectures, and leagues), four municipalities, Hong Kong and Macao, and 22 cities and counties in Taiwan. A point represents an area on a city-scale map, not an exact event location or an administrative boundary.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/data/china-city-coordinates/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/data/china-city-coordinates/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/data/china-city-coordinates/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/data/china-city-coordinates/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="China city coordinates (sample data) · L7 3.0 Docs">
+  <meta property="og:description" content="This table contains 361 representative points: 333 prefecture-level areas (cities, autonomous prefectures, prefectures, and leagues), four municipalities, Hong Kong and Macao, and 22 cities and counties in Taiwan. A point represents an area on a city-scale map, not an exact event location or an administrative boundary.">
+  <meta property="og:url" content="https://l7.antv.vision/documentation/data/china-city-coordinates/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/globe.webp">
+  <meta property="og:image:alt" content="Interactive globe rendered with AntV L7">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="China city coordinates (sample data) · L7 3.0 Docs">
+  <meta name="twitter:description" content="This table contains 361 representative points: 333 prefecture-level areas (cities, autonomous prefectures, prefectures, and leagues), four municipalities, Hong Kong and Macao, and 22 cities and counties in Taiwan. A point represents an area on a city-scale map, not an exact event location or an administrative boundary.">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/globe.webp">
+  <meta name="twitter:image:alt" content="Interactive globe rendered with AntV L7">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"China city coordinates (sample data)","item":"https://l7.antv.vision/documentation/data/china-city-coordinates/"}]}</script>
+  <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
+  <script type="module" crossorigin src="/assets/docs-HEV99pEN.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-NVn8VFzK.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/data/china-city-coordinates/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/" aria-current="page">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/" aria-current="page">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Data</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+      </div>
+      <h1>China city coordinates (sample data)</h1>
+      <p class="docs-description">This table contains 361 representative points: 333 prefecture-level areas (cities, autonomous prefectures, prefectures, and leagues), four municipalities, Hong Kong and Macao, and 22 cities and counties in Taiwan. A point represents an area on a city-scale map, not an exact event location or an administrative boundary.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#use-the-coordinates">Use the coordinates</a><a href="#sources">Sources</a><a href="#coordinates-by-region">Coordinates by region</a><a href="#beijing" class="docs-toc-nested">Beijing</a><a href="#tianjin" class="docs-toc-nested">Tianjin</a><a href="#hebei" class="docs-toc-nested">Hebei</a><a href="#shanxi" class="docs-toc-nested">Shanxi</a><a href="#inner-mongolia" class="docs-toc-nested">Inner Mongolia</a><a href="#liaoning" class="docs-toc-nested">Liaoning</a><a href="#jilin" class="docs-toc-nested">Jilin</a><a href="#heilongjiang" class="docs-toc-nested">Heilongjiang</a><a href="#shanghai" class="docs-toc-nested">Shanghai</a><a href="#jiangsu" class="docs-toc-nested">Jiangsu</a><a href="#zhejiang" class="docs-toc-nested">Zhejiang</a><a href="#anhui" class="docs-toc-nested">Anhui</a><a href="#fujian" class="docs-toc-nested">Fujian</a><a href="#jiangxi" class="docs-toc-nested">Jiangxi</a><a href="#shandong" class="docs-toc-nested">Shandong</a><a href="#henan" class="docs-toc-nested">Henan</a><a href="#hubei" class="docs-toc-nested">Hubei</a><a href="#hunan" class="docs-toc-nested">Hunan</a><a href="#guangdong" class="docs-toc-nested">Guangdong</a><a href="#guangxi" class="docs-toc-nested">Guangxi</a><a href="#hainan" class="docs-toc-nested">Hainan</a><a href="#chongqing" class="docs-toc-nested">Chongqing</a><a href="#sichuan" class="docs-toc-nested">Sichuan</a><a href="#guizhou" class="docs-toc-nested">Guizhou</a><a href="#yunnan" class="docs-toc-nested">Yunnan</a><a href="#xizang" class="docs-toc-nested">Xizang</a><a href="#shaanxi" class="docs-toc-nested">Shaanxi</a><a href="#gansu" class="docs-toc-nested">Gansu</a><a href="#qinghai" class="docs-toc-nested">Qinghai</a><a href="#ningxia" class="docs-toc-nested">Ningxia</a><a href="#xinjiang" class="docs-toc-nested">Xinjiang</a><a href="#taiwan" class="docs-toc-nested">Taiwan</a><a href="#hong-kong" class="docs-toc-nested">Hong Kong</a><a href="#macao" class="docs-toc-nested">Macao</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="use-the-coordinates"><a class="docs-heading-link" href="#use-the-coordinates">Use the coordinates</a></h2><p>Coordinates are WGS84 decimal degrees in GeoJSON <code>[longitude, latitude]</code> order. When joining by code, use the five-digit <code>COUNTYCODE</code> strings for Taiwan and six-digit administrative codes for the other groups. Do not interchange the two. When matching by name, use the province-level region and original Chinese name together and normalize variants such as 台 and 臺 as needed. Leave unmatched rows unresolved. See <a href="/documentation/data/#convert-rows-to-points">Convert rows to points</a>. For an <a href="/documentation/basemaps/providers/">AMap basemap</a>, align the overlay coordinates with GCJ-02 first.</p>
+<h2 id="sources"><a class="docs-heading-link" href="#sources">Sources</a></h2><ul>
+<li>Administrative interior points: An interior point of the largest polygon, not the administrative seat. The prefecture-level areas, municipalities, Hong Kong, and Macao use Ri Qing, Shangshang Wen, and Fangyuan Jiang&#39;s <a href="https://doi.org/10.5281/zenodo.22179207">CTAmap v2.0 (2026 prefecture layer)</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. It excludes county-level units administered directly at the province level. The Taiwan records use the National Land Surveying and Mapping Center&#39;s <a href="https://data.gov.tw/en/datasets/7442">county and city boundaries</a> via Daniel Kao&#39;s <a href="https://cdn.jsdelivr.net/npm/taiwan-atlas@2021.9.20/counties-10t.json">Taiwan Atlas v2021.9.20</a>, converted from TWD97 to WGS84 under the <a href="https://data.gov.tw/en/license">Open Government Data License, version 1.0</a>.</li>
+<li>Original populated-place points: 36 points from the original <a href="https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_10m_populated_places_simple.geojson">Natural Earth v5.1.2</a> sample still fall inside the matching areas and are retained (<a href="https://www.naturalearthdata.com/about/terms-of-use/">public domain</a>).</li>
+</ul>
+<h2 id="coordinates-by-region"><a class="docs-heading-link" href="#coordinates-by-region">Coordinates by region</a></h2><h3 id="beijing"><a class="docs-heading-link" href="#beijing">Beijing</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Beijing</td>
+<td>北京市</td>
+<td><code>110000</code></td>
+<td><code>[116.386340, 39.930838]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="tianjin"><a class="docs-heading-link" href="#tianjin">Tianjin</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tianjin</td>
+<td>天津市</td>
+<td><code>120000</code></td>
+<td><code>[117.198073, 39.131972]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="hebei"><a class="docs-heading-link" href="#hebei">Hebei</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shijiazhuang</td>
+<td>石家庄市</td>
+<td><code>130100</code></td>
+<td><code>[114.478033, 38.051961]</code></td>
+</tr>
+<tr>
+<td>Tangshan</td>
+<td>唐山市</td>
+<td><code>130200</code></td>
+<td><code>[118.216480, 39.689657]</code></td>
+</tr>
+<tr>
+<td>Qinhuangdao</td>
+<td>秦皇岛市</td>
+<td><code>130300</code></td>
+<td><code>[119.354732, 40.016056]</code></td>
+</tr>
+<tr>
+<td>Handan</td>
+<td>邯郸市</td>
+<td><code>130400</code></td>
+<td><code>[114.424419, 36.534636]</code></td>
+</tr>
+<tr>
+<td>Xingtai</td>
+<td>邢台市</td>
+<td><code>130500</code></td>
+<td><code>[114.751860, 37.281653]</code></td>
+</tr>
+<tr>
+<td>Baoding</td>
+<td>保定市</td>
+<td><code>130600</code></td>
+<td><code>[115.327013, 39.092717]</code></td>
+</tr>
+<tr>
+<td>Zhangjiakou</td>
+<td>张家口市</td>
+<td><code>130700</code></td>
+<td><code>[115.228977, 40.850087]</code></td>
+</tr>
+<tr>
+<td>Chengde</td>
+<td>承德市</td>
+<td><code>130800</code></td>
+<td><code>[117.189411, 41.402290]</code></td>
+</tr>
+<tr>
+<td>Cangzhou</td>
+<td>沧州市</td>
+<td><code>130900</code></td>
+<td><code>[116.837933, 38.211967]</code></td>
+</tr>
+<tr>
+<td>Langfang</td>
+<td>廊坊市</td>
+<td><code>131000</code></td>
+<td><code>[116.530201, 39.046854]</code></td>
+</tr>
+<tr>
+<td>Hengshui</td>
+<td>衡水市</td>
+<td><code>131100</code></td>
+<td><code>[115.891515, 37.714764]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="shanxi"><a class="docs-heading-link" href="#shanxi">Shanxi</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Taiyuan</td>
+<td>太原市</td>
+<td><code>140100</code></td>
+<td><code>[112.543112, 37.876958]</code></td>
+</tr>
+<tr>
+<td>Datong</td>
+<td>大同市</td>
+<td><code>140200</code></td>
+<td><code>[113.758795, 39.895830]</code></td>
+</tr>
+<tr>
+<td>Yangquan</td>
+<td>阳泉市</td>
+<td><code>140300</code></td>
+<td><code>[113.535681, 38.090403]</code></td>
+</tr>
+<tr>
+<td>Changzhi</td>
+<td>长治市</td>
+<td><code>140400</code></td>
+<td><code>[112.875772, 36.473537]</code></td>
+</tr>
+<tr>
+<td>Jincheng</td>
+<td>晋城市</td>
+<td><code>140500</code></td>
+<td><code>[112.748525, 35.627404]</code></td>
+</tr>
+<tr>
+<td>Shuozhou</td>
+<td>朔州市</td>
+<td><code>140600</code></td>
+<td><code>[112.671266, 39.692478]</code></td>
+</tr>
+<tr>
+<td>Jinzhong</td>
+<td>晋中市</td>
+<td><code>140700</code></td>
+<td><code>[113.090921, 37.367003]</code></td>
+</tr>
+<tr>
+<td>Yuncheng</td>
+<td>运城市</td>
+<td><code>140800</code></td>
+<td><code>[111.198908, 35.202749]</code></td>
+</tr>
+<tr>
+<td>Xinzhou</td>
+<td>忻州市</td>
+<td><code>140900</code></td>
+<td><code>[112.388258, 38.900744]</code></td>
+</tr>
+<tr>
+<td>Linfen</td>
+<td>临汾市</td>
+<td><code>141000</code></td>
+<td><code>[111.494210, 36.164650]</code></td>
+</tr>
+<tr>
+<td>Lüliang</td>
+<td>吕梁市</td>
+<td><code>141100</code></td>
+<td><code>[111.338846, 37.735006]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="inner-mongolia"><a class="docs-heading-link" href="#inner-mongolia">Inner Mongolia</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hohhot</td>
+<td>呼和浩特市</td>
+<td><code>150100</code></td>
+<td><code>[111.658050, 40.821921]</code></td>
+</tr>
+<tr>
+<td>Baotou</td>
+<td>包头市</td>
+<td><code>150200</code></td>
+<td><code>[110.551764, 41.488562]</code></td>
+</tr>
+<tr>
+<td>Wuhai</td>
+<td>乌海市</td>
+<td><code>150300</code></td>
+<td><code>[106.791856, 39.477375]</code></td>
+</tr>
+<tr>
+<td>Chifeng</td>
+<td>赤峰市</td>
+<td><code>150400</code></td>
+<td><code>[118.495761, 43.270903]</code></td>
+</tr>
+<tr>
+<td>Tongliao</td>
+<td>通辽市</td>
+<td><code>150500</code></td>
+<td><code>[122.072359, 43.947935]</code></td>
+</tr>
+<tr>
+<td>Eerduosi</td>
+<td>鄂尔多斯市</td>
+<td><code>150600</code></td>
+<td><code>[108.493267, 39.250885]</code></td>
+</tr>
+<tr>
+<td>Hulunbeier</td>
+<td>呼伦贝尔市</td>
+<td><code>150700</code></td>
+<td><code>[122.380814, 50.214076]</code></td>
+</tr>
+<tr>
+<td>Bayannaoer</td>
+<td>巴彦淖尔市</td>
+<td><code>150800</code></td>
+<td><code>[107.437653, 41.314067]</code></td>
+</tr>
+<tr>
+<td>Wulanchabu</td>
+<td>乌兰察布市</td>
+<td><code>150900</code></td>
+<td><code>[112.656913, 41.770201]</code></td>
+</tr>
+<tr>
+<td>Xingan</td>
+<td>兴安盟</td>
+<td><code>152200</code></td>
+<td><code>[120.810978, 45.954322]</code></td>
+</tr>
+<tr>
+<td>Xilinguole</td>
+<td>锡林郭勒盟</td>
+<td><code>152500</code></td>
+<td><code>[114.330377, 44.171691]</code></td>
+</tr>
+<tr>
+<td>Alashan</td>
+<td>阿拉善盟</td>
+<td><code>152900</code></td>
+<td><code>[103.374742, 40.100849]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="liaoning"><a class="docs-heading-link" href="#liaoning">Liaoning</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shenyang</td>
+<td>沈阳市</td>
+<td><code>210100</code></td>
+<td><code>[123.448028, 41.806925]</code></td>
+</tr>
+<tr>
+<td>Dalian</td>
+<td>大连市</td>
+<td><code>210200</code></td>
+<td><code>[121.627885, 38.924784]</code></td>
+</tr>
+<tr>
+<td>Anshan</td>
+<td>鞍山市</td>
+<td><code>210300</code></td>
+<td><code>[122.796279, 40.783827]</code></td>
+</tr>
+<tr>
+<td>Fushun</td>
+<td>抚顺市</td>
+<td><code>210400</code></td>
+<td><code>[124.510848, 41.858353]</code></td>
+</tr>
+<tr>
+<td>Benxi</td>
+<td>本溪市</td>
+<td><code>210500</code></td>
+<td><code>[124.673847, 41.189981]</code></td>
+</tr>
+<tr>
+<td>Dandong</td>
+<td>丹东市</td>
+<td><code>210600</code></td>
+<td><code>[124.316688, 40.451298]</code></td>
+</tr>
+<tr>
+<td>Jinzhou</td>
+<td>锦州市</td>
+<td><code>210700</code></td>
+<td><code>[121.530754, 41.456444]</code></td>
+</tr>
+<tr>
+<td>Yingkou</td>
+<td>营口市</td>
+<td><code>210800</code></td>
+<td><code>[122.613312, 40.429879]</code></td>
+</tr>
+<tr>
+<td>Fuxin</td>
+<td>阜新市</td>
+<td><code>210900</code></td>
+<td><code>[121.896255, 42.266921]</code></td>
+</tr>
+<tr>
+<td>Liaoyang</td>
+<td>辽阳市</td>
+<td><code>211000</code></td>
+<td><code>[123.380565, 41.160710]</code></td>
+</tr>
+<tr>
+<td>Panjin</td>
+<td>盘锦市</td>
+<td><code>211100</code></td>
+<td><code>[122.035387, 41.063982]</code></td>
+</tr>
+<tr>
+<td>Tieling</td>
+<td>铁岭市</td>
+<td><code>211200</code></td>
+<td><code>[124.275403, 42.737278]</code></td>
+</tr>
+<tr>
+<td>Chaoyang</td>
+<td>朝阳市</td>
+<td><code>211300</code></td>
+<td><code>[120.143057, 41.494555]</code></td>
+</tr>
+<tr>
+<td>Huludao</td>
+<td>葫芦岛市</td>
+<td><code>211400</code></td>
+<td><code>[120.009452, 40.594253]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="jilin"><a class="docs-heading-link" href="#jilin">Jilin</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Changchun</td>
+<td>长春市</td>
+<td><code>220100</code></td>
+<td><code>[125.338042, 43.866954]</code></td>
+</tr>
+<tr>
+<td>Jilin</td>
+<td>吉林市</td>
+<td><code>220200</code></td>
+<td><code>[126.864240, 43.604074]</code></td>
+</tr>
+<tr>
+<td>Siping</td>
+<td>四平市</td>
+<td><code>220300</code></td>
+<td><code>[124.271212, 43.464049]</code></td>
+</tr>
+<tr>
+<td>Liaoyuan</td>
+<td>辽源市</td>
+<td><code>220400</code></td>
+<td><code>[125.410830, 42.764660]</code></td>
+</tr>
+<tr>
+<td>Tonghua</td>
+<td>通化市</td>
+<td><code>220500</code></td>
+<td><code>[125.736351, 41.937005]</code></td>
+</tr>
+<tr>
+<td>Baishan</td>
+<td>白山市</td>
+<td><code>220600</code></td>
+<td><code>[127.196922, 42.102471]</code></td>
+</tr>
+<tr>
+<td>Songyuan</td>
+<td>松原市</td>
+<td><code>220700</code></td>
+<td><code>[124.238376, 44.761483]</code></td>
+</tr>
+<tr>
+<td>Baicheng</td>
+<td>白城市</td>
+<td><code>220800</code></td>
+<td><code>[123.155187, 45.265131]</code></td>
+</tr>
+<tr>
+<td>Yanbianchaoxianzu</td>
+<td>延边朝鲜族自治州</td>
+<td><code>222400</code></td>
+<td><code>[129.441061, 43.255066]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="heilongjiang"><a class="docs-heading-link" href="#heilongjiang">Heilongjiang</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Haerbin</td>
+<td>哈尔滨市</td>
+<td><code>230100</code></td>
+<td><code>[126.648039, 45.751930]</code></td>
+</tr>
+<tr>
+<td>Qiqihaer</td>
+<td>齐齐哈尔市</td>
+<td><code>230200</code></td>
+<td><code>[124.605347, 47.575881]</code></td>
+</tr>
+<tr>
+<td>Jixi</td>
+<td>鸡西市</td>
+<td><code>230300</code></td>
+<td><code>[132.460804, 45.731943]</code></td>
+</tr>
+<tr>
+<td>Hegang</td>
+<td>鹤岗市</td>
+<td><code>230400</code></td>
+<td><code>[130.441524, 47.706744]</code></td>
+</tr>
+<tr>
+<td>Shuangyashan</td>
+<td>双鸭山市</td>
+<td><code>230500</code></td>
+<td><code>[132.374202, 46.679928]</code></td>
+</tr>
+<tr>
+<td>Daqing</td>
+<td>大庆市</td>
+<td><code>230600</code></td>
+<td><code>[124.420652, 46.427566]</code></td>
+</tr>
+<tr>
+<td>Yichun</td>
+<td>伊春市</td>
+<td><code>230700</code></td>
+<td><code>[128.912523, 47.959533]</code></td>
+</tr>
+<tr>
+<td>Jiamusi</td>
+<td>佳木斯市</td>
+<td><code>230800</code></td>
+<td><code>[132.332752, 47.202751]</code></td>
+</tr>
+<tr>
+<td>Qitaihe</td>
+<td>七台河市</td>
+<td><code>230900</code></td>
+<td><code>[130.857375, 45.918283]</code></td>
+</tr>
+<tr>
+<td>Mudanjiang</td>
+<td>牡丹江市</td>
+<td><code>231000</code></td>
+<td><code>[129.920864, 44.703330]</code></td>
+</tr>
+<tr>
+<td>Heihe</td>
+<td>黑河市</td>
+<td><code>231100</code></td>
+<td><code>[127.195860, 49.293232]</code></td>
+</tr>
+<tr>
+<td>Suihua</td>
+<td>绥化市</td>
+<td><code>231200</code></td>
+<td><code>[126.533190, 46.801605]</code></td>
+</tr>
+<tr>
+<td>Daxinganling</td>
+<td>大兴安岭地区</td>
+<td><code>232700</code></td>
+<td><code>[124.532486, 52.231002]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="shanghai"><a class="docs-heading-link" href="#shanghai">Shanghai</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shanghai</td>
+<td>上海市</td>
+<td><code>310000</code></td>
+<td><code>[121.434559, 31.218398]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="jiangsu"><a class="docs-heading-link" href="#jiangsu">Jiangsu</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nanjing</td>
+<td>南京市</td>
+<td><code>320100</code></td>
+<td><code>[118.778029, 32.051965]</code></td>
+</tr>
+<tr>
+<td>Wuxi</td>
+<td>无锡市</td>
+<td><code>320200</code></td>
+<td><code>[120.344543, 31.549771]</code></td>
+</tr>
+<tr>
+<td>Xuzhou</td>
+<td>徐州市</td>
+<td><code>320300</code></td>
+<td><code>[117.802935, 34.347026]</code></td>
+</tr>
+<tr>
+<td>Changzhou</td>
+<td>常州市</td>
+<td><code>320400</code></td>
+<td><code>[119.430692, 31.607171]</code></td>
+</tr>
+<tr>
+<td>Suzhou</td>
+<td>苏州市</td>
+<td><code>320500</code></td>
+<td><code>[120.618071, 31.302424]</code></td>
+</tr>
+<tr>
+<td>Nantong</td>
+<td>南通市</td>
+<td><code>320600</code></td>
+<td><code>[120.880038, 32.175361]</code></td>
+</tr>
+<tr>
+<td>Lianyungang</td>
+<td>连云港市</td>
+<td><code>320700</code></td>
+<td><code>[119.036137, 34.554187]</code></td>
+</tr>
+<tr>
+<td>Huaian</td>
+<td>淮安市</td>
+<td><code>320800</code></td>
+<td><code>[119.102311, 33.407483]</code></td>
+</tr>
+<tr>
+<td>Yancheng</td>
+<td>盐城市</td>
+<td><code>320900</code></td>
+<td><code>[120.037144, 33.521616]</code></td>
+</tr>
+<tr>
+<td>Yangzhou</td>
+<td>扬州市</td>
+<td><code>321000</code></td>
+<td><code>[119.557169, 32.819332]</code></td>
+</tr>
+<tr>
+<td>Zhenjiang</td>
+<td>镇江市</td>
+<td><code>321100</code></td>
+<td><code>[119.437791, 31.973174]</code></td>
+</tr>
+<tr>
+<td>Taizhou</td>
+<td>泰州市</td>
+<td><code>321200</code></td>
+<td><code>[120.034330, 32.574732]</code></td>
+</tr>
+<tr>
+<td>Suqian</td>
+<td>宿迁市</td>
+<td><code>321300</code></td>
+<td><code>[118.480717, 33.779687]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="zhejiang"><a class="docs-heading-link" href="#zhejiang">Zhejiang</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hangzhou</td>
+<td>杭州市</td>
+<td><code>330100</code></td>
+<td><code>[120.168073, 30.251920]</code></td>
+</tr>
+<tr>
+<td>Ningbo</td>
+<td>宁波市</td>
+<td><code>330200</code></td>
+<td><code>[121.548092, 29.881917]</code></td>
+</tr>
+<tr>
+<td>Wenzhou</td>
+<td>温州市</td>
+<td><code>330300</code></td>
+<td><code>[120.354150, 27.891044]</code></td>
+</tr>
+<tr>
+<td>Jiaxing</td>
+<td>嘉兴市</td>
+<td><code>330400</code></td>
+<td><code>[120.796430, 30.648304]</code></td>
+</tr>
+<tr>
+<td>Huzhou</td>
+<td>湖州市</td>
+<td><code>330500</code></td>
+<td><code>[119.999984, 30.779397]</code></td>
+</tr>
+<tr>
+<td>Shaoxing</td>
+<td>绍兴市</td>
+<td><code>330600</code></td>
+<td><code>[120.489264, 29.758988]</code></td>
+</tr>
+<tr>
+<td>Jinhua</td>
+<td>金华市</td>
+<td><code>330700</code></td>
+<td><code>[120.001992, 29.101907]</code></td>
+</tr>
+<tr>
+<td>Quzhou</td>
+<td>衢州市</td>
+<td><code>330800</code></td>
+<td><code>[118.806850, 28.871432]</code></td>
+</tr>
+<tr>
+<td>Zhoushan</td>
+<td>舟山市</td>
+<td><code>330900</code></td>
+<td><code>[122.132636, 30.062620]</code></td>
+</tr>
+<tr>
+<td>Taizhou</td>
+<td>台州市</td>
+<td><code>331000</code></td>
+<td><code>[120.905008, 28.693406]</code></td>
+</tr>
+<tr>
+<td>Lishui</td>
+<td>丽水市</td>
+<td><code>331100</code></td>
+<td><code>[119.593847, 28.186595]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="anhui"><a class="docs-heading-link" href="#anhui">Anhui</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hefei</td>
+<td>合肥市</td>
+<td><code>340100</code></td>
+<td><code>[117.278068, 31.851977]</code></td>
+</tr>
+<tr>
+<td>Wuhu</td>
+<td>芜湖市</td>
+<td><code>340200</code></td>
+<td><code>[118.327211, 31.089306]</code></td>
+</tr>
+<tr>
+<td>Bengbu</td>
+<td>蚌埠市</td>
+<td><code>340300</code></td>
+<td><code>[117.416543, 33.109833]</code></td>
+</tr>
+<tr>
+<td>Huainan</td>
+<td>淮南市</td>
+<td><code>340400</code></td>
+<td><code>[116.770265, 32.454152]</code></td>
+</tr>
+<tr>
+<td>Maanshan</td>
+<td>马鞍山市</td>
+<td><code>340500</code></td>
+<td><code>[118.285883, 31.677432]</code></td>
+</tr>
+<tr>
+<td>Huaibei</td>
+<td>淮北市</td>
+<td><code>340600</code></td>
+<td><code>[116.703930, 33.691093]</code></td>
+</tr>
+<tr>
+<td>Tongling</td>
+<td>铜陵市</td>
+<td><code>340700</code></td>
+<td><code>[117.596791, 30.886679]</code></td>
+</tr>
+<tr>
+<td>Anqing</td>
+<td>安庆市</td>
+<td><code>340800</code></td>
+<td><code>[116.568174, 30.526453]</code></td>
+</tr>
+<tr>
+<td>Huangshan</td>
+<td>黄山市</td>
+<td><code>341000</code></td>
+<td><code>[118.043855, 29.955964]</code></td>
+</tr>
+<tr>
+<td>Chuzhou</td>
+<td>滁州市</td>
+<td><code>341100</code></td>
+<td><code>[117.897766, 32.533104]</code></td>
+</tr>
+<tr>
+<td>Fuyang</td>
+<td>阜阳市</td>
+<td><code>341200</code></td>
+<td><code>[115.464685, 32.996295]</code></td>
+</tr>
+<tr>
+<td>Suzhou</td>
+<td>宿州市</td>
+<td><code>341300</code></td>
+<td><code>[117.320104, 33.964040]</code></td>
+</tr>
+<tr>
+<td>Liuan</td>
+<td>六安市</td>
+<td><code>341500</code></td>
+<td><code>[116.299893, 31.810376]</code></td>
+</tr>
+<tr>
+<td>Bozhou</td>
+<td>亳州市</td>
+<td><code>341600</code></td>
+<td><code>[116.164371, 33.469916]</code></td>
+</tr>
+<tr>
+<td>Chizhou</td>
+<td>池州市</td>
+<td><code>341700</code></td>
+<td><code>[117.364636, 30.205564]</code></td>
+</tr>
+<tr>
+<td>Xuancheng</td>
+<td>宣城市</td>
+<td><code>341800</code></td>
+<td><code>[118.710095, 30.642644]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="fujian"><a class="docs-heading-link" href="#fujian">Fujian</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fuzhou</td>
+<td>福州市</td>
+<td><code>350100</code></td>
+<td><code>[119.298100, 26.081942]</code></td>
+</tr>
+<tr>
+<td>Xiamen</td>
+<td>厦门市</td>
+<td><code>350200</code></td>
+<td><code>[118.078071, 24.451938]</code></td>
+</tr>
+<tr>
+<td>Putian</td>
+<td>莆田市</td>
+<td><code>350300</code></td>
+<td><code>[118.802647, 25.434249]</code></td>
+</tr>
+<tr>
+<td>Sanming</td>
+<td>三明市</td>
+<td><code>350400</code></td>
+<td><code>[117.508603, 26.306907]</code></td>
+</tr>
+<tr>
+<td>Quanzhou</td>
+<td>泉州市</td>
+<td><code>350500</code></td>
+<td><code>[118.147409, 25.231503]</code></td>
+</tr>
+<tr>
+<td>Zhangzhou</td>
+<td>漳州市</td>
+<td><code>350600</code></td>
+<td><code>[117.496128, 24.391722]</code></td>
+</tr>
+<tr>
+<td>Nanping</td>
+<td>南平市</td>
+<td><code>350700</code></td>
+<td><code>[118.182760, 27.282401]</code></td>
+</tr>
+<tr>
+<td>Longyan</td>
+<td>龙岩市</td>
+<td><code>350800</code></td>
+<td><code>[116.695237, 25.208850]</code></td>
+</tr>
+<tr>
+<td>Ningde</td>
+<td>宁德市</td>
+<td><code>350900</code></td>
+<td><code>[119.498573, 26.979125]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="jiangxi"><a class="docs-heading-link" href="#jiangxi">Jiangxi</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nanchang</td>
+<td>南昌市</td>
+<td><code>360100</code></td>
+<td><code>[115.878050, 28.681938]</code></td>
+</tr>
+<tr>
+<td>Jingdezhen</td>
+<td>景德镇市</td>
+<td><code>360200</code></td>
+<td><code>[117.255331, 29.328248]</code></td>
+</tr>
+<tr>
+<td>Pingxiang</td>
+<td>萍乡市</td>
+<td><code>360300</code></td>
+<td><code>[113.901886, 27.485553]</code></td>
+</tr>
+<tr>
+<td>Jiujiang</td>
+<td>九江市</td>
+<td><code>360400</code></td>
+<td><code>[115.680636, 29.384453]</code></td>
+</tr>
+<tr>
+<td>Xinyu</td>
+<td>新余市</td>
+<td><code>360500</code></td>
+<td><code>[114.955652, 27.823160]</code></td>
+</tr>
+<tr>
+<td>Yingtan</td>
+<td>鹰潭市</td>
+<td><code>360600</code></td>
+<td><code>[116.993041, 28.239053]</code></td>
+</tr>
+<tr>
+<td>Ganzhou</td>
+<td>赣州市</td>
+<td><code>360700</code></td>
+<td><code>[115.057350, 25.817328]</code></td>
+</tr>
+<tr>
+<td>Jian</td>
+<td>吉安市</td>
+<td><code>360800</code></td>
+<td><code>[114.924390, 26.973019]</code></td>
+</tr>
+<tr>
+<td>Yichun</td>
+<td>宜春市</td>
+<td><code>360900</code></td>
+<td><code>[115.051979, 28.322516]</code></td>
+</tr>
+<tr>
+<td>Fuzhou</td>
+<td>抚州市</td>
+<td><code>361000</code></td>
+<td><code>[116.356419, 27.501641]</code></td>
+</tr>
+<tr>
+<td>Shangrao</td>
+<td>上饶市</td>
+<td><code>361100</code></td>
+<td><code>[117.842244, 28.752451]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="shandong"><a class="docs-heading-link" href="#shandong">Shandong</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jinan</td>
+<td>济南市</td>
+<td><code>370100</code></td>
+<td><code>[116.993073, 36.676928]</code></td>
+</tr>
+<tr>
+<td>Qingdao</td>
+<td>青岛市</td>
+<td><code>370200</code></td>
+<td><code>[120.328063, 36.091925]</code></td>
+</tr>
+<tr>
+<td>Zibo</td>
+<td>淄博市</td>
+<td><code>370300</code></td>
+<td><code>[117.937779, 36.603949]</code></td>
+</tr>
+<tr>
+<td>Zaozhuang</td>
+<td>枣庄市</td>
+<td><code>370400</code></td>
+<td><code>[117.417033, 34.889051]</code></td>
+</tr>
+<tr>
+<td>Dongying</td>
+<td>东营市</td>
+<td><code>370500</code></td>
+<td><code>[118.541680, 37.542044]</code></td>
+</tr>
+<tr>
+<td>Yantai</td>
+<td>烟台市</td>
+<td><code>370600</code></td>
+<td><code>[120.800728, 37.201115]</code></td>
+</tr>
+<tr>
+<td>Weifang</td>
+<td>潍坊市</td>
+<td><code>370700</code></td>
+<td><code>[119.061109, 36.506419]</code></td>
+</tr>
+<tr>
+<td>Jining</td>
+<td>济宁市</td>
+<td><code>370800</code></td>
+<td><code>[116.641512, 35.214623]</code></td>
+</tr>
+<tr>
+<td>Taian</td>
+<td>泰安市</td>
+<td><code>370900</code></td>
+<td><code>[117.044184, 36.054560]</code></td>
+</tr>
+<tr>
+<td>Weihai</td>
+<td>威海市</td>
+<td><code>371000</code></td>
+<td><code>[122.115986, 37.148703]</code></td>
+</tr>
+<tr>
+<td>Rizhao</td>
+<td>日照市</td>
+<td><code>371100</code></td>
+<td><code>[119.180594, 35.558444]</code></td>
+</tr>
+<tr>
+<td>Linyi</td>
+<td>临沂市</td>
+<td><code>371300</code></td>
+<td><code>[118.305909, 35.294104]</code></td>
+</tr>
+<tr>
+<td>Dezhou</td>
+<td>德州市</td>
+<td><code>371400</code></td>
+<td><code>[116.464763, 37.210195]</code></td>
+</tr>
+<tr>
+<td>Liaocheng</td>
+<td>聊城市</td>
+<td><code>371500</code></td>
+<td><code>[115.922544, 36.406322]</code></td>
+</tr>
+<tr>
+<td>Binzhou</td>
+<td>滨州市</td>
+<td><code>371600</code></td>
+<td><code>[117.695836, 37.478709]</code></td>
+</tr>
+<tr>
+<td>Heze</td>
+<td>菏泽市</td>
+<td><code>371700</code></td>
+<td><code>[115.601024, 35.216701]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="henan"><a class="docs-heading-link" href="#henan">Henan</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Zhengzhou</td>
+<td>郑州市</td>
+<td><code>410100</code></td>
+<td><code>[113.663147, 34.756942]</code></td>
+</tr>
+<tr>
+<td>Kaifeng</td>
+<td>开封市</td>
+<td><code>410200</code></td>
+<td><code>[114.521667, 34.611918]</code></td>
+</tr>
+<tr>
+<td>Luoyang</td>
+<td>洛阳市</td>
+<td><code>410300</code></td>
+<td><code>[111.886178, 34.317638]</code></td>
+</tr>
+<tr>
+<td>Pingdingshan</td>
+<td>平顶山市</td>
+<td><code>410400</code></td>
+<td><code>[112.854258, 33.738650]</code></td>
+</tr>
+<tr>
+<td>Anyang</td>
+<td>安阳市</td>
+<td><code>410500</code></td>
+<td><code>[113.910317, 35.786027]</code></td>
+</tr>
+<tr>
+<td>Hebi</td>
+<td>鹤壁市</td>
+<td><code>410600</code></td>
+<td><code>[114.395485, 35.747600]</code></td>
+</tr>
+<tr>
+<td>Xinxiang</td>
+<td>新乡市</td>
+<td><code>410700</code></td>
+<td><code>[113.928949, 35.359741]</code></td>
+</tr>
+<tr>
+<td>Jiaozuo</td>
+<td>焦作市</td>
+<td><code>410800</code></td>
+<td><code>[113.138105, 35.154062]</code></td>
+</tr>
+<tr>
+<td>Puyang</td>
+<td>濮阳市</td>
+<td><code>410900</code></td>
+<td><code>[115.296587, 35.770482]</code></td>
+</tr>
+<tr>
+<td>Xuchang</td>
+<td>许昌市</td>
+<td><code>411000</code></td>
+<td><code>[113.791856, 34.048452]</code></td>
+</tr>
+<tr>
+<td>Luohe</td>
+<td>漯河市</td>
+<td><code>411100</code></td>
+<td><code>[113.907210, 33.696661]</code></td>
+</tr>
+<tr>
+<td>Sanmenxia</td>
+<td>三门峡市</td>
+<td><code>411200</code></td>
+<td><code>[110.824415, 34.317791]</code></td>
+</tr>
+<tr>
+<td>Nanyang</td>
+<td>南阳市</td>
+<td><code>411300</code></td>
+<td><code>[112.193212, 33.036973]</code></td>
+</tr>
+<tr>
+<td>Shangqiu</td>
+<td>商丘市</td>
+<td><code>411400</code></td>
+<td><code>[115.632479, 34.285486]</code></td>
+</tr>
+<tr>
+<td>Xinyang</td>
+<td>信阳市</td>
+<td><code>411500</code></td>
+<td><code>[114.847456, 32.024294]</code></td>
+</tr>
+<tr>
+<td>Zhoukou</td>
+<td>周口市</td>
+<td><code>411600</code></td>
+<td><code>[114.920216, 33.694090]</code></td>
+</tr>
+<tr>
+<td>Zhumadian</td>
+<td>驻马店市</td>
+<td><code>411700</code></td>
+<td><code>[114.108765, 32.907393]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="hubei"><a class="docs-heading-link" href="#hubei">Hubei</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Wuhan</td>
+<td>武汉市</td>
+<td><code>420100</code></td>
+<td><code>[114.268071, 30.581977]</code></td>
+</tr>
+<tr>
+<td>Huangshi</td>
+<td>黄石市</td>
+<td><code>420200</code></td>
+<td><code>[115.030344, 29.918830]</code></td>
+</tr>
+<tr>
+<td>Shiyan</td>
+<td>十堰市</td>
+<td><code>420300</code></td>
+<td><code>[110.412189, 32.390681]</code></td>
+</tr>
+<tr>
+<td>Yichang</td>
+<td>宜昌市</td>
+<td><code>420500</code></td>
+<td><code>[111.244087, 30.753300]</code></td>
+</tr>
+<tr>
+<td>Xiangyang</td>
+<td>襄阳市</td>
+<td><code>420600</code></td>
+<td><code>[111.998769, 31.931785]</code></td>
+</tr>
+<tr>
+<td>Ezhou</td>
+<td>鄂州市</td>
+<td><code>420700</code></td>
+<td><code>[114.943900, 30.317964]</code></td>
+</tr>
+<tr>
+<td>Jingmen</td>
+<td>荆门市</td>
+<td><code>420800</code></td>
+<td><code>[112.699832, 31.004103]</code></td>
+</tr>
+<tr>
+<td>Xiaogan</td>
+<td>孝感市</td>
+<td><code>420900</code></td>
+<td><code>[113.837980, 31.119358]</code></td>
+</tr>
+<tr>
+<td>Jingzhou</td>
+<td>荆州市</td>
+<td><code>421000</code></td>
+<td><code>[112.630308, 30.047551]</code></td>
+</tr>
+<tr>
+<td>Huanggang</td>
+<td>黄冈市</td>
+<td><code>421100</code></td>
+<td><code>[115.309583, 30.664110]</code></td>
+</tr>
+<tr>
+<td>Xianning</td>
+<td>咸宁市</td>
+<td><code>421200</code></td>
+<td><code>[114.269266, 29.667111]</code></td>
+</tr>
+<tr>
+<td>Suizhou</td>
+<td>随州市</td>
+<td><code>421300</code></td>
+<td><code>[113.389853, 31.881282]</code></td>
+</tr>
+<tr>
+<td>Enshitujiazumiaozu</td>
+<td>恩施土家族苗族自治州</td>
+<td><code>422800</code></td>
+<td><code>[109.458430, 30.258580]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="hunan"><a class="docs-heading-link" href="#hunan">Hunan</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Changsha</td>
+<td>长沙市</td>
+<td><code>430100</code></td>
+<td><code>[112.968047, 28.201916]</code></td>
+</tr>
+<tr>
+<td>Zhuzhou</td>
+<td>株洲市</td>
+<td><code>430200</code></td>
+<td><code>[113.518984, 27.038386]</code></td>
+</tr>
+<tr>
+<td>Xiangtan</td>
+<td>湘潭市</td>
+<td><code>430300</code></td>
+<td><code>[112.630667, 27.710102]</code></td>
+</tr>
+<tr>
+<td>Hengyang</td>
+<td>衡阳市</td>
+<td><code>430400</code></td>
+<td><code>[112.494566, 26.789400]</code></td>
+</tr>
+<tr>
+<td>Shaoyang</td>
+<td>邵阳市</td>
+<td><code>430500</code></td>
+<td><code>[110.682592, 26.814969]</code></td>
+</tr>
+<tr>
+<td>Yueyang</td>
+<td>岳阳市</td>
+<td><code>430600</code></td>
+<td><code>[113.293357, 29.139309]</code></td>
+</tr>
+<tr>
+<td>Changde</td>
+<td>常德市</td>
+<td><code>430700</code></td>
+<td><code>[111.720350, 29.268669]</code></td>
+</tr>
+<tr>
+<td>Zhangjiajie</td>
+<td>张家界市</td>
+<td><code>430800</code></td>
+<td><code>[110.594452, 29.340487]</code></td>
+</tr>
+<tr>
+<td>Yiyang</td>
+<td>益阳市</td>
+<td><code>430900</code></td>
+<td><code>[112.436681, 28.753184]</code></td>
+</tr>
+<tr>
+<td>Chenzhou</td>
+<td>郴州市</td>
+<td><code>431000</code></td>
+<td><code>[113.182787, 25.868914]</code></td>
+</tr>
+<tr>
+<td>Yongzhou</td>
+<td>永州市</td>
+<td><code>431100</code></td>
+<td><code>[111.886119, 25.755579]</code></td>
+</tr>
+<tr>
+<td>Huaihua</td>
+<td>怀化市</td>
+<td><code>431200</code></td>
+<td><code>[109.997538, 27.454583]</code></td>
+</tr>
+<tr>
+<td>Loudi</td>
+<td>娄底市</td>
+<td><code>431300</code></td>
+<td><code>[111.446553, 27.722806]</code></td>
+</tr>
+<tr>
+<td>Xiangxitujiazumiaozu</td>
+<td>湘西土家族苗族自治州</td>
+<td><code>433100</code></td>
+<td><code>[109.765715, 28.680297]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="guangdong"><a class="docs-heading-link" href="#guangdong">Guangdong</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Guangzhou</td>
+<td>广州市</td>
+<td><code>440100</code></td>
+<td><code>[113.323064, 23.146927]</code></td>
+</tr>
+<tr>
+<td>Shaoguan</td>
+<td>韶关市</td>
+<td><code>440200</code></td>
+<td><code>[113.583907, 24.704685]</code></td>
+</tr>
+<tr>
+<td>Shenzhen</td>
+<td>深圳市</td>
+<td><code>440300</code></td>
+<td><code>[114.120177, 22.554316]</code></td>
+</tr>
+<tr>
+<td>Zhuhai</td>
+<td>珠海市</td>
+<td><code>440400</code></td>
+<td><code>[113.239594, 22.147027]</code></td>
+</tr>
+<tr>
+<td>Shantou</td>
+<td>汕头市</td>
+<td><code>440500</code></td>
+<td><code>[116.569814, 23.345789]</code></td>
+</tr>
+<tr>
+<td>Foshan</td>
+<td>佛山市</td>
+<td><code>440600</code></td>
+<td><code>[112.997849, 23.109607]</code></td>
+</tr>
+<tr>
+<td>Jiangmen</td>
+<td>江门市</td>
+<td><code>440700</code></td>
+<td><code>[112.610429, 22.281951]</code></td>
+</tr>
+<tr>
+<td>Zhanjiang</td>
+<td>湛江市</td>
+<td><code>440800</code></td>
+<td><code>[109.958398, 21.071584]</code></td>
+</tr>
+<tr>
+<td>Maoming</td>
+<td>茂名市</td>
+<td><code>440900</code></td>
+<td><code>[110.816793, 22.061330]</code></td>
+</tr>
+<tr>
+<td>Zhaoqing</td>
+<td>肇庆市</td>
+<td><code>441200</code></td>
+<td><code>[112.138960, 23.584553]</code></td>
+</tr>
+<tr>
+<td>Huizhou</td>
+<td>惠州市</td>
+<td><code>441300</code></td>
+<td><code>[114.338809, 23.253615]</code></td>
+</tr>
+<tr>
+<td>Meizhou</td>
+<td>梅州市</td>
+<td><code>441400</code></td>
+<td><code>[116.144039, 24.158464]</code></td>
+</tr>
+<tr>
+<td>Shanwei</td>
+<td>汕尾市</td>
+<td><code>441500</code></td>
+<td><code>[115.592674, 23.064556]</code></td>
+</tr>
+<tr>
+<td>Heyuan</td>
+<td>河源市</td>
+<td><code>441600</code></td>
+<td><code>[114.913047, 23.982348]</code></td>
+</tr>
+<tr>
+<td>Yangjiang</td>
+<td>阳江市</td>
+<td><code>441700</code></td>
+<td><code>[111.719010, 22.097788]</code></td>
+</tr>
+<tr>
+<td>Qingyuan</td>
+<td>清远市</td>
+<td><code>441800</code></td>
+<td><code>[113.117116, 24.322557]</code></td>
+</tr>
+<tr>
+<td>Dongguan</td>
+<td>东莞市</td>
+<td><code>441900</code></td>
+<td><code>[113.907922, 22.902004]</code></td>
+</tr>
+<tr>
+<td>Zhongshan</td>
+<td>中山市</td>
+<td><code>442000</code></td>
+<td><code>[113.406456, 22.489764]</code></td>
+</tr>
+<tr>
+<td>Chaozhou</td>
+<td>潮州市</td>
+<td><code>445100</code></td>
+<td><code>[116.770459, 23.831189]</code></td>
+</tr>
+<tr>
+<td>Jieyang</td>
+<td>揭阳市</td>
+<td><code>445200</code></td>
+<td><code>[116.061792, 23.333064]</code></td>
+</tr>
+<tr>
+<td>Yunfu</td>
+<td>云浮市</td>
+<td><code>445300</code></td>
+<td><code>[111.805184, 22.848442]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="guangxi"><a class="docs-heading-link" href="#guangxi">Guangxi</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nanning</td>
+<td>南宁市</td>
+<td><code>450100</code></td>
+<td><code>[108.318099, 22.821934]</code></td>
+</tr>
+<tr>
+<td>Liuzhou</td>
+<td>柳州市</td>
+<td><code>450200</code></td>
+<td><code>[109.313822, 24.981706]</code></td>
+</tr>
+<tr>
+<td>Guilin</td>
+<td>桂林市</td>
+<td><code>450300</code></td>
+<td><code>[110.447348, 25.325252]</code></td>
+</tr>
+<tr>
+<td>Wuzhou</td>
+<td>梧州市</td>
+<td><code>450400</code></td>
+<td><code>[111.035934, 23.508199]</code></td>
+</tr>
+<tr>
+<td>Beihai</td>
+<td>北海市</td>
+<td><code>450500</code></td>
+<td><code>[109.307309, 21.661983]</code></td>
+</tr>
+<tr>
+<td>Fangchenggang</td>
+<td>防城港市</td>
+<td><code>450600</code></td>
+<td><code>[107.906800, 21.936514]</code></td>
+</tr>
+<tr>
+<td>Qinzhou</td>
+<td>钦州市</td>
+<td><code>450700</code></td>
+<td><code>[108.865683, 22.144989]</code></td>
+</tr>
+<tr>
+<td>Guigang</td>
+<td>贵港市</td>
+<td><code>450800</code></td>
+<td><code>[110.078582, 23.350830]</code></td>
+</tr>
+<tr>
+<td>Yulin</td>
+<td>玉林市</td>
+<td><code>450900</code></td>
+<td><code>[110.280983, 22.379534]</code></td>
+</tr>
+<tr>
+<td>Baise</td>
+<td>百色市</td>
+<td><code>451000</code></td>
+<td><code>[106.644833, 23.980541]</code></td>
+</tr>
+<tr>
+<td>Hezhou</td>
+<td>贺州市</td>
+<td><code>451100</code></td>
+<td><code>[111.514834, 24.402829]</code></td>
+</tr>
+<tr>
+<td>Hechi</td>
+<td>河池市</td>
+<td><code>451200</code></td>
+<td><code>[107.834241, 24.584798]</code></td>
+</tr>
+<tr>
+<td>Laibin</td>
+<td>来宾市</td>
+<td><code>451300</code></td>
+<td><code>[109.294374, 23.870390]</code></td>
+</tr>
+<tr>
+<td>Chongzuo</td>
+<td>崇左市</td>
+<td><code>451400</code></td>
+<td><code>[107.309915, 22.475804]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="hainan"><a class="docs-heading-link" href="#hainan">Hainan</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Haikou</td>
+<td>海口市</td>
+<td><code>460100</code></td>
+<td><code>[110.426207, 19.807897]</code></td>
+</tr>
+<tr>
+<td>Sanya</td>
+<td>三亚市</td>
+<td><code>460200</code></td>
+<td><code>[109.276125, 18.392095]</code></td>
+</tr>
+<tr>
+<td>Sansha</td>
+<td>三沙市</td>
+<td><code>460300</code></td>
+<td><code>[114.270537, 7.744658]</code></td>
+</tr>
+<tr>
+<td>Danzhou</td>
+<td>儋州市</td>
+<td><code>460400</code></td>
+<td><code>[109.365560, 19.547879]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="chongqing"><a class="docs-heading-link" href="#chongqing">Chongqing</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chongqing</td>
+<td>重庆市</td>
+<td><code>500000</code></td>
+<td><code>[106.593036, 29.566923]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="sichuan"><a class="docs-heading-link" href="#sichuan">Sichuan</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chengdu</td>
+<td>成都市</td>
+<td><code>510100</code></td>
+<td><code>[104.068074, 30.671946]</code></td>
+</tr>
+<tr>
+<td>Zigong</td>
+<td>自贡市</td>
+<td><code>510300</code></td>
+<td><code>[104.636267, 29.283162]</code></td>
+</tr>
+<tr>
+<td>Panzhihua</td>
+<td>攀枝花市</td>
+<td><code>510400</code></td>
+<td><code>[101.735897, 26.716091]</code></td>
+</tr>
+<tr>
+<td>Luzhou</td>
+<td>泸州市</td>
+<td><code>510500</code></td>
+<td><code>[105.425845, 28.497429]</code></td>
+</tr>
+<tr>
+<td>Deyang</td>
+<td>德阳市</td>
+<td><code>510600</code></td>
+<td><code>[104.403035, 31.113941]</code></td>
+</tr>
+<tr>
+<td>Mianyang</td>
+<td>绵阳市</td>
+<td><code>510700</code></td>
+<td><code>[104.589207, 31.877147]</code></td>
+</tr>
+<tr>
+<td>Guangyuan</td>
+<td>广元市</td>
+<td><code>510800</code></td>
+<td><code>[105.910832, 32.231834]</code></td>
+</tr>
+<tr>
+<td>Suining</td>
+<td>遂宁市</td>
+<td><code>510900</code></td>
+<td><code>[105.469987, 30.670055]</code></td>
+</tr>
+<tr>
+<td>Neijiang</td>
+<td>内江市</td>
+<td><code>511000</code></td>
+<td><code>[104.873010, 29.616436]</code></td>
+</tr>
+<tr>
+<td>Leshan</td>
+<td>乐山市</td>
+<td><code>511100</code></td>
+<td><code>[103.562200, 29.175922]</code></td>
+</tr>
+<tr>
+<td>Nanchong</td>
+<td>南充市</td>
+<td><code>511300</code></td>
+<td><code>[106.327772, 31.158077]</code></td>
+</tr>
+<tr>
+<td>Meishan</td>
+<td>眉山市</td>
+<td><code>511400</code></td>
+<td><code>[104.098394, 29.883728]</code></td>
+</tr>
+<tr>
+<td>Yibin</td>
+<td>宜宾市</td>
+<td><code>511500</code></td>
+<td><code>[104.761545, 28.556666]</code></td>
+</tr>
+<tr>
+<td>Guangan</td>
+<td>广安市</td>
+<td><code>511600</code></td>
+<td><code>[106.599312, 30.430488]</code></td>
+</tr>
+<tr>
+<td>Dazhou</td>
+<td>达州市</td>
+<td><code>511700</code></td>
+<td><code>[107.614891, 31.332355]</code></td>
+</tr>
+<tr>
+<td>Yaan</td>
+<td>雅安市</td>
+<td><code>511800</code></td>
+<td><code>[102.682959, 29.896343]</code></td>
+</tr>
+<tr>
+<td>Bazhong</td>
+<td>巴中市</td>
+<td><code>511900</code></td>
+<td><code>[107.034803, 31.995447]</code></td>
+</tr>
+<tr>
+<td>Ziyang</td>
+<td>资阳市</td>
+<td><code>512000</code></td>
+<td><code>[104.999652, 30.154386]</code></td>
+</tr>
+<tr>
+<td>Abazangzuqiangzu</td>
+<td>阿坝藏族羌族自治州</td>
+<td><code>513200</code></td>
+<td><code>[102.262222, 32.454947]</code></td>
+</tr>
+<tr>
+<td>Ganzizangzu</td>
+<td>甘孜藏族自治州</td>
+<td><code>513300</code></td>
+<td><code>[100.368612, 31.088203]</code></td>
+</tr>
+<tr>
+<td>Liangshanyizu</td>
+<td>凉山彝族自治州</td>
+<td><code>513400</code></td>
+<td><code>[102.090478, 27.676946]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="guizhou"><a class="docs-heading-link" href="#guizhou">Guizhou</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Guiyang</td>
+<td>贵阳市</td>
+<td><code>520100</code></td>
+<td><code>[106.718093, 26.581989]</code></td>
+</tr>
+<tr>
+<td>Liupanshui</td>
+<td>六盘水市</td>
+<td><code>520200</code></td>
+<td><code>[104.762740, 26.124681]</code></td>
+</tr>
+<tr>
+<td>Zunyi</td>
+<td>遵义市</td>
+<td><code>520300</code></td>
+<td><code>[106.829053, 28.181205]</code></td>
+</tr>
+<tr>
+<td>Anshun</td>
+<td>安顺市</td>
+<td><code>520400</code></td>
+<td><code>[105.775811, 25.992846]</code></td>
+</tr>
+<tr>
+<td>Bijie</td>
+<td>毕节市</td>
+<td><code>520500</code></td>
+<td><code>[105.033011, 27.070053]</code></td>
+</tr>
+<tr>
+<td>Tongren</td>
+<td>铜仁市</td>
+<td><code>520600</code></td>
+<td><code>[108.549583, 28.110246]</code></td>
+</tr>
+<tr>
+<td>Qianxinanbuyizumiaozu</td>
+<td>黔西南布依族苗族自治州</td>
+<td><code>522300</code></td>
+<td><code>[105.535485, 25.400485]</code></td>
+</tr>
+<tr>
+<td>Qiandongnanmiaozudongzu</td>
+<td>黔东南苗族侗族自治州</td>
+<td><code>522600</code></td>
+<td><code>[108.413858, 26.418359]</code></td>
+</tr>
+<tr>
+<td>Qiannanbuyizumiaozu</td>
+<td>黔南布依族苗族自治州</td>
+<td><code>522700</code></td>
+<td><code>[107.319778, 26.275351]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="yunnan"><a class="docs-heading-link" href="#yunnan">Yunnan</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kunming</td>
+<td>昆明市</td>
+<td><code>530100</code></td>
+<td><code>[102.678029, 25.071926]</code></td>
+</tr>
+<tr>
+<td>Qujing</td>
+<td>曲靖市</td>
+<td><code>530300</code></td>
+<td><code>[103.916240, 25.703321]</code></td>
+</tr>
+<tr>
+<td>Yuxi</td>
+<td>玉溪市</td>
+<td><code>530400</code></td>
+<td><code>[102.234527, 24.136402]</code></td>
+</tr>
+<tr>
+<td>Baoshan</td>
+<td>保山市</td>
+<td><code>530500</code></td>
+<td><code>[99.069886, 24.994107]</code></td>
+</tr>
+<tr>
+<td>Zhaotong</td>
+<td>昭通市</td>
+<td><code>530600</code></td>
+<td><code>[104.290740, 27.604018]</code></td>
+</tr>
+<tr>
+<td>Lijiang</td>
+<td>丽江市</td>
+<td><code>530700</code></td>
+<td><code>[100.643445, 26.957433]</code></td>
+</tr>
+<tr>
+<td>Puer</td>
+<td>普洱市</td>
+<td><code>530800</code></td>
+<td><code>[100.940214, 23.426162]</code></td>
+</tr>
+<tr>
+<td>Lincang</td>
+<td>临沧市</td>
+<td><code>530900</code></td>
+<td><code>[99.603636, 24.056423]</code></td>
+</tr>
+<tr>
+<td>Chuxiongyizu</td>
+<td>楚雄彝族自治州</td>
+<td><code>532300</code></td>
+<td><code>[101.699182, 25.362840]</code></td>
+</tr>
+<tr>
+<td>Honghehanizuyizu</td>
+<td>红河哈尼族彝族自治州</td>
+<td><code>532500</code></td>
+<td><code>[102.962974, 23.608341]</code></td>
+</tr>
+<tr>
+<td>Wenshanzhuangzumiaozu</td>
+<td>文山壮族苗族自治州</td>
+<td><code>532600</code></td>
+<td><code>[104.859595, 23.579111]</code></td>
+</tr>
+<tr>
+<td>Xishuangbannadaizu</td>
+<td>西双版纳傣族自治州</td>
+<td><code>532800</code></td>
+<td><code>[100.845460, 21.870910]</code></td>
+</tr>
+<tr>
+<td>Dalibaizu</td>
+<td>大理白族自治州</td>
+<td><code>532900</code></td>
+<td><code>[99.916439, 25.682457]</code></td>
+</tr>
+<tr>
+<td>Dehongdaizujingpozu</td>
+<td>德宏傣族景颇族自治州</td>
+<td><code>533100</code></td>
+<td><code>[98.015434, 24.596791]</code></td>
+</tr>
+<tr>
+<td>Nujianglisuzu</td>
+<td>怒江傈僳族自治州</td>
+<td><code>533300</code></td>
+<td><code>[99.044283, 26.975745]</code></td>
+</tr>
+<tr>
+<td>Diqingzangzu</td>
+<td>迪庆藏族自治州</td>
+<td><code>533400</code></td>
+<td><code>[99.429605, 28.049115]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="xizang"><a class="docs-heading-link" href="#xizang">Xizang</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lasa</td>
+<td>拉萨市</td>
+<td><code>540100</code></td>
+<td><code>[91.100010, 29.645024]</code></td>
+</tr>
+<tr>
+<td>Rikaze</td>
+<td>日喀则市</td>
+<td><code>540200</code></td>
+<td><code>[86.539569, 29.510862]</code></td>
+</tr>
+<tr>
+<td>Changdu</td>
+<td>昌都市</td>
+<td><code>540300</code></td>
+<td><code>[97.320296, 30.514903]</code></td>
+</tr>
+<tr>
+<td>Linzhi</td>
+<td>林芝市</td>
+<td><code>540400</code></td>
+<td><code>[95.126357, 29.115336]</code></td>
+</tr>
+<tr>
+<td>Shannan</td>
+<td>山南市</td>
+<td><code>540500</code></td>
+<td><code>[92.131894, 28.340503]</code></td>
+</tr>
+<tr>
+<td>Naqu</td>
+<td>那曲市</td>
+<td><code>540600</code></td>
+<td><code>[88.303086, 33.211962]</code></td>
+</tr>
+<tr>
+<td>Ali</td>
+<td>阿里地区</td>
+<td><code>542500</code></td>
+<td><code>[82.620955, 32.767210]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="shaanxi"><a class="docs-heading-link" href="#shaanxi">Shaanxi</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Xian</td>
+<td>西安市</td>
+<td><code>610100</code></td>
+<td><code>[108.893050, 34.276971]</code></td>
+</tr>
+<tr>
+<td>Tongchuan</td>
+<td>铜川市</td>
+<td><code>610200</code></td>
+<td><code>[108.989701, 35.193795]</code></td>
+</tr>
+<tr>
+<td>Baoji</td>
+<td>宝鸡市</td>
+<td><code>610300</code></td>
+<td><code>[107.366756, 34.342997]</code></td>
+</tr>
+<tr>
+<td>Xianyang</td>
+<td>咸阳市</td>
+<td><code>610400</code></td>
+<td><code>[108.283524, 34.872071]</code></td>
+</tr>
+<tr>
+<td>Weinan</td>
+<td>渭南市</td>
+<td><code>610500</code></td>
+<td><code>[109.766669, 35.037722]</code></td>
+</tr>
+<tr>
+<td>Yanan</td>
+<td>延安市</td>
+<td><code>610600</code></td>
+<td><code>[109.555187, 36.422028]</code></td>
+</tr>
+<tr>
+<td>Hanzhong</td>
+<td>汉中市</td>
+<td><code>610700</code></td>
+<td><code>[107.024662, 33.014719]</code></td>
+</tr>
+<tr>
+<td>Yulin</td>
+<td>榆林市</td>
+<td><code>610800</code></td>
+<td><code>[109.725113, 38.201954]</code></td>
+</tr>
+<tr>
+<td>Ankang</td>
+<td>安康市</td>
+<td><code>610900</code></td>
+<td><code>[109.136279, 32.774623]</code></td>
+</tr>
+<tr>
+<td>Shangluo</td>
+<td>商洛市</td>
+<td><code>611000</code></td>
+<td><code>[109.865039, 33.764040]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="gansu"><a class="docs-heading-link" href="#gansu">Gansu</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lanzhou</td>
+<td>兰州市</td>
+<td><code>620100</code></td>
+<td><code>[103.790054, 36.057974]</code></td>
+</tr>
+<tr>
+<td>Jiayuguan</td>
+<td>嘉峪关市</td>
+<td><code>620200</code></td>
+<td><code>[98.244477, 39.825638]</code></td>
+</tr>
+<tr>
+<td>Jinchang</td>
+<td>金昌市</td>
+<td><code>620300</code></td>
+<td><code>[102.040862, 38.504513]</code></td>
+</tr>
+<tr>
+<td>Baiyin</td>
+<td>白银市</td>
+<td><code>620400</code></td>
+<td><code>[104.675775, 36.522178]</code></td>
+</tr>
+<tr>
+<td>Tianshui</td>
+<td>天水市</td>
+<td><code>620500</code></td>
+<td><code>[105.531186, 34.626415]</code></td>
+</tr>
+<tr>
+<td>Wuwei</td>
+<td>武威市</td>
+<td><code>620600</code></td>
+<td><code>[102.822223, 38.107306]</code></td>
+</tr>
+<tr>
+<td>Zhangye</td>
+<td>张掖市</td>
+<td><code>620700</code></td>
+<td><code>[100.372072, 38.756802]</code></td>
+</tr>
+<tr>
+<td>Pingliang</td>
+<td>平凉市</td>
+<td><code>620800</code></td>
+<td><code>[107.105555, 35.315334]</code></td>
+</tr>
+<tr>
+<td>Jiuquan</td>
+<td>酒泉市</td>
+<td><code>620900</code></td>
+<td><code>[96.545673, 40.479971]</code></td>
+</tr>
+<tr>
+<td>Qingyang</td>
+<td>庆阳市</td>
+<td><code>621000</code></td>
+<td><code>[107.763794, 36.197935]</code></td>
+</tr>
+<tr>
+<td>Dingxi</td>
+<td>定西市</td>
+<td><code>621100</code></td>
+<td><code>[104.565384, 35.085523]</code></td>
+</tr>
+<tr>
+<td>Longnan</td>
+<td>陇南市</td>
+<td><code>621200</code></td>
+<td><code>[105.240077, 33.565277]</code></td>
+</tr>
+<tr>
+<td>Linxiahuizu</td>
+<td>临夏回族自治州</td>
+<td><code>622900</code></td>
+<td><code>[103.298655, 35.561748]</code></td>
+</tr>
+<tr>
+<td>Gannanzangzu</td>
+<td>甘南藏族自治州</td>
+<td><code>623000</code></td>
+<td><code>[102.989167, 34.347757]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="qinghai"><a class="docs-heading-link" href="#qinghai">Qinghai</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Xining</td>
+<td>西宁市</td>
+<td><code>630100</code></td>
+<td><code>[101.768059, 36.621945]</code></td>
+</tr>
+<tr>
+<td>Haidong</td>
+<td>海东市</td>
+<td><code>630200</code></td>
+<td><code>[102.367530, 36.302502]</code></td>
+</tr>
+<tr>
+<td>Haibeizangzu</td>
+<td>海北藏族自治州</td>
+<td><code>632200</code></td>
+<td><code>[100.248886, 37.918395]</code></td>
+</tr>
+<tr>
+<td>Huangnanzangzu</td>
+<td>黄南藏族自治州</td>
+<td><code>632300</code></td>
+<td><code>[101.507407, 35.126486]</code></td>
+</tr>
+<tr>
+<td>Hainanzangzu</td>
+<td>海南藏族自治州</td>
+<td><code>632500</code></td>
+<td><code>[100.417835, 35.907163]</code></td>
+</tr>
+<tr>
+<td>Guoluozangzu</td>
+<td>果洛藏族自治州</td>
+<td><code>632600</code></td>
+<td><code>[99.631706, 34.073489]</code></td>
+</tr>
+<tr>
+<td>Yushuzangzu</td>
+<td>玉树藏族自治州</td>
+<td><code>632700</code></td>
+<td><code>[95.175709, 33.940874]</code></td>
+</tr>
+<tr>
+<td>Haiximengguzuzangzu</td>
+<td>海西蒙古族藏族自治州</td>
+<td><code>632800</code></td>
+<td><code>[95.310189, 37.234386]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="ningxia"><a class="docs-heading-link" href="#ningxia">Ningxia</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Yinchuan</td>
+<td>银川市</td>
+<td><code>640100</code></td>
+<td><code>[106.271092, 38.469920]</code></td>
+</tr>
+<tr>
+<td>Shizuishan</td>
+<td>石嘴山市</td>
+<td><code>640200</code></td>
+<td><code>[106.515951, 38.993211]</code></td>
+</tr>
+<tr>
+<td>Wuzhong</td>
+<td>吴忠市</td>
+<td><code>640300</code></td>
+<td><code>[106.573836, 37.421536]</code></td>
+</tr>
+<tr>
+<td>Guyuan</td>
+<td>固原市</td>
+<td><code>640400</code></td>
+<td><code>[106.102094, 35.879239]</code></td>
+</tr>
+<tr>
+<td>Zhongwei</td>
+<td>中卫市</td>
+<td><code>640500</code></td>
+<td><code>[105.483542, 36.930685]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="xinjiang"><a class="docs-heading-link" href="#xinjiang">Xinjiang</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Urumqi</td>
+<td>乌鲁木齐市</td>
+<td><code>650100</code></td>
+<td><code>[87.573060, 43.806958]</code></td>
+</tr>
+<tr>
+<td>Kelamayi</td>
+<td>克拉玛依市</td>
+<td><code>650200</code></td>
+<td><code>[85.088660, 45.481465]</code></td>
+</tr>
+<tr>
+<td>Tulufan</td>
+<td>吐鲁番市</td>
+<td><code>650400</code></td>
+<td><code>[89.790757, 42.399507]</code></td>
+</tr>
+<tr>
+<td>Hami</td>
+<td>哈密市</td>
+<td><code>650500</code></td>
+<td><code>[93.811848, 42.984468]</code></td>
+</tr>
+<tr>
+<td>Changjihuizu</td>
+<td>昌吉回族自治州</td>
+<td><code>652300</code></td>
+<td><code>[89.574627, 44.449436]</code></td>
+</tr>
+<tr>
+<td>Boertalamenggu</td>
+<td>博尔塔拉蒙古自治州</td>
+<td><code>652700</code></td>
+<td><code>[83.005294, 44.694180]</code></td>
+</tr>
+<tr>
+<td>Bayinguolengmenggu</td>
+<td>巴音郭楞蒙古自治州</td>
+<td><code>652800</code></td>
+<td><code>[88.112327, 39.608218]</code></td>
+</tr>
+<tr>
+<td>Akesu</td>
+<td>阿克苏地区</td>
+<td><code>652900</code></td>
+<td><code>[81.425393, 41.055487]</code></td>
+</tr>
+<tr>
+<td>Kezilesukeerkezi</td>
+<td>克孜勒苏柯尔克孜自治州</td>
+<td><code>653000</code></td>
+<td><code>[74.630984, 39.531139]</code></td>
+</tr>
+<tr>
+<td>Kashi</td>
+<td>喀什地区</td>
+<td><code>653100</code></td>
+<td><code>[77.199317, 37.853746]</code></td>
+</tr>
+<tr>
+<td>Hetian</td>
+<td>和田地区</td>
+<td><code>653200</code></td>
+<td><code>[80.731796, 36.977448]</code></td>
+</tr>
+<tr>
+<td>Yilihasake</td>
+<td>伊犁哈萨克自治州</td>
+<td><code>654000</code></td>
+<td><code>[82.806547, 43.537584]</code></td>
+</tr>
+<tr>
+<td>Tacheng</td>
+<td>塔城地区</td>
+<td><code>654200</code></td>
+<td><code>[86.290287, 45.353975]</code></td>
+</tr>
+<tr>
+<td>Aletai</td>
+<td>阿勒泰地区</td>
+<td><code>654300</code></td>
+<td><code>[88.852278, 47.091761]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="taiwan"><a class="docs-heading-link" href="#taiwan">Taiwan</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lienchiang County</td>
+<td>連江縣</td>
+<td><code>09007</code></td>
+<td><code>[119.949166, 26.156761]</code></td>
+</tr>
+<tr>
+<td>Kinmen County</td>
+<td>金門縣</td>
+<td><code>09020</code></td>
+<td><code>[118.381556, 24.459553]</code></td>
+</tr>
+<tr>
+<td>Yilan County</td>
+<td>宜蘭縣</td>
+<td><code>10002</code></td>
+<td><code>[121.647054, 24.649886]</code></td>
+</tr>
+<tr>
+<td>Hsinchu County</td>
+<td>新竹縣</td>
+<td><code>10004</code></td>
+<td><code>[121.149500, 24.687108]</code></td>
+</tr>
+<tr>
+<td>Miaoli County</td>
+<td>苗栗縣</td>
+<td><code>10005</code></td>
+<td><code>[120.873411, 24.514997]</code></td>
+</tr>
+<tr>
+<td>Changhua County</td>
+<td>彰化縣</td>
+<td><code>10007</code></td>
+<td><code>[120.475768, 23.996958]</code></td>
+</tr>
+<tr>
+<td>Nantou County</td>
+<td>南投縣</td>
+<td><code>10008</code></td>
+<td><code>[120.932945, 23.840708]</code></td>
+</tr>
+<tr>
+<td>Yunlin County</td>
+<td>雲林縣</td>
+<td><code>10009</code></td>
+<td><code>[120.393375, 23.685520]</code></td>
+</tr>
+<tr>
+<td>Chiayi County</td>
+<td>嘉義縣</td>
+<td><code>10010</code></td>
+<td><code>[120.509397, 23.425243]</code></td>
+</tr>
+<tr>
+<td>Pingtung County</td>
+<td>屏東縣</td>
+<td><code>10013</code></td>
+<td><code>[120.653898, 22.390214]</code></td>
+</tr>
+<tr>
+<td>Taitung County</td>
+<td>台東縣</td>
+<td><code>10014</code></td>
+<td><code>[121.026642, 22.836604]</code></td>
+</tr>
+<tr>
+<td>Hualien County</td>
+<td>花蓮縣</td>
+<td><code>10015</code></td>
+<td><code>[121.395376, 23.734087]</code></td>
+</tr>
+<tr>
+<td>Penghu County</td>
+<td>澎湖縣</td>
+<td><code>10016</code></td>
+<td><code>[119.615885, 23.592588]</code></td>
+</tr>
+<tr>
+<td>Keelung City</td>
+<td>基隆市</td>
+<td><code>10017</code></td>
+<td><code>[121.707557, 25.114653]</code></td>
+</tr>
+<tr>
+<td>Hsinchu City</td>
+<td>新竹市</td>
+<td><code>10018</code></td>
+<td><code>[120.959499, 24.783524]</code></td>
+</tr>
+<tr>
+<td>Chiayi City</td>
+<td>嘉義市</td>
+<td><code>10020</code></td>
+<td><code>[120.451044, 23.479217]</code></td>
+</tr>
+<tr>
+<td>Taipei City</td>
+<td>台北市</td>
+<td><code>63000</code></td>
+<td><code>[121.564442, 25.085665]</code></td>
+</tr>
+<tr>
+<td>Kaohsiung City</td>
+<td>高雄市</td>
+<td><code>64000</code></td>
+<td><code>[120.635284, 22.970586]</code></td>
+</tr>
+<tr>
+<td>New Taipei City</td>
+<td>新北市</td>
+<td><code>65000</code></td>
+<td><code>[121.771813, 24.986842]</code></td>
+</tr>
+<tr>
+<td>Taichung City</td>
+<td>台中市</td>
+<td><code>66000</code></td>
+<td><code>[120.817539, 24.220028]</code></td>
+</tr>
+<tr>
+<td>Tainan City</td>
+<td>台南市</td>
+<td><code>67000</code></td>
+<td><code>[120.333683, 23.150121]</code></td>
+</tr>
+<tr>
+<td>Taoyuan City</td>
+<td>桃園市</td>
+<td><code>68000</code></td>
+<td><code>[121.256591, 24.854751]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="hong-kong"><a class="docs-heading-link" href="#hong-kong">Hong Kong</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hong Kong</td>
+<td>香港特别行政区</td>
+<td><code>810000</code></td>
+<td><code>[114.060128, 22.411863]</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="macao"><a class="docs-heading-link" href="#macao">Macao</a></h3><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>City or area</th>
+<th>Original name</th>
+<th>Administrative code</th>
+<th>Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Macao</td>
+<td>澳门特别行政区</td>
+<td><code>820000</code></td>
+<td><code>[113.566730, 22.139629]</code></td>
+</tr>
+</tbody></table>
+</div></article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/data-china-city-coordinates.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/data/china-administrative-geojson/"><span>Previous</span><strong>China administrative boundary GeoJSON</strong></a><a href="/documentation/basemaps/" class="docs-next"><span>Next</span><strong>Built-in views and basemaps</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># China city coordinates (sample data)
+
+This table contains 361 representative points: 333 prefecture-level areas (cities, autonomous prefectures, prefectures, and leagues), four municipalities, Hong Kong and Macao, and 22 cities and counties in Taiwan. A point represents an area on a city-scale map, not an exact event location or an administrative boundary.
+
+## Use the coordinates
+
+Coordinates are WGS84 decimal degrees in GeoJSON `[longitude, latitude]` order. When joining by code, use the five-digit `COUNTYCODE` strings for Taiwan and six-digit administrative codes for the other groups. Do not interchange the two. When matching by name, use the province-level region and original Chinese name together and normalize variants such as 台 and 臺 as needed. Leave unmatched rows unresolved. See [Convert rows to points](/documentation/data/#convert-rows-to-points). For an [AMap basemap](/documentation/basemaps/providers/), align the overlay coordinates with GCJ-02 first.
+
+## Sources
+
+- Administrative interior points: An interior point of the largest polygon, not the administrative seat. The prefecture-level areas, municipalities, Hong Kong, and Macao use Ri Qing, Shangshang Wen, and Fangyuan Jiang&#39;s [CTAmap v2.0 (2026 prefecture layer)](https://doi.org/10.5281/zenodo.22179207), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It excludes county-level units administered directly at the province level. The Taiwan records use the National Land Surveying and Mapping Center&#39;s [county and city boundaries](https://data.gov.tw/en/datasets/7442) via Daniel Kao&#39;s [Taiwan Atlas v2021.9.20](https://cdn.jsdelivr.net/npm/taiwan-atlas@2021.9.20/counties-10t.json), converted from TWD97 to WGS84 under the [Open Government Data License, version 1.0](https://data.gov.tw/en/license).
+- Original populated-place points: 36 points from the original [Natural Earth v5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_10m_populated_places_simple.geojson) sample still fall inside the matching areas and are retained ([public domain](https://www.naturalearthdata.com/about/terms-of-use/)).
+
+## Coordinates by region
+
+### Beijing
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Beijing | 北京市 | `110000` | `[116.386340, 39.930838]` |
+
+### Tianjin
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Tianjin | 天津市 | `120000` | `[117.198073, 39.131972]` |
+
+### Hebei
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Shijiazhuang | 石家庄市 | `130100` | `[114.478033, 38.051961]` |
+| Tangshan | 唐山市 | `130200` | `[118.216480, 39.689657]` |
+| Qinhuangdao | 秦皇岛市 | `130300` | `[119.354732, 40.016056]` |
+| Handan | 邯郸市 | `130400` | `[114.424419, 36.534636]` |
+| Xingtai | 邢台市 | `130500` | `[114.751860, 37.281653]` |
+| Baoding | 保定市 | `130600` | `[115.327013, 39.092717]` |
+| Zhangjiakou | 张家口市 | `130700` | `[115.228977, 40.850087]` |
+| Chengde | 承德市 | `130800` | `[117.189411, 41.402290]` |
+| Cangzhou | 沧州市 | `130900` | `[116.837933, 38.211967]` |
+| Langfang | 廊坊市 | `131000` | `[116.530201, 39.046854]` |
+| Hengshui | 衡水市 | `131100` | `[115.891515, 37.714764]` |
+
+### Shanxi
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Taiyuan | 太原市 | `140100` | `[112.543112, 37.876958]` |
+| Datong | 大同市 | `140200` | `[113.758795, 39.895830]` |
+| Yangquan | 阳泉市 | `140300` | `[113.535681, 38.090403]` |
+| Changzhi | 长治市 | `140400` | `[112.875772, 36.473537]` |
+| Jincheng | 晋城市 | `140500` | `[112.748525, 35.627404]` |
+| Shuozhou | 朔州市 | `140600` | `[112.671266, 39.692478]` |
+| Jinzhong | 晋中市 | `140700` | `[113.090921, 37.367003]` |
+| Yuncheng | 运城市 | `140800` | `[111.198908, 35.202749]` |
+| Xinzhou | 忻州市 | `140900` | `[112.388258, 38.900744]` |
+| Linfen | 临汾市 | `141000` | `[111.494210, 36.164650]` |
+| Lüliang | 吕梁市 | `141100` | `[111.338846, 37.735006]` |
+
+### Inner Mongolia
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Hohhot | 呼和浩特市 | `150100` | `[111.658050, 40.821921]` |
+| Baotou | 包头市 | `150200` | `[110.551764, 41.488562]` |
+| Wuhai | 乌海市 | `150300` | `[106.791856, 39.477375]` |
+| Chifeng | 赤峰市 | `150400` | `[118.495761, 43.270903]` |
+| Tongliao | 通辽市 | `150500` | `[122.072359, 43.947935]` |
+| Eerduosi | 鄂尔多斯市 | `150600` | `[108.493267, 39.250885]` |
+| Hulunbeier | 呼伦贝尔市 | `150700` | `[122.380814, 50.214076]` |
+| Bayannaoer | 巴彦淖尔市 | `150800` | `[107.437653, 41.314067]` |
+| Wulanchabu | 乌兰察布市 | `150900` | `[112.656913, 41.770201]` |
+| Xingan | 兴安盟 | `152200` | `[120.810978, 45.954322]` |
+| Xilinguole | 锡林郭勒盟 | `152500` | `[114.330377, 44.171691]` |
+| Alashan | 阿拉善盟 | `152900` | `[103.374742, 40.100849]` |
+
+### Liaoning
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Shenyang | 沈阳市 | `210100` | `[123.448028, 41.806925]` |
+| Dalian | 大连市 | `210200` | `[121.627885, 38.924784]` |
+| Anshan | 鞍山市 | `210300` | `[122.796279, 40.783827]` |
+| Fushun | 抚顺市 | `210400` | `[124.510848, 41.858353]` |
+| Benxi | 本溪市 | `210500` | `[124.673847, 41.189981]` |
+| Dandong | 丹东市 | `210600` | `[124.316688, 40.451298]` |
+| Jinzhou | 锦州市 | `210700` | `[121.530754, 41.456444]` |
+| Yingkou | 营口市 | `210800` | `[122.613312, 40.429879]` |
+| Fuxin | 阜新市 | `210900` | `[121.896255, 42.266921]` |
+| Liaoyang | 辽阳市 | `211000` | `[123.380565, 41.160710]` |
+| Panjin | 盘锦市 | `211100` | `[122.035387, 41.063982]` |
+| Tieling | 铁岭市 | `211200` | `[124.275403, 42.737278]` |
+| Chaoyang | 朝阳市 | `211300` | `[120.143057, 41.494555]` |
+| Huludao | 葫芦岛市 | `211400` | `[120.009452, 40.594253]` |
+
+### Jilin
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Changchun | 长春市 | `220100` | `[125.338042, 43.866954]` |
+| Jilin | 吉林市 | `220200` | `[126.864240, 43.604074]` |
+| Siping | 四平市 | `220300` | `[124.271212, 43.464049]` |
+| Liaoyuan | 辽源市 | `220400` | `[125.410830, 42.764660]` |
+| Tonghua | 通化市 | `220500` | `[125.736351, 41.937005]` |
+| Baishan | 白山市 | `220600` | `[127.196922, 42.102471]` |
+| Songyuan | 松原市 | `220700` | `[124.238376, 44.761483]` |
+| Baicheng | 白城市 | `220800` | `[123.155187, 45.265131]` |
+| Yanbianchaoxianzu | 延边朝鲜族自治州 | `222400` | `[129.441061, 43.255066]` |
+
+### Heilongjiang
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Haerbin | 哈尔滨市 | `230100` | `[126.648039, 45.751930]` |
+| Qiqihaer | 齐齐哈尔市 | `230200` | `[124.605347, 47.575881]` |
+| Jixi | 鸡西市 | `230300` | `[132.460804, 45.731943]` |
+| Hegang | 鹤岗市 | `230400` | `[130.441524, 47.706744]` |
+| Shuangyashan | 双鸭山市 | `230500` | `[132.374202, 46.679928]` |
+| Daqing | 大庆市 | `230600` | `[124.420652, 46.427566]` |
+| Yichun | 伊春市 | `230700` | `[128.912523, 47.959533]` |
+| Jiamusi | 佳木斯市 | `230800` | `[132.332752, 47.202751]` |
+| Qitaihe | 七台河市 | `230900` | `[130.857375, 45.918283]` |
+| Mudanjiang | 牡丹江市 | `231000` | `[129.920864, 44.703330]` |
+| Heihe | 黑河市 | `231100` | `[127.195860, 49.293232]` |
+| Suihua | 绥化市 | `231200` | `[126.533190, 46.801605]` |
+| Daxinganling | 大兴安岭地区 | `232700` | `[124.532486, 52.231002]` |
+
+### Shanghai
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Shanghai | 上海市 | `310000` | `[121.434559, 31.218398]` |
+
+### Jiangsu
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Nanjing | 南京市 | `320100` | `[118.778029, 32.051965]` |
+| Wuxi | 无锡市 | `320200` | `[120.344543, 31.549771]` |
+| Xuzhou | 徐州市 | `320300` | `[117.802935, 34.347026]` |
+| Changzhou | 常州市 | `320400` | `[119.430692, 31.607171]` |
+| Suzhou | 苏州市 | `320500` | `[120.618071, 31.302424]` |
+| Nantong | 南通市 | `320600` | `[120.880038, 32.175361]` |
+| Lianyungang | 连云港市 | `320700` | `[119.036137, 34.554187]` |
+| Huaian | 淮安市 | `320800` | `[119.102311, 33.407483]` |
+| Yancheng | 盐城市 | `320900` | `[120.037144, 33.521616]` |
+| Yangzhou | 扬州市 | `321000` | `[119.557169, 32.819332]` |
+| Zhenjiang | 镇江市 | `321100` | `[119.437791, 31.973174]` |
+| Taizhou | 泰州市 | `321200` | `[120.034330, 32.574732]` |
+| Suqian | 宿迁市 | `321300` | `[118.480717, 33.779687]` |
+
+### Zhejiang
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Hangzhou | 杭州市 | `330100` | `[120.168073, 30.251920]` |
+| Ningbo | 宁波市 | `330200` | `[121.548092, 29.881917]` |
+| Wenzhou | 温州市 | `330300` | `[120.354150, 27.891044]` |
+| Jiaxing | 嘉兴市 | `330400` | `[120.796430, 30.648304]` |
+| Huzhou | 湖州市 | `330500` | `[119.999984, 30.779397]` |
+| Shaoxing | 绍兴市 | `330600` | `[120.489264, 29.758988]` |
+| Jinhua | 金华市 | `330700` | `[120.001992, 29.101907]` |
+| Quzhou | 衢州市 | `330800` | `[118.806850, 28.871432]` |
+| Zhoushan | 舟山市 | `330900` | `[122.132636, 30.062620]` |
+| Taizhou | 台州市 | `331000` | `[120.905008, 28.693406]` |
+| Lishui | 丽水市 | `331100` | `[119.593847, 28.186595]` |
+
+### Anhui
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Hefei | 合肥市 | `340100` | `[117.278068, 31.851977]` |
+| Wuhu | 芜湖市 | `340200` | `[118.327211, 31.089306]` |
+| Bengbu | 蚌埠市 | `340300` | `[117.416543, 33.109833]` |
+| Huainan | 淮南市 | `340400` | `[116.770265, 32.454152]` |
+| Maanshan | 马鞍山市 | `340500` | `[118.285883, 31.677432]` |
+| Huaibei | 淮北市 | `340600` | `[116.703930, 33.691093]` |
+| Tongling | 铜陵市 | `340700` | `[117.596791, 30.886679]` |
+| Anqing | 安庆市 | `340800` | `[116.568174, 30.526453]` |
+| Huangshan | 黄山市 | `341000` | `[118.043855, 29.955964]` |
+| Chuzhou | 滁州市 | `341100` | `[117.897766, 32.533104]` |
+| Fuyang | 阜阳市 | `341200` | `[115.464685, 32.996295]` |
+| Suzhou | 宿州市 | `341300` | `[117.320104, 33.964040]` |
+| Liuan | 六安市 | `341500` | `[116.299893, 31.810376]` |
+| Bozhou | 亳州市 | `341600` | `[116.164371, 33.469916]` |
+| Chizhou | 池州市 | `341700` | `[117.364636, 30.205564]` |
+| Xuancheng | 宣城市 | `341800` | `[118.710095, 30.642644]` |
+
+### Fujian
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Fuzhou | 福州市 | `350100` | `[119.298100, 26.081942]` |
+| Xiamen | 厦门市 | `350200` | `[118.078071, 24.451938]` |
+| Putian | 莆田市 | `350300` | `[118.802647, 25.434249]` |
+| Sanming | 三明市 | `350400` | `[117.508603, 26.306907]` |
+| Quanzhou | 泉州市 | `350500` | `[118.147409, 25.231503]` |
+| Zhangzhou | 漳州市 | `350600` | `[117.496128, 24.391722]` |
+| Nanping | 南平市 | `350700` | `[118.182760, 27.282401]` |
+| Longyan | 龙岩市 | `350800` | `[116.695237, 25.208850]` |
+| Ningde | 宁德市 | `350900` | `[119.498573, 26.979125]` |
+
+### Jiangxi
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Nanchang | 南昌市 | `360100` | `[115.878050, 28.681938]` |
+| Jingdezhen | 景德镇市 | `360200` | `[117.255331, 29.328248]` |
+| Pingxiang | 萍乡市 | `360300` | `[113.901886, 27.485553]` |
+| Jiujiang | 九江市 | `360400` | `[115.680636, 29.384453]` |
+| Xinyu | 新余市 | `360500` | `[114.955652, 27.823160]` |
+| Yingtan | 鹰潭市 | `360600` | `[116.993041, 28.239053]` |
+| Ganzhou | 赣州市 | `360700` | `[115.057350, 25.817328]` |
+| Jian | 吉安市 | `360800` | `[114.924390, 26.973019]` |
+| Yichun | 宜春市 | `360900` | `[115.051979, 28.322516]` |
+| Fuzhou | 抚州市 | `361000` | `[116.356419, 27.501641]` |
+| Shangrao | 上饶市 | `361100` | `[117.842244, 28.752451]` |
+
+### Shandong
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Jinan | 济南市 | `370100` | `[116.993073, 36.676928]` |
+| Qingdao | 青岛市 | `370200` | `[120.328063, 36.091925]` |
+| Zibo | 淄博市 | `370300` | `[117.937779, 36.603949]` |
+| Zaozhuang | 枣庄市 | `370400` | `[117.417033, 34.889051]` |
+| Dongying | 东营市 | `370500` | `[118.541680, 37.542044]` |
+| Yantai | 烟台市 | `370600` | `[120.800728, 37.201115]` |
+| Weifang | 潍坊市 | `370700` | `[119.061109, 36.506419]` |
+| Jining | 济宁市 | `370800` | `[116.641512, 35.214623]` |
+| Taian | 泰安市 | `370900` | `[117.044184, 36.054560]` |
+| Weihai | 威海市 | `371000` | `[122.115986, 37.148703]` |
+| Rizhao | 日照市 | `371100` | `[119.180594, 35.558444]` |
+| Linyi | 临沂市 | `371300` | `[118.305909, 35.294104]` |
+| Dezhou | 德州市 | `371400` | `[116.464763, 37.210195]` |
+| Liaocheng | 聊城市 | `371500` | `[115.922544, 36.406322]` |
+| Binzhou | 滨州市 | `371600` | `[117.695836, 37.478709]` |
+| Heze | 菏泽市 | `371700` | `[115.601024, 35.216701]` |
+
+### Henan
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Zhengzhou | 郑州市 | `410100` | `[113.663147, 34.756942]` |
+| Kaifeng | 开封市 | `410200` | `[114.521667, 34.611918]` |
+| Luoyang | 洛阳市 | `410300` | `[111.886178, 34.317638]` |
+| Pingdingshan | 平顶山市 | `410400` | `[112.854258, 33.738650]` |
+| Anyang | 安阳市 | `410500` | `[113.910317, 35.786027]` |
+| Hebi | 鹤壁市 | `410600` | `[114.395485, 35.747600]` |
+| Xinxiang | 新乡市 | `410700` | `[113.928949, 35.359741]` |
+| Jiaozuo | 焦作市 | `410800` | `[113.138105, 35.154062]` |
+| Puyang | 濮阳市 | `410900` | `[115.296587, 35.770482]` |
+| Xuchang | 许昌市 | `411000` | `[113.791856, 34.048452]` |
+| Luohe | 漯河市 | `411100` | `[113.907210, 33.696661]` |
+| Sanmenxia | 三门峡市 | `411200` | `[110.824415, 34.317791]` |
+| Nanyang | 南阳市 | `411300` | `[112.193212, 33.036973]` |
+| Shangqiu | 商丘市 | `411400` | `[115.632479, 34.285486]` |
+| Xinyang | 信阳市 | `411500` | `[114.847456, 32.024294]` |
+| Zhoukou | 周口市 | `411600` | `[114.920216, 33.694090]` |
+| Zhumadian | 驻马店市 | `411700` | `[114.108765, 32.907393]` |
+
+### Hubei
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Wuhan | 武汉市 | `420100` | `[114.268071, 30.581977]` |
+| Huangshi | 黄石市 | `420200` | `[115.030344, 29.918830]` |
+| Shiyan | 十堰市 | `420300` | `[110.412189, 32.390681]` |
+| Yichang | 宜昌市 | `420500` | `[111.244087, 30.753300]` |
+| Xiangyang | 襄阳市 | `420600` | `[111.998769, 31.931785]` |
+| Ezhou | 鄂州市 | `420700` | `[114.943900, 30.317964]` |
+| Jingmen | 荆门市 | `420800` | `[112.699832, 31.004103]` |
+| Xiaogan | 孝感市 | `420900` | `[113.837980, 31.119358]` |
+| Jingzhou | 荆州市 | `421000` | `[112.630308, 30.047551]` |
+| Huanggang | 黄冈市 | `421100` | `[115.309583, 30.664110]` |
+| Xianning | 咸宁市 | `421200` | `[114.269266, 29.667111]` |
+| Suizhou | 随州市 | `421300` | `[113.389853, 31.881282]` |
+| Enshitujiazumiaozu | 恩施土家族苗族自治州 | `422800` | `[109.458430, 30.258580]` |
+
+### Hunan
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Changsha | 长沙市 | `430100` | `[112.968047, 28.201916]` |
+| Zhuzhou | 株洲市 | `430200` | `[113.518984, 27.038386]` |
+| Xiangtan | 湘潭市 | `430300` | `[112.630667, 27.710102]` |
+| Hengyang | 衡阳市 | `430400` | `[112.494566, 26.789400]` |
+| Shaoyang | 邵阳市 | `430500` | `[110.682592, 26.814969]` |
+| Yueyang | 岳阳市 | `430600` | `[113.293357, 29.139309]` |
+| Changde | 常德市 | `430700` | `[111.720350, 29.268669]` |
+| Zhangjiajie | 张家界市 | `430800` | `[110.594452, 29.340487]` |
+| Yiyang | 益阳市 | `430900` | `[112.436681, 28.753184]` |
+| Chenzhou | 郴州市 | `431000` | `[113.182787, 25.868914]` |
+| Yongzhou | 永州市 | `431100` | `[111.886119, 25.755579]` |
+| Huaihua | 怀化市 | `431200` | `[109.997538, 27.454583]` |
+| Loudi | 娄底市 | `431300` | `[111.446553, 27.722806]` |
+| Xiangxitujiazumiaozu | 湘西土家族苗族自治州 | `433100` | `[109.765715, 28.680297]` |
+
+### Guangdong
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Guangzhou | 广州市 | `440100` | `[113.323064, 23.146927]` |
+| Shaoguan | 韶关市 | `440200` | `[113.583907, 24.704685]` |
+| Shenzhen | 深圳市 | `440300` | `[114.120177, 22.554316]` |
+| Zhuhai | 珠海市 | `440400` | `[113.239594, 22.147027]` |
+| Shantou | 汕头市 | `440500` | `[116.569814, 23.345789]` |
+| Foshan | 佛山市 | `440600` | `[112.997849, 23.109607]` |
+| Jiangmen | 江门市 | `440700` | `[112.610429, 22.281951]` |
+| Zhanjiang | 湛江市 | `440800` | `[109.958398, 21.071584]` |
+| Maoming | 茂名市 | `440900` | `[110.816793, 22.061330]` |
+| Zhaoqing | 肇庆市 | `441200` | `[112.138960, 23.584553]` |
+| Huizhou | 惠州市 | `441300` | `[114.338809, 23.253615]` |
+| Meizhou | 梅州市 | `441400` | `[116.144039, 24.158464]` |
+| Shanwei | 汕尾市 | `441500` | `[115.592674, 23.064556]` |
+| Heyuan | 河源市 | `441600` | `[114.913047, 23.982348]` |
+| Yangjiang | 阳江市 | `441700` | `[111.719010, 22.097788]` |
+| Qingyuan | 清远市 | `441800` | `[113.117116, 24.322557]` |
+| Dongguan | 东莞市 | `441900` | `[113.907922, 22.902004]` |
+| Zhongshan | 中山市 | `442000` | `[113.406456, 22.489764]` |
+| Chaozhou | 潮州市 | `445100` | `[116.770459, 23.831189]` |
+| Jieyang | 揭阳市 | `445200` | `[116.061792, 23.333064]` |
+| Yunfu | 云浮市 | `445300` | `[111.805184, 22.848442]` |
+
+### Guangxi
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Nanning | 南宁市 | `450100` | `[108.318099, 22.821934]` |
+| Liuzhou | 柳州市 | `450200` | `[109.313822, 24.981706]` |
+| Guilin | 桂林市 | `450300` | `[110.447348, 25.325252]` |
+| Wuzhou | 梧州市 | `450400` | `[111.035934, 23.508199]` |
+| Beihai | 北海市 | `450500` | `[109.307309, 21.661983]` |
+| Fangchenggang | 防城港市 | `450600` | `[107.906800, 21.936514]` |
+| Qinzhou | 钦州市 | `450700` | `[108.865683, 22.144989]` |
+| Guigang | 贵港市 | `450800` | `[110.078582, 23.350830]` |
+| Yulin | 玉林市 | `450900` | `[110.280983, 22.379534]` |
+| Baise | 百色市 | `451000` | `[106.644833, 23.980541]` |
+| Hezhou | 贺州市 | `451100` | `[111.514834, 24.402829]` |
+| Hechi | 河池市 | `451200` | `[107.834241, 24.584798]` |
+| Laibin | 来宾市 | `451300` | `[109.294374, 23.870390]` |
+| Chongzuo | 崇左市 | `451400` | `[107.309915, 22.475804]` |
+
+### Hainan
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Haikou | 海口市 | `460100` | `[110.426207, 19.807897]` |
+| Sanya | 三亚市 | `460200` | `[109.276125, 18.392095]` |
+| Sansha | 三沙市 | `460300` | `[114.270537, 7.744658]` |
+| Danzhou | 儋州市 | `460400` | `[109.365560, 19.547879]` |
+
+### Chongqing
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Chongqing | 重庆市 | `500000` | `[106.593036, 29.566923]` |
+
+### Sichuan
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Chengdu | 成都市 | `510100` | `[104.068074, 30.671946]` |
+| Zigong | 自贡市 | `510300` | `[104.636267, 29.283162]` |
+| Panzhihua | 攀枝花市 | `510400` | `[101.735897, 26.716091]` |
+| Luzhou | 泸州市 | `510500` | `[105.425845, 28.497429]` |
+| Deyang | 德阳市 | `510600` | `[104.403035, 31.113941]` |
+| Mianyang | 绵阳市 | `510700` | `[104.589207, 31.877147]` |
+| Guangyuan | 广元市 | `510800` | `[105.910832, 32.231834]` |
+| Suining | 遂宁市 | `510900` | `[105.469987, 30.670055]` |
+| Neijiang | 内江市 | `511000` | `[104.873010, 29.616436]` |
+| Leshan | 乐山市 | `511100` | `[103.562200, 29.175922]` |
+| Nanchong | 南充市 | `511300` | `[106.327772, 31.158077]` |
+| Meishan | 眉山市 | `511400` | `[104.098394, 29.883728]` |
+| Yibin | 宜宾市 | `511500` | `[104.761545, 28.556666]` |
+| Guangan | 广安市 | `511600` | `[106.599312, 30.430488]` |
+| Dazhou | 达州市 | `511700` | `[107.614891, 31.332355]` |
+| Yaan | 雅安市 | `511800` | `[102.682959, 29.896343]` |
+| Bazhong | 巴中市 | `511900` | `[107.034803, 31.995447]` |
+| Ziyang | 资阳市 | `512000` | `[104.999652, 30.154386]` |
+| Abazangzuqiangzu | 阿坝藏族羌族自治州 | `513200` | `[102.262222, 32.454947]` |
+| Ganzizangzu | 甘孜藏族自治州 | `513300` | `[100.368612, 31.088203]` |
+| Liangshanyizu | 凉山彝族自治州 | `513400` | `[102.090478, 27.676946]` |
+
+### Guizhou
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Guiyang | 贵阳市 | `520100` | `[106.718093, 26.581989]` |
+| Liupanshui | 六盘水市 | `520200` | `[104.762740, 26.124681]` |
+| Zunyi | 遵义市 | `520300` | `[106.829053, 28.181205]` |
+| Anshun | 安顺市 | `520400` | `[105.775811, 25.992846]` |
+| Bijie | 毕节市 | `520500` | `[105.033011, 27.070053]` |
+| Tongren | 铜仁市 | `520600` | `[108.549583, 28.110246]` |
+| Qianxinanbuyizumiaozu | 黔西南布依族苗族自治州 | `522300` | `[105.535485, 25.400485]` |
+| Qiandongnanmiaozudongzu | 黔东南苗族侗族自治州 | `522600` | `[108.413858, 26.418359]` |
+| Qiannanbuyizumiaozu | 黔南布依族苗族自治州 | `522700` | `[107.319778, 26.275351]` |
+
+### Yunnan
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Kunming | 昆明市 | `530100` | `[102.678029, 25.071926]` |
+| Qujing | 曲靖市 | `530300` | `[103.916240, 25.703321]` |
+| Yuxi | 玉溪市 | `530400` | `[102.234527, 24.136402]` |
+| Baoshan | 保山市 | `530500` | `[99.069886, 24.994107]` |
+| Zhaotong | 昭通市 | `530600` | `[104.290740, 27.604018]` |
+| Lijiang | 丽江市 | `530700` | `[100.643445, 26.957433]` |
+| Puer | 普洱市 | `530800` | `[100.940214, 23.426162]` |
+| Lincang | 临沧市 | `530900` | `[99.603636, 24.056423]` |
+| Chuxiongyizu | 楚雄彝族自治州 | `532300` | `[101.699182, 25.362840]` |
+| Honghehanizuyizu | 红河哈尼族彝族自治州 | `532500` | `[102.962974, 23.608341]` |
+| Wenshanzhuangzumiaozu | 文山壮族苗族自治州 | `532600` | `[104.859595, 23.579111]` |
+| Xishuangbannadaizu | 西双版纳傣族自治州 | `532800` | `[100.845460, 21.870910]` |
+| Dalibaizu | 大理白族自治州 | `532900` | `[99.916439, 25.682457]` |
+| Dehongdaizujingpozu | 德宏傣族景颇族自治州 | `533100` | `[98.015434, 24.596791]` |
+| Nujianglisuzu | 怒江傈僳族自治州 | `533300` | `[99.044283, 26.975745]` |
+| Diqingzangzu | 迪庆藏族自治州 | `533400` | `[99.429605, 28.049115]` |
+
+### Xizang
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Lasa | 拉萨市 | `540100` | `[91.100010, 29.645024]` |
+| Rikaze | 日喀则市 | `540200` | `[86.539569, 29.510862]` |
+| Changdu | 昌都市 | `540300` | `[97.320296, 30.514903]` |
+| Linzhi | 林芝市 | `540400` | `[95.126357, 29.115336]` |
+| Shannan | 山南市 | `540500` | `[92.131894, 28.340503]` |
+| Naqu | 那曲市 | `540600` | `[88.303086, 33.211962]` |
+| Ali | 阿里地区 | `542500` | `[82.620955, 32.767210]` |
+
+### Shaanxi
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Xian | 西安市 | `610100` | `[108.893050, 34.276971]` |
+| Tongchuan | 铜川市 | `610200` | `[108.989701, 35.193795]` |
+| Baoji | 宝鸡市 | `610300` | `[107.366756, 34.342997]` |
+| Xianyang | 咸阳市 | `610400` | `[108.283524, 34.872071]` |
+| Weinan | 渭南市 | `610500` | `[109.766669, 35.037722]` |
+| Yanan | 延安市 | `610600` | `[109.555187, 36.422028]` |
+| Hanzhong | 汉中市 | `610700` | `[107.024662, 33.014719]` |
+| Yulin | 榆林市 | `610800` | `[109.725113, 38.201954]` |
+| Ankang | 安康市 | `610900` | `[109.136279, 32.774623]` |
+| Shangluo | 商洛市 | `611000` | `[109.865039, 33.764040]` |
+
+### Gansu
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Lanzhou | 兰州市 | `620100` | `[103.790054, 36.057974]` |
+| Jiayuguan | 嘉峪关市 | `620200` | `[98.244477, 39.825638]` |
+| Jinchang | 金昌市 | `620300` | `[102.040862, 38.504513]` |
+| Baiyin | 白银市 | `620400` | `[104.675775, 36.522178]` |
+| Tianshui | 天水市 | `620500` | `[105.531186, 34.626415]` |
+| Wuwei | 武威市 | `620600` | `[102.822223, 38.107306]` |
+| Zhangye | 张掖市 | `620700` | `[100.372072, 38.756802]` |
+| Pingliang | 平凉市 | `620800` | `[107.105555, 35.315334]` |
+| Jiuquan | 酒泉市 | `620900` | `[96.545673, 40.479971]` |
+| Qingyang | 庆阳市 | `621000` | `[107.763794, 36.197935]` |
+| Dingxi | 定西市 | `621100` | `[104.565384, 35.085523]` |
+| Longnan | 陇南市 | `621200` | `[105.240077, 33.565277]` |
+| Linxiahuizu | 临夏回族自治州 | `622900` | `[103.298655, 35.561748]` |
+| Gannanzangzu | 甘南藏族自治州 | `623000` | `[102.989167, 34.347757]` |
+
+### Qinghai
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Xining | 西宁市 | `630100` | `[101.768059, 36.621945]` |
+| Haidong | 海东市 | `630200` | `[102.367530, 36.302502]` |
+| Haibeizangzu | 海北藏族自治州 | `632200` | `[100.248886, 37.918395]` |
+| Huangnanzangzu | 黄南藏族自治州 | `632300` | `[101.507407, 35.126486]` |
+| Hainanzangzu | 海南藏族自治州 | `632500` | `[100.417835, 35.907163]` |
+| Guoluozangzu | 果洛藏族自治州 | `632600` | `[99.631706, 34.073489]` |
+| Yushuzangzu | 玉树藏族自治州 | `632700` | `[95.175709, 33.940874]` |
+| Haiximengguzuzangzu | 海西蒙古族藏族自治州 | `632800` | `[95.310189, 37.234386]` |
+
+### Ningxia
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Yinchuan | 银川市 | `640100` | `[106.271092, 38.469920]` |
+| Shizuishan | 石嘴山市 | `640200` | `[106.515951, 38.993211]` |
+| Wuzhong | 吴忠市 | `640300` | `[106.573836, 37.421536]` |
+| Guyuan | 固原市 | `640400` | `[106.102094, 35.879239]` |
+| Zhongwei | 中卫市 | `640500` | `[105.483542, 36.930685]` |
+
+### Xinjiang
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Urumqi | 乌鲁木齐市 | `650100` | `[87.573060, 43.806958]` |
+| Kelamayi | 克拉玛依市 | `650200` | `[85.088660, 45.481465]` |
+| Tulufan | 吐鲁番市 | `650400` | `[89.790757, 42.399507]` |
+| Hami | 哈密市 | `650500` | `[93.811848, 42.984468]` |
+| Changjihuizu | 昌吉回族自治州 | `652300` | `[89.574627, 44.449436]` |
+| Boertalamenggu | 博尔塔拉蒙古自治州 | `652700` | `[83.005294, 44.694180]` |
+| Bayinguolengmenggu | 巴音郭楞蒙古自治州 | `652800` | `[88.112327, 39.608218]` |
+| Akesu | 阿克苏地区 | `652900` | `[81.425393, 41.055487]` |
+| Kezilesukeerkezi | 克孜勒苏柯尔克孜自治州 | `653000` | `[74.630984, 39.531139]` |
+| Kashi | 喀什地区 | `653100` | `[77.199317, 37.853746]` |
+| Hetian | 和田地区 | `653200` | `[80.731796, 36.977448]` |
+| Yilihasake | 伊犁哈萨克自治州 | `654000` | `[82.806547, 43.537584]` |
+| Tacheng | 塔城地区 | `654200` | `[86.290287, 45.353975]` |
+| Aletai | 阿勒泰地区 | `654300` | `[88.852278, 47.091761]` |
+
+### Taiwan
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Lienchiang County | 連江縣 | `09007` | `[119.949166, 26.156761]` |
+| Kinmen County | 金門縣 | `09020` | `[118.381556, 24.459553]` |
+| Yilan County | 宜蘭縣 | `10002` | `[121.647054, 24.649886]` |
+| Hsinchu County | 新竹縣 | `10004` | `[121.149500, 24.687108]` |
+| Miaoli County | 苗栗縣 | `10005` | `[120.873411, 24.514997]` |
+| Changhua County | 彰化縣 | `10007` | `[120.475768, 23.996958]` |
+| Nantou County | 南投縣 | `10008` | `[120.932945, 23.840708]` |
+| Yunlin County | 雲林縣 | `10009` | `[120.393375, 23.685520]` |
+| Chiayi County | 嘉義縣 | `10010` | `[120.509397, 23.425243]` |
+| Pingtung County | 屏東縣 | `10013` | `[120.653898, 22.390214]` |
+| Taitung County | 台東縣 | `10014` | `[121.026642, 22.836604]` |
+| Hualien County | 花蓮縣 | `10015` | `[121.395376, 23.734087]` |
+| Penghu County | 澎湖縣 | `10016` | `[119.615885, 23.592588]` |
+| Keelung City | 基隆市 | `10017` | `[121.707557, 25.114653]` |
+| Hsinchu City | 新竹市 | `10018` | `[120.959499, 24.783524]` |
+| Chiayi City | 嘉義市 | `10020` | `[120.451044, 23.479217]` |
+| Taipei City | 台北市 | `63000` | `[121.564442, 25.085665]` |
+| Kaohsiung City | 高雄市 | `64000` | `[120.635284, 22.970586]` |
+| New Taipei City | 新北市 | `65000` | `[121.771813, 24.986842]` |
+| Taichung City | 台中市 | `66000` | `[120.817539, 24.220028]` |
+| Tainan City | 台南市 | `67000` | `[120.333683, 23.150121]` |
+| Taoyuan City | 桃園市 | `68000` | `[121.256591, 24.854751]` |
+
+### Hong Kong
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Hong Kong | 香港特别行政区 | `810000` | `[114.060128, 22.411863]` |
+
+### Macao
+
+| City or area | Original name | Administrative code | Coordinates |
+| --- | --- | --- | --- |
+| Macao | 澳门特别行政区 | `820000` | `[113.566730, 22.139629]` |</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#use-the-coordinates">Use the coordinates</a><a href="#sources">Sources</a><a href="#coordinates-by-region">Coordinates by region</a><a href="#beijing" class="docs-toc-nested">Beijing</a><a href="#tianjin" class="docs-toc-nested">Tianjin</a><a href="#hebei" class="docs-toc-nested">Hebei</a><a href="#shanxi" class="docs-toc-nested">Shanxi</a><a href="#inner-mongolia" class="docs-toc-nested">Inner Mongolia</a><a href="#liaoning" class="docs-toc-nested">Liaoning</a><a href="#jilin" class="docs-toc-nested">Jilin</a><a href="#heilongjiang" class="docs-toc-nested">Heilongjiang</a><a href="#shanghai" class="docs-toc-nested">Shanghai</a><a href="#jiangsu" class="docs-toc-nested">Jiangsu</a><a href="#zhejiang" class="docs-toc-nested">Zhejiang</a><a href="#anhui" class="docs-toc-nested">Anhui</a><a href="#fujian" class="docs-toc-nested">Fujian</a><a href="#jiangxi" class="docs-toc-nested">Jiangxi</a><a href="#shandong" class="docs-toc-nested">Shandong</a><a href="#henan" class="docs-toc-nested">Henan</a><a href="#hubei" class="docs-toc-nested">Hubei</a><a href="#hunan" class="docs-toc-nested">Hunan</a><a href="#guangdong" class="docs-toc-nested">Guangdong</a><a href="#guangxi" class="docs-toc-nested">Guangxi</a><a href="#hainan" class="docs-toc-nested">Hainan</a><a href="#chongqing" class="docs-toc-nested">Chongqing</a><a href="#sichuan" class="docs-toc-nested">Sichuan</a><a href="#guizhou" class="docs-toc-nested">Guizhou</a><a href="#yunnan" class="docs-toc-nested">Yunnan</a><a href="#xizang" class="docs-toc-nested">Xizang</a><a href="#shaanxi" class="docs-toc-nested">Shaanxi</a><a href="#gansu" class="docs-toc-nested">Gansu</a><a href="#qinghai" class="docs-toc-nested">Qinghai</a><a href="#ningxia" class="docs-toc-nested">Ningxia</a><a href="#xinjiang" class="docs-toc-nested">Xinjiang</a><a href="#taiwan" class="docs-toc-nested">Taiwan</a><a href="#hong-kong" class="docs-toc-nested">Hong Kong</a><a href="#macao" class="docs-toc-nested">Macao</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

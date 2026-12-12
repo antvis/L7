@@ -16,6 +16,8 @@
   <url><loc>https://l7.antv.vision/documentation/basemaps/providers/</loc></url>
   <url><loc>https://l7.antv.vision/documentation/components/</loc></url>
   <url><loc>https://l7.antv.vision/documentation/data/</loc></url>
+  <url><loc>https://l7.antv.vision/documentation/data/china-administrative-geojson/</loc></url>
+  <url><loc>https://l7.antv.vision/documentation/data/china-city-coordinates/</loc></url>
   <url><loc>https://l7.antv.vision/documentation/data/formats/</loc></url>
   <url><loc>https://l7.antv.vision/documentation/faq/</loc></url>
   <url><loc>https://l7.antv.vision/documentation/frameworks/</loc></url>
@@ -188,6 +190,8 @@
   <url><loc>https://l7.antv.vision/zh/documentation/basemaps/providers/</loc></url>
   <url><loc>https://l7.antv.vision/zh/documentation/components/</loc></url>
   <url><loc>https://l7.antv.vision/zh/documentation/data/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/documentation/data/china-administrative-geojson/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/documentation/data/china-city-coordinates/</loc></url>
   <url><loc>https://l7.antv.vision/zh/documentation/data/formats/</loc></url>
   <url><loc>https://l7.antv.vision/zh/documentation/faq/</loc></url>
   <url><loc>https://l7.antv.vision/zh/documentation/frameworks/</loc></url>

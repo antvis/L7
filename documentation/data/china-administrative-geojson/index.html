@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>China administrative boundary GeoJSON · L7 3.0 Docs</title>
+  <meta name="description" content="Province-level boundaries can provide geographic context for a nationwide thematic map of China. Valid GeoJSON only means the file can be read. It does not establish permission to use the boundaries or approval to publish the resulting map.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/data/china-administrative-geojson/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/data/china-administrative-geojson/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/data/china-administrative-geojson/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/data/china-administrative-geojson/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="China administrative boundary GeoJSON · L7 3.0 Docs">
+  <meta property="og:description" content="Province-level boundaries can provide geographic context for a nationwide thematic map of China. Valid GeoJSON only means the file can be read. It does not establish permission to use the boundaries or approval to publish the resulting map.">
+  <meta property="og:url" content="https://l7.antv.vision/documentation/data/china-administrative-geojson/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/globe.webp">
+  <meta property="og:image:alt" content="Interactive globe rendered with AntV L7">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="China administrative boundary GeoJSON · L7 3.0 Docs">
+  <meta name="twitter:description" content="Province-level boundaries can provide geographic context for a nationwide thematic map of China. Valid GeoJSON only means the file can be read. It does not establish permission to use the boundaries or approval to publish the resulting map.">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/globe.webp">
+  <meta name="twitter:image:alt" content="Interactive globe rendered with AntV L7">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"China administrative boundary GeoJSON","item":"https://l7.antv.vision/documentation/data/china-administrative-geojson/"}]}</script>
+  <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
+  <script type="module" crossorigin src="/assets/docs-HEV99pEN.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-NVn8VFzK.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/data/china-administrative-geojson/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/api/">API</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a><a href="/documentation/data/china-administrative-geojson/" aria-current="page">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">GeoJSON and tabular data</a><a href="/documentation/data/formats/">Data formats</a><a href="/documentation/data/china-administrative-geojson/" aria-current="page">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Built-in views and basemaps</a><a href="/documentation/basemaps/providers/">Basemap providers</a><a href="/documentation/basemaps/camera/">Camera and coordinate conversion</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer catalog</a><a href="/documentation/layers/style/">Data-driven styling</a><a href="/documentation/layers/vector/">Vector layers and labels</a><a href="/documentation/layers/aggregation/">Spatial aggregation</a><a href="/documentation/layers/imagery/">Imagery and tiles</a><a href="/documentation/layers/3d/">3D layers</a><a href="/documentation/layers/animation/">Trips and wind</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Map components</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a></div><div class="docs-nav-group"><p>API reference</p><a href="/api/">API reference</a><a href="/api/map/">Map</a><a href="/api/layers/">Layer API</a><a href="/api/layer-types/">Layer configurations</a><a href="/api/components/">Component API</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Data</div>
+        <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+      </div>
+      <h1>China administrative boundary GeoJSON</h1>
+      <p class="docs-description">Province-level boundaries can provide geographic context for a nationwide thematic map of China. Valid GeoJSON only means the file can be read. It does not establish permission to use the boundaries or approval to publish the resulting map.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#choose-a-data-source">Choose a data source</a><a href="#checks-before-public-display">Checks before public display</a><a href="#overlay-boundaries-and-columns">Overlay boundaries and columns</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="choose-a-data-source"><a class="docs-heading-link" href="#choose-a-data-source">Choose a data source</a></h2><p>The Ministry of Natural Resources&#39; <a href="https://bzdt.ch.mnr.gov.cn/">Standard Map Service</a> provides standard maps for checking territorial coverage and map representation. A standard map is not an administrative boundary GeoJSON dataset, and its map review number does not automatically apply to a map you convert, redraw, or overlay with thematic data.</p>
+<p>For interactive boundary polygons, obtain data from a source that documents its provenance, version, coordinate reference system, and permitted uses. A free download does not imply permission to redistribute. L7 does not supply a nationwide administrative boundary GeoJSON file or review maps published by applications. If you only need geographic context, you can also use a <a href="/documentation/basemaps/providers/">Tianditu or AMap basemap</a> under its service terms and retain the required attribution and map review number.</p>
+<h2 id="checks-before-public-display"><a class="docs-heading-link" href="#checks-before-public-display">Checks before public display</a></h2><ul>
+<li><strong>Map representation.</strong> Check the final view against the Ministry of Natural Resources&#39; <a href="https://www.tianshui.gov.cn/zrzy/info/1812/431372.htm">Specifications for the Representation of Public Map Content</a>. A whole-country map of China must depict the full territory. Check features such as national and province-level boundaries, Taiwan Island, and the South China Sea islands against the applicable provisions. After simplifying, cropping, masking, or overlaying layers, check that required content remains present and legible. Do not show content that is legally prohibited from public disclosure.</li>
+<li><strong>Map review and review number.</strong> Consult the <a href="https://xzfg.moj.gov.cn/front/law/detail?LawID=421">Regulations on Map Management</a> and the <a href="https://xxgk.guannan.gov.cn/news/show-37160.html">Provisions on the Administration of Map Review</a> to determine whether the final map and its intended publication require review. When review is required, complete it before public release. Using an approved public-interest map supplied by a natural resources authority as-is is different from publishing an edited map. Display the review number as required, and do not reuse a source map&#39;s or basemap&#39;s number for a separate thematic map.</li>
+<li><strong>Data and basemap permissions.</strong> Check whether each source permits public display, modification, caching, and redistribution, and retain the required attribution. Confirm that redistribution is allowed before placing a file in a public repository or serving it as a public site asset.</li>
+</ul>
+<h2 id="overlay-boundaries-and-columns"><a class="docs-heading-link" href="#overlay-boundaries-and-columns">Overlay boundaries and columns</a></h2><p>In a <a href="/documentation/basemaps/"><code>none</code> view</a>, use <code>polygon</code> for the administrative areas and <code>column</code> for the observation points. Supply the boundaries as a <code>FeatureCollection</code> of <code>Polygon</code> or <code>MultiPolygon</code> features and the observations as point features with a <code>height</code> property for the column top elevation in meters. Both inputs use WGS84 <code>[longitude, latitude]</code> coordinates.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, center: [</span><span style="color:#005CC5">105</span><span style="color:#24292E">, </span><span style="color:#005CC5">34</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">3</span><span style="color:#24292E">, pitch: </span><span style="color:#005CC5">40</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'administrative-reference'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'polygon'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/data/province-boundaries.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#e9edf2'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  stroke: </span><span style="color:#032F62">'#72859a'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  strokeWidth: </span><span style="color:#005CC5">1</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'columns'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'column'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/data/observations.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  elevation: { field: </span><span style="color:#032F62">'height'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  radius: </span><span style="color:#005CC5">18000</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><strong>Example data sources (both URLs are placeholders):</strong></p>
+<ul>
+<li><code>/data/province-boundaries.geojson</code>: available from <a href="https://cloudcenter.tianditu.gov.cn/administrativeDivision/">Tianditu&#39;s Administrative Area Visualization service</a>. Select China (<code>中国</code>) and province level (<code>省</code>), then download the <code>GeoJSON</code> format. Check the coordinate reference system and terms of use before loading the file. The download contains province-level boundaries, not an approved nationwide thematic map.</li>
+<li><code>/data/observations.geojson</code>: data prepared from your application&#39;s own observation locations and values. L7 does not include either file with this example.</li>
+</ul>
+<p>This code shows how to compose the layers. It is not a nationwide map template ready for public release. See <a href="/documentation/data/">GeoJSON and tabular data</a> for input requirements and <a href="/documentation/layers/3d/">3D layers</a> for column styling.</p>
+</article>
+      <div class="docs-page-meta"><a href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/data-china-administrative-geojson.md">Edit this page on GitHub <span aria-hidden="true">↗</span></a></div>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/data/formats/"><span>Previous</span><strong>Data formats</strong></a><a href="/documentation/data/china-city-coordinates/" class="docs-next"><span>Next</span><strong>China city coordinates (sample data)</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># China administrative boundary GeoJSON
+
+Province-level boundaries can provide geographic context for a nationwide thematic map of China. Valid GeoJSON only means the file can be read. It does not establish permission to use the boundaries or approval to publish the resulting map.
+
+## Choose a data source
+
+The Ministry of Natural Resources&#39; [Standard Map Service](https://bzdt.ch.mnr.gov.cn/) provides standard maps for checking territorial coverage and map representation. A standard map is not an administrative boundary GeoJSON dataset, and its map review number does not automatically apply to a map you convert, redraw, or overlay with thematic data.
+
+For interactive boundary polygons, obtain data from a source that documents its provenance, version, coordinate reference system, and permitted uses. A free download does not imply permission to redistribute. L7 does not supply a nationwide administrative boundary GeoJSON file or review maps published by applications. If you only need geographic context, you can also use a [Tianditu or AMap basemap](/documentation/basemaps/providers/) under its service terms and retain the required attribution and map review number.
+
+## Checks before public display
+
+- **Map representation.** Check the final view against the Ministry of Natural Resources&#39; [Specifications for the Representation of Public Map Content](https://www.tianshui.gov.cn/zrzy/info/1812/431372.htm). A whole-country map of China must depict the full territory. Check features such as national and province-level boundaries, Taiwan Island, and the South China Sea islands against the applicable provisions. After simplifying, cropping, masking, or overlaying layers, check that required content remains present and legible. Do not show content that is legally prohibited from public disclosure.
+- **Map review and review number.** Consult the [Regulations on Map Management](https://xzfg.moj.gov.cn/front/law/detail?LawID=421) and the [Provisions on the Administration of Map Review](https://xxgk.guannan.gov.cn/news/show-37160.html) to determine whether the final map and its intended publication require review. When review is required, complete it before public release. Using an approved public-interest map supplied by a natural resources authority as-is is different from publishing an edited map. Display the review number as required, and do not reuse a source map&#39;s or basemap&#39;s number for a separate thematic map.
+- **Data and basemap permissions.** Check whether each source permits public display, modification, caching, and redistribution, and retain the required attribution. Confirm that redistribution is allowed before placing a file in a public repository or serving it as a public site asset.
+
+## Overlay boundaries and columns
+
+In a [`none` view](/documentation/basemaps/), use `polygon` for the administrative areas and `column` for the observation points. Supply the boundaries as a `FeatureCollection` of `Polygon` or `MultiPolygon` features and the observations as point features with a `height` property for the column top elevation in meters. Both inputs use WGS84 `[longitude, latitude]` coordinates.
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: { type: &#39;none&#39;, center: [105, 34], zoom: 3, pitch: 40 },
+});
+
+await map.addLayer({
+  id: &#39;administrative-reference&#39;,
+  type: &#39;polygon&#39;,
+  data: &#39;/data/province-boundaries.geojson&#39;,
+  fill: &#39;#e9edf2&#39;,
+  stroke: &#39;#72859a&#39;,
+  strokeWidth: 1,
+});
+
+await map.addLayer({
+  id: &#39;columns&#39;,
+  type: &#39;column&#39;,
+  data: &#39;/data/observations.geojson&#39;,
+  elevation: { field: &#39;height&#39; },
+  radius: 18000,
+  fill: &#39;#1677ff&#39;,
+});
+```
+
+**Example data sources (both URLs are placeholders):**
+
+- `/data/province-boundaries.geojson`: available from [Tianditu&#39;s Administrative Area Visualization service](https://cloudcenter.tianditu.gov.cn/administrativeDivision/). Select China (`中国`) and province level (`省`), then download the `GeoJSON` format. Check the coordinate reference system and terms of use before loading the file. The download contains province-level boundaries, not an approved nationwide thematic map.
+- `/data/observations.geojson`: data prepared from your application&#39;s own observation locations and values. L7 does not include either file with this example.
+
+This code shows how to compose the layers. It is not a nationwide map template ready for public release. See [GeoJSON and tabular data](/documentation/data/) for input requirements and [3D layers](/documentation/layers/3d/) for column styling.</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#choose-a-data-source">Choose a data source</a><a href="#checks-before-public-display">Checks before public display</a><a href="#overlay-boundaries-and-columns">Overlay boundaries and columns</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

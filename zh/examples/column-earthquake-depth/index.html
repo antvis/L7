@@ -28,10 +28,10 @@
   <meta name="twitter:image:alt" content="阿拉斯加地震深度柱">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"示例","item":"https://l7.antv.vision/zh/examples/"},{"@type":"ListItem","position":3,"name":"阿拉斯加地震深度柱","item":"https://l7.antv.vision/zh/examples/column-earthquake-depth/"}]}</script>
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
-  <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
-  <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
+  <script type="module" crossorigin src="/assets/preload-helper-DoTW1_Or.js"></script>
+  <script type="module" crossorigin src="/assets/shell-_4khto5Q.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-LGwYfb50.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/preload-helper-DKK49osA.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
   <script>window.dataLayer = window.dataLayer || [];
@@ -343,8 +343,8 @@ await map.addLayer({
     ...data,
     features: data.features.filter(({ properties }) =&gt; properties.magnitude &gt;= 2.5),
   },
-  heightMeters: ({ properties }) =&gt; Math.max(0, properties.depth) * 1400,
-  halfWidthMeters: 1800,
+  elevation: ({ properties }) =&gt; Math.max(0, properties.depth) * 1400,
+  radius: 1800,
   fill: { field: &#39;magnitude&#39;, scale: { type: &#39;linear&#39;, range: [&#39;#5e87d7&#39;, &#39;#ef8a80&#39;] } },
 });
 </code></pre>

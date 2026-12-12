@@ -28,10 +28,10 @@
   <meta name="twitter:image:alt" content="纽约建筑高度柱图">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"示例","item":"https://l7.antv.vision/zh/examples/"},{"@type":"ListItem","position":3,"name":"纽约建筑高度柱图","item":"https://l7.antv.vision/zh/examples/column-building-heights/"}]}</script>
   <script type="module" crossorigin src="/assets/header-C6gmSd1x.js"></script>
-  <script type="module" crossorigin src="/assets/preload-helper-BnwrxaLI.js"></script>
-  <script type="module" crossorigin src="/assets/shell-CnbE7zei.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-BF26LGuR.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/preload-helper-DqOury4E.css">
+  <script type="module" crossorigin src="/assets/preload-helper-DoTW1_Or.js"></script>
+  <script type="module" crossorigin src="/assets/shell-_4khto5Q.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-LGwYfb50.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/preload-helper-DKK49osA.css">
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
   <script>window.dataLayer = window.dataLayer || [];
@@ -349,8 +349,8 @@ await map.addLayer({
   id: &#39;column&#39;,
   type: &#39;column&#39;,
   data: { type: &#39;FeatureCollection&#39;, features },
-  heightMeters: { field: &#39;height&#39; },
-  halfWidthMeters: 12,
+  elevation: { field: &#39;height&#39; },
+  radius: 12,
   fill: { field: &#39;height&#39;, scale: { type: &#39;linear&#39;, range: [&#39;#2d769e&#39;, &#39;#a4f5dc&#39;] } },
 });
 </code></pre>
