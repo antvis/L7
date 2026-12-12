@@ -26,10 +26,10 @@ const map = new Map({
 });
 
 await map.addLayer({
-  id: 'states', type: 'polygon', data: states, getFillColor: '#e8b66d', opacity: 0.72, zIndex: 1,
+  id: 'states', type: 'polygon', data: states, fill: '#e8b66d', opacity: 0.72, zIndex: 1,
 });
 await map.addLayer({
-  id: 'lakes', type: 'polygon', data: '/example-data/great-lakes.geojson', getFillColor: '#368ca6',
+  id: 'lakes', type: 'polygon', data: '/example-data/great-lakes.geojson', fill: '#368ca6',
   zIndex: 2, minVisibleZoom: 5,
 });
 

@@ -25,7 +25,7 @@ await map.addLayer({
   id: 'us-states',
   type: 'polygon',
   data: states,
-  getFillColor: '#39c0d8',
+  fill: '#39c0d8',
   opacity: 0.28,
 });
 
@@ -39,15 +39,15 @@ await map.addLayer({
       geometry: { type: 'MultiLineString', coordinates: geometry.coordinates.flat() },
     })),
   },
-  getColor: '#b5eff6',
-  getWidth: 1,
+  stroke: '#b5eff6',
+  strokeWidth: 1,
 });
 
 await map.addLayer({
   id: 'lakes',
   type: 'polygon',
   data: '/example-data/great-lakes.geojson',
-  getFillColor: '#52e5f7',
+  fill: '#52e5f7',
   opacity: 0.32,
 });
 
@@ -55,10 +55,10 @@ await map.addLayer({
   id: 'cities',
   type: 'mvt',
   data: '/example-data/world.pbf' + '#{z}/{x}/{y}',
-  maxZoom: 0,
+  maxTileZoom: 0,
   sourceLayer: 'cities',
-  getPointRadius: 2,
-  getPointColor: '#a8d9ed',
+  pointRadius: 2,
+  pointFill: '#a8d9ed',
 });
 
 await map.addLayer({
@@ -68,8 +68,8 @@ await map.addLayer({
     type: 'FeatureCollection',
     features: [{ type: 'Feature', geometry: { type: 'LineString', coordinates: route } }],
   },
-  getColor: '#ffd34d',
-  getWidth: 4,
+  stroke: '#ffd34d',
+  strokeWidth: 4,
 });
 
 await map.addLayer({
@@ -81,10 +81,10 @@ await map.addLayer({
       type: 'Feature', geometry: { type: 'Point', coordinates },
     })),
   },
-  getRadius: 4,
-  getFillColor: '#fff5df',
-  getStrokeColor: '#143c4b',
-  getStrokeWidth: 0.8,
+  radius: 4,
+  fill: '#fff5df',
+  stroke: '#143c4b',
+  strokeWidth: 0.8,
 });
 
 let flight = 0;

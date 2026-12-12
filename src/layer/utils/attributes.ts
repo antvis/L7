@@ -62,7 +62,7 @@ export interface ThresholdScaleSpec<T> extends ScaleBase<T> {
 
 export interface OrdinalScaleSpec<T> extends ScaleBase<T> {
   type: 'ordinal';
-  domain?: Array<string | number>;
+  domain?: Array<string | number | boolean>;
   range: T[];
   clamp?: never;
 }
@@ -202,7 +202,7 @@ function interpolateRange<T>(range: T[], t: number): T {
 
 function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
   const scale = channel.scale;
-  if (!scale || (scale.type ?? 'identity') === 'identity') {
+  if (!scale || scale.type == null || scale.type === 'identity') {
     if (scale?.domain || scale?.range) {
       throw new Error('[l7] identity 比例尺不接受 domain/range；请显式设置 scale.type');
     }
@@ -211,31 +211,30 @@ function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
     );
   }
 
-  const type = scale.type ?? 'identity';
+  const type = scale.type;
   const range = scale.range;
   if (!range || range.length === 0) throw new Error(`[l7] ${type} 比例尺需要非空 range`);
 
   if (type === 'ordinal') {
     const domain =
       scale.domain ??
-      ([...new Set(raw.filter((value) => value !== null && value !== undefined))] as Array<
-        string | number
-      >);
+      [...new Set(raw.filter((value) => value !== null && value !== undefined))];
     if (
       domain.some(
         (value) =>
-          (typeof value !== 'string' && typeof value !== 'number') ||
-          (typeof value === 'number' && !Number.isFinite(value)),
+          typeof value !== 'string' &&
+          typeof value !== 'boolean' &&
+          !(typeof value === 'number' && Number.isFinite(value)),
       )
     ) {
-      throw new Error('[l7] ordinal 比例尺 domain 只能包含字符串或有限数字');
+      throw new Error('[l7] ordinal 比例尺 domain 只能包含字符串、有限数字或布尔值');
     }
     if (new Set(domain).size !== domain.length) {
       throw new Error('[l7] ordinal 比例尺 domain 不能包含重复值');
     }
-    const indexes = new Map(domain.map((value, index) => [value, index]));
+    const indexes = new Map<unknown, number>(domain.map((value, index) => [value, index]));
     return raw.map((value) => {
-      const index = indexes.get(value as string | number);
+      const index = indexes.get(value);
       if (index === undefined) return fallbackValue(channel);
       return range[index % range.length];
     });

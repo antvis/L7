@@ -19,7 +19,7 @@ describe.sequential('rendered pixels', () => {
       const bytes = await map.evaluate(async (map) => {
         map.getContainer().style.backgroundColor = '#fff';
         await map.addLayer({
-          id: 'point', type: 'point', getRadius: 10, getFillColor: '#ff0000',
+          id: 'point', type: 'point', radius: 10, fill: '#ff0000',
           data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Point', coordinates: [0, 0] } }] },
         });
         const image = await map.exportImage();
@@ -52,24 +52,24 @@ describe.sequential('rendered pixels', () => {
         });
         const collection = (features: ReturnType<typeof point>[]) => ({ type: 'FeatureCollection' as const, features });
         const icon = {
-          type: 'icon' as const, iconAtlas, getSize: 20, pickable: true,
+          type: 'icon' as const, iconAtlasUrl: iconAtlas, height: 20, pickable: true,
           iconMapping: { pin: { x: 0, y: 0, width: 60, height: 20, anchorX: 0, anchorY: 10 } },
         };
         await map.addLayer({ ...icon, id: 'wide-icon', data: collection([point(80, 60)]) });
         await map.addLayer({ id: 'long-label', type: 'text', data: collection([point(210, 70)]),
-          getText: 'LONG LABEL', getSize: 20, pickable: true });
+          text: 'LONG LABEL', fontSize: 20, pickable: true });
         await map.addLayer({ id: 'multiline-label', type: 'text', data: collection([point(210, 140)]),
-          getText: 'ABCD\nEFGH', getSize: 20, pickable: true });
+          text: 'ABCD\nEFGH', fontSize: 20, pickable: true });
         await map.addLayer({ id: 'wrapped-label', type: 'text', data: collection([point(325, 78)]),
-          getText: 'ABCD EFGH', getSize: 20, maxWidth: 65, pickable: true });
+          text: 'ABCD EFGH', fontSize: 20, wrapWidth: 65, pickable: true });
         await map.addLayer({ id: 'candidates', type: 'text', data: collection([point(260, 155, 'first'), point(256, 151, 'second')]),
-          getText: 'NAME', getAnchor: [0, 0], anchorCandidates: [[1, 1]], getSize: 20, pickable: true,
-          getColor: (_, index) => index ? '#ff0000' : '#333333' });
+          text: 'NAME', anchor: [0, 0], anchorCandidates: [[1, 1]], fontSize: 20, pickable: true,
+          fill: (_, index) => index ? '#ff0000' : '#333333' });
         const places = collection([point(95, 207, 'high'), point(105, 207, 'low')]);
         const getPriority = (_: unknown, index: number) => 1 - index;
-        await map.addLayer({ ...icon, id: 'pins', data: places, collisionGroup: 'places', getPriority });
+        await map.addLayer({ ...icon, id: 'pins', data: places, collisionGroup: 'places', collisionPriority: getPriority });
         await map.addLayer({ id: 'names', type: 'text', data: places, collisionGroup: 'places',
-          getText: 'NAME', getAnchor: [0, 0], getOffset: [1, 15], getSize: 18, pickable: true, getPriority });
+          text: 'NAME', anchor: [0, 0], offset: [1, 15], fontSize: 18, pickable: true, collisionPriority: getPriority });
         await new Promise(requestAnimationFrame);
         await new Promise(requestAnimationFrame);
         const hit = (x: number, y: number) => map.pick([x, y]);
@@ -111,14 +111,14 @@ describe.sequential('rendered pixels', () => {
         const data = (points: [number, number][]) => ({ type: 'FeatureCollection' as const, features: [{
           id: 'route', geometry: { type: 'MultiLineString' as const, coordinates: [points.map((point) => map.unproject(point)!)] },
         }] });
-        await map.addLayer({ id: 'square', type: 'line', lineCap: 'square', lineJoin: 'bevel', getWidth: 20,
-          getColor: '#ff0000', pickable: true, data: data([[50, 100], [110, 100], [110, 40]]) });
-        await map.addLayer({ id: 'round', type: 'line', lineCap: 'round', lineJoin: 'round', getWidth: 20,
-          getColor: '#ff0000', pickable: true, data: data([[50, 200], [110, 200], [110, 140]]) });
-        await map.addLayer({ id: 'route-label', type: 'text', placement: 'line', collision: true, getText: 'CURVED STREET',
-          getSize: 20, getColor: '#008000', pickable: true, data: data([[365, 180], [275, 175], [185, 230]]) });
-        await map.addLayer({ id: 'short-label', type: 'text', placement: 'line', getText: 'TOO LONG',
-          getSize: 24, getColor: '#ff00ff', pickable: true, data: data([[290, 80], [300, 80]]) });
+        await map.addLayer({ id: 'square', type: 'line', strokeLinecap: 'square', strokeLinejoin: 'bevel', strokeWidth: 20,
+          stroke: '#ff0000', pickable: true, data: data([[50, 100], [110, 100], [110, 40]]) });
+        await map.addLayer({ id: 'round', type: 'line', strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: 20,
+          stroke: '#ff0000', pickable: true, data: data([[50, 200], [110, 200], [110, 140]]) });
+        await map.addLayer({ id: 'route-label', type: 'text', placement: 'line', collision: true, text: 'CURVED STREET',
+          fontSize: 20, fill: '#008000', pickable: true, data: data([[365, 180], [275, 175], [185, 230]]) });
+        await map.addLayer({ id: 'short-label', type: 'text', placement: 'line', text: 'TOO LONG',
+          fontSize: 24, fill: '#ff00ff', pickable: true, data: data([[290, 80], [300, 80]]) });
         await new Promise(requestAnimationFrame);
         await new Promise(requestAnimationFrame);
         const hit = (x: number, y: number) => map.pick([x, y])?.layer.id ?? null;
@@ -159,20 +159,20 @@ describe.sequential('rendered pixels', () => {
       const fillPattern = `data:image/png;base64,${PNG.sync.write(pattern).toString('base64')}`;
       await map.evaluate(async (map, fillPattern) => {
         const point = (x: number, y: number) => map.unproject([x, y])!;
-        await map.addLayer({ id: 'shapes', type: 'point', shape: 'square', getRadius: 14, getFillColor: '#ff0000',
+        await map.addLayer({ id: 'shapes', type: 'point', shape: 'square', radius: 14, fill: '#ff0000',
           data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Point', coordinates: point(60, 60) } }] } });
-        await map.addLayer({ id: 'diamond', type: 'point', shape: 'diamond', getRadius: 14, getFillColor: '#ff0000',
+        await map.addLayer({ id: 'diamond', type: 'point', shape: 'diamond', radius: 14, fill: '#ff0000',
           data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Point', coordinates: point(110, 60) } }] } });
-        await map.addLayer({ id: 'outline', type: 'polygon', getFillColor: '#0000ff', getStrokeColor: '#00ff00', getStrokeWidth: 6,
+        await map.addLayer({ id: 'outline', type: 'polygon', fill: '#0000ff', stroke: '#00ff00', strokeWidth: 6,
           data: { type: 'FeatureCollection', features: [{ id: 'area', geometry: { type: 'Polygon', coordinates: [
             [point(145, 40), point(225, 40), point(225, 110), point(145, 110), point(145, 40)],
           ] } }] } });
-        await map.addLayer({ id: 'pattern', type: 'polygon', fillPattern, patternSize: [40, 12],
+        await map.addLayer({ id: 'pattern', type: 'polygon', fillPatternUrl: fillPattern, fillPatternSize: [40, 12],
           data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Polygon', coordinates: [
             [point(240, 40), point(360, 40), point(360, 110), point(240, 110), point(240, 40)],
           ] } }] } });
-        await map.addLayer({ id: 'mixed-dash', type: 'line', getColor: '#ff00ff', getWidth: 6,
-          getDashArray: (_, index) => index ? null : [8, 12], pickable: true,
+        await map.addLayer({ id: 'mixed-dash', type: 'line', stroke: '#ff00ff', strokeWidth: 6,
+          strokeDasharray: (_, index) => index ? null : [8, 12], pickable: true,
           data: { type: 'FeatureCollection', features: [130, 155].map((y) => ({
             geometry: { type: 'LineString', coordinates: [point(70, y), point(230, y)] },
           })) } });
@@ -213,16 +213,16 @@ describe.sequential('rendered pixels', () => {
       const points = await map.evaluate(async (map) => {
         const ring: [number, number][] = [[-50, -10], [-10, -10], [-10, 10], [-50, 10], [-50, -10]];
         const path: [number, number][] = [[10, 20], [60, 20]];
-        await map.addLayer({ id: 'areas', type: 'polygon', data: { type: 'FeatureCollection', features: [] }, getFillColor: '#ff0000', pickable: true });
+        await map.addLayer({ id: 'areas', type: 'polygon', data: { type: 'FeatureCollection', features: [] }, fill: '#ff0000', pickable: true });
         await map.setData('areas', { type: 'FeatureCollection', features: [
           { id: 'box', geometry: { type: 'Polygon', coordinates: [ring] } },
         ] });
         await map.addLayer({ id: 'lines', type: 'line', data: { type: 'FeatureCollection', features: [
           { id: 'a', geometry: { type: 'LineString', coordinates: path } },
           { id: 'a', geometry: { type: 'MultiLineString', coordinates: [[[10, 30], [60, 30]]] } },
-        ] }, getWidth: 5, getColor: '#0000ff', pickable: true });
-        await map.addLayer({ id: 'labels', type: 'text', collision: true, getPriority: { field: 'priority' }, getText: { field: 'label' },
-          getSize: 24, pickable: true, data: { type: 'FeatureCollection', features: [
+        ] }, strokeWidth: 5, stroke: '#0000ff', pickable: true });
+        await map.addLayer({ id: 'labels', type: 'text', collision: true, collisionPriority: { field: 'priority' }, text: { field: 'label' },
+          fontSize: 24, pickable: true, data: { type: 'FeatureCollection', features: [
             { geometry: { type: 'Point', coordinates: [0, -50] }, properties: { priority: 1, label: 'LOW' } },
             { geometry: { type: 'Point', coordinates: [0, -50] }, properties: { priority: 2, label: 'HIGH' } },
           ] },
@@ -244,7 +244,7 @@ describe.sequential('rendered pixels', () => {
       const sameLayers = await map.evaluate((map) => {
         const area = map.getLayer('areas');
         const line = map.getLayer('lines');
-        map.setFeatureStates('areas', new Map([['box', { color: '#00ff00' }]]));
+        map.setFeatureStates('areas', new Map([['box', { fill: '#00ff00' }]]));
         map.setFeatureStates('lines', new Map([['a', { visible: false }]]));
         return map.getLayer('areas') === area && map.getLayer('lines') === line;
       });
@@ -256,11 +256,18 @@ describe.sequential('rendered pixels', () => {
       expect(await map.evaluate((map, p) => map.pick(p), points.line)).toBeNull();
       expect(await map.evaluate((map, p) => map.pick(p)?.featureId, points.polygon)).toBe('box');
 
+      await map.evaluate((map) => map.setFeatureStates('lines', new Map([['a', { stroke: '#ff00ff' }]])));
+      const recolored = await snapshot();
+      expect(color(recolored, points.line)).toEqual([255, 0, 255]);
+      expect(color(recolored, points.secondLine)).toEqual([255, 0, 255]);
+
       await map.evaluate((map) => {
         map.setFeatureStates('areas', new Map([['box', null]]));
         map.setFeatureStates('lines', new Map([['a', null]]));
       });
-      expect(color(await snapshot(), points.polygon)).toEqual([255, 0, 0]);
+      const restored = await snapshot();
+      expect(color(restored, points.polygon)).toEqual([255, 0, 0]);
+      expect(color(restored, points.line)).toEqual([0, 0, 255]);
       expect(await map.evaluate((map, p) => map.pick(p)?.featureId, points.line)).toBe('a');
     } finally {
       await probe.close();
@@ -278,11 +285,11 @@ describe.sequential('rendered pixels', () => {
         });
         await map.addLayer({
           id: 'dash', type: 'line', data: line([[-60, 0], [-23, 0], [-23, -36]]),
-          getWidth: 1.5, getColor: '#ff0000', getDashArray: [5, 5], pickable: true,
+          strokeWidth: 1.5, stroke: '#ff0000', strokeDasharray: [5, 5], pickable: true,
         });
         await map.addLayer({
           id: 'solid', type: 'line', data: line([[20, 50], [60, 50], [60, 20]]),
-          getWidth: 20, getColor: '#00ff00', opacity: 0.5, pickable: true,
+          strokeWidth: 20, stroke: '#00ff00', opacity: 0.5, pickable: true,
         });
       });
       const canvas = probe.locator('canvas');
@@ -319,8 +326,9 @@ describe.sequential('rendered pixels', () => {
   }, 30_000);
 
   test.each([
-    'line', 'polygon', 'arc', 'heatmap', 'grid', 'hexagon', 'cluster', 'bitmap',
-    'icon', 'text', 'mask', 'mask-outside', 'mask-spotlight', 'cog', 'trips',
+    'layer-line-basic', 'layer-polygon-basic', 'layer-arc-basic', 'layer-heatmap-basic', 'layer-grid-basic',
+    'layer-hexagon-basic', 'layer-cluster-basic', 'layer-bitmap-basic', 'layer-icon-basic', 'layer-text-basic',
+    'layer-mask-basic', 'layer-mask-outside', 'layer-mask-spotlight', 'layer-cog-basic', 'layer-trips-basic',
   ] satisfies VisualCaseName[])(
     'renders the %s case through a standalone projection round trip', async (name) => {
       const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
@@ -382,16 +390,16 @@ describe.sequential('rendered pixels', () => {
         };
         const layers: LayerSpec[] = [
           {
-            id: 'point', type: 'point', data, getRadius: 10, getFillColor: '#ff0000',
-            getStrokeWidth: { field: 'width' }, getStrokeColor: '#00ff00', pickable: true,
+            id: 'point', type: 'point', data, radius: 10, fill: '#ff0000',
+            strokeWidth: { field: 'width' }, stroke: '#00ff00', pickable: true,
           },
           {
-            id: 'icon', type: 'icon', data, iconUrl, getSize: 10, getColor: '#0000ff',
-            getAnchor: [0, 0], getOffset: [-35, -35], getRotation: { field: 'rotation' }, pickable: true,
+            id: 'icon', type: 'icon', data, iconUrl, height: 10, tint: '#0000ff',
+            anchor: [0, 0], offset: [-35, -35], rotation: { field: 'rotation' }, pickable: true,
           },
           {
-            id: 'text', type: 'text', data, getText: 'H', getSize: 24, getColor: '#ff00ff',
-            getAnchor: [0, 0], getOffset: [25, -15], pickable: true,
+            id: 'text', type: 'text', data, text: 'H', fontSize: 24, fill: '#ff00ff',
+            anchor: [0, 0], offset: [25, -15], pickable: true,
           },
         ];
         const restored: LayerSpec[] = JSON.parse(JSON.stringify(layers));
@@ -417,7 +425,7 @@ describe.sequential('rendered pixels', () => {
       ).flat();
       expect(textPixels.some(([red, green, blue]) => red > 200 && green < 25 && blue > 200)).toBe(true);
       const updated = await map.evaluate(async (map, { x, y }) => {
-        await map.updateLayer('icon', { getOffset: [-65, -35] });
+        await map.updateLayer('icon', { offset: [-65, -35] });
         const pick = (dx: number) =>
           map.pick([(x + dx) * devicePixelRatio, (y - 14) * devicePixelRatio])?.layer.id ?? null;
         const results = [pick(-40), pick(-70)];
@@ -452,11 +460,11 @@ describe.sequential('rendered pixels', () => {
       });
       const camera = await map.evaluate(async (map) => {
         map.setCamera({ longitude: 2.37, latitude: 48.86, zoom: -0.05, bearing: 17 });
-        await map.addLayer({ id: 'raster', type: 'raster-tile', data: '/tiles/{z}/{x}/{y}.png', maxZoom: 0 });
+        await map.addLayer({ id: 'raster', type: 'raster-tile', data: '/tiles/{z}/{x}/{y}.png', maxTileZoom: 0 });
         await map.addLayer({
-          id: 'vector', type: 'mvt', data: '/tiles/{z}/{x}/{y}.pbf', maxZoom: 0,
-          sourceLayer: ['cities', 'rivers', 'lakes'], getPointRadius: 3,
-          getLineWidth: 3, getLineColor: '#ff00ff', getFillColor: '#ffff00', pickable: true,
+          id: 'vector', type: 'mvt', data: '/tiles/{z}/{x}/{y}.pbf', maxTileZoom: 0,
+          sourceLayer: ['cities', 'rivers', 'lakes'], pointRadius: 3,
+          lineStrokeWidth: 3, lineStroke: '#ff00ff', polygonFill: '#ffff00', pickable: true,
         });
         return map.getCamera();
       });
@@ -528,12 +536,12 @@ describe.sequential('rendered pixels', () => {
       const elevation = await map.evaluateHandle(async (map) => {
         const terrain = await map.addLayer({
           id: 'terrain', type: 'terrain-tile', data: '/flight-tiles/dem/{z}/{x}/{y}.png',
-          image: '/flight-tiles/image/{z}/{x}/{y}.png', maxZoom: 0, depthWrite: false,
+          image: '/flight-tiles/image/{z}/{x}/{y}.png', maxTileZoom: 0, depthWrite: false,
         });
         const add = (id: string, type: 'point' | 'line' | 'polygon', geometry: Geometry) => map.addLayer({
           id, type, data: { type: 'FeatureCollection', features: [{ geometry }] },
-          getFillColor: type === 'point' ? '#ff00ff' : '#ffff00', getRadius: 5, getColor: '#00ffff',
-          getWidth: 4, pickable: true,
+          fill: type === 'point' ? '#ff00ff' : '#ffff00', radius: 5, stroke: '#00ffff',
+          strokeWidth: type === 'line' ? 4 : 0, pickable: true,
         });
         await add('park', 'polygon', { type: 'Polygon', coordinates: [[[4, 45], [5.6, 45], [5.6, 46.8], [4, 46.8], [4, 45]]] });
         await add('route', 'line', { type: 'LineString', coordinates: [[6.8, 44], [6.8, 46]] });
@@ -629,8 +637,8 @@ describe.sequential('rendered pixels', () => {
       const map = await runtime.openMap(probe, { type: 'globe', center: [0, 50], zoom: 0 });
       await map.evaluate(async (map, type) => {
         await map.addLayer({
-          id: 'parallel', type, getColor: '#ff00ff', getWidth: 5, pickable: true,
-          ...(type === 'trips' ? { currentTime: 50, trailLength: 40 } : {}),
+          id: 'parallel', type, stroke: '#ff00ff', strokeWidth: 5, pickable: true,
+          ...(type === 'trips' ? { currentTime: 50, trailDuration: 40 } : {}),
           data: { type: 'FeatureCollection', features: [{
             geometry: { type: 'LineString', coordinates: [[-70, 50], [70, 50]] },
             properties: { timestamps: [0, 100] },
@@ -663,7 +671,7 @@ describe.sequential('rendered pixels', () => {
       const map = await runtime.openMap(probe, { type: 'globe', center: [45, 60], zoom: 0 });
       const pixels = await map.evaluate(async (map) => {
         await map.addLayer({
-          id: 'grid', type: 'grid', cellSizeMeters: 40075016.686 / 4, getFillColor: '#ff00ff', pickable: true,
+          id: 'grid', type: 'grid', cellSizeMeters: 40075016.686 / 4, fill: '#ff00ff', pickable: true,
           data: { type: 'FeatureCollection', features: [{
             geometry: { type: 'Point', coordinates: [45, 50] },
           }] },
@@ -688,7 +696,7 @@ describe.sequential('rendered pixels', () => {
       const { pixel, hit } = await map.evaluate(async (map) => {
         await map.addLayer({
           id: 'grid', type: 'grid', cellSizeMeters: 40075016.686 * 80 / 360,
-          getFillColor: '#ff00ff', pickable: true,
+          fill: '#ff00ff', pickable: true,
           data: { type: 'FeatureCollection', features: [{
             geometry: { type: 'Point', coordinates: [172, 8] },
           }] },
@@ -713,7 +721,7 @@ describe.sequential('rendered pixels', () => {
       await map.evaluate(async (map) => {
         await map.addLayer({
           id: 'limb-heat', type: 'heatmap', radiusPixels: 30, intensity: 1,
-          colorRange: ['#ff00ff', '#ff00ff'],
+          colorRamp: ['#ff00ff', '#ff00ff'],
           data: { type: 'FeatureCollection', features: [{
             geometry: { type: 'Point', coordinates: [80, 0] },
           }] },
@@ -735,13 +743,13 @@ describe.sequential('rendered pixels', () => {
       const coordinates: [number, number][] = [[-12, 0], [0, 0], [28, 0]];
       await map.evaluate(async (map, coordinates) => {
         await map.addLayer({
-          id: 'masked', type: 'point', getFillColor: '#ff00ff', getRadius: 5, pickable: true,
+          id: 'masked', type: 'point', fill: '#ff00ff', radius: 5, pickable: true,
           data: { type: 'FeatureCollection', features: coordinates.map((coordinates) => ({
             geometry: { type: 'Point', coordinates },
           })) },
         });
         await map.addLayer({
-          id: 'clip', type: 'mask', targetIds: ['masked'],
+          id: 'clip', type: 'mask', targetLayerIds: ['masked'],
           data: { type: 'FeatureCollection', features: [{
             geometry: { type: 'Polygon', coordinates: [
               [[-22, -15], [22, -15], [22, 15], [-22, 15], [-22, -15]],
@@ -792,7 +800,7 @@ describe.sequential('rendered pixels', () => {
       };
       await map.evaluate(async (map) => {
         await map.addLayer({
-          id: 'wind', type: 'wind', getColor: '#ff00ff', getSize: 4, particleCount: 240,
+          id: 'wind', type: 'wind', stroke: '#ff00ff', strokeWidth: 4, particleCount: 240,
           data: { type: 'FeatureCollection', features: [-18, 18].flatMap((longitude) =>
             [-18, 18].map((latitude) => ({
               geometry: { type: 'Point' as const, coordinates: [longitude, latitude] },
@@ -834,7 +842,7 @@ describe.sequential('rendered pixels', () => {
         await route.fulfill({ contentType: 'image/png', body: coarse ? preview : detailed });
       });
       await map.evaluate((map) => map.addLayer({
-        id: 'progressive', type: 'raster-tile', data: '/progressive/{z}/{x}/{y}.png', maxZoom: 2,
+        id: 'progressive', type: 'raster-tile', data: '/progressive/{z}/{x}/{y}.png', maxTileZoom: 2,
       }).then(() => undefined));
       const centerColor = async () => {
         const image = PNG.sync.read(await probe.locator('canvas').screenshot());
@@ -904,7 +912,8 @@ describe.sequential('rendered pixels', () => {
     try {
       const source = await readFile(new URL('../../site/demos/terrain-relief-texture.js', import.meta.url), 'utf8');
       const modulePath = fileURLToPath(new URL('../../src/index.ts', import.meta.url));
-      const script = source.replace("'@antv/l7'", JSON.stringify(`/@fs${encodeURI(modulePath)}`))
+      const localImport = `import { Map } from ${JSON.stringify(`/@fs${encodeURI(modulePath)}`)};`;
+      const script = source.replace(/^import \{ Map \} from '[^']+';/m, localImport)
         .replace('const map = new Map', 'const map = window.terrainDemo = new Map');
       const demoUrl = `${runtime.baseUrl}/runtime-terrain-demo`;
       await probe.route(demoUrl, (route) => route.fulfill({
@@ -1152,9 +1161,9 @@ describe.sequential('rendered pixels', () => {
           type: 'FeatureCollection' as const,
           features: [{ geometry: { type: 'Point' as const, coordinates } }],
         });
-        await map.addLayer({ id: 'front', type: 'point', data: point(center), getFillColor: '#ff0000', getRadius: 10, pickable: true });
+        await map.addLayer({ id: 'front', type: 'point', data: point(center), fill: '#ff0000', radius: 10, pickable: true });
         if (type === 'globe') {
-          await map.addLayer({ id: 'back', type: 'point', data: point(behind), getFillColor: '#00ff00', getRadius: 10, pickable: true });
+          await map.addLayer({ id: 'back', type: 'point', data: point(behind), fill: '#00ff00', radius: 10, pickable: true });
         }
         const frames = () => new Promise<void>((resolveFrame) => requestAnimationFrame(() => requestAnimationFrame(() => resolveFrame())));
         map.setCamera({ bearing: 27, pitch: 20, zoom: 0.5 });
@@ -1249,7 +1258,7 @@ describe.sequential('rendered pixels', () => {
 
         const config = { id: type, data: empty, pickable: true };
         await map.addLayer(type === 'point' ? {
-          ...config, type, getRadius: { field: 'size', scale: { type: 'linear', range: [5, 15] } },
+          ...config, type, radius: { field: 'size', scale: { type: 'linear', range: [5, 15] } },
         } : { ...config, type });
         const initial = await sample();
         await map.setData(type, data);

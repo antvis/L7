@@ -16,8 +16,6 @@ npm run dev
 
 案例源文件位于 `demos/`。官网展示和复制可运行的 JavaScript，TypeScript 案例会先编译为单个模块。运行时在隔离 iframe 中提供 `#map` 容器、预览样式及 `@antv/l7` 模块。列表信息在 `content/examples.mjs` 和 `content/example-catalog.mjs`，地图缩略图存放在 `public/examples/`。
 
-全国行政区划地图位于 `/zh/examples/scene-administrative-divisions/`。双击省份查看县级区划，双击县级区划查看该区划，单击空白处返回上一级。示例从 AFTS 的公开 HTTPS 地址按需加载民政部的地图数据。
-
 在自己的 Vite 项目中，将示例保存为 JavaScript 入口模块，例如 `main.js`。在页面中提供有实际高度的 `#map` 容器，并安装已构建的 L7 3.0。使用 `maplibre-gl` 的案例还需要安装 MapLibre GL JS，并在入口导入 `maplibre-gl/dist/maplibre-gl.css`。若源码引用 `/example-data/` 或 `/world-land.geojson`，将相应文件放到项目的 `public/` 目录。数据来源及署名见 [案例数据](public/example-data/README.md)。
 
 中国视图主要使用高德或天地图，国际案例主要使用 [OpenFreeMap](https://openfreemap.org/)。高德、百度、腾讯和 Google 底图案例使用 L7 2.x 的公开浏览器配置。官网在高德案例的预览 iframe 内预先加载 SDK，百度、腾讯和 Google 案例在源码中加载各自的 SDK。复制案例到自己的项目时使用自己申请的 Key。Mapbox 案例通过表单接收公开 Token。复用底图时保留对应服务的署名。

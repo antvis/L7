@@ -90,8 +90,8 @@ await map.addLayer({
   id: 'ports',
   type: 'point',
   data: '/example-data/ports.geojson',
-  getRadius: 3.5,
-  getFillColor: '#8be1cc',
+  radius: 3.5,
+  fill: '#8be1cc',
 });
 ```
 
@@ -120,7 +120,7 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 | Layer | Point (`point`) | Plot stations, events, or other point locations as circles. |
 | Layer | Line (`line`) | Draw roads, rivers, and other paths. |
 | Layer | Arc (`arc`) | Connect locations along great-circle paths, such as flight routes. |
-| Layer | Polygon (`polygon`) | Fill boundaries or extrude building footprints by height. |
+| Layer | Polygon (`polygon`) | Fill boundaries or extrude building footprints from `Z=0` to `elevation` (meters). |
 | Layer | Icon (`icon`) | Mark locations with a single icon image or an icon atlas. |
 | Layer | Text (`text`) | Label locations with names, values, or other attributes. |
 | Layer | Mask (`mask`) | Clip target layers to the inside or outside of a polygon. |
@@ -132,7 +132,7 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 | Layer | Raster tile (`raster-tile`) | Overlay XYZ imagery or other raster tiles. |
 | Layer | Vector tile (`mvt`) | Style and pick features from Mapbox Vector Tiles. |
 | Layer | COG (`cog`) | Display imagery directly from a Cloud Optimized GeoTIFF. |
-| Layer | Column (`column`) | Use 3D columns to compare values at point locations. |
+| Layer | Column (`column`) | Compare values with square columns. `elevation` is the top elevation and `radius` is the center-to-edge distance, both in meters. |
 | Layer | Terrain (`terrain`) | Build a surface from elevation data and optionally drape imagery over it. |
 | Layer | Terrain tiles (`terrain-tile`) | Load elevation tiles as the camera moves in the built-in Globe and Web Mercator views, with optional satellite imagery draped over the surface. |
 | Layer | Model (`model`) | Place 3D models at geographic locations. |

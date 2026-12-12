@@ -30,6 +30,6 @@ await map.addLayer({
   id: 'line',
   type: 'line',
   data: rivers,
-  getColor: '#94e7f0',
-  getWidth: 2.4,
+  stroke: '#94e7f0',
+  strokeWidth: 2.4,
 });

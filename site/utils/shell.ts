@@ -4,6 +4,7 @@ import { brand, href } from './header.mjs';
 export function footer(locale: Locale, page: Page): string {
   const t = copy[locale];
   const docs = href(locale, 'documentation');
+  const showSlogan = page === 'home' || page === 'examples';
   const groups = [
     [
       [t.pages.documentation, docs],
@@ -29,7 +30,7 @@ export function footer(locale: Locale, page: Page): string {
           <ul>${links.map(([label, url]) => `<li><a href="${url}">${label}</a></li>`).join('')}</ul>
         </nav>`).join('')}
       </div>
-      <div class="footer-bottom"><span>AntV · L7${page === 'home' ? ' · <span lang="en">Bring Geospatial Data to Life</span>' : ''}</span><a href="${github}">antvis/L7 ↗</a></div>
+      <div class="footer-bottom">AntV · L7${showSlogan ? ' · <span lang="en">Bring Geospatial Data to Life</span>' : ''}</div>
     </div>
   </footer>`;
 }

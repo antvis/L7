@@ -22,10 +22,10 @@ await map.addLayer({
   id: 'point',
   type: 'point',
   data: '/example-data/earthquakes.geojson',
-  getRadius: {
+  radius: {
     field: 'magnitude',
     scale: { type: 'sqrt', domain: [0, 7], range: [1.8, 14], clamp: true },
   },
-  getFillColor: '#f7aa70',
+  fill: '#f7aa70',
   opacity: 0.72,
 });

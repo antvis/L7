@@ -73,27 +73,27 @@ void main(void) {
 `;
 
 export interface IconOptions extends PickableLayerOptions {
-  /** 单图标 URL（兼容入口）；与 iconAtlas 二选一。 */
+  /** 单图标 URL（兼容入口）；与 iconAtlasUrl 二选一。 */
   iconUrl?: string;
   /** sprite atlas URL。 */
-  iconAtlas?: string;
+  iconAtlasUrl?: string;
   /** atlas 内图标像素区域与锚点。 */
   iconMapping?: Record<string, IconMapping>;
   /** 每个要素使用的 iconMapping key。 */
-  getIcon?: AccessorValue<string>;
+  iconKey?: AccessorValue<string>;
   /** 图标高度（px），默认 16；宽度保持 sprite 比例。 */
-  getSize?: AccessorValue<number>;
+  height?: AccessorValue<number>;
   /** 图标染色（乘法混合），默认白色不染；支持按要素映射 */
-  getColor?: AccessorValue<ColorValue>;
+  tint?: AccessorValue<ColorValue>;
   /** 归一化锚点 [x, y]，从左上角 [0, 0] 到右下角 [1, 1]，默认使用图集锚点。 */
-  getAnchor?: AccessorValue<ScreenPair>;
+  anchor?: AccessorValue<ScreenPair>;
   /** CSS 像素偏移 [x, y]，向右和向下为正。 */
-  getOffset?: AccessorValue<ScreenPair>;
+  offset?: AccessorValue<ScreenPair>;
   /** 围绕锚点顺时针旋转的角度，单位为度。 */
-  getRotation?: AccessorValue<number>;
+  rotation?: AccessorValue<number>;
   collision?: boolean;
   collisionGroup?: string;
-  getPriority?: AccessorValue<number>;
+  collisionPriority?: AccessorValue<number>;
 }
 
 /** 图标点图层：Point → 屏幕空间纹理 quad，逐要素尺寸/染色。 */
@@ -123,17 +123,17 @@ export class IconLayer implements Layer {
   constructor(data: DataTable, options: IconOptions) {
     this.id = resolveLayerId(options, 'icon-layer');
     this.data = data;
-    const atlas = options.iconAtlas ?? options.iconUrl;
-    if (!atlas) throw new Error('[l7] icon 图层需要 iconUrl 或 iconAtlas');
-    if (options.iconAtlas && (!options.iconMapping || Object.keys(options.iconMapping).length === 0)) {
-      throw new Error('[l7] iconAtlas 需要非空 iconMapping');
+    const atlas = options.iconAtlasUrl ?? options.iconUrl;
+    if (!atlas) throw new Error('[l7] icon 图层需要 iconUrl 或 iconAtlasUrl');
+    if (options.iconAtlasUrl && (!options.iconMapping || Object.keys(options.iconMapping).length === 0)) {
+      throw new Error('[l7] iconAtlasUrl 需要非空 iconMapping');
     }
     this.atlas = atlas;
     this.iconMapping = options.iconMapping;
     const defaultIcon = options.iconMapping ? Object.keys(options.iconMapping)[0] : '__single__';
-    this.iconNames = resolveAccessor(data, options.getIcon ?? defaultIcon);
+    this.iconNames = resolveAccessor(data, options.iconKey ?? defaultIcon);
     if (this.iconNames.some((name) => typeof name !== 'string' || name.length === 0)) {
-      throw new Error('[l7] icon.getIcon 只能产生非空字符串');
+      throw new Error('[l7] icon.iconKey 只能产生非空字符串');
     }
     this.visible = resolveVisible(options);
     this.pickable = resolvePickable(options);
@@ -141,18 +141,18 @@ export class IconLayer implements Layer {
     this.onClick = options.onClick;
     this.positions = extractPositions(data);
     this.collisionGroup = options.collisionGroup;
-    this.sizes = resolveFloats(data, options.getSize ?? 16);
-    this.colors = resolveColors(data, options.getColor ?? '#ffffff', resolveOpacity(options));
-    this.anchors = options.getAnchor === undefined ? undefined : resolveAccessor(data, options.getAnchor);
-    const offsets = resolveAccessor<ScreenPair>(data, options.getOffset ?? [0, 0]);
-    const rotations = resolveFloats(data, options.getRotation ?? 0);
+    this.sizes = resolveFloats(data, options.height ?? 16);
+    this.colors = resolveColors(data, options.tint ?? '#ffffff', resolveOpacity(options));
+    this.anchors = options.anchor === undefined ? undefined : resolveAccessor(data, options.anchor);
+    const offsets = resolveAccessor<ScreenPair>(data, options.offset ?? [0, 0]);
+    const rotations = resolveFloats(data, options.rotation ?? 0);
     this.transforms = new Float32Array(data.length * 4);
     offsets.forEach(([x, y], index) => {
       const radians = rotations[index] * Math.PI / 180;
       this.transforms.set([x, y, Math.cos(radians), Math.sin(radians)], index * 4);
     });
     if (options.collision || this.collisionGroup !== undefined) {
-      const priorities = resolveFloats(data, options.getPriority ?? 0);
+      const priorities = resolveFloats(data, options.collisionPriority ?? 0);
       this.getCollisionSymbols = () => this.bounds?.flatMap((bounds, index) => {
         if (this.sizes[index] <= 0 || this.colors[index * 4 + 3] <= 0) return [];
         return [{

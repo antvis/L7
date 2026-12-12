@@ -168,11 +168,11 @@ void main(void) {
 
 export interface TripsOptions extends PickableLayerOptions {
   /** 每个 LineString 路径点对应的时间数组，默认读取 timestamps 字段。 */
-  getTimestamps?: AccessorValue<number[]>;
-  getWidth?: AccessorValue<number>;
-  getColor?: AccessorValue<ColorValue>;
+  timestamps?: AccessorValue<number[]>;
+  strokeWidth?: AccessorValue<number>;
+  stroke?: AccessorValue<ColorValue>;
   /** 尾迹覆盖的时间长度，默认为整段时间的 20%。 */
-  trailLength?: number;
+  trailDuration?: number;
   /** 每秒推进的时间单位，默认 1。 */
   speed?: number;
   /** 固定时间；不传时自动循环。 */
@@ -213,11 +213,11 @@ export class TripsLayer implements Layer {
     this.onClick = options.onClick;
     this.sourcePaths = readPaths(data);
     this.paths = this.sourcePaths;
-    this.widths = resolveFloats(data, options.getWidth ?? 2);
-    this.featureColors = resolveColors(data, options.getColor ?? '#47a3ff', resolveOpacity(options));
+    this.widths = resolveFloats(data, options.strokeWidth ?? 2);
+    this.featureColors = resolveColors(data, options.stroke ?? '#47a3ff', resolveOpacity(options));
     this.timestamps = resolveAccessor(
       data,
-      options.getTimestamps ?? { field: 'timestamps', fallback: [] },
+      options.timestamps ?? { field: 'timestamps', fallback: [] },
     ).map(toNumberArray);
 
     let minTime = Infinity;
@@ -238,7 +238,7 @@ export class TripsLayer implements Layer {
     }
     this.minTime = minTime;
     this.loopLength = Math.max(maxTime - minTime, 1e-6);
-    this.trailLength = options.trailLength ?? this.loopLength * 0.2;
+    this.trailLength = options.trailDuration ?? this.loopLength * 0.2;
     this.speed = options.speed ?? 1;
     this.manualTime = options.currentTime;
   }

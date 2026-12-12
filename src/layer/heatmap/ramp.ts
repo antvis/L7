@@ -13,7 +13,7 @@ export const DEFAULT_RAMP: ColorValue[] = [
 
 /** 色带烘进着色器（构造期固定，避免 uniform 数组上传语义）。 */
 export function buildColorizeFragment(ramp: ColorValue[]): string {
-  if (ramp.length < 2) throw new Error('[l7] heatmap.colorRange 至少需要两个颜色');
+  if (ramp.length < 2) throw new Error('[l7] heatmap.colorRamp 至少需要两个颜色');
   const colors = ramp.map((c) => parseColor(c));
   const declares = colors
     .map((c, i) => `const vec4 RAMP_${i} = vec4(${c.map((v) => v.toFixed(4)).join(', ')});`)

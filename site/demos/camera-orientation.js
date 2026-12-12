@@ -22,8 +22,8 @@ await map.addLayer({
   id: 'point',
   type: 'point',
   data: '/example-data/ports.geojson',
-  getRadius: 6,
-  getFillColor: '#ffc785',
+  radius: 6,
+  fill: '#ffc785',
 });
 
 await map.addComponent({

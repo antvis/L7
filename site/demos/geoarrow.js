@@ -56,10 +56,10 @@ await map.addLayer({
   id: 'locations',
   type: 'point',
   data,
-  getRadius: {
+  radius: {
     field: 'value',
     scale: { type: 'sqrt', domain: [8, 26], range: [7, 22] },
   },
-  getFillColor: '#f4be74',
+  fill: '#f4be74',
   opacity: 0.82,
 });

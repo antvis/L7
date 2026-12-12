@@ -15,7 +15,7 @@ export interface ModelOptions extends BaseLayerOptions {
   /** glTF 本地 XYZ 轴旋转角度（度）。 */
   rotation?: [number, number, number];
   /** 基础材质色乘色，默认白色。 */
-  color?: ColorValue;
+  tint?: ColorValue;
   /** 循环播放指定名称的 glTF 动画。 */
   animation?: string;
 }
@@ -44,7 +44,7 @@ export class ModelLayer implements Layer {
     if (!scales.every(Number.isFinite)) {
       throw new Error('[l7] model.scale 只能包含有限数字');
     }
-    const [r, g, b, a] = parseColor(options.color ?? '#ffffff');
+    const [r, g, b, a] = parseColor(options.tint ?? '#ffffff');
     this.placement = {
       coordinates: [longitude, latitude, altitude],
       scale: scales,

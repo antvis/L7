@@ -23,7 +23,7 @@ await map.addLayer({
   id: 'world-overview',
   type: 'raster-tile',
   data: '/example-data/world-tile.png' + '#{z}/{x}/{y}',
-  maxZoom: 0,
+  maxTileZoom: 0,
 });
 await map.addLayer({
   id: 'satellite-terrain',
@@ -34,15 +34,15 @@ await map.addLayer({
 });
 await map.addLayer({
   id: 'valley', type: 'polygon', data: data('Polygon', [valley]),
-  getFillColor: '#7bf0d0', getStrokeColor: '#a5fff1', getStrokeWidth: 1, opacity: 0.38,
+  fill: '#7bf0d0', stroke: '#a5fff1', strokeWidth: 1, opacity: 0.38,
 });
 await map.addLayer({
   id: 'valley-route', type: 'line', data: data('LineString', route),
-  getColor: '#ffdb82', getWidth: 3, lineCap: 'round', lineJoin: 'round',
+  stroke: '#ffdb82', strokeWidth: 3, lineCap: 'round', lineJoin: 'round',
 });
 await map.addLayer({
   id: 'chamonix', type: 'point', data: data('Point', city),
-  getRadius: 7, getFillColor: '#fff2c8', getStrokeWidth: 2, getStrokeColor: '#563719',
+  radius: 7, fill: '#fff2c8', strokeWidth: 2, stroke: '#563719',
 });
 
 const zh = document.documentElement.lang.startsWith('zh');

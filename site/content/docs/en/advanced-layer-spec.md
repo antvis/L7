@@ -4,15 +4,15 @@ Use `LayerSpec` for a layer configuration that can be written to JSON, for examp
 
 ## Save and restore a layer
 
-Save this object as `places.json`. `data` points to a GeoJSON file served by your app, and `getFillColor` uses a [field mapping](/documentation/layers/style/).
+Save this object as `places.json`. `data` points to a GeoJSON file served by your app, and `fill` uses a [field mapping](/documentation/layers/style/).
 
 ```json
 {
   "id": "saved-places",
   "type": "point",
   "data": "/places.geojson",
-  "getRadius": 8,
-  "getFillColor": {
+  "radius": 8,
+  "fill": {
     "field": "category",
     "scale": {
       "type": "ordinal",

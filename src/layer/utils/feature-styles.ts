@@ -2,13 +2,13 @@ import { Buffer, type Device } from '@luma.gl/core';
 import type { DataTable, FeatureId } from '../../source';
 import { parseColor } from '../../utils/color';
 import type { FeatureState } from '../layer';
-import { resolveAccessor, type AccessorValue } from './attributes';
+import { resolveAccessor, type AccessorValue, type ColorValue } from './attributes';
 
 /** 更新顶点或实例的颜色通道，保留几何缓冲。每个要素占用连续的一段。 */
 export class FeatureStyles {
   private readonly ids?: readonly (FeatureId | undefined)[];
   private rows?: Map<FeatureId, number[]>;
-  private readonly states = new Map<FeatureId, FeatureState>();
+  private readonly states = new Map<FeatureId, { visible?: boolean; color?: ColorValue }>();
   private offsets: Uint32Array = new Uint32Array();
   private colors = new Float32Array();
   private buffer?: Buffer;
@@ -37,7 +37,7 @@ export class FeatureStyles {
     this.buffer = undefined;
   }
 
-  set(updates: ReadonlyMap<FeatureId, FeatureState | null>): void {
+  set(updates: ReadonlyMap<FeatureId, FeatureState | null>, paint: 'fill' | 'stroke'): void {
     if (updates.size === 0) return;
     const length = this.baseColors.length / 4;
     if (this.ids && !this.rows) {
@@ -58,7 +58,8 @@ export class FeatureStyles {
       if (state === null) {
         if (!this.states.delete(id)) continue;
       } else {
-        this.states.set(id, { ...state, color: Array.isArray(state.color) ? [...state.color] : state.color });
+        const color = state[paint];
+        this.states.set(id, { visible: state.visible, color: Array.isArray(color) ? [...color] : color });
       }
       if (!this.buffer) continue;
       for (const index of rows) {

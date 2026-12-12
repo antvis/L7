@@ -23,8 +23,8 @@ await map.addLayer({
   type: 'cluster',
   data: '/example-data/earthquakes.geojson',
   clusterRadiusPixels: 34,
-  getRadius: ({ properties }) => (properties.isCluster ? 6 + Math.sqrt(properties.pointCount) : 3),
-  getFillColor: ({ properties }) => (properties.isCluster ? '#85e6bd' : '#ffcf7d'),
+  radius: ({ properties }) => (properties.isCluster ? 6 + Math.sqrt(properties.pointCount) : 3),
+  fill: ({ properties }) => (properties.isCluster ? '#85e6bd' : '#ffcf7d'),
 
   onClick: ({ x, y, properties }) => {
     const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);

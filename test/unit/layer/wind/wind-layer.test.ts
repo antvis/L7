@@ -58,8 +58,8 @@ describe('WindLayer', () => {
   it('支持声明式粒子样式通道', () => {
     expect(
       new WindLayer(data, {
-        getSize: { field: 'speed', scale: { type: 'linear', range: [1, 4] } },
-        getColor: '#ff0000',
+        strokeWidth: { field: 'speed', scale: { type: 'linear', range: [1, 4] } },
+        stroke: '#ff0000',
       }),
     ).toBeDefined();
   });

@@ -4,15 +4,15 @@
 
 ## 保存并恢复图层
 
-可以把下面的对象保存为 `places.json`。`data` 指向应用提供的 GeoJSON 文件，`getFillColor` 使用[字段映射](/documentation/layers/style/)。
+可以把下面的对象保存为 `places.json`。`data` 指向应用提供的 GeoJSON 文件，`fill` 使用[字段映射](/documentation/layers/style/)。
 
 ```json
 {
   "id": "saved-places",
   "type": "point",
   "data": "/places.geojson",
-  "getRadius": 8,
-  "getFillColor": {
+  "radius": 8,
+  "fill": {
     "field": "category",
     "scale": {
       "type": "ordinal",

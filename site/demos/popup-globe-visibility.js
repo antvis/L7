@@ -9,15 +9,15 @@ await map.addLayer({
   id: 'land',
   type: 'polygon',
   data: '/world-land.geojson',
-  getFillColor: '#427069',
+  fill: '#427069',
 });
 
 await map.addLayer({
   id: 'cities',
   type: 'point',
   data: '/example-data/cities.geojson',
-  getRadius: 5,
-  getFillColor: '#86d3bb',
+  radius: 5,
+  fill: '#86d3bb',
 });
 
 await map.addComponent({

@@ -60,7 +60,7 @@ const map = new Map({
 
 await map.addLayer({
   id: 'places', type: 'point', data: places,
-  getRadius: 8, getFillColor: '#1677ff',
+  radius: 8, fill: '#1677ff',
 });
 ```
 

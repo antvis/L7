@@ -18,9 +18,9 @@ await map.addLayer({
   id: 'land',
   type: 'polygon',
   data: '/example-data/countries.geojson',
-  getFillColor: '#f8f9f4',
-  getStrokeColor: '#b8c9ce',
-  getStrokeWidth: 1,
+  fill: '#f8f9f4',
+  stroke: '#b8c9ce',
+  strokeWidth: 1,
 });
 
 const selection = document.createElement('output');
@@ -31,7 +31,7 @@ container.append(selection);
 const symbols = {
   data,
   collisionGroup: 'airports',
-  getPriority: ({ properties }) => properties.kind === 'Major airport' ? 1 : 0,
+  collisionPriority: ({ properties }) => properties.kind === 'Major airport' ? 1 : 0,
   pickable: true,
   onClick: ({ properties }) => {
     selection.textContent = `${properties.code} · ${properties.name}`;
@@ -43,19 +43,19 @@ await map.addLayer({
   id: 'airport-icons',
   type: 'icon',
   iconUrl: '/example-data/airport-icon.png',
-  getSize: ({ properties }) => properties.kind === 'Major airport' ? 16 : 10,
-  getColor: '#1d5d79',
+  height: ({ properties }) => properties.kind === 'Major airport' ? 16 : 10,
+  tint: '#1d5d79',
 });
 await map.addLayer({
   ...symbols,
   id: 'airport-codes',
   type: 'text',
-  getText: { field: 'code' },
-  getSize: 12,
+  text: { field: 'code' },
+  fontSize: 12,
   fontWeight: 'bold',
-  getColor: '#1a3d53',
-  outlineColor: '#ffffff',
-  getAnchor: [0, 0.5],
-  getOffset: ({ properties }) => [properties.kind === 'Major airport' ? 11 : 7, 0],
+  fill: '#1a3d53',
+  haloColor: '#ffffff',
+  anchor: [0, 0.5],
+  offset: ({ properties }) => [properties.kind === 'Major airport' ? 11 : 7, 0],
   anchorCandidates: [[0, 1], [0, 0]],
 });

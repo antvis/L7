@@ -24,7 +24,7 @@ await map.addLayer({
   type: 'point-cloud',
   data: '/example-data/alps-cloud.ply',
   coordinates: [6.85547, 45.82826],
-  pointSize: 3.8,
+  pointDiameter: 3.8,
   lod: true,
 });
 

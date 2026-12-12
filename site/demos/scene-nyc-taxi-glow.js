@@ -44,8 +44,8 @@ await map.addLayer({
   id: 'trail-halo',
   type: 'point',
   data: points,
-  getRadius: 2.1,
-  getFillColor: '#554cfa',
+  radius: 2.1,
+  fill: '#554cfa',
   opacity: 0.035,
 });
 
@@ -53,7 +53,7 @@ await map.addLayer({
   id: 'trail-points',
   type: 'point',
   data: points,
-  getRadius: 0.7,
-  getFillColor: '#ac9bff',
+  radius: 0.7,
+  fill: '#ac9bff',
   opacity: 0.23,
 });

@@ -15,11 +15,6 @@ export async function startBrowser() {
     cacheDir,
     logLevel: 'error',
     optimizeDeps: { exclude: ['maplibre-gl'] },
-    resolve: {
-      alias: {
-        '@antv/l7': fileURLToPath(new URL('../../../src/index.ts', import.meta.url)),
-      },
-    },
     root: fileURLToPath(new URL('../fixture/', import.meta.url)),
     server: { host: '127.0.0.1', port: 0 },
   }).catch(async (error: unknown) => {

@@ -20,8 +20,8 @@ await map.addLayer({
   id: 'line',
   type: 'line',
   data: '/example-data/rivers.geojson',
-  getWidth: 1.8,
-  getColor: '#e4c98c',
+  strokeWidth: 1.8,
+  stroke: '#e4c98c',
 });
 
 await map.addComponent({

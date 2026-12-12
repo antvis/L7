@@ -36,9 +36,9 @@ export interface RasterTileOptions extends BaseLayerOptions {
   /** XYZ 瓦片 URL 模板（支持 {z}/{x}/{y} 占位），多模板轮询实现子域负载均衡 */
   data: string | string[];
   /** 瓦片源最小层级，默认 0 */
-  minZoom?: number;
+  minTileZoom?: number;
   /** 瓦片源最大层级，默认 20 */
-  maxZoom?: number;
+  maxTileZoom?: number;
   /** 瓦片缓存上限（张），默认 128 */
   maxCacheSize?: number;
 }
@@ -80,9 +80,9 @@ export class RasterTileLayer implements Layer {
     ) {
       throw new Error('[l7] raster-tile.data 需要非空 XYZ URL 模板');
     }
-    this.minZoom = options.minZoom ?? 0;
-    this.maxZoom = options.maxZoom ?? 20;
-    if (this.maxZoom < this.minZoom) throw new Error('[l7] maxZoom 不能小于 minZoom');
+    this.minZoom = options.minTileZoom ?? 0;
+    this.maxZoom = options.maxTileZoom ?? 20;
+    if (this.maxZoom < this.minZoom) throw new Error('[l7] maxTileZoom 不能小于 minTileZoom');
     this.opacity = resolveOpacity(options);
     this.source = new TileSource({
       maxCacheSize: options.maxCacheSize ?? 128,

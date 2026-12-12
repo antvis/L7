@@ -235,8 +235,8 @@ pre { overflow: auto; padding: 20px; color: #c6ddd5; font: 13px/1.7 var(--font-m
 .footer-grid p { margin-top: 9px; }
 .footer-grid ul { list-style: none; padding: 0; margin-top: 14px; }
 .footer-grid li + li { margin-top: 6px; }
-.footer-grid a:hover, .footer-bottom a:hover { color: var(--accent); }
-.footer-bottom { display: flex; justify-content: space-between; gap: 16px; margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--border); color: var(--muted); font: 12px var(--font-mono); }
+.footer-grid a:hover { color: var(--accent); }
+.footer-bottom { margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--border); color: var(--muted); font: 12px var(--font-mono); }
 
 .listing h1 { font-size: clamp(28px, 2.6vw, 36px); line-height: 1.2; letter-spacing: -0.04em; font-weight: 650; }
 

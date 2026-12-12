@@ -29,7 +29,7 @@ await map.addLayer({
   id: 'polygon',
   type: 'polygon',
   data: '/example-data/lakes.geojson',
-  getFillColor: '#599ec4',
+  fill: '#599ec4',
   pickable: true,
 });
 

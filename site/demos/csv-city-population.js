@@ -34,7 +34,7 @@ await map.addLayer({
   id: 'point',
   type: 'point',
   data: { type: 'FeatureCollection', features },
-  getRadius: { field: 'population', scale: { type: 'sqrt', range: [2, 13] } },
-  getFillColor: '#ffd880',
+  radius: { field: 'population', scale: { type: 'sqrt', range: [2, 13] } },
+  fill: '#ffd880',
   opacity: 0.82,
 });

@@ -20,8 +20,8 @@ await map.addLayer({
   id: 'point',
   type: 'point',
   data: '/example-data/earthquakes.geojson',
-  getRadius: 5,
-  getFillColor: {
+  radius: 5,
+  fill: {
     field: 'depth',
     scale: { type: 'linear', domain: [0, 180], range: ['#81dece', '#ff9575'], clamp: true },
   },

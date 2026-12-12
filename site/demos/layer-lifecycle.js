@@ -20,8 +20,8 @@ const airports = {
   id: 'airports',
   type: 'point',
   data: '/example-data/airports.geojson',
-  getRadius: 5,
-  getFillColor: '#faca8f',
+  radius: 5,
+  fill: '#faca8f',
 };
 await map.addLayer(airports);
 

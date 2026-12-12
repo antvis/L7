@@ -52,14 +52,14 @@ await map.addLayer({
   id: 'earthquakes',
   type: 'point',
   data: '/example-data/earthquakes.geojson',
-  getRadius: {
+  radius: {
     field: 'magnitude',
     scale: { type: 'sqrt', domain: [0, 7], range: [2, 14], clamp: true },
   },
-  getFillColor: '#1677ff',
+  fill: '#1677ff',
 });
 
-await map.updateLayer('earthquakes', { getFillColor: '#ea580c' });
+await map.updateLayer('earthquakes', { fill: '#ea580c' });
 ```
 
 One object shows the data, style, and layer type. Changing the color doesn't require rewriting setup code. A JSON-compatible [`LayerSpec`](/documentation/advanced/layer-spec/) lets you save or share a layer, while runtime logic such as click handlers stays in application code.

@@ -4,7 +4,7 @@
 
 ## 公用选项
 
-`id` 和 `type` 必填。`opacity` 范围为 0 到 1，默认 1。`visible` 默认 `true`。`zIndex`、`minVisibleZoom`、`maxVisibleZoom` 见[显示选项](/api/layers/#layerdisplayoptions)。支持拾取的图层接受 `pickable`、`onClick` 和 `onHover`。`get*` 样式字段见[数据驱动选项](/api/layers/#accessorvalue)。
+`id` 和 `type` 必填。`opacity` 范围为 0 到 1，默认 1。`visible` 默认 `true`。`zIndex`、`minVisibleZoom`、`maxVisibleZoom` 见[显示选项](/api/layers/#layerdisplayoptions)。支持拾取的图层接受 `pickable`、`onClick` 和 `onHover`。支持映射的样式字段见[数据驱动选项](/api/layers/#accessorvalue)。
 
 示例复用[快速开始](/documentation/quickstart/)中的 `map`。使用 `/example-data/` 的示例时，将[数据文件](/examples/)放进应用的静态资源目录，并将相机移到数据范围内。瓦片模板换成应用自己的服务。
 
@@ -28,17 +28,17 @@
 | --- | --- |
 | `data` | 必填。`Point` 的 `DataInput`。 |
 | `shape` | `circle`（默认）、`square` 或 `diamond`。 |
-| `getRadius` | 半径，CSS 像素。默认 5。 |
-| `getFillColor` | 填充色，默认 `#3873d9`。 |
-| `getStrokeWidth` | 向内绘制的描边宽度，单位为 CSS 像素，默认 0。 |
-| `getStrokeColor` | 描边颜色，默认黑色。 |
+| `radius` | 半径，CSS 像素。默认 5。 |
+| `fill` | 填充色，默认 `#3873d9`。 |
+| `strokeWidth` | 向内绘制的描边宽度，单位为 CSS 像素，默认 0。 |
+| `stroke` | 描边颜色，默认黑色。 |
 
 ```typescript
 await map.addLayer({
   id: 'point-example',
   type: 'point',
   data: '/example-data/cities.geojson',
-  getRadius: 6,
+  radius: 6,
 });
 ```
 
@@ -49,11 +49,11 @@ await map.addLayer({
 | 字段 | 类型约束与默认值 |
 | --- | --- |
 | `data` | 必填。`LineString` 或 `MultiLineString`。 |
-| `getWidth` | 线宽，CSS 像素。默认 1。 |
-| `getColor` | 线色，默认 `#1890ff`。 |
-| `getDashArray` | 支持常量或逐要素设置虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。设为 `null` 或省略时绘制实线。 |
-| `lineCap` | 路径端点样式，可选 `butt`（默认）、`square` 或 `round`。 |
-| `lineJoin` | 路径折角样式，可选 `miter`（默认，有长度限制）、`bevel` 或 `round`。 |
+| `strokeWidth` | 线宽，CSS 像素。默认 1。 |
+| `stroke` | 线色，默认 `#1890ff`。 |
+| `strokeDasharray` | 支持常量或逐要素设置虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。设为 `null` 或省略时绘制实线。 |
+| `strokeLinecap` | 路径端点样式，可选 `butt`（默认）、`square` 或 `round`。 |
+| `strokeLinejoin` | 路径折角样式，可选 `miter`（默认，有长度限制）、`bevel` 或 `round`。 |
 
 虚线在同一路径的折点处延续，`MultiLineString` 中的每条路径独立起算。端帽应用于路径端点。拾取虚线时，仅绘制的线段可以命中。
 
@@ -62,8 +62,8 @@ await map.addLayer({
   id: 'line-example',
   type: 'line',
   data: '/example-data/rivers.geojson',
-  getWidth: 2,
-  getDashArray: [5, 5],
+  strokeWidth: 2,
+  strokeDasharray: [5, 5],
 });
 ```
 
@@ -74,10 +74,10 @@ await map.addLayer({
 | 字段 | 类型约束与默认值 |
 | --- | --- |
 | `data` | 必填。`LineString` 或 `MultiLineString`，相邻点通过大圆路径连接。 |
-| `getWidth` | 同 [`line`](#line)，默认 1 CSS 像素。 |
-| `getColor` | 同 [`line`](#line)，默认 `#1890ff`。 |
-| `getDashArray` | 同 [`line`](#line)，默认实线。 |
-| `lineCap`、`lineJoin` | 同 [`line`](#line)。 |
+| `strokeWidth` | 同 [`line`](#line)，默认 1 CSS 像素。 |
+| `stroke` | 同 [`line`](#line)，默认 `#1890ff`。 |
+| `strokeDasharray` | 同 [`line`](#line)，默认实线。 |
+| `strokeLinecap`、`strokeLinejoin` | 同 [`line`](#line)。 |
 
 ```typescript
 await map.addLayer({
@@ -94,18 +94,18 @@ await map.addLayer({
 | 字段 | 类型约束与默认值 |
 | --- | --- |
 | `data` | 必填。`Polygon` 或 `MultiPolygon`。 |
-| `getFillColor` | 填充色，默认 `#1890ff`。 |
-| `getStrokeWidth`、`getStrokeColor` | 平面多边形及其孔洞的描边宽度和颜色，默认 0 CSS 像素和黑色。 |
-| `fillPattern`、`patternSize` | 平面多边形的图案 URL 与重复尺寸 `[宽, 高]`，单位为 CSS 像素。默认采用图案的原始尺寸。图案在屏幕空间重复，可通过 `getFillColor` 着色。 |
-| `getElevation` | 挤出高度，单位为米，默认 0。 |
-| `extruded` | 是否绘制顶面与侧墙。提供 `getElevation` 时默认开启。 |
+| `fill` | 填充色，默认 `#1890ff`。 |
+| `strokeWidth`、`stroke` | 平面多边形及其孔洞的描边宽度和颜色，默认 0 CSS 像素和黑色。 |
+| `fillPatternUrl`、`fillPatternSize` | 平面多边形的图案 URL 与重复尺寸 `[宽, 高]`，单位为 CSS 像素。默认采用图案的原始尺寸。图案在屏幕空间重复，可通过 `fill` 着色。 |
+| `elevation` | 顶面高程，单位为米，默认 0。底面固定在 `Z=0`。 |
+| `extruded` | 是否绘制顶面与侧墙。提供 `elevation` 时默认开启。 |
 
 ```typescript
 await map.addLayer({
   id: 'polygon-example',
   type: 'polygon',
   data: '/example-data/countries.geojson',
-  getFillColor: '#65a98d',
+  fill: '#65a98d',
 });
 ```
 
@@ -116,18 +116,18 @@ await map.addLayer({
 | 字段 | 类型约束与默认值 |
 | --- | --- |
 | `data` | 必填。`Point`。 |
-| `iconUrl` | 单图标 URL，与 `iconAtlas` 二选一。 |
-| `iconAtlas` | 雪碧图 URL，需配合非空 `iconMapping`。 |
+| `iconUrl` | 单图标 URL，与 `iconAtlasUrl` 二选一。 |
+| `iconAtlasUrl` | 雪碧图 URL，需配合非空 `iconMapping`。 |
 | `iconMapping` | 每项含 `x`、`y`、`width`、`height`，可选 `anchorX`、`anchorY`，单位为像素。 |
-| `getIcon` | 选择映射键，默认使用第一项。 |
-| `getSize` | 图标显示高度，默认 16 CSS 像素。 |
-| `getColor` | 乘色，默认白色。 |
-| `getAnchor` | 归一化 `[x, y]` 锚点，从左上角 `[0, 0]` 到右下角 `[1, 1]`。默认使用图集锚点，单张图片默认居中。 |
-| `getOffset` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正，默认 `[0, 0]`。 |
-| `getRotation` | 围绕锚点顺时针旋转的角度，单位为度，默认 0。 |
+| `iconKey` | 选择映射键，默认使用第一项。 |
+| `height` | 图标显示高度，默认 16 CSS 像素。 |
+| `tint` | 乘色，默认白色。 |
+| `anchor` | 归一化 `[x, y]` 锚点，从左上角 `[0, 0]` 到右下角 `[1, 1]`。默认使用图集锚点，单张图片默认居中。 |
+| `offset` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正，默认 `[0, 0]`。 |
+| `rotation` | 围绕锚点顺时针旋转的角度，单位为度，默认 0。 |
 | `collision` | 隐藏同图层中相互重叠的图标，默认 `false`。 |
 | `collisionGroup` | 与同名组的图标和文字共享避让空间，设置后启用避让。 |
-| `getPriority` | 数值越大越优先，默认 0。同优先级按图层及数据顺序放置。 |
+| `collisionPriority` | 数值越大越优先，默认 0。同优先级按图层及数据顺序放置。 |
 
 ```typescript
 await map.addLayer({
@@ -146,19 +146,19 @@ await map.addLayer({
 | --- | --- |
 | `data` | 必填。点标注使用 `Point` 或 `MultiPoint`，沿线标注使用 `LineString` 或 `MultiLineString`。 |
 | `placement` | `point`（默认）或 `line`。沿线文字放在最长的可见路径段上，长度不足时隐藏。 |
-| `getText` | 必填，返回标签字符串。 |
-| `getSize` | 字号，默认 14 CSS 像素。 |
+| `text` | 必填，返回标签字符串。 |
+| `fontSize` | 字号，默认 14 CSS 像素。 |
 | `fontFamily` | 字体族，默认 `sans-serif`。 |
 | `fontWeight` | 字重，默认 `normal`。 |
-| `getColor` | 文字颜色，默认 `#333333`。 |
-| `outlineColor` | 描边颜色，默认透明。 |
-| `getAnchor` | 文字的归一化 `[x, y]` 锚点。`[0, 0]` 将左上角对齐到点，默认 `[0.5, 0.5]` 居中。 |
-| `getOffset` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正，默认 `[0, 0]`。 |
+| `fill` | 文字颜色，默认 `#333333`。 |
+| `haloColor` | 描边颜色，默认透明。 |
+| `anchor` | 文字的归一化 `[x, y]` 锚点。`[0, 0]` 将左上角对齐到点，默认 `[0.5, 0.5]` 居中。 |
+| `offset` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正，默认 `[0, 0]`。 |
 | `collision` | 同一图层内隐藏相互重叠的文字，默认 `false`。 |
-| `maxWidth`、`lineHeight` | 点标注保留手动换行。指定 CSS 像素最大宽度可自动折行，基线间距默认为字号的 1.2 倍。 |
+| `wrapWidth`、`lineHeight` | 点标注保留手动换行。指定 CSS 像素最大宽度可自动折行，基线间距默认为字号的 1.2 倍。 |
 | `anchorCandidates` | 点标注的其他归一化锚点，主锚点发生碰撞时按顺序尝试。设置后启用避让。 |
 | `collisionGroup` | 与同名组的图标和文字共享避让空间，设置后启用避让。 |
-| `getPriority` | 开启避让时优先保留数值较大的文字，默认 `0`。同优先级按数据顺序。 |
+| `collisionPriority` | 开启避让时优先保留数值较大的文字，默认 `0`。同优先级按数据顺序。 |
 
 同一避让组内具有相同 GeoJSON 要素 ID 和点坐标的符号会一起参与放置，使用组内这些符号的最高优先级。参见[机场图标与代码](/zh/examples/icon-text-airports/)。
 
@@ -169,7 +169,7 @@ await map.addLayer({
   id: 'text-example',
   type: 'text',
   data: '/example-data/cities.geojson',
-  getText: { field: 'name' },
+  text: { field: 'name' },
 });
 ```
 
@@ -180,9 +180,9 @@ await map.addLayer({
 | 字段 | 类型约束与默认值 |
 | --- | --- |
 | `data` | 必填。`Polygon` 或 `MultiPolygon`。 |
-| `targetIds` | 要裁剪的图层 ID 数组。省略时在区域外绘制暗幕。 |
+| `targetLayerIds` | 要裁剪的图层 ID 数组。省略时在区域外绘制暗幕。 |
 | `clipMode` | 保留 `inside`（默认）或 `outside`。 |
-| `color` | 暗幕颜色，默认 `#00000080`。 |
+| `overlayColor` | 暗幕颜色，默认 `#00000080`。 |
 
 ```typescript
 await map.addLayer({
@@ -205,8 +205,8 @@ await map.addLayer({
 | `data` | 必填。`Point`。 |
 | `radiusPixels` | 热力点半径，默认 30 CSS 像素。 |
 | `intensity` | 密度强度，默认 0.05。 |
-| `getWeight` | 点权重，默认 1。 |
-| `colorRange` | 由低到高的颜色数组，默认从透明过渡到蓝、青、绿、黄、红。 |
+| `weight` | 点权重，默认 1。 |
+| `colorRamp` | 由低到高的颜色数组，默认从透明过渡到蓝、青、绿、黄、红。 |
 
 ```typescript
 await map.addLayer({
@@ -225,8 +225,8 @@ await map.addLayer({
 | --- | --- |
 | `data` | 必填。`Point`。 |
 | `cellSizeMeters` | 墨卡托米制边长，默认 50000。 |
-| `getWeight` | 原始点权重，默认 1。 |
-| `getFillColor` | 按单元格 `count`、`weightSum` 取色，默认 `#1890ff`。 |
+| `weight` | 原始点权重，默认 1。 |
+| `fill` | 按单元格 `count`、`weightSum` 取色，默认 `#1890ff`。 |
 
 ```typescript
 await map.addLayer({
@@ -245,8 +245,8 @@ await map.addLayer({
 | --- | --- |
 | `data` | 必填。`Point`。 |
 | `radiusMeters` | 墨卡托米制外接圆半径，默认 50000。 |
-| `getWeight` | 同 [`grid`](#grid)，默认 1。 |
-| `getFillColor` | 同 [`grid`](#grid)，默认 `#1890ff`。 |
+| `weight` | 同 [`grid`](#grid)，默认 1。 |
+| `fill` | 同 [`grid`](#grid)，默认 `#1890ff`。 |
 
 ```typescript
 await map.addLayer({
@@ -266,9 +266,9 @@ await map.addLayer({
 | `data` | 必填。`Point`。 |
 | `clusterRadiusPixels` | 基于 512 像素瓦片网格，默认 40。 |
 | `minPoints` | 构成一个簇的最少点数，默认 2。 |
-| `maxZoom` | 聚类的最高级别，默认 16。 |
-| `getRadius` | 点半径，默认 5 CSS 像素，可读取 `isCluster` 或 `pointCount`。 |
-| `getFillColor` | 填充色，默认 `#3873d9`，可读取同样的字段。 |
+| `maxClusterZoom` | 聚类的最高级别，默认 16。 |
+| `radius` | 点半径，默认 5 CSS 像素，可读取 `isCluster` 或 `pointCount`。 |
+| `fill` | 填充色，默认 `#3873d9`，可读取同样的字段。 |
 
 ```typescript
 await map.addLayer({
@@ -308,8 +308,8 @@ await map.addLayer({
 | 字段 | 类型约束与默认值 |
 | --- | --- |
 | `data` | 必填。含 `{z}`、`{x}`、`{y}` 的 XYZ URL 模板或多模板数组。 |
-| `minZoom` | 最低瓦片级别，默认 0。低于此级别时不加载。 |
-| `maxZoom` | 最高瓦片级别，默认 20。地图继续放大时可显示该级别的瓦片。 |
+| `minTileZoom` | 最低瓦片级别，默认 0。低于此级别时不加载。 |
+| `maxTileZoom` | 最高瓦片级别，默认 20。地图继续放大时可显示该级别的瓦片。 |
 | `maxCacheSize` | 缓存瓦片数，默认 128。 |
 
 ```typescript
@@ -328,14 +328,14 @@ await map.addLayer({
 | --- | --- |
 | `data` | 必填。XYZ PBF URL 模板。 |
 | `sourceLayer` | 源图层名称或数组，默认包含全部。 |
-| `minZoom` | 最低瓦片级别，默认 0。 |
-| `maxZoom` | 最高瓦片级别，默认 20。 |
+| `minTileZoom` | 最低瓦片级别，默认 0。 |
+| `maxTileZoom` | 最高瓦片级别，默认 20。 |
 | `maxCacheSize` | 缓存瓦片数，默认 64。 |
-| `getPointRadius` | 点半径，默认 3 CSS 像素。 |
-| `getPointColor` | 点颜色，默认 `#3873d9`。 |
-| `getLineWidth` | 线宽，默认 1 CSS 像素。 |
-| `getLineColor` | 线色，默认 `#667788`。 |
-| `getFillColor` | 面填充色，默认 `#6f8faf`。 |
+| `pointRadius` | 点半径，默认 3 CSS 像素。 |
+| `pointFill` | 点颜色，默认 `#3873d9`。 |
+| `lineStrokeWidth` | 线宽，默认 1 CSS 像素。 |
+| `lineStroke` | 线色，默认 `#667788`。 |
+| `polygonFill` | 面填充色，默认 `#6f8faf`。 |
 
 ```typescript
 await map.addLayer({
@@ -343,7 +343,7 @@ await map.addLayer({
   type: 'mvt',
   data: '/tiles/{z}/{x}/{y}.pbf',
   sourceLayer: 'roads',
-  getLineColor: '#45748b',
+  lineStroke: '#45748b',
 });
 ```
 
@@ -395,16 +395,17 @@ console.log(raster.queryPixel([130.565, 47.004])?.value);
 | 字段 | 类型约束与默认值 |
 | --- | --- |
 | `data` | 必填。`Point`。 |
-| `getElevation` | 方柱高度，默认 100 米。 |
-| `getRadius` | 方柱半宽，默认 50 米。 |
-| `getFillColor` | 填充色，默认 `#1890ff`。 |
+| `elevation` | 方柱顶面高程，默认 100 米。底面固定在 `Z=0`。 |
+| `radius` | 方形底面从中心到边的距离，单位为米，默认 50 米。 |
+| `fill` | 填充色，默认 `#1890ff`。 |
 
 ```typescript
 await map.addLayer({
   id: 'column-example',
   type: 'column',
   data: '/example-data/cities.geojson',
-  getElevation: 5000,
+  elevation: 5000,
+  radius: 2500,
 });
 ```
 
@@ -418,7 +419,7 @@ await map.addLayer({
 | `elevationScale` | 高程倍率，默认 1。 |
 | `maxSize` | COG 长边采样上限，默认 128。 |
 | `image` | 贴图 URL 或含 `width`、`height`、RGBA `pixels` 的 `TerrainImageData`。 |
-| `color` | 无贴图时的颜色，默认 `#6c9f5d`。 |
+| `fill` | 无贴图时的颜色，默认 `#6c9f5d`。 |
 
 ```typescript
 await map.addLayer({
@@ -437,9 +438,9 @@ await map.addLayer({
 | --- | --- |
 | `data` | 必填。含 `{z}`、`{x}`、`{y}` 的 Terrarium PNG URL 模板。 |
 | `image` | 可选。同一 XYZ 网格的影像 URL 模板。 |
-| `maxZoom` | 两个数据源共同支持的最高瓦片层级，默认 15。 |
+| `maxTileZoom` | 两个数据源共同支持的最高瓦片层级，默认 15。 |
 | `elevationScale` | 高程倍率，默认 1。 |
-| `color` | 无影像时的颜色，默认 `#6c9f5d`。 |
+| `fill` | 无影像时的颜色，默认 `#6c9f5d`。 |
 | `depthWrite` | 默认 `true`。设为 `false` 时，后绘制的图层可叠加在地形上。 |
 
 ### `model`
@@ -452,7 +453,7 @@ await map.addLayer({
 | `coordinates` | 必填。`[经度, 纬度, 高度?]`，高度为米。 |
 | `scale` | 默认每模型单位对应 1 米，可按 XYZ 指定。 |
 | `rotation` | 模型 XYZ 轴的旋转度数，默认都为 0。 |
-| `color` | 乘色，默认白色。 |
+| `tint` | 乘色，默认白色。 |
 | `animation` | 按名称循环播放 glTF 动画。 |
 
 ```typescript
@@ -472,8 +473,8 @@ await map.addLayer({
 | --- | --- |
 | `data` | 必填。PLY、LAS、LAZ URL 或 `PointCloudData`。内存 `positions` 是东、北、上三轴米制坐标，`colors` 是可选的逐点 RGB 或 RGBA 字节。 |
 | `coordinates` | 必填。局部原点的 `[经度, 纬度, 高度?]`。 |
-| `pointSize` | 点直径，默认 2 CSS 像素。 |
-| `color` | 无逐点颜色时使用，默认 `#61dafb`。 |
+| `pointDiameter` | 点直径，默认 2 CSS 像素。 |
+| `fill` | 无逐点颜色时使用，默认 `#61dafb`。 |
 | `lod` | 随视距减少绘制点数，默认 `false`。 |
 
 ```typescript
@@ -496,10 +497,10 @@ await map.addLayer({
 | 字段 | 类型约束与默认值 |
 | --- | --- |
 | `data` | 必填。`LineString`。 |
-| `getTimestamps` | 默认读取按时间递增的 `timestamps` 数组，每个坐标对应一个值。 |
-| `getWidth` | 线宽，默认 2 CSS 像素。 |
-| `getColor` | 线色，默认 `#47a3ff`。 |
-| `trailLength` | 尾迹长度，与时间戳同单位，默认总时长的 20%。 |
+| `timestamps` | 默认读取按时间递增的 `timestamps` 数组，每个坐标对应一个值。 |
+| `strokeWidth` | 线宽，默认 2 CSS 像素。 |
+| `stroke` | 线色，默认 `#47a3ff`。 |
+| `trailDuration` | 尾迹长度，与时间戳同单位，默认总时长的 20%。 |
 | `speed` | 每秒推进的时间单位，默认 1。 |
 | `currentTime` | 固定在指定时间，省略时循环播放。 |
 
@@ -519,10 +520,10 @@ await map.addLayer({
 | 字段 | 类型约束与默认值 |
 | --- | --- |
 | `data` | 必填。经纬度网格 `Point` 样本。 |
-| `getU` | 东向风速，单位 m/s，默认读取 `u`。 |
-| `getV` | 北向风速，单位 m/s，默认读取 `v`。 |
-| `getSize` | 粒子宽度，默认 2 CSS 像素。 |
-| `getColor` | 粒子颜色，默认 `#47a3ff`。 |
+| `u` | 东向风速，单位 m/s，默认读取 `u`。 |
+| `v` | 北向风速，单位 m/s，默认读取 `v`。 |
+| `strokeWidth` | 粒子宽度，默认 2 CSS 像素。 |
+| `stroke` | 粒子颜色，默认 `#47a3ff`。 |
 | `speedFactor` | 模拟时间倍率，默认 10000。 |
 | `trailLengthPixels` | 粒子尾迹长度，默认 12 CSS 像素。 |
 | `particleCount` | 粒子数量，默认 1200。 |

@@ -2,13 +2,13 @@
 
 ## Style and update an existing layer
 
-Set data-driven `get*` properties directly on the layer configuration. Use a constant for uniform styling, `{ field, scale, fallback }` for field-driven styling, or a function receiving `{ properties, index }` for custom runtime logic. Fields can be nested dot paths. Colors accept hex strings or normalized `[r, g, b, a]` tuples.
+Set data-driven properties directly on the layer configuration. Use a constant for uniform styling, `{ field, scale, fallback }` for field-driven styling, or a function receiving `{ properties, index }` for custom runtime logic. Fields can be nested dot paths. Colors accept hex strings or normalized `[r, g, b, a]` tuples.
 
 Using the `places` layer from the skill's example, map visit counts to a bounded radius and keep a fallback for missing values.
 
 ```javascript
 await map.updateLayer('places', {
-  getRadius: {
+  radius: {
     field: 'visits',
     scale: { type: 'linear', domain: [0, 100], range: [4, 16], clamp: true },
     fallback: 4,
@@ -16,15 +16,15 @@ await map.updateLayer('places', {
 });
 ```
 
-Choose `ordinal` for named categories, `quantize` for equal numeric intervals, and `threshold` for explicit breaks. A threshold range needs one more item than its strictly increasing domain. A `log` domain must be positive. Missing and unmapped values use `fallback` then `scale.unknown`, and can throw if neither is supplied. [Data-driven styling](https://l7.antv.vision/documentation/layers/style/)
+Choose `ordinal` for string, finite number, or boolean categories, `quantize` for equal numeric intervals, and `threshold` for explicit breaks. A threshold range needs one more item than its strictly increasing domain. A `log` domain must be positive. Missing and unmapped values use `fallback` then `scale.unknown`, and can throw if neither is supplied. [Data-driven styling](https://l7.antv.vision/documentation/layers/style/)
 
 Use stable IDs with `map.setData(id, data)`, `map.updateLayer(id, patch)`, and `map.removeLayer(id)`. Higher `zIndex` values draw above lower values, and equal values follow add order. A config update can rebuild and replace the runtime layer, so use the returned instance or look it up again by ID. [Layer API](https://l7.antv.vision/api/layers/)
 
 ## Style points, icons, and labels
 
-- `point`: `getRadius` is in CSS pixels. Set `getStrokeWidth` to draw a stroke inside that radius without increasing the point size. The width defaults to `0` CSS pixels and `getStrokeColor` defaults to `'#000000'`.
-- `icon` and `text`: `getAnchor` is a normalized `[x, y]` pair, from `[0, 0]` (top left) to `[1, 1]` (bottom right). The default is `[0.5, 0.5]` unless the icon's atlas mapping sets an anchor. `getOffset` is `[x, y]` in CSS pixels, positive right and down, defaulting to `[0, 0]`.
-- `icon` only: `getRotation` rotates clockwise around the anchor in degrees and defaults to `0`.
+- `point`: `radius` is in CSS pixels. Set `strokeWidth` to draw a stroke inside that radius without increasing the point size. The width defaults to `0` CSS pixels and `stroke` defaults to `'#000000'`.
+- `icon` and `text`: `anchor` is a normalized `[x, y]` pair, from `[0, 0]` (top left) to `[1, 1]` (bottom right). The default is `[0.5, 0.5]` unless the icon's atlas mapping sets an anchor. `offset` is `[x, y]` in CSS pixels, positive right and down, defaulting to `[0, 0]`.
+- `icon` only: `rotation` rotates clockwise around the anchor in degrees and defaults to `0`.
 
 These properties accept constants or per-feature accessors. Keep constants and field mappings in `LayerSpec` for JSON round trips; use `LayerConfig` for function accessors.
 
@@ -33,14 +33,14 @@ Place labels to the right of the point markers from the quick start:
 ```javascript
 await map.addLayer({
   id: 'place-labels', type: 'text', data: places,
-  getText: { field: 'name' },
-  getAnchor: [0, 0.5], getOffset: [12, 0],
+  text: { field: 'name' },
+  anchor: [0, 0.5], offset: [12, 0],
 });
 ```
 
 ## Style dashed lines
 
-For `line` and `arc`, set `getDashArray: [8, 4]` to draw 8 CSS pixels and leave a 4 CSS pixel gap. Both lengths must be positive and finite. Omit it for a solid line. Despite the `get` prefix, this option accepts only a layer-wide tuple, not a field mapping or a function. Use separate layers for solid and dashed features.
+For `line` and `arc`, set `strokeDasharray: [8, 4]` to draw 8 CSS pixels and leave a 4 CSS pixel gap. Both lengths must be positive and finite. Omit it for a solid line, or use a field mapping or function that returns `null` for individual solid features.
 
 ## Save layers as JSON
 
@@ -55,8 +55,8 @@ const spec: LayerSpec = {
   id: 'saved-places',
   type: 'point',
   data: '/places.geojson',
-  getRadius: 8,
-  getFillColor: {
+  radius: 8,
+  fill: {
     field: 'category',
     scale: { type: 'ordinal', domain: ['park', 'station'], range: ['#298d68', '#1677ff'] },
     fallback: '#778899',

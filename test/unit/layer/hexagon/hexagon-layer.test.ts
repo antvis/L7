@@ -22,7 +22,7 @@ const data = tableFromGeoJSON({
 
 describe('HexagonLayer', () => {
   it('同蜂窝聚合：count / weightSum 统计正确', () => {
-    const layer = new HexagonLayer(data, { getWeight: 2 });
+    const layer = new HexagonLayer(data, { weight: 2 });
     expect(layer.getFeatureProperties(0)).toEqual({ count: 10, weightSum: 20 });
   });
 

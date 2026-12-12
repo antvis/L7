@@ -58,7 +58,7 @@ await map.addLayer({
 
 ### XYZ
 
-`data` 为含 `{z}`、`{x}`、`{y}` 的 URL 模板。需要时用 `minZoom` 和 `maxZoom` 匹配服务能提供的层级。
+`data` 为含 `{z}`、`{x}`、`{y}` 的 URL 模板。需要时用 `minTileZoom` 和 `maxTileZoom` 匹配服务能提供的层级。
 
 ```javascript
 await map.addLayer({

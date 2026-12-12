@@ -21,7 +21,7 @@ await map.addLayer({
   type: 'polygon',
   opacity: 0.76,
   data: '/example-data/countries.geojson',
-  getFillColor: {
+  fill: {
     field: 'continent',
     scale: {
       type: 'ordinal',

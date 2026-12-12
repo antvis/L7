@@ -19,7 +19,7 @@ describe('HeatmapLayer', () => {
 
   it('权重 accessor 求值', () => {
     // weights 经 resolveFloats 按要素求值（构造期完成，无 GPU 依赖）
-    const layer = new HeatmapLayer(points, { getWeight: { field: 'w' } });
+    const layer = new HeatmapLayer(points, { weight: { field: 'w' } });
     expect(layer).toBeDefined();
   });
 

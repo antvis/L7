@@ -25,10 +25,10 @@ await map.addLayer({
   id: 'mvt',
   type: 'mvt',
   data: tiles,
-  maxZoom: 0,
+  maxTileZoom: 0,
 
   sourceLayer: ['rivers', 'lakes'],
-  getLineWidth: 1.8,
-  getLineColor: '#8ee1ff',
-  getFillColor: '#3e9fc6',
+  lineStrokeWidth: 1.8,
+  lineStroke: '#8ee1ff',
+  polygonFill: '#3e9fc6',
 });

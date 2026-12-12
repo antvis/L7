@@ -36,18 +36,18 @@ const data = tableFromGeoJSON({
 
 describe('TextLayer', () => {
   it('文本 accessor 求值与字符集收集（构造期纯 CPU，可脱离浏览器测试）', () => {
-    const layer = new TextLayer(data, { getText: { field: 'name' } });
+    const layer = new TextLayer(data, { text: { field: 'name' } });
     expect(layer.charSet).toEqual([...new Set('北京上海')]);
   });
 
   it('字形布局准备前不会拾取', () => {
-    const layer = new TextLayer(data, { getText: { field: 'name' }, getSize: 14 });
+    const layer = new TextLayer(data, { text: { field: 'name' }, fontSize: 14 });
     expect(layer.pick([116, 39], identityViewport)).toBeNull();
     expect(layer.pick([130, 45], identityViewport)).toBeNull();
   });
 
   it('visible: false 不参与渲染', () => {
-    expect(new TextLayer(data, { getText: 'x', visible: false }).visible).toBe(false);
+    expect(new TextLayer(data, { text: 'x', visible: false }).visible).toBe(false);
   });
 
   it('避让按优先顺序放置，重叠失败的符号无法拾取', () => {
@@ -74,8 +74,8 @@ describe('TextLayer', () => {
       ],
     });
     const layer = new TextLayer(points, {
-      getText: { field: 'name' }, getSize: 24, getAnchor: [0, 0],
-      anchorCandidates: [[1, 1]], getPriority: (_, index) => 1 - index,
+      text: { field: 'name' }, fontSize: 24, anchor: [0, 0],
+      anchorCandidates: [[1, 1]], collisionPriority: (_, index) => 1 - index,
     });
     const zoomed = {
       ...identityViewport,
@@ -106,7 +106,7 @@ describe('TextLayer', () => {
         { geometry: { type: 'LineString', coordinates: [[20, 80], [24, 80]] } },
       ],
     });
-    const layer = new TextLayer(lines, { getText: 'AB', getSize: 24, placement: 'line', collision: true });
+    const layer = new TextLayer(lines, { text: 'AB', fontSize: 24, placement: 'line', collision: true });
     const shifted = {
       ...identityViewport,
       project: ([x, y]: [number, number]): [number, number] => [x + 150, y + 25],

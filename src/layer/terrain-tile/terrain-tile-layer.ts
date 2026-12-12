@@ -21,13 +21,13 @@ export interface TerrainTileOptions extends BaseLayerOptions {
   /** Optional imagery XYZ URL template, using the same tile coordinates as the DEM. */
   image?: string;
   /** Highest available level shared by both sources. Defaults to 15. */
-  maxZoom?: number;
+  maxTileZoom?: number;
   elevationScale?: number;
   /** Use the terrain under the camera center as this layer's vertical reference. */
   centerOnTerrain?: boolean;
   /** Disable depth writes when this terrain should sit beneath map overlays. Defaults to true. */
   depthWrite?: boolean;
-  color?: ColorValue;
+  fill?: ColorValue;
 }
 
 interface TerrainTileData {
@@ -56,7 +56,7 @@ export class TerrainTileLayer implements Layer {
     this.id = resolveLayerId(options, 'terrain-tile-layer');
     this.visible = resolveVisible(options);
     this.elevationScale = options.elevationScale ?? 1;
-    const [r, g, b, a] = parseColor(options.color ?? '#6c9f5d');
+    const [r, g, b, a] = parseColor(options.fill ?? '#6c9f5d');
     this.color = [r, g, b, a * resolveOpacity(options)];
     this.source = new TileSource({
       maxCacheSize: 128,
@@ -91,16 +91,17 @@ export class TerrainTileLayer implements Layer {
     if (!this.context) return;
     const globe = viewport instanceof GlobeViewport ? viewport : undefined;
     const mercator = viewport instanceof WebMercatorViewport ? viewport : globe?.mercator;
-    if (!globe && !mercator) return;
     // The imagery has 256 px per tile, while the camera zoom uses a 512 px world.
-    const maxZoom = this.options.maxZoom ?? 15;
-    const tiles = globe ? visibleRasterTiles(globe, maxZoom) : visibleTiles(mercator!, maxZoom, true, 96, 1);
+    const maxZoom = this.options.maxTileZoom ?? 15;
+    const tiles = globe ? visibleRasterTiles(globe, maxZoom)
+      : mercator ? visibleTiles(mercator, maxZoom, true, 96, 1) : [];
     const isFlying = globe?.isFlying ?? false;
     const key = `${isFlying}:${tiles.map(tileId).join('|')}`;
     if (key !== this.tileKey) {
-      const centerWorld = mercator?.centerWorld ?? lngLatToWorld(globe!.unproject([viewport.width / 2, viewport.height / 2]));
+      const centerWorld = mercator?.centerWorld ?? (globe && lngLatToWorld(globe.unproject([viewport.width / 2, viewport.height / 2])));
       this.updateRequests(tiles, key, centerWorld, isFlying);
     }
+    if (!globe && !mercator) return;
     for (const id of this.requests) {
       if (!this.retries.has(id)) this.source.ensure(id);
     }
@@ -181,16 +182,18 @@ export class TerrainTileLayer implements Layer {
     this.models.clear();
   }
 
-  private updateRequests(tiles: Tile[], key: string, centerWorld: number[], isFlying: boolean): void {
+  private updateRequests(tiles: Tile[], key: string, centerWorld: number[] | undefined, isFlying: boolean): void {
     this.tileKey = key;
     this.selectionDirty = true;
     this.requests.clear();
     // Load global coverage first, then progressively finer tiles for this view.
     const zoom = tiles[0]?.z ?? 0;
-    const centerX = centerWorld[0] * 2 ** zoom / 512;
-    const centerY = (1 - centerWorld[1] / 512) * 2 ** zoom;
-    const distance = ({ x, y }: Tile): number => (x + 0.5 - centerX) ** 2 + (y + 0.5 - centerY) ** 2;
-    tiles.sort((a, b) => distance(a) - distance(b));
+    if (centerWorld) {
+      const centerX = centerWorld[0] * 2 ** zoom / 512;
+      const centerY = (1 - centerWorld[1] / 512) * 2 ** zoom;
+      const distance = ({ x, y }: Tile): number => (x + 0.5 - centerX) ** 2 + (y + 0.5 - centerY) ** 2;
+      tiles.sort((a, b) => distance(a) - distance(b));
+    }
     // During a flight, retain loaded detail and request coarser tiles along the route.
     const levels = isFlying ? [0, Math.max(0, zoom - 3)] : [0, Math.max(0, zoom - 3), Math.max(0, zoom - 1), zoom];
     for (const level of new Set(levels)) {

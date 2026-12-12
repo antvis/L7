@@ -27,10 +27,10 @@ const airports = await fetch('/example-data/airports.geojson').then((response) =
 const codes = new Set(['LHR', 'CDG', 'AMS', 'FRA', 'MAD', 'FCO', 'VIE', 'CPH', 'LIS', 'BCN']);
 const data = { ...airports, features: airports.features.filter(({ properties }) => codes.has(properties.code)) };
 
-await map.addLayer({ id: 'markers', type: 'point', data, getRadius: 14, getFillColor: '#9cd7d1' });
+await map.addLayer({ id: 'markers', type: 'point', data, radius: 14, fill: '#9cd7d1' });
 await map.addLayer({
-  id: 'airport-codes', type: 'text', data, getText: { field: 'code' },
-  getSize: 11, fontWeight: 'bold', getColor: '#1f3b48',
+  id: 'airport-codes', type: 'text', data, text: { field: 'code' },
+  fontSize: 11, fontWeight: 'bold', fill: '#1f3b48',
 });
 await loaded;
 await map.addComponent({

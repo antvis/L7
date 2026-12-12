@@ -4,7 +4,7 @@ Use columns or extruded polygons to represent values with height. For ground sur
 
 ## Columns and extruded polygons
 
-`column` draws a square column at each `Point`. `getElevation` sets its height, defaulting to 100 meters. `getRadius` is the half-width, defaulting to 50 meters. `getFillColor` sets its color. To extrude a building footprint, use `getElevation` on a [`polygon`](/documentation/layers/vector/) layer.
+`column` draws a square column at each `Point`. The base is fixed at `Z=0`, and `elevation` sets the top elevation in meters (default 100). `radius` is the distance from the center of the square base to an edge, in meters (default 50). For example, `radius: 35` gives a 70-by-70-meter base. To extrude a building footprint instead, set `elevation` on a [`polygon`](/documentation/layers/vector/) layer.
 
 ```javascript
 await map.ready;
@@ -13,9 +13,9 @@ await map.addLayer({
   id: 'visit-columns',
   type: 'column',
   data: points,
-  getElevation: ({ properties }) => Number(properties.visits) * 5,
-  getRadius: 35,
-  getFillColor: '#1677ff',
+  elevation: ({ properties }) => Number(properties.visits) * 5,
+  radius: 35,
+  fill: '#1677ff',
 });
 ```
 
@@ -27,7 +27,7 @@ The example uses `points` from the [GeoJSON guide](/documentation/data/). Pitchi
 
 Before using a DEM COG URL, install `geotiff` and add `import '@antv/l7/loaders/cog';` once in the application entry. In-memory elevation grids do not need it.
 
-Use `image` to drape imagery of the same area, or `color` for a solid mesh. The texture can be a URL or decoded `{ width, height, pixels }` RGBA data. Ordinary vector overlays keep their own coordinates and heights.
+Use `image` to drape imagery of the same area, or `fill` for a solid mesh. The texture can be a URL or decoded `{ width, height, pixels }` RGBA data. Ordinary vector overlays keep their own coordinates and heights.
 
 This example uses the Alps DEM and imagery files included with the site.
 
@@ -40,14 +40,14 @@ await map.addLayer({
 });
 ```
 
-`terrain-tile` loads tiles for the camera in L7's built-in Mercator and Globe views. Use a Terrarium PNG XYZ URL template for `data` and an optional satellite imagery template in the same XYZ grid for `image`. `maxZoom` defaults to 15 and is the highest tile level supported by both sources. See [Mont Blanc in 3D with satellite imagery](/examples/terrain-relief-texture/).
+`terrain-tile` loads tiles for the camera in L7's built-in Mercator and Globe views. Use a Terrarium PNG XYZ URL template for `data` and an optional satellite imagery template in the same XYZ grid for `image`. `maxTileZoom` defaults to 15 and is the highest tile level supported by both sources. See [Mont Blanc in 3D with satellite imagery](/examples/terrain-relief-texture/).
 
 ## Models and point clouds
 
 | `type` | Input and location | Display options |
 | --- | --- | --- |
 | `model` | glTF or GLB URL or a triangle mesh. `coordinates` is `[longitude, latitude, altitude?]`. | `scale` gives meters per model unit, optionally per axis. `rotation` gives local XYZ rotation in degrees. `animation` loops a named clip from the model. |
-| `point-cloud` | PLY, LAS, LAZ URL or `{ positions, colors? }`, with the same `coordinates` anchor. | `pointSize` is the diameter, defaulting to 2 CSS pixels. `color` is used when no point colors are provided. `lod: true` draws fewer points at a distance. |
+| `point-cloud` | PLY, LAS, LAZ URL or `{ positions, colors? }`, with the same `coordinates` anchor. | `pointDiameter` is the diameter, defaulting to 2 CSS pixels. `fill` is used when no point colors are provided. `lod: true` draws fewer points at a distance. |
 
 URL file inputs need the matching loader registered in the application entry:
 

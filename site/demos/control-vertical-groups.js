@@ -20,7 +20,7 @@ await map.addLayer({
   id: 'lakes',
   type: 'polygon',
   data: '/example-data/lakes.geojson',
-  getFillColor: '#66b0c8',
+  fill: '#66b0c8',
 });
 
 await map.addComponent({

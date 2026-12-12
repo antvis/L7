@@ -23,7 +23,7 @@ describe('TerrainTileLayer', () => {
       data: '/dem/{z}/{x}/{y}.png',
       image: withImagery ? '/imagery/{z}/{y}/{x}.png' : undefined,
       centerOnTerrain: true,
-      maxZoom: 0,
+      maxTileZoom: 0,
     });
     const view = new WebMercatorViewport({ longitude: 7, latitude: 46, zoom: 1, bearing: 0, pitch: 30 }, 400, 300);
     const dem = { width: 2, height: 2, naturalWidth: 2, naturalHeight: 2 } as HTMLImageElement;
@@ -76,7 +76,7 @@ describe('TerrainTileLayer', () => {
     const device = new NullDevice({});
     const pass = device.beginRenderPass({});
     const view = new WebMercatorViewport({ longitude: 7, latitude: 46, zoom: 1, bearing: 0, pitch: 0 }, 400, 300);
-    const layer = new TerrainTileLayer({ data: '/dem/{z}/{x}/{y}', image: '/image/{z}/{x}/{y}', maxZoom: 0 });
+    const layer = new TerrainTileLayer({ data: '/dem/{z}/{x}/{y}', image: '/image/{z}/{x}/{y}', maxTileZoom: 0 });
     const aborted = vi.fn();
     const invalidate = vi.fn();
     vi.mocked(loadImage).mockImplementation((url, signal) => new Promise((_, reject) => {
@@ -105,7 +105,7 @@ describe('TerrainTileLayer', () => {
     const device = new NullDevice({});
     const pass = device.beginRenderPass({});
     const view = new WebMercatorViewport({ longitude: 7, latitude: 46, zoom: 1, bearing: 0, pitch: 0 }, 400, 300);
-    const layer = new TerrainTileLayer({ data: '/dem/{z}/{x}/{y}.png', maxZoom: 0 });
+    const layer = new TerrainTileLayer({ data: '/dem/{z}/{x}/{y}.png', maxTileZoom: 0 });
     const invalidate = vi.fn();
     vi.mocked(loadImage).mockRejectedValue(new Error('DEM unavailable'));
     try {

@@ -35,13 +35,13 @@ export interface ClusterOptions extends PickableLayerOptions {
   /** 聚类半径（屏幕像素 @512 世界网格，supercluster 语义），默认 40 */
   clusterRadiusPixels?: number;
   /** 聚类的最大 zoom（超过则逐点渲染），默认 16 */
-  maxZoom?: number;
+  maxClusterZoom?: number;
   /** 形成聚类所需的最少点数，默认 2 */
   minPoints?: number;
   /** 点半径（px），默认 5；簇要素收到 isCluster / pointCount，叶子收到原始属性 */
-  getRadius?: AccessorValue<number>;
+  radius?: AccessorValue<number>;
   /** 十六进制颜色或 RGBA 0-1 元组，默认 #3873d9；同上按要素映射 */
-  getFillColor?: AccessorValue<ColorValue>;
+  fill?: AccessorValue<ColorValue>;
 }
 
 /**
@@ -76,9 +76,9 @@ export class ClusterLayer implements Layer {
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
-    this.maxZoom = options.maxZoom ?? 16;
-    this.radiusOption = options.getRadius ?? 5;
-    this.colorOption = options.getFillColor ?? '#3873d9';
+    this.maxZoom = options.maxClusterZoom ?? 16;
+    this.radiusOption = options.radius ?? 5;
+    this.colorOption = options.fill ?? '#3873d9';
     this.opacity = resolveOpacity(options);
 
     // DataTable → GeoJSON features 喂给 supercluster

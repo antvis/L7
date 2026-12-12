@@ -58,7 +58,7 @@ await map.addLayer({
 
 ### XYZ
 
-`data` is a URL template with `{z}`, `{x}`, and `{y}`. Use `minZoom` and `maxZoom` to match the levels available from your tile server.
+`data` is a URL template with `{z}`, `{x}`, and `{y}`. Use `minTileZoom` and `maxTileZoom` to match the levels available from your tile server.
 
 ```javascript
 await map.addLayer({

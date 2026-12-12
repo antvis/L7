@@ -52,9 +52,9 @@ export interface PointCloudOptions extends BaseLayerOptions {
   /** 点云锚点 [longitude, latitude, altitudeMeters?]。 */
   coordinates: [number, number] | [number, number, number];
   /** 点直径（CSS px），默认 2。 */
-  pointSize?: number;
+  pointDiameter?: number;
   /** 未提供逐点颜色时使用的颜色。 */
-  color?: ColorValue;
+  fill?: ColorValue;
   /** 固定空间分块并按视距降低绘制点数，默认 false。 */
   lod?: boolean;
 }
@@ -87,9 +87,9 @@ export class PointCloudLayer implements Layer {
       throw new Error('[l7] point-cloud.coordinates 必须是有限经纬度与高程');
     }
     this.anchor = [longitude, latitude, altitude];
-    this.pointSize = options.pointSize ?? 2;
+    this.pointSize = options.pointDiameter ?? 2;
     this.input = options.data;
-    this.color = options.color ?? '#61dafb';
+    this.color = options.fill ?? '#61dafb';
     this.opacity = resolveOpacity(options);
     this.lod = options.lod ?? false;
   }

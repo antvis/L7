@@ -4,7 +4,7 @@
 
 ## 柱体和挤出面
 
-`column` 在每个 `Point` 上画一个方柱。`getElevation` 是高度，默认 100 米。`getRadius` 是半宽，默认 50 米。用 `getFillColor` 设置颜色。想用建筑轮廓作为底面时，在 [`polygon`](/documentation/layers/vector/) 中使用 `getElevation`。
+`column` 在每个 `Point` 上画一个方柱。底面固定在 `Z=0`，`elevation` 设置柱顶高程，默认 100 米。`radius` 是方形底面从中心到边的距离，单位为米，默认 50 米。例如 `radius: 35` 对应边长 70 米的方形底面。想用建筑轮廓作为底面时，在 [`polygon`](/documentation/layers/vector/) 中设置 `elevation`。
 
 ```javascript
 await map.ready;
@@ -13,9 +13,9 @@ await map.addLayer({
   id: 'visit-columns',
   type: 'column',
   data: points,
-  getElevation: ({ properties }) => Number(properties.visits) * 5,
-  getRadius: 35,
-  getFillColor: '#1677ff',
+  elevation: ({ properties }) => Number(properties.visits) * 5,
+  radius: 35,
+  fill: '#1677ff',
 });
 ```
 
@@ -27,7 +27,7 @@ await map.addLayer({
 
 使用 DEM COG URL 前，安装 `geotiff`，并在应用入口执行一次 `import '@antv/l7/loaders/cog';`。传入内存高程网格时不需要。
 
-可以用 `image` 给地形贴上同一区域的图片，或用 `color` 显示单色网格。贴图可以是 URL，或 `{ width, height, pixels }` 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。
+可以用 `image` 给地形贴上同一区域的图片，或用 `fill` 显示单色网格。贴图可以是 URL，或 `{ width, height, pixels }` 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。
 
 下面使用站点中的阿尔卑斯山 DEM 和影像文件。
 
@@ -40,14 +40,14 @@ await map.addLayer({
 });
 ```
 
-`terrain-tile` 在 L7 内置墨卡托和球面视图中按相机加载地形瓦片。`data` 接受 Terrarium PNG XYZ URL 模板，`image` 可使用同一 XYZ 网格的卫星影像模板。`maxZoom` 指两个数据源共同支持的最高瓦片层级，默认 15。参见[勃朗峰三维地形与卫星影像](/zh/examples/terrain-relief-texture/)。
+`terrain-tile` 在 L7 内置墨卡托和球面视图中按相机加载地形瓦片。`data` 接受 Terrarium PNG XYZ URL 模板，`image` 可使用同一 XYZ 网格的卫星影像模板。`maxTileZoom` 指两个数据源共同支持的最高瓦片层级，默认 15。参见[勃朗峰三维地形与卫星影像](/zh/examples/terrain-relief-texture/)。
 
 ## 模型与点云
 
 | `type` | 数据与定位 | 显示选项 |
 | --- | --- | --- |
 | `model` | glTF、GLB URL 或三角网格，`coordinates` 为 `[经度, 纬度, 高度?]` | `scale` 指每模型单位对应的米数，可分 XYZ 三轴。`rotation` 按模型 XYZ 轴给度数。`animation` 可循环播放模型中对应名称的动画。 |
-| `point-cloud` | PLY、LAS、LAZ URL 或 `{ positions, colors? }`，同样用 `coordinates` 定位 | `pointSize` 是直径，默认 2 CSS 像素。`color` 用作没有逐点颜色时的颜色。`lod: true` 随视距减少绘制的点数。 |
+| `point-cloud` | PLY、LAS、LAZ URL 或 `{ positions, colors? }`，同样用 `coordinates` 定位 | `pointDiameter` 是直径，默认 2 CSS 像素。`fill` 用作没有逐点颜色时的颜色。`lod: true` 随视距减少绘制的点数。 |
 
 URL 文件输入需要在应用入口注册对应 loader：
 

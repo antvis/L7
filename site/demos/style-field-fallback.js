@@ -28,8 +28,8 @@ await map.addLayer({
     ...data,
     features: data.features.filter(({ properties }) => properties.kind === 'Major airport'),
   },
-  getText: { field: 'code', fallback: '—' },
-  getSize: 13,
-  getColor: '#a5eadb',
-  outlineColor: '#1a3038',
+  text: { field: 'code', fallback: '—' },
+  fontSize: 13,
+  fill: '#a5eadb',
+  haloColor: '#1a3038',
 });
