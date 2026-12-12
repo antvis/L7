@@ -1,0 +1,60 @@
+src/layer/utils/shader.ts
+  s_7076ab2cf1ae8d::t_77e68cd0cc3a83 71-72,81-82
+  s_7076ab2cf1ae8d::t_c2cc98ec08d5a7 83-84
+site/content/docs/zh/api-layer-types.md
+  s_7076ab2cf1ae8d::t_c5b091768efcd9 77,83-84,89
+site/content/examples.mjs
+  s_7076ab2cf1ae8d::t_c5b091768efcd9 144-145
+src/layer/arc/arc-layer.ts
+  s_7076ab2cf1ae8d::t_77e68cd0cc3a83 4-7,9,16
+src/layer/utils/geodesic.ts
+  s_7076ab2cf1ae8d::t_77e68cd0cc3a83 3,8,10,13-14,31-44
+  s_7076ab2cf1ae8d::t_35d70908938aaf 12
+  s_7076ab2cf1ae8d::t_bd6d783d53938a 45-46
+src/layer/utils/line-stroke.ts
+  s_7076ab2cf1ae8d::t_77e68cd0cc3a83 1,12-23,55,65-67,73,86,88,136,139,215-216
+README.md
+  s_7076ab2cf1ae8d::t_c5b091768efcd9 122
+README.zh-CN.md
+  s_7076ab2cf1ae8d::t_c5b091768efcd9 122
+site/content/docs/en/api-layer-types.md
+  s_7076ab2cf1ae8d::t_c5b091768efcd9 77,83-84,89
+src/layer/utils/path.ts
+  s_7076ab2cf1ae8d::t_77e68cd0cc3a83 4,7,9-10,12-13
+src/engine/globe-viewport.ts
+  s_7076ab2cf1ae8d::t_77e68cd0cc3a83 59-60,62,66-69,72,74
+src/engine/simple-viewport.ts
+  s_7076ab2cf1ae8d::t_77e68cd0cc3a83 26-27
+site/demos/globe-to-city.js
+  s_7076ab2cf1ae8d::t_c5b091768efcd9 44-46,65
+  s_7076ab2cf1ae8d::t_5f0c77ab85dae8 43
+src/layer/line/line-layer.ts
+  s_7076ab2cf1ae8d::t_35d70908938aaf 33,35,47-49,71-77,84-85,181-182,198,209-215,245,262,279-290,315,327,342
+src/engine/camera.ts
+  s_7076ab2cf1ae8d::t_77e68cd0cc3a83 27,30
+test/unit/layer/arc/arc-layer.test.ts
+  s_7076ab2cf1ae8d::t_b563cc81ebcea8 3,37-46
+test/visual/pixels.test.ts
+  s_7076ab2cf1ae8d::t_6e4aa460dd158d 6-7,521-556
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dca6563e42d6b71865aee67a8e31d677a2ea12bf",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_35d70908938aaf": 46,
+    "t_77e68cd0cc3a83": 46,
+    "t_c5b091768efcd9": 46
+  }
+}
