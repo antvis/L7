@@ -43,6 +43,8 @@ Supported SDKs include MapLibre GL, Mapbox GL, AMap, Baidu Maps, Tencent Maps, a
 | `exportImage` | [Export a map](#export-a-map) |
 | `getCamera`, `setCamera`, `getCenter`, `setCenter`, `getZoom`, `setZoom`, `getBearing`, `setBearing`, `getPitch`, `setPitch`, `fitBounds`, `project`, `unproject` | [Camera and coordinates](#camera-and-coordinates) |
 | `getProjection`, `setProjection` | [Projection switching](#setprojection) |
+| `subscribeView` | [Observe view changes](#subscribeview) |
+| `suspendGestures` | [Temporarily pause gestures](#suspendgestures) |
 | `addLayer`, `getLayer`, `updateLayer`, `setData`, `removeLayer`, `pick` | [Layer API](/api/layers/) |
 | `addComponent`, `getComponent`, `updateComponent`, `removeComponent` | [Component API](/api/components/) |
 
@@ -115,6 +117,29 @@ Built-in `none` and `globe` views can switch between Web Mercator and a globe. L
 ```typescript
 await map.ready;
 map.setProjection('globe');
+```
+
+### `subscribeView`
+
+`map.subscribeView(listener: (view: MapViewState) => void): () => void`
+
+Subscribe after `await map.ready`. The listener receives the current view immediately and receives updates when the camera, projection, viewport size, or DPR changes. Calls to `map.project()` use the same view.
+
+`MapViewState` includes `camera`, `projection`, `width`, `height`, and `dpr`. Width and height are in CSS pixels. Call the returned function to unsubscribe.
+
+### `suspendGestures`
+
+`map.suspendGestures(): () => void`
+
+Call after `await map.ready` to pause built-in gestures in standalone maps. Each call returns a release function. Gestures resume once all releases have been called. You can call the same release function more than once. Camera methods remain available. Third-party basemap SDKs manage their own gestures.
+
+```typescript
+const release = map.suspendGestures();
+try {
+  await editGeometry();
+} finally {
+  release();
+}
 ```
 
 ### `getProjection`

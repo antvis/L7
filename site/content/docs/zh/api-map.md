@@ -43,6 +43,8 @@ const map = new Map({
 | `exportImage` | [导出地图](#导出地图) |
 | `getCamera`、`setCamera`、`getCenter`、`setCenter`、`getZoom`、`setZoom`、`getBearing`、`setBearing`、`getPitch`、`setPitch`、`fitBounds`、`project`、`unproject` | [相机和坐标](#相机和坐标) |
 | `getProjection`、`setProjection` | [投影切换](#setprojection) |
+| `subscribeView` | [订阅视口变化](#subscribeview) |
+| `suspendGestures` | [暂时暂停手势](#suspendgestures) |
 | `addLayer`、`getLayer`、`updateLayer`、`setData`、`removeLayer`、`pick` | [图层 API](/api/layers/) |
 | `addComponent`、`getComponent`、`updateComponent`、`removeComponent` | [组件 API](/api/components/) |
 
@@ -115,6 +117,29 @@ console.log(png.type); // image/png
 ```typescript
 await map.ready;
 map.setProjection('globe');
+```
+
+### `subscribeView`
+
+`map.subscribeView(listener: (view: MapViewState) => void): () => void`
+
+在 `await map.ready` 之后订阅。监听器立即收到当前视口，并在相机、投影、视口尺寸或 DPR 变化时收到更新。此时 `map.project()` 使用同一视口。
+
+`MapViewState` 包含 `camera`、`projection`、`width`、`height` 和 `dpr`。宽高以 CSS 像素计。调用返回的函数取消订阅。
+
+### `suspendGestures`
+
+`map.suspendGestures(): () => void`
+
+在 `await map.ready` 之后调用，可暂停 L7 独立地图的内置手势。每次调用都返回一个释放函数，全部释放后手势才会恢复。同一个释放函数可以重复调用。相机 API 仍可用，第三方底图的手势由对应 SDK 管理。
+
+```typescript
+const release = map.suspendGestures();
+try {
+  await editGeometry();
+} finally {
+  release();
+}
 ```
 
 ### `getProjection`

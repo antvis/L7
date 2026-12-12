@@ -11,6 +11,7 @@ type Movement = { from: Pixel[]; to: Pixel[]; gesture: Gesture };
 export class StandaloneNavigation {
   private readonly events = new AbortController();
   private readonly frame = new FrameScheduler(() => this.flush());
+  private readonly suspensions = new Set<symbol>();
   private readonly pointers = new Map<number, Pixel>();
   private readonly previousTouchAction: string;
   private readonly touchEnabled: boolean;
@@ -49,14 +50,35 @@ export class StandaloneNavigation {
     }
   }
 
+  suspend(): () => void {
+    const token = Symbol();
+    this.suspensions.add(token);
+    this.resetGesture();
+    this.frame.renderNow();
+    return () => { this.suspensions.delete(token); };
+  }
+
   destroy(): void {
     this.events.abort();
     this.frame.destroy();
+    this.resetGesture();
+    this.suspensions.clear();
+    this.container.style.touchAction = this.previousTouchAction;
+  }
+
+  private resetGesture(): void {
     for (const id of this.pointers.keys()) {
       if (this.container.hasPointerCapture(id)) this.container.releasePointerCapture(id);
     }
     this.pointers.clear();
-    this.container.style.touchAction = this.previousTouchAction;
+    this.gesture = 'idle';
+    this.touchStart = [];
+    this.touchMode = undefined;
+    this.touching = false;
+    this.moved = false;
+    this.pending = undefined;
+    this.tap = undefined;
+    this.lastTouchZoom = -Infinity;
   }
 
   private get dpr(): number {
@@ -64,7 +86,7 @@ export class StandaloneNavigation {
   }
 
   private ignores(event: Event): boolean {
-    return event.defaultPrevented || isMapControlTarget(event.target, this.container);
+    return this.suspensions.size > 0 || event.defaultPrevented || isMapControlTarget(event.target, this.container);
   }
 
   private pixel(event: MouseEvent): Pixel {

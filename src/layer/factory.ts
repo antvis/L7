@@ -350,16 +350,18 @@ export type MaskLayerSpec = Omit<MaskLayerConfig, 'data'> & {
   data: SerializableDataInput;
 };
 
-export type RasterTileLayerSpec = RasterTileLayerConfig;
+export type RasterTileLayerSpec = Omit<RasterTileLayerConfig, 'data'> & { data: string | string[] };
 
 export type MvtLayerSpec = Omit<
   SerializableInteraction<MvtLayerConfig>,
+  | 'data'
   | 'pointRadius'
   | 'pointFill'
   | 'lineStrokeWidth'
   | 'lineStroke'
   | 'polygonFill'
 > & {
+  data: string;
   pointRadius?: SerializableAccessorValue<number>;
   pointFill?: SerializableAccessorValue<ColorValue>;
   lineStrokeWidth?: SerializableAccessorValue<number>;

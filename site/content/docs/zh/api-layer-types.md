@@ -307,7 +307,7 @@ await map.addLayer({
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。含 `{z}`、`{x}`、`{y}` 的 XYZ URL 模板或多模板数组。 |
+| `data` | 必填。含 `{z}`、`{x}`、`{y}` 的 XYZ URL 模板或多模板数组。也可传入返回 `HTMLImageElement \| ImageBitmap` 的加载函数。 |
 | `minTileZoom` | 最低瓦片级别，默认 0。低于此级别时不加载。 |
 | `maxTileZoom` | 最高瓦片级别，默认 20。地图继续放大时可显示该级别的瓦片。 |
 | `maxCacheSize` | 缓存瓦片数，默认 128。 |
@@ -326,7 +326,7 @@ await map.addLayer({
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。XYZ PBF URL 模板。 |
+| `data` | 必填。XYZ PBF URL 模板。也可传入返回 `ArrayBuffer \| Uint8Array` 的加载函数。 |
 | `sourceLayer` | 源图层名称或数组，默认包含全部。 |
 | `minTileZoom` | 最低瓦片级别，默认 0。 |
 | `maxTileZoom` | 最高瓦片级别，默认 20。 |
@@ -344,6 +344,21 @@ await map.addLayer({
   data: '/tiles/{z}/{x}/{y}.pbf',
   sourceLayer: 'roads',
   lineStroke: '#45748b',
+});
+```
+
+通过 `map.addLayer()` 传入自定义瓦片加载函数时，L7 会提供标准 XYZ 坐标和 `AbortSignal`。将信号传给网络请求。返回 `null` 表示瓦片缺失，L7 会缓存该结果，栅格瓦片会尝试使用已加载的父瓦片。通过 JSON `LayerSpec` 配置图层时，`data` 使用 URL 模板。
+
+```typescript
+await map.addLayer({
+  id: 'roads',
+  type: 'mvt',
+  async data({ z, x, y }, signal) {
+    const response = await fetch(`/tiles?z=${z}&x=${x}&y=${y}`, { signal });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(response.statusText);
+    return response.arrayBuffer();
+  },
 });
 ```
 
