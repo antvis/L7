@@ -2,6 +2,7 @@ import { Model } from '@luma.gl/engine';
 import { Buffer, type Device, type RenderPass } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
 import type { DataTable, FeatureId } from '../../source';
+import type { LinePosition } from '../../source/geojson';
 import type { FeatureState, FeatureStyleOptions, Layer, LayerContext, PickInfo } from '../layer';
 import {
   resolveColors,
@@ -30,9 +31,8 @@ import {
   updateDashDistances,
   type LineCap,
   type LineJoin,
-  type LinePosition,
 } from '../utils/line-stroke';
-import { densifyPath, elevateArcPath, sampleGlobeSegment } from '../utils/geodesic';
+import { densifyPath, sampleGlobeSegment } from '../utils/geodesic';
 import { ResourceTracker } from '../utils/resource-tracker';
 import { FeatureStyles } from '../utils/feature-styles';
 import type { ScreenPair } from '../utils/symbol-layout';
@@ -121,7 +121,12 @@ void main(void) {
     }
   }
 #endif
-  gl_Position = screenToNdc(vec3(pos, mix(start.z, end.z, progress)));
+  float depth = mix(start.z, end.z, progress);
+#ifdef ELEVATED
+  // Keep high arcs within the globe's near plane while preserving horizon clipping.
+  depth = max(depth, -1.0);
+#endif
+  gl_Position = screenToNdc(vec3(pos, depth));
   v_color = a_color;
 #ifdef DASHED
   v_distance = a_dash_distance.x + progress * a_dash_distance.y;
@@ -195,7 +200,7 @@ export class LineLayer implements Layer {
   private dashBuffer?: Buffer;
   private dashViewport?: RenderViewport;
 
-  constructor(data: DataTable, options: LineOptions = {}, arcHeight = 0) {
+  constructor(data: DataTable, options: LineOptions = {}, arcPaths?: LinePosition[][][]) {
     this.id = resolveLayerId(options, 'line-layer');
     this.data = data;
     this.visible = resolveVisible(options);
@@ -204,15 +209,14 @@ export class LineLayer implements Layer {
     this.onClick = options.onClick;
     this.cap = options.strokeLinecap ?? 'butt';
     this.join = options.strokeLinejoin ?? 'miter';
-    const paths = readPaths(data);
     this.greatCircle = options.curve === 'great-circle';
-    this.elevated = this.greatCircle && arcHeight > 0;
-    this.sourcePaths = paths.map((feature) => feature.map((path) =>
+    this.sourcePaths = arcPaths ? [] : readPaths(data).map((feature) => feature.map((path) =>
       path.filter(([x, y], index) => index === 0 || x !== path[index - 1][0] || y !== path[index - 1][1]),
     ));
-    this.paths = this.greatCircle ? this.sourcePaths.map((feature) => feature.map((path) =>
-      this.elevated ? elevateArcPath(path, arcHeight) : densifyPath(path),
-    )) : this.sourcePaths;
+    this.paths = arcPaths ?? (this.greatCircle ? this.sourcePaths.map((feature) => feature.map(densifyPath)) : this.sourcePaths);
+    this.elevated = arcPaths?.some((feature) => feature.some((path) =>
+      path.some((position) => Boolean(position[2])),
+    )) ?? false;
     this.widths = resolveFloats(data, options.strokeWidth ?? 1);
     const opacity = resolveOpacity(options);
     this.styles = new FeatureStyles(data, options.featureId, resolveColors(data, options.stroke ?? '#1890ff', opacity), opacity);

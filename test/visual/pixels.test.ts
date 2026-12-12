@@ -518,20 +518,25 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
-  test('draws and picks elevated arcs in Globe and Mercator with the same layer', async () => {
+  test.each(['meters', 'relative'] as const)('draws and picks %s arcs in Globe and Mercator with the same layer', async (mode) => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
     try {
-      const arcHeight = 1_500_000;
       const start: [number, number] = [-16, 27];
       const end: [number, number] = [16, 27];
+      const radians = Math.PI / 180;
+      const relativeHeight = 6_370_972 * Math.asin(Math.cos(27 * radians) * Math.sin(16 * radians));
+      const arcHeight = mode === 'relative' ? relativeHeight : 1_500_000;
       const camera = { longitude: 0, latitude: 15, zoom: 0, bearing: 0, pitch: 20 };
       const map = await runtime.openMap(probe, { type: 'globe', center: [0, 15], zoom: 0, pitch: 20 });
-      const layer = await map.evaluateHandle(async (map, { start, end, arcHeight }) => map.addLayer({
-        id: 'raised', type: 'arc', arcHeight, stroke: '#ff00ff', strokeWidth: 6, pickable: true,
+      const layer = await map.evaluateHandle(async (map, { start, end, arcHeight, mode }) => map.addLayer({
+        id: 'raised', type: 'arc', stroke: '#ff00ff', strokeWidth: 6, pickable: true,
+        ...(mode === 'relative' ? { arcHeightScale: 1 } : { arcHeight }),
         data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [start, end] } }] },
-      }), { start, end, arcHeight });
+      }), { start, end, arcHeight, mode });
       const samples = densifyArc(start, end);
-      const midpoint = samples[(samples.length - 1) / 2];
+      const midpoint: [number, number] = mode === 'relative'
+        ? [0, Math.atan(Math.tan(27 * radians) / Math.cos(16 * radians)) / radians]
+        : samples[(samples.length - 1) / 2];
 
       for (const projection of ['globe', 'mercator'] as const) {
         const viewport = projection === 'globe' ? new GlobeViewport(camera, 400, 300, 1)
@@ -548,6 +553,27 @@ describe.sequential('rendered pixels', () => {
         const offset = (Math.floor(raised[1]) * png.width + Math.floor(raised[0])) * 4;
         expect(Array.from(png.data.subarray(offset, offset + 4))).toEqual([255, 0, 255, 255]);
       }
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('renders a long relative arc above the globe center without clipping its midpoint', async () => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(probe, { type: 'globe', center: [0, 0], zoom: 0 });
+      await map.evaluate(async (map) => {
+        await map.addLayer({
+          id: 'long-arc', type: 'arc', arcHeightScale: 1, stroke: '#ff00ff', strokeWidth: 6,
+          data: { type: 'FeatureCollection', features: [
+            { geometry: { type: 'LineString', coordinates: [[-80, 0], [80, 0]] } },
+          ] },
+        });
+      });
+      const png = PNG.sync.read(await probe.locator('canvas').screenshot());
+      const center = (150 * png.width + 200) * 4;
+      expect(Array.from(png.data.subarray(center, center + 4))).toEqual([255, 0, 255, 255]);
       await map.evaluate((map) => map.destroy());
     } finally {
       await probe.close();

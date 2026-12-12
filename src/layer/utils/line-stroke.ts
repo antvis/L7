@@ -1,4 +1,5 @@
 import { GlobeViewport, WebMercatorViewport, type RenderViewport, type Viewport } from '../../engine';
+import type { LinePosition } from '../../source/geojson';
 import type { Point } from './geometry';
 
 export const LINE_WRAP_GLSL = /* glsl */ `
@@ -8,8 +9,6 @@ bool crossesWrapCut(vec2 a, vec2 b) {
   return floor((a.x - center) / 360.0 + 0.5) != floor((b.x - center) / 360.0 + 0.5);
 }
 `;
-
-export type LinePosition = Point | [number, number, number];
 
 export function projectLinePosition(position: LinePosition, viewport: Viewport): Point {
   return position.length === 2 ? viewport.project(position) : viewport.project([position[0], position[1]], position[2]);
@@ -54,7 +53,7 @@ export type LineJoin = 'miter' | 'bevel' | 'round';
 
 export function isClosedPath(path: LinePosition[]): boolean {
   const last = path[path.length - 1];
-  return path.length > 2 && path[0][0] === last[0] && path[0][1] === last[1];
+  return path.length > 2 && path[0][0] === last[0] && path[0][1] === last[1] && (path[0][2] ?? 0) === (last[2] ?? 0);
 }
 
 export function sameLineProjection(previous: RenderViewport | undefined, next: RenderViewport): boolean {

@@ -1,7 +1,8 @@
 import type { Viewport } from '../../engine';
 import { distToSegmentSq } from '../line/distance';
+import type { LinePosition } from '../../source/geojson';
 import type { Point } from './geometry';
-import { crossesWrapCut, projectLineDepth, projectLinePosition, type LinePosition } from './line-stroke';
+import { crossesWrapCut, projectLineDepth, projectLinePosition } from './line-stroke';
 
 /** 屏幕线段和 GPU 一样，在球面地平线处切断。 */
 export function hitsProjectedPath(path: LinePosition[], pixel: Point, toleranceSq: number, viewport: Viewport): boolean {

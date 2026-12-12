@@ -42,7 +42,7 @@ await map.addLayer({
 });
 await map.addLayer({
   id: 'aerial-route', type: 'arc', data: data('LineString', [route[0], route.at(-1)]),
-  arcHeight: 1800, stroke: '#d1a5ff', strokeWidth: 3,
+  arcHeightScale: 0.5, stroke: '#d1a5ff', strokeWidth: 3,
 });
 await map.addLayer({
   id: 'chamonix', type: 'point', data: data('Point', city),

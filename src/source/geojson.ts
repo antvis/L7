@@ -3,13 +3,14 @@ import type { Loader } from './loader';
 import type { DataTable, FeatureId } from './table';
 
 export type Position = [number, number];
+export type LinePosition = Position | [number, number, number];
 
 /** GeoJSON 几何（L7 当前支持的子集）。 */
 export type Geometry =
   | { type: 'Point'; coordinates: Position }
   | { type: 'MultiPoint'; coordinates: Position[] }
-  | { type: 'LineString'; coordinates: Position[] }
-  | { type: 'MultiLineString'; coordinates: Position[][] }
+  | { type: 'LineString'; coordinates: LinePosition[] }
+  | { type: 'MultiLineString'; coordinates: LinePosition[][] }
   | { type: 'Polygon'; coordinates: Position[][] }
   | { type: 'MultiPolygon'; coordinates: Position[][][] };
 
@@ -32,6 +33,9 @@ export type PointCollection = FeatureCollection;
 // MultiLineString / Polygon 同构 List<List<FS2>>；MultiPolygon = List<List<List<FS2>>>
 const XY = new FixedSizeList(2, new Field('xy', new Float64()));
 const PATH = new List(new Field('coords', XY));
+const XYZ = new FixedSizeList(3, new Field('xyz', new Float64()));
+const PATH_3D = new List(new Field('coords', XYZ));
+const PATHS_3D = new List(new Field('paths', PATH_3D));
 const RINGS = new List(new Field('paths', PATH));
 const POLYGON = new List(new Field('rings', RINGS));
 
@@ -66,10 +70,19 @@ export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
     if (next === `Multi${type}`) type = next;
     else throw new Error(`[l7] 一个集合只能包含同类几何：${type} 与 ${next} 混用`);
   }
-  const geometry = vectorFromArray(
-    features.map(({ geometry }) => geometry.type === type ? geometry.coordinates : [geometry.coordinates]),
-    arrowTypeFor(type),
-  );
+  const coordinates = features.map(({ geometry }) => geometry.type === type ? geometry.coordinates : [geometry.coordinates]);
+  let geometryType = arrowTypeFor(type);
+  if (type === 'LineString' || type === 'MultiLineString') {
+    const paths = (type === 'LineString' ? coordinates.map((path) => [path]) : coordinates) as LinePosition[][][];
+    if (paths.some((feature) => feature.some((path) => path.some((position) => position.length === 3)))) {
+      geometryType = type === 'LineString' ? PATH_3D : PATHS_3D;
+      for (const [index, feature] of paths.entries()) {
+        const normalized = feature.map((path) => path.map(([x, y, z = 0]) => [x, y, z] as LinePosition));
+        coordinates[index] = type === 'LineString' ? normalized[0] : normalized;
+      }
+    }
+  }
+  const geometry = vectorFromArray(coordinates, geometryType);
   const arrow = tableFromArrays({
     // 运行时接受 Vector 列，类型签名未覆盖（tableFromArrays 只声明了数组）
     geometry: geometry as unknown as readonly unknown[],

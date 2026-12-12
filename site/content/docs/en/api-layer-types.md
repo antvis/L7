@@ -73,8 +73,9 @@ await map.addLayer({
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. |
-| `arcHeight` | Peak height above the projection surface in meters for each pair of consecutive coordinates. Defaults to 0. Works with Mercator and standalone Globe. |
+| `data` | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. A third coordinate sets waypoint elevation in meters and defaults to 0. |
+| `arcHeight` | Midpoint lift above the linearly interpolated endpoint elevations, in meters. Defaults to 0. |
+| `arcHeightScale` | Relative height multiplier matching deck.gl `getHeight` in great-circle mode. Accepts a nonnegative number, field, or function. Takes precedence over `arcHeight`. Zero interpolates linearly between endpoint elevations. |
 | `strokeWidth` | Same as [`line`](#line). Defaults to 1 CSS pixel. |
 | `stroke` | Same as [`line`](#line). Defaults to `#1890ff`. |
 | `strokeDasharray` | Same as [`line`](#line). Defaults to a solid line. |
@@ -82,11 +83,13 @@ await map.addLayer({
 
 Tilt the camera in Mercator to see the height. On the globe, the arc rises radially from the surface.
 
+With equal endpoint elevations, `arcHeightScale: 1` lifts the midpoint by half the great-circle distance. Both height modes work in Mercator and standalone Globe.
+
 ```typescript
 await map.addLayer({
   id: 'arc-example',
   type: 'arc',
-  arcHeight: 120_000,
+  arcHeightScale: 0.5,
   data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
 });
 ```
