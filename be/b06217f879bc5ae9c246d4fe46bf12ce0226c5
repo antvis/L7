@@ -1,0 +1,21 @@
+test/unit/layer/terrain/terrain-tile-layer.test.ts
+  s_7076ab2cf1ae8d::t_6c36ba0ef820a9 4,20-24,32-35,74-78
+test/unit/utils/camera.test.ts
+  s_7076ab2cf1ae8d::t_e3cd907a623bf0 5,64-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "beb06217f879bc5ae9c246d4fe46bf12ce0226c5",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  }
+}
