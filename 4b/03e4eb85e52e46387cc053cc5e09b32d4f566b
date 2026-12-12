@@ -1,0 +1,85 @@
+test/unit/component/control.test.ts
+  s_35008f1c9c02b1::t_c6eaa586802f34 1-177
+test/unit/basemap/standalone-provider.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-46
+test/unit/fixtures/utils/mvt-tile.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-23
+test/unit/map.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-6,9-406
+  s_35008f1c9c02b1::t_018c7250bbc5f6 407
+test/unit/layer/utils/mvt.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-26
+test/unit/component/popup.test.ts
+  s_35008f1c9c02b1::t_c6eaa586802f34 1-98
+test/unit/layer/utils/point-cloud.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-56
+test/unit/fixtures/utils/maplibre-like.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-9
+test/unit/layer/utils/raster.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-14
+test/unit/layer/bitmap/bitmap-layer.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-60
+test/unit/layer/utils/polygon.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-38
+test/unit/layer/utils/feature-styles.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-28
+test/unit/component/base.test.ts
+  s_35008f1c9c02b1::t_c6eaa586802f34 1-46
+test/unit/layer/utils/tile.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 98-104
+test/unit/layer/text/text-layer.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 7
+test/unit/fixtures/utils/index.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-2
+test/unit/basemap/maplibre.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-38
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 7,34
+test/unit/layer/point/point-layer.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-71
+test/unit/layer/utils/path-label.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-41
+test/unit/layer/utils/terrain-tile.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-35
+test/unit/component/scale.test.ts
+  s_35008f1c9c02b1::t_c6eaa586802f34 1-84
+test/unit/layer/utils/symbol-layout.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 4-5,31-59
+AGENTS.md
+  s_35008f1c9c02b1::t_e1f93244ac26b3 5-7,9,11-14
+test/unit/layer/point/pick.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1
+test/readme.md
+  s_35008f1c9c02b1::t_e1f93244ac26b3 3-5,7,9-10,12,14-15
+test/unit/basemap/factory.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 10-11
+test/unit/layer/utils/cog.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 23
+test/unit/layer/terrain-tile/terrain-tile-layer.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-141
+test/unit/layer/utils/icon.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-22
+test/unit/layer/utils/terrain.test.ts
+  s_35008f1c9c02b1::t_c08610df1adf96 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4b03e4eb85e52e46387cc053cc5e09b32d4f566b",
+  "prompts": {},
+  "sessions": {
+    "s_35008f1c9c02b1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a269e2-fa80-7fc2-843e-a7868ae48d82",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_c08610df1adf96": 4,
+    "t_c6eaa586802f34": 3,
+    "t_e1f93244ac26b3": 5
+  }
+}
