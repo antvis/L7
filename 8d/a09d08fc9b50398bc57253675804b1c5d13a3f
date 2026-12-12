@@ -1,0 +1,19 @@
+site/utils/shell.ts
+  s_4876a2b39c6445::t_8d6d8c9ec48fcc 7,33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8da09d08fc9b50398bc57253675804b1c5d13a3f",
+  "prompts": {},
+  "sessions": {
+    "s_4876a2b39c6445": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26812-10f6-7da2-bc95-67c169e21172",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
