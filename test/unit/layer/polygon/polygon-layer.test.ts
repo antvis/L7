@@ -4,7 +4,7 @@ import { NullDevice } from '@luma.gl/core/test-utils';
 import { PolygonLayer } from '../../../../src/layer/polygon/polygon-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
 import type { Viewport } from '../../../../src/engine/camera';
-import { buildPolygonMesh } from '../../../../src/layer/utils/polygon';
+import { buildPolygonMesh, containsProjectedRing } from '../../../../src/layer/utils/polygon';
 import { FeatureStyles } from '../../../../src/layer/utils/feature-styles';
 
 vi.mock('../../../../src/layer/utils', async (importOriginal) => ({
@@ -106,6 +106,21 @@ describe('PolygonLayer', () => {
     expect(mesh.positions).toHaveLength(30 * 3);
     expect(mesh.shades).toHaveLength(30);
     expect(Math.max(...mesh.positions.filter((_, index) => index % 3 === 2))).toBe(120);
+  });
+
+  it('未闭合环正确挤出，负高程保持在地面', () => {
+    const ring = square(0, 0, 10).slice(0, -1);
+    const elevated = buildPolygonMesh([[[ring]]], [12], true);
+    const belowGround = buildPolygonMesh([[[ring]]], [-1], true);
+    expect(elevated.positions).toHaveLength(30 * 3);
+    expect(belowGround.positions).toHaveLength(6 * 3);
+    expect(belowGround.positions.filter((_, index) => index % 3 === 2)).toEqual(new Float32Array(6));
+  });
+
+  it('球面环拾取使用经纬度，退化环不命中', () => {
+    const globe = { ...identityViewport, projection: 'globe' } as const;
+    expect(containsProjectedRing(square(0, 0, 10), [5, 5], globe)).toBe(true);
+    expect(containsProjectedRing([[0, 0], [1, 1]], [0, 0], globe)).toBe(false);
   });
 
   it('提供 elevation 时自动开启 3D 挤出', () => {

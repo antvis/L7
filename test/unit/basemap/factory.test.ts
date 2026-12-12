@@ -16,7 +16,7 @@ const maplibreLike = () => ({
   getZoom: () => 3,
   getBearing: () => 0,
   getPitch: () => 0,
-  getContainer: () => ({}),
+  getContainer: () => ({} as HTMLElement),
   on: () => {},
   off: () => {},
 });
@@ -27,7 +27,7 @@ const amapLike = () => ({
   getZoom: () => 3,
   getPitch: () => 0,
   getRotation: () => 0,
-  getContainer: () => ({}),
+  getContainer: () => ({} as HTMLElement),
   on: () => {},
   off: () => {},
 });
@@ -70,6 +70,15 @@ describe('底图实例形状判别', () => {
 });
 
 describe('独立无底图视图', () => {
+  it('空配置启动默认相机，拒绝未知类型或无效工厂结果', async () => {
+    const container = {} as HTMLElement;
+    const { provider, instance } = await resolveBasemap(container);
+    expect(instance).toBeNull();
+    expect(provider.createViewport!(400, 300, 1)).toBeInstanceOf(WebMercatorViewport);
+    await expect(resolveBasemap(container, (() => ({})) as never)).rejects.toThrow('工厂返回值');
+    await expect(resolveBasemap(container, { type: 'unknown' } as never)).rejects.toThrow('不支持的 map 输入');
+  });
+
   it('globe 仅创建 L7 相机，默认缩放级别为 0', async () => {
     const { instance, ownsProvider, provider } = await resolveBasemap({} as HTMLElement, {
       type: 'globe', center: [120, 30],
@@ -184,8 +193,33 @@ describe('统一相机', () => {
     expect(basemap.setRotation).toHaveBeenCalledWith(15, true);
   });
 
+  it('高德分别验证移动、旋转和倾斜能力，并转发有效倾角', async () => {
+    const on = vi.fn();
+    const off = vi.fn();
+    const setPitch = vi.fn();
+    const { provider } = await resolveBasemap({} as HTMLElement, { ...amapLike(), on, off, setPitch });
+    const listener = vi.fn();
+    provider.onCameraChange(listener);
+    on.mock.calls[0][1]();
+    expect(listener).toHaveBeenCalledOnce();
+    provider.offCameraChange(listener);
+    on.mock.calls[0][1]();
+    expect(listener).toHaveBeenCalledOnce();
+    provider.setCameraState?.({ pitch: 20 });
+    expect(setPitch).toHaveBeenCalledWith(20, true);
+    expect(() => provider.setCameraState?.({ latitude: 20 })).toThrow('不支持设置相机');
+    expect(() => provider.setCameraState?.({ bearing: 20 })).toThrow('不支持设置相机');
+    const readOnly = await resolveBasemap({} as HTMLElement, amapLike());
+    expect(() => readOnly.provider.setCameraState?.({ pitch: 20 })).toThrow('不支持设置相机');
+    provider.destroy?.();
+    expect(off.mock.calls).toEqual(on.mock.calls);
+  });
+
   it('同步百度相机并禁用程序化设置的动画', async () => {
-    const { getContainer, getCenter, getZoom } = amapLike();
+    const { getCenter, getZoom } = amapLike();
+    const getContainer = () => ({
+      ownerDocument: { defaultView: { BMapGL: { Point: function (lng: number, lat: number) { return { lng, lat }; } } } },
+    }) as unknown as HTMLElement;
     const basemap = {
       getContainer, getCenter, getZoom,
       getHeading: () => -15,
@@ -203,6 +237,17 @@ describe('统一相机', () => {
     provider.setCameraState?.({ zoom: 8, bearing: 30 });
     expect(basemap.setZoom).toHaveBeenCalledWith(9.75, { noAnimation: true });
     expect(basemap.setHeading).toHaveBeenCalledWith(330, { noAnimation: true });
+    provider.setCameraState?.({ longitude: 120, pitch: 35 });
+    provider.setCameraState?.({ latitude: 30 });
+    expect(basemap.setCenter.mock.calls).toEqual([
+      [{ lng: 120, lat: 0 }, { noAnimation: true }],
+      [{ lng: 0, lat: 30 }, { noAnimation: true }],
+    ]);
+    expect(basemap.setTilt).toHaveBeenCalledWith(35, { noAnimation: true });
+    expect(provider.createViewport!(800, 480, 2).zoom).toBe(1.25);
+    provider.offCameraChange(onChange);
+    update();
+    expect(onChange).toHaveBeenCalledOnce();
     provider.destroy?.();
     expect(basemap.removeEventListener.mock.calls).toEqual(basemap.addEventListener.mock.calls);
   });
@@ -211,6 +256,9 @@ describe('统一相机', () => {
     const basemap = {
       ...amapLike(),
       getRotation: () => 345,
+      getContainer: () => ({
+        ownerDocument: { defaultView: { TMap: { LatLng: function (lat: number, lng: number) { return { lng, lat }; } } } },
+      }) as unknown as HTMLElement,
       projectToContainer: vi.fn(),
       setCenter: vi.fn(), setZoom: vi.fn(), setRotation: vi.fn(), setPitch: vi.fn(),
       on: vi.fn(), off: vi.fn(),
@@ -222,6 +270,18 @@ describe('统一相机', () => {
     provider.setCameraState?.({ zoom: 8, bearing: 30 });
     expect(basemap.setZoom).toHaveBeenCalledWith(9);
     expect(basemap.setRotation).toHaveBeenCalledWith(330);
+    provider.setCameraState?.({ longitude: 120, pitch: 35 });
+    provider.setCameraState?.({ latitude: 30 });
+    expect(basemap.setCenter.mock.calls).toEqual([[{ lng: 120, lat: 0 }], [{ lng: 0, lat: 30 }]]);
+    expect(basemap.setPitch).toHaveBeenCalledWith(35);
+    expect(provider.createViewport!(800, 480, 2).zoom).toBe(2);
+    const listener = vi.fn();
+    provider.onCameraChange(listener);
+    basemap.on.mock.calls[0][1]();
+    expect(listener).toHaveBeenCalledWith(expect.objectContaining({ bearing: 15 }));
+    provider.offCameraChange(listener);
+    basemap.on.mock.calls[0][1]();
+    expect(listener).toHaveBeenCalledOnce();
     provider.destroy?.();
     expect(basemap.off.mock.calls).toEqual(basemap.on.mock.calls);
   });
@@ -229,14 +289,15 @@ describe('统一相机', () => {
   it('同步 Google Maps 并移除 SDK 事件订阅', async () => {
     const remove = vi.fn();
     const setMap = vi.fn();
+    const projection = {
+      fromContainerPixelToLatLng: ({ x }: { x: number }) => ({
+        lng: () => 121 + (x - 400) * 360 / (512 * 2 ** 7.5),
+        lat: () => 31,
+      }),
+    };
     const overlay = {
       setMap,
-      getProjection: () => ({
-        fromContainerPixelToLatLng: ({ x }: { x: number }) => ({
-          lng: () => 121 + (x - 400) * 360 / (512 * 2 ** 7.5),
-          lat: () => 31,
-        }),
-      }),
+      getProjection: vi.fn<() => typeof projection | undefined>(() => projection),
     };
     const container = {
       ownerDocument: { defaultView: { google: { maps: {
@@ -252,7 +313,7 @@ describe('统一相机', () => {
       getHeading: () => undefined,
       getTilt: () => undefined,
       moveCamera: vi.fn(),
-      addListener: vi.fn(() => ({ remove })),
+      addListener: vi.fn<(event: string, callback: () => void) => { remove(): void }>(() => ({ remove })),
     };
     expect(getBasemapContainer(basemap)).toBe(container);
     expect(basemap.getContainer).not.toHaveBeenCalled();
@@ -267,6 +328,18 @@ describe('统一相机', () => {
     expect(y).toBeCloseTo(480);
     provider.setCameraState?.({ latitude: 40, zoom: 10 });
     expect(basemap.moveCamera).toHaveBeenCalledWith({ center: { lng: 120, lat: 40 }, zoom: 11 });
+    const listener = vi.fn();
+    provider.onCameraChange(listener);
+    basemap.addListener.mock.calls[0][1]();
+    expect(listener).toHaveBeenCalledOnce();
+    provider.offCameraChange(listener);
+    basemap.addListener.mock.calls[0][1]();
+    expect(listener).toHaveBeenCalledOnce();
+    provider.setCameraState?.({ longitude: 130, bearing: 25, pitch: 10 });
+    expect(basemap.moveCamera).toHaveBeenLastCalledWith({ center: { lng: 130, lat: 30 }, heading: 25, tilt: 10 });
+    overlay.getProjection.mockReturnValueOnce(undefined);
+    expect(provider.createViewport!(1600, 960, 2).zoom).toBe(8);
+    await expect(resolveBasemap(container, { ...basemap, getZoom: () => undefined })).rejects.toThrow('设置 center 和 zoom');
     provider.destroy?.();
     expect(setMap.mock.calls).toEqual([[basemap], [null]]);
     expect(remove).toHaveBeenCalledTimes(basemap.addListener.mock.calls.length);

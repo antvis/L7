@@ -1,13 +1,15 @@
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { describe, it, expect, vi } from 'vitest';
+import { buildTextAtlas } from '../../../../src/layer/text/atlas';
 import { TextLayer } from '../../../../src/layer/text/text-layer';
-import { tableFromGeoJSON } from '../../../../src/source/geojson';
+import { tableFromGeoJSON, type FeatureCollection } from '../../../../src/source/geojson';
 import type { Viewport } from '../../../../src/engine/camera';
-import { pickSymbol, placeSymbolLayers, placeSymbols, type SymbolBounds } from '../../../../src/layer/utils/symbol-layout';
+import { projectLabelPath } from '../../../../src/layer/utils/path-label';
+import { pickSymbol, placeSymbolLayers, placeSymbols, wrapText, type SymbolBounds } from '../../../../src/layer/utils/symbol-layout';
 
 vi.mock('../../../../src/layer/text/atlas', async (importOriginal) => ({
   ...await importOriginal<typeof import('../../../../src/layer/text/atlas')>(),
-  buildTextAtlas: (characters: string[]) => ({
+  buildTextAtlas: vi.fn((characters: string[]) => ({
     buffer: 0,
     width: 12,
     height: 12,
@@ -15,7 +17,7 @@ vi.mock('../../../../src/layer/text/atlas', async (importOriginal) => ({
     cells: new Map(characters.map((character) => [character, {
       x: 0, y: 0, width: 12, height: 12, glyphLeft: 0, glyphTop: 12, glyphHeight: 12, advance: 12,
     }])),
-  }),
+  })),
 }));
 
 const identityViewport: Viewport = {
@@ -35,9 +37,16 @@ const data = tableFromGeoJSON({
 });
 
 describe('TextLayer', () => {
-  it('文本 accessor 求值与字符集收集（构造期纯 CPU，可脱离浏览器测试）', () => {
+  it('将文本字段映射得到的去重字符交给图集', async () => {
+    const device = new NullDevice({});
     const layer = new TextLayer(data, { text: { field: 'name' } });
-    expect(layer.charSet).toEqual([...new Set('北京上海')]);
+    try {
+      await layer.build({ device, viewport: identityViewport, invalidate: () => {} });
+      expect(buildTextAtlas).toHaveBeenLastCalledWith(['北', '京', '上', '海'], expect.any(Object));
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
   });
 
   it('字形布局准备前不会拾取', () => {
@@ -48,6 +57,11 @@ describe('TextLayer', () => {
 
   it('visible: false 不参与渲染', () => {
     expect(new TextLayer(data, { text: 'x', visible: false }).visible).toBe(false);
+  });
+
+  it('保留手动换行，先按词折行，再按字形拆分超长词', () => {
+    expect(wrapText('   a bb c\r\n\nabcdef     z', 4, () => 1)).toEqual(['a bb', 'c', '', 'abcd', 'ef', 'z']);
+    expect(wrapText('a bb c\r\nabcdef', Infinity, () => 1)).toEqual(['a bb c', 'abcdef']);
   });
 
   it('避让按优先顺序放置，重叠失败的符号无法拾取', () => {
@@ -122,5 +136,68 @@ describe('TextLayer', () => {
       layer.destroy();
       device.destroy();
     }
+  });
+
+  it('同组同 ID 的标注一起避让，空文字与透明标注不占位置', async () => {
+    const device = new NullDevice({});
+    const places: FeatureCollection = {
+      type: 'FeatureCollection',
+      features: [
+        { id: 'station', geometry: { type: 'Point', coordinates: [40, 40] }, properties: { name: 'AB', fill: '#333333' } },
+        { id: 'transparent', geometry: { type: 'Point', coordinates: [40, 40] }, properties: { name: 'CD', fill: '#00000000' } },
+        { id: 'empty', geometry: { type: 'Point', coordinates: [40, 40] }, properties: { name: '', fill: '#333333' } },
+      ],
+    };
+    const placeTable = tableFromGeoJSON(places);
+    const nearby = new TextLayer(placeTable, { id: 'nearby', text: { field: 'name', fallback: '' }, fill: { field: 'fill' }, collisionGroup: 'places', collisionPriority: 2 });
+    const pair = new TextLayer(placeTable, { id: 'pair', text: 'XY', fill: { field: 'fill' }, collisionGroup: 'places', collisionPriority: 1 });
+    const competitorTable = tableFromGeoJSON({ ...places, features: [{ ...places.features[0], id: 'competitor' }] });
+    const competitor = new TextLayer(competitorTable, { id: 'competitor', text: 'Z', collisionGroup: 'places' });
+    const layers = [competitor, nearby, pair];
+    try {
+      for (const layer of layers) await layer.build({ device, viewport: identityViewport, invalidate: () => {} });
+      expect(nearby.getCollisionSymbols!(identityViewport).map(({ featureId }) => featureId)).toEqual(['station']);
+      placeSymbolLayers([competitor], identityViewport);
+      expect(competitor.pick([40, 40], identityViewport)).toBe(0);
+      placeSymbolLayers(layers, identityViewport);
+      expect(nearby.pick([40, 40], identityViewport)).toBe(0);
+      expect(pair.pick([40, 40], identityViewport)).toBe(0);
+      expect(competitor.pick([40, 40], identityViewport)).toBeNull();
+    } finally {
+      for (const layer of layers) layer.destroy();
+      device.destroy();
+    }
+  });
+});
+
+describe('projectLabelPath', () => {
+  const viewport = { ...identityViewport, width: 200, height: 200, dpr: 2 };
+
+  it('按 CSS 像素取最长可见路径，并将标注居中在裁剪后的线段上', () => {
+    const label = projectLabelPath([
+      [[0, 20], [120, 20]],
+      [[-80, 40], [320, 40]],
+      [[0, -2], [200, -2]],
+    ], 40, viewport)!;
+
+    expect(label.at(0)).toMatchObject({ x: expect.closeTo(30), y: 20 });
+    expect(label.at(40)).toMatchObject({ x: expect.closeTo(70), y: 20 });
+  });
+
+  it('反向路径上的标注仍从左向右排布，并在跨线段时插值深度', () => {
+    const label = projectLabelPath([[[160, 40], [80, 40], [80, 40], [20, 40]]], 50, {
+      ...viewport, projectDepth: ([x]) => x / 200,
+    })!;
+
+    expect(label.at(0)).toMatchObject({ x: 20, y: 20, cos: 1 });
+    expect(label.at(50)).toMatchObject({ x: 70, y: 20, cos: 1 });
+    expect(label.at(50).depth).toBeCloseTo(0.7);
+    expect(label.at(0).depth).toBeCloseTo(0.2);
+  });
+
+  it('视野背面的线段会断开路径，标注不能跨越两段短线', () => {
+    expect(projectLabelPath([[[10, 40], [30, 40], [60, 40], [90, 40], [110, 40]]], 18, {
+      ...viewport, projectDepth: ([x]) => x === 60 ? 2 : 0,
+    })).toBeUndefined();
   });
 });

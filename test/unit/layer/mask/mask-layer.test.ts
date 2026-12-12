@@ -1,4 +1,7 @@
-import { describe, it, expect } from 'vitest';
+import { Model } from '@luma.gl/engine';
+import { NullDevice } from '@luma.gl/core/test-utils';
+import { describe, it, expect, vi } from 'vitest';
+import { GlobeViewport, WebMercatorViewport } from '../../../../src/engine';
 import { MaskLayer } from '../../../../src/layer/mask/mask-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
 import type { Viewport } from '../../../../src/engine/camera';
@@ -28,7 +31,7 @@ describe('MaskLayer', () => {
   it('可构造，取首要素外环', () => {
     const layer = new MaskLayer(data);
     expect(layer.visible).toBe(true);
-    expect(layer.pick([5, 5], identityViewport)).toBeNull(); // 全屏暗幕无要素拾取
+    expect(layer.pick()).toBeNull(); // 全屏暗幕无要素拾取
   });
 
   it('非 Polygon 数据构造期报错', () => {
@@ -71,5 +74,48 @@ describe('MaskLayer', () => {
     });
     expect(layer.maskTargets).toEqual(['regions']);
     expect(layer.maskMode).toBe('outside');
+  });
+
+  it.each([{ ids: [] }, { ids: ['regions', '  '] }])('拒绝空目标列表或空白目标 ID：$ids', ({ ids }) => {
+    expect(() => new MaskLayer(data, { targetLayerIds: ids })).toThrow('至少一个非空图层 id');
+  });
+
+  it('裁剪拾取排除孔洞和首要素之外的区域', () => {
+    const clip = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [
+        { geometry: { type: 'Polygon', coordinates: [
+          [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]],
+          [[4, 4], [6, 4], [6, 6], [4, 6], [4, 4]],
+        ] } },
+        { geometry: { type: 'Polygon', coordinates: [[[20, 20], [30, 20], [30, 30], [20, 30], [20, 20]]] } },
+      ],
+    });
+    const layer = new MaskLayer(clip, { targetLayerIds: ['regions'] });
+    expect(layer.containsMaskPoint([2, 2], identityViewport)).toBe(true);
+    expect(layer.containsMaskPoint([5, 5], identityViewport)).toBe(false);
+    expect(layer.containsMaskPoint([25, 25], identityViewport)).toBe(false);
+  });
+
+  it('聚光遮罩在平面与球面都先绘制模板，再绘制暗幕并清除模板', () => {
+    const camera = { longitude: 5, latitude: 5, zoom: 2, bearing: 0, pitch: 0 };
+    const viewport = new WebMercatorViewport(camera, 400, 300);
+    const device = new NullDevice({});
+    const pass = device.beginRenderPass({});
+    const layer = new MaskLayer(data, { id: 'spotlight', overlayColor: '#ff000080', opacity: 0.5 });
+    const draw = vi.spyOn(Model.prototype, 'draw');
+    try {
+      layer.build({ device, viewport, invalidate: () => {} });
+      for (const view of [viewport, new GlobeViewport(camera, 400, 300, 1)]) {
+        draw.mockClear();
+        layer.draw(pass, view);
+        expect((draw.mock.contexts as Model[]).map(({ id }) => id)).toEqual(['spotlight-stencil', 'spotlight', 'spotlight-stencil']);
+      }
+    } finally {
+      pass.end();
+      layer.destroy();
+      device.destroy();
+      draw.mockRestore();
+    }
   });
 });

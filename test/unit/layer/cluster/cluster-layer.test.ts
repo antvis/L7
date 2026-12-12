@@ -1,4 +1,6 @@
-import { describe, it, expect } from 'vitest';
+import { NullDevice } from '@luma.gl/core/test-utils';
+import { WebMercatorViewport } from '../../../../src/engine';
+import { describe, it, expect, vi } from 'vitest';
 import { ClusterLayer } from '../../../../src/layer/cluster/cluster-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
 import type { Viewport } from '../../../../src/engine/camera';
@@ -35,7 +37,7 @@ describe('ClusterLayer（supercluster）', () => {
   });
 
   it('尺寸/颜色 accessor 收到簇属性', () => {
-    const seen = [];
+    const seen: unknown[] = [];
     const layer = new ClusterLayer(data, {
       radius: (d) => {
         seen.push(d.properties.pointCount);
@@ -44,6 +46,43 @@ describe('ClusterLayer（supercluster）', () => {
     });
     expect(layer).toBeDefined();
     expect(seen).toEqual([10]);
+  });
+
+  it('整数缩放级别改变时重新聚合，级别内复用缓冲', () => {
+    const data = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [100, 101].map((longitude, index) => ({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [longitude, 0] },
+        properties: { name: index === 0 ? 'west' : 'east' },
+      })),
+    });
+    const camera = { longitude: 100, latitude: 0, zoom: 0, bearing: 0, pitch: 0 };
+    const world = new WebMercatorViewport(camera, 400, 300);
+    const near = new WebMercatorViewport({ ...camera, zoom: 8 }, 400, 300);
+    const device = new NullDevice({});
+    const layer = new ClusterLayer(data);
+    const createBuffer = vi.spyOn(device, 'createBuffer');
+    const pass = device.beginRenderPass({});
+    try {
+      layer.draw(pass, world);
+      expect(createBuffer).not.toHaveBeenCalled();
+      expect(layer.getFeatureProperties(0)).toMatchObject({ isCluster: true, pointCount: 2 });
+      layer.build({ device, viewport: world, invalidate: vi.fn() });
+      layer.draw(pass, world);
+      expect(createBuffer).toHaveBeenCalledTimes(3);
+      layer.draw(pass, near);
+      expect(createBuffer).toHaveBeenCalledTimes(6);
+      layer.draw(pass, new WebMercatorViewport({ ...camera, zoom: 8.5 }, 400, 300));
+      expect(createBuffer).toHaveBeenCalledTimes(6);
+      const index = layer.pick(near.project([100, 0]), near);
+      expect(index).not.toBeNull();
+      expect(layer.getFeatureProperties(index!)).toEqual({ isCluster: false, name: 'west' });
+    } finally {
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
   });
 
   it('visible: false 不参与渲染', () => {
