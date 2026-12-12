@@ -30,8 +30,9 @@ import {
   updateDashDistances,
   type LineCap,
   type LineJoin,
+  type LinePosition,
 } from '../utils/line-stroke';
-import { densifyPath, sampleGlobeSegment } from '../utils/geodesic';
+import { densifyPath, elevateArcPath, sampleGlobeSegment } from '../utils/geodesic';
 import { ResourceTracker } from '../utils/resource-tracker';
 import { FeatureStyles } from '../utils/feature-styles';
 import type { ScreenPair } from '../utils/symbol-layout';
@@ -43,6 +44,9 @@ const VERTEX = `#version 300 es
 in vec2 a_start;
 in vec2 a_end;
 in vec4 a_neighbors;
+#ifdef ELEVATED
+in vec4 a_elevation;
+#endif
 in vec2 a_corner;
 in vec4 a_color;
 in float a_width;
@@ -64,16 +68,21 @@ void main(void) {
     gl_Position = vec4(0.0, 0.0, 2.0, 1.0);
     return;
   }
-  vec3 start = projectToScreen(a_start);
-  vec3 end = projectToScreen(a_end);
+#ifdef ELEVATED
+  vec4 elevation = a_elevation;
+#else
+  vec4 elevation = vec4(0.0);
+#endif
+  vec3 start = projectToScreen(a_start, elevation.x);
+  vec3 end = projectToScreen(a_end, elevation.y);
   vec2 s = start.xy;
   vec2 e = end.xy;
   vec2 dir = e - s;
   float segmentLength = length(dir);
   vec2 direction = dir / max(segmentLength, 1e-6);
   float radius = a_width * 0.5 * u_dpr;
-  vec2 previous = crossesWrapCut(a_neighbors.xy, a_start) ? s : projectToScreen(a_neighbors.xy).xy;
-  vec2 next = crossesWrapCut(a_end, a_neighbors.zw) ? e : projectToScreen(a_neighbors.zw).xy;
+  vec2 previous = crossesWrapCut(a_neighbors.xy, a_start) ? s : projectToScreen(a_neighbors.xy, elevation.z).xy;
+  vec2 next = crossesWrapCut(a_end, a_neighbors.zw) ? e : projectToScreen(a_neighbors.zw, elevation.w).xy;
   float progress = a_corner.x;
   vec2 incoming = progress == 0.0 ? s - previous : dir;
   vec2 outgoing = progress == 0.0 ? dir : next - e;
@@ -169,7 +178,8 @@ export class LineLayer implements Layer {
   onClick?: (info: PickInfo) => void;
   /** 逐要素路径（经纬度），CPU 拾取复用 */
   private readonly sourcePaths: Point[][][];
-  private paths: Point[][][];
+  private paths: LinePosition[][][];
+  private readonly elevated: boolean;
   private readonly greatCircle: boolean;
   private readonly widths: Float32Array;
   private readonly styles: FeatureStyles;
@@ -185,7 +195,7 @@ export class LineLayer implements Layer {
   private dashBuffer?: Buffer;
   private dashViewport?: RenderViewport;
 
-  constructor(data: DataTable, options: LineOptions = {}) {
+  constructor(data: DataTable, options: LineOptions = {}, arcHeight = 0) {
     this.id = resolveLayerId(options, 'line-layer');
     this.data = data;
     this.visible = resolveVisible(options);
@@ -196,12 +206,13 @@ export class LineLayer implements Layer {
     this.join = options.strokeLinejoin ?? 'miter';
     const paths = readPaths(data);
     this.greatCircle = options.curve === 'great-circle';
-    this.sourcePaths = paths.map((feature) => feature.map((path) => {
-      const distinct = path.filter(([x, y], index) =>
-        index === 0 || x !== path[index - 1][0] || y !== path[index - 1][1]);
-      return this.greatCircle ? densifyPath(distinct) : distinct;
-    }));
-    this.paths = this.sourcePaths;
+    this.elevated = this.greatCircle && arcHeight > 0;
+    this.sourcePaths = paths.map((feature) => feature.map((path) =>
+      path.filter(([x, y], index) => index === 0 || x !== path[index - 1][0] || y !== path[index - 1][1]),
+    ));
+    this.paths = this.greatCircle ? this.sourcePaths.map((feature) => feature.map((path) =>
+      this.elevated ? elevateArcPath(path, arcHeight) : densifyPath(path),
+    )) : this.sourcePaths;
     this.widths = resolveFloats(data, options.strokeWidth ?? 1);
     const opacity = resolveOpacity(options);
     this.styles = new FeatureStyles(data, options.featureId, resolveColors(data, options.stroke ?? '#1890ff', opacity), opacity);
@@ -231,7 +242,7 @@ export class LineLayer implements Layer {
     this.dashBuffer = undefined;
     this.dashViewport = undefined;
     this.globe = globe;
-    this.paths = globe && !this.greatCircle ? this.sourcePaths.map((feature) => feature.map((path) => {
+    if (!this.greatCircle) this.paths = globe ? this.sourcePaths.map((feature) => feature.map((path) => {
       if (path.length < 2) return path;
       const sampled: Point[] = [];
       for (let i = 1; i < path.length; i++) {
@@ -248,6 +259,7 @@ export class LineLayer implements Layer {
     const starts = new Float32Array(segCount * 2);
     const ends = new Float32Array(segCount * 2);
     const neighbors = new Float32Array(segCount * 4);
+    const elevations = this.elevated ? new Float32Array(segCount * 4) : undefined;
     const segmentWidths = new Float32Array(segCount);
     const offsets = new Uint32Array(this.paths.length + 1);
     const segmentDashes = this.dashArrays && new Float32Array(segCount * 2);
@@ -264,8 +276,18 @@ export class LineLayer implements Layer {
           ends[positionOffset] = path[j + 1][0];
           ends[positionOffset + 1] = path[j + 1][1];
           const colorOffset = segmentIndex * 4;
-          neighbors.set(path[j - 1] ?? (closed ? path[path.length - 2] : path[j]), colorOffset);
-          neighbors.set(path[j + 2] ?? (closed ? path[1] : path[j + 1]), colorOffset + 2);
+          const previous = path[j - 1] ?? (closed ? path[path.length - 2] : path[j]);
+          const next = path[j + 2] ?? (closed ? path[1] : path[j + 1]);
+          neighbors[colorOffset] = previous[0];
+          neighbors[colorOffset + 1] = previous[1];
+          neighbors[colorOffset + 2] = next[0];
+          neighbors[colorOffset + 3] = next[1];
+          if (elevations) {
+            elevations[colorOffset] = path[j][2] ?? 0;
+            elevations[colorOffset + 1] = path[j + 1][2] ?? 0;
+            elevations[colorOffset + 2] = previous[2] ?? 0;
+            elevations[colorOffset + 3] = next[2] ?? 0;
+          }
           segmentWidths[segmentIndex] = width;
           const dash = this.dashArrays?.[f];
           if (dash) segmentDashes!.set(dash, positionOffset);
@@ -290,6 +312,7 @@ export class LineLayer implements Layer {
       vs: VERTEX,
       fs: FRAGMENT,
       defines: {
+        ...(elevations && { ELEVATED: true }),
         ...(this.dashBuffer && { DASHED: true }),
         ...(this.cap !== 'butt' && { CUSTOM_CAP: true }),
         ...(this.cap === 'round' && { ROUND_CAP: true }),
@@ -301,6 +324,7 @@ export class LineLayer implements Layer {
         { name: 'a_start', stepMode: 'instance', format: 'float32x2' },
         { name: 'a_end', stepMode: 'instance', format: 'float32x2' },
         { name: 'a_neighbors', stepMode: 'instance', format: 'float32x4' },
+        ...(elevations ? [{ name: 'a_elevation', stepMode: 'instance', format: 'float32x4' }] as const : []),
         { name: 'a_corner', stepMode: 'vertex', format: 'float32x2' },
         { name: 'a_color', stepMode: 'instance', format: 'float32x4' },
         { name: 'a_width', stepMode: 'instance', format: 'float32' },
@@ -315,6 +339,7 @@ export class LineLayer implements Layer {
         a_start: this.resources.add(device.createBuffer({ data: starts })),
         a_end: this.resources.add(device.createBuffer({ data: ends })),
         a_neighbors: this.resources.add(device.createBuffer({ data: neighbors })),
+        ...(elevations && { a_elevation: this.resources.add(device.createBuffer({ data: elevations })) }),
         a_corner: this.resources.add(device.createBuffer({ data: Float32Array.from(corners) })),
         a_color: this.resources.add(this.styles.build(device, offsets)),
         a_width: this.resources.add(device.createBuffer({ data: segmentWidths })),

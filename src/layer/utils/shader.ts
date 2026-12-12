@@ -68,14 +68,18 @@ vec4 projectOffset(vec2 pos, vec3 offset) {
   return mixProjection(clip, u_mercator_matrix * vec4(mercator, 1.0));
 }
 
-vec3 projectToScreen(vec2 pos) {
-  vec4 clip = projectPosition(pos, 0.0);
+vec3 projectToScreen(vec2 pos, float elevation) {
+  vec4 clip = projectPosition(pos, elevation);
   vec2 ndc = clip.xy / clip.w;
   return vec3(
     (ndc.x + 1.0) * 0.5 * u_viewport.x,
     (1.0 - ndc.y) * 0.5 * u_viewport.y,
     u_projection == 2.0 ? clip.z / clip.w : 0.0
   );
+}
+
+vec3 projectToScreen(vec2 pos) {
+  return projectToScreen(pos, 0.0);
 }
 
 // screen.xy 是 y 向下的画布像素，screen.z 保留地球背面裁剪深度。

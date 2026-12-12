@@ -74,15 +74,19 @@ await map.addLayer({
 | 字段 | 类型约束与默认值 |
 | --- | --- |
 | `data` | 必填。`LineString` 或 `MultiLineString`，相邻点通过大圆路径连接。 |
+| `arcHeight` | 每对相邻坐标之间的弧线最高点离投影表面的高度，单位为米，默认 0。适用于 Mercator 和独立 Globe。 |
 | `strokeWidth` | 同 [`line`](#line)，默认 1 CSS 像素。 |
 | `stroke` | 同 [`line`](#line)，默认 `#1890ff`。 |
 | `strokeDasharray` | 同 [`line`](#line)，默认实线。 |
 | `strokeLinecap`、`strokeLinejoin` | 同 [`line`](#line)。 |
 
+在 Mercator 中，可倾斜相机查看弧高。在 Globe 中，弧线沿径向抬高。
+
 ```typescript
 await map.addLayer({
   id: 'arc-example',
   type: 'arc',
+  arcHeight: 120_000,
   data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
 });
 ```

@@ -1,15 +1,17 @@
 import { GeodesicPath } from '@math.gl/geospatial/geodesics';
 import type { Point } from './geometry';
+import type { LinePosition } from './line-stroke';
 
 const STEP_METERS = 222_000;
 
 /** WGS84 最短测地线插值，步数约为每 2° 一段并限制在 4-64。 */
-export function densifyArc(a: Point, b: Point): Point[] {
+export function densifyArc(a: Point, b: Point, minSteps = 4): Point[] {
   const path = new GeodesicPath(a, b);
-  if (path.length < 7) return [a, b];
+  if (path.length < 7 && minSteps === 4) return [a, b];
   const steps = Math.min(64, Math.max(4, Math.round(path.length / STEP_METERS)));
-  return Array.from({ length: steps + 1 }, (_, index) => {
-    const point = path.sample(index / steps);
+  const count = minSteps === 4 ? steps : Math.max(minSteps, steps + steps % 2);
+  return Array.from({ length: count + 1 }, (_, index) => {
+    const point = path.sample(index / count);
     return [point[0], point[1]];
   });
 }
@@ -24,6 +26,22 @@ export function densifyPath(path: Point[]): Point[] {
   }
   out.push(path[path.length - 1]);
   return out;
+}
+
+/** Treat each pair of consecutive waypoints as a separate arch. */
+export function elevateArcPath(path: Point[], height: number): LinePosition[] {
+  const positions: LinePosition[] = [];
+  for (let index = 1; index < path.length; index++) {
+    const segment = densifyArc(path[index - 1], path[index], 16);
+    const steps = segment.length - 1;
+    for (let step = 0; step < steps; step++) {
+      const progress = step / steps;
+      const [longitude, latitude] = segment[step];
+      positions.push([longitude, latitude, 4 * height * progress * (1 - progress)]);
+    }
+  }
+  if (path.length) positions.push(path[path.length - 1]);
+  return positions;
 }
 
 /** 经纬度线性插值，写入每段的起点与中间点，末点由调用方补齐。 */

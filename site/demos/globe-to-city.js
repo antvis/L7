@@ -41,6 +41,10 @@ await map.addLayer({
   stroke: '#ffdb82', strokeWidth: 3, lineCap: 'round', lineJoin: 'round',
 });
 await map.addLayer({
+  id: 'aerial-route', type: 'arc', data: data('LineString', [route[0], route.at(-1)]),
+  arcHeight: 1800, stroke: '#d1a5ff', strokeWidth: 3,
+});
+await map.addLayer({
   id: 'chamonix', type: 'point', data: data('Point', city),
   radius: 7, fill: '#fff2c8', strokeWidth: 2, stroke: '#563719',
 });
@@ -58,7 +62,7 @@ await map.addComponent({
       id: 'city',
       label: zh ? '飞到霞慕尼' : 'Fly to Chamonix',
       icon: zh ? '城市' : 'City',
-      onClick: () => map.flyTo({ projection: 'mercator', longitude: city[0], latitude: city[1], zoom: 12.2, duration }),
+      onClick: () => map.flyTo({ projection: 'mercator', longitude: city[0], latitude: city[1], zoom: 12.2, pitch: 40, duration }),
     },
     {
       id: 'earth',

@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 import { describe, expect, test } from 'vitest';
 import type { Geometry, LayerSpec } from '../../src';
+import { GlobeViewport, WebMercatorViewport } from '../../src/engine';
+import { densifyArc } from '../../src/layer/utils/geodesic';
 import type { VisualCaseName } from './fixture/cases';
 import { isMagenta, setupBrowserTests } from './utils';
 
@@ -510,6 +512,42 @@ describe.sequential('rendered pixels', () => {
         }).toBe(true);
       }
       expect(requests.sort()).toEqual(['/tiles/0/0/0.pbf', '/tiles/0/0/0.png']);
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('draws and picks elevated arcs in Globe and Mercator with the same layer', async () => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const arcHeight = 1_500_000;
+      const start: [number, number] = [-16, 27];
+      const end: [number, number] = [16, 27];
+      const camera = { longitude: 0, latitude: 15, zoom: 0, bearing: 0, pitch: 20 };
+      const map = await runtime.openMap(probe, { type: 'globe', center: [0, 15], zoom: 0, pitch: 20 });
+      const layer = await map.evaluateHandle(async (map, { start, end, arcHeight }) => map.addLayer({
+        id: 'raised', type: 'arc', arcHeight, stroke: '#ff00ff', strokeWidth: 6, pickable: true,
+        data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [start, end] } }] },
+      }), { start, end, arcHeight });
+      const samples = densifyArc(start, end);
+      const midpoint = samples[(samples.length - 1) / 2];
+
+      for (const projection of ['globe', 'mercator'] as const) {
+        const viewport = projection === 'globe' ? new GlobeViewport(camera, 400, 300, 1)
+          : new WebMercatorViewport(camera, 400, 300);
+        const raised = viewport.project(midpoint, arcHeight);
+        const ground = viewport.project(midpoint);
+        const result = await map.evaluate((map, { projection, raised, ground, layer }) => {
+          map.setProjection(projection);
+          return [map.getLayer('raised') === layer, map.pick(raised)?.layer.id, map.pick(ground)?.layer.id ?? null];
+        }, { projection, raised, ground, layer });
+
+        expect(result).toEqual([true, 'raised', null]);
+        const png = PNG.sync.read(await probe.locator('canvas').screenshot());
+        const offset = (Math.floor(raised[1]) * png.width + Math.floor(raised[0])) * 4;
+        expect(Array.from(png.data.subarray(offset, offset + 4))).toEqual([255, 0, 255, 255]);
+      }
       await map.evaluate((map) => map.destroy());
     } finally {
       await probe.close();

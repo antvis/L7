@@ -1,4 +1,4 @@
-import { WebMercatorViewport, type RenderViewport, type Viewport } from '../../engine';
+import { GlobeViewport, WebMercatorViewport, type RenderViewport, type Viewport } from '../../engine';
 import type { Point } from './geometry';
 
 export const LINE_WRAP_GLSL = /* glsl */ `
@@ -9,7 +9,18 @@ bool crossesWrapCut(vec2 a, vec2 b) {
 }
 `;
 
-export function crossesWrapCut(a: Point, b: Point, viewport: Viewport): boolean {
+export type LinePosition = Point | [number, number, number];
+
+export function projectLinePosition(position: LinePosition, viewport: Viewport): Point {
+  return position.length === 2 ? viewport.project(position) : viewport.project([position[0], position[1]], position[2]);
+}
+
+export function projectLineDepth(position: LinePosition, viewport: Viewport): number {
+  if (!viewport.projectDepth) return 0;
+  return position.length === 2 ? viewport.projectDepth(position) : viewport.projectDepth([position[0], position[1]], position[2]);
+}
+
+export function crossesWrapCut(a: LinePosition, b: LinePosition, viewport: Viewport): boolean {
   if (!(viewport instanceof WebMercatorViewport) || !viewport.wrapLongitude) return false;
   const center = (viewport.centerWorld[0] / 512 - 0.5) * 360;
   return Math.round((a[0] - center) / 360) !== Math.round((b[0] - center) / 360);
@@ -41,7 +52,7 @@ vec2 lineJoin(vec2 incoming, vec2 outgoing, vec2 direction, float radius) {
 export type LineCap = 'butt' | 'square' | 'round';
 export type LineJoin = 'miter' | 'bevel' | 'round';
 
-export function isClosedPath(path: Point[]): boolean {
+export function isClosedPath(path: LinePosition[]): boolean {
   const last = path[path.length - 1];
   return path.length > 2 && path[0][0] === last[0] && path[0][1] === last[1];
 }
@@ -51,12 +62,15 @@ export function sameLineProjection(previous: RenderViewport | undefined, next: R
     previous.width === next.width && previous.height === next.height && previous.dpr === next.dpr &&
     previous.projection === next.projection && previous.wrapLongitude === next.wrapLongitude &&
     previous.centerWorld[0] === next.centerWorld[0] &&
+    (!(previous instanceof GlobeViewport) || !(next instanceof GlobeViewport) ||
+      (previous.mercatorWeight === next.mercatorWeight &&
+        (!previous.mercator || !next.mercator || sameLineProjection(previous.mercator, next.mercator)))) &&
     previous.viewProjectionMatrix.every((value, index) => value === next.viewProjectionMatrix[index]);
 }
 
 /** Reuse the same projected lengths for the dash phase and interpolation across each join. */
 export function updateDashDistances(
-  paths: Point[][][], distances: Float32Array, dashArrays: readonly (readonly [number, number] | null)[], viewport: Viewport,
+  paths: LinePosition[][][], distances: Float32Array, dashArrays: readonly (readonly [number, number] | null)[], viewport: Viewport,
 ): void {
   let offset = 0;
   for (const [index, feature] of paths.entries()) {
@@ -69,9 +83,9 @@ export function updateDashDistances(
       }
       const period = dash[0] + dash[1];
       let distance = 0;
-      let start = viewport.project(path[0]);
+      let start = projectLinePosition(path[0], viewport);
       for (let index = 1; index < path.length; index++) {
-        const end = viewport.project(path[index]);
+        const end = projectLinePosition(path[index], viewport);
         const length = crossesWrapCut(path[index - 1], path[index], viewport)
           ? 0 : Math.hypot(end[0] - start[0], end[1] - start[1]) / viewport.dpr;
         distances[offset++] = distance;
@@ -119,10 +133,10 @@ function triangleProgress(pixel: Point, a: Point, b: Point, c: Point): number | 
 }
 
 export function hitsStrokePath(
-  path: Point[], pixel: Point, width: number, viewport: Viewport, dash?: readonly [number, number],
+  path: LinePosition[], pixel: Point, width: number, viewport: Viewport, dash?: readonly [number, number],
   cap: LineCap = 'butt', join: LineJoin = 'miter',
 ): boolean {
-  const projected = path.map((position) => viewport.project(position));
+  const projected = path.map((position) => projectLinePosition(position, viewport));
   const radius = width * viewport.dpr * 0.5;
   const margin = 4 * Math.abs(radius);
   const period = dash ? dash[0] + dash[1] : 1;
@@ -198,8 +212,8 @@ export function hitsStrokePath(
       }
     }
     if (progress !== undefined && (!dash || (segmentOffset + progress * cssLength) % period < dash[0])) {
-      const startDepth = viewport.projectDepth?.(path[index]) ?? 0;
-      const endDepth = viewport.projectDepth?.(path[index + 1]) ?? 0;
+      const startDepth = projectLineDepth(path[index], viewport);
+      const endDepth = projectLineDepth(path[index + 1], viewport);
       if (startDepth + (endDepth - startDepth) * progress <= 1) return true;
     }
   }

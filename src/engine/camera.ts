@@ -24,10 +24,10 @@ export interface Viewport {
   /** 物理像素 / CSS 像素 */
   readonly dpr: number;
   readonly projection?: 'simple' | 'globe';
-  project(lngLat: [number, number]): [number, number];
+  project(lngLat: [number, number], elevation?: number): [number, number];
   unproject(pixel: [number, number]): [number, number];
   /** 球面裁剪深度，大于 1 表示位于背面。 */
-  projectDepth?(coordinates: [number, number]): number;
+  projectDepth?(coordinates: [number, number], elevation?: number): number;
 }
 
 export interface RenderViewport extends Viewport {

@@ -74,15 +74,19 @@ await map.addLayer({
 | Field | Constraints and default |
 | --- | --- |
 | `data` | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. |
+| `arcHeight` | Peak height above the projection surface in meters for each pair of consecutive coordinates. Defaults to 0. Works with Mercator and standalone Globe. |
 | `strokeWidth` | Same as [`line`](#line). Defaults to 1 CSS pixel. |
 | `stroke` | Same as [`line`](#line). Defaults to `#1890ff`. |
 | `strokeDasharray` | Same as [`line`](#line). Defaults to a solid line. |
 | `strokeLinecap`, `strokeLinejoin` | Same as [`line`](#line). |
 
+Tilt the camera in Mercator to see the height. On the globe, the arc rises radially from the surface.
+
 ```typescript
 await map.addLayer({
   id: 'arc-example',
   type: 'arc',
+  arcHeight: 120_000,
   data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
 });
 ```

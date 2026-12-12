@@ -56,20 +56,22 @@ export class GlobeViewport implements RenderViewport {
     return projectToPixels(this.viewProjectionMatrix, [0, 0, 0], this.width, this.height);
   }
 
-  project(lngLat: [number, number]): [number, number] {
-    const [x, y] = this.projectGlobe(lngLat);
+  project(lngLat: [number, number], elevation = 0): [number, number] {
+    const [x, y] = this.projectGlobe(lngLat, elevation);
     if (!this.mercator) return [x, y];
-    const [mx, my] = this.mercator.project(lngLat);
+    const [mx, my] = this.mercator.project(lngLat, elevation);
     return [x + (mx - x) * this.mercatorWeight, y + (my - y) * this.mercatorWeight];
   }
 
-  projectGlobe(lngLat: [number, number]): [number, number] {
-    return projectToPixels(this.viewProjectionMatrix, globePosition(lngLat), this.width, this.height);
+  projectGlobe(lngLat: [number, number], elevation = 0): [number, number] {
+    const [x, y, z] = globePosition(lngLat);
+    const radius = 1 + elevation * this.unitsPerMeter;
+    return projectToPixels(this.viewProjectionMatrix, [x * radius, y * radius, z * radius], this.width, this.height);
   }
 
-  projectDepth(lngLat: [number, number]): number {
+  projectDepth(lngLat: [number, number], elevation = 0): number {
     const [x, y, z] = globePosition(lngLat);
-    return 1 - (x * this.normal[0] + y * this.normal[1] + z * this.normal[2]);
+    return 1 - (1 + elevation * this.unitsPerMeter) * (x * this.normal[0] + y * this.normal[1] + z * this.normal[2]);
   }
 
   unproject(pixel: [number, number]): [number, number] {

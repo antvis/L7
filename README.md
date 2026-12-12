@@ -119,7 +119,7 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 | Basemap | Custom XYZ tiles | Configure your own raster tile source in MapLibre for offline or internal basemaps. |
 | Layer | Point (`point`) | Plot stations, events, or other point locations as circles. |
 | Layer | Line (`line`) | Draw roads, rivers, and other paths. |
-| Layer | Arc (`arc`) | Connect locations along great-circle paths, such as flight routes. |
+| Layer | Arc (`arc`) | Connect locations along great-circle paths, with optional arc height in Mercator and Globe. |
 | Layer | Polygon (`polygon`) | Fill boundaries or extrude building footprints from `Z=0` to `elevation` (meters). |
 | Layer | Icon (`icon`) | Mark locations with a single icon image or an icon atlas. |
 | Layer | Text (`text`) | Label locations with names, values, or other attributes. |
