@@ -1,4 +1,6 @@
-import { describe, it, expect } from 'vitest';
+import { NullDevice } from '@luma.gl/core/test-utils';
+import { describe, it, expect, vi } from 'vitest';
+import { GlobeViewport, WebMercatorViewport } from '../../../../src/engine';
 import { HeatmapLayer } from '../../../../src/layer/heatmap/heatmap-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
 
@@ -9,12 +11,14 @@ const points = tableFromGeoJSON({
     { type: 'Feature', geometry: { type: 'Point', coordinates: [121, 31] }, properties: { w: 3 } },
   ],
 });
+const camera = { longitude: 116, latitude: 39, zoom: 3, bearing: 0, pitch: 0 };
+const viewport = new WebMercatorViewport(camera, 400, 300);
 
 describe('HeatmapLayer', () => {
   it('可构造，默认参数生效', () => {
     const layer = new HeatmapLayer(points);
     expect(layer.visible).toBe(true);
-    expect(layer.pick([0, 0], { width: 1, height: 1, dpr: 1, project: (l) => l, unproject: (p) => p })).toBeNull();
+    expect(layer.pick()).toBeNull();
   });
 
   it('权重 accessor 求值', () => {
@@ -25,5 +29,53 @@ describe('HeatmapLayer', () => {
 
   it('visible: false 不参与渲染', () => {
     expect(new HeatmapLayer(points, { visible: false }).visible).toBe(false);
+  });
+
+  it('复用同尺寸的密度缓冲，仅在视口尺寸变化后重建', () => {
+    const device = new NullDevice({});
+    const layer = new HeatmapLayer(points, { weight: { field: 'w' }, radiusPixels: 16, intensity: 0.1, colorRamp: ['#000000', '#ff0000'] });
+    const createFramebuffer = vi.spyOn(device, 'createFramebuffer');
+    const pass = device.beginRenderPass({});
+    try {
+      layer.draw(pass, viewport);
+      expect(createFramebuffer).not.toHaveBeenCalled();
+      layer.build({ device, viewport, invalidate: () => {} });
+      layer.draw(pass, viewport);
+      const original = createFramebuffer.mock.results[0].value;
+      const release = vi.spyOn(original, 'destroy');
+      layer.draw(pass, new GlobeViewport(camera, 400, 300, 1));
+      expect(createFramebuffer).toHaveBeenCalledTimes(1);
+      expect(release).not.toHaveBeenCalled();
+
+      layer.draw(pass, new WebMercatorViewport(camera, 400, 360));
+      layer.draw(pass, new WebMercatorViewport(camera, 480, 360));
+      expect(createFramebuffer.mock.calls.map(([{ width, height }]) => [width, height])).toEqual([[400, 300], [400, 360], [480, 360]]);
+      expect(release).toHaveBeenCalledOnce();
+      const releaseLast = vi.spyOn(createFramebuffer.mock.results[2].value, 'destroy');
+      layer.destroy();
+      expect(releaseLast).toHaveBeenCalledOnce();
+      layer.draw(pass, viewport);
+      expect(createFramebuffer).toHaveBeenCalledTimes(3);
+    } finally {
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
+  it('空输入不会分配离屏缓冲', () => {
+    const device = new NullDevice({});
+    const layer = new HeatmapLayer(tableFromGeoJSON({ type: 'FeatureCollection', features: [] }));
+    const createFramebuffer = vi.spyOn(device, 'createFramebuffer');
+    const pass = device.beginRenderPass({});
+    try {
+      layer.build({ device, viewport, invalidate: () => {} });
+      layer.draw(pass, viewport);
+      expect(createFramebuffer).not.toHaveBeenCalled();
+    } finally {
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
   });
 });

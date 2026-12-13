@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { pickNearest } from '../../../../src/layer/point/pick';
 import type { Viewport } from '../../../../src/engine/camera';
 

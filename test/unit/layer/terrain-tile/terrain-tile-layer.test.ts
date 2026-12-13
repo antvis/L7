@@ -30,9 +30,9 @@ describe('TerrainTileLayer', () => {
       maxTileZoom: 0,
     });
     const camera = { longitude: 7, latitude: 46, zoom: 1, bearing: 0, pitch: 30 };
-    const view = projection === 'Globe'
-      ? new GlobeViewport(camera, 400, 300)
-      : new WebMercatorViewport(camera, 400, 300);
+    const globe = new GlobeViewport(camera, 400, 300);
+    const mercator = new WebMercatorViewport(camera, 400, 300);
+    const view = projection === 'Globe' ? globe : mercator;
     const dem = { width: 2, height: 2, naturalWidth: 2, naturalHeight: 2 } as HTMLImageElement;
     const pixels = new Uint8ClampedArray([128, 42, 0, 255, 128, 42, 0, 255, 128, 42, 0, 255, 128, 42, 0, 255]);
     const canvasContext = {
@@ -49,6 +49,8 @@ describe('TerrainTileLayer', () => {
     const invalidate = vi.fn();
     const pass = device.beginRenderPass({});
     try {
+      layer.draw(pass, view);
+      expect(loadImage).not.toHaveBeenCalled();
       layer.build({ device, viewport: view, invalidate });
       layer.draw(pass, view);
       expect(layer.queryElevation([7, 46])).toBeNull();
@@ -71,11 +73,12 @@ describe('TerrainTileLayer', () => {
       expect(invalidate).toHaveBeenCalledOnce();
       expect(layer.queryElevation([7, 46])).toBeCloseTo(42);
       expect(layer.pick()).toBeNull();
-      if (projection === 'Globe') {
-        layer.draw(pass, new WebMercatorViewport(camera, 400, 300));
-        expect(layer.queryElevation([7, 46])).toBeCloseTo(42);
-        expect(loadImage).toHaveBeenCalledTimes(2);
-      }
+
+      const requests = vi.mocked(loadImage).mock.calls.length;
+      layer.draw(pass, projection === 'Globe' ? mercator : globe);
+      expect(loadImage).toHaveBeenCalledTimes(requests);
+      layer.draw(pass, view);
+      expect(layer.queryElevation([7, 46])).toBeCloseTo(42);
     } finally {
       pass.end();
       layer.destroy();

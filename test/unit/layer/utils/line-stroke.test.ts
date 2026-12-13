@@ -56,4 +56,60 @@ describe('stroke dashes and picking', () => {
     expect(hitsStrokePath(path, viewport.project([23, 3]), 8, viewport)).toBe(true);
     expect(hitsStrokePath(path, viewport.project([25, 5]), 8, viewport)).toBe(false);
   });
+
+  it.each([
+    ['butt', false, false], ['square', true, true], ['round', true, false],
+  ] as const)('picks the visible shape of %s caps at both endpoints', (cap, center, corner) => {
+    const viewport = new SimpleViewport(camera, 800, 600, 2);
+    const path: Point[] = [[0, 0], [20, 0]];
+    const pick = (point: Point) => hitsStrokePath(path, viewport.project(point), 8, viewport, undefined, cap);
+
+    expect(pick([-3, 0])).toBe(center);
+    expect(pick([23, 0])).toBe(center);
+    expect(pick([-3, 3])).toBe(corner);
+    expect(pick([23, 3])).toBe(corner);
+    expect(pick([25, 0])).toBe(false);
+  });
+
+  it.each([
+    ['bevel', false, false], ['round', true, false], ['miter', true, true],
+  ] as const)('picks the visible shape of a %s corner', (join, inner, outer) => {
+    const viewport = new SimpleViewport(camera, 800, 600, 1);
+    const path: Point[] = [[0, 0], [20, 0], [20, -20]];
+    const pick = (point: Point) => hitsStrokePath(path, viewport.project(point), 8, viewport, undefined, 'butt', join);
+
+    expect(pick([21, 1])).toBe(true);
+    expect(pick([22.5, 2.5])).toBe(inner);
+    expect(pick([23.2, 3.2])).toBe(outer);
+  });
+
+  it('does not expose endpoint caps where a closed path joins itself', () => {
+    const viewport = new SimpleViewport(camera, 800, 600, 1);
+    const path: Point[] = [[0, 0], [20, 0], [20, -20], [0, -20], [0, 0]];
+    const pick = (point: Point) => hitsStrokePath(path, viewport.project(point), 8, viewport, undefined, 'square', 'bevel');
+
+    expect(pick([-1, 1])).toBe(true);
+    expect(pick([-3, 3])).toBe(false);
+  });
+
+  it('skips duplicate vertices and rejects pixels beyond the interpolated visible depth', () => {
+    const view = new SimpleViewport(camera, 800, 600, 1);
+    const viewport = Object.assign(view, { projectDepth: ([x]: Point) => x / 10 });
+    const path: Point[] = [[0, 0], [0, 0], [20, 0]];
+
+    expect(hitsStrokePath(path, viewport.project([5, 0]), 8, viewport)).toBe(true);
+    expect(hitsStrokePath(path, viewport.project([15, 0]), 8, viewport)).toBe(false);
+  });
+
+  it('does not pick across the wrap seam or count it toward the next dash', () => {
+    const viewport = new WebMercatorViewport(camera, 800, 600);
+    const path: Point[] = [[170, 0], [190, 0], [196, 0]];
+    const distances = new Float32Array(4);
+    updateDashDistances([[path]], distances, [[5, 5]], viewport);
+
+    expect([...distances.slice(0, 3)]).toEqual([0, 0, 0]);
+    expect(distances[3]).toBeGreaterThan(5);
+    expect(hitsStrokePath(path, viewport.project([0, 0]), 8, viewport, [5, 5])).toBe(false);
+    expect(hitsStrokePath(path, viewport.project([191, 0]), 8, viewport, [5, 5])).toBe(true);
+  });
 });
