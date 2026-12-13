@@ -1,0 +1,25 @@
+test/unit/basemap/standalone-provider.test.ts
+  s_69df91ea5a4fd1::t_40a90fbc000741 1,42,48-60,71,94
+  s_69df91ea5a4fd1::t_a1e4e80f10c8bc 61-70,72-93,95-108
+  s_69df91ea5a4fd1::t_91ed741a93cbf9 109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c0992923ad456ba06a4274593dbb5efd7f09e7b1",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_40a90fbc000741": 43,
+    "t_a1e4e80f10c8bc": 43
+  }
+}
