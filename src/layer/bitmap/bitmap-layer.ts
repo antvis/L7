@@ -18,11 +18,11 @@ import { ResourceTracker } from '../utils/resource-tracker';
 export interface BitmapOptions extends BaseLayerOptions {
   /** 图片 URL（支持 data: URL） */
   image: string;
-  /** [west, south, east, north] 或具名四角。 */
+  /** [minX, minY, maxX, maxY] 或具名四角，坐标由当前视图解释。 */
   bounds: BitmapBounds;
 }
 
-/** 图片叠加图层：单张图片钉在四角经纬度之间（deck.gl BitmapLayer 同款）。 */
+/** 图片叠加图层：单张图片钉在四角坐标之间（deck.gl BitmapLayer 同款）。 */
 export class BitmapLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;

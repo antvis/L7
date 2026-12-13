@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GlobeViewport } from '../../../../src/engine/globe-viewport';
-import { SimpleViewport } from '../../../../src/engine/simple-viewport';
+import { CartesianViewport } from '../../../../src/engine/cartesian-viewport';
 import type { Viewport } from '../../../../src/engine/camera';
 import { pickSymbol, placeSymbols, wrapText, type SymbolBounds } from '../../../../src/layer/utils/symbol-layout';
 
@@ -8,7 +8,7 @@ const camera = { longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 };
 
 describe('pickSymbol', () => {
   it('uses the rotated and offset bounds in CSS pixels at DPR 2', () => {
-    const viewport = new SimpleViewport(camera, 800, 600, 2);
+    const viewport = new CartesianViewport(camera, 800, 600, 2);
     const positions = new Float32Array([0, 0]);
     const bounds: SymbolBounds[] = [[-8, -2, 8, 2]];
     const transforms = new Float32Array([10, -5, 0, 1]);

@@ -210,14 +210,15 @@ export class Map {
     return true;
   }
 
-  /** 相机方法在 ready 完成后可用。simple 将 longitude / latitude 用作平面 X / Y。 */
+  /** 相机方法在 ready 完成后可用。平面视图将 longitude / latitude 用作 X / Y，也可用 getCenter / setCenter。 */
   getCamera(): CameraState {
     if (!this.provider) throw new Error('[l7] 相机尚不可用，请等待 map.ready');
     return this.provider.getCameraState();
   }
 
-  getProjection(): GeographicProjection | 'simple' {
+  getProjection(): GeographicProjection | 'cartesian' | 'simple' {
     if (!this.viewport) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
+    if (this.provider instanceof StandaloneCameraProvider && this.provider.isLegacySimple) return 'simple';
     return this.viewport.projection ?? 'mercator';
   }
 

@@ -1,3 +1,4 @@
+import { isCartesianProjection } from './viewport';
 import { WebMercatorViewport as MathViewport, lngLatToWorld, worldToLngLat } from '@math.gl/geospatial/web-mercator';
 import { GlobeViewport } from '../engine/globe-viewport';
 import type { CameraState, RenderViewport, Viewport } from '../engine/camera';
@@ -39,7 +40,7 @@ export function cameraForBounds(
 ): CameraState {
   const width = viewport.width / viewport.dpr;
   const height = viewport.height / viewport.dpr;
-  if (viewport.projection !== 'simple' && east < west) east += 360;
+  if (!isCartesianProjection(viewport.projection) && east < west) east += 360;
 
   if (!viewport.projection) {
     const result = new MathViewport({ width, height })

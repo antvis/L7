@@ -14,7 +14,7 @@ map.setCamera({ bearing: 20, pitch: 35 });
 console.log(map.getCamera());
 ```
 
-`setCamera` updates only the supplied fields. `getCamera()` returns `longitude`, `latitude`, `zoom`, `bearing`, and `pitch`. Bearing and pitch are in degrees. For `simple`, `longitude` and `latitude` hold X and Y respectively.
+`setCamera` updates only the supplied fields. `getCamera()` returns `longitude`, `latitude`, `zoom`, `bearing`, and `pitch`. Bearing and pitch are in degrees. For `cartesian`, `longitude` and `latitude` hold X and Y respectively.
 
 To frame an area, pass its southwest and northeast corners. The `padding` below is the number of CSS pixels to leave along each edge. Fitting bounds recalculates center and zoom and sets bearing and pitch to `0`.
 

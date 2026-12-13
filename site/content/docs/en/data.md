@@ -13,7 +13,7 @@ Use GeoJSON for places, roads, and boundaries. Each feature has `geometry` for i
 
 ## Check coordinates and geometry
 
-Geographic coordinates are in WGS84 decimal degrees, ordered `[longitude, latitude]`, for example `[120.148, 30.249]`. In a `simple` view, that pair is a planar `[x, y]` coordinate. See [built-in views](/documentation/basemaps/).
+Geographic coordinates are in WGS84 decimal degrees, ordered `[longitude, latitude]`, for example `[120.148, 30.249]`. In a `cartesian` view, that pair is a planar `[x, y]` coordinate. See [built-in views](/documentation/basemaps/).
 
 | Geometry | Coordinate structure | Common layers |
 | --- | --- | --- |

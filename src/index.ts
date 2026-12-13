@@ -21,6 +21,7 @@ export type {
   MapInput,
   BasemapFactory,
   NoneBasemap,
+  CartesianBasemap,
   StandaloneBasemap,
   StandaloneInteractionOptions,
   BasemapInstance,

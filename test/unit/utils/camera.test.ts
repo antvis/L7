@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GlobeViewport } from '../../../src/engine/globe-viewport';
-import { SimpleViewport } from '../../../src/engine/simple-viewport';
+import { CartesianViewport } from '../../../src/engine/cartesian-viewport';
 import { WebMercatorViewport } from '../../../src/engine/web-mercator';
 import { cameraForBounds, centerForAnchor } from '../../../src/utils/camera';
 
@@ -8,7 +8,7 @@ const camera = { longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 };
 
 describe('cameraForBounds', () => {
   it('fits planar bounds using CSS pixels and padding', () => {
-    const viewport = new SimpleViewport(camera, 800, 600, 2);
+    const viewport = new CartesianViewport(camera, 800, 600, 2);
     const fitted = cameraForBounds([[-80, -40], [120, 60]], viewport, 40);
 
     expect(fitted).toEqual({ ...camera, longitude: 20, latitude: 10, zoom: Math.log2(1.6) });
@@ -24,7 +24,7 @@ describe('cameraForBounds', () => {
   });
 
   it('caps the zoom for a single point', () => {
-    const viewport = new SimpleViewport(camera, 400, 300, 1);
+    const viewport = new CartesianViewport(camera, 400, 300, 1);
     expect(cameraForBounds([[3, 4], [3, 4]], viewport, 0)).toEqual({
       ...camera, longitude: 3, latitude: 4, zoom: 24,
     });
@@ -53,11 +53,11 @@ describe('centerForAnchor', () => {
   });
 
   it('moves a planar anchor by the screen drag at the current scale', () => {
-    const viewport = new SimpleViewport(camera, 800, 600, 1);
+    const viewport = new CartesianViewport(camera, 800, 600, 1);
     const from: [number, number] = [400, 300];
     const to: [number, number] = [450, 270];
     const adjusted = centerForAnchor(viewport, viewport, from, to, camera);
-    const next = new SimpleViewport({ ...camera, ...adjusted }, 800, 600, 1);
+    const next = new CartesianViewport({ ...camera, ...adjusted }, 800, 600, 1);
     expect(next.project(viewport.unproject(from))).toEqual(to);
   });
 });

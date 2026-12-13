@@ -110,7 +110,7 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 | 分类 | 名称 | 用途和说明 |
 | --- | --- | --- |
 | 底图 | 无底图（`none`） | 在内置 Web 墨卡托视图中绘制自己的图层。 |
-| 底图 | 平面坐标（`simple`） | 用本地 `[x, y]` 坐标绘制室内图、园区平面图等。 |
+| 底图 | 平面坐标（`cartesian`） | 用本地 `[x, y]` 坐标绘制室内图、园区平面图等。 |
 | 底图 | 地球（`globe`） | 在交互式球面上展示全球分布和长距离航线。 |
 | 底图 | MapLibre GL JS | 使用 MapLibre 样式显示街道或卫星影像底图。 |
 | 底图 | Mapbox GL JS | 使用 Mapbox 访问令牌加载 Mapbox 样式。 |

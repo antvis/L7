@@ -4,7 +4,14 @@ const floor = await fetch('/example-data/indoor-floor.geojson').then((response) 
 
 const container = document.getElementById('map');
 container.style.background = 'radial-gradient(ellipse at center, #243247, #141928)';
-const map = new Map({ container, map: { type: 'simple' } });
+const map = new Map({
+  container,
+  map: {
+    type: 'cartesian',
+    metersPerUnit: 1,
+    maxBounds: [[-122, -73], [122, 73]],
+  },
+});
 await map.ready;
 map.fitBounds(
   [

@@ -1020,6 +1020,87 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
+  test.each([1, 2])('aligns a Cartesian floor image and overlays at DPR %i', async (dpr) => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: dpr });
+    try {
+      const map = await runtime.openMap(probe, {
+        type: 'cartesian', maxBounds: [[-1000, -1000], [1000, 1000]],
+      });
+      const initial = await map.evaluate(async (map) => {
+        const image = document.createElement('canvas');
+        image.width = 2048;
+        image.height = 1024;
+        const ctx = image.getContext('2d')!;
+        ctx.fillStyle = '#202060';
+        ctx.fillRect(0, 0, image.width, image.height / 2);
+        ctx.fillStyle = '#602020';
+        ctx.fillRect(0, image.height / 2, image.width, image.height / 2);
+
+        map.fitBounds([[-480, -240], [480, 240]], { padding: 20 });
+        await map.addLayer({
+          id: 'image', type: 'bitmap', image: image.toDataURL(), bounds: [-480, -240, 480, 240],
+        });
+        const data = (geometry: Geometry) => ({ type: 'FeatureCollection' as const, features: [{ geometry }] });
+        await map.addLayer({
+          id: 'room', type: 'polygon', fill: '#00ff00', pickable: true,
+          data: data({ type: 'Polygon', coordinates: [[[-240, 40], [-120, 40], [-120, 160], [-240, 160], [-240, 40]]] }),
+        });
+        await map.addLayer({
+          id: 'route', type: 'line', stroke: '#ffff00', strokeWidth: 6, pickable: true,
+          data: data({ type: 'LineString', coordinates: [[-300, -100], [300, -100]] }),
+        });
+        await map.addLayer({
+          id: 'pin', type: 'point', fill: '#ff0000', radius: 8, pickable: true,
+          onClick: () => { map.getContainer().dataset.clicked = 'pin'; },
+          data: data({ type: 'Point', coordinates: [180, 100] }),
+        });
+        await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+
+        const points = ([[300, 160], [300, -160], [-180, 100], [0, -100], [180, 100]] as [number, number][])
+          .map((coordinates) => map.project(coordinates)!);
+        return {
+          projection: map.getProjection(), zoom: map.getZoom(), points,
+          roundTrip: map.unproject(points[2]),
+          hits: points.slice(2).map(([x, y]) => map.pick([x * devicePixelRatio, y * devicePixelRatio])?.layer.id),
+        };
+      });
+      expect(initial.projection).toBe('cartesian');
+      expect(initial.zoom).toBeLessThan(0);
+      expect(initial.roundTrip![0]).toBeCloseTo(-180);
+      expect(initial.roundTrip![1]).toBeCloseTo(100);
+      expect(initial.hits).toEqual(['room', 'route', 'pin']);
+
+      const canvas = probe.locator('canvas');
+      const rendered = PNG.sync.read(await canvas.screenshot());
+      const colors = initial.points.map(([x, y]) => {
+        const offset = (Math.round(y * dpr) * rendered.width + Math.round(x * dpr)) * 4;
+        return Array.from(rendered.data.subarray(offset, offset + 3));
+      });
+      expect(colors).toEqual([[32, 32, 96], [96, 32, 32], [0, 255, 0], [255, 255, 0], [255, 0, 0]]);
+
+      const box = (await canvas.boundingBox())!;
+      const at = initial.points[4].map(Math.round) as [number, number];
+      await probe.mouse.click(box.x + at[0], box.y + at[1]);
+      await expect.poll(() => probe.locator('#map').getAttribute('data-clicked')).toBe('pin');
+      const before = await map.evaluate((map, at) => map.unproject(at), at);
+      await probe.mouse.wheel(0, -120);
+      await expect.poll(() => map.evaluate((map) => map.getZoom())).toBeGreaterThan(initial.zoom);
+      const anchor = await map.evaluate((map, at) => map.unproject(at), at);
+      expect(anchor![0]).toBeCloseTo(before![0]);
+      expect(anchor![1]).toBeCloseTo(before![1]);
+
+      await probe.mouse.down();
+      await probe.mouse.move(box.x + at[0] + 25, box.y + at[1] + 15, { steps: 4 });
+      await probe.mouse.up();
+      const panned = await map.evaluate((map, coordinate) => map.project(coordinate), anchor!);
+      expect(panned![0]).toBeCloseTo(at[0] + 25);
+      expect(panned![1]).toBeCloseTo(at[1] + 15);
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
   test.each(['simple', 'globe', 'none', 'default'] as const)('renders and resizes a %s map at DPR 2', async (type) => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 2 });
     try {
@@ -1075,11 +1156,12 @@ describe.sequential('rendered pixels', () => {
           }, { once: true });
         }
         return {
-          coordinates: position, roundTrip, hidden, fitted, afterResize, pick, offGlobe,
+          coordinates: position, roundTrip, hidden, fitted, afterResize, pick, offGlobe, projection: map.getProjection(),
           size: [canvas.width, canvas.height],
         };
       }, { type, l7 });
 
+      expect(result.projection).toBe(type === 'none' || type === 'default' ? 'mercator' : type);
       expect(result.roundTrip![0]).toBeCloseTo(result.coordinates[0]);
       expect(result.roundTrip![1]).toBeCloseTo(result.coordinates[1]);
       expect(result.hidden).toBeNull();

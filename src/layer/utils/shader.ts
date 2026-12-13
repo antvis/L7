@@ -1,3 +1,4 @@
+import { isCartesianProjection } from '../../utils/viewport';
 import type { RenderViewport, Viewport } from '../../engine';
 
 /**
@@ -18,7 +19,7 @@ vec3 globeNormal(vec2 pos) {
 }
 
 vec3 worldPosition(vec2 pos, float elevation) {
-  if (u_projection == 1.0) return vec3(pos, elevation);
+  if (u_projection == 1.0) return vec3(pos, elevation * u_units_per_meter);
   if (u_projection == 2.0) return globeNormal(pos) * (1.0 + elevation * u_units_per_meter);
   float latitude = clamp(pos.y, -85.05112878, 85.05112878);
   float x = (pos.x / 360.0 + 0.5) * 512.0;
@@ -79,6 +80,6 @@ export function projectionUniforms(
     u_units_per_meter: vp.unitsPerMeter,
     u_viewport: [vp.width, vp.height],
     u_dpr: vp.dpr,
-    u_projection: vp.projection === 'globe' ? 2 : vp.projection === 'simple' ? 1 : 0,
+    u_projection: vp.projection === 'globe' ? 2 : isCartesianProjection(vp.projection) ? 1 : 0,
   };
 }

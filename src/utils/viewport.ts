@@ -1,4 +1,9 @@
 import type { Matrix4 } from '@math.gl/core/matrix';
+import type { Viewport } from '../engine/camera';
+
+export function isCartesianProjection(projection: Viewport['projection']): boolean {
+  return projection === 'cartesian' || projection === 'simple';
+}
 
 export function globePosition([longitude, latitude]: [number, number]): [number, number, number] {
   const lon = longitude * Math.PI / 180;

@@ -1,7 +1,7 @@
 import { Model } from '@luma.gl/engine';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { describe, expect, it, vi } from 'vitest';
-import { GlobeViewport, SimpleViewport, WebMercatorViewport } from '../../../../src/engine';
+import { GlobeViewport, CartesianViewport, WebMercatorViewport } from '../../../../src/engine';
 import { ColumnLayer } from '../../../../src/layer/column';
 import { tableFromGeoJSON } from '../../../../src/source';
 
@@ -31,7 +31,7 @@ describe('ColumnLayer', () => {
 
   it('按投影换算拾取半径，保留远距离下的最小拾取范围', () => {
     const layer = new ColumnLayer(data, { radius: { field: 'radius' } });
-    const simple = new SimpleViewport(camera, 400, 300, 1);
+    const simple = new CartesianViewport(camera, 400, 300, 1);
     const mercator = new WebMercatorViewport(camera, 400, 300);
     const zoomed = new WebMercatorViewport({ ...camera, zoom: 15 }, 400, 300);
 
@@ -49,7 +49,7 @@ describe('ColumnLayer', () => {
 
   it('仅在构建成功后绘制，销毁后不再提交模型', () => {
     const device = new NullDevice({});
-    const viewport = new SimpleViewport(camera, 400, 300, 1);
+    const viewport = new CartesianViewport(camera, 400, 300, 1);
     const context = { device, viewport, invalidate: () => {} };
     const pass = device.beginRenderPass({});
     const draw = vi.spyOn(Model.prototype, 'draw');

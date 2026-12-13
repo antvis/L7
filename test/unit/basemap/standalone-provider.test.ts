@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { StandaloneCameraProvider } from '../../../src/basemap/standalone-provider';
-import { GlobeViewport, SimpleViewport, WebMercatorViewport } from '../../../src/engine';
+import { GlobeViewport, CartesianViewport, WebMercatorViewport } from '../../../src/engine';
 
 describe('StandaloneCameraProvider', () => {
   it('在 globe 和 Mercator 间往返时保留相机，并只在投影变化时通知', () => {
@@ -39,7 +39,7 @@ describe('StandaloneCameraProvider', () => {
     provider.onCameraChange(onChange);
 
     expect(() => provider.setProjection('globe')).toThrow(/平面 XY 坐标/);
-    expect(provider.createViewport(800, 480, 1)).toBeInstanceOf(SimpleViewport);
+    expect(provider.createViewport(800, 480, 1)).toBeInstanceOf(CartesianViewport);
     expect(provider.getCameraState()).toEqual(camera);
     expect(onChange).not.toHaveBeenCalled();
   });

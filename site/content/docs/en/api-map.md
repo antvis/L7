@@ -27,7 +27,7 @@ All three built-in views accept `center` (default `[0, 0]`), `bearing`, and `pit
 | Pass as `map` | Use it for | Configuration |
 | --- | --- | --- |
 | `{ type: 'none' }`, or omit `map` | A Web Mercator view without a basemap. `center` is `[longitude, latitude]`. | `zoom` defaults to `3`, `wrapLongitude` to `true`, and [canvas `backgroundColor`](/documentation/basemaps/#set-a-background-without-a-basemap) to transparent. |
-| `{ type: 'simple' }` | A local plane, such as a floor plan. `center` is `[x, y]`. | `zoom` defaults to `0`. |
+| `{ type: 'cartesian' }` | A local plane, such as a floor plan. `center` is `[x, y]`. | `zoom` defaults to `0`. |
 | `{ type: 'globe' }` | A 3D globe. `center` is `[longitude, latitude]`. | `zoom` defaults to `0`. |
 | A factory function `(container) => …` | Create an external basemap in the L7 container. | Set options in the SDK constructor and return the map instance or a promise for it. |
 | An existing SDK map instance | Overlay L7 on a map that is already mounted. | Configure it through its SDK. L7 uses the instance’s container. |
@@ -119,7 +119,9 @@ map.setProjection('globe');
 
 ### `getProjection`
 
-`map.getProjection(): 'mercator' | 'globe' | 'simple'`
+`map.getProjection(): 'mercator' | 'globe' | 'cartesian' | 'simple'`
+
+The legacy `map.type: "simple"` continues to return `"simple"`.
 
 Returns the projection L7 layers use. See the [globe and Mercator example](/examples/camera-globe-cities/).
 
@@ -132,7 +134,7 @@ console.log(map.getProjection()); // 'mercator' for the initial 'none' view
 
 `map.getCamera(): CameraState`
 
-Reads `longitude`, `latitude`, `zoom`, `bearing` and `pitch`. Angles are in degrees. In a `simple` view, `longitude` and `latitude` represent X and Y.
+Reads `longitude`, `latitude`, `zoom`, `bearing` and `pitch`. Angles are in degrees. In a `cartesian` view, `longitude` and `latitude` represent X and Y.
 
 ```typescript
 const camera = map.getCamera();
@@ -152,7 +154,7 @@ map.setCamera({ zoom: 13, pitch: 35 });
 
 `map.getCenter(): [number, number]`
 
-Returns the current `[longitude, latitude]`, or `[x, y]` in a `simple` view.
+Returns the current `[longitude, latitude]`, or `[x, y]` in a `cartesian` view.
 
 ```typescript
 const [longitude, latitude] = map.getCenter();
@@ -232,7 +234,7 @@ map.setPitch(45);
 
 `map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number }): void`
 
-Pass `[[west, south], [east, north]]` or `[x, y]` pairs in a `simple` view. `padding` applies to each side in CSS pixels and defaults to 0. The method recalculates center and zoom and resets bearing and pitch to 0.
+Pass `[[west, south], [east, north]]` or `[x, y]` pairs in a `cartesian` view. `padding` applies to each side in CSS pixels and defaults to 0. The method recalculates center and zoom and resets bearing and pitch to 0.
 
 ```typescript
 map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });

@@ -10,14 +10,16 @@ export interface CameraState {
 /** 内置经纬度视图可切换的投影。 */
 export type GeographicProjection = 'mercator' | 'globe';
 
-/** 视口：经纬度与屏幕像素的双向投影。width/height 为物理像素。 */
+/** 视口：地图坐标与屏幕像素的双向投影。width/height 为物理像素。 */
 export interface Viewport {
   readonly width: number;
   readonly height: number;
   /** 物理像素 / CSS 像素 */
   readonly dpr: number;
-  readonly projection?: 'simple' | 'globe';
-  project(lngLat: [number, number]): [number, number];
+  readonly projection?: 'cartesian' | 'simple' | 'globe';
+  /** 本地平面坐标中一个世界单位对应的米数。 */
+  readonly metersPerUnit?: number;
+  project(coordinates: [number, number]): [number, number];
   unproject(pixel: [number, number]): [number, number];
   /** 球面裁剪深度，大于 1 表示位于背面。 */
   projectDepth?(coordinates: [number, number]): number;

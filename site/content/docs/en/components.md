@@ -48,7 +48,7 @@ await map.addComponent({
 });
 ```
 
-`metric` displays meters or kilometers. `imperial` displays feet or miles. The scale bar updates with the camera. In a `simple` view, it treats coordinate units as meters. `maxWidth` is the maximum length in CSS pixels, including when the scale bar is vertical.
+`metric` displays meters or kilometers. `imperial` displays feet or miles. The scale bar updates with the camera. In a `cartesian` view, the scale bar appears when `metersPerUnit` is configured. Legacy `simple` treats each coordinate unit as one meter. `maxWidth` is the maximum length in CSS pixels, including when the scale bar is vertical.
 
 ## Update and remove components
 

@@ -110,7 +110,7 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 | Category | Name | Use and notes |
 | --- | --- | --- |
 | Basemap | No basemap (`none`) | Draw your own layers in the built-in Web Mercator view. |
-| Basemap | Cartesian view (`simple`) | Draw floor plans, site maps, and other data in local `[x, y]` coordinates. |
+| Basemap | Cartesian view (`cartesian`) | Draw floor plans, site maps, and other data in local `[x, y]` coordinates. |
 | Basemap | Globe (`globe`) | Show global distributions and long-distance routes on an interactive globe. |
 | Basemap | MapLibre GL JS | Display street or satellite basemaps from a MapLibre style. |
 | Basemap | Mapbox GL JS | Display Mapbox styles with a Mapbox access token. |
