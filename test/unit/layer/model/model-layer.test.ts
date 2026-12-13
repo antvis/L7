@@ -150,6 +150,25 @@ describe('ModelLayer', () => {
     expect(layer.pickable).toBe(false);
   });
 
+  it('picks a model using the transform of its rendered mesh bounds', async () => {
+    const device = new NullDevice({});
+    const view = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 15, bearing: 0, pitch: 0 }, 640, 480);
+    const layer = new ModelLayer({
+      data: { primitives: [{ positions: [-20, -20, 0, 20, -20, 0, 0, 20, 0] }] },
+      coordinates: [0, 0],
+      rotation: [-90, 0, 0],
+      pickable: true,
+    });
+    try {
+      await layer.build({ device, viewport: view, invalidate: vi.fn() });
+      expect(layer.pick(view.project([0, 0]), view)).toBe(0);
+      expect(layer.pick(view.project([0.005, 0]), view)).toBeNull();
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
   it('按片段名循环播放并更新骨骼矩阵', async () => {
     const device = new NullDevice({});
     const layer = new ModelLayer({ data: skinnedTriangleGltfUrl(), coordinates: [0, 0], animation: 'slide' });
