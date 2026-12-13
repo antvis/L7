@@ -531,8 +531,9 @@ describe.sequential('rendered pixels', () => {
         });
       }, type);
       for (const projection of ['globe', 'mercator', 'globe'] as const) {
-        const { surface, chord, hit, chordHit } = await map.evaluate((map, projection) => {
+        const { surface, chord, hit, chordHit } = await map.evaluate(async (map, projection) => {
           map.setProjection(projection);
+          await map.exportImage();
           const surface = map.project([0, 50])!;
           const start = map.project([-70, 50])!;
           const end = map.project([70, 50])!;
