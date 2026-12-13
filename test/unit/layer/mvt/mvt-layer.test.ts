@@ -1,9 +1,12 @@
 import type { RenderPass } from '@luma.gl/core';
+import { Model } from '@luma.gl/engine';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { WebMercatorViewport } from '../../../../src/engine';
 import type { LayerContext } from '../../../../src/layer';
 import { MvtLayer } from '../../../../src/layer/mvt';
+import { PointLayer } from '../../../../src/layer/point';
+import { PolygonLayer } from '../../../../src/layer/polygon';
 import { makeMvtTile } from '../../fixtures/utils';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -109,4 +112,100 @@ describe('MvtLayer', () => {
     }
   });
 
+  it('retains drawn children during zoom-out until the requested parent is ready', async () => {
+    const bytes = Uint8Array.from(makeMvtTile()).buffer;
+    const parentUrl = 'https://tiles/0/0/0.pbf';
+    const childUrl = 'https://tiles/1/0/0.pbf';
+    let loadParent!: (response: Response) => void;
+    const parent = new Promise<Response>((resolve) => { loadParent = resolve; });
+    vi.stubGlobal('fetch', vi.fn((url: string) => {
+      if (url === parentUrl) return parent;
+      if (url === childUrl) return Promise.resolve(new Response(bytes));
+      return new Promise(() => {});
+    }));
+    const camera = { longitude: -140, latitude: 79, bearing: 0, pitch: 0 };
+    const childView = new WebMercatorViewport({ ...camera, zoom: 1 }, 512, 512);
+    const parentView = new WebMercatorViewport({ ...camera, zoom: 0 }, 512, 512);
+    const device = new NullDevice({});
+    const layer = new MvtLayer({ id: 'districts', data: 'https://tiles/{z}/{x}/{y}.pbf' });
+    const invalidate = vi.fn();
+    const drawModel = vi.spyOn(Model.prototype, 'draw');
+    const pass = device.beginRenderPass({});
+    const drawTiles = (viewport: WebMercatorViewport) => {
+      drawModel.mockClear();
+      layer.draw(pass, viewport);
+      return [...new Set((drawModel.mock.contexts as Model[]).map(({ id }) => id.split('-').slice(0, 2).join('-')))];
+    };
+    try {
+      layer.build({ device, viewport: childView, invalidate });
+      expect(drawTiles(childView)).toEqual([]);
+      await vi.waitFor(() => expect(invalidate).toHaveBeenCalledOnce());
+      expect(drawTiles(childView)).toEqual(['districts-1/0/0']);
+
+      expect(drawTiles(parentView)).toEqual(['districts-1/0/0']);
+      loadParent(new Response(bytes));
+      await vi.waitFor(() => expect(invalidate).toHaveBeenCalledTimes(2));
+      expect(drawTiles(parentView)).toEqual(['districts-0/0/0']);
+      expect(drawTiles(childView)).toEqual(['districts-0/0/0']);
+    } finally {
+      drawModel.mockRestore();
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
+  it('reports an HTTP failure for the requested tile without drawing geometry', async () => {
+    const fetchTile = vi.fn(async () => new Response(null, { status: 503, statusText: 'Unavailable' }));
+    vi.stubGlobal('fetch', fetchTile);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const device = new NullDevice({});
+    const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
+    const layer = new MvtLayer({ data: 'https://tiles/{z}/{x}/{y}.pbf' });
+    const pass = device.beginRenderPass({});
+    try {
+      layer.build({ device, viewport, invalidate: vi.fn() });
+      layer.draw(pass, viewport);
+      await vi.waitFor(() => expect(warn).toHaveBeenCalledWith(
+        '[l7] MVT 瓦片加载失败:', '0/0/0', expect.objectContaining({ message: '503 Unavailable' }),
+      ));
+      expect(fetchTile).toHaveBeenCalledWith('https://tiles/0/0/0.pbf', { signal: expect.any(AbortSignal) });
+      expect(layer.pick([256, 256], viewport)).toBeNull();
+    } finally {
+      warn.mockRestore();
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
+  it('releases tile geometry if building a subsequent child fails', async () => {
+    const bytes = Uint8Array.from(makeMvtTile()).buffer;
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(bytes)));
+    const device = new NullDevice({});
+    const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
+    const invalidate = vi.fn();
+    const layer = new MvtLayer({ data: 'https://tiles/{z}/{x}/{y}.pbf', sourceLayer: 'districts' });
+    const pointBuild = vi.spyOn(PointLayer.prototype, 'build').mockImplementationOnce(() => {
+      throw new Error('point build failed');
+    });
+    const polygonDestroy = vi.spyOn(PolygonLayer.prototype, 'destroy');
+    const pass = device.beginRenderPass({});
+    try {
+      layer.build({ device, viewport, invalidate });
+      layer.draw(pass, viewport);
+      await vi.waitFor(() => expect(invalidate).toHaveBeenCalledOnce());
+      expect(() => layer.draw(pass, viewport)).toThrow('point build failed');
+      expect(polygonDestroy).toHaveBeenCalled();
+
+      layer.draw(pass, viewport);
+      expect(layer.pick([100, 100], viewport)).not.toBeNull();
+    } finally {
+      pointBuild.mockRestore();
+      polygonDestroy.mockRestore();
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
 });
