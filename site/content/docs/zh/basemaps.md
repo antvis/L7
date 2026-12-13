@@ -40,7 +40,7 @@ map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
 
 用 `bitmap` 图层及其 `bounds: [minX, minY, maxX, maxY]` 放置平面图，图片像素尺寸和世界范围可以独立设置。图片左上角原点的标注 `[u, v]` 可以按 `[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]` 转换到世界坐标。用 `fitBounds` 取景，用 `maxBounds` 限制相机中心的移动范围。
 
-省略 `metersPerUnit` 时使用本地单位。设置正数后可显示物理比例尺，并将图层以米为单位的高度和偏移换算为世界单位。旧的 `simple` 配置仍沿用一单位一米。迁移 V2 SIMPLE 数据时可以直接传入原始 XY，并用 `fitBounds` 恢复取景。现有地理 XYZ、MVT、DEM 瓦片网格需要地理视图。
+省略 `metersPerUnit` 时使用本地单位。设置正数后可显示物理比例尺，并将图层以米为单位的高度和偏移换算为世界单位。迁移 V2 SIMPLE 数据时可以直接传入原始 XY，并用 `fitBounds` 恢复取景。现有地理 XYZ、MVT、DEM 瓦片网格需要地理视图。
 
 ## 固定经度范围
 

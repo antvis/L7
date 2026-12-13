@@ -69,9 +69,9 @@ export interface CartesianBasemap extends LocalViewOptions {
   metersPerUnit?: number;
 }
 
-/** L7 内置视图，simple 为兼容入口。 */
+/** L7 内置视图。 */
 export type StandaloneBasemap = NoneBasemap | CartesianBasemap | (LocalViewOptions & {
-  type: 'simple' | 'globe';
+  type: 'globe';
 });
 
 /** 受支持的外置底图 SDK 实例。 */
@@ -134,7 +134,7 @@ export async function resolveBasemap(
     }
     return wrapInstance(instance);
   }
-  if (map.type === 'none' || map.type === 'cartesian' || map.type === 'simple' || map.type === 'globe') {
+  if (map.type === 'none' || map.type === 'cartesian' || map.type === 'globe') {
     return {
       provider: new StandaloneCameraProvider({
         longitude: map.center?.[0] ?? DEFAULT_CAMERA.longitude,
@@ -150,6 +150,6 @@ export async function resolveBasemap(
     };
   }
   throw new Error(
-    "[l7] 不支持的 map 输入：需为底图工厂、底图实例、CameraProvider 或 none / cartesian / simple / globe 配置",
+    "[l7] 不支持的 map 输入：需为底图工厂、底图实例、CameraProvider 或 none / cartesian / globe 配置",
   );
 }

@@ -19,7 +19,7 @@ describe.sequential('Popup', () => {
         `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
       );
       const map = await probe.evaluateHandle(async ({ Map }) => {
-        const map = new Map({ container: 'map', map: { type: 'simple', center: [0, 0], zoom: 0 } });
+        const map = new Map({ container: 'map', map: { type: 'cartesian', center: [0, 0], zoom: 0 } });
         const container = map.getContainer();
         container.addEventListener('click', () => { container.dataset.clicked = 'true'; });
         await map.addComponent({ id: 'tools', type: 'control' });

@@ -40,7 +40,7 @@ Use `[x, y]` for [GeoJSON overlays](/documentation/data/). At `zoom: 0` one worl
 
 Use a `bitmap` layer with `bounds: [minX, minY, maxX, maxY]` to place a floor plan image. Its dimensions in pixels and its world bounds are independent. To align top-left-origin image annotations `[u, v]` with the image, map them to `[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]`. Pass the plan extent to `fitBounds` to frame it. Use `maxBounds` to limit where the camera center can move.
 
-Omit `metersPerUnit` for arbitrary local units. Set it to a positive number to enable the physical scale bar and convert metre-based layer heights and offsets to world units. The legacy `simple` option continues to use one metre per world unit. To migrate V2 SIMPLE data, pass the original XY coordinates directly and use `fitBounds` to restore the framing. Geographic XYZ, MVT and DEM tile grids require a geographic view.
+Omit `metersPerUnit` for arbitrary local units. Set it to a positive number to enable the physical scale bar and convert metre-based layer heights and offsets to world units. To migrate V2 SIMPLE data, pass the original XY coordinates directly and use `fitBounds` to restore the framing. Geographic XYZ, MVT and DEM tile grids require a geographic view.
 
 ## Keep a fixed longitude range
 

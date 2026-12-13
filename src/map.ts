@@ -54,7 +54,7 @@ export interface MapOptions {
   /**
    * 底图。推荐工厂形态：L7 把容器递给实例化过程，SDK 加载/密钥仪式全在用户侧，
    * 不同 SDK 的构造方法留在工厂内。
-   * 亦接受已挂载的实例、CameraProvider 或 none / simple / globe 内置视图。
+   * 亦接受已挂载的实例、CameraProvider 或 none / cartesian / globe 内置视图。
    */
   map?: MapInput;
 }
@@ -216,9 +216,8 @@ export class Map {
     return this.provider.getCameraState();
   }
 
-  getProjection(): GeographicProjection | 'cartesian' | 'simple' {
+  getProjection(): GeographicProjection | 'cartesian' {
     if (!this.viewport) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
-    if (this.provider instanceof StandaloneCameraProvider && this.provider.isLegacySimple) return 'simple';
     return this.viewport.projection ?? 'mercator';
   }
 

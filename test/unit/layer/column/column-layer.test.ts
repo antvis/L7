@@ -31,12 +31,12 @@ describe('ColumnLayer', () => {
 
   it('按投影换算拾取半径，保留远距离下的最小拾取范围', () => {
     const layer = new ColumnLayer(data, { radius: { field: 'radius' } });
-    const simple = new CartesianViewport(camera, 400, 300, 1);
+    const cartesian = new CartesianViewport(camera, 400, 300, 1);
     const mercator = new WebMercatorViewport(camera, 400, 300);
     const zoomed = new WebMercatorViewport({ ...camera, zoom: 15 }, 400, 300);
 
-    expect(layer.pick(simple.project([195, 39]), simple)).toBe(0);
-    expect(layer.pick(simple.project([197, 39]), simple)).toBeNull();
+    expect(layer.pick(cartesian.project([195, 39]), cartesian)).toBe(0);
+    expect(layer.pick(cartesian.project([197, 39]), cartesian)).toBeNull();
     const [x, y] = mercator.project([116, 39]);
     expect(layer.pick([x + 2.5, y], mercator)).toBe(0);
     expect(layer.pick([x + 4, y], mercator)).toBeNull();

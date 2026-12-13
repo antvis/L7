@@ -19,7 +19,7 @@ describe.sequential('Scale', () => {
         `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
       );
       const map = await probe.evaluateHandle(async ({ Map }) => {
-        const map = new Map({ container: 'map', map: { type: 'simple', center: [0, 0], zoom: 0 } });
+        const map = new Map({ container: 'map', map: { type: 'cartesian', metersPerUnit: 1, center: [0, 0], zoom: 0 } });
         await map.addComponent({ id: 'scale', type: 'scale', offsetX: 10, offsetY: -10 });
         return map;
       }, l7);

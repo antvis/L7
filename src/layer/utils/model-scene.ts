@@ -5,7 +5,7 @@ import { Matrix4 } from '@math.gl/core/matrix';
 import { lngLatToWorld, MAX_LATITUDE } from '@math.gl/geospatial/web-mercator';
 import type { RenderViewport } from '../../engine';
 import { getLoaderRegistry } from '../../loader';
-import { globePosition, isCartesianProjection } from '../../utils/viewport';
+import { globePosition } from '../../utils/viewport';
 import type { RGBA } from './attributes';
 import { OVER_BLEND } from './blend';
 import { modelDataToGLTF, type ModelData } from './model';
@@ -97,7 +97,7 @@ export async function loadModelScene(
           0, 0, 0, 1,
         ]);
       } else {
-        const anchor = isCartesianProjection(viewport.projection)
+        const anchor = viewport.projection === 'cartesian'
           ? [longitude, latitude, altitude * units]
           : [worldX, y, altitude * units];
         projection.translate(anchor);

@@ -12,7 +12,7 @@ export function createCase(): VisualCase {
   });
   return {
     camera,
-    map: { ...camera, type: 'simple' },
+    map: { ...camera, type: 'cartesian' },
     layers: [
       {
         id: 'columns-from-arrow',

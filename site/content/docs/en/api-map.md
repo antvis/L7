@@ -119,9 +119,7 @@ map.setProjection('globe');
 
 ### `getProjection`
 
-`map.getProjection(): 'mercator' | 'globe' | 'cartesian' | 'simple'`
-
-The legacy `map.type: "simple"` continues to return `"simple"`.
+`map.getProjection(): 'mercator' | 'globe' | 'cartesian'`
 
 Returns the projection L7 layers use. See the [globe and Mercator example](/examples/camera-globe-cities/).
 

@@ -209,7 +209,7 @@ describe.sequential('rendered pixels', () => {
   test('updates feature styles and resolves text collisions in the runtime map', async () => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
     try {
-      const map = await runtime.openMap(probe, { type: 'simple', center: [0, 0], zoom: 0 });
+      const map = await runtime.openMap(probe, { type: 'cartesian', center: [0, 0], zoom: 0 });
       const points = await map.evaluate(async (map) => {
         const ring: [number, number][] = [[-50, -10], [-10, -10], [-10, 10], [-50, 10], [-50, -10]];
         const path: [number, number][] = [[10, 20], [60, 20]];
@@ -277,7 +277,7 @@ describe.sequential('rendered pixels', () => {
   test.each([1, 2])('renders continuous line dashes and joined corners at DPR %i', async (dpr) => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: dpr });
     try {
-      const map = await runtime.openMap(probe, { type: 'simple', center: [0, 0], zoom: 0 });
+      const map = await runtime.openMap(probe, { type: 'cartesian', center: [0, 0], zoom: 0 });
       await map.evaluate(async (map) => {
         const line = (coordinates: [number, number][]) => ({
           type: 'FeatureCollection' as const,
@@ -1101,7 +1101,7 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
-  test.each(['simple', 'globe', 'none', 'default'] as const)('renders and resizes a %s map at DPR 2', async (type) => {
+  test.each(['cartesian', 'globe', 'none', 'default'] as const)('renders and resizes a %s map at DPR 2', async (type) => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 2 });
     try {
       const url = `${runtime.baseUrl}/camera-test`;
@@ -1117,7 +1117,7 @@ describe.sequential('rendered pixels', () => {
       const result = await probe.evaluate(async ({ type, l7 }) => {
         const { Map } = l7;
         const container = document.querySelector<HTMLDivElement>('#map')!;
-        const center: [number, number] = type === 'simple' ? [500, 300] : [20, 10];
+        const center: [number, number] = type === 'cartesian' ? [500, 300] : [20, 10];
         const position: [number, number] = [center[0] + 20, center[1] + 10];
         const behind: [number, number] = [center[0] + 180, -center[1]];
         const map = new Map({ container, map: type === 'default' ? undefined : { type, center } });
@@ -1198,7 +1198,7 @@ describe.sequential('rendered pixels', () => {
   }, 30_000);
 
   test.each(['point', 'line', 'polygon', 'column'] as const)('clears and restores %s through empty GeoJSON', async (type) => {
-    const map = await runtime.openMap(runtime.page, { type: 'simple' });
+    const map = await runtime.openMap(runtime.page, { type: 'cartesian' });
     try {
       const result = await map.evaluate(async (map, type) => {
         const geometries: Record<typeof type, Geometry> = {

@@ -1,4 +1,3 @@
-import { isCartesianProjection } from '../../utils/viewport';
 import type { RenderPass } from '@luma.gl/core';
 import { Model } from '@luma.gl/engine';
 import type { Viewport } from '../../engine';
@@ -141,7 +140,7 @@ export class PointCloudLayer implements Layer {
     };
     const metersPerUnit = viewport.metersPerUnit ?? 1;
     const projectOffset = (offset: [number, number, number]) => viewport.project(
-      isCartesianProjection(viewport.projection)
+      viewport.projection === 'cartesian'
         ? [this.anchor[0] + offset[0] / metersPerUnit, this.anchor[1] + offset[1] / metersPerUnit]
         : offsetLngLat(this.anchor, offset),
     );

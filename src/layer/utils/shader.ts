@@ -1,4 +1,3 @@
-import { isCartesianProjection } from '../../utils/viewport';
 import type { RenderViewport, Viewport } from '../../engine';
 
 /**
@@ -80,6 +79,6 @@ export function projectionUniforms(
     u_units_per_meter: vp.unitsPerMeter,
     u_viewport: [vp.width, vp.height],
     u_dpr: vp.dpr,
-    u_projection: vp.projection === 'globe' ? 2 : isCartesianProjection(vp.projection) ? 1 : 0,
+    u_projection: vp.projection === 'globe' ? 2 : vp.projection === 'cartesian' ? 1 : 0,
   };
 }

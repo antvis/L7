@@ -1,4 +1,3 @@
-import { isCartesianProjection } from '../../utils/viewport';
 import type { Viewport } from '../../engine';
 import type { ScaleUnit } from '../scale';
 
@@ -14,8 +13,8 @@ export function measureScale(viewport: Viewport, maxLength: number, unit: ScaleU
   if (![...a, ...b].every(Number.isFinite)) return null;
 
   let meters: number;
-  if (isCartesianProjection(projection)) {
-    const metersPerUnit = viewport.metersPerUnit ?? (projection === 'simple' ? 1 : undefined);
+  if (projection === 'cartesian') {
+    const metersPerUnit = viewport.metersPerUnit;
     if (metersPerUnit === undefined) return null;
     meters = Math.hypot(b[0] - a[0], b[1] - a[1]) * metersPerUnit;
   } else {

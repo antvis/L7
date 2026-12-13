@@ -16,7 +16,7 @@ export function createCase(): VisualCase {
     touchZoomRotate: true,
     touchPitch: false,
     cooperativeGestures: true,
-  } satisfies Required<Extract<StandaloneBasemap, { type: 'simple' | 'globe' }>>;
+  } satisfies Required<Extract<StandaloneBasemap, { type: 'globe' }>>;
   const ring: [number, number][] = [
     [-154, 5],
     [-148, 39],

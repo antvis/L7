@@ -23,12 +23,8 @@ export class StandaloneCameraProvider implements CameraProvider {
     return { ...this.state };
   }
 
-  get isLegacySimple(): boolean {
-    return this.mode === 'simple';
-  }
-
   setProjection(projection: GeographicProjection): void {
-    if (this.mode === 'cartesian' || this.mode === 'simple') throw new Error('[l7] cartesian 视图使用平面 XY 坐标，无法切换地理投影');
+    if (this.mode === 'cartesian') throw new Error('[l7] cartesian 视图使用平面 XY 坐标，无法切换地理投影');
     const mode = projection === 'globe' ? 'globe' : 'none';
     if (mode === this.mode) return;
     this.mode = mode;
@@ -37,7 +33,7 @@ export class StandaloneCameraProvider implements CameraProvider {
 
   setCameraState(patch: Partial<CameraState>): void {
     const camera = { ...this.state, ...patch };
-    if (this.mode === 'cartesian' || this.mode === 'simple') {
+    if (this.mode === 'cartesian') {
       const bounds = this.cartesian?.maxBounds;
       if (bounds) {
         const [[minX, minY], [maxX, maxY]] = bounds;
@@ -58,9 +54,8 @@ export class StandaloneCameraProvider implements CameraProvider {
 
   createViewport(width: number, height: number, dpr: number, camera = this.state) {
     switch (this.mode) {
-      case 'simple':
       case 'cartesian':
-        return new CartesianViewport(camera, width, height, dpr, this.isLegacySimple ? 1 : this.cartesian?.metersPerUnit);
+        return new CartesianViewport(camera, width, height, dpr, this.cartesian?.metersPerUnit);
       case 'globe':
         return new GlobeViewport(camera, width, height, dpr);
       case 'none':

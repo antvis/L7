@@ -17,7 +17,7 @@ describe.sequential('BaseComponent', () => {
       `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
     );
     const result = await runtime.page.evaluate(async ({ Map }) => {
-      const map = new Map({ container: 'map', map: { type: 'simple', center: [0, 0] } });
+      const map = new Map({ container: 'map', map: { type: 'cartesian', center: [0, 0] } });
       const control = await map.addComponent({ id: 'control', type: 'control' });
       const popup = await map.addComponent({ id: 'popup', type: 'popup', coordinates: [0, 0], content: 'popup' });
       const scale = await map.addComponent({ id: 'scale', type: 'scale' });

@@ -119,9 +119,7 @@ map.setProjection('globe');
 
 ### `getProjection`
 
-`map.getProjection(): 'mercator' | 'globe' | 'cartesian' | 'simple'`
-
-旧配置 `map.type: "simple"` 仍返回 `"simple"`。
+`map.getProjection(): 'mercator' | 'globe' | 'cartesian'`
 
 读取 L7 图层当前使用的投影。见[球面和平面切换示例](/examples/camera-globe-cities/)。
 

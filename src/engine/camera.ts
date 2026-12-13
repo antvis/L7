@@ -16,7 +16,7 @@ export interface Viewport {
   readonly height: number;
   /** 物理像素 / CSS 像素 */
   readonly dpr: number;
-  readonly projection?: 'cartesian' | 'simple' | 'globe';
+  readonly projection?: 'cartesian' | 'globe';
   /** 本地平面坐标中一个世界单位对应的米数。 */
   readonly metersPerUnit?: number;
   project(coordinates: [number, number]): [number, number];

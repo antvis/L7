@@ -1,4 +1,3 @@
-import { isCartesianProjection } from '../../utils/viewport';
 import { Model } from '@luma.gl/engine';
 import type { RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
@@ -134,7 +133,7 @@ export class ColumnLayer implements Layer {
       const latitude = this.positions[index * 2 + 1];
       if ((viewport.projectDepth?.([longitude, latitude]) ?? 0) > 1) continue;
       const center = viewport.project([longitude, latitude]);
-      const lngOffset = isCartesianProjection(viewport.projection)
+      const lngOffset = viewport.projection === 'cartesian'
         ? this.radii[index] / (viewport.metersPerUnit ?? 1)
         : this.radii[index] / (111_320 * Math.max(Math.cos(latitude * Math.PI / 180), 0.01));
       const edge = viewport.project([longitude + lngOffset, latitude]);

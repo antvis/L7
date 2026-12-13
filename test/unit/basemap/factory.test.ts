@@ -67,6 +67,7 @@ describe('独立无底图视图', () => {
     expect(provider.createViewport!(400, 300, 1)).toBeInstanceOf(WebMercatorViewport);
     await expect(resolveBasemap(container, (() => ({})) as never)).rejects.toThrow('工厂返回值');
     await expect(resolveBasemap(container, { type: 'unknown' } as never)).rejects.toThrow('不支持的 map 输入');
+    await expect(resolveBasemap(container, { type: 'simple' } as never)).rejects.toThrow('不支持的 map 输入');
   });
 
   it('configures a local camera and clamps the center to maxBounds', async () => {
