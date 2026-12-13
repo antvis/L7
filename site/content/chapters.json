@@ -1,6 +1,6 @@
 [
   { "zh": "开始使用", "en": "Getting started", "routes": ["/documentation/", "/documentation/quickstart/", "/documentation/frameworks/", "/documentation/skill/"] },
-  { "zh": "数据", "en": "Data", "routes": ["/documentation/data/", "/documentation/data/formats/"] },
+  { "zh": "数据", "en": "Data", "routes": ["/documentation/data/", "/documentation/data/formats/", "/documentation/data/china-administrative-geojson/", "/documentation/data/china-city-coordinates/"] },
   { "zh": "底图", "en": "Basemaps", "routes": ["/documentation/basemaps/", "/documentation/basemaps/providers/", "/documentation/basemaps/camera/"] },
   { "zh": "图层", "en": "Layers", "routes": ["/documentation/layers/", "/documentation/layers/style/", "/documentation/layers/vector/", "/documentation/layers/aggregation/", "/documentation/layers/imagery/", "/documentation/layers/3d/", "/documentation/layers/animation/"] },
   { "zh": "组件", "en": "Components", "routes": ["/documentation/components/"] },

@@ -9,7 +9,7 @@
 | `point` | `Point` | `radius` 为半径，默认 5 CSS 像素。`fill` 设置填充色。 |
 | `line` | `LineString`、`MultiLineString` | `strokeWidth` 为线宽，默认 1 像素。`stroke` 设置线色。 |
 | `arc` | `LineString`、`MultiLineString` | 用大圆路径连接相邻坐标。`strokeWidth`、`stroke` 与线图层相同。 |
-| `polygon` | `Polygon`、`MultiPolygon` | `fill` 设置填充色。`heightMeters` 为挤出高度，单位是米。提供高度时默认挤出，可用 `extruded: false` 只绘制平面。 |
+| `polygon` | `Polygon`、`MultiPolygon` | `fill` 设置填充色。提供 `elevation` 时默认从 `Z=0` 挤出到指定高程（米），可用 `extruded: false` 只绘制平面。 |
 
 绘制城市之间的航线时，用两个端点构成一条 `LineString`，然后选择 `arc`。绘制按实际形状采样的道路时，通常用 `line`。行政区着色可以给 `fill` 配置[字段与比例尺](/documentation/layers/style/)。
 

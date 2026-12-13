@@ -1,4 +1,8 @@
-import { describe, it, expect } from 'vitest';
+import { Buffer } from '@luma.gl/core';
+import { NullDevice } from '@luma.gl/core/test-utils';
+import { describe, it, expect, vi } from 'vitest';
+import { WebMercatorViewport } from '../../../../src/engine';
+import { createLayer, type LineLayerSpec } from '../../../../src/layer/factory';
 import { LineLayer } from '../../../../src/layer/line/line-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
 import type { Viewport } from '../../../../src/engine/camera';
@@ -98,5 +102,88 @@ describe('LineLayer', () => {
   it('要求虚线的线段与间隔长度均为正有限值', () => {
     expect(() => new LineLayer(lineString, { strokeDasharray: [0, 5] })).toThrow(RangeError);
     expect(() => new LineLayer(lineString, { strokeDasharray: [5, Infinity] })).toThrow(RangeError);
+  });
+
+  const routes = {
+    type: 'FeatureCollection',
+    features: [
+      { id: 'route', geometry: { type: 'LineString', coordinates: [[10, 20], [90, 20]] }, properties: { pattern: [4, 6] } },
+      { id: 'route', geometry: { type: 'LineString', coordinates: [[10, 40], [90, 40]] }, properties: { pattern: null } },
+      { id: 'other', geometry: { type: 'LineString', coordinates: [[10, 60], [90, 60]] }, properties: { pattern: [8, 2] } },
+    ],
+  } satisfies Extract<LineLayerSpec['data'], { type: 'FeatureCollection' }>;
+
+  it('虚线字段映射经过 JSON 往返后仍逐要素取值，空值使用实线', async () => {
+    const spec: LineLayerSpec = {
+      id: 'routes', type: 'line', data: routes,
+      strokeDasharray: { field: 'pattern', fallback: null },
+    };
+    const layer = await createLayer(JSON.parse(JSON.stringify(spec)) as LineLayerSpec);
+
+    expect(layer.pick!([12, 20], identityViewport)).toBe(0);
+    expect(layer.pick!([16, 20], identityViewport)).toBeNull();
+    expect(layer.pick!([16, 40], identityViewport)).toBe(1);
+    expect(layer.pick!([16, 60], identityViewport)).toBe(2);
+    expect(layer.pick!([19, 60], identityViewport)).toBeNull();
+  });
+
+  it('虚线回调可按属性和行号在同一图层混合实线与不同虚线', () => {
+    const layer = new LineLayer(tableFromGeoJSON(routes), {
+      strokeDasharray: ({ properties }, index) => properties.pattern ? [4 + index * 2, 6 - index * 2] : null,
+    });
+
+    expect(layer.pick([16, 20], identityViewport)).toBeNull();
+    expect(layer.pick([16, 40], identityViewport)).toBe(1);
+    expect(layer.pick([16, 60], identityViewport)).toBe(2);
+    expect(layer.pick([19, 60], identityViewport)).toBeNull();
+  });
+
+  it('隐藏和恢复同一业务 ID 的所有线要素，保留其他线的拾取', () => {
+    const layer = new LineLayer(tableFromGeoJSON(routes));
+    expect(layer.getFeatureId(1)).toBe('route');
+    layer.setFeatureStates(new Map([['route', { visible: false }], ['missing', { visible: false }]]));
+
+    expect(layer.pick([30, 20], identityViewport)).toBeNull();
+    expect(layer.pick([30, 40], identityViewport)).toBeNull();
+    expect(layer.pick([30, 60], identityViewport)).toBe(2);
+
+    layer.setFeatureStates(new Map([['route', null]]));
+    expect(layer.pick([30, 20], identityViewport)).toBe(0);
+    expect(layer.pick([30, 40], identityViewport)).toBe(1);
+  });
+
+  it('相机缩放后更新虚线距离缓冲，相同视口的下一帧复用缓冲', () => {
+    const device = new NullDevice({});
+    const createBuffer = vi.spyOn(device, 'createBuffer');
+    const layer = new LineLayer(lineString, { strokeDasharray: [4, 6] });
+    const camera = { longitude: 50, latitude: 10, zoom: 0, bearing: 0, pitch: 0 };
+    const viewport = new WebMercatorViewport(camera, 640, 480);
+    const zoomed = new WebMercatorViewport({ ...camera, zoom: 1 }, 640, 480);
+
+    try {
+      layer.build({ device, viewport, invalidate: () => {} });
+      const index = createBuffer.mock.calls.findIndex(([options]) =>
+        'usage' in options && options.usage === (Buffer.VERTEX | Buffer.COPY_DST) &&
+        options.data instanceof Float32Array && options.data.length === 2);
+      expect(index).toBeGreaterThanOrEqual(0);
+      const write = vi.spyOn(createBuffer.mock.results[index].value, 'write');
+      const render = (view: WebMercatorViewport) => {
+        const pass = device.beginRenderPass({});
+        layer.draw(pass, view);
+        pass.end();
+      };
+
+      render(viewport);
+      expect(write).toHaveBeenCalledTimes(1);
+      const distance = (write.mock.calls[0][0] as Float32Array)[1];
+      render(new WebMercatorViewport(camera, 640, 480));
+      expect(write).toHaveBeenCalledTimes(1);
+      render(zoomed);
+      expect(write).toHaveBeenCalledTimes(2);
+      expect((write.mock.calls[1][0] as Float32Array)[1]).toBeCloseTo(distance * 2);
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
   });
 });

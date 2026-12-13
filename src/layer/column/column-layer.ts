@@ -45,10 +45,10 @@ void main(void) {
 `;
 
 export interface ColumnOptions extends PickableLayerOptions {
-  /** 方柱高度（米），默认 100。 */
-  heightMeters?: AccessorValue<number>;
-  /** 方柱半宽（米），默认 50。 */
-  halfWidthMeters?: AccessorValue<number>;
+  /** 方柱顶面高程（米），默认 100；底面固定在 Z=0。 */
+  elevation?: AccessorValue<number>;
+  /** 方柱底面中心到边的距离（米），默认 50。 */
+  radius?: AccessorValue<number>;
   fill?: AccessorValue<ColorValue>;
 }
 
@@ -75,8 +75,8 @@ export class ColumnLayer implements Layer {
     this.onHover = options.onHover;
     this.onClick = options.onClick;
     this.positions = extractPositions(data);
-    this.elevations = resolveFloats(data, options.heightMeters ?? 100);
-    this.radii = resolveFloats(data, options.halfWidthMeters ?? 50);
+    this.elevations = resolveFloats(data, options.elevation ?? 100);
+    this.radii = resolveFloats(data, options.radius ?? 50);
     this.colors = resolveColors(
       data,
       options.fill ?? '#1890ff',

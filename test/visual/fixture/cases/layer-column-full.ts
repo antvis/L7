@@ -25,8 +25,8 @@ export function createCase(): VisualCase {
           })),
         },
         pickable: true,
-        heightMeters: { field: 'height' },
-        halfWidthMeters: (_, i) => 12 + (i % 4) * 4,
+        elevation: { field: 'height' },
+        radius: (_, i) => 12 + (i % 4) * 4,
         fill: {
           field: 'group',
           scale: { type: 'ordinal', domain: [0, 1, 2], range: ['#d8844e', '#29998e', '#6161a5'] },

@@ -30,6 +30,12 @@ const data = tableFromGeoJSON({
   ],
 });
 
+const viewport = new WebMercatorViewport(
+  { longitude: 116.5, latitude: 39.5, zoom: 5, bearing: 0, pitch: 0 },
+  640,
+  480,
+);
+
 describe('WindLayer', () => {
   it.each([
     { name: '默认读取 u/v 字段并通过 context 请求重绘', data, frames: 1 },
@@ -38,11 +44,6 @@ describe('WindLayer', () => {
     const device = new NullDevice({});
     const layer = new WindLayer(data);
     const invalidate = vi.fn();
-    const viewport = new WebMercatorViewport(
-      { longitude: 116.5, latitude: 39.5, zoom: 5, bearing: 0, pitch: 0 },
-      640,
-      480,
-    );
     expect(layer.id).toBe('wind-layer');
     expect(layer.visible).toBe(true);
     expect(layer.pickable).toBe(false);
@@ -53,6 +54,53 @@ describe('WindLayer', () => {
     expect(invalidate).toHaveBeenCalledTimes(frames);
     layer.destroy();
     device.destroy();
+  });
+
+  it.each([
+    { name: '有风时移动', u: 4, speedFactor: 10000, moves: true },
+    { name: '静风时淡出并重新播种', u: 0, speedFactor: 10000, moves: false },
+    { name: '移出风场时淡出并重新播种', u: 4, speedFactor: 1e8, moves: false },
+  ])('$name', async ({ u, speedFactor, moves }) => {
+    const device = new NullDevice({});
+    const layer = new WindLayer(data, { u, v: 0, speedFactor, particleCount: 1 });
+    const pass = device.beginRenderPass({});
+    const createBuffer = vi.spyOn(device, 'createBuffer');
+    const clock = vi.spyOn(performance, 'now').mockReturnValue(100);
+    const invalidate = vi.fn();
+    try {
+      layer.build({ device, viewport, invalidate });
+      const position = createBuffer.mock.results[0].value;
+      const opacity = createBuffer.mock.results[2].value;
+      const read = async (buffer: typeof position) => Array.from(new Float32Array((await buffer.readAsync()).buffer));
+      const start = await read(position);
+      layer.draw(pass, viewport);
+      expect(await read(position)).toEqual(start);
+
+      clock.mockReturnValue(150);
+      layer.draw(pass, viewport);
+      const next = await read(position);
+      if (moves) {
+        expect(next[0]).toBeGreaterThan(start[0]);
+        expect(next[1]).toBe(start[1]);
+        expect((await read(opacity))[0]).toBeGreaterThan(0);
+      } else {
+        expect(next).toEqual(start);
+        expect(await read(opacity)).toEqual([0]);
+        clock.mockReturnValue(200);
+        layer.draw(pass, viewport);
+        expect(await read(position)).not.toEqual(start);
+      }
+      expect(layer.pick()).toBeNull();
+      layer.destroy();
+      invalidate.mockClear();
+      layer.draw(pass, viewport);
+      expect(invalidate).not.toHaveBeenCalled();
+    } finally {
+      clock.mockRestore();
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
   });
 
   it('支持声明式粒子样式通道', () => {

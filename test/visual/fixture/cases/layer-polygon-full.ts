@@ -33,7 +33,7 @@ export function createCase(): VisualCase {
         ...common,
         id: 'buildings',
         extruded: true,
-        heightMeters: { field: 'height' },
+        elevation: { field: 'height' },
         fill: '#629ac8',
         data: {
           type: 'FeatureCollection',
@@ -61,7 +61,7 @@ export function createCase(): VisualCase {
         ...common,
         id: 'patterned-floor',
         extruded: false,
-        heightMeters: 0,
+        elevation: 0,
         fill: '#f0c47d',
         stroke: '#243e50',
         strokeWidth: 5,

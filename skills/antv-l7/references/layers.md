@@ -45,7 +45,7 @@ await map.addLayer({ id: 'visit-points', type: 'point', data: points, radius: 6 
 | --- | --- |
 | `point` | `Point`. Use `radius`, `fill`, and optional [inset strokes](styling-and-interaction.md#style-points-icons-and-labels). |
 | `line`, `arc` | `LineString` or `MultiLineString`. Use `strokeWidth` and `stroke`. `arc` joins consecutive points along great circles. For dashes, see [line styling](styling-and-interaction.md#style-dashed-lines). |
-| `polygon` | `Polygon` or `MultiPolygon`. Use `fill`. For buildings use `heightMeters` in meters and `extruded`. |
+| `polygon` | `Polygon` or `MultiPolygon`. Use `fill`. Set `elevation` in meters to extrude the footprint from `Z=0`. Use `extruded: false` for a flat fill. |
 | `icon`, `text` | `Point`. Specify `iconUrl` or `iconAtlasUrl` with `iconMapping` for icons, and `text` for labels. See [symbol layout](styling-and-interaction.md#style-points-icons-and-labels). |
 | `mask` | `Polygon` or `MultiPolygon`. `targetLayerIds` clips layers by ID with `clipMode: 'inside'` or `'outside'`. Omit `targetLayerIds` for a veil outside the area. |
 | `heatmap` | `Point`. Density uses `radiusPixels`, `weight`, and `colorRamp`. |
@@ -54,7 +54,7 @@ await map.addLayer({ id: 'visit-points', type: 'point', data: points, radius: 6 
 | `bitmap` | One georeferenced image. Pass `image` and `bounds` as `[west, south, east, north]` or named corners. |
 | `raster-tile`, `mvt` | XYZ templates in `data` with `{z}`, `{x}`, `{y}`. Use a Web Mercator or built-in globe view. For vector PBF tiles, `sourceLayer` selects the internal layer and `pointFill`, `lineStroke`, and `polygonFill` style the geometries. |
 | `cog` | WGS84 COG URL or decoded raster data. Configure `analysis` for band operations. Call `queryPixel([lng, lat])` on the layer returned by `await map.addLayer(config)`. Band indices are zero-based. |
-| `column` | `Point`. `radius` and `heightMeters` are in meters. |
+| `column` | `Point`. Square columns start at `Z=0` and end at `elevation` in meters. `radius` is the base center-to-edge distance in meters, not the pixel radius of `point`. |
 | `terrain` | WGS84 DEM COG or `{ bounds, width, height, elevations }` in meters. Add `image` for a coextensive texture. |
 | `model`, `point-cloud` | glTF/GLB mesh or PLY/LAS/LAZ point cloud URL, or the corresponding in-memory data. Set `coordinates: [lng, lat, altitude?]` to anchor the local origin. |
 | `trips` | `LineString` with one increasing timestamp per vertex. Use `properties.timestamps` or `timestamps`. `trailDuration` uses timestamp units, `speed` advances timestamp units per second, and `currentTime` freezes playback at a specified time. |

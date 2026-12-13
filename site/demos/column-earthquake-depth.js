@@ -27,7 +27,7 @@ await map.addLayer({
     ...data,
     features: data.features.filter(({ properties }) => properties.magnitude >= 2.5),
   },
-  heightMeters: ({ properties }) => Math.max(0, properties.depth) * 1400,
-  halfWidthMeters: 1800,
+  elevation: ({ properties }) => Math.max(0, properties.depth) * 1400,
+  radius: 1800,
   fill: { field: 'magnitude', scale: { type: 'linear', range: ['#5e87d7', '#ef8a80'] } },
 });

@@ -55,6 +55,18 @@ describe('data-driven scales', () => {
       expected: [1, 2, 1, 1, 0],
     },
     {
+      name: 'explicit ordinal categories without coercing booleans',
+      values: [false, 'false', 0, true],
+      scale: { type: 'ordinal', domain: [true, false, 'false', 0], range: [1, 2, 3, 4] },
+      expected: [2, 3, 4, 1],
+    },
+    {
+      name: 'inferred boolean ordinal categories in encounter order',
+      values: [false, true, false, null],
+      scale: { type: 'ordinal', range: [1, 2], unknown: 0 },
+      expected: [1, 2, 1, 0],
+    },
+    {
       name: 'the midpoint of a degenerate numeric domain',
       values: [8, 8],
       scale: { type: 'linear', range: [0, 10] },
@@ -90,6 +102,7 @@ describe('data-driven scales', () => {
     { scale: { type: 'linear', domain: [0, Infinity], range: [0, 1] }, error: '有限数字' },
     { scale: { type: 'quantize', domain: [0, 10], range: [] }, error: '非空 range' },
     { scale: { type: 'threshold', domain: [5], range: [0] }, error: 'domain 长度 + 1' },
+    { scale: { type: 'ordinal', domain: [Infinity], range: [0] }, error: '有限数字' },
   ])('rejects an invalid $scale.type scale', ({ scale, error }) => {
     expect(() => resolveValuesFrom(() => ({ value: 5 }), 1, { field: 'value', scale })).toThrow(error);
   });

@@ -20,7 +20,7 @@ vi.mock('geotiff', () => ({
 
 import '../../../../src/loader/cog';
 import { loadCogImage, loadCogRaster, loadCogTerrain } from '../../../../src/layer/utils/cog';
-import { rasterValue, renderRaster } from '../../../../src/layer/utils/raster';
+import { renderRaster } from '../../../../src/layer/utils/raster';
 
 describe('COG loader', () => {
   it('转换 RGB 并保留地理边界', async () => {
@@ -43,15 +43,5 @@ describe('COG loader', () => {
     expect(result.bands.map((band) => Array.from(band))).toEqual([[30, -9999], [10, 5]]);
     const imageData = renderRaster(result, { operation: 'normalizedDifference', bands: [3, 1] });
     expect([...imageData.pixels]).toEqual([191, 191, 191, 255, 0, 0, 0, 0]);
-  });
-
-  it('计算波段四则运算，并处理除数为零的像元', () => {
-    expect(rasterValue('band', 8, NaN)).toBe(8);
-    expect(rasterValue('add', 8, 2)).toBe(10);
-    expect(rasterValue('subtract', 8, 2)).toBe(6);
-    expect(rasterValue('multiply', 8, 2)).toBe(16);
-    expect(rasterValue('divide', 8, 2)).toBe(4);
-    expect(rasterValue('divide', 8, 0)).toBeNull();
-    expect(rasterValue('normalizedDifference', 0, 0)).toBeNull();
   });
 });

@@ -35,3 +35,20 @@ describe('buildImageQuad', () => {
     expect(() => boundsToCoordinates([0, 0, Number.NaN, 1])).toThrow('有限数字');
   });
 });
+
+describe('boundsToCoordinates', () => {
+  const corners = {
+    topLeft: [0, 10],
+    topRight: [10, 11],
+    bottomRight: [10, 0],
+    bottomLeft: [1, 1],
+  } satisfies Parameters<typeof boundsToCoordinates>[0];
+
+  it('按纹理顶点顺序保留具名四角', () => {
+    expect(boundsToCoordinates(corners)).toEqual([[0, 10], [10, 11], [10, 0], [1, 1]]);
+  });
+
+  it.each(Object.keys(corners))('拒绝无效的 %s 坐标', (corner) => {
+    expect(() => boundsToCoordinates({ ...corners, [corner]: [0] })).toThrow('有限经纬度');
+  });
+});

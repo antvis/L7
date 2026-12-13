@@ -27,6 +27,8 @@
 
 ## 将表格行转成点
 
+如果表格只有城市名或行政区划代码，可以先查[中国城市经纬度示例表](/documentation/data/china-city-coordinates/)补充坐标。
+
 从 JSON 表格或 CSV 读取行数据后，把经纬度转成有限的数字，并将需要显示的字段放入 `properties`。下面的 `points` 可以直接替换[快速开始](/documentation/quickstart/)里的 `data`。
 
 ```javascript

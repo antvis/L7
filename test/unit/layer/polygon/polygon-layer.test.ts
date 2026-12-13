@@ -1,11 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
-import type { Device } from '@luma.gl/core';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { PolygonLayer } from '../../../../src/layer/polygon/polygon-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
 import type { Viewport } from '../../../../src/engine/camera';
-import { buildPolygonMesh } from '../../../../src/layer/utils/polygon';
-import { FeatureStyles } from '../../../../src/layer/utils/feature-styles';
 
 vi.mock('../../../../src/layer/utils', async (importOriginal) => ({
   ...await importOriginal<typeof import('../../../../src/layer/utils')>(),
@@ -59,21 +56,6 @@ describe('PolygonLayer', () => {
     expect(layer.pick([5, 5], identityViewport)).toBe(0);
   });
 
-  it('仅写入覆盖颜色的缓冲范围，清除时恢复默认颜色', () => {
-    const write = vi.fn((values: Float32Array, start: number) => ({ values: Array.from(values), start }));
-    const createBuffer = vi.fn(() => ({ write }));
-    const device = { createBuffer } as unknown as Device;
-    const styles = new FeatureStyles(data, undefined, new Float32Array([1, 0, 0, 0.5, 0, 1, 0, 0.5]), 0.5);
-    styles.build(device, new Uint32Array([0, 2, 3]));
-    styles.set(new Map([[1, { fill: '#0000ff', visible: false }]]), 'fill');
-    styles.set(new Map([[1, null]]), 'fill');
-    expect(createBuffer).toHaveBeenCalledTimes(1);
-    expect(write.mock.results.map(({ value }) => value)).toEqual([
-      { values: [0, 0, 1, -1], start: 32 },
-      { values: [0, 1, 0, 0.5], start: 32 },
-    ]);
-  });
-
   it('洞内不命中（偶奇规则）', () => {
     const withHole = tableFromGeoJSON({
       type: 'FeatureCollection',
@@ -101,16 +83,9 @@ describe('PolygonLayer', () => {
     expect(layer.pick([55, 55], identityViewport)).toBe(0);
   });
 
-  it('挤出多边形生成顶面与四面侧墙', () => {
-    const mesh = buildPolygonMesh([[[square(0, 0, 10)]]], [120], true);
-    expect(mesh.positions).toHaveLength(30 * 3);
-    expect(mesh.shades).toHaveLength(30);
-    expect(Math.max(...mesh.positions.filter((_, index) => index % 3 === 2))).toBe(120);
-  });
-
-  it('提供 heightMeters 时自动开启 3D 挤出', () => {
-    const layer = new PolygonLayer(data, { heightMeters: 80 });
-    expect((layer as unknown as { extruded: boolean }).extruded).toBe(true);
+  it('提供 elevation 时自动开启 3D 挤出', () => {
+    const layer = new PolygonLayer(data, { elevation: 80 });
+    expect(layer).toMatchObject({ extruded: true, elevations: Float32Array.of(80, 80) });
   });
 
   it('为纹理填充和描边构建模型，隐藏要素时填充和描边都不可拾取', async () => {

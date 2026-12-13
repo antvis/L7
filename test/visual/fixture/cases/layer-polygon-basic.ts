@@ -41,7 +41,7 @@ export function createCase() {
           field: 'group',
           scale: { type: 'ordinal', domain: [0, 1], range: ['#5b8ff9', '#e8684a'] },
         },
-        heightMeters: { field: 'elevation' },
+        elevation: { field: 'elevation' },
         extruded: true,
         opacity: 0.82,
       },

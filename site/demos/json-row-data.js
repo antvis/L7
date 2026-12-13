@@ -36,7 +36,7 @@ await map.addLayer({
   id: 'column',
   type: 'column',
   data,
-  heightMeters: { field: 'height' },
-  halfWidthMeters: 16,
+  elevation: { field: 'height' },
+  radius: 16,
   fill: '#71c9ed',
 });
