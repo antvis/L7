@@ -335,6 +335,39 @@ describe('Map API', () => {
     expect(onHover).toHaveBeenLastCalledWith(null);
   });
 
+  it('removes a view subscription that throws during initial delivery', async () => {
+    const map = createMap();
+    await map.ready;
+    const listener = vi.fn(() => { throw new Error('listener failed'); });
+
+    expect(() => map.subscribeView(listener)).toThrow('listener failed');
+    map.setZoom(4);
+    expect(listener).toHaveBeenCalledOnce();
+  });
+
+  it('resumes built-in zoom only after all gesture suspensions are released', async () => {
+    map = new L7Map({
+      container: container as unknown as HTMLElement,
+      map: { type: 'none', center: [0, 0], zoom: 2 },
+    });
+    expect(() => map!.suspendGestures()()).not.toThrow();
+    await map.ready;
+    const releaseFirst = map.suspendGestures();
+    const releaseSecond = map.suspendGestures();
+    const zoom = () => container.dispatchEvent(Object.assign(
+      new Event('dblclick', { cancelable: true }), { clientX: 220, clientY: 160 },
+    ));
+    zoom();
+    expect(map.getZoom()).toBe(2);
+    releaseFirst();
+    releaseFirst();
+    zoom();
+    expect(map.getZoom()).toBe(2);
+    releaseSecond();
+    zoom();
+    expect(map.getZoom()).toBe(3);
+  });
+
   it('publishes the current view, deduplicates unchanged views and stops after unsubscribe', async () => {
     const map = createMap();
     const listener = vi.fn();
