@@ -171,6 +171,21 @@ export const exampleCatalog = [
     },
   },
   {
+    id: 'scene-west-lake-watercolor', category: 'scene', size: [800, 500], background: '#f2f4eb',
+    requiresAMap: true,
+    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
+    data: {
+      sources: [
+        ['West Lake watercolor illustration', 'https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_837d3f7058c44f8d996efafcfaa00656.jpg'],
+        ['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary'],
+      ],
+    },
+    copy: {
+      zh: ['杭州西湖浏览图', '将西湖手绘水彩叠加在高德街道底图上，悬停查看按高德坐标标注的西湖十景与保俶塔。插画为近似配准，湖岸与道路不完全重合。'],
+      en: ['An illustrated guide to Hangzhou’s West Lake', 'Hover over the Ten Scenes of West Lake and Baochu Pagoda at their AMap locations. The watercolor illustration is aligned approximately to the street map.'],
+    },
+  },
+  {
     id: 'scene-nyc-taxi-glow', category: 'scene', size: [800, 500], background: '#0a1020',
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: {
