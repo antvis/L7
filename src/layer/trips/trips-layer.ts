@@ -21,7 +21,7 @@ import {
   type Point,
 } from '../utils';
 import { sampleGlobeSegment } from '../utils/geodesic';
-import { hitsProjectedPath } from '../utils/path';
+import { hitsTripTrail } from '../utils/trips-picking';
 import { LINE_WRAP_GLSL } from '../utils/line-stroke';
 import { ResourceTracker } from '../utils/resource-tracker';
 
@@ -192,6 +192,8 @@ export class TripsLayer implements Layer {
   private readonly widths: Float32Array;
   private readonly featureColors: Float32Array;
   private paths: Point[][][];
+  private pathTimes: number[][];
+  private renderedTime: number | undefined;
   private device: Device | null = null;
   private globe = false;
   private readonly minTime: number;
@@ -219,6 +221,7 @@ export class TripsLayer implements Layer {
       data,
       options.timestamps ?? { field: 'timestamps', fallback: [] },
     ).map(toNumberArray);
+    this.pathTimes = this.timestamps;
 
     let minTime = Infinity;
     let maxTime = -Infinity;
@@ -276,6 +279,7 @@ export class TripsLayer implements Layer {
       timestampValues[feature] = sampledTimes;
       return [sampled];
     }) : this.sourcePaths;
+    this.pathTimes = timestampValues;
     const segmentCount = this.paths.reduce((count, [path]) => count + Math.max(0, path.length - 1), 0);
     if (segmentCount === 0) return;
     const previous = new Float32Array(segmentCount * 2);
@@ -350,6 +354,7 @@ export class TripsLayer implements Layer {
     if (!this.model) return;
     const elapsed = ((performance.now() - this.startedAt) / 1000) * this.speed;
     const current = this.manualTime ?? this.minTime + (elapsed % this.loopLength);
+    this.renderedTime = current;
     const uniforms = {
       ...projectionUniforms(viewport),
       u_current_time: current,
@@ -363,10 +368,14 @@ export class TripsLayer implements Layer {
   }
 
   pick(pixel: [number, number], viewport: Viewport): number | null {
-    for (let feature = 0; feature < this.paths.length; feature++) {
-      const tolerance = ((this.widths[feature] / 2 + 2) * viewport.dpr) ** 2;
-      const path = this.paths[feature][0];
-      if (hitsProjectedPath(path, pixel, tolerance, viewport)) return feature;
+    if (this.renderedTime === undefined) return null;
+    for (let feature = this.paths.length - 1; feature >= 0; feature--) {
+      if (this.featureColors[feature * 4 + 3] === 0) continue;
+      const radius = this.widths[feature] * viewport.dpr / 2;
+      if (hitsTripTrail(
+        this.paths[feature][0], this.pathTimes[feature], pixel, viewport,
+        radius, this.renderedTime, this.loopLength, Math.max(this.trailLength, 1e-6),
+      )) return feature;
     }
     return null;
   }
@@ -375,6 +384,7 @@ export class TripsLayer implements Layer {
     this.resources.destroy();
     this.device = null;
     this.model = null;
+    this.renderedTime = undefined;
     this.invalidate = () => {};
   }
 }
