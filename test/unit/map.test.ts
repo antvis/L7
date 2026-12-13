@@ -335,6 +335,29 @@ describe('Map API', () => {
     expect(onHover).toHaveBeenLastCalledWith(null);
   });
 
+  it('publishes the current view, deduplicates unchanged views and stops after unsubscribe', async () => {
+    const map = createMap();
+    const listener = vi.fn();
+    expect(() => map.subscribeView(listener)).toThrow('等待 map.ready');
+    await map.ready;
+    expect(listener).not.toHaveBeenCalled();
+    const unsubscribe = map.subscribeView(listener);
+    expect(listener).toHaveBeenLastCalledWith(expect.objectContaining({
+      projection: 'mercator', width: 400, height: 300, dpr: 2,
+      camera: expect.objectContaining({ zoom: 2 }),
+    }));
+    map.setZoom(2);
+    expect(listener).toHaveBeenCalledOnce();
+    map.setZoom(3);
+    expect(listener).toHaveBeenCalledTimes(2);
+    unsubscribe();
+    map.setZoom(4);
+    expect(listener).toHaveBeenCalledTimes(2);
+    const nextListener = vi.fn();
+    map.subscribeView(nextListener);
+    expect(nextListener).toHaveBeenCalledWith(expect.objectContaining({ camera: expect.objectContaining({ zoom: 4 }) }));
+  });
+
   it('就绪前销毁地图，已排队的图层会拒绝且不挂载画布', async () => {
     const map = createMap();
     const rejected = expect(map.addLayer({ id: 'roads', type: 'line', data: roads })).rejects.toThrow('Map 已销毁');

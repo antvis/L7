@@ -9,6 +9,34 @@ import { makeMvtTile } from '../../fixtures/utils';
 afterEach(() => vi.unstubAllGlobals());
 
 describe('MvtLayer', () => {
+  it('passes canonical XYZ and an abort signal to custom loaders, then caches a missing tile', async () => {
+    const load = vi.fn<(tile: { z: number; x: number; y: number }, signal: AbortSignal) => Promise<null>>()
+      .mockResolvedValueOnce(null)
+      .mockImplementation(() => new Promise(() => {}));
+    const layer = new MvtLayer({ data: load });
+    const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
+    const invalidate = vi.fn();
+    const context = { device: {} as LayerContext['device'], viewport, invalidate };
+    const pass = {} as RenderPass;
+    try {
+      layer.build(context);
+      layer.draw(pass, viewport);
+      await vi.waitFor(() => expect(invalidate).toHaveBeenCalledOnce());
+      layer.draw(pass, viewport);
+      expect(load).toHaveBeenCalledExactlyOnceWith({ z: 0, x: 0, y: 0 }, expect.any(AbortSignal));
+      expect(layer.pick([256, 256], viewport)).toBeNull();
+
+      layer.destroy();
+      layer.build(context);
+      layer.draw(pass, viewport);
+      const [, pendingSignal] = load.mock.calls[1];
+      layer.destroy();
+      expect(pendingSignal.aborted).toBe(true);
+    } finally {
+      layer.destroy();
+    }
+  });
+
   it('销毁后重建时重新请求相同瓦片', () => {
     const fetchTile = vi.fn<typeof fetch>(() => new Promise(() => {}));
     vi.stubGlobal('fetch', fetchTile);
