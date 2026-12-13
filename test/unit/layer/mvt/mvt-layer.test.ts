@@ -30,7 +30,7 @@ describe('MvtLayer', () => {
     layer.destroy();
   });
 
-  it('加载瓦片后拾取三类要素并返回各自属性，销毁后清除拾取', async () => {
+  it.each([false, true])('loads, picks and destroys tile geometry with data-driven styling set to %s', async (dataDriven) => {
     const bytes = makeMvtTile();
     const fetchTile = vi.fn(async () => new Response(Uint8Array.from(bytes).buffer));
     vi.stubGlobal('fetch', fetchTile);
@@ -38,7 +38,14 @@ describe('MvtLayer', () => {
     const camera = { longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 };
     const viewport = new WebMercatorViewport(camera, 512, 512);
     const invalidate = vi.fn();
-    const layer = new MvtLayer({ data: 'https://tiles/{z}/{x}/{y}.pbf', sourceLayer: ['districts'], minTileZoom: 0, maxTileZoom: 0 });
+    const style = vi.fn(() => '#ff0000');
+    const layer = new MvtLayer({
+      data: 'https://tiles/{z}/{x}/{y}.pbf',
+      sourceLayer: ['districts'],
+      minTileZoom: 0,
+      maxTileZoom: 0,
+      pointFill: dataDriven ? style : undefined,
+    });
     const draw = (view: WebMercatorViewport) => {
       const pass = device.beginRenderPass({});
       layer.draw(pass, view);
@@ -54,6 +61,7 @@ describe('MvtLayer', () => {
       const positions: [number, number][] = [[100, 100], [225, 200], [325, 325]];
       const indexes = positions.map((position) => layer.pick(position, viewport));
       expect(indexes).toEqual([2, 1, 0]);
+      expect(style).toHaveBeenCalledTimes(dataDriven ? 2 : 0);
       expect(indexes.map((index) => layer.getFeatureProperties(index!))).toEqual(
         [1, 2, 3].map((id) => ({ id, sourceLayer: 'districts' })),
       );
