@@ -66,4 +66,39 @@ describe('MvtLayer', () => {
       device.destroy();
     }
   });
+  it('retains the loaded ancestor while zoomed-in tiles are pending', async () => {
+    const bytes = Uint8Array.from(makeMvtTile()).buffer;
+    vi.stubGlobal('fetch', vi.fn((url: string) => url.includes('/0/0/0.pbf')
+      ? Promise.resolve(new Response(bytes))
+      : new Promise(() => {})));
+    const device = new NullDevice({});
+    const coordinate: [number, number] = [-109.6875, 73.22669969306126];
+    const camera = { longitude: coordinate[0], latitude: coordinate[1], bearing: 0, pitch: 0 };
+    const initial = new WebMercatorViewport({ ...camera, zoom: 0 }, 512, 512);
+    const zoomed = new WebMercatorViewport({ ...camera, zoom: 1 }, 512, 512);
+    const invalidate = vi.fn();
+    const layer = new MvtLayer({ data: 'https://tiles/{z}/{x}/{y}.pbf' });
+    const draw = (viewport: WebMercatorViewport) => {
+      const pass = device.beginRenderPass({});
+      layer.draw(pass, viewport);
+      pass.end();
+    };
+    try {
+      layer.build({ device, viewport: initial, invalidate });
+      draw(initial);
+      await vi.waitFor(() => expect(invalidate).toHaveBeenCalledOnce());
+      draw(initial);
+      expect(layer.pick(initial.project(coordinate), initial)).not.toBeNull();
+      const createBuffer = vi.spyOn(device, 'createBuffer');
+      draw(zoomed);
+      const index = layer.pick(zoomed.project(coordinate), zoomed);
+      expect(index).not.toBeNull();
+      expect(layer.getFeatureProperties(index!)).toMatchObject({ id: 1 });
+      expect(createBuffer).not.toHaveBeenCalled();
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
 });
