@@ -10,7 +10,7 @@
 | 图标、文字、区域遮罩 | `icon`、`text`、`mask` | [点线面与标注](/documentation/layers/vector/) |
 | 密度、格网统计、缩放聚类 | `heatmap`、`grid`、`hexagon`、`cluster` | [空间聚合](/documentation/layers/aggregation/) |
 | 单张影像、栅格和矢量瓦片、遥感影像 | `bitmap`、`raster-tile`、`mvt`、`cog` | [影像与瓦片](/documentation/layers/imagery/) |
-| 统计柱、地形、模型、点云 | `column`、`terrain`、`model`、`point-cloud` | [三维图层](/documentation/layers/3d/) |
+| 统计柱、地形、模型、点云 | `column`、`terrain`、`terrain-tile`、`model`、`point-cloud` | [三维图层](/documentation/layers/3d/) |
 | 时间轨迹和风场 | `trips`、`wind` | [轨迹与风场](/documentation/layers/animation/) |
 
 ## 添加、更新和移除

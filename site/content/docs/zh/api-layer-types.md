@@ -441,6 +441,11 @@ await map.addLayer({
 | `maxTileZoom` | 两个数据源共同支持的最高瓦片层级，默认 15。 |
 | `elevationScale` | 高程倍率，默认 1。 |
 | `fill` | 无影像时的颜色，默认 `#6c9f5d`。 |
+| `centerOnTerrain` | 默认 `false`。开启后用相机中心处已绘制地形的高程作为垂直基准。 |
+
+添加图层后，调用 `layer.setElevationScale(scale)` 可直接调整地形倍率。设为 0 时保留平面影像。
+
+`layer.queryElevation([longitude, latitude])` 查询当前已绘制网格的原始高程（米）。它不应用高程倍率或垂直基准，也不会发起瓦片请求。对应地形尚未绘制时返回 `null`。
 
 ### `model`
 
