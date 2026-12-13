@@ -1,7 +1,7 @@
 import { setImmediate } from 'node:timers/promises';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GlobeViewport, WebMercatorViewport } from '../../../../src/engine';
+import { GlobeViewport, SimpleViewport, WebMercatorViewport } from '../../../../src/engine';
 import { TerrainTileLayer } from '../../../../src/layer/terrain-tile';
 import { loadImage } from '../../../../src/layer/utils';
 
@@ -115,6 +115,31 @@ describe('TerrainTileLayer', () => {
     }
   });
 
+  it('requests coarse terrain along a flight and adds detailed tiles after landing', () => {
+    const device = new NullDevice({});
+    const pass = device.beginRenderPass({});
+    const camera = { longitude: 7, latitude: 46, zoom: 7, bearing: 0, pitch: 0 };
+    const flat = new WebMercatorViewport(camera, 400, 300, 1);
+    const flying = new GlobeViewport(camera, 400, 300, 1, flat, 0.25, true);
+    const layer = new TerrainTileLayer({ data: '/dem/{z}/{x}/{y}.png' });
+    vi.mocked(loadImage).mockImplementation(() => new Promise(() => {}));
+    const requestedLevels = () => vi.mocked(loadImage).mock.calls.map(([url]) => Number(url.split('/')[2]));
+    try {
+      layer.build({ device, viewport: flying, invalidate: vi.fn() });
+      layer.draw(pass, flying);
+      const coarse = Math.max(...requestedLevels());
+      expect(requestedLevels()[0]).toBe(0);
+      expect(coarse).toBeGreaterThan(0);
+
+      layer.draw(pass, flat);
+      expect(Math.max(...requestedLevels())).toBeGreaterThan(coarse);
+    } finally {
+      layer.destroy();
+      pass.end();
+      device.destroy();
+    }
+  });
+
   it('waits before retrying a failed tile and cancels the retry on destroy', async () => {
     vi.useFakeTimers();
     const device = new NullDevice({});
@@ -136,6 +161,12 @@ describe('TerrainTileLayer', () => {
       expect(loadImage).toHaveBeenCalledTimes(2);
       await vi.advanceTimersByTimeAsync(0);
       invalidate.mockClear();
+      const simple = new SimpleViewport({
+        longitude: 7, latitude: 46, zoom: 1, bearing: 0, pitch: 0,
+      }, 400, 300, 1);
+      layer.draw(pass, simple);
+      await vi.advanceTimersByTimeAsync(5000);
+      expect(invalidate).not.toHaveBeenCalled();
     } finally {
       layer.destroy();
       pass.end();

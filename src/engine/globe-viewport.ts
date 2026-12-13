@@ -75,8 +75,11 @@ export class GlobeViewport implements RenderViewport {
   }
 
   unproject(pixel: [number, number]): [number, number] {
-    const seed = this.mercatorWeight >= 0.5 ? this.mercator!.unproject(pixel) : this.unprojectGlobe(pixel);
-    if (!this.mercator) return seed;
+    const globe = this.unprojectGlobe(pixel);
+    if (!this.mercator) return globe;
+    const seed = this.mercatorWeight >= 0.5 || !globe.every(Number.isFinite)
+      ? this.mercator.unproject(pixel) : globe;
+    if (!seed.every(Number.isFinite)) return [NaN, NaN];
     const result = invertProjection(pixel, seed, (coordinates) => this.project(coordinates), this.zoom);
     return this.projectDepth(result) <= 1 ? result : [NaN, NaN];
   }

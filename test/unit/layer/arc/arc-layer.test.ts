@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { NullDevice } from '@luma.gl/core/test-utils';
+import { describe, expect, it, vi } from 'vitest';
+import { GlobeViewport } from '../../../../src/engine';
 import type { Viewport } from '../../../../src/engine/camera';
 import { elevateArcPath, scaleArcPath } from '../../../../src/layer/utils/geodesic';
 import { ArcLayer } from '../../../../src/layer/arc/arc-layer';
@@ -107,5 +109,25 @@ describe('ArcLayer', () => {
     const layer = new ArcLayer(data, { strokeWidth: 4 });
     expect(layer.pick([50, 10], identityViewport)).toBe(0);
     expect(layer.pick([50, 1], identityViewport)).toBeNull();
+  });
+
+  it('uploads sampled endpoint and neighboring elevations to the arc model', () => {
+    const device = new NullDevice({});
+    const viewport = new GlobeViewport({ longitude: 50, latitude: 10, zoom: 1, bearing: 0, pitch: 0 }, 400, 300, 1);
+    const layer = new ArcLayer(data, { arcHeight: 2000, strokeLinejoin: 'bevel' });
+    const createBuffer = vi.spyOn(device, 'createBuffer');
+    const positions = elevateArcPath([[10, 10], [90, 10]], 2000);
+    const heights = positions.map((point) => point[2] ?? 0);
+    const expected = Float32Array.from(heights.slice(0, -1).flatMap((height, i) =>
+      [height, heights[i + 1], heights[i - 1] ?? height, heights[i + 2] ?? heights[i + 1]],
+    ));
+
+    try {
+      layer.build({ device, viewport, invalidate: vi.fn() });
+      expect(createBuffer).toHaveBeenCalledWith({ data: expected });
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
   });
 });
