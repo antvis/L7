@@ -441,6 +441,11 @@ await map.addLayer({
 | `maxTileZoom` | Highest tile level supported by both sources. Defaults to 15. |
 | `elevationScale` | Elevation multiplier. Defaults to 1. |
 | `fill` | Color without imagery. Defaults to `#6c9f5d`. |
+| `centerOnTerrain` | Defaults to `false`. Use the elevation of the rendered terrain at the camera center as the vertical reference. |
+
+After adding the layer, call `layer.setElevationScale(scale)` to change the elevation multiplier in place. Set it to 0 to keep the imagery flat.
+
+`layer.queryElevation([longitude, latitude])` returns the raw elevation in meters from the currently rendered mesh, or `null` when no rendered tile covers the position. It does not apply the multiplier or vertical reference, and it does not request tiles.
 
 ### `model`
 
