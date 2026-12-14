@@ -1,7 +1,7 @@
 import { Buffer } from '@luma.gl/core';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { describe, it, expect, vi } from 'vitest';
-import { WebMercatorViewport } from '../../../../src/engine';
+import { GlobeViewport, WebMercatorViewport } from '../../../../src/engine';
 import { createLayer, type LineLayerSpec } from '../../../../src/layer/factory';
 import { LineLayer } from '../../../../src/layer/line/line-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
@@ -51,6 +51,40 @@ const multiLineString = tableFromGeoJSON({
 });
 
 describe('LineLayer', () => {
+  it('resamples a straight line when switching to globe and restores its flat geometry', () => {
+    const device = new NullDevice({});
+    const camera = { longitude: 50, latitude: 10, zoom: 1, bearing: 0, pitch: 0 };
+    const flat = new WebMercatorViewport(camera, 400, 300, 1);
+    const globe = new GlobeViewport(camera, 400, 300, 1);
+    const layer = new LineLayer(lineString, { strokeLinejoin: 'round', strokeLinecap: 'round' });
+    const buffers = vi.spyOn(device, 'createBuffer');
+    const pass = device.beginRenderPass({});
+    try {
+      layer.build({ device, viewport: flat, invalidate: vi.fn() });
+      const lengths = () => buffers.mock.calls.map(([options]) =>
+        typeof options === 'number' ? options : options.data?.byteLength);
+      const flatLengths = lengths();
+      expect(layer.pick(flat.project([50, 10]), flat)).toBe(0);
+
+      buffers.mockClear();
+      layer.draw(pass, globe);
+      expect(Math.max(...lengths().filter((length) => length !== undefined))).toBeGreaterThan(
+        Math.max(...flatLengths.filter((length) => length !== undefined)),
+      );
+      expect(layer.pick(globe.project([50, 10]), globe)).toBe(0);
+      buffers.mockClear();
+      layer.draw(pass, globe);
+      expect(buffers).not.toHaveBeenCalled();
+
+      layer.draw(pass, flat);
+      expect(lengths()).toEqual(flatLengths);
+    } finally {
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
   it('LineString 可构造并拾取', () => {
     const layer = new LineLayer(lineString, { strokeWidth: 4 });
     expect(layer.pick([50, 12], identityViewport)).toBe(0);

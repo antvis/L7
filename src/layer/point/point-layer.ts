@@ -22,6 +22,7 @@ import {
 } from '../utils';
 import { pickNearest } from './pick';
 import { ResourceTracker } from '../utils/resource-tracker';
+import { extractPointElevations } from '../utils/geometry';
 
 export interface PointOptions extends PickableLayerOptions {
   shape?: 'circle' | 'square' | 'diamond';
@@ -44,6 +45,7 @@ export class PointLayer implements Layer {
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   private readonly positions: Float32Array;
+  private readonly elevations?: Float32Array;
   private readonly sizes: Float32Array;
   private readonly shape: NonNullable<PointOptions['shape']>;
   private readonly colors: Float32Array;
@@ -56,6 +58,7 @@ export class PointLayer implements Layer {
     this.data = data;
     this.shape = options.shape ?? 'circle';
     this.positions = extractPositions(data);
+    this.elevations = extractPointElevations(data);
     const radii = resolveFloats(data, options.radius ?? 5);
     for (let index = 0; index < radii.length; index++) {
       radii[index] = radii[index] * 2;
@@ -87,6 +90,7 @@ export class PointLayer implements Layer {
       vs: SPRITE_VERTEX,
       fs: SPRITE_FRAGMENT,
       defines: {
+        ...(this.elevations && { POINT_ELEVATION: true }),
         ...(stroke && { POINT_STROKE: true }),
         ...(this.shape === 'square' && { POINT_SQUARE: true }),
         ...(this.shape === 'diamond' && { POINT_DIAMOND: true }),
@@ -97,6 +101,7 @@ export class PointLayer implements Layer {
         { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
         { name: 'a_size', stepMode: 'vertex', format: 'float32' },
         { name: 'a_color', stepMode: 'vertex', format: 'float32x4' },
+        ...(this.elevations ? [{ name: 'a_elevation', format: 'float32' } as const] : []),
         ...(stroke ? [
           { name: 'a_stroke_width', format: 'float32' },
           { name: 'a_stroke_color', format: 'float32x4' },
@@ -107,6 +112,7 @@ export class PointLayer implements Layer {
         a_pos: this.resources.add(device.createBuffer({ data: this.positions })),
         a_size: this.resources.add(device.createBuffer({ data: this.sizes })),
         a_color: this.resources.add(device.createBuffer({ data: this.colors })),
+        ...(this.elevations && { a_elevation: this.resources.add(device.createBuffer({ data: this.elevations })) }),
         ...(stroke && {
           a_stroke_width: this.resources.add(device.createBuffer({ data: stroke.widths })),
           a_stroke_color: this.resources.add(device.createBuffer({ data: stroke.colors })),
@@ -126,7 +132,7 @@ export class PointLayer implements Layer {
   }
 
   pick(pixel: [number, number], viewport: Viewport): number | null {
-    return pickNearest(this.positions, pixel, viewport, this.sizes, this.shape);
+    return pickNearest(this.positions, pixel, viewport, this.sizes, this.shape, this.elevations);
   }
 
   destroy(): void {

@@ -253,9 +253,10 @@ export type LineLayerSpec = Omit<
 
 export type ArcLayerSpec = Omit<
   SerializableInteraction<ArcLayerConfig>,
-  'data' | 'strokeWidth' | 'stroke' | 'strokeDasharray' | 'featureId'
+  'data' | 'strokeWidth' | 'stroke' | 'strokeDasharray' | 'featureId' | 'arcHeightScale'
 > & {
   data: SerializableDataInput;
+  arcHeightScale?: SerializableAccessorValue<number>;
   strokeWidth?: SerializableAccessorValue<number>;
   stroke?: SerializableAccessorValue<ColorValue>;
   strokeDasharray?: SerializableAccessorValue<ScreenPair | null>;

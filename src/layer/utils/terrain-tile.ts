@@ -23,11 +23,14 @@ function terrainGrid(): { uvs: Float32Array; indices: Uint16Array } {
 
 const GRID = terrainGrid();
 
+export function terrainTileOrigin({ z, x, y }: Tile): [number, number] {
+  const size = 512 / 2 ** z;
+  return [x * size, 512 - y * size];
+}
+
 /** Translate the projection in double precision before uploading the tile-local matrix. */
 export function terrainTileMatrix(matrix: number[], tile: Tile): number[] {
-  const size = 512 / 2 ** tile.z;
-  const x = tile.x * size;
-  const y = 512 - tile.y * size;
+  const [x, y] = terrainTileOrigin(tile);
   const translated = matrix.slice();
   for (let row = 0; row < 4; row++) {
     translated[12 + row] += matrix[row] * x + matrix[4 + row] * y;

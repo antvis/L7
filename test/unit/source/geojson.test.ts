@@ -55,6 +55,15 @@ describe('geojsonLoader', () => {
     expect([...data.arrow.getChild('properties')!].map((row) => row?.name)).toEqual(['site', 'site', 'other']);
   });
 
+  it('混合二维点和三维多点时保留高程，二维点补零', () => {
+    const data = tableFromGeoJSON({ type: 'FeatureCollection', features: [
+      { geometry: { type: 'Point', coordinates: [1, 2] } },
+      { geometry: { type: 'MultiPoint', coordinates: [[3, 4, 90], [5, 6, 0], [7, 8, -10]] } },
+    ] });
+    const coords = data.arrow.getChild('geometry')!.getChildAt(0)!;
+    expect([...coords]).toEqual([1, 2, 0, 3, 4, 90, 5, 6, 0, 7, 8, -10]);
+  });
+
   it('拒绝当前未支持的 GeoJSON 几何', () => {
     expect(() => tableFromGeoJSON({ type: 'FeatureCollection', features: [
       { geometry: { type: 'GeometryCollection', geometries: [] } },

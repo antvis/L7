@@ -1,5 +1,6 @@
 import type { Viewport } from '../../engine';
 import { triangulate } from '../polygon/triangulate';
+import { globeLongitudeDelta } from './geodesic';
 import type { Point } from './geometry';
 
 export interface PolygonMesh {
@@ -10,6 +11,41 @@ export interface PolygonMesh {
 
 function samePoint(a: Point, b: Point): boolean {
   return a[0] === b[0] && a[1] === b[1];
+}
+
+const globePolygons = new WeakMap<Point[][], { rings: Point[][]; longitude: number }>();
+
+function longitudeNear(longitude: number, reference: number): number {
+  return longitude + 360 * Math.round((reference - longitude) / 360);
+}
+
+function unwrapRing(ring: Point[], reference: number): Point[] {
+  if (!ring.length) return ring;
+  let previous = ring[0][0];
+  let longitude = longitudeNear(previous, reference);
+  return ring.map(([x, y]): Point => {
+    longitude += globeLongitudeDelta(x - previous);
+    previous = x;
+    return [longitude, y];
+  });
+}
+
+/** 展开跨日期变更线的环，并让内外环使用同一经度区间。 */
+function unwrapGlobePolygon(rings: Point[][]): { rings: Point[][]; longitude: number } {
+  const cached = globePolygons.get(rings);
+  if (cached) return cached;
+  const anchor = rings[0]?.[0]?.[0] ?? 0;
+  const outer = unwrapRing(rings[0] ?? [], anchor);
+  let min = anchor;
+  let max = anchor;
+  for (const [x] of outer) {
+    min = Math.min(min, x);
+    max = Math.max(max, x);
+  }
+  const longitude = (min + max) / 2;
+  const polygon = { rings: [outer, ...rings.slice(1).map((ring) => unwrapRing(ring, longitude))], longitude };
+  globePolygons.set(rings, polygon);
+  return polygon;
 }
 
 /** 足够细的三角形可以沿球面弯曲而不跨过地平线。 */
@@ -49,7 +85,8 @@ export function buildPolygonMesh(
 
   for (let featureIndex = 0; featureIndex < polygons.length; featureIndex++) {
     const elevation = extruded ? Math.max(0, elevations[featureIndex] ?? 0) : 0;
-    for (const rings of polygons[featureIndex]) {
+    for (const polygon of polygons[featureIndex]) {
+      const rings = globe ? unwrapGlobePolygon(polygon).rings : polygon;
       for (const triangle of triangulate(rings)) {
         if (globe) {
           subdivideGlobeTriangle(triangle[0], triangle[1], triangle[2], (point) => write(point, elevation, featureIndex, 1));
@@ -87,7 +124,7 @@ export function buildPolygonMesh(
 }
 
 export function containsProjectedRing(ring: Point[], pixel: Point, viewport: Viewport): boolean {
-  if (viewport.projection === 'globe') return containsRing(ring, viewport.unproject(pixel));
+  if (viewport.projection === 'globe') return containsProjectedPolygon([ring], pixel, viewport);
   return containsRing(ring, pixel, (point) => viewport.project(point));
 }
 
@@ -110,6 +147,16 @@ export function containsRing(ring: Point[], pixel: Point, project?: (point: Poin
 
 /** 在屏幕空间对所有环应用偶奇规则，内环自然成为洞。 */
 export function containsProjectedPolygon(rings: Point[][], pixel: Point, viewport: Viewport): boolean {
+  if (viewport.projection === 'globe') {
+    const [longitude, latitude] = viewport.unproject(pixel);
+    const polygon = unwrapGlobePolygon(rings);
+    const x = longitudeNear(longitude, polygon.longitude);
+    let inside = false;
+    for (const ring of polygon.rings) {
+      if (containsRing(ring, [x, latitude])) inside = !inside;
+    }
+    return inside;
+  }
   let inside = false;
   for (const ring of rings) {
     if (containsProjectedRing(ring, pixel, viewport)) inside = !inside;

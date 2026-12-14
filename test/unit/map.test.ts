@@ -275,6 +275,48 @@ describe('Map API', () => {
     expect(map.getProjection()).toBe('mercator');
   });
 
+  it('flies a ready map through a blended viewport to its target projection', async () => {
+    const map = createMap();
+    expect(() => map.flyTo({ zoom: 6 })).toThrow('仅支持已就绪');
+    await map.ready;
+    const frames = vi.fn<typeof requestAnimationFrame>().mockReturnValue(1);
+    vi.stubGlobal('requestAnimationFrame', frames);
+    const now = vi.spyOn(performance, 'now').mockReturnValue(100);
+
+    try {
+      const flight = map.flyTo({ longitude: 30, latitude: 15, zoom: 6, projection: 'globe', duration: 64 });
+      frames.mock.lastCall![0](132);
+      expect(map.getProjection()).toBe('globe');
+      const [longitude, latitude] = map.getCenter();
+      expect(longitude).toBeGreaterThan(0);
+      expect(longitude).toBeLessThan(30);
+      expect(map.project([longitude, latitude])).not.toBeNull();
+
+      frames.mock.lastCall![0](164);
+      await expect(flight).resolves.toBe(true);
+      expect(map.getProjection()).toBe('globe');
+      expect(map.getCenter()).toEqual([30, 15]);
+      expect(map.getZoom()).toBe(6);
+
+      const listener = vi.fn(() => map.project([31, 16]));
+      const unsubscribe = map.subscribeView(listener);
+      const returnFlight = map.flyTo({ projection: 'mercator', duration: 64 });
+      frames.mock.lastCall![0](148);
+      const camera = map.getCamera();
+      const blended = listener.mock.results.at(-1)?.value;
+      expect(blended).not.toBeNull();
+
+      map.setProjection('globe');
+      await expect(returnFlight).resolves.toBe(false);
+      expect(map.getCamera()).toEqual(camera);
+      expect(listener).toHaveBeenCalledTimes(3);
+      expect(listener.mock.results.at(-1)?.value).not.toEqual(blended);
+      unsubscribe();
+    } finally {
+      now.mockRestore();
+    }
+  });
+
   it('使用外部底图容器，重绘后读取底图画布，销毁时取消订阅', async () => {
     const baseCanvas = Object.assign(new TestElement(), { width: 400, height: 300 });
     const basemap = {

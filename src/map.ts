@@ -22,6 +22,7 @@ import {
   GlobeViewport,
   WebGLRenderer,
   WebMercatorViewport,
+  type CameraFlightOptions,
   type CameraState,
   type GeographicProjection,
   type RenderViewport,
@@ -242,6 +243,17 @@ export class Map {
     this.provider.setProjection(projection);
   }
 
+  /** 飞到内置经纬度视图中的目标相机，可同时平滑切换投影。被打断时返回 false。 */
+  flyTo(options: CameraFlightOptions): Promise<boolean> {
+    if (!(this.provider instanceof StandaloneCameraProvider)) {
+      throw new Error('[l7] flyTo 仅支持已就绪的 L7 内置经纬度视图');
+    }
+    return this.provider.flyTo(options, () => {
+      const { width, height, dpr } = this.viewport!;
+      return [width, height, dpr];
+    });
+  }
+
   /** Observe the current view and subsequent changes once the map is ready. */
   subscribeView(listener: (view: MapViewState) => void): () => void {
     const subscription = (view: MapViewState) => listener(view);
@@ -440,7 +452,11 @@ export class Map {
     const camera = this.provider.getCameraState();
     const { longitude, latitude, zoom, bearing, pitch } = camera;
     const { width, height, dpr, projection = 'mercator' } = viewport;
-    const key = [width, height, dpr, projection, longitude, latitude, zoom, bearing, pitch, ...viewport.viewProjectionMatrix].join(',');
+    const globe = viewport instanceof GlobeViewport ? viewport : undefined;
+    const key = [
+      width, height, dpr, projection, longitude, latitude, zoom, bearing, pitch,
+      globe?.mercatorWeight, globe?.mercator?.zoom, ...viewport.viewProjectionMatrix,
+    ].join(',');
     if (!initial && key === this.viewKey) return;
     this.viewKey = key;
     const view = Object.freeze({
@@ -492,11 +508,12 @@ export class Map {
     return this.layerManager.remove(id);
   }
 
-  /** 以画布物理像素拾取自顶层向下的首个命中要素。 */
+  /** 以画布物理像素拾取。重叠三维网格按深度判断。 */
   pick(pixel: [number, number]): PickInfo | null {
     if (!this.viewport) return null;
     const layers = this.layerManager.visible(this.viewport.zoom);
     const masks = layers.filter((layer) => layer.maskTargets && layer.containsMaskPoint);
+    let hit: { layer: Layer; featureIndex: number; depth: number } | undefined;
     for (let i = layers.length - 1; i >= 0; i--) {
       const layer = layers[i];
       if (!layer.pickable) continue;
@@ -507,24 +524,33 @@ export class Map {
           continue;
         }
       }
+      const mesh = layer.pickDepth?.(pixel, this.viewport);
+      if (mesh !== undefined) {
+        if (mesh && (!hit || mesh.depth < hit.depth)) hit = { layer, ...mesh };
+        continue;
+      }
+      if (hit) continue;
       const featureIndex = layer.pick(pixel, this.viewport);
       if (featureIndex !== null) {
-        const featureId = layer.getFeatureId?.(featureIndex) ?? layer.data?.featureIds?.[featureIndex];
-        return {
-          layer,
-          featureIndex,
-          ...(featureId !== undefined && { featureId }),
-          x: pixel[0],
-          y: pixel[1],
-          properties: layer.getFeatureProperties
-            ? layer.getFeatureProperties(featureIndex)
-            : layer.data
-              ? getProperties(layer.data, featureIndex)
-              : null,
-        };
+        hit = { layer, featureIndex, depth: Infinity };
+        break;
       }
     }
-    return null;
+    if (!hit) return null;
+    const { layer, featureIndex } = hit;
+    const featureId = layer.getFeatureId?.(featureIndex) ?? layer.data?.featureIds?.[featureIndex];
+    return {
+      layer,
+      featureIndex,
+      ...(featureId !== undefined && { featureId }),
+      x: pixel[0],
+      y: pixel[1],
+      properties: layer.getFeatureProperties
+        ? layer.getFeatureProperties(featureIndex)
+        : layer.data
+          ? getProperties(layer.data, featureIndex)
+          : null,
+    };
   }
 
   destroy(): void {
