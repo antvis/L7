@@ -83,6 +83,29 @@ describe('StandaloneNavigation', () => {
     expect(send('click')).toBe(true);
   });
 
+  it('accumulates Shift-drags and clamps the globe center to the viewport edges', () => {
+    const { send, frame, provider } = setup({}, 'globe', 2);
+    provider.setCameraState({ globeOffset: [190, -145] });
+    send('pointerdown', { shiftKey: true });
+    send('pointermove', { clientX: 240, clientY: 125 });
+    frame();
+    expect(provider.getCameraState()).toEqual({ ...center, globeOffset: [200, -150] });
+
+    send('pointermove', { clientX: 230, clientY: 140 });
+    frame();
+    expect(provider.getCameraState()).toEqual({ ...center, globeOffset: [190, -135] });
+  });
+
+  it('ignores a queued globe drag if the projection changes before the frame', () => {
+    const { send, frame, provider } = setup({}, 'globe');
+    send('pointerdown', { shiftKey: true });
+    send('pointermove', { clientX: 240, clientY: 125 });
+    provider.setProjection('mercator');
+    frame();
+
+    expect(provider.getCameraState()).toEqual(center);
+  });
+
   it('rotates and tilts with a right drag', () => {
     const { send, frame, provider } = setup();
     send('pointerdown', { button: 2 });

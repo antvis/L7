@@ -22,6 +22,23 @@ describe('StandaloneCameraProvider', () => {
     expect(onChange.mock.calls).toEqual([[camera], [camera]]);
   });
 
+  it('isolates the globe offset from camera inputs and snapshots', () => {
+    const provider = new StandaloneCameraProvider(
+      { longitude: 0, latitude: 0, zoom: 0, pitch: 0, bearing: 0 }, 'globe',
+    );
+    const input: [number, number] = [30, -20];
+    const onChange = vi.fn();
+    provider.onCameraChange(onChange);
+
+    provider.setCameraState({ globeOffset: input });
+    const snapshot = provider.getCameraState().globeOffset as [number, number];
+    input[0] = 0;
+    snapshot[1] = 0;
+
+    expect(provider.getCameraState().globeOffset).toEqual([30, -20]);
+    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ globeOffset: [30, -20] }));
+  });
+
   it.each([-1, 1])('切到 Mercator 时限制极区中心纬度（方向 %i）', (sign) => {
     const camera = { longitude: 120, latitude: sign * 90, zoom: 4, bearing: 20, pitch: 10 };
     const provider = new StandaloneCameraProvider(camera, 'globe');

@@ -1,6 +1,6 @@
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { afterEach, beforeEach, describe, expect, it, test, vi } from 'vitest';
-import type { CameraProvider } from '../../src/basemap';
+import type { CameraProvider, StandaloneBasemap } from '../../src/basemap';
 import { WebGLRenderer } from '../../src/engine';
 import type { FeatureCollection } from '../../src/source';
 import { Map as L7Map } from '../../src/map';
@@ -85,7 +85,7 @@ describe('Map API', () => {
     vi.unstubAllGlobals();
   });
 
-  function createMap(provider: 'none' | CameraProvider = 'none') {
+  function createMap(provider: 'none' | CameraProvider | StandaloneBasemap = 'none') {
     map = new L7Map({
       container: container as unknown as HTMLElement,
       map: provider === 'none' ? { type: 'none', center: [0, 0], zoom: 2, interactive: false } : provider,
@@ -219,6 +219,29 @@ describe('Map API', () => {
     expect(host.remove).toHaveBeenCalledOnce();
     expect(map.removeComponent('toolbar')).toBe(false);
     await expect(map.updateComponent('toolbar', { visible: true })).rejects.toThrow('组件不存在');
+  });
+
+  it.each([
+    { initial: undefined, expected: [0, 0] },
+    { initial: [15, -10] as const, expected: [15, -10] },
+  ])('resets the globe offset to $expected', async ({ initial, expected }) => {
+    vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
+    const map = createMap({ type: 'globe', center: [0, 0], globeOffset: initial, interactive: false });
+    await map.addComponent({ id: 'toolbar', type: 'control', buttons: ['reset-view'] });
+    const [overlay] = container.children as TestElement[];
+    const [, host] = overlay.children as TestElement[];
+    const [toolbar] = host.children as TestElement[];
+    const [group] = toolbar.children as TestElement[];
+    const [reset] = group.children as TestElement[];
+
+    map.setCamera({ zoom: 4, globeOffset: [60, 20] });
+    expect(map.project([0, 0])).toEqual([260, 170]);
+    reset.dispatchEvent(new Event('click'));
+
+    expect(map.getCamera()).toMatchObject({ zoom: 0, globeOffset: expected });
+    const [x, y] = map.project([0, 0])!;
+    expect(x).toBeCloseTo(200 + expected[0]);
+    expect(y).toBeCloseTo(150 + expected[1]);
   });
 
   it('球面相机变化刷新弹窗，比例尺隐藏无法测量的范围', async () => {
