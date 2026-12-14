@@ -6,6 +6,9 @@ in vec2 a_pos;
 in float a_size;
 in vec4 a_color;
 out vec4 v_color;
+#ifdef POINT_ELEVATION
+in float a_elevation;
+#endif
 #ifdef POINT_STROKE
 in float a_stroke_width;
 in vec4 a_stroke_color;
@@ -14,7 +17,11 @@ out vec4 v_stroke_color;
 #endif
 ${PROJECT_GLSL}
 void main(void) {
+#ifdef POINT_ELEVATION
+  gl_Position = screenToNdc(projectToScreen(a_pos, a_elevation));
+#else
   gl_Position = screenToNdc(projectToScreen(a_pos));
+#endif
   gl_PointSize = a_size * u_dpr;
   v_color = a_color;
 #ifdef POINT_STROKE

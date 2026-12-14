@@ -64,6 +64,12 @@ export interface FeatureState {
   stroke?: ColorValue;
 }
 
+export interface MeshPick {
+  featureIndex: number;
+  /** 归一化裁剪深度，越小越近。 */
+  depth: number;
+}
+
 /** @deprecated 使用 BaseLayerOptions 或 PickableLayerOptions。 */
 export type CommonLayerOptions = PickableLayerOptions;
 
@@ -93,6 +99,8 @@ export interface Layer {
   containsMaskPoint?(pixel: [number, number], viewport: Viewport): boolean;
   /** 返回命中要素索引；未命中返回 null */
   pick(pixel: [number, number], viewport: Viewport): number | null;
+  /** 未命中返回 null，无深度拾取时返回 undefined。 */
+  pickDepth?(pixel: [number, number], viewport: Viewport): MeshPick | null | undefined;
   readonly collisionGroup?: string;
   getCollisionSymbols?(viewport: Viewport): CollisionSymbol[];
   applyCollisionSymbols?(visible: ReadonlyMap<number, number>, viewport: Viewport): void;

@@ -1,7 +1,7 @@
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { Model } from '@luma.gl/engine';
 import { describe, expect, it, vi } from 'vitest';
-import { WebMercatorViewport } from '../../../../src/engine';
+import { GlobeViewport, CartesianViewport, WebMercatorViewport } from '../../../../src/engine';
 import { PointCloudLayer } from '../../../../src/layer/point-cloud';
 
 describe('PointCloudLayer', () => {
@@ -40,4 +40,31 @@ describe('PointCloudLayer', () => {
       device.destroy();
     }
   });
+  it.each(['cartesian', 'globe', 'mercator'] as const)('picks the original point in the %s projection', async (projection) => {
+    const device = new NullDevice({});
+    const camera = { longitude: 0, latitude: 0, zoom: projection === 'cartesian' ? 0 : 17, bearing: 0, pitch: 0 };
+    const viewport = projection === 'cartesian' ? new CartesianViewport(camera, 640, 480, 1)
+      : projection === 'globe' ? new GlobeViewport(camera, 640, 480, 1)
+      : new WebMercatorViewport(camera, 640, 480, 1);
+    const layer = new PointCloudLayer({
+      coordinates: [0, 0],
+      data: { positions: [1000, 0, 0, 0, 0, 0] },
+      lod: true,
+      pointDiameter: 8,
+      pickable: true,
+    });
+    try {
+      await layer.build({ device, viewport, invalidate: vi.fn() });
+      expect(layer.pick(viewport.project([0, 0]), viewport)).toBeNull();
+      const pass = device.beginRenderPass({});
+      layer.draw(pass, viewport);
+      pass.end();
+      expect(layer.pick(viewport.project([0, 0]), viewport)).toBe(1);
+      expect(layer.pick([0, 0], viewport)).toBeNull();
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
 });

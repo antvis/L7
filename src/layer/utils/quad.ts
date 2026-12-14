@@ -117,7 +117,7 @@ void main(void) {
 }
 `;
 
-type QuadImage = HTMLImageElement | { width: number; height: number; pixels: Uint8Array };
+type QuadImage = HTMLImageElement | ImageBitmap | { width: number; height: number; pixels: Uint8Array };
 
 /** Bitmap、COG 和栅格瓦片共用同一套纹理网格。 */
 export function createImageQuadModel(

@@ -133,6 +133,19 @@ export const exampleCatalog = [
     },
   },
   {
+    id: 'globe-to-city', category: 'scene', size: [800, 500], background: '#101926',
+    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    attribution: 'Mapzen Terrain Tiles · Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community',
+    data: { sources: [
+      ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
+      ['Esri World Imagery', 'https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9'],
+    ], files: ['/example-data/world-tile.png'] },
+    copy: {
+      zh: ['从卫星地球飞到霞慕尼', '在独立地球和城市地图之间往返，观察卫星地形、贴地路线、空中弧线和区域叠加如何随投影平滑变化。'],
+      en: ['Fly from the globe to Chamonix', 'Fly between the satellite globe and the city map with elevation tiles, ground and aerial routes, and a valley overlay.'],
+    },
+  },
+  {
     id: 'hangzhou-terrain-route', category: 'scene', size: [800, 500], background: '#14251e',
     topic: { zh: '三维地图与地球', en: '3D maps and globes' },
     attribution: 'Mapzen Terrain Tiles · Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community',
@@ -168,6 +181,21 @@ export const exampleCatalog = [
     copy: {
       zh: ['加载 3D 模型', '在杭州 A Space 加载蚂蚁 GLB 模型，点击按钮切换跳舞和待机动作。'],
       en: ['Load a 3D model', 'Place the ant GLB at A Space in Hangzhou and use the buttons to switch between dance and idle animations.'],
+    },
+  },
+  {
+    id: 'scene-west-lake-watercolor', category: 'scene', size: [800, 500], background: '#f2f4eb',
+    requiresAMap: true,
+    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
+    data: {
+      sources: [
+        ['West Lake watercolor illustration', 'https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_837d3f7058c44f8d996efafcfaa00656.jpg'],
+        ['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary'],
+      ],
+    },
+    copy: {
+      zh: ['杭州西湖浏览图', '将西湖手绘水彩叠加在高德街道底图上，悬停查看按高德坐标标注的西湖十景与保俶塔。插画为近似配准，湖岸与道路不完全重合。'],
+      en: ['An illustrated guide to Hangzhou’s West Lake', 'Hover over the Ten Scenes of West Lake and Baochu Pagoda at their AMap locations. The watercolor illustration is aligned approximately to the street map.'],
     },
   },
   {

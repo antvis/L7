@@ -4,7 +4,7 @@ export { Map } from './map';
 export { tdtStyle } from './basemap';
 export { tableFromGeoJSON } from './source';
 
-export type { MapOptions } from './map';
+export type { MapOptions, MapViewState } from './map';
 
 export type {
   BuiltInControlButton,
@@ -32,8 +32,8 @@ export type {
   GoogleInstance,
 } from './basemap';
 export type { CameraProvider } from './basemap';
-export type { CameraState, GeographicProjection, Viewport } from './engine';
-export type { DataTable, FeatureCollection, Feature, FeatureId, Geometry, DataInput } from './source';
+export type { CameraFlightOptions, CameraState, GeographicProjection, Viewport } from './engine';
+export type { DataTable, FeatureCollection, Feature, FeatureId, Geometry, DataInput, TileCoordinates, TileLoader } from './source';
 export type {
   Layer,
   LayerContext,

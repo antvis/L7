@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { PolygonLayer } from '../../../../src/layer/polygon/polygon-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
+import { CartesianViewport } from '../../../../src/engine';
 import type { Viewport } from '../../../../src/engine/camera';
 
 vi.mock('../../../../src/layer/utils', async (importOriginal) => ({
@@ -86,6 +87,35 @@ describe('PolygonLayer', () => {
   it('提供 elevation 时自动开启 3D 挤出', () => {
     const layer = new PolygonLayer(data, { elevation: 80 });
     expect(layer).toMatchObject({ extruded: true, elevations: Float32Array.of(80, 80) });
+  });
+
+  it('重叠挤出面优先拾取近处，隐藏或移动视口后更新命中', async () => {
+    const overlapping = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [
+        { geometry: { type: 'Polygon', coordinates: [square(0, 0, 10)] }, properties: { height: 80 } },
+        { geometry: { type: 'Polygon', coordinates: [square(0, 0, 10)] }, properties: { height: 20 } },
+      ],
+    });
+    const device = new NullDevice({});
+    const camera = { longitude: 0, latitude: 0, zoom: 0, pitch: 0, bearing: 0 };
+    const viewport = new CartesianViewport(camera, 100, 100, 1);
+    const moved = new CartesianViewport({ ...camera, longitude: 20 }, 100, 100, 1);
+    const layer = new PolygonLayer(overlapping, { elevation: { field: 'height' } });
+
+    try {
+      await layer.build({ device, viewport, invalidate: vi.fn() });
+      const pixel = viewport.project([4, 5]);
+      expect(layer.pickDepth(pixel, viewport)).toMatchObject({ featureIndex: 0 });
+      layer.setFeatureStates(new Map([[0, { visible: false }]]));
+      expect(layer.pick(pixel, viewport)).toBe(1);
+      expect(layer.pick(pixel, moved)).toBeNull();
+      expect(layer.pick(moved.project([4, 5]), moved)).toBe(1);
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
+    expect(layer.pickDepth(viewport.project([4, 5]), viewport)).toBeUndefined();
   });
 
   it('为纹理填充和描边构建模型，隐藏要素时填充和描边都不可拾取', async () => {

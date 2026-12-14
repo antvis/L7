@@ -26,7 +26,7 @@ See the [vectors and labels guide](/documentation/layers/vector/).
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. `DataInput` with points. |
+| `data` | Required. `DataInput` with points. GeoJSON points accept an optional third coordinate for elevation, in meters in geographic views. Defaults to 0. |
 | `shape` | `circle`, `square`, or `diamond`. Defaults to `circle`. |
 | `radius` | Radius in CSS pixels. Defaults to 5. |
 | `fill` | Fill color. Defaults to `#3873d9`. |
@@ -48,7 +48,7 @@ await map.addLayer({
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. `LineString` or `MultiLineString`. |
+| `data` | Required. `LineString` or `MultiLineString`. GeoJSON vertices accept an optional third coordinate for elevation, in meters in geographic views. Defaults to 0. |
 | `strokeWidth` | Line width in CSS pixels. Defaults to 1. |
 | `stroke` | Line color. Defaults to `#1890ff`. |
 | `strokeDasharray` | Constant or per-feature `[dash length, gap length]` in CSS pixels. Both lengths must be finite and positive. Use `null` for a solid feature. Defaults to solid. |
@@ -73,16 +73,23 @@ await map.addLayer({
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. |
+| `data` | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. A third coordinate sets waypoint elevation in meters and defaults to 0. |
+| `arcHeight` | Midpoint lift above the linearly interpolated endpoint elevations, in meters. Defaults to 0. |
+| `arcHeightScale` | Relative height multiplier matching deck.gl `getHeight` in great-circle mode. Accepts a nonnegative number, field, or function. Takes precedence over `arcHeight`. Zero interpolates linearly between endpoint elevations. |
 | `strokeWidth` | Same as [`line`](#line). Defaults to 1 CSS pixel. |
 | `stroke` | Same as [`line`](#line). Defaults to `#1890ff`. |
 | `strokeDasharray` | Same as [`line`](#line). Defaults to a solid line. |
 | `strokeLinecap`, `strokeLinejoin` | Same as [`line`](#line). |
 
+Tilt the camera in Mercator to see the height. On the globe, the arc rises radially from the surface.
+
+With equal endpoint elevations, `arcHeightScale: 1` lifts the midpoint by half the great-circle distance. Both height modes work in Mercator and standalone Globe.
+
 ```typescript
 await map.addLayer({
   id: 'arc-example',
   type: 'arc',
+  arcHeightScale: 0.5,
   data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
 });
 ```
@@ -99,6 +106,8 @@ await map.addLayer({
 | `fillPatternUrl`, `fillPatternSize` | Image URL and optional repeat size `[width, height]` in CSS pixels for flat polygons. Defaults to the image dimensions. The pattern repeats in screen space and uses `fill` as a tint when supplied. |
 | `elevation` | Top elevation in meters. The base is fixed at `Z=0`. Defaults to 0. |
 | `extruded` | Whether to draw tops and walls. Enabled by default when `elevation` is specified. |
+
+Picking uses the roofs and walls of extruded polygons. In Globe, edges crossing the antimeridian follow the shorter longitude span, and holes are unwrapped together with the outer ring.
 
 ```typescript
 await map.addLayer({
@@ -307,7 +316,7 @@ await map.addLayer({
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. An XYZ URL template with `{z}`, `{x}`, and `{y}`, or an array of templates. |
+| `data` | Required. An XYZ URL template with `{z}`, `{x}`, and `{y}`, or an array of templates. Also accepts a loader returning `HTMLImageElement \| ImageBitmap \| null`. |
 | `minTileZoom` | Minimum tile level. Defaults to 0. Tiles are skipped below this level. |
 | `maxTileZoom` | Maximum tile level. Defaults to 20. Its tiles can stay visible as the map zooms further in. |
 | `maxCacheSize` | Tile cache size. Defaults to 128. |
@@ -320,13 +329,28 @@ await map.addLayer({
 });
 ```
 
+Use a custom loader to fetch and decode raster tiles. Forward the signal to `fetch()` and return `null` for missing tiles so L7 can use loaded parent tiles when available.
+
+```typescript
+await map.addLayer({
+  id: 'custom-raster',
+  type: 'raster-tile',
+  async data({ z, x, y }, signal) {
+    const response = await fetch(`/tiles/${z}/${x}/${y}.png`, { signal });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(response.statusText);
+    return createImageBitmap(await response.blob());
+  },
+});
+```
+
 ### `mvt`
 
 `MvtLayerConfig`
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. XYZ PBF URL template. |
+| `data` | Required. XYZ PBF URL template. Also accepts a loader returning `ArrayBuffer \| Uint8Array \| null`. |
 | `sourceLayer` | A source-layer name or array. Includes all by default. |
 | `minTileZoom` | Minimum tile level. Defaults to 0. |
 | `maxTileZoom` | Maximum tile level. Defaults to 20. |
@@ -344,6 +368,21 @@ await map.addLayer({
   data: '/tiles/{z}/{x}/{y}.pbf',
   sourceLayer: 'roads',
   lineStroke: '#45748b',
+});
+```
+
+A custom tile loader passed to `map.addLayer()` receives canonical XYZ coordinates and an `AbortSignal`. Forward the signal to tile requests. Return `null` for a missing tile. L7 caches that result and uses loaded ancestor imagery for raster tiles when available. JSON `LayerSpec` uses URL templates for `data`.
+
+```typescript
+await map.addLayer({
+  id: 'roads',
+  type: 'mvt',
+  async data({ z, x, y }, signal) {
+    const response = await fetch(`/tiles?z=${z}&x=${x}&y=${y}`, { signal });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(response.statusText);
+    return response.arrayBuffer();
+  },
 });
 ```
 
@@ -432,7 +471,7 @@ await map.addLayer({
 
 ### `terrain-tile`
 
-`TerrainTileLayerConfig` renders XYZ terrain meshes in a Web Mercator view.
+`TerrainTileLayerConfig` renders XYZ terrain meshes in the built-in Globe and Web Mercator views.
 
 | Field | Constraints and default |
 | --- | --- |
@@ -441,6 +480,12 @@ await map.addLayer({
 | `maxTileZoom` | Highest tile level supported by both sources. Defaults to 15. |
 | `elevationScale` | Elevation multiplier. Defaults to 1. |
 | `fill` | Color without imagery. Defaults to `#6c9f5d`. |
+| `depthWrite` | Defaults to `true`. Set to `false` to draw later layers over the terrain. |
+| `centerOnTerrain` | Defaults to `false`. Use the elevation of the rendered terrain at the camera center as the vertical reference. |
+
+After adding the layer, call `layer.setElevationScale(scale)` to change the elevation multiplier in place. Set it to 0 to keep the imagery flat.
+
+`layer.queryElevation([longitude, latitude])` returns the raw elevation in meters from the currently rendered mesh, or `null` when no rendered tile covers the position. It does not apply the multiplier or vertical reference, and it does not request tiles.
 
 ### `model`
 

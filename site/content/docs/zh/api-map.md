@@ -42,7 +42,10 @@ const map = new Map({
 | `ready`、`instance`、`getContainer`、`destroy` | [实例生命周期](#实例生命周期) |
 | `exportImage` | [导出地图](#导出地图) |
 | `getCamera`、`setCamera`、`getCenter`、`setCenter`、`getZoom`、`setZoom`、`getBearing`、`setBearing`、`getPitch`、`setPitch`、`fitBounds`、`project`、`unproject` | [相机和坐标](#相机和坐标) |
+| `flyTo` | [相机飞行](#flyto) |
 | `getProjection`、`setProjection` | [投影切换](#setprojection) |
+| `subscribeView` | [订阅视口变化](#subscribeview) |
+| `suspendGestures` | [暂时暂停手势](#suspendgestures) |
 | `addLayer`、`getLayer`、`updateLayer`、`setData`、`removeLayer`、`pick` | [图层 API](/api/layers/) |
 | `addComponent`、`getComponent`、`updateComponent`、`removeComponent` | [组件 API](/api/components/) |
 
@@ -115,6 +118,49 @@ console.log(png.type); // image/png
 ```typescript
 await map.ready;
 map.setProjection('globe');
+```
+
+### `flyTo`
+
+`map.flyTo(options: CameraFlightOptions): Promise<boolean>`
+
+在 L7 内置经纬度视图中按帧更新相机。指定 `projection` 可在 Globe 与 Mercator 之间平滑过渡，`zoom` 使用目标投影的级别。飞行结束返回 `true`，被新飞行、直接设置相机、手势或销毁打断时返回 `false`。`duration` 默认 1800 毫秒，设为 0 可立即到达。球面到平面的过渡在飞行后半段进行，适合飞入城市。
+
+```typescript
+await map.ready;
+await map.flyTo({ projection: 'mercator', longitude: 6.8694, latitude: 45.9237, zoom: 12 });
+```
+
+### `subscribeView`
+
+`map.subscribeView(listener: (view: MapViewState) => void): () => void`
+
+在 `await map.ready` 之后订阅。监听器立即收到当前视口，并在相机、投影、视口尺寸或 DPR 变化时收到更新。此时 `map.project()` 使用同一视口。
+
+`MapViewState` 包含 `camera`、`projection`、`width`、`height` 和 `dpr`。宽高以 CSS 像素计。调用返回的函数取消订阅。
+
+```typescript
+await map.ready;
+const unsubscribe = map.subscribeView(({ camera }) => {
+  console.log(camera.zoom);
+});
+map.setZoom(8);
+unsubscribe();
+```
+
+### `suspendGestures`
+
+`map.suspendGestures(): () => void`
+
+在 `await map.ready` 之后调用，可暂停 L7 独立地图的内置手势。每次调用都返回一个释放函数，全部释放后手势才会恢复。同一个释放函数可以重复调用。相机 API 仍可用，第三方底图的手势由对应 SDK 管理。
+
+```typescript
+const release = map.suspendGestures();
+try {
+  await editGeometry();
+} finally {
+  release();
+}
 ```
 
 ### `getProjection`

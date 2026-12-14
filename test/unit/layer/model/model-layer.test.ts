@@ -2,7 +2,7 @@ import { NullDevice } from '@luma.gl/core/test-utils';
 import { ModelNode } from '@luma.gl/engine';
 import { Matrix4 } from '@math.gl/core/matrix';
 import { describe, expect, it, vi } from 'vitest';
-import { WebMercatorViewport } from '../../../../src/engine';
+import { GlobeViewport, WebMercatorViewport } from '../../../../src/engine';
 import { ModelLayer } from '../../../../src/layer/model';
 import '../../../../src/loader/model';
 
@@ -148,6 +148,55 @@ describe('ModelLayer', () => {
     });
     expect(layer.id).toBe('model-layer');
     expect(layer.pickable).toBe(false);
+  });
+
+  it.each([
+    [{ coordinates: [0, 0, NaN] as [number, number, number] }, 'model.coordinates'],
+    [{ scale: [1, Infinity, 1] as [number, number, number] }, 'model.scale'],
+  ] as const)('rejects non-finite model placement %o', (placement, message) => {
+    expect(() => new ModelLayer({
+      data: { primitives: [{ positions: [0, 0, 0, 1, 0, 0, 0, 1, 0] }] },
+      coordinates: [0, 0],
+      ...placement,
+    })).toThrow(message);
+  });
+
+  it('picks a model at its globe anchor', async () => {
+    const device = new NullDevice({});
+    const coordinates: [number, number, number] = [35, 25, 300];
+    const view = new GlobeViewport({ longitude: 35, latitude: 25, zoom: 5, bearing: 0, pitch: 0 }, 640, 480);
+    const layer = new ModelLayer({
+      data: { primitives: [{ positions: [-1000, 0, -1000, 1000, 0, -1000, 0, 0, 1000] }] },
+      coordinates,
+      pickable: true,
+    });
+    try {
+      await layer.build({ device, viewport: view, invalidate: vi.fn() });
+      expect(layer.pick(view.project(coordinates), view)).toBe(0);
+      expect(layer.pick(view.project([36, 25]), view)).toBeNull();
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
+  it('picks a model using the transform of its rendered mesh bounds', async () => {
+    const device = new NullDevice({});
+    const view = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 15, bearing: 0, pitch: 0 }, 640, 480);
+    const layer = new ModelLayer({
+      data: { primitives: [{ positions: [-20, -20, 0, 20, -20, 0, 0, 20, 0] }] },
+      coordinates: [0, 0],
+      rotation: [-90, 0, 0],
+      pickable: true,
+    });
+    try {
+      await layer.build({ device, viewport: view, invalidate: vi.fn() });
+      expect(layer.pick(view.project([0, 0]), view)).toBe(0);
+      expect(layer.pick(view.project([0.005, 0]), view)).toBeNull();
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
   });
 
   it('按片段名循环播放并更新骨骼矩阵', async () => {

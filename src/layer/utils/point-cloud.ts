@@ -20,6 +20,7 @@ export interface PointCloudChunk {
   colors: Float32Array;
   center: [number, number, number];
   counts: [number, number, number];
+  indexes?: Uint32Array;
 }
 
 const CHUNK_SIZE_METERS = 200;
@@ -27,6 +28,7 @@ const CHUNK_SIZE_METERS = 200;
 function reorderChunk(
   source: PointCloudAttributes,
   indexes: number[],
+  keepIndexes: boolean,
 ): PointCloudChunk {
   const order = [
     ...indexes.filter((_, index) => index % 16 === 0),
@@ -54,12 +56,14 @@ function reorderChunk(
     colors,
     center,
     counts: [Math.ceil(order.length / 16), Math.ceil(order.length / 4), order.length],
+    ...(keepIndexes && { indexes: Uint32Array.from(order) }),
   };
 }
 
 export function buildPointCloudChunks(
   attributes: PointCloudAttributes,
   lod: boolean,
+  keepIndexes = false,
 ): PointCloudChunk[] {
   if (!lod || attributes.pointCount === 0) {
     return [{
@@ -78,7 +82,7 @@ export function buildPointCloudChunks(
     if (indexes) indexes.push(index);
     else groups.set(key, [index]);
   }
-  return [...groups.values()].map((indexes) => reorderChunk(attributes, indexes));
+  return [...groups.values()].map((indexes) => reorderChunk(attributes, indexes, keepIndexes));
 }
 
 export function selectPointCloudLod(
