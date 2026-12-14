@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SimpleViewport } from '../../../../src/engine/simple-viewport';
+import { CartesianViewport } from '../../../../src/engine/cartesian-viewport';
 import { WebMercatorViewport } from '../../../../src/engine/web-mercator';
 import type { Point } from '../../../../src/layer/utils/geometry';
 import {
@@ -33,7 +33,7 @@ describe('line stroke projection', () => {
 
 describe('stroke dashes and picking', () => {
   it('stores CSS lengths and continuous dash phases, resetting for each new path', () => {
-    const viewport = new SimpleViewport(camera, 800, 600, 2);
+    const viewport = new CartesianViewport(camera, 800, 600, 2);
     const distances = new Float32Array(8);
 
     updateDashDistances([[[[0, 0], [6, 0], [6, -8], [11, -8]], [[20, 0]], [[20, 0], [23, 0]]]], distances, [[5, 5]], viewport);
@@ -42,7 +42,7 @@ describe('stroke dashes and picking', () => {
   });
 
   it('does not restart the dash pattern when picking after a corner', () => {
-    const viewport = new SimpleViewport(camera, 800, 600, 2);
+    const viewport = new CartesianViewport(camera, 800, 600, 2);
     const path: Point[] = [[0, 0], [8, 0], [8, -12]];
 
     expect(hitsStrokePath(path, viewport.project([8, -1]), 4, viewport, [5, 5])).toBe(false);
@@ -50,7 +50,7 @@ describe('stroke dashes and picking', () => {
   });
 
   it('picks the outside of a solid join without extending beyond the stroke', () => {
-    const viewport = new SimpleViewport(camera, 800, 600, 1);
+    const viewport = new CartesianViewport(camera, 800, 600, 1);
     const path: Point[] = [[0, 0], [20, 0], [20, -20]];
 
     expect(hitsStrokePath(path, viewport.project([23, 3]), 8, viewport)).toBe(true);
@@ -60,7 +60,7 @@ describe('stroke dashes and picking', () => {
   it.each([
     ['butt', false, false], ['square', true, true], ['round', true, false],
   ] as const)('picks the visible shape of %s caps at both endpoints', (cap, center, corner) => {
-    const viewport = new SimpleViewport(camera, 800, 600, 2);
+    const viewport = new CartesianViewport(camera, 800, 600, 2);
     const path: Point[] = [[0, 0], [20, 0]];
     const pick = (point: Point) => hitsStrokePath(path, viewport.project(point), 8, viewport, undefined, cap);
 
@@ -74,7 +74,7 @@ describe('stroke dashes and picking', () => {
   it.each([
     ['bevel', false, false], ['round', true, false], ['miter', true, true],
   ] as const)('picks the visible shape of a %s corner', (join, inner, outer) => {
-    const viewport = new SimpleViewport(camera, 800, 600, 1);
+    const viewport = new CartesianViewport(camera, 800, 600, 1);
     const path: Point[] = [[0, 0], [20, 0], [20, -20]];
     const pick = (point: Point) => hitsStrokePath(path, viewport.project(point), 8, viewport, undefined, 'butt', join);
 
@@ -84,7 +84,7 @@ describe('stroke dashes and picking', () => {
   });
 
   it('does not expose endpoint caps where a closed path joins itself', () => {
-    const viewport = new SimpleViewport(camera, 800, 600, 1);
+    const viewport = new CartesianViewport(camera, 800, 600, 1);
     const path: Point[] = [[0, 0], [20, 0], [20, -20], [0, -20], [0, 0]];
     const pick = (point: Point) => hitsStrokePath(path, viewport.project(point), 8, viewport, undefined, 'square', 'bevel');
 
@@ -93,7 +93,7 @@ describe('stroke dashes and picking', () => {
   });
 
   it('skips duplicate vertices and rejects pixels beyond the interpolated visible depth', () => {
-    const view = new SimpleViewport(camera, 800, 600, 1);
+    const view = new CartesianViewport(camera, 800, 600, 1);
     const viewport = Object.assign(view, { projectDepth: ([x]: Point) => x / 10 });
     const path: Point[] = [[0, 0], [0, 0], [20, 0]];
 

@@ -67,6 +67,26 @@ describe('独立无底图视图', () => {
     expect(provider.createViewport!(400, 300, 1)).toBeInstanceOf(WebMercatorViewport);
     await expect(resolveBasemap(container, (() => ({})) as never)).rejects.toThrow('工厂返回值');
     await expect(resolveBasemap(container, { type: 'unknown' } as never)).rejects.toThrow('不支持的 map 输入');
+    await expect(resolveBasemap(container, { type: 'simple' } as never)).rejects.toThrow('不支持的 map 输入');
+  });
+
+  it('configures a local camera and clamps the center to maxBounds', async () => {
+    const { provider } = await resolveBasemap({} as HTMLElement, {
+      type: 'cartesian', center: [-300, 250], metersPerUnit: 0.02,
+      maxBounds: [[-200, -150], [350, 200]],
+    });
+
+    expect(provider.getCameraState()).toMatchObject({ longitude: -200, latitude: 200, zoom: 0 });
+    expect(provider.createViewport!(800, 600, 2)).toMatchObject({
+      projection: 'cartesian', metersPerUnit: 0.02, unitsPerMeter: 50,
+    });
+    provider.setCameraState!({ longitude: 500, latitude: -500, zoom: -3 });
+    expect(provider.getCameraState()).toMatchObject({ longitude: 350, latitude: -150, zoom: -3 });
+  });
+
+  it.each([0, -1, NaN, Infinity])('rejects an invalid metersPerUnit value %s', async (metersPerUnit) => {
+    await expect(resolveBasemap({} as HTMLElement, { type: 'cartesian', metersPerUnit }))
+      .rejects.toThrow('metersPerUnit');
   });
 
   it('globe 仅创建 L7 相机，默认缩放级别为 0', async () => {

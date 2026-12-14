@@ -36,7 +36,7 @@ describe('time-based and 3D picking', () => {
   }, 30_000);
 
   test('picks projected model bounds and the original index of a drawn cloud point', async () => {
-    const map = await runtime.openMap(runtime.page, { type: 'simple' });
+    const map = await runtime.openMap(runtime.page, { type: 'cartesian', metersPerUnit: 2 });
     const result = await map.evaluate(async (map) => {
       await map.addLayer({
         type: 'model', id: 'model', coordinates: [0, 0], pickable: true,
@@ -53,8 +53,12 @@ describe('time-based and 3D picking', () => {
         data: { positions: [30, 0, 0, 0, 0, 0] }, pointDiameter: 12, lod: true, pickable: true,
       });
       await map.exportImage();
-      return { model, outside, point: map.pick(center)?.featureIndex };
+      return {
+        model, outside,
+        point: map.pick(center)?.featureIndex,
+        east: map.pick(map.project([15, 0])!)?.featureIndex,
+      };
     });
-    expect(result).toEqual({ model: 'model', outside: null, point: 1 });
+    expect(result).toEqual({ model: 'model', outside: null, point: 1, east: 0 });
   }, 30_000);
 });

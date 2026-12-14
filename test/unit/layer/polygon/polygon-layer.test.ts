@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { PolygonLayer } from '../../../../src/layer/polygon/polygon-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
-import { SimpleViewport } from '../../../../src/engine';
+import { CartesianViewport } from '../../../../src/engine';
 import type { Viewport } from '../../../../src/engine/camera';
 
 vi.mock('../../../../src/layer/utils', async (importOriginal) => ({
@@ -99,8 +99,8 @@ describe('PolygonLayer', () => {
     });
     const device = new NullDevice({});
     const camera = { longitude: 0, latitude: 0, zoom: 0, pitch: 0, bearing: 0 };
-    const viewport = new SimpleViewport(camera, 100, 100, 1);
-    const moved = new SimpleViewport({ ...camera, longitude: 20 }, 100, 100, 1);
+    const viewport = new CartesianViewport(camera, 100, 100, 1);
+    const moved = new CartesianViewport({ ...camera, longitude: 20 }, 100, 100, 1);
     const layer = new PolygonLayer(overlapping, { elevation: { field: 'height' } });
 
     try {

@@ -1,7 +1,7 @@
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { Model } from '@luma.gl/engine';
 import { describe, expect, it, vi } from 'vitest';
-import { GlobeViewport, SimpleViewport, WebMercatorViewport } from '../../../../src/engine';
+import { GlobeViewport, CartesianViewport, WebMercatorViewport } from '../../../../src/engine';
 import { PointCloudLayer } from '../../../../src/layer/point-cloud';
 
 describe('PointCloudLayer', () => {
@@ -40,10 +40,10 @@ describe('PointCloudLayer', () => {
       device.destroy();
     }
   });
-  it.each(['simple', 'globe', 'mercator'] as const)('picks the original point in the %s projection', async (projection) => {
+  it.each(['cartesian', 'globe', 'mercator'] as const)('picks the original point in the %s projection', async (projection) => {
     const device = new NullDevice({});
-    const camera = { longitude: 0, latitude: 0, zoom: projection === 'simple' ? 0 : 17, bearing: 0, pitch: 0 };
-    const viewport = projection === 'simple' ? new SimpleViewport(camera, 640, 480, 1)
+    const camera = { longitude: 0, latitude: 0, zoom: projection === 'cartesian' ? 0 : 17, bearing: 0, pitch: 0 };
+    const viewport = projection === 'cartesian' ? new CartesianViewport(camera, 640, 480, 1)
       : projection === 'globe' ? new GlobeViewport(camera, 640, 480, 1)
       : new WebMercatorViewport(camera, 640, 480, 1);
     const layer = new PointCloudLayer({

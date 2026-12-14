@@ -17,14 +17,16 @@ export interface CameraFlightOptions extends Partial<CameraState> {
   duration?: number;
 }
 
-/** 视口：经纬度与屏幕像素的双向投影。width/height 为物理像素。 */
+/** 视口：地图坐标与屏幕像素的双向投影。width/height 为物理像素。 */
 export interface Viewport {
   readonly width: number;
   readonly height: number;
   /** 物理像素 / CSS 像素 */
   readonly dpr: number;
-  readonly projection?: 'simple' | 'globe';
-  project(lngLat: [number, number], elevation?: number): [number, number];
+  readonly projection?: 'cartesian' | 'globe';
+  /** 本地平面坐标中一个世界单位对应的米数。 */
+  readonly metersPerUnit?: number;
+  project(coordinates: [number, number], elevation?: number): [number, number];
   unproject(pixel: [number, number]): [number, number];
   /** 球面裁剪深度，大于 1 表示位于背面。 */
   projectDepth?(coordinates: [number, number], elevation?: number): number;

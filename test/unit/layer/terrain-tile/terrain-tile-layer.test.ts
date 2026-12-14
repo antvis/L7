@@ -1,7 +1,7 @@
 import { setImmediate } from 'node:timers/promises';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GlobeViewport, SimpleViewport, WebMercatorViewport } from '../../../../src/engine';
+import { GlobeViewport, CartesianViewport, WebMercatorViewport } from '../../../../src/engine';
 import { TerrainTileLayer } from '../../../../src/layer/terrain-tile';
 import { loadImage } from '../../../../src/layer/utils';
 
@@ -171,10 +171,10 @@ describe('TerrainTileLayer', () => {
       expect(loadImage).toHaveBeenCalledTimes(2);
       await vi.advanceTimersByTimeAsync(0);
       invalidate.mockClear();
-      const simple = new SimpleViewport({
+      const cartesian = new CartesianViewport({
         longitude: 7, latitude: 46, zoom: 1, bearing: 0, pitch: 0,
       }, 400, 300, 1);
-      layer.draw(pass, simple);
+      layer.draw(pass, cartesian);
       await vi.advanceTimersByTimeAsync(5000);
       expect(invalidate).not.toHaveBeenCalled();
     } finally {

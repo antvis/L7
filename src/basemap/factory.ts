@@ -58,9 +58,20 @@ export interface NoneBasemap extends StandaloneInteractionOptions {
   wrapLongitude?: boolean;
 }
 
-/** L7 内置视图。simple 使用平面坐标，globe 使用经纬度。 */
-export type StandaloneBasemap = NoneBasemap | (Omit<NoneBasemap, 'type' | 'wrapLongitude' | 'backgroundColor'> & {
-  type: 'simple' | 'globe';
+type LocalViewOptions = Omit<NoneBasemap, 'type' | 'wrapLongitude' | 'backgroundColor'>;
+
+/** 使用本地 [x, y] 坐标的正交视图。 */
+export interface CartesianBasemap extends LocalViewOptions {
+  type: 'cartesian';
+  /** 相机中心的允许范围，按 [minXY, maxXY] 排列。 */
+  maxBounds?: [[number, number], [number, number]];
+  /** 一个世界单位对应的米数。省略时使用本地单位。 */
+  metersPerUnit?: number;
+}
+
+/** L7 内置视图。 */
+export type StandaloneBasemap = NoneBasemap | CartesianBasemap | (LocalViewOptions & {
+  type: 'globe';
 });
 
 /** 受支持的外置底图 SDK 实例。 */
@@ -123,7 +134,7 @@ export async function resolveBasemap(
     }
     return wrapInstance(instance);
   }
-  if (map.type === 'none' || map.type === 'simple' || map.type === 'globe') {
+  if (map.type === 'none' || map.type === 'cartesian' || map.type === 'globe') {
     return {
       provider: new StandaloneCameraProvider({
         longitude: map.center?.[0] ?? DEFAULT_CAMERA.longitude,
@@ -131,7 +142,7 @@ export async function resolveBasemap(
         zoom: map.zoom ?? (map.type === 'none' ? DEFAULT_CAMERA.zoom : 0),
         bearing: map.bearing ?? 0,
         pitch: map.pitch ?? 0,
-      }, map.type, map.type === 'none' ? map.wrapLongitude : undefined),
+      }, map.type, map.type === 'none' ? map.wrapLongitude : undefined, map.type === 'cartesian' ? map : undefined),
       backgroundColor: map.type === 'none' ? map.backgroundColor : undefined,
       instance: null,
       ownsProvider: true,
@@ -139,6 +150,6 @@ export async function resolveBasemap(
     };
   }
   throw new Error(
-    "[l7] 不支持的 map 输入：需为底图工厂、底图实例、CameraProvider 或 none / simple / globe 配置",
+    "[l7] 不支持的 map 输入：需为底图工厂、底图实例、CameraProvider 或 none / cartesian / globe 配置",
   );
 }

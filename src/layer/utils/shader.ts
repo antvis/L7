@@ -31,7 +31,7 @@ vec3 mercatorPosition(vec2 pos, float elevation, float unitsPerMeter) {
 }
 
 vec3 worldPosition(vec2 pos, float elevation) {
-  if (u_projection == 1.0) return vec3(pos, elevation);
+  if (u_projection == 1.0) return vec3(pos, elevation * u_units_per_meter);
   if (u_projection == 2.0) return globeNormal(pos) * (1.0 + elevation * u_units_per_meter);
   return mercatorPosition(pos, elevation, u_units_per_meter);
 }
@@ -111,6 +111,6 @@ export function projectionUniforms(
     u_units_per_meter: vp.unitsPerMeter,
     u_viewport: [vp.width, vp.height],
     u_dpr: vp.dpr,
-    u_projection: vp.projection === 'globe' ? 2 : vp.projection === 'simple' ? 1 : 0,
+    u_projection: vp.projection === 'globe' ? 2 : vp.projection === 'cartesian' ? 1 : 0,
   };
 }

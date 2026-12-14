@@ -27,7 +27,7 @@ const map = new Map({
 | `map` 传入值 | 适用场景 | 配置与默认值 |
 | --- | --- | --- |
 | `{ type: 'none' }`，或省略 `map` | 不加载底图，只在 Web 墨卡托视图中绘制图层。`center` 是 `[经度, 纬度]`。 | `zoom` 默认 `3`，`wrapLongitude` 默认 `true`，[画布背景色 `backgroundColor`](/documentation/basemaps/#设置无底图背景色)默认透明。 |
-| `{ type: 'simple' }` | 楼层图等本地平面图。`center` 是 `[x, y]`。 | `zoom` 默认 `0`。 |
+| `{ type: 'cartesian' }` | 楼层图等本地平面图。`center` 是 `[x, y]`。 | `zoom` 默认 `0`。 |
 | `{ type: 'globe' }` | 三维地球。`center` 是 `[经度, 纬度]`。 | `zoom` 默认 `0`。 |
 | 工厂函数 `(container) => …` | 在 L7 提供的容器中创建外部底图。 | 在 SDK 构造函数中配置底图，同步或异步返回地图实例。 |
 | 已挂载的 SDK 地图实例 | 在已有底图上叠加 L7 图层。 | 通过 SDK 配置底图；L7 使用实例的容器。 |
@@ -165,7 +165,7 @@ try {
 
 ### `getProjection`
 
-`map.getProjection(): 'mercator' | 'globe' | 'simple'`
+`map.getProjection(): 'mercator' | 'globe' | 'cartesian'`
 
 读取 L7 图层当前使用的投影。见[球面和平面切换示例](/examples/camera-globe-cities/)。
 
@@ -178,7 +178,7 @@ console.log(map.getProjection()); // 初始的 none 视图输出 'mercator'
 
 `map.getCamera(): CameraState`
 
-读取 `longitude`、`latitude`、`zoom`、`bearing` 和 `pitch`。角度单位为度。`simple` 视图的 `longitude` 和 `latitude` 表示 X 和 Y。
+读取 `longitude`、`latitude`、`zoom`、`bearing` 和 `pitch`。角度单位为度。`cartesian` 视图的 `longitude` 和 `latitude` 表示 X 和 Y。
 
 ```typescript
 const camera = map.getCamera();
@@ -198,7 +198,7 @@ map.setCamera({ zoom: 13, pitch: 35 });
 
 `map.getCenter(): [number, number]`
 
-返回当前中心 `[经度, 纬度]`。`simple` 视图返回 `[x, y]`。
+返回当前中心 `[经度, 纬度]`。`cartesian` 视图返回 `[x, y]`。
 
 ```typescript
 const [longitude, latitude] = map.getCenter();
@@ -278,7 +278,7 @@ map.setPitch(45);
 
 `map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number }): void`
 
-`bounds` 为 `[[西, 南], [东, 北]]`，`simple` 视图使用 `[x, y]`。`padding` 为各边 CSS 像素留白，默认 0。重新计算中心和缩放，并将旋转、俯仰设为 0。
+`bounds` 为 `[[西, 南], [东, 北]]`，`cartesian` 视图使用 `[x, y]`。`padding` 为各边 CSS 像素留白，默认 0。重新计算中心和缩放，并将旋转、俯仰设为 0。
 
 ```typescript
 map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });

@@ -1,6 +1,7 @@
-import { GlobeViewport, SimpleViewport, WebMercatorViewport, type CameraFlightOptions, type CameraState, type GeographicProjection } from '../engine';
+import { GlobeViewport, CartesianViewport, WebMercatorViewport, type CameraFlightOptions, type CameraState, type GeographicProjection } from '../engine';
 import { flightCamera } from '../utils/camera';
 import type { CameraProvider } from './camera-provider';
+import type { CartesianBasemap, StandaloneBasemap } from './factory';
 
 export class StandaloneCameraProvider implements CameraProvider {
   private readonly listeners = new Set<(state: CameraState) => void>();
@@ -11,9 +12,15 @@ export class StandaloneCameraProvider implements CameraProvider {
 
   constructor(
     private state: CameraState,
-    private mode: 'none' | 'simple' | 'globe',
+    private mode: StandaloneBasemap['type'],
     private readonly wrapLongitude = true,
+    private readonly cartesian?: Pick<CartesianBasemap, 'metersPerUnit' | 'maxBounds'>,
   ) {
+    const metersPerUnit = cartesian?.metersPerUnit;
+    if (metersPerUnit !== undefined
+        && (!(metersPerUnit > 0) || !Number.isFinite(metersPerUnit) || !Number.isFinite(1 / metersPerUnit))) {
+      throw new Error('[l7] metersPerUnit 必须是正有限数');
+    }
     this.setCameraState(state);
   }
 
@@ -22,7 +29,7 @@ export class StandaloneCameraProvider implements CameraProvider {
   }
 
   setProjection(projection: GeographicProjection): void {
-    if (this.mode === 'simple') throw new Error('[l7] simple 视图使用平面 XY 坐标，无法切换地理投影');
+    if (this.mode === 'cartesian') throw new Error('[l7] cartesian 视图使用平面 XY 坐标，无法切换地理投影');
     const mode = projection === 'globe' ? 'globe' : 'none';
     if (mode === this.mode && !this.finishFlight) return;
     this.stopFlight();
@@ -39,7 +46,7 @@ export class StandaloneCameraProvider implements CameraProvider {
     { projection, duration = 1800, ...patch }: CameraFlightOptions,
     getSize: () => readonly [number, number, number],
   ): Promise<boolean> {
-    if (this.mode === 'simple') throw new Error('[l7] flyTo 仅支持 L7 内置经纬度视图');
+    if (this.mode === 'cartesian') throw new Error('[l7] flyTo 仅支持 L7 内置经纬度视图');
     this.stopFlight();
     const from = this.mode === 'globe' ? 'globe' : 'mercator';
     const to = projection ?? from;
@@ -89,7 +96,14 @@ export class StandaloneCameraProvider implements CameraProvider {
 
   private updateCamera(patch: Partial<CameraState>): void {
     const camera = { ...this.state, ...patch };
-    if (this.mode !== 'simple') {
+    if (this.mode === 'cartesian') {
+      const bounds = this.cartesian?.maxBounds;
+      if (bounds) {
+        const [[minX, minY], [maxX, maxY]] = bounds;
+        camera.longitude = Math.max(minX, Math.min(maxX, camera.longitude));
+        camera.latitude = Math.max(minY, Math.min(maxY, camera.latitude));
+      }
+    } else {
       const limit = this.mode === 'globe' ? 90 : 85.05112878;
       camera.latitude = Math.max(-limit, Math.min(limit, camera.latitude));
     }
@@ -103,8 +117,8 @@ export class StandaloneCameraProvider implements CameraProvider {
 
   createViewport(width: number, height: number, dpr: number, camera = this.state) {
     switch (this.mode) {
-      case 'simple':
-        return new SimpleViewport(camera, width, height, dpr);
+      case 'cartesian':
+        return new CartesianViewport(camera, width, height, dpr, this.cartesian?.metersPerUnit);
       case 'globe': {
         const morph = this.morph;
         const mercator = morph && new WebMercatorViewport(

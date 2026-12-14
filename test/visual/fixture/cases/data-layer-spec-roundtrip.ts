@@ -27,5 +27,5 @@ export function createCase(): VisualCase {
     },
   };
   const restored: TextLayerSpec = JSON.parse(JSON.stringify(spec));
-  return { camera, map: { ...camera, type: 'simple' }, layers: [restored] };
+  return { camera, map: { ...camera, type: 'cartesian' }, layers: [restored] };
 }

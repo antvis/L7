@@ -1,10 +1,10 @@
-import type { StandaloneBasemap } from '../../../../src';
+import type { CartesianBasemap } from '../../../../src';
 import type { VisualCase } from '../types';
 
 export function createCase(): VisualCase {
   const camera = { center: [10, -15] as [number, number], zoom: 0.3, pitch: 20, bearing: 18 };
   const map = {
-    type: 'simple',
+    type: 'cartesian',
     ...camera,
     interactive: true,
     dragPan: true,
@@ -14,7 +14,7 @@ export function createCase(): VisualCase {
     touchZoomRotate: true,
     touchPitch: false,
     cooperativeGestures: false,
-  } satisfies Required<Extract<StandaloneBasemap, { type: 'simple' | 'globe' }>>;
+  } satisfies CartesianBasemap;
   return {
     camera,
     map,

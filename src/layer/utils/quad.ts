@@ -49,13 +49,13 @@ export function boundsToCoordinates(bounds: BitmapBounds): QuadCoordinates {
     !validPoint(bounds.bottomRight) ||
     !validPoint(bounds.bottomLeft)
   ) {
-    throw new Error('[l7] bitmap.bounds 具名四角必须都是有限经纬度坐标');
+    throw new Error('[l7] bitmap.bounds 具名四角必须都是有限坐标');
   }
   return [bounds.topLeft, bounds.topRight, bounds.bottomRight, bounds.bottomLeft];
 }
 
 /**
- * 四角经纬度（左上、右上、右下、左下，deck.gl BitmapLayer 约定）
+ * 四角坐标（左上、右上、右下、左下，deck.gl BitmapLayer 约定）
  * → 两个三角形的顶点与 UV。WebGL 纹理上传后图片首行对应 v=0，
  * 故左上角取 (0,0)，图像正立。
  */

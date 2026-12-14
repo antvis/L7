@@ -96,8 +96,8 @@ export async function loadModelScene(
         0, 0, 0, 1,
       ]);
     } else {
-      const anchor = viewport.projection === 'simple'
-        ? [longitude, latitude, altitude]
+      const anchor = viewport.projection === 'cartesian'
+        ? [longitude, latitude, altitude * units]
         : [worldX, y, altitude * units];
       projection.translate(anchor);
     }
