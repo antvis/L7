@@ -16,7 +16,7 @@ map.fitBounds([[116.10, 39.67], [116.69, 40.21]], { padding: 24 });
 await map.addLayer({
   id: 'subway-lines',
   type: 'line',
-  data: 'https://gw.alipayobjects.com/os/basement_prod/0d2f0113-f48b-4db9-8adc-a3937243d5a3.json',
+  data: '/example-data/beijing-subway.geojson',
   strokeWidth: 1.5,
   strokeDasharray: [5, 5],
   stroke: {
