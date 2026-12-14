@@ -1,0 +1,70 @@
+site/content/examples.mjs
+  s_69df91ea5a4fd1::t_3c6b5081339661 187-200
+  s_69df91ea5a4fd1::t_7ed1bb46f4bb5f 186
+site/content/docs/en/layers.md
+  s_69df91ea5a4fd1::t_3c6b5081339661 13
+site/content/docs/zh/layers.md
+  s_69df91ea5a4fd1::t_3c6b5081339661 13
+src/layer/mvt/mvt-layer.ts
+  s_69df91ea5a4fd1::t_3c6b5081339661 3,30-31,51,56,67,129,131-143
+src/source/tile-source.ts
+  s_69df91ea5a4fd1::t_3c6b5081339661 1-10
+site/content/docs/zh/api-map.md
+  s_69df91ea5a4fd1::t_3c6b5081339661 47-48,134-164
+  s_69df91ea5a4fd1::t_be748164aee444 165
+site/content/docs/zh/api-layer-types.md
+  s_69df91ea5a4fd1::t_3c6b5081339661 319,332-346,353,374-388,484-488
+src/layer/utils/quad.ts
+  s_69df91ea5a4fd1::t_3c6b5081339661 120
+src/layer/raster-tile/raster-tile-layer.ts
+  s_69df91ea5a4fd1::t_3c6b5081339661 4,35-36,38-39,56,60,73-80,88,158,160-168,190
+src/runtime/standalone-navigation.ts
+  s_69df91ea5a4fd1::t_3c6b5081339661 14,53-60,64-69,74-81,89
+src/layer/factory.ts
+  s_69df91ea5a4fd1::t_3c6b5081339661 354,358,365
+site/content/docs/en/api-layer-types.md
+  s_69df91ea5a4fd1::t_3c6b5081339661 319,332-346,353,374-388,484-488
+site/demos/scene-west-lake-watercolor.js
+  s_69df91ea5a4fd1::t_3c6b5081339661 1-86
+site/content/docs/en/api-map.md
+  s_69df91ea5a4fd1::t_3c6b5081339661 47-48,134-164
+  s_69df91ea5a4fd1::t_46e417b7178b70 165
+src/index.ts
+  s_69df91ea5a4fd1::t_3c6b5081339661 7,35
+src/source/index.ts
+  s_69df91ea5a4fd1::t_3c6b5081339661 2
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_69df91ea5a4fd1::t_3c6b5081339661 12-39
+test/unit/layer/raster-tile/raster-tile-layer.test.ts
+  s_69df91ea5a4fd1::t_3c6b5081339661 90-122
+test/unit/map.test.ts
+  s_69df91ea5a4fd1::t_e4d19f9dee9662 300-314
+  s_69df91ea5a4fd1::t_3c6b5081339661 380-435
+test/visual/pixels.test.ts
+  s_69df91ea5a4fd1::t_3c6b5081339661 575,595,598-609,614,725-777,1326-1365
+  s_69df91ea5a4fd1::t_f0c6ad5efe183e 1366-1370
+src/map.ts
+  s_69df91ea5a4fd1::t_e4d19f9dee9662 455-459
+  s_69df91ea5a4fd1::t_3c6b5081339661 49-57,94-96,257-278,376,445,448-454,460-474,564-567
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fcbbe901247203570c2a9a0f48e462905381d820",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3c6b5081339661": 54,
+    "t_78bde757a8c267": 54,
+    "t_e4d19f9dee9662": 54
+  }
+}
