@@ -47,6 +47,9 @@ export class TerrainTileLayer implements Layer {
   private tileKey = '';
   private displayed: Tile[] = [];
   private elevationScale: number;
+  private viewport: WebMercatorViewport | null = null;
+  private referenceElevation = 0;
+  private renderedScale = 0;
   private selectionDirty = true;
   private context: LayerContext | null = null;
   private demContext: CanvasRenderingContext2D | null = null;
@@ -90,7 +93,8 @@ export class TerrainTileLayer implements Layer {
   draw(renderPass: RenderPass, viewport: Viewport): void {
     if (!this.context) return;
     const globe = viewport instanceof GlobeViewport ? viewport : undefined;
-    const mercator = viewport instanceof WebMercatorViewport ? viewport : globe?.mercator;
+    this.viewport = viewport instanceof WebMercatorViewport ? viewport : null;
+    const mercator = this.viewport ?? globe?.mercator;
     // The imagery has 256 px per tile, while the camera zoom uses a 512 px world.
     const maxZoom = this.options.maxTileZoom ?? 15;
     const tiles = globe ? visibleRasterTiles(globe, maxZoom)
@@ -122,6 +126,8 @@ export class TerrainTileLayer implements Layer {
     }
     const referenceElevation = mercator && this.options.centerOnTerrain && this.elevationScale !== 0
       ? this.elevationAtWorld(mercator.centerWorld[0], mercator.centerWorld[1]) ?? 0 : 0;
+    this.referenceElevation = referenceElevation;
+    this.renderedScale = this.elevationScale;
     const lighting = Math.min(1, Math.abs(this.elevationScale));
     const projection = mercator && this.options.centerOnTerrain && lighting > 0
       ? mercator.terrainViewProjectionMatrix() : mercator?.viewProjectionMatrix;
@@ -150,6 +156,16 @@ export class TerrainTileLayer implements Layer {
     return this.elevationAtWorld(x, y, true);
   }
 
+  /** CSS pixel coordinates of an anchor above the currently drawn terrain. */
+  projectOnTerrain(coordinates: [number, number], offset = 0): [number, number] | null {
+    if (!this.viewport) return null;
+    const height = this.queryElevation(coordinates);
+    if (height === null) return null;
+    const elevation = (height - this.referenceElevation) * this.renderedScale + offset;
+    const [x, y] = this.viewport.project(coordinates, elevation);
+    return [x / this.viewport.dpr, y / this.viewport.dpr];
+  }
+
   private elevationAtWorld(x: number, y: number, wrap = false): number | null {
     for (const tile of this.displayed) {
       const n = 2 ** tile.z;
@@ -167,6 +183,7 @@ export class TerrainTileLayer implements Layer {
   }
 
   destroy(): void {
+    this.viewport = null;
     this.context = null;
     this.demContext = null;
     this.uploadFrame?.destroy();

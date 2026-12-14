@@ -44,6 +44,8 @@ Supported SDKs include MapLibre GL, Mapbox GL, AMap, Baidu Maps, Tencent Maps, a
 | `getCamera`, `setCamera`, `getCenter`, `setCenter`, `getZoom`, `setZoom`, `getBearing`, `setBearing`, `getPitch`, `setPitch`, `fitBounds`, `project`, `unproject` | [Camera and coordinates](#camera-and-coordinates) |
 | `flyTo` | [Camera flight](#flyto) |
 | `getProjection`, `setProjection` | [Projection switching](#setprojection) |
+| `subscribeView` | [Observe view changes](#subscribeview) |
+| `suspendGestures` | [Temporarily pause gestures](#suspendgestures) |
 | `addLayer`, `getLayer`, `updateLayer`, `setData`, `removeLayer`, `pick` | [Layer API](/api/layers/) |
 | `addComponent`, `getComponent`, `updateComponent`, `removeComponent` | [Component API](/api/components/) |
 
@@ -127,6 +129,38 @@ Animates the camera in L7’s built-in geographic views. Set `projection` to tra
 ```typescript
 await map.ready;
 await map.flyTo({ projection: 'mercator', longitude: 6.8694, latitude: 45.9237, zoom: 12 });
+```
+
+### `subscribeView`
+
+`map.subscribeView(listener: (view: MapViewState) => void): () => void`
+
+Subscribe after `await map.ready`. The listener receives the current view immediately and receives updates when the camera, projection, viewport size, or DPR changes. Calls to `map.project()` use the same view.
+
+`MapViewState` includes `camera`, `projection`, `width`, `height`, and `dpr`. Width and height are in CSS pixels. Call the returned function to unsubscribe.
+
+```typescript
+await map.ready;
+const unsubscribe = map.subscribeView(({ camera }) => {
+  console.log(camera.zoom);
+});
+map.setZoom(8);
+unsubscribe();
+```
+
+### `suspendGestures`
+
+`map.suspendGestures(): () => void`
+
+Call after `await map.ready` to pause built-in gestures in standalone maps. Each call returns a release function. Gestures resume once all releases have been called. You can call the same release function more than once. Camera methods remain available. Third-party basemap SDKs manage their own gestures.
+
+```typescript
+const release = map.suspendGestures();
+try {
+  await editGeometry();
+} finally {
+  release();
+}
 ```
 
 ### `getProjection`

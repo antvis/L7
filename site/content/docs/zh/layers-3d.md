@@ -42,6 +42,8 @@ await map.addLayer({
 
 `terrain-tile` 在 L7 内置墨卡托和球面视图中按相机加载地形瓦片。`data` 接受 Terrarium PNG XYZ URL 模板，`image` 可使用同一 XYZ 网格的卫星影像模板。`maxTileZoom` 指两个数据源共同支持的最高瓦片层级，默认 15。参见[勃朗峰三维地形与卫星影像](/zh/examples/terrain-relief-texture/)。
 
+用 `layer.projectOnTerrain([longitude, latitude], offset)` 可以将地面位置投影为相对于地图容器的 CSS 像素，用于定位自定义 DOM 或 SVG 图层。偏移以米为单位，默认 0。投影跟随当前绘制的地形倍率和垂直基准。当前位置没有已绘制的高程时返回 `null`。杭州路书示例用此方法定位路线和播放标记。
+
 ## 模型与点云
 
 | `type` | 数据与定位 | 显示选项 |

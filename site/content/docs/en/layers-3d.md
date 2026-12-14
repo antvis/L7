@@ -42,6 +42,8 @@ await map.addLayer({
 
 `terrain-tile` loads tiles for the camera in L7's built-in Mercator and Globe views. Use a Terrarium PNG XYZ URL template for `data` and an optional satellite imagery template in the same XYZ grid for `image`. `maxTileZoom` defaults to 15 and is the highest tile level supported by both sources. See [Mont Blanc in 3D with satellite imagery](/examples/terrain-relief-texture/).
 
+Use `layer.projectOnTerrain([longitude, latitude], offset)` to position custom DOM or SVG overlays in CSS pixels relative to the map container. The optional offset adds meters above the rendered surface. The projection uses the rendered elevation scale and vertical reference and returns `null` when no rendered terrain covers the location. The Hangzhou roadbook uses it to position the route and playback marker.
+
 ## Models and point clouds
 
 | `type` | Input and location | Display options |

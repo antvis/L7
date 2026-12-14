@@ -1,7 +1,7 @@
 import type { RenderPass } from '@luma.gl/core';
 import { Model } from '@luma.gl/engine';
-import type { Viewport } from '../../engine';
-import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
+import type { RenderViewport, Viewport } from '../../engine';
+import type { PickableLayerOptions, Layer, LayerContext, PickInfo } from '../layer';
 import {
   buildPointCloudAttributes,
   buildPointCloudChunks,
@@ -12,12 +12,14 @@ import {
   PROJECT_GLSL,
   resolveLayerId,
   resolveOpacity,
+  resolvePickable,
   resolveVisible,
   selectPointCloudLod,
   type ColorValue,
   type PointCloudData,
   type PointCloudChunk,
 } from '../utils';
+import { pointCloudMatrix } from '../utils/point-cloud-picking';
 import { ResourceTracker } from '../utils/resource-tracker';
 
 const VERTEX = `#version 300 es
@@ -46,7 +48,7 @@ void main(void) {
 }
 `;
 
-export interface PointCloudOptions extends BaseLayerOptions {
+export interface PointCloudOptions extends PickableLayerOptions {
   /** 内存点云，或 PLY / LAS / LAZ URL。 */
   data: PointCloudData | string;
   /** 点云锚点 [longitude, latitude, altitudeMeters?]。 */
@@ -63,13 +65,17 @@ interface DrawableChunk {
   model: Model;
   center: PointCloudChunk['center'];
   counts: PointCloudChunk['counts'];
+  picking?: PointCloudChunk;
+  drawnCount: number;
 }
 
 /** 点云图层：默认单 buffer，启用 LOD 时按固定空间块绘制。 */
 export class PointCloudLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;
-  readonly pickable = false;
+  readonly pickable: boolean;
+  onHover?: (info: PickInfo | null) => void;
+  onClick?: (info: PickInfo) => void;
   private readonly anchor: [number, number, number];
   private readonly pointSize: number;
   private readonly input: PointCloudData | string;
@@ -82,6 +88,9 @@ export class PointCloudLayer implements Layer {
   constructor(options: PointCloudOptions) {
     this.id = resolveLayerId(options, 'point-cloud-layer');
     this.visible = resolveVisible(options);
+    this.pickable = resolvePickable(options);
+    this.onHover = options.onHover;
+    this.onClick = options.onClick;
     const [longitude, latitude, altitude = 0] = options.coordinates;
     if (![longitude, latitude, altitude].every(Number.isFinite)) {
       throw new Error('[l7] point-cloud.coordinates 必须是有限经纬度与高程');
@@ -106,7 +115,7 @@ export class PointCloudLayer implements Layer {
       this.opacity,
     );
     this.chunks.length = 0;
-    for (const [index, chunk] of buildPointCloudChunks(attributes, this.lod).entries()) {
+    for (const [index, chunk] of buildPointCloudChunks(attributes, this.lod, this.pickable).entries()) {
       if (chunk.counts[2] === 0) continue;
       const model = this.resources.add(new Model(device, {
         id: `${this.id}-${index}`,
@@ -128,7 +137,10 @@ export class PointCloudLayer implements Layer {
           depthCompare: 'less-equal',
         },
       }));
-      this.chunks.push({ model, center: chunk.center, counts: chunk.counts });
+      this.chunks.push({
+        model, center: chunk.center, counts: chunk.counts, drawnCount: 0,
+        picking: this.pickable ? chunk : undefined,
+      });
     }
   }
 
@@ -151,6 +163,7 @@ export class PointCloudLayer implements Layer {
     ) / 100;
     const diagonal = Math.hypot(viewport.width, viewport.height);
     for (const chunk of this.chunks) {
+      chunk.drawnCount = 0;
       const pixel = projectOffset(chunk.center);
       if (
         pixel[0] < -64 || pixel[0] > viewport.width + 64 ||
@@ -162,15 +175,43 @@ export class PointCloudLayer implements Layer {
       ) / diagonal;
       const model = chunk.model as Model & { props: { uniforms: Record<string, unknown> } };
       model.props.uniforms = uniforms;
-      model.setVertexCount(this.lod
+      chunk.drawnCount = this.lod
         ? selectPointCloudLod(chunk.counts, pixelsPerMeter, distanceRatio)
-        : chunk.counts[2]);
+        : chunk.counts[2];
+      model.setVertexCount(chunk.drawnCount);
       model.draw(renderPass);
     }
   }
 
-  pick(): number | null {
-    return null;
+  pick([pixelX, pixelY]: [number, number], viewport: Viewport): number | null {
+    if (!this.pickable) return null;
+    const m = pointCloudMatrix(this.anchor, viewport as RenderViewport);
+    const radiusSq = (this.pointSize * viewport.dpr / 2) ** 2;
+    let closest = 1;
+    let hit: number | null = null;
+    for (const { picking, drawnCount } of this.chunks) {
+      if (!picking) continue;
+      for (let index = 0; index < drawnCount; index++) {
+        if (picking.colors[index * 4 + 3] === 0) continue;
+        const x = picking.positions[index * 3];
+        const y = picking.positions[index * 3 + 1];
+        const z = picking.positions[index * 3 + 2];
+        const w = m[3] * x + m[7] * y + m[11] * z + m[15];
+        if (w <= 0) continue;
+        const depth = (m[2] * x + m[6] * y + m[10] * z + m[14]) / w;
+        if (depth < -1 || depth > closest) continue;
+        const ndcX = (m[0] * x + m[4] * y + m[8] * z + m[12]) / w;
+        const ndcY = (m[1] * x + m[5] * y + m[9] * z + m[13]) / w;
+        if (Math.abs(ndcX) > 1 || Math.abs(ndcY) > 1) continue;
+        const dx = pixelX - (ndcX + 1) * viewport.width / 2;
+        const dy = pixelY - (1 - ndcY) * viewport.height / 2;
+        if (dx * dx + dy * dy <= radiusSq) {
+          closest = depth;
+          hit = picking.indexes?.[index] ?? index;
+        }
+      }
+    }
+    return hit;
   }
 
   destroy(): void {

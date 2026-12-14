@@ -46,6 +46,15 @@ import { FrameScheduler, LayerManager, StandaloneNavigation } from './runtime';
 import type { FeatureId } from './source';
 import { cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, resolveContainer } from './utils';
 
+export interface MapViewState {
+  readonly camera: Readonly<CameraState>;
+  readonly projection: GeographicProjection | 'simple';
+  /** CSS pixels. */
+  readonly width: number;
+  readonly height: number;
+  readonly dpr: number;
+}
+
 export interface MapOptions {
   /**
    * 容器：id 或 DOM 元素。底图工厂 / 裸跑 / CameraProvider 形态必填；
@@ -82,6 +91,9 @@ export class Map {
   private viewport: RenderViewport | null = null;
   private globeSurface: GlobeSurface | null = null;
   private resizeObserver: ResizeObserver | null = null;
+  private navigation?: StandaloneNavigation;
+  private readonly viewListeners = new Set<(view: MapViewState) => void>();
+  private viewKey = '';
   private hovered: PickInfo | null = null;
   private destroyed = false;
   private dpr = 1;
@@ -242,6 +254,28 @@ export class Map {
     });
   }
 
+  /** Observe the current view and subsequent changes once the map is ready. */
+  subscribeView(listener: (view: MapViewState) => void): () => void {
+    const subscription = (view: MapViewState) => listener(view);
+    this.viewListeners.add(subscription);
+    const unsubscribe = () => {
+      this.viewListeners.delete(subscription);
+      if (this.viewListeners.size === 0) this.viewKey = '';
+    };
+    try {
+      this.notifyViewChange(subscription);
+    } catch (error) {
+      unsubscribe();
+      throw error;
+    }
+    return unsubscribe;
+  }
+
+  /** Pause built-in user gestures until the returned function is called. */
+  suspendGestures(): () => void {
+    return this.navigation?.suspend() ?? (() => {});
+  }
+
   setCamera(patch: Partial<CameraState>): void {
     const provider = this.provider;
     if (!provider) throw new Error('[l7] 相机尚不可用，请等待 map.ready');
@@ -339,10 +373,9 @@ export class Map {
     this.scheduler.renderNow();
     if (basemap.provider instanceof StandaloneCameraProvider && basemap.navigation
         && basemap.navigation.interactive !== false) {
-      const navigation = new StandaloneNavigation(
+      this.navigation = new StandaloneNavigation(
         this.container, this.canvas, basemap.provider, () => this.viewport, basemap.navigation,
       );
-      this.detach.push(() => navigation.destroy());
     }
     this.resizeObserver = new ResizeObserver(() => this.scheduler.renderNow());
     this.resizeObserver.observe(this.canvas);
@@ -409,11 +442,39 @@ export class Map {
       this.hovered = null;
       layer.onHover?.(null);
     }
+    this.notifyViewChange();
   };
+
+  private notifyViewChange(initial?: (view: MapViewState) => void): void {
+    if (this.viewListeners.size === 0) return;
+    const viewport = this.viewport;
+    if (!viewport || !this.provider) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
+    const camera = this.provider.getCameraState();
+    const { longitude, latitude, zoom, bearing, pitch } = camera;
+    const { width, height, dpr, projection = 'mercator' } = viewport;
+    const globe = viewport instanceof GlobeViewport ? viewport : undefined;
+    const key = [
+      width, height, dpr, projection, longitude, latitude, zoom, bearing, pitch,
+      globe?.mercatorWeight, globe?.mercator?.zoom, ...viewport.viewProjectionMatrix,
+    ].join(',');
+    if (!initial && key === this.viewKey) return;
+    this.viewKey = key;
+    const view = Object.freeze({
+      camera: Object.freeze({ ...camera }), projection, width: width / dpr, height: height / dpr, dpr,
+    });
+    if (initial) {
+      initial(view);
+      return;
+    }
+    for (const listener of [...this.viewListeners]) {
+      if (this.viewKey !== key) break;
+      if (this.viewListeners.has(listener)) listener(view);
+    }
+  }
 
   /** 添加图层：按调用顺序串行构建，返回图层实例并向调用者传播错误。 */
   addLayer(config: CogLayerConfig, display?: LayerDisplayOptions): Promise<Layer & Pick<CogLayer, 'queryPixel'>>;
-  addLayer(config: TerrainTileLayerConfig, display?: LayerDisplayOptions): Promise<Layer & Pick<TerrainTileLayer, 'setElevationScale' | 'queryElevation'>>;
+  addLayer(config: TerrainTileLayerConfig, display?: LayerDisplayOptions): Promise<Layer & Pick<TerrainTileLayer, 'setElevationScale' | 'queryElevation' | 'projectOnTerrain'>>;
   addLayer(layerOrConfig: Layer | LayerConfig, display?: LayerDisplayOptions): Promise<Layer>;
   addLayer(layerOrConfig: Layer | LayerConfig, display: LayerDisplayOptions = {}): Promise<Layer> {
     return this.layerManager.add(layerOrConfig, display);
@@ -500,6 +561,10 @@ export class Map {
     this.controlOverlay?.remove();
     this.controlOverlay = undefined;
     this.scheduler.destroy();
+    this.navigation?.destroy();
+    this.navigation = undefined;
+    this.viewListeners.clear();
+    this.viewKey = '';
     this.resizeObserver?.disconnect();
     for (const fn of this.detach) fn();
     this.detach.length = 0;

@@ -10,7 +10,7 @@ A layer draws one representation of a dataset. You can plot the same stops as in
 | Icons, text, and area masks | `icon`, `text`, `mask` | [Vector layers and labels](/documentation/layers/vector/) |
 | Density, cell statistics, and zoom-based clusters | `heatmap`, `grid`, `hexagon`, `cluster` | [Spatial aggregation](/documentation/layers/aggregation/) |
 | Images, raster and vector tiles, and satellite imagery | `bitmap`, `raster-tile`, `mvt`, `cog` | [Imagery and tiles](/documentation/layers/imagery/) |
-| Columns, terrain, models, and point clouds | `column`, `terrain`, `model`, `point-cloud` | [3D layers](/documentation/layers/3d/) |
+| Columns, terrain, models, and point clouds | `column`, `terrain`, `terrain-tile`, `model`, `point-cloud` | [3D layers](/documentation/layers/3d/) |
 | Timed paths and wind fields | `trips`, `wind` | [Trips and wind](/documentation/layers/animation/) |
 
 ## Add, update, and remove layers

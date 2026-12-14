@@ -1,7 +1,7 @@
 import type { Model } from '@luma.gl/engine';
 import type { Device, RenderPass, Texture } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
-import { TileSource } from '../../source';
+import { TileSource, type TileLoader } from '../../source';
 import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
   ancestorTile,
@@ -32,9 +32,11 @@ interface TilePlacement {
   source: Tile;
 }
 
+type RasterTileImage = HTMLImageElement | ImageBitmap;
+
 export interface RasterTileOptions extends BaseLayerOptions {
-  /** XYZ 瓦片 URL 模板（支持 {z}/{x}/{y} 占位），多模板轮询实现子域负载均衡 */
-  data: string | string[];
+  /** XYZ 瓦片 URL 模板、模板数组或自定义图像加载函数。 */
+  data: string | string[] | TileLoader<RasterTileImage>;
   /** 瓦片源最小层级，默认 0 */
   minTileZoom?: number;
   /** 瓦片源最大层级，默认 20 */
@@ -51,11 +53,11 @@ export class RasterTileLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;
   readonly pickable = false;
-  private readonly templates: string[];
+  private readonly tileData: RasterTileOptions['data'];
   private readonly minZoom: number;
   private readonly maxZoom: number;
   private readonly opacity: number;
-  private readonly source: TileSource<HTMLImageElement>;
+  private readonly source: TileSource<RasterTileImage | null>;
   /** 失败瓦片的下次可重试时间戳（限流源 429 退避） */
   private readonly retryAt = new Map<string, number>();
   private readonly retryTimers = new Map<string, ReturnType<typeof setTimeout>>();
@@ -68,17 +70,14 @@ export class RasterTileLayer implements Layer {
   constructor(options: RasterTileOptions) {
     this.id = resolveLayerId(options, 'raster-tile-layer');
     this.visible = resolveVisible(options);
-    this.templates = Array.isArray(options.data) ? options.data : [options.data];
-    if (
-      this.templates.length === 0 ||
-      this.templates.some(
-        (template) =>
-          typeof template !== 'string' ||
-          template.trim().length === 0 ||
-          !['{z}', '{x}', '{y}'].every((token) => template.includes(token)),
-      )
-    ) {
-      throw new Error('[l7] raster-tile.data 需要非空 XYZ URL 模板');
+    this.tileData = Array.isArray(options.data) ? [...options.data] : options.data;
+    if (typeof this.tileData !== 'function') {
+      const templates = Array.isArray(this.tileData) ? this.tileData : [this.tileData];
+      if (templates.length === 0 || templates.some((template) =>
+        typeof template !== 'string' || !['{z}', '{x}', '{y}'].every((token) => template.includes(token)),
+      )) {
+        throw new Error('[l7] raster-tile.data 需要非空 XYZ URL 模板或加载函数');
+      }
     }
     this.minZoom = options.minTileZoom ?? 0;
     this.maxZoom = options.maxTileZoom ?? 20;
@@ -86,6 +85,7 @@ export class RasterTileLayer implements Layer {
     this.opacity = resolveOpacity(options);
     this.source = new TileSource({
       maxCacheSize: options.maxCacheSize ?? 128,
+      cancelInvisibleRequests: typeof this.tileData === 'function',
       load: (id, signal) => this.loadTile(id, signal),
       invalidate: () => this.invalidate(),
       onError: (id, error) => this.onTileError(id, error),
@@ -155,9 +155,17 @@ export class RasterTileLayer implements Layer {
     this.invalidate = () => {};
   }
 
-  private async loadTile(id: string, signal: AbortSignal): Promise<HTMLImageElement> {
+  private async loadTile(id: string, signal: AbortSignal): Promise<RasterTileImage | null> {
     const tile = tileFromId(id);
-    const url = this.templates[(tile.x + tile.y) % this.templates.length]
+    const data = this.tileData;
+    const template = Array.isArray(data) ? data[(tile.x + tile.y) % data.length] : data;
+    if (typeof template === 'function') {
+      const image = await template(tile, signal);
+      signal.throwIfAborted();
+      this.retryAt.delete(id);
+      return image;
+    }
+    const url = template
       .replace('{z}', String(tile.z))
       .replace('{x}', String(tile.x))
       .replace('{y}', String(tile.y));
@@ -179,7 +187,7 @@ export class RasterTileLayer implements Layer {
   private loadedAncestor(tile: Tile, minLevel: number): Tile | undefined {
     for (let z = tile.z; z >= Math.min(minLevel, tile.z); z--) {
       const ancestor = ancestorTile(tile, z);
-      if (this.source.has(tileId(ancestor))) return ancestor;
+      if (this.source.get(tileId(ancestor))) return ancestor;
     }
   }
 

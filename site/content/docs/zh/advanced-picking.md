@@ -41,6 +41,8 @@ await map.addLayer({
 
 L7 按叠放顺序从顶层向下查找。`zIndex` 越大越先检查，同值时先检查后添加的图层。不可见、不可拾取或被遮罩裁掉的内容会跳过。点击空白处不会触发 `onClick`。试试[点击机场查看属性](/examples/pick-airport-click/)。
 
+轨迹图层按最近一次绘制的尾迹拾取。对 `model` 启用拾取时，命中依据是模型网格的包围盒，返回 `featureIndex: 0`。对 `point-cloud` 启用拾取时，返回当前绘制的命中点在输入数据中的原始索引。
+
 ## 手动拾取
 
 没有注册回调也可手动拾取。添加图层时设 `pickable: true`。由于 `map.project()` 返回 CSS 像素，传给 `map.pick()` 前要乘设备像素比。

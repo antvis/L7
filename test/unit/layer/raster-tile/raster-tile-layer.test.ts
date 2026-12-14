@@ -87,6 +87,39 @@ describe('RasterTileLayer', () => {
     }
   });
 
+  it('retains the parent texture after the custom loader resolves missing children', async () => {
+    const parent = { width: 1, height: 1, pixels: new Uint8Array([255, 0, 0, 255]) };
+    const load = vi.fn(async ({ z }: { z: number }) => z === 0 ? parent : null);
+    const layer = new RasterTileLayer({ data: load });
+    const device = new NullDevice({});
+    const textures = vi.spyOn(device, 'createTexture');
+    const camera = { longitude: 100, latitude: 35, zoom: 0, bearing: 0, pitch: 0 };
+    const world = new WebMercatorViewport(camera, 128, 128);
+    const zoomed = new WebMercatorViewport({ ...camera, zoom: 1 }, 128, 128);
+    const pass = device.beginRenderPass({});
+    try {
+      layer.build({ device, viewport: world, invalidate: vi.fn() });
+      layer.draw(pass, world);
+      await setImmediate();
+      layer.draw(pass, world);
+      expect(load).toHaveBeenCalledExactlyOnceWith({ z: 0, x: 0, y: 0 }, expect.any(AbortSignal));
+      expect(textures).toHaveBeenCalledOnce();
+
+      layer.draw(pass, zoomed);
+      await setImmediate();
+      expect(load.mock.calls.some(([tile]) => tile.z === 1)).toBe(true);
+      const requests = load.mock.calls.length;
+      layer.draw(pass, zoomed);
+      expect(load).toHaveBeenCalledTimes(requests);
+      expect(textures).toHaveBeenCalledOnce();
+      expect(textures.mock.results[0].value.destroyed).toBe(false);
+    } finally {
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
   it('销毁时取消瓦片请求，重建后重新加载', async () => {
     vi.stubGlobal('Image', MockImage);
     const layer = new RasterTileLayer({ data: 'https://a/{z}/{x}/{y}' });

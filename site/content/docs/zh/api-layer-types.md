@@ -316,7 +316,7 @@ await map.addLayer({
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。含 `{z}`、`{x}`、`{y}` 的 XYZ URL 模板或多模板数组。 |
+| `data` | 必填。含 `{z}`、`{x}`、`{y}` 的 XYZ URL 模板或多模板数组。也可传入返回 `HTMLImageElement \| ImageBitmap \| null` 的加载函数。 |
 | `minTileZoom` | 最低瓦片级别，默认 0。低于此级别时不加载。 |
 | `maxTileZoom` | 最高瓦片级别，默认 20。地图继续放大时可显示该级别的瓦片。 |
 | `maxCacheSize` | 缓存瓦片数，默认 128。 |
@@ -329,13 +329,28 @@ await map.addLayer({
 });
 ```
 
+自定义栅格瓦片加载函数可以请求并解码图片。将取消信号传给 `fetch()`，瓦片缺失时返回 `null`，L7 会尝试使用已加载的父瓦片。
+
+```typescript
+await map.addLayer({
+  id: 'custom-raster',
+  type: 'raster-tile',
+  async data({ z, x, y }, signal) {
+    const response = await fetch(`/tiles/${z}/${x}/${y}.png`, { signal });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(response.statusText);
+    return createImageBitmap(await response.blob());
+  },
+});
+```
+
 ### `mvt`
 
 `MvtLayerConfig`
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。XYZ PBF URL 模板。 |
+| `data` | 必填。XYZ PBF URL 模板。也可传入返回 `ArrayBuffer \| Uint8Array \| null` 的加载函数。 |
 | `sourceLayer` | 源图层名称或数组，默认包含全部。 |
 | `minTileZoom` | 最低瓦片级别，默认 0。 |
 | `maxTileZoom` | 最高瓦片级别，默认 20。 |
@@ -353,6 +368,21 @@ await map.addLayer({
   data: '/tiles/{z}/{x}/{y}.pbf',
   sourceLayer: 'roads',
   lineStroke: '#45748b',
+});
+```
+
+通过 `map.addLayer()` 传入自定义瓦片加载函数时，L7 会提供标准 XYZ 坐标和 `AbortSignal`。将信号传给网络请求。返回 `null` 表示瓦片缺失，L7 会缓存该结果，栅格瓦片会尝试使用已加载的父瓦片。通过 JSON `LayerSpec` 配置图层时，`data` 使用 URL 模板。
+
+```typescript
+await map.addLayer({
+  id: 'roads',
+  type: 'mvt',
+  async data({ z, x, y }, signal) {
+    const response = await fetch(`/tiles?z=${z}&x=${x}&y=${y}`, { signal });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(response.statusText);
+    return response.arrayBuffer();
+  },
 });
 ```
 
@@ -451,6 +481,11 @@ await map.addLayer({
 | `elevationScale` | 高程倍率，默认 1。 |
 | `fill` | 无影像时的颜色，默认 `#6c9f5d`。 |
 | `depthWrite` | 默认 `true`。设为 `false` 时，后绘制的图层可叠加在地形上。 |
+| `centerOnTerrain` | 默认 `false`。开启后用相机中心处已绘制地形的高程作为垂直基准。 |
+
+添加图层后，调用 `layer.setElevationScale(scale)` 可直接调整地形倍率。设为 0 时保留平面影像。
+
+`layer.queryElevation([longitude, latitude])` 查询当前已绘制网格的原始高程（米）。它不应用高程倍率或垂直基准，也不会发起瓦片请求。对应地形尚未绘制时返回 `null`。
 
 ### `model`
 

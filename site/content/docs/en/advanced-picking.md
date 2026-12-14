@@ -41,6 +41,8 @@ On layers that support picking, supplying `onClick` or `onHover` enables picking
 
 L7 searches from the top of the stack down. Higher `zIndex` values come first. Ties favor the layer added later. The search skips invisible, non-pickable, or masked features. Clicking empty space produces no `onClick` callback. Try [clicking an airport to inspect its attributes](/examples/pick-airport-click/).
 
+The trips layer picks the most recently rendered trail. When picking is enabled for `model`, a hit tests the mesh bounds and returns `featureIndex: 0`. For `point-cloud`, picking returns the original input index of a rendered point.
+
 ## Pick manually
 
 Set `pickable: true` when adding the layer to pick without callbacks. `map.project()` returns CSS pixels, so multiply by the device pixel ratio before passing the coordinates to `map.pick()`.
