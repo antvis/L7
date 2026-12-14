@@ -15,17 +15,37 @@ out vec3 v_world;
 out vec2 v_uv;
 #ifdef TERRAIN_TILE
 in vec2 a_slope;
+uniform vec2 u_tile_origin;
+uniform mat4 u_tile_matrix;
 out vec3 v_normal;
 #endif
 ${PROJECT_GLSL}
 void main(void) {
+  float elevation = (a_pos.z - u_reference_elevation) * u_elevation_scale;
 #ifdef TERRAIN_TILE
-  v_world = vec3(a_pos.xy, (a_pos.z - u_reference_elevation) * u_elevation_scale * u_units_per_meter);
-  v_normal = vec3(a_slope * u_elevation_scale * u_units_per_meter, 1.0);
+  if (u_projection == 2.0) {
+    vec2 world = a_pos.xy + u_tile_origin;
+    vec2 pos = vec2((world.x / 512.0 - 0.5) * 360.0, degrees(atan(sinh((world.y / 512.0 - 0.5) * 6.283185307179586))));
+    vec3 radial = globeNormal(pos);
+    vec3 east = vec3(-sin(radians(pos.x)), cos(radians(pos.x)), 0.0);
+    vec3 north = cross(radial, east);
+    float units = 512.0 * u_units_per_meter / (6.283185307179586 * cos(radians(pos.y)));
+    v_world = radial * (1.0 + a_pos.z * u_elevation_scale * u_units_per_meter);
+    v_normal = radial + (east * a_slope.x + north * a_slope.y) * units * u_elevation_scale;
+    gl_Position = u_view_projection * vec4(v_world, 1.0);
+    if (u_mercator_weight > 0.0) {
+      gl_Position = mixProjection(gl_Position, u_tile_matrix * vec4(a_pos.xy, elevation * u_mercator_units_per_meter, 1.0));
+      v_normal = mix(v_normal, vec3(a_slope * u_elevation_scale * u_mercator_units_per_meter, 1.0), u_mercator_weight);
+    }
+  } else {
+    v_world = vec3(a_pos.xy, elevation * u_units_per_meter);
+    v_normal = vec3(a_slope * u_elevation_scale * u_units_per_meter, 1.0);
+    gl_Position = u_tile_matrix * vec4(v_world, 1.0);
+  }
 #else
-  v_world = worldPosition(a_pos.xy, (a_pos.z - u_reference_elevation) * u_elevation_scale);
+  v_world = worldPosition(a_pos.xy, elevation);
+  gl_Position = projectPosition(a_pos.xy, elevation);
 #endif
-  gl_Position = u_view_projection * vec4(v_world, 1.0);
   v_uv = a_uv;
 }
 `;
@@ -67,6 +87,7 @@ export function createTerrainModel(
   id: string,
   mesh: TerrainMesh & { indices?: Uint16Array; slopes?: Float32Array },
   image?: HTMLImageElement | TerrainImageData,
+  depthWriteEnabled = true,
 ): Model {
   const header = `#version 300 es\n${mesh.slopes ? '#define TERRAIN_TILE\n' : ''}`;
   const texture = resources.add(device.createTexture({
@@ -95,7 +116,7 @@ export function createTerrainModel(
       ...(mesh.slopes && { a_slope: resources.add(device.createBuffer({ data: mesh.slopes })) }),
     },
     bindings: { u_image: texture },
-    parameters: { ...OVER_BLEND, depthWriteEnabled: true, depthCompare: 'less-equal' },
+    parameters: { ...OVER_BLEND, depthWriteEnabled, depthCompare: 'less-equal' },
   }));
 }
 
@@ -108,11 +129,12 @@ export function drawTerrainModel(
   hasImage: boolean,
   referenceElevation = 0,
   lighting = 1,
-  tileMatrix?: number[],
+  tile?: { origin: [number, number]; matrix?: number[] },
 ): void {
   (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
     ...projectionUniforms(viewport),
-    ...(tileMatrix && { u_view_projection: tileMatrix }),
+    ...(tile && { u_tile_origin: tile.origin }),
+    ...(tile?.matrix && { u_tile_matrix: tile.matrix }),
     u_elevation_scale: elevationScale,
     u_reference_elevation: referenceElevation,
     u_lighting: lighting,

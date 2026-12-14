@@ -1,8 +1,8 @@
 import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass, Texture } from '@luma.gl/core';
-import type { Viewport } from '../../engine';
+import type { RenderViewport, Viewport } from '../../engine';
 import { tableFromGeoJSON, type DataTable, type FeatureId } from '../../source';
-import type { FeatureState, FeatureStyleOptions, Layer, LayerContext, PickInfo } from '../layer';
+import type { FeatureState, FeatureStyleOptions, Layer, LayerContext, MeshPick, PickInfo } from '../layer';
 import {
   buildPolygonMesh,
   containsProjectedPolygon,
@@ -27,6 +27,8 @@ import { ResourceTracker } from '../utils/resource-tracker';
 import { FeatureStyles } from '../utils/feature-styles';
 import { LineLayer } from '../line';
 import type { ScreenPair } from '../utils/symbol-layout';
+import type { PolygonMesh } from '../utils/polygon';
+import { meshPickPoint, meshTriangleDepth, meshVertexClip } from '../utils/mesh-pick';
 
 const VERTEX = `#version 300 es
 in vec3 a_pos;
@@ -97,6 +99,8 @@ export class PolygonLayer implements Layer {
   private device: Device | null = null;
   private invalidate?: () => void;
   private globe = false;
+  private mesh?: Pick<PolygonMesh, 'positions' | 'featureIndexes'>;
+  private projectedMesh?: { viewport: Viewport; vertices: Float64Array };
   private model: Model | null = null;
 
   constructor(data: DataTable, options: PolygonOptions = {}) {
@@ -159,6 +163,8 @@ export class PolygonLayer implements Layer {
     this.model = null;
     this.globe = globe;
     const mesh = buildPolygonMesh(this.polygons, this.elevations, this.extruded, globe);
+    this.mesh = this.extruded ? { positions: mesh.positions, featureIndexes: mesh.featureIndexes } : undefined;
+    this.projectedMesh = undefined;
     if (mesh.positions.length === 0) return;
     const offsets = new Uint32Array(this.data.length + 1);
     for (const index of mesh.featureIndexes) offsets[index + 1]++;
@@ -204,6 +210,8 @@ export class PolygonLayer implements Layer {
 
   /** 屏幕空间偶奇规则：所有环统一计数，洞自动抵消。 */
   pick(pixel: [number, number], viewport: Viewport): number | null {
+    const hit = this.pickDepth(pixel, viewport);
+    if (hit !== undefined) return hit?.featureIndex ?? null;
     for (let f = 0; f < this.polygons.length; f++) {
       if (!this.styles.visibleAt(f)) continue;
       let inside = false;
@@ -213,6 +221,33 @@ export class PolygonLayer implements Layer {
       if (inside) return f;
     }
     return this.outline?.pick(pixel, viewport) ?? null;
+  }
+
+  pickDepth(pixel: Point, viewport: Viewport): MeshPick | null | undefined {
+    if (!this.mesh || !('viewProjectionMatrix' in viewport)) return undefined;
+    const { positions, featureIndexes } = this.mesh;
+    if (this.projectedMesh?.viewport !== viewport) {
+      const vertices = new Float64Array(featureIndexes.length * 4);
+      for (let index = 0; index < featureIndexes.length; index++) {
+        const offset = index * 3;
+        vertices.set(meshVertexClip(viewport as RenderViewport, [positions[offset], positions[offset + 1]], positions[offset + 2]), index * 4);
+      }
+      this.projectedMesh = { viewport, vertices };
+    }
+    const { vertices } = this.projectedMesh;
+    const point = meshPickPoint(pixel, viewport);
+    let index: number | null = null;
+    let depth = Infinity;
+    for (let triangle = featureIndexes.length - 3; triangle >= 0; triangle -= 3) {
+      const feature = featureIndexes[triangle];
+      if (!this.styles.visibleAt(feature)) continue;
+      const candidate = meshTriangleDepth(vertices, triangle * 4, point);
+      if (candidate < depth) {
+        depth = candidate;
+        index = feature;
+      }
+    }
+    return index === null ? null : { featureIndex: index, depth };
   }
 
   getFeatureId(index: number): FeatureId {
@@ -236,5 +271,7 @@ export class PolygonLayer implements Layer {
     this.device = null;
     this.invalidate = undefined;
     this.model = null;
+    this.mesh = undefined;
+    this.projectedMesh = undefined;
   }
 }

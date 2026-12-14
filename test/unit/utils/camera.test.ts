@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { GlobeViewport } from '../../../src/engine/globe-viewport';
 import { SimpleViewport } from '../../../src/engine/simple-viewport';
 import { WebMercatorViewport } from '../../../src/engine/web-mercator';
-import { cameraForBounds, centerForAnchor } from '../../../src/utils/camera';
+import { cameraForBounds, centerForAnchor, flightCamera } from '../../../src/utils/camera';
 
 const camera = { longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 };
 
@@ -60,4 +60,41 @@ describe('centerForAnchor', () => {
     const next = new SimpleViewport({ ...camera, ...adjusted }, 800, 600, 1);
     expect(next.project(viewport.unproject(from))).toEqual(to);
   });
+});
+
+describe('flightCamera', () => {
+  const target = { longitude: -170, latitude: 50, zoom: 12, bearing: 10, pitch: 40 };
+  const start = { ...camera, longitude: 170, latitude: 30, bearing: 350 };
+  const size = [800, 600, 2] as const;
+
+  it('takes the shortest path across the antimeridian and through north', () => {
+    const halfway = flightCamera(start, target, 'globe', 'mercator', 0.5, ...size);
+
+    expect(halfway.camera).toMatchObject({ longitude: 180, latitude: 40, bearing: 360, pitch: 20 });
+  });
+
+  it.each([
+    ['globe', 'mercator', [0, 0, 0, 0.5, 1]],
+    ['mercator', 'globe', [1, 0.5, 0, 0, 0]],
+  ] as const)('blends projection during the correct half of a %s to %s flight', (from, to, weights) => {
+    const samples = [0, 0.25, 0.5, 0.75, 1].map((progress) =>
+      flightCamera(start, target, from, to, progress, ...size),
+    );
+
+    expect(samples.map(({ mercatorWeight }) => mercatorWeight)).toEqual(weights);
+    const startZoom = from === 'globe' ? samples[0].camera.zoom : samples[0].mercatorZoom;
+    const endZoom = to === 'globe' ? samples[4].camera.zoom : samples[4].mercatorZoom;
+    expect(startZoom).toBeCloseTo(start.zoom);
+    expect(endZoom).toBeCloseTo(target.zoom);
+  });
+
+  it.each([['globe', 0], ['mercator', 1]] as const)(
+    'keeps a %s flight on the same projection',
+    (projection, weight) => {
+      const halfway = flightCamera(start, target, projection, projection, 0.5, ...size);
+
+      expect(halfway.camera.zoom).toBe(6);
+      expect(halfway.mercatorWeight).toBe(weight);
+    },
+  );
 });

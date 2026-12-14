@@ -1,6 +1,6 @@
 import type { RenderPass } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
-import { tableFromGeoJSON, TileSource, type DataTable } from '../../source';
+import { tableFromGeoJSON, TileSource, type DataTable, type TileLoader } from '../../source';
 import { getProperties } from '../../utils';
 import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import { LineLayer } from '../line';
@@ -29,8 +29,8 @@ interface ChildLayer {
 }
 
 export interface MvtOptions extends PickableLayerOptions {
-  /** XYZ MVT PBF URL 模板。 */
-  data: string;
+  /** XYZ MVT PBF URL template or a loader returning PBF bytes. */
+  data: string | TileLoader<ArrayBuffer | Uint8Array>;
   /** 只渲染指定 source-layer；默认渲染全部。 */
   sourceLayer?: string | string[];
   minTileZoom?: number;
@@ -50,7 +50,7 @@ export class MvtLayer implements Layer {
   readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
-  private readonly template: string;
+  private readonly tileData: MvtOptions['data'];
   private readonly sourceLayers?: string[];
   private readonly minZoom: number;
   private readonly maxZoom: number;
@@ -69,7 +69,7 @@ export class MvtLayer implements Layer {
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
-    this.template = options.data;
+    this.tileData = options.data;
     this.sourceLayers = options.sourceLayer
       ? Array.isArray(options.sourceLayer)
         ? options.sourceLayer
@@ -143,14 +143,19 @@ export class MvtLayer implements Layer {
 
   private async loadTile(id: string, signal: AbortSignal): Promise<MvtFeatureGroups> {
     const tile = tileFromId(id);
-    const url = this.template
-      .replace('{z}', String(tile.z))
-      .replace('{x}', String(tile.x))
-      .replace('{y}', String(tile.y));
-    const response = await fetch(url, { signal });
-    if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
-    const buffer = await response.arrayBuffer();
-    return decodeMvtTile(new Uint8Array(buffer), tile, this.sourceLayers);
+    const data = this.tileData;
+    let bytes: ArrayBuffer | Uint8Array | null;
+    if (typeof data === 'function') {
+      bytes = await data(tile, signal);
+    } else {
+      const url = data.replace('{z}', String(tile.z)).replace('{x}', String(tile.x)).replace('{y}', String(tile.y));
+      const response = await fetch(url, { signal });
+      if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+      bytes = await response.arrayBuffer();
+    }
+    signal.throwIfAborted();
+    if (bytes === null) return { points: [], lines: [], polygons: [] };
+    return decodeMvtTile(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes), tile, this.sourceLayers);
   }
 
   private selectTiles(tiles: Tile[]): Tile[] {

@@ -1,11 +1,11 @@
 import type { RenderPass } from '@luma.gl/core';
 import type { Viewport, RenderViewport } from '../../engine';
 import { parseColor } from '../../utils/color';
-import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
-import { resolveLayerId, resolveOpacity, resolveVisible, type ColorValue, type ModelData } from '../utils';
+import type { PickableLayerOptions, Layer, LayerContext, PickInfo } from '../layer';
+import { resolveLayerId, resolveOpacity, resolvePickable, resolveVisible, type ColorValue, type ModelData } from '../utils';
 import { loadModelScene, type ModelSceneOptions } from '../utils/model-scene';
 
-export interface ModelOptions extends BaseLayerOptions {
+export interface ModelOptions extends PickableLayerOptions {
   /** glTF/GLB URL，或直接三角网格。 */
   data: string | ModelData;
   /** 地理锚点 [longitude, latitude, altitudeMeters?]。 */
@@ -24,7 +24,9 @@ export interface ModelOptions extends BaseLayerOptions {
 export class ModelLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;
-  readonly pickable = false;
+  readonly pickable: boolean;
+  onHover?: (info: PickInfo | null) => void;
+  onClick?: (info: PickInfo) => void;
   private readonly input: ModelOptions['data'];
   private readonly placement: ModelSceneOptions;
   private scene: Awaited<ReturnType<typeof loadModelScene>> | null = null;
@@ -33,6 +35,9 @@ export class ModelLayer implements Layer {
   constructor(options: ModelOptions) {
     this.id = resolveLayerId(options, 'model-layer');
     this.visible = resolveVisible(options);
+    this.pickable = resolvePickable(options);
+    this.onHover = options.onHover;
+    this.onClick = options.onClick;
     this.input = options.data;
 
     const [longitude, latitude, altitude = 0] = options.coordinates;
@@ -66,8 +71,8 @@ export class ModelLayer implements Layer {
     if (this.placement.animation) this.invalidate();
   }
 
-  pick(): number | null {
-    return null;
+  pick(pixel: [number, number], viewport: Viewport): number | null {
+    return this.pickable && this.placement.color[3] > 0 && this.scene?.pick(pixel, viewport as RenderViewport) ? 0 : null;
   }
 
   destroy(): void {

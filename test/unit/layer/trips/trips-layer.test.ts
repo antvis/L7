@@ -41,7 +41,10 @@ describe('TripsLayer', () => {
       const globe = new GlobeViewport(camera, 640, 480, 1);
       layer.draw(pass, globe);
       expect(invalidate).toHaveBeenCalledTimes(4);
+      layer.setTime(5);
+      layer.draw(pass, globe);
       expect(layer.pick(globe.project([117, 40]), globe)).toBe(0);
+      expect(layer.pick(globe.project([118, 39]), globe)).toBeNull();
       expect(layer.pick(globe.project([117, 37]), globe)).toBeNull();
     } finally {
       pass.end();

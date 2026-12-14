@@ -23,8 +23,8 @@ export class SimpleViewport implements RenderViewport {
     this.inverse = this.viewProjectionMatrix.clone().invert();
   }
 
-  project(coordinates: [number, number]): [number, number] {
-    return projectToPixels(this.viewProjectionMatrix, [...coordinates, 0], this.width, this.height);
+  project(coordinates: [number, number], elevation = 0): [number, number] {
+    return projectToPixels(this.viewProjectionMatrix, [...coordinates, elevation], this.width, this.height);
   }
 
   unproject(pixel: [number, number]): [number, number] {

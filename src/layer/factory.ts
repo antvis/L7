@@ -253,9 +253,10 @@ export type LineLayerSpec = Omit<
 
 export type ArcLayerSpec = Omit<
   SerializableInteraction<ArcLayerConfig>,
-  'data' | 'strokeWidth' | 'stroke' | 'strokeDasharray' | 'featureId'
+  'data' | 'strokeWidth' | 'stroke' | 'strokeDasharray' | 'featureId' | 'arcHeightScale'
 > & {
   data: SerializableDataInput;
+  arcHeightScale?: SerializableAccessorValue<number>;
   strokeWidth?: SerializableAccessorValue<number>;
   stroke?: SerializableAccessorValue<ColorValue>;
   strokeDasharray?: SerializableAccessorValue<ScreenPair | null>;
@@ -350,16 +351,18 @@ export type MaskLayerSpec = Omit<MaskLayerConfig, 'data'> & {
   data: SerializableDataInput;
 };
 
-export type RasterTileLayerSpec = RasterTileLayerConfig;
+export type RasterTileLayerSpec = Omit<RasterTileLayerConfig, 'data'> & { data: string | string[] };
 
 export type MvtLayerSpec = Omit<
   SerializableInteraction<MvtLayerConfig>,
+  | 'data'
   | 'pointRadius'
   | 'pointFill'
   | 'lineStrokeWidth'
   | 'lineStroke'
   | 'polygonFill'
 > & {
+  data: string;
   pointRadius?: SerializableAccessorValue<number>;
   pointFill?: SerializableAccessorValue<ColorValue>;
   lineStrokeWidth?: SerializableAccessorValue<number>;
@@ -404,7 +407,7 @@ export type TerrainLayerSpec = Omit<TerrainLayerConfig, 'data' | 'image'> & {
 
 export type TerrainTileLayerSpec = TerrainTileLayerConfig;
 
-export type ModelLayerSpec = Omit<ModelLayerConfig, 'data'> & {
+export type ModelLayerSpec = Omit<ModelLayerConfig, 'data' | 'onClick' | 'onHover'> & {
   data: string;
 };
 
@@ -413,7 +416,7 @@ export type SerializablePointCloudData = Omit<PointCloudData, 'positions' | 'col
   colors?: number[];
 };
 
-export type PointCloudLayerSpec = Omit<PointCloudLayerConfig, 'data'> & {
+export type PointCloudLayerSpec = Omit<PointCloudLayerConfig, 'data' | 'onClick' | 'onHover'> & {
   data: string | SerializablePointCloudData;
 };
 

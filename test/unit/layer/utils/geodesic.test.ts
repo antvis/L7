@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { densifyArc, densifyPath, sampleGlobeSegment } from '../../../../src/layer/utils/geodesic';
+import { densifyArc, densifyPath, elevateArcPath, sampleGlobeSegment, scaleArcPath } from '../../../../src/layer/utils/geodesic';
 import type { Point } from '../../../../src/layer/utils/geometry';
 
 describe('大圆插值 densifyArc', () => {
@@ -53,5 +53,52 @@ describe('path sampling', () => {
     sampleGlobeSegment([10, 20], [16, 20], (point, t) => samples.push([point, t]));
 
     expect(samples).toEqual([[[10, 20], 0], [[12, 20], 1 / 3], [[14, 20], 2 / 3]]);
+  });
+});
+
+describe('arc paths', () => {
+  it('uses the requested arc height between each pair of waypoints', () => {
+    const path = elevateArcPath([[170, 10], [-170, 10], [-165, 15]], 2000);
+    const elevations = path.map((position) => position[2] ?? 0);
+
+    expect(elevations.filter((height) => height === 0)).toHaveLength(3);
+    expect(elevations.filter((height) => height === 2000)).toHaveLength(2);
+    expect(path[8][0]).toBeCloseTo(180);
+    expect(path.at(-1)).toEqual([-165, 15]);
+  });
+
+  it('matches deck.gl v9.4 distances and sampled profiles at equal endpoint heights', () => {
+    const short = scaleArcPath([[0, 0], [2, 0]], 1);
+    const long = scaleArcPath([[0, 0], [20, 0]], 1);
+    const dateLine = scaleArcPath([[170, 0], [-170, 0]], 1);
+    const fraction = 13 / 49;
+    const t = fraction ** 2 * (3 - 2 * fraction);
+    const distance = 20 * Math.PI / 180 * 6_370_972;
+    const expectedHeight = distance * Math.sqrt(t * (1 - t));
+
+    expect(long).toHaveLength(50);
+    expect(long[13][0]).toBeCloseTo(20 * t);
+    expect(long[13][2]).toBeCloseTo(expectedHeight);
+    expect(short[13][2]).toBeCloseTo(expectedHeight / 10);
+    expect(dateLine[13][2]).toBeCloseTo(expectedHeight);
+    expect(dateLine[13][0]).toBeCloseTo(170 + 20 * t);
+    expect(dateLine[36][0]).toBeCloseTo(-170 - 20 * t);
+  });
+
+  it('matches deck.gl at unequal heights in both directions and interpolates linearly at zero scale', () => {
+    const low: [number, number, number] = [0, 0, 400];
+    const high: [number, number, number] = [0.01, 0, 1600];
+    const ascending = scaleArcPath([low, high], 0.8);
+    const descending = scaleArcPath([high, low], 0.8);
+    const fraction = 19 / 49;
+    const t = fraction ** 2 * (3 - 2 * fraction);
+    const dh = 0.8 * 0.01 * Math.PI / 180 * 6_370_972;
+    const expected = 400 + dh * Math.sqrt(t * (1 + (1200 / dh) ** 2 - t));
+
+    expect(ascending[0]).toEqual(low);
+    expect(ascending.at(-1)).toEqual(high);
+    expect(ascending[19][2]).toBeCloseTo(expected);
+    expect(descending[30][2]).toBeCloseTo(expected);
+    expect(scaleArcPath([low, high], 0)[19][2]).toBeCloseTo(400 + 1200 * t);
   });
 });
