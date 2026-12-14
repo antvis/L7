@@ -360,6 +360,21 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'arc-global-flights', category: 'data', size: [800, 480], background: '#0a1026',
+    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    data: {
+      sources: [
+        ['OpenFlights routes and airports', 'https://openflights.org/data.html'],
+        ['NPP-VIIRS-like nighttime light data (Version 2)', 'https://doi.org/10.7910/DVN/YGIVCD'],
+      ],
+      files: ['/example-data/global-flights.json', '/example-data/night-lights-2024.png'],
+    },
+    copy: {
+      zh: ['全球航线夜光图', '在夜光地球上绘制 600 条最繁忙航线与 24 个枢纽机场。'],
+      en: ['Global flights on night lights', 'Draw the 600 busiest routes and 24 hub airports over the night-lights globe.'],
+    },
+  },
+  {
     id: 'raster-ndvi', category: 'data', size: [800, 480], background: '#182623',
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     requiresAMap: true,
