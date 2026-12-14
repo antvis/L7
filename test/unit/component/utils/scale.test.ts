@@ -39,13 +39,13 @@ describe('scale measurement', () => {
   });
 
   it('measures geographic distances at the viewport center', () => {
-    const equator = measureScale(new WebMercatorViewport({ ...camera, zoom: 10 }, 800, 600, 2, 1), 100, 'metric')!;
-    const highLatitude = measureScale(new WebMercatorViewport({ ...camera, latitude: 60, zoom: 10 }, 800, 600, 2, 1), 100, 'metric')!;
+    const equator = measureScale(new WebMercatorViewport({ ...camera, zoom: 10 }, 800, 600, 2), 100, 'metric')!;
+    const highLatitude = measureScale(new WebMercatorViewport({ ...camera, latitude: 60, zoom: 10 }, 800, 600, 2), 100, 'metric')!;
     expect(equator.label).toBe('5 km');
     expect(highLatitude.label).toBe('2 km');
     expect(equator.length).toBeGreaterThan(0);
     expect(equator.length).toBeLessThanOrEqual(100);
-    expect(measureScale(new GlobeViewport(camera, 800, 600, 2, 1), 100, 'imperial')?.label).toMatch(/mi$/);
+    expect(measureScale(new GlobeViewport(camera, 800, 600, 2), 100, 'imperial')?.label).toMatch(/mi$/);
   });
 
   it('hides the scale for unusable lengths or projections', () => {
