@@ -458,7 +458,7 @@ export class Map {
 
   /** 添加图层：按调用顺序串行构建，返回图层实例并向调用者传播错误。 */
   addLayer(config: CogLayerConfig, display?: LayerDisplayOptions): Promise<Layer & Pick<CogLayer, 'queryPixel'>>;
-  addLayer(config: TerrainTileLayerConfig, display?: LayerDisplayOptions): Promise<Layer & Pick<TerrainTileLayer, 'setElevationScale' | 'queryElevation'>>;
+  addLayer(config: TerrainTileLayerConfig, display?: LayerDisplayOptions): Promise<Layer & Pick<TerrainTileLayer, 'setElevationScale' | 'queryElevation' | 'projectOnTerrain'>>;
   addLayer(layerOrConfig: Layer | LayerConfig, display?: LayerDisplayOptions): Promise<Layer>;
   addLayer(layerOrConfig: Layer | LayerConfig, display: LayerDisplayOptions = {}): Promise<Layer> {
     return this.layerManager.add(layerOrConfig, display);

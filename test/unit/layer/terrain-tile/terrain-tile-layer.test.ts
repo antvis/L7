@@ -17,16 +17,20 @@ describe('TerrainTileLayer', () => {
     vi.resetAllMocks();
   });
 
-  it.each([false, true])('loads, draws and queries a Terrarium tile with imagery set to %s', async (withImagery) => {
+  it.each([
+    { withImagery: false, centerOnTerrain: false },
+    { withImagery: true, centerOnTerrain: true },
+  ])('loads, draws, queries and projects a Terrarium tile ($withImagery, $centerOnTerrain)', async ({ withImagery, centerOnTerrain }) => {
     const device = new NullDevice({});
     const layer = new TerrainTileLayer({
       data: '/dem/{z}/{x}/{y}.png',
       image: withImagery ? '/imagery/{z}/{y}/{x}.png' : undefined,
-      centerOnTerrain: true,
+      centerOnTerrain,
+      elevationScale: 2,
       maxTileZoom: 0,
     });
     const camera = { longitude: 7, latitude: 46, zoom: 1, bearing: 0, pitch: 30 };
-    const view = new WebMercatorViewport(camera, 400, 300);
+    const view = new WebMercatorViewport(camera, 400, 300, 2);
     const dem = { width: 2, height: 2, naturalWidth: 2, naturalHeight: 2 } as HTMLImageElement;
     const pixels = new Uint8ClampedArray([128, 42, 0, 255, 128, 42, 0, 255, 128, 42, 0, 255, 128, 42, 0, 255]);
     const canvasContext = {
@@ -48,6 +52,7 @@ describe('TerrainTileLayer', () => {
       layer.build({ device, viewport: view, invalidate });
       layer.draw(pass, view);
       expect(layer.queryElevation([7, 46])).toBeNull();
+      expect(layer.projectOnTerrain([7, 46])).toBeNull();
       await setImmediate();
       expect(vi.mocked(loadImage).mock.calls.map(([url]) => url)).toEqual(
         withImagery ? ['/dem/0/0/0.png', '/imagery/0/0/0.png'] : ['/dem/0/0/0.png'],
@@ -60,17 +65,21 @@ describe('TerrainTileLayer', () => {
       layer.draw(pass, view);
       expect(layer.queryElevation([7, 46])).toBeCloseTo(42);
       expect(layer.queryElevation([367, 46])).toBeCloseTo(42);
+      const raised = view.project([7, 46], centerOnTerrain ? 3 : 87).map((pixel) => pixel / view.dpr);
+      expect(layer.projectOnTerrain([7, 46], 3)).toEqual(raised);
       invalidate.mockClear();
       layer.setElevationScale(0);
       layer.draw(pass, view);
       layer.setElevationScale(0);
       expect(invalidate).toHaveBeenCalledOnce();
       expect(layer.queryElevation([7, 46])).toBeCloseTo(42);
+      expect(layer.projectOnTerrain([7, 46])).toEqual(view.project([7, 46]).map((pixel) => pixel / view.dpr));
       expect(layer.pick()).toBeNull();
 
       const requests = vi.mocked(loadImage).mock.calls.length;
       layer.draw(pass, new GlobeViewport(camera, 400, 300, 1));
       expect(loadImage).toHaveBeenCalledTimes(requests);
+      expect(layer.projectOnTerrain([7, 46])).toBeNull();
       layer.draw(pass, view);
       expect(layer.queryElevation([7, 46])).toBeCloseTo(42);
     } finally {
@@ -79,6 +88,7 @@ describe('TerrainTileLayer', () => {
       device.destroy();
     }
     expect(layer.queryElevation([7, 46])).toBeNull();
+    expect(layer.projectOnTerrain([7, 46])).toBeNull();
   });
 
   it('aborts both requests when a terrain tile is removed mid-load', async () => {
