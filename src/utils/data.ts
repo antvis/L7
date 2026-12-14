@@ -26,9 +26,9 @@ export function getProperties(
     if (value === null || value === undefined) continue;
     if (field.type instanceof Struct && field.name === 'properties') {
       for (const [k, v] of Object.entries(value)) {
-        if (v !== null && v !== '') out[k] = v;
+        if (k !== '__proto__' && v !== null && v !== '') out[k] = v;
       }
-    } else {
+    } else if (field.name !== '__proto__') {
       out[field.name] = value;
     }
   }

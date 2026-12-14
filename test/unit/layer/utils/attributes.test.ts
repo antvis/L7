@@ -86,6 +86,46 @@ describe('data-driven scales', () => {
     })).toEqual([0, 7, 7]);
   });
 
+  it('blocks inherited properties and __proto__ paths while allowing own constructor and prototype data fields', () => {
+    const inherited = Object.create({ secret: 42 }) as Record<string, unknown>;
+    inherited.safe = JSON.parse('{"value": 7, "__proto__": 1}') as Record<string, unknown>;
+    const ownKeys = JSON.parse(
+      '{"__proto__": 11, "constructor": "my-feature", "prototype": "custom-value"}',
+    ) as Record<string, unknown>;
+
+    for (const field of [
+      'secret',
+      'constructor',
+      'toString',
+      'safe.toString',
+      'safe.constructor',
+      'safe.__proto__',
+      'properties.safe.__proto__',
+    ]) {
+      expect(resolveValuesFrom(() => inherited, 1, { field, fallback: -1 })).toEqual([-1]);
+    }
+    for (const field of ['__proto__', 'properties.__proto__']) {
+      expect(resolveValuesFrom(() => ownKeys, 1, { field, fallback: -1 })).toEqual([-1]);
+    }
+
+    expect(resolveValuesFrom(() => inherited, 1, { field: 'safe.value' })).toEqual([7]);
+    expect(resolveValuesFrom(() => ownKeys, 1, { field: 'constructor' })).toEqual(['my-feature']);
+    expect(resolveValuesFrom(() => ownKeys, 1, { field: 'prototype' })).toEqual(['custom-value']);
+
+    const nestedGeoJson = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [0, 0] },
+          properties: JSON.parse('{"nested": {"value": 9, "__proto__": 1}}') as Record<string, unknown>,
+        },
+      ],
+    });
+    expect(resolveAccessor(nestedGeoJson, { field: 'nested.value' })).toEqual([9]);
+    expect(resolveAccessor(nestedGeoJson, { field: 'nested.__proto__', fallback: -1 })).toEqual([-1]);
+  });
+
   it('interpolates RGB and alpha across multiple color stops before applying opacity', () => {
     const colors = resolveColorsFrom((index) => ({ value: index * 25 }), 5, {
       field: 'value',
