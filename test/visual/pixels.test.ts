@@ -438,7 +438,7 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
-  test('switches globe and Mercator with the same raster and vector tiles', async () => {
+  test.each(['url', 'loader'] as const)('switches globe and Mercator with the same %s tiles', async (mode) => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
     try {
       const map = await runtime.openMap(probe);
@@ -458,16 +458,26 @@ describe.sequential('rendered pixels', () => {
           path: fileURLToPath(new URL('../../site/public/example-data/world.pbf', import.meta.url)),
         });
       });
-      const camera = await map.evaluate(async (map) => {
+      const camera = await map.evaluate(async (map, mode) => {
         map.setCamera({ longitude: 2.37, latitude: 48.86, zoom: -0.05, bearing: 17 });
-        await map.addLayer({ id: 'raster', type: 'raster-tile', data: '/tiles/{z}/{x}/{y}.png', maxTileZoom: 0 });
         await map.addLayer({
-          id: 'vector', type: 'mvt', data: '/tiles/{z}/{x}/{y}.pbf', maxTileZoom: 0,
+          id: 'raster', type: 'raster-tile', maxTileZoom: 0,
+          data: mode === 'url' ? '/tiles/{z}/{x}/{y}.png' : async ({ z, x, y }, signal) => {
+            const response = await fetch(`/tiles/${z}/${x}/${y}.png`, { signal });
+            return createImageBitmap(await response.blob());
+          },
+        });
+        await map.addLayer({
+          id: 'vector', type: 'mvt', maxTileZoom: 0,
+          data: mode === 'url' ? '/tiles/{z}/{x}/{y}.pbf' : async ({ z, x, y }, signal) => {
+            const response = await fetch(`/tiles/${z}/${x}/${y}.pbf`, { signal });
+            return new Uint8Array(await response.arrayBuffer());
+          },
           sourceLayer: ['cities', 'rivers', 'lakes'], pointRadius: 3,
           lineStrokeWidth: 3, lineStroke: '#ff00ff', polygonFill: '#ffff00', pickable: true,
         });
         return map.getCamera();
-      });
+      }, mode);
       const features = () => map.evaluate((map) => {
         const samples: { coordinates: [number, number]; center: [number, number] }[] = [
           { coordinates: [2.373, 48.8647], center: [2.37, 48.86] },
@@ -510,6 +520,59 @@ describe.sequential('rendered pixels', () => {
         }).toBe(true);
       }
       expect(requests.sort()).toEqual(['/tiles/0/0/0.pbf', '/tiles/0/0/0.png']);
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('caches missing raster tiles, draws ancestor imagery and aborts removed layers', async () => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 1 });
+      const state = await map.evaluateHandle(async (map) => {
+        const requests: string[] = [];
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 4;
+        const context = canvas.getContext('2d')!;
+        context.fillStyle = '#1b8946';
+        context.fillRect(0, 0, 4, 4);
+        await map.addLayer({
+          id: 'fallback', type: 'raster-tile', maxTileZoom: 1,
+          data: async ({ z, x, y }) => {
+            requests.push(`${z}/${x}/${y}`);
+            return z === 0 ? createImageBitmap(canvas) : null;
+          },
+        });
+        let pending: AbortSignal | undefined;
+        await map.addLayer({
+          id: 'pending', type: 'mvt', maxTileZoom: 0,
+          data: (_, signal) => {
+            pending = signal;
+            return new Promise((_, reject) => {
+              signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+            });
+          },
+        });
+        return { requests, get pending() { return pending; } };
+      });
+      await expect.poll(async () => {
+        const screenshot = PNG.sync.read(await probe.locator('canvas').screenshot());
+        const offset = (150 * screenshot.width + 200) * 4;
+        return Array.from(screenshot.data.subarray(offset, offset + 4));
+      }).toEqual([27, 137, 70, 255]);
+      await expect.poll(() => state.evaluate(({ pending }) => pending?.aborted)).toBe(false);
+      await map.evaluate(async (map) => {
+        map.removeLayer('pending');
+        map.setProjection('globe');
+        map.setProjection('mercator');
+        await map.exportImage();
+      });
+      expect(await state.evaluate(({ pending }) => pending?.aborted)).toBe(true);
+      const requests = await state.evaluate(({ requests }) => requests);
+      expect(requests).toContain('0/0/0');
+      expect(requests.some((id) => id.startsWith('1/'))).toBe(true);
+      expect(requests).toHaveLength(new Set(requests).size);
       await map.evaluate((map) => map.destroy());
     } finally {
       await probe.close();
@@ -944,6 +1007,51 @@ describe.sequential('rendered pixels', () => {
       await probe.mouse.dblclick(200, 150);
       expect(await fixed.evaluate((map) => map.getZoom())).toBe(6);
       expect(await fixed.evaluate((map) => map.getContainer().style.touchAction)).toBe('');
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('observes rendered view changes and suspends standalone gestures until all releases', async () => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: 2 });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 3 });
+      const state = await map.evaluateHandle((map) => {
+        const views: unknown[] = [];
+        const unsubscribe = map.subscribeView(({ camera, projection, width, height, dpr }) => {
+          views.push({ zoom: camera.zoom, projection, width, height, dpr, pixel: map.project([0, 0]) });
+        });
+        return { views, unsubscribe };
+      });
+      const views = () => state.evaluate(({ views }) => views);
+      expect(await views()).toEqual([
+        { zoom: 3, projection: 'mercator', width: 400, height: 300, dpr: 2, pixel: [200, 150] },
+      ]);
+      await probe.mouse.move(200, 150);
+      await probe.mouse.down();
+      const locks = await map.evaluateHandle((map) => [map.suspendGestures(), map.suspendGestures()]);
+      await probe.mouse.move(260, 150);
+      await probe.mouse.up();
+      await locks.evaluate(([release]) => { release(); release(); });
+      await probe.mouse.dblclick(200, 150);
+      expect(await map.evaluate((map) => map.getCamera())).toMatchObject({ zoom: 3, longitude: 0, latitude: 0 });
+
+      await map.evaluate(async (map) => {
+        map.setCamera({ zoom: 4 });
+        map.setProjection('globe');
+        await map.exportImage();
+        map.getContainer().style.width = '380px';
+      });
+      await expect.poll(async () => (await views()).length).toBe(4);
+      expect((await views())[3]).toEqual({
+        zoom: 4, projection: 'globe', width: 380, height: 300, dpr: 2, pixel: [190, 150],
+      });
+      await state.evaluate(({ unsubscribe }) => unsubscribe());
+      await locks.evaluate(([, release]) => release());
+      await probe.mouse.wheel(0, -100);
+      await expect.poll(() => map.evaluate((map) => map.getZoom())).toBeGreaterThan(4);
+      expect(await views()).toHaveLength(4);
+      await map.evaluate((map) => map.destroy());
     } finally {
       await probe.close();
     }

@@ -307,7 +307,7 @@ await map.addLayer({
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. An XYZ URL template with `{z}`, `{x}`, and `{y}`, or an array of templates. |
+| `data` | Required. An XYZ URL template with `{z}`, `{x}`, and `{y}`, or an array of templates. Also accepts a loader returning `HTMLImageElement \| ImageBitmap \| null`. |
 | `minTileZoom` | Minimum tile level. Defaults to 0. Tiles are skipped below this level. |
 | `maxTileZoom` | Maximum tile level. Defaults to 20. Its tiles can stay visible as the map zooms further in. |
 | `maxCacheSize` | Tile cache size. Defaults to 128. |
@@ -320,13 +320,28 @@ await map.addLayer({
 });
 ```
 
+Use a custom loader to fetch and decode raster tiles. Forward the signal to `fetch()` and return `null` for missing tiles so L7 can use loaded parent tiles when available.
+
+```typescript
+await map.addLayer({
+  id: 'custom-raster',
+  type: 'raster-tile',
+  async data({ z, x, y }, signal) {
+    const response = await fetch(`/tiles/${z}/${x}/${y}.png`, { signal });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(response.statusText);
+    return createImageBitmap(await response.blob());
+  },
+});
+```
+
 ### `mvt`
 
 `MvtLayerConfig`
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. XYZ PBF URL template. |
+| `data` | Required. XYZ PBF URL template. Also accepts a loader returning `ArrayBuffer \| Uint8Array \| null`. |
 | `sourceLayer` | A source-layer name or array. Includes all by default. |
 | `minTileZoom` | Minimum tile level. Defaults to 0. |
 | `maxTileZoom` | Maximum tile level. Defaults to 20. |
@@ -344,6 +359,21 @@ await map.addLayer({
   data: '/tiles/{z}/{x}/{y}.pbf',
   sourceLayer: 'roads',
   lineStroke: '#45748b',
+});
+```
+
+A custom tile loader passed to `map.addLayer()` receives canonical XYZ coordinates and an `AbortSignal`. Forward the signal to tile requests. Return `null` for a missing tile. L7 caches that result and uses loaded ancestor imagery for raster tiles when available. JSON `LayerSpec` uses URL templates for `data`.
+
+```typescript
+await map.addLayer({
+  id: 'roads',
+  type: 'mvt',
+  async data({ z, x, y }, signal) {
+    const response = await fetch(`/tiles?z=${z}&x=${x}&y=${y}`, { signal });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(response.statusText);
+    return response.arrayBuffer();
+  },
 });
 ```
 

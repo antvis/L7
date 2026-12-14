@@ -335,6 +335,62 @@ describe('Map API', () => {
     expect(onHover).toHaveBeenLastCalledWith(null);
   });
 
+  it('removes a view subscription that throws during initial delivery', async () => {
+    const map = createMap();
+    await map.ready;
+    const listener = vi.fn(() => { throw new Error('listener failed'); });
+
+    expect(() => map.subscribeView(listener)).toThrow('listener failed');
+    map.setZoom(4);
+    expect(listener).toHaveBeenCalledOnce();
+  });
+
+  it('resumes built-in zoom only after all gesture suspensions are released', async () => {
+    map = new L7Map({
+      container: container as unknown as HTMLElement,
+      map: { type: 'none', center: [0, 0], zoom: 2 },
+    });
+    expect(() => map!.suspendGestures()()).not.toThrow();
+    await map.ready;
+    const releaseFirst = map.suspendGestures();
+    const releaseSecond = map.suspendGestures();
+    const zoom = () => container.dispatchEvent(Object.assign(
+      new Event('dblclick', { cancelable: true }), { clientX: 220, clientY: 160 },
+    ));
+    zoom();
+    expect(map.getZoom()).toBe(2);
+    releaseFirst();
+    releaseFirst();
+    zoom();
+    expect(map.getZoom()).toBe(2);
+    releaseSecond();
+    zoom();
+    expect(map.getZoom()).toBe(3);
+  });
+
+  it('publishes the current view, deduplicates unchanged views and stops after unsubscribe', async () => {
+    const map = createMap();
+    const listener = vi.fn();
+    expect(() => map.subscribeView(listener)).toThrow('等待 map.ready');
+    await map.ready;
+    expect(listener).not.toHaveBeenCalled();
+    const unsubscribe = map.subscribeView(listener);
+    expect(listener).toHaveBeenLastCalledWith(expect.objectContaining({
+      projection: 'mercator', width: 400, height: 300, dpr: 2,
+      camera: expect.objectContaining({ zoom: 2 }),
+    }));
+    map.setZoom(2);
+    expect(listener).toHaveBeenCalledOnce();
+    map.setZoom(3);
+    expect(listener).toHaveBeenCalledTimes(2);
+    unsubscribe();
+    map.setZoom(4);
+    expect(listener).toHaveBeenCalledTimes(2);
+    const nextListener = vi.fn();
+    map.subscribeView(nextListener);
+    expect(nextListener).toHaveBeenCalledWith(expect.objectContaining({ camera: expect.objectContaining({ zoom: 4 }) }));
+  });
+
   it('就绪前销毁地图，已排队的图层会拒绝且不挂载画布', async () => {
     const map = createMap();
     const rejected = expect(map.addLayer({ id: 'roads', type: 'line', data: roads })).rejects.toThrow('Map 已销毁');
