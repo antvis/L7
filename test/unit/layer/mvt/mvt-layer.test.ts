@@ -3,10 +3,11 @@ import { Model } from '@luma.gl/engine';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { WebMercatorViewport } from '../../../../src/engine';
-import type { LayerContext } from '../../../../src/layer';
+import type { FeatureHighlight, LayerContext } from '../../../../src/layer';
 import { MvtLayer } from '../../../../src/layer/mvt';
 import { PointLayer } from '../../../../src/layer/point';
 import { PolygonLayer } from '../../../../src/layer/polygon';
+import type { FeatureId } from '../../../../src/source';
 import { makeMvtTile } from '../../fixtures/utils';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -133,6 +134,44 @@ describe('MvtLayer', () => {
       device.destroy();
     }
   });
+  it('applies saved highlights when a tile arrives and clears them by promoted ID', async () => {
+    const id = JSON.stringify(['districts', 'area-code']);
+    const bytes = makeMvtTile({ includeCodes: true });
+    const layer = new MvtLayer({ data: async () => bytes, promoteId: 'code', polygonStrokeWidth: 2 });
+    const device = new NullDevice({});
+    const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
+    const invalidate = vi.fn();
+    const highlights = vi.spyOn(PolygonLayer.prototype, 'setFeatureHighlights');
+    const pass = device.beginRenderPass({});
+    try {
+      const fill: [number, number, number, number] = [1, 0, 0, 1];
+      const stroke: [number, number, number, number] = [1, 1, 0, 1];
+      layer.setFeatureHighlights(new Map<FeatureId, FeatureHighlight>([[id, { fill, stroke }], [0, { fill, stroke }]]));
+      fill[0] = 0;
+      stroke[0] = 0;
+
+      layer.build({ device, viewport, invalidate });
+      layer.draw(pass, viewport);
+      await vi.waitFor(() => expect(invalidate).toHaveBeenCalledOnce());
+      layer.draw(pass, viewport);
+      const index = layer.pick([325, 325], viewport);
+      expect(index).not.toBeNull();
+      expect(layer.getFeatureId(index!)).toBe(id);
+      expect(layer.getFeatureId(99)).toBeUndefined();
+      expect(highlights).toHaveBeenCalledExactlyOnceWith(new Map([
+        [id, { fill: [1, 0, 0, 1], stroke: [1, 1, 0, 1] }],
+      ]));
+
+      layer.setFeatureHighlights(new Map([[id, null]]));
+      expect(highlights).toHaveBeenLastCalledWith(new Map([[id, null]]));
+    } finally {
+      highlights.mockRestore();
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
   it('retains the loaded ancestor while zoomed-in tiles are pending', async () => {
     const bytes = Uint8Array.from(makeMvtTile()).buffer;
     vi.stubGlobal('fetch', vi.fn((url: string) => url.includes('/0/0/0.pbf')

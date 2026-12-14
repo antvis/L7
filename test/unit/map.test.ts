@@ -281,6 +281,55 @@ describe('Map API', () => {
     expect(highlights).not.toHaveBeenCalled();
   });
 
+  it('校验交互绑定，并允许仅拾取的自定义图层使用提示', async () => {
+    vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
+    const map = createMap();
+    expect(() => map.addFeatureInteraction('missing', {})).toThrow('图层不存在或未启用拾取');
+    await map.addLayer({ id: 'roads', type: 'line', data: roads });
+    expect(() => map.addFeatureInteraction('roads', { tooltip: 'name' })).toThrow('图层不存在或未启用拾取');
+    await map.addLayer({
+      id: 'custom', visible: true, pickable: true,
+      build: vi.fn(), draw: vi.fn(), destroy: vi.fn(), pick: () => 0,
+    });
+    expect(() => map.addFeatureInteraction('custom', { hover: { fill: '#fff' } })).toThrow('图层不支持要素高亮');
+    map.addFeatureInteraction('custom', { tooltip: 'name' });
+    expect(() => map.addFeatureInteraction('custom', {})).toThrow('图层已绑定要素交互');
+
+    const [overlay] = container.children as TestElement[];
+    const popup = (overlay.children as TestElement[]).find((element) => element.className === 'l7-popup')!;
+    container.dispatchEvent(Object.assign(new Event('mousemove'), { clientX: 220, clientY: 160 }));
+    expect(popup.hidden).toBe(true);
+    map.destroy();
+    expect(popup.remove).toHaveBeenCalledOnce();
+  });
+
+  it('更新同一要素的提示位置，并在提示回调返回空文本时隐藏', async () => {
+    vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
+    const map = createMap();
+    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true });
+    const tooltip = vi.fn(() => 'Main Road');
+    map.addFeatureInteraction('roads', { tooltip });
+    const [overlay] = container.children as TestElement[];
+    const popup = (overlay.children as TestElement[]).find((element) => element.className === 'l7-popup')!;
+    const [content] = popup.children as TestElement[];
+    const replaceChildren = vi.spyOn(content, 'replaceChildren');
+    const move = (clientX: number) => container.dispatchEvent(Object.assign(new Event('mousemove'), {
+      clientX, clientY: 160,
+    }));
+
+    move(220);
+    expect(popup.hidden).toBe(false);
+    expect(tooltip).toHaveBeenCalledWith(expect.objectContaining({ featureId: 'main-road' }));
+    const originalLeft = Reflect.get(popup.style, 'left');
+    move(224);
+    expect(Reflect.get(popup.style, 'left')).not.toBe(originalLeft);
+    move(224);
+    expect(replaceChildren).toHaveBeenCalledExactlyOnceWith('Main Road');
+    tooltip.mockReturnValue('');
+    move(224);
+    expect(popup.hidden).toBe(true);
+  });
+
   it('指针静止时重新计算相机移动后的悬停命中', async () => {
     const map = createMap();
     const onHover = vi.fn();
