@@ -95,6 +95,10 @@ await map.addLayer({
 });
 ```
 
+## Experimental spatial analysis
+
+The optional [`@antv/l7/analysis`](./src/analysis/README.md) entry point runs spatial analysis on GeoJSON without loading the map engine.
+
 ## 🤖 Using in AI
 
 Install the L7 3.x skill in your project directory.
