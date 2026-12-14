@@ -26,7 +26,7 @@
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。`Point` 的 `DataInput`。 |
+| `data` | 必填。`Point` 的 `DataInput`。GeoJSON 点坐标可带第三项高度，地理视图中单位为米，省略时为 0。 |
 | `shape` | `circle`（默认）、`square` 或 `diamond`。 |
 | `radius` | 半径，CSS 像素。默认 5。 |
 | `fill` | 填充色，默认 `#3873d9`。 |
@@ -48,7 +48,7 @@ await map.addLayer({
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。`LineString` 或 `MultiLineString`。 |
+| `data` | 必填。`LineString` 或 `MultiLineString`。GeoJSON 路径顶点可带第三项高度，地理视图中单位为米，省略时为 0。 |
 | `strokeWidth` | 线宽，CSS 像素。默认 1。 |
 | `stroke` | 线色，默认 `#1890ff`。 |
 | `strokeDasharray` | 支持常量或逐要素设置虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。设为 `null` 或省略时绘制实线。 |
@@ -106,6 +106,8 @@ await map.addLayer({
 | `fillPatternUrl`、`fillPatternSize` | 平面多边形的图案 URL 与重复尺寸 `[宽, 高]`，单位为 CSS 像素。默认采用图案的原始尺寸。图案在屏幕空间重复，可通过 `fill` 着色。 |
 | `elevation` | 顶面高程，单位为米，默认 0。底面固定在 `Z=0`。 |
 | `extruded` | 是否绘制顶面与侧墙。提供 `elevation` 时默认开启。 |
+
+挤出面的拾取覆盖顶面和侧墙。Globe 中跨日期变更线的面沿短经度方向连接，孔洞与外环一起展开。
 
 ```typescript
 await map.addLayer({

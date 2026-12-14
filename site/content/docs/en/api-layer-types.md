@@ -26,7 +26,7 @@ See the [vectors and labels guide](/documentation/layers/vector/).
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. `DataInput` with points. |
+| `data` | Required. `DataInput` with points. GeoJSON points accept an optional third coordinate for elevation, in meters in geographic views. Defaults to 0. |
 | `shape` | `circle`, `square`, or `diamond`. Defaults to `circle`. |
 | `radius` | Radius in CSS pixels. Defaults to 5. |
 | `fill` | Fill color. Defaults to `#3873d9`. |
@@ -48,7 +48,7 @@ await map.addLayer({
 
 | Field | Constraints and default |
 | --- | --- |
-| `data` | Required. `LineString` or `MultiLineString`. |
+| `data` | Required. `LineString` or `MultiLineString`. GeoJSON vertices accept an optional third coordinate for elevation, in meters in geographic views. Defaults to 0. |
 | `strokeWidth` | Line width in CSS pixels. Defaults to 1. |
 | `stroke` | Line color. Defaults to `#1890ff`. |
 | `strokeDasharray` | Constant or per-feature `[dash length, gap length]` in CSS pixels. Both lengths must be finite and positive. Use `null` for a solid feature. Defaults to solid. |
@@ -106,6 +106,8 @@ await map.addLayer({
 | `fillPatternUrl`, `fillPatternSize` | Image URL and optional repeat size `[width, height]` in CSS pixels for flat polygons. Defaults to the image dimensions. The pattern repeats in screen space and uses `fill` as a tint when supplied. |
 | `elevation` | Top elevation in meters. The base is fixed at `Z=0`. Defaults to 0. |
 | `extruded` | Whether to draw tops and walls. Enabled by default when `elevation` is specified. |
+
+Picking uses the roofs and walls of extruded polygons. In Globe, edges crossing the antimeridian follow the shorter longitude span, and holes are unwrapped together with the outer ring.
 
 ```typescript
 await map.addLayer({

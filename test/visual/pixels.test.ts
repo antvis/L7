@@ -11,6 +11,138 @@ import { isMagenta, setupBrowserTests } from './utils';
 describe.sequential('rendered pixels', () => {
   const runtime = setupBrowserTests();
 
+  test('draws and picks a dateline polygon with a hole on the correct globe hemisphere', async () => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(page, { type: 'globe', center: [180, 0], zoom: 1 });
+      const sample = await map.evaluate(async (map) => {
+        await map.addLayer({
+          id: 'dateline', type: 'polygon', fill: '#ff00ff', pickable: true,
+          data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Polygon', coordinates: [
+            [[175, -8], [-175, -8], [-175, 8], [175, 8], [175, -8]],
+            [[-178, -2], [178, -2], [178, 2], [-178, 2], [-178, -2]],
+          ] } }] },
+        });
+        const fill = map.project([176, 0])!;
+        const hole = map.project([180, 0])!;
+        return { fill, hole, fillHit: map.pick(fill)?.layer.id, holeHit: map.pick(hole) };
+      });
+      const image = PNG.sync.read(await page.locator('canvas').screenshot());
+      expect(isMagenta(image, sample.fill)).toBe(true);
+      expect(isMagenta(image, sample.hole)).toBe(false);
+      expect(sample.fillHit).toBe('dateline');
+      expect(sample.holeHit).toBeNull();
+      expect(await map.evaluate((map) => {
+        map.setCenter([0, 0]);
+        return map.pick([200, 150]);
+      })).toBeNull();
+      expect(isMagenta(PNG.sync.read(await page.locator('canvas').screenshot()), [200, 150])).toBe(false);
+    } finally {
+      await page.close();
+    }
+  });
+
+  test.each(['polygon', 'column'] as const)('picks visible %s roofs and walls in Globe and Mercator', async (type) => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(page, { type: 'none', center: [12, 1], zoom: 4, pitch: 50 });
+      await map.evaluate(async (map, type) => {
+        const geometry: Geometry = type === 'column' ? { type: 'Point', coordinates: [12, 1] } : {
+          type: 'Polygon', coordinates: [[[10, -1], [14, -1], [14, 3], [10, 3], [10, -1]]],
+        };
+        const options = { id: 'building', elevation: 400_000, fill: '#ff00ff', pickable: true,
+          data: { type: 'FeatureCollection' as const, features: [{ geometry }] } };
+        await map.addLayer(type === 'column' ? { ...options, type, radius: 195_000 } : { ...options, type });
+      }, type);
+      for (const projection of ['mercator', 'globe'] as const) {
+        await map.evaluate((map, projection) => {
+          map.setProjection(projection);
+          if (projection === 'globe') map.setCamera({ longitude: 0, latitude: 0, zoom: 1.7, pitch: 0 });
+        }, projection);
+        const png = PNG.sync.read(await page.locator('canvas').screenshot());
+        const roof: [number, number][] = [];
+        const wall: [number, number][] = [];
+        for (let y = 4; y < png.height; y += 4) {
+          for (let x = 4; x < png.width; x += 4) {
+            const offset = (y * png.width + x) * 4;
+            const [r, g, b] = png.data.subarray(offset, offset + 3);
+            if (r !== b || g !== 0) continue;
+            if (r === 255) roof.push([x + 0.5, y + 0.5]);
+            if (r >= 115 && r < 220) wall.push([x + 0.5, y + 0.5]);
+          }
+        }
+        expect(roof.length).toBeGreaterThan(3);
+        expect(wall.length).toBeGreaterThan(3);
+        expect(await map.evaluate((map, pixels) => pixels.filter((pixel) => map.pick(pixel)?.layer.id !== 'building'),
+          [...roof, ...wall])).toEqual([]);
+      }
+    } finally {
+      await page.close();
+    }
+  });
+
+  test('draws and picks GeoJSON XYZ points and lines in Globe and Mercator', async () => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const camera = { longitude: 0, latitude: 0, zoom: 2, bearing: 0, pitch: 30 };
+      const elevation = 900_000;
+      const map = await runtime.openMap(page, { type: 'globe', center: [0, 0], zoom: camera.zoom, pitch: camera.pitch });
+      await map.evaluate(async (map, z) => {
+        await map.addLayer({
+          id: 'xyz-point', type: 'point', radius: 5, fill: '#ff00ff', pickable: true,
+          data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Point', coordinates: [-9, 5, z] } }] },
+        });
+        await map.addLayer({
+          id: 'xyz-line', type: 'line', stroke: '#ff00ff', strokeWidth: 4, pickable: true,
+          data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString',
+            coordinates: [[8, 3, z], [9, 4, z], [10, 5, z]] } }] },
+        });
+      }, elevation);
+      for (const projection of ['globe', 'mercator'] as const) {
+        const viewport = projection === 'globe' ? new GlobeViewport(camera, 400, 300, 1)
+          : new WebMercatorViewport(camera, 400, 300);
+        const raised = [viewport.project([-9, 5], elevation), viewport.project([9, 4], elevation)];
+        const ground = [viewport.project([-9, 5]), viewport.project([9, 4])];
+        expect(await map.evaluate((map, { projection, raised, ground }) => {
+          map.setProjection(projection);
+          return [...raised, ...ground].map((pixel) => map.pick(pixel)?.layer.id ?? null);
+        }, { projection, raised, ground })).toEqual(['xyz-point', 'xyz-line', null, null]);
+        const image = PNG.sync.read(await page.locator('canvas').screenshot());
+        expect(raised.every((pixel) => isMagenta(image, pixel))).toBe(true);
+      }
+    } finally {
+      await page.close();
+    }
+  });
+
+  test('uses depth to pick overlapping columns and extruded polygons', async () => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(page, { type: 'globe', center: [0, 0], zoom: 3 });
+      await map.evaluate(async (map) => {
+        await map.addLayer({
+          id: 'taller', type: 'polygon', fill: '#ff00ff', elevation: 50_000, pickable: true,
+          data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Polygon', coordinates: [
+            [[-3, -3], [3, -3], [3, 3], [-3, 3], [-3, -3]],
+          ] } }] },
+        });
+        await map.addLayer({
+          id: 'shorter', type: 'column', fill: '#00ff00', elevation: 15_000, radius: 150_000, pickable: true,
+          data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Point', coordinates: [0, 0] } }] },
+        });
+      });
+      for (const projection of ['globe', 'mercator'] as const) {
+        expect(await map.evaluate((map, projection) => {
+          map.setProjection(projection);
+          return map.pick([200, 150])?.layer.id;
+        }, projection)).toBe('taller');
+        expect(isMagenta(PNG.sync.read(await page.locator('canvas').screenshot()), [200, 150])).toBe(true);
+      }
+    } finally {
+      await page.close();
+    }
+  });
+
   test.each([
     { name: 'opaque', backgroundColor: '#20242b', screen: [32, 36, 43, 255], exported: [32, 36, 43, 255] },
     { name: 'translucent', backgroundColor: '#20406080', screen: [143, 159, 175, 255], exported: [32, 64, 96, 128] },

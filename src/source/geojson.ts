@@ -3,12 +3,13 @@ import type { Loader } from './loader';
 import type { DataTable, FeatureId } from './table';
 
 export type Position = [number, number];
-export type LinePosition = Position | [number, number, number];
+export type SpatialPosition = Position | [number, number, number];
+export type LinePosition = SpatialPosition;
 
 /** GeoJSON 几何（L7 当前支持的子集）。 */
 export type Geometry =
-  | { type: 'Point'; coordinates: Position }
-  | { type: 'MultiPoint'; coordinates: Position[] }
+  | { type: 'Point'; coordinates: SpatialPosition }
+  | { type: 'MultiPoint'; coordinates: SpatialPosition[] }
   | { type: 'LineString'; coordinates: LinePosition[] }
   | { type: 'MultiLineString'; coordinates: LinePosition[][] }
   | { type: 'Polygon'; coordinates: Position[][] }
@@ -72,7 +73,12 @@ export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
   }
   const coordinates = features.map(({ geometry }) => geometry.type === type ? geometry.coordinates : [geometry.coordinates]);
   let geometryType = arrowTypeFor(type);
-  if (type === 'LineString' || type === 'MultiLineString') {
+  if (type === 'Point' && (coordinates as SpatialPosition[]).some((position) => position.length === 3)) {
+    geometryType = XYZ;
+    for (const [index, [x, y, z = 0]] of (coordinates as SpatialPosition[]).entries()) {
+      coordinates[index] = [x, y, z];
+    }
+  } else if (type === 'LineString' || type === 'MultiLineString') {
     const paths = (type === 'LineString' ? coordinates.map((path) => [path]) : coordinates) as LinePosition[][][];
     if (paths.some((feature) => feature.some((path) => path.some((position) => position.length === 3)))) {
       geometryType = type === 'LineString' ? PATH_3D : PATHS_3D;

@@ -47,7 +47,7 @@ export function readPaths(data: DataTable): Point[][][] {
   return readPathFeatures(data, readPoint);
 }
 
-export function readArcPaths(data: DataTable): LinePosition[][][] {
+export function readLinePaths(data: DataTable): LinePosition[][][] {
   return readPathFeatures(data, readLinePosition);
 }
 
@@ -102,14 +102,22 @@ export function readPolygons(data: DataTable): Point[][][][] {
 export function extractPositions(data: DataTable): Float32Array {
   if (data.length === 0) return new Float32Array(0);
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
-  if (!(geometry?.type instanceof FixedSizeList) || geometry.type.listSize !== 2) {
+  if (!(geometry?.type instanceof FixedSizeList) || (geometry.type.listSize !== 2 && geometry.type.listSize !== 3)) {
     throw new Error('[l7] 点图层需要 Point 几何');
   }
   const out = new Float32Array(data.length * 2);
-  // FixedSizeList 的唯一子列是交织的平面坐标
+  const { listSize } = geometry.type;
   const coords = geometry.getChildAt(0)!;
-  for (let i = 0; i < data.length * 2; i++) {
-    out[i] = coords.get(i);
+  for (let index = 0; index < data.length; index++) {
+    out[index * 2] = coords.get(index * listSize);
+    out[index * 2 + 1] = coords.get(index * listSize + 1);
   }
   return out;
+}
+
+export function extractPointElevations(data: DataTable): Float32Array | undefined {
+  const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
+  if (!(geometry?.type instanceof FixedSizeList) || geometry.type.listSize !== 3) return undefined;
+  const coords = geometry.getChildAt(0)!;
+  return Float32Array.from({ length: data.length }, (_, index) => coords.get(index * 3 + 2) ?? 0);
 }

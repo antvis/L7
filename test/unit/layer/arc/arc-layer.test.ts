@@ -4,7 +4,7 @@ import { GlobeViewport } from '../../../../src/engine';
 import type { Viewport } from '../../../../src/engine/camera';
 import { elevateArcPath, scaleArcPath } from '../../../../src/layer/utils/geodesic';
 import { ArcLayer } from '../../../../src/layer/arc/arc-layer';
-import { readArcPaths } from '../../../../src/layer/utils/geometry';
+import { readLinePaths } from '../../../../src/layer/utils/geometry';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
 
 const identityViewport: Viewport = {
@@ -91,7 +91,7 @@ describe('ArcLayer', () => {
         { geometry: { type: 'MultiLineString', coordinates: [points] }, properties: { scale: 1 } },
       ],
     });
-    expect(readArcPaths(routes)).toEqual([
+    expect(readLinePaths(routes)).toEqual([
       [[[0, 0, 0], [0.1, 0, 100]]],
       [[[0, 0, 0], [0.1, 0, 100]]],
     ]);

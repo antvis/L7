@@ -447,11 +447,12 @@ export class Map {
     return this.layerManager.remove(id);
   }
 
-  /** 以画布物理像素拾取自顶层向下的首个命中要素。 */
+  /** 以画布物理像素拾取。重叠三维网格按深度判断。 */
   pick(pixel: [number, number]): PickInfo | null {
     if (!this.viewport) return null;
     const layers = this.layerManager.visible(this.viewport.zoom);
     const masks = layers.filter((layer) => layer.maskTargets && layer.containsMaskPoint);
+    let hit: { layer: Layer; featureIndex: number; depth: number } | undefined;
     for (let i = layers.length - 1; i >= 0; i--) {
       const layer = layers[i];
       if (!layer.pickable) continue;
@@ -462,24 +463,33 @@ export class Map {
           continue;
         }
       }
+      const mesh = layer.pickDepth?.(pixel, this.viewport);
+      if (mesh !== undefined) {
+        if (mesh && (!hit || mesh.depth < hit.depth)) hit = { layer, ...mesh };
+        continue;
+      }
+      if (hit) continue;
       const featureIndex = layer.pick(pixel, this.viewport);
       if (featureIndex !== null) {
-        const featureId = layer.getFeatureId?.(featureIndex) ?? layer.data?.featureIds?.[featureIndex];
-        return {
-          layer,
-          featureIndex,
-          ...(featureId !== undefined && { featureId }),
-          x: pixel[0],
-          y: pixel[1],
-          properties: layer.getFeatureProperties
-            ? layer.getFeatureProperties(featureIndex)
-            : layer.data
-              ? getProperties(layer.data, featureIndex)
-              : null,
-        };
+        hit = { layer, featureIndex, depth: Infinity };
+        break;
       }
     }
-    return null;
+    if (!hit) return null;
+    const { layer, featureIndex } = hit;
+    const featureId = layer.getFeatureId?.(featureIndex) ?? layer.data?.featureIds?.[featureIndex];
+    return {
+      layer,
+      featureIndex,
+      ...(featureId !== undefined && { featureId }),
+      x: pixel[0],
+      y: pixel[1],
+      properties: layer.getFeatureProperties
+        ? layer.getFeatureProperties(featureIndex)
+        : layer.data
+          ? getProperties(layer.data, featureIndex)
+          : null,
+    };
   }
 
   destroy(): void {

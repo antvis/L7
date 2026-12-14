@@ -11,7 +11,7 @@ import {
   type ColorValue,
   type AccessorValue,
 } from '../utils';
-import { readPaths, type Point } from '../utils';
+import { readLinePaths } from '../utils/geometry';
 import {
   OVER_BLEND,
   PROJECT_GLSL,
@@ -32,7 +32,7 @@ import {
   type LineCap,
   type LineJoin,
 } from '../utils/line-stroke';
-import { densifyPath, sampleGlobeSegment } from '../utils/geodesic';
+import { densifyPath, elevateArcPath, sampleGlobeSegment } from '../utils/geodesic';
 import { ResourceTracker } from '../utils/resource-tracker';
 import { FeatureStyles } from '../utils/feature-styles';
 import type { ScreenPair } from '../utils/symbol-layout';
@@ -182,7 +182,7 @@ export class LineLayer implements Layer {
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   /** 逐要素路径（经纬度），CPU 拾取复用 */
-  private readonly sourcePaths: Point[][][];
+  private readonly sourcePaths: LinePosition[][][];
   private paths: LinePosition[][][];
   private readonly elevated: boolean;
   private readonly greatCircle: boolean;
@@ -210,13 +210,16 @@ export class LineLayer implements Layer {
     this.cap = options.strokeLinecap ?? 'butt';
     this.join = options.strokeLinejoin ?? 'miter';
     this.greatCircle = options.curve === 'great-circle';
-    this.sourcePaths = arcPaths ? [] : readPaths(data).map((feature) => feature.map((path) =>
-      path.filter(([x, y], index) => index === 0 || x !== path[index - 1][0] || y !== path[index - 1][1]),
+    this.sourcePaths = arcPaths ? [] : readLinePaths(data).map((feature) => feature.map((path) =>
+      path.filter(([x, y, z = 0], index) => index === 0 ||
+        x !== path[index - 1][0] || y !== path[index - 1][1] || z !== (path[index - 1][2] ?? 0)),
     ));
-    this.paths = arcPaths ?? (this.greatCircle ? this.sourcePaths.map((feature) => feature.map(densifyPath)) : this.sourcePaths);
-    this.elevated = arcPaths?.some((feature) => feature.some((path) =>
+    this.elevated = (arcPaths ?? this.sourcePaths).some((feature) => feature.some((path) =>
       path.some((position) => Boolean(position[2])),
-    )) ?? false;
+    ));
+    this.paths = arcPaths ?? (this.greatCircle ? this.sourcePaths.map((feature) => feature.map((path) =>
+      this.elevated ? elevateArcPath(path, 0) : densifyPath(path.map(([x, y]) => [x, y])),
+    )) : this.sourcePaths);
     this.widths = resolveFloats(data, options.strokeWidth ?? 1);
     const opacity = resolveOpacity(options);
     this.styles = new FeatureStyles(data, options.featureId, resolveColors(data, options.stroke ?? '#1890ff', opacity), opacity);
@@ -248,9 +251,13 @@ export class LineLayer implements Layer {
     this.globe = globe;
     if (!this.greatCircle) this.paths = globe ? this.sourcePaths.map((feature) => feature.map((path) => {
       if (path.length < 2) return path;
-      const sampled: Point[] = [];
+      const sampled: LinePosition[] = [];
       for (let i = 1; i < path.length; i++) {
-        sampleGlobeSegment(path[i - 1], path[i], (point) => sampled.push(point));
+        const [x0, y0, z0 = 0] = path[i - 1];
+        const [x1, y1, z1 = 0] = path[i];
+        sampleGlobeSegment([x0, y0], [x1, y1], (point, t) => {
+          sampled.push(this.elevated ? [point[0], point[1], z0 + (z1 - z0) * t] : point);
+        });
       }
       sampled.push(path[path.length - 1]);
       return sampled;

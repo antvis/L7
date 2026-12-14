@@ -95,7 +95,7 @@ export function scaleArcPath(path: LinePosition[], scale: number): LinePosition[
 
 /** 经纬度线性插值，写入每段的起点与中间点，末点由调用方补齐。 */
 export function sampleGlobeSegment(a: Point, b: Point, write: (point: Point, t: number) => void): void {
-  const dx = b[0] - a[0];
+  const dx = globeLongitudeDelta(b[0] - a[0]);
   const dy = b[1] - a[1];
   const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 2));
   write(a, 0);
@@ -103,4 +103,11 @@ export function sampleGlobeSegment(a: Point, b: Point, write: (point: Point, t: 
     const t = i / steps;
     write([a[0] + dx * t, a[1] + dy * t], t);
   }
+}
+
+/** 经度沿较短方向连续；保留显式跨整圈的边。 */
+export function globeLongitudeDelta(delta: number): number {
+  return Math.abs(delta) > 180 && Math.abs(delta) < 360
+    ? delta - 360 * Math.sign(delta)
+    : delta;
 }
