@@ -1,0 +1,21 @@
+site/content/examples.mjs
+  s_16b6d3bd19dc01::t_1d0cbeba762126 173-187
+site/demos/scene-west-lake-watercolor.js
+  s_16b6d3bd19dc01::t_d594c1fe679c97 1-86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8119dd65c5a01f41bbc77b28457933d501b7f4e6",
+  "prompts": {},
+  "sessions": {
+    "s_16b6d3bd19dc01": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26e10-d099-7b21-9844-155d2d113e03",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

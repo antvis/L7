@@ -1,0 +1,25 @@
+site/README.md
+  s_35008f1c9c02b1::t_11866d8fd01f74 3-4,13,16,28
+  s_35008f1c9c02b1::t_01b019494c839c 11,15,17-20,22,24-26,30-31
+site/public/example-data/README.md
+  s_35008f1c9c02b1::t_ed0d63c3c09329 3,5-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1a1cc52e513e393d8d7b8a4faa84e38a68ea7ef6",
+  "prompts": {},
+  "sessions": {
+    "s_35008f1c9c02b1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a269e2-fa80-7fc2-843e-a7868ae48d82",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_11866d8fd01f74": 9
+  }
+}
