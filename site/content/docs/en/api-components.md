@@ -92,6 +92,7 @@ await map.addComponent({
 | `coordinates` | Required. `[longitude, latitude]` or `[x, y]` in a planar view. |
 | `content` | Required. Plain text or an `HTMLElement`. |
 | `closeButton` | Defaults to `true`. Clicking it sets `visible` to `false`. |
+| `interactive` | Whether the popup receives pointer events. Defaults to `true`. |
 
 ```typescript
 await map.addComponent({

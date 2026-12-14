@@ -49,7 +49,7 @@ void main(void) {
 #else
   float radius = length(offset);
 #endif
-  if (radius > 0.5) discard;
+  if (radius > 0.5 || v_color.a < 0.0) discard;
 #ifdef POINT_STROKE
   fragColor = radius > v_inner_radius ? v_stroke_color : v_color;
 #else

@@ -231,13 +231,14 @@ type SerializableInteraction<T> = Omit<T, 'onHover' | 'onClick'>;
 
 export type PointLayerSpec = Omit<
   SerializableInteraction<PointLayerConfig>,
-  'data' | 'radius' | 'fill' | 'strokeWidth' | 'stroke'
+  'data' | 'radius' | 'fill' | 'strokeWidth' | 'stroke' | 'featureId'
 > & {
   data: SerializableDataInput;
   radius?: SerializableAccessorValue<number>;
   fill?: SerializableAccessorValue<ColorValue>;
   strokeWidth?: SerializableAccessorValue<number>;
   stroke?: SerializableAccessorValue<ColorValue>;
+  featureId?: SerializableAccessorValue<FeatureId>;
 };
 
 export type LineLayerSpec = Omit<
@@ -361,6 +362,8 @@ export type MvtLayerSpec = Omit<
   | 'lineStrokeWidth'
   | 'lineStroke'
   | 'polygonFill'
+  | 'polygonStroke'
+  | 'polygonStrokeWidth'
 > & {
   data: string;
   pointRadius?: SerializableAccessorValue<number>;
@@ -368,6 +371,8 @@ export type MvtLayerSpec = Omit<
   lineStrokeWidth?: SerializableAccessorValue<number>;
   lineStroke?: SerializableAccessorValue<ColorValue>;
   polygonFill?: SerializableAccessorValue<ColorValue>;
+  polygonStroke?: SerializableAccessorValue<ColorValue>;
+  polygonStrokeWidth?: SerializableAccessorValue<number>;
 };
 
 export type CogLayerSpec = Omit<CogLayerConfig, 'data'> & { data: string };

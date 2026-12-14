@@ -4,7 +4,8 @@ export { Map } from './map';
 export { tdtStyle } from './basemap';
 export { tableFromGeoJSON } from './source';
 
-export type { MapOptions, MapViewState } from './map';
+export type { MapOptions, MapPointerEvent, MapViewState } from './map';
+export type { FeatureInteractionOptions } from './runtime';
 
 export type {
   BuiltInControlButton,
@@ -41,6 +42,7 @@ export type {
   LayerDisplayOptions,
   PickableLayerOptions,
   FeatureState,
+  FeatureHighlight,
   FeatureStyleOptions,
   CommonLayerOptions,
   RGBA,

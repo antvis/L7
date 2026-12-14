@@ -23,4 +23,12 @@ describe('decodeMvtTile', () => {
     expect(groups.points[1].properties).toEqual({ id: 1, sourceLayer: 'districts' });
     expect(decodeMvtTile(bytes, tileId)).toEqual(groups);
   });
+
+  it('按 source layer 提取属性 ID，缺失属性的要素不使用临时行号', () => {
+    const bytes = makeMvtTile({ includeCodes: true });
+    const groups = decodeMvtTile(bytes, { x: 0, y: 0, z: 0 }, undefined, { districts: 'code' });
+    expect(groups.polygons[0].id).toBe(JSON.stringify(['districts', 'area-code']));
+    expect(groups.points[0].id).toBeUndefined();
+    expect(groups.lines[0].id).toBeUndefined();
+  });
 });

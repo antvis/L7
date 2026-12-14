@@ -77,7 +77,7 @@ describe('MvtLayer', () => {
       data: 'https://tiles/{z}/{x}/{y}.pbf',
       sourceLayer: ['districts'],
       minTileZoom: 0,
-      maxTileZoom: 0,
+      maxTileZoom: 1,
       pointFill: dataDriven ? style : undefined,
     });
     const draw = (view: WebMercatorViewport) => {
@@ -96,11 +96,36 @@ describe('MvtLayer', () => {
       const indexes = positions.map((position) => layer.pick(position, viewport));
       expect(indexes).toEqual([2, 1, 0]);
       expect(style).toHaveBeenCalledTimes(dataDriven ? 2 : 0);
+      const pointId = layer.getFeatureId(indexes[0]!);
+      expect(pointId).toBe(JSON.stringify(['districts', 1]));
+      expect(layer.getFeatureId(layer.pick([150, 100], viewport)!)).toBe(pointId);
+
       expect(indexes.map((index) => layer.getFeatureProperties(index!))).toEqual(
         [1, 2, 3].map((id) => ({ id, sourceLayer: 'districts' })),
       );
       expect(layer.getFeatureProperties(4)).toBeNull();
       expect(fetchTile).toHaveBeenCalledOnce();
+
+      layer.setFeatureStates(new Map([[pointId!, { visible: false, fill: '#00ff00' }]]));
+      expect(layer.pick([100, 100], viewport)).toBeNull();
+      expect(layer.pick([150, 100], viewport)).toBeNull();
+      const zoomed = new WebMercatorViewport({ ...camera, zoom: 1 }, 512, 512);
+      draw(zoomed);
+      const tileCount = fetchTile.mock.calls.length;
+      expect(tileCount).toBeGreaterThan(1);
+      await vi.waitFor(() => expect(invalidate.mock.calls.length).toBeGreaterThanOrEqual(tileCount + 1));
+      draw(zoomed);
+      const zoomedPoint: [number, number] = [356, 356];
+      expect(layer.pick(zoomedPoint, zoomed)).toBeNull();
+      layer.setFeatureStates(new Map([[pointId!, null]]));
+      expect(layer.getFeatureId(layer.pick(zoomedPoint, zoomed)!)).toBe(pointId);
+
+      layer.setFeatureStates(new Map([[pointId!, { visible: false }]]));
+      draw(viewport);
+      expect(layer.pick([100, 100], viewport)).toBeNull();
+      layer.setFeatureStates(new Map([[pointId!, null]]));
+      expect(layer.getFeatureId(layer.pick([100, 100], viewport)!)).toBe(pointId);
+
       layer.destroy();
       expect(layer.pick([100, 100], viewport)).toBeNull();
     } finally {
