@@ -406,7 +406,7 @@ export type TerrainLayerSpec = Omit<TerrainLayerConfig, 'data' | 'image'> & {
 
 export type TerrainTileLayerSpec = TerrainTileLayerConfig;
 
-export type ModelLayerSpec = Omit<ModelLayerConfig, 'data'> & {
+export type ModelLayerSpec = Omit<ModelLayerConfig, 'data' | 'onClick' | 'onHover'> & {
   data: string;
 };
 
@@ -415,7 +415,7 @@ export type SerializablePointCloudData = Omit<PointCloudData, 'positions' | 'col
   colors?: number[];
 };
 
-export type PointCloudLayerSpec = Omit<PointCloudLayerConfig, 'data'> & {
+export type PointCloudLayerSpec = Omit<PointCloudLayerConfig, 'data' | 'onClick' | 'onHover'> & {
   data: string | SerializablePointCloudData;
 };
 
