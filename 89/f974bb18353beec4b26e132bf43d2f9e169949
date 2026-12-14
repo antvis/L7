@@ -1,0 +1,16 @@
+docs/v3-demo-parity.md
+  h_6eb4e3b2bcbca1 1-97
+docs/v3-implementation-plan.md
+  h_6eb4e3b2bcbca1 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "89f974bb18353beec4b26e132bf43d2f9e169949",
+  "prompts": {},
+  "humans": {
+    "h_6eb4e3b2bcbca1": {
+      "author": "lzxue <120635640@qq.com>"
+    }
+  }
+}
