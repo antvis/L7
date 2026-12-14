@@ -2,14 +2,17 @@ import type { RenderPass } from '@luma.gl/core';
 import { Model } from '@luma.gl/engine';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { WebMercatorViewport } from '../../../../src/engine';
+import { CartesianViewport, WebMercatorViewport } from '../../../../src/engine';
 import type { LayerContext } from '../../../../src/layer';
 import { MvtLayer } from '../../../../src/layer/mvt';
 import { PointLayer } from '../../../../src/layer/point';
 import { PolygonLayer } from '../../../../src/layer/polygon';
 import { makeMvtTile } from '../../fixtures/utils';
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
 
 describe('MvtLayer', () => {
   it.each([
@@ -202,6 +205,59 @@ describe('MvtLayer', () => {
       ));
       expect(fetchTile).toHaveBeenCalledWith('https://tiles/0/0/0.pbf', { signal: expect.any(AbortSignal) });
       expect(layer.pick([256, 256], viewport)).toBeNull();
+    } finally {
+      warn.mockRestore();
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
+  it('waits before retrying a failed tile and cancels retries when out of view or destroyed', async () => {
+    vi.useFakeTimers();
+    const fetchTile = vi.fn(async () => new Response(null, { status: 503, statusText: 'Unavailable' }));
+    vi.stubGlobal('fetch', fetchTile);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const device = new NullDevice({});
+    const camera = { longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 };
+    const activeView = new WebMercatorViewport(camera, 512, 512);
+    const inactiveView = new CartesianViewport(camera, 512, 512);
+    const invalidate = vi.fn();
+    const layer = new MvtLayer({ data: 'https://tiles/{z}/{x}/{y}.pbf', maxTileZoom: 0 });
+    const pass = device.beginRenderPass({});
+    try {
+      layer.build({ device, viewport: activeView, invalidate });
+      layer.draw(pass, activeView);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(fetchTile).toHaveBeenCalledOnce();
+
+      await vi.advanceTimersByTimeAsync(4999);
+      layer.draw(pass, activeView);
+      layer.draw(pass, activeView);
+      expect(fetchTile).toHaveBeenCalledOnce();
+
+      invalidate.mockClear();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(invalidate).toHaveBeenCalledOnce();
+
+      layer.draw(pass, activeView);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(fetchTile).toHaveBeenCalledTimes(2);
+
+      // Leaving the visible tile range clears the scheduled retry timer.
+      invalidate.mockClear();
+      layer.draw(pass, inactiveView);
+      await vi.advanceTimersByTimeAsync(5000);
+      expect(invalidate).not.toHaveBeenCalled();
+
+      // Re-entering retries immediately, and destroy cancels the new retry timer.
+      layer.draw(pass, activeView);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(fetchTile).toHaveBeenCalledTimes(3);
+      invalidate.mockClear();
+      layer.destroy();
+      await vi.advanceTimersByTimeAsync(5000);
+      expect(invalidate).not.toHaveBeenCalled();
     } finally {
       warn.mockRestore();
       pass.end();

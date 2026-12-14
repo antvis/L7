@@ -21,6 +21,8 @@ import {
   type Tile,
 } from '../utils';
 
+const RETRY_DELAY_MS = 5000;
+
 interface ChildLayer {
   layer: PointLayer | LineLayer | PolygonLayer;
   data: DataTable;
@@ -56,6 +58,7 @@ export class MvtLayer implements Layer {
   private readonly maxZoom: number;
   private readonly options: MvtOptions;
   private readonly source: TileSource<MvtFeatureGroups>;
+  private readonly retries = new Map<string, ReturnType<typeof setTimeout>>();
   private children: ChildLayer[] = [];
   private readonly tileChildren = new Map<string, ChildLayer[]>();
   private displayed: Tile[] = [];
@@ -87,7 +90,7 @@ export class MvtLayer implements Layer {
       cancelInvisibleRequests: true,
       load: (id, signal) => this.loadTile(id, signal),
       invalidate: () => this.context?.invalidate(),
-      onError: (id, error) => console.warn('[l7] MVT 瓦片加载失败:', id, error),
+      onError: (id, error) => this.onTileError(id, error),
     });
   }
 
@@ -100,10 +103,17 @@ export class MvtLayer implements Layer {
     if (!context) return;
     const vp = viewport as RenderViewport;
     const tiles = Math.max(0, vp.zoom) < this.minZoom ? [] : visibleTiles(vp, this.maxZoom);
-    const requested = tiles.map(tileId);
+    const requested = new Set(tiles.map(tileId));
     const displayed = this.selectTiles(tiles);
     this.source.setVisible([...requested, ...displayed.map(tileId)]);
-    for (const id of requested) this.source.ensure(id);
+    for (const [id, timer] of this.retries) {
+      if (requested.has(id)) continue;
+      clearTimeout(timer);
+      this.retries.delete(id);
+    }
+    for (const id of requested) {
+      if (!this.retries.has(id)) this.source.ensure(id);
+    }
     const key = displayed.map(tileId).join('|');
     if (key !== this.lastKey) {
       this.syncChildren({ ...context, viewport }, displayed);
@@ -133,12 +143,23 @@ export class MvtLayer implements Layer {
 
   destroy(): void {
     this.source.clear();
+    for (const timer of this.retries.values()) clearTimeout(timer);
+    this.retries.clear();
     for (const child of this.children) child.layer.destroy();
     this.children = [];
     this.tileChildren.clear();
     this.displayed = [];
     this.lastKey = '';
     this.context = null;
+  }
+
+  private onTileError(id: string, error: unknown): void {
+    clearTimeout(this.retries.get(id));
+    this.retries.set(id, setTimeout(() => {
+      this.retries.delete(id);
+      this.context?.invalidate();
+    }, RETRY_DELAY_MS));
+    console.warn('[l7] MVT 瓦片加载失败:', id, error);
   }
 
   private async loadTile(id: string, signal: AbortSignal): Promise<MvtFeatureGroups> {
