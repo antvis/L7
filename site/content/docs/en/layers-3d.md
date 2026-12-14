@@ -27,9 +27,9 @@ The example uses `points` from the [GeoJSON guide](/documentation/data/). Pitchi
 
 Before using a DEM COG URL, install `geotiff` and add `import '@antv/l7/loaders/cog';` once in the application entry. In-memory elevation grids do not need it.
 
-Use `image` to drape imagery of the same area, or `color` for a solid mesh. The texture can be a URL or decoded `{ width, height, pixels }` RGBA data. Ordinary vector overlays keep their own coordinates and heights. See the [Alps terrain example](/examples/terrain-relief-texture/).
+Use `image` to drape imagery of the same area, or `color` for a solid mesh. The texture can be a URL or decoded `{ width, height, pixels }` RGBA data. Ordinary vector overlays keep their own coordinates and heights.
 
-These files are from the Alps terrain example.
+This example uses the Alps DEM and imagery files included with the site.
 
 ```javascript
 await map.addLayer({
@@ -39,6 +39,8 @@ await map.addLayer({
   image: '/example-data/alps-relief.png',
 });
 ```
+
+`terrain-tile` loads tiles for the camera in L7's built-in Mercator view (`map: { type: 'none' }`). Use a Terrarium PNG XYZ URL template for `data` and an optional satellite imagery template in the same XYZ grid for `image`. `maxZoom` defaults to 15 and is the highest tile level supported by both sources. See [Mont Blanc in 3D with satellite imagery](/examples/terrain-relief-texture/).
 
 ## Models and point clouds
 

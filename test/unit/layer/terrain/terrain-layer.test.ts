@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { TerrainLayer } from '../../../../src/layer/terrain';
 import { buildTerrainMesh } from '../../../../src/layer/utils/terrain';
+import { buildTerrainTileMesh, sampleTerrarium, selectTerrainTiles, terrainHeight } from '../../../../src/layer/utils/terrain-tile';
+import { tileId, visibleTiles } from '../../../../src/layer/utils/tile';
+import { WebMercatorViewport } from '../../../../src/engine';
 
 const data = {
   bounds: [100, 20, 102, 22] as [number, number, number, number],
@@ -29,5 +32,44 @@ describe('TerrainLayer', () => {
       image: { width: 1, height: 1, pixels: [255, 0, 0, 255] },
     });
     expect(layer.id).toBe('terrain-layer');
+  });
+});
+
+describe('terrain tiles', () => {
+  it('decodes Terrarium meters and aligns the mesh midpoint with the imagery row', () => {
+    const elevations = sampleTerrarium({
+      width: 2,
+      height: 2,
+      colorSpace: 'srgb',
+      data: new Uint8ClampedArray([
+        127, 255, 128, 255, 128, 1, 0, 255,
+        128, 2, 0, 255, 128, 3, 0, 255,
+      ]),
+    });
+    expect(elevations[0]).toBe(-0.5);
+    expect(elevations.at(-1)).toBe(3);
+    const mesh = buildTerrainTileMesh({ z: 2, x: 1, y: 0 }, elevations);
+    const center = 17 * 35 + 17;
+    expect(Array.from(mesh.uvs.slice(center * 2, center * 2 + 2))).toEqual([0.5, 0.5]);
+    expect(Array.from(mesh.positions.slice(center * 3, center * 3 + 2))).toEqual([64, -64]);
+    expect(mesh.positions[center * 3 + 2]).toBe(1.375);
+    expect(terrainHeight(elevations, 0.5, 0.5)).toBe(1.375);
+    expect(mesh.positions[2]).toBeLessThan(elevations[0]);
+  });
+
+  it('keeps a parent until all its visible children are loaded, including across wrapped worlds', () => {
+    const targets = [{ z: 2, x: -2, y: 0 }, { z: 2, x: -1, y: 0 }, { z: 2, x: 0, y: 0 }];
+    const loaded = new Set(['1/-1/0', '2/-2/0', '2/0/0']);
+    const selected = () => selectTerrainTiles(targets, (id) => loaded.has(id)).map(tileId);
+    expect(selected()).toEqual(['1/-1/0', '2/0/0']);
+    loaded.add('2/-1/0');
+    expect(selected()).toEqual(['2/-2/0', '2/-1/0', '2/0/0']);
+  });
+
+  it('bounds the terrain tile count at high pitch and zoom', () => {
+    const viewport = new WebMercatorViewport({ longitude: 7, latitude: 46, zoom: 18, pitch: 75, bearing: 40 }, 1600, 1000);
+    const tiles = visibleTiles(viewport, 18, true, 48);
+    expect(tiles.length).toBeGreaterThan(0);
+    expect(tiles.length).toBeLessThanOrEqual(48);
   });
 });

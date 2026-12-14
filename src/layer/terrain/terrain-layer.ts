@@ -1,14 +1,11 @@
-import { Model } from '@luma.gl/engine';
+import type { Model } from '@luma.gl/engine';
 import type { RenderPass } from '@luma.gl/core';
-import type { Viewport, WebMercatorViewport } from '../../engine';
+import type { Viewport } from '../../engine';
 import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
   buildTerrainMesh,
   loadImage,
   loadCogTerrain,
-  OVER_BLEND,
-  PROJECT_GLSL,
-  projectionUniforms,
   resolveLayerId,
   resolveOpacity,
   resolveVisible,
@@ -17,43 +14,9 @@ import {
 } from '../utils';
 import { parseColor } from '../../utils/color';
 import { ResourceTracker } from '../utils/resource-tracker';
+import { createTerrainModel, drawTerrainModel, type TerrainImageData } from '../utils/terrain-model';
 
-const VERTEX = `#version 300 es
-in vec3 a_pos;
-in vec2 a_uv;
-uniform float u_elevation_scale;
-out vec3 v_world;
-out vec2 v_uv;
-${PROJECT_GLSL}
-void main(void) {
-  v_world = worldPosition(a_pos.xy, a_pos.z * u_elevation_scale);
-  gl_Position = u_view_projection * vec4(v_world, 1.0);
-  v_uv = a_uv;
-}
-`;
-
-const FRAGMENT = `#version 300 es
-precision highp float;
-in vec3 v_world;
-in vec2 v_uv;
-uniform vec4 u_color;
-uniform sampler2D u_image;
-uniform float u_has_image;
-out vec4 fragColor;
-void main(void) {
-  vec3 normal = normalize(cross(dFdx(v_world), dFdy(v_world)));
-  float light = 0.55 + 0.45 * abs(dot(normal, normalize(vec3(-0.4, 0.6, 1.0))));
-  vec4 imageColor = texture(u_image, v_uv);
-  vec4 base = mix(u_color, vec4(imageColor.rgb, imageColor.a * u_color.a), u_has_image);
-  fragColor = vec4(base.rgb * light, base.a);
-}
-`;
-
-export interface TerrainImageData {
-  width: number;
-  height: number;
-  pixels: ArrayLike<number>;
-}
+export type { TerrainImageData } from '../utils/terrain-model';
 
 export interface TerrainOptions extends BaseLayerOptions {
   /** WGS84 DEM COG URL，或规则高程网格。 */
@@ -101,48 +64,12 @@ export class TerrainLayer implements Layer {
     const image = typeof this.image === 'string'
       ? await loadImage(this.image, signal)
       : this.image;
-    const decoded = image && 'pixels' in image;
-    const texture = this.resources.add(device.createTexture({
-      id: `${this.id}-image`,
-      data: decoded
-        ? Uint8Array.from(image.pixels)
-        : image ?? new Uint8Array([255, 255, 255, 255]),
-      width: image?.width ?? 1,
-      height: image?.height ?? 1,
-      sampler: { magFilter: 'linear', minFilter: 'linear' },
-    }));
-    this.model = this.resources.add(new Model(device, {
-      id: this.id,
-      vs: VERTEX,
-      fs: FRAGMENT,
-      topology: 'triangle-list',
-      bufferLayout: [
-        { name: 'a_pos', stepMode: 'vertex', format: 'float32x3' },
-        { name: 'a_uv', stepMode: 'vertex', format: 'float32x2' },
-      ],
-      vertexCount: mesh.positions.length / 3,
-      attributes: {
-        a_pos: this.resources.add(device.createBuffer({ data: mesh.positions })),
-        a_uv: this.resources.add(device.createBuffer({ data: mesh.uvs })),
-      },
-      bindings: { u_image: texture },
-      parameters: {
-        ...OVER_BLEND,
-        depthWriteEnabled: true,
-        depthCompare: 'less-equal',
-      },
-    }));
+    this.model = createTerrainModel(device, this.resources, this.id, mesh, image);
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
     if (!this.model) return;
-    (this.model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
-      ...projectionUniforms(viewport as WebMercatorViewport),
-      u_elevation_scale: this.elevationScale,
-      u_color: this.color,
-      u_has_image: this.image ? 1 : 0,
-    };
-    this.model.draw(renderPass);
+    drawTerrainModel(this.model, renderPass, viewport, this.elevationScale, this.color, Boolean(this.image));
   }
 
   pick(): number | null {

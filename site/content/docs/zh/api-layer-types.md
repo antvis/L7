@@ -13,7 +13,7 @@
 | 点线面与标注 | [`point`](#point), [`line`](#line), [`arc`](#arc), [`polygon`](#polygon), [`icon`](#icon), [`text`](#text), [`mask`](#mask) |
 | 空间聚合 | [`heatmap`](#heatmap), [`grid`](#grid), [`hexagon`](#hexagon), [`cluster`](#cluster) |
 | 影像与瓦片 | [`bitmap`](#bitmap), [`raster-tile`](#raster-tile), [`mvt`](#mvt), [`cog`](#cog) |
-| 三维图层 | [`column`](#column), [`terrain`](#terrain), [`model`](#model), [`point-cloud`](#point-cloud) |
+| 三维图层 | [`column`](#column), [`terrain`](#terrain), [`terrain-tile`](#terrain-tile), [`model`](#model), [`point-cloud`](#point-cloud) |
 | 轨迹与风场 | [`trips`](#trips), [`wind`](#wind) |
 
 ## 点线面与标注
@@ -409,6 +409,18 @@ await map.addLayer({
   image: '/example-data/alps-relief.png',
 });
 ```
+
+### `terrain-tile`
+
+`TerrainTileLayerConfig` 在 Web Mercator 视图中渲染 XYZ 地形网格。
+
+| 字段 | 类型约束与默认值 |
+| --- | --- |
+| `data` | 必填。含 `{z}`、`{x}`、`{y}` 的 Terrarium PNG URL 模板。 |
+| `image` | 可选。同一 XYZ 网格的影像 URL 模板。 |
+| `maxZoom` | 两个数据源共同支持的最高瓦片层级，默认 15。 |
+| `elevationScale` | 高程倍率，默认 1。 |
+| `color` | 无影像时的颜色，默认 `#6c9f5d`。 |
 
 ### `model`
 

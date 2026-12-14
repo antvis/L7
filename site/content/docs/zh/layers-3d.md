@@ -27,9 +27,9 @@ await map.addLayer({
 
 使用 DEM COG URL 前，安装 `geotiff`，并在应用入口执行一次 `import '@antv/l7/loaders/cog';`。传入内存高程网格时不需要。
 
-可以用 `image` 给地形贴上同一区域的图片，或用 `color` 显示单色网格。贴图可以是 URL，或 `{ width, height, pixels }` 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。参见[阿尔卑斯山地形示例](/examples/terrain-relief-texture/)。
+可以用 `image` 给地形贴上同一区域的图片，或用 `color` 显示单色网格。贴图可以是 URL，或 `{ width, height, pixels }` 的 RGBA 数据。叠加的普通矢量图层按各自的坐标和高度绘制。
 
-下面的文件来自阿尔卑斯山地形示例。
+下面使用站点中的阿尔卑斯山 DEM 和影像文件。
 
 ```javascript
 await map.addLayer({
@@ -39,6 +39,8 @@ await map.addLayer({
   image: '/example-data/alps-relief.png',
 });
 ```
+
+`terrain-tile` 在 L7 内置墨卡托视图（`map: { type: 'none' }`）中按相机加载地形瓦片。`data` 接受 Terrarium PNG XYZ URL 模板，`image` 可使用同一 XYZ 网格的卫星影像模板。`maxZoom` 指两个数据源共同支持的最高瓦片层级，默认 15。参见[勃朗峰三维地形与卫星影像](/zh/examples/terrain-relief-texture/)。
 
 ## 模型与点云
 

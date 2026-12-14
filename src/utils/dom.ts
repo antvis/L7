@@ -25,3 +25,9 @@ export function eventPixel(
     (e.clientY - rect.top) * (canvas.height / rect.height),
   ];
 }
+
+export function isMapControlTarget(target: EventTarget | null, container: HTMLElement): boolean {
+  const control = target instanceof Element
+    && target.closest('.l7-ui, [data-l7-no-gesture], button, input, select, textarea, a[href], [contenteditable]');
+  return Boolean(control && control !== container && container.contains(control));
+}

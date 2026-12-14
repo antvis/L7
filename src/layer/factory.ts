@@ -14,6 +14,7 @@ import { TextLayer, type TextOptions } from './text';
 import type { ScreenPair } from './utils/symbol-layout';
 import { MaskLayer, type MaskOptions } from './mask';
 import { RasterTileLayer, type RasterTileOptions } from './raster-tile';
+import { TerrainTileLayer, type TerrainTileOptions } from './terrain-tile';
 import { MvtLayer, type MvtOptions } from './mvt';
 import { CogLayer, type CogOptions } from './cog';
 import { TripsLayer, type TripsOptions } from './trips';
@@ -134,6 +135,10 @@ export type TerrainLayerConfig = Omit<TerrainOptions, 'id'> & IdentifiedLayerCon
   type: 'terrain';
 };
 
+export type TerrainTileLayerConfig = Omit<TerrainTileOptions, 'id'> & IdentifiedLayerConfig & {
+  type: 'terrain-tile';
+};
+
 export type ModelLayerConfig = Omit<ModelOptions, 'id'> & IdentifiedLayerConfig & {
   type: 'model';
 };
@@ -163,6 +168,7 @@ export const LAYER_TYPES = Object.freeze([
   'trips',
   'column',
   'terrain',
+  'terrain-tile',
   'model',
   'point-cloud',
 ] as const);
@@ -190,6 +196,7 @@ export type LayerConfig =
   | TripsLayerConfig
   | ColumnLayerConfig
   | TerrainLayerConfig
+  | TerrainTileLayerConfig
   | ModelLayerConfig
   | PointCloudLayerConfig;
 
@@ -385,6 +392,8 @@ export type TerrainLayerSpec = Omit<TerrainLayerConfig, 'data' | 'image'> & {
   image?: string | SerializableTerrainImageData;
 };
 
+export type TerrainTileLayerSpec = TerrainTileLayerConfig;
+
 export type ModelLayerSpec = Omit<ModelLayerConfig, 'data'> & {
   data: string;
 };
@@ -419,6 +428,7 @@ export type LayerSpec =
   | TripsLayerSpec
   | ColumnLayerSpec
   | TerrainLayerSpec
+  | TerrainTileLayerSpec
   | ModelLayerSpec
   | PointCloudLayerSpec;
 
@@ -484,6 +494,9 @@ export async function createLayer(config: LayerConfig): Promise<Layer> {
     }
     case 'terrain': {
       return new TerrainLayer(config);
+    }
+    case 'terrain-tile': {
+      return new TerrainTileLayer(config);
     }
     case 'model': {
       return new ModelLayer(config);

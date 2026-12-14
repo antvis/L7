@@ -46,6 +46,26 @@ describe('TileSource', () => {
     expect(invalidate).toHaveBeenCalledTimes(1);
   });
 
+  it('限制并发并在瓦片失败后通知调用方补充请求', async () => {
+    const invalidate = vi.fn();
+    const load = vi.fn(async (id: string) => {
+      if (id === 'failed') throw new Error('unavailable');
+      return id;
+    });
+    const source = new TileSource({ maxCacheSize: 2, maxConcurrentRequests: 1, load, invalidate });
+
+    source.ensure('failed');
+    source.ensure('next');
+    expect(load).toHaveBeenCalledTimes(1);
+    await setImmediate();
+    expect(invalidate).toHaveBeenCalledTimes(1);
+
+    source.ensure('next');
+    await setImmediate();
+    expect(source.has('next')).toBe(true);
+    expect(invalidate).toHaveBeenCalledTimes(2);
+  });
+
   it('保留可见瓦片，按最近使用顺序淘汰其余瓦片', async () => {
     const source = new TileSource({
       maxCacheSize: 2,

@@ -53,6 +53,7 @@ describe('canonical LayerConfig factory', () => {
       'trips',
       'column',
       'terrain',
+      'terrain-tile',
       'model',
       'point-cloud',
     ]);

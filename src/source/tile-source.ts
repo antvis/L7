@@ -1,5 +1,6 @@
 export interface TileSourceOptions<T> {
   maxCacheSize: number;
+  maxConcurrentRequests?: number;
   cancelInvisibleRequests?: boolean;
   load(id: string, signal: AbortSignal): Promise<T>;
   invalidate(): void;
@@ -40,6 +41,7 @@ export class TileSource<T> {
 
   ensure(id: string): void {
     if (this.cache.has(id) || this.inflight.has(id)) return;
+    if (this.inflight.size >= (this.options.maxConcurrentRequests ?? Infinity)) return;
     const controller = new AbortController();
     this.inflight.set(id, controller);
     this.options.load(id, controller.signal)
@@ -48,7 +50,7 @@ export class TileSource<T> {
         this.cache.delete(id);
         this.cache.set(id, value);
         this.evict();
-        this.options.invalidate();
+        if (this.options.maxConcurrentRequests === undefined) this.options.invalidate();
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted ||
@@ -56,7 +58,9 @@ export class TileSource<T> {
         this.options.onError?.(id, error);
       })
       .finally(() => {
-        if (this.inflight.get(id) === controller) this.inflight.delete(id);
+        if (this.inflight.get(id) !== controller) return;
+        this.inflight.delete(id);
+        if (this.options.maxConcurrentRequests !== undefined) this.options.invalidate();
       });
   }
 

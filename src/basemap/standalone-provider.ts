@@ -38,14 +38,14 @@ export class StandaloneCameraProvider implements CameraProvider {
     for (const listener of this.listeners) listener(this.getCameraState());
   }
 
-  createViewport(width: number, height: number, dpr: number) {
+  createViewport(width: number, height: number, dpr: number, camera = this.state) {
     switch (this.mode) {
       case 'simple':
-        return new SimpleViewport(this.state, width, height, dpr);
+        return new SimpleViewport(camera, width, height, dpr);
       case 'globe':
-        return new GlobeViewport(this.state, width, height, dpr);
+        return new GlobeViewport(camera, width, height, dpr);
       case 'none':
-        return new WebMercatorViewport(this.state, width, height, dpr, this.wrapLongitude);
+        return new WebMercatorViewport(camera, width, height, dpr, this.wrapLongitude);
     }
   }
 
