@@ -307,7 +307,7 @@ await map.addLayer({
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。含 `{z}`、`{x}`、`{y}` 的 XYZ URL 模板或多模板数组。也可传入返回 `HTMLImageElement \| ImageBitmap` 的加载函数。 |
+| `data` | 必填。含 `{z}`、`{x}`、`{y}` 的 XYZ URL 模板或多模板数组。也可传入返回 `HTMLImageElement \| ImageBitmap \| null` 的加载函数。 |
 | `minTileZoom` | 最低瓦片级别，默认 0。低于此级别时不加载。 |
 | `maxTileZoom` | 最高瓦片级别，默认 20。地图继续放大时可显示该级别的瓦片。 |
 | `maxCacheSize` | 缓存瓦片数，默认 128。 |
@@ -320,13 +320,28 @@ await map.addLayer({
 });
 ```
 
+自定义栅格瓦片加载函数可以请求并解码图片。将取消信号传给 `fetch()`，瓦片缺失时返回 `null`，L7 会尝试使用已加载的父瓦片。
+
+```typescript
+await map.addLayer({
+  id: 'custom-raster',
+  type: 'raster-tile',
+  async data({ z, x, y }, signal) {
+    const response = await fetch(`/tiles/${z}/${x}/${y}.png`, { signal });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(response.statusText);
+    return createImageBitmap(await response.blob());
+  },
+});
+```
+
 ### `mvt`
 
 `MvtLayerConfig`
 
 | 字段 | 类型约束与默认值 |
 | --- | --- |
-| `data` | 必填。XYZ PBF URL 模板。也可传入返回 `ArrayBuffer \| Uint8Array` 的加载函数。 |
+| `data` | 必填。XYZ PBF URL 模板。也可传入返回 `ArrayBuffer \| Uint8Array \| null` 的加载函数。 |
 | `sourceLayer` | 源图层名称或数组，默认包含全部。 |
 | `minTileZoom` | 最低瓦片级别，默认 0。 |
 | `maxTileZoom` | 最高瓦片级别，默认 20。 |

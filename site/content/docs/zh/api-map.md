@@ -127,6 +127,15 @@ map.setProjection('globe');
 
 `MapViewState` 包含 `camera`、`projection`、`width`、`height` 和 `dpr`。宽高以 CSS 像素计。调用返回的函数取消订阅。
 
+```typescript
+await map.ready;
+const unsubscribe = map.subscribeView(({ camera }) => {
+  console.log(camera.zoom);
+});
+map.setZoom(8);
+unsubscribe();
+```
+
 ### `suspendGestures`
 
 `map.suspendGestures(): () => void`

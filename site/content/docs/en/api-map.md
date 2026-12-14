@@ -127,6 +127,15 @@ Subscribe after `await map.ready`. The listener receives the current view immedi
 
 `MapViewState` includes `camera`, `projection`, `width`, `height`, and `dpr`. Width and height are in CSS pixels. Call the returned function to unsubscribe.
 
+```typescript
+await map.ready;
+const unsubscribe = map.subscribeView(({ camera }) => {
+  console.log(camera.zoom);
+});
+map.setZoom(8);
+unsubscribe();
+```
+
 ### `suspendGestures`
 
 `map.suspendGestures(): () => void`
