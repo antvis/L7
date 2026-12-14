@@ -1,0 +1,38 @@
+site/demos/scene-xihu-district.js
+  s_7076ab2cf1ae8d::t_9b10e875c693d2 4
+  s_7076ab2cf1ae8d::t_3f29638bf20486 3,7-14,25-30,34,38-61
+site/demos/scene-zhejiang-province.js
+  s_7076ab2cf1ae8d::t_3f29638bf20486 3,7-13,25-30,34,38-60
+  s_7076ab2cf1ae8d::t_9b10e875c693d2 4
+site/content/examples.mjs
+  s_7076ab2cf1ae8d::t_9b10e875c693d2 30-32
+site/demos/scene-hangzhou-districts.js
+  s_7076ab2cf1ae8d::t_9b10e875c693d2 4
+  s_7076ab2cf1ae8d::t_3f29638bf20486 3,7-14,26-31,35,39-61
+site/README.md
+  s_7076ab2cf1ae8d::t_9b10e875c693d2 31
+site/demos/scene-administrative-divisions.js
+  s_7076ab2cf1ae8d::t_9b10e875c693d2 4
+  s_7076ab2cf1ae8d::t_3f29638bf20486 3,7-21,33-38,42,46-51,62-77
+  s_7076ab2cf1ae8d::t_2fb484eaeec538 78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "467c6fb8c3be60993b2714be7d99eed2b8f510f4",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3f29638bf20486": 72,
+    "t_9b10e875c693d2": 71
+  }
+}
