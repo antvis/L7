@@ -2,7 +2,7 @@ import { Map } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
 const rivers = await fetch('/example-data/rivers.geojson').then((response) => response.json());
-const names = ['Danube', 'Rhine', 'Rhône', 'Seine', 'Loire', 'Elbe', 'Vistula', 'Po', 'Ebro', 'Tagus'];
+const names = ['Danube', 'Rhine', 'Rhône', 'Seine', 'Loire', 'Elbe', 'Vistula', 'Po', 'Ebro', 'Tajo'];
 const features = rivers.features.filter(({ properties }) => names.includes(properties.name));
 const data = { type: 'FeatureCollection', features };
 
