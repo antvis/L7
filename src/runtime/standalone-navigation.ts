@@ -5,7 +5,7 @@ import { eventPixel, isMapControlTarget } from '../utils/dom';
 import { FrameScheduler } from './frame-scheduler';
 
 type Pixel = [number, number];
-type Gesture = 'pan' | 'rotate' | 'touch' | 'idle';
+type Gesture = 'pan' | 'move-globe' | 'rotate' | 'touch' | 'idle';
 type Movement = { from: Pixel[]; to: Pixel[]; gesture: Gesture };
 
 export class StandaloneNavigation {
@@ -107,6 +107,9 @@ export class StandaloneNavigation {
       this.gesture = rotate ? 'rotate' : this.options.dragPan === false || (touch && this.options.cooperativeGestures)
         ? 'idle' : 'pan';
       if (!touch && this.gesture === 'idle') return;
+      if (!touch && this.gesture === 'pan' && event.shiftKey && this.getViewport()?.projection === 'globe') {
+        this.gesture = 'move-globe';
+      }
     } else {
       this.gesture = 'touch';
       this.touchMode = undefined;
@@ -210,6 +213,19 @@ export class StandaloneNavigation {
       this.moveTouch(from, to);
     } else if (gesture === 'pan') {
       this.changeCamera({}, from[0], to[0]);
+    } else if (gesture === 'move-globe') {
+      const viewport = this.getViewport();
+      if (viewport?.projection !== 'globe') return;
+      const { width, height, dpr } = viewport;
+      const { globeOffset: [x, y] = [0, 0] } = this.provider.getCameraState();
+      const limitX = width / (2 * dpr);
+      const limitY = height / (2 * dpr);
+      this.provider.setCameraState({
+        globeOffset: [
+          Math.max(-limitX, Math.min(limitX, x + (to[0][0] - from[0][0]) / dpr)),
+          Math.max(-limitY, Math.min(limitY, y + (to[0][1] - from[0][1]) / dpr)),
+        ],
+      });
     } else if (gesture === 'rotate') {
       const { bearing, pitch } = this.provider.getCameraState();
       this.changeCamera({

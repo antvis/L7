@@ -85,6 +85,28 @@ describe('LineLayer', () => {
     }
   });
 
+  it('仅在启用动画时持续重绘', () => {
+    const device = new NullDevice({});
+    const viewport = new GlobeViewport({ longitude: 50, latitude: 10, zoom: 1, bearing: 0, pitch: 0 }, 400, 300, 1);
+    const invalidate = vi.fn();
+    const pass = device.beginRenderPass({});
+    const animated = new LineLayer(lineString, { strokeAnimation: { duration: 4000 } });
+    const still = new LineLayer(lineString);
+    try {
+      animated.build({ device, viewport, invalidate });
+      still.build({ device, viewport, invalidate });
+      still.draw(pass, viewport);
+      expect(invalidate).not.toHaveBeenCalled();
+      animated.draw(pass, viewport);
+      expect(invalidate).toHaveBeenCalledOnce();
+    } finally {
+      pass.end();
+      animated.destroy();
+      still.destroy();
+      device.destroy();
+    }
+  });
+
   it('LineString 可构造并拾取', () => {
     const layer = new LineLayer(lineString, { strokeWidth: 4 });
     expect(layer.pick([50, 12], identityViewport)).toBe(0);

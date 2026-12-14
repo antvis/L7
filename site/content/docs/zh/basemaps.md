@@ -52,10 +52,12 @@ const map = new Map({ container: 'map', map: { type: 'none', wrapLongitude: fals
 
 独立视图支持左键或单指拖动平移，右键或 Ctrl＋左键拖动旋转和倾斜，滚轮和双击缩放。触屏上可以双指捏合或扭转、双指平行上下滑动倾斜，也可以双击缩放。
 
+在内置 `globe` 视图中，按住 Shift 并用左键拖动，可以移动地球在画布上的位置。用 `map: { type: 'globe', globeOffset: [120, 0] }` 设置初始偏移，或用 `map.setCamera({ globeOffset: [0, 0] })` 回到画布中心。偏移以 CSS 像素计，向右、向下为正。将 `dragPan` 设为 `false` 可禁用这项拖动手势。
+
 在 `map` 配置中设 `interactive: false` 可关闭全部手势。也可分别将 `dragPan`、`dragRotate`、`scrollZoom`、`doubleClickZoom`、`touchZoomRotate`、`touchPitch` 设为 `false`。`doubleClickZoom` 同时控制鼠标双击和触屏双击。
 
 在可滚动页面中设置 `cooperativeGestures: true`，普通滚轮和单指滑动会交给页面。地图滚轮缩放需要按住 Ctrl 或 ⌘，触屏拖动地图时使用双指。自定义播放面板等覆盖在地图上的界面可添加 `data-l7-no-gesture`，将面板事件与地图手势隔离。
 
 需要道路和地名时，继续看[接入底图服务](/documentation/basemaps/providers/)。设置初始视野、将点位换算成像素，参见[相机与坐标转换](/documentation/basemaps/camera/)。
 
-对应的在线示例见[平面坐标系](/examples/floor-plan/)和[交互式地球](/examples/globe/)。
+对应的在线示例见[平面坐标系](/examples/floor-plan/)和[从卫星地球飞到霞慕尼](/examples/globe-to-city/)。

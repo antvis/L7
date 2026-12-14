@@ -971,10 +971,10 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
-  test('clips surface heat density at the globe silhouette', async () => {
+  test.each([[0, 0], [30, -18]] as const)('clips surface heat density on a globe offset by [%i, %i]', async (x, y) => {
     const probe = await runtime.browser.newPage();
     try {
-      const map = await runtime.openMap(probe, { type: 'globe', center: [0, 0], zoom: 0 });
+      const map = await runtime.openMap(probe, { type: 'globe', center: [0, 0], zoom: 0, globeOffset: [x, y] });
       const canvas = probe.locator('canvas');
       const capture = async () => PNG.sync.read(await canvas.screenshot());
       const baseline = await capture();
@@ -988,8 +988,8 @@ describe.sequential('rendered pixels', () => {
         });
       });
       const image = await capture();
-      const outside = (150 * image.width + 345) * 4;
-      expect(isMagenta(image, [330, 150])).toBe(true);
+      const outside = ((150 + y) * image.width + 345 + x) * 4;
+      expect(isMagenta(image, [330 + x, 150 + y])).toBe(true);
       expect(image.data.subarray(outside, outside + 4)).toEqual(baseline.data.subarray(outside, outside + 4));
     } finally {
       await probe.close();

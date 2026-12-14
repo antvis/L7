@@ -52,6 +52,7 @@ await map.addLayer({
 | `strokeWidth` | 线宽，CSS 像素。默认 1。 |
 | `stroke` | 线色，默认 `#1890ff`。 |
 | `strokeDasharray` | 支持常量或逐要素设置虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。设为 `null` 或省略时绘制实线。 |
+| `strokeAnimation` | 可选 `{ duration: number }`。正数为光带沿路径移动一圈的毫秒数，省略时静止。 |
 | `strokeLinecap` | 路径端点样式，可选 `butt`（默认）、`square` 或 `round`。 |
 | `strokeLinejoin` | 路径折角样式，可选 `miter`（默认，有长度限制）、`bevel` 或 `round`。 |
 
@@ -79,6 +80,7 @@ await map.addLayer({
 | `strokeWidth` | 同 [`line`](#line)，默认 1 CSS 像素。 |
 | `stroke` | 同 [`line`](#line)，默认 `#1890ff`。 |
 | `strokeDasharray` | 同 [`line`](#line)，默认实线。 |
+| `strokeAnimation` | 同 [`line`](#line)。 |
 | `strokeLinecap`、`strokeLinejoin` | 同 [`line`](#line)。 |
 
 在 Mercator 中，可倾斜相机查看弧高。在 Globe 中，弧线沿径向抬高。
@@ -434,8 +436,9 @@ console.log(raster.queryPixel([130.565, 47.004])?.value);
 | 字段 | 类型约束与默认值 |
 | --- | --- |
 | `data` | 必填。`Point`。 |
-| `elevation` | 方柱顶面高程，默认 100 米。底面固定在 `Z=0`。 |
-| `radius` | 方形底面从中心到边的距离，单位为米，默认 50 米。 |
+| `shape` | `square`（默认）或 `cylinder`。 |
+| `elevation` | 柱顶高程，默认 100 米。底面固定在 `Z=0`。 |
+| `radius` | 方形底面从中心到边的距离，或圆形底面的半径，单位为米，默认 50 米。 |
 | `fill` | 填充色，默认 `#1890ff`。 |
 
 ```typescript

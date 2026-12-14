@@ -52,6 +52,7 @@ await map.addLayer({
 | `strokeWidth` | Line width in CSS pixels. Defaults to 1. |
 | `stroke` | Line color. Defaults to `#1890ff`. |
 | `strokeDasharray` | Constant or per-feature `[dash length, gap length]` in CSS pixels. Both lengths must be finite and positive. Use `null` for a solid feature. Defaults to solid. |
+| `strokeAnimation` | Optional `{ duration: number }`. A positive duration is the number of milliseconds for a highlight to travel one length of the path. Omit for a static stroke. |
 | `strokeLinecap` | Path endpoint shape. `butt` (default), `square`, or `round`. |
 | `strokeLinejoin` | Path corner shape. `miter` (default, length bounded), `bevel`, or `round`. |
 
@@ -79,6 +80,7 @@ await map.addLayer({
 | `strokeWidth` | Same as [`line`](#line). Defaults to 1 CSS pixel. |
 | `stroke` | Same as [`line`](#line). Defaults to `#1890ff`. |
 | `strokeDasharray` | Same as [`line`](#line). Defaults to a solid line. |
+| `strokeAnimation` | Same as [`line`](#line). |
 | `strokeLinecap`, `strokeLinejoin` | Same as [`line`](#line). |
 
 Tilt the camera in Mercator to see the height. On the globe, the arc rises radially from the surface.
@@ -434,8 +436,9 @@ See the [3d layers guide](/documentation/layers/3d/).
 | Field | Constraints and default |
 | --- | --- |
 | `data` | Required. `Point`. |
+| `shape` | `square` (default) or `cylinder`. |
 | `elevation` | Column top elevation in meters. The base is fixed at `Z=0`. Defaults to 100 meters. |
-| `radius` | Distance from the center of the square base to an edge, in meters. Defaults to 50 meters. |
+| `radius` | Distance from the center of a square base to an edge, or radius of a circular base, in meters. Defaults to 50 meters. |
 | `fill` | Fill color. Defaults to `#1890ff`. |
 
 ```typescript

@@ -32,12 +32,12 @@ describe('StandaloneNavigation', () => {
     vi.unstubAllGlobals();
   });
 
-  function setup(options: StandaloneInteractionOptions = {}) {
+  function setup(options: StandaloneInteractionOptions = {}, mode: 'none' | 'globe' = 'none', dpr = 1) {
     const container = new MapContainer();
-    const provider = new StandaloneCameraProvider(center, 'none');
+    const provider = new StandaloneCameraProvider(center, mode);
     const element = container as unknown as HTMLElement;
-    const viewport = () => provider.createViewport(400, 300, 1);
-    navigation = new StandaloneNavigation(element, { width: 400, height: 300 } as HTMLCanvasElement,
+    const viewport = () => provider.createViewport(400 * dpr, 300 * dpr, dpr);
+    navigation = new StandaloneNavigation(element, { width: 400 * dpr, height: 300 * dpr } as HTMLCanvasElement,
       provider, viewport, options);
     const send = (type: string, props: object = {}) => {
       const event = Object.assign(new Event(type, { cancelable: true }), {
@@ -66,6 +66,21 @@ describe('StandaloneNavigation', () => {
     navigation = undefined;
     expect(container.captures.size).toBe(0);
     expect(container.style.touchAction).toBe('auto');
+  });
+
+  it('moves the globe in screen space with Shift-drag at DPR 2', () => {
+    const { send, frame, provider, viewport } = setup({}, 'globe', 2);
+    send('pointerdown', { shiftKey: true });
+    send('pointermove', { clientX: 240, clientY: 125 });
+    frame();
+    expect(provider.getCameraState()).toEqual({ ...center, globeOffset: [40, -25] });
+    const [x, y] = viewport().project([center.longitude, center.latitude]);
+    expect(x).toBeCloseTo(480);
+    expect(y).toBeCloseTo(250);
+    const [lng, lat] = viewport().unproject([x, y]);
+    expect(lng).toBeCloseTo(center.longitude);
+    expect(lat).toBeCloseTo(center.latitude);
+    expect(send('click')).toBe(true);
   });
 
   it('rotates and tilts with a right drag', () => {

@@ -159,12 +159,36 @@ export const exampleCatalog = [
     },
   },
   {
-    id: 'globe', category: 'scene', size: [800, 500], background: '#080e19',
+    id: 'scene-night-lights-flights', category: 'scene', size: [920, 570], background: '#070a16',
     topic: { zh: '三维地图与地球', en: '3D maps and globes' },
-    data: { sources: [openFreeMap] },
+    attribution: 'Night lights: Harvard Dataverse · Routes © OpenFlights (ODbL) · Airports: OurAirports',
+    data: {
+      sources: [
+        ['Harvard Dataverse · Global NPP-VIIRS-like nighttime lights', 'https://doi.org/10.7910/DVN/YGIVCD'],
+        ['OpenFlights', 'https://openflights.org/data.php'],
+        ['OurAirports', 'https://ourairports.com/data/'],
+      ],
+      files: ['https://mdn.alipayobjects.com/afts/img/m2iUSYbtpSsAAAAAgBAAAAgAetugAQFr/original', 'https://mdn.alipayobjects.com/afts/file/-nSUSYy2S5YAAAAAQEAAAAgAetugAQFr/original', 'https://mdn.alipayobjects.com/afts/file/MGWsSLf42t0AAAAARhAAAAgAetugAQFr/original'],
+    },
     copy: {
-      zh: ['交互式地球', '在美洲及周边海域旋转和缩放地球，查看海陆、地名和道路。'],
-      en: ['Interactive globe', 'Rotate and zoom the globe around the Americas and surrounding oceans to explore land, place names and roads.'],
+      zh: ['全球夜光与 3D 航线', '在 2024 年夜光地球上查看 30 个重点城市、24 个航空枢纽和 600 条航线。拖动地球浏览航线，光带沿弧线移动，弧线抬升幅度随航程增加。按住 Shift 拖动可移动整颗地球。'],
+      en: ['Nighttime Earth and 3D flight routes', 'Explore 30 major cities, 24 aviation hubs, and 600 flight routes over 2024 nighttime lights. Drag to rotate the globe. Highlights travel along the arcs, and longer routes arch higher above the surface. Shift-drag to move the globe across the canvas.'],
+    },
+  },
+  {
+    id: 'scene-night-lights-population', category: 'scene', size: [920, 570], background: '#070a16',
+    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    attribution: 'Imagery: Esri, Maxar, Earthstar Geographics, GIS User Community · Population: GeoNames (CC BY 4.0)',
+    data: {
+      sources: [
+        ['Esri World Imagery', 'https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9'],
+        ['GeoNames · Cities', 'https://www.geonames.org/'],
+      ],
+      files: ['https://mdn.alipayobjects.com/afts/img/YDJnQ5n-PSkAAAAAgDAAAAgAetugAQFr/original', 'https://mdn.alipayobjects.com/afts/file/ac7xRaFaNmgAAAAARYAAAAgAetugAQFr/original'],
+    },
+    copy: {
+      zh: ['全球卫星影像与城市人口', '在 全球卫星影像上比较 GeoNames 数据中人口最多的 600 个城市。圆柱高度按人口平方根缩放，点击查看人数。按住 Shift 拖动可移动整颗地球。'],
+      en: ['Satellite imagery and city populations', 'Compare the 600 most populous cities in the GeoNames data over global satellite imagery. Cylinder height uses a square-root population scale. Click a cylinder to see the population. Shift-drag to move the globe across the canvas.'],
     },
   },
   {

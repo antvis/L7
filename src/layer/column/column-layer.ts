@@ -18,6 +18,7 @@ import {
   type AccessorValue,
   type ColorValue,
 } from '../utils';
+import { buildCylinderVertices } from '../utils/column';
 import { ResourceTracker } from '../utils/resource-tracker';
 import { meshPickPoint, meshTriangleDepth, meshVertexClip } from '../utils/mesh-pick';
 
@@ -46,14 +47,16 @@ void main(void) {
 `;
 
 export interface ColumnOptions extends PickableLayerOptions {
-  /** 方柱顶面高程（米），默认 100；底面固定在 Z=0。 */
+  /** 柱体形状，默认为方柱。 */
+  shape?: 'square' | 'cylinder';
+  /** 柱顶高程（米），默认 100；底面固定在 Z=0。 */
   elevation?: AccessorValue<number>;
-  /** 方柱底面中心到边的距离（米），默认 50。 */
+  /** 底面中心到边缘的距离（米），默认 50。 */
   radius?: AccessorValue<number>;
   fill?: AccessorValue<ColorValue>;
 }
 
-/** Point 数据的方柱 v1：高度和底面半宽均使用米。 */
+/** Point 数据的三维柱体，高度和半径均使用米。 */
 export class ColumnLayer implements Layer {
   readonly id: string;
   readonly data: DataTable;
@@ -66,12 +69,13 @@ export class ColumnLayer implements Layer {
   private readonly radii: Float32Array;
   private readonly colors: Float32Array;
   private readonly resources = new ResourceTracker();
-  private readonly geometry = buildColumnVertices();
+  private readonly geometry: ReturnType<typeof buildColumnVertices>;
   private model: Model | null = null;
   private projectedMesh?: { viewport: Viewport; vertices: Float64Array };
 
   constructor(data: DataTable, options: ColumnOptions = {}) {
     this.id = resolveLayerId(options, 'column-layer');
+    this.geometry = options.shape === 'cylinder' ? buildCylinderVertices() : buildColumnVertices();
     this.data = data;
     this.visible = resolveVisible(options);
     this.pickable = resolvePickable(options);

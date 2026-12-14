@@ -72,6 +72,7 @@ export interface CartesianBasemap extends LocalViewOptions {
 /** L7 内置视图。 */
 export type StandaloneBasemap = NoneBasemap | CartesianBasemap | (LocalViewOptions & {
   type: 'globe';
+  globeOffset?: CameraState['globeOffset'];
 });
 
 /** 受支持的外置底图 SDK 实例。 */
@@ -142,6 +143,7 @@ export async function resolveBasemap(
         zoom: map.zoom ?? (map.type === 'none' ? DEFAULT_CAMERA.zoom : 0),
         bearing: map.bearing ?? 0,
         pitch: map.pitch ?? 0,
+        ...(map.type === 'globe' && map.globeOffset && { globeOffset: map.globeOffset }),
       }, map.type, map.type === 'none' ? map.wrapLongitude : undefined, map.type === 'cartesian' ? map : undefined),
       backgroundColor: map.type === 'none' ? map.backgroundColor : undefined,
       instance: null,

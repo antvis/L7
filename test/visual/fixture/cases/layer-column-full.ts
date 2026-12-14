@@ -9,6 +9,7 @@ export function createCase(): VisualCase {
       {
         id: 'building-towers',
         type: 'column',
+        shape: 'square',
         visible: true,
         opacity: 0.87,
         zIndex: 6,

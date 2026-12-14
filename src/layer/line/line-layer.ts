@@ -51,6 +51,10 @@ in vec2 a_corner;
 in vec4 a_color;
 in float a_width;
 out vec4 v_color;
+#ifdef STROKE_ANIMATION
+in vec2 a_path_progress;
+out float v_path_progress;
+#endif
 #ifdef ROUND_CAP
 out vec2 v_cap;
 #endif
@@ -128,6 +132,9 @@ void main(void) {
 #endif
   gl_Position = screenToNdc(vec3(pos, depth));
   v_color = a_color;
+#ifdef STROKE_ANIMATION
+  v_path_progress = mix(a_path_progress.x, a_path_progress.y, progress);
+#endif
 #ifdef DASHED
   v_distance = a_dash_distance.x + progress * a_dash_distance.y;
   v_dash_array = a_dash_array;
@@ -138,6 +145,10 @@ void main(void) {
 const FRAGMENT = `#version 300 es
 precision highp float;
 in vec4 v_color;
+#ifdef STROKE_ANIMATION
+in float v_path_progress;
+uniform float u_stroke_animation_progress;
+#endif
 #ifdef ROUND_CAP
 in vec2 v_cap;
 #endif
@@ -155,6 +166,10 @@ void main(void) {
   if (v_dash_array.x > 0.0 && mod(v_distance, v_dash_array.x + v_dash_array.y) >= v_dash_array.x) discard;
 #endif
   fragColor = v_color;
+#ifdef STROKE_ANIMATION
+  float age = fract(u_stroke_animation_progress - v_path_progress);
+  fragColor.a *= mix(1.0, 0.28, smoothstep(0.0, 0.24, age));
+#endif
 }
 `;
 
@@ -165,6 +180,8 @@ export interface LineOptions extends FeatureStyleOptions {
   stroke?: AccessorValue<ColorValue>;
   /** 虚线 [线段长度, 间隔长度]，单位为 CSS 像素。null 或省略表示实线。 */
   strokeDasharray?: AccessorValue<ScreenPair | null>;
+  /** 亮带沿每条路径循环移动。duration 为单次循环的毫秒数。 */
+  strokeAnimation?: { duration: number };
   /** 路径端点样式，默认 butt。 */
   strokeLinecap?: LineCap;
   /** 路径折角样式，默认 miter。 */
@@ -192,6 +209,8 @@ export class LineLayer implements Layer {
   private readonly join: LineJoin;
   private readonly dashArrays?: (ScreenPair | null)[];
   private dashDistances?: Float32Array;
+  private readonly strokeAnimationDuration: number;
+  private readonly startedAt = performance.now();
   private device: Device | null = null;
   private globe = false;
   private readonly resources = new ResourceTracker();
@@ -207,6 +226,7 @@ export class LineLayer implements Layer {
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
+    this.strokeAnimationDuration = options.strokeAnimation?.duration ?? 0;
     this.cap = options.strokeLinecap ?? 'butt';
     this.join = options.strokeLinejoin ?? 'miter';
     this.greatCircle = options.curve === 'great-circle';
@@ -274,10 +294,12 @@ export class LineLayer implements Layer {
     const segmentWidths = new Float32Array(segCount);
     const offsets = new Uint32Array(this.paths.length + 1);
     const segmentDashes = this.dashArrays && new Float32Array(segCount * 2);
+    const pathProgress = this.strokeAnimationDuration > 0 ? new Float32Array(segCount * 2) : undefined;
     this.dashDistances = this.dashArrays && new Float32Array(segCount * 2);
     let segmentIndex = 0;
     for (let f = 0; f < this.paths.length; f++) {
       const width = this.widths[f];
+      const phase = (f * 0.61803398875) % 1;
       for (const path of this.paths[f]) {
         const closed = isClosedPath(path);
         for (let j = 0; j < path.length - 1; j++) {
@@ -302,6 +324,10 @@ export class LineLayer implements Layer {
           segmentWidths[segmentIndex] = width;
           const dash = this.dashArrays?.[f];
           if (dash) segmentDashes!.set(dash, positionOffset);
+          if (pathProgress) {
+            pathProgress[positionOffset] = phase + j / (path.length - 1);
+            pathProgress[positionOffset + 1] = phase + (j + 1) / (path.length - 1);
+          }
           segmentIndex++;
         }
       }
@@ -324,6 +350,7 @@ export class LineLayer implements Layer {
       fs: FRAGMENT,
       defines: {
         ...(elevations && { ELEVATED: true }),
+        ...(pathProgress && { STROKE_ANIMATION: true }),
         ...(this.dashBuffer && { DASHED: true }),
         ...(this.cap !== 'butt' && { CUSTOM_CAP: true }),
         ...(this.cap === 'round' && { ROUND_CAP: true }),
@@ -339,6 +366,7 @@ export class LineLayer implements Layer {
         { name: 'a_corner', stepMode: 'vertex', format: 'float32x2' },
         { name: 'a_color', stepMode: 'instance', format: 'float32x4' },
         { name: 'a_width', stepMode: 'instance', format: 'float32' },
+        ...(pathProgress ? [{ name: 'a_path_progress', stepMode: 'instance', format: 'float32x2' }] as const : []),
         ...(this.dashBuffer ? [
           { name: 'a_dash_distance', stepMode: 'instance', format: 'float32x2' },
           { name: 'a_dash_array', stepMode: 'instance', format: 'float32x2' },
@@ -354,6 +382,7 @@ export class LineLayer implements Layer {
         a_corner: this.resources.add(device.createBuffer({ data: Float32Array.from(corners) })),
         a_color: this.resources.add(this.styles.build(device, offsets)),
         a_width: this.resources.add(device.createBuffer({ data: segmentWidths })),
+        ...(pathProgress && { a_path_progress: this.resources.add(device.createBuffer({ data: pathProgress })) }),
         ...(this.dashBuffer && {
           a_dash_distance: this.dashBuffer,
           a_dash_array: this.resources.add(device.createBuffer({ data: segmentDashes! })),
@@ -377,8 +406,12 @@ export class LineLayer implements Layer {
         this.dashViewport = next;
       }
     }
-    (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
-      uniforms;
+    if (this.strokeAnimationDuration > 0) {
+      const elapsed = performance.now() - this.startedAt;
+      uniforms.u_stroke_animation_progress = elapsed % this.strokeAnimationDuration / this.strokeAnimationDuration;
+      this.invalidate?.();
+    }
+    (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = uniforms;
     model.draw(renderPass);
   }
 

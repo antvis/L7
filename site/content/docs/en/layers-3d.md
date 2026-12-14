@@ -4,7 +4,7 @@ Use columns or extruded polygons to represent values with height. For ground sur
 
 ## Columns and extruded polygons
 
-`column` draws a square column at each `Point`. The base is fixed at `Z=0`, and `elevation` sets the top elevation in meters (default 100). `radius` is the distance from the center of the square base to an edge, in meters (default 50). For example, `radius: 35` gives a 70-by-70-meter base. To extrude a building footprint instead, set `elevation` on a [`polygon`](/documentation/layers/vector/) layer.
+`column` draws a square column at each `Point`. Set `shape: 'cylinder'` for a cylindrical column with a circular base. The base is fixed at `Z=0`, and `elevation` sets the top elevation in meters (default 100). `radius` is the distance from the center of the square base to an edge, in meters (default 50). For example, `radius: 35` gives a 70-by-70-meter base. To extrude a building footprint instead, set `elevation` on a [`polygon`](/documentation/layers/vector/) layer.
 
 ```javascript
 await map.ready;

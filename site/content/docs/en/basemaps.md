@@ -52,10 +52,12 @@ const map = new Map({ container: 'map', map: { type: 'none', wrapLongitude: fals
 
 In standalone views, drag with the primary mouse button or one finger to pan. Right-drag or Ctrl-drag to rotate and tilt. Use the wheel or double-click to zoom. On touchscreens, pinch to zoom, twist to rotate, slide two fingers vertically together to tilt, or double-tap to zoom.
 
+In the built-in `globe` view, hold Shift and drag with the primary mouse button to move the globe across the canvas. Set an initial offset with `map: { type: 'globe', globeOffset: [120, 0] }`, or call `map.setCamera({ globeOffset: [0, 0] })` to recenter the globe. The offset uses CSS pixels, positive to the right and down. Setting `dragPan: false` disables the gesture.
+
 Set `interactive: false` in the `map` configuration to disable all gestures. To disable individual gestures, set `dragPan`, `dragRotate`, `scrollZoom`, `doubleClickZoom`, `touchZoomRotate`, or `touchPitch` to `false`. `doubleClickZoom` covers mouse double-clicks and touch double-taps.
 
 Set `cooperativeGestures: true` on scrollable pages to keep unmodified wheel scrolling and one-finger swipes available to the page. Hold Ctrl or ⌘ to zoom with the wheel, or use two fingers to drag the map on touchscreens. Add `data-l7-no-gesture` to a custom overlay, such as a playback panel, to keep its input separate from map gestures.
 
 To add streets and labels, see [basemap providers](/documentation/basemaps/providers/). To set the view or convert a point to pixels, see [camera and coordinate conversion](/documentation/basemaps/camera/).
 
-Try the [floor plan](/examples/floor-plan/) and [interactive globe](/examples/globe/) examples.
+Try the [floor plan](/examples/floor-plan/) and [globe-to-Chamonix flight](/examples/globe-to-city/) examples.
