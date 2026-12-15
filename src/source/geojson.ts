@@ -61,11 +61,15 @@ export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
   if (geojson?.type !== 'FeatureCollection' || !Array.isArray(geojson.features)) {
     throw new TypeError("[l7] tableFromGeoJSON 需要 { type: 'FeatureCollection', features }");
   }
-  const features = geojson.features.flatMap((feature): Feature[] =>
-    feature.geometry.type === 'MultiPoint'
-      ? feature.geometry.coordinates.map((coordinates) => ({ ...feature, geometry: { type: 'Point', coordinates } }))
-      : [feature],
-  );
+  const features = geojson.features.flatMap((feature, index): Feature[] => {
+    const { geometry } = feature;
+    if (geometry.coordinates === null) {
+      throw new TypeError(`[l7] features[${index}].geometry.coordinates 不能为 null`);
+    }
+    return geometry.type === 'MultiPoint'
+      ? geometry.coordinates.map((coordinates) => ({ ...feature, geometry: { type: 'Point', coordinates } }))
+      : [feature];
+  });
   if (features.length === 0) return { arrow: tableFromArrays({}), length: 0 };
   let type = features[0].geometry.type;
   for (const f of features) {
