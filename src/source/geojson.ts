@@ -58,6 +58,9 @@ function arrowTypeFor(type: Geometry['type']) {
 
 /** GeoJSON FeatureCollection → GeoArrow 列存（geometry + properties）。 */
 export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
+  if (geojson?.type !== 'FeatureCollection' || !Array.isArray(geojson.features)) {
+    throw new TypeError("[l7] tableFromGeoJSON 需要 { type: 'FeatureCollection', features }");
+  }
   const features = geojson.features.flatMap((feature): Feature[] =>
     feature.geometry.type === 'MultiPoint'
       ? feature.geometry.coordinates.map((coordinates) => ({ ...feature, geometry: { type: 'Point', coordinates } }))

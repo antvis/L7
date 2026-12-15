@@ -29,6 +29,11 @@ describe('geojsonLoader', () => {
     expect(coords.get(3)).toBe(39.9);
   });
 
+  it('直接传入 features 数组时提示用 FeatureCollection 包装', () => {
+    const input = collection.features as unknown as FeatureCollection;
+    expect(() => tableFromGeoJSON(input)).toThrow("{ type: 'FeatureCollection', features }");
+  });
+
   it('GeoJSON Point → GeoArrow 列存', async () => {
     const input = new TextEncoder().encode(JSON.stringify(collection));
     const data = await geojsonLoader(input);
