@@ -4,8 +4,8 @@ const terrain = await fetch('https://mdn.alipayobjects.com/afts/file/UxveT5vUDxw
 
 const map = new Map({
   container: 'map',
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [6.85, 45.83],
       zoom: 9.7,
       viewMode: '3D',
@@ -15,10 +15,7 @@ const map = new Map({
       zooms: [7, 20],
       showOversea: true,
       mapStyle: 'amap://styles/normal',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-5, 36], [23, 54]));
-    return map;
-  },
+    }),
 });
 
 await map.addLayer({

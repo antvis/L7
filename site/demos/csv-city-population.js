@@ -2,18 +2,15 @@ import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [6, 24],
       zoom: 2,
       viewMode: '2D',
       zooms: [2.5, 20],
       showOversea: true,
       mapStyle: 'amap://styles/dark',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-83, -53], [32, 69]));
-    return map;
-  },
+    }),
 });
 
 const csv = await fetch('https://mdn.alipayobjects.com/afts/file/AbpYSYAfFcIAAAAAbqAAAAgAetugAQFr').then((response) => response.text());

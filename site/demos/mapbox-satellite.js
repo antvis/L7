@@ -4,18 +4,15 @@ import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [-122.403, 37.796],
       zoom: 7.5,
       viewMode: '2D',
       zooms: [6, 20],
       showOversea: true,
       mapStyle: 'amap://styles/normal',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-128, 33], [-116, 43]));
-    return map;
-  },
+    }),
 });
 
 const form = document.createElement('form');

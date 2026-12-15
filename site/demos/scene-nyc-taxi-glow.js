@@ -27,17 +27,14 @@ const points = tableFromGeoJSON({ type: 'FeatureCollection', features });
 
 const map = new Map({
   container: 'map',
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [-73.95, 40.7515],
       viewMode: '2D',
       zooms: [6, 20],
       showOversea: true,
       mapStyle: 'amap://styles/dark',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-82, 32], [-65, 49]));
-    return map;
-  },
+    }),
 });
 await map.ready;
 map.fitBounds([[-74.026, 40.659], [-73.874, 40.844]], { padding: 24 });

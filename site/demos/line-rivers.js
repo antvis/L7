@@ -8,17 +8,14 @@ const data = { type: 'FeatureCollection', features };
 const container = document.getElementById('map');
 const map = new Map({
   container,
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [10, 46],
       viewMode: '2D',
       zooms: [3, 20],
       showOversea: true,
       mapStyle: 'amap://styles/dark',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-28, 27], [42, 72]));
-    return map;
-  },
+    }),
 });
 await map.ready;
 map.fitBounds([[-11, 37], [31, 55]], { padding: 24 });

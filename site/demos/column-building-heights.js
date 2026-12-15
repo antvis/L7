@@ -13,8 +13,8 @@ const features = rows.map(({ longitude, latitude, height }) => ({
 
 const map = new Map({
   container: 'map',
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [-74.005, 40.714],
       zoom: 14.15,
       viewMode: '3D',
@@ -24,10 +24,7 @@ const map = new Map({
       zooms: [7, 20],
       showOversea: true,
       mapStyle: 'amap://styles/dark',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-82, 32], [-65, 49]));
-    return map;
-  },
+    }),
 });
 
 await map.addLayer({

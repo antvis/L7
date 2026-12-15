@@ -4,18 +4,15 @@ import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [-122, 39],
       zoom: 5.1,
       viewMode: '2D',
       zooms: [4, 20],
       showOversea: true,
       mapStyle: 'amap://styles/dark',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-139, 23], [-104, 55]));
-    return map;
-  },
+    }),
 });
 
 await map.addLayer({

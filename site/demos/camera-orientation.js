@@ -2,8 +2,8 @@ import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [-122.65, 37.86],
       zoom: 8.3,
       viewMode: '3D',
@@ -13,10 +13,7 @@ const map = new Map({
       zooms: [7, 20],
       showOversea: true,
       mapStyle: 'amap://styles/whitesmoke',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-128, 33], [-116, 43]));
-    return map;
-  },
+    }),
 });
 
 await map.addLayer({

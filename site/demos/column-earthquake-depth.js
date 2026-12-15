@@ -4,8 +4,8 @@ const data = await fetch('https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAA
 
 const map = new Map({
   container: 'map',
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [-150.5, 62],
       zoom: 5.8,
       viewMode: '3D',
@@ -15,10 +15,7 @@ const map = new Map({
       zooms: [5.6, 20],
       showOversea: true,
       mapStyle: 'amap://styles/dark',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-175, 47], [-125, 73]));
-    return map;
-  },
+    }),
 });
 
 await map.addLayer({

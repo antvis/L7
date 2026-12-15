@@ -4,8 +4,8 @@ import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [-74.006, 40.711],
       zoom: 14,
       viewMode: '3D',
@@ -15,10 +15,7 @@ const map = new Map({
       zooms: [7, 20],
       showOversea: true,
       mapStyle: 'amap://styles/dark',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-82, 32], [-65, 49]));
-    return map;
-  },
+    }),
 });
 
 const rows = await fetch('https://mdn.alipayobjects.com/afts/file/EzVlSqBT30sAAAAAZ6AAAAgAetugAQFr').then((response) =>

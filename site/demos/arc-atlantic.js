@@ -21,18 +21,15 @@ const data = {
 
 const map = new Map({
   container: 'map',
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [-41, 48],
       zoom: 2.5,
       viewMode: '2D',
       zooms: [2.4, 20],
       showOversea: true,
       mapStyle: 'amap://styles/dark',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-111, 10], [33, 71]));
-    return map;
-  },
+    }),
 });
 
 await map.addLayer({

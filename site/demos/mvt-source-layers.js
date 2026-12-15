@@ -4,18 +4,15 @@ import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [-94, 41],
       zoom: 4.4,
       viewMode: '2D',
       zooms: [2.8, 20],
       showOversea: true,
       mapStyle: 'amap://styles/dark',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-166, 7], [-41, 73]));
-    return map;
-  },
+    }),
 });
 
 // This small Natural Earth tileset contains the z=0 world tile.

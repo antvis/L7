@@ -14,8 +14,8 @@ const data = tableFromGeoJSON({ type: 'FeatureCollection', features: points });
 
 const map = new Map({
   container: 'map',
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [-73.985, 40.735],
       zoom: 13.4,
       viewMode: '3D',
@@ -25,10 +25,7 @@ const map = new Map({
       zooms: [11, 20],
       showOversea: true,
       mapStyle: 'amap://styles/dark',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-74.06, 40.54], [-73.73, 40.95]));
-    return map;
-  },
+    }),
 });
 
 await map.addLayer({

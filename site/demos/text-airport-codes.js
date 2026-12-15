@@ -10,18 +10,15 @@ const majorAirports = {
 
 const map = new Map({
   container: 'map',
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [-1, 49],
       zoom: 5.6,
       viewMode: '2D',
       zooms: [3, 20],
       showOversea: true,
       mapStyle: 'amap://styles/whitesmoke',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-28, 27], [42, 72]));
-    return map;
-  },
+    }),
 });
 
 await map.addLayer({

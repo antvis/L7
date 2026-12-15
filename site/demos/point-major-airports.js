@@ -11,17 +11,14 @@ const features = airports.features.filter(({ properties }) => codes.has(properti
 const container = document.getElementById('map');
 const map = new Map({
   container,
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [9.5, 48.5],
       viewMode: '2D',
       zooms: [3, 20],
       showOversea: true,
       mapStyle: 'amap://styles/dark',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-28, 27], [42, 72]));
-    return map;
-  },
+    }),
 });
 await map.ready;
 map.fitBounds([[-12, 36], [31, 61]], { padding: 24 });

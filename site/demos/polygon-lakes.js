@@ -12,17 +12,14 @@ const labels = {
 const container = document.getElementById('map');
 const map = new Map({
   container,
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [-84.1, 45.15],
       viewMode: '2D',
       zooms: [3.5, 20],
       showOversea: true,
       mapStyle: 'amap://styles/whitesmoke',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-114, 27], [-54, 65]));
-    return map;
-  },
+    }),
 });
 await map.ready;
 map.fitBounds([[-92.2, 41.2], [-76, 49.1]], { padding: 30 });

@@ -4,18 +4,15 @@ import { Map } from '@antv/l7';
 const states = 'https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr';
 const map = new Map({
   container: 'map',
-  map: (container) => {
-    const map = new window.AMap.Map(container, {
+  map: (container) =>
+    new window.AMap.Map(container, {
       center: [-84.2, 45.3],
       zoom: 6,
       viewMode: '2D',
       zooms: [3.5, 20],
       showOversea: true,
       mapStyle: 'amap://styles/whitesmoke',
-    });
-    map.setLimitBounds(new window.AMap.Bounds([-114, 27], [-54, 65]));
-    return map;
-  },
+    }),
 });
 
 await map.addLayer({

@@ -9,7 +9,6 @@ const basemap = new window.AMap.Map('map', {
   mapStyle: 'amap://styles/whitesmoke',
   WebGLParams: { preserveDrawingBuffer: true },
 });
-basemap.setLimitBounds(new window.AMap.Bounds([-28, 27], [42, 72]));
 const loaded = new Promise((resolve) => basemap.on('complete', resolve));
 const map = new Map({ map: basemap });
 const airports = await fetch('https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr').then((response) => response.json());
