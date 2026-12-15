@@ -291,6 +291,19 @@ export const exampleCatalog = [
     },
   },
   {
+    id: 'indoor-hysan-place', category: 'basemap', size: [800, 500], background: '#141928',
+    attribution: '© <a href="https://portal.csdi.gov.hk/" target="_blank" rel="noopener">Hong Kong Lands Department CSDI</a>',
+    topic: { zh: '视图与坐标', en: 'Views and coordinates' },
+    data: {
+      sources: [['Data notes', '/example-data/README.md']],
+      files: ['/example-data/hysan-units.geojson', '/example-data/hysan-amenities.geojson', '/example-data/hysan-occupants.geojson'],
+    },
+    copy: {
+      zh: ['香港商场室内地图', '用香港地政总署三维室内图数据渲染希慎广场四个楼层，可切换楼层查看商铺与设施。'],
+      en: ['Hong Kong mall indoor map', 'Render four floors of Hysan Place from Hong Kong Lands Department 3D indoor data, with floor switching for shops and amenities.'],
+    },
+  },
+  {
     id: 'xyz', category: 'basemap', size: [780, 480],
     background: '#121416',
     copy: {
