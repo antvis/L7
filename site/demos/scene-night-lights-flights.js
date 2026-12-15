@@ -8,7 +8,10 @@ const [cities, { arcs, hubs }] = await Promise.all([
 const cityNameField = document.documentElement.lang.startsWith('zh') ? 'name' : 'nameEn';
 const map = new Map({
   container: 'map',
-  map: { type: 'globe', center: [25, 26], zoom: -0.13 },
+  map: {
+    type: 'globe', center: [25, 26], zoom: -0.13,
+    atmosphere: { color: '#76b8ff', thickness: 0.065, opacity: 0.85 },
+  },
 });
 
 await map.addLayer({
@@ -22,6 +25,7 @@ await map.addLayer({
   arcHeightScale: 0.15,
   stroke: ({ properties }) => properties.stroke.slice(0, 7),
   strokeWidth: ({ properties }) => properties.width * 1.65,
+  glow: { radius: ({ properties }) => properties.width >= 0.95 ? 4 : 0, opacity: 0.45 },
   opacity: 0.8,
   strokeAnimation: matchMedia('(prefers-reduced-motion: reduce)').matches ? undefined : { duration: 4400 },
 });
@@ -34,6 +38,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'key-cities', type: 'point', data: cities,
   radius: ({ properties }) => properties.tier === 1 ? 4 : 2.8,
+  glow: { radius: 6, color: '#ffb45a', opacity: 0.65 },
   fill: '#fff1c4', stroke: '#271a18', strokeWidth: 1,
 });
 

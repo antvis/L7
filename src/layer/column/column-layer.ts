@@ -21,6 +21,7 @@ import {
 import { buildCylinderVertices } from '../utils/column';
 import { ResourceTracker } from '../utils/resource-tracker';
 import { meshPickPoint, meshTriangleDepth, meshVertexClip } from '../utils/mesh-pick';
+import { ElevationScale, type ElevationScaleOptions } from '../utils/elevation-scale';
 
 const VERTEX = `#version 300 es
 in vec2 a_pos;
@@ -30,9 +31,10 @@ in vec4 a_color;
 in vec3 a_corner;
 in float a_shade;
 out vec4 v_color;
+uniform float u_elevation_scale;
 ${PROJECT_GLSL}
 void main(void) {
-  gl_Position = projectOffset(a_pos, vec3(a_corner.xy * a_radius, a_corner.z * a_elevation));
+  gl_Position = projectOffset(a_pos, vec3(a_corner.xy * a_radius, a_corner.z * a_elevation * u_elevation_scale));
   v_color = vec4(a_color.rgb * a_shade, a_color.a);
 }
 `;
@@ -46,7 +48,7 @@ void main(void) {
 }
 `;
 
-export interface ColumnOptions extends PickableLayerOptions {
+export interface ColumnOptions extends PickableLayerOptions, ElevationScaleOptions {
   /** 柱体形状，默认为方柱。 */
   shape?: 'square' | 'cylinder';
   /** 柱顶高程（米），默认 100；底面固定在 Z=0。 */
@@ -62,6 +64,7 @@ export class ColumnLayer implements Layer {
   readonly data: DataTable;
   readonly visible: boolean;
   readonly pickable: boolean;
+  readonly elevationScale: ElevationScale;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   private readonly positions: Float32Array;
@@ -71,10 +74,12 @@ export class ColumnLayer implements Layer {
   private readonly resources = new ResourceTracker();
   private readonly geometry: ReturnType<typeof buildColumnVertices>;
   private model: Model | null = null;
-  private projectedMesh?: { viewport: Viewport; vertices: Float64Array };
+  private projectedMesh?: { viewport: Viewport; scale: number; vertices: Float64Array };
+  private invalidate?: LayerContext['invalidate'];
 
   constructor(data: DataTable, options: ColumnOptions = {}) {
     this.id = resolveLayerId(options, 'column-layer');
+    this.elevationScale = new ElevationScale(options);
     this.geometry = options.shape === 'cylinder' ? buildCylinderVertices() : buildColumnVertices();
     this.data = data;
     this.visible = resolveVisible(options);
@@ -91,9 +96,10 @@ export class ColumnLayer implements Layer {
     );
   }
 
-  build({ device }: LayerContext): void {
+  build({ device, invalidate }: LayerContext): void {
     if (this.positions.length === 0) return;
     this.resources.destroy();
+    this.invalidate = invalidate;
     const geometry = this.geometry;
     this.model = this.resources.add(new Model(device, {
       id: this.id,
@@ -129,8 +135,10 @@ export class ColumnLayer implements Layer {
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
     if (!this.model) return;
-    (this.model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
-      projectionUniforms(viewport);
+    (this.model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
+      ...projectionUniforms(viewport),
+      u_elevation_scale: this.elevationScale.sample(this.invalidate),
+    };
     this.model.draw(renderPass);
   }
 
@@ -141,19 +149,21 @@ export class ColumnLayer implements Layer {
   pickDepth(pixel: [number, number], viewport: Viewport): MeshPick | null {
     if (!('viewProjectionMatrix' in viewport)) return null;
     const count = this.geometry.shades.length;
-    if (this.projectedMesh?.viewport !== viewport) {
+    const scale = this.elevationScale.value;
+    if (this.projectedMesh?.viewport !== viewport || this.projectedMesh.scale !== scale) {
       const vertices = new Float64Array(this.data.length * count * 4);
       const corners = this.geometry.corners;
       for (let index = 0; index < this.data.length; index++) {
         const center: [number, number] = [this.positions[index * 2], this.positions[index * 2 + 1]];
         const radius = this.radii[index];
+        const elevation = this.elevations[index] * scale;
         for (let corner = 0; corner < count; corner++) {
           const offset = corner * 3;
-          vertices.set(meshVertexClip(viewport as RenderViewport, center, corners[offset + 2] * this.elevations[index],
+          vertices.set(meshVertexClip(viewport as RenderViewport, center, corners[offset + 2] * elevation,
             corners[offset] * radius, corners[offset + 1] * radius), (index * count + corner) * 4);
         }
       }
-      this.projectedMesh = { viewport, vertices };
+      this.projectedMesh = { viewport, scale, vertices };
     }
     const { vertices } = this.projectedMesh;
     const point = meshPickPoint(pixel, viewport);
@@ -176,5 +186,6 @@ export class ColumnLayer implements Layer {
     this.resources.destroy();
     this.model = null;
     this.projectedMesh = undefined;
+    this.invalidate = undefined;
   }
 }

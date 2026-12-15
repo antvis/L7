@@ -32,6 +32,8 @@ See the [vectors and labels guide](/documentation/layers/vector/).
 | `fill` | Fill color. Defaults to `#3873d9`. |
 | `strokeWidth` | Inset stroke width in CSS pixels. Defaults to 0. |
 | `stroke` | Stroke color. Defaults to black. |
+| `glow` | Optional outer glow. See [Outer glow](#outer-glow). |
+| `pulse` | Optional `{ duration: number, radiusScale?: number }`. The point expands and fades each cycle. `duration` is the cycle length in milliseconds and the maximum radius is `radius × radiusScale` (defaults to twice the radius). |
 
 ```typescript
 await map.addLayer({
@@ -51,8 +53,11 @@ await map.addLayer({
 | `data` | Required. `LineString` or `MultiLineString`. GeoJSON vertices accept an optional third coordinate for elevation, in meters in geographic views. Defaults to 0. |
 | `strokeWidth` | Line width in CSS pixels. Defaults to 1. |
 | `stroke` | Line color. Defaults to `#1890ff`. |
+| `strokeEnd` | Optional end color. The stroke and its inherited glow interpolate by cumulative 3D distance in each path. Accepts a constant, field, or accessor. |
 | `strokeDasharray` | Constant or per-feature `[dash length, gap length]` in CSS pixels. Both lengths must be finite and positive. Use `null` for a solid feature. Defaults to solid. |
-| `strokeAnimation` | Optional `{ duration: number }`. A positive duration is the number of milliseconds for a highlight to travel one length of the path. Omit for a static stroke. |
+| `strokeAnimation` | Optional `{ duration: number, delay?: number }`. A highlight loops along the path. The cycle length and initial delay are in milliseconds. |
+| `elevationScale`, `transitions.elevationScale` | See [`column`](#column). The multiplier applies to path vertex elevations. |
+| `glow` | Optional outer glow. See [Outer glow](#outer-glow). |
 | `strokeLinecap` | Path endpoint shape. `butt` (default), `square`, or `round`. |
 | `strokeLinejoin` | Path corner shape. `miter` (default, length bounded), `bevel`, or `round`. |
 
@@ -77,10 +82,13 @@ await map.addLayer({
 | `data` | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. A third coordinate sets waypoint elevation in meters and defaults to 0. |
 | `arcHeight` | Midpoint lift above the linearly interpolated endpoint elevations, in meters. Defaults to 0. |
 | `arcHeightScale` | Relative height multiplier matching deck.gl `getHeight` in great-circle mode. Accepts a nonnegative number, field, or function. Takes precedence over `arcHeight`. Zero interpolates linearly between endpoint elevations. |
+| `elevationScale`, `transitions.elevationScale` | See [`column`](#column). The multiplier applies to waypoint and arc elevations. |
 | `strokeWidth` | Same as [`line`](#line). Defaults to 1 CSS pixel. |
 | `stroke` | Same as [`line`](#line). Defaults to `#1890ff`. |
+| `strokeEnd` | Same as [`line`](#line). |
 | `strokeDasharray` | Same as [`line`](#line). Defaults to a solid line. |
 | `strokeAnimation` | Same as [`line`](#line). |
+| `glow` | Optional outer glow. See [Outer glow](#outer-glow). |
 | `strokeLinecap`, `strokeLinejoin` | Same as [`line`](#line). |
 
 Tilt the camera in Mercator to see the height. On the globe, the arc rises radially from the surface.
@@ -95,6 +103,10 @@ await map.addLayer({
   data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
 });
 ```
+
+### Outer glow
+
+Point, line, and arc layers support `glow: { radius: 6, color: '#ffb45a', opacity: 0.6 }` in 2D and Globe. The radius is the distance beyond the point or stroke edge in CSS pixels and accepts a constant, field, or accessor. A radius of 0 disables glow for that feature. The color defaults to the point fill or line stroke. The opacity starts at 0.5 by default and fades to zero at the outer edge. Picking uses the original point or stroke geometry.
 
 ### `polygon`
 
@@ -163,6 +175,7 @@ await map.addLayer({
 | `fontWeight` | Font weight. Defaults to `normal`. |
 | `fill` | Text color. Defaults to `#333333`. |
 | `haloColor` | Outline color. Defaults to transparent. |
+| `background` | Optional point label background. Set `color`, `padding` ([horizontal, vertical]), `borderRadius`, `borderColor`, and `borderWidth`. Padding, radius, and width use CSS pixels. The padded bounds participate in collision and picking. |
 | `anchor` | Normalized `[x, y]` anchor for the label. `[0, 0]` aligns its top left to the point and `[0.5, 0.5]` centers it by default. |
 | `offset` | `[x, y]` offset in CSS pixels. Positive values move right and down. Defaults to `[0, 0]`. |
 | `collision` | Hides overlapping labels within the layer. Defaults to `false`. |
@@ -438,6 +451,8 @@ See the [3d layers guide](/documentation/layers/3d/).
 | `data` | Required. `Point`. |
 | `shape` | `square` (default) or `cylinder`. |
 | `elevation` | Column top elevation in meters. The base is fixed at `Z=0`. Defaults to 100 meters. |
+| `elevationScale` | Layer-wide elevation multiplier. Defaults to 1. |
+| `transitions.elevationScale` | Optional `{ duration: number, from?: number }`. Set `from` to animate from that multiplier on first draw. Updates via `map.updateLayer` transition from the last drawn multiplier. Duration is in milliseconds. |
 | `radius` | Distance from the center of a square base to an edge, or radius of a circular base, in meters. Defaults to 50 meters. |
 | `fill` | Fill color. Defaults to `#1890ff`. |
 
@@ -447,6 +462,7 @@ await map.addLayer({
   type: 'column',
   data: '/example-data/cities.geojson',
   elevation: 5000,
+  transitions: { elevationScale: { from: 0, duration: 1200 } },
   radius: 2500,
 });
 ```

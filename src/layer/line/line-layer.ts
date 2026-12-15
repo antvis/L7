@@ -3,7 +3,7 @@ import { Buffer, type Device, type RenderPass } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
 import type { DataTable, FeatureId } from '../../source';
 import type { LinePosition } from '../../source/geojson';
-import type { FeatureState, FeatureStyleOptions, Layer, LayerContext, PickInfo } from '../layer';
+import type { FeatureState, FeatureStyleOptions, GlowStyle, Layer, LayerContext, PickInfo } from '../layer';
 import {
   resolveColors,
   resolveAccessor,
@@ -25,6 +25,7 @@ import { hitsProjectedPath } from '../utils/path';
 import {
   hitsStrokePath,
   isClosedPath,
+  lineDistances,
   LINE_JOIN_GLSL,
   LINE_WRAP_GLSL,
   sameLineProjection,
@@ -35,7 +36,9 @@ import {
 import { densifyPath, elevateArcPath, sampleGlobeSegment } from '../utils/geodesic';
 import { ResourceTracker } from '../utils/resource-tracker';
 import { FeatureStyles } from '../utils/feature-styles';
+import { GLOW_FRAGMENT_GLSL, resolveGlow } from '../utils/glow';
 import type { ScreenPair } from '../utils/symbol-layout';
+import { ElevationScale, type ElevationScaleOptions } from '../utils/elevation-scale';
 
 // 每段 6 顶点（2 个三角形），角点编码 [端点 0/1, 侧向 ±1]
 const SEG_CORNERS = new Float32Array([0, -1, 1, -1, 0, 1, 1, -1, 1, 1, 0, 1]);
@@ -46,11 +49,21 @@ in vec2 a_end;
 in vec4 a_neighbors;
 #ifdef ELEVATED
 in vec4 a_elevation;
+uniform float u_elevation_scale;
 #endif
 in vec2 a_corner;
 in vec4 a_color;
 in float a_width;
 out vec4 v_color;
+#ifdef STROKE_GRADIENT
+in vec4 a_end_color;
+in vec2 a_gradient_progress;
+#endif
+#ifdef STROKE_GLOW
+in float a_glow_radius;
+out vec2 v_glow_coord;
+flat out float v_core_radius;
+#endif
 #ifdef STROKE_ANIMATION
 in vec2 a_path_progress;
 out float v_path_progress;
@@ -73,7 +86,7 @@ void main(void) {
     return;
   }
 #ifdef ELEVATED
-  vec4 elevation = a_elevation;
+  vec4 elevation = a_elevation * u_elevation_scale;
 #else
   vec4 elevation = vec4(0.0);
 #endif
@@ -85,6 +98,12 @@ void main(void) {
   float segmentLength = length(dir);
   vec2 direction = dir / max(segmentLength, 1e-6);
   float radius = a_width * 0.5 * u_dpr;
+#ifdef STROKE_GLOW
+  float coreRadius = radius;
+  if (radius > 0.0) radius += a_glow_radius * u_dpr;
+  v_core_radius = radius > 0.0 ? coreRadius / radius : 1.0;
+  v_glow_coord = vec2(0.0, a_corner.y);
+#endif
   vec2 previous = crossesWrapCut(a_neighbors.xy, a_start) ? s : projectToScreen(a_neighbors.xy, elevation.z).xy;
   vec2 next = crossesWrapCut(a_end, a_neighbors.zw) ? e : projectToScreen(a_neighbors.zw, elevation.w).xy;
   float progress = a_corner.x;
@@ -102,9 +121,13 @@ void main(void) {
 #ifdef CUSTOM_CAP
   if (gl_VertexID >= 6 && gl_VertexID < 18) {
     progress = gl_VertexID < 12 ? 0.0 : 1.0;
-    bool endpoint = progress == 0.0 ? all(equal(a_neighbors.xy, a_start)) : all(equal(a_neighbors.zw, a_end));
+    bool endpoint = progress == 0.0 ? all(equal(a_neighbors.xy, a_start)) && elevation.z == elevation.x
+      : all(equal(a_neighbors.zw, a_end)) && elevation.w == elevation.y;
     float extension = endpoint && segmentLength > 1e-6 ? a_corner.x : 0.0;
     pos = mix(s, e, progress) + a_corner.y * normal + (2.0 * progress - 1.0) * extension * direction * radius;
+#ifdef STROKE_GLOW
+    v_glow_coord.x = extension;
+#endif
 #ifdef ROUND_CAP
     v_cap = vec2(extension, a_corner.y);
 #endif
@@ -132,6 +155,9 @@ void main(void) {
 #endif
   gl_Position = screenToNdc(vec3(pos, depth));
   v_color = a_color;
+#ifdef STROKE_GRADIENT
+  v_color = mix(a_color, a_end_color, mix(a_gradient_progress.x, a_gradient_progress.y, progress));
+#endif
 #ifdef STROKE_ANIMATION
   v_path_progress = mix(a_path_progress.x, a_path_progress.y, progress);
 #endif
@@ -145,6 +171,11 @@ void main(void) {
 const FRAGMENT = `#version 300 es
 precision highp float;
 in vec4 v_color;
+#ifdef STROKE_GLOW
+in vec2 v_glow_coord;
+flat in float v_core_radius;
+${GLOW_FRAGMENT_GLSL}
+#endif
 #ifdef STROKE_ANIMATION
 in float v_path_progress;
 uniform float u_stroke_animation_progress;
@@ -167,21 +198,36 @@ void main(void) {
 #endif
   fragColor = v_color;
 #ifdef STROKE_ANIMATION
-  float age = fract(u_stroke_animation_progress - v_path_progress);
-  fragColor.a *= mix(1.0, 0.28, smoothstep(0.0, 0.24, age));
+  if (u_stroke_animation_progress >= 0.0) {
+    float age = fract(u_stroke_animation_progress - v_path_progress);
+    fragColor.a *= mix(1.0, 0.28, smoothstep(0.0, 0.24, age));
+  }
+#endif
+#ifdef STROKE_GLOW
+#ifdef ROUND_CAP
+  float distance = length(v_glow_coord);
+#else
+  float distance = max(abs(v_glow_coord.x), abs(v_glow_coord.y));
+#endif
+  if (v_core_radius < 1.0 && distance > v_core_radius) {
+    fragColor = shadeGlow(fragColor, v_core_radius, distance);
+  }
 #endif
 }
 `;
 
-export interface LineOptions extends FeatureStyleOptions {
+export interface LineOptions extends FeatureStyleOptions, ElevationScaleOptions {
   /** 线宽（px），默认 1；支持按要素映射 */
   strokeWidth?: AccessorValue<number>;
   /** 十六进制颜色或 RGBA 0-1 元组；支持按要素映射 */
   stroke?: AccessorValue<ColorValue>;
+  /** 路径终点颜色，按累计 3D 长度从 stroke 渐变；每条子路径重新开始。 */
+  strokeEnd?: AccessorValue<ColorValue>;
+  glow?: GlowStyle;
   /** 虚线 [线段长度, 间隔长度]，单位为 CSS 像素。null 或省略表示实线。 */
   strokeDasharray?: AccessorValue<ScreenPair | null>;
   /** 亮带沿每条路径循环移动。duration 为单次循环的毫秒数。 */
-  strokeAnimation?: { duration: number };
+  strokeAnimation?: { duration: number; delay?: number };
   /** 路径端点样式，默认 butt。 */
   strokeLinecap?: LineCap;
   /** 路径折角样式，默认 miter。 */
@@ -196,6 +242,7 @@ export class LineLayer implements Layer {
   readonly data: DataTable;
   readonly visible: boolean;
   readonly pickable: boolean;
+  readonly elevationScale: ElevationScale;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   /** 逐要素路径（经纬度），CPU 拾取复用 */
@@ -205,12 +252,15 @@ export class LineLayer implements Layer {
   private readonly greatCircle: boolean;
   private readonly widths: Float32Array;
   private readonly styles: FeatureStyles;
+  private readonly endStyles?: FeatureStyles;
+  private readonly glow: ReturnType<typeof resolveGlow>;
   private readonly cap: LineCap;
   private readonly join: LineJoin;
   private readonly dashArrays?: (ScreenPair | null)[];
   private dashDistances?: Float32Array;
   private readonly strokeAnimationDuration: number;
-  private readonly startedAt = performance.now();
+  private readonly strokeAnimationDelay: number;
+  private startedAt?: number;
   private device: Device | null = null;
   private globe = false;
   private readonly resources = new ResourceTracker();
@@ -218,15 +268,18 @@ export class LineLayer implements Layer {
   private invalidate?: () => void;
   private dashBuffer?: Buffer;
   private dashViewport?: RenderViewport;
+  private dashElevationScale?: number;
 
   constructor(data: DataTable, options: LineOptions = {}, arcPaths?: LinePosition[][][]) {
     this.id = resolveLayerId(options, 'line-layer');
+    this.elevationScale = new ElevationScale(options);
     this.data = data;
     this.visible = resolveVisible(options);
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
     this.strokeAnimationDuration = options.strokeAnimation?.duration ?? 0;
+    this.strokeAnimationDelay = options.strokeAnimation?.delay ?? 0;
     this.cap = options.strokeLinecap ?? 'butt';
     this.join = options.strokeLinejoin ?? 'miter';
     this.greatCircle = options.curve === 'great-circle';
@@ -243,6 +296,10 @@ export class LineLayer implements Layer {
     this.widths = resolveFloats(data, options.strokeWidth ?? 1);
     const opacity = resolveOpacity(options);
     this.styles = new FeatureStyles(data, options.featureId, resolveColors(data, options.stroke ?? '#1890ff', opacity), opacity);
+    if (options.strokeEnd !== undefined) {
+      this.endStyles = new FeatureStyles(data, options.featureId, resolveColors(data, options.strokeEnd, opacity), opacity);
+    }
+    this.glow = resolveGlow(data, options.glow);
 
     if (options.strokeDasharray) {
       this.dashArrays = resolveAccessor(data, options.strokeDasharray).map((pattern) => {
@@ -259,12 +316,14 @@ export class LineLayer implements Layer {
   build({ device, viewport, invalidate }: LayerContext): void {
     this.invalidate = invalidate;
     this.device = device;
-    this.buildModel(device, viewport.projection === 'globe');
+    this.buildModel(device, viewport);
   }
 
-  private buildModel(device: Device, globe: boolean): void {
+  private buildModel(device: Device, viewport: Viewport): void {
+    const globe = viewport.projection === 'globe';
     this.resources.destroy();
     this.styles.detach();
+    this.endStyles?.detach();
     this.model = null;
     this.dashBuffer = undefined;
     this.dashViewport = undefined;
@@ -292,6 +351,8 @@ export class LineLayer implements Layer {
     const neighbors = new Float32Array(segCount * 4);
     const elevations = this.elevated ? new Float32Array(segCount * 4) : undefined;
     const segmentWidths = new Float32Array(segCount);
+    const segmentGlow = this.glow && new Float32Array(segCount);
+    const gradientProgress = this.endStyles && new Float32Array(segCount * 2);
     const offsets = new Uint32Array(this.paths.length + 1);
     const segmentDashes = this.dashArrays && new Float32Array(segCount * 2);
     const pathProgress = this.strokeAnimationDuration > 0 ? new Float32Array(segCount * 2) : undefined;
@@ -301,7 +362,10 @@ export class LineLayer implements Layer {
       const width = this.widths[f];
       const phase = (f * 0.61803398875) % 1;
       for (const path of this.paths[f]) {
+        if (path.length < 2) continue;
         const closed = isClosedPath(path);
+        const distances = gradientProgress && lineDistances(path, viewport);
+        const totalDistance = distances?.[path.length - 1] || 1;
         for (let j = 0; j < path.length - 1; j++) {
           const positionOffset = segmentIndex * 2;
           starts[positionOffset] = path[j][0];
@@ -322,8 +386,13 @@ export class LineLayer implements Layer {
             elevations[colorOffset + 3] = next[2] ?? 0;
           }
           segmentWidths[segmentIndex] = width;
+          if (segmentGlow) segmentGlow[segmentIndex] = this.glow!.radii[f];
           const dash = this.dashArrays?.[f];
           if (dash) segmentDashes!.set(dash, positionOffset);
+          if (gradientProgress && distances) {
+            gradientProgress[positionOffset] = distances[j] / totalDistance;
+            gradientProgress[positionOffset + 1] = distances[j + 1] / totalDistance;
+          }
           if (pathProgress) {
             pathProgress[positionOffset] = phase + j / (path.length - 1);
             pathProgress[positionOffset + 1] = phase + (j + 1) / (path.length - 1);
@@ -351,6 +420,8 @@ export class LineLayer implements Layer {
       defines: {
         ...(elevations && { ELEVATED: true }),
         ...(pathProgress && { STROKE_ANIMATION: true }),
+        ...(segmentGlow && { STROKE_GLOW: true }),
+        ...(gradientProgress && { STROKE_GRADIENT: true }),
         ...(this.dashBuffer && { DASHED: true }),
         ...(this.cap !== 'butt' && { CUSTOM_CAP: true }),
         ...(this.cap === 'round' && { ROUND_CAP: true }),
@@ -366,6 +437,11 @@ export class LineLayer implements Layer {
         { name: 'a_corner', stepMode: 'vertex', format: 'float32x2' },
         { name: 'a_color', stepMode: 'instance', format: 'float32x4' },
         { name: 'a_width', stepMode: 'instance', format: 'float32' },
+        ...(segmentGlow ? [{ name: 'a_glow_radius', stepMode: 'instance', format: 'float32' }] as const : []),
+        ...(gradientProgress ? [
+          { name: 'a_end_color', stepMode: 'instance', format: 'float32x4' },
+          { name: 'a_gradient_progress', stepMode: 'instance', format: 'float32x2' },
+        ] as const : []),
         ...(pathProgress ? [{ name: 'a_path_progress', stepMode: 'instance', format: 'float32x2' }] as const : []),
         ...(this.dashBuffer ? [
           { name: 'a_dash_distance', stepMode: 'instance', format: 'float32x2' },
@@ -382,6 +458,11 @@ export class LineLayer implements Layer {
         a_corner: this.resources.add(device.createBuffer({ data: Float32Array.from(corners) })),
         a_color: this.resources.add(this.styles.build(device, offsets)),
         a_width: this.resources.add(device.createBuffer({ data: segmentWidths })),
+        ...(segmentGlow && { a_glow_radius: this.resources.add(device.createBuffer({ data: segmentGlow })) }),
+        ...(gradientProgress && this.endStyles && {
+          a_end_color: this.resources.add(this.endStyles.build(device, offsets)),
+          a_gradient_progress: this.resources.add(device.createBuffer({ data: gradientProgress })),
+        }),
         ...(pathProgress && { a_path_progress: this.resources.add(device.createBuffer({ data: pathProgress })) }),
         ...(this.dashBuffer && {
           a_dash_distance: this.dashBuffer,
@@ -394,21 +475,27 @@ export class LineLayer implements Layer {
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
     const globe = viewport.projection === 'globe';
-    if (this.device && !this.greatCircle && globe !== this.globe) this.buildModel(this.device, globe);
+    if (this.device && !this.greatCircle && globe !== this.globe) this.buildModel(this.device, viewport);
     const model = this.model;
     if (!model) return;
     const uniforms = projectionUniforms(viewport);
+    const scale = this.elevated ? this.elevationScale.sample(this.invalidate) : 1;
+    if (this.elevated) uniforms.u_elevation_scale = scale;
+    if (this.glow) Object.assign(uniforms, this.glow.uniforms);
     if (this.dashArrays && this.dashDistances && this.dashBuffer) {
       const next = viewport as RenderViewport;
-      if (!sameLineProjection(this.dashViewport, next)) {
-        updateDashDistances(this.paths, this.dashDistances, this.dashArrays, viewport);
+      if (this.dashElevationScale !== scale || !sameLineProjection(this.dashViewport, next)) {
+        updateDashDistances(this.paths, this.dashDistances, this.dashArrays, viewport, scale);
         this.dashBuffer.write(this.dashDistances);
         this.dashViewport = next;
+        this.dashElevationScale = scale;
       }
     }
     if (this.strokeAnimationDuration > 0) {
-      const elapsed = performance.now() - this.startedAt;
-      uniforms.u_stroke_animation_progress = elapsed % this.strokeAnimationDuration / this.strokeAnimationDuration;
+      const now = performance.now();
+      this.startedAt ??= now;
+      const elapsed = now - this.startedAt - this.strokeAnimationDelay;
+      uniforms.u_stroke_animation_progress = elapsed < 0 ? -1 : elapsed % this.strokeAnimationDuration / this.strokeAnimationDuration;
       this.invalidate?.();
     }
     (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = uniforms;
@@ -416,14 +503,15 @@ export class LineLayer implements Layer {
   }
 
   pick(pixel: [number, number], viewport: Viewport): number | null {
+    const scale = this.elevationScale.value;
     for (let f = 0; f < this.paths.length; f++) {
       if (!this.styles.visibleAt(f) || this.widths[f] <= 0) continue;
       const dash = this.dashArrays?.[f] ?? undefined;
       const styled = this.cap !== 'butt' || this.join !== 'miter';
       const tolSq = ((this.widths[f] / 2 + 2) * viewport.dpr) ** 2;
       for (const path of this.paths[f]) {
-        if (!styled && !dash && hitsProjectedPath(path, pixel, tolSq, viewport)) return f;
-        if ((styled || dash || path.length > 2) && hitsStrokePath(path, pixel, this.widths[f], viewport, dash, this.cap, this.join)) return f;
+        if (!styled && !dash && hitsProjectedPath(path, pixel, tolSq, viewport, scale)) return f;
+        if ((styled || dash || path.length > 2) && hitsStrokePath(path, pixel, this.widths[f], viewport, dash, this.cap, this.join, scale)) return f;
       }
     }
     return null;
@@ -435,6 +523,7 @@ export class LineLayer implements Layer {
 
   setFeatureStates(updates: ReadonlyMap<FeatureId, FeatureState | null>): void {
     this.styles.set(updates, 'stroke');
+    this.endStyles?.set(updates, 'stroke');
     this.invalidate?.();
   }
 
@@ -442,6 +531,7 @@ export class LineLayer implements Layer {
     this.resources.destroy();
     this.device = null;
     this.styles.detach();
+    this.endStyles?.detach();
     this.model = null;
     this.invalidate = undefined;
     this.dashBuffer = undefined;

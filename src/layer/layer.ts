@@ -4,6 +4,15 @@ import type { DataTable, FeatureId } from '../source';
 import type { AccessorValue, ColorValue } from './utils/attributes';
 import type { CollisionSymbol } from './utils/symbol-layout';
 
+export interface GlowStyle<Radius = AccessorValue<number>> {
+  /** 外发光向外扩展的距离（CSS 像素）。0 关闭该要素的发光。 */
+  radius: Radius;
+  /** 默认使用点的填色或线的描边颜色。 */
+  color?: ColorValue;
+  /** 发光起始透明度，范围 0–1，默认 0.5。 */
+  opacity?: number;
+}
+
 /** 图层构建时可用的运行时能力。 */
 export interface LayerContext {
   readonly device: Device;

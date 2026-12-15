@@ -171,8 +171,22 @@ export const exampleCatalog = [
       files: ['https://mdn.alipayobjects.com/afts/img/m2iUSYbtpSsAAAAAgBAAAAgAetugAQFr/original', 'https://mdn.alipayobjects.com/afts/file/-nSUSYy2S5YAAAAAQEAAAAgAetugAQFr/original', 'https://mdn.alipayobjects.com/afts/file/MGWsSLf42t0AAAAARhAAAAgAetugAQFr/original'],
     },
     copy: {
-      zh: ['全球夜光与 3D 航线', '在 2024 年夜光地球上查看 30 个重点城市、24 个航空枢纽和 600 条航线。拖动地球浏览航线，光带沿弧线移动，弧线抬升幅度随航程增加。按住 Shift 拖动可移动整颗地球。'],
-      en: ['Nighttime Earth and 3D flight routes', 'Explore 30 major cities, 24 aviation hubs, and 600 flight routes over 2024 nighttime lights. Drag to rotate the globe. Highlights travel along the arcs, and longer routes arch higher above the surface. Shift-drag to move the globe across the canvas.'],
+      zh: ['全球夜光与 3D 航线', '在 2024 年夜光地球上查看 30 个重点城市、24 个航空枢纽和 600 条航线。拖动地球浏览航线，光带沿弧线移动，弧线抬升幅度随航程增加。'],
+      en: ['Nighttime Earth and 3D flight routes', 'Explore 30 major cities, 24 aviation hubs, and 600 flight routes over 2024 nighttime lights. Drag to rotate the globe. Highlights travel along the arcs, and longer routes arch higher above the surface.'],
+    },
+  },
+  {
+    id: 'scene-neon-globe', category: 'scene', size: [920, 731], background: '#020409',
+    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    attribution: 'Night lights: Harvard Dataverse · Imagery: Esri, Maxar, Earthstar Geographics, GIS User Community · Cities: Natural Earth · Borders: Standard Map Service',
+    data: { sources: [
+      ['Harvard Dataverse · Global NPP-VIIRS-like nighttime lights', 'https://doi.org/10.7910/DVN/YGIVCD'],
+      ['Esri World Imagery', 'https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9'],
+      ['Natural Earth', 'https://www.naturalearthdata.com/'],
+    ], files: ['/example-data/cities.geojson', 'https://mdn.alipayobjects.com/afts/file/SNcxQr2D4FIAAAAAgDAAAAgAetugAQFr'] },
+    copy: {
+      zh: ['霓虹城市地球', '用城市人口驱动沿地表向外伸出的渐变光柱。移动鼠标高亮国界，点击城市标注查看选中样式。'],
+      en: ['Neon city globe', 'City population drives the height of glowing radial lines. Hover to highlight borders and click a city label to select it.'],
     },
   },
   {
@@ -187,8 +201,8 @@ export const exampleCatalog = [
       files: ['https://mdn.alipayobjects.com/afts/img/YDJnQ5n-PSkAAAAAgDAAAAgAetugAQFr/original', 'https://mdn.alipayobjects.com/afts/file/ac7xRaFaNmgAAAAARYAAAAgAetugAQFr/original'],
     },
     copy: {
-      zh: ['全球卫星影像与城市人口', '在 全球卫星影像上比较 GeoNames 数据中人口最多的 600 个城市。圆柱高度按人口平方根缩放，点击查看人数。按住 Shift 拖动可移动整颗地球。'],
-      en: ['Satellite imagery and city populations', 'Compare the 600 most populous cities in the GeoNames data over global satellite imagery. Cylinder height uses a square-root population scale. Click a cylinder to see the population. Shift-drag to move the globe across the canvas.'],
+      zh: ['全球卫星影像与城市人口', '在 全球卫星影像上比较 GeoNames 数据中人口最多的 600 个城市。圆柱高度按人口平方根缩放，点击查看人数。'],
+      en: ['Satellite imagery and city populations', 'Compare the 600 most populous cities in the GeoNames data over global satellite imagery. Cylinder height uses a square-root population scale. Click a cylinder to see the population.'],
     },
   },
   {

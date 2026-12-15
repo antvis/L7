@@ -58,7 +58,7 @@ export function createCase(): VisualCase {
         strokeDasharray: (_, i) => (i % 2 ? [19, 9] : null),
         strokeLinecap: 'round',
         strokeLinejoin: 'round',
-      } satisfies FullLayerConfig<'line', 'strokeAnimation'>,
+      } satisfies FullLayerConfig<'line', 'strokeAnimation' | 'elevationScale' | 'transitions'>,
     ],
   };
 }

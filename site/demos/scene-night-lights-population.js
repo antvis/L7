@@ -3,7 +3,7 @@ import { Map } from '@antv/l7';
 const cities = await fetch('https://mdn.alipayobjects.com/afts/file/ac7xRaFaNmgAAAAARYAAAAgAetugAQFr/original').then((response) => response.json());
 const map = new Map({
   container: 'map',
-  map: { type: 'globe', center: [76, 23], zoom: -0.05 },
+  map: { type: 'globe', center: [76, 23], zoom: -0.05, atmosphere: true },
 });
 
 await map.addLayer({
@@ -23,6 +23,7 @@ await map.addLayer({
   shape: 'cylinder',
   radius: ({ properties }) => 20_000 + 11 * Math.sqrt(properties.population),
   elevation: ({ properties }) => 185 * Math.sqrt(properties.population),
+  transitions: { elevationScale: { from: 0, duration: 1400 } },
   fill: {
     field: 'population',
     scale: { type: 'sqrt', domain: [500_000, 25_000_000], range: ['#9970ed', '#ff8b82', '#fff3b0'], clamp: true },

@@ -74,10 +74,20 @@ export interface CartesianBasemap extends LocalViewOptions {
   metersPerUnit?: number;
 }
 
+export interface GlobeAtmosphereOptions {
+  /** 地球边缘辉光颜色。默认 #76b8ff。 */
+  color?: ColorValue;
+  /** 辉光宽度占屏幕上球体半径的比例。默认 0.04。 */
+  thickness?: number;
+  /** 球体边缘处的辉光透明度。默认 0.65。 */
+  opacity?: number;
+}
+
 /** L7 内置视图。 */
 export type StandaloneBasemap = NoneBasemap | CartesianBasemap | (LocalViewOptions & {
   type: 'globe';
   globeOffset?: CameraState['globeOffset'];
+  atmosphere?: boolean | GlobeAtmosphereOptions;
 });
 
 /** 受支持的外置底图 SDK 实例。 */
@@ -94,6 +104,7 @@ export interface ResolvedBasemap {
   /** provider 是否由 L7 创建（destroy 时一并销毁） */
   ownsProvider: boolean;
   navigation?: StandaloneInteractionOptions;
+  atmosphere?: GlobeAtmosphereOptions;
 }
 
 function isCameraProvider(value: unknown): value is CameraProvider {
@@ -151,6 +162,7 @@ export async function resolveBasemap(
         ...(map.type === 'globe' && map.globeOffset && { globeOffset: map.globeOffset }),
       }, map.type, map.type === 'none' ? map.wrapLongitude : undefined, map.type === 'cartesian' ? map : undefined),
       backgroundColor: map.type === 'none' ? map.backgroundColor : undefined,
+      atmosphere: map.type === 'globe' && map.atmosphere ? (map.atmosphere === true ? {} : map.atmosphere) : undefined,
       instance: null,
       ownsProvider: true,
       navigation: map,

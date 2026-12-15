@@ -32,6 +32,8 @@
 | `fill` | 填充色，默认 `#3873d9`。 |
 | `strokeWidth` | 向内绘制的描边宽度，单位为 CSS 像素，默认 0。 |
 | `stroke` | 描边颜色，默认黑色。 |
+| `glow` | 可选外发光，见[外发光](#外发光)。 |
+| `pulse` | 可选 `{ duration: number, radiusScale?: number }`。每轮从 `radius` 扩张并淡出，`duration` 为周期毫秒数，最大半径为 `radius × radiusScale`（默认 2 倍）。 |
 
 ```typescript
 await map.addLayer({
@@ -51,8 +53,11 @@ await map.addLayer({
 | `data` | 必填。`LineString` 或 `MultiLineString`。GeoJSON 路径顶点可带第三项高度，地理视图中单位为米，省略时为 0。 |
 | `strokeWidth` | 线宽，CSS 像素。默认 1。 |
 | `stroke` | 线色，默认 `#1890ff`。 |
+| `strokeEnd` | 可选终点色。从 `stroke` 按每条子路径的累计 3D 长度插值，沿用线色的外发光也会渐变。支持常量、字段映射或函数。 |
 | `strokeDasharray` | 支持常量或逐要素设置虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。设为 `null` 或省略时绘制实线。 |
-| `strokeAnimation` | 可选 `{ duration: number }`。正数为光带沿路径移动一圈的毫秒数，省略时静止。 |
+| `strokeAnimation` | 可选 `{ duration: number, delay?: number }`。光带沿路径循环移动，周期和起播延迟均为毫秒。 |
+| `elevationScale`、`transitions.elevationScale` | 同 [`column`](#column)，倍率作用于路径顶点的高度。 |
+| `glow` | 可选外发光，见[外发光](#外发光)。 |
 | `strokeLinecap` | 路径端点样式，可选 `butt`（默认）、`square` 或 `round`。 |
 | `strokeLinejoin` | 路径折角样式，可选 `miter`（默认，有长度限制）、`bevel` 或 `round`。 |
 
@@ -77,10 +82,13 @@ await map.addLayer({
 | `data` | 必填。`LineString` 或 `MultiLineString`，相邻点通过大圆路径连接。坐标第三项是端点高度，单位为米，省略时为 0。 |
 | `arcHeight` | 每对相邻坐标之间的弧线中点相对端点高度基线的抬升量，单位为米，默认 0。 |
 | `arcHeightScale` | 与 deck.gl `getHeight` 的大圆模式一致的相对弧高系数。支持非负数、字段或函数。设置后优先于 `arcHeight`，设为 0 时按两端高度线性过渡。 |
+| `elevationScale`、`transitions.elevationScale` | 同 [`column`](#column)，倍率作用于端点和弧身高度。 |
 | `strokeWidth` | 同 [`line`](#line)，默认 1 CSS 像素。 |
 | `stroke` | 同 [`line`](#line)，默认 `#1890ff`。 |
+| `strokeEnd` | 同 [`line`](#line)。 |
 | `strokeDasharray` | 同 [`line`](#line)，默认实线。 |
 | `strokeAnimation` | 同 [`line`](#line)。 |
+| `glow` | 可选外发光，见[外发光](#外发光)。 |
 | `strokeLinecap`、`strokeLinejoin` | 同 [`line`](#line)。 |
 
 在 Mercator 中，可倾斜相机查看弧高。在 Globe 中，弧线沿径向抬高。
@@ -95,6 +103,10 @@ await map.addLayer({
   data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
 });
 ```
+
+### 外发光
+
+点、线和弧线图层在 2D 和 Globe 中都可以使用 `glow: { radius: 6, color: '#ffb45a', opacity: 0.6 }`。半径是从点或线条的边缘向外延伸的 CSS 像素距离，支持常量、字段映射或函数。半径为 0 时关闭对应要素的发光。颜色默认沿用点的填色或线的描边色。发光透明度默认从 0.5 渐变到 0，拾取沿用原有点线几何。
 
 ### `polygon`
 
@@ -163,6 +175,7 @@ await map.addLayer({
 | `fontWeight` | 字重，默认 `normal`。 |
 | `fill` | 文字颜色，默认 `#333333`。 |
 | `haloColor` | 描边颜色，默认透明。 |
+| `background` | 可选点标注背景，支持 `color`、`padding`（[水平, 垂直]）、`borderRadius`、`borderColor`、`borderWidth`。尺寸单位为 CSS 像素，背景范围参与避让和拾取。 |
 | `anchor` | 文字的归一化 `[x, y]` 锚点。`[0, 0]` 将左上角对齐到点，默认 `[0.5, 0.5]` 居中。 |
 | `offset` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正，默认 `[0, 0]`。 |
 | `collision` | 同一图层内隐藏相互重叠的文字，默认 `false`。 |
@@ -438,6 +451,8 @@ console.log(raster.queryPixel([130.565, 47.004])?.value);
 | `data` | 必填。`Point`。 |
 | `shape` | `square`（默认）或 `cylinder`。 |
 | `elevation` | 柱顶高程，默认 100 米。底面固定在 `Z=0`。 |
+| `elevationScale` | 整层高度倍率，默认 1。 |
+| `transitions.elevationScale` | 可选 `{ duration: number, from?: number }`。设置 `from` 时，首次绘制从该倍率过渡到 `elevationScale`。通过 `map.updateLayer` 修改倍率时，从当前画面中的倍率继续过渡。周期以毫秒计。 |
 | `radius` | 方形底面从中心到边的距离，或圆形底面的半径，单位为米，默认 50 米。 |
 | `fill` | 填充色，默认 `#1890ff`。 |
 
@@ -447,6 +462,7 @@ await map.addLayer({
   type: 'column',
   data: '/example-data/cities.geojson',
   elevation: 5000,
+  transitions: { elevationScale: { from: 0, duration: 1200 } },
   radius: 2500,
 });
 ```

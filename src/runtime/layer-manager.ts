@@ -7,6 +7,8 @@ import {
   type LayerUpdate,
 } from '../layer';
 import { isLayer } from '../utils';
+import { LineLayer } from '../layer/line';
+import { ColumnLayer } from '../layer/column';
 
 interface LayerEntry {
   layer: Layer;
@@ -78,6 +80,13 @@ export class LayerManager {
         return previous;
       }
       if (!current) throw new Error('[l7] 类式图层不支持 updateLayer，请移除后重新添加');
+      if (keys.length === 1 && 'elevationScale' in patch &&
+          (previous instanceof LineLayer || previous instanceof ColumnLayer)) {
+        previous.elevationScale.setTarget(patch.elevationScale ?? 1);
+        entry.config = { ...current, elevationScale: patch.elevationScale } as LayerConfig;
+        this.options.invalidate();
+        return previous;
+      }
       const config = {
         ...current,
         ...display,
@@ -101,6 +110,10 @@ export class LayerManager {
         throw error;
       }
       const { zIndex, minVisibleZoom, maxVisibleZoom } = config;
+      if ((layer instanceof LineLayer || layer instanceof ColumnLayer) &&
+          (previous instanceof LineLayer || previous instanceof ColumnLayer)) {
+        layer.elevationScale.inherit(previous.elevationScale);
+      }
       entry.layer = layer;
       entry.config = config;
       entry.display = { zIndex, minVisibleZoom, maxVisibleZoom };

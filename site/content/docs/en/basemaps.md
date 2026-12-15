@@ -14,6 +14,19 @@ The `map` option of `Map` controls how coordinates are projected, how the view m
 
 The three built-in views accept `center`, `zoom`, `bearing`, and `pitch` and support panning and wheel zoom. The default center is `[0, 0]`. The default zoom is `3` for `none` and `0` for `cartesian` and `globe`.
 
+## Globe atmosphere
+
+Set `atmosphere: true` on the built-in `globe` view for a halo that blends smoothly across the edge of the Earth and fades outward. Pass a style object to customize it. Omit it or set it to `false` to turn it off.
+
+```javascript
+const map = new Map({
+  container: 'map',
+  map: { type: 'globe', atmosphere: { color: '#76b8ff', thickness: 0.04, opacity: 0.65 } },
+});
+```
+
+`thickness` is the halo width as a fraction of the on-screen globe radius and defaults to 0.04. Edge `opacity` defaults to 0.65 and `color` defaults to `#76b8ff`. The halo fades out as Globe transitions to Mercator.
+
 For layout adjustments in the built-in `globe` view, set an initial screen offset with `map: { type: 'globe', globeOffset: [120, 0] }`. Call `map.setCamera({ globeOffset: [0, 0] })` to recenter the globe. The offset uses CSS pixels, positive to the right and down.
 
 ## Set a background without a basemap

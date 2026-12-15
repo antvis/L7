@@ -14,6 +14,19 @@
 
 三种内置视图都接受 `center`、`zoom`、`bearing` 和 `pitch`，支持拖动和滚轮缩放。`none` 默认以 `[0, 0]` 为中心，缩放级别为 `3`。`cartesian` 和 `globe` 的默认缩放级别为 `0`。
 
+## 地球大气光环
+
+内置 `globe` 支持从球缘平滑向外衰减的大气光环。设为 `atmosphere: true` 使用默认效果，也可以传入样式对象。省略或设为 `false` 时关闭。
+
+```javascript
+const map = new Map({
+  container: 'map',
+  map: { type: 'globe', atmosphere: { color: '#76b8ff', thickness: 0.04, opacity: 0.65 } },
+});
+```
+
+`thickness` 是光环宽度占屏幕上地球半径的比例，默认 0.04。`opacity` 是边缘透明度，默认 0.65。颜色默认 `#76b8ff`。光环随 Globe 向墨卡托投影过渡淡出。
+
 如需在布局中调整内置 `globe` 的屏幕位置，用 `map: { type: 'globe', globeOffset: [120, 0] }` 设置初始偏移，或用 `map.setCamera({ globeOffset: [0, 0] })` 回到画布中心。偏移以 CSS 像素计，向右、向下为正。
 
 ## 设置无底图背景色

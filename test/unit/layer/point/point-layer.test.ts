@@ -56,6 +56,37 @@ describe('PointLayer', () => {
     }
   });
 
+  it('脉冲更新渲染半径与拾取范围，并在周期结束后重置', () => {
+    const device = new NullDevice({});
+    const pass = device.beginRenderPass({});
+    const now = vi.spyOn(performance, 'now').mockReturnValue(0);
+    const draw = vi.spyOn(Model.prototype, 'draw');
+    const invalidate = vi.fn();
+    const layer = new PointLayer(data, { radius: 3, pulse: { duration: 1000, radiusScale: 3 } });
+    try {
+      layer.build({ device, viewport: renderViewport, invalidate });
+      now.mockReturnValue(500);
+      layer.draw(pass, renderViewport);
+      expect((draw.mock.contexts[0] as Model).props.uniforms).toMatchObject({
+        u_pulse_scale: 2, u_pulse_opacity: 0.5,
+      });
+      expect(layer.pick([17, 10], identityViewport)).toBe(0);
+      expect(invalidate).toHaveBeenCalledOnce();
+      now.mockReturnValue(1000);
+      layer.draw(pass, renderViewport);
+      expect(layer.pick([17, 10], identityViewport)).toBeNull();
+      layer.destroy();
+      layer.draw(pass, renderViewport);
+      expect(invalidate).toHaveBeenCalledTimes(2);
+    } finally {
+      now.mockRestore();
+      draw.mockRestore();
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
   it('空图层不分配顶点缓冲', () => {
     const device = new NullDevice({});
     const createBuffer = vi.spyOn(device, 'createBuffer');

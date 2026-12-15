@@ -48,6 +48,27 @@ describe('TextLayer', () => {
     }
   });
 
+  it('includes background padding in bounds and only picks the visible label after collision', async () => {
+    const device = new NullDevice({});
+    const layer = new TextLayer(data, {
+      text: 'A', fontSize: 24, background: { color: '#235', padding: [10, 5] },
+      collisionGroup: 'badges', collisionPriority: (_, index) => -index,
+    });
+    try {
+      await layer.build({ device, viewport: identityViewport, invalidate: vi.fn() });
+      const [symbol] = layer.getCollisionSymbols!(identityViewport);
+      const [left, top, right, bottom] = symbol.bounds;
+      expect([right - left, bottom - top]).toEqual([32, 22]);
+      placeSymbolLayers([layer], identityViewport);
+      const [x, y] = symbol.position;
+      expect(layer.pick([x + right - 1, y + (top + bottom) / 2], identityViewport)).toBe(0);
+      expect(layer.pick([x + right + 1, y + (top + bottom) / 2], identityViewport)).toBeNull();
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
   it('字形布局准备前不会拾取', () => {
     const layer = new TextLayer(data, { text: { field: 'name' }, fontSize: 14 });
     expect(layer.pick([116, 39], identityViewport)).toBeNull();

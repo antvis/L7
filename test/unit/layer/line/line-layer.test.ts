@@ -1,7 +1,7 @@
 import { Buffer } from '@luma.gl/core';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { describe, it, expect, vi } from 'vitest';
-import { GlobeViewport, WebMercatorViewport } from '../../../../src/engine';
+import { CartesianViewport, GlobeViewport, WebMercatorViewport } from '../../../../src/engine';
 import { createLayer, type LineLayerSpec } from '../../../../src/layer/factory';
 import { LineLayer } from '../../../../src/layer/line/line-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
@@ -85,6 +85,28 @@ describe('LineLayer', () => {
     }
   });
 
+  it('restarts the stroke gradient on each subpath and uses local 3D distance', () => {
+    const device = new NullDevice({});
+    const viewport = new CartesianViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 400, 300, 1, 2);
+    const data = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [{ geometry: { type: 'MultiLineString', coordinates: [
+        [[0, 0, 0], [10, 0, 0], [10, 0, 60]],
+        [[0, 10], [40, 10]],
+      ] } }],
+    });
+    const layer = new LineLayer(data, { stroke: '#f00', strokeEnd: '#00f' });
+    const buffers = vi.spyOn(device, 'createBuffer');
+    try {
+      layer.build({ device, viewport, invalidate: vi.fn() });
+      const attributes = buffers.mock.calls.map(([args]) => typeof args === 'number' ? null : args.data);
+      expect(attributes).toContainEqual(new Float32Array([0, 0.25, 0.25, 1, 0, 1]));
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
   it('仅在启用动画时持续重绘', () => {
     const device = new NullDevice({});
     const viewport = new GlobeViewport({ longitude: 50, latitude: 10, zoom: 1, bearing: 0, pitch: 0 }, 400, 300, 1);
@@ -103,6 +125,41 @@ describe('LineLayer', () => {
       pass.end();
       animated.destroy();
       still.destroy();
+      device.destroy();
+    }
+  });
+
+  it('拾取球面竖线时使用当前帧的高度倍率', () => {
+    const device = new NullDevice({});
+    const viewport = new GlobeViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 400, 300, 1);
+    const data = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [{ geometry: { type: 'LineString', coordinates: [[35, 0, 0], [35, 0, 3_000_000]] } }],
+    });
+    const layer = new LineLayer(data, {
+      strokeWidth: 4,
+      strokeLinecap: 'round',
+      transitions: { elevationScale: { from: 0, duration: 1000 } },
+    });
+    const now = vi.spyOn(performance, 'now').mockReturnValue(0);
+    const pass = device.beginRenderPass({});
+    const low = viewport.project([35, 0], 700_000);
+    const high = viewport.project([35, 0], 2_500_000);
+    try {
+      layer.build({ device, viewport, invalidate: vi.fn() });
+      layer.draw(pass, viewport);
+      expect(layer.pick(low, viewport)).toBeNull();
+      now.mockReturnValue(500);
+      layer.draw(pass, viewport);
+      expect(layer.pick(low, viewport)).toBe(0);
+      expect(layer.pick(high, viewport)).toBeNull();
+      now.mockReturnValue(1000);
+      layer.draw(pass, viewport);
+      expect(layer.pick(high, viewport)).toBe(0);
+    } finally {
+      now.mockRestore();
+      pass.end();
+      layer.destroy();
       device.destroy();
     }
   });
