@@ -375,6 +375,20 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'scene-china-aqi-glow', category: 'data', size: [800, 480], background: '#0a1026',
+    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    data: {
+      sources: [
+        ['China National Environmental Monitoring Network hourly AQI (via quotsoft.net)', 'https://quotsoft.net/air/'],
+      ],
+      files: ['/example-data/china-aqi.geojson'],
+    },
+    copy: {
+      zh: ['全国空气质量热力图', '314 个城市的实时 AQI 铺在球面上，热力与颜色按 AQI 等级映射。'],
+      en: ['China AQI heatmap', 'Hourly AQI from 314 cities on a globe, colored by pollution level.'],
+    },
+  },
+  {
     id: 'raster-ndvi', category: 'data', size: [800, 480], background: '#182623',
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     requiresAMap: true,
