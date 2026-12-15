@@ -346,35 +346,6 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'night-lights-globe', category: 'data', size: [800, 480], background: '#0a1026',
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
-    data: {
-      sources: [
-        ['NPP-VIIRS-like nighttime light data (Version 2)', 'https://doi.org/10.7910/DVN/YGIVCD'],
-      ],
-      files: ['/example-data/night-lights-2024.png'],
-    },
-    copy: {
-      zh: ['全球夜光地球', '在地球视图上贴全球夜间灯光影像并自动旋转，拖动或缩放时暂停。'],
-      en: ['Night lights globe', 'Drape global nighttime lights on a slowly rotating globe; drag or zoom to pause.'],
-    },
-  },
-  {
-    id: 'arc-global-flights', category: 'data', size: [800, 480], background: '#0a1026',
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
-    data: {
-      sources: [
-        ['OpenFlights routes and airports', 'https://openflights.org/data.html'],
-        ['NPP-VIIRS-like nighttime light data (Version 2)', 'https://doi.org/10.7910/DVN/YGIVCD'],
-      ],
-      files: ['/example-data/global-flights.json', '/example-data/night-lights-2024.png'],
-    },
-    copy: {
-      zh: ['全球航线夜光图', '在夜光地球上绘制 600 条最繁忙航线与 24 个枢纽机场。'],
-      en: ['Global flights on night lights', 'Draw the 600 busiest routes and 24 hub airports over the night-lights globe.'],
-    },
-  },
-  {
     id: 'scene-china-aqi-glow', category: 'data', size: [800, 480], background: '#0a1026',
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     data: {
@@ -426,6 +397,14 @@ export const additionalExamples = [
     copy: {
       zh: ['加载 GLB 模型', '加载 Khronos 的 Avocado 样本，并将模型锚定到坐标。'],
       en: ['Load a binary glTF model', 'Load the Khronos Avocado sample and anchor the model to geographic coordinates.'],
+    },
+  },
+  {
+    id: 'model-shanghai-lujiazui', category: 'data', size: [800, 480], background: '#0d1522',
+    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    copy: {
+      zh: ['陆家嘴城市模型', '将上海陆家嘴沙盒模型对齐到真实坐标，叠加在暗色底图上。'],
+      en: ['Lujiazui city model', 'Georeference a sandbox model of Lujiazui, Shanghai over a dark basemap.'],
     },
   },
   {
