@@ -21,14 +21,14 @@
 
 L7 将 `geotiff` 和 `@loaders.gl/*` 等专用解析器与图层渲染分开。主入口 `@antv/l7` 和独立 UMD（`l7.min.js`）都不内置这些依赖，避免只绘制 GeoJSON 或瓦片的应用也下载用不到的解析代码。
 
-下表中的图层**只在 `data` 传入对应文件 URL 时**需要注册解析器。使用模块入口时，在首次添加图层前导入对应的解析器入口一次。单独通过 `<script>` 加载 UMD 时，直接给 `data` 传入已解码的数据。
+下表中的图层**只在 `data` 传入对应文件 URL 时**需要注册解析器，传入已解码数据则不需要。使用模块入口时，添加图层前导入对应的解析器入口一次。通过 `<script>` 使用 UMD 时，先加载 `l7.min.js`，再加载所需的解析器文件，最后添加图层。UMD 文件均位于 `@antv/l7` npm 包的 `dist/` 目录，请使用同一版本的文件。
 
-| 图层 `type` | 需要解析器的 `data` | 模块入口导入 |
-| --- | --- | --- |
-| [`cog`](/api/layer-types/#cog) | COG 影像 URL | `import '@antv/l7/loaders/cog';` |
-| [`terrain`](/api/layer-types/#terrain) | DEM COG URL | `import '@antv/l7/loaders/cog';` |
-| [`model`](/api/layer-types/#model) | glTF / GLB URL | `import '@antv/l7/loaders/model';` |
-| [`point-cloud`](/api/layer-types/#point-cloud) | PLY / LAS / LAZ URL | `import '@antv/l7/loaders/point-cloud';` |
+| 图层 `type` | 需要解析器的 `data` | 模块入口导入 | UMD 解析器文件 |
+| --- | --- | --- | --- |
+| [`cog`](/api/layer-types/#cog) | COG 影像 URL | `import '@antv/l7/loaders/cog';` | `l7-loaders-cog.min.js` |
+| [`terrain`](/api/layer-types/#terrain) | DEM COG URL | `import '@antv/l7/loaders/cog';` | `l7-loaders-cog.min.js` |
+| [`model`](/api/layer-types/#model) | glTF / GLB URL | `import '@antv/l7/loaders/model';` | `l7-loaders-model.min.js` |
+| [`point-cloud`](/api/layer-types/#point-cloud) | PLY / LAS / LAZ URL | `import '@antv/l7/loaders/point-cloud';` | `l7-loaders-point-cloud.min.js` |
 
 ### GeoJSON
 

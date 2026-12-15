@@ -21,14 +21,14 @@ The snippets use `map` from the [quick start](/documentation/quickstart/). Get `
 
 L7 separates specialized file loaders such as `geotiff` and `@loaders.gl/*` from layer rendering. Neither the main `@antv/l7` entry nor the standalone UMD bundle (`l7.min.js`) includes these dependencies. This keeps applications that only draw GeoJSON or tiles from downloading parsers they do not use.
 
-The layers below need a loader **only when `data` is a matching file URL**. When using modules, import the matching loader entry once before adding the layer. If you load only the UMD bundle through a `<script>` tag, pass decoded inputs to `data` instead.
+The layers below need a loader **only when `data` is a matching file URL**. Decoded inputs do not need a loader. When using modules, import the matching loader entry once before adding the layer. With UMD `<script>` tags, load `l7.min.js` first, then the loader file you need, and add the layer afterward. The UMD files are in `dist/` in the `@antv/l7` npm package; use files from the same version.
 
-| Layer `type` | `data` that requires a loader | Module import |
-| --- | --- | --- |
-| [`cog`](/api/layer-types/#cog) | COG imagery URL | `import '@antv/l7/loaders/cog';` |
-| [`terrain`](/api/layer-types/#terrain) | DEM COG URL | `import '@antv/l7/loaders/cog';` |
-| [`model`](/api/layer-types/#model) | glTF / GLB URL | `import '@antv/l7/loaders/model';` |
-| [`point-cloud`](/api/layer-types/#point-cloud) | PLY / LAS / LAZ URL | `import '@antv/l7/loaders/point-cloud';` |
+| Layer `type` | `data` that requires a loader | Module import | UMD loader file |
+| --- | --- | --- | --- |
+| [`cog`](/api/layer-types/#cog) | COG imagery URL | `import '@antv/l7/loaders/cog';` | `l7-loaders-cog.min.js` |
+| [`terrain`](/api/layer-types/#terrain) | DEM COG URL | `import '@antv/l7/loaders/cog';` | `l7-loaders-cog.min.js` |
+| [`model`](/api/layer-types/#model) | glTF / GLB URL | `import '@antv/l7/loaders/model';` | `l7-loaders-model.min.js` |
+| [`point-cloud`](/api/layer-types/#point-cloud) | PLY / LAS / LAZ URL | `import '@antv/l7/loaders/point-cloud';` | `l7-loaders-point-cloud.min.js` |
 
 ### GeoJSON
 

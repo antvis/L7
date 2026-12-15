@@ -53,4 +53,4 @@ await map.addLayer({
 });
 ```
 
-To add a `cog`, `terrain`, `model`, or `point-cloud` layer from a file URL, [enable the matching loader](/documentation/data/formats/). The standalone UMD build (`l7.min.js`) does not include these loaders. If you load only the UMD bundle through a `<script>` tag, pass decoded data to these layers instead.
+To add a `cog`, `terrain`, `model`, or `point-cloud` layer from a file URL, [enable the matching loader](/documentation/data/formats/). If you load `l7.min.js` through a `<script>` tag, add the corresponding UMD loader file. Decoded inputs do not need a loader.
