@@ -2,7 +2,7 @@ import type { VisualCase } from '../types';
 
 export function createCase() {
   const camera = { center: [13, 33] as [number, number], zoom: 0.35 };
-  const tile = new URL('../../../../site/public/example-data/world.pbf', import.meta.url).href;
+  const tile = new URL('../world.pbf', import.meta.url).href;
   return {
     camera,
     map: { ...camera, type: 'none', backgroundColor: '#eff6fa' },

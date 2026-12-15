@@ -19,7 +19,7 @@ export function createCase(): VisualCase {
         maxSize: 180,
         bounds: [130.4036, 46.9081, 130.7415, 47.1045],
         data: new URL(
-          '../../../../site/public/example-data/landsat-8-vegetation.tif',
+          '../landsat-8-vegetation.tif',
           import.meta.url,
         ).href,
         analysis: { operation: 'normalizedDifference', bands: [2, 1], domain: [0, 0.5] },

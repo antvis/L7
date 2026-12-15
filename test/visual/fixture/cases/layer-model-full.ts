@@ -29,7 +29,7 @@ export function createCase(): VisualCase {
           rotation: [0, 180, 12],
           tint: '#ffd9bd',
           animation: 'Idle',
-          data: new URL('../../../../site/public/example-data/ant.glb', import.meta.url).href,
+          data: new URL('../ant.glb', import.meta.url).href,
         } satisfies FullLayerConfig<'model'>);
       } finally {
         performance.now = realNow;

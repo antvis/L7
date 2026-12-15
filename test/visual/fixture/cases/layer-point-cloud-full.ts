@@ -20,7 +20,7 @@ export function createCase(): VisualCase {
         pointDiameter: 5,
         lod: true,
         fill: '#ffd675',
-        data: new URL('../../../../site/public/example-data/alps-cloud.ply', import.meta.url).href,
+        data: new URL('../alps-cloud.ply', import.meta.url).href,
       } satisfies FullLayerConfig<'point-cloud'>);
     },
   };

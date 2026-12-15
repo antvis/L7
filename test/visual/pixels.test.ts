@@ -643,7 +643,7 @@ describe.sequential('rendered pixels', () => {
         }
         return route.fulfill({
           contentType: 'application/x-protobuf',
-          path: fileURLToPath(new URL('../../site/public/example-data/world.pbf', import.meta.url)),
+          path: fileURLToPath(new URL('./fixture/world.pbf', import.meta.url)),
         });
       });
       const camera = await map.evaluate(async (map, mode) => {
@@ -1258,7 +1258,7 @@ describe.sequential('rendered pixels', () => {
       const dem = PNG.sync.write(tile);
       tile.data.set([22, 180, 105, 255]);
       const imagery = PNG.sync.write(tile);
-      await probe.route(/terrarium|World_Imagery\/MapServer\/tile/, (route) => route.fulfill({
+      await probe.route(/terrarium|tiles1\.geovisearth\.com\/base\/v1\/img\//, (route) => route.fulfill({
         contentType: 'image/png',
         headers: { 'access-control-allow-origin': '*' },
         body: route.request().url().includes('terrarium') ? dem : imagery,
