@@ -312,6 +312,15 @@ export const exampleCatalog = [
     },
   },
   {
+    id: 'shipxy-basemap', category: 'basemap', size: [780, 480],
+    background: '#12211d',
+    attribution: '© <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网 shipxy</a>',
+    copy: {
+      zh: ['船讯网海图底图', '在珠江口一带浏览船讯网瓦片底图，查看华南沿海的路网与地名。'],
+      en: ['Shipxy chart basemap', 'Browse the Pearl River Delta with Shipxy raster tiles covering the South China coast.'],
+    },
+  },
+  {
     id: 'arcs', category: 'layer', size: [800, 520],
     background: '#101422',
     attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
