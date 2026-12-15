@@ -52,3 +52,5 @@ await map.addLayer({
   fill: '#1677ff',
 });
 ```
+
+To add a `cog`, `terrain`, `model`, or `point-cloud` layer from a file URL, [enable the matching loader](/documentation/data/formats/). The standalone UMD build (`l7.min.js`) does not include these loaders. If you load only the UMD bundle through a `<script>` tag, pass decoded data to these layers instead.
