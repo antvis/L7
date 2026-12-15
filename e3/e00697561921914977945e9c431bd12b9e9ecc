@@ -1,0 +1,150 @@
+site/demos/scene-neon-globe.js
+  s_7076ab2cf1ae8d::t_b20383e999fddc 1-4,7-35,37-52,54,58-66,69-98
+  s_7076ab2cf1ae8d::t_3a938013f1462a 36,56-57
+  s_7076ab2cf1ae8d::t_9d9986a4008273 67-68
+  s_7076ab2cf1ae8d::t_17accae512f290 53,55,119-121,123-124,126-138
+  s_7076ab2cf1ae8d::t_b189f5a3f25a66 5-6,99-100,102-105,107-108,110-118,122,125
+  s_7076ab2cf1ae8d::t_d4100f139e65aa 101,106,109
+site/demos/scene-night-lights-flights.js
+  s_7076ab2cf1ae8d::t_c0b247e51294de 28,41
+  s_7076ab2cf1ae8d::t_0a76260e7b925a 11-14
+test/visual/pixels.test.ts
+  s_7076ab2cf1ae8d::t_26aacede330033 103-107
+  s_7076ab2cf1ae8d::t_6be98a8976be98 156-157
+  s_7076ab2cf1ae8d::t_d8cc1fbbd3a1b2 67,77-102,108-115
+  s_7076ab2cf1ae8d::t_b3598e76b301cd 15-16,47-50,53-54,72-75,116-155,158-167
+  s_7076ab2cf1ae8d::t_c41134aa685fe9 18-43
+  s_7076ab2cf1ae8d::t_423f54a40d9675 14,17,44-46,51-52,55-66,68-71,76
+src/layer/point/point-layer.ts
+  s_7076ab2cf1ae8d::t_9d9986a4008273 39-40,58-61,82,95,98-99,109,148-154,160,166
+  s_7076ab2cf1ae8d::t_9cb2c8ac4f2dc0 5,24,38,57,81,100,108,119,131,146-147,155
+src/layer/factory.ts
+  s_7076ab2cf1ae8d::t_5baa091cddd5e4 1,231,235,242,247,252,255,260,266,269
+test/visual/fixture/cases/layer-column-full.ts
+  s_7076ab2cf1ae8d::t_3a938013f1462a 35
+site/content/docs/zh/basemaps.md
+  s_7076ab2cf1ae8d::t_9ae3cc65055530 19
+  s_7076ab2cf1ae8d::t_c74371bdf8096e 17-18,20-29
+test/unit/layer/line/line-layer.test.ts
+  s_7076ab2cf1ae8d::t_e87d9cbc4319da 105,132-162
+  s_7076ab2cf1ae8d::t_e7620ea8741458 4,88-104
+  s_7076ab2cf1ae8d::t_e703f8b6aa5e1b 106-108
+  s_7076ab2cf1ae8d::t_137b6a4c649d50 163-165
+test/unit/layer/utils/glow.test.ts
+  s_7076ab2cf1ae8d::t_2ebca9b0b0a06b 1-34
+src/engine/globe-surface.ts
+  s_7076ab2cf1ae8d::t_840e04f4f00a29 26
+  s_7076ab2cf1ae8d::t_5616f91863bcf9 23-25,27-31,33-37
+src/layer/utils/path.ts
+  s_7076ab2cf1ae8d::t_0beefde12f1cff 8,10-11,13-16
+test/unit/layer/point/point-layer.test.ts
+  s_7076ab2cf1ae8d::t_4da082c356bbe8 59-89
+site/content/docs/en/api-layer-types.md
+  s_7076ab2cf1ae8d::t_9b09def4d49404 58-59,85,454-455,465
+  s_7076ab2cf1ae8d::t_b20383e999fddc 56,88,178
+  s_7076ab2cf1ae8d::t_c0b247e51294de 35,60,91,107-109
+  s_7076ab2cf1ae8d::t_4da082c356bbe8 36
+  s_7076ab2cf1ae8d::t_da4142914a56b1 110
+src/layer/utils/point-sprite.ts
+  s_7076ab2cf1ae8d::t_9d9986a4008273 10-13,34-36,38,40-41,45-47,49,51-53
+  s_7076ab2cf1ae8d::t_9cb2c8ac4f2dc0 2,14-17,37,39,42-43,62-65,81-86
+src/basemap/factory.ts
+  s_7076ab2cf1ae8d::t_5616f91863bcf9 90,107,165
+  s_7076ab2cf1ae8d::t_09f3a4212f13ba 77-85
+src/layer/line/line-layer.ts
+  s_7076ab2cf1ae8d::t_9cb2c8ac4f2dc0 6,28,39,61-66,101-106,124-125,128-130,158-160,174-178,205-214,226,256,302,319,322-323,326,354-355,365,367-368,389,392-395,423-424,440-444,461,484
+  s_7076ab2cf1ae8d::t_3a938013f1462a 201-204,230,262-263,282,495-498
+  s_7076ab2cf1ae8d::t_0beefde12f1cff 41,52,89,219,245,271,275,482-483,487-488,491,506,513-514
+  s_7076ab2cf1ae8d::t_cdeb1b7e2358cb 58-60
+  s_7076ab2cf1ae8d::t_c1db5d05b1200d 224-225
+  s_7076ab2cf1ae8d::t_c944652dcf806d 255
+  s_7076ab2cf1ae8d::t_651d30f209f2c0 299-301
+  s_7076ab2cf1ae8d::t_8130de89238506 462-464
+src/index.ts
+  s_7076ab2cf1ae8d::t_5baa091cddd5e4 47
+  s_7076ab2cf1ae8d::t_89db203cd00a0b 26,79
+README.md
+  s_7076ab2cf1ae8d::t_86b1dbbcd709d3 120
+  s_7076ab2cf1ae8d::t_9b09def4d49404 121
+  s_7076ab2cf1ae8d::t_e32b50a805ec0a 135
+src/layer/utils/elevation-scale.ts
+  s_7076ab2cf1ae8d::t_e32b50a805ec0a 13,36-47,59
+  s_7076ab2cf1ae8d::t_f0ad13e1421d91 1-12,14-35,48-58,60-63
+src/runtime/layer-manager.ts
+  s_7076ab2cf1ae8d::t_e32b50a805ec0a 83-89
+  s_7076ab2cf1ae8d::t_0beefde12f1cff 10-11,113-116
+site/content/docs/en/basemaps.md
+  s_7076ab2cf1ae8d::t_9ae3cc65055530 19
+  s_7076ab2cf1ae8d::t_6cb75ec007147b 17-18,20-29
+src/layer/layer.ts
+  s_7076ab2cf1ae8d::t_5baa091cddd5e4 7-15
+site/content/docs/zh/api-layer-types.md
+  s_7076ab2cf1ae8d::t_9b09def4d49404 58-59,85,454-455,465
+  s_7076ab2cf1ae8d::t_c0b247e51294de 35,60,91,107-109
+  s_7076ab2cf1ae8d::t_b20383e999fddc 56,88,178
+  s_7076ab2cf1ae8d::t_9d9986a4008273 36
+  s_7076ab2cf1ae8d::t_169ea7a16d8b1b 110
+test/unit/layer/text/text-layer.test.ts
+  s_7076ab2cf1ae8d::t_c0d248bd768414 51,55,58-65
+  s_7076ab2cf1ae8d::t_e7620ea8741458 52-54,56-57,66
+  s_7076ab2cf1ae8d::t_c0cb4298fe165d 67-71
+site/content/examples.mjs
+  s_7076ab2cf1ae8d::t_b189f5a3f25a66 181,186
+  s_7076ab2cf1ae8d::t_c0d248bd768414 179
+  s_7076ab2cf1ae8d::t_b20383e999fddc 180,182-185,187-189
+  s_2848ab22bfc53c::t_4d8d48a0fbdb4a 174-178,204-205
+test/visual/fixture/cases/layer-arc-full.ts
+  s_7076ab2cf1ae8d::t_3a938013f1462a 37
+src/layer/point/pick.ts
+  s_7076ab2cf1ae8d::t_9d9986a4008273 15,21
+test/unit/runtime/layer-manager.test.ts
+  s_7076ab2cf1ae8d::t_e32b50a805ec0a 94,98
+  s_7076ab2cf1ae8d::t_e87d9cbc4319da 2-3,68-93,95-97,99-109
+  s_7076ab2cf1ae8d::t_0cf9ddae528f40 110-111
+site/demos/scene-night-lights-population.js
+  s_7076ab2cf1ae8d::t_5616f91863bcf9 6
+  s_7076ab2cf1ae8d::t_9b09def4d49404 26
+src/layer/utils/glow.ts
+  s_7076ab2cf1ae8d::t_5baa091cddd5e4 1-28
+src/layer/utils/line-stroke.ts
+  s_7076ab2cf1ae8d::t_0beefde12f1cff 14-15,18,20,60-76,91,104,106,155,157,233-234
+src/layer/index.ts
+  s_7076ab2cf1ae8d::t_5baa091cddd5e4 10
+  s_7076ab2cf1ae8d::t_bce9bcd22a6990 24
+src/layer/column/column-layer.ts
+  s_7076ab2cf1ae8d::t_f0ad13e1421d91 24,34,37,51,67,77-78,82,99,102,138-141,152-153,159,162,166,189
+test/visual/fixture/cases/layer-line-full.ts
+  s_7076ab2cf1ae8d::t_3a938013f1462a 61
+src/basemap/index.ts
+  s_7076ab2cf1ae8d::t_578c4bff0c4612 3
+src/layer/text/index.ts
+  s_7076ab2cf1ae8d::t_91d5b707039727 2
+src/layer/text/text-layer.ts
+  s_7076ab2cf1ae8d::t_31e27c5e6c85b7 51-53,73-76,86-90,93-108,121-129,143-144,204-209,256-261,317-324,355-368,397,436
+src/map.ts
+  s_7076ab2cf1ae8d::t_8fbc9b7f006114 6,94,374,421
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "e3e00697561921914977945e9c431bd12b9e9ecc",
+  "prompts": {},
+  "sessions": {
+    "s_2848ab22bfc53c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a273db-ff8c-79c1-811e-4f9b83e1f60d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    },
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  }
+}
