@@ -1,0 +1,19 @@
+skills/antv-l7/references/styling-and-interaction.md
+  s_2431ca5e0c90b0::t_d37d6ff1439c60 71-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "0d5f4d8784363baa6287a7c84ab968c3dc0c7edb",
+  "prompts": {},
+  "sessions": {
+    "s_2431ca5e0c90b0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278e6-130e-7b63-8a52-fe136d747c83",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}
