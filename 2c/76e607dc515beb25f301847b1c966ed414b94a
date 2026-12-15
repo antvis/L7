@@ -1,0 +1,29 @@
+site/content/docs/en/data-formats.md
+  s_8d13b2cbb07dcd::t_e3377c7d259aa7 24-31
+site/content/docs/en/quickstart.md
+  s_8d13b2cbb07dcd::t_7130fb3bee73e1 56
+site/content/docs/zh/data-formats.md
+  s_8d13b2cbb07dcd::t_15a7c36a941dde 24-31
+site/content/docs/zh/quickstart.md
+  s_8d13b2cbb07dcd::t_4ef00a3a096131 56
+test/visual/umd-loaders.test.ts
+  s_8d13b2cbb07dcd::t_34f5973caa9497 1-85
+vite.umd.mjs
+  s_8d13b2cbb07dcd::t_a6d226cc045a14 3-24,26-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "2c76e607dc515beb25f301847b1c966ed414b94a",
+  "prompts": {},
+  "sessions": {
+    "s_8d13b2cbb07dcd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27740-5d37-7ae2-96d6-5ab3b207232d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

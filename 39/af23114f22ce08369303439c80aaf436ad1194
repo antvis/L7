@@ -1,0 +1,99 @@
+package.json
+  s_38de0997a9841d::t_1059dee324ddb4 93-103,107
+  s_38de0997a9841d::t_6d75d47effe4f9 46-50
+README.md
+  s_38de0997a9841d::t_8a27d40c515440 98-101
+src/analysis/README.md
+  s_38de0997a9841d::t_91ddfe738575a4 1-40
+src/analysis/analyze.ts
+  s_38de0997a9841d::t_777c863b572d83 1-124
+src/analysis/index.ts
+  s_38de0997a9841d::t_d561d6e2fbdcc9 1-2
+src/analysis/ops/area.ts
+  s_38de0997a9841d::t_5912fc682f782d 1-24
+src/analysis/ops/bin.ts
+  s_38de0997a9841d::t_17a1a5a7934975 1-41
+src/analysis/ops/buffer.ts
+  s_38de0997a9841d::t_6737336833ba5b 1-26
+src/analysis/ops/clip.ts
+  s_38de0997a9841d::t_da6e42c11f50f3 1-75
+src/analysis/ops/cluster.ts
+  s_38de0997a9841d::t_1ec50901ea906c 1-38
+src/analysis/ops/contains.ts
+  s_38de0997a9841d::t_c875a96c29a6d0 1-21
+src/analysis/ops/contour.ts
+  s_38de0997a9841d::t_f0ff47c3438054 1-60
+src/analysis/ops/density.ts
+  s_38de0997a9841d::t_5c825786c32875 1-28
+src/analysis/ops/difference.ts
+  s_38de0997a9841d::t_59a5526f91d5bf 1-25
+src/analysis/ops/dissolve.ts
+  s_38de0997a9841d::t_a87f84de54e2b3 1-37
+src/analysis/ops/distance.ts
+  s_38de0997a9841d::t_ec82c6fa9e7ae9 1-23
+src/analysis/ops/filter-within.ts
+  s_38de0997a9841d::t_003dbd1b3a8e47 1-19
+src/analysis/ops/index.ts
+  s_38de0997a9841d::t_1939a3f8e53b4c 1-22
+src/analysis/ops/interpolate.ts
+  s_38de0997a9841d::t_a69cf8e7d6dc94 1-56
+src/analysis/ops/intersection.ts
+  s_38de0997a9841d::t_4b0c90f5b489ea 1-32
+src/analysis/ops/intersects.ts
+  s_38de0997a9841d::t_910d485257f9c5 1-21
+src/analysis/ops/length.ts
+  s_38de0997a9841d::t_e6d33434e857d2 1-29
+src/analysis/ops/nearest.ts
+  s_38de0997a9841d::t_b11f2c80af66b5 1-34
+src/analysis/ops/spatial-join.ts
+  s_38de0997a9841d::t_049305b5203822 1-34
+src/analysis/ops/summarize-nearby.ts
+  s_38de0997a9841d::t_90ee0c256a4272 1-31
+src/analysis/ops/summarize-within.ts
+  s_38de0997a9841d::t_44c84a07f1d5ba 1-28
+src/analysis/ops/union.ts
+  s_38de0997a9841d::t_87d1ad294278c0 1-22
+src/analysis/ops/within.ts
+  s_38de0997a9841d::t_634ed2f705d415 1-21
+src/analysis/types.ts
+  s_38de0997a9841d::t_dde745c05845bf 1-58
+src/analysis/utils/data.ts
+  s_38de0997a9841d::t_cd152701887a8c 1-81
+src/analysis/utils/grid.ts
+  s_38de0997a9841d::t_44d2d0274fd4a6 1-52
+src/analysis/utils/index.ts
+  s_38de0997a9841d::t_6b5c7e2e26058d 1-6
+src/analysis/utils/overlay.ts
+  s_38de0997a9841d::t_6d3c07c14cb37a 1-18
+src/analysis/utils/predicates.ts
+  s_38de0997a9841d::t_8315291a76723d 1-28
+src/analysis/utils/spatial.ts
+  s_38de0997a9841d::t_12e64ddee82b38 1-56
+src/analysis/utils/stats.ts
+  s_38de0997a9841d::t_b6fb330efddfb6 1-48
+test/unit/analysis.test.ts
+  s_38de0997a9841d::t_eb110cc4f9e457 1-243
+tsup.config.ts
+  s_38de0997a9841d::t_dc43ba8fda5483 6
+vite.umd.mjs
+  s_38de0997a9841d::t_79bf6ab42f9ac9 3-21,23-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "39af23114f22ce08369303439c80aaf436ad1194",
+  "prompts": {},
+  "sessions": {
+    "s_38de0997a9841d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a273cd-3430-7ca1-98a0-4c3faa95424d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_1059dee324ddb4": 10
+  }
+}
