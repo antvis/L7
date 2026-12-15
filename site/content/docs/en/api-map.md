@@ -8,6 +8,10 @@ Import `Map` from `@antv/l7` to manage a basemap, camera, layers, and components
 | --- | --- |
 | `container?: string \| HTMLElement` | A container ID or DOM element. Required unless you pass an existing basemap SDK instance. |
 | `map?: MapInput` | [Choose a built-in view or connect an external map or camera](#map-inputs). |
+| `onClick?: (event: MapPointerEvent) => void` | Map clicks, including empty space. |
+| `onPointerMove?: (event: MapPointerEvent) => void` | Mouse movement on the map, including within a single feature. |
+
+`MapPointerEvent` provides container-relative CSS coordinates in `pixel`, nullable map coordinates in `coordinate`, the hit in `pickInfo`, and the browser event in `originalEvent`. `pickInfo` is null when there is no hit.
 
 `new Map(options)` returns the instance synchronously. The page needs a `#map` element with a height.
 

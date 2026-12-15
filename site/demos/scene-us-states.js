@@ -35,36 +35,21 @@ const map = new Map({
 await map.ready;
 map.fitBounds([[-125, 24], [-66, 50]], { padding: 38 });
 
-await map.addComponent({
-  id: 'state-details', type: 'popup', coordinates: [0, 0], content: '', visible: false, offsetY: -10,
-});
-
 await map.addLayer({
   id: 'states',
   type: 'polygon',
   data: { type: 'FeatureCollection', features },
   fill: { field: 'color' },
   opacity: 0.64,
-  onClick: ({ x, y, properties }) => {
-    const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);
-    if (coordinates) void map.updateComponent('state-details', {
-      coordinates, content: `${properties.name} · ${properties.region}`, visible: true,
-    });
-  },
-});
-
-await map.addLayer({
-  id: 'state-boundaries',
-  type: 'line',
-  data: {
-    type: 'FeatureCollection',
-    features: features.map(({ geometry }) => ({
-      type: 'Feature',
-      geometry: { type: 'MultiLineString', coordinates: geometry.coordinates.flat() },
-    })),
-  },
+  pickable: true,
   stroke: '#567482',
   strokeWidth: 0.9,
+});
+
+map.addFeatureInteraction('states', {
+  tooltip: ({ properties }) => `${properties.name} · ${properties.region}`,
+  hover: { fill: '#f6d5a5', stroke: '#ad6d35' },
+  selection: { fill: '#ffb347', stroke: '#994a12' },
 });
 
 const legend = document.createElement('div');

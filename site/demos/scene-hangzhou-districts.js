@@ -1,38 +1,60 @@
 import { Map } from '@antv/l7';
 
-// 独立运行时请先加载高德 JS API，生产环境请切换为自己的 Key 和对应的安全配置。
-const { AMap } = window;
-const colors = [
-  'rgba(133, 116, 198, 0.36)', 'rgba(75, 143, 190, 0.36)',
-  'rgba(58, 158, 150, 0.36)', 'rgba(225, 156, 96, 0.38)',
-];
-const districts = new AMap.DistrictLayer.Province({
-  adcode: ['330000'],
-  depth: 2,
-  zIndex: 12,
-  styles: {
-    'city-stroke': '#3d5884',
-    'county-stroke': '#526c91',
-    fill: ({ adcode, adcode_cit }) => adcode_cit === 330100 ? colors[adcode % colors.length] : '',
-  },
-});
+// 天地图行政区域可视化导出的 CGCS2000 经纬度，GeoJSON 通过 TopThink CDN 加载。
+const response = await fetch('https://jsdelivr.topthink.com/npm/@lzxue/l7-tianditu-data@0.2.0/cities/330100/counties.json');
+if (!response.ok) throw new Error(`加载天地图行政区划失败（HTTP ${response.status}）`);
+const { features: districts } = await response.json();
+const labelCoordinates = {
+  '建德市': [119.492, 29.57], '上城区': [120.233, 30.307], '萧山区': [120.228, 30.035],
+  '拱墅区': [120.165, 30.339], '西湖区': [120.067, 30.149], '滨江区': [120.186, 30.181],
+  '桐庐县': [119.47, 29.876], '淳安县': [118.989, 29.682], '临安区': [119.187, 30.146],
+  '临平区': [120.262, 30.446], '钱塘区': [120.509, 30.325], '余杭区': [119.925, 30.344],
+  '富阳区': [119.914, 29.991],
+};
 
 const map = new Map({
   container: 'map',
-  map: (container) => {
-    const basemap = new AMap.Map(container, {
-      center: [119.54, 29.91],
-      zoom: 8,
-      viewMode: '2D',
-      mapStyle: 'amap://styles/whitesmoke',
-    });
-    basemap.add(districts);
-    return basemap;
-  },
+  map: { type: 'none', backgroundColor: '#eef4f8', wrapLongitude: false, dragRotate: false, touchPitch: false },
 });
 await map.ready;
 const bounds = [[118.3, 29.15], [120.75, 30.58]];
-map.fitBounds(bounds, { padding: 32 });
+const fit = () => map.fitBounds(bounds, { padding: 32 });
+fit();
+
+const colors = ['#c9c2e7', '#bdd6e9', '#b4d8d1', '#ead0b6'];
+await map.addLayer({
+  id: 'districts',
+  type: 'polygon',
+  featureId: { field: 'gb' },
+  pickable: true,
+  data: { type: 'FeatureCollection', features: districts },
+  fill: ({ properties: { gb } }) => colors[Number(gb.slice(-2)) % colors.length],
+  stroke: '#526c91',
+  strokeWidth: 1,
+});
+
+map.addFeatureInteraction('districts', {
+  tooltip: 'name',
+  hover: { fill: '#f6d5a5', stroke: '#ad6d35' },
+  selection: { fill: '#ffb347', stroke: '#994a12' },
+});
+
+await map.addLayer({
+  id: 'district-labels',
+  type: 'text',
+  data: {
+    type: 'FeatureCollection',
+    features: Object.entries(labelCoordinates).map(([name, coordinates]) => ({
+      type: 'Feature', properties: { name }, geometry: { type: 'Point', coordinates },
+    })),
+  },
+  text: { field: 'name' },
+  fontSize: 13,
+  fontWeight: '600',
+  fill: '#23364c',
+  haloColor: '#ffffff',
+  collision: true,
+});
 
 await map.addComponent({
   id: 'navigation',
@@ -43,6 +65,6 @@ await map.addComponent({
   buttons: [
     'zoom-in',
     'zoom-out',
-    { id: 'fit', label: '返回区划全景', icon: '↺', onClick: () => map.fitBounds(bounds, { padding: 32 }) },
+    { id: 'fit', label: '返回区划全景', icon: '↺', onClick: fit },
   ],
 });

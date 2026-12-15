@@ -28,4 +28,4 @@ await map.addLayer({ id: 'places', type: 'point', data: points, radius: 5 });
 
 先核对容器尺寸和坐标基准，再比较图层颜色、大小及透明度。用 `zIndex` 控制图层叠放，同值时按添加顺序。框架组件卸载时调用 `map.destroy()`。使用外部底图 SDK 时，按应用的生命周期处理底图实例。
 
-迁移前对照 [API 参考](/api/)和[图层选项](/api/layers/)，核对项目所用的方法和配置，尤其是图例、DOM 标记和地图事件订阅。
+迁移前对照 [API 参考](/api/)和[图层选项](/api/layers/)，核对项目所用的方法和配置，尤其是图例和地图事件订阅。

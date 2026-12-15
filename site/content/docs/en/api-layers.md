@@ -10,6 +10,7 @@ Use `Map` to add, update, remove, and pick layers. The examples use `map` and th
 | [`getLayer`](#getlayer) | Looks up a layer by ID |
 | [`updateLayer`](#updatelayer) | Updates layer configuration |
 | [`setData`](#setdata) | Replaces layer data |
+| [`addFeatureInteraction`](#addfeatureinteraction) | Bind a hover tooltip or single selection |
 | [`setFeatureStates`](#setfeaturestates) | Overrides feature color or visibility in a batch |
 | [`removeLayer`](#removelayer) | Removes a layer |
 | [`pick`](#pick) | Picks a feature at a canvas pixel |
@@ -54,11 +55,19 @@ Replaces `data` on a configuration-based layer and returns the updated layer. Th
 await map.setData('places', '/example-data/cities.geojson');
 ```
 
+### `addFeatureInteraction`
+
+`map.addFeatureInteraction(id: string, options: FeatureInteractionOptions): () => void`
+
+Bind any combination of hover tooltips, hover styling, and single selection to an existing pickable layer. `tooltip` accepts a property name or a callback returning plain text. `hover` and `selection` accept `fill` and `stroke` and require layer highlight support and a picked feature ID. Selection styling takes precedence on the same feature. Leaving a feature clears hover styling while preserving styles and visibility set through `setFeatureStates()`. Call the returned function to clear highlights and remove the tooltip. Replacing or removing the layer disposes of the binding.
+
 ### `setFeatureStates`
 
 `map.setFeatureStates(layerId: string, updates: ReadonlyMap<FeatureId, FeatureState | null>): void`
 
-Applies to `polygon`, `line`, and `arc` layers. The layer looks up IDs using `featureId`, then the GeoJSON `feature.id`, then the row index. Features with the same ID share state. Each entry replaces the override for its ID and accepts `visible` and either `fill` for a polygon or `stroke` for a line or arc. Pass `null` to restore the base style. Hidden features are skipped during rendering and picking. Overrides belong to the current layer instance and can be reapplied after replacing its data.
+Applies to `point`, `polygon`, `line`, `arc`, and `mvt`. Ordinary layers resolve IDs from `featureId`, the GeoJSON `feature.id`, or the row index, in that order. Points and polygons support `fill` overrides and `stroke` overrides when an outline is configured. Lines and arcs support `stroke`. Each entry replaces the override for its ID. Pass `null` to restore the base style. `visible: false` also excludes the feature from picking.
+
+MVT uses the field configured by [`promoteId`](/api/layer-types/#mvt) or the tile feature ID. Use the hit’s `featureId` to update state. Fragments with the same ID in a source layer share state, which is reapplied as tiles reload. Overrides belong to the current layer instance.
 
 ```typescript
 map.setFeatureStates('areas', new Map([
@@ -81,7 +90,7 @@ const removed = map.removeLayer('places');
 
 `map.pick(pixel: [number, number]): PickInfo | null`
 
-Uses physical pixels relative to the top-left of the canvas. Searches the stack from top to bottom for the first visible, pickable hit allowed by the mask. `PickInfo` contains `layer`, `featureIndex`, `x`, `y`, and nullable `properties`. Returns `null` if nothing is hit.
+Uses physical pixels relative to the top-left of the canvas. Searches the stack from top to bottom for the first visible, pickable hit allowed by the mask. `PickInfo` contains `layer`, `featureIndex`, `x`, `y`, CSS coordinates `pixel`, nullable map coordinates `coordinate`, and nullable `properties`. Returns `null` if nothing is hit.
 
 ```typescript
 await map.addLayer({ id: 'pickable-places', type: 'point', data: points, pickable: true });

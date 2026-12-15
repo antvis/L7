@@ -2,7 +2,7 @@ import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass, Texture } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
 import { tableFromGeoJSON, type DataTable, type FeatureId } from '../../source';
-import type { FeatureState, FeatureStyleOptions, Layer, LayerContext, MeshPick, PickInfo } from '../layer';
+import type { FeatureHighlight, FeatureState, FeatureStyleOptions, Layer, LayerContext, MeshPick, PickInfo } from '../layer';
 import {
   buildPolygonMesh,
   containsProjectedPolygon,
@@ -212,7 +212,9 @@ export class PolygonLayer implements Layer {
   pick(pixel: [number, number], viewport: Viewport): number | null {
     const hit = this.pickDepth(pixel, viewport);
     if (hit !== undefined) return hit?.featureIndex ?? null;
-    for (let f = 0; f < this.polygons.length; f++) {
+    const outline = this.outline?.pick(pixel, viewport);
+    if (outline != null) return outline;
+    for (let f = this.polygons.length - 1; f >= 0; f--) {
       if (!this.styles.visibleAt(f)) continue;
       let inside = false;
       for (const rings of this.polygons[f]) {
@@ -220,7 +222,7 @@ export class PolygonLayer implements Layer {
       }
       if (inside) return f;
     }
-    return this.outline?.pick(pixel, viewport) ?? null;
+    return null;
   }
 
   pickDepth(pixel: Point, viewport: Viewport): MeshPick | null | undefined {
@@ -254,11 +256,19 @@ export class PolygonLayer implements Layer {
     return this.styles.idAt(index);
   }
 
+  hasStableFeatureId(id: FeatureId): boolean {
+    return this.styles.hasStableId(id);
+  }
+
   setFeatureStates(updates: ReadonlyMap<FeatureId, FeatureState | null>): void {
     this.styles.set(updates, 'fill');
-    this.outline?.setFeatureStates(new Map([...updates].map(([id, state]) =>
-      [id, state?.visible === false ? { visible: false } : null],
-    )));
+    this.outline?.setFeatureStates(updates);
+    this.invalidate?.();
+  }
+
+  setFeatureHighlights(updates: ReadonlyMap<FeatureId, FeatureHighlight | null>): void {
+    this.styles.set(updates, 'fill', true);
+    this.outline?.setFeatureHighlights(updates);
     this.invalidate?.();
   }
 

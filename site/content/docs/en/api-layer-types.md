@@ -352,6 +352,7 @@ await map.addLayer({
 | --- | --- |
 | `data` | Required. XYZ PBF URL template. Also accepts a loader returning `ArrayBuffer \| Uint8Array \| null`. |
 | `sourceLayer` | A source-layer name or array. Includes all by default. |
+| `promoteId` | Property name for stable IDs, or a map of source-layer names to properties. Defaults to the tile feature ID. |
 | `minTileZoom` | Minimum tile level. Defaults to 0. |
 | `maxTileZoom` | Maximum tile level. Defaults to 20. |
 | `maxCacheSize` | Tile cache size. Defaults to 64. |
@@ -360,6 +361,9 @@ await map.addLayer({
 | `lineStrokeWidth` | Line width. Defaults to 1 CSS pixel. |
 | `lineStroke` | Line color. Defaults to `#667788`. |
 | `polygonFill` | Polygon fill. Defaults to `#6f8faf`. |
+| `polygonStroke`, `polygonStrokeWidth` | Polygon outline color and width in CSS pixels. Set a width to enable outlines. |
+
+Use `PickInfo.featureId` to update MVT feature state. The ID combines the source layer name and the original ID. Features without a stable ID can still be picked.
 
 ```typescript
 await map.addLayer({

@@ -4,11 +4,17 @@ import { parseColor } from '../../utils/color';
 import type { FeatureState } from '../layer';
 import { resolveAccessor, type AccessorValue, type ColorValue } from './attributes';
 
+interface PaintState {
+  visible?: boolean;
+  color?: ColorValue;
+}
+
 /** 更新顶点或实例的颜色通道，保留几何缓冲。每个要素占用连续的一段。 */
 export class FeatureStyles {
   private readonly ids?: readonly (FeatureId | undefined)[];
   private rows?: Map<FeatureId, number[]>;
-  private readonly states = new Map<FeatureId, { visible?: boolean; color?: ColorValue }>();
+  private readonly states = new Map<FeatureId, PaintState>();
+  private readonly highlights = new Map<FeatureId, PaintState>();
   private offsets: Uint32Array = new Uint32Array();
   private colors = new Float32Array();
   private buffer?: Buffer;
@@ -19,6 +25,10 @@ export class FeatureStyles {
 
   idAt(index: number): FeatureId {
     return this.ids?.[index] ?? index;
+  }
+
+  hasStableId(id: FeatureId): boolean {
+    return this.ids?.includes(id) ?? false;
   }
 
   visibleAt(index: number): boolean {
@@ -37,8 +47,9 @@ export class FeatureStyles {
     this.buffer = undefined;
   }
 
-  set(updates: ReadonlyMap<FeatureId, FeatureState | null>, paint: 'fill' | 'stroke'): void {
+  set(updates: ReadonlyMap<FeatureId, FeatureState | null>, paint: 'fill' | 'stroke', highlight = false): void {
     if (updates.size === 0) return;
+    const states = highlight ? this.highlights : this.states;
     const length = this.baseColors.length / 4;
     if (this.ids && !this.rows) {
       this.rows = new Map();
@@ -56,10 +67,10 @@ export class FeatureStyles {
       if (!this.rows && typeof id === 'number' && Number.isInteger(id) && id >= 0 && id < length) rows = [id];
       if (!rows) continue;
       if (state === null) {
-        if (!this.states.delete(id)) continue;
+        if (!states.delete(id)) continue;
       } else {
         const color = state[paint];
-        this.states.set(id, { visible: state.visible, color: Array.isArray(color) ? [...color] : color });
+        states.set(id, { visible: state.visible, color: Array.isArray(color) ? [...color] : color });
       }
       if (!this.buffer) continue;
       for (const index of rows) {
@@ -72,12 +83,14 @@ export class FeatureStyles {
   }
 
   private paint(index: number): void {
-    const state = this.states.get(this.idAt(index));
-    const [r, g, b, a] = state?.color === undefined
+    const id = this.idAt(index);
+    const state = this.states.get(id);
+    const color = this.highlights.get(id)?.color ?? state?.color;
+    const [r, g, b, a] = color === undefined
       ? this.baseColors.subarray(index * 4, index * 4 + 4)
-      : parseColor(state.color);
+      : parseColor(color);
     // 负 alpha 保留给隐藏状态，片元着色器同时跳过颜色和深度写入。
-    const alpha = state?.visible === false ? -1 : state?.color === undefined ? a : a * this.opacity;
+    const alpha = state?.visible === false ? -1 : color === undefined ? a : a * this.opacity;
     for (let offset = this.offsets[index] * 4; offset < this.offsets[index + 1] * 4; offset += 4) {
       this.colors[offset] = r;
       this.colors[offset + 1] = g;

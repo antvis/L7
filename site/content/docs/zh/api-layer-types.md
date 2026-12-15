@@ -352,6 +352,7 @@ await map.addLayer({
 | --- | --- |
 | `data` | 必填。XYZ PBF URL 模板。也可传入返回 `ArrayBuffer \| Uint8Array \| null` 的加载函数。 |
 | `sourceLayer` | 源图层名称或数组，默认包含全部。 |
+| `promoteId` | 稳定 ID 属性字段，或从源图层名到字段名的映射。默认使用瓦片要素 ID。 |
 | `minTileZoom` | 最低瓦片级别，默认 0。 |
 | `maxTileZoom` | 最高瓦片级别，默认 20。 |
 | `maxCacheSize` | 缓存瓦片数，默认 64。 |
@@ -360,6 +361,9 @@ await map.addLayer({
 | `lineStrokeWidth` | 线宽，默认 1 CSS 像素。 |
 | `lineStroke` | 线色，默认 `#667788`。 |
 | `polygonFill` | 面填充色，默认 `#6f8faf`。 |
+| `polygonStroke`、`polygonStrokeWidth` | 面描边颜色与 CSS 像素宽度。配置宽度后绘制描边。 |
+
+用 `PickInfo.featureId` 更新 MVT 要素状态。ID 由源图层名和原始 ID 组成，缺少稳定 ID 的要素仍可拾取。
 
 ```typescript
 await map.addLayer({

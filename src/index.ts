@@ -1,10 +1,11 @@
-export const version = '3.0.0-alpha.2';
+export const version = '3.0.0-alpha.3';
 
 export { Map } from './map';
 export { tdtStyle } from './basemap';
 export { tableFromGeoJSON } from './source';
 
-export type { MapOptions, MapViewState } from './map';
+export type { MapOptions, MapPointerEvent, MapViewState } from './map';
+export type { FeatureInteractionOptions } from './runtime';
 
 export type {
   BuiltInControlButton,
@@ -42,6 +43,7 @@ export type {
   LayerDisplayOptions,
   PickableLayerOptions,
   FeatureState,
+  FeatureHighlight,
   FeatureStyleOptions,
   CommonLayerOptions,
   RGBA,
