@@ -95,6 +95,14 @@ describe('Map API', () => {
     return map;
   }
 
+  function dispatchMouse(
+    type: 'click' | 'mousemove',
+    [x, y]: [number, number] = [container.clientWidth / 2, container.clientHeight / 2],
+  ) {
+    const { left, top } = container.getBoundingClientRect();
+    container.dispatchEvent(Object.assign(new Event(type), { clientX: left + x, clientY: top + y }));
+  }
+
   it('初始化前排队添加图层，就绪后可替换数据并拾取，销毁后清理画布', async () => {
     const map = createMap();
     const pending = map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true });
@@ -174,6 +182,39 @@ describe('Map API', () => {
     expect(onClick).toHaveBeenCalledTimes(2);
   });
 
+  it('仅配置 hover 时，高亮随相机移动刷新，不会被点击锁定', async () => {
+    const map = createMap();
+    const hover = { stroke: '#ffdd99' } as const;
+    const layer = await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true, hover });
+    const highlights = vi.spyOn(layer, 'setFeatureHighlights');
+    const highlighted = new Map([['main-road', hover]]);
+
+    dispatchMouse('mousemove');
+    dispatchMouse('mousemove');
+    dispatchMouse('click');
+    expect(highlights).toHaveBeenCalledExactlyOnceWith(highlighted);
+
+    map.setCenter([70, 15]);
+    await Promise.resolve();
+    map.setCenter([0, 0]);
+    await Promise.resolve();
+    expect(highlights.mock.calls).toEqual([[highlighted], [new Map([['main-road', null]])], [highlighted]]);
+  });
+
+  it('仅配置 selection 时，点击选中，指针离开不清除选中', async () => {
+    const map = createMap();
+    const selection = { stroke: '#ffb347' } as const;
+    const layer = await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true, selection });
+    const highlights = vi.spyOn(layer, 'setFeatureHighlights');
+
+    dispatchMouse('mousemove');
+    expect(highlights).not.toHaveBeenCalled();
+
+    dispatchMouse('click');
+    container.dispatchEvent(new Event('mouseleave'));
+    expect(highlights).toHaveBeenCalledExactlyOnceWith(new Map([['main-road', selection]]));
+  });
+
   it('图层高亮和地图提示复用拾取，单选可切换或清除', async () => {
     vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
     const map = createMap('none', ({ properties }) => String(properties?.name ?? ''));
@@ -188,10 +229,7 @@ describe('Map API', () => {
       ] },
     });
     const update = vi.spyOn(layer, 'setFeatureHighlights');
-    const mouse = (type: string, coordinate: [number, number]) => {
-      const [x, y] = map.project(coordinate)!;
-      container.dispatchEvent(Object.assign(new Event(type), { clientX: x + 20, clientY: y + 10 }));
-    };
+    const mouse = (type: 'click' | 'mousemove', coordinate: [number, number]) => dispatchMouse(type, map.project(coordinate)!);
 
     mouse('mousemove', [0, 0]);
     const [overlay] = container.children as TestElement[];
@@ -242,12 +280,9 @@ describe('Map API', () => {
 
   it('数据替换后仅恢复稳定 ID 的选中状态', async () => {
     const map = createMap();
-    const dispatch = (type: string) => container.dispatchEvent(Object.assign(new Event(type), {
-      clientX: 220, clientY: 160,
-    }));
     const selection = { stroke: '#ffb347' } as const;
     await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true, selection });
-    dispatch('click');
+    dispatchMouse('click');
     const highlights = vi.spyOn(LineLayer.prototype, 'setFeatureHighlights');
 
     const replacement = await map.setData('roads', {
@@ -261,7 +296,7 @@ describe('Map API', () => {
     await map.setData('roads', roads);
     expect(highlights).toHaveBeenCalledOnce();
     await map.setData('roads', { type: 'FeatureCollection', features: [{ ...roads.features[0], id: undefined }] });
-    dispatch('click');
+    dispatchMouse('click');
     expect(highlights).toHaveBeenLastCalledWith(new Map([[0, selection]]));
     highlights.mockClear();
     await map.setData('roads', { type: 'FeatureCollection', features: [{ ...roads.features[0], id: 0 }] });
@@ -271,8 +306,7 @@ describe('Map API', () => {
   it('更新选择样式后保留选中，关闭拾取后清除选中', async () => {
     const map = createMap();
     await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true, selection: { stroke: '#ffb347' } });
-    const click = () => container.dispatchEvent(Object.assign(new Event('click'), { clientX: 220, clientY: 160 }));
-    click();
+    dispatchMouse('click');
     const highlights = vi.spyOn(LineLayer.prototype, 'setFeatureHighlights');
     const selection = { stroke: '#abcdef' } as const;
     const replacement = await map.updateLayer('roads', { selection });
@@ -282,10 +316,10 @@ describe('Map API', () => {
     highlights.mockClear();
     await map.updateLayer('roads', { pickable: false });
     expect(map.pick([400, 300])).toBeNull();
-    click();
+    dispatchMouse('click');
     await map.updateLayer('roads', { pickable: true });
     expect(highlights).not.toHaveBeenCalled();
-    click();
+    dispatchMouse('click');
     expect(highlights).toHaveBeenCalledExactlyOnceWith(new Map([['main-road', selection]]));
   });
 
@@ -349,7 +383,7 @@ describe('Map API', () => {
     const map = createMap();
     const onHover = vi.fn();
     await map.addLayer({ id: 'roads', type: 'line', data: roads, onHover });
-    container.dispatchEvent(Object.assign(new Event('mousemove'), { clientX: 220, clientY: 160 }));
+    dispatchMouse('mousemove');
     map.setCenter([70, 15]);
     await Promise.resolve();
     expect(onHover.mock.calls.map(([info]) => info?.featureId ?? null)).toEqual(['main-road', null]);
