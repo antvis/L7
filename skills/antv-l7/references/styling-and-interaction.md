@@ -68,6 +68,29 @@ const restored: LayerSpec = JSON.parse(saved);
 await map.addLayer(restored);
 ```
 
+## Show hover tooltips and highlight features
+
+Pass `tooltip(info)` to `new Map()` for plain-text hover hints. Filter by `info.layer.id` to limit hints to one layer, and return `null` or an empty string to hide the hint. Configure `hover` and `selection` on the layer itself; neither needs a separate interaction binding. Set `pickable: true` on the layer for both hints and highlights.
+
+With `coordinates` and `places` from the quick start, replace the map and layer setup with:
+
+```javascript
+const map = new Map({
+  container: 'map',
+  map: { type: 'none', center: coordinates, zoom: 12 },
+  tooltip: ({ layer, properties }) => layer.id === 'places' ? String(properties?.name ?? '') : null,
+});
+
+await map.addLayer({
+  id: 'places', type: 'point', data: places,
+  radius: 8, fill: '#1677ff', pickable: true,
+  hover: { fill: '#f6d5a5' },
+  selection: { fill: '#ffb347' },
+});
+```
+
+`hover` is temporary; `selection` persists when the pointer leaves. Clicking the same feature or empty space clears it. Selection styling takes precedence on the same feature. Use a [popup component](components.md#show-a-popup-for-a-picked-point) for details opened on click or custom DOM content.
+
 ## Pick features
 
 On a pickable layer, `onClick` and `onHover` enable picking by default unless `pickable: false` is set. Hover receives `null` when leaving a feature. `PickInfo.properties` can be null. For aggregated or tiled layers, `featureIndex` refers to the rendered data, so use `properties` for business attributes. For manual picking, set `pickable: true` and pass physical canvas pixels to `map.pick`. Multiply container-relative CSS pixels by `window.devicePixelRatio || 1` before picking, and divide `PickInfo.x` and `y` by it before calling `map.unproject`. [Picking](https://l7.antv.vision/documentation/advanced/picking/)
