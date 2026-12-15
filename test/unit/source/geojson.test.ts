@@ -34,6 +34,17 @@ describe('geojsonLoader', () => {
     expect(() => tableFromGeoJSON(input)).toThrow("{ type: 'FeatureCollection', features }");
   });
 
+  it('坐标为 null 时报告原始要素索引和字段名', () => {
+    const input = {
+      ...collection,
+      features: [
+        collection.features[0],
+        { type: 'Feature', geometry: { type: 'Point', coordinates: null } },
+      ],
+    } as unknown as FeatureCollection;
+    expect(() => tableFromGeoJSON(input)).toThrow('features[1].geometry.coordinates 不能为 null');
+  });
+
   it('GeoJSON Point → GeoArrow 列存', async () => {
     const input = new TextEncoder().encode(JSON.stringify(collection));
     const data = await geojsonLoader(input);
