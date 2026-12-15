@@ -1,6 +1,6 @@
 # Map components
 
-Use `map.addComponent(config)` to add controls, popups, and scale bars. Components are DOM elements above the map. Each has an `id` you can use to update or remove it.
+`map.addComponent(config)` supports three types: `control` (map controls), `popup` (popups), and `scale` (scale bars). Components are DOM elements above the map. Each has an `id` you can use to update or remove it.
 
 ## Zoom and reset buttons
 
