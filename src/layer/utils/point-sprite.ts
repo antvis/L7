@@ -46,7 +46,11 @@ void main(void) {
   v_color.a *= u_pulse_opacity;
 #endif
 #ifdef POINT_STROKE
+#ifdef POINT_GLOW
   v_inner_radius = max(0.0, (core_diameter * 0.5 - a_stroke_width) / max(diameter, 0.001));
+#else
+  v_inner_radius = max(0.0, 0.5 - a_stroke_width / max(diameter, 0.001));
+#endif
   v_stroke_color = a_stroke_color;
 #ifdef POINT_PULSE
   v_stroke_color.a *= u_pulse_opacity;
