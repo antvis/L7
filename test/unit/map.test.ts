@@ -146,7 +146,7 @@ describe('Map API', () => {
     const onHover = vi.fn();
     map = new L7Map({
       container: container as unknown as HTMLElement,
-      map: { type: 'simple', center: [0, 0], zoom: 0, interactive: false },
+      map: { type: 'cartesian', center: [0, 0], zoom: 0, interactive: false },
       onClick,
       onPointerMove,
     });
