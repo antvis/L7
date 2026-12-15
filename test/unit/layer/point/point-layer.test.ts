@@ -99,4 +99,33 @@ describe('PointLayer', () => {
       device.destroy();
     }
   });
+
+  it('按稳定 ID 高亮重叠点，隐藏后可以拾取下方的点', () => {
+    const overlapping = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: ['lower', 'upper'].map((id) => ({
+        id, geometry: { type: 'Point' as const, coordinates: [10, 10] },
+      })),
+    });
+    const device = new NullDevice({});
+    const layer = new PointLayer(overlapping, { strokeWidth: 1 });
+    const invalidate = vi.fn();
+    try {
+      layer.build({ device, viewport: renderViewport, invalidate });
+      expect(layer.pick([10, 10], identityViewport)).toBe(1);
+      expect(layer.getFeatureId(1)).toBe('upper');
+      expect(layer.hasStableFeatureId('upper')).toBe(true);
+      expect(layer.hasStableFeatureId(1)).toBe(false);
+
+      layer.setFeatureHighlights(new Map([['upper', { fill: '#fff', stroke: '#000' }]]));
+      expect(invalidate).toHaveBeenCalledOnce();
+      layer.setFeatureStates(new Map([['upper', { visible: false }]]));
+      expect(layer.pick([10, 10], identityViewport)).toBe(0);
+      layer.setFeatureStates(new Map([['upper', null]]));
+      expect(layer.pick([10, 10], identityViewport)).toBe(1);
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
+  });
 });

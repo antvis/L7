@@ -6,6 +6,7 @@ export type {
   LayerDisplayOptions,
   PickableLayerOptions,
   FeatureState,
+  FeatureHighlight,
   FeatureStyleOptions,
   GlowStyle,
   CommonLayerOptions,

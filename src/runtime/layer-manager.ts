@@ -20,7 +20,7 @@ interface LayerManagerOptions {
   ready(): Promise<void>;
   context(): LayerContext;
   invalidate(): void;
-  beforeDestroy?(layer: Layer): void;
+  beforeDestroy?(layer: Layer, replacement?: Layer): void;
 }
 
 /** 管理图层构建事务、顺序和资源所有权。 */
@@ -101,7 +101,7 @@ export class LayerManager {
       }
       await this.build(layer);
       try {
-        if (!this.destroyed && this.entries.includes(entry)) this.options.beforeDestroy?.(previous);
+        if (!this.destroyed && this.entries.includes(entry)) this.options.beforeDestroy?.(previous, layer);
         if (this.destroyed || !this.entries.includes(entry)) {
           throw new Error('[l7] 图层更新完成前已被移除');
         }

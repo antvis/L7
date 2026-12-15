@@ -3,7 +3,7 @@ import { Buffer, type Device, type RenderPass } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
 import type { DataTable, FeatureId } from '../../source';
 import type { LinePosition } from '../../source/geojson';
-import type { FeatureState, FeatureStyleOptions, GlowStyle, Layer, LayerContext, PickInfo } from '../layer';
+import type { FeatureHighlight, FeatureState, FeatureStyleOptions, GlowStyle, Layer, LayerContext, PickInfo } from '../layer';
 import {
   resolveColors,
   resolveAccessor,
@@ -504,7 +504,7 @@ export class LineLayer implements Layer {
 
   pick(pixel: [number, number], viewport: Viewport): number | null {
     const scale = this.elevationScale.value;
-    for (let f = 0; f < this.paths.length; f++) {
+    for (let f = this.paths.length - 1; f >= 0; f--) {
       if (!this.styles.visibleAt(f) || this.widths[f] <= 0) continue;
       const dash = this.dashArrays?.[f] ?? undefined;
       const styled = this.cap !== 'butt' || this.join !== 'miter';
@@ -521,9 +521,19 @@ export class LineLayer implements Layer {
     return this.styles.idAt(index);
   }
 
+  hasStableFeatureId(id: FeatureId): boolean {
+    return this.styles.hasStableId(id);
+  }
+
   setFeatureStates(updates: ReadonlyMap<FeatureId, FeatureState | null>): void {
     this.styles.set(updates, 'stroke');
     this.endStyles?.set(updates, 'stroke');
+    this.invalidate?.();
+  }
+
+  setFeatureHighlights(updates: ReadonlyMap<FeatureId, FeatureHighlight | null>): void {
+    this.styles.set(updates, 'stroke', true);
+    this.endStyles?.set(updates, 'stroke', true);
     this.invalidate?.();
   }
 

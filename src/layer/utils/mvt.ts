@@ -19,6 +19,7 @@ export function decodeMvtTile(
   bytes: Uint8Array,
   tileId: Tile,
   sourceLayers?: readonly string[],
+  promoteId?: string | Record<string, string>,
 ): MvtFeatureGroups {
   const tile = new VectorTile(new PbfReader(bytes));
   const groups: MvtFeatureGroups = { points: [], lines: [], polygons: [] };
@@ -37,12 +38,18 @@ export function decodeMvtTile(
         sourceLayer: name,
         ...(value.id === undefined ? {} : { id: value.id }),
       };
+      const field = typeof promoteId === 'string' ? promoteId : promoteId?.[name];
+      const id = field === undefined ? value.id : value.properties?.[field];
+      const feature = {
+        ...(typeof id === 'string' || typeof id === 'number' ? { id: JSON.stringify([name, id]) } : {}),
+        properties,
+      };
       const geometry = value.geometry;
       if (geometry.type === 'Point') {
-        groups.points.push({ geometry: geometry as Feature['geometry'], properties });
+        groups.points.push({ ...feature, geometry: geometry as Feature['geometry'] });
       } else if (geometry.type === 'MultiPoint') {
         for (const coordinates of geometry.coordinates as [number, number][]) {
-          groups.points.push({ geometry: { type: 'Point', coordinates }, properties });
+          groups.points.push({ ...feature, geometry: { type: 'Point', coordinates } });
         }
       } else if (geometry.type === 'LineString') {
         groups.lines.push({
@@ -50,20 +57,20 @@ export function decodeMvtTile(
             type: 'MultiLineString',
             coordinates: [geometry.coordinates as [number, number][]],
           },
-          properties,
+          ...feature,
         });
       } else if (geometry.type === 'MultiLineString') {
-        groups.lines.push({ geometry: geometry as Feature['geometry'], properties });
+        groups.lines.push({ ...feature, geometry: geometry as Feature['geometry'] });
       } else if (geometry.type === 'Polygon') {
         groups.polygons.push({
           geometry: {
             type: 'MultiPolygon',
             coordinates: [geometry.coordinates as [number, number][][]],
           },
-          properties,
+          ...feature,
         });
       } else if (geometry.type === 'MultiPolygon') {
-        groups.polygons.push({ geometry: geometry as Feature['geometry'], properties });
+        groups.polygons.push({ ...feature, geometry: geometry as Feature['geometry'] });
       }
     }
   }

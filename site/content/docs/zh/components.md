@@ -1,6 +1,6 @@
 # 地图组件
 
-用 `map.addComponent(config)` 添加控件、弹窗和比例尺。组件是地图上的 DOM 元素，有独立的 `id`，可随时更新或移除。
+`map.addComponent(config)` 支持三种组件：控件（`control`）、弹窗（`popup`）和比例尺（`scale`）。组件是地图上的 DOM 元素，有独立的 `id`，可随时更新或移除。
 
 ## 缩放与重置按钮
 

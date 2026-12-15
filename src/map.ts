@@ -43,7 +43,7 @@ import {
 import type { CogLayer } from './layer/cog';
 import type { TerrainTileLayer } from './layer/terrain-tile';
 import { placeSymbolLayers } from './layer/utils/symbol-layout';
-import { FrameScheduler, LayerManager, StandaloneNavigation } from './runtime';
+import { FeatureInteraction, FrameScheduler, LayerManager, StandaloneNavigation, type FeatureInteractionOptions } from './runtime';
 import type { FeatureId } from './source';
 import { cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, resolveContainer } from './utils';
 
@@ -54,6 +54,14 @@ export interface MapViewState {
   readonly width: number;
   readonly height: number;
   readonly dpr: number;
+}
+
+export interface MapPointerEvent {
+  /** 相对地图容器左上角的 CSS 像素坐标。 */
+  pixel: [number, number];
+  coordinate: [number, number] | null;
+  pickInfo: PickInfo | null;
+  originalEvent: MouseEvent;
 }
 
 export interface MapOptions {
@@ -68,6 +76,10 @@ export interface MapOptions {
    * 亦接受已挂载的实例、CameraProvider 或 none / cartesian / globe 内置视图。
    */
   map?: MapInput;
+  /** 点击地图时调用，空白处的 pickInfo 为 null。 */
+  onClick?: (event: MapPointerEvent) => void;
+  /** 指针在地图内移动时调用，包括同一要素内的连续移动。 */
+  onPointerMove?: (event: MapPointerEvent) => void;
 }
 
 /**
@@ -83,6 +95,7 @@ export class Map {
   private readonly scheduler: FrameScheduler;
   private readonly layerManager: LayerManager;
   private readonly components = new globalThis.Map<string, Control | Popup | Scale>();
+  private readonly featureInteractions = new globalThis.Map<string, FeatureInteraction>();
   private controlOverlay?: HTMLElement;
   private initialCamera!: CameraState;
   private provider: CameraProvider | null = null;
@@ -97,6 +110,8 @@ export class Map {
   private readonly viewListeners = new Set<(view: MapViewState) => void>();
   private viewKey = '';
   private hovered: PickInfo | null = null;
+  private lastPointer?: MouseEvent;
+  private hoverRefreshQueued = false;
   private destroyed = false;
   private dpr = 1;
   private readonly readyPromise: Promise<void>;
@@ -134,7 +149,7 @@ export class Map {
       invalidate: this.scheduler.invalidate,
       beforeDestroy: this.beforeLayerDestroy,
     });
-    this.attachEvents();
+    this.attachEvents(options.onClick, options.onPointerMove);
     window.addEventListener('resize', this.scheduler.invalidate);
     this.detach.push(() => window.removeEventListener('resize', this.scheduler.invalidate));
     const ready = this.init();
@@ -338,8 +353,12 @@ export class Map {
   unproject([x, y]: [number, number]): [number, number] | null {
     const viewport = this.viewport;
     if (!viewport) return null;
-    const coordinates = viewport.unproject([x * viewport.dpr, y * viewport.dpr]);
-    return Number.isFinite(coordinates[0]) && Number.isFinite(coordinates[1]) ? coordinates : null;
+    return this.coordinateAt([x * viewport.dpr, y * viewport.dpr]);
+  }
+
+  private coordinateAt(pixel: [number, number]): [number, number] | null {
+    const coordinates = this.viewport?.unproject(pixel);
+    return coordinates && coordinates.every(Number.isFinite) ? coordinates : null;
   }
 
   private canvasSize(): [number, number] {
@@ -441,9 +460,10 @@ export class Map {
       }
     });
     if (this.hovered && !layers.includes(this.hovered.layer)) {
-      const { layer } = this.hovered;
-      this.hovered = null;
-      layer.onHover?.(null);
+      this.clearHover();
+    }
+    if (this.lastPointer && (this.featureInteractions.size || layers.some((layer) => layer.onHover))) {
+      this.scheduleHoverRefresh();
     }
     this.notifyViewChange();
   };
@@ -487,6 +507,31 @@ export class Map {
     return this.layerManager.get(id);
   }
 
+  /** 为已添加的可拾取图层绑定悬停提示、悬停着色或单选高亮，返回解绑函数。 */
+  addFeatureInteraction(id: string, options: FeatureInteractionOptions): () => void {
+    const layer = this.getLayer(id);
+    if (!layer?.pickable) throw new Error(`[l7] 图层不存在或未启用拾取：${id}`);
+    if ((options.hover || options.selection) && !layer.setFeatureHighlights) throw new Error(`[l7] 图层不支持要素高亮：${id}`);
+    if (this.featureInteractions.has(id)) throw new Error(`[l7] 图层已绑定要素交互：${id}`);
+    let popup: Popup | undefined;
+    if (options.tooltip !== undefined) {
+      this.controlOverlay ??= createControlOverlay(this.container);
+      popup = new Popup(this, this.controlOverlay, {
+        id: `${id}-tooltip`, type: 'popup', coordinates: [0, 0], content: '',
+        visible: false, closeButton: false, interactive: false, offsetY: -10,
+      });
+    }
+    const interaction = new FeatureInteraction(layer, options, popup);
+    this.featureInteractions.set(id, interaction);
+    this.scheduler.invalidate();
+    return () => {
+      if (this.featureInteractions.get(id) !== interaction) return;
+      this.featureInteractions.delete(id);
+      interaction.clear();
+      interaction.destroy();
+    };
+  }
+
   /** 更新配置式图层：新实例构建成功后在原顺序位置替换。 */
   updateLayer(id: string, patch: LayerUpdate): Promise<Layer> {
     return this.layerManager.update(id, patch);
@@ -503,7 +548,7 @@ export class Map {
     layer.setFeatureStates(updates);
     const hovered = this.hovered;
     if (hovered?.layer === layer && hovered.featureId !== undefined && updates.get(hovered.featureId)?.visible === false) {
-      this.beforeLayerDestroy(layer);
+      this.clearHover();
     }
   }
 
@@ -548,6 +593,8 @@ export class Map {
       ...(featureId !== undefined && { featureId }),
       x: pixel[0],
       y: pixel[1],
+      pixel: [pixel[0] / this.viewport.dpr, pixel[1] / this.viewport.dpr],
+      coordinate: this.coordinateAt(pixel),
       properties: layer.getFeatureProperties
         ? layer.getFeatureProperties(featureIndex)
         : layer.data
@@ -561,6 +608,8 @@ export class Map {
     this.destroyed = true;
     for (const control of this.components.values()) control.destroy();
     this.components.clear();
+    for (const interaction of this.featureInteractions.values()) interaction.destroy();
+    this.featureInteractions.clear();
     this.controlOverlay?.remove();
     this.controlOverlay = undefined;
     this.scheduler.destroy();
@@ -576,6 +625,7 @@ export class Map {
     this.provider = null;
     this.viewport = null;
     this.hovered = null;
+    this.lastPointer = undefined;
     this.layerManager.destroy();
     this.globeSurface?.destroy();
     this.renderer?.device.destroy();
@@ -592,38 +642,86 @@ export class Map {
     };
   }
 
-  private readonly beforeLayerDestroy = (layer: Layer): void => {
-    if (this.hovered?.layer !== layer) return;
-    this.hovered = null;
-    layer.onHover?.(null);
+  private readonly beforeLayerDestroy = (layer: Layer, replacement?: Layer): void => {
+    if (this.hovered?.layer === layer) this.clearHover();
+    const interaction = this.featureInteractions.get(layer.id);
+    if (replacement) {
+      interaction?.replaceLayer(replacement);
+    } else if (interaction) {
+      this.featureInteractions.delete(layer.id);
+      interaction.destroy();
+    }
   };
 
-  /** hover / click 事件代理（overlay canvas 不接事件，监听挂容器） */
-  private attachEvents(): void {
-    const onMove = (e: MouseEvent): void => {
-      if (isMapControlTarget(e.target, this.container)) {
-        onLeave();
-        return;
-      }
-      const info = this.pick(eventPixel(e, this.container, this.canvas));
-      const changed =
-        info?.layer !== this.hovered?.layer ||
-        info?.featureIndex !== this.hovered?.featureIndex;
-      if (!changed) return;
-      const prev = this.hovered;
-      this.hovered = info;
+  private clearHover(): void {
+    const prev = this.hovered;
+    this.hovered = null;
+    if (!prev) return;
+    this.featureInteractions.get(prev.layer.id)?.leave();
+    prev.layer.onHover?.(null);
+  }
+
+  private scheduleHoverRefresh(): void {
+    if (this.hoverRefreshQueued) return;
+    this.hoverRefreshQueued = true;
+    // 等待当前帧完成，拾取时瓦片子图层和符号布局都已更新。
+    queueMicrotask(() => {
+      this.hoverRefreshQueued = false;
+      if (!this.lastPointer) return;
+      const pixel = eventPixel(this.lastPointer, this.container, this.canvas);
+      const [x, y] = pixel;
+      this.updateHover(x >= 0 && y >= 0 && x < this.canvas.width && y < this.canvas.height ? this.pick(pixel) : null);
+    });
+  }
+
+  private updateHover(info: PickInfo | null): void {
+    const prev = this.hovered;
+    const changed = info?.layer !== prev?.layer || (info?.featureId !== undefined
+      ? info.featureId !== prev?.featureId
+      : prev?.featureId !== undefined || info?.featureIndex !== prev?.featureIndex);
+    this.hovered = info;
+    if (prev && prev.layer !== info?.layer) this.featureInteractions.get(prev.layer.id)?.leave();
+    if (info) this.featureInteractions.get(info.layer.id)?.move(info);
+    if (changed) {
       prev?.layer.onHover?.(null);
       info?.layer.onHover?.(info);
+    }
+  }
+
+  /** hover / click 事件代理（overlay canvas 不接事件，监听挂容器） */
+  private attachEvents(onMapClick?: MapOptions['onClick'], onPointerMove?: MapOptions['onPointerMove']): void {
+    const pointerEvent = (originalEvent: MouseEvent, pixel: [number, number], pickInfo: PickInfo | null): MapPointerEvent => {
+      const dpr = this.viewport?.dpr ?? this.dpr;
+      return {
+        pixel: pickInfo?.pixel ?? [pixel[0] / dpr, pixel[1] / dpr],
+        coordinate: pickInfo ? pickInfo.coordinate : this.coordinateAt(pixel),
+        pickInfo,
+        originalEvent,
+      };
+    };
+    const onMove = (e: MouseEvent): void => {
+      if (isMapControlTarget(e.target, this.container)) {
+        this.lastPointer = undefined;
+        this.clearHover();
+        return;
+      }
+      this.lastPointer = e;
+      const pixel = eventPixel(e, this.container, this.canvas);
+      const info = this.pick(pixel);
+      this.updateHover(info);
+      onPointerMove?.(pointerEvent(e, pixel, info));
     };
     const onClick = (e: MouseEvent): void => {
       if (isMapControlTarget(e.target, this.container)) return;
-      const info = this.pick(eventPixel(e, this.container, this.canvas));
+      const pixel = eventPixel(e, this.container, this.canvas);
+      const info = this.pick(pixel);
+      for (const interaction of this.featureInteractions.values()) interaction.click(info);
       if (info) info.layer.onClick?.(info);
+      onMapClick?.(pointerEvent(e, pixel, info));
     };
     const onLeave = (): void => {
-      const prev = this.hovered;
-      this.hovered = null;
-      prev?.layer.onHover?.(null);
+      this.lastPointer = undefined;
+      this.clearHover();
     };
     this.container.addEventListener('mousemove', onMove);
     this.container.addEventListener('click', onClick);

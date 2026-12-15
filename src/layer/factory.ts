@@ -232,13 +232,14 @@ type SerializableGlow = GlowStyle<SerializableAccessorValue<number>>;
 
 export type PointLayerSpec = Omit<
   SerializableInteraction<PointLayerConfig>,
-  'data' | 'radius' | 'fill' | 'strokeWidth' | 'stroke' | 'glow'
+  'data' | 'radius' | 'fill' | 'strokeWidth' | 'stroke' | 'featureId' | 'glow'
 > & {
   data: SerializableDataInput;
   radius?: SerializableAccessorValue<number>;
   fill?: SerializableAccessorValue<ColorValue>;
   strokeWidth?: SerializableAccessorValue<number>;
   stroke?: SerializableAccessorValue<ColorValue>;
+  featureId?: SerializableAccessorValue<FeatureId>;
   glow?: SerializableGlow;
 };
 
@@ -367,6 +368,8 @@ export type MvtLayerSpec = Omit<
   | 'lineStrokeWidth'
   | 'lineStroke'
   | 'polygonFill'
+  | 'polygonStroke'
+  | 'polygonStrokeWidth'
 > & {
   data: string;
   pointRadius?: SerializableAccessorValue<number>;
@@ -374,6 +377,8 @@ export type MvtLayerSpec = Omit<
   lineStrokeWidth?: SerializableAccessorValue<number>;
   lineStroke?: SerializableAccessorValue<ColorValue>;
   polygonFill?: SerializableAccessorValue<ColorValue>;
+  polygonStroke?: SerializableAccessorValue<ColorValue>;
+  polygonStrokeWidth?: SerializableAccessorValue<number>;
 };
 
 export type CogLayerSpec = Omit<CogLayerConfig, 'data'> & { data: string };

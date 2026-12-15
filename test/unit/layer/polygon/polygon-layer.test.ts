@@ -50,6 +50,8 @@ describe('PolygonLayer', () => {
   it('使用业务 ID 隐藏和恢复要素，保持行号', () => {
     const layer = new PolygonLayer(data, { featureId: (_, index) => `feature-${index}` });
     expect(layer.getFeatureId(0)).toBe('feature-0');
+    expect(layer.hasStableFeatureId('feature-0')).toBe(true);
+    expect(layer.hasStableFeatureId(0)).toBe(false);
     layer.setFeatureStates(new Map([['feature-0', { visible: false }]]));
     expect(layer.pick([5, 5], identityViewport)).toBeNull();
     expect(layer.pick([55, 55], identityViewport)).toBe(1);

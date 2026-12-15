@@ -8,6 +8,10 @@
 | --- | --- |
 | `container?: string \| HTMLElement` | 容器 ID 或 DOM 元素。除直接传入底图 SDK 实例外，此字段必填。 |
 | `map?: MapInput` | [选择内置视图，或接入外部底图或相机](#map-的传入方式)。 |
+| `onClick?: (event: MapPointerEvent) => void` | 地图点击，包括空白处。 |
+| `onPointerMove?: (event: MapPointerEvent) => void` | 鼠标在地图内连续移动，包括同一要素内。 |
+
+`MapPointerEvent` 包含容器内 CSS 像素 `pixel`、可为空的地图坐标 `coordinate`、命中结果 `pickInfo` 和原始事件 `originalEvent`。无命中时 `pickInfo` 为 `null`。
 
 调用 `new Map(options)` 同步取得实例。下面假设页面有一个带高度的 `#map` 容器。
 

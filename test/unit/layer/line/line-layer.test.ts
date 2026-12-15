@@ -101,6 +101,17 @@ describe('LineLayer', () => {
       layer.build({ device, viewport, invalidate: vi.fn() });
       const attributes = buffers.mock.calls.map(([args]) => typeof args === 'number' ? null : args.data);
       expect(attributes).toContainEqual(new Float32Array([0, 0.25, 0.25, 1, 0, 1]));
+
+      const start = attributes.findIndex((attribute) => attribute instanceof Float32Array &&
+        attribute.length === 12 && attribute[0] === 1 && attribute[1] === 0 && attribute[2] === 0 && attribute[3] === 1);
+      const end = attributes.findIndex((attribute) => attribute instanceof Float32Array &&
+        attribute.length === 12 && attribute[0] === 0 && attribute[1] === 0 && attribute[2] === 1 && attribute[3] === 1);
+      const startWrite = vi.spyOn(buffers.mock.results[start].value, 'write');
+      const endWrite = vi.spyOn(buffers.mock.results[end].value, 'write');
+      layer.setFeatureHighlights(new Map([[0, { stroke: '#0f0' }]]));
+      const green = new Float32Array([0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]);
+      expect(startWrite).toHaveBeenCalledWith(green, 0);
+      expect(endWrite).toHaveBeenCalledWith(green, 0);
     } finally {
       layer.destroy();
       device.destroy();

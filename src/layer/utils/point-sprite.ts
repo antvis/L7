@@ -81,7 +81,7 @@ void main(void) {
 #else
   float radius = length(offset);
 #endif
-  if (radius > 0.5) discard;
+  if (radius > 0.5 || v_color.a < 0.0) discard;
 #ifdef POINT_GLOW
   if (v_core_radius < 0.5 && radius > v_core_radius) {
     fragColor = shadeGlow(v_color, 2.0 * v_core_radius, 2.0 * radius);

@@ -97,7 +97,6 @@ await map.addComponent({
   buttons: ['reset-view'],
 });
 
-let activeCountry;
 const countryId = ({ properties }) => properties.NAME_CHN ?? properties.NR_C_ID;
 void fetch(countryUrl).then(async (response) => {
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -105,15 +104,9 @@ void fetch(countryUrl).then(async (response) => {
     id: 'countries', type: 'polygon', data: await response.json(),
     zIndex: -1, featureId: countryId, pickable: true,
     fill: '#00194929', stroke: '#557ab14d', strokeWidth: 0.85,
-    onHover: (feature) => {
-      const next = feature ? countryId(feature) : undefined;
-      if (next === activeCountry) return;
-      const states = new globalThis.Map();
-      if (activeCountry !== undefined) states.set(activeCountry, null);
-      if (next !== undefined) states.set(next, { fill: '#1550a22b', stroke: '#b7e5ff' });
-      map.setFeatureStates('countries', states);
-      activeCountry = next;
-    },
+  });
+  map.addFeatureInteraction('countries', {
+    hover: { fill: '#1550a22b', stroke: '#b7e5ff' },
   });
 }).catch((error) => console.warn('Could not load countries', error));
 

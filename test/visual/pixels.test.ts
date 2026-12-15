@@ -494,6 +494,45 @@ describe.sequential('rendered pixels', () => {
     }
   });
 
+  test('picks the visibly topmost feature for overlapping points, lines and polygons', async () => {
+    const map = await runtime.openMap(runtime.page, { type: 'cartesian', center: [0, 0], zoom: 0 });
+    try {
+      const hits = await map.evaluate(async (map) => {
+        const data = (bottom: Geometry, top: Geometry) => ({
+          type: 'FeatureCollection' as const,
+          features: [
+            { id: 'bottom', geometry: bottom },
+            { id: 'top', geometry: top },
+          ],
+        });
+        const color = (_: unknown, index: number) => index === 0 ? '#ff0000' : '#0000ff';
+        const polygon: Geometry = {
+          type: 'Polygon', coordinates: [[[-80, -12], [-40, -12], [-40, 12], [-80, 12], [-80, -12]]],
+        };
+        const line: Geometry = { type: 'LineString', coordinates: [[-20, 0], [20, 0]] };
+        await map.addLayer({ id: 'polygons', type: 'polygon', data: data(polygon, polygon), fill: color, pickable: true });
+        await map.addLayer({ id: 'lines', type: 'line', data: data(line, line), stroke: color, strokeWidth: 8, pickable: true });
+        await map.addLayer({
+          id: 'points', type: 'point', fill: color, radius: 12, pickable: true,
+          data: data({ type: 'Point', coordinates: [60, 0] }, { type: 'Point', coordinates: [65, 0] }),
+        });
+        const coordinates: [number, number][] = [[-60, 0], [0, 0], [60, 0]];
+        return coordinates.map((coordinate) => {
+          const pixel = map.project(coordinate)!;
+          return { pixel, id: map.pick(pixel)?.featureId };
+        });
+      });
+      const png = PNG.sync.read(await runtime.page.locator('canvas').screenshot());
+      for (const { pixel: [x, y], id } of hits) {
+        const offset = (Math.round(y) * png.width + Math.round(x)) * 4;
+        expect([...png.data.subarray(offset, offset + 3)]).toEqual([0, 0, 255]);
+        expect(id).toBe('top');
+      }
+    } finally {
+      await map.evaluate((map) => map.destroy());
+    }
+  });
+
   test('updates feature styles and resolves text collisions in the runtime map', async () => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
     try {
@@ -501,7 +540,7 @@ describe.sequential('rendered pixels', () => {
       const points = await map.evaluate(async (map) => {
         const ring: [number, number][] = [[-50, -10], [-10, -10], [-10, 10], [-50, 10], [-50, -10]];
         const path: [number, number][] = [[10, 20], [60, 20]];
-        await map.addLayer({ id: 'areas', type: 'polygon', data: { type: 'FeatureCollection', features: [] }, fill: '#ff0000', pickable: true });
+        await map.addLayer({ id: 'areas', type: 'polygon', data: { type: 'FeatureCollection', features: [] }, fill: '#ff0000', stroke: '#000000', strokeWidth: 5, pickable: true });
         await map.setData('areas', { type: 'FeatureCollection', features: [
           { id: 'box', geometry: { type: 'Polygon', coordinates: [ring] } },
         ] });
@@ -515,7 +554,13 @@ describe.sequential('rendered pixels', () => {
             { geometry: { type: 'Point', coordinates: [0, -50] }, properties: { priority: 2, label: 'HIGH' } },
           ] },
         });
-        return { polygon: map.project([-30, 0])!, line: map.project([35, 20])!, secondLine: map.project([35, 30])!, text: map.project([0, -50])! };
+        await map.addLayer({
+          id: 'points', type: 'point', radius: 8, fill: '#0000ff', featureId: { field: 'code' }, pickable: true,
+          data: { type: 'FeatureCollection', features: [
+            { geometry: { type: 'Point', coordinates: [30, -20] }, properties: { code: 'station' } },
+          ] },
+        });
+        return { point: map.project([30, -20])!, outline: map.project([-30, 10])!, polygon: map.project([-30, 0])!, line: map.project([35, 20])!, secondLine: map.project([35, 30])!, text: map.project([0, -50])! };
       });
       const canvas = probe.locator('canvas');
       const snapshot = async () => PNG.sync.read(await canvas.screenshot());
@@ -524,6 +569,8 @@ describe.sequential('rendered pixels', () => {
         return Array.from(image.data.subarray(offset, offset + 3));
       };
       const original = await snapshot();
+      expect(color(original, points.outline)).toEqual([0, 0, 0]);
+      expect(color(original, points.point)).toEqual([0, 0, 255]);
       expect(color(original, points.polygon)).toEqual([255, 0, 0]);
       expect(color(original, points.line)).toEqual([0, 0, 255]);
       expect(color(original, points.secondLine)).toEqual([0, 0, 255]);
@@ -532,12 +579,15 @@ describe.sequential('rendered pixels', () => {
       const sameLayers = await map.evaluate((map) => {
         const area = map.getLayer('areas');
         const line = map.getLayer('lines');
-        map.setFeatureStates('areas', new Map([['box', { fill: '#00ff00' }]]));
+        map.setFeatureStates('areas', new Map([['box', { fill: '#00ff00', stroke: '#ffff00' }]]));
         map.setFeatureStates('lines', new Map([['a', { visible: false }]]));
+        map.setFeatureStates('points', new Map([['station', { fill: '#ff0000' }]]));
         return map.getLayer('areas') === area && map.getLayer('lines') === line;
       });
       const changed = await snapshot();
       expect(sameLayers).toBe(true);
+      expect(color(changed, points.outline)).toEqual([255, 255, 0]);
+      expect(color(changed, points.point)).toEqual([255, 0, 0]);
       expect(color(changed, points.polygon)).toEqual([0, 255, 0]);
       expect(color(changed, points.line)).toEqual(color(changed, [10, 10]));
       expect(color(changed, points.secondLine)).toEqual(color(changed, [10, 10]));
@@ -552,8 +602,12 @@ describe.sequential('rendered pixels', () => {
       await map.evaluate((map) => {
         map.setFeatureStates('areas', new Map([['box', null]]));
         map.setFeatureStates('lines', new Map([['a', null]]));
+        map.setFeatureStates('points', new Map([['station', { visible: false }]]));
       });
       const restored = await snapshot();
+      expect(color(restored, points.outline)).toEqual([0, 0, 0]);
+      expect(color(restored, points.point)).toEqual(color(restored, [10, 10]));
+      expect(await map.evaluate((map, p) => map.pick(p), points.point)).toBeNull();
       expect(color(restored, points.polygon)).toEqual([255, 0, 0]);
       expect(color(restored, points.line)).toEqual([0, 0, 255]);
       expect(await map.evaluate((map, p) => map.pick(p)?.featureId, points.line)).toBe('a');
@@ -761,8 +815,12 @@ describe.sequential('rendered pixels', () => {
             const response = await fetch(`/tiles/${z}/${x}/${y}.pbf`, { signal });
             return new Uint8Array(await response.arrayBuffer());
           },
-          sourceLayer: ['cities', 'rivers', 'lakes'], pointRadius: 3,
+          sourceLayer: ['cities', 'rivers', 'lakes'], promoteId: 'name', pointRadius: 3,
           lineStrokeWidth: 3, lineStroke: '#ff00ff', polygonFill: '#ffff00', pickable: true,
+        });
+        map.addFeatureInteraction('vector', {
+          hover: { fill: '#00ffff' },
+          selection: { fill: '#ff8000' },
         });
         return map.getCamera();
       }, mode);
@@ -782,6 +840,20 @@ describe.sequential('rendered pixels', () => {
       });
       await expect.poll(features).toEqual(['Paris', 'Kama', 'Baikal']);
       const layers = await map.evaluateHandle((map) => ['raster', 'vector'].map((id) => map.getLayer(id)));
+      const canvas = probe.locator('canvas');
+      const city = () => map.evaluate((map) => map.project([2.373, 48.8647])!);
+      const cityColor = async () => {
+        const [x, y] = await city();
+        const image = PNG.sync.read(await canvas.screenshot());
+        const offset = (Math.round(y) * image.width + Math.round(x)) * 4;
+        return [...image.data.subarray(offset, offset + 3)];
+      };
+      const [x, y] = await city();
+      const bounds = (await canvas.boundingBox())!;
+      await probe.mouse.move(bounds.x + x, bounds.y + y);
+      await expect.poll(cityColor).toEqual([0, 255, 255]);
+      await probe.mouse.click(bounds.x + x, bounds.y + y);
+      await probe.mouse.move(bounds.x + 2, bounds.y + 2);
 
       for (const projection of ['globe', 'mercator'] as const) {
         const state = await map.evaluate((map, { projection, layers }) => {
@@ -799,6 +871,7 @@ describe.sequential('rendered pixels', () => {
         if (projection === 'globe') expect(state.antipode).toBeNull();
         else expect(state.antipode).not.toBeNull();
         await expect.poll(features).toEqual(['Paris', 'Kama', 'Baikal']);
+        await expect.poll(cityColor).toEqual([255, 128, 0]);
         await expect.poll(async () => {
           const screenshot = PNG.sync.read(await probe.locator('canvas').screenshot());
           return [180, 190, 200, 210, 220].some((x) => {
