@@ -17,6 +17,8 @@ Use `Map` to add and manage controls, popups, and scale bars. The examples use `
 
 Waits for initialization and returns `Promise<Control | Popup | Scale>`, narrowed by the config `type`. The Promise rejects for a duplicate ID.
 
+The supported `type` values are `control`, `popup`, and `scale`.
+
 ```typescript
 const control = await map.addComponent({ id: 'navigation', type: 'control' });
 ```

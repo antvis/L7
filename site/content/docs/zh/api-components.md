@@ -17,6 +17,8 @@
 
 等待地图初始化，返回 `Promise<Control | Popup | Scale>`，具体返回类型由配置的 `type` 决定。相同 ID 重复添加时 Promise 拒绝。
 
+`type` 支持 `control`、`popup` 和 `scale`。
+
 ```typescript
 const control = await map.addComponent({ id: 'navigation', type: 'control' });
 ```
