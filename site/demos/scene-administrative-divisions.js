@@ -23,6 +23,7 @@ const labelCoordinates = {
 const map = new Map({
   container: 'map',
   map: { type: 'none', backgroundColor: '#f0eff7', wrapLongitude: false, dragRotate: false, touchPitch: false },
+  tooltip: ({ layer, properties }) => layer.id === 'provinces' ? String(properties?.name ?? '') : null,
 });
 await map.ready;
 const bounds = [[73, 3], [135.5, 54]];
@@ -39,10 +40,6 @@ await map.addLayer({
   fill: ({ properties: { gb } }) => colors[Number(gb.slice(3, 5)) % colors.length],
   stroke: '#697b96',
   strokeWidth: 1,
-});
-
-map.addFeatureInteraction('provinces', {
-  tooltip: 'name',
   hover: { fill: '#f6d5a5', stroke: '#ad6d35' },
   selection: { fill: '#ffb347', stroke: '#994a12' },
 });

@@ -1,79 +1,46 @@
-import type { Popup } from '../component/popup';
 import type { FeatureHighlight, Layer, PickInfo } from '../layer';
 import type { FeatureId } from '../source';
-
-export interface FeatureInteractionOptions {
-  /** 显示在悬停提示中的属性字段，或返回提示文本的函数。 */
-  tooltip?: string | ((info: PickInfo) => string | null | undefined);
-  /** 启用悬停着色，并覆盖指针下要素的填色或描边。 */
-  hover?: FeatureHighlight;
-  /** 启用单选，并覆盖选中要素的填色或描边。 */
-  selection?: FeatureHighlight;
-}
 
 export class FeatureInteraction {
   private hovered?: FeatureId;
   private selected?: FeatureId;
 
   constructor(
-    private layer: Layer,
-    private readonly options: FeatureInteractionOptions,
-    private readonly popup?: Popup,
+    private readonly layer: Layer,
+    private readonly hoverStyle?: FeatureHighlight,
+    private readonly selectionStyle?: FeatureHighlight,
   ) {}
 
-  move(info: PickInfo): void {
-    if (this.options.hover) this.updateHighlights(info.featureId, this.selected);
-    const { tooltip } = this.options;
-    if (!this.popup || tooltip === undefined) return;
-    const value = typeof tooltip === 'function' ? tooltip(info) : info.properties?.[tooltip];
-    if (!info.coordinate || value == null || value === '') {
-      this.hideTooltip();
-      return;
-    }
-    const content = String(value);
-    const { coordinates, content: previousContent, visible } = this.popup.options;
-    if (!visible || content !== previousContent || info.coordinate.some((value, index) => value !== coordinates[index])) {
-      this.popup.update({ coordinates: info.coordinate, content, visible: true });
-    } else {
-      this.popup.refresh();
-    }
+  get hasHoverStyle(): boolean {
+    return this.hoverStyle !== undefined;
+  }
+
+  move(id: FeatureId | undefined): void {
+    if (this.hoverStyle) this.updateHighlights(id, this.selected);
   }
 
   leave(): void {
     this.updateHighlights(undefined, this.selected);
-    this.hideTooltip();
-  }
-
-  private hideTooltip(): void {
-    if (this.popup?.options.visible) this.popup.update({ visible: false });
   }
 
   click(info: PickInfo | null): void {
-    if (!this.options.selection) return;
+    if (!this.selectionStyle) return;
     const id = info?.layer === this.layer ? info.featureId : undefined;
     this.updateHighlights(this.hovered, id === this.selected ? undefined : id);
   }
 
-  clear(): void {
-    this.updateHighlights(undefined, undefined);
-  }
-
-  replaceLayer(layer: Layer): void {
-    const { selection } = this.options;
-    const id = this.selected;
-    if (id !== undefined && selection && this.layer.hasStableFeatureId?.(id) && layer.hasStableFeatureId?.(id)) {
-      layer.setFeatureHighlights?.(new Map([[id, selection]]));
-    } else {
-      this.selected = undefined;
+  restoreSelection(previous?: FeatureInteraction): void {
+    const id = previous?.selected;
+    if (id !== undefined && this.selectionStyle && previous?.layer.hasStableFeatureId?.(id) && this.layer.hasStableFeatureId?.(id)) {
+      this.updateHighlights(undefined, id);
     }
-    this.layer = layer;
   }
 
   private updateHighlights(hovered?: FeatureId, selected?: FeatureId): void {
     const previousHover = this.hovered;
     const previousSelection = this.selected;
     if (hovered === previousHover && selected === previousSelection) return;
-    const { hover, selection } = this.options;
+    const { hoverStyle: hover, selectionStyle: selection } = this;
     this.hovered = hovered;
     this.selected = selected;
     const updates = new Map<FeatureId, FeatureHighlight | null>();
@@ -84,9 +51,5 @@ export class FeatureInteraction {
       if (before !== after) updates.set(id, after ?? null);
     }
     if (updates.size) this.layer.setFeatureHighlights?.(updates);
-  }
-
-  destroy(): void {
-    this.popup?.destroy();
   }
 }

@@ -1,4 +1,4 @@
-import type { Layer, LayerDisplayOptions } from './layer';
+import type { FeatureHighlight, Layer, LayerDisplayOptions } from './layer';
 import { PointLayer, type PointOptions } from './point';
 import { LineLayer, type LineOptions } from './line';
 import { ArcLayer, type ArcOptions } from './arc';
@@ -45,23 +45,30 @@ interface IdentifiedLayerConfig extends LayerDisplayOptions {
   id: string;
 }
 
-export type PointLayerConfig = Omit<PointOptions, 'id'> & IdentifiedLayerConfig & {
+interface HighlightedLayerConfig extends IdentifiedLayerConfig {
+  /** 临时覆盖悬停要素的颜色。图层须启用拾取。 */
+  hover?: FeatureHighlight;
+  /** 启用点击单选并覆盖选中要素的颜色。图层须启用拾取。 */
+  selection?: FeatureHighlight;
+}
+
+export type PointLayerConfig = Omit<PointOptions, 'id'> & HighlightedLayerConfig & {
   type: 'point';
   data: DataInput;
 };
 
-export type LineLayerConfig = Omit<LineOptions, 'id' | 'curve'> & IdentifiedLayerConfig & {
+export type LineLayerConfig = Omit<LineOptions, 'id' | 'curve'> & HighlightedLayerConfig & {
   type: 'line';
   data: DataInput;
 };
 
 /** 大圆弧线：复用 LineLayer 渲染内核，配置层不暴露 curve 开关。 */
-export type ArcLayerConfig = Omit<ArcOptions, 'id'> & IdentifiedLayerConfig & {
+export type ArcLayerConfig = Omit<ArcOptions, 'id'> & HighlightedLayerConfig & {
   type: 'arc';
   data: DataInput;
 };
 
-export type PolygonLayerConfig = Omit<PolygonOptions, 'id'> & IdentifiedLayerConfig & {
+export type PolygonLayerConfig = Omit<PolygonOptions, 'id'> & HighlightedLayerConfig & {
   type: 'polygon';
   data: DataInput;
 };
@@ -114,7 +121,7 @@ export type RasterTileLayerConfig = Omit<RasterTileOptions, 'id'> & IdentifiedLa
   type: 'raster-tile';
 };
 
-export type MvtLayerConfig = Omit<MvtOptions, 'id'> & IdentifiedLayerConfig & {
+export type MvtLayerConfig = Omit<MvtOptions, 'id'> & HighlightedLayerConfig & {
   type: 'mvt';
 };
 

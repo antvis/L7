@@ -5,7 +5,6 @@ export { tdtStyle } from './basemap';
 export { tableFromGeoJSON } from './source';
 
 export type { MapOptions, MapPointerEvent, MapViewState } from './map';
-export type { FeatureInteractionOptions } from './runtime';
 
 export type {
   BuiltInControlButton,

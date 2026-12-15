@@ -15,6 +15,7 @@ const labelCoordinates = {
 const map = new Map({
   container: 'map',
   map: { type: 'none', backgroundColor: '#eef4f8', wrapLongitude: false, dragRotate: false, touchPitch: false },
+  tooltip: ({ layer, properties }) => layer.id === 'districts' ? String(properties?.name ?? '') : null,
 });
 await map.ready;
 const bounds = [[118.3, 29.15], [120.75, 30.58]];
@@ -31,10 +32,6 @@ await map.addLayer({
   fill: ({ properties: { gb } }) => colors[Number(gb.slice(-2)) % colors.length],
   stroke: '#526c91',
   strokeWidth: 1,
-});
-
-map.addFeatureInteraction('districts', {
-  tooltip: 'name',
   hover: { fill: '#f6d5a5', stroke: '#ad6d35' },
   selection: { fill: '#ffb347', stroke: '#994a12' },
 });

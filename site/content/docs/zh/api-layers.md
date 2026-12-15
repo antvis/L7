@@ -10,7 +10,6 @@
 | [`getLayer`](#getlayer) | 按 ID 查找图层 |
 | [`updateLayer`](#updatelayer) | 更新图层配置 |
 | [`setData`](#setdata) | 替换图层数据 |
-| [`addFeatureInteraction`](#addfeatureinteraction) | 绑定悬停提示或单选样式 |
 | [`setFeatureStates`](#setfeaturestates) | 批量覆盖要素的颜色或可见性 |
 | [`removeLayer`](#removelayer) | 移除图层 |
 | [`pick`](#pick) | 按画布像素拾取 |
@@ -55,11 +54,9 @@ const layer = await map.updateLayer('places', { radius: 12 });
 await map.setData('places', '/example-data/cities.geojson');
 ```
 
-### `addFeatureInteraction`
+### `hover` 和 `selection`
 
-`map.addFeatureInteraction(id: string, options: FeatureInteractionOptions): () => void`
-
-为已添加并启用拾取的图层绑定悬停提示、悬停样式和单选样式。三项独立启用。`tooltip` 接受属性字段名或返回纯文本的回调。`hover` 和 `selection` 接受 `fill` 和 `stroke`，需要图层支持要素高亮和拾取 ID。同一要素同时命中时，选中样式优先。移出要素后清除悬停样式，应用通过 `setFeatureStates()` 设置的样式与可见性会保留。调用返回的函数可清除高亮并移除提示。替换或移除图层时绑定自动销毁。
+在 `addLayer()` 或 `updateLayer()` 中配置 `hover` 设置临时悬停样式，或配置 `selection` 启用点击单选。两项均接受 `{ fill?, stroke? }`，适用于能拾取且返回要素 ID 的 `point`、`polygon`、`line`、`arc` 和 `mvt` 图层。支持的颜色通道与 `setFeatureStates()` 相同。同一要素同时命中时，选中样式优先。高亮不会覆盖应用通过 `setFeatureStates()` 保存的状态。文本提示使用地图的 `tooltip` 选项。
 
 ### `setFeatureStates`
 

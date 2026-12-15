@@ -4,7 +4,7 @@ import type { CameraProvider } from '../../src/basemap';
 import { WebGLRenderer } from '../../src/engine';
 import { LineLayer } from '../../src/layer/line';
 import type { FeatureCollection } from '../../src/source';
-import { Map as L7Map } from '../../src/map';
+import { Map as L7Map, type MapOptions } from '../../src/map';
 import { setupBrowserTests } from '../visual/utils';
 
 class TestElement extends EventTarget {
@@ -86,10 +86,11 @@ describe('Map API', () => {
     vi.unstubAllGlobals();
   });
 
-  function createMap(provider: 'none' | CameraProvider = 'none') {
+  function createMap(provider: 'none' | CameraProvider = 'none', tooltip?: MapOptions['tooltip']) {
     map = new L7Map({
       container: container as unknown as HTMLElement,
       map: provider === 'none' ? { type: 'none', center: [0, 0], zoom: 2, interactive: false } : provider,
+      tooltip,
     });
     return map;
   }
@@ -173,30 +174,29 @@ describe('Map API', () => {
     expect(onClick).toHaveBeenCalledTimes(2);
   });
 
-  it('内置要素交互复用拾取，悬停显示名称，单选切换或清除，解绑移除提示', async () => {
+  it('图层高亮和地图提示复用拾取，单选可切换或清除', async () => {
     vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
-    const map = createMap();
+    const map = createMap('none', ({ properties }) => String(properties?.name ?? ''));
     const onHover = vi.fn();
+    const hover = { stroke: '#ffdd99' } as const;
+    const selection = { stroke: '#ffb347' } as const;
     const layer = await map.addLayer({
-      id: 'roads', type: 'line', onHover,
+      id: 'roads', type: 'line', pickable: true, onHover, hover, selection,
       data: { type: 'FeatureCollection', features: [
         ...roads.features,
         { id: 'second-road', properties: { name: 'Second Road' }, geometry: { type: 'LineString', coordinates: [[-10, 10], [10, 10]] } },
       ] },
     });
     const update = vi.spyOn(layer, 'setFeatureHighlights');
-    const hover = { stroke: '#ffdd99' } as const;
-    const style = { stroke: '#ffb347' } as const;
-    const unbind = map.addFeatureInteraction('roads', { tooltip: 'name', hover, selection: style });
-    const [overlay] = container.children as TestElement[];
-    const popup = (overlay.children as TestElement[]).find((element) => element.className === 'l7-popup')!;
-    const [content] = popup.children as TestElement[];
     const mouse = (type: string, coordinate: [number, number]) => {
       const [x, y] = map.project(coordinate)!;
       container.dispatchEvent(Object.assign(new Event(type), { clientX: x + 20, clientY: y + 10 }));
     };
 
     mouse('mousemove', [0, 0]);
+    const [overlay] = container.children as TestElement[];
+    const popup = (overlay.children as TestElement[]).find((element) => element.className === 'l7-popup')!;
+    const [content] = popup.children as TestElement[];
     expect(popup.hidden).toBe(false);
     expect(content.children).toEqual(['Main Road']);
     expect(popup.style).toHaveProperty('pointerEvents', 'none');
@@ -210,7 +210,7 @@ describe('Map API', () => {
     expect(update).toHaveBeenLastCalledWith(new Map([['second-road', null]]));
 
     mouse('click', [0, 0]);
-    expect(update).toHaveBeenLastCalledWith(new Map([['main-road', style]]));
+    expect(update).toHaveBeenLastCalledWith(new Map([['main-road', selection]]));
     const selectionCalls = update.mock.calls.length;
     mouse('mousemove', [0, 0]);
     expect(update).toHaveBeenCalledTimes(selectionCalls);
@@ -219,7 +219,7 @@ describe('Map API', () => {
     container.dispatchEvent(new Event('mouseleave'));
     expect(update).toHaveBeenLastCalledWith(new Map([['second-road', null]]));
     mouse('click', [0, 10]);
-    expect(update).toHaveBeenLastCalledWith(new Map([['main-road', null], ['second-road', style]]));
+    expect(update).toHaveBeenLastCalledWith(new Map([['main-road', null], ['second-road', selection]]));
     mouse('click', [0, 10]);
     expect(update).toHaveBeenLastCalledWith(new Map([['second-road', null]]));
     mouse('click', [0, 0]);
@@ -231,31 +231,22 @@ describe('Map API', () => {
     const position = map.project([0, 0])!;
     expect(map.pick([position[0] * 2, position[1] * 2])).toBeNull();
     map.setFeatureStates('roads', new Map([['main-road', null]]));
-    mouse('click', [0, 0]);
-    unbind();
-    expect(update).toHaveBeenLastCalledWith(new Map([['main-road', null]]));
-    expect(popup.remove).toHaveBeenCalledOnce();
-    const calls = update.mock.calls.length;
-    unbind();
-    mouse('click', [0, 10]);
-    expect(update).toHaveBeenCalledTimes(calls);
-
-    map.addFeatureInteraction('roads', { tooltip: ({ properties }) => String(properties?.name) });
-    const rebound = overlay.children.at(-1) as TestElement;
-    await map.setData('roads', roads);
-    expect(rebound.remove).not.toHaveBeenCalled();
+    mouse('mousemove', [0, 0]);
+    expect(popup.hidden).toBe(false);
     expect(map.removeLayer('roads')).toBe(true);
-    expect(rebound.remove).toHaveBeenCalledOnce();
+    expect(popup.hidden).toBe(true);
+    expect(popup.remove).not.toHaveBeenCalled();
+    map.destroy();
+    expect(popup.remove).toHaveBeenCalledOnce();
   });
 
-  it('数据替换后恢复稳定 ID 的选中状态，沿用原解绑函数', async () => {
+  it('数据替换后仅恢复稳定 ID 的选中状态', async () => {
     const map = createMap();
     const dispatch = (type: string) => container.dispatchEvent(Object.assign(new Event(type), {
       clientX: 220, clientY: 160,
     }));
-    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true });
     const selection = { stroke: '#ffb347' } as const;
-    const unbind = map.addFeatureInteraction('roads', { selection });
+    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true, selection });
     dispatch('click');
     const highlights = vi.spyOn(LineLayer.prototype, 'setFeatureHighlights');
 
@@ -269,62 +260,86 @@ describe('Map API', () => {
     await map.setData('roads', { type: 'FeatureCollection', features: [] });
     await map.setData('roads', roads);
     expect(highlights).toHaveBeenCalledOnce();
-    dispatch('click');
-    unbind();
-    expect(highlights).toHaveBeenLastCalledWith(new Map([['main-road', null]]));
-
     await map.setData('roads', { type: 'FeatureCollection', features: [{ ...roads.features[0], id: undefined }] });
-    map.addFeatureInteraction('roads', { selection });
     dispatch('click');
+    expect(highlights).toHaveBeenLastCalledWith(new Map([[0, selection]]));
     highlights.mockClear();
     await map.setData('roads', { type: 'FeatureCollection', features: [{ ...roads.features[0], id: 0 }] });
     expect(highlights).not.toHaveBeenCalled();
   });
 
-  it('校验交互绑定，并允许仅拾取的自定义图层使用提示', async () => {
-    vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
+  it('更新选择样式后保留选中，关闭拾取后清除选中', async () => {
     const map = createMap();
-    expect(() => map.addFeatureInteraction('missing', {})).toThrow('图层不存在或未启用拾取');
-    await map.addLayer({ id: 'roads', type: 'line', data: roads });
-    expect(() => map.addFeatureInteraction('roads', { tooltip: 'name' })).toThrow('图层不存在或未启用拾取');
+    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true, selection: { stroke: '#ffb347' } });
+    const click = () => container.dispatchEvent(Object.assign(new Event('click'), { clientX: 220, clientY: 160 }));
+    click();
+    const highlights = vi.spyOn(LineLayer.prototype, 'setFeatureHighlights');
+    const selection = { stroke: '#abcdef' } as const;
+    const replacement = await map.updateLayer('roads', { selection });
+    expect(highlights.mock.contexts[0]).toBe(replacement);
+    expect(highlights).toHaveBeenCalledExactlyOnceWith(new Map([['main-road', selection]]));
+
+    highlights.mockClear();
+    await map.updateLayer('roads', { pickable: false });
+    expect(map.pick([400, 300])).toBeNull();
+    click();
+    await map.updateLayer('roads', { pickable: true });
+    expect(highlights).not.toHaveBeenCalled();
+    click();
+    expect(highlights).toHaveBeenCalledExactlyOnceWith(new Map([['main-road', selection]]));
+  });
+
+  it('提示复用同一个 Popup，可用于无高亮支持的图层且不启用拾取', async () => {
+    vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
+    const tooltip = vi.fn<NonNullable<MapOptions['tooltip']>>(({ properties }) => String(properties?.name ?? ''));
+    const map = createMap('none', tooltip);
+    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true });
+    await map.addLayer({ id: 'unpickable', type: 'line', data: roads, pickable: false });
     await map.addLayer({
       id: 'custom', visible: true, pickable: true,
-      build: vi.fn(), draw: vi.fn(), destroy: vi.fn(), pick: () => 0,
+      build: vi.fn(), draw: vi.fn(), destroy: vi.fn(), pick: ([, y]) => y < 250 ? 0 : null,
+      getFeatureProperties: () => ({ name: 'Custom' }),
     });
-    expect(() => map.addFeatureInteraction('custom', { hover: { fill: '#fff' } })).toThrow('图层不支持要素高亮');
-    map.addFeatureInteraction('custom', { tooltip: 'name' });
-    expect(() => map.addFeatureInteraction('custom', {})).toThrow('图层已绑定要素交互');
 
+    const move = (clientY: number) => container.dispatchEvent(Object.assign(new Event('mousemove'), { clientX: 220, clientY }));
+    move(250);
+    expect(tooltip).not.toHaveBeenCalled();
+    move(160);
     const [overlay] = container.children as TestElement[];
-    const popup = (overlay.children as TestElement[]).find((element) => element.className === 'l7-popup')!;
-    container.dispatchEvent(Object.assign(new Event('mousemove'), { clientX: 220, clientY: 160 }));
+    const popups = () => (overlay.children as TestElement[]).filter((element) => element.className === 'l7-popup');
+    const [popup] = popups();
+    const [content] = popup.children as TestElement[];
+    expect(content.children).toEqual(['Main Road']);
+    expect(tooltip).toHaveBeenLastCalledWith(expect.objectContaining({ layer: map.getLayer('roads') }));
+    move(100);
+    expect(content.children).toEqual(['Custom']);
+    expect(popups()).toEqual([popup]);
+    tooltip.mockReturnValueOnce(null);
+    move(160);
     expect(popup.hidden).toBe(true);
-    map.destroy();
-    expect(popup.remove).toHaveBeenCalledOnce();
   });
 
   it('更新同一要素的提示位置，并在提示回调返回空文本时隐藏', async () => {
     vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
-    const map = createMap();
-    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true });
     const tooltip = vi.fn(() => 'Main Road');
-    map.addFeatureInteraction('roads', { tooltip });
-    const [overlay] = container.children as TestElement[];
-    const popup = (overlay.children as TestElement[]).find((element) => element.className === 'l7-popup')!;
-    const [content] = popup.children as TestElement[];
-    const replaceChildren = vi.spyOn(content, 'replaceChildren');
+    const map = createMap('none', tooltip);
+    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true });
     const move = (clientX: number) => container.dispatchEvent(Object.assign(new Event('mousemove'), {
       clientX, clientY: 160,
     }));
 
     move(220);
+    const [overlay] = container.children as TestElement[];
+    const popup = (overlay.children as TestElement[]).find((element) => element.className === 'l7-popup')!;
+    const [content] = popup.children as TestElement[];
+    const replaceChildren = vi.spyOn(content, 'replaceChildren');
     expect(popup.hidden).toBe(false);
     expect(tooltip).toHaveBeenCalledWith(expect.objectContaining({ featureId: 'main-road' }));
     const originalLeft = Reflect.get(popup.style, 'left');
     move(224);
     expect(Reflect.get(popup.style, 'left')).not.toBe(originalLeft);
     move(224);
-    expect(replaceChildren).toHaveBeenCalledExactlyOnceWith('Main Road');
+    expect(replaceChildren).not.toHaveBeenCalled();
     tooltip.mockReturnValue('');
     move(224);
     expect(popup.hidden).toBe(true);
@@ -859,14 +874,13 @@ describe.sequential('map', () => {
   test('refreshes a stationary hover through data and projection changes', async () => {
     const probe = await runtime.browser.newPage();
     try {
-      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 2 });
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 2 }, 'name');
       const data: FeatureCollection = {
         type: 'FeatureCollection',
         features: [{ id: 'center', properties: { name: 'Original' }, geometry: { type: 'Point', coordinates: [0, 0] } }],
       };
       await map.evaluate(async (map, data) => {
         await map.addLayer({ id: 'points', type: 'point', data, pickable: true });
-        map.addFeatureInteraction('points', { tooltip: 'name' });
       }, data);
       const { x, y, width, height } = (await probe.locator('#map').boundingBox())!;
       await probe.mouse.move(x + width / 2, y + height / 2);
