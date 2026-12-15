@@ -360,6 +360,34 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'temperature-grid', category: 'data', size: [800, 480], background: '#0b1220',
+    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    data: {
+      sources: [
+        ['Open-Meteo real-time temperature', 'https://open-meteo.com/'],
+      ],
+      files: ['/example-data/temperature-grid.geojson'],
+    },
+    copy: {
+      zh: ['全球实时温度格网', '全球 2° 格网的实时气温铺满球面，冷蓝热红一眼看懂。'],
+      en: ['Global temperature grid', 'Real-time 2 m temperature on a global 2° grid, from deep blue to dark red.'],
+    },
+  },
+  {
+    id: 'population-bars-3d', category: 'data', size: [800, 480], background: '#0a1026',
+    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    data: {
+      sources: [
+        ['GHSL GHS-POP 2020', 'https://ghsl.jrc.ec.europa.eu/ghs_pop_2023_bu/'],
+      ],
+      files: ['/example-data/population-bars.geojson'],
+    },
+    copy: {
+      zh: ['全球人口 3D 柱状图', '每个格点一根柱子，柱高就是那里住多少人。'],
+      en: ['Global population bars', 'One column per grid cell, its height encoding the resident population.'],
+    },
+  },
+  {
     id: 'raster-ndvi', category: 'data', size: [800, 480], background: '#182623',
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     requiresAMap: true,
