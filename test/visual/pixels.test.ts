@@ -341,7 +341,7 @@ describe.sequential('rendered pixels', () => {
   });
 
   test('picks the visibly topmost feature for overlapping points, lines and polygons', async () => {
-    const map = await runtime.openMap(runtime.page, { type: 'simple', center: [0, 0], zoom: 0 });
+    const map = await runtime.openMap(runtime.page, { type: 'cartesian', center: [0, 0], zoom: 0 });
     try {
       const hits = await map.evaluate(async (map) => {
         const data = (bottom: Geometry, top: Geometry) => ({
