@@ -783,16 +783,16 @@ export const additionalExamples = [
     id: 'wind-atlantic', category: 'layer', size: [800, 480], background: '#0d2a3a',
     topic: { zh: '动画', en: 'Animation' },
     copy: {
-      zh: ['北大西洋风场', '用 NOAA 东西向和南北向风速驱动海面粒子。'],
-      en: ['North Atlantic wind', 'Advect particles over the ocean using NOAA eastward and northward wind components.'],
+      zh: ['大西洋风场', '实时风速驱动海面粒子，覆盖整个大西洋盆地。'],
+      en: ['Atlantic wind', 'Advect particles over the Atlantic basin with real-time wind components.'],
     },
   },
   {
     id: 'wind-pacific', category: 'layer', size: [800, 480], background: '#172538',
     topic: { zh: '动画', en: 'Animation' },
     copy: {
-      zh: ['北太平洋风速色阶', '按样本风速改变粒子颜色和宽度。'],
-      en: ['North Pacific wind speeds', 'Vary particle color and width using sampled wind speeds.'],
+      zh: ['太平洋风速色阶', '实时风速改变粒子颜色和宽度，覆盖整个太平洋盆地。'],
+      en: ['Pacific wind speeds', 'Vary particle color and width with real-time wind speeds across the Pacific basin.'],
     },
   },
   {

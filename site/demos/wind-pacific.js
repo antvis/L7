@@ -8,11 +8,11 @@ const map = new Map({
   map: (container) =>
     new MapLibreMap({
       container,
-      center: [-150, 40],
-      zoom: 2.0,
+      center: [-115, 5],
+      zoom: 1.6,
       renderWorldCopies: false,
-      maxBounds: [[-179, 12], [-104, 66]],
-      minZoom: 1.8,
+      maxBounds: [[-165, -65], [-65, 65]],
+      minZoom: 1.3,
       maxPitch: 0,
       style: 'https://tiles.openfreemap.org/styles/fiord',
     }),
