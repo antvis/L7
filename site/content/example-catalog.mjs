@@ -352,7 +352,7 @@ export const additionalExamples = [
       sources: [
         ['China National Environmental Monitoring Network hourly AQI (via quotsoft.net)', 'https://quotsoft.net/air/'],
       ],
-      files: ['/example-data/china-aqi.geojson'],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/china-aqi.geojson'],
     },
     copy: {
       zh: ['全国空气质量热力图', '314 个城市的实时 AQI 铺在球面上，热力与颜色按 AQI 等级映射。'],
@@ -366,7 +366,7 @@ export const additionalExamples = [
       sources: [
         ['Open-Meteo real-time temperature', 'https://open-meteo.com/'],
       ],
-      files: ['/example-data/temperature-grid.geojson'],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/temperature-grid.geojson'],
     },
     copy: {
       zh: ['全球实时温度格网', '全球 2° 格网的实时气温铺满球面，冷蓝热红一眼看懂。'],
@@ -380,7 +380,7 @@ export const additionalExamples = [
       sources: [
         ['GHSL GHS-POP 2020', 'https://ghsl.jrc.ec.europa.eu/ghs_pop_2023_bu/'],
       ],
-      files: ['/example-data/population-bars.geojson'],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/population-bars.geojson'],
     },
     copy: {
       zh: ['全球人口 3D 柱状图', '每个格点一根柱子，柱高就是那里住多少人。'],
@@ -396,7 +396,7 @@ export const additionalExamples = [
         ['Sentinel Hub · NDVI', 'https://custom-scripts.sentinel-hub.com/custom-scripts/sentinel-2/ndvi/'],
         ['AMap JS API', 'https://lbs.amap.com/api/jsapi-v2/documentation'],
       ],
-      files: ['/example-data/landsat-8-vegetation.tif'],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/landsat-8-vegetation.tif'],
     },
     copy: {
       zh: ['Landsat 植被指数与像元查询', '在高德卫星底图上切换 NDVI、NDWI 或波段差值，点击影像查看行列、波段原值和运算结果。'],
@@ -602,7 +602,7 @@ export const additionalExamples = [
       sources: [
         ['USGS earthquake catalog', 'https://earthquake.usgs.gov/earthquakes/search/'],
       ],
-      files: ['/example-data/earthquakes.geojson'],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/earthquakes.geojson'],
     },
     copy: {
       zh: ['全球地震热力图', '以震级为权重的平滑渐变热力图，铺在球面上观察地震活跃带。'],
@@ -616,7 +616,7 @@ export const additionalExamples = [
       sources: [
         ['NYC taxi trip tracks', 'https://www1.nyc.gov/site/tlc/about/tlc-trip-record-data.page'],
       ],
-      files: ['/example-data/nyc-trips.geojson'],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/nyc-trips.geojson'],
     },
     copy: {
       zh: ['网格 3D 热力图', '把纽约出租车轨迹聚合到方格中，颜色和柱高都随数量变化。'],
@@ -630,7 +630,7 @@ export const additionalExamples = [
       sources: [
         ['USGS earthquake catalog', 'https://earthquake.usgs.gov/earthquakes/search/'],
       ],
-      files: ['/example-data/earthquakes.geojson'],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/earthquakes.geojson'],
     },
     copy: {
       zh: ['蜂窝 3D 热力图', '全球地震按六边形聚合，颜色与高度同时表达各格的事件数量。'],
@@ -920,7 +920,7 @@ export const additionalExamples = [
         ['Natural Earth', 'https://www.naturalearthdata.com/downloads/'],
         ['Leaflet · Choropleth', 'https://leafletjs.com/examples/choropleth/'],
       ],
-      files: ['/world-land.geojson', '/example-data/great-lakes.geojson', '/example-data/us-states.geojson'],
+      files: ['/world-land.geojson', 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/great-lakes.geojson', 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/us-states.geojson'],
     },
     copy: {
       zh: ['五大湖图层排序与缩放显隐', '用 Swap 交换湖面和州界图层的叠放顺序。切换到 4 或 5 级，观察湖面从 5 级起显示。'],
@@ -968,7 +968,7 @@ export const additionalExamples = [
         ['OpenLayers · Map Export', 'https://openlayers.org/en/latest/examples/export-map.html'],
         ['Natural Earth', 'https://www.naturalearthdata.com/downloads/'],
       ],
-      files: ['/world-land.geojson', '/example-data/rivers.geojson', '/example-data/airports.geojson'],
+      files: ['/world-land.geojson', 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/rivers.geojson', 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/airports.geojson'],
     },
     copy: {
       zh: ['导出欧洲机场地图', '拖动或缩放地图，点击 PNG 下载当前视图。图片包含 MapLibre 底图和 L7 机场图层。'],

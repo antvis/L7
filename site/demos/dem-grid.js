@@ -18,7 +18,7 @@ const map = new Map({
     }),
 });
 
-const terrain = await fetch('/example-data/alps-dem.json').then((response) => response.json());
+const terrain = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/alps-dem.json').then((response) => response.json());
 
 await map.addLayer({
   id: 'terrain',

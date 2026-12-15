@@ -19,7 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'heatmap',
   type: 'heatmap',
-  data: '/example-data/earthquakes.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/earthquakes.geojson',
   weight: ({ properties }) => Math.max(0, properties.magnitude),
   radiusPixels: 28,
   intensity: 0.042,

@@ -19,7 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'bitmap',
   type: 'bitmap',
-  image: '/example-data/alps-relief.png',
+  image: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/alps-relief.png',
   bounds: [6.6796875, 45.583289756, 7.03125, 46.073230625],
   opacity: 0.8,
 });

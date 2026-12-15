@@ -22,7 +22,7 @@ const map = new Map({
 await map.addLayer({
   id: 'world-overview',
   type: 'raster-tile',
-  data: '/example-data/world-tile.png' + '#{z}/{x}/{y}',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/world-tile.png' + '#{z}/{x}/{y}',
   maxTileZoom: 0,
 });
 await map.addLayer({

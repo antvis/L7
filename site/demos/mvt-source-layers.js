@@ -19,7 +19,7 @@ const map = new Map({
 });
 
 // This small Natural Earth tileset contains the z=0 world tile.
-const tiles = '/example-data/world.pbf' + '#{z}/{x}/{y}';
+const tiles = 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/world.pbf' + '#{z}/{x}/{y}';
 
 await map.addLayer({
   id: 'mvt',

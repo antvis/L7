@@ -21,7 +21,7 @@ const map = new Map({
 await map.addLayer({
   id: 'polygon',
   type: 'polygon',
-  data: '/example-data/lakes.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/lakes.geojson',
   fill: '#75c3e2',
 });
 

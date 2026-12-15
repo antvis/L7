@@ -19,7 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'line',
   type: 'line',
-  data: '/example-data/rivers.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/rivers.geojson',
   strokeWidth: 2.2,
   stroke: '#91e2db',
 });

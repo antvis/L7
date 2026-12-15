@@ -16,7 +16,7 @@ const map = new Map({
     }),
 });
 
-const data = '/example-data/nyc-trips.geojson';
+const data = 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/nyc-trips.geojson';
 await map.addLayer({
   id: 'streets',
   type: 'line',

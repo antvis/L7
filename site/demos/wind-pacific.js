@@ -21,7 +21,7 @@ const map = new Map({
 await map.addLayer({
   id: 'wind',
   type: 'wind',
-  data: '/example-data/wind-pacific.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/wind-pacific.geojson',
   stroke: {
     field: 'speed',
     scale: {

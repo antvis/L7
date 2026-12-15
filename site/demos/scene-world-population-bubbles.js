@@ -1,6 +1,6 @@
 import { Map } from '@antv/l7';
 
-const { features } = await fetch('/example-data/cities.geojson').then((response) => response.json());
+const { features } = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/cities.geojson').then((response) => response.json());
 const cities = features
   .filter(({ properties }) => properties.population >= 250_000)
   .sort((a, b) => b.properties.population - a.properties.population);

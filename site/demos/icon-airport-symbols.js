@@ -3,7 +3,7 @@ import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from deck.gl IconLayer: https://deck.gl/docs/api-reference/layers/icon-layer
 
-const data = await fetch('/example-data/airports.geojson').then((response) => response.json());
+const data = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/airports.geojson').then((response) => response.json());
 
 const map = new Map({
   container: 'map',
@@ -27,7 +27,7 @@ await map.addLayer({
     ...data,
     features: data.features.filter(({ properties }) => properties.kind === 'Major airport'),
   },
-  iconUrl: '/example-data/airport-icon.png',
+  iconUrl: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/airport-icon.png',
   height: 19,
   tint: '#a8f6e7',
 });

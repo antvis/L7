@@ -22,6 +22,6 @@ const map = new Map({
 await map.addLayer({
   id: 'cog',
   type: 'cog',
-  data: '/example-data/alps-relief.tif',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/alps-relief.tif',
   maxSize: 256,
 });

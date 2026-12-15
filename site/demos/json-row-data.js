@@ -20,7 +20,7 @@ const map = new Map({
     }),
 });
 
-const rows = await fetch('/example-data/nyc-building-centers.json').then((response) =>
+const rows = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/nyc-building-centers.json').then((response) =>
   response.json(),
 );
 const data = {

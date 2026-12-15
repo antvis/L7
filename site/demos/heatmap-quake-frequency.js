@@ -21,7 +21,7 @@ const map = new Map({
 await map.addLayer({
   id: 'heatmap',
   type: 'heatmap',
-  data: '/example-data/earthquakes.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/earthquakes.geojson',
   radiusPixels: 24,
   intensity: 0.08,
   colorRamp: ['#16436400', '#3476ab', '#71d5ce', '#fee891', '#fa826a'],

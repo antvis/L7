@@ -1,7 +1,7 @@
 import { Map } from '@antv/l7';
 
 // Load the AMap JS API before running outside the gallery.
-const { track, frames } = await fetch('/example-data/typhoon-yagi-playback.json').then((response) => response.json());
+const { track, frames } = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/typhoon-yagi-playback.json').then((response) => response.json());
 const last = frames.length - 1;
 const zh = document.documentElement.lang.startsWith('zh');
 const label = zh ? '最大持续风速（插值）' : 'Max sustained wind (interpolated)';

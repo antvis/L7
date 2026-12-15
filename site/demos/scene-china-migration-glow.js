@@ -1,6 +1,6 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
 
-const csv = await fetch('/example-data/china-city-migration.csv').then((response) => response.text());
+const csv = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/china-city-migration.csv').then((response) => response.text());
 const radians = Math.PI / 180;
 const bend = Math.tan(0.314);
 const segments = 30;

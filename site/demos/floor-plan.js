@@ -1,6 +1,6 @@
 import { Map } from '@antv/l7';
 
-const floor = await fetch('/example-data/indoor-floor.geojson').then((response) => response.json());
+const floor = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/indoor-floor.geojson').then((response) => response.json());
 
 const container = document.getElementById('map');
 container.style.background = 'radial-gradient(ellipse at center, #243247, #141928)';

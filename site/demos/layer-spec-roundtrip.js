@@ -34,4 +34,4 @@ const config = {
 };
 const restored = JSON.parse(JSON.stringify(config));
 
-await map.addLayer({ ...restored, data: '/example-data/airports.geojson' });
+await map.addLayer({ ...restored, data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/airports.geojson' });

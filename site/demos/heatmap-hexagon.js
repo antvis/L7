@@ -23,7 +23,7 @@ const map = new Map({
 await map.addLayer({
   id: 'heatmap-hexagon',
   type: 'hexagon',
-  data: '/example-data/earthquakes.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/earthquakes.geojson',
   radiusMeters: 320_000,
   fill: {
     field: 'count',

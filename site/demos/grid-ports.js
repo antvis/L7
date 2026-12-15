@@ -21,7 +21,7 @@ const map = new Map({
 await map.addLayer({
   id: 'grid',
   type: 'grid',
-  data: '/example-data/ports.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/ports.geojson',
   cellSizeMeters: 125_000,
   fill: {
     field: 'count',

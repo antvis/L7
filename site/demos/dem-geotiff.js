@@ -22,7 +22,7 @@ const map = new Map({
 await map.addLayer({
   id: 'terrain',
   type: 'terrain',
-  data: '/example-data/alps-dem.tif',
-  image: '/example-data/alps-relief.png',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/alps-dem.tif',
+  image: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/alps-relief.png',
   elevationScale: 1.6,
 });

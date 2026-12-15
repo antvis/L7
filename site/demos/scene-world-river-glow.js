@@ -1,7 +1,7 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
-const { features: rivers } = await fetch('/example-data/rivers.geojson').then((response) => response.json());
+const { features: rivers } = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/rivers.geojson').then((response) => response.json());
 const features = rivers.flatMap(({ geometry }) => geometry.coordinates.flat().map((coordinates) => ({
   type: 'Feature',
   geometry: { type: 'Point', coordinates },

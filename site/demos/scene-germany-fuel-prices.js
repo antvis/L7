@@ -2,8 +2,8 @@ import { Map } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
 const [{ features }, prices] = await Promise.all([
-  fetch('/example-data/germany-postal-regions.geojson').then((response) => response.json()),
-  fetch('/example-data/germany-fuel-prices.json').then((response) => response.json()),
+  fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/germany-postal-regions.geojson').then((response) => response.json()),
+  fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/germany-fuel-prices.json').then((response) => response.json()),
 ]);
 const dates = Object.keys(prices).sort();
 const colors = ['#327449', '#a7cb7b', '#f4ecb7', '#f49b55', '#c63b24'];

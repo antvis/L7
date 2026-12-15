@@ -1,9 +1,9 @@
 import { Map } from '@antv/l7';
 
 const [units, amenities, occupants] = await Promise.all([
-  fetch('/example-data/hysan-units.geojson').then((response) => response.json()),
-  fetch('/example-data/hysan-amenities.geojson').then((response) => response.json()),
-  fetch('/example-data/hysan-occupants.geojson').then((response) => response.json()),
+  fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/hysan-units.geojson').then((response) => response.json()),
+  fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/hysan-amenities.geojson').then((response) => response.json()),
+  fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/hysan-occupants.geojson').then((response) => response.json()),
 ]);
 
 const levels = ['G/F', '1/F', '4/F', '6/F'];

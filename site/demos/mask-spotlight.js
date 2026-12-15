@@ -19,7 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'point',
   type: 'point',
-  data: '/example-data/earthquakes.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/earthquakes.geojson',
   radius: {
     field: 'magnitude',
     scale: { type: 'sqrt', domain: [0, 7], range: [1.8, 14], clamp: true },
@@ -28,7 +28,7 @@ await map.addLayer({
   opacity: 0.72,
 });
 
-const states = await fetch('/example-data/us-states.geojson').then((response) => response.json());
+const states = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/us-states.geojson').then((response) => response.json());
 
 await map.addLayer({
   id: 'mask',

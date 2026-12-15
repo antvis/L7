@@ -19,7 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'grid',
   type: 'grid',
-  data: '/example-data/cities.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/cities.geojson',
   cellSizeMeters: 220_000,
   weight: { field: 'population' },
   fill: {

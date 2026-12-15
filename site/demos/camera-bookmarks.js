@@ -19,7 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'point',
   type: 'point',
-  data: '/example-data/cities.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/cities.geojson',
   radius: 4,
   fill: '#ffcf82',
 });

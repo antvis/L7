@@ -19,7 +19,7 @@ const map = new Map({
 const airports = {
   id: 'airports',
   type: 'point',
-  data: '/example-data/airports.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/airports.geojson',
   radius: 5,
   fill: '#faca8f',
 };

@@ -19,7 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'hexagon',
   type: 'hexagon',
-  data: '/example-data/airports.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/airports.geojson',
   radiusMeters: 92_000,
   fill: {
     field: 'count',

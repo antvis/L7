@@ -24,7 +24,7 @@ const map = new Map({
 await map.addLayer({
   id: 'model',
   type: 'model',
-  data: '/example-data/airplane.glb',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/airplane.glb',
   coordinates: [-122.38, 37.615, 32],
   scale: 32,
   rotation: [0, 0, 30],

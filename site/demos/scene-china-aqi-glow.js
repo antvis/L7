@@ -6,7 +6,7 @@ import { Map } from '@antv/l7';
 // AQI scale: 0-50 excellent, 51-100 good, 101-150 light pollution,
 // 151-200 moderate, 201-300 heavy, 300+ severe.
 
-const data = await fetch('/example-data/china-aqi.geojson').then((response) => response.json());
+const data = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/china-aqi.geojson').then((response) => response.json());
 
 const map = new Map({
   container: 'map',

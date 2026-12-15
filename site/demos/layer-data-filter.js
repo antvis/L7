@@ -18,7 +18,7 @@ const map = new Map({
     }),
 });
 
-const data = await fetch('/example-data/earthquakes.geojson').then((response) => response.json());
+const data = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/earthquakes.geojson').then((response) => response.json());
 
 await map.addLayer({
   id: 'events',

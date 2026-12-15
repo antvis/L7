@@ -19,8 +19,8 @@ const map = new Map({
 await map.addLayer({
   id: 'icon',
   type: 'icon',
-  data: '/example-data/airports.geojson',
-  iconAtlasUrl: '/example-data/transport-icons.png',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/airports.geojson',
+  iconAtlasUrl: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/transport-icons.png',
   iconMapping: {
     'Major airport': { x: 0, y: 0, width: 64, height: 64 },
     'Regional airport': { x: 64, y: 0, width: 64, height: 64 },

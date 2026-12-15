@@ -1,7 +1,7 @@
 import { Map } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
-const lakes = await fetch('/example-data/great-lakes.geojson').then((response) => response.json());
+const lakes = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/great-lakes.geojson').then((response) => response.json());
 const labels = {
   Superior: [-87.5, 47.7],
   Michigan: [-87, 44],

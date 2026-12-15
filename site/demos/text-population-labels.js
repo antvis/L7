@@ -6,7 +6,7 @@ const token = 'b72aa81ac2b3cae941d1eb213499e15e';
 
 // Adapted from deck.gl TextLayer: https://deck.gl/docs/api-reference/layers/text-layer
 
-const data = await fetch('/example-data/cities.geojson').then((response) => response.json());
+const data = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/cities.geojson').then((response) => response.json());
 
 const map = new Map({
   container: 'map',

@@ -19,7 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'ant-model',
   type: 'model',
-  data: '/example-data/ant.glb',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/ant.glb',
   coordinates,
   animation: 'Bboy Hip Hop Move',
   scale: 65,

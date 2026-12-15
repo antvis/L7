@@ -56,3 +56,7 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# example data lives on OSS, keep only the README in git
+site/public/example-data/*
+!site/public/example-data/README.md

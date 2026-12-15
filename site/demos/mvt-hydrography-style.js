@@ -2,7 +2,7 @@ import { Map } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
 // This small Natural Earth tileset contains the z=0 world tile.
-const tiles = '/example-data/world.pbf' + '#{z}/{x}/{y}';
+const tiles = 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/world.pbf' + '#{z}/{x}/{y}';
 
 const map = new Map({
   container: 'map',

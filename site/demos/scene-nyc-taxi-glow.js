@@ -1,7 +1,7 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
-const { features: trips } = await fetch('/example-data/nyc-trips.geojson').then((response) => response.json());
+const { features: trips } = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/nyc-trips.geojson').then((response) => response.json());
 const segments = [];
 for (const { geometry: { coordinates } } of trips) {
   for (let index = 1; index < coordinates.length; index++) {

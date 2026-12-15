@@ -27,7 +27,7 @@ await map.addComponent({
   offsetY: -12,
 });
 
-const data = await fetch('/example-data/airports.geojson').then((response) => response.json());
+const data = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/airports.geojson').then((response) => response.json());
 
 await map.addLayer({
   id: 'point',

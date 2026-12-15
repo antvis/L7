@@ -20,7 +20,7 @@ await map.addLayer({
   id: 'polygon',
   type: 'polygon',
   opacity: 0.76,
-  data: '/example-data/countries.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/countries.geojson',
   fill: {
     field: 'continent',
     scale: {

@@ -2,7 +2,7 @@ import { Map } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
 // OpenLayers Layer Z-Index: https://openlayers.org/en/latest/examples/layer-z-index.html
-const states = '/example-data/us-states.geojson';
+const states = 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/us-states.geojson';
 const map = new Map({
   container: 'map',
   map: (container) => new MapLibreMap({
@@ -29,7 +29,7 @@ await map.addLayer({
   id: 'states', type: 'polygon', data: states, fill: '#e8b66d', opacity: 0.72, zIndex: 1,
 });
 await map.addLayer({
-  id: 'lakes', type: 'polygon', data: '/example-data/great-lakes.geojson', fill: '#368ca6',
+  id: 'lakes', type: 'polygon', data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/great-lakes.geojson', fill: '#368ca6',
   zIndex: 2, minVisibleZoom: 5,
 });
 

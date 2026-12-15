@@ -19,7 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'point',
   type: 'point',
-  data: '/example-data/ports.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/ports.geojson',
   radius: 6,
   fill: '#ffc981',
 });
@@ -27,7 +27,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'mask',
   type: 'mask',
-  data: '/example-data/lakes.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/lakes.geojson',
   targetLayerIds: ['point'],
   clipMode: 'outside',
 });

@@ -80,7 +80,7 @@ export const exampleCatalog = [
         ['Leaflet', 'https://leafletjs.com/examples/choropleth/'],
         openFreeMap,
       ],
-      files: ['/example-data/us-states.geojson'],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/us-states.geojson'],
     },
     copy: {
       zh: ['美国本土州界', '按美国人口普查局的四大区域着色，点击查看美国本土 48 州和华盛顿特区。'],
@@ -96,7 +96,7 @@ export const exampleCatalog = [
         ['Postcode boundaries (2026.02)', 'https://github.com/yetzt/postleitzahlen/releases/tag/2026.02'],
         openFreeMap,
       ],
-      files: ['/example-data/germany-postal-regions.geojson', '/example-data/germany-fuel-prices.json'],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/germany-postal-regions.geojson', 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/germany-fuel-prices.json'],
     },
     copy: {
       zh: ['德国油价区域差异回放', '播放各两位邮编区的每日油价差异，点击分区查看当天相对全国均值的价差。油价为模拟数据。'],
@@ -112,7 +112,7 @@ export const exampleCatalog = [
         ['JMA RSMC Tokyo Best Track Data', 'https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/besttrack.html'],
         ['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary'],
       ],
-      files: ['/example-data/typhoon-yagi.geojson', '/example-data/typhoon-yagi-playback.json'],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/typhoon-yagi.geojson', 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/typhoon-yagi-playback.json'],
     },
     copy: {
       zh: ['台风摩羯路径回放', '沿历史最佳路径回放 2024 年台风摩羯，查看台风中心的位置和最大持续风速。'],
@@ -139,7 +139,7 @@ export const exampleCatalog = [
     data: { sources: [
       ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
       ['Shipxy chart tiles', 'https://www.shipxy.com/'],
-    ], files: ['/example-data/world-tile.png'] },
+    ], files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/world-tile.png'] },
     copy: {
       zh: ['从球面地图飞到霞慕尼', '在独立地球和城市地图之间往返，观察地形底图、贴地路线、空中弧线和区域叠加如何随投影平滑变化。'],
       en: ['Fly from the globe to Chamonix', 'Fly between the globe and the city map with elevation tiles, ground and aerial routes, and a valley overlay.'],
@@ -152,7 +152,7 @@ export const exampleCatalog = [
     data: { sources: [
       ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
       ['Shipxy chart tiles', 'https://www.shipxy.com/'],
-    ], files: ['/example-data/hangzhou-terrain-route.geojson'] },
+    ], files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/hangzhou-terrain-route.geojson'] },
     copy: {
       zh: ['三堤十里琅珰九溪路 · 3D 路书', '在三维地形与海图底图中播放杭州步行轨迹。进度按 KML 路线的累计距离推进。'],
       en: ['Three Causeways to Jiuxi', 'Replay the Hangzhou walking route on 3D terrain with chart tiles. Playback follows cumulative distance along the KML route.'],
@@ -173,10 +173,10 @@ export const exampleCatalog = [
     topic: { zh: '三维地图与地球', en: '3D maps and globes' },
     data: {
       sources: [
-        ['Data notes', '/example-data/README.md'],
+        ['Data notes', 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/README.md'],
         ['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary'],
       ],
-      files: ['/example-data/ant.glb'],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/ant.glb'],
     },
     copy: {
       zh: ['加载 3D 模型', '在杭州 A Space 加载蚂蚁 GLB 模型，点击按钮切换跳舞和待机动作。'],
@@ -206,7 +206,7 @@ export const exampleCatalog = [
         ['deck.gl Trips example data', 'https://github.com/visgl/deck.gl-data/tree/master/examples/trips'],
         openFreeMap,
       ],
-      files: ['/example-data/nyc-trips.geojson'],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/nyc-trips.geojson'],
     },
     copy: {
       zh: ['纽约出租车轨迹光点图', '沿 300 条出租车轨迹插值生成 10 万个光点，叠加显示曼哈顿及周边的行车路径。'],
@@ -216,7 +216,7 @@ export const exampleCatalog = [
   {
     id: 'scene-world-river-glow', category: 'scene', size: [800, 500], background: '#071520',
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: { sources: [naturalEarth, openFreeMap], files: ['/example-data/rivers.geojson'] },
+    data: { sources: [naturalEarth, openFreeMap], files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/rivers.geojson'] },
     copy: {
       zh: ['北美河网光点图', '用河道采样点描绘北美主要河网，放大可沿光点查看河流走向。'],
       en: ['Glowing rivers of North America', 'Trace North America’s major river networks with points sampled from river geometries. Zoom in to follow individual rivers.'],
@@ -231,7 +231,7 @@ export const exampleCatalog = [
         ['Original CSV', 'https://gw.alipayobjects.com/os/rmsportal/UEXQMifxtkQlYfChpPwT.txt'],
         ['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary'],
       ],
-      files: ['/example-data/china-city-migration.csv'],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/china-city-migration.csv'],
     },
     copy: {
       zh: ['城市迁徙弧线图', '用原版弧线地图的 6,780 条城市迁徙记录绘制紫色光弧，突出往来密集的城市。'],
@@ -241,7 +241,7 @@ export const exampleCatalog = [
   {
     id: 'scene-world-population-bubbles', category: 'scene', size: [800, 500], background: '#0a1620',
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: { sources: [naturalEarth], files: ['/example-data/cities.geojson', '/world-land.geojson'] },
+    data: { sources: [naturalEarth], files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/cities.geojson', '/world-land.geojson'] },
     copy: {
       zh: ['全球城市人口气泡图', '用气泡大小和颜色对比 Natural Earth 样本中的城市人口，点击气泡查看城市名称和人口。'],
       en: ['World city population bubbles', 'Compare population across Natural Earth’s sample of cities by bubble size and color. Select a bubble for the city name and population.'],
@@ -250,7 +250,7 @@ export const exampleCatalog = [
   {
     id: 'point-major-airports', category: 'scene', size: [800, 500], background: '#101e30',
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: { sources: [naturalEarth, openFreeMap], files: ['/example-data/airports.geojson'] },
+    data: { sources: [naturalEarth, openFreeMap], files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/airports.geojson'] },
     copy: {
       zh: ['欧洲机场分布', '按 Natural Earth 的制图等级标出欧洲代表性机场，点击查看名称和代码。'],
       en: ['European airports', 'Compare selected airports by Natural Earth map scale rank. Select a marker for its name and code.'],
@@ -259,7 +259,7 @@ export const exampleCatalog = [
   {
     id: 'line-rivers', category: 'scene', size: [800, 500], background: '#102828',
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: { sources: [naturalEarth, openFreeMap], files: ['/example-data/rivers.geojson'] },
+    data: { sources: [naturalEarth, openFreeMap], files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/rivers.geojson'] },
     copy: {
       zh: ['欧洲主要河流', '沿真实河道查看多瑙河、莱茵河等主要河流，点击线段查看河名。'],
       en: ['Major rivers of Europe', 'Follow the Danube, Rhine and other rivers along mapped waterways. Select a line for its name.'],
@@ -270,7 +270,7 @@ export const exampleCatalog = [
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: {
       sources: [naturalEarth, openFreeMap],
-      files: ['/example-data/great-lakes.geojson'],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/great-lakes.geojson'],
     },
     copy: {
       zh: ['北美五大湖', '用多边形描绘五大湖的水面范围和岸线，点击湖面查看名称。'],
@@ -282,8 +282,8 @@ export const exampleCatalog = [
     id: 'floor-plan', category: 'basemap', size: [800, 500], background: '#141928',
     topic: { zh: '视图与坐标', en: 'Views and coordinates' },
     data: {
-      sources: [['Data notes', '/example-data/README.md']],
-      files: ['/example-data/indoor-floor.geojson'],
+      sources: [['Data notes', 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/README.md']],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/indoor-floor.geojson'],
     },
     copy: {
       zh: ['展馆室内地图', '用本地米制坐标绘制室内平面图，并标注展区。'],
@@ -295,8 +295,8 @@ export const exampleCatalog = [
     attribution: '© <a href="https://portal.csdi.gov.hk/" target="_blank" rel="noopener">Hong Kong Lands Department CSDI</a>',
     topic: { zh: '视图与坐标', en: 'Views and coordinates' },
     data: {
-      sources: [['Data notes', '/example-data/README.md']],
-      files: ['/example-data/hysan-units.geojson', '/example-data/hysan-amenities.geojson', '/example-data/hysan-occupants.geojson'],
+      sources: [['Data notes', 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/README.md']],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/hysan-units.geojson', 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/hysan-amenities.geojson', 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/hysan-occupants.geojson'],
     },
     copy: {
       zh: ['香港商场室内地图', '用香港地政总署三维室内图数据渲染希慎广场四个楼层，可切换楼层查看商铺与设施。'],

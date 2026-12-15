@@ -16,7 +16,7 @@ map.fitBounds([[116.10, 39.67], [116.69, 40.21]], { padding: 24 });
 await map.addLayer({
   id: 'subway-lines',
   type: 'line',
-  data: '/example-data/beijing-subway.geojson',
+  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/beijing-subway.geojson',
   strokeWidth: 1.5,
   strokeDasharray: [5, 5],
   stroke: {
