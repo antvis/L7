@@ -122,14 +122,14 @@ export const exampleCatalog = [
   {
     id: 'terrain-relief-texture', category: 'scene', size: [800, 500], background: '#14252d',
     topic: { zh: '三维地图与地球', en: '3D maps and globes' },
-    attribution: 'Mapzen Terrain Tiles · © <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网 shipxy</a>',
+    attribution: 'Mapzen Terrain Tiles · 星图地球 © <a href="https://www.geovisearth.com/" target="_blank" rel="noopener">Geovis</a>',
     data: { sources: [
       ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
-      ['Shipxy chart tiles', 'https://www.shipxy.com/'],
+      ['星图地球卫星影像', 'https://www.geovisearth.com/'],
     ] },
     copy: {
-      zh: ['勃朗峰三维地形与海图底图', '在当前地图位置和缩放级别切换二维海图底图与三维地形，观察勃朗峰的冰川、山脊和山谷。'],
-      en: ['Mont Blanc in 3D with chart tiles', 'Switch between flat chart tiles and 3D terrain at the current map center and zoom to explore Mont Blanc’s glaciers, ridges, and valleys.'],
+      zh: ['勃朗峰三维地形与卫星影像', '高程用 Mapzen 地形瓦片，影像用星图地球卫星瓦片，在当前视角切换二维与三维，观察勃朗峰的冰川、山脊和山谷。'],
+      en: ['Mont Blanc in 3D with Geovis satellite imagery', 'Elevation from Mapzen terrain tiles draped with Geovis satellite imagery; switch between 2D and 3D at the current view to explore Mont Blanc’s glaciers, ridges, and valleys.'],
     },
   },
   {
