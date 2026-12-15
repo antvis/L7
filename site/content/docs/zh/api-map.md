@@ -8,6 +8,7 @@
 | --- | --- |
 | `container?: string \| HTMLElement` | 容器 ID 或 DOM 元素。除直接传入底图 SDK 实例外，此字段必填。 |
 | `map?: MapInput` | [选择内置视图，或接入外部底图或相机](#map-的传入方式)。 |
+| `tooltip?: (info: PickInfo) => string \| null \| undefined` | 为悬停命中的要素返回纯文本提示。返回 `null`、`undefined` 或空字符串时隐藏。不自动启用图层拾取。 |
 | `onClick?: (event: MapPointerEvent) => void` | 地图点击，包括空白处。 |
 | `onPointerMove?: (event: MapPointerEvent) => void` | 鼠标在地图内连续移动，包括同一要素内。 |
 

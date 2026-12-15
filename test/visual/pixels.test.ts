@@ -663,8 +663,6 @@ describe.sequential('rendered pixels', () => {
           },
           sourceLayer: ['cities', 'rivers', 'lakes'], promoteId: 'name', pointRadius: 3,
           lineStrokeWidth: 3, lineStroke: '#ff00ff', polygonFill: '#ffff00', pickable: true,
-        });
-        map.addFeatureInteraction('vector', {
           hover: { fill: '#00ffff' },
           selection: { fill: '#ff8000' },
         });
