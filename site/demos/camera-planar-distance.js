@@ -2,7 +2,7 @@ import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'simple' },
+  map: { type: 'cartesian', metersPerUnit: 1 },
 });
 await map.ready;
 map.fitBounds(

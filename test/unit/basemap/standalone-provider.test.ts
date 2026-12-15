@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { StandaloneCameraProvider } from '../../../src/basemap/standalone-provider';
-import { GlobeViewport, SimpleViewport, WebMercatorViewport } from '../../../src/engine';
+import { GlobeViewport, CartesianViewport, WebMercatorViewport } from '../../../src/engine';
 
 describe('StandaloneCameraProvider', () => {
   it('在 globe 和 Mercator 间往返时保留相机，并只在投影变化时通知', () => {
@@ -32,15 +32,15 @@ describe('StandaloneCameraProvider', () => {
     expect(provider.getCameraState()).toEqual({ ...camera, latitude: sign * 85.05112878 });
   });
 
-  it('simple 平面坐标视图拒绝切换到地理投影', () => {
+  it('cartesian 平面坐标视图拒绝切换到地理投影', () => {
     const camera = { longitude: 200, latitude: 120, zoom: 0, bearing: 0, pitch: 0 };
-    const provider = new StandaloneCameraProvider(camera, 'simple');
+    const provider = new StandaloneCameraProvider(camera, 'cartesian');
     const onChange = vi.fn();
     provider.onCameraChange(onChange);
 
     expect(() => provider.setProjection('globe')).toThrow(/平面 XY 坐标/);
     expect(() => provider.flyTo({ zoom: 1 }, () => [800, 480, 1])).toThrow(/仅支持 L7 内置经纬度视图/);
-    expect(provider.createViewport(800, 480, 1)).toBeInstanceOf(SimpleViewport);
+    expect(provider.createViewport(800, 480, 1)).toBeInstanceOf(CartesianViewport);
     expect(provider.getCameraState()).toEqual(camera);
     expect(onChange).not.toHaveBeenCalled();
   });

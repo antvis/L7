@@ -13,7 +13,7 @@ export function createCase() {
   }
   return {
     camera,
-    map: { ...camera, type: 'simple' },
+    map: { ...camera, type: 'cartesian' },
     layers: [
       {
         id: 'point-cloud',

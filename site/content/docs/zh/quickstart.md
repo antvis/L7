@@ -52,3 +52,5 @@ await map.addLayer({
   fill: '#1677ff',
 });
 ```
+
+用文件 URL 添加 `cog`、`terrain`、`model` 或 `point-cloud` 图层时，请[按需启用对应的解析器](/documentation/data/formats/)。如果用 `<script>` 加载 `l7.min.js`，需要另加载相应的 UMD 解析器文件；传入已解码数据时不需要。

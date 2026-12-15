@@ -48,7 +48,7 @@ await map.addComponent({
 });
 ```
 
-`metric` 显示米或千米，`imperial` 显示英尺或英里。比例尺根据当前视角更新。在 `simple` 视图下，坐标单位按米计算。`maxWidth` 表示比例尺的最大 CSS 像素长度，纵向时限制高度。
+`metric` 显示米或千米，`imperial` 显示英尺或英里。比例尺根据当前视角更新。`cartesian` 视图配置 `metersPerUnit` 后显示比例尺。`maxWidth` 表示比例尺的最大 CSS 像素长度，纵向时限制高度。
 
 ## 更新与移除
 

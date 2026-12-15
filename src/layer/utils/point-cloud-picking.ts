@@ -22,7 +22,7 @@ export function pointCloudMatrix(
     east = [1, 0, 0];
     north = [0, 1, 0];
     up = [0, 0, 1];
-    if (viewport.projection === 'simple') {
+    if (viewport.projection === 'cartesian') {
       origin = [longitude, latitude, altitude * units];
     } else {
       const [x, y] = lngLatToWorld([longitude, Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, latitude))]);

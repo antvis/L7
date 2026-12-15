@@ -17,15 +17,18 @@
 
 代码中的 `map` 来自[快速开始](/documentation/quickstart/)。`/example-data/` 文件可从[示例站](/examples/)获取，`/tiles/` 模板换成实际服务。加载后可用 [`fitBounds`](/api/map/#fitbounds) 或 [`setCenter`](/api/map/#setcenter) 对准数据。
 
-### 安装可选文件 Loader
+### 按需启用文件解析器
 
-COG、DEM COG、模型和点云的文件解析器不包含在 L7 主入口和独立 UMD 中。npm 项目的 `data` 使用文件 URL 时，需要安装对应的可选 peer dependency，并在添加图层前导入一次注册入口。直接使用 UMD 时可改为传入已解码或内存数据，这些输入不需要额外依赖。
+L7 将 `geotiff` 和 `@loaders.gl/*` 等专用解析器与图层渲染分开。主入口 `@antv/l7` 和独立 UMD（`l7.min.js`）都不内置这些依赖，避免只绘制 GeoJSON 或瓦片的应用也下载用不到的解析代码。
 
-| 文件 URL | 安装依赖 | 应用入口导入 |
-| --- | --- | --- |
-| COG、DEM COG | `npm install geotiff` | `import '@antv/l7/loaders/cog';` |
-| glTF、GLB | `npm install @loaders.gl/core @loaders.gl/gltf` | `import '@antv/l7/loaders/model';` |
-| PLY、LAS、LAZ | `npm install @loaders.gl/core @loaders.gl/las @loaders.gl/ply` | `import '@antv/l7/loaders/point-cloud';` |
+下表中的图层**只在 `data` 传入对应文件 URL 时**需要注册解析器，传入已解码数据则不需要。使用模块入口时，添加图层前导入对应的解析器入口一次。通过 `<script>` 使用 UMD 时，先加载 `l7.min.js`，再加载所需的解析器文件，最后添加图层。UMD 文件均位于 `@antv/l7` npm 包的 `dist/` 目录，请使用同一版本的文件。
+
+| 图层 `type` | 需要解析器的 `data` | 模块入口导入 | UMD 解析器文件 |
+| --- | --- | --- | --- |
+| [`cog`](/api/layer-types/#cog) | COG 影像 URL | `import '@antv/l7/loaders/cog';` | `l7-loaders-cog.min.js` |
+| [`terrain`](/api/layer-types/#terrain) | DEM COG URL | `import '@antv/l7/loaders/cog';` | `l7-loaders-cog.min.js` |
+| [`model`](/api/layer-types/#model) | glTF / GLB URL | `import '@antv/l7/loaders/model';` | `l7-loaders-model.min.js` |
+| [`point-cloud`](/api/layer-types/#point-cloud) | PLY / LAS / LAZ URL | `import '@antv/l7/loaders/point-cloud';` | `l7-loaders-point-cloud.min.js` |
 
 ### GeoJSON
 

@@ -14,7 +14,7 @@ map.setCamera({ bearing: 20, pitch: 35 });
 console.log(map.getCamera());
 ```
 
-`setCamera` 只修改提供的字段。`getCamera()` 返回 `longitude`、`latitude`、`zoom`、`bearing` 和 `pitch`，后两个角度用度表示。使用 `simple` 时，`longitude` 和 `latitude` 分别表示 X 和 Y。
+`setCamera` 只修改提供的字段。`getCamera()` 返回 `longitude`、`latitude`、`zoom`、`bearing` 和 `pitch`，后两个角度用度表示。使用 `cartesian` 时，`longitude` 和 `latitude` 分别表示 X 和 Y。
 
 要自动框住一片区域，传入西南角和东北角。下面的 `padding` 是每条边留出的 CSS 像素。此操作会重新计算中心和缩放，将旋转、俯仰设为 `0`。
 

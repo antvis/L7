@@ -24,9 +24,13 @@ function mercatorClip(viewport: RenderViewport, position: Point, elevation: numb
 /** 与 projectPosition / projectOffset 共享同一视口、局部米制偏移和混合投影。 */
 export function meshVertexClip(viewport: RenderViewport, position: Point, elevation: number, east = 0, north = 0): ClipPosition {
   if (!(viewport instanceof GlobeViewport)) {
-    return viewport.projection === 'simple'
-      ? toClip(viewport.viewProjectionMatrix, position[0] + east, position[1] + north, elevation)
-      : mercatorClip(viewport, position, elevation, east, north);
+    if (viewport.projection === 'cartesian') {
+      const units = viewport.unitsPerMeter;
+      return toClip(viewport.viewProjectionMatrix,
+        position[0] + east * units, position[1] + north * units, elevation * units,
+      );
+    }
+    return mercatorClip(viewport, position, elevation, east, north);
   }
   const [x, y, z] = globePosition(position);
   const longitude = position[0] * Math.PI / 180;

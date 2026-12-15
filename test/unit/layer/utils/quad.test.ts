@@ -49,6 +49,6 @@ describe('boundsToCoordinates', () => {
   });
 
   it.each(Object.keys(corners))('拒绝无效的 %s 坐标', (corner) => {
-    expect(() => boundsToCoordinates({ ...corners, [corner]: [0] })).toThrow('有限经纬度');
+    expect(() => boundsToCoordinates({ ...corners, [corner]: [0] })).toThrow('有限坐标');
   });
 });

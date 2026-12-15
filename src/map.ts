@@ -48,7 +48,7 @@ import { cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapC
 
 export interface MapViewState {
   readonly camera: Readonly<CameraState>;
-  readonly projection: GeographicProjection | 'simple';
+  readonly projection: GeographicProjection | 'cartesian';
   /** CSS pixels. */
   readonly width: number;
   readonly height: number;
@@ -64,7 +64,7 @@ export interface MapOptions {
   /**
    * 底图。推荐工厂形态：L7 把容器递给实例化过程，SDK 加载/密钥仪式全在用户侧，
    * 不同 SDK 的构造方法留在工厂内。
-   * 亦接受已挂载的实例、CameraProvider 或 none / simple / globe 内置视图。
+   * 亦接受已挂载的实例、CameraProvider 或 none / cartesian / globe 内置视图。
    */
   map?: MapInput;
 }
@@ -223,13 +223,13 @@ export class Map {
     return true;
   }
 
-  /** 相机方法在 ready 完成后可用。simple 将 longitude / latitude 用作平面 X / Y。 */
+  /** 相机方法在 ready 完成后可用。平面视图将 longitude / latitude 用作 X / Y，也可用 getCenter / setCenter。 */
   getCamera(): CameraState {
     if (!this.provider) throw new Error('[l7] 相机尚不可用，请等待 map.ready');
     return this.provider.getCameraState();
   }
 
-  getProjection(): GeographicProjection | 'simple' {
+  getProjection(): GeographicProjection | 'cartesian' {
     if (!this.viewport) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
     return this.viewport.projection ?? 'mercator';
   }

@@ -7,12 +7,12 @@ The `map` option of `Map` controls how coordinates are projected, how the view m
 | `map` input | Use it for | Coordinates |
 | --- | --- | --- |
 | `{ type: 'none' }`, or omit `map` | Plot geographic data or display only your own layers | `[longitude, latitude]` in a Web Mercator view |
-| `{ type: 'simple' }` | Draw floor plans, exhibits, and other local data | `[x, y]`, with X pointing right and Y up |
+| `{ type: 'cartesian' }` | Draw floor plans, exhibits, and other local data | `[x, y]`, with X pointing right and Y up |
 | `{ type: 'globe' }` | Show intercontinental routes or worldwide distributions | `[longitude, latitude]` projected onto a sphere |
 | Basemap factory or existing instance | Overlay data on a street, imagery, or terrain basemap | Follows the SDK’s coordinate conventions |
 | Custom `CameraProvider` | Synchronize L7 with an existing camera | Set by the provider, with Web Mercator as the default |
 
-The three built-in views accept `center`, `zoom`, `bearing`, and `pitch` and support panning and wheel zoom. The default center is `[0, 0]`. The default zoom is `3` for `none` and `0` for `simple` and `globe`.
+The three built-in views accept `center`, `zoom`, `bearing`, and `pitch` and support panning and wheel zoom. The default center is `[0, 0]`. The default zoom is `3` for `none` and `0` for `cartesian` and `globe`.
 
 ## Set a background without a basemap
 
@@ -29,14 +29,18 @@ import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'simple' },
+  map: { type: 'cartesian', maxBounds: [[0, 0], [600, 400]], metersPerUnit: 0.02 },
 });
 
 await map.ready;
 map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
 ```
 
-Put your room outlines in [GeoJSON polygons](/documentation/data/) using the same planar coordinates. With `simple` at `zoom: 0`, one coordinate unit corresponds to one CSS pixel. If your image coordinates increase downwards, flip Y first, for example with `y = imageHeight - y`.
+Use `[x, y]` for [GeoJSON overlays](/documentation/data/). At `zoom: 0` one world unit is one CSS pixel, and each zoom step doubles the scale. Negative zoom levels let you fit larger plans.
+
+Use a `bitmap` layer with `bounds: [minX, minY, maxX, maxY]` to place a floor plan image. Its dimensions in pixels and its world bounds are independent. To align top-left-origin image annotations `[u, v]` with the image, map them to `[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]`. Pass the plan extent to `fitBounds` to frame it. Use `maxBounds` to limit where the camera center can move.
+
+Omit `metersPerUnit` for arbitrary local units. Set it to a positive number to enable the physical scale bar and convert metre-based layer heights and offsets to world units. To migrate V2 SIMPLE data, pass the original XY coordinates directly and use `fitBounds` to restore the framing. Geographic XYZ, MVT and DEM tile grids require a geographic view.
 
 ## Keep a fixed longitude range
 

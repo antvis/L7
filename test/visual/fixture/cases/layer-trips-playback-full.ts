@@ -4,7 +4,7 @@ export function createCase(): VisualCase {
   const camera = { center: [0, 0] as [number, number], zoom: 0.24, bearing: -12 };
   return {
     camera,
-    map: { ...camera, type: 'simple' },
+    map: { ...camera, type: 'cartesian' },
     layers: [],
     async afterAdd(map) {
       const realNow = performance.now;

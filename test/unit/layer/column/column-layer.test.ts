@@ -1,7 +1,7 @@
 import { Model } from '@luma.gl/engine';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { describe, expect, it, vi } from 'vitest';
-import { GlobeViewport, SimpleViewport, WebMercatorViewport } from '../../../../src/engine';
+import { GlobeViewport, CartesianViewport, WebMercatorViewport } from '../../../../src/engine';
 import { ColumnLayer } from '../../../../src/layer/column';
 import { tableFromGeoJSON } from '../../../../src/source';
 
@@ -31,12 +31,12 @@ describe('ColumnLayer', () => {
 
   it('按投影后的实际柱体拾取，跳过背面和柱体外的像素', () => {
     const layer = new ColumnLayer(data, { radius: { field: 'radius' } });
-    const simple = new SimpleViewport(camera, 400, 300, 1);
+    const cartesian = new CartesianViewport(camera, 400, 300, 1, 2);
     const mercator = new WebMercatorViewport(camera, 400, 300);
     const zoomed = new WebMercatorViewport({ ...camera, zoom: 15 }, 400, 300);
 
-    expect(layer.pick(simple.project([195, 39]), simple)).toBe(0);
-    expect(layer.pick(simple.project([197, 39]), simple)).toBeNull();
+    expect(layer.pick(cartesian.project([155, 39]), cartesian)).toBe(0);
+    expect(layer.pick(cartesian.project([157, 39]), cartesian)).toBeNull();
     const [x, y] = mercator.project([116, 39]);
     expect(layer.pick([x, y], mercator)).toBe(0);
     expect(layer.pick([x + 2.5, y], mercator)).toBeNull();
@@ -49,7 +49,7 @@ describe('ColumnLayer', () => {
 
   it('仅在构建成功后绘制，销毁后不再提交模型', () => {
     const device = new NullDevice({});
-    const viewport = new SimpleViewport(camera, 400, 300, 1);
+    const viewport = new CartesianViewport(camera, 400, 300, 1);
     const context = { device, viewport, invalidate: () => {} };
     const pass = device.beginRenderPass({});
     const draw = vi.spyOn(Model.prototype, 'draw');

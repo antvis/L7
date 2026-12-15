@@ -39,7 +39,7 @@ export function cameraForBounds(
 ): CameraState {
   const width = viewport.width / viewport.dpr;
   const height = viewport.height / viewport.dpr;
-  if (viewport.projection !== 'simple' && east < west) east += 360;
+  if (viewport.projection !== 'cartesian' && east < west) east += 360;
 
   if (!viewport.projection) {
     const result = new MathViewport({ width, height })

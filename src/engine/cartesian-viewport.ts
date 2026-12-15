@@ -3,15 +3,22 @@ import type { CameraState, RenderViewport } from './camera';
 import { projectToPixels, unprojectFromPixels } from '../utils/viewport';
 
 /** 局部平面坐标，X 向右，Y 向上，zoom 0 时一个单位为一个 CSS 像素。 */
-export class SimpleViewport implements RenderViewport {
-  readonly projection = 'simple';
+export class CartesianViewport implements RenderViewport {
+  readonly projection = 'cartesian';
   readonly zoom: number;
-  readonly unitsPerMeter = 1;
+  readonly unitsPerMeter: number;
   readonly centerWorld: number[];
   readonly viewProjectionMatrix: Matrix4;
   private readonly inverse: Matrix4;
 
-  constructor(camera: CameraState, readonly width: number, readonly height: number, readonly dpr: number) {
+  constructor(
+    camera: CameraState,
+    readonly width: number,
+    readonly height: number,
+    readonly dpr: number,
+    readonly metersPerUnit?: number,
+  ) {
+    this.unitsPerMeter = 1 / (metersPerUnit ?? 1);
     this.zoom = camera.zoom;
     this.centerWorld = [camera.longitude, camera.latitude, 0];
     const scale = 2 ** camera.zoom * dpr;
@@ -24,7 +31,7 @@ export class SimpleViewport implements RenderViewport {
   }
 
   project(coordinates: [number, number], elevation = 0): [number, number] {
-    return projectToPixels(this.viewProjectionMatrix, [...coordinates, elevation], this.width, this.height);
+    return projectToPixels(this.viewProjectionMatrix, [...coordinates, elevation * this.unitsPerMeter], this.width, this.height);
   }
 
   unproject(pixel: [number, number]): [number, number] {

@@ -124,6 +124,9 @@ function fieldValue(properties: Record<string, unknown>, path: string[]): unknow
   let current: unknown = properties;
   for (const key of path) {
     if (typeof current !== 'object' || current === null) return undefined;
+    if (key === '__proto__' || !Object.prototype.hasOwnProperty.call(current, key)) {
+      return undefined;
+    }
     current = (current as Record<string, unknown>)[key];
   }
   return current;
