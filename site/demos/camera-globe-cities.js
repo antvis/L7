@@ -17,7 +17,7 @@ const map = new Map({
 await map.addLayer({
   id: 'satellite',
   type: 'raster-tile',
-  data: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+  data: 'https://gdtc.shipxy.com/tile.g?l=en&m=d&z={z}&x={x}&y={y}',
 });
 
 const states = await fetch('/example-data/us-states.geojson').then((response) => response.json());

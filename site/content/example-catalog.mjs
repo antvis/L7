@@ -39,12 +39,12 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'tianditu-image', category: 'basemap', size: [800, 480], background: '#10222a',
-    topic: { zh: '天地图', en: 'Tianditu' },
-    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
+    id: 'shipxy-image', category: 'basemap', size: [800, 480], background: '#10222a',
+    topic: { zh: '船讯网', en: 'Shipxy' },
+    attribution: '© <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网 shipxy</a>',
     copy: {
-      zh: ['天地图影像底图', '叠加影像瓦片和配套注记，查看城市与周边地貌。'],
-      en: ['Tianditu satellite basemap', 'Explore cities and their surroundings with satellite tiles and matching labels.'],
+      zh: ['船讯网海图底图', '叠加船讯网瓦片底图，查看城市散点。'],
+      en: ['Shipxy chart basemap', 'Overlay L7 city markers on Shipxy chart tiles.'],
     },
   },
   {
@@ -187,9 +187,9 @@ export const additionalExamples = [
   {
     id: 'camera-globe-cities', category: 'basemap', size: [800, 480], background: '#0a1526',
     topic: { zh: '视图与坐标', en: 'Views and coordinates' },
-    attribution: 'Imagery: Esri, Vantor, Earthstar Geographics, and the GIS User Community',
+    attribution: '© <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网 shipxy</a>',
     copy: {
-      zh: ['卫星地球上的美国州界', '浏览美国州界和城市线路，点击 ↘ 从卫星地球飞到芝加哥的平面地图。'],
+      zh: ['海图底图上的美国州界', '浏览美国州界和城市线路，点击 ↘ 从球面地图飞到芝加哥的平面地图。'],
       en: ['U.S. state boundaries on the globe', 'Explore state boundaries and the city route, or select ↘ to fly from the globe to Chicago in Mercator.'],
     },
   },

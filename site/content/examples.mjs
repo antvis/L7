@@ -122,40 +122,40 @@ export const exampleCatalog = [
   {
     id: 'terrain-relief-texture', category: 'scene', size: [800, 500], background: '#14252d',
     topic: { zh: '三维地图与地球', en: '3D maps and globes' },
-    attribution: 'Mapzen Terrain Tiles · Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community',
+    attribution: 'Mapzen Terrain Tiles · © <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网 shipxy</a>',
     data: { sources: [
       ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
-      ['Esri World Imagery', 'https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9'],
+      ['Shipxy chart tiles', 'https://www.shipxy.com/'],
     ] },
     copy: {
-      zh: ['勃朗峰三维地形与卫星影像', '在当前地图位置和缩放级别切换二维卫星影像与三维地形，观察勃朗峰的冰川、山脊和山谷。'],
-      en: ['Mont Blanc in 3D with satellite imagery', 'Switch between flat satellite imagery and 3D terrain at the current map center and zoom to explore Mont Blanc’s glaciers, ridges, and valleys.'],
+      zh: ['勃朗峰三维地形与海图底图', '在当前地图位置和缩放级别切换二维海图底图与三维地形，观察勃朗峰的冰川、山脊和山谷。'],
+      en: ['Mont Blanc in 3D with chart tiles', 'Switch between flat chart tiles and 3D terrain at the current map center and zoom to explore Mont Blanc’s glaciers, ridges, and valleys.'],
     },
   },
   {
     id: 'globe-to-city', category: 'scene', size: [800, 500], background: '#101926',
     topic: { zh: '三维地图与地球', en: '3D maps and globes' },
-    attribution: 'Mapzen Terrain Tiles · Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community',
+    attribution: 'Mapzen Terrain Tiles · © <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网 shipxy</a>',
     data: { sources: [
       ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
-      ['Esri World Imagery', 'https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9'],
+      ['Shipxy chart tiles', 'https://www.shipxy.com/'],
     ], files: ['/example-data/world-tile.png'] },
     copy: {
-      zh: ['从卫星地球飞到霞慕尼', '在独立地球和城市地图之间往返，观察卫星地形、贴地路线、空中弧线和区域叠加如何随投影平滑变化。'],
-      en: ['Fly from the globe to Chamonix', 'Fly between the satellite globe and the city map with elevation tiles, ground and aerial routes, and a valley overlay.'],
+      zh: ['从球面地图飞到霞慕尼', '在独立地球和城市地图之间往返，观察地形底图、贴地路线、空中弧线和区域叠加如何随投影平滑变化。'],
+      en: ['Fly from the globe to Chamonix', 'Fly between the globe and the city map with elevation tiles, ground and aerial routes, and a valley overlay.'],
     },
   },
   {
     id: 'hangzhou-terrain-route', category: 'scene', size: [800, 500], background: '#14251e',
     topic: { zh: '三维地图与地球', en: '3D maps and globes' },
-    attribution: 'Mapzen Terrain Tiles · Imagery © Esri, Vantor, Earthstar Geographics, and the GIS User Community',
+    attribution: 'Mapzen Terrain Tiles · © <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网 shipxy</a>',
     data: { sources: [
       ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
-      ['Esri World Imagery', 'https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9'],
+      ['Shipxy chart tiles', 'https://www.shipxy.com/'],
     ], files: ['/example-data/hangzhou-terrain-route.geojson'] },
     copy: {
-      zh: ['三堤十里琅珰九溪路 · 3D 路书', '在三维地形与卫星影像中播放杭州步行轨迹。进度按 KML 路线的累计距离推进。'],
-      en: ['Three Causeways to Jiuxi', 'Replay the Hangzhou walking route on 3D terrain with satellite imagery. Playback follows cumulative distance along the KML route.'],
+      zh: ['三堤十里琅珰九溪路 · 3D 路书', '在三维地形与海图底图中播放杭州步行轨迹。进度按 KML 路线的累计距离推进。'],
+      en: ['Three Causeways to Jiuxi', 'Replay the Hangzhou walking route on 3D terrain with chart tiles. Playback follows cumulative distance along the KML route.'],
     },
   },
   {
