@@ -400,7 +400,7 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'model-shanghai-lujiazui', category: 'data', size: [800, 480], background: '#0d1522',
+    id: 'model-shanghai-lujiazui', category: 'data', size: [800, 480], background: '#0d1522', requiresSameOrigin: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
       zh: ['陆家嘴城市模型', '将上海陆家嘴沙盒模型对齐到真实坐标，叠加在暗色底图上。'],
@@ -565,6 +565,48 @@ export const additionalExamples = [
     copy: {
       zh: ['震级加权的密度', '加权计算地震热力图，突出强震集中区。'],
       en: ['Magnitude-weighted earthquakes', 'Weight the earthquake heatmap by magnitude to emphasize strong-event concentrations.'],
+    },
+  },
+  {
+    id: 'heatmap-basic', category: 'layer', size: [800, 480], background: '#0a1226',
+    topic: { zh: '聚合', en: 'Aggregation' },
+    data: {
+      sources: [
+        ['USGS earthquake catalog', 'https://earthquake.usgs.gov/earthquakes/search/'],
+      ],
+      files: ['/example-data/earthquakes.geojson'],
+    },
+    copy: {
+      zh: ['全球地震热力图', '以震级为权重的平滑渐变热力图，铺在球面上观察地震活跃带。'],
+      en: ['Global earthquake heatmap', 'A smooth gradient heatmap weighted by magnitude, draped on the globe to reveal seismic belts.'],
+    },
+  },
+  {
+    id: 'heatmap-grid-3d', category: 'layer', size: [800, 480], background: '#0a1020',
+    topic: { zh: '聚合', en: 'Aggregation' },
+    data: {
+      sources: [
+        ['NYC taxi trip tracks', 'https://www1.nyc.gov/site/tlc/about/tlc-trip-record-data.page'],
+      ],
+      files: ['/example-data/nyc-trips.geojson'],
+    },
+    copy: {
+      zh: ['网格 3D 热力图', '把纽约出租车轨迹聚合到方格中，颜色和柱高都随数量变化。'],
+      en: ['Grid 3D heatmap', 'Bin NYC taxi tracks into square cells where color and column height both follow the count.'],
+    },
+  },
+  {
+    id: 'heatmap-hexagon', category: 'layer', size: [800, 480], background: '#0d1224',
+    topic: { zh: '聚合', en: 'Aggregation' },
+    data: {
+      sources: [
+        ['USGS earthquake catalog', 'https://earthquake.usgs.gov/earthquakes/search/'],
+      ],
+      files: ['/example-data/earthquakes.geojson'],
+    },
+    copy: {
+      zh: ['蜂窝 3D 热力图', '全球地震按六边形聚合，颜色与高度同时表达各格的事件数量。'],
+      en: ['Hexagon 3D heatmap', 'Aggregate global earthquakes into hexagons where color and height both encode event counts.'],
     },
   },
   {
