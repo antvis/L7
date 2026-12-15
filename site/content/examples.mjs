@@ -23,52 +23,56 @@ export const exampleCategories = /** @type {const} */ (['scene', 'basemap', 'dat
 const naturalEarth = ['Natural Earth', 'https://www.naturalearthdata.com/downloads/'];
 /** @type {[string, string]} */
 const openFreeMap = ['OpenFreeMap', 'https://openfreemap.org/'];
-/** @type {[string, string][]} */
-const amapDistrictSources = [
-  ['AMap JS API · DistrictLayer', 'https://lbs.amap.com/api/jsapi-v2/documentation#districtlayer'],
-  ['AMap Service Terms', 'https://lbs.amap.com/home/terms/'],
-];
+/** @type {[string, string]} */
+const tiandituDistrictSource = ['天地图 · Tianditu', 'https://cloudcenter.tianditu.gov.cn/administrativeDivision/'];
+/** @type {Record<'province' | 'city' | 'county', [string, string]>} */
+const tiandituDistrictFiles = {
+  province: ['Province GeoJSON', 'https://jsdelivr.topthink.com/npm/@lzxue/l7-tianditu-data@0.2.0/provinces.json'],
+  city: ['Zhejiang city GeoJSON', 'https://jsdelivr.topthink.com/npm/@lzxue/l7-tianditu-data@0.2.0/provinces/330000/cities.json'],
+  county: ['Hangzhou county GeoJSON', 'https://jsdelivr.topthink.com/npm/@lzxue/l7-tianditu-data@0.2.0/cities/330100/counties.json'],
+};
+const tiandituAttribution = '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>';
 
 /** @type {Example[]} */
 export const exampleCatalog = [
   {
     id: 'scene-administrative-divisions', category: 'scene', size: [960, 596], background: '#f0eff7',
-    requiresAMap: true,
+    attribution: tiandituAttribution,
     topic: { zh: '行政地图', en: 'Administrative maps' },
-    data: { sources: amapDistrictSources },
+    data: { sources: [tiandituDistrictSource, tiandituDistrictFiles.province] },
     copy: {
-      zh: ['全国行政区划地图', '在高德底图上按省级行政区着色，查看中国各省级行政区的边界。'],
-      en: ['China administrative divisions', 'View the boundaries of China’s provincial-level divisions, colored on the AMap basemap.'],
+      zh: ['全国行政区划地图', '使用天地图数据按省级行政区着色，并绘制行政边界。'],
+      en: ['China administrative divisions', 'Explore China’s provincial-level divisions and boundary lines using Tianditu GeoJSON.'],
     },
   },
   {
     id: 'scene-zhejiang-province', category: 'scene', size: [960, 639], background: '#f0eff7',
-    requiresAMap: true,
+    attribution: tiandituAttribution,
     topic: { zh: '行政地图', en: 'Administrative maps' },
-    data: { sources: amapDistrictSources },
+    data: { sources: [tiandituDistrictSource, tiandituDistrictFiles.city] },
     copy: {
-      zh: ['浙江省行政地图', '在高德街道底图上按地级市着色，查看全省各市的行政边界。'],
-      en: ['Zhejiang administrative map', 'Distinguish Zhejiang’s prefecture-level cities on the AMap street basemap.'],
+      zh: ['浙江省行政地图', '使用天地图数据查看浙江省各地级市的行政边界。'],
+      en: ['Zhejiang administrative map', 'Explore Zhejiang’s prefecture-level city boundaries using Tianditu GeoJSON.'],
     },
   },
   {
     id: 'scene-hangzhou-districts', category: 'scene', size: [960, 639], background: '#eef4f8',
-    requiresAMap: true,
+    attribution: tiandituAttribution,
     topic: { zh: '行政地图', en: 'Administrative maps' },
-    data: { sources: amapDistrictSources },
+    data: { sources: [tiandituDistrictSource, tiandituDistrictFiles.county] },
     copy: {
-      zh: ['杭州市区县地图', '在完整底图上区分杭州的市辖区、县和县级市。'],
-      en: ['Hangzhou’s county-level divisions', 'Explore Hangzhou’s districts, counties and county-level city on the AMap street basemap.'],
+      zh: ['杭州市区县地图', '使用天地图数据区分杭州的市辖区、县和县级市。'],
+      en: ['Hangzhou’s county-level divisions', 'Explore Hangzhou’s districts, counties, and county-level city using Tianditu GeoJSON.'],
     },
   },
   {
     id: 'scene-xihu-district', category: 'scene', size: [960, 639], background: '#edf4f2',
-    requiresAMap: true,
+    attribution: tiandituAttribution,
     topic: { zh: '行政地图', en: 'Administrative maps' },
-    data: { sources: amapDistrictSources },
+    data: { sources: [tiandituDistrictSource, tiandituDistrictFiles.county] },
     copy: {
-      zh: ['杭州市西湖区地图', '高亮西湖区行政范围，同时保留周边道路、水系与地名。'],
-      en: ['Xihu District, Hangzhou', 'Highlight Xihu District in the context of surrounding streets, waterways and place names.'],
+      zh: ['杭州市西湖区地图', '使用天地图数据高亮西湖区及周边区县边界。'],
+      en: ['Xihu District, Hangzhou', 'Highlight Xihu District alongside neighboring boundaries using Tianditu GeoJSON.'],
     },
   },
   {
@@ -83,8 +87,8 @@ export const exampleCatalog = [
       files: ['/example-data/us-states.geojson'],
     },
     copy: {
-      zh: ['美国本土州界', '按美国人口普查局的四大区域着色，点击查看美国本土 48 州和华盛顿特区。'],
-      en: ['State boundaries in the contiguous US', 'Explore the 48 contiguous states and Washington, DC, colored by the four US Census regions. Select a state to see its name and region.'],
+      zh: ['美国本土州界', '按美国人口普查局的四大区域着色。悬停查看名称和区域，点击高亮州界，点击空白处取消选中。'],
+      en: ['State boundaries in the contiguous US', 'Explore the 48 contiguous states and Washington, DC, colored by US Census region. Hover for details, click to highlight, and click empty space to clear the selection.'],
     },
   },
   {

@@ -28,4 +28,4 @@ await map.addLayer({ id: 'places', type: 'point', data: points, radius: 5 });
 
 Check container dimensions and the coordinate system first, then compare layer colors, sizes, and opacity. Use `zIndex` to stack layers. Layers with the same value follow their add order. Call `map.destroy()` when the UI component unmounts and manage external basemap instances in your application.
 
-Check the [API reference](/api/) and [layer options](/api/layers/) against the methods and configuration your project uses, especially legends, DOM markers, and map event subscriptions.
+Check the [API reference](/api/) and [layer options](/api/layers/) against the methods and configuration your project uses, especially legends and map event subscriptions.

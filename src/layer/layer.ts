@@ -21,6 +21,10 @@ export interface PickInfo {
   /** 画布物理像素坐标 */
   x: number;
   y: number;
+  /** 相对地图容器左上角的 CSS 像素坐标。 */
+  pixel: [number, number];
+  /** 指针与地图平面或球面的交点，未相交时为 null。 */
+  coordinate: [number, number] | null;
   /** 命中要素的非几何属性 */
   properties: Record<string, unknown> | null;
 }
@@ -70,6 +74,8 @@ export interface MeshPick {
   depth: number;
 }
 
+export type FeatureHighlight = Pick<FeatureState, 'fill' | 'stroke'>;
+
 /** @deprecated 使用 BaseLayerOptions 或 PickableLayerOptions。 */
 export type CommonLayerOptions = PickableLayerOptions;
 
@@ -109,8 +115,12 @@ export interface Layer {
    * 聚合图层返回单元格统计；默认从 data 行取非几何属性。
    */
   getFeatureProperties?(index: number): Record<string, unknown> | null;
-  getFeatureId?(index: number): FeatureId;
+  getFeatureId?(index: number): FeatureId | undefined;
+  /** 判断是否存在显式 ID，供数据替换时恢复选中状态。 */
+  hasStableFeatureId?(id: FeatureId): boolean;
   /** 按 ID 替换状态；null 清除覆盖。 */
   setFeatureStates?(updates: ReadonlyMap<FeatureId, FeatureState | null>): void;
+  /** 引擎生成的悬停或选中样式，独立于应用设置的要素状态。 */
+  setFeatureHighlights?(updates: ReadonlyMap<FeatureId, FeatureHighlight | null>): void;
   destroy(): void;
 }

@@ -20,7 +20,7 @@ import {
   type ColorValue,
 } from '../utils';
 import { getProperties } from '../../utils';
-import { pickNearest } from '../point/pick';
+import { pickPoint } from '../point/pick';
 import { ResourceTracker } from '../utils/resource-tracker';
 
 // supercluster 簇/叶子特征的最小读取面
@@ -120,7 +120,7 @@ export class ClusterLayer implements Layer {
   }
 
   pick(pixel: [number, number], viewport: Viewport): number | null {
-    return pickNearest(this.positions, pixel, viewport, this.sizes);
+    return pickPoint(this.positions, pixel, viewport, this.sizes);
   }
 
   getFeatureProperties(index: number): Record<string, unknown> | null {
