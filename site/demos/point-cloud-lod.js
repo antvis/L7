@@ -22,7 +22,7 @@ const map = new Map({
 await map.addLayer({
   id: 'point-cloud',
   type: 'point-cloud',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/alps-cloud.ply',
+  data: 'https://mdn.alipayobjects.com/afts/file/jdYHRrJadRIAAAAARTAAAAgAetugAQFr',
   coordinates: [6.85547, 45.82826],
   pointDiameter: 3.8,
   lod: true,

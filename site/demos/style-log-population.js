@@ -19,7 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'point',
   type: 'point',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/cities.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   radius: {
     field: 'population',
     scale: { type: 'log', domain: [100_000, 30_000_000], range: [2, 14], clamp: true },

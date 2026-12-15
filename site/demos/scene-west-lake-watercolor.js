@@ -45,7 +45,7 @@ fitLake();
 
 await map.addLayer({
   id: 'watercolor', type: 'bitmap',
-  image: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/west-lake-watercolor.jpg',
+  image: 'https://mdn.alipayobjects.com/afts/file/sCyFR5cNticAAAAAf3AAAAgAetugAQFr',
   bounds,
 });
 

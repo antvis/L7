@@ -21,7 +21,7 @@ const map = new Map({
 await map.addLayer({
   id: 'rivers',
   type: 'line',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/rivers.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr',
   stroke: '#237eac',
   strokeWidth: 2.4,
 });
@@ -29,7 +29,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'lakes',
   type: 'polygon',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/lakes.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/xIEoQJfoxOsAAAAAgNAAAAgAetugAQFr',
   fill: '#58a5c7',
 });
 

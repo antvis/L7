@@ -21,7 +21,7 @@ describe('Hangzhou terrain roadbook', () => {
       route.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: png }));
     await page.route('https://gdtc.shipxy.com/**', (route) =>
       route.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: png }));
-    await page.route('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/**/hangzhou-terrain-route.geojson', (route) =>
+    await page.route('https://mdn.alipayobjects.com/afts/file/evGdTqmehRcAAAAAQBAAAAgAetugAQFr', (route) =>
       route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: routeData }));
     await page.route(baseUrl + '/roadbook', (route) =>
       route.fulfill({ contentType: 'text/html', body: '<div id="map" style="width:640px;height:480px"></div><script type="module">' + source + '</script>' }));

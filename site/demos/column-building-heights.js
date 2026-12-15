@@ -3,7 +3,7 @@ import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from deck.gl ColumnLayer: https://deck.gl/docs/api-reference/layers/column-layer
 
-const rows = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/nyc-building-centers.json').then((response) =>
+const rows = await fetch('https://mdn.alipayobjects.com/afts/file/EzVlSqBT30sAAAAAZ6AAAAgAetugAQFr').then((response) =>
   response.json(),
 );
 const features = rows.map(({ longitude, latitude, height }) => ({

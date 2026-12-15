@@ -1,7 +1,7 @@
 import { Map } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
-const terrain = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/alps-dem.json').then((response) => response.json());
+const terrain = await fetch('https://mdn.alipayobjects.com/afts/file/UxveT5vUDxwAAAAAQbAAAAgAetugAQFr').then((response) => response.json());
 
 const map = new Map({
   container: 'map',

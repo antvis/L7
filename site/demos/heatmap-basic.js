@@ -8,7 +8,7 @@ const map = new Map({
 await map.addLayer({
   id: 'heatmap-basic',
   type: 'heatmap',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/earthquakes.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
   weight: { field: 'magnitude', scale: { type: 'linear', domain: [2.5, 7.4], range: [0.2, 1], clamp: true } },
   radiusPixels: 30,
   intensity: 0.12,

@@ -15,7 +15,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'cities',
   type: 'point',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/cities.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   radius: 5,
   fill: '#86d3bb',
 });

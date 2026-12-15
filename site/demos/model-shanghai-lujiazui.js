@@ -28,7 +28,7 @@ const map = new Map({
 await map.addLayer({
   id: 'shanghai-lujiazui',
   type: 'model',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/shanghai-lujiazui.glb',
+  data: 'https://mdn.alipayobjects.com/afts/file/JHl2RIDpDecAAAAAgEAAAAgAetugAQFr',
   coordinates: [121.53191, 31.22888],
   scale: 1925,
   rotation: [0, 21.64, 0],

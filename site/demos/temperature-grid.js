@@ -4,7 +4,7 @@ import { Map } from '@antv/l7';
 // (current conditions). Each cell is a filled polygon colored by its
 // temperature, ramping from deep blue through green to dark red.
 
-const data = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/temperature-grid.geojson').then((response) => response.json());
+const data = await fetch('https://mdn.alipayobjects.com/afts/file/U-JuSasVmSgAAAAAgCAAAAgAetugAQFr').then((response) => response.json());
 
 const map = new Map({
   container: 'map',
