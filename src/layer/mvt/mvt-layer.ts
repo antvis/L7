@@ -1,8 +1,8 @@
 import type { RenderPass } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
-import { tableFromGeoJSON, TileSource, type DataTable, type TileLoader } from '../../source';
+import { tableFromGeoJSON, TileSource, type DataTable, type FeatureId, type TileLoader } from '../../source';
 import { getProperties } from '../../utils';
-import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
+import type { FeatureHighlight, FeatureState, Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import { LineLayer } from '../line';
 import { PointLayer } from '../point';
 import { PolygonLayer } from '../polygon';
@@ -33,6 +33,8 @@ export interface MvtOptions extends PickableLayerOptions {
   data: string | TileLoader<ArrayBuffer | Uint8Array>;
   /** 只渲染指定 source-layer；默认渲染全部。 */
   sourceLayer?: string | string[];
+  /** 用属性字段作为稳定 ID，或按 source-layer 指定字段。默认使用瓦片要素 ID。 */
+  promoteId?: string | Record<string, string>;
   minTileZoom?: number;
   maxTileZoom?: number;
   maxCacheSize?: number;
@@ -41,6 +43,8 @@ export interface MvtOptions extends PickableLayerOptions {
   lineStrokeWidth?: AccessorValue<number>;
   lineStroke?: AccessorValue<ColorValue>;
   polygonFill?: AccessorValue<ColorValue>;
+  polygonStroke?: AccessorValue<ColorValue>;
+  polygonStrokeWidth?: AccessorValue<number>;
 }
 
 /** MVT 矢量瓦片图层：解码后按点/线/面复用现有渲染实现。 */
@@ -60,6 +64,8 @@ export class MvtLayer implements Layer {
   private readonly tileChildren = new Map<string, ChildLayer[]>();
   private displayed: Tile[] = [];
   private readonly batchStyles: boolean;
+  private readonly featureStates = new Map<FeatureId, FeatureState>();
+  private readonly featureHighlights = new Map<FeatureId, FeatureHighlight>();
   private context: LayerContext | null = null;
   private lastKey = '';
 
@@ -78,7 +84,8 @@ export class MvtLayer implements Layer {
     this.minZoom = options.minTileZoom ?? 0;
     this.maxZoom = options.maxTileZoom ?? 20;
     this.options = options;
-    const styles = [options.pointRadius, options.pointFill, options.lineStrokeWidth, options.lineStroke, options.polygonFill];
+    const styles = [options.pointRadius, options.pointFill, options.lineStrokeWidth, options.lineStroke,
+      options.polygonFill, options.polygonStroke, options.polygonStrokeWidth];
     this.batchStyles = styles.some((style) =>
       typeof style === 'function' || (typeof style === 'object' && 'field' in style),
     );
@@ -131,8 +138,44 @@ export class MvtLayer implements Layer {
     return null;
   }
 
+  getFeatureId(index: number): FeatureId | undefined {
+    const child = this.children.find(({ offset, data }) => index >= offset && index < offset + data.length);
+    return child?.data.featureIds?.[index - child.offset];
+  }
+
+  setFeatureStates(updates: ReadonlyMap<FeatureId, FeatureState | null>): void {
+    this.setStates(updates, false);
+  }
+
+  setFeatureHighlights(updates: ReadonlyMap<FeatureId, FeatureHighlight | null>): void {
+    this.setStates(updates, true);
+  }
+
+  private setStates(updates: ReadonlyMap<FeatureId, FeatureState | null>, highlight: boolean): void {
+    // 瓦片要素 ID 带 source-layer 前缀，数字行号只在子图层内部使用。
+    const states = highlight ? this.featureHighlights : this.featureStates;
+    const changed = new Map<FeatureId, FeatureState | null>();
+    for (const [id, state] of updates) {
+      if (typeof id !== 'string') continue;
+      const copy = state && {
+        ...state,
+        fill: Array.isArray(state.fill) ? [...state.fill] as typeof state.fill : state.fill,
+        stroke: Array.isArray(state.stroke) ? [...state.stroke] as typeof state.stroke : state.stroke,
+      };
+      if (copy) states.set(id, copy);
+      else states.delete(id);
+      changed.set(id, copy);
+    }
+    for (const { layer } of this.children) {
+      if (highlight) layer.setFeatureHighlights(changed);
+      else layer.setFeatureStates(changed);
+    }
+  }
+
   destroy(): void {
     this.source.clear();
+    this.featureStates.clear();
+    this.featureHighlights.clear();
     for (const child of this.children) child.layer.destroy();
     this.children = [];
     this.tileChildren.clear();
@@ -155,7 +198,7 @@ export class MvtLayer implements Layer {
     }
     signal.throwIfAborted();
     if (bytes === null) return { points: [], lines: [], polygons: [] };
-    return decodeMvtTile(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes), tile, this.sourceLayers);
+    return decodeMvtTile(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes), tile, this.sourceLayers, this.options.promoteId);
   }
 
   private selectTiles(tiles: Tile[]): Tile[] {
@@ -232,6 +275,7 @@ export class MvtLayer implements Layer {
       const data = tableFromGeoJSON({ type: 'FeatureCollection', features: polygons });
       const layer = new PolygonLayer(data, {
         ...options, id: `${id}-polygons`, fill: this.options.polygonFill ?? '#6f8faf',
+        stroke: this.options.polygonStroke, strokeWidth: this.options.polygonStrokeWidth,
       });
       children.push({ layer, data, offset: 0, order: 0 });
     }
@@ -252,7 +296,11 @@ export class MvtLayer implements Layer {
       children.push({ layer, data, offset: 0, order: 2 });
     }
     try {
-      for (const child of children) child.layer.build(context);
+      for (const { layer } of children) {
+        layer.setFeatureStates(this.featureStates);
+        layer.setFeatureHighlights(this.featureHighlights);
+        layer.build(context);
+      }
     } catch (error) {
       for (const child of children) child.layer.destroy();
       throw error;

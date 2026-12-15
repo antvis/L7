@@ -94,6 +94,7 @@ await map.addComponent({
 | `coordinates` | 必填，`[经度, 纬度]`，平面视图中为 `[x, y]`。 |
 | `content` | 必填，纯文本字符串或 `HTMLElement`。 |
 | `closeButton` | 默认 `true`。关闭时将 `visible` 设为 `false`。 |
+| `interactive` | 是否接收指针事件，默认 `true`。 |
 
 ```typescript
 await map.addComponent({

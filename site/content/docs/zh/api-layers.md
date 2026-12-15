@@ -10,6 +10,7 @@
 | [`getLayer`](#getlayer) | 按 ID 查找图层 |
 | [`updateLayer`](#updatelayer) | 更新图层配置 |
 | [`setData`](#setdata) | 替换图层数据 |
+| [`addFeatureInteraction`](#addfeatureinteraction) | 绑定悬停提示或单选样式 |
 | [`setFeatureStates`](#setfeaturestates) | 批量覆盖要素的颜色或可见性 |
 | [`removeLayer`](#removelayer) | 移除图层 |
 | [`pick`](#pick) | 按画布像素拾取 |
@@ -54,11 +55,19 @@ const layer = await map.updateLayer('places', { radius: 12 });
 await map.setData('places', '/example-data/cities.geojson');
 ```
 
+### `addFeatureInteraction`
+
+`map.addFeatureInteraction(id: string, options: FeatureInteractionOptions): () => void`
+
+为已添加并启用拾取的图层绑定悬停提示、悬停样式和单选样式。三项独立启用。`tooltip` 接受属性字段名或返回纯文本的回调。`hover` 和 `selection` 接受 `fill` 和 `stroke`，需要图层支持要素高亮和拾取 ID。同一要素同时命中时，选中样式优先。移出要素后清除悬停样式，应用通过 `setFeatureStates()` 设置的样式与可见性会保留。调用返回的函数可清除高亮并移除提示。替换或移除图层时绑定自动销毁。
+
 ### `setFeatureStates`
 
 `map.setFeatureStates(layerId: string, updates: ReadonlyMap<FeatureId, FeatureState | null>): void`
 
-适用于 `polygon`、`line` 和 `arc`。图层使用 `featureId`、GeoJSON `feature.id` 或行号识别要素，按此顺序取值。相同 ID 的要素共享状态。每项更新替换该 ID 的覆盖值，可指定 `visible`，以及面的 `fill` 或线和弧线的 `stroke`。传入 `null` 恢复默认样式。`visible: false` 同时影响渲染和拾取。覆盖值属于当前图层实例，替换数据后可按需重新应用。
+适用于 `point`、`polygon`、`line`、`arc` 和 `mvt`。普通图层依次使用 `featureId`、GeoJSON `feature.id` 或行号。点和面可覆盖 `fill`，已配置描边的点和面可覆盖 `stroke`，线和弧线可覆盖 `stroke`。每项更新替换该 ID 的覆盖值。传入 `null` 恢复默认样式，`visible: false` 会同时隐藏要素并跳过拾取。
+
+MVT 使用 [`promoteId`](/api/layer-types/#mvt) 指定的字段或瓦片要素 ID。用拾取结果的 `featureId` 更新状态，同一源图层中 ID 相同的片段共享状态，瓦片重载后会重新应用。覆盖值属于当前图层实例。
 
 ```typescript
 map.setFeatureStates('areas', new Map([
@@ -81,7 +90,7 @@ const removed = map.removeLayer('places');
 
 `map.pick(pixel: [number, number]): PickInfo | null`
 
-使用相对于画布左上角的物理像素，从叠放顶层向下找首个可见、可拾取且位于遮罩范围内的命中。`PickInfo` 包含 `layer`、`featureIndex`、`x`、`y` 和可能为 `null` 的 `properties`。图层提供要素标识时还返回 `featureId`。无命中时返回 `null`。
+使用相对于画布左上角的物理像素，从叠放顶层向下找首个可见、可拾取且位于遮罩范围内的命中。`PickInfo` 包含 `layer`、`featureIndex`、`x`、`y`、CSS 像素 `pixel`、可为空的地图坐标 `coordinate` 和 `properties`。图层提供要素标识时还返回 `featureId`。无命中时返回 `null`。
 
 ```typescript
 await map.addLayer({ id: 'pickable-places', type: 'point', data: points, pickable: true });

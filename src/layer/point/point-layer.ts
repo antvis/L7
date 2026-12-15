@@ -1,8 +1,8 @@
 import { Model } from '@luma.gl/engine';
 import type { RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
-import type { DataTable } from '../../source';
-import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
+import type { DataTable, FeatureId } from '../../source';
+import type { FeatureHighlight, FeatureState, FeatureStyleOptions, Layer, LayerContext, PickInfo } from '../layer';
 import {
   resolveColors,
   resolveFloats,
@@ -20,11 +20,12 @@ import {
   SPRITE_FRAGMENT,
   SPRITE_VERTEX,
 } from '../utils';
-import { pickNearest } from './pick';
+import { pickPoint } from './pick';
 import { ResourceTracker } from '../utils/resource-tracker';
 import { extractPointElevations } from '../utils/geometry';
+import { FeatureStyles } from '../utils/feature-styles';
 
-export interface PointOptions extends PickableLayerOptions {
+export interface PointOptions extends FeatureStyleOptions {
   shape?: 'circle' | 'square' | 'diamond';
   /** 点半径（CSS px），默认 5；支持常量、accessor 或可序列化 ChannelSpec。 */
   radius?: AccessorValue<number>;
@@ -48,8 +49,10 @@ export class PointLayer implements Layer {
   private readonly elevations?: Float32Array;
   private readonly sizes: Float32Array;
   private readonly shape: NonNullable<PointOptions['shape']>;
-  private readonly colors: Float32Array;
-  private readonly stroke?: { widths: Float32Array; colors: Float32Array };
+  private readonly styles: FeatureStyles;
+  private readonly offsets: Uint32Array;
+  private readonly stroke?: { widths: Float32Array; styles: FeatureStyles };
+  private invalidate?: () => void;
   private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
@@ -64,15 +67,13 @@ export class PointLayer implements Layer {
       radii[index] = radii[index] * 2;
     }
     this.sizes = radii;
-    this.colors = resolveColors(
-      data,
-      options.fill ?? '#3873d9',
-      resolveOpacity(options),
-    );
+    const opacity = resolveOpacity(options);
+    this.offsets = Uint32Array.from({ length: data.length + 1 }, (_, index) => index);
+    this.styles = new FeatureStyles(data, options.featureId, resolveColors(data, options.fill ?? '#3873d9', opacity), opacity);
     if (options.strokeWidth !== undefined) {
       this.stroke = {
         widths: resolveFloats(data, options.strokeWidth),
-        colors: resolveColors(data, options.stroke ?? '#000000', resolveOpacity(options)),
+        styles: new FeatureStyles(data, options.featureId, resolveColors(data, options.stroke ?? '#000000', opacity), opacity),
       };
     }
     this.visible = resolveVisible(options);
@@ -81,9 +82,10 @@ export class PointLayer implements Layer {
     this.onClick = options.onClick;
   }
 
-  build({ device }: LayerContext): void {
+  build({ device, invalidate }: LayerContext): void {
     if (this.positions.length === 0) return;
     this.resources.destroy();
+    this.invalidate = invalidate;
     const stroke = this.stroke;
     this.model = this.resources.add(new Model(device, {
       id: this.id,
@@ -111,11 +113,11 @@ export class PointLayer implements Layer {
       attributes: {
         a_pos: this.resources.add(device.createBuffer({ data: this.positions })),
         a_size: this.resources.add(device.createBuffer({ data: this.sizes })),
-        a_color: this.resources.add(device.createBuffer({ data: this.colors })),
+        a_color: this.resources.add(this.styles.build(device, this.offsets)),
         ...(this.elevations && { a_elevation: this.resources.add(device.createBuffer({ data: this.elevations })) }),
         ...(stroke && {
           a_stroke_width: this.resources.add(device.createBuffer({ data: stroke.widths })),
-          a_stroke_color: this.resources.add(device.createBuffer({ data: stroke.colors })),
+          a_stroke_color: this.resources.add(stroke.styles.build(device, this.offsets)),
         }),
       },
       parameters: OVER_BLEND,
@@ -132,11 +134,34 @@ export class PointLayer implements Layer {
   }
 
   pick(pixel: [number, number], viewport: Viewport): number | null {
-    return pickNearest(this.positions, pixel, viewport, this.sizes, this.shape, this.elevations);
+    return pickPoint(this.positions, pixel, viewport, this.sizes, this.shape, (index) => this.styles.visibleAt(index), 'topmost', this.elevations);
+  }
+
+  getFeatureId(index: number): FeatureId {
+    return this.styles.idAt(index);
+  }
+
+  hasStableFeatureId(id: FeatureId): boolean {
+    return this.styles.hasStableId(id);
+  }
+
+  setFeatureStates(updates: ReadonlyMap<FeatureId, FeatureState | null>): void {
+    this.styles.set(updates, 'fill');
+    this.stroke?.styles.set(updates, 'stroke');
+    this.invalidate?.();
+  }
+
+  setFeatureHighlights(updates: ReadonlyMap<FeatureId, FeatureHighlight | null>): void {
+    this.styles.set(updates, 'fill', true);
+    this.stroke?.styles.set(updates, 'stroke', true);
+    this.invalidate?.();
   }
 
   destroy(): void {
     this.resources.destroy();
+    this.styles.detach();
+    this.stroke?.styles.detach();
+    this.invalidate = undefined;
     this.model = null;
   }
 }

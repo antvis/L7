@@ -9,6 +9,8 @@ export interface PopupConfig {
   content: string | HTMLElement;
   visible?: boolean;
   closeButton?: boolean;
+  /** 弹窗是否响应指针事件，默认 true。 */
+  interactive?: boolean;
   offsetX?: number;
   offsetY?: number;
 }
@@ -48,6 +50,7 @@ export class Popup extends BaseComponent<PopupConfig> {
     const { coordinates, visible = true, closeButton = true, offsetX = 0, offsetY = 0 } = this.config;
     const point = this.map.project(coordinates);
     this.host.hidden = !visible || !point;
+    this.host.style.pointerEvents = this.config.interactive === false ? 'none' : '';
     this.close.hidden = !closeButton;
     if (point) {
       this.host.style.left = `${point[0] + offsetX}px`;
