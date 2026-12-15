@@ -36,11 +36,16 @@ export type BasemapFactory = (
 /** L7 独立视图手势选项。各项手势默认开启，协作手势默认关闭。 */
 export interface StandaloneInteractionOptions {
   interactive?: boolean;
+  /** 鼠标和触屏拖动平移。 */
   dragPan?: boolean;
   dragRotate?: boolean;
+  boxZoom?: boolean;
+  keyboard?: boolean;
   scrollZoom?: boolean;
+  /** 鼠标双击和触屏双击缩放。 */
   doubleClickZoom?: boolean;
   touchZoomRotate?: boolean;
+  /** 触屏双指倾斜。协作模式下需要三指。 */
   touchPitch?: boolean;
   cooperativeGestures?: boolean;
 }

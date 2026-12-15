@@ -14,6 +14,8 @@
 
 三种内置视图都接受 `center`、`zoom`、`bearing` 和 `pitch`，支持拖动和滚轮缩放。`none` 默认以 `[0, 0]` 为中心，缩放级别为 `3`。`cartesian` 和 `globe` 的默认缩放级别为 `0`。
 
+如需在布局中调整内置 `globe` 的屏幕位置，用 `map: { type: 'globe', globeOffset: [120, 0] }` 设置初始偏移，或用 `map.setCamera({ globeOffset: [0, 0] })` 回到画布中心。偏移以 CSS 像素计，向右、向下为正。
+
 ## 设置无底图背景色
 
 `none` 的画布默认透明。设置 `backgroundColor` 可为画布填色，颜色支持十六进制或 0–1 的 RGBA 元组，导出的 PNG 也会保留该颜色。只想修改页面底色时，仍可用容器 CSS；CSS 背景不会被导出。
@@ -50,13 +52,24 @@ map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
 const map = new Map({ container: 'map', map: { type: 'none', wrapLongitude: false } });
 ```
 
-独立视图支持左键或单指拖动平移，右键或 Ctrl＋左键拖动旋转和倾斜，滚轮和双击缩放。触屏上可以双指捏合或扭转、双指平行上下滑动倾斜，也可以双击缩放。
+## 桌面和移动端手势
 
-在内置 `globe` 视图中，按住 Shift 并用左键拖动，可以移动地球在画布上的位置。用 `map: { type: 'globe', globeOffset: [120, 0] }` 设置初始偏移，或用 `map.setCamera({ globeOffset: [0, 0] })` 回到画布中心。偏移以 CSS 像素计，向右、向下为正。将 `dragPan` 设为 `false` 可禁用这项拖动手势。
+`none`（无底图 Mercator）、`cartesian`（平面坐标）和 `globe`（独立地球）使用同一套手势。默认启用下表各项，可在 `map` 配置中分别设为 `false`，或用 `interactive: false` 关闭全部手势。
 
-在 `map` 配置中设 `interactive: false` 可关闭全部手势。也可分别将 `dragPan`、`dragRotate`、`scrollZoom`、`doubleClickZoom`、`touchZoomRotate`、`touchPitch` 设为 `false`。`doubleClickZoom` 同时控制鼠标双击和触屏双击。
+| 配置 | 桌面端 | 移动端触屏 |
+| --- | --- | --- |
+| `dragPan` | 左键拖动平移 | 单指拖动平移，也可双指拖动 |
+| `dragRotate` | 右键拖动或 Ctrl＋左键拖动旋转、倾斜 | — |
+| `scrollZoom` | 鼠标滚轮或触控板滚动缩放 | — |
+| `doubleClickZoom` | 双击放大，Shift＋双击缩小 | 双击放大 |
+| `boxZoom` | Shift＋左键拖动框选缩放，Esc 取消 | — |
+| `keyboard` | 聚焦后，方向键平移，Shift＋方向键旋转或倾斜，`+`、`=`、`-` 缩放，按住 Shift 时缩放两级 | — |
+| `touchZoomRotate` | — | 双指捏合缩放、扭转旋转 |
+| `touchPitch` | — | 双指平行上下滑动倾斜 |
 
-在可滚动页面中设置 `cooperativeGestures: true`，普通滚轮和单指滑动会交给页面。地图滚轮缩放需要按住 Ctrl 或 ⌘，触屏拖动地图时使用双指。自定义播放面板等覆盖在地图上的界面可添加 `data-l7-no-gesture`，将面板事件与地图手势隔离。
+在可滚动页面中设置 `cooperativeGestures: true`。普通滚动和单指滑动交给页面，Ctrl 或 ⌘＋滚动缩放地图，双指拖动平移，三指上下滑动倾斜。双指捏合和扭转仍可用。
+
+自定义播放面板等覆盖在地图上的界面可添加 `data-l7-no-gesture`，使面板上的输入不触发地图手势。外置底图实例的手势通过对应 SDK 配置。
 
 需要道路和地名时，继续看[接入底图服务](/documentation/basemaps/providers/)。设置初始视野、将点位换算成像素，参见[相机与坐标转换](/documentation/basemaps/camera/)。
 

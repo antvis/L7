@@ -1396,8 +1396,22 @@ describe.sequential('rendered pixels', () => {
       expect(pinched.bearing).toBeLessThan(-5);
       expect(pinched.pitch).toBe(0);
 
-      await touch('touchStart', [[148, 180], [268, 180]]);
-      await touch('touchMove', [[148, 135], [268, 135]]);
+      if (cooperativeGestures) {
+        await touch('touchStart', [[148, 180], [268, 180]]);
+        await touch('touchMove', [[148, 135], [268, 135]]);
+        await touch('touchEnd');
+        await expect.poll(async () => (await camera()).latitude).not.toBe(pinched.latitude);
+        expect((await camera()).pitch).toBe(0);
+      }
+
+      const pitchStart = [[148, 180], [268, 180]];
+      const pitchEnd = [[148, 135], [268, 135]];
+      if (cooperativeGestures) {
+        pitchStart.push([208, 220]);
+        pitchEnd.push([208, 175]);
+      }
+      await touch('touchStart', pitchStart);
+      await touch('touchMove', pitchEnd);
       await touch('touchEnd');
       await expect.poll(async () => (await camera()).pitch).toBeGreaterThan(10);
       expect((await camera()).zoom).toBe(pinched.zoom);

@@ -15,6 +15,8 @@ class TestElement extends EventTarget {
   disabled = false;
   textContent = '';
   readonly setAttribute = vi.fn();
+  readonly hasAttribute = () => false;
+  readonly removeAttribute = vi.fn();
 
   get childElementCount(): number {
     return this.children.filter((child) => child instanceof TestElement).length;

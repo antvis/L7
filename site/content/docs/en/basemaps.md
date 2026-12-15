@@ -14,6 +14,8 @@ The `map` option of `Map` controls how coordinates are projected, how the view m
 
 The three built-in views accept `center`, `zoom`, `bearing`, and `pitch` and support panning and wheel zoom. The default center is `[0, 0]`. The default zoom is `3` for `none` and `0` for `cartesian` and `globe`.
 
+For layout adjustments in the built-in `globe` view, set an initial screen offset with `map: { type: 'globe', globeOffset: [120, 0] }`. Call `map.setCamera({ globeOffset: [0, 0] })` to recenter the globe. The offset uses CSS pixels, positive to the right and down.
+
 ## Set a background without a basemap
 
 The `none` canvas is transparent by default. Set `backgroundColor` to a hex color or a 0–1 RGBA tuple to fill the canvas and include the color in exported PNGs. Use container CSS for a page-only background; CSS backgrounds are not exported.
@@ -50,13 +52,24 @@ By default, `none` projects longitude to the nearest world copy. For a fixed wor
 const map = new Map({ container: 'map', map: { type: 'none', wrapLongitude: false } });
 ```
 
-In standalone views, drag with the primary mouse button or one finger to pan. Right-drag or Ctrl-drag to rotate and tilt. Use the wheel or double-click to zoom. On touchscreens, pinch to zoom, twist to rotate, slide two fingers vertically together to tilt, or double-tap to zoom.
+## Desktop and mobile gestures
 
-In the built-in `globe` view, hold Shift and drag with the primary mouse button to move the globe across the canvas. Set an initial offset with `map: { type: 'globe', globeOffset: [120, 0] }`, or call `map.setCamera({ globeOffset: [0, 0] })` to recenter the globe. The offset uses CSS pixels, positive to the right and down. Setting `dragPan: false` disables the gesture.
+`none` (Mercator without a basemap), `cartesian` (planar coordinates), and `globe` (standalone globe) share the same gestures. All interactions below are enabled by default. Set individual options to `false` in the `map` configuration, or set `interactive: false` to disable them all.
 
-Set `interactive: false` in the `map` configuration to disable all gestures. To disable individual gestures, set `dragPan`, `dragRotate`, `scrollZoom`, `doubleClickZoom`, `touchZoomRotate`, or `touchPitch` to `false`. `doubleClickZoom` covers mouse double-clicks and touch double-taps.
+| Option | Desktop | Mobile touchscreen |
+| --- | --- | --- |
+| `dragPan` | Primary-button drag to pan | One- or two-finger drag to pan |
+| `dragRotate` | Right-drag or Ctrl+primary drag to rotate and tilt | — |
+| `scrollZoom` | Scroll with the mouse wheel or trackpad to zoom | — |
+| `doubleClickZoom` | Double-click to zoom in, Shift+double-click to zoom out | Double-tap to zoom in |
+| `boxZoom` | Shift+primary drag to zoom to a box, Escape to cancel | — |
+| `keyboard` | Focus the map, then use arrows to pan, Shift+arrows to rotate or tilt, and `+`, `=`, or `-` to zoom. Hold Shift to zoom by two levels. | — |
+| `touchZoomRotate` | — | Pinch to zoom and twist to rotate |
+| `touchPitch` | — | Slide two fingers up or down together to tilt |
 
-Set `cooperativeGestures: true` on scrollable pages to keep unmodified wheel scrolling and one-finger swipes available to the page. Hold Ctrl or ⌘ to zoom with the wheel, or use two fingers to drag the map on touchscreens. Add `data-l7-no-gesture` to a custom overlay, such as a playback panel, to keep its input separate from map gestures.
+Set `cooperativeGestures: true` on scrollable pages. Unmodified scrolling and one-finger swipes stay with the page. Hold Ctrl or ⌘ while scrolling to zoom the map, drag with two fingers to pan, or slide three fingers vertically to tilt. Two-finger pinch and twist remain available.
+
+Add `data-l7-no-gesture` to custom overlays such as playback controls so their input does not trigger map gestures. Configure gestures on external basemap instances through their respective SDKs.
 
 To add streets and labels, see [basemap providers](/documentation/basemaps/providers/). To set the view or convert a point to pixels, see [camera and coordinate conversion](/documentation/basemaps/camera/).
 
