@@ -10,7 +10,12 @@ const data = await fetch('https://mdn.alipayobjects.com/afts/file/348KQKsKuXgAAA
 
 const map = new Map({
   container: 'map',
-  map: { type: 'globe', center: [105, 33], zoom: 3.4 },
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [105, 33], zoom: 4.4,
+      viewMode: '2D',
+      mapStyle: 'amap://styles/dark',
+    }),
 });
 
 await map.addLayer({

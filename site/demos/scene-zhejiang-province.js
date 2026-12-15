@@ -13,7 +13,12 @@ const labelCoordinates = {
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', backgroundColor: '#f0eff7', wrapLongitude: false, dragRotate: false, touchPitch: false },
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [120.5, 29.1], zoom: 7,
+      viewMode: '2D',
+      mapStyle: 'amap://styles/whitesmoke',
+    }),
 });
 await map.ready;
 const bounds = [[118, 27], [123.15, 31.2]];

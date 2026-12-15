@@ -1,23 +1,24 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from deck.gl PolygonLayer: https://deck.gl/docs/api-reference/layers/polygon-layer
 
 const map = new Map({
   container: 'map',
-  map: (container) =>
-    new MapLibreMap({
-      container,
+  map: (container) => {
+    const map = new window.AMap.Map(container, {
       center: [-74.005, 40.714],
-      zoom: 13.15,
+      zoom: 14.15,
+      viewMode: '3D',
       pitch: 54,
-      bearing: -22,
-      renderWorldCopies: false,
-      maxBounds: [[-82, 32], [-65, 49]],
-      minZoom: 6,
+      rotation: -22,
       maxPitch: 54,
-      style: 'https://tiles.openfreemap.org/styles/fiord',
-    }),
+      zooms: [7, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    });
+    map.setLimitBounds(new window.AMap.Bounds([-82, 32], [-65, 49]));
+    return map;
+  },
 });
 
 await map.addLayer({

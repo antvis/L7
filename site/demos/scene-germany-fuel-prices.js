@@ -1,5 +1,4 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const [{ features }, prices] = await Promise.all([
   fetch('https://mdn.alipayobjects.com/afts/file/xDVQTLur70kAAAAAbBAAAAgAetugAQFr').then((response) => response.json()),
@@ -34,13 +33,17 @@ container.innerHTML = `
 
 const map = new Map({
   container,
-  map: (container) => new MapLibreMap({
-    container, style: 'https://tiles.openfreemap.org/styles/positron',
-    bounds: [[5.85, 47.25], [15.08, 55.08]],
-    fitBoundsOptions: { padding: { top: 70, right: 18, bottom: 62, left: 18 } },
-    renderWorldCopies: false, maxPitch: 0, scrollZoom: false,
-  }),
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [10.465, 51.165],
+      viewMode: '2D',
+      scrollWheel: false,
+      showOversea: true,
+      mapStyle: 'amap://styles/whitesmoke',
+    }),
 });
+await map.ready;
+map.fitBounds([[5.85, 47.25], [15.08, 55.08]], { padding: 70 });
 const dateLabel = container.querySelector('time');
 const readout = container.querySelector('.fuel-note span');
 let day = 0;

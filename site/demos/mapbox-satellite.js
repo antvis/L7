@@ -1,21 +1,21 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Mapbox GL JS map styles: https://docs.mapbox.com/mapbox-gl-js/example/
 
 const map = new Map({
   container: 'map',
-  map: (container) =>
-    new MapLibreMap({
-      container,
+  map: (container) => {
+    const map = new window.AMap.Map(container, {
       center: [-122.403, 37.796],
-      zoom: 6.5,
-      renderWorldCopies: false,
-      maxBounds: [[-128, 33], [-116, 43]],
-      minZoom: 5,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/liberty',
-    }),
+      zoom: 7.5,
+      viewMode: '2D',
+      zooms: [6, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/normal',
+    });
+    map.setLimitBounds(new window.AMap.Bounds([-128, 33], [-116, 43]));
+    return map;
+  },
 });
 
 const form = document.createElement('form');

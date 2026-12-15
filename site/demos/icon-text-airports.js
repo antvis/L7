@@ -9,20 +9,16 @@ const data = {
 };
 
 const container = document.querySelector('#map');
-container.style.background = '#e8f0f5';
 const map = new Map({
   container,
-  map: { type: 'none', center: [8, 49], zoom: 4.5, wrapLongitude: false },
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [8, 49], zoom: 5.5,
+      viewMode: '2D',
+      showOversea: true,
+      mapStyle: 'amap://styles/whitesmoke',
+    }),
 });
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: 'https://mdn.alipayobjects.com/afts/file/y0GdSrsXC9sAAAAAUAAAAAgAetugAQFr',
-  fill: '#f8f9f4',
-  stroke: '#b8c9ce',
-  strokeWidth: 1,
-});
-
 const selection = document.createElement('output');
 selection.style.cssText = 'position:absolute;left:12px;bottom:12px;padding:7px 10px;background:white;color:#1a3d53;border-radius:4px;font:13px sans-serif;pointer-events:none';
 selection.hidden = true;

@@ -1,5 +1,4 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Census regions by state FIPS code. This view covers the contiguous US and DC.
 // https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf
@@ -21,16 +20,17 @@ const features = states.features.filter(({ id }) => byFips[id]).map((state) => (
 const container = document.getElementById('map');
 const map = new Map({
   container,
-  map: (container) => new MapLibreMap({
-    container,
-    bounds: [[-125, 24], [-66, 50]],
-    renderWorldCopies: false,
-    attributionControl: { compact: false },
-    maxBounds: [[-166, 7], [-41, 73]],
-    minZoom: 1.8,
-    maxPitch: 0,
-    style: 'https://tiles.openfreemap.org/styles/positron',
-  }),
+  map: (container) => {
+    const map = new window.AMap.Map(container, {
+      center: [-95.5, 37],
+      viewMode: '2D',
+      zooms: [2.8, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/whitesmoke',
+    });
+    map.setLimitBounds(new window.AMap.Bounds([-166, 7], [-41, 73]));
+    return map;
+  },
 });
 await map.ready;
 map.fitBounds([[-125, 24], [-66, 50]], { padding: 38 });

@@ -1,6 +1,5 @@
 import { Map } from '@antv/l7';
 import '@antv/l7/loaders/model';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // "City- Shanghai-Sandboxie" by Michael Zhang (https://sketchfab.com/beyond.zht),
 // licensed under CC-BY-4.0.
@@ -10,19 +9,21 @@ import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
-  map: (container) =>
-    new MapLibreMap({
-      container,
+  map: (container) => {
+    const map = new window.AMap.Map(container, {
       center: [121.5053, 31.2388],
-      zoom: 14.8,
+      zoom: 15.8,
+      viewMode: '3D',
       pitch: 62,
-      bearing: -35,
-      renderWorldCopies: false,
-      maxBounds: [[121.2, 31.0], [121.9, 31.5]],
-      minZoom: 12,
+      rotation: -35,
       maxPitch: 70,
-      style: 'https://tiles.openfreemap.org/styles/dark',
-    }),
+      zooms: [13, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    });
+    map.setLimitBounds(new window.AMap.Bounds([121.2, 31], [121.9, 31.5]));
+    return map;
+  },
 });
 
 await map.addLayer({

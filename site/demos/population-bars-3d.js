@@ -8,7 +8,13 @@ const data = await fetch('https://mdn.alipayobjects.com/afts/file/UIcBRZnuvTkAAA
 
 const map = new Map({
   container: 'map',
-  map: { type: 'globe', center: [110, 30], zoom: 2.6, pitch: 45 },
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [110, 30], zoom: 3.6, pitch: 45,
+      viewMode: '3D',
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    }),
 });
 
 await map.addLayer({
@@ -16,7 +22,7 @@ await map.addLayer({
   type: 'column',
   data,
   elevation: ({ properties }) => Math.sqrt(properties.pop) * 900,
-  radius: 0.28,
+  radius: 12_000,
   fill: {
     field: 'pop',
     scale: {

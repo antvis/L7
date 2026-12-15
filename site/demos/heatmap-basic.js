@@ -2,7 +2,13 @@ import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'globe', center: [122, 8], zoom: 1.6 },
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [122, 8], zoom: 2.6,
+      viewMode: '2D',
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    }),
 });
 
 await map.addLayer({

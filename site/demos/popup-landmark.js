@@ -1,21 +1,21 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from Leaflet Opening a popup: https://leafletjs.com/examples/quick-start/
 
 const map = new Map({
   container: 'map',
-  map: (container) =>
-    new MapLibreMap({
-      container,
+  map: (container) => {
+    const map = new window.AMap.Map(container, {
       center: [2.35, 48.86],
-      zoom: 5.0,
-      renderWorldCopies: false,
-      maxBounds: [[-28, 27], [42, 72]],
-      minZoom: 2,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/dark',
-    }),
+      zoom: 6,
+      viewMode: '2D',
+      zooms: [3, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    });
+    map.setLimitBounds(new window.AMap.Bounds([-28, 27], [42, 72]));
+    return map;
+  },
 });
 
 await map.addLayer({

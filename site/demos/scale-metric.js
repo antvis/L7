@@ -1,21 +1,21 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from OpenLayers Scale line: https://openlayers.org/en/latest/examples/scale-line.html
 
 const map = new Map({
   container: 'map',
-  map: (container) =>
-    new MapLibreMap({
-      container,
+  map: (container) => {
+    const map = new window.AMap.Map(container, {
       center: [-85, 45],
-      zoom: 4.35,
-      renderWorldCopies: false,
-      maxBounds: [[-114, 27], [-54, 65]],
-      minZoom: 2.5,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/dark',
-    }),
+      zoom: 5.35,
+      viewMode: '2D',
+      zooms: [3.5, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    });
+    map.setLimitBounds(new window.AMap.Bounds([-114, 27], [-54, 65]));
+    return map;
+  },
 });
 
 await map.addLayer({

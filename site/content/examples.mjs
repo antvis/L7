@@ -37,6 +37,7 @@ const tiandituAttribution = '© <a href="https://www.tianditu.gov.cn/" target="_
 export const exampleCatalog = [
   {
     id: 'scene-administrative-divisions', category: 'scene', size: [960, 596], background: '#f0eff7',
+    requiresAMap: true,
     attribution: tiandituAttribution,
     topic: { zh: '行政地图', en: 'Administrative maps' },
     data: { sources: [tiandituDistrictSource, tiandituDistrictFiles.province] },
@@ -47,6 +48,7 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-zhejiang-province', category: 'scene', size: [960, 639], background: '#f0eff7',
+    requiresAMap: true,
     attribution: tiandituAttribution,
     topic: { zh: '行政地图', en: 'Administrative maps' },
     data: { sources: [tiandituDistrictSource, tiandituDistrictFiles.city] },
@@ -57,6 +59,7 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-hangzhou-districts', category: 'scene', size: [960, 639], background: '#eef4f8',
+    requiresAMap: true,
     attribution: tiandituAttribution,
     topic: { zh: '行政地图', en: 'Administrative maps' },
     data: { sources: [tiandituDistrictSource, tiandituDistrictFiles.county] },
@@ -67,6 +70,7 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-xihu-district', category: 'scene', size: [960, 639], background: '#edf4f2',
+    requiresAMap: true,
     attribution: tiandituAttribution,
     topic: { zh: '行政地图', en: 'Administrative maps' },
     data: { sources: [tiandituDistrictSource, tiandituDistrictFiles.county] },
@@ -77,12 +81,12 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-us-states', category: 'scene', size: [800, 500], background: '#102234',
+    requiresAMap: true,
     topic: { zh: '行政地图', en: 'Administrative maps' },
     data: {
       sources: [
         ['U.S. Census Bureau', 'https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf'],
         ['Leaflet', 'https://leafletjs.com/examples/choropleth/'],
-        openFreeMap,
       ],
       files: ['https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr'],
     },
@@ -93,12 +97,12 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-germany-fuel-prices', category: 'scene', size: [800, 500], background: '#f7f8f5',
+    requiresAMap: true,
     topic: { zh: '动态地图', en: 'Animated maps' },
     data: {
       sources: [
         ['OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright'],
         ['Postcode boundaries (2026.02)', 'https://github.com/yetzt/postleitzahlen/releases/tag/2026.02'],
-        openFreeMap,
       ],
       files: ['https://mdn.alipayobjects.com/afts/file/xDVQTLur70kAAAAAbBAAAAgAetugAQFr', 'https://mdn.alipayobjects.com/afts/file/mhRTQp8g7asAAAAAQTAAAAgAetugAQFr'],
     },
@@ -204,11 +208,11 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-nyc-taxi-glow', category: 'scene', size: [800, 500], background: '#0a1020',
+    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: {
       sources: [
         ['deck.gl Trips example data', 'https://github.com/visgl/deck.gl-data/tree/master/examples/trips'],
-        openFreeMap,
       ],
       files: ['https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr'],
     },
@@ -219,8 +223,9 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-world-river-glow', category: 'scene', size: [800, 500], background: '#071520',
+    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: { sources: [naturalEarth, openFreeMap], files: ['https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr'] },
+    data: { sources: [naturalEarth], files: ['https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr'] },
     copy: {
       zh: ['北美河网光点图', '用河道采样点描绘北美主要河网，放大可沿光点查看河流走向。'],
       en: ['Glowing rivers of North America', 'Trace North America’s major river networks with points sampled from river geometries. Zoom in to follow individual rivers.'],
@@ -244,8 +249,9 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-world-population-bubbles', category: 'scene', size: [800, 500], background: '#0a1620',
+    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: { sources: [naturalEarth], files: ['https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr', '/world-land.geojson'] },
+    data: { sources: [naturalEarth], files: ['https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr'] },
     copy: {
       zh: ['全球城市人口气泡图', '用气泡大小和颜色对比 Natural Earth 样本中的城市人口，点击气泡查看城市名称和人口。'],
       en: ['World city population bubbles', 'Compare population across Natural Earth’s sample of cities by bubble size and color. Select a bubble for the city name and population.'],
@@ -253,8 +259,9 @@ export const exampleCatalog = [
   },
   {
     id: 'point-major-airports', category: 'scene', size: [800, 500], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: { sources: [naturalEarth, openFreeMap], files: ['https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr'] },
+    data: { sources: [naturalEarth], files: ['https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr'] },
     copy: {
       zh: ['欧洲机场分布', '按 Natural Earth 的制图等级标出欧洲代表性机场，点击查看名称和代码。'],
       en: ['European airports', 'Compare selected airports by Natural Earth map scale rank. Select a marker for its name and code.'],
@@ -262,8 +269,9 @@ export const exampleCatalog = [
   },
   {
     id: 'line-rivers', category: 'scene', size: [800, 500], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: { sources: [naturalEarth, openFreeMap], files: ['https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr'] },
+    data: { sources: [naturalEarth], files: ['https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr'] },
     copy: {
       zh: ['欧洲主要河流', '沿真实河道查看多瑙河、莱茵河等主要河流，点击线段查看河名。'],
       en: ['Major rivers of Europe', 'Follow the Danube, Rhine and other rivers along mapped waterways. Select a line for its name.'],
@@ -271,9 +279,10 @@ export const exampleCatalog = [
   },
   {
     id: 'polygon-lakes', category: 'scene', size: [800, 500], background: '#e9f1ea',
+    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: {
-      sources: [naturalEarth, openFreeMap],
+      sources: [naturalEarth],
       files: ['https://mdn.alipayobjects.com/afts/file/TdqSTKNXaZgAAAAARnAAAAgAetugAQFr'],
     },
     copy: {
@@ -318,7 +327,7 @@ export const exampleCatalog = [
   {
     id: 'arcs', category: 'layer', size: [800, 520],
     background: '#101422',
-    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
+    requiresAMap: true,
     copy: {
       zh: ['大圆航线', '以不同颜色绘制上海与各地城市之间的测地线。'],
       en: ['Great-circle routes', 'Draw color-coded geodesic routes from Shanghai to cities around the world.'],
@@ -327,6 +336,7 @@ export const exampleCatalog = [
   {
     id: 'geoarrow', category: 'data', size: [800, 495],
     background: '#101923',
+    requiresAMap: true,
     copy: {
       zh: ['GeoJSON 转 GeoArrow', '将 GeoJSON 转为列式数据，并按字段数值设置点的半径。'],
       en: ['GeoJSON to GeoArrow', 'Convert GeoJSON into columnar data and size points by a numeric property.'],
@@ -335,10 +345,10 @@ export const exampleCatalog = [
   {
     id: 'density', category: 'layer', size: [800, 476],
     background: '#101c21',
-    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
+    requiresAMap: true,
     copy: {
-      zh: ['城市人口热力图', '在天地图上以人口为权重，展示 Natural Earth 城市的分布。'],
-      en: ['City population heatmap', 'Map Natural Earth cities with a population-weighted heatmap on Tianditu.'],
+      zh: ['城市人口热力图', '以人口为权重，展示 Natural Earth 城市的分布。'],
+      en: ['City population heatmap', 'Map Natural Earth cities with a population-weighted heatmap.'],
     },
   },
 ];

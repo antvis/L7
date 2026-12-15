@@ -1,5 +1,4 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const locations = [
   [-9.14, 38.72, 12],
@@ -31,17 +30,18 @@ const data = tableFromGeoJSON({
 
 const map = new Map({
   container: 'map',
-  map: (container) =>
-    new MapLibreMap({
-      container,
+  map: (container) => {
+    const map = new window.AMap.Map(container, {
       center: [10, 49],
-      zoom: 3,
-      renderWorldCopies: false,
-      maxBounds: [[-28, 27], [42, 72]],
-      minZoom: 2,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/dark',
-    }),
+      zoom: 4,
+      viewMode: '2D',
+      zooms: [3, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    });
+    map.setLimitBounds(new window.AMap.Bounds([-28, 27], [42, 72]));
+    return map;
+  },
 });
 await map.ready;
 map.fitBounds(

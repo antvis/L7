@@ -1,5 +1,4 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const { features: rivers } = await fetch('https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 const features = rivers.flatMap(({ geometry }) => geometry.coordinates.flat().map((coordinates) => ({
@@ -10,17 +9,20 @@ const points = tableFromGeoJSON({ type: 'FeatureCollection', features });
 
 const map = new Map({
   container: 'map',
-  map: (container) => new MapLibreMap({
-    container,
-    bounds: [[-132, 20], [-58, 61]],
-    fitBoundsOptions: { padding: 16 },
-    renderWorldCopies: false,
-    maxBounds: [[-166, 7], [-41, 73]],
-    minZoom: 1.8,
-    maxPitch: 0,
-    style: 'https://tiles.openfreemap.org/styles/fiord',
-  }),
+  map: (container) => {
+    const map = new window.AMap.Map(container, {
+      center: [-95, 40.5],
+      viewMode: '2D',
+      zooms: [2.8, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    });
+    map.setLimitBounds(new window.AMap.Bounds([-166, 7], [-41, 73]));
+    return map;
+  },
 });
+await map.ready;
+map.fitBounds([[-132, 20], [-58, 61]], { padding: 16 });
 
 await map.addLayer({
   id: 'river-halo',

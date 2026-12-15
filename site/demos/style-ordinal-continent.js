@@ -1,19 +1,19 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
-  map: (container) =>
-    new MapLibreMap({
-      container,
+  map: (container) => {
+    const map = new window.AMap.Map(container, {
       center: [-39, 17],
-      zoom: 0.8,
-      renderWorldCopies: false,
-      maxBounds: [[-130, -53], [23, 71]],
-      minZoom: 1.2,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/liberty',
-    }),
+      zoom: 2,
+      viewMode: '2D',
+      zooms: [2.2, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/normal',
+    });
+    map.setLimitBounds(new window.AMap.Bounds([-130, -53], [23, 71]));
+    return map;
+  },
 });
 
 await map.addLayer({

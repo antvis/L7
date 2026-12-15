@@ -1,19 +1,19 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
-  map: (container) =>
-    new MapLibreMap({
-      container,
+  map: (container) => {
+    const map = new window.AMap.Map(container, {
       center: [-19, 7],
-      zoom: 2.4,
-      renderWorldCopies: false,
-      maxBounds: [[-130, -53], [23, 71]],
-      minZoom: 1.2,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/dark',
-    }),
+      zoom: 3.4,
+      viewMode: '2D',
+      zooms: [2.2, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    });
+    map.setLimitBounds(new window.AMap.Bounds([-130, -53], [23, 71]));
+    return map;
+  },
 });
 
 const data = await fetch('https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr').then((response) => response.json());

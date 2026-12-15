@@ -114,6 +114,7 @@ export const additionalExamples = [
   },
   {
     id: 'mapbox-streets', category: 'basemap', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: 'Mapbox', en: 'Mapbox' },
     copy: {
       zh: ['Mapbox 街道底图', '使用公开 Token 加载 Mapbox 街道样式，并接入 L7 控件。'],
@@ -122,6 +123,7 @@ export const additionalExamples = [
   },
   {
     id: 'mapbox-satellite', category: 'basemap', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: 'Mapbox', en: 'Mapbox' },
     copy: {
       zh: ['Mapbox 卫星街道底图', '使用公开 Token 加载 Mapbox 卫星街道样式，并接入 L7 控件。'],
@@ -138,6 +140,7 @@ export const additionalExamples = [
   },
   {
     id: 'camera-fit-bounds', category: 'basemap', size: [760, 520], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '相机', en: 'Camera' },
     copy: {
       zh: ['定位五大湖', '点击 Great Lakes，将五大湖完整纳入视野。'],
@@ -146,6 +149,7 @@ export const additionalExamples = [
   },
   {
     id: 'camera-bookmarks', category: 'basemap', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '相机', en: 'Camera' },
     copy: {
       zh: ['欧洲城市书签', '点击按钮切换里斯本、巴黎和罗马。'],
@@ -154,6 +158,7 @@ export const additionalExamples = [
   },
   {
     id: 'camera-orientation', category: 'basemap', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '相机', en: 'Camera' },
     copy: {
       zh: ['港口方位与俯仰', '用按钮切换旧金山湾的俯视与倾斜视图。'],
@@ -162,6 +167,7 @@ export const additionalExamples = [
   },
   {
     id: 'camera-zoom', category: 'basemap', size: [800, 480], background: '#e9f2f2',
+    requiresAMap: true,
     topic: { zh: '相机', en: 'Camera' },
     copy: {
       zh: ['跨比例尺查看美国城市', '一键在全国视图和都市尺度之间切换。'],
@@ -170,6 +176,7 @@ export const additionalExamples = [
   },
   {
     id: 'camera-coordinate-readout', category: 'basemap', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '视图与坐标', en: 'Views and coordinates' },
     copy: {
       zh: ['鼠标经纬度', '移动光标，将屏幕像素反算为经纬度。'],
@@ -178,6 +185,7 @@ export const additionalExamples = [
   },
   {
     id: 'camera-screen-projection', category: 'basemap', size: [800, 480], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '视图与坐标', en: 'Views and coordinates' },
     copy: {
       zh: ['定位屏幕像素', '点按钮将巴黎经纬度投影为相对画布像素。'],
@@ -203,6 +211,7 @@ export const additionalExamples = [
   },
   {
     id: 'camera-responsive', category: 'basemap', size: [800, 480], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '相机', en: 'Camera' },
     copy: {
       zh: ['响应容器尺寸', '点击 Resize 改变容器宽度，查看画布自动适配。'],
@@ -219,6 +228,7 @@ export const additionalExamples = [
   },
   {
     id: 'geojson-url', category: 'data', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: 'GeoJSON', en: 'GeoJSON' },
     copy: {
       zh: ['加载公开 GeoJSON', '将港口 GeoJSON 的地址直接交给点图层。'],
@@ -227,6 +237,7 @@ export const additionalExamples = [
   },
   {
     id: 'geojson-inline', category: 'data', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: 'GeoJSON', en: 'GeoJSON' },
     copy: {
       zh: ['内联港口数据', '用一份内联 FeatureCollection 描绘北海的三个港口。'],
@@ -235,6 +246,7 @@ export const additionalExamples = [
   },
   {
     id: 'geojson-multiline', category: 'data', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: 'GeoJSON', en: 'GeoJSON' },
     copy: {
       zh: ['合并河流支线', '将多条河道合并成一个 MultiLineString 要素。'],
@@ -243,6 +255,7 @@ export const additionalExamples = [
   },
   {
     id: 'geojson-multipolygon', category: 'data', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: 'GeoJSON', en: 'GeoJSON' },
     copy: {
       zh: ['分离岛屿几何', '从国家数据中筛选出由多块陆地构成的 MultiPolygon。'],
@@ -251,6 +264,7 @@ export const additionalExamples = [
   },
   {
     id: 'geojson-feature-filter', category: 'data', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: 'GeoJSON', en: 'GeoJSON' },
     copy: {
       zh: ['筛选百万级城市', '根据人口字段筛选 500 万人以上的城市。'],
@@ -259,6 +273,7 @@ export const additionalExamples = [
   },
   {
     id: 'geojson-bounds', category: 'data', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: 'GeoJSON', en: 'GeoJSON' },
     copy: {
       zh: ['根据点数据计算视野', '从北海港口坐标计算包围盒，再用 fitBounds 定位。'],
@@ -267,6 +282,7 @@ export const additionalExamples = [
   },
   {
     id: 'csv-city-population', category: 'data', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '表格与列式数据', en: 'Tables and columnar data' },
     copy: {
       zh: ['CSV 城市人口', '将 CSV 的经纬度和人口列转换为可用于地图的要素。'],
@@ -275,6 +291,7 @@ export const additionalExamples = [
   },
   {
     id: 'json-row-data', category: 'data', size: [800, 480], background: '#121d32',
+    requiresAMap: true,
     topic: { zh: '表格与列式数据', en: 'Tables and columnar data' },
     copy: {
       zh: ['JSON 行数据', '把独立经纬度字段和建筑高度从 JSON 行映射到柱图。'],
@@ -283,6 +300,7 @@ export const additionalExamples = [
   },
   {
     id: 'arrow-urban-labels', category: 'data', size: [800, 480], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '表格与列式数据', en: 'Tables and columnar data' },
     copy: {
       zh: ['列式城市标注', '将城市要素转为列式表，在文字图层中读取名称字段。'],
@@ -291,6 +309,7 @@ export const additionalExamples = [
   },
   {
     id: 'arrow-reuse-table', category: 'data', size: [800, 480], background: '#210f25',
+    requiresAMap: true,
     topic: { zh: '表格与列式数据', en: 'Tables and columnar data' },
     copy: {
       zh: ['共享 GeoArrow 表', '同一张列式表同时供点和标签图层使用。'],
@@ -299,6 +318,7 @@ export const additionalExamples = [
   },
   {
     id: 'layer-spec-restore', category: 'data', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '表格与列式数据', en: 'Tables and columnar data' },
     copy: {
       zh: ['从 JSON 恢复图层配置', '加载包含数据源和比例尺的 JSON 配置，并交给 addLayer。'],
@@ -307,6 +327,7 @@ export const additionalExamples = [
   },
   {
     id: 'layer-spec-roundtrip', category: 'data', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '表格与列式数据', en: 'Tables and columnar data' },
     copy: {
       zh: ['序列化图层样式', '用 JSON 对颜色和大小的声明式映射进行往返转换。'],
@@ -315,6 +336,7 @@ export const additionalExamples = [
   },
   {
     id: 'mvt-source-layers', category: 'data', size: [800, 480], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
       zh: ['MVT 子图层', '从同一个矢量瓦片选择河流与湖泊两个子图层。'],
@@ -323,6 +345,7 @@ export const additionalExamples = [
   },
   {
     id: 'mvt-point-features', category: 'data', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
       zh: ['MVT 点要素', '读取 Natural Earth 矢量瓦片中的城市点并分配颜色。'],
@@ -331,6 +354,7 @@ export const additionalExamples = [
   },
   {
     id: 'bitmap-georeference', category: 'data', size: [800, 480], background: '#162f3a',
+    requiresAMap: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
       zh: ['影像四至范围', '将阿尔卑斯山阴影影像贴在给定的经纬度边界上。'],
@@ -339,6 +363,7 @@ export const additionalExamples = [
   },
   {
     id: 'cog-file', category: 'data', size: [800, 480], background: '#142831',
+    requiresAMap: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
       zh: ['读取 WGS84 COG', '直接加载带地理参考的阿尔卑斯山 RGB 影像。'],
@@ -347,6 +372,7 @@ export const additionalExamples = [
   },
   {
     id: 'scene-china-aqi-glow', category: 'data', size: [800, 480], background: '#0a1026',
+    requiresAMap: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     data: {
       sources: [
@@ -355,8 +381,8 @@ export const additionalExamples = [
       files: ['https://mdn.alipayobjects.com/afts/file/348KQKsKuXgAAAAAQrAAAAgAetugAQFr'],
     },
     copy: {
-      zh: ['全国空气质量热力图', '314 个城市的实时 AQI 铺在球面上，热力与颜色按 AQI 等级映射。'],
-      en: ['China AQI heatmap', 'Hourly AQI from 314 cities on a globe, colored by pollution level.'],
+      zh: ['全国空气质量热力图', '314 个城市的实时 AQI 按 AQI 等级映射热力与颜色。'],
+      en: ['China AQI heatmap', 'Hourly AQI from 314 cities mapped by pollution level.'],
     },
   },
   {
@@ -375,6 +401,7 @@ export const additionalExamples = [
   },
   {
     id: 'population-bars-3d', category: 'data', size: [800, 480], background: '#0a1026',
+    requiresAMap: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     data: {
       sources: [
@@ -405,6 +432,7 @@ export const additionalExamples = [
   },
   {
     id: 'dem-grid', category: 'data', size: [800, 480], background: '#14242a',
+    requiresAMap: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
       zh: ['读取高程数值网格', '从规则网格读取高程，并创建可旋转的三维地表。'],
@@ -413,6 +441,7 @@ export const additionalExamples = [
   },
   {
     id: 'dem-geotiff', category: 'data', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
       zh: ['从 COG 生成 DEM', '将 COG 第一波段作为高程，再用影像为地表贴图。'],
@@ -421,6 +450,7 @@ export const additionalExamples = [
   },
   {
     id: 'model-binary-gltf', category: 'data', size: [800, 480], background: '#132938',
+    requiresAMap: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
       zh: ['加载 GLB 模型', '加载 Khronos 的 Avocado 样本，并将模型锚定到坐标。'],
@@ -429,6 +459,7 @@ export const additionalExamples = [
   },
   {
     id: 'model-shanghai-lujiazui', category: 'data', size: [800, 480], background: '#0d1522', requiresSameOrigin: true,
+    requiresAMap: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
       zh: ['陆家嘴城市模型', '将上海陆家嘴沙盒模型对齐到真实坐标，叠加在暗色底图上。'],
@@ -437,6 +468,7 @@ export const additionalExamples = [
   },
   {
     id: 'point-cloud-ply', category: 'data', size: [800, 480], background: '#111929',
+    requiresAMap: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
       zh: ['加载高程点云 PLY', '读取从阿尔卑斯山高程采样得到的 RGB 点云。'],
@@ -445,6 +477,7 @@ export const additionalExamples = [
   },
   {
     id: 'point-coastal-ports', category: 'layer', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '散点', en: 'Points' },
     copy: {
       zh: ['欧洲港口散点', '在海岸线上展示 Natural Earth 港口位置。'],
@@ -453,6 +486,7 @@ export const additionalExamples = [
   },
   {
     id: 'point-quake-magnitude', category: 'layer', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '散点', en: 'Points' },
     copy: {
       zh: ['地震震级散点', '用散点面积表达美国西海岸的地震震级。'],
@@ -461,6 +495,7 @@ export const additionalExamples = [
   },
   {
     id: 'line-river-rank', category: 'layer', size: [800, 480], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '线与弧线', en: 'Lines and arcs' },
     copy: {
       zh: ['北美河流等级', '用河流等级驱动线宽，区分干流和支流。'],
@@ -492,6 +527,7 @@ export const additionalExamples = [
   },
   {
     id: 'arc-atlantic', category: 'layer', size: [800, 480], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '线与弧线', en: 'Lines and arcs' },
     copy: {
       zh: ['跨大西洋机场连线', '在墨卡托视图中查看伦敦希思罗出发的大圆弧。'],
@@ -500,6 +536,7 @@ export const additionalExamples = [
   },
   {
     id: 'polygon-us-density', category: 'layer', size: [800, 480], background: '#272139',
+    requiresAMap: true,
     topic: { zh: '面与遮罩', en: 'Polygons and masks' },
     copy: {
       zh: ['美国州人口密度', '使用自定义阈值区分美国各州的人口密度。'],
@@ -508,6 +545,7 @@ export const additionalExamples = [
   },
   {
     id: 'mask-california', category: 'layer', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '面与遮罩', en: 'Polygons and masks' },
     copy: {
       zh: ['州界内的地震', '用加州多边形裁剪散点，只绘制州界内的地震。'],
@@ -516,6 +554,7 @@ export const additionalExamples = [
   },
   {
     id: 'mask-exclude-lakes', category: 'layer', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '面与遮罩', en: 'Polygons and masks' },
     copy: {
       zh: ['排除湖面上的点', '用湖泊面作为反向遮罩，从港口散点中排除湖面上的点。'],
@@ -524,6 +563,7 @@ export const additionalExamples = [
   },
   {
     id: 'mask-spotlight', category: 'layer', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '面与遮罩', en: 'Polygons and masks' },
     copy: {
       zh: ['地震分布聚光灯', '在加州以外覆盖半透明暗色，突出州内的点。'],
@@ -532,6 +572,7 @@ export const additionalExamples = [
   },
   {
     id: 'icon-airport-symbols', category: 'layer', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '图标与文字', en: 'Icons and text' },
     copy: {
       zh: ['机场剪影图标', '在欧洲主要机场位置放置飞机图标。'],
@@ -540,6 +581,7 @@ export const additionalExamples = [
   },
   {
     id: 'icon-airport-atlas', category: 'layer', size: [800, 480], background: '#142a31',
+    requiresAMap: true,
     topic: { zh: '图标与文字', en: 'Icons and text' },
     copy: {
       zh: ['机场图标图集', '根据机场等级从同一张图集选择标记。'],
@@ -548,6 +590,7 @@ export const additionalExamples = [
   },
   {
     id: 'icon-text-airports', category: 'layer', size: [800, 480], background: '#e8f0f5',
+    requiresAMap: true,
     topic: { zh: '图标与文字', en: 'Icons and text' },
     copy: {
       zh: ['机场图标与代码', '图标和机场代码成组避让，优先保留主要机场。单击图标或文字查看机场名称。'],
@@ -556,6 +599,7 @@ export const additionalExamples = [
   },
   {
     id: 'text-capital-labels', category: 'layer', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '图标与文字', en: 'Icons and text' },
     copy: {
       zh: ['欧洲首都标注', '筛选首都并读取名称字段，用文字图层标注。'],
@@ -564,8 +608,8 @@ export const additionalExamples = [
   },
   {
     id: 'text-population-labels', category: 'layer', size: [800, 480], background: '#162926',
+    requiresAMap: true,
     topic: { zh: '图标与文字', en: 'Icons and text' },
-    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
     copy: {
       zh: ['按人口调整字号', '让人口较多城市以更大的字显示。'],
       en: ['Population-sized labels', 'Give cities with greater populations larger type.'],
@@ -573,6 +617,7 @@ export const additionalExamples = [
   },
   {
     id: 'text-airport-codes', category: 'layer', size: [800, 480], background: '#e9f2f2',
+    requiresAMap: true,
     topic: { zh: '图标与文字', en: 'Icons and text' },
     copy: {
       zh: ['机场三字代码', '在主要机场位置标出 IATA 三字代码。'],
@@ -581,6 +626,7 @@ export const additionalExamples = [
   },
   {
     id: 'heatmap-quake-frequency', category: 'layer', size: [800, 480], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     copy: {
       zh: ['阿拉斯加地震频率', '以简单计数绘制阿拉斯加地震热力图。'],
@@ -589,6 +635,7 @@ export const additionalExamples = [
   },
   {
     id: 'heatmap-quake-weight', category: 'layer', size: [800, 480], background: '#181424',
+    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     copy: {
       zh: ['震级加权的密度', '加权计算地震热力图，突出强震集中区。'],
@@ -597,6 +644,7 @@ export const additionalExamples = [
   },
   {
     id: 'heatmap-basic', category: 'layer', size: [800, 480], background: '#0a1226',
+    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     data: {
       sources: [
@@ -605,12 +653,13 @@ export const additionalExamples = [
       files: ['https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr'],
     },
     copy: {
-      zh: ['全球地震热力图', '以震级为权重的平滑渐变热力图，铺在球面上观察地震活跃带。'],
-      en: ['Global earthquake heatmap', 'A smooth gradient heatmap weighted by magnitude, draped on the globe to reveal seismic belts.'],
+      zh: ['全球地震热力图', '以震级为权重绘制平滑渐变热力图，观察地震活跃带。'],
+      en: ['Global earthquake heatmap', 'A smooth heatmap weighted by magnitude reveals seismic belts.'],
     },
   },
   {
     id: 'heatmap-grid-3d', category: 'layer', size: [800, 480], background: '#0a1020',
+    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     data: {
       sources: [
@@ -625,6 +674,7 @@ export const additionalExamples = [
   },
   {
     id: 'heatmap-hexagon', category: 'layer', size: [800, 480], background: '#0d1224',
+    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     data: {
       sources: [
@@ -639,6 +689,7 @@ export const additionalExamples = [
   },
   {
     id: 'grid-ports', category: 'layer', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     copy: {
       zh: ['沿海港口方格', '在等大小网格内用色阶展示港口计数。'],
@@ -647,8 +698,8 @@ export const additionalExamples = [
   },
   {
     id: 'grid-city-population', category: 'layer', size: [800, 480], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
-    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
     copy: {
       zh: ['方格汇总城市人口', '将城市人口作为权重，显示各方格的权重总和。'],
       en: ['City population by grid cell', 'Sum city populations within each grid cell and map the total.'],
@@ -656,6 +707,7 @@ export const additionalExamples = [
   },
   {
     id: 'hexbin-earthquakes', category: 'layer', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     copy: {
       zh: ['地震六边形聚合', '以六边形网格统计阿拉斯加地震的数量。'],
@@ -664,8 +716,8 @@ export const additionalExamples = [
   },
   {
     id: 'hexbin-airports', category: 'layer', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
-    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
     copy: {
       zh: ['机场六边形密度', '对东亚机场进行六边形聚合，识别机场集中区。'],
       en: ['Airport hexagon density', 'Bin East Asian airports into hexagons and identify the densest areas.'],
@@ -673,6 +725,7 @@ export const additionalExamples = [
   },
   {
     id: 'cluster-airports', category: 'layer', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     copy: {
       zh: ['机场点聚合', '缩放地图，观察邻近机场合并和拆分。'],
@@ -681,6 +734,7 @@ export const additionalExamples = [
   },
   {
     id: 'cluster-quake-count', category: 'layer', size: [800, 480], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     copy: {
       zh: ['可点击的地震聚合', '点击聚合点查看该簇的地震数量。'],
@@ -689,6 +743,7 @@ export const additionalExamples = [
   },
   {
     id: 'column-building-heights', category: 'layer', size: [800, 480], background: '#14283f',
+    requiresAMap: true,
     topic: { zh: '地形与三维', en: 'Terrain and 3D' },
     copy: {
       zh: ['纽约建筑高度柱图', '在楼宇中心绘制高度柱，比较曼哈顿天际线。'],
@@ -697,6 +752,7 @@ export const additionalExamples = [
   },
   {
     id: 'column-earthquake-depth', category: 'layer', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '地形与三维', en: 'Terrain and 3D' },
     copy: {
       zh: ['阿拉斯加地震深度柱', '柱高表示震源深度，颜色表示震级。'],
@@ -705,6 +761,7 @@ export const additionalExamples = [
   },
   {
     id: 'polygon-extruded-buildings', category: 'layer', size: [800, 480], background: '#15263b',
+    requiresAMap: true,
     topic: { zh: '地形与三维', en: 'Terrain and 3D' },
     copy: {
       zh: ['曼哈顿建筑挤出', '按真实楼高将建筑轮廓挤出。'],
@@ -713,6 +770,7 @@ export const additionalExamples = [
   },
   {
     id: 'polygon-extrusion-toggle', category: 'layer', size: [800, 480], background: '#221b29',
+    requiresAMap: true,
     topic: { zh: '地形与三维', en: 'Terrain and 3D' },
     copy: {
       zh: ['建筑平面与立体切换', '使用同一套建筑轮廓，在平面填色和高度挤出间切换。'],
@@ -721,6 +779,7 @@ export const additionalExamples = [
   },
   {
     id: 'terrain-elevation-scale', category: 'layer', size: [800, 480], background: '#152a34',
+    requiresAMap: true,
     topic: { zh: '地形与三维', en: 'Terrain and 3D' },
     copy: {
       zh: ['地形高程倍率', '在自然高程和夸张高程间切换，观察山脊形态。'],
@@ -729,6 +788,7 @@ export const additionalExamples = [
   },
   {
     id: 'model-airport-aircraft', category: 'layer', size: [760, 680], background: '#13293f',
+    requiresAMap: true,
     topic: { zh: '地形与三维', en: 'Terrain and 3D' },
     copy: {
       zh: ['机场上的飞机模型', '按米制比例把波音 747 模型锚定到旧金山国际机场。'],
@@ -737,6 +797,7 @@ export const additionalExamples = [
   },
   {
     id: 'model-rotation', category: 'layer', size: [740, 640], background: '#192735',
+    requiresAMap: true,
     topic: { zh: '地形与三维', en: 'Terrain and 3D' },
     copy: {
       zh: ['调整三维模型方位', '用地图按钮更改模型方位，查看同一模型的不同角度。'],
@@ -745,6 +806,7 @@ export const additionalExamples = [
   },
   {
     id: 'point-cloud-lod', category: 'layer', size: [800, 480], background: '#19172e',
+    requiresAMap: true,
     topic: { zh: '地形与三维', en: 'Terrain and 3D' },
     copy: {
       zh: ['按距离调节点云细节', '开启分块 LOD，用按钮对比不同观察距离。'],
@@ -753,6 +815,7 @@ export const additionalExamples = [
   },
   {
     id: 'bitmap-opacity', category: 'layer', size: [800, 480], background: '#111d2f',
+    requiresAMap: true,
     topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
     copy: {
       zh: ['调整影像透明度', '以同一份山体阴影影像对比全层和半透明叠加。'],
@@ -761,6 +824,7 @@ export const additionalExamples = [
   },
   {
     id: 'raster-tile-overzoom', category: 'layer', size: [800, 480], background: '#172536',
+    requiresAMap: true,
     topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
     copy: {
       zh: ['栅格瓦片超采样', '把单张 z=0 世界瓦片放大，观察源瓦片与显示缩放的关系。'],
@@ -769,6 +833,7 @@ export const additionalExamples = [
   },
   {
     id: 'mvt-hydrography-style', category: 'layer', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
     copy: {
       zh: ['矢量瓦片水系样式', '分别为矢量瓦片中的河流和湖泊设置线宽与填充。'],
@@ -777,6 +842,7 @@ export const additionalExamples = [
   },
   {
     id: 'mvt-city-picking', category: 'layer', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
     copy: {
       zh: ['拾取矢量瓦片城市', '点击瓦片中的城市点查看源属性。'],
@@ -785,6 +851,7 @@ export const additionalExamples = [
   },
   {
     id: 'cog-overlay', category: 'layer', size: [800, 480], background: '#241b26',
+    requiresAMap: true,
     topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
     copy: {
       zh: ['COG 山体阴影叠加', '在独立地图上半透明叠加阿尔卑斯山的 COG 阴影影像。'],
@@ -793,6 +860,7 @@ export const additionalExamples = [
   },
   {
     id: 'trips-taxi-replay', category: 'layer', size: [780, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '动画', en: 'Animation' },
     copy: {
       zh: ['纽约出租车回放', '用逐点时间戳回放样本出租车轨迹，并按运营方着色。'],
@@ -801,6 +869,7 @@ export const additionalExamples = [
   },
   {
     id: 'trips-scrubber', category: 'layer', size: [800, 480], background: '#1c1b2a',
+    requiresAMap: true,
     topic: { zh: '动画', en: 'Animation' },
     copy: {
       zh: ['轨迹时间节点', '用地图按钮切换时间，在同一段数据上比较不同轨迹片段。'],
@@ -809,6 +878,7 @@ export const additionalExamples = [
   },
   {
     id: 'wind-atlantic', category: 'layer', size: [800, 480], background: '#0d2a3a',
+    requiresAMap: true,
     topic: { zh: '动画', en: 'Animation' },
     copy: {
       zh: ['大西洋风场', '实时风速驱动海面粒子，覆盖整个大西洋盆地。'],
@@ -817,6 +887,7 @@ export const additionalExamples = [
   },
   {
     id: 'wind-pacific', category: 'layer', size: [800, 480], background: '#172538',
+    requiresAMap: true,
     topic: { zh: '动画', en: 'Animation' },
     copy: {
       zh: ['太平洋风速色阶', '实时风速改变粒子颜色和宽度，覆盖整个太平洋盆地。'],
@@ -825,6 +896,7 @@ export const additionalExamples = [
   },
   {
     id: 'style-linear-depth', category: 'layer', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
     copy: {
       zh: ['连续色表示震源深度', '在浅源与深源地震之间连续映射颜色。'],
@@ -833,6 +905,7 @@ export const additionalExamples = [
   },
   {
     id: 'style-sqrt-population', category: 'layer', size: [800, 480], background: '#172535',
+    requiresAMap: true,
     topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
     copy: {
       zh: ['按人口比例绘制气泡', '对人口取平方根映射半径，使气泡面积反映人口。'],
@@ -841,6 +914,7 @@ export const additionalExamples = [
   },
   {
     id: 'style-log-population', category: 'layer', size: [800, 480], background: '#251d30',
+    requiresAMap: true,
     topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
     copy: {
       zh: ['城市人口对数比例尺', '压缩人口跨度，让小城市与超大城市同时可读。'],
@@ -849,6 +923,7 @@ export const additionalExamples = [
   },
   {
     id: 'style-ordinal-continent', category: 'layer', size: [800, 480], background: '#172233',
+    requiresAMap: true,
     topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
     copy: {
       zh: ['大洲分类设色', '用有序类别色表区分国家所在的大洲。'],
@@ -857,6 +932,7 @@ export const additionalExamples = [
   },
   {
     id: 'style-field-fallback', category: 'layer', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
     copy: {
       zh: ['缺少代码时显示备用标签', '机场代码为空时改用占位符，让缺失值可见。'],
@@ -865,6 +941,7 @@ export const additionalExamples = [
   },
   {
     id: 'style-function-capitals', category: 'layer', size: [800, 480], background: '#142238',
+    requiresAMap: true,
     topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
     copy: {
       zh: ['用函数突出首都', '根据首都标记和人口字段，自定义颜色与大小。'],
@@ -873,6 +950,7 @@ export const additionalExamples = [
   },
   {
     id: 'style-threshold-magnitude', category: 'layer', size: [800, 480], background: '#172135',
+    requiresAMap: true,
     topic: { zh: '数据驱动样式', en: 'Data-driven styling' },
     copy: {
       zh: ['按震级阈值设色', '使用两个明确的震级分界应用三档颜色。'],
@@ -881,6 +959,7 @@ export const additionalExamples = [
   },
   {
     id: 'pick-airport-click', category: 'layer', size: [760, 480], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '拾取与更新', en: 'Picking and updates' },
     copy: {
       zh: ['点击查询机场', '点击任一主要机场，查看名称和 IATA 代码。'],
@@ -889,6 +968,7 @@ export const additionalExamples = [
   },
   {
     id: 'pick-manual', category: 'layer', size: [760, 510], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '拾取与更新', en: 'Picking and updates' },
     copy: {
       zh: ['手动拾取湖泊', '双击水面，通过 map.pick 查询湖泊名称。'],
@@ -897,6 +977,7 @@ export const additionalExamples = [
   },
   {
     id: 'layer-data-filter', category: 'layer', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '拾取与更新', en: 'Picking and updates' },
     copy: {
       zh: ['按震级替换图层数据', '用 setData 切换全部震源和 3 级以上地震。'],
@@ -905,6 +986,7 @@ export const additionalExamples = [
   },
   {
     id: 'layer-visibility', category: 'layer', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '拾取与更新', en: 'Picking and updates' },
     copy: {
       zh: ['切换地理图层显隐', '分别开关河流和湖泊图层，保持其他图层可见。'],
@@ -913,6 +995,7 @@ export const additionalExamples = [
   },
   {
     id: 'layer-order-zoom', category: 'layer', size: [800, 480], background: '#e7f1f5',
+    requiresAMap: true,
     topic: { zh: '图层管理', en: 'Layer management' },
     data: {
       sources: [
@@ -920,7 +1003,7 @@ export const additionalExamples = [
         ['Natural Earth', 'https://www.naturalearthdata.com/downloads/'],
         ['Leaflet · Choropleth', 'https://leafletjs.com/examples/choropleth/'],
       ],
-      files: ['/world-land.geojson', 'https://mdn.alipayobjects.com/afts/file/TdqSTKNXaZgAAAAARnAAAAgAetugAQFr', 'https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr'],
+      files: ['https://mdn.alipayobjects.com/afts/file/TdqSTKNXaZgAAAAARnAAAAgAetugAQFr', 'https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr'],
     },
     copy: {
       zh: ['五大湖图层排序与缩放显隐', '用 Swap 交换湖面和州界图层的叠放顺序。切换到 4 或 5 级，观察湖面从 5 级起显示。'],
@@ -929,6 +1012,7 @@ export const additionalExamples = [
   },
   {
     id: 'layer-lifecycle', category: 'layer', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '拾取与更新', en: 'Picking and updates' },
     copy: {
       zh: ['添加与移除机场图层', '通过 getLayer 查询图层，在同一按钮中切换添加与移除。'],
@@ -937,6 +1021,7 @@ export const additionalExamples = [
   },
   {
     id: 'layer-update-color', category: 'layer', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '拾取与更新', en: 'Picking and updates' },
     copy: {
       zh: ['实时更新图层颜色', '保留港口数据，用 updateLayer 更换颜色与半径。'],
@@ -945,6 +1030,7 @@ export const additionalExamples = [
   },
   {
     id: 'layer-class-point', category: 'layer', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '散点', en: 'Points' },
     copy: {
       zh: ['GeoArrow 散点图', '将 GeoArrow 表传入点图层配置，按城市属性设置点大小。'],
@@ -953,6 +1039,7 @@ export const additionalExamples = [
   },
   {
     id: 'layer-class-trips', category: 'layer', size: [800, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '动画', en: 'Animation' },
     copy: {
       zh: ['暂停与恢复轨迹回放', '用 updateLayer 在固定时刻与循环播放之间切换。'],
@@ -961,6 +1048,7 @@ export const additionalExamples = [
   },
   {
     id: 'map-export-png', category: 'component', size: [800, 480], background: '#e6eff6',
+    requiresAMap: true,
     topic: { zh: '地图工具', en: 'Map tools' },
     allowDownloads: true,
     data: {
@@ -968,15 +1056,16 @@ export const additionalExamples = [
         ['OpenLayers · Map Export', 'https://openlayers.org/en/latest/examples/export-map.html'],
         ['Natural Earth', 'https://www.naturalearthdata.com/downloads/'],
       ],
-      files: ['/world-land.geojson', 'https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr', 'https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr'],
+      files: ['https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr'],
     },
     copy: {
-      zh: ['导出欧洲机场地图', '拖动或缩放地图，点击 PNG 下载当前视图。图片包含 MapLibre 底图和 L7 机场图层。'],
-      en: ['Export a map of European airports', 'Pan or zoom the map, then click PNG to download the current view with the MapLibre basemap and L7 airport layer.'],
+      zh: ['导出欧洲机场地图', '拖动或缩放地图，点击 PNG 下载当前视图。图片包含高德底图和 L7 机场图层。'],
+      en: ['Export a map of European airports', 'Pan or zoom the map, then click PNG to download the current view with the AMap basemap and L7 airport layer.'],
     },
   },
   {
     id: 'control-zoom', category: 'component', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '地图控件', en: 'Map controls' },
     copy: {
       zh: ['缩放按钮', '在港口地图上添加默认的放大、缩小按钮。'],
@@ -994,6 +1083,7 @@ export const additionalExamples = [
   },
   {
     id: 'control-vertical-groups', category: 'component', size: [800, 480], background: '#151d2d',
+    requiresAMap: true,
     topic: { zh: '地图控件', en: 'Map controls' },
     copy: {
       zh: ['分组垂直控件', '把缩放和重置划分成两个垂直按钮组。'],
@@ -1002,6 +1092,7 @@ export const additionalExamples = [
   },
   {
     id: 'control-custom-position', category: 'component', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '地图控件', en: 'Map controls' },
     copy: {
       zh: ['自定义跳转按钮', '点击图钉按钮，定位到伦敦并调整缩放。'],
@@ -1010,6 +1101,7 @@ export const additionalExamples = [
   },
   {
     id: 'control-update-position', category: 'component', size: [800, 480], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '地图控件', en: 'Map controls' },
     copy: {
       zh: ['动态移动控件', '切换控件的上下锚点，观察位置和间距。'],
@@ -1018,6 +1110,7 @@ export const additionalExamples = [
   },
   {
     id: 'popup-landmark', category: 'component', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '弹窗', en: 'Popups' },
     copy: {
       zh: ['地标弹窗', '让地标弹窗在拖拽和缩放时跟随经纬度。'],
@@ -1026,6 +1119,7 @@ export const additionalExamples = [
   },
   {
     id: 'popup-dom-content', category: 'component', size: [800, 480], background: '#132638',
+    requiresAMap: true,
     topic: { zh: '弹窗', en: 'Popups' },
     copy: {
       zh: ['信息卡片弹窗', '用 HTMLElement 构造一张含有标题与地点信息的卡片。'],
@@ -1034,6 +1128,7 @@ export const additionalExamples = [
   },
   {
     id: 'popup-switch-places', category: 'component', size: [800, 480], background: '#1c2337',
+    requiresAMap: true,
     topic: { zh: '弹窗', en: 'Popups' },
     copy: {
       zh: ['重复使用同一弹窗', '通过 updateComponent 在罗马和雅典之间移动弹窗。'],
@@ -1042,6 +1137,7 @@ export const additionalExamples = [
   },
   {
     id: 'popup-close-reopen', category: 'component', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '弹窗', en: 'Popups' },
     copy: {
       zh: ['关闭后重新显示弹窗', '关闭弹窗后，用地图按钮将它恢复到原位置。'],
@@ -1058,6 +1154,7 @@ export const additionalExamples = [
   },
   {
     id: 'scale-metric', category: 'component', size: [800, 480], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '比例尺', en: 'Scale bars' },
     copy: {
       zh: ['公制比例尺', '拖动与缩放五大湖地图，比例尺自动切换米和千米。'],
@@ -1066,6 +1163,7 @@ export const additionalExamples = [
   },
   {
     id: 'scale-dual-units', category: 'component', size: [800, 480], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '比例尺', en: 'Scale bars' },
     copy: {
       zh: ['公制与英制并排对照', '同一地图放置两个比例尺，比较海湾的千米和英里尺度。'],
@@ -1074,6 +1172,7 @@ export const additionalExamples = [
   },
   {
     id: 'scale-vertical', category: 'component', size: [800, 480], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '比例尺', en: 'Scale bars' },
     copy: {
       zh: ['垂直比例尺', '沿地图右边缘显示垂直距离刻度。'],
@@ -1082,6 +1181,7 @@ export const additionalExamples = [
   },
   {
     id: 'scale-switch-unit', category: 'component', size: [800, 480], background: '#131b2b',
+    requiresAMap: true,
     topic: { zh: '比例尺', en: 'Scale bars' },
     copy: {
       zh: ['切换比例尺单位', '通过 updateComponent 在公制和英制之间切换。'],
@@ -1090,6 +1190,7 @@ export const additionalExamples = [
   },
   {
     id: 'component-lifecycle', category: 'component', size: [800, 480], background: '#142631',
+    requiresAMap: true,
     topic: { zh: '地图控件', en: 'Map controls' },
     copy: {
       zh: ['添加与移除比例尺', '点击控件，使用 getComponent 查询比例尺并添加或移除。'],

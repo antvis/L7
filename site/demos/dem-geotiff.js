@@ -1,22 +1,23 @@
 import { Map } from '@antv/l7';
 import '@antv/l7/loaders/cog';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
-  map: (container) =>
-    new MapLibreMap({
-      container,
+  map: (container) => {
+    const map = new window.AMap.Map(container, {
       center: [6.85, 45.83],
-      zoom: 8.7,
+      zoom: 9.7,
+      viewMode: '3D',
       pitch: 52,
-      bearing: -22,
-      renderWorldCopies: false,
-      maxBounds: [[-5, 36], [23, 54]],
-      minZoom: 6,
+      rotation: -22,
       maxPitch: 52,
-      style: 'https://tiles.openfreemap.org/styles/positron',
-    }),
+      zooms: [7, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/whitesmoke',
+    });
+    map.setLimitBounds(new window.AMap.Bounds([-5, 36], [23, 54]));
+    return map;
+  },
 });
 
 await map.addLayer({
