@@ -1,0 +1,239 @@
+site/content/docs/zh/data-geojson.md
+  s_0e69c2f1b68ae6::t_df2058e783251f 94
+  s_cb0598b3e1bad5::t_18be18d035681a 1,3,5,7-11,13,15,17,19-26,28,30,32,34,37-49,52,54,56,58,60-65,67,70,73,76-78,81,83,86,88-89,92,97-98,101
+site/content/docs/en/data.md
+  s_0e69c2f1b68ae6::t_4577a5167d2fef 1,5,7-16,18,20,22,33,35,40-44,47-49,51-58,60,62-70,72,74,77-81,84-86,89-93,96,98,101-108,110-117,120,122,125-129,132-136
+  s_cb0598b3e1bad5::t_71622e978ec8aa 3,24,26-31,36-37
+site/content/docs/en/layers-style.md
+  s_0e69c2f1b68ae6::t_4577a5167d2fef 9-19
+  s_0e69c2f1b68ae6::t_645eac95068512 41-48
+  s_0e69c2f1b68ae6::t_dc5b0e67fcf83c 80
+  s_0e69c2f1b68ae6::t_7b86f6cdad9fc3 112
+  s_0e69c2f1b68ae6::t_df2058e783251f 106
+  s_0e69c2f1b68ae6::t_483ed342f8dfec 3,23
+  s_0e69c2f1b68ae6::t_ce6ed0702e352a 39
+site/content/docs/zh/quickstart.md
+  s_0e69c2f1b68ae6::t_483ed342f8dfec 25
+  s_cb0598b3e1bad5::t_e2e80dfb235393 5-14,41,66
+site/content/docs/zh/basemaps-configuration.md
+  s_0e69c2f1b68ae6::t_dc5b0e67fcf83c 1-2,6-68,70-351
+  s_0e69c2f1b68ae6::t_1ea7c897aafef5 3-5,69
+site/content/docs/en/data-geojson.md
+  s_0e69c2f1b68ae6::t_df2058e783251f 94
+  s_cb0598b3e1bad5::t_1a201548f10c34 1,3,5,7-34,37-49,52,54,56,58,60-65,67,70,73,75-79,81,83,85-86,88-90,92,97-98,100-101
+site/content/docs/en/quickstart.md
+  s_0e69c2f1b68ae6::t_483ed342f8dfec 25
+  s_cb0598b3e1bad5::t_5a99404bada2a1 5-14,41,66
+site/content/docs/en/basemaps-configuration.md
+  s_0e69c2f1b68ae6::t_dc5b0e67fcf83c 1-2,6-68,70-351
+  s_0e69c2f1b68ae6::t_8d93aa47656757 3-5,69
+site/content/docs/en/components-configuration.md
+  s_0e69c2f1b68ae6::t_fc6b74263919bf 1-2,5-99
+  s_0e69c2f1b68ae6::t_19b2af5af7aa1e 3
+site/content/docs/en/overview.md
+  s_0e69c2f1b68ae6::t_3b69cf59449097 7
+  s_0e69c2f1b68ae6::t_483ed342f8dfec 8
+  s_0e69c2f1b68ae6::t_0c50c17b070a36 6,20,28-37
+site/content/docs/zh/layers.md
+  s_0e69c2f1b68ae6::t_dc5b0e67fcf83c 9-48,51
+  s_0e69c2f1b68ae6::t_df2058e783251f 7,52
+  s_0e69c2f1b68ae6::t_99b36f257cb6fb 3,53-55
+site/utils/documentation.mjs
+  s_cb0598b3e1bad5::t_f013ccdd7609cf 37,152,154-171,182-183,187
+  s_0e69c2f1b68ae6::t_1212c1a1ec9e8f 10,18,20,24,26,35-36,38,41,45,47,54,118-121,146-151,153,172-181,184-186,188-189,191-192,195,203,206-208,212-214,224-227,233-244,256-258,260-269,271
+site/content/docs/en/basemaps.md
+  s_0e69c2f1b68ae6::t_dbb90c4b933a4b 24,37,53,55,57,59-60,62-75,77,79,81-86,88-89,91
+  s_0e69c2f1b68ae6::t_9cb21519c089e6 1,3,26
+  s_0e69c2f1b68ae6::t_5a1ade62cf1e62 5,7-18,20-23,28,30-31,33,35,39-40,44,49,51,87
+site/content/docs/zh/components.md
+  s_0e69c2f1b68ae6::t_b70c0afb3d7b24 3,5
+  s_0e69c2f1b68ae6::t_31ebcdf8fac633 1,7-11,13,15,17,19-21,25-26
+skills/antv-l7/references/components.md
+  s_0e69c2f1b68ae6::t_4cb59c0b7606ed 3
+site/content/docs/zh/overview.md
+  s_0e69c2f1b68ae6::t_483ed342f8dfec 8
+  s_0e69c2f1b68ae6::t_3b69cf59449097 7
+  s_0e69c2f1b68ae6::t_f7a608fc9a7f14 6,20,28-37
+site/content/docs/zh/data-china-city-coordinates.md
+  s_0e69c2f1b68ae6::t_dc5b0e67fcf83c 7
+site/content/docs/en/components.md
+  s_0e69c2f1b68ae6::t_b70c0afb3d7b24 3,5
+  s_0e69c2f1b68ae6::t_5aaee2c1d10d42 1,7-11,13,15,17,19-21,25-26
+site/content/docs/en/migration.md
+  s_0e69c2f1b68ae6::t_483ed342f8dfec 12
+  s_0e69c2f1b68ae6::t_3b69cf59449097 15
+  s_cb0598b3e1bad5::t_02830c7e4d5e2f 31
+site/content/docs/en/data-china-administrative-geojson.md
+  s_0e69c2f1b68ae6::t_3b69cf59449097 9
+  s_0e69c2f1b68ae6::t_dc5b0e67fcf83c 53
+site/content/docs/en/map.md
+  s_0e69c2f1b68ae6::t_976d9b83ce4bb1 1-2,4-17,25-27,29-31,33-44,47-90,270-284,286-301,303-340,343-397,399-482
+  s_0e69c2f1b68ae6::t_df2058e783251f 45,91-92,94-103,105-109,111-112,114-122,124-129,131-132,134-142,144-155,157-160,166-175,177-182,184-185,187-191,268-269,285
+  s_0e69c2f1b68ae6::t_dc5b0e67fcf83c 28,110,156,196,398
+  s_0e69c2f1b68ae6::t_fc6b74263919bf 46,215-267
+  s_0e69c2f1b68ae6::t_7b86f6cdad9fc3 104,130,192-195,197-202,204-214
+  s_0e69c2f1b68ae6::t_4bffce3f7f24bf 341-342
+  s_cb0598b3e1bad5::t_289563d9fd1649 3,18-24,32,93,113,123,133,143,161-165,176,183,186,203,302
+site/content/docs/zh/data-china-administrative-geojson.md
+  s_0e69c2f1b68ae6::t_dc5b0e67fcf83c 53
+  s_0e69c2f1b68ae6::t_3b69cf59449097 9
+skills/antv-l7/references/styling-and-interaction.md
+  s_0e69c2f1b68ae6::t_483ed342f8dfec 21
+site/content/docs/en/faq.md
+  s_0e69c2f1b68ae6::t_483ed342f8dfec 18,26
+site/content/docs/zh/faq.md
+  s_0e69c2f1b68ae6::t_483ed342f8dfec 18,26
+skills/antv-l7/references/layers.md
+  s_0e69c2f1b68ae6::t_483ed342f8dfec 8
+site/content/docs/zh/migration.md
+  s_0e69c2f1b68ae6::t_3b69cf59449097 15
+  s_0e69c2f1b68ae6::t_483ed342f8dfec 12
+  s_cb0598b3e1bad5::t_c85a4b78283eee 31
+README.zh-CN.md
+  s_0e69c2f1b68ae6::t_3b69cf59449097 54,59
+site/content/docs/zh/basemaps.md
+  s_0e69c2f1b68ae6::t_dbb90c4b933a4b 24,37,53,55,57,59-60,62-75,77,79,81-86,88-89,91
+  s_0e69c2f1b68ae6::t_9cb21519c089e6 1,3,26
+  s_0e69c2f1b68ae6::t_e9b459defbfe73 5,7-18,20-23,28,30-31,33,35,39-40,44,49,51,87
+site/content/blog-l7-3-0-preview.en.md
+  s_0e69c2f1b68ae6::t_3b69cf59449097 36
+site/content/docs/zh/layers-configuration.md
+  s_0e69c2f1b68ae6::t_b48b4ee1a8841d 1-2,4-12,14,30-51,53,56,71,73-95,97,102,107,116,119-125,131-143,146,151,156,165,168-172,174-190,193,196,199,201,213-238,240,243,246,248,260-288,291,296,301,309,312-316,318-324,327-328,333,342,345-350,352-360,363-364,369,378,381-385,387-397,409,412,415,417,429-433,437-445,447,450,464,466-473,475-485,487,490,504,506-518,521,526,534,537-549,567-568,573,583,586-613,631,634,641,644,655-669,674,689,692,694,707-725,728,731,733,750-763,766-768,770,786-801,808,817,833,835-854,857,865,873,876-880,882-892,895-896,901,918,921-925,927-940,942,945,948,950,962-970,972-980
+  s_0e69c2f1b68ae6::t_dc5b0e67fcf83c 13,15-29,52,54-55,57-70,72,96,98-101,103-106,108-115,117-118,126-130,144-145,147-150,152-155,157-164,166-167,191-192,194-195,197-198,200,202-212,239,241-242,244-245,247,249-259,289-290,292-295,297-300,302-308,310-311,325-326,329-332,334-341,343-344,361-362,365-368,370-377,379-380,399-400,406-408,410-411,413-414,416,418-428,435-436,446,448-449,451-463,465,488-489,491-503,505,519-520,522-525,527-533,535-536,550-566,569-572,574-582,584-585,614-630,632-633,635-640,642-643,645-654,670-673,675-688,690-691,693,695-706,726-727,729-730,732,736-749,764-765,769,771-785,802-807,809-816,818-832,834,855-856,858-864,866-872,874-875,893-894,897-900,902-905,915-917,919-920,943-944,946-947,949,951-961,981-984
+  s_0e69c2f1b68ae6::t_cb509cfd870320 3,173,317,351,386,398,401-405,434,474,486,734,881,906-914,926,941,971
+site/content/docs/en/data-china-city-coordinates.md
+  s_0e69c2f1b68ae6::t_dc5b0e67fcf83c 7
+site/content/docs/zh/advanced-layer-spec.md
+  s_0e69c2f1b68ae6::t_7b86f6cdad9fc3 47
+  s_cb0598b3e1bad5::t_94f7e62fe50f13 37
+site/content/docs/en/advanced-picking.md
+  s_0e69c2f1b68ae6::t_483ed342f8dfec 26
+  s_cb0598b3e1bad5::t_b52c2ab4c066f8 80
+site/content/docs/en/layers.md
+  s_0e69c2f1b68ae6::t_7b86f6cdad9fc3 1
+  s_0e69c2f1b68ae6::t_df2058e783251f 7,52
+  s_0e69c2f1b68ae6::t_dc5b0e67fcf83c 9-48,51
+  s_0e69c2f1b68ae6::t_db9a13b25d53f3 3,53-55
+site/content/docs/zh/data.md
+  s_0e69c2f1b68ae6::t_4577a5167d2fef 1,5,7-16,18,20,22,33,35,40-44,47-49,51-58,60,62-70,72,74,77-81,84-86,89-93,96,98,101-108,110-117,120,122,125-129,132-136
+  s_cb0598b3e1bad5::t_3a22cad95955cf 3,24,26-31,36-37
+skills/antv-l7/references/map.md
+  s_0e69c2f1b68ae6::t_3b69cf59449097 55,143
+site/content/docs/zh/advanced-picking.md
+  s_0e69c2f1b68ae6::t_483ed342f8dfec 26
+  s_cb0598b3e1bad5::t_12e6ab3671812f 80
+README.md
+  s_0e69c2f1b68ae6::t_3b69cf59449097 54,59
+site/content/docs/zh/components-configuration.md
+  s_0e69c2f1b68ae6::t_fc6b74263919bf 1-2,5-99
+  s_0e69c2f1b68ae6::t_2cee473678aeac 3
+site/utils/seo.mjs
+  s_cb0598b3e1bad5::t_f013ccdd7609cf 61,65,70-71,84-89,91-93
+  s_cb0598b3e1bad5::t_2c1ee2540a22c6 7
+site/content/docs/zh/map.md
+  s_0e69c2f1b68ae6::t_df2058e783251f 45,91-92,94-103,105-109,111-112,114-122,124-129,131-132,134-142,144-155,157-160,166-175,177-185,187-191,268-269,285
+  s_0e69c2f1b68ae6::t_7b86f6cdad9fc3 104,130,192-195,197-202,204-214
+  s_0e69c2f1b68ae6::t_4bffce3f7f24bf 341-342
+  s_0e69c2f1b68ae6::t_fc6b74263919bf 46,215-267
+  s_0e69c2f1b68ae6::t_dc5b0e67fcf83c 28,110,156,398
+  s_0e69c2f1b68ae6::t_976d9b83ce4bb1 2,4-17,25-27,29-31,33-44,47-90,270-284,286-301,303-340,343-397,399-482
+  s_cb0598b3e1bad5::t_17e735711ffb2b 1,3,18-24,32,93,113,123,133,143,161-165,176,186,196,203,302
+site/content/docs/zh/layers-style.md
+  s_0e69c2f1b68ae6::t_df2058e783251f 106
+  s_0e69c2f1b68ae6::t_dc5b0e67fcf83c 80
+  s_0e69c2f1b68ae6::t_483ed342f8dfec 3,23
+  s_0e69c2f1b68ae6::t_7b86f6cdad9fc3 112
+  s_0e69c2f1b68ae6::t_4577a5167d2fef 9-19
+  s_0e69c2f1b68ae6::t_645eac95068512 41-48
+  s_0e69c2f1b68ae6::t_506b151615f3d6 39
+site/content/docs/en/advanced-layer-spec.md
+  s_0e69c2f1b68ae6::t_7b86f6cdad9fc3 47
+  s_cb0598b3e1bad5::t_a13409e9713766 37
+site/content/docs/en/layers-configuration.md
+  s_0e69c2f1b68ae6::t_b48b4ee1a8841d 1-2,4-12,14,30-53,56,71,73-97,102,107,116,119-125,131-143,146,151,156,165,168-172,174-190,193,196,199,201,213-240,243,246,248,260-288,291,296,301,309,312-316,318-324,327-328,333,342,345-350,352-360,363-364,369,378,381-385,387-397,409,412,415,417,429-433,437-447,450,464,466-473,475-485,487,490,504,506-518,521,526,534,537-549,567-568,573,583,586-613,631,634,641,644,655-669,674,689,692,694,707-725,728,731,733,750-763,766-768,770,786-801,808,817,833,835-854,857,865,873,876-880,882-892,895-896,901,918,921-925,927-939,942,945,948,950,962-970,972-980
+  s_0e69c2f1b68ae6::t_dc5b0e67fcf83c 13,15-29,54-55,57-70,72,98-101,103-106,108-115,117-118,126-130,144-145,147-150,152-155,157-164,166-167,191-192,194-195,197-198,200,202-212,241-242,244-245,247,249-259,289-290,292-295,297-300,302-308,310-311,325-326,329-332,334-341,343-344,361-362,365-368,370-377,379-380,399-400,406-408,410-411,413-414,416,418-428,435-436,448-449,451-463,465,488-489,491-503,505,519-520,522-525,527-533,535-536,550-566,569-572,574-582,584-585,614-630,632-633,635-640,642-643,645-654,670-673,675-688,690-691,693,695-706,726-727,729-730,732,736-749,764-765,769,771-785,802-807,809-816,818-832,834,855-856,858-864,866-872,874-875,893-894,897-900,902-905,915-917,919-920,940,943-944,946-947,949,951-961,981-984
+  s_0e69c2f1b68ae6::t_37d19af1a199b8 3,173,317,351,386,398,401-405,434,474,486,734,881,906-914,926,941,971
+site/content/blog-l7-3-0-preview.zh.md
+  s_0e69c2f1b68ae6::t_3b69cf59449097 36
+package.json
+  s_44edcdb1bdff81::t_6ce06a421bb3ce 42-49,52-59,62-69,72-79
+site/README.md
+  s_0e69c2f1b68ae6::t_ef05945a29a069 22-25
+site/content/chapters.json
+  s_0e69c2f1b68ae6::t_29ea5741ecd1f1 3-7
+site/content/docs/en/frameworks.md
+  s_cb0598b3e1bad5::t_0fc75db235ac7f 101
+site/content/docs/zh/frameworks.md
+  s_cb0598b3e1bad5::t_2d5885a3a6ee11 101
+site/content/navigation.mjs
+  s_0e69c2f1b68ae6::t_4e7078cedb03fe 4,10,16
+site/docs.css
+  s_0e69c2f1b68ae6::t_fd79bf448a79f4 175-188
+skills/antv-l7/SKILL.md
+  s_0e69c2f1b68ae6::t_ec70662600a8fc 78
+src/layer/utils/attributes.ts
+  s_44edcdb1bdff81::t_bf446001440f56 81,87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "827e4cc3be46dd20fb6bbcd3e0ec0e20e3b69d00",
+  "prompts": {},
+  "sessions": {
+    "s_0e69c2f1b68ae6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27c7a-314d-7f71-9fe4-a3c19fa9e59b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_44edcdb1bdff81": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27c6d-5d4b-7040-8fd5-82a76732d9c5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_cb0598b3e1bad5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27cf2-7598-72e0-b3a3-8f3d1dfec713",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0798a98630677d": 19,
+    "t_3b69cf59449097": 10,
+    "t_40ba208a728788": 18,
+    "t_4577a5167d2fef": 29,
+    "t_483ed342f8dfec": 22,
+    "t_4bffce3f7f24bf": 17,
+    "t_4cb59c0b7606ed": 12,
+    "t_53f23b77a9f6fb": 4,
+    "t_645eac95068512": 18,
+    "t_7499cde5d6d883": 26,
+    "t_7b86f6cdad9fc3": 28,
+    "t_86ad5d3f7466bf": 28,
+    "t_976d9b83ce4bb1": 7,
+    "t_9cb21519c089e6": 9,
+    "t_a13676172e5e4c": 11,
+    "t_a44efa0882ae8b": 8,
+    "t_b009ac80f690f6": 22,
+    "t_b1ede14c34a4bc": 60,
+    "t_b48b4ee1a8841d": 29,
+    "t_b70c0afb3d7b24": 10,
+    "t_bbef76e091978b": 18,
+    "t_bf2c32f0092299": 8,
+    "t_dbb90c4b933a4b": 39,
+    "t_dc5b0e67fcf83c": 35,
+    "t_df2058e783251f": 25,
+    "t_ea36b5db41c724": 16,
+    "t_f013ccdd7609cf": 4,
+    "t_f5fac032e6a696": 10,
+    "t_fc6b74263919bf": 42
+  }
+}
