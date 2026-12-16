@@ -1,6 +1,6 @@
 import { Map } from '@antv/l7';
 
-const rivers = await fetch('https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
+const rivers = await fetch('https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson').then((response) => response.json());
 const names = ['Danube', 'Rhine', 'Rhône', 'Seine', 'Loire', 'Elbe', 'Vistula', 'Po', 'Ebro', 'Tajo'];
 const features = rivers.features.filter(({ properties }) => names.includes(properties.name));
 const data = { type: 'FeatureCollection', features };

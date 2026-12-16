@@ -66,7 +66,7 @@ export function aggregateCells(
   return cells;
 }
 
-/** 凸环扇形剖分 → 独立三角形顶点（含逐单元格颜色）。 */
+/** 凸环扇形剖分 → 独立三角形顶点（经度、纬度、单元格中心经度）和颜色。 */
 export function buildCellVertices(
   cells: AggregatedCell[],
   colors: Float32Array,
@@ -75,10 +75,10 @@ export function buildCellVertices(
   const pos: number[] = [];
   const col: number[] = [];
   for (let f = 0; f < cells.length; f++) {
-    const ring = cells[f].ring;
+    const { ring, centerLongitude } = cells[f];
     const c = [colors[f * 4], colors[f * 4 + 1], colors[f * 4 + 2], colors[f * 4 + 3]];
     const write = (v: Point) => {
-      pos.push(v[0], v[1]);
+      pos.push(v[0], v[1], centerLongitude);
       col.push(c[0], c[1], c[2], c[3]);
     };
     for (let i = 1; i < ring.length - 1; i++) {
@@ -113,7 +113,8 @@ export function pickCell(
     return null;
   }
   for (let f = 0; f < cells.length; f++) {
-    if (containsProjectedRing(cells[f].ring, pixel, viewport)) return f;
+    const { ring, centerLongitude } = cells[f];
+    if (containsProjectedRing(ring, pixel, viewport, centerLongitude)) return f;
   }
   return null;
 }

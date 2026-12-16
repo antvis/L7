@@ -16,7 +16,7 @@ const map = new Map({
 await map.addLayer({
   id: 'line',
   type: 'line',
-  data: 'https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr',
+  data: 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson',
   strokeWidth: 1.8,
   stroke: '#e4c98c',
 });

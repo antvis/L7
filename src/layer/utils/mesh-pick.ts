@@ -14,15 +14,20 @@ function toClip(matrix: number[], x: number, y: number, z: number): ClipPosition
   ];
 }
 
-function mercatorClip(viewport: RenderViewport, position: Point, elevation: number, east: number, north: number): ClipPosition {
+function mercatorClip(
+  viewport: RenderViewport, position: Point, elevation: number, east: number, north: number, wrapAnchor?: number,
+): ClipPosition {
   const [x, y] = lngLatToWorld([position[0], Math.max(-85.05112878, Math.min(85.05112878, position[1]))]);
-  const wraps = viewport.wrapLongitude === false ? 0 : Math.floor((x - viewport.centerWorld[0]) / 512 + 0.5);
+  const anchorX = wrapAnchor === undefined ? x : (wrapAnchor / 360 + 0.5) * 512;
+  const wraps = viewport.wrapLongitude === false ? 0 : Math.floor((anchorX - viewport.centerWorld[0]) / 512 + 0.5);
   const scale = viewport.unitsPerMeter;
   return toClip(viewport.viewProjectionMatrix, x - wraps * 512 + east * scale, y + north * scale, elevation * scale);
 }
 
 /** 与 projectPosition / projectOffset 共享同一视口、局部米制偏移和混合投影。 */
-export function meshVertexClip(viewport: RenderViewport, position: Point, elevation: number, east = 0, north = 0): ClipPosition {
+export function meshVertexClip(
+  viewport: RenderViewport, position: Point, elevation: number, east = 0, north = 0, wrapAnchor?: number,
+): ClipPosition {
   if (!(viewport instanceof GlobeViewport)) {
     if (viewport.projection === 'cartesian') {
       const units = viewport.unitsPerMeter;
@@ -30,7 +35,7 @@ export function meshVertexClip(viewport: RenderViewport, position: Point, elevat
         position[0] + east * units, position[1] + north * units, elevation * units,
       );
     }
-    return mercatorClip(viewport, position, elevation, east, north);
+    return mercatorClip(viewport, position, elevation, east, north, wrapAnchor);
   }
   const [x, y, z] = globePosition(position);
   const longitude = position[0] * Math.PI / 180;
@@ -45,7 +50,7 @@ export function meshVertexClip(viewport: RenderViewport, position: Point, elevat
   );
   const { mercator, mercatorWeight: weight } = viewport;
   if (!mercator || weight === 0) return globe;
-  const [mx, my, mz, mw] = mercatorClip(mercator, position, elevation, east, north);
+  const [mx, my, mz, mw] = mercatorClip(mercator, position, elevation, east, north, wrapAnchor);
   const mwClamped = Math.max(1e-6, mw);
   const w = 1 + (mwClamped - 1) * weight;
   const depth = globe[2] > 1 ? globe[2] : globe[2] + (mz / mwClamped - globe[2]) * weight;

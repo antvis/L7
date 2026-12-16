@@ -36,10 +36,10 @@ void main(void) {
 `;
 
 const MASK_VERTEX = `#version 300 es
-in vec3 a_pos;
+in vec4 a_pos;
 ${PROJECT_GLSL}
 void main(void) {
-  gl_Position = projectPosition(a_pos.xy, 0.0);
+  gl_Position = projectPosition(a_pos.xy, 0.0, a_pos.w);
 }
 `;
 
@@ -77,7 +77,7 @@ export class MaskLayer implements Layer {
   private readonly veil: [number, number, number, number];
   private readonly resources = new ResourceTracker();
   private device: Device | null = null;
-  private globe = false;
+  private projection: Viewport['projection'];
   private veilModel: Model | null = null;
   private maskModel: Model | null = null;
 
@@ -105,22 +105,22 @@ export class MaskLayer implements Layer {
   build({ device, viewport }: LayerContext): void {
     if (this.polygons.length === 0) return;
     this.device = device;
-    this.buildModels(device, viewport.projection === 'globe');
+    this.buildModels(device, viewport.projection);
   }
 
-  private buildModels(device: Device, globe: boolean): void {
+  private buildModels(device: Device, projection: Viewport['projection']): void {
     this.resources.destroy();
-    this.globe = globe;
+    this.projection = projection;
     // 聚光沿用首个多边形外环，裁剪保留首要素的所有面和洞。
     const shape = this.maskTargets ? this.polygons : [[this.polygons[0][0]]];
-    const { positions } = buildPolygonMesh([shape], [0], false, globe);
+    const { positions } = buildPolygonMesh([shape], [0], false, projection);
     this.maskModel = this.resources.add(new Model(device, {
       id: `${this.id}-stencil`,
       vs: MASK_VERTEX,
       fs: MASK_FRAGMENT,
       topology: 'triangle-list',
-      bufferLayout: [{ name: 'a_pos', stepMode: 'vertex', format: 'float32x3' }],
-      vertexCount: positions.length / 3,
+      bufferLayout: [{ name: 'a_pos', stepMode: 'vertex', format: 'float32x4' }],
+      vertexCount: positions.length / 4,
       attributes: {
         a_pos: this.resources.add(device.createBuffer({ data: positions })),
       },
@@ -155,8 +155,7 @@ export class MaskLayer implements Layer {
   }
 
   drawMask(renderPass: RenderPass, viewport: Viewport): void {
-    const globe = viewport.projection === 'globe';
-    if (this.device && globe !== this.globe) this.buildModels(this.device, globe);
+    if (this.device && viewport.projection !== this.projection) this.buildModels(this.device, viewport.projection);
     if (!this.maskModel) return;
     (this.maskModel as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
       projectionUniforms(viewport);

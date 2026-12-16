@@ -1,6 +1,6 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
 
-const { features: rivers } = await fetch('https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
+const { features: rivers } = await fetch('https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson').then((response) => response.json());
 const features = rivers.flatMap(({ geometry }) => geometry.coordinates.flat().map((coordinates) => ({
   type: 'Feature',
   geometry: { type: 'Point', coordinates },
