@@ -8,6 +8,7 @@ import { github, navigation, pages } from '../content/navigation.mjs';
 /** @param {Locale} locale @param {Page} page */
 export function href(locale, page = 'home') {
   const root = locale === 'zh' ? '/zh/' : '/';
+  if (page === 'skill') return root + 'documentation/skill/';
   return page === 'home' ? root : root + page + '/';
 }
 
@@ -24,7 +25,9 @@ export function header(locale, page, { subpath = '', mainId = 'main' } = {}) {
   const t = navigation[locale];
   const other = locale === 'zh' ? 'en' : 'zh';
   const languageLabel = other === 'en' ? 'Switch to English' : '切换到中文';
-  const links = pages.map((item) => `<a href="${href(locale, item)}"${item === page ? ' aria-current="page"' : ''}>${t.pages[item]}</a>`).join('');
+  const currentPath = href(locale, page) + subpath;
+  const currentPage = pages.find((item) => href(locale, item) === currentPath) ?? page;
+  const links = pages.map((item) => `<a href="${href(locale, item)}"${item === currentPage ? ' aria-current="page"' : ''}>${t.pages[item]}</a>`).join('');
 
   return `<a class="skip-link" href="#${mainId}">${t.skip}</a>
     <header class="site-header">

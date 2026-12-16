@@ -2,6 +2,16 @@
 
 用 L7 在地图上标出西湖的位置。
 
+## 安装 L7
+
+在使用 Vite 等 npm 构建工具的浏览器项目中，安装 L7 3.0：
+
+```sh
+npm install @antv/l7@^3
+```
+
+把下面的 JavaScript 片段放在同一个入口模块里。这个例子使用 L7 内置视图，不需要底图 SDK 或 Key。
+
 ## 准备容器
 
 在页面上放一个 HTML 元素作为地图容器，并设置高度。
@@ -12,7 +22,7 @@
 
 ## 准备数据
 
-用 GeoJSON 的 `Point` 表示西湖，坐标顺序为 `[经度, 纬度]`。将点放进 `FeatureCollection` 后，就可以交给点图层。更多几何类型见 [GeoJSON 与表格数据](/documentation/data/)。
+用 GeoJSON 的 `Point` 表示西湖，坐标顺序为 `[经度, 纬度]`。将点放进 `FeatureCollection` 后，就可以交给点图层。更多几何类型见 [GeoJSON 与表格数据](/documentation/data/geojson/)。
 
 ```javascript
 const coordinates = [120.148, 30.249];
@@ -28,7 +38,7 @@ const places = {
 
 ## 实例化底图
 
-容器挂载后，在 JavaScript 模块中创建 `Map`。这里使用 L7 自带的 `none` 视图，以西湖为中心。需要街道和地名时，参见[接入底图服务](/documentation/basemaps/providers/)。
+容器挂载后，在 JavaScript 模块中创建 `Map`。这里使用 L7 自带的 `none` 视图，以西湖为中心。需要街道和地名时，参见[接入底图 SDK](/documentation/basemaps/#接入或复用-sdk-底图)。
 
 ```javascript
 import { Map } from '@antv/l7';
@@ -53,4 +63,4 @@ await map.addLayer({
 });
 ```
 
-用文件 URL 添加 `cog`、`terrain`、`model` 或 `point-cloud` 图层时，请[按需启用对应的解析器](/documentation/data/formats/)。如果用 `<script>` 加载 `l7.min.js`，需要另加载相应的 UMD 解析器文件；传入已解码数据时不需要。
+用文件 URL 添加 `cog`、`terrain`、`model` 或 `point-cloud` 图层时，请[按需启用对应的解析器](/documentation/data/#按需启用文件解析器)。如果用 `<script>` 加载 `l7.min.js`，需要另加载相应的 UMD 解析器文件；传入已解码数据时不需要。

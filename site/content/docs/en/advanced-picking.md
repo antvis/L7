@@ -23,7 +23,7 @@ Moving off a feature hides its tooltip and hover highlight. Clicking the selecte
 
 ## Show a place name on click
 
-This example reuses `points` from [converting rows to GeoJSON](/documentation/data/). Add a hidden popup first, then update that same popup on each hit.
+This example reuses `points` from [converting rows to GeoJSON](/documentation/data/geojson/). Add a hidden popup first, then update that same popup on each hit.
 
 ```javascript
 await map.addComponent({
@@ -77,4 +77,4 @@ if (pixel) {
 }
 ```
 
-See [coordinate conversion](/documentation/basemaps/camera/) for pixel conventions and [components](/documentation/components/) for popup updates.
+See [coordinate conversion](/documentation/map/#project) for pixel conventions and [popup configuration](/documentation/components/configuration/#popup) for popup updates.

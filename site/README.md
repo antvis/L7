@@ -19,6 +19,10 @@ npm run dev
 | 文档 | `/documentation/` | `content/docs/{en,zh}/`、`content/chapters.json` | 以一级标题和简介开头，正文用二级或三级标题，跨文档链接用英文路由。 |
 | 博客 | `/blog/` | `content/blog-<slug>.<locale>.md`、`utils/blog.mjs` | 以一级标题和简介开头。 |
 
+开发预览和构建都会从现有路由生成 `/llms.txt`、`/sitemap.xml` 和各文档的 `index.md`。`llms.txt` 按中文和英文两组列出完整 Markdown 链接，并从正文提取主题；Markdown 文档之间的链接保留在 Markdown 版本。`sitemap.xml` 只列正式 HTML 页面。新增文档时同步登记章节路由和中英文 Markdown。
+
+配置表固定四列：**配置、类型、默认值、用法和说明**。英文对应 **Option, Type, Default, Usage and notes**。没有默认值时用 `-`，必填条件、单位和生效范围写在说明列。选型、方法索引和数据格式等非配置表不受此约定限制。
+
 ## 复用示例
 
 - 在仓库根目录运行 `npm install` 和 `npm run build`，再到自己的 Vite 项目运行 `npm install --no-install-links /path/to/L7`。

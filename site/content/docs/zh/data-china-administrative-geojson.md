@@ -6,7 +6,7 @@
 
 [自然资源部标准地图服务系统](https://bzdt.ch.mnr.gov.cn/)提供标准地图，可用于核对疆域和地图内容表示。标准地图和行政区划 GeoJSON 不是同一种产品；标准地图的审图号也不自动适用于转换、改绘或叠加专题数据后的地图。
 
-需要可交互的行政区划面时，从能够说明来源、版本、坐标基准和授权范围的渠道取得数据。免费下载不等于允许再分发。[全国行政区划示例](/examples/scene-administrative-divisions/)通过外部链接加载天地图 GeoJSON。L7 不审核应用发布的地图。只需地理参照时，也可按服务条款接入[天地图或高德底图](/documentation/basemaps/providers/)，保留服务要求展示的署名和审图号。
+需要可交互的行政区划面时，从能够说明来源、版本、坐标基准和授权范围的渠道取得数据。免费下载不等于允许再分发。[全国行政区划示例](/examples/scene-administrative-divisions/)通过外部链接加载天地图 GeoJSON。L7 不审核应用发布的地图。只需地理参照时，也可按服务条款接入[天地图或高德底图](/documentation/basemaps/)，保留服务要求展示的署名和审图号。
 
 ## 公开展示前核对
 
@@ -50,4 +50,4 @@ await map.addLayer({
 - `/data/province-boundaries.geojson`：可从[天地图「行政区域可视化」](https://cloudcenter.tianditu.gov.cn/administrativeDivision/)获取。选择「中国 → 省」，下载 `GeoJSON` 格式。接入前核对坐标基准和使用条款。下载的是省级区划数据，不是已经审过的全国专题地图。
 - `/data/observations.geojson`：由应用用自己的业务点位和数值整理。L7 不随示例提供这两个文件。
 
-代码只演示图层接入，不是可直接公开发布的全国地图模板。输入格式与坐标约定见 [GeoJSON 与表格数据](/documentation/data/)；柱体样式见[三维图层](/documentation/layers/3d/)。
+代码只演示图层接入，不是可直接公开发布的全国地图模板。输入格式与坐标约定见 [GeoJSON 与表格数据](/documentation/data/geojson/)；柱体样式见[三维图层](/documentation/layers/configuration/#column)。

@@ -34,7 +34,7 @@ const spec: LayerSpec = await response.json();
 await map.addLayer(spec);
 ```
 
-`LayerSpec` 是 TypeScript 类型。若配置来自外部 JSON，请在添加图层前检查 `id`、`type` 及该类型所需的字段。支持的类型见[图层 API](/api/layers/)。
+`LayerSpec` 是 TypeScript 类型。若配置来自外部 JSON，请在添加图层前检查 `id`、`type` 及该类型所需的字段。支持的类型和字段见[图层配置](/documentation/layers/configuration/)。
 
 ## 选用 LayerSpec 或 LayerConfig
 
@@ -44,4 +44,4 @@ await map.addLayer(spec);
 | 需要函数、回调或内存数据 | 用 `LayerConfig`。常见例子是 `onClick`、样式计算函数、`DataTable`、`Uint8Array` 和解码后的影像。 |
 | 既要存配置也要处理事件 | 保存 `LayerSpec`，读取后在应用代码中补上[拾取回调](/documentation/advanced/picking/)。 |
 
-`LayerSpec` 保存的是一个图层。完整应用可以另外保存 [`CameraState`](/api/map/)，接着按顺序恢复地图和图层。需要自行创建 GPU 资源的图层可实现 [`Layer` 接口](/api/layers/)，再通过 `map.addLayer(instance)` 接入同一渲染循环。
+`LayerSpec` 保存的是一个图层。完整应用可以另外保存 [`CameraState`](/documentation/map/)，接着按顺序恢复地图和图层。

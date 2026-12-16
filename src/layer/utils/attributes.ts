@@ -78,11 +78,13 @@ export type ScaleSpec<T> =
 /** 常量通道的规范化 JSON 形态。 */
 export interface ConstantChannel<T> {
   value: T;
+  field?: never;
 }
 
 /** 字段通道的规范化 JSON 形态。field 默认从 feature.properties 读取，支持点路径。 */
 export interface FieldChannel<T> {
   field: string;
+  value?: never;
   scale?: ScaleSpec<T>;
   fallback?: T;
 }

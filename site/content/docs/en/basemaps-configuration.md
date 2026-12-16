@@ -1,0 +1,351 @@
+# Basemap configuration
+
+Configure L7's Mercator, Cartesian, and globe views, or connect MapLibre, Mapbox, Tianditu, AMap, Baidu Maps, Tencent Maps, or Google Maps as a basemap.
+
+Give the `#map` container a height before running the examples. SDK tables cover only options relevant to L7 integration. See [Basemaps](/documentation/basemaps/) for instance reuse and teardown.
+
+## No basemap (Mercator)
+
+Use Web Mercator without a background map. Choose it for thematic maps, data-only views, or prototypes that do not need a basemap SDK. Omitting `map` selects this view.
+
+**Minimal example**
+
+```typescript
+import { Map } from '@antv/l7';
+
+const map = new Map({ container: 'map', map: { type: 'none', backgroundColor: '#20242b' } });
+await map.ready;
+```
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `type` | `'none'` | - | Required in the `map` options object. Also the default when `map` is omitted. |
+| `center` | `[number, number]` | `[0, 0]` | Initial `[longitude, latitude]` in degrees. |
+| `zoom` | `number` | `3` | Initial zoom on the Mercator scale. |
+| `bearing`, `pitch` | `number` | `0` | Initial bearing and pitch in degrees. |
+| `backgroundColor` | `ColorValue` | Transparent | Canvas fill. Use a hex color or RGBA channels in the range 0–1; the fill appears in PNG exports. |
+| `wrapLongitude` | `boolean` | `true` | Project to the nearest world copy. For a fixed world, use `false` and split geometries that cross ±180°. |
+| `interactive` | `boolean` | `true` | Disable all built-in gestures when `false`; camera methods still work. |
+| `dragPan` | `boolean` | `true` | Drag with the primary mouse button or one finger to pan. |
+| `dragRotate` | `boolean` | `true` | Right-drag or Ctrl-drag to rotate and tilt. |
+| `scrollZoom` | `boolean` | `true` | Scroll the wheel to zoom. |
+| `doubleClickZoom` | `boolean` | `true` | Double-click or double-tap to zoom. |
+| `touchZoomRotate` | `boolean` | `true` | Pinch or twist with two fingers to zoom or rotate. |
+| `touchPitch` | `boolean` | `true` | Drag both fingers vertically together to tilt. |
+| `cooperativeGestures` | `boolean` | `false` | Set `true` to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan. |
+
+[No-basemap example](/examples/basemap-none/).
+
+## Cartesian view
+
+Draw floor plans or other local data on an orthographic XY plane. Choose it when the source data is measured in local units rather than longitude and latitude, such as indoor layouts or venue diagrams.
+
+**Minimal example**
+
+```javascript
+import { Map } from '@antv/l7';
+
+const map = new Map({
+  container: 'map',
+  map: { type: 'cartesian', maxBounds: [[0, 0], [600, 400]], metersPerUnit: 0.02 },
+});
+
+await map.ready;
+map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
+```
+
+**Configuration**
+
+Pass these options in the `map` field of `new Map({ container, map: { ... } })`.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `type` | `'cartesian'` | - | Required. Selects the local plane. |
+| `center` | `[number, number]` | `[0, 0]` | Initial local `[x, y]` center. X points right and Y up. |
+| `zoom` | `number` | `0` | At zero, one local unit is one CSS pixel. Each additional step doubles the scale. Use negative zooms to frame larger plans. |
+| `bearing`, `pitch` | `number` | `0` | Camera bearing and pitch in degrees. |
+| `metersPerUnit` | `number` | - | Meters per local unit; must be finite and positive. For example, `0.02` means 2 cm per unit. Enables the physical [scale bar](/documentation/components/configuration/#scale) and converts meter-based layer heights to local units. |
+| `maxBounds` | `[[number, number], [number, number]]` | Unrestricted | Limits the camera center to `[[minX, minY], [maxX, maxY]]`. Does not clip layers or frame the view. |
+| `interactive` | `boolean` | `true` | Disable all built-in gestures when `false`; camera methods still work. |
+| `dragPan` | `boolean` | `true` | Drag with the primary mouse button or one finger to pan. |
+| `dragRotate` | `boolean` | `true` | Right-drag or Ctrl-drag to rotate and tilt. |
+| `scrollZoom` | `boolean` | `true` | Scroll the wheel to zoom. |
+| `doubleClickZoom` | `boolean` | `true` | Double-click or double-tap to zoom. |
+| `touchZoomRotate` | `boolean` | `true` | Pinch or twist with two fingers to zoom or rotate. |
+| `touchPitch` | `boolean` | `true` | Drag both fingers vertically together to tilt. |
+| `cooperativeGestures` | `boolean` | `false` | Set `true` to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan. |
+
+### Place and frame a floor plan
+
+Use local `[x, y]` coordinates in [GeoJSON](/documentation/data/geojson/). Place a floor plan in a [bitmap layer](/documentation/layers/configuration/#bitmap) with `bounds: [minX, minY, maxX, maxY]`, then use [`map.fitBounds`](/documentation/map/#fitbounds) to frame the same extent. Image size and world bounds are independent. Map top-left-origin image annotations `[u, v]` to `[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]`.
+
+You can reuse the original XY coordinates when migrating L7 2.x SIMPLE data. Geographic XYZ, MVT and DEM tiles require a geographic view. See the [floor plan example](/examples/floor-plan/).
+
+## Globe view
+
+Project longitude and latitude onto a sphere. Use this view for intercontinental routes, global point distributions, or terrain seen from orbit, especially when the data crosses the antimeridian.
+
+**Minimal example**
+
+```typescript
+import { Map } from '@antv/l7';
+
+const map = new Map({ container: 'map', map: { type: 'globe', center: [120.15, 30.25] } });
+await map.ready;
+```
+
+The view starts without imagery; add a [raster tile layer](/documentation/layers/configuration/#raster-tile) to see the surface.
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `type` | `'globe'` | - | Required. Selects the spherical view. |
+| `center` | `[number, number]` | `[0, 0]` | Initial `[longitude, latitude]` in degrees. |
+| `zoom` | `number` | `0` | Initial zoom on the globe scale. |
+| `bearing`, `pitch` | `number` | `0` | Initial bearing and pitch in degrees. |
+| `interactive` | `boolean` | `true` | Disable all built-in gestures when `false`; camera methods still work. |
+| `dragPan` | `boolean` | `true` | Drag with the primary mouse button or one finger to pan. |
+| `dragRotate` | `boolean` | `true` | Right-drag or Ctrl-drag to rotate and tilt. |
+| `scrollZoom` | `boolean` | `true` | Scroll the wheel to zoom. |
+| `doubleClickZoom` | `boolean` | `true` | Double-click or double-tap to zoom. |
+| `touchZoomRotate` | `boolean` | `true` | Pinch or twist with two fingers to zoom or rotate. |
+| `touchPitch` | `boolean` | `true` | Drag both fingers vertically together to tilt. |
+| `cooperativeGestures` | `boolean` | `false` | Set `true` to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan. |
+
+Use [`map.setProjection`](/documentation/map/#setprojection) to switch to Mercator without removing layers, or [`map.flyTo`](/documentation/map/#flyto) to animate the change. [`map.project`](/documentation/map/#project) returns `null` for points on the far side. See the [interactive globe example](/examples/globe/).
+
+## MapLibre GL
+
+Draw L7 layers above a MapLibre GL basemap. Use it when you want to bring your own map style or tile service, or keep the basemap in an open-source SDK.
+
+**Minimal example**
+
+Install `maplibre-gl`. The public demo style below does not need a key.
+
+```javascript
+import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+
+const map = new Map({
+  container: 'map',
+  map: (container) => new MapLibreMap({
+    container,
+    style: 'https://demotiles.maplibre.org/style.json',
+    center: [120.148, 30.249],
+    zoom: 5,
+  }),
+});
+await map.ready;
+```
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `container` | `HTMLElement` | - | Use the element received by the L7 factory. |
+| `style` | `string \| StyleSpecification` | - | SDK style URL or object with sources, layers and labels. Credentials depend on the style and its tile sources. |
+| `center` | `[number, number]` | SDK default | Optional initial `[longitude, latitude]` in degrees. |
+| `zoom` | `number` | SDK default | Optional initial SDK zoom. L7 uses the same zoom scale. |
+
+Use an SDK raster source for background XYZ tiles, or a [raster tile layer](/documentation/layers/configuration/#raster-tile) to manage them as L7 data. See the [MapLibre example](/examples/maplibre-basic/).
+
+## Mapbox GL JS
+
+Overlay L7 layers on a Mapbox GL JS map. Use it when your project already relies on Mapbox styles, imagery, or an existing Mapbox map.
+
+**Minimal example**
+
+Install `mapbox-gl` and provide a Mapbox access token.
+
+```javascript
+import { Map } from '@antv/l7';
+import mapboxgl from 'mapbox-gl';
+import 'mapbox-gl/dist/mapbox-gl.css';
+
+const map = new Map({
+  container: 'map',
+  map: (container) => new mapboxgl.Map({
+    container,
+    accessToken: 'YOUR_MAPBOX_TOKEN',
+    style: 'mapbox://styles/mapbox/streets-v12',
+  }),
+});
+await map.ready;
+```
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `container` | `HTMLElement` | - | Use the element received by the L7 factory. |
+| `accessToken` | `string` | - | Required for the Mapbox-hosted style shown above. |
+| `style` | `string \| StyleSpecification` | - | Mapbox GL style URL or object. |
+| `center` | `[number, number]` | SDK default | Optional initial `[longitude, latitude]` in degrees. |
+| `zoom` | `number` | SDK default | Optional initial SDK zoom. L7 uses the same zoom scale. |
+| `preserveDrawingBuffer` | `boolean` | SDK default | Set `true` in the SDK to enable [`map.exportImage()`](/documentation/map/#exportimage). |
+
+[Mapbox streets example](/examples/mapbox-streets/).
+
+## Tianditu
+
+**China compliance**. Use Tianditu through MapLibre GL when a map for China needs street tiles, imagery, or raster relief with labels beneath the L7 layers.
+
+**Minimal example**
+
+Install `maplibre-gl` and provide a Tianditu developer key.
+
+```typescript
+import { Map, tdtStyle } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+
+const map = new Map({
+  container: 'map',
+  map: (container) => new MapLibreMap({ container, style: tdtStyle('YOUR_TOKEN') }),
+});
+await map.ready;
+```
+
+### `tdtStyle`
+
+`tdtStyle(tk: string, type?: 'vector' | 'image' | 'terrain')`
+
+Pass `tk` and `type` to `tdtStyle()` and the remaining options to MapLibre GL.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `tk` | `string` | - | Required. Tianditu developer key. |
+| `type` | `'vector' \| 'image' \| 'terrain'` | `vector` | Choose `vector` for streets, `image` for satellite imagery, or `terrain` for raster relief, not a 3D mesh. All presets include labels. |
+| `container` | `HTMLElement` | - | Use the element supplied by the L7 factory in `MapLibreMap`. |
+| `style` | `StyleSpecification` | - | Pass the MapLibre v8 style returned by `tdtStyle()` to the SDK. |
+| `center` | `[number, number]` | SDK default | Optional initial `[longitude, latitude]` in degrees. |
+| `zoom` | `number` | SDK default | Optional initial MapLibre zoom. L7 uses the same scale. |
+
+See the [Tianditu example](/examples/tianditu-vector/).
+
+## AMap
+
+**China compliance**. Use AMap streets and place names as context for store locations, traffic, or city operations in China, or add L7 overlays to an existing AMap application.
+
+**Minimal example**
+
+Load the AMap JS API with your browser key so `window.AMap` is available.
+
+```javascript
+import { Map } from '@antv/l7';
+
+const map = new Map({
+  container: 'map',
+  map: (container) => new window.AMap.Map(container, {
+    center: [120.148, 30.249], zoom: 12, viewMode: '3D',
+  }),
+});
+await map.ready;
+```
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `key` | `string` | - | Use the app’s browser key when loading the AMap SDK. |
+| `container` | `HTMLElement` | - | First argument to `AMap.Map`; supplied by the L7 factory. |
+| `center` | `[number, number]` | - | Initial `[longitude, latitude]`. In China, overlay data must use the same GCJ-02 coordinate system as the basemap. |
+| `zoom` | `number` | - | Initial SDK zoom. L7 zoom is SDK zoom minus `1`. |
+| `viewMode` | `'2D' \| '3D'` | - | Use `3D` for tilted views. |
+
+If the SDK loads on demand, return its map from an `async` factory. See the [AMap example](/examples/amap-basic/).
+
+## Baidu Maps
+
+**China compliance**. Use Baidu Maps WebGL (`BMapGL`) when a project already uses a Baidu basemap or its overlay data is in BD-09 coordinates.
+
+**Minimal example**
+
+Load the Baidu Maps WebGL SDK with your browser key first.
+
+```javascript
+import { Map } from '@antv/l7';
+
+const map = new Map({ container: 'map', map: (container) => {
+  const { Map: BaiduMap, Point } = window.BMapGL;
+  const basemap = new BaiduMap(container);
+  basemap.centerAndZoom(new Point(116.397, 39.918), 12);
+  return basemap;
+} });
+await map.ready;
+```
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `ak` | `string` | - | Baidu browser key used to load the WebGL SDK. |
+| `container` | `HTMLElement` | - | The argument to `BMapGL.Map` comes from the L7 factory. |
+| `center` | `BMapGL.Point` | - | Pass `new BMapGL.Point(lng, lat)` to `centerAndZoom`. Overlay data uses BD-09. |
+| `zoom` | `number` | - | Second argument to `centerAndZoom`. L7 zoom is SDK zoom minus `1.75`. |
+
+[Baidu Maps example](/examples/baidu-basic/).
+
+## Tencent Maps
+
+**China compliance**. Use Tencent Maps JavaScript API GL (`TMap`) when a domestic application already uses a Tencent basemap and you want to add data visualizations such as routes or points of interest.
+
+**Minimal example**
+
+Load the Tencent GL SDK with your browser key first.
+
+```javascript
+import { Map } from '@antv/l7';
+
+const map = new Map({ container: 'map', map: (container) => new window.TMap.Map(container, {
+  center: new window.TMap.LatLng(30.249, 120.148),
+  zoom: 12,
+}) });
+await map.ready;
+```
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `key` | `string` | - | Tencent browser key used to load the GL SDK. |
+| `container` | `HTMLElement` | - | First argument to `TMap.Map`; supplied by the L7 factory. |
+| `center` | `TMap.LatLng` | - | Initial `LatLng(lat, lng)`. L7 overlays still take `[longitude, latitude]`, in GCJ-02. |
+| `zoom` | `number` | - | Initial SDK zoom. L7 zoom is SDK zoom minus `1`. |
+
+[Tencent Maps example](/examples/tencent-basic/).
+
+## Google Maps
+
+Draw L7 layers above a Google Maps JavaScript API map and follow its camera. Use it when a project already uses Google Maps for street or satellite context.
+
+**Minimal example**
+
+Load the Maps JavaScript API with your browser key first.
+
+```javascript
+import { Map } from '@antv/l7';
+
+const map = new Map({ container: 'map', map: (container) => new window.google.maps.Map(container, {
+  center: { lat: 37.8199, lng: -122.4783 },
+  zoom: 14,
+  mapTypeId: 'satellite',
+}) });
+await map.ready;
+```
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `key` | `string` | - | Browser key used to load the Maps JavaScript API. |
+| `container` | `HTMLElement` | - | First argument to `google.maps.Map`; supplied by the L7 factory. |
+| `center` | `{ lat: number; lng: number }` | - | Initial center. L7 overlay coordinates use `[longitude, latitude]`; match the basemap coordinate system. |
+| `zoom` | `number` | - | Initial SDK zoom. L7 zoom is SDK zoom minus `1`. |
+| `mapTypeId` | `string` | SDK default | Optional SDK basemap type. The example uses `satellite`. |
+
+Bearing and pitch depend on the SDK rendering mode. See the [Google Maps example](/examples/google-maps-basic/).

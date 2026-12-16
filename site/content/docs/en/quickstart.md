@@ -2,6 +2,16 @@
 
 Use L7 to plot West Lake on a map.
 
+## Install L7
+
+In a browser project with an npm-based bundler such as Vite, install L7 3.0:
+
+```sh
+npm install @antv/l7@^3
+```
+
+Put the JavaScript snippets below in the same entry module. This example uses L7's built-in view and needs no basemap SDK or key.
+
 ## Prepare the container
 
 Add an HTML element for the map and give it a height.
@@ -12,7 +22,7 @@ Add an HTML element for the map and give it a height.
 
 ## Prepare the data
 
-Represent West Lake as a GeoJSON `Point` in `[longitude, latitude]` order. Put it in a `FeatureCollection` to pass it to a point layer. See [GeoJSON and tabular data](/documentation/data/) for other geometries.
+Represent West Lake as a GeoJSON `Point` in `[longitude, latitude]` order. Put it in a `FeatureCollection` to pass it to a point layer. See [GeoJSON and tabular data](/documentation/data/geojson/) for other geometries.
 
 ```javascript
 const coordinates = [120.148, 30.249];
@@ -28,7 +38,7 @@ const places = {
 
 ## Create the basemap view
 
-Once the container is mounted, create a `Map` in a JavaScript module. This example uses the built-in `none` view, centered on West Lake. To add streets and labels, see [basemap providers](/documentation/basemaps/providers/).
+Once the container is mounted, create a `Map` in a JavaScript module. This example uses the built-in `none` view, centered on West Lake. To add streets and labels, see [how to connect a basemap SDK](/documentation/basemaps/#connect-or-reuse-an-sdk-map).
 
 ```javascript
 import { Map } from '@antv/l7';
@@ -53,4 +63,4 @@ await map.addLayer({
 });
 ```
 
-To add a `cog`, `terrain`, `model`, or `point-cloud` layer from a file URL, [enable the matching loader](/documentation/data/formats/). If you load `l7.min.js` through a `<script>` tag, add the corresponding UMD loader file. Decoded inputs do not need a loader.
+To add a `cog`, `terrain`, `model`, or `point-cloud` layer from a file URL, [enable the matching loader](/documentation/data/#optional-file-loaders). If you load `l7.min.js` through a `<script>` tag, add the corresponding UMD loader file. Decoded inputs do not need a loader.

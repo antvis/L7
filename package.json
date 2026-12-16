@@ -39,24 +39,44 @@
   "unpkg": "./dist/l7.min.js",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./loaders/point-cloud": {
-      "types": "./dist/loader/point-cloud.d.ts",
-      "import": "./dist/loader/point-cloud.js",
-      "require": "./dist/loader/point-cloud.cjs"
+      "import": {
+        "types": "./dist/loader/point-cloud.d.ts",
+        "default": "./dist/loader/point-cloud.js"
+      },
+      "require": {
+        "types": "./dist/loader/point-cloud.d.cts",
+        "default": "./dist/loader/point-cloud.cjs"
+      }
     },
     "./loaders/model": {
-      "types": "./dist/loader/model.d.ts",
-      "import": "./dist/loader/model.js",
-      "require": "./dist/loader/model.cjs"
+      "import": {
+        "types": "./dist/loader/model.d.ts",
+        "default": "./dist/loader/model.js"
+      },
+      "require": {
+        "types": "./dist/loader/model.d.cts",
+        "default": "./dist/loader/model.cjs"
+      }
     },
     "./loaders/cog": {
-      "types": "./dist/loader/cog.d.ts",
-      "import": "./dist/loader/cog.js",
-      "require": "./dist/loader/cog.cjs"
+      "import": {
+        "types": "./dist/loader/cog.d.ts",
+        "default": "./dist/loader/cog.js"
+      },
+      "require": {
+        "types": "./dist/loader/cog.d.cts",
+        "default": "./dist/loader/cog.cjs"
+      }
     }
   },
   "scripts": {

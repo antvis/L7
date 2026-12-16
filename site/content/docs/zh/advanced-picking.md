@@ -23,7 +23,7 @@ await map.addLayer({
 
 ## 点击点位显示名称
 
-下面复用[表格转 GeoJSON](/documentation/data/)中的 `points`。先建一个隐藏的弹窗，点击要素时更新同一个弹窗。
+下面复用[表格转 GeoJSON](/documentation/data/geojson/)中的 `points`。先建一个隐藏的弹窗，点击要素时更新同一个弹窗。
 
 ```javascript
 await map.addComponent({
@@ -77,4 +77,4 @@ if (pixel) {
 }
 ```
 
-更多坐标约定见[相机与坐标转换](/documentation/basemaps/camera/)，弹窗更新见[组件](/documentation/components/)。
+更多坐标约定见[相机与坐标转换](/documentation/map/#project)，弹窗更新见[弹窗配置](/documentation/components/configuration/#popup)。
