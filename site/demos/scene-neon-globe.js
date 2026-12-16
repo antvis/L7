@@ -104,8 +104,6 @@ void fetch(countryUrl).then(async (response) => {
     id: 'countries', type: 'polygon', data: await response.json(),
     zIndex: -1, featureId: countryId, pickable: true,
     fill: '#00194929', stroke: '#557ab14d', strokeWidth: 0.85,
-  });
-  map.addFeatureInteraction('countries', {
     hover: { fill: '#1550a22b', stroke: '#b7e5ff' },
   });
 }).catch((error) => console.warn('Could not load countries', error));

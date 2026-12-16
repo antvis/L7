@@ -43,7 +43,7 @@ import {
 import type { CogLayer } from './layer/cog';
 import type { TerrainTileLayer } from './layer/terrain-tile';
 import { placeSymbolLayers } from './layer/utils/symbol-layout';
-import { FeatureInteraction, FrameScheduler, LayerManager, StandaloneNavigation, type FeatureInteractionOptions } from './runtime';
+import { FrameScheduler, LayerManager, StandaloneNavigation } from './runtime';
 import type { FeatureId } from './source';
 import { cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, resolveContainer } from './utils';
 
@@ -76,6 +76,8 @@ export interface MapOptions {
    * 亦接受已挂载的实例、CameraProvider 或 none / cartesian / globe 内置视图。
    */
   map?: MapInput;
+  /** 为鼠标命中的可拾取要素返回提示文本；返回空值时隐藏提示。 */
+  tooltip?: (info: PickInfo) => string | null | undefined;
   /** 点击地图时调用，空白处的 pickInfo 为 null。 */
   onClick?: (event: MapPointerEvent) => void;
   /** 指针在地图内移动时调用，包括同一要素内的连续移动。 */
@@ -95,7 +97,8 @@ export class Map {
   private readonly scheduler: FrameScheduler;
   private readonly layerManager: LayerManager;
   private readonly components = new globalThis.Map<string, Control | Popup | Scale>();
-  private readonly featureInteractions = new globalThis.Map<string, FeatureInteraction>();
+  private readonly tooltipCallback?: MapOptions['tooltip'];
+  private tooltip?: Popup;
   private controlOverlay?: HTMLElement;
   private initialCamera!: CameraState;
   private provider: CameraProvider | null = null;
@@ -118,6 +121,7 @@ export class Map {
 
   constructor(options: MapOptions) {
     this.mapInput = options.map;
+    this.tooltipCallback = options.tooltip;
 
     // 容器解析：实例直传 → 从实例派生；其余形态（工厂/裸跑/Provider）→ 必须显式提供
     const basemap = options.map;
@@ -462,7 +466,7 @@ export class Map {
     if (this.hovered && !layers.includes(this.hovered.layer)) {
       this.clearHover();
     }
-    if (this.lastPointer && (this.featureInteractions.size || layers.some((layer) => layer.onHover))) {
+    if (this.lastPointer && (this.tooltipCallback || this.layerManager.hasHoverStyles() || layers.some((layer) => layer.onHover))) {
       this.scheduleHoverRefresh();
     }
     this.notifyViewChange();
@@ -505,31 +509,6 @@ export class Map {
 
   getLayer(id: string): Layer | undefined {
     return this.layerManager.get(id);
-  }
-
-  /** 为已添加的可拾取图层绑定悬停提示、悬停着色或单选高亮，返回解绑函数。 */
-  addFeatureInteraction(id: string, options: FeatureInteractionOptions): () => void {
-    const layer = this.getLayer(id);
-    if (!layer?.pickable) throw new Error(`[l7] 图层不存在或未启用拾取：${id}`);
-    if ((options.hover || options.selection) && !layer.setFeatureHighlights) throw new Error(`[l7] 图层不支持要素高亮：${id}`);
-    if (this.featureInteractions.has(id)) throw new Error(`[l7] 图层已绑定要素交互：${id}`);
-    let popup: Popup | undefined;
-    if (options.tooltip !== undefined) {
-      this.controlOverlay ??= createControlOverlay(this.container);
-      popup = new Popup(this, this.controlOverlay, {
-        id: `${id}-tooltip`, type: 'popup', coordinates: [0, 0], content: '',
-        visible: false, closeButton: false, interactive: false, offsetY: -10,
-      });
-    }
-    const interaction = new FeatureInteraction(layer, options, popup);
-    this.featureInteractions.set(id, interaction);
-    this.scheduler.invalidate();
-    return () => {
-      if (this.featureInteractions.get(id) !== interaction) return;
-      this.featureInteractions.delete(id);
-      interaction.clear();
-      interaction.destroy();
-    };
   }
 
   /** 更新配置式图层：新实例构建成功后在原顺序位置替换。 */
@@ -608,8 +587,8 @@ export class Map {
     this.destroyed = true;
     for (const control of this.components.values()) control.destroy();
     this.components.clear();
-    for (const interaction of this.featureInteractions.values()) interaction.destroy();
-    this.featureInteractions.clear();
+    this.tooltip?.destroy();
+    this.tooltip = undefined;
     this.controlOverlay?.remove();
     this.controlOverlay = undefined;
     this.scheduler.destroy();
@@ -642,23 +621,12 @@ export class Map {
     };
   }
 
-  private readonly beforeLayerDestroy = (layer: Layer, replacement?: Layer): void => {
+  private readonly beforeLayerDestroy = (layer: Layer): void => {
     if (this.hovered?.layer === layer) this.clearHover();
-    const interaction = this.featureInteractions.get(layer.id);
-    if (replacement) {
-      interaction?.replaceLayer(replacement);
-    } else if (interaction) {
-      this.featureInteractions.delete(layer.id);
-      interaction.destroy();
-    }
   };
 
   private clearHover(): void {
-    const prev = this.hovered;
-    this.hovered = null;
-    if (!prev) return;
-    this.featureInteractions.get(prev.layer.id)?.leave();
-    prev.layer.onHover?.(null);
+    this.updateHover(null);
   }
 
   private scheduleHoverRefresh(): void {
@@ -680,11 +648,34 @@ export class Map {
       ? info.featureId !== prev?.featureId
       : prev?.featureId !== undefined || info?.featureIndex !== prev?.featureIndex);
     this.hovered = info;
-    if (prev && prev.layer !== info?.layer) this.featureInteractions.get(prev.layer.id)?.leave();
-    if (info) this.featureInteractions.get(info.layer.id)?.move(info);
+    if (prev && prev.layer !== info?.layer) this.layerManager.getInteraction(prev.layer)?.leave();
+    if (info) this.layerManager.getInteraction(info.layer)?.move(info.featureId);
+    this.updateTooltip(info);
     if (changed) {
       prev?.layer.onHover?.(null);
       info?.layer.onHover?.(info);
+    }
+  }
+
+  private updateTooltip(info: PickInfo | null): void {
+    if (!this.tooltipCallback) return;
+    const coordinates = info?.coordinate;
+    const content = info && coordinates ? this.tooltipCallback(info) : undefined;
+    if (this.destroyed || this.hovered !== info) return;
+    const tooltip = this.tooltip;
+    if (!coordinates || content == null || content === '') {
+      if (tooltip?.options.visible) tooltip.update({ visible: false });
+    } else if (!tooltip) {
+      this.controlOverlay ??= createControlOverlay(this.container);
+      this.tooltip = new Popup(this, this.controlOverlay, {
+        id: 'map-tooltip', type: 'popup', coordinates, content,
+        visible: true, closeButton: false, interactive: false, offsetY: -10,
+      });
+    } else if (!tooltip.options.visible || content !== tooltip.options.content
+      || coordinates.some((value, index) => value !== tooltip.options.coordinates[index])) {
+      tooltip.update({ coordinates, content, visible: true });
+    } else {
+      tooltip.refresh();
     }
   }
 
@@ -715,7 +706,7 @@ export class Map {
       if (isMapControlTarget(e.target, this.container)) return;
       const pixel = eventPixel(e, this.container, this.canvas);
       const info = this.pick(pixel);
-      for (const interaction of this.featureInteractions.values()) interaction.click(info);
+      this.layerManager.selectFeature(info);
       if (info) info.layer.onClick?.(info);
       onMapClick?.(pointerEvent(e, pixel, info));
     };

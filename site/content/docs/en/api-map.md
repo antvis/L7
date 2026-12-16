@@ -8,6 +8,7 @@ Import `Map` from `@antv/l7` to manage a basemap, camera, layers, and components
 | --- | --- |
 | `container?: string \| HTMLElement` | A container ID or DOM element. Required unless you pass an existing basemap SDK instance. |
 | `map?: MapInput` | [Choose a built-in view or connect an external map or camera](#map-inputs). |
+| `tooltip?: (info: PickInfo) => string \| null \| undefined` | Returns plain text for a hovered hit. Return `null`, `undefined`, or an empty string to hide it. Does not enable picking on layers. |
 | `onClick?: (event: MapPointerEvent) => void` | Map clicks, including empty space. |
 | `onPointerMove?: (event: MapPointerEvent) => void` | Mouse movement on the map, including within a single feature. |
 
