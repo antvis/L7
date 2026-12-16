@@ -1,24 +1,22 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [6.85, 45.83],
-      zoom: 8.7,
+      zoom: 9.7,
+      viewMode: '3D',
       pitch: 52,
-      bearing: -22,
-      renderWorldCopies: false,
-      maxBounds: [[-5, 36], [23, 54]],
-      minZoom: 6,
+      rotation: -22,
       maxPitch: 52,
-      style: 'https://tiles.openfreemap.org/styles/liberty',
+      zooms: [7, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/normal',
     }),
 });
 
-const terrain = await fetch('/example-data/alps-dem.json').then((response) => response.json());
+const terrain = await fetch('https://mdn.alipayobjects.com/afts/file/UxveT5vUDxwAAAAAQbAAAAgAetugAQFr').then((response) => response.json());
 
 await map.addLayer({
   id: 'terrain',

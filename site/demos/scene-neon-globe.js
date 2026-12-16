@@ -3,7 +3,7 @@ import { Map } from '@antv/l7';
 const nightImage = 'https://mdn.alipayobjects.com/afts/img/m2iUSYbtpSsAAAAAgBAAAAgAetugAQFr/original';
 const satelliteImage = 'https://mdn.alipayobjects.com/afts/img/YDJnQ5n-PSkAAAAAgDAAAAgAetugAQFr/original';
 const countryUrl = 'https://mdn.alipayobjects.com/afts/file/SNcxQr2D4FIAAAAAgDAAAAgAetugAQFr';
-const cities = await fetch('/example-data/cities.geojson').then((response) => response.json());
+const cities = await fetch('https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 
 const starfield = document.createElement('canvas');
 starfield.width = 920;
@@ -32,7 +32,10 @@ const map = new Map({
   },
 });
 
-const population = cities.features.filter(({ properties }) => properties.population >= 450_000);
+const population = cities.features
+  .filter(({ properties }) => properties.population >= 450_000)
+  .sort((a, b) => b.properties.population - a.properties.population)
+  .slice(0, 175);
 const beamRiseDuration = 1400;
 await map.addLayer({
   id: 'population-beams',
@@ -58,10 +61,17 @@ await map.addLayer({
 });
 
 const featuredNames = new Set([
-  'Vancouver', 'New York', 'Havana', 'Panama City', 'Quito', 'Rio de Janeiro', 'Santiago', 'Buenos Aires',
+  'Vancouver', 'New York City', 'Havana', 'Panama City', 'Quito', 'Rio de Janeiro', 'Santiago', 'Buenos Aires',
   'Paris', 'Madrid', 'Casablanca', 'London', 'Dakar', 'Cairo', 'Singapore', 'Tokyo', 'Shanghai', 'Sydney',
 ]);
-const featured = { ...cities, features: cities.features.filter(({ properties }) => featuredNames.has(properties.name)) };
+const featuredCities = new globalThis.Map();
+for (const city of cities.features) {
+  const { name, population } = city.properties;
+  if (featuredNames.has(name) && population > (featuredCities.get(name)?.properties.population ?? 0)) {
+    featuredCities.set(name, city);
+  }
+}
+const featured = { ...cities, features: [...featuredCities.values()] };
 await map.addLayer({
   id: 'city-rings', type: 'point', data: featured,
   radius: 8, fill: '#00000000', strokeWidth: 1.5, stroke: '#86b4ffb3',

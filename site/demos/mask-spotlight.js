@@ -1,25 +1,22 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [-122, 39],
-      zoom: 4.1,
-      renderWorldCopies: false,
-      maxBounds: [[-139, 23], [-104, 55]],
-      minZoom: 3,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/fiord',
+      zoom: 5.1,
+      viewMode: '2D',
+      zooms: [4, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 
 await map.addLayer({
   id: 'point',
   type: 'point',
-  data: '/example-data/earthquakes.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
   radius: {
     field: 'magnitude',
     scale: { type: 'sqrt', domain: [0, 7], range: [1.8, 14], clamp: true },
@@ -28,7 +25,7 @@ await map.addLayer({
   opacity: 0.72,
 });
 
-const states = await fetch('/example-data/us-states.geojson').then((response) => response.json());
+const states = await fetch('https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr').then((response) => response.json());
 
 await map.addLayer({
   id: 'mask',

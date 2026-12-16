@@ -1,24 +1,21 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
-const rivers = await fetch('/example-data/rivers.geojson').then((response) => response.json());
-const names = ['Danube', 'Rhine', 'Rhône', 'Seine', 'Loire', 'Elbe', 'Vistula', 'Po', 'Ebro', 'Tagus'];
+const rivers = await fetch('https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
+const names = ['Danube', 'Rhine', 'Rhône', 'Seine', 'Loire', 'Elbe', 'Vistula', 'Po', 'Ebro', 'Tajo'];
 const features = rivers.features.filter(({ properties }) => names.includes(properties.name));
 const data = { type: 'FeatureCollection', features };
 
 const container = document.getElementById('map');
 const map = new Map({
   container,
-  map: (container) => new MapLibreMap({
-    container,
-    bounds: [[-11, 37], [31, 55]],
-    renderWorldCopies: false,
-    attributionControl: { compact: false },
-    maxBounds: [[-28, 27], [42, 72]],
-    minZoom: 2,
-    maxPitch: 0,
-    style: 'https://tiles.openfreemap.org/styles/dark',
-  }),
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [10, 46],
+      viewMode: '2D',
+      zooms: [3, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    }),
 });
 await map.ready;
 map.fitBounds([[-11, 37], [31, 55]], { padding: 24 });

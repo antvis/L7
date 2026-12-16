@@ -20,7 +20,7 @@ const map = new Map({
 await map.addLayer({
   id: 'cities',
   type: 'point',
-  data: '/example-data/cities.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   radius: 3.4,
   fill: '#254b61',
 });

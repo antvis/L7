@@ -1,25 +1,22 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [-123, 37.9],
-      zoom: 6.9,
-      renderWorldCopies: false,
-      maxBounds: [[-128, 33], [-116, 43]],
-      minZoom: 5,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/dark',
+      zoom: 7.9,
+      viewMode: '2D',
+      zooms: [6, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 
 await map.addLayer({
   id: 'point',
   type: 'point',
-  data: '/example-data/ports.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/5HHhSb9glyoAAAAAZ0AAAAgAetugAQFr',
   radius: 5,
   fill: '#f1c480',
 });

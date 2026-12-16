@@ -1,7 +1,6 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
-const { features: trips } = await fetch('/example-data/nyc-trips.geojson').then((response) => response.json());
+const { features: trips } = await fetch('https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr').then((response) => response.json());
 const segments = [];
 for (const { geometry: { coordinates } } of trips) {
   for (let index = 1; index < coordinates.length; index++) {
@@ -28,17 +27,17 @@ const points = tableFromGeoJSON({ type: 'FeatureCollection', features });
 
 const map = new Map({
   container: 'map',
-  map: (container) => new MapLibreMap({
-    container,
-    bounds: [[-74.026, 40.659], [-73.874, 40.844]],
-    fitBoundsOptions: { padding: 24 },
-    renderWorldCopies: false,
-    maxBounds: [[-82, 32], [-65, 49]],
-    minZoom: 5,
-    maxPitch: 0,
-    style: 'https://tiles.openfreemap.org/styles/dark',
-  }),
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [-73.95, 40.7515],
+      viewMode: '2D',
+      zooms: [6, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    }),
 });
+await map.ready;
+map.fitBounds([[-74.026, 40.659], [-73.874, 40.844]], { padding: 24 });
 
 await map.addLayer({
   id: 'trail-halo',
