@@ -149,6 +149,30 @@ describe('Map API', () => {
     expect(() => map.setFeatureStates('missing', new Map())).toThrow('图层不存在');
   });
 
+  it.each(['raster-tile', 'mvt', 'terrain-tile'] as const)('cartesian 视图添加 %s 图层时只警告一次', async (type) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    map = new L7Map({
+      container: container as unknown as HTMLElement,
+      map: { type: 'cartesian', center: [0, 0], zoom: 0, interactive: false },
+    });
+    await map.addLayer({ id: 'roads', type: 'line', data: roads });
+    expect(warn).not.toHaveBeenCalled();
+
+    const layer = await map.addLayer({ id: 'tiles', type, data: '/tiles/{z}/{x}/{y}' });
+    expect(map.getLayer('tiles')).toBe(layer);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('cartesian'));
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining(type));
+    await map.updateLayer('tiles', { data: '/updated/{z}/{x}/{y}' });
+    expect(warn).toHaveBeenCalledOnce();
+  });
+
+  it('经纬度视图添加瓦片图层时不警告', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const map = createMap();
+    await map.addLayer({ id: 'tiles', type: 'raster-tile', data: '/tiles/{z}/{x}/{y}.png' });
+    expect(warn).not.toHaveBeenCalled();
+  });
+
   it('地图事件报告 CSS 像素和地图坐标，空白点击与连续移动也会派发', async () => {
     const onClick = vi.fn();
     const onPointerMove = vi.fn();

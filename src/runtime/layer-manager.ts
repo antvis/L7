@@ -56,6 +56,12 @@ export class LayerManager {
         throw new Error('[l7] Map 已销毁，不能添加图层');
       }
       const config = custom ? undefined : { ...layerOrConfig };
+      if (
+        (config?.type === 'raster-tile' || config?.type === 'mvt' || config?.type === 'terrain-tile') &&
+        this.options.context().viewport.projection === 'cartesian'
+      ) {
+        console.warn(`[l7] cartesian 视图不支持 ${config.type} 图层「${layer.id}」，请使用经纬度视图`);
+      }
       const { zIndex, minVisibleZoom, maxVisibleZoom } = { ...config, ...display };
       this.entries.push({
         layer, config, display: { zIndex, minVisibleZoom, maxVisibleZoom },
