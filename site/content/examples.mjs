@@ -221,6 +221,25 @@ export const exampleCatalog = [
     },
   },
   {
+    id: 'scene-nyc-taxi-buildings', category: 'scene', size: [800, 500], background: '#0a1020',
+    topic: { zh: '3D 场景', en: '3D scenes' },
+    data: {
+      sources: [
+        ['deck.gl Trips example data', 'https://github.com/visgl/deck.gl-data/tree/master/examples/trips'],
+        ['OpenFreeMap building tiles', 'https://openfreemap.org/'],
+        ['Overture Maps building footprints for the zoomed-out view', 'https://docs.overturemaps.org/guides/buildings/'],
+      ],
+      files: [
+        'https://cdn.jsdelivr.net/gh/visgl/deck.gl-data@f530d039269d28b5570113946f809e29d31a8242/examples/trips/trips-v7.json',
+        'https://mdn.alipayobjects.com/afts/file/1cEsQbgo4WIAAAAAgDAAAAgAetugAQFr',
+      ],
+    },
+    copy: {
+      zh: ['纽约出租车与 3D 楼群', '随地图加载纽约和新泽西两岸的 3D 楼宇，在城市路网上播放 10,000 条出租车轨迹，包含 996 条原始轨迹和同路线的错时回放。'],
+      en: ['NYC taxi trails and 3D buildings', 'Load 3D building tiles across New York and the New Jersey waterfront and animate 10,000 taxi tracks through the streets using 996 original trips and staggered replays.'],
+    },
+  },
+  {
     id: 'scene-world-river-glow', category: 'scene', size: [800, 500], background: '#071520',
     requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
