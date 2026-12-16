@@ -7,7 +7,7 @@ import {
   type LayerUpdate,
   type PickInfo,
 } from '../layer';
-import { asset, isLayer } from '../utils';
+import { assert, isLayer } from '../utils';
 import { FeatureInteraction } from './feature-interaction';
 
 interface LayerEntry {
@@ -40,19 +40,19 @@ export class LayerManager {
   add(layerOrConfig: Layer | LayerConfig, display: LayerDisplayOptions = {}): Promise<Layer> {
     return this.enqueue(async () => {
       await this.options.ready();
-      asset(!this.destroyed, 'Cannot add a layer to a destroyed map');
+      assert(!this.destroyed, 'Cannot add a layer to a destroyed map');
       const id = layerOrConfig.id;
-      asset(!this.get(id), `Duplicate layer.id: ${id}`);
+      assert(!this.get(id), `Duplicate layer.id: ${id}`);
       const custom = isLayer(layerOrConfig);
       const layer = custom ? layerOrConfig : await createLayer(layerOrConfig);
       if (this.destroyed) {
         layer.destroy();
-        asset(false, 'Cannot add a layer to a destroyed map');
+        assert(false, 'Cannot add a layer to a destroyed map');
       }
       await this.build(layer);
       if (this.destroyed) {
         layer.destroy();
-        asset(false, 'Cannot add a layer to a destroyed map');
+        assert(false, 'Cannot add a layer to a destroyed map');
       }
       const config = custom ? undefined : { ...layerOrConfig };
       if (
@@ -90,9 +90,9 @@ export class LayerManager {
   update(id: string, patch: LayerUpdate): Promise<Layer> {
     return this.enqueue(async () => {
       await this.options.ready();
-      asset(!this.destroyed, 'Cannot update a layer on a destroyed map');
+      assert(!this.destroyed, 'Cannot update a layer on a destroyed map');
       const entry = this.entries.find(({ layer }) => layer.id === id);
-      asset(entry, `Layer not found: ${id}`);
+      assert(entry, `Layer not found: ${id}`);
       const { layer: previous, config: current, display } = entry;
       const keys = Object.keys(patch);
       if (keys.length && keys.every((key) => key === 'zIndex' || key === 'minVisibleZoom' || key === 'maxVisibleZoom')) {
@@ -100,7 +100,7 @@ export class LayerManager {
         this.options.invalidate();
         return previous;
       }
-      asset(current, 'Remove and re-add class-based layers to update their configuration');
+      assert(current, 'Remove and re-add class-based layers to update their configuration');
       const config = {
         ...current,
         ...display,
@@ -111,13 +111,13 @@ export class LayerManager {
       const layer = await createLayer(config);
       if (this.destroyed) {
         layer.destroy();
-        asset(false, 'Cannot update a layer on a destroyed map');
+        assert(false, 'Cannot update a layer on a destroyed map');
       }
       await this.build(layer);
       const interaction = this.createInteraction(layer, config);
       try {
         if (!this.destroyed && this.entries.includes(entry)) this.options.beforeDestroy?.(previous);
-        asset(!this.destroyed && this.entries.includes(entry), `Layer removed before update completed: ${id}`);
+        assert(!this.destroyed && this.entries.includes(entry), `Layer removed before update completed: ${id}`);
         interaction?.restoreSelection(entry.interaction);
       } catch (error) {
         layer.destroy();

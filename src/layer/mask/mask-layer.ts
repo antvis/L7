@@ -2,7 +2,7 @@ import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../../engine';
 import type { DataTable } from '../../source';
-import { asset } from '../../utils/asset';
+import { assert } from '../../utils/assert';
 import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
   buildPolygonMesh,
@@ -88,14 +88,14 @@ export class MaskLayer implements Layer {
     this.visible = resolveVisible(options);
     const polygons = readPolygons(data);
     if (data.length > 0) {
-      asset(polygons[0]?.length, 'Mask layer requires at least one Polygon feature');
+      assert(polygons[0]?.length, 'Mask layer requires at least one Polygon feature');
     }
     this.polygons = polygons[0] ?? [];
     this.veil = parseColor(options.overlayColor ?? '#00000080');
     const opacity = resolveOpacity(options);
     this.veil[3] *= opacity;
     if (options.targetLayerIds) {
-      asset(
+      assert(
         options.targetLayerIds.length > 0 && options.targetLayerIds.every((id) => id.trim().length > 0),
         'mask.targetLayerIds must contain at least one ID and no blank IDs',
       );

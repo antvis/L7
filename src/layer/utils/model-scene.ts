@@ -5,7 +5,7 @@ import { Matrix4 } from '@math.gl/core/matrix';
 import { lngLatToWorld, MAX_LATITUDE } from '@math.gl/geospatial/web-mercator';
 import type { RenderViewport } from '../../engine';
 import { getLoaderRegistry } from '../../loader';
-import { asset } from '../../utils/asset';
+import { assert } from '../../utils/assert';
 import { globePosition } from '../../utils/viewport';
 import type { RGBA } from './attributes';
 import { OVER_BLEND } from './blend';
@@ -36,7 +36,7 @@ export async function loadModelScene(
   let source: GLTFWithBuffers;
   if (typeof input === 'string') {
     const dependencies = getLoaderRegistry().model;
-    asset(dependencies, 'Import "@antv/l7/loaders/model" before loading a model URL');
+    assert(dependencies, 'Import "@antv/l7/loaders/model" before loading a model URL');
     const load = dependencies.load as LoadModel;
     source = await load(input, dependencies.GLTFLoader, { core: { fetch: { signal } } });
   } else {
@@ -45,7 +45,7 @@ export async function loadModelScene(
   signal?.throwIfAborted();
   const gltf = postProcessGLTF(source);
   const { animation } = options;
-  asset(!animation || gltf.animations.some(({ name }) => name === animation), `glTF animation not found: ${animation}`);
+  assert(!animation || gltf.animations.some(({ name }) => name === animation), `glTF animation not found: ${animation}`);
   const { scenes, animator, destroy } = createScenegraphsFromGLTF(device, gltf, {
     modelOptions: { parameters: { ...OVER_BLEND, depthFormat: 'depth24plus-stencil8' } },
   });

@@ -1,4 +1,4 @@
-import { asset } from '../../utils/asset';
+import { assert } from '../../utils/assert';
 
 interface IndexedValues {
   readonly length: number;
@@ -14,6 +14,6 @@ export function toNumberArray(value: unknown): number[] {
           (value as IndexedValues).get(index),
         )
       : [];
-  asset(values.every((item) => typeof item === 'number' && Number.isFinite(item)), 'trips.timestamps must contain only finite numbers');
+  assert(values.every((item) => typeof item === 'number' && Number.isFinite(item)), 'trips.timestamps must contain only finite numbers');
   return values as number[];
 }

@@ -1,6 +1,6 @@
 import { GlobeViewport, CartesianViewport, WebMercatorViewport, type CameraFlightOptions, type CameraState, type GeographicProjection } from '../engine';
 import { flightCamera } from '../utils/camera';
-import { asset } from '../utils/asset';
+import { assert } from '../utils/assert';
 import type { CameraProvider } from './camera-provider';
 import type { CartesianBasemap, StandaloneBasemap } from './factory';
 
@@ -18,7 +18,7 @@ export class StandaloneCameraProvider implements CameraProvider {
     private readonly cartesian?: Pick<CartesianBasemap, 'metersPerUnit' | 'maxBounds'>,
   ) {
     const metersPerUnit = cartesian?.metersPerUnit;
-    asset(
+    assert(
       metersPerUnit === undefined || (metersPerUnit > 0 && Number.isFinite(metersPerUnit) && Number.isFinite(1 / metersPerUnit)),
       'metersPerUnit and its reciprocal must be positive and finite',
     );
@@ -30,7 +30,7 @@ export class StandaloneCameraProvider implements CameraProvider {
   }
 
   setProjection(projection: GeographicProjection): void {
-    asset(this.mode !== 'cartesian', 'Cartesian views cannot switch to a geographic projection');
+    assert(this.mode !== 'cartesian', 'Cartesian views cannot switch to a geographic projection');
     const mode = projection === 'globe' ? 'globe' : 'none';
     if (mode === this.mode && !this.finishFlight) return;
     this.stopFlight();
@@ -47,7 +47,7 @@ export class StandaloneCameraProvider implements CameraProvider {
     { projection, duration = 1800, ...patch }: CameraFlightOptions,
     getSize: () => readonly [number, number, number],
   ): Promise<boolean> {
-    asset(this.mode !== 'cartesian', 'flyTo requires a built-in geographic view');
+    assert(this.mode !== 'cartesian', 'flyTo requires a built-in geographic view');
     this.stopFlight();
     const from = this.mode === 'globe' ? 'globe' : 'mercator';
     const to = projection ?? from;

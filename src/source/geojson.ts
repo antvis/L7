@@ -1,5 +1,5 @@
 import { FixedSizeList, Float64, Field, List, vectorFromArray, tableFromArrays } from 'apache-arrow';
-import { asset } from '../utils/asset';
+import { assert } from '../utils/assert';
 import type { Loader } from './loader';
 import type { DataTable, FeatureId } from './table';
 
@@ -53,20 +53,20 @@ function arrowTypeFor(type: Geometry['type']) {
     case 'MultiPolygon':
       return POLYGON;
     default:
-      asset(false, `Unsupported GeoJSON geometry: ${type}`);
+      assert(false, `Unsupported GeoJSON geometry: ${type}`);
   }
 }
 
 /** GeoJSON FeatureCollection → GeoArrow 列存（geometry + properties）。 */
 export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
-  asset(
+  assert(
     geojson?.type === 'FeatureCollection' && Array.isArray(geojson.features),
     "Expected a GeoJSON FeatureCollection: { type: 'FeatureCollection', features }",
     TypeError,
   );
   const features = geojson.features.flatMap((feature, index): Feature[] => {
     const { geometry } = feature;
-    asset(geometry.coordinates !== null, `features[${index}].geometry.coordinates must not be null`, TypeError);
+    assert(geometry.coordinates !== null, `features[${index}].geometry.coordinates must not be null`, TypeError);
     return geometry.type === 'MultiPoint'
       ? geometry.coordinates.map((coordinates) => ({ ...feature, geometry: { type: 'Point', coordinates } }))
       : [feature];
@@ -76,7 +76,7 @@ export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
   for (const f of features) {
     const next = f.geometry.type;
     if (next === type || `Multi${next}` === type) continue;
-    asset(next === `Multi${type}`, `Cannot mix ${type} and ${next} geometries in one FeatureCollection`);
+    assert(next === `Multi${type}`, `Cannot mix ${type} and ${next} geometries in one FeatureCollection`);
     type = next;
   }
   const coordinates = features.map(({ geometry }) => geometry.type === type ? geometry.coordinates : [geometry.coordinates]);

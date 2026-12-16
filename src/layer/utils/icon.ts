@@ -1,4 +1,4 @@
-import { asset } from '../../utils/asset';
+import { assert } from '../../utils/assert';
 
 export interface IconMapping {
   x: number;
@@ -25,8 +25,8 @@ export function buildIconFrames(
   const layouts = new Float32Array(names.length * 3);
   names.forEach((name, index) => {
     const frame = mapping[name];
-    asset(frame, `Icon missing from iconMapping: ${name}`);
-    asset(!(frame.width <= 0 || frame.height <= 0), `iconMapping.${name} requires positive width and height`);
+    assert(frame, `Icon missing from iconMapping: ${name}`);
+    assert(!(frame.width <= 0 || frame.height <= 0), `iconMapping.${name} requires positive width and height`);
     uvRects.set([
       frame.x / atlasWidth,
       frame.y / atlasHeight,

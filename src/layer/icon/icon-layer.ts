@@ -2,7 +2,7 @@ import { Model } from '@luma.gl/engine';
 import { Buffer, type RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
-import { asset } from '../../utils/asset';
+import { assert } from '../../utils/assert';
 import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import {
   buildIconFrames,
@@ -125,8 +125,8 @@ export class IconLayer implements Layer {
     this.id = resolveLayerId(options, 'icon-layer');
     this.data = data;
     const atlas = options.iconAtlasUrl ?? options.iconUrl;
-    asset(atlas, 'Icon layer requires iconUrl or iconAtlasUrl');
-    asset(
+    assert(atlas, 'Icon layer requires iconUrl or iconAtlasUrl');
+    assert(
       !options.iconAtlasUrl || (options.iconMapping && Object.keys(options.iconMapping).length > 0),
       'iconAtlasUrl requires a non-empty iconMapping',
     );
@@ -134,7 +134,7 @@ export class IconLayer implements Layer {
     this.iconMapping = options.iconMapping;
     const defaultIcon = options.iconMapping ? Object.keys(options.iconMapping)[0] : '__single__';
     this.iconNames = resolveAccessor(data, options.iconKey ?? defaultIcon);
-    asset(this.iconNames.every((name) => typeof name === 'string' && name.length > 0), 'icon.iconKey must resolve to non-empty strings');
+    assert(this.iconNames.every((name) => typeof name === 'string' && name.length > 0), 'icon.iconKey must resolve to non-empty strings');
     this.visible = resolveVisible(options);
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;

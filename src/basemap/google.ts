@@ -1,5 +1,5 @@
 import { WebMercatorViewport, type CameraState } from '../engine';
-import { asset } from '../utils/asset';
+import { assert } from '../utils/assert';
 import type { CameraProvider } from './camera-provider';
 
 interface GoogleCameraOptions {
@@ -71,7 +71,7 @@ export class GoogleCameraProvider implements CameraProvider {
   getCameraState(): CameraState {
     const center = this.map.getCenter();
     const zoom = this.map.getZoom();
-    asset(center && zoom !== undefined, 'Google Maps requires center and zoom');
+    assert(center && zoom !== undefined, 'Google Maps requires center and zoom');
     return {
       longitude: center.lng(),
       latitude: center.lat(),

@@ -2,7 +2,7 @@ import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../../engine';
 import type { DataTable } from '../../source';
-import { asset } from '../../utils/asset';
+import { assert } from '../../utils/assert';
 import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import {
   OVER_BLEND,
@@ -227,10 +227,10 @@ export class TripsLayer implements Layer {
     let minTime = Infinity;
     let maxTime = -Infinity;
     for (let index = 0; index < this.paths.length; index++) {
-      asset(this.paths[index].length === 1, 'TripsLayer only supports LineString geometry');
+      assert(this.paths[index].length === 1, 'TripsLayer only supports LineString geometry');
       const path = this.paths[index][0];
       const times = this.timestamps[index];
-      asset(times.length === path.length, 'trips.timestamps must match the number of path points');
+      assert(times.length === path.length, 'trips.timestamps must match the number of path points');
       for (const time of times) {
         minTime = Math.min(minTime, time);
         maxTime = Math.max(maxTime, time);

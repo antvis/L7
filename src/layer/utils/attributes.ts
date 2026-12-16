@@ -1,5 +1,5 @@
 import type { DataTable } from '../../source';
-import { asset, getProperties } from '../../utils';
+import { assert, getProperties } from '../../utils';
 import { parseColor } from '../../utils/color';
 
 export type RGBA = [number, number, number, number];
@@ -116,7 +116,7 @@ function isFieldChannel<T>(value: AccessorValue<T>): value is FieldChannel<T> {
 function fieldPath(field: string): string[] {
   const path = field.startsWith('properties.') ? field.slice('properties.'.length) : field;
   const keys = path.split('.');
-  asset(keys.every(Boolean), 'channel.field must be a non-empty dot-separated path');
+  assert(keys.every(Boolean), 'channel.field must be a non-empty dot-separated path');
   return keys;
 }
 
@@ -135,12 +135,12 @@ function fieldValue(properties: Record<string, unknown>, path: string[]): unknow
 function fallbackValue<T>(channel: FieldChannel<T>): T {
   if ('fallback' in channel) return channel.fallback as T;
   if (channel.scale && 'unknown' in channel.scale) return channel.scale.unknown as T;
-  asset(false, `Cannot map field "${channel.field}"; set fallback or scale.unknown`);
+  assert(false, `Cannot map field "${channel.field}"; set fallback or scale.unknown`);
 }
 
 function numericDomain(values: unknown[], explicit?: Array<string | number>): [number, number] {
   if (explicit) {
-    asset(
+    assert(
       explicit.length === 2 && explicit.every((value) => typeof value === 'number' && Number.isFinite(value)),
       'Continuous scale domain must contain two finite numbers',
     );
@@ -153,7 +153,7 @@ function numericDomain(values: unknown[], explicit?: Array<string | number>): [n
     if (value < min) min = value;
     if (value > max) max = value;
   }
-  asset(Number.isFinite(min), 'Numeric scale requires at least one finite value');
+  assert(Number.isFinite(min), 'Numeric scale requires at least one finite value');
   return [min, max];
 }
 
@@ -192,7 +192,7 @@ function interpolate<T>(a: T, b: T, t: number): T {
 }
 
 function interpolateRange<T>(range: T[], t: number): T {
-  asset(range.length > 0, 'scale.range must not be empty');
+  assert(range.length > 0, 'scale.range must not be empty');
   if (range.length === 1) return range[0];
   const scaled = t * (range.length - 1);
   const index = Math.max(0, Math.min(range.length - 2, Math.floor(scaled)));
@@ -202,7 +202,7 @@ function interpolateRange<T>(range: T[], t: number): T {
 function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
   const scale = channel.scale;
   if (!scale || scale.type == null || scale.type === 'identity') {
-    asset(!scale?.domain && !scale?.range, 'Identity scales do not accept domain or range; set scale.type');
+    assert(!scale?.domain && !scale?.range, 'Identity scales do not accept domain or range; set scale.type');
     return raw.map((value) =>
       value === null || value === undefined ? fallbackValue(channel) : (value as T),
     );
@@ -210,13 +210,13 @@ function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
 
   const type = scale.type;
   const range = scale.range;
-  asset(range?.length, `${type} scale requires a non-empty range`);
+  assert(range?.length, `${type} scale requires a non-empty range`);
 
   if (type === 'ordinal') {
     const domain =
       scale.domain ??
       [...new Set(raw.filter((value) => value !== null && value !== undefined))];
-    asset(
+    assert(
       domain.every(
         (value) =>
           typeof value === 'string' || typeof value === 'boolean' ||
@@ -224,7 +224,7 @@ function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
       ),
       'Ordinal scale domain must contain only strings, finite numbers, or booleans',
     );
-    asset(new Set(domain).size === domain.length, 'Ordinal scale domain must not contain duplicates');
+    assert(new Set(domain).size === domain.length, 'Ordinal scale domain must not contain duplicates');
     const indexes = new Map<unknown, number>(domain.map((value, index) => [value, index]));
     return raw.map((value) => {
       const index = indexes.get(value);
@@ -235,14 +235,14 @@ function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
 
   if (type === 'threshold') {
     const thresholds = scale.domain;
-    asset(
+    assert(
       thresholds?.every((value) => typeof value === 'number' && Number.isFinite(value)),
       'Threshold scale domain must contain only finite numbers',
     );
     for (let index = 1; index < thresholds.length; index++) {
-      asset(!((thresholds[index] as number) <= (thresholds[index - 1] as number)), 'Threshold scale domain must be strictly increasing');
+      assert(!((thresholds[index] as number) <= (thresholds[index - 1] as number)), 'Threshold scale domain must be strictly increasing');
     }
-    asset(range.length === thresholds.length + 1, 'Threshold scale range must have one more entry than its domain');
+    assert(range.length === thresholds.length + 1, 'Threshold scale range must have one more entry than its domain');
     return raw.map((value) => {
       if (typeof value !== 'number' || !Number.isFinite(value)) return fallbackValue(channel);
       return range[thresholdIndex(thresholds, value)];
@@ -250,7 +250,7 @@ function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
   }
 
   const [domainMin, domainMax] = numericDomain(raw, scale.domain);
-  asset(type !== 'log' || !(domainMin <= 0 || domainMax <= 0), 'Log scale domain must be greater than 0');
+  assert(type !== 'log' || !(domainMin <= 0 || domainMax <= 0), 'Log scale domain must be greater than 0');
   const min = transform(domainMin, type);
   const max = transform(domainMax, type);
   return raw.map((value) => {
@@ -281,7 +281,7 @@ export function resolveValuesFrom<T>(
   }
   const constantChannel = isConstantChannel(value);
   const fieldChannel = isFieldChannel(value);
-  asset(!(constantChannel && fieldChannel), 'ChannelSpec cannot specify both value and field');
+  assert(!(constantChannel && fieldChannel), 'ChannelSpec cannot specify both value and field');
   if (constantChannel) return new Array<T>(length).fill(value.value);
   if (fieldChannel) {
     const path = fieldPath(value.field);
@@ -344,6 +344,6 @@ export function resolveFloatsFrom(
 }
 
 function checkedFloat32(values: unknown[]): Float32Array {
-  asset(values.every((value) => typeof value === 'number' && Number.isFinite(value)), 'Numeric channel must resolve to finite numbers');
+  assert(values.every((value) => typeof value === 'number' && Number.isFinite(value)), 'Numeric channel must resolve to finite numbers');
   return Float32Array.from(values as number[]);
 }

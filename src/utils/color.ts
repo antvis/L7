@@ -1,20 +1,20 @@
-import { asset } from './asset';
+import { assert } from './assert';
 
 /** 解析 CSS 颜色（#rgb / #rrggbb / #rrggbbaa）为 RGBA 0-1 元组。 */
 export function parseColor(
   color: string | [number, number, number, number],
 ): [number, number, number, number] {
   if (Array.isArray(color)) {
-    asset(
+    assert(
       color.length === 4 && color.every((value) => Number.isFinite(value) && value >= 0 && value <= 1),
       'Color must be an RGBA tuple with values from 0 to 1',
     );
     return [...color];
   }
-  asset(color.startsWith('#'), `Expected a hex color, got: ${color}`);
+  assert(color.startsWith('#'), `Expected a hex color, got: ${color}`);
   let hex = color.slice(1);
   if (hex.length === 3) hex = hex.split('').map((c) => c + c).join('');
-  asset((hex.length === 6 || hex.length === 8) && /^[0-9a-f]+$/i.test(hex), `Invalid hex color: ${color}`);
+  assert((hex.length === 6 || hex.length === 8) && /^[0-9a-f]+$/i.test(hex), `Invalid hex color: ${color}`);
   return [
     parseInt(hex.slice(0, 2), 16) / 255,
     parseInt(hex.slice(2, 4), 16) / 255,

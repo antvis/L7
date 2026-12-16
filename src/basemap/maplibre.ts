@@ -1,5 +1,5 @@
 import { WebMercatorViewport, type CameraState } from '../engine';
-import { asset } from '../utils/asset';
+import { assert } from '../utils/assert';
 import type { CameraProvider } from './camera-provider';
 
 /**
@@ -61,7 +61,7 @@ export class MapLibreCameraProvider implements CameraProvider {
   }
 
   setCameraState(patch: Partial<CameraState>): void {
-    asset(this.map.jumpTo, 'Basemap does not support camera updates');
+    assert(this.map.jumpTo, 'Basemap does not support camera updates');
     const { longitude, latitude, zoom, bearing, pitch } = { ...this.getCameraState(), ...patch };
     this.map.jumpTo({ center: [longitude, latitude], zoom, bearing, pitch });
   }

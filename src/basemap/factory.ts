@@ -1,6 +1,6 @@
 import type { CameraState } from '../engine';
 import type { ColorValue } from '../layer/utils/attributes';
-import { asset } from '../utils/asset';
+import { assert } from '../utils/assert';
 import {
   isBaiduInstance,
   isBasemapInstance,
@@ -130,7 +130,7 @@ export async function resolveBasemap(
   }
   if (typeof map === 'function') {
     const instance = await map(container);
-    asset(isBasemapInstance(instance), 'Basemap factory must return a supported basemap instance');
+    assert(isBasemapInstance(instance), 'Basemap factory must return a supported basemap instance');
     return wrapInstance(instance);
   }
   if (map.type === 'none' || map.type === 'cartesian' || map.type === 'globe') {
@@ -148,5 +148,5 @@ export async function resolveBasemap(
       navigation: map,
     };
   }
-  asset(false, 'Invalid map input: expected a basemap factory, instance, CameraProvider, or none/cartesian/globe config');
+  assert(false, 'Invalid map input: expected a basemap factory, instance, CameraProvider, or none/cartesian/globe config');
 }

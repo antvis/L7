@@ -1,6 +1,6 @@
 import type { GLTFAccessor, GLTFMaterial, GLTFMeshPrimitive, GLTFWithBuffers } from '@luma.gl/engine/gltf';
 import { parseColor } from '../../utils/color';
-import { asset } from '../../utils/asset';
+import { assert } from '../../utils/assert';
 import type { ColorValue } from './attributes';
 
 export interface ModelPrimitiveData {
@@ -23,7 +23,7 @@ export function modelDataToGLTF(data: ModelData): GLTFWithBuffers {
     const vertexCount = Math.floor(positions.length / 3);
     const count = indices?.length ?? vertexCount;
     if (!count) continue;
-    asset(count % 3 === 0, 'Model triangle index or vertex count must be a multiple of 3');
+    assert(count % 3 === 0, 'Model triangle index or vertex count must be a multiple of 3');
 
     const value = Float32Array.from(positions).subarray(0, vertexCount * 3);
     const min = [Infinity, Infinity, Infinity];

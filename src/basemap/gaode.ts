@@ -1,5 +1,5 @@
 import type { CameraState } from '../engine';
-import { asset } from '../utils/asset';
+import { assert } from '../utils/assert';
 import type { CameraProvider } from './camera-provider';
 import {
   GaodeViewport,
@@ -77,7 +77,7 @@ export class GaodeCameraProvider implements CameraProvider {
   setCameraState(patch: Partial<CameraState>): void {
     const { longitude, latitude, zoom } = { ...this.getCameraState(), ...patch };
     const move = patch.longitude !== undefined || patch.latitude !== undefined || patch.zoom !== undefined;
-    asset(
+    assert(
       (!move || this.map.setZoomAndCenter) &&
       (patch.bearing === undefined || this.map.setRotation) &&
       (patch.pitch === undefined || this.map.setPitch),

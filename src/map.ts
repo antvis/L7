@@ -44,7 +44,7 @@ import type { TerrainTileLayer } from './layer/terrain-tile';
 import { placeSymbolLayers } from './layer/utils/symbol-layout';
 import { FrameScheduler, LayerManager, StandaloneNavigation } from './runtime';
 import type { FeatureId } from './source';
-import { asset, cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, resolveContainer } from './utils';
+import { assert, cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, resolveContainer } from './utils';
 
 export interface MapViewState {
   readonly camera: Readonly<CameraState>;
@@ -126,7 +126,7 @@ export class Map {
     let container: HTMLElement;
     if (isBasemapInstance(basemap)) {
       container = getBasemapContainer(basemap);
-      asset(container instanceof HTMLElement, 'Basemap container is unavailable');
+      assert(container instanceof HTMLElement, 'Basemap container is unavailable');
     } else {
       container = resolveContainer(options.container);
     }
@@ -175,15 +175,15 @@ export class Map {
   async exportImage(): Promise<Blob> {
     await this.layerManager.waitForIdle();
     await this.readyPromise;
-    asset(this.provider, 'Cannot export an image from a destroyed map');
+    assert(this.provider, 'Cannot export an image from a destroyed map');
     const basemap = this.provider.getCanvas?.();
-    asset(!this.basemapInstance || (basemap?.width && basemap.height), 'Cannot export an image without the basemap canvas');
+    assert(!this.basemapInstance || (basemap?.width && basemap.height), 'Cannot export an image without the basemap canvas');
     this.scheduler.renderNow();
     const image = document.createElement('canvas');
     image.width = this.canvas.width;
     image.height = this.canvas.height;
     const context = image.getContext('2d');
-    asset(context, 'Could not create a 2D context for image export');
+    assert(context, 'Could not create a 2D context for image export');
     if (basemap) context.drawImage(basemap, 0, 0, image.width, image.height);
     context.drawImage(this.canvas, 0, 0);
     return new Promise((resolve, reject) => {
@@ -205,10 +205,10 @@ export class Map {
   async addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale>;
   async addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale> {
     await this.readyPromise;
-    asset(!this.destroyed, 'Cannot add a component to a destroyed map');
+    assert(!this.destroyed, 'Cannot add a component to a destroyed map');
     const { type } = config;
-    asset(type === 'control' || type === 'popup' || type === 'scale', `Unsupported component type: ${type}`);
-    asset(!this.components.has(config.id), `Duplicate component.id: ${config.id}`);
+    assert(type === 'control' || type === 'popup' || type === 'scale', `Unsupported component type: ${type}`);
+    assert(!this.components.has(config.id), `Duplicate component.id: ${config.id}`);
     this.controlOverlay ??= createControlOverlay(this.container);
     const component = config.type === 'control'
       ? new Control(this, this.controlOverlay, config, this.initialCamera)
@@ -226,7 +226,7 @@ export class Map {
   async updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Popup | Scale> {
     await this.readyPromise;
     const component = this.components.get(id);
-    asset(component, `Component not found: ${id}`);
+    assert(component, `Component not found: ${id}`);
     component.update(patch);
     return component;
   }
@@ -241,25 +241,25 @@ export class Map {
 
   /** 相机方法在 ready 完成后可用。平面视图将 longitude / latitude 用作 X / Y，也可用 getCenter / setCenter。 */
   getCamera(): CameraState {
-    asset(this.provider, 'Camera is not ready; await map.ready');
+    assert(this.provider, 'Camera is not ready; await map.ready');
     return this.provider.getCameraState();
   }
 
   getProjection(): GeographicProjection | 'cartesian' {
-    asset(this.viewport, 'Viewport is not ready; await map.ready');
+    assert(this.viewport, 'Viewport is not ready; await map.ready');
     return this.viewport.projection ?? 'mercator';
   }
 
   /** 切换内置经纬度视图的投影，保留相机参数和已添加的图层。 */
   setProjection(projection: GeographicProjection): void {
-    asset(this.provider, 'Viewport is not ready; await map.ready');
-    asset(this.provider instanceof StandaloneCameraProvider, 'setProjection requires a built-in geographic view');
+    assert(this.provider, 'Viewport is not ready; await map.ready');
+    assert(this.provider instanceof StandaloneCameraProvider, 'setProjection requires a built-in geographic view');
     this.provider.setProjection(projection);
   }
 
   /** 飞到内置经纬度视图中的目标相机，可同时平滑切换投影。被打断时返回 false。 */
   flyTo(options: CameraFlightOptions): Promise<boolean> {
-    asset(this.provider instanceof StandaloneCameraProvider, 'flyTo requires a ready built-in geographic view');
+    assert(this.provider instanceof StandaloneCameraProvider, 'flyTo requires a ready built-in geographic view');
     return this.provider.flyTo(options, () => {
       const { width, height, dpr } = this.viewport!;
       return [width, height, dpr];
@@ -290,8 +290,8 @@ export class Map {
 
   setCamera(patch: Partial<CameraState>): void {
     const provider = this.provider;
-    asset(provider, 'Camera is not ready; await map.ready');
-    asset(provider.setCameraState, 'Camera provider does not support camera updates');
+    assert(provider, 'Camera is not ready; await map.ready');
+    assert(provider.setCameraState, 'Camera provider does not support camera updates');
     const viewport = this.viewport;
     provider.setCameraState(patch);
     if (viewport === this.viewport) this.onCameraChange();
@@ -332,7 +332,7 @@ export class Map {
 
   /** 适配 southwest / northeast 范围，padding 使用 CSS 像素。 */
   fitBounds(bounds: [[number, number], [number, number]], { padding = 0 } = {}): void {
-    asset(this.viewport, 'Viewport is not ready; await map.ready');
+    assert(this.viewport, 'Viewport is not ready; await map.ready');
     this.setCamera(cameraForBounds(bounds, this.viewport, padding));
   }
 
@@ -465,7 +465,7 @@ export class Map {
   private notifyViewChange(initial?: (view: MapViewState) => void): void {
     if (this.viewListeners.size === 0) return;
     const viewport = this.viewport;
-    asset(viewport && this.provider, 'Viewport is not ready; await map.ready');
+    assert(viewport && this.provider, 'Viewport is not ready; await map.ready');
     const camera = this.provider.getCameraState();
     const { longitude, latitude, zoom, bearing, pitch } = camera;
     const { width, height, dpr, projection = 'mercator' } = viewport;
@@ -513,7 +513,7 @@ export class Map {
   /** 批量覆盖线或面要素的颜色和可见性，保留现有几何。null 清除覆盖。 */
   setFeatureStates(id: string, updates: ReadonlyMap<FeatureId, FeatureState | null>): void {
     const layer = this.getLayer(id);
-    asset(layer?.setFeatureStates, `Layer not found or does not support feature state: ${id}`);
+    assert(layer?.setFeatureStates, `Layer not found or does not support feature state: ${id}`);
     layer.setFeatureStates(updates);
     const hovered = this.hovered;
     if (hovered?.layer === layer && hovered.featureId !== undefined && updates.get(hovered.featureId)?.visible === false) {
@@ -603,7 +603,7 @@ export class Map {
   }
 
   private layerContext(): LayerContext {
-    asset(this.renderer && this.viewport, 'Layer runtime is not ready');
+    assert(this.renderer && this.viewport, 'Layer runtime is not ready');
     return {
       device: this.renderer.device,
       viewport: this.viewport,

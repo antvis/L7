@@ -1,7 +1,7 @@
 import type { RenderPass } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
 import { tableFromGeoJSON, TileSource, type DataTable, type FeatureId, type TileLoader } from '../../source';
-import { asset, getProperties } from '../../utils';
+import { assert, getProperties } from '../../utils';
 import type { FeatureHighlight, FeatureState, Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import { LineLayer } from '../line';
 import { PointLayer } from '../point';
@@ -193,7 +193,7 @@ export class MvtLayer implements Layer {
     } else {
       const url = data.replace('{z}', String(tile.z)).replace('{x}', String(tile.x)).replace('{y}', String(tile.y));
       const response = await fetch(url, { signal });
-      asset(response.ok, `HTTP ${response.status} ${response.statusText}`);
+      assert(response.ok, `HTTP ${response.status} ${response.statusText}`);
       bytes = await response.arrayBuffer();
     }
     signal.throwIfAborted();

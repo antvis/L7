@@ -1,4 +1,4 @@
-import { asset } from '../../utils/asset';
+import { assert } from '../../utils/assert';
 import type { CogImageData, CogRasterData } from './cog';
 
 export type RasterAnalysis = {
@@ -32,7 +32,7 @@ export function rasterValue(
 export function renderRaster(raster: CogRasterData, analysis: RasterAnalysis): CogImageData {
   const { bounds, width, height, bands: [left, right], noData } = raster;
   const [min, max] = analysis.domain ?? (analysis.operation === 'normalizedDifference' ? [-1, 1] : [0, 255]);
-  asset(min < max, 'Raster analysis domain must be strictly increasing');
+  assert(min < max, 'Raster analysis domain must be strictly increasing');
   const pixels = new Uint8Array(width * height * 4);
   for (let i = 0; i < width * height; i++) {
     const value = rasterValue(analysis.operation, left[i], right?.[i], noData);

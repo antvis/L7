@@ -1,4 +1,4 @@
-import { asset } from './asset';
+import { assert } from './assert';
 
 /** 解析容器：id 字符串或选择器 / DOM 元素 → HTMLElement，找不到抛错。 */
 export function resolveContainer(
@@ -9,7 +9,7 @@ export function resolveContainer(
       ? (document.getElementById(container) ??
         (document.querySelector<HTMLElement>(container) as HTMLElement | null))
       : container;
-  asset(el instanceof HTMLElement, 'container must reference an existing HTML element');
+  assert(el instanceof HTMLElement, 'container must reference an existing HTML element');
   return el;
 }
 

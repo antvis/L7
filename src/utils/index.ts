@@ -1,4 +1,4 @@
-export { asset } from './asset';
+export { assert } from './assert';
 export { parseColor } from './color';
 export { resolveContainer, eventPixel, isMapControlTarget } from './dom';
 export { getProperties } from './data';

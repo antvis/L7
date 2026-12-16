@@ -3,7 +3,7 @@ import { Buffer, type Device, type RenderPass } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
 import type { DataTable, FeatureId } from '../../source';
 import type { LinePosition } from '../../source/geojson';
-import { asset } from '../../utils/asset';
+import { assert } from '../../utils/assert';
 import type { FeatureHighlight, FeatureState, FeatureStyleOptions, Layer, LayerContext, PickInfo } from '../layer';
 import {
   resolveColors,
@@ -229,7 +229,7 @@ export class LineLayer implements Layer {
       this.dashArrays = resolveAccessor(data, options.strokeDasharray).map((pattern) => {
         if (pattern == null) return null;
         const [dash, gap] = pattern;
-        asset(dash > 0 && gap > 0 && Number.isFinite(dash + gap), 'strokeDasharray requires two positive finite lengths', RangeError);
+        assert(dash > 0 && gap > 0 && Number.isFinite(dash + gap), 'strokeDasharray requires two positive finite lengths', RangeError);
         return [dash, gap];
       });
     }

@@ -1,7 +1,7 @@
 import type { Device, RenderPass, Texture } from '@luma.gl/core';
 import { Model } from '@luma.gl/engine';
 import type { Viewport } from '../../engine';
-import { asset } from '../../utils/asset';
+import { assert } from '../../utils/assert';
 import { OVER_BLEND } from './blend';
 import type { Point } from './geometry';
 import type { ResourceTracker } from './resource-tracker';
@@ -29,7 +29,7 @@ function validPoint(value: unknown): value is Point {
 
 export function boundsToCoordinates(bounds: BitmapBounds): QuadCoordinates {
   if (Array.isArray(bounds)) {
-    asset(
+    assert(
       bounds.length === 4 && bounds.every((coordinate) => typeof coordinate === 'number' && Number.isFinite(coordinate)),
       'bitmap.bounds must contain four finite numbers',
     );
@@ -41,7 +41,7 @@ export function boundsToCoordinates(bounds: BitmapBounds): QuadCoordinates {
       [west, south],
     ];
   }
-  asset(
+  assert(
     bounds && validPoint(bounds.topLeft) && validPoint(bounds.topRight) &&
     validPoint(bounds.bottomRight) && validPoint(bounds.bottomLeft),
     'bitmap.bounds requires four corners with finite coordinates',

@@ -1,5 +1,5 @@
 import { parseColor } from '../../utils/color';
-import { asset } from '../../utils/asset';
+import { assert } from '../../utils/assert';
 import type { ColorValue } from '../utils';
 
 // deck.gl 默认色带风格：低端透明渐入，热力柔和融进底图
@@ -14,7 +14,7 @@ export const DEFAULT_RAMP: ColorValue[] = [
 
 /** 色带烘进着色器（构造期固定，避免 uniform 数组上传语义）。 */
 export function buildColorizeFragment(ramp: ColorValue[]): string {
-  asset(ramp.length >= 2, 'heatmap.colorRamp requires at least two colors');
+  assert(ramp.length >= 2, 'heatmap.colorRamp requires at least two colors');
   const colors = ramp.map((c) => parseColor(c));
   const declares = colors
     .map((c, i) => `const vec4 RAMP_${i} = vec4(${c.map((v) => v.toFixed(4)).join(', ')});`)

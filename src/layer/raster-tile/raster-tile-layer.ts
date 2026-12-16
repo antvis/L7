@@ -2,7 +2,7 @@ import type { Model } from '@luma.gl/engine';
 import type { Device, RenderPass, Texture } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
 import { TileSource, type TileLoader } from '../../source';
-import { asset } from '../../utils/asset';
+import { assert } from '../../utils/assert';
 import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
   ancestorTile,
@@ -74,7 +74,7 @@ export class RasterTileLayer implements Layer {
     this.tileData = Array.isArray(options.data) ? [...options.data] : options.data;
     if (typeof this.tileData !== 'function') {
       const templates = Array.isArray(this.tileData) ? this.tileData : [this.tileData];
-      asset(
+      assert(
         templates.length > 0 && templates.every((template) =>
           typeof template === 'string' && ['{z}', '{x}', '{y}'].every((token) => template.includes(token)),
         ),
@@ -83,7 +83,7 @@ export class RasterTileLayer implements Layer {
     }
     this.minZoom = options.minTileZoom ?? 0;
     this.maxZoom = options.maxTileZoom ?? 20;
-    asset(!(this.maxZoom < this.minZoom), 'maxTileZoom must not be less than minTileZoom');
+    assert(!(this.maxZoom < this.minZoom), 'maxTileZoom must not be less than minTileZoom');
     this.opacity = resolveOpacity(options);
     this.source = new TileSource({
       maxCacheSize: options.maxCacheSize ?? 128,

@@ -1,7 +1,7 @@
 import { FixedSizeList, List } from 'apache-arrow';
 import type { DataTable } from '../../source';
 import type { LinePosition } from '../../source/geojson';
-import { asset } from '../../utils/asset';
+import { assert } from '../../utils/assert';
 
 /** arrow 行视图的最小读取面 */
 type Row = { readonly length: number; get(i: number): unknown };
@@ -55,9 +55,9 @@ export function readLinePaths(data: DataTable): LinePosition[][][] {
 function readPathFeatures<T>(data: DataTable, read: (point: unknown) => T | null): T[][][] {
   if (data.length === 0) return [];
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
-  asset(geometry, 'Layer data requires a geometry column');
+  assert(geometry, 'Layer data requires a geometry column');
   const childType = geometry.type.children[0].type;
-  asset(childType instanceof FixedSizeList || childType instanceof List, 'Expected LineString or MultiLineString geometry');
+  assert(childType instanceof FixedSizeList || childType instanceof List, 'Expected LineString or MultiLineString geometry');
   const out: T[][][] = [];
   for (let i = 0; i < data.length; i++) {
     const row = geometry.get(i) as Row | null;
@@ -82,9 +82,9 @@ function readPolygonsRow(row: Row): Point[][][] {
 export function readPolygons(data: DataTable): Point[][][][] {
   if (data.length === 0) return [];
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
-  asset(geometry, 'Layer data requires a geometry column');
+  assert(geometry, 'Layer data requires a geometry column');
   const childType = geometry.type.children[0].type;
-  asset(childType instanceof List, 'Expected Polygon or MultiPolygon geometry');
+  assert(childType instanceof List, 'Expected Polygon or MultiPolygon geometry');
   const isPolygon = childType.children[0].type instanceof FixedSizeList;
   const out: Point[][][][] = [];
   for (let i = 0; i < data.length; i++) {
@@ -99,7 +99,7 @@ export function readPolygons(data: DataTable): Point[][][][] {
 export function extractPositions(data: DataTable): Float32Array {
   if (data.length === 0) return new Float32Array(0);
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
-  asset(
+  assert(
     geometry?.type instanceof FixedSizeList && (geometry.type.listSize === 2 || geometry.type.listSize === 3),
     'Expected Point geometry',
   );
