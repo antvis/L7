@@ -38,8 +38,8 @@ describe('StandaloneCameraProvider', () => {
     const onChange = vi.fn();
     provider.onCameraChange(onChange);
 
-    expect(() => provider.setProjection('globe')).toThrow(/平面 XY 坐标/);
-    expect(() => provider.flyTo({ zoom: 1 }, () => [800, 480, 1])).toThrow(/仅支持 L7 内置经纬度视图/);
+    expect(() => provider.setProjection('globe')).toThrow('Cartesian views cannot switch to a geographic projection');
+    expect(() => provider.flyTo({ zoom: 1 }, () => [800, 480, 1])).toThrow('flyTo requires a built-in geographic view');
     expect(provider.createViewport(800, 480, 1)).toBeInstanceOf(CartesianViewport);
     expect(provider.getCameraState()).toEqual(camera);
     expect(onChange).not.toHaveBeenCalled();

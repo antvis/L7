@@ -58,8 +58,8 @@ describe('TripsLayer', () => {
       type: 'FeatureCollection',
       features: [{ geometry: { type: 'MultiLineString', coordinates: [[[0, 0], [1, 1]], [[1, 1], [2, 2]]] } }],
     });
-    expect(() => new TripsLayer(data, { timestamps: [0, 1] })).toThrow('时间数组长度');
-    expect(() => new TripsLayer(multi)).toThrow('仅支持 LineString');
+    expect(() => new TripsLayer(data, { timestamps: [0, 1] })).toThrow('trips.timestamps must match the number of path points');
+    expect(() => new TripsLayer(multi)).toThrow('TripsLayer only supports LineString geometry');
   });
 
   it('空轨迹既不构建缓冲，也不启动动画', () => {

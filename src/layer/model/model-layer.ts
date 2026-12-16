@@ -1,5 +1,6 @@
 import type { RenderPass } from '@luma.gl/core';
 import type { Viewport, RenderViewport } from '../../engine';
+import { assert } from '../../utils/assert';
 import { parseColor } from '../../utils/color';
 import type { PickableLayerOptions, Layer, LayerContext, PickInfo } from '../layer';
 import { resolveLayerId, resolveOpacity, resolvePickable, resolveVisible, type ColorValue, type ModelData } from '../utils';
@@ -41,14 +42,10 @@ export class ModelLayer implements Layer {
     this.input = options.data;
 
     const [longitude, latitude, altitude = 0] = options.coordinates;
-    if (![longitude, latitude, altitude].every(Number.isFinite)) {
-      throw new Error('[l7] model.coordinates 必须是有限经纬度与高程');
-    }
+    assert([longitude, latitude, altitude].every(Number.isFinite), 'model.coordinates must contain finite longitude, latitude, and altitude');
     const scale = options.scale ?? 1;
     const scales: [number, number, number] = typeof scale === 'number' ? [scale, scale, scale] : [...scale];
-    if (!scales.every(Number.isFinite)) {
-      throw new Error('[l7] model.scale 只能包含有限数字');
-    }
+    assert(scales.every(Number.isFinite), 'model.scale must contain only finite numbers');
     const [r, g, b, a] = parseColor(options.tint ?? '#ffffff');
     this.placement = {
       coordinates: [longitude, latitude, altitude],

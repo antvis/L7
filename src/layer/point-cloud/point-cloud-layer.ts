@@ -1,6 +1,7 @@
 import type { RenderPass } from '@luma.gl/core';
 import { Model } from '@luma.gl/engine';
 import type { RenderViewport, Viewport } from '../../engine';
+import { assert } from '../../utils/assert';
 import type { PickableLayerOptions, Layer, LayerContext, PickInfo } from '../layer';
 import {
   buildPointCloudAttributes,
@@ -92,9 +93,7 @@ export class PointCloudLayer implements Layer {
     this.onHover = options.onHover;
     this.onClick = options.onClick;
     const [longitude, latitude, altitude = 0] = options.coordinates;
-    if (![longitude, latitude, altitude].every(Number.isFinite)) {
-      throw new Error('[l7] point-cloud.coordinates 必须是有限经纬度与高程');
-    }
+    assert([longitude, latitude, altitude].every(Number.isFinite), 'point-cloud.coordinates must contain finite longitude, latitude, and altitude');
     this.anchor = [longitude, latitude, altitude];
     this.pointSize = options.pointDiameter ?? 2;
     this.input = options.data;

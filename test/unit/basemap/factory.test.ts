@@ -65,9 +65,9 @@ describe('独立无底图视图', () => {
     const { provider, instance } = await resolveBasemap(container);
     expect(instance).toBeNull();
     expect(provider.createViewport!(400, 300, 1)).toBeInstanceOf(WebMercatorViewport);
-    await expect(resolveBasemap(container, (() => ({})) as never)).rejects.toThrow('工厂返回值');
-    await expect(resolveBasemap(container, { type: 'unknown' } as never)).rejects.toThrow('不支持的 map 输入');
-    await expect(resolveBasemap(container, { type: 'simple' } as never)).rejects.toThrow('不支持的 map 输入');
+    await expect(resolveBasemap(container, (() => ({})) as never)).rejects.toThrow('Basemap factory must return a supported basemap instance');
+    await expect(resolveBasemap(container, { type: 'unknown' } as never)).rejects.toThrow('Invalid map input');
+    await expect(resolveBasemap(container, { type: 'simple' } as never)).rejects.toThrow('Invalid map input');
   });
 
   it('configures a local camera and clamps the center to maxBounds', async () => {
@@ -144,10 +144,10 @@ describe('统一相机', () => {
     expect(listener).toHaveBeenCalledOnce();
     provider.setCameraState?.({ pitch: 20 });
     expect(setPitch).toHaveBeenCalledWith(20, true);
-    expect(() => provider.setCameraState?.({ latitude: 20 })).toThrow('不支持设置相机');
-    expect(() => provider.setCameraState?.({ bearing: 20 })).toThrow('不支持设置相机');
+    expect(() => provider.setCameraState?.({ latitude: 20 })).toThrow('Basemap does not support camera updates');
+    expect(() => provider.setCameraState?.({ bearing: 20 })).toThrow('Basemap does not support camera updates');
     const readOnly = await resolveBasemap({} as HTMLElement, amapLike());
-    expect(() => readOnly.provider.setCameraState?.({ pitch: 20 })).toThrow('不支持设置相机');
+    expect(() => readOnly.provider.setCameraState?.({ pitch: 20 })).toThrow('Basemap does not support camera updates');
     provider.destroy?.();
     expect(off.mock.calls).toEqual(on.mock.calls);
   });
@@ -276,7 +276,7 @@ describe('统一相机', () => {
     expect(basemap.moveCamera).toHaveBeenLastCalledWith({ center: { lng: 130, lat: 30 }, heading: 25, tilt: 10 });
     overlay.getProjection.mockReturnValueOnce(undefined);
     expect(provider.createViewport!(1600, 960, 2).zoom).toBe(8);
-    await expect(resolveBasemap(container, { ...basemap, getZoom: () => undefined })).rejects.toThrow('设置 center 和 zoom');
+    await expect(resolveBasemap(container, { ...basemap, getZoom: () => undefined })).rejects.toThrow('Google Maps requires center and zoom');
     provider.destroy?.();
     expect(setMap.mock.calls).toEqual([[basemap], [null]]);
     expect(remove).toHaveBeenCalledTimes(basemap.addListener.mock.calls.length);

@@ -63,6 +63,6 @@ describe('wind field utils', () => {
         new Float32Array([1, 1]),
         new Float32Array([1, 1]),
       ),
-    ).toThrow('2×2');
+    ).toThrow('one complete 2x2 grid cell');
   });
 });
