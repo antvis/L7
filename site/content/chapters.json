@@ -1,5 +1,5 @@
 [
-  { "zh": "开始使用", "en": "Getting started", "routes": ["/documentation/", "/documentation/quickstart/", "/documentation/frameworks/", "/documentation/skill/"] },
+  { "zh": "开始使用", "en": "Getting started", "routes": ["/documentation/", "/documentation/quickstart/", "/documentation/skill/", "/documentation/frameworks/"] },
   { "zh": "Map", "en": "Map", "routes": ["/documentation/map/"] },
   { "zh": "底图", "en": "Basemaps", "routes": ["/documentation/basemaps/", "/documentation/basemaps/configuration/"] },
   { "zh": "数据", "en": "Data", "routes": ["/documentation/data/", "/documentation/data/geojson/", "/documentation/data/china-administrative-geojson/", "/documentation/data/china-city-coordinates/"] },

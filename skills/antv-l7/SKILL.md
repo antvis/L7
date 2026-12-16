@@ -1,78 +1,30 @@
 ---
 name: antv-l7
 description: >-
-  Build, update, and troubleshoot interactive web maps with AntV L7 3.x (@antv/l7).
-  Use when choosing basemaps and projections, preparing GeoJSON or tabular data,
-  or visualizing vector tiles, raster imagery, terrain, 3D data, and animated routes.
-  Covers data-driven styling, feature picking, popups, map controls, React and Vue
-  integration, and saving layer configurations as JSON.
+  Draw a viewable geographic map from data, or build and debug an AntV L7 3.x
+  map. Use when the task calls for L7 or an interactive geographic map and
+  the user has not chosen another engine.
 ---
 
 # AntV L7 3.x
 
-## Load L7 3.x
+## Workflow
 
-L7 3.x is in alpha. To use ES module imports, install the `alpha` tag and use the named `Map` export as shown in the quick start.
+1. Decide the output: a map the user can open, a rendered image, or a change to an existing app. For a standalone map, use the [HTML starter](assets/map.html). Preserve an existing project setup and L7 version unless the user requests a change.
+2. Identify the data format, geometry, coordinate system, and comparison the map needs to show. Choose a view and a layer from the references below. Use real data supplied by the user or an identified source; label synthetic data.
+3. Use the public L7 3.x configuration API. Check the project's installed declarations for version-specific availability. Frame the data, then add a legend, labels, or interaction when useful.
+4. Open the map, check that the intended features render in the right place, and exercise the main interaction. Deliver the runnable map or image, not only a snippet, unless the user asked for code. Disclose missing assets, credentials, or unverified behavior.
 
-```sh
-npm install @antv/l7@alpha
-```
+## Bundled references
 
-To load the UMD bundle directly in a browser, place these scripts after the map container. The bundle exposes the same API on `window.L7`.
+Read only the chapters relevant to the task. Each chapter links to its source documentation for detailed defaults and provider-specific options. In the L7 checkout use `site/content/docs/{en,zh}/`; otherwise consult the [bilingual Markdown index](https://l7.antv.vision/llms.txt) only when the bundled material is insufficient.
 
-```html
-<script src="https://unpkg.com/@antv/l7@alpha/dist/l7.min.js"></script>
-<script type="module">
-  const map = new window.L7.Map({ container: 'map' });
-  await map.ready;
-</script>
-```
-
-Optional file parsers are not embedded in the UMD bundle. For npm-based code that passes a COG or DEM COG, glTF or GLB, or PLY, LAS, or LAZ URL to a layer, include the matching optional peer dependencies and side-effect loader import. Standalone UMD applications can use decoded or in-memory inputs instead. Use the mapping in [Data and layers](references/layers.md).
-
-## Choose the view deliberately
-
-- Use a real basemap when the user expects roads, place names, imagery, or geographic context. Prefer the provider the user names and use supplied credentials without repeating them in generated explanations or logs.
-- Use `none` for credential-free layer rendering, isolated visual tests, or applications that intentionally provide no geographic background. State that choice when a conventional map was requested or might be expected.
-- Use `simple` only for local XY coordinates such as floor plans and diagrams. It is not a substitute for a geographic basemap.
-- For a gallery or stress test, vary both basemap styles and L7 layer capabilities. Keep only a small visible page of SDK-backed maps mounted at once and destroy the previous page before mounting the next.
-
-## Start with a visible layer
-
-Mount a browser container with nonzero width and height, for example `<div id="map" style="height: 400px"></div>`. Run this JavaScript module in a WebGL 2-capable browser. The built-in `none` view keeps the example independent of tile servers and credentials.
-
-```javascript
-import { Map } from '@antv/l7';
-
-const coordinates = [120.148, 30.249];
-const places = {
-  type: 'FeatureCollection',
-  features: [{
-    type: 'Feature',
-    geometry: { type: 'Point', coordinates },
-    properties: { name: 'West Lake', visits: 82 },
-  }],
-};
-const map = new Map({
-  container: 'map',
-  map: { type: 'none', center: coordinates, zoom: 12 },
-});
-
-await map.addLayer({
-  id: 'places', type: 'point', data: places,
-  radius: 8, fill: '#1677ff',
-});
-```
-
-- Await layer and component additions and updates. `addLayer` and `addComponent` wait for initialization internally. Use `await map.ready` before camera calls. Destroy the map with `map.destroy()` on unmount.
-- Match the layer to its input. Use one supported geometry type per GeoJSON `FeatureCollection`. Coordinates are `[longitude, latitude]` in geographic views and `[x, y]` in `simple`. Use `properties` for fields read by styles and interactions.
-- If the map is blank, check container size, WebGL 2, rejected setup or layer promises, and whether the camera covers the data. Then check asset responses and CORS, layer visibility and zoom bounds, and mask or layer order.
-
-## Read only the reference relevant to the task
-
-- Basemap SDKs, coordinate systems, globe/Mercator switching, camera, framework lifecycle, and image export. [Map setup](references/map.md)
-- Data preparation, layer selection, tiles, imagery, aggregation, 3D, and animation. [Data and layers](references/layers.md)
-- Point strokes, symbol layout, style mappings, JSON configuration, and picking. [Styling and interaction](references/styling-and-interaction.md)
-- Controls, scale bars, popups, and component updates. [Map components](references/components.md)
-
-Check the installed TypeScript declarations for option names and availability; an older alpha may not have every API described here. [API reference](https://l7.antv.vision/documentation/) · [Live examples](https://l7.antv.vision/examples/)
+| Chapter | Use it for |
+| --- | --- |
+| [Map](references/map.md) | Standalone HTML, app setup, lifecycle, camera, PNG export |
+| [Basemaps](references/basemaps.md) | Mercator, local XY, globe, or an external provider |
+| [Data](references/data.md) | GeoJSON, CSV, tiles, images, file formats, loader dependencies |
+| [Layers](references/layers.md) | All 22 built-in types, layer updates, data-driven styling |
+| [Components](references/components.md) | Controls, scale bars, popups |
+| [Advanced usage](references/advanced.md) | Picking, tooltips, selection, and serializable layers |
+| [Migration and troubleshooting](references/troubleshooting.md) | Blank or misaligned maps, loading errors, and 2.x migration |

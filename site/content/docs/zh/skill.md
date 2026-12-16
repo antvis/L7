@@ -1,6 +1,6 @@
 # Agent Skill
 
-L7 Agent Skill 帮助编程智能体使用 L7 3.x API，按任务选择底图、图层、数据格式和交互方式。
+L7 Agent Skill 可从数据生成可打开的地图，也能在现有 L7 3.x 应用中工作。随附独立 HTML 起点和内置图层配方。
 
 ## 安装 Skill
 
@@ -10,6 +10,13 @@ L7 Agent Skill 帮助编程智能体使用 L7 3.x API，按任务选择底图、
 npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 ```
 
-安装后，对编程智能体说“用 `$antv-l7` 把我的 GeoJSON 绘制为点图层，点击时显示弹窗”。[Skill 源码](https://github.com/antvis/L7/tree/v3/skills/antv-l7)
+## 使用案例
 
-也可以直接查阅[快速开始](/documentation/quickstart/)、[在线示例](/examples/)和 [llms.txt](/llms.txt)。
+安装后，把 GeoJSON 文件交给编程智能体，再发送这段提示词：
+
+```text
+用 $antv-l7 把 night-markets.geojson 做成一张「夜市寻味地图」。
+用点标出每个摊位，按小吃类别上色。点击摊位时，弹窗显示摊位名称、招牌菜和营业时间。
+```
+
+相关链接：[Skill 源码](https://github.com/antvis/L7/tree/v3/skills/antv-l7)、[快速开始](/documentation/quickstart/)、[在线示例](/examples/)和 [llms.txt](/llms.txt)。

@@ -9,7 +9,6 @@ import { header } from './header.mjs';
 import { escapeHtml } from './html.mjs';
 import { renderSeo, siteUrl } from './seo.mjs';
 
-const skillRoute = '/documentation/skill/';
 const textParser = new Parser();
 const textRenderer = new TextRenderer();
 textRenderer.link = ({ tokens }) => textParser.parseInline(tokens, textRenderer);
@@ -79,13 +78,12 @@ function renderPage(page, chapters, highlighter) {
   const description = markdown.parseInline(page.description);
   const tocLinks = toc.map(({ id, level, text }) => `<a href="#${id}"${level === 3 ? ' class="docs-toc-nested"' : ''}>${escapeHtml(text)}</a>`).join('');
   const group = groups.find(({ routes }) => routes.includes(page.route));
-  const nav = groups.map((group) => `<div class="docs-nav-group"><p>${group[page.locale]}</p>${group.routes.filter((route) => route !== skillRoute).map((route) => {
+  const nav = groups.map((group) => `<div class="docs-nav-group"><p>${group[page.locale]}</p>${group.routes.map((route) => {
     const chapter = chapters.find((item) => item.route === route);
     return `<a href="${chapter.href}"${chapter === page ? ' aria-current="page"' : ''}>${escapeHtml(chapter.title)}</a>`;
   }).join('')}</div>`).join('');
-  const paginated = chapters.filter((chapter) => chapter === page || chapter.route !== skillRoute);
-  const index = paginated.indexOf(page);
-  const pagination = [paginated[index - 1], paginated[index + 1]].map((chapter, position) => chapter
+  const index = chapters.indexOf(page);
+  const pagination = [chapters[index - 1], chapters[index + 1]].map((chapter, position) => chapter
     ? `<a href="${chapter.href}"${position ? ' class="docs-next"' : ''}><span>${position ? t.next : t.previous}</span><strong>${escapeHtml(chapter.title)}</strong></a>`
     : '<div></div>').join('');
 
