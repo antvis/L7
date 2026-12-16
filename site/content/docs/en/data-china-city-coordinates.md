@@ -4,7 +4,7 @@ This table contains 361 representative points: 333 prefecture-level areas (citie
 
 ## Use the coordinates
 
-Coordinates are WGS84 decimal degrees in GeoJSON `[longitude, latitude]` order. When joining by code, use the five-digit `COUNTYCODE` strings for Taiwan and six-digit administrative codes for the other groups. Do not interchange the two. When matching by name, use the province-level region and original Chinese name together and normalize variants such as 台 and 臺 as needed. Leave unmatched rows unresolved. See [Convert rows to points](/documentation/data/#convert-rows-to-points). For an [AMap basemap](/documentation/basemaps/providers/), align the overlay coordinates with GCJ-02 first.
+Coordinates are WGS84 decimal degrees in GeoJSON `[longitude, latitude]` order. When joining by code, use the five-digit `COUNTYCODE` strings for Taiwan and six-digit administrative codes for the other groups. Do not interchange the two. When matching by name, use the province-level region and original Chinese name together and normalize variants such as 台 and 臺 as needed. Leave unmatched rows unresolved. See [Convert rows to points](/documentation/data/geojson/#convert-rows-to-points). For an [AMap basemap](/documentation/basemaps/configuration/#amap), align the overlay coordinates with GCJ-02 first.
 
 ## Sources
 

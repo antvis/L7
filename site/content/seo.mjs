@@ -16,10 +16,8 @@ export const staticPageSeo = {
 export const documentationSeoDescriptions = {
   en: {
     '/documentation/quickstart/': 'Build your first interactive map with AntV L7 3.0. Set up an HTML container, create a Map, and plot West Lake with a GeoJSON point layer.',
-    '/api/': 'Explore the @antv/l7 public API for maps, cameras, layers, and components, with TypeScript signatures, return values, and usage examples.',
   },
   zh: {
     '/documentation/quickstart/': '使用 AntV L7 3.0 创建第一张交互式地图。准备 HTML 容器和 GeoJSON 数据，初始化 Map，并用点图层在地图上标出西湖。',
-    '/api/': '查阅 @antv/l7 地图、相机、图层和组件的公开 API，了解 TypeScript 类型、方法签名、返回值和最小用法。',
   },
 };

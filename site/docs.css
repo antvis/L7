@@ -172,6 +172,20 @@ SOFTWARE.
   gap: 12px;
   margin-bottom: 12px;
 }
+.docs-page-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-inline-start: auto;
+}
+.docs-page-actions .docs-edit-page {
+  color: var(--docs-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.docs-page-actions .docs-edit-page:hover {
+  color: var(--button-primary);
+}
 .docs-page-toolbar .docs-copy {
   gap: 5px;
   padding: 4px 8px;
@@ -409,14 +423,6 @@ SOFTWARE.
   margin: 14px 0 7px;
   font-size: 14px;
 }
-.docs-page-meta {
-  margin-top: 48px;
-  padding-top: 24px;
-  border-top: 1px solid var(--docs-border);
-  color: var(--docs-muted);
-  font-size: 12px;
-}
-.docs-page-meta a:hover,
 .docs-footer a:hover {
   color: var(--accent);
 }

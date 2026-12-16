@@ -23,7 +23,6 @@ In L7, L stands for Location and 7 represents the seven continents, reflecting i
 
 <p align="center">
   <a href="https://l7.antv.vision/documentation/">Documentation</a> ·
-  <a href="https://l7.antv.vision/api/">API Reference</a> ·
   <a href="https://l7.antv.vision/examples/">Examples</a> ·
   <a href="https://l7.antv.vision/documentation/skill/">Agent Skill</a>
 </p>
@@ -52,12 +51,12 @@ In L7, L stands for Location and 7 represents the seven continents, reflecting i
     <td width="33%" valign="top">
       <h4>📊 Point aggregation</h4>
       <p>Find hotspots with a heatmap or compare counts in square or hexagonal cells. Group nearby points into clusters as you zoom out.</p>
-      <a href="https://l7.antv.vision/documentation/layers/aggregation/">Explore aggregation layers →</a>
+      <a href="https://l7.antv.vision/documentation/layers/">Explore aggregation layers →</a>
     </td>
     <td width="33%" valign="top">
       <h4>⛰️ Terrain and 3D data</h4>
       <p>Build terrain from elevation data and drape satellite imagery over it. Place glTF models or display point clouds from laser scans.</p>
-      <a href="https://l7.antv.vision/documentation/layers/3d/">Explore 3D layers →</a>
+      <a href="https://l7.antv.vision/documentation/layers/">Explore 3D layers →</a>
     </td>
     <td width="33%" valign="top">
       <h4>🖱️ Picking and controls</h4>
