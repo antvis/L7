@@ -37,6 +37,8 @@ await map.addLayer({
 | `fill` | `AccessorValue<ColorValue>` | `#3873d9` | Fill color. |
 | `strokeWidth` | `AccessorValue<number>` | `0` | Inset stroke width in CSS pixels. |
 | `stroke` | `AccessorValue<ColorValue>` | `#000000` | Stroke color. |
+| `glow` | `GlowStyle` | Disabled | Optional outer glow. See [Outer glow](#outer-glow). |
+| `pulse` | `{ duration: number; radiusScale?: number }` | - | Optional `{ duration: number, radiusScale?: number }`. The point expands and fades each cycle. `duration` is the cycle length in milliseconds and the maximum radius is `radius × radiusScale` (defaults to twice the radius). |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -52,6 +54,10 @@ await map.addLayer({
 For example, use `radius: { field: 'size', fallback: 5 }` to set point radius in CSS pixels.
 
 [Open the point layer example](/examples/point-major-airports/).
+
+### Outer glow
+
+Point, line, and arc layers support `glow: { radius: 6, color: '#ffb45a', opacity: 0.6 }` in 2D and Globe. The radius is the distance beyond the point or stroke edge in CSS pixels and accepts a constant, field, or accessor. A radius of 0 disables glow for that feature. The color defaults to the point fill or line stroke. The opacity starts at 0.5 by default and fades to zero at the outer edge. Picking uses the original point or stroke geometry.
 
 ## `line`
 
@@ -78,6 +84,11 @@ await map.addLayer({
 | `data` | `DataInput` | - | Required. `LineString` or `MultiLineString`. GeoJSON vertices accept an optional third coordinate for elevation, in meters in geographic views. Defaults to 0. |
 | `strokeWidth` | `AccessorValue<number>` | `1` | Line width in CSS pixels. |
 | `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | Line color. |
+| `strokeEnd` | `AccessorValue<ColorValue>` | - | Optional end color. The stroke and its inherited glow interpolate by cumulative 3D distance in each path. Accepts a constant, field, or accessor. |
+| `strokeAnimation` | `{ duration: number; delay?: number }` | - | Optional `{ duration: number, delay?: number }`. A highlight loops along the path. The cycle length and initial delay are in milliseconds. |
+| `glow` | `GlowStyle` | Disabled | Optional outer glow. See [Outer glow](#outer-glow). |
+| `elevationScale` | `number` | `1` | The multiplier applies to path vertex elevations. |
+| `transitions.elevationScale` | `{ duration: number; from?: number }` | - | See [column](#column). |
 | `strokeDasharray` | `AccessorValue<[number, number] \| null>` | Solid | Constant or per-feature `[dash length, gap length]` in CSS pixels. Both lengths must be finite and positive. Use `null` for a solid feature. |
 | `strokeLinecap` | `'butt' \| 'square' \| 'round'` | `butt` | Shape of a path endpoint. |
 | `strokeLinejoin` | `'miter' \| 'bevel' \| 'round'` | `miter` | Shape of a path corner. Miter length is bounded. |
@@ -125,6 +136,11 @@ await map.addLayer({
 | `arcHeightScale` | `AccessorValue<number>` | - | Relative height multiplier matching deck.gl `getHeight` in great-circle mode. Accepts a nonnegative number, field, or function. Takes precedence over `arcHeight`. Zero interpolates linearly between endpoint elevations. |
 | `strokeWidth` | `AccessorValue<number>` | `1` | Line width in CSS pixels. |
 | `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | Line color. |
+| `strokeEnd` | `AccessorValue<ColorValue>` | - | Same as [`line`](#line). |
+| `strokeAnimation` | `{ duration: number; delay?: number }` | - | Same as [`line`](#line). |
+| `glow` | `GlowStyle` | Disabled | Optional outer glow. See [Outer glow](#outer-glow). |
+| `elevationScale` | `number` | `1` | The multiplier applies to waypoint and arc elevations. |
+| `transitions.elevationScale` | `{ duration: number; from?: number }` | - | See [column](#column). |
 | `strokeDasharray` | `AccessorValue<[number, number] \| null>` | Solid | Constant or per-feature `[dash length, gap length]` in CSS pixels. Both lengths must be finite and positive. Use `null` for a solid feature. |
 | `strokeLinecap` | `'butt' \| 'square' \| 'round'` | `butt` | Shape of a path endpoint. |
 | `strokeLinejoin` | `'miter' \| 'bevel' \| 'round'` | `miter` | Shape of a path corner. Miter length is bounded. |
@@ -269,6 +285,7 @@ await map.addLayer({
 | `fontWeight` | `string` | `normal` | Font weight. |
 | `fill` | `AccessorValue<ColorValue>` | `#333333` | Text color. |
 | `haloColor` | `ColorValue` | Transparent | Outline color. |
+| `background` | `TextBackgroundStyle` | - | Optional point label background. Set `color`, `padding` ([horizontal, vertical]), `borderRadius`, `borderColor`, and `borderWidth`. Padding, radius, and width use CSS pixels. The padded bounds participate in collision and picking. |
 | `anchor` | `AccessorValue<[number, number]>` | `[0.5, 0.5]` | Normalized `[x, y]` anchor. `[0, 0]` places the top-left corner at the point. |
 | `offset` | `AccessorValue<[number, number]>` | `[0, 0]` | `[x, y]` offset in CSS pixels. Positive values move right and down. |
 | `collision` | `boolean` | `false` | Hides overlapping labels within the layer. |
@@ -688,7 +705,7 @@ console.log(raster.queryPixel([130.565, 47.004])?.value);
 
 ## `column`
 
-Draw square-based 3D columns at point locations.
+Draw square or cylindrical 3D columns at point locations.
 
 **Minimal example**
 
@@ -696,8 +713,9 @@ Draw square-based 3D columns at point locations.
 await map.addLayer({
   id: 'column-example',
   type: 'column',
-  data: '/example-data/cities.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   elevation: 5000,
+  transitions: { elevationScale: { from: 0, duration: 1200 } },
   radius: 2500,
 });
 ```
@@ -709,8 +727,11 @@ await map.addLayer({
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `'column'` | - | Required. Selects the layer type. |
 | `data` | `DataInput` | - | Required. `Point`. |
+| `shape` | `'square' \| 'cylinder'` | `square` | `square` (default) or `cylinder`. |
 | `elevation` | `AccessorValue<number>` | `100` | Column top elevation in meters. The base is fixed at `Z=0`. |
-| `radius` | `AccessorValue<number>` | `50` | Distance from the center of the square base to an edge, in meters. |
+| `elevationScale` | `number` | `1` | Layer-wide elevation multiplier. Defaults to 1. |
+| `transitions.elevationScale` | `{ duration: number; from?: number }` | - | Optional `{ duration: number, from?: number }`. Set `from` to animate from that multiplier on first draw. Updates via `map.updateLayer` transition from the last drawn multiplier. Duration is in milliseconds. |
+| `radius` | `AccessorValue<number>` | `50` | Distance from the center of a square base to an edge, or radius of a circular base, in meters. |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Fill color. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |

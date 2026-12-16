@@ -1,11 +1,11 @@
 import type { StandaloneCameraProvider, StandaloneInteractionOptions } from '../basemap';
-import type { CameraState, RenderViewport } from '../engine';
+import { GlobeViewport, type CameraState, type RenderViewport } from '../engine';
 import { centerForAnchor } from '../utils/camera';
 import { eventPixel, isMapControlTarget } from '../utils/dom';
 import { FrameScheduler } from './frame-scheduler';
 
 type Pixel = [number, number];
-type Gesture = 'pan' | 'rotate' | 'touch' | 'idle';
+type Gesture = 'pan' | 'rotate' | 'touch' | 'box' | 'idle';
 type Movement = { from: Pixel[]; to: Pixel[]; gesture: Gesture };
 
 export class StandaloneNavigation {
@@ -15,14 +15,17 @@ export class StandaloneNavigation {
   private readonly pointers = new Map<number, Pixel>();
   private readonly previousTouchAction: string;
   private readonly touchEnabled: boolean;
+  private readonly addedTabIndex: boolean;
   private gesture: Gesture = 'idle';
   private touchStart: Pixel[] = [];
-  private touchMode: 'pitch' | 'zoom' | undefined;
+  private touchMode: 'pitch' | 'transform' | undefined;
   private touching = false;
   private moved = false;
   private pending?: Movement;
   private tap?: { pixel: Pixel; time: number };
   private lastTouchZoom = -Infinity;
+  private boxStart?: Pixel;
+  private box?: HTMLDivElement;
 
   constructor(
     private readonly container: HTMLElement,
@@ -33,6 +36,10 @@ export class StandaloneNavigation {
   ) {
     this.previousTouchAction = container.style.touchAction;
     const { signal } = this.events;
+    const keyboardEvents = options.keyboard !== false || options.boxZoom !== false;
+    this.addedTabIndex = keyboardEvents && !container.hasAttribute('tabindex');
+    if (this.addedTabIndex) container.tabIndex = options.keyboard === false ? -1 : 0;
+    if (keyboardEvents) container.addEventListener('keydown', this.onKeyDown, { signal });
     this.touchEnabled = options.dragPan !== false || options.touchZoomRotate !== false || options.touchPitch !== false
       || options.doubleClickZoom !== false;
     if (this.touchEnabled) container.style.touchAction = options.cooperativeGestures ? 'pan-x pan-y' : 'none';
@@ -64,6 +71,7 @@ export class StandaloneNavigation {
     this.resetGesture();
     this.suspensions.clear();
     this.container.style.touchAction = this.previousTouchAction;
+    if (this.addedTabIndex) this.container.removeAttribute('tabindex');
   }
 
   private resetGesture(): void {
@@ -79,6 +87,7 @@ export class StandaloneNavigation {
     this.pending = undefined;
     this.tap = undefined;
     this.lastTouchZoom = -Infinity;
+    this.clearBox();
   }
 
   private get dpr(): number {
@@ -97,14 +106,16 @@ export class StandaloneNavigation {
     if (this.ignores(event)) return;
     const touch = event.pointerType === 'touch';
     if (touch && !this.touchEnabled) return;
-    if (this.pointers.size && (!touch || !this.touching || this.pointers.size === 2)) return;
-    const rotate = event.button === 2 || (event.button === 0 && event.ctrlKey);
-    if (!touch && (rotate ? this.options.dragRotate === false : event.button !== 0)) return;
+    const maxTouches = this.options.cooperativeGestures && this.options.touchPitch !== false ? 3 : 2;
+    if (this.pointers.size && (!touch || !this.touching || this.pointers.size === maxTouches)) return;
+    const rotate = !touch && (event.button === 2 || (event.button === 0 && event.ctrlKey));
+    const box = !touch && event.button === 0 && event.shiftKey && this.options.boxZoom !== false;
+    if (!touch && !box && (rotate ? this.options.dragRotate === false : event.button !== 0)) return;
     this.frame.renderNow();
     if (!this.pointers.size) {
       this.moved = false;
       this.touching = touch;
-      this.gesture = rotate ? 'rotate' : this.options.dragPan === false || (touch && this.options.cooperativeGestures)
+      this.gesture = box ? 'box' : rotate ? 'rotate' : this.options.dragPan === false || (touch && this.options.cooperativeGestures)
         ? 'idle' : 'pan';
       if (!touch && this.gesture === 'idle') return;
     } else {
@@ -113,7 +124,13 @@ export class StandaloneNavigation {
       this.moved = true;
       this.tap = undefined;
     }
-    this.pointers.set(event.pointerId, this.pixel(event));
+    const pixel = this.pixel(event);
+    this.pointers.set(event.pointerId, pixel);
+    if (box) {
+      event.preventDefault();
+      this.boxStart = pixel;
+    }
+    if (!touch && (box || this.options.keyboard !== false)) this.container.focus({ preventScroll: true });
     if (this.gesture === 'touch') this.touchStart = [...this.pointers.values()];
     if (!touch || !this.options.cooperativeGestures || this.pointers.size > 1) {
       this.container.setPointerCapture(event.pointerId);
@@ -122,10 +139,14 @@ export class StandaloneNavigation {
 
   private readonly onMove = (event: PointerEvent): void => {
     const last = this.pointers.get(event.pointerId);
-    if (!last || this.gesture === 'idle') return;
+    if (!last) return;
     const pixel = this.pixel(event);
     if (!this.moved && Math.hypot(pixel[0] - last[0], pixel[1] - last[1]) < 3 * this.dpr) return;
     this.moved = true;
+    if (this.gesture === 'idle') {
+      this.pointers.set(event.pointerId, pixel);
+      return;
+    }
     if (this.pending && this.pending.gesture !== this.gesture) this.frame.renderNow();
     const from = this.pending?.from ?? [...this.pointers.values()];
     this.pointers.set(event.pointerId, pixel);
@@ -134,18 +155,37 @@ export class StandaloneNavigation {
   };
 
   private finish(event: PointerEvent): boolean {
-    if (!this.pointers.delete(event.pointerId)) return false;
-    if (this.pointers.size) {
+    if (!this.pointers.has(event.pointerId)) return false;
+    if (this.gesture === 'touch') this.frame.renderNow();
+    this.pointers.delete(event.pointerId);
+    if (this.pointers.size >= 2) {
+      this.touchStart = [...this.pointers.values()];
+      this.touchMode = undefined;
+    } else if (this.pointers.size === 1) {
       this.gesture = this.options.dragPan === false || this.options.cooperativeGestures ? 'idle' : 'pan';
     }
     return true;
   }
 
   private readonly onCancel = (event: PointerEvent): void => {
-    if (this.finish(event)) this.tap = undefined;
+    if (!this.finish(event)) return;
+    this.tap = undefined;
+    if (this.gesture === 'box') {
+      this.pending = undefined;
+      this.gesture = 'idle';
+      this.clearBox();
+    }
   };
 
   private readonly onUp = (event: PointerEvent): void => {
+    if (this.gesture === 'box' && this.finish(event)) {
+      const start = this.boxStart;
+      this.pending = undefined;
+      this.gesture = 'idle';
+      this.clearBox();
+      if (start && this.moved) this.zoomToBox(start, this.pixel(event));
+      return;
+    }
     const start = this.pointers.get(event.pointerId);
     if (!this.finish(event) || !this.touching || this.options.doubleClickZoom === false) return;
     const pixel = this.pixel(event);
@@ -177,8 +217,9 @@ export class StandaloneNavigation {
   };
 
   private readonly onTouchMove = (event: TouchEvent): void => {
-    if (this.pointers.size === 2 && (this.options.touchZoomRotate !== false || this.options.touchPitch !== false)
-        && !this.ignores(event)) event.preventDefault();
+    const count = this.pointers.size;
+    if (count >= 2 && (this.options.dragPan !== false || this.options.touchZoomRotate !== false
+        || (count >= 3 && this.options.touchPitch !== false)) && !this.ignores(event)) event.preventDefault();
   };
 
   private readonly onWheel = (event: WheelEvent): void => {
@@ -194,6 +235,77 @@ export class StandaloneNavigation {
     this.zoomBy(event.shiftKey ? -1 : 1, this.pixel(event));
   };
 
+  private readonly onKeyDown = (event: KeyboardEvent): void => {
+    if (this.ignores(event) || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'Escape' && this.gesture === 'box') {
+      event.preventDefault();
+      const moved = this.moved;
+      this.resetGesture();
+      this.moved = moved;
+      return;
+    }
+    if (this.options.keyboard === false || this.pointers.size) return;
+    const viewport = this.getViewport();
+    if (!viewport) return;
+    const center = this.viewCenter(viewport);
+    if (event.key === '+' || event.key === '=' || event.key === '-' || event.key === '_') {
+      event.preventDefault();
+      const direction = event.key === '-' || event.key === '_' ? -1 : 1;
+      this.zoomBy(direction * (event.shiftKey ? 2 : 1), center);
+      return;
+    }
+    const x = Number(event.key === 'ArrowRight') - Number(event.key === 'ArrowLeft');
+    const y = Number(event.key === 'ArrowDown') - Number(event.key === 'ArrowUp');
+    if (!x && !y) return;
+    event.preventDefault();
+    if (event.shiftKey) {
+      const { bearing, pitch } = this.provider.getCameraState();
+      this.changeCamera({ bearing: bearing + x * 15, pitch: pitch - y * 10 });
+    } else {
+      const step = viewport instanceof GlobeViewport ? Math.min(100 * viewport.dpr, viewport.radius * 0.8) : 100 * viewport.dpr;
+      this.changeCamera({}, [center[0] + x * step, center[1] + y * step], center);
+    }
+  };
+
+  private viewCenter(viewport: RenderViewport): Pixel {
+    return viewport instanceof GlobeViewport ? viewport.centerPixel : [viewport.width / 2, viewport.height / 2];
+  }
+
+  private updateBox(end: Pixel): void {
+    if (!this.boxStart) return;
+    if (!this.box) {
+      this.box = this.container.ownerDocument.createElement('div');
+      this.box.setAttribute('aria-hidden', 'true');
+      this.box.style.cssText = 'position:absolute;z-index:1;pointer-events:none;box-sizing:border-box;border:1px solid #76b8ff;background:#76b8ff33';
+      this.container.append(this.box);
+    }
+    const [x, y] = this.boxStart;
+    this.box.style.left = `${Math.min(x, end[0]) / this.dpr}px`;
+    this.box.style.top = `${Math.min(y, end[1]) / this.dpr}px`;
+    this.box.style.width = `${Math.abs(x - end[0]) / this.dpr}px`;
+    this.box.style.height = `${Math.abs(y - end[1]) / this.dpr}px`;
+  }
+
+  private clearBox(): void {
+    this.box?.remove();
+    this.box = undefined;
+    this.boxStart = undefined;
+  }
+
+  private zoomToBox([x, y]: Pixel, [endX, endY]: Pixel): void {
+    const viewport = this.getViewport();
+    if (!viewport) return;
+    const width = Math.abs(x - endX);
+    const height = Math.abs(y - endY);
+    if (Math.min(width, height) < 3 * viewport.dpr) return;
+    const anchor: Pixel = [(x + endX) / 2, (y + endY) / 2];
+    if (!viewport.unproject(anchor).every(Number.isFinite)) return;
+    const delta = Math.log2(Math.min(viewport.width / width, viewport.height / height));
+    if (delta <= 0) return;
+    const zoom = Math.min(24, this.provider.getCameraState().zoom + delta);
+    this.changeCamera({ zoom }, anchor, this.viewCenter(viewport));
+  }
+
   private zoomBy(delta: number, pixel: Pixel): void {
     this.frame.renderNow();
     const { zoom } = this.provider.getCameraState();
@@ -208,6 +320,8 @@ export class StandaloneNavigation {
     const { from, to, gesture } = movement;
     if (gesture === 'touch') {
       this.moveTouch(from, to);
+    } else if (gesture === 'box') {
+      this.updateBox(to[0]);
     } else if (gesture === 'pan') {
       this.changeCamera({}, from[0], to[0]);
     } else if (gesture === 'rotate') {
@@ -219,7 +333,8 @@ export class StandaloneNavigation {
     }
   }
 
-  private moveTouch(from: Pixel[], [c, d]: Pixel[]): void {
+  private moveTouch(from: Pixel[], to: Pixel[]): void {
+    const [c, d] = to;
     const [a, b] = this.touchMode ? from : this.touchStart;
     if (!this.touchMode) {
       const first = Math.hypot(c[0] - a[0], c[1] - a[1]);
@@ -241,16 +356,22 @@ export class StandaloneNavigation {
       Math.abs(c[0] - a[0]), Math.abs(d[0] - b[0]), Math.abs(toLength - fromLength), Math.abs(angle) * fromLength,
     );
     if (!this.touchMode) {
-      if (parallel && this.options.touchPitch !== false) this.touchMode = 'pitch';
-      else if (this.options.touchZoomRotate !== false) this.touchMode = 'zoom';
+      if (parallel && this.options.touchPitch !== false && (!this.options.cooperativeGestures || to.length >= 3)) {
+        this.touchMode = 'pitch';
+      } else if (this.options.dragPan !== false || this.options.touchZoomRotate !== false) {
+        this.touchMode = 'transform';
+      }
     }
     if (this.touchMode === 'pitch') {
       this.changeCamera({ pitch: pitch - (dy1 + dy2) * 0.2 / this.dpr });
-    } else if (this.touchMode === 'zoom' && fromLength > 0 && toLength > 0) {
-      this.changeCamera({
+    } else if (this.touchMode === 'transform') {
+      const anchor: Pixel = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const destination: Pixel = this.options.dragPan === false ? anchor : [(c[0] + d[0]) / 2, (c[1] + d[1]) / 2];
+      const patch = this.options.touchZoomRotate !== false && fromLength > 0 && toLength > 0 ? {
         zoom: Math.max(-10, Math.min(24, zoom + Math.log2(toLength / fromLength))),
         bearing: bearing - angle * 180 / Math.PI,
-      }, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], [(c[0] + d[0]) / 2, (c[1] + d[1]) / 2]);
+      } : {};
+      this.changeCamera(patch, anchor, destination);
     }
   }
 

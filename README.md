@@ -116,12 +116,12 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 | Basemap | AMap | Use the AMap SDK with an application key. The basemap uses GCJ-02 coordinates. |
 | Basemap | Tianditu | Use `tdtStyle` with MapLibre and a Tianditu token to display vector, imagery, or terrain basemaps with labels. |
 | Basemap | Custom XYZ tiles | Configure your own raster tile source in MapLibre for offline or internal basemaps. |
-| Layer | Point (`point`) | Plot stations, events, or other point locations as circles. |
-| Layer | Line (`line`) | Draw roads, rivers, and other paths. |
+| Layer | Point (`point`) | Plot stations, events, or other point locations with optional pulse animation. |
+| Layer | Line (`line`) | Draw roads, rivers, and elevated paths, with optional end colors, outer glow, and height transitions. |
 | Layer | Arc (`arc`) | Connect locations along great-circle paths, with optional arc height in Mercator and Globe. |
 | Layer | Polygon (`polygon`) | Fill boundaries or extrude building footprints from `Z=0` to `elevation` (meters). |
 | Layer | Icon (`icon`) | Mark locations with a single icon image or an icon atlas. |
-| Layer | Text (`text`) | Label locations with names, values, or other attributes. |
+| Layer | Text (`text`) | Label locations with names, values, or other attributes, with optional point label backgrounds. |
 | Layer | Mask (`mask`) | Clip target layers to the inside or outside of a polygon. |
 | Layer | Heatmap (`heatmap`) | Reveal hotspots by coloring point density or weighted density. |
 | Layer | Grid (`grid`) | Aggregate point counts or weights in square cells. |
@@ -131,7 +131,7 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 | Layer | Raster tile (`raster-tile`) | Overlay XYZ imagery or other raster tiles. |
 | Layer | Vector tile (`mvt`) | Style and pick features from Mapbox Vector Tiles. |
 | Layer | COG (`cog`) | Display imagery directly from a Cloud Optimized GeoTIFF. |
-| Layer | Column (`column`) | Compare values with square columns. `elevation` is the top elevation and `radius` is the center-to-edge distance, both in meters. |
+| Layer | Column (`column`) | Compare values with square columns or cylinders. Set `elevation` and `radius` in meters, with optional height transitions. |
 | Layer | Terrain (`terrain`) | Build a surface from elevation data and optionally drape imagery over it. |
 | Layer | Terrain tiles (`terrain-tile`) | Load elevation tiles as the camera moves in the built-in Globe and Web Mercator views, with optional satellite imagery draped over the surface. |
 | Layer | Model (`model`) | Place 3D models at geographic locations. |

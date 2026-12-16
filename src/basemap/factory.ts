@@ -1,5 +1,6 @@
 import type { CameraState } from '../engine';
 import type { ColorValue } from '../layer/utils/attributes';
+import { assert } from '../utils/assert';
 import {
   isBaiduInstance,
   isBasemapInstance,
@@ -36,11 +37,16 @@ export type BasemapFactory = (
 /** L7 独立视图手势选项。各项手势默认开启，协作手势默认关闭。 */
 export interface StandaloneInteractionOptions {
   interactive?: boolean;
+  /** 鼠标和触屏拖动平移。 */
   dragPan?: boolean;
   dragRotate?: boolean;
+  boxZoom?: boolean;
+  keyboard?: boolean;
   scrollZoom?: boolean;
+  /** 鼠标双击和触屏双击缩放。 */
   doubleClickZoom?: boolean;
   touchZoomRotate?: boolean;
+  /** 触屏双指倾斜。协作模式下需要三指。 */
   touchPitch?: boolean;
   cooperativeGestures?: boolean;
 }
@@ -69,9 +75,20 @@ export interface CartesianBasemap extends LocalViewOptions {
   metersPerUnit?: number;
 }
 
+export interface GlobeAtmosphereOptions {
+  /** 地球边缘辉光颜色。默认 #76b8ff。 */
+  color?: ColorValue;
+  /** 辉光宽度占屏幕上球体半径的比例。默认 0.04。 */
+  thickness?: number;
+  /** 球体边缘处的辉光透明度。默认 0.65。 */
+  opacity?: number;
+}
+
 /** L7 内置视图。 */
 export type StandaloneBasemap = NoneBasemap | CartesianBasemap | (LocalViewOptions & {
   type: 'globe';
+  globeOffset?: CameraState['globeOffset'];
+  atmosphere?: boolean | GlobeAtmosphereOptions;
 });
 
 /** 受支持的外置底图 SDK 实例。 */
@@ -88,6 +105,7 @@ export interface ResolvedBasemap {
   /** provider 是否由 L7 创建（destroy 时一并销毁） */
   ownsProvider: boolean;
   navigation?: StandaloneInteractionOptions;
+  atmosphere?: GlobeAtmosphereOptions;
 }
 
 function isCameraProvider(value: unknown): value is CameraProvider {
@@ -129,9 +147,7 @@ export async function resolveBasemap(
   }
   if (typeof map === 'function') {
     const instance = await map(container);
-    if (!isBasemapInstance(instance)) {
-      throw new Error('[l7] 底图工厂返回值不是受支持的底图实例');
-    }
+    assert(isBasemapInstance(instance), 'Basemap factory must return a supported basemap instance');
     return wrapInstance(instance);
   }
   if (map.type === 'none' || map.type === 'cartesian' || map.type === 'globe') {
@@ -142,14 +158,14 @@ export async function resolveBasemap(
         zoom: map.zoom ?? (map.type === 'none' ? DEFAULT_CAMERA.zoom : 0),
         bearing: map.bearing ?? 0,
         pitch: map.pitch ?? 0,
+        ...(map.type === 'globe' && map.globeOffset && { globeOffset: map.globeOffset }),
       }, map.type, map.type === 'none' ? map.wrapLongitude : undefined, map.type === 'cartesian' ? map : undefined),
       backgroundColor: map.type === 'none' ? map.backgroundColor : undefined,
+      atmosphere: map.type === 'globe' && map.atmosphere ? (map.atmosphere === true ? {} : map.atmosphere) : undefined,
       instance: null,
       ownsProvider: true,
       navigation: map,
     };
   }
-  throw new Error(
-    "[l7] 不支持的 map 输入：需为底图工厂、底图实例、CameraProvider 或 none / cartesian / globe 配置",
-  );
+  assert(false, 'Invalid map input: expected a basemap factory, instance, CameraProvider, or none/cartesian/globe config');
 }

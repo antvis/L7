@@ -40,6 +40,44 @@ describe.sequential('rendered pixels', () => {
     }
   });
 
+  test('gradients radial strokes by 3D distance and clips beams on the far side', async () => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(page, { type: 'globe', center: [0, 0], zoom: 0 });
+      const canvas = page.locator('canvas');
+      const baseline = PNG.sync.read(await canvas.screenshot());
+      await map.evaluate(async (map) => {
+        await map.addLayer({
+          id: 'beams', type: 'line', stroke: '#f00', strokeEnd: { field: 'end' },
+          strokeWidth: 6, strokeLinecap: 'round', glow: { radius: 4 },
+          data: { type: 'FeatureCollection', features: [50, -130].map((longitude, index) => ({
+            id: index, properties: { end: '#0ff' },
+            geometry: { type: 'LineString', coordinates: [
+              [longitude, 0, 0], [longitude, 0, 200_000], [longitude, 0, 2_000_000],
+            ] },
+          })) },
+        });
+      });
+      const viewport = new GlobeViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 400, 300);
+      const samples = [300_000, 1_700_000].map((height) => viewport.project([50, 0], height));
+      const pixel = (image: PNG, [x, y]: number[]) => {
+        const offset = (Math.floor(y) * image.width + Math.floor(x)) * 4;
+        return [...image.data.subarray(offset, offset + 3)];
+      };
+      const rendered = PNG.sync.read(await canvas.screenshot());
+      const [base, tip] = samples.map((point) => pixel(rendered, point));
+      expect(base[0]).toBeGreaterThan(base[1]);
+      expect(tip[1]).toBeGreaterThan(tip[0]);
+      const far = [rendered.width - samples[1][0], samples[1][1]];
+      expect(pixel(rendered, far)).toEqual(pixel(baseline, far));
+      await map.evaluate((map) => map.setFeatureStates('beams', new globalThis.Map([[0, { stroke: '#0f0' }]])));
+      const highlighted = PNG.sync.read(await canvas.screenshot());
+      for (const point of samples) expect(pixel(highlighted, point)).toEqual([0, 255, 0]);
+    } finally {
+      await page.close();
+    }
+  });
+
   test('fills a polar polygon once where the Mercator latitude limit flattens its edge', async () => {
     const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
     try {
@@ -59,6 +97,122 @@ describe.sequential('rendered pixels', () => {
       expect(interior).toBeCloseTo(128, -1);
       expect(polar).toBe(interior);
       expect(exterior).toBe(0);
+    } finally {
+      await page.close();
+    }
+  });
+
+  test('draws label backgrounds and includes their padding in collision and picking', async () => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(page, { type: 'cartesian', center: [0, 0], zoom: 0 });
+      const hits = await map.evaluate(async (map) => {
+        await map.addLayer({
+          id: 'badges', type: 'text', text: { field: 'label' }, fontSize: 18,
+          fill: '#fff', collision: true, pickable: true, collisionPriority: { field: 'priority' },
+          background: { color: '#2038ab', padding: [16, 9], borderRadius: 5, borderWidth: 2, borderColor: '#0ff' },
+          data: { type: 'FeatureCollection', features: [0, 25].map((x, index) => ({
+            geometry: { type: 'Point', coordinates: [x, 0] },
+            properties: { label: 'I', priority: 1 - index },
+          })) },
+        });
+        return [map.pick([213, 150])?.featureIndex, map.pick([225, 150])];
+      });
+      expect(hits).toEqual([0, null]);
+      const rendered = PNG.sync.read(await page.locator('canvas').screenshot());
+      const offset = (150 * rendered.width + 213) * 4;
+      expect([...rendered.data.subarray(offset, offset + 3)]).toEqual([32, 56, 171]);
+    } finally {
+      await page.close();
+    }
+  });
+
+  test('renders a globe atmosphere outside the limb and removes it in Mercator', async () => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(page, {
+        type: 'globe', center: [0, 0], zoom: 0,
+        atmosphere: { color: '#76b8ff', thickness: 0.1, opacity: 0.8 },
+      });
+      const readMap = async () => {
+        const bytes = await map.evaluate(async (map) => [...new Uint8Array(await (await map.exportImage()).arrayBuffer())]);
+        const image = PNG.sync.read(Buffer.from(bytes));
+        return (x: number): number[] => {
+          const offset = (Math.floor(image.height / 2) * image.width + Math.floor(image.width / 2) + x) * 4;
+          return [...image.data.subarray(offset, offset + 4)];
+        };
+      };
+      const globe = await readMap();
+      expect(globe(0)[3]).toBe(255);
+      expect(globe(137)[2]).toBeGreaterThan(globe(137)[0]);
+      expect(globe(137)[3]).toBeGreaterThan(globe(144)[3]);
+      expect(globe(144)[3]).toBeGreaterThan(0);
+      expect(globe(150)[3]).toBe(0);
+
+      await map.evaluate((map) => map.setCamera({ globeOffset: [20, 0] }));
+      const shifted = await readMap();
+      expect(shifted(157)).toEqual(globe(137));
+
+      await map.evaluate((map) => map.setCamera({ globeOffset: [20.5, 0] }));
+      const blended = await readMap();
+      expect(blended(155)[3]).toBeLessThan(blended(154)[3]);
+      expect(blended(155)[3]).toBeGreaterThan(blended(156)[3]);
+
+      await map.evaluate((map) => map.flyTo({ projection: 'mercator', duration: 100 }));
+      const flat = await readMap();
+      expect(flat(157)[3]).toBe(0);
+    } finally {
+      await page.close();
+    }
+  });
+
+  test.each(['point', 'line', 'arc'] as const)('fades %s glow outside the pickable shape in 2D and Globe', async (type) => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(page, { type: 'none', center: [0, 0], zoom: 2 });
+      await map.evaluate(async (map, type) => {
+        const geometry: Geometry = type === 'point'
+          ? { type: 'Point', coordinates: [0, 0] }
+          : { type: 'LineString', coordinates: [[-14, 0], [14, 0]] };
+        const options = {
+          id: 'glowing', pickable: true,
+          data: { type: 'FeatureCollection' as const, features: [{ geometry, properties: { glowRadius: 14 } }] },
+        };
+        await map.addLayer(type === 'point'
+          ? { ...options, type, radius: 6, fill: '#fff', stroke: '#0f0', strokeWidth: 2 }
+          : { ...options, type, strokeWidth: 8, stroke: '#fff', strokeLinecap: 'round' });
+      }, type);
+
+      for (const projection of ['mercator', 'globe'] as const) {
+        const center = await map.evaluate(async (map, projection) => {
+          map.setProjection(projection);
+          await map.updateLayer('glowing', { glow: undefined });
+          return map.project([0, 0])!;
+        }, projection);
+        const canvas = page.locator('canvas');
+        const baseline = PNG.sync.read(await canvas.screenshot());
+        const hits = await map.evaluate(async (map, center) => {
+          await map.updateLayer('glowing', { glow: { radius: { field: 'glowRadius' }, color: '#ff00ff', opacity: 1 } });
+          return [map.pick(center)?.layer.id, map.pick([center[0], center[1] + 10])];
+        }, center);
+        const rendered = PNG.sync.read(await canvas.screenshot());
+        const pixel = (image: PNG, dy: number) => {
+          const offset = 4 * ((Math.floor(center[1]) + dy) * image.width + Math.floor(center[0]));
+          return [...image.data.subarray(offset, offset + 3)];
+        };
+        const magentaChange = (dy: number) => {
+          const [red, green] = pixel(rendered, dy);
+          const [baselineRed, baselineGreen] = pixel(baseline, dy);
+          return red - green - (baselineRed - baselineGreen);
+        };
+        expect(pixel(rendered, 0)).toEqual(pixel(baseline, 0));
+        const strokePixel = type === 'point' ? 4 : 2;
+        expect(pixel(rendered, strokePixel)).toEqual(pixel(baseline, strokePixel));
+        expect(magentaChange(10)).toBeGreaterThan(magentaChange(15));
+        expect(magentaChange(15)).toBeGreaterThan(0);
+        expect(pixel(rendered, 22)).toEqual(pixel(baseline, 22));
+        expect(hits).toEqual(['glowing', null]);
+      }
     } finally {
       await page.close();
     }
@@ -1129,10 +1283,10 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
-  test('clips surface heat density at the globe silhouette', async () => {
+  test.each([[0, 0], [30, -18]] as const)('clips surface heat density on a globe offset by [%i, %i]', async (x, y) => {
     const probe = await runtime.browser.newPage();
     try {
-      const map = await runtime.openMap(probe, { type: 'globe', center: [0, 0], zoom: 0 });
+      const map = await runtime.openMap(probe, { type: 'globe', center: [0, 0], zoom: 0, globeOffset: [x, y] });
       const canvas = probe.locator('canvas');
       const capture = async () => PNG.sync.read(await canvas.screenshot());
       const baseline = await capture();
@@ -1146,8 +1300,8 @@ describe.sequential('rendered pixels', () => {
         });
       });
       const image = await capture();
-      const outside = (150 * image.width + 345) * 4;
-      expect(isMagenta(image, [330, 150])).toBe(true);
+      const outside = ((150 + y) * image.width + 345 + x) * 4;
+      expect(isMagenta(image, [330 + x, 150 + y])).toBe(true);
       expect(image.data.subarray(outside, outside + 4)).toEqual(baseline.data.subarray(outside, outside + 4));
     } finally {
       await probe.close();
@@ -1554,8 +1708,22 @@ describe.sequential('rendered pixels', () => {
       expect(pinched.bearing).toBeLessThan(-5);
       expect(pinched.pitch).toBe(0);
 
-      await touch('touchStart', [[148, 180], [268, 180]]);
-      await touch('touchMove', [[148, 135], [268, 135]]);
+      if (cooperativeGestures) {
+        await touch('touchStart', [[148, 180], [268, 180]]);
+        await touch('touchMove', [[148, 135], [268, 135]]);
+        await touch('touchEnd');
+        await expect.poll(async () => (await camera()).latitude).not.toBe(pinched.latitude);
+        expect((await camera()).pitch).toBe(0);
+      }
+
+      const pitchStart = [[148, 180], [268, 180]];
+      const pitchEnd = [[148, 135], [268, 135]];
+      if (cooperativeGestures) {
+        pitchStart.push([208, 220]);
+        pitchEnd.push([208, 175]);
+      }
+      await touch('touchStart', pitchStart);
+      await touch('touchMove', pitchEnd);
       await touch('touchEnd');
       await expect.poll(async () => (await camera()).pitch).toBeGreaterThan(10);
       expect((await camera()).zoom).toBe(pinched.zoom);

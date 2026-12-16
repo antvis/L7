@@ -2,7 +2,7 @@ import { Model } from '@luma.gl/engine';
 import type { RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable, FeatureId } from '../../source';
-import type { FeatureHighlight, FeatureState, FeatureStyleOptions, Layer, LayerContext, PickInfo } from '../layer';
+import type { FeatureHighlight, FeatureState, FeatureStyleOptions, GlowStyle, Layer, LayerContext, PickInfo } from '../layer';
 import {
   resolveColors,
   resolveFloats,
@@ -21,6 +21,7 @@ import {
   SPRITE_VERTEX,
 } from '../utils';
 import { pickPoint } from './pick';
+import { resolveGlow } from '../utils/glow';
 import { ResourceTracker } from '../utils/resource-tracker';
 import { extractPointElevations } from '../utils/geometry';
 import { FeatureStyles } from '../utils/feature-styles';
@@ -35,6 +36,9 @@ export interface PointOptions extends FeatureStyleOptions {
   strokeWidth?: AccessorValue<number>;
   /** 描边颜色，默认黑色。 */
   stroke?: AccessorValue<ColorValue>;
+  glow?: GlowStyle;
+  /** 循环扩张并淡出。duration 单位为毫秒，radiusScale 默认 2。 */
+  pulse?: { duration: number; radiusScale?: number };
 }
 
 /** 点图层：GeoArrow Point → gl.POINTS，尺寸/颜色支持逐要素映射。 */
@@ -52,7 +56,11 @@ export class PointLayer implements Layer {
   private readonly styles: FeatureStyles;
   private readonly offsets: Uint32Array;
   private readonly stroke?: { widths: Float32Array; styles: FeatureStyles };
-  private invalidate?: () => void;
+  private readonly glow: ReturnType<typeof resolveGlow>;
+  private readonly pulse?: NonNullable<PointOptions['pulse']>;
+  private pulseStart = 0;
+  private radiusScale = 1;
+  private invalidate?: LayerContext['invalidate'];
   private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
@@ -70,6 +78,8 @@ export class PointLayer implements Layer {
     const opacity = resolveOpacity(options);
     this.offsets = Uint32Array.from({ length: data.length + 1 }, (_, index) => index);
     this.styles = new FeatureStyles(data, options.featureId, resolveColors(data, options.fill ?? '#3873d9', opacity), opacity);
+    this.glow = resolveGlow(data, options.glow);
+    if (options.pulse && options.pulse.duration > 0) this.pulse = options.pulse;
     if (options.strokeWidth !== undefined) {
       this.stroke = {
         widths: resolveFloats(data, options.strokeWidth),
@@ -86,7 +96,8 @@ export class PointLayer implements Layer {
     if (this.positions.length === 0) return;
     this.resources.destroy();
     this.invalidate = invalidate;
-    const stroke = this.stroke;
+    this.pulseStart = performance.now();
+    const { glow, stroke } = this;
     this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: SPRITE_VERTEX,
@@ -94,6 +105,8 @@ export class PointLayer implements Layer {
       defines: {
         ...(this.elevations && { POINT_ELEVATION: true }),
         ...(stroke && { POINT_STROKE: true }),
+        ...(glow && { POINT_GLOW: true }),
+        ...(this.pulse && { POINT_PULSE: true }),
         ...(this.shape === 'square' && { POINT_SQUARE: true }),
         ...(this.shape === 'diamond' && { POINT_DIAMOND: true }),
       },
@@ -103,6 +116,7 @@ export class PointLayer implements Layer {
         { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
         { name: 'a_size', stepMode: 'vertex', format: 'float32' },
         { name: 'a_color', stepMode: 'vertex', format: 'float32x4' },
+        ...(glow ? [{ name: 'a_glow_radius', format: 'float32' } as const] : []),
         ...(this.elevations ? [{ name: 'a_elevation', format: 'float32' } as const] : []),
         ...(stroke ? [
           { name: 'a_stroke_width', format: 'float32' },
@@ -114,6 +128,7 @@ export class PointLayer implements Layer {
         a_pos: this.resources.add(device.createBuffer({ data: this.positions })),
         a_size: this.resources.add(device.createBuffer({ data: this.sizes })),
         a_color: this.resources.add(this.styles.build(device, this.offsets)),
+        ...(glow && { a_glow_radius: this.resources.add(device.createBuffer({ data: glow.radii })) }),
         ...(this.elevations && { a_elevation: this.resources.add(device.createBuffer({ data: this.elevations })) }),
         ...(stroke && {
           a_stroke_width: this.resources.add(device.createBuffer({ data: stroke.widths })),
@@ -128,13 +143,24 @@ export class PointLayer implements Layer {
     const model = this.model;
     if (!model) return;
     // luma v10 draw 时读取 props.uniforms，暂无公开 setter（待上游提供后替换）
-    (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
-      projectionUniforms(viewport as WebMercatorViewport);
+    const uniforms = projectionUniforms(viewport as WebMercatorViewport);
+    if (this.glow) Object.assign(uniforms, this.glow.uniforms);
+    if (this.pulse) {
+      const { duration, radiusScale = 2 } = this.pulse;
+      const progress = ((performance.now() - this.pulseStart) % duration) / duration;
+      this.radiusScale = 1 + (radiusScale - 1) * progress;
+      Object.assign(uniforms, { u_pulse_scale: this.radiusScale, u_pulse_opacity: 1 - progress });
+      this.invalidate?.();
+    }
+    (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = uniforms;
     model.draw(renderPass);
   }
 
   pick(pixel: [number, number], viewport: Viewport): number | null {
-    return pickPoint(this.positions, pixel, viewport, this.sizes, this.shape, (index) => this.styles.visibleAt(index), 'topmost', this.elevations);
+    return pickPoint(
+      this.positions, pixel, viewport, this.sizes, this.shape,
+      (index) => this.styles.visibleAt(index), 'topmost', this.elevations, this.radiusScale,
+    );
   }
 
   getFeatureId(index: number): FeatureId {

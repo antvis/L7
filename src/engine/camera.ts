@@ -5,6 +5,8 @@ export interface CameraState {
   zoom: number;
   bearing: number;
   pitch: number;
+  /** 内置地球球心相对画布中心的 CSS 像素偏移，向右、向下为正。 */
+  globeOffset?: readonly [number, number];
 }
 
 /** 内置经纬度视图可切换的投影。 */

@@ -20,7 +20,7 @@ export class GlobeViewport implements RenderViewport {
     camera: CameraState,
     readonly width: number,
     readonly height: number,
-    readonly dpr: number,
+    readonly dpr = 1,
     readonly mercator?: WebMercatorViewport,
     readonly mercatorWeight = 0,
     readonly isFlying = false,
@@ -44,8 +44,10 @@ export class GlobeViewport implements RenderViewport {
       ]);
     this.normal = [view[2], view[6], view[10]];
     view[14] = 0;
+    const [offsetX, offsetY] = camera.globeOffset ?? [0, 0];
+    const offsetScale = dpr * (1 - mercatorWeight);
     this.viewProjectionMatrix = new Matrix4()
-      .translate([0, 0, 1])
+      .translate([2 * offsetX * offsetScale / width, -2 * offsetY * offsetScale / height, 1])
       .scale([2 * this.radius / width, 2 * this.radius / height, -1])
       .multiplyRight(view);
     this.inverse = this.viewProjectionMatrix.clone().invert();

@@ -37,6 +37,8 @@ await map.addLayer({
 | `fill` | `AccessorValue<ColorValue>` | `#3873d9` | 填充色。 |
 | `strokeWidth` | `AccessorValue<number>` | `0` | 向内绘制的描边宽度，单位为 CSS 像素。 |
 | `stroke` | `AccessorValue<ColorValue>` | `#000000` | 描边颜色。 |
+| `glow` | `GlowStyle` | 关闭 | 可选外发光，见[外发光](#外发光)。 |
+| `pulse` | `{ duration: number; radiusScale?: number }` | - | 可选 `{ duration: number, radiusScale?: number }`。每轮从 `radius` 扩张并淡出，`duration` 为周期毫秒数，最大半径为 `radius × radiusScale`（默认 2 倍）。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -52,6 +54,10 @@ await map.addLayer({
 例如，设置 `radius: { field: 'size', fallback: 5 }` 可按 CSS 像素设置点的半径。
 
 [打开点图层示例](/examples/point-major-airports/)。
+
+### 外发光
+
+点、线和弧线图层在 2D 和 Globe 中都可以使用 `glow: { radius: 6, color: '#ffb45a', opacity: 0.6 }`。半径是从点或线条的边缘向外延伸的 CSS 像素距离，支持常量、字段映射或函数。半径为 0 时关闭对应要素的发光。颜色默认沿用点的填色或线的描边色。发光透明度默认从 0.5 渐变到 0，拾取沿用原有点线几何。
 
 ## `line`
 
@@ -78,6 +84,11 @@ await map.addLayer({
 | `data` | `DataInput` | - | 必填。`LineString` 或 `MultiLineString`。GeoJSON 路径顶点可带第三项高度，地理视图中单位为米，省略时为 0。 |
 | `strokeWidth` | `AccessorValue<number>` | `1` | 线宽，CSS 像素。 |
 | `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | 线色。 |
+| `strokeEnd` | `AccessorValue<ColorValue>` | - | 可选终点色。从 `stroke` 按每条子路径的累计 3D 长度插值，沿用线色的外发光也会渐变。支持常量、字段映射或函数。 |
+| `strokeAnimation` | `{ duration: number; delay?: number }` | - | 可选 `{ duration: number, delay?: number }`。光带沿路径循环移动，周期和起播延迟均为毫秒。 |
+| `glow` | `GlowStyle` | 关闭 | 可选外发光，见[外发光](#外发光)。 |
+| `elevationScale` | `number` | `1` | 倍率作用于路径顶点的高度。 |
+| `transitions.elevationScale` | `{ duration: number; from?: number }` | - | 见 [column](#column)。 |
 | `strokeDasharray` | `AccessorValue<[number, number] \| null>` | 实线 | 支持常量或逐要素设置虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。设为 `null` 或省略时绘制实线。 |
 | `strokeLinecap` | `'butt' \| 'square' \| 'round'` | `butt` | 路径端点的形状。 |
 | `strokeLinejoin` | `'miter' \| 'bevel' \| 'round'` | `miter` | 路径拐角的形状。尖角的延伸长度有限制。 |
@@ -125,6 +136,11 @@ await map.addLayer({
 | `arcHeightScale` | `AccessorValue<number>` | - | 与 deck.gl `getHeight` 的大圆模式一致的相对弧高系数。支持非负数、字段或函数。设置后优先于 `arcHeight`，设为 0 时按两端高度线性过渡。 |
 | `strokeWidth` | `AccessorValue<number>` | `1` | 线宽，CSS 像素。 |
 | `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | 线色。 |
+| `strokeEnd` | `AccessorValue<ColorValue>` | - | 同 [`line`](#line)。 |
+| `strokeAnimation` | `{ duration: number; delay?: number }` | - | 同 [`line`](#line)。 |
+| `glow` | `GlowStyle` | 关闭 | 可选外发光，见[外发光](#外发光)。 |
+| `elevationScale` | `number` | `1` | 倍率作用于端点和弧身高度。 |
+| `transitions.elevationScale` | `{ duration: number; from?: number }` | - | 见 [column](#column)。 |
 | `strokeDasharray` | `AccessorValue<[number, number] \| null>` | 实线 | 支持常量或逐要素设置虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。设为 `null` 或省略时绘制实线。 |
 | `strokeLinecap` | `'butt' \| 'square' \| 'round'` | `butt` | 路径端点的形状。 |
 | `strokeLinejoin` | `'miter' \| 'bevel' \| 'round'` | `miter` | 路径拐角的形状。尖角的延伸长度有限制。 |
@@ -269,6 +285,7 @@ await map.addLayer({
 | `fontWeight` | `string` | `normal` | 字重。 |
 | `fill` | `AccessorValue<ColorValue>` | `#333333` | 文字颜色。 |
 | `haloColor` | `ColorValue` | 透明 | 描边颜色。 |
+| `background` | `TextBackgroundStyle` | - | 可选点标注背景，支持 `color`、`padding`（[水平, 垂直]）、`borderRadius`、`borderColor`、`borderWidth`。尺寸单位为 CSS 像素，背景范围参与避让和拾取。 |
 | `anchor` | `AccessorValue<[number, number]>` | `[0.5, 0.5]` | 归一化 `[x, y]` 锚点。`[0, 0]` 将文字左上角对齐到点位。 |
 | `offset` | `AccessorValue<[number, number]>` | `[0, 0]` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正。 |
 | `collision` | `boolean` | `false` | 同一图层内隐藏相互重叠的文字。 |
@@ -688,7 +705,7 @@ console.log(raster.queryPixel([130.565, 47.004])?.value);
 
 ## `column`
 
-在点位绘制方形底面的三维柱体。
+在点位绘制方柱或圆柱。
 
 **最简案例**
 
@@ -696,8 +713,9 @@ console.log(raster.queryPixel([130.565, 47.004])?.value);
 await map.addLayer({
   id: 'column-example',
   type: 'column',
-  data: '/example-data/cities.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   elevation: 5000,
+  transitions: { elevationScale: { from: 0, duration: 1200 } },
   radius: 2500,
 });
 ```
@@ -709,8 +727,11 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `'column'` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`Point`。 |
-| `elevation` | `AccessorValue<number>` | `100` | 方柱顶面高程，单位为米。底面固定在 `Z=0`。 |
-| `radius` | `AccessorValue<number>` | `50` | 方形底面从中心到边的距离，单位为米。 |
+| `shape` | `'square' \| 'cylinder'` | `square` | `square`（默认）或 `cylinder`。 |
+| `elevation` | `AccessorValue<number>` | `100` | 柱体顶面高程，单位为米。底面固定在 `Z=0`。 |
+| `elevationScale` | `number` | `1` | 整层高度倍率，默认 1。 |
+| `transitions.elevationScale` | `{ duration: number; from?: number }` | - | 可选 `{ duration: number, from?: number }`。设置 `from` 时，首次绘制从该倍率过渡到 `elevationScale`。通过 `map.updateLayer` 修改倍率时，从当前画面中的倍率继续过渡。周期以毫秒计。 |
+| `radius` | `AccessorValue<number>` | `50` | 方形底面从中心到边的距离，或圆形底面的半径，单位为米。 |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 填充色。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |

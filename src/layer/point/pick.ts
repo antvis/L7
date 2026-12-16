@@ -14,6 +14,7 @@ export function pickPoint(
   isVisible?: (index: number) => boolean,
   order: 'nearest' | 'topmost' = 'nearest',
   elevations?: Float32Array,
+  radiusScale = 1,
 ): number | null {
   let best = -1;
   let bestDist = Infinity;
@@ -21,7 +22,7 @@ export function pickPoint(
     const i = order === 'topmost' ? positions.length - 2 - offset : offset;
     if (isVisible && !isVisible(i / 2)) continue;
     const r =
-      (typeof radius === 'number' ? radius : radius[i / 2] / 2 + 2) * viewport.dpr;
+      (typeof radius === 'number' ? radius : radius[i / 2] * radiusScale / 2 + 2) * viewport.dpr;
     const coordinates: [number, number] = [positions[i], positions[i + 1]];
     const elevation = elevations?.[i / 2];
     if ((viewport.projectDepth?.(coordinates, elevation) ?? 0) > 1) continue;

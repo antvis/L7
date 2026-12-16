@@ -1,4 +1,5 @@
-import type { FeatureHighlight, Layer, LayerDisplayOptions } from './layer';
+import { assert } from '../utils/assert';
+import type { FeatureHighlight, GlowStyle, Layer, LayerDisplayOptions } from './layer';
 import { PointLayer, type PointOptions } from './point';
 import { LineLayer, type LineOptions } from './line';
 import { ArcLayer, type ArcOptions } from './arc';
@@ -235,10 +236,11 @@ export type SerializableFeatureCollection = Omit<FeatureCollection, 'features'> 
 export type SerializableDataInput = string | SerializableFeatureCollection;
 
 type SerializableInteraction<T> = Omit<T, 'onHover' | 'onClick'>;
+type SerializableGlow = GlowStyle<SerializableAccessorValue<number>>;
 
 export type PointLayerSpec = Omit<
   SerializableInteraction<PointLayerConfig>,
-  'data' | 'radius' | 'fill' | 'strokeWidth' | 'stroke' | 'featureId'
+  'data' | 'radius' | 'fill' | 'strokeWidth' | 'stroke' | 'featureId' | 'glow'
 > & {
   data: SerializableDataInput;
   radius?: SerializableAccessorValue<number>;
@@ -246,29 +248,34 @@ export type PointLayerSpec = Omit<
   strokeWidth?: SerializableAccessorValue<number>;
   stroke?: SerializableAccessorValue<ColorValue>;
   featureId?: SerializableAccessorValue<FeatureId>;
+  glow?: SerializableGlow;
 };
 
 export type LineLayerSpec = Omit<
   SerializableInteraction<LineLayerConfig>,
-  'data' | 'strokeWidth' | 'stroke' | 'strokeDasharray' | 'featureId'
+  'data' | 'strokeWidth' | 'stroke' | 'strokeEnd' | 'strokeDasharray' | 'featureId' | 'glow'
 > & {
   data: SerializableDataInput;
   strokeWidth?: SerializableAccessorValue<number>;
   stroke?: SerializableAccessorValue<ColorValue>;
+  strokeEnd?: SerializableAccessorValue<ColorValue>;
   strokeDasharray?: SerializableAccessorValue<ScreenPair | null>;
   featureId?: SerializableAccessorValue<FeatureId>;
+  glow?: SerializableGlow;
 };
 
 export type ArcLayerSpec = Omit<
   SerializableInteraction<ArcLayerConfig>,
-  'data' | 'strokeWidth' | 'stroke' | 'strokeDasharray' | 'featureId' | 'arcHeightScale'
+  'data' | 'strokeWidth' | 'stroke' | 'strokeEnd' | 'strokeDasharray' | 'featureId' | 'arcHeightScale' | 'glow'
 > & {
   data: SerializableDataInput;
   arcHeightScale?: SerializableAccessorValue<number>;
   strokeWidth?: SerializableAccessorValue<number>;
   stroke?: SerializableAccessorValue<ColorValue>;
+  strokeEnd?: SerializableAccessorValue<ColorValue>;
   strokeDasharray?: SerializableAccessorValue<ScreenPair | null>;
   featureId?: SerializableAccessorValue<FeatureId>;
+  glow?: SerializableGlow;
 };
 
 export type PolygonLayerSpec = Omit<
@@ -459,9 +466,7 @@ export type LayerSpec =
 
 /** 配置 → 图层实例：只接受 canonical type，避免 AI 在别名之间摇摆。 */
 export async function createLayer(config: LayerConfig): Promise<Layer> {
-  if (typeof config.id !== 'string' || config.id.trim().length === 0) {
-    throw new Error('[l7] 配置式图层必须提供非空 id');
-  }
+  assert(typeof config.id === 'string' && config.id.trim().length > 0, 'Layer config requires a non-empty id');
   switch (config.type) {
     case 'point': {
       return new PointLayer(await resolveData(config.data), config);
@@ -530,7 +535,5 @@ export async function createLayer(config: LayerConfig): Promise<Layer> {
       return new PointCloudLayer(config);
     }
   }
-  throw new Error(
-    `[l7] 不支持的 layer.type：${String((config as { type?: unknown }).type)}`,
-  );
+  assert(false, `Unsupported layer.type: ${String((config as { type?: unknown }).type)}`);
 }

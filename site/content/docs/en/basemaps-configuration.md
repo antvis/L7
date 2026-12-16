@@ -117,6 +117,40 @@ The view starts without imagery; add a [raster tile layer](/documentation/layers
 
 Use [`map.setProjection`](/documentation/map/#setprojection) to switch to Mercator without removing layers, or [`map.flyTo`](/documentation/map/#flyto) to animate the change. [`map.project`](/documentation/map/#project) returns `null` for points on the far side. See the [interactive globe example](/examples/globe/).
 
+### Globe atmosphere
+
+Set `atmosphere: true` on the built-in `globe` view for a halo that blends smoothly across the edge of the Earth and fades outward. Pass a style object to customize it. Omit it or set it to `false` to turn it off.
+
+```javascript
+const map = new Map({
+  container: 'map',
+  map: { type: 'globe', atmosphere: { color: '#76b8ff', thickness: 0.04, opacity: 0.65 } },
+});
+```
+
+`thickness` is the halo width as a fraction of the on-screen globe radius and defaults to 0.04. Edge `opacity` defaults to 0.65 and `color` defaults to `#76b8ff`. The halo fades out as Globe transitions to Mercator.
+
+For layout adjustments in the built-in `globe` view, set an initial screen offset with `map: { type: 'globe', globeOffset: [120, 0] }`. Call `map.setCamera({ globeOffset: [0, 0] })` to recenter the globe. The offset uses CSS pixels, positive to the right and down.
+
+## Desktop and mobile gestures
+
+`none` (Mercator without a basemap), `cartesian` (planar coordinates), and `globe` (standalone globe) share the same gestures. All interactions below are enabled by default. Set individual options to `false` in the `map` configuration, or set `interactive: false` to disable them all.
+
+| Option | Desktop | Mobile touchscreen |
+| --- | --- | --- |
+| `dragPan` | Primary-button drag to pan | One- or two-finger drag to pan |
+| `dragRotate` | Right-drag or Ctrl+primary drag to rotate and tilt | — |
+| `scrollZoom` | Scroll with the mouse wheel or trackpad to zoom | — |
+| `doubleClickZoom` | Double-click to zoom in, Shift+double-click to zoom out | Double-tap to zoom in |
+| `boxZoom` | Shift+primary drag to zoom to a box, Escape to cancel | — |
+| `keyboard` | Focus the map, then use arrows to pan, Shift+arrows to rotate or tilt, and `+`, `=`, or `-` to zoom. Hold Shift to zoom by two levels. | — |
+| `touchZoomRotate` | — | Pinch to zoom and twist to rotate |
+| `touchPitch` | — | Slide two fingers up or down together to tilt |
+
+Set `cooperativeGestures: true` on scrollable pages. Unmodified scrolling and one-finger swipes stay with the page. Hold Ctrl or ⌘ while scrolling to zoom the map, drag with two fingers to pan, or slide three fingers vertically to tilt. Two-finger pinch and twist remain available.
+
+Add `data-l7-no-gesture` to custom overlays such as playback controls so their input does not trigger map gestures. Configure gestures on external basemap instances through their respective SDKs.
+
 ## MapLibre GL
 
 Draw L7 layers above a MapLibre GL basemap. Use it when you want to bring your own map style or tile service, or keep the basemap in an open-source SDK.
