@@ -108,7 +108,7 @@ describe('Map API', () => {
     const pending = map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true });
     expect(map.pick([400, 300])).toBeNull();
     expect(map.project([0, 0])).toBeNull();
-    expect(() => map.getCamera()).toThrow('等待 map.ready');
+    expect(() => map.getCamera()).toThrow('[l7] Camera is not ready; await map.ready');
 
     expect(await pending).toBe(map.getLayer('roads'));
     expect(canvas).toMatchObject({ width: 800, height: 600 });
@@ -146,7 +146,7 @@ describe('Map API', () => {
     expect(onClick).toHaveBeenCalledOnce();
     map.setFeatureStates('roads', new Map([['main-road', null]]));
     expect(map.pick([400, 300])?.featureId).toBe('main-road');
-    expect(() => map.setFeatureStates('missing', new Map())).toThrow('图层不存在');
+    expect(() => map.setFeatureStates('missing', new Map())).toThrow('Layer not found or does not support feature state: missing');
   });
 
   it.each(['raster-tile', 'mvt', 'terrain-tile'] as const)('cartesian 视图添加 %s 图层时只警告一次', async (type) => {
@@ -160,8 +160,7 @@ describe('Map API', () => {
 
     const layer = await map.addLayer({ id: 'tiles', type, data: '/tiles/{z}/{x}/{y}' });
     expect(map.getLayer('tiles')).toBe(layer);
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('cartesian'));
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining(type));
+    expect(warn).toHaveBeenCalledWith(`[l7] ${type} layer "tiles" requires a geographic view; Cartesian views are not supported`);
     await map.updateLayer('tiles', { data: '/updated/{z}/{x}/{y}' });
     expect(warn).toHaveBeenCalledOnce();
   });
@@ -431,8 +430,8 @@ describe('Map API', () => {
     await map.ready;
     expect(map.getCenter()).toEqual([15, 30]);
     expect(map.canSetCamera()).toBe(false);
-    expect(() => map.setZoom(5)).toThrow('不支持设置相机');
-    expect(() => map.setProjection('globe')).toThrow('仅支持');
+    expect(() => map.setZoom(5)).toThrow('Camera provider does not support camera updates');
+    expect(() => map.setProjection('globe')).toThrow('setProjection requires a built-in geographic view');
     map.destroy();
     expect(provider.offCameraChange).toHaveBeenCalledWith(provider.onCameraChange.mock.calls[0][0]);
     expect(provider.destroy).not.toHaveBeenCalled();
@@ -501,7 +500,7 @@ describe('Map API', () => {
     expect(map.removeComponent('toolbar')).toBe(true);
     expect(host.remove).toHaveBeenCalledOnce();
     expect(map.removeComponent('toolbar')).toBe(false);
-    await expect(map.updateComponent('toolbar', { visible: true })).rejects.toThrow('组件不存在');
+    await expect(map.updateComponent('toolbar', { visible: true })).rejects.toThrow('Component not found: toolbar');
   });
 
   it('球面相机变化刷新弹窗，比例尺隐藏无法测量的范围', async () => {
@@ -535,17 +534,17 @@ describe('Map API', () => {
     expect(label.textContent).toMatch(/ mi$/);
     await map.updateComponent('scale', { maxWidth: 0 });
     expect(scale.hidden).toBe(true);
-    await expect(map.addComponent({ id: 'scale', type: 'scale' })).rejects.toThrow('重复');
+    await expect(map.addComponent({ id: 'scale', type: 'scale' })).rejects.toThrow('Duplicate component.id: scale');
     map.destroy();
     close.dispatchEvent(new Event('click'));
     expect(popup.options.visible).toBe(true);
     expect(overlay.remove).toHaveBeenCalledOnce();
-    await expect(map.addComponent({ id: 'scale', type: 'scale' })).rejects.toThrow('Map 已销毁');
+    await expect(map.addComponent({ id: 'scale', type: 'scale' })).rejects.toThrow('Cannot add a component to a destroyed map');
   });
 
   it('切换内置球面投影后保留相机，隐藏球背坐标', async () => {
     const map = createMap();
-    expect(() => map.getProjection()).toThrow('等待 map.ready');
+    expect(() => map.getProjection()).toThrow('Viewport is not ready; await map.ready');
     await map.ready;
     expect(map.getProjection()).toBe('mercator');
     map.setZoom(0);
@@ -571,7 +570,7 @@ describe('Map API', () => {
 
   it('flies a ready map through a blended viewport to its target projection', async () => {
     const map = createMap();
-    expect(() => map.flyTo({ zoom: 6 })).toThrow('仅支持已就绪');
+    expect(() => map.flyTo({ zoom: 6 })).toThrow('flyTo requires a ready built-in geographic view');
     await map.ready;
     const frames = vi.fn<typeof requestAnimationFrame>().mockReturnValue(1);
     vi.stubGlobal('requestAnimationFrame', frames);
@@ -622,12 +621,12 @@ describe('Map API', () => {
     await map.ready;
     expect(map.instance).toBe(basemap);
     expect(map.getContainer()).toBe(container);
-    expect(() => map?.setBearing(10)).toThrow('不支持设置相机');
+    expect(() => map?.setBearing(10)).toThrow('Basemap does not support camera updates');
     const onMove = basemap.on.mock.calls[0][1];
     expect(() => onMove()).not.toThrow();
 
     baseCanvas.width = 0;
-    await expect(map.exportImage()).rejects.toThrow('底图画布不可用');
+    await expect(map.exportImage()).rejects.toThrow('Cannot export an image without the basemap canvas');
     expect(basemap.redraw).toHaveBeenCalledBefore(basemap.getCanvas);
     map.destroy();
     expect(basemap.off.mock.calls).toEqual(basemap.on.mock.calls);
@@ -641,7 +640,7 @@ describe('Map API', () => {
       onCameraChange: vi.fn(), offCameraChange: vi.fn(),
     } satisfies CameraProvider;
     const map = createMap(provider);
-    expect(() => map.fitBounds([[-2, -2], [2, 2]])).toThrow('等待 map.ready');
+    expect(() => map.fitBounds([[-2, -2], [2, 2]])).toThrow('Viewport is not ready; await map.ready');
     await map.ready;
     map.setCenter([120, 20]);
     expect(map.project([120, 20])).toEqual([expect.closeTo(200), expect.closeTo(150)]);
@@ -707,7 +706,7 @@ describe('Map API', () => {
   it('publishes the current view, deduplicates unchanged views and stops after unsubscribe', async () => {
     const map = createMap();
     const listener = vi.fn();
-    expect(() => map.subscribeView(listener)).toThrow('等待 map.ready');
+    expect(() => map.subscribeView(listener)).toThrow('Viewport is not ready; await map.ready');
     await map.ready;
     expect(listener).not.toHaveBeenCalled();
     const unsubscribe = map.subscribeView(listener);
@@ -729,7 +728,7 @@ describe('Map API', () => {
 
   it('就绪前销毁地图，已排队的图层会拒绝且不挂载画布', async () => {
     const map = createMap();
-    const rejected = expect(map.addLayer({ id: 'roads', type: 'line', data: roads })).rejects.toThrow('Map 已销毁');
+    const rejected = expect(map.addLayer({ id: 'roads', type: 'line', data: roads })).rejects.toThrow('Cannot add a layer to a destroyed map');
 
     map.destroy();
     await map.ready;
@@ -782,8 +781,8 @@ describe('Map API', () => {
   });
 
   it.each([
-    { context: null, message: '无法创建图片导出画布' },
-    { context: { drawImage: vi.fn() }, message: '无法编码 PNG 图片' },
+    { context: null, message: 'Could not create a 2D context for image export' },
+    { context: { drawImage: vi.fn() }, message: 'Could not encode the PNG image' },
   ])('导出失败时返回错误：$message', async ({ context, message }) => {
     const image = Object.assign(new TestElement(), {
       getContext: () => context, toBlob: (callback: BlobCallback) => callback(null),
@@ -793,7 +792,7 @@ describe('Map API', () => {
     await expect(map.exportImage()).rejects.toThrow(message);
 
     map.destroy();
-    await expect(map.exportImage()).rejects.toThrow('Map 已销毁');
+    await expect(map.exportImage()).rejects.toThrow('Cannot export an image from a destroyed map');
   });
 });
 

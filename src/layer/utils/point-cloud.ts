@@ -1,4 +1,5 @@
 import { parseColor } from '../../utils/color';
+import { asset } from '../../utils/asset';
 import { getLoaderRegistry } from '../../loader';
 import type { ColorValue } from './attributes';
 
@@ -123,15 +124,13 @@ export async function loadPointCloud(
   signal?: AbortSignal,
 ): Promise<PointCloudData> {
   const dependencies = getLoaderRegistry().pointCloud;
-  if (!dependencies) {
-    throw new Error('[l7] 使用点云 URL 前请先 import "@antv/l7/loaders/point-cloud"');
-  }
+  asset(dependencies, 'Import "@antv/l7/loaders/point-cloud" before loading a point cloud URL');
   const load = dependencies.load as LoadPointCloud;
   const mesh = await load(url, [dependencies.PLYLoader, dependencies.LASLoader], {
     core: { worker: true, fetch: { signal } },
   });
   const positions = mesh.attributes.POSITION?.value;
-  if (!positions) throw new Error('[l7] 点云文件缺少 POSITION 属性');
+  asset(positions, 'Point cloud file is missing the POSITION attribute');
   const bounds = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
   for (let index = 0; index < positions.length; index += 3) {
     bounds[0] = Math.min(bounds[0], positions[index]);
@@ -159,9 +158,7 @@ export function buildPointCloudAttributes(
   color: ColorValue,
   opacity: number,
 ): PointCloudAttributes {
-  if (data.positions.length % 3 !== 0) {
-    throw new Error('[l7] point-cloud.positions 长度必须是 3 的倍数');
-  }
+  asset(data.positions.length % 3 === 0, 'point-cloud.positions length must be a multiple of 3');
   const pointCount = data.positions.length / 3;
   const positions = data.positions instanceof Float32Array
     ? data.positions
@@ -177,9 +174,7 @@ export function buildPointCloudAttributes(
   }
 
   const channels = data.colors.length / pointCount;
-  if (channels !== 3 && channels !== 4) {
-    throw new Error('[l7] point-cloud.colors 必须为逐点 RGB 或 RGBA');
-  }
+  asset(channels === 3 || channels === 4, 'point-cloud.colors must contain RGB or RGBA values for each point');
   for (let index = 0; index < pointCount; index++) {
     const source = index * channels;
     const target = index * 4;

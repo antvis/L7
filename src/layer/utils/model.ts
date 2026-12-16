@@ -1,5 +1,6 @@
 import type { GLTFAccessor, GLTFMaterial, GLTFMeshPrimitive, GLTFWithBuffers } from '@luma.gl/engine/gltf';
 import { parseColor } from '../../utils/color';
+import { asset } from '../../utils/asset';
 import type { ColorValue } from './attributes';
 
 export interface ModelPrimitiveData {
@@ -22,7 +23,7 @@ export function modelDataToGLTF(data: ModelData): GLTFWithBuffers {
     const vertexCount = Math.floor(positions.length / 3);
     const count = indices?.length ?? vertexCount;
     if (!count) continue;
-    if (count % 3 !== 0) throw new Error('[l7] model 三角形索引数量必须是 3 的倍数');
+    asset(count % 3 === 0, 'Model triangle index or vertex count must be a multiple of 3');
 
     const value = Float32Array.from(positions).subarray(0, vertexCount * 3);
     const min = [Infinity, Infinity, Infinity];

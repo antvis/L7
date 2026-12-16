@@ -49,7 +49,7 @@ describe('IconLayer', () => {
   it.each([
     [{}, 'iconUrl'],
     [{ iconAtlasUrl: 'x', iconMapping: {} }, 'iconMapping'],
-    [{ iconUrl: 'x', iconKey: '' }, '非空字符串'],
+    [{ iconUrl: 'x', iconKey: '' }, 'icon.iconKey must resolve to non-empty strings'],
   ] as const)('拒绝非法图标配置 %#', (options, message) => {
     expect(() => new IconLayer(data, options)).toThrow(message);
   });

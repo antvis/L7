@@ -1,3 +1,5 @@
+import { asset } from '../../utils/asset';
+
 interface IndexedValues {
   readonly length: number;
   get(index: number): unknown;
@@ -12,8 +14,6 @@ export function toNumberArray(value: unknown): number[] {
           (value as IndexedValues).get(index),
         )
       : [];
-  if (values.some((item) => typeof item !== 'number' || !Number.isFinite(item))) {
-    throw new Error('[l7] trips 时间数组只能包含有限数字');
-  }
+  asset(values.every((item) => typeof item === 'number' && Number.isFinite(item)), 'trips.timestamps must contain only finite numbers');
   return values as number[];
 }

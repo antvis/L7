@@ -1,4 +1,5 @@
 import { addMetersToLngLat as offsetMeters } from '@math.gl/geospatial/web-mercator';
+import { asset } from '../../utils/asset';
 
 export interface WindField {
   units: 'm/s';
@@ -54,9 +55,7 @@ export function buildWindField(
       }
     }
   }
-  if (!hasCompleteCell) {
-    throw new Error('[l7] wind 图层至少需要一个完整的 2×2 经纬网格');
-  }
+  asset(hasCompleteCell, 'Wind layer requires at least one complete 2x2 grid cell');
   return {
     units: 'm/s',
     west: longitudes[0],

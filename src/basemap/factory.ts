@@ -1,5 +1,6 @@
 import type { CameraState } from '../engine';
 import type { ColorValue } from '../layer/utils/attributes';
+import { asset } from '../utils/asset';
 import {
   isBaiduInstance,
   isBasemapInstance,
@@ -129,9 +130,7 @@ export async function resolveBasemap(
   }
   if (typeof map === 'function') {
     const instance = await map(container);
-    if (!isBasemapInstance(instance)) {
-      throw new Error('[l7] 底图工厂返回值不是受支持的底图实例');
-    }
+    asset(isBasemapInstance(instance), 'Basemap factory must return a supported basemap instance');
     return wrapInstance(instance);
   }
   if (map.type === 'none' || map.type === 'cartesian' || map.type === 'globe') {
@@ -149,7 +148,5 @@ export async function resolveBasemap(
       navigation: map,
     };
   }
-  throw new Error(
-    "[l7] 不支持的 map 输入：需为底图工厂、底图实例、CameraProvider 或 none / cartesian / globe 配置",
-  );
+  asset(false, 'Invalid map input: expected a basemap factory, instance, CameraProvider, or none/cartesian/globe config');
 }

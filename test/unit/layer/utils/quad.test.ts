@@ -32,7 +32,7 @@ describe('buildImageQuad', () => {
   });
 
   it('拒绝非有限 bounds', () => {
-    expect(() => boundsToCoordinates([0, 0, Number.NaN, 1])).toThrow('有限数字');
+    expect(() => boundsToCoordinates([0, 0, Number.NaN, 1])).toThrow('four finite numbers');
   });
 });
 
@@ -49,6 +49,6 @@ describe('boundsToCoordinates', () => {
   });
 
   it.each(Object.keys(corners))('拒绝无效的 %s 坐标', (corner) => {
-    expect(() => boundsToCoordinates({ ...corners, [corner]: [0] })).toThrow('有限坐标');
+    expect(() => boundsToCoordinates({ ...corners, [corner]: [0] })).toThrow('four corners with finite coordinates');
   });
 });

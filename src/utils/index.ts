@@ -1,3 +1,4 @@
+export { asset } from './asset';
 export { parseColor } from './color';
 export { resolveContainer, eventPixel, isMapControlTarget } from './dom';
 export { getProperties } from './data';

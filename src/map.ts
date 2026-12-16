@@ -44,7 +44,7 @@ import type { TerrainTileLayer } from './layer/terrain-tile';
 import { placeSymbolLayers } from './layer/utils/symbol-layout';
 import { FrameScheduler, LayerManager, StandaloneNavigation } from './runtime';
 import type { FeatureId } from './source';
-import { cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, resolveContainer } from './utils';
+import { asset, cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, resolveContainer } from './utils';
 
 export interface MapViewState {
   readonly camera: Readonly<CameraState>;
@@ -126,9 +126,7 @@ export class Map {
     let container: HTMLElement;
     if (isBasemapInstance(basemap)) {
       container = getBasemapContainer(basemap);
-      if (!(container instanceof HTMLElement)) {
-        throw new Error('[l7] 底图实例的容器不可用');
-      }
+      asset(container instanceof HTMLElement, 'Basemap container is unavailable');
     } else {
       container = resolveContainer(options.container);
     }
@@ -177,23 +175,21 @@ export class Map {
   async exportImage(): Promise<Blob> {
     await this.layerManager.waitForIdle();
     await this.readyPromise;
-    if (!this.provider) throw new Error('[l7] Map 已销毁，不能导出图片');
+    asset(this.provider, 'Cannot export an image from a destroyed map');
     const basemap = this.provider.getCanvas?.();
-    if (this.basemapInstance && (!basemap?.width || !basemap.height)) {
-      throw new Error('[l7] 底图画布不可用，不能导出图片');
-    }
+    asset(!this.basemapInstance || (basemap?.width && basemap.height), 'Cannot export an image without the basemap canvas');
     this.scheduler.renderNow();
     const image = document.createElement('canvas');
     image.width = this.canvas.width;
     image.height = this.canvas.height;
     const context = image.getContext('2d');
-    if (!context) throw new Error('[l7] 无法创建图片导出画布');
+    asset(context, 'Could not create a 2D context for image export');
     if (basemap) context.drawImage(basemap, 0, 0, image.width, image.height);
     context.drawImage(this.canvas, 0, 0);
     return new Promise((resolve, reject) => {
       image.toBlob((blob) => {
         if (blob) resolve(blob);
-        else reject(new Error('[l7] 无法编码 PNG 图片'));
+        else reject(new Error('[l7] Could not encode the PNG image'));
       }, 'image/png');
     });
   }
@@ -209,9 +205,10 @@ export class Map {
   async addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale>;
   async addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale> {
     await this.readyPromise;
-    if (this.destroyed) throw new Error('[l7] Map 已销毁，不能添加组件');
-    if (config.type !== 'control' && config.type !== 'popup' && config.type !== 'scale') throw new Error(`[l7] 不支持的组件类型：${(config as { type: string }).type}`);
-    if (this.components.has(config.id)) throw new Error(`[l7] component.id 重复：${config.id}`);
+    asset(!this.destroyed, 'Cannot add a component to a destroyed map');
+    const { type } = config;
+    asset(type === 'control' || type === 'popup' || type === 'scale', `Unsupported component type: ${type}`);
+    asset(!this.components.has(config.id), `Duplicate component.id: ${config.id}`);
     this.controlOverlay ??= createControlOverlay(this.container);
     const component = config.type === 'control'
       ? new Control(this, this.controlOverlay, config, this.initialCamera)
@@ -229,7 +226,7 @@ export class Map {
   async updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Popup | Scale> {
     await this.readyPromise;
     const component = this.components.get(id);
-    if (!component) throw new Error(`[l7] 组件不存在：${id}`);
+    asset(component, `Component not found: ${id}`);
     component.update(patch);
     return component;
   }
@@ -244,29 +241,25 @@ export class Map {
 
   /** 相机方法在 ready 完成后可用。平面视图将 longitude / latitude 用作 X / Y，也可用 getCenter / setCenter。 */
   getCamera(): CameraState {
-    if (!this.provider) throw new Error('[l7] 相机尚不可用，请等待 map.ready');
+    asset(this.provider, 'Camera is not ready; await map.ready');
     return this.provider.getCameraState();
   }
 
   getProjection(): GeographicProjection | 'cartesian' {
-    if (!this.viewport) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
+    asset(this.viewport, 'Viewport is not ready; await map.ready');
     return this.viewport.projection ?? 'mercator';
   }
 
   /** 切换内置经纬度视图的投影，保留相机参数和已添加的图层。 */
   setProjection(projection: GeographicProjection): void {
-    if (!this.provider) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
-    if (!(this.provider instanceof StandaloneCameraProvider)) {
-      throw new Error('[l7] setProjection 仅支持 L7 内置经纬度视图');
-    }
+    asset(this.provider, 'Viewport is not ready; await map.ready');
+    asset(this.provider instanceof StandaloneCameraProvider, 'setProjection requires a built-in geographic view');
     this.provider.setProjection(projection);
   }
 
   /** 飞到内置经纬度视图中的目标相机，可同时平滑切换投影。被打断时返回 false。 */
   flyTo(options: CameraFlightOptions): Promise<boolean> {
-    if (!(this.provider instanceof StandaloneCameraProvider)) {
-      throw new Error('[l7] flyTo 仅支持已就绪的 L7 内置经纬度视图');
-    }
+    asset(this.provider instanceof StandaloneCameraProvider, 'flyTo requires a ready built-in geographic view');
     return this.provider.flyTo(options, () => {
       const { width, height, dpr } = this.viewport!;
       return [width, height, dpr];
@@ -297,8 +290,8 @@ export class Map {
 
   setCamera(patch: Partial<CameraState>): void {
     const provider = this.provider;
-    if (!provider) throw new Error('[l7] 相机尚不可用，请等待 map.ready');
-    if (!provider.setCameraState) throw new Error('[l7] 当前相机提供者不支持设置相机');
+    asset(provider, 'Camera is not ready; await map.ready');
+    asset(provider.setCameraState, 'Camera provider does not support camera updates');
     const viewport = this.viewport;
     provider.setCameraState(patch);
     if (viewport === this.viewport) this.onCameraChange();
@@ -339,7 +332,7 @@ export class Map {
 
   /** 适配 southwest / northeast 范围，padding 使用 CSS 像素。 */
   fitBounds(bounds: [[number, number], [number, number]], { padding = 0 } = {}): void {
-    if (!this.viewport) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
+    asset(this.viewport, 'Viewport is not ready; await map.ready');
     this.setCamera(cameraForBounds(bounds, this.viewport, padding));
   }
 
@@ -472,7 +465,7 @@ export class Map {
   private notifyViewChange(initial?: (view: MapViewState) => void): void {
     if (this.viewListeners.size === 0) return;
     const viewport = this.viewport;
-    if (!viewport || !this.provider) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
+    asset(viewport && this.provider, 'Viewport is not ready; await map.ready');
     const camera = this.provider.getCameraState();
     const { longitude, latitude, zoom, bearing, pitch } = camera;
     const { width, height, dpr, projection = 'mercator' } = viewport;
@@ -520,7 +513,7 @@ export class Map {
   /** 批量覆盖线或面要素的颜色和可见性，保留现有几何。null 清除覆盖。 */
   setFeatureStates(id: string, updates: ReadonlyMap<FeatureId, FeatureState | null>): void {
     const layer = this.getLayer(id);
-    if (!layer?.setFeatureStates) throw new Error(`[l7] 图层不存在或不支持要素状态：${id}`);
+    asset(layer?.setFeatureStates, `Layer not found or does not support feature state: ${id}`);
     layer.setFeatureStates(updates);
     const hovered = this.hovered;
     if (hovered?.layer === layer && hovered.featureId !== undefined && updates.get(hovered.featureId)?.visible === false) {
@@ -610,7 +603,7 @@ export class Map {
   }
 
   private layerContext(): LayerContext {
-    if (!this.renderer || !this.viewport) throw new Error('[l7] 图层运行时尚未就绪');
+    asset(this.renderer && this.viewport, 'Layer runtime is not ready');
     return {
       device: this.renderer.device,
       viewport: this.viewport,

@@ -70,7 +70,7 @@ describe('LayerManager', () => {
     beforeDestroy.mockImplementationOnce(() => { manager.remove('tiles'); });
 
     await expect(manager.update('tiles', { data: '/new/{z}/{x}/{y}.pbf' }))
-      .rejects.toThrow('图层更新完成前已被移除');
+      .rejects.toThrow('Layer removed before update completed');
     expect(manager.get('tiles')).toBeUndefined();
   });
 

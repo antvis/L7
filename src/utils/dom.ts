@@ -1,3 +1,5 @@
+import { asset } from './asset';
+
 /** 解析容器：id 字符串或选择器 / DOM 元素 → HTMLElement，找不到抛错。 */
 export function resolveContainer(
   container: string | HTMLElement | undefined,
@@ -7,9 +9,7 @@ export function resolveContainer(
       ? (document.getElementById(container) ??
         (document.querySelector<HTMLElement>(container) as HTMLElement | null))
       : container;
-  if (!(el instanceof HTMLElement)) {
-    throw new Error('[l7] container 必填：除实例直传外，工厂/裸跑/Provider 形态都需提供容器');
-  }
+  asset(el instanceof HTMLElement, 'container must reference an existing HTML element');
   return el;
 }
 

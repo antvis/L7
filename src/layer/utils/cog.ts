@@ -1,5 +1,6 @@
 import type { GeoTIFFImage } from 'geotiff';
 import { getLoaderRegistry } from '../../loader';
+import { asset } from '../../utils/asset';
 
 type GeoTIFF = Awaited<ReturnType<(typeof import('geotiff'))['fromUrl']>>;
 type FromUrl = (typeof import('geotiff'))['fromUrl'];
@@ -50,9 +51,7 @@ function toBounds(values: number[]): CogImageData['bounds'] {
 
 async function openCog(url: string, maxSize: number, signal?: AbortSignal) {
   const dependency = getLoaderRegistry().cog;
-  if (!dependency) {
-    throw new Error('[l7] 使用 COG URL 前请先 import "@antv/l7/loaders/cog"');
-  }
+  asset(dependency, 'Import "@antv/l7/loaders/cog" before loading a COG URL');
   const fromUrl = dependency.fromUrl as FromUrl;
   const tiff = await fromUrl(url, {}, signal);
   const base = await tiff.getImage();

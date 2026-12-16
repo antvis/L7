@@ -1,3 +1,5 @@
+import { asset } from '../../utils/asset';
+
 export interface IconMapping {
   x: number;
   y: number;
@@ -23,10 +25,8 @@ export function buildIconFrames(
   const layouts = new Float32Array(names.length * 3);
   names.forEach((name, index) => {
     const frame = mapping[name];
-    if (!frame) throw new Error(`[l7] iconMapping 不包含图标：${name}`);
-    if (frame.width <= 0 || frame.height <= 0) {
-      throw new Error(`[l7] iconMapping.${name} 的 width/height 必须大于 0`);
-    }
+    asset(frame, `Icon missing from iconMapping: ${name}`);
+    asset(!(frame.width <= 0 || frame.height <= 0), `iconMapping.${name} requires positive width and height`);
     uvRects.set([
       frame.x / atlasWidth,
       frame.y / atlasHeight,

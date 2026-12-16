@@ -1,6 +1,7 @@
 import type { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../../engine';
+import { asset } from '../../utils/asset';
 import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
   boundsToCoordinates,
@@ -81,10 +82,10 @@ export class CogLayer implements Layer {
         raster = await loadCogRaster(input, this.maxSize, analysis.bands, signal);
       } else if ('bands' in input) {
         const bands = analysis.bands.map((index) => input.bands[index]);
-        if (bands.some((band) => !band)) throw new Error('[l7] 栅格分析波段索引超出范围');
+        asset(bands.every(Boolean), 'Raster analysis band index is out of range');
         raster = { ...input, bands };
       } else {
-        throw new Error('[l7] 栅格分析需要 COG URL 或原始波段数据');
+        asset(false, 'Raster analysis requires a COG URL or raw band data');
       }
       image = renderRaster(raster, analysis);
     } else {
