@@ -1,6 +1,6 @@
 # Basemap configuration
 
-Configure L7's Mercator, Cartesian, and globe views, or connect basemaps such as MapLibre, Mapbox, Tianditu, and AMap.
+Configure L7's Mercator, Cartesian, and globe views, or connect MapLibre, Mapbox, Tianditu, AMap, Baidu Maps, Tencent Maps, or Google Maps as a basemap.
 
 Give the `#map` container a height before running the examples. SDK tables cover only options relevant to L7 integration. See [Basemaps](/documentation/basemaps/) for instance reuse and teardown.
 
@@ -85,7 +85,7 @@ You can reuse the original XY coordinates when migrating L7 2.x SIMPLE data. Geo
 
 ## Globe view
 
-Project longitude and latitude onto a sphere. Choose this view to show relationships at planetary scale, such as intercontinental routes, global distributions, or terrain seen from orbit.
+Project longitude and latitude onto a sphere. Use this view for intercontinental routes, global point distributions, or terrain seen from orbit, especially when the data crosses the antimeridian.
 
 **Minimal example**
 
@@ -159,7 +159,7 @@ Overlay L7 layers on a Mapbox GL JS map. Use it when your project already relies
 
 **Minimal example**
 
-Install `mapbox-gl`, provide a Mapbox access token,.
+Install `mapbox-gl` and provide a Mapbox access token.
 
 ```javascript
 import { Map } from '@antv/l7';
@@ -196,7 +196,7 @@ await map.ready;
 
 **Minimal example**
 
-Install `maplibre-gl`, provide a Tianditu developer key,.
+Install `maplibre-gl` and provide a Tianditu developer key.
 
 ```typescript
 import { Map, tdtStyle } from '@antv/l7';
@@ -229,11 +229,11 @@ See the [Tianditu example](/examples/tianditu-vector/).
 
 ## AMap
 
-**China compliance**. Use AMap JS API to give city-level visualizations in China street-level context, or to add L7 overlays to an existing AMap application.
+**China compliance**. Use AMap streets and place names as context for store locations, traffic, or city operations in China, or add L7 overlays to an existing AMap application.
 
 **Minimal example**
 
-Load AMap JS API with your browser key so `window.AMap` is available,.
+Load the AMap JS API with your browser key so `window.AMap` is available.
 
 ```javascript
 import { Map } from '@antv/l7';
@@ -253,7 +253,7 @@ await map.ready;
 | --- | --- | --- | --- |
 | `key` | `string` | - | Use the app’s browser key when loading the AMap SDK. |
 | `container` | `HTMLElement` | - | First argument to `AMap.Map`; supplied by the L7 factory. |
-| `center` | `[number, number]` | - | Initial `[longitude, latitude]`. Match the AMap GCJ-02 overlay coordinates in China. |
+| `center` | `[number, number]` | - | Initial `[longitude, latitude]`. In China, overlay data must use the same GCJ-02 coordinate system as the basemap. |
 | `zoom` | `number` | - | Initial SDK zoom. L7 zoom is SDK zoom minus `1`. |
 | `viewMode` | `'2D' \| '3D'` | - | Use `3D` for tilted views. |
 

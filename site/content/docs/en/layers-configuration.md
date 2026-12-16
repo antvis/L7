@@ -637,7 +637,7 @@ Draw a Cloud Optimized GeoTIFF or in-memory raster, with optional band analysis 
 
 **Minimal example**
 
-Use `map` from the [quick start](/documentation/quickstart/) and serve the example TIFF at the URL below. The optional COG loader is required for URL input, but not for in-memory data.
+Serve the example TIFF at the URL below. The optional COG loader is required for URL input, but not for in-memory data.
 
 ```typescript
 import '@antv/l7/loaders/cog';
