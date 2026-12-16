@@ -1,26 +1,26 @@
 # Data-driven styling
 
-Use constants for uniform styling, field mappings to map attributes through a scale, and JavaScript functions for conditional logic. The examples use `map` from the [quick start](/documentation/quickstart/) and `points` from [converting rows to points](/documentation/data/).
+Use constants for uniform styling, field mappings to map attributes through a scale, and JavaScript functions for conditional logic. The examples use `map` from the [quick start](/documentation/quickstart/) and `points` from [converting rows to points](/documentation/data/geojson/).
 
 ## Find available fields by layer
 
 | Layer | Per-feature fields | Use |
 | --- | --- | --- |
-| [`point`](/api/layer-types/#point), [`cluster`](/api/layer-types/#cluster) | `radius`, `fill` | Point size and fill |
-| [`line`](/api/layer-types/#line), [`arc`](/api/layer-types/#arc) | `strokeWidth`, `stroke` | Stroke width and color |
-| [`polygon`](/api/layer-types/#polygon) | `fill`, `elevation` | Polygon fill and top elevation |
-| [`column`](/api/layer-types/#column) | `radius`, `elevation`, `fill` | Column center-to-edge radius and top elevation in meters, and fill |
-| [`icon`](/api/layer-types/#icon) | `iconKey`, `height`, `tint` | Icon key, size, and tint |
-| [`text`](/api/layer-types/#text) | `text`, `fontSize`, `fill` | Text, font size, and color |
-| [`heatmap`](/api/layer-types/#heatmap) | `weight` | Point contribution to density |
-| [`grid`](/api/layer-types/#grid), [`hexagon`](/api/layer-types/#hexagon) | `weight`, `fill` | Input point weights and cell fill |
-| [`mvt`](/api/layer-types/#mvt) | `pointRadius`, `pointFill`, `lineStrokeWidth`, `lineStroke`, `polygonFill` | Styles by tile geometry |
-| [`trips`](/api/layer-types/#trips) | `timestamps`, `strokeWidth`, `stroke` | Path timestamps, width, and color |
-| [`wind`](/api/layer-types/#wind) | `u`, `v`, `strokeWidth`, `stroke` | Wind components, particle width, and color |
+| [`point`](/documentation/layers/configuration/#point), [`cluster`](/documentation/layers/configuration/#cluster) | `radius`, `fill` | Point size and fill |
+| [`line`](/documentation/layers/configuration/#line), [`arc`](/documentation/layers/configuration/#arc) | `strokeWidth`, `stroke` | Stroke width and color |
+| [`polygon`](/documentation/layers/configuration/#polygon) | `fill`, `elevation` | Polygon fill and top elevation |
+| [`column`](/documentation/layers/configuration/#column) | `radius`, `elevation`, `fill` | Column center-to-edge radius and top elevation in meters, and fill |
+| [`icon`](/documentation/layers/configuration/#icon) | `iconKey`, `height`, `tint` | Icon key, size, and tint |
+| [`text`](/documentation/layers/configuration/#text) | `text`, `fontSize`, `fill` | Text, font size, and color |
+| [`heatmap`](/documentation/layers/configuration/#heatmap) | `weight` | Point contribution to density |
+| [`grid`](/documentation/layers/configuration/#grid), [`hexagon`](/documentation/layers/configuration/#hexagon) | `weight`, `fill` | Input point weights and cell fill |
+| [`mvt`](/documentation/layers/configuration/#mvt) | `pointRadius`, `pointFill`, `lineStrokeWidth`, `lineStroke`, `polygonFill` | Styles by tile geometry |
+| [`trips`](/documentation/layers/configuration/#trips) | `timestamps`, `strokeWidth`, `stroke` | Path timestamps, width, and color |
+| [`wind`](/documentation/layers/configuration/#wind) | `u`, `v`, `strokeWidth`, `stroke` | Wind components, particle width, and color |
 
 ## Read a property
 
-In the [table-to-GeoJSON example](/documentation/data/), `properties.visits` holds the visit count. Map counts from 0 to 100 to point radii from 4 to 16 pixels.
+In the [table-to-GeoJSON example](/documentation/data/geojson/), `properties.visits` holds the visit count. Map counts from 0 to 100 to point radii from 4 to 16 pixels.
 
 ```javascript
 await map.addLayer({
@@ -36,16 +36,16 @@ await map.addLayer({
 });
 ```
 
-`field` reads from `properties` and accepts dot paths. For example, `field: 'stats.visits'` reads a nested property. If the field already contains the target value, use just `field`, as in `text: { field: 'name' }`. Colors accept `#rgb`, `#rrggbb`, `#rrggbbaa`, or an `[r, g, b, a]` tuple with values from 0 to 1.
+`field` reads from `properties` and accepts dot paths. For example, `field: 'stats.visits'` reads a nested property. If the field already contains the target value, use just `field`, as in `text: { field: 'name' }`. See [`ColorValue`](/documentation/layers/configuration/#colorvalue) for the supported color formats.
 
-| Field | Usage |
-| --- | --- |
-| `field` | Required property path. |
-| `scale.type` | Mapping mode. Defaults to `identity`. |
-| `scale.domain` | Input bounds, breakpoints, or categories, depending on the scale. |
-| `scale.range` | Output values. Required except for `identity`. |
-| `scale.clamp` | Clamps continuous scales to the input domain. Defaults to `false`. |
-| `fallback` / `scale.unknown` | Value for missing or unmapped input. `fallback` takes precedence. |
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `field` | `string` | - | Required property path. Dot paths select nested fields. |
+| `scale.type` | `ScaleType` | `identity` | Selects the mapping mode. |
+| `scale.domain` | `number[] \| (string \| number \| boolean)[]` | - | Input bounds, breakpoints, or categories depending on the scale; required for `threshold`. |
+| `scale.range` | `T[]` | - | Output values for the channel. Not supported by `identity`; required for other scale types. |
+| `scale.clamp` | `boolean` | `false` | Clamps values to the domain in continuous scales. |
+| `fallback`, `scale.unknown` | `T` | - | Value for missing or unmapped input. `fallback` takes precedence. |
 
 ## Choose a scale
 
@@ -77,7 +77,7 @@ await map.updateLayer('visits', {
 
 ## Use a JavaScript function
 
-L7 calls the function for each style input. `properties` comes from the GeoJSON feature, and `index` is its zero-based position in the current input. Return a radius in CSS pixels for `radius` and a color for `fill`. For grid and hexagon fills, the function reads [cell statistics](/documentation/layers/aggregation/) such as `count` and `weightSum`.
+L7 calls the function for each style input. `properties` comes from the GeoJSON feature, and `index` is its zero-based position in the current input. Return a radius in CSS pixels for `radius` and a color for `fill`. For grid and hexagon fills, the function reads [cell statistics](/documentation/layers/configuration/#grid) such as `count` and `weightSum`.
 
 Update the `visits` layer created above. Points with at least 60 visits are blue. Missing or invalid counts get a gray point with a 4 px radius.
 
@@ -103,10 +103,10 @@ await map.updateLayer('visits', {
 
 With the sample data, West Lake has 82 visits and displays in blue with a radius of about 13.8 px. Hubin has 56 visits and displays in pale blue-gray with a radius of about 10.7 px.
 
-If a filter control supplies the threshold, call [`updateLayer`](/api/layers/#updatelayer) when it changes to recompute the colors. The radius rule stays in effect.
+If a filter control supplies the threshold, call [`updateLayer`](/documentation/map/#updatelayer) when it changes to recompute the colors. The radius rule stays in effect.
 
 ```javascript
 await map.updateLayer('visits', { fill: colorByVisits(90) });
 ```
 
-Use constants or field mappings when saving a layer as JSON. See the [layer API](/api/layers/#accessorvalue) and [serializable layer configurations](/documentation/advanced/layer-spec/) for the full options.
+Use constants or field mappings when saving a layer as JSON. See [serializable layer configurations](/documentation/advanced/layer-spec/) for the full options.

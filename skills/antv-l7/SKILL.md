@@ -75,4 +75,4 @@ await map.addLayer({
 - Point strokes, symbol layout, style mappings, JSON configuration, and picking. [Styling and interaction](references/styling-and-interaction.md)
 - Controls, scale bars, popups, and component updates. [Map components](references/components.md)
 
-Check the installed TypeScript declarations for option names and availability; an older alpha may not have every API described here. [API reference](https://l7.antv.vision/api/) · [Live examples](https://l7.antv.vision/examples/)
+Check the installed TypeScript declarations for option names and availability; an older alpha may not have every API described here. [API reference](https://l7.antv.vision/documentation/) · [Live examples](https://l7.antv.vision/examples/)

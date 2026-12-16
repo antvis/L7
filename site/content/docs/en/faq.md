@@ -15,7 +15,7 @@ await map.ready.catch(console.error);
 
 ## Why is my layer invisible after adding it?
 
-Check that `center` is near your data. Geographic coordinates are ordered `[longitude, latitude]`. Use [`fitBounds`](/documentation/basemaps/camera/) to frame your data if needed. Then check visibility, opacity, overlapping layers, and masks. For GeoJSON, check whether any features remain after filtering and whether their geometry matches the layer. See [the data guide](/documentation/data/).
+Check that `center` is near your data. Geographic coordinates are ordered `[longitude, latitude]`. Use [`fitBounds`](/documentation/map/#fitbounds) to frame your data if needed. Then check visibility, opacity, overlapping layers, and masks. For GeoJSON, check whether any features remain after filtering and whether their geometry matches the layer. See [the data guide](/documentation/data/geojson/).
 
 ```javascript
 console.log(map.getLayer('places')?.visible, map.getCenter(), map.getZoom());
@@ -23,7 +23,7 @@ console.log(map.getLayer('places')?.visible, map.getCenter(), map.getZoom());
 
 ## Why is a remote file or tile failing to load?
 
-Inspect the failing request in the browser’s Network panel. Check its URL, status, cross-origin headers, and response. A GeoJSON URL should return JSON, and tile templates should resolve to actual XYZ addresses. Also check the basemap SDK’s credentials and style. See [data formats](/documentation/data/formats/) and [basemap providers](/documentation/basemaps/providers/).
+Inspect the failing request in the browser’s Network panel. Check its URL, status, cross-origin headers, and response. A GeoJSON URL should return JSON, and tile templates should resolve to actual XYZ addresses. Also check the basemap SDK’s credentials and style. See [data formats](/documentation/data/) and [basemap providers](/documentation/basemaps/).
 
 ```javascript
 const response = await fetch('/places.geojson');

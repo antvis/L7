@@ -1,6 +1,6 @@
 # Map components
 
-Use a unique component `id` and `await map.addComponent` with `type: 'control'`, `'scale'`, or `'popup'`. Look up the instance with `map.getComponent(id)`. Call `await map.updateComponent(id, patch)` to change its options in place, or `map.removeComponent(id)` to remove it. [Component API](https://l7.antv.vision/api/components/)
+Use a unique component `id` and `await map.addComponent` with `type: 'control'`, `'scale'`, or `'popup'`. Look up the instance with `map.getComponent(id)`. Call `await map.updateComponent(id, patch)` to change its options in place, or `map.removeComponent(id)` to remove it. [Map methods for components](https://l7.antv.vision/documentation/map/#map-methods-for-components) · [Component configuration](https://l7.antv.vision/documentation/components/configuration/)
 
 ## Add controls and a scale bar
 
@@ -22,7 +22,7 @@ await map.addComponent({
 });
 ```
 
-Use `offsetX` and `offsetY` to move a component right or down in CSS pixels. Positions like `left-top` and `right-top` arrange controls or scales vertically. In a `simple` view, the scale treats one planar unit as one meter.
+Use `offsetX` and `offsetY` to move a component right or down in CSS pixels. Positions like `left-top` and `right-top` arrange controls or scales vertically. In a `cartesian` view, set `metersPerUnit` to display a scale bar.
 
 ## Show a popup for a picked point
 

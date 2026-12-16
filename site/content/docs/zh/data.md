@@ -1,99 +1,136 @@
-# GeoJSON 与表格数据
+# 数据格式
 
-站点、道路和行政区一般用 GeoJSON 表示。每个要素的 `geometry` 描述位置和形状，`properties` 保存名称、类别、数量等业务字段。
+按 GeoJSON、栅格或矢量瓦片、GeoTIFF、高程网格、glTF 模型和点云选图层，查必填字段和解析器依赖。
 
-## API 列表
+## 按格式选图层
 
-| API 或输入 | 用法 |
-| --- | --- |
-| [`addLayer({ data })`](#data) | 添加图层并指定数据。 |
-| [`tableFromGeoJSON`](#tablefromgeojson) | 同步转换为可复用的 `DataTable`。 |
-| [`setData`](#setdata) | 更换已添加图层的数据。 |
-| [`updateLayer`](#setdata) | 更新显隐等图层配置。 |
-
-## 查看坐标和几何
-
-地理坐标写成 `[经度, 纬度]`，采用 WGS84 的十进制度，例如 `[120.148, 30.249]`。用 `cartesian` 视图时，同一个数组表示 `[x, y]` 平面坐标。详见[内置视图](/documentation/basemaps/)。
-
-| 几何类型 | 坐标形状 | 常用图层 |
+| 格式 | 输入 | 图层配置 |
 | --- | --- | --- |
-| `Point` | 一对坐标 | `point`、`icon`、`text`、聚合图层、`column`、`wind` |
-| `LineString` | 一条路径，至少两个点 | `line`、`arc`、`trips` |
-| `MultiLineString` | 多条路径 | `line`、`arc` |
-| `Polygon` | 一个外环，可附带内环作为孔 | `polygon`、`mask` |
-| `MultiPolygon` | 多个多边形 | `polygon`、`mask` |
+| [GeoJSON](#geojson) | 点、线和面 | [`point`](/documentation/layers/configuration/#point) |
+| [Bitmap](#bitmap) | PNG、JPEG 等图片 | [`bitmap`](/documentation/layers/configuration/#bitmap) |
+| [XYZ](#xyz) | XYZ 栅格瓦片 | [`raster-tile`](/documentation/layers/configuration/#raster-tile) |
+| [MVT](#mvt) | MVT 矢量瓦片 | [`mvt`](/documentation/layers/configuration/#mvt) |
+| [COG](#cog) | WGS84 COG 影像 | [`cog`](/documentation/layers/configuration/#cog) |
+| [DEM](#dem) | 高程 COG 或规则高程网格 | [`terrain`](/documentation/layers/configuration/#terrain) |
+| [glTF / GLB](#gltf-glb) | 三维模型 | [`model`](/documentation/layers/configuration/#model) |
+| [PLY / LAS / LAZ](#ply-las-laz) | 点云 | [`point-cloud`](/documentation/layers/configuration/#point-cloud) |
 
-用 `FeatureCollection` 传入数据。同一个集合只使用一种几何类型，也可以没有要素。道路同时含 `LineString` 和 `MultiLineString` 时，可以把单条路径包成只有一条路径的 `MultiLineString`；`Polygon` 和 `MultiPolygon` 也能用相同方式统一。`MultiPoint` 可拆成多个 `Point`，为每个点保留需要的属性。多边形环的首尾坐标应相同。
+代码中的 `map` 来自[快速开始](/documentation/quickstart/)。`/example-data/` 文件可从[示例站](/examples/)获取，`/tiles/` 模板换成实际服务。加载后可用 [`fitBounds`](/documentation/map/#fitbounds) 或 [`setCenter`](/documentation/map/#setcenter) 对准数据。
 
-## 将表格行转成点
+### 按需启用文件解析器
 
-如果表格只有城市名或行政区划代码，可以先查[中国城市经纬度示例表](/documentation/data/china-city-coordinates/)补充坐标。
+L7 将 `geotiff` 和 `@loaders.gl/*` 等专用解析器与图层渲染分开。主入口 `@antv/l7` 和独立 UMD（`l7.min.js`）都不内置这些依赖，避免只绘制 GeoJSON 或瓦片的应用也下载用不到的解析代码。
 
-从 JSON 表格或 CSV 读取行数据后，把经纬度转成有限的数字，并将需要显示的字段放入 `properties`。下面的 `points` 可以直接替换[快速开始](/documentation/quickstart/)里的 `data`。
+下表中的图层**只在 `data` 传入对应文件 URL 时**需要注册解析器，传入已解码数据则不需要。使用模块入口时，先安装表中列出的依赖，再导入对应的解析器入口一次。通过 `<script>` 使用 UMD 时，先加载 `l7.min.js`，再加载所需的解析器文件，最后添加图层。UMD 文件均位于 `@antv/l7` npm 包的 `dist/` 目录，请使用同一版本的文件。
 
-```javascript
-const rows = [
-  { lng: '120.148', lat: '30.249', name: '西湖', visits: 82 },
-  { lng: '120.169', lat: '30.256', name: '湖滨', visits: 56 },
-];
+| 图层 `type` | 需要解析器的 `data` | 模块依赖 | 模块入口导入 | UMD 解析器文件 |
+| --- | --- | --- | --- | --- |
+| [`cog`](/documentation/layers/configuration/#cog) | COG 影像 URL | `geotiff` | `import '@antv/l7/loaders/cog';` | `l7-loaders-cog.min.js` |
+| [`terrain`](/documentation/layers/configuration/#terrain) | DEM COG URL | `geotiff` | `import '@antv/l7/loaders/cog';` | `l7-loaders-cog.min.js` |
+| [`model`](/documentation/layers/configuration/#model) | glTF / GLB URL | `@loaders.gl/core`、`@loaders.gl/gltf` | `import '@antv/l7/loaders/model';` | `l7-loaders-model.min.js` |
+| [`point-cloud`](/documentation/layers/configuration/#point-cloud) | PLY / LAS / LAZ URL | `@loaders.gl/core`、`@loaders.gl/las`、`@loaders.gl/ply` | `import '@antv/l7/loaders/point-cloud';` | `l7-loaders-point-cloud.min.js` |
 
-const points = {
-  type: 'FeatureCollection',
-  features: rows.map(({ lng, lat, name, visits }) => ({
-    type: 'Feature',
-    geometry: { type: 'Point', coordinates: [Number(lng), Number(lat)] },
-    properties: { name, visits },
-  })),
-};
-```
+### GeoJSON
 
-现在可以用 `radius: { field: 'visits' }` 读取数值，或用[样式映射](/documentation/layers/style/)把访问量映射到合适的像素范围。
+`data` 接收 GeoJSON 对象、URL、UTF-8 字节或 `DataTable`。点用 `point`，线用 `line`，面用 `polygon`。输入的几何和图层必须匹配。
 
-## 从文件读取和更新
-
-### `data`
-
-支持 GeoJSON 的图层使用 `DataInput`。示例中的 `map` 来自[快速开始](/documentation/quickstart/)，`points` 来自上面的表格转换。
-
-| 输入 | 用法 |
-| --- | --- |
-| `FeatureCollection` | 直接传入集合，允许 `features: []`。 |
-| `string` | 可在浏览器访问的 GeoJSON URL。 |
-| `Uint8Array` | UTF-8 编码的 GeoJSON。 |
-| `DataTable` | 转换后的列存表，可供多个图层复用。 |
-
-将 GeoJSON 文件放到应用的静态资源目录后，直接传文件地址。
+单几何和多几何的混用规则，以及空集合的处理方式，见 [GeoJSON 几何类型](/documentation/data/geojson/#查看坐标和几何)。
 
 ```javascript
-await map.addLayer({ id: 'from-url', type: 'point', data: '/places.geojson' });
+await map.addLayer({
+  id: 'point-data',
+  type: 'point',
+  data: '/example-data/cities.geojson',
+});
 ```
 
-已有集合或字节数据时，分别传对象或 `Uint8Array`。
+### Bitmap
+
+`image` 是图片 URL，`bounds` 是 `[西, 南, 东, 北]`。可以用具名四角来对齐旋转的影像。
 
 ```javascript
-await map.addLayer({ id: 'from-object', type: 'point', data: points });
-const bytes = new TextEncoder().encode(JSON.stringify(points));
-await map.addLayer({ id: 'from-bytes', type: 'point', data: bytes });
+await map.addLayer({
+  id: 'bitmap-data',
+  type: 'bitmap',
+  image: '/example-data/alps-relief.png',
+  bounds: [6.6796875, 45.583289756, 7.03125, 46.073230625],
+});
 ```
 
-### `tableFromGeoJSON`
+### XYZ
 
-[`tableFromGeoJSON(collection)`](/api/#tablefromgeojson) 同步返回 Apache Arrow 列存表。传给接受同类几何的多个图层，可复用转换结果。
+`data` 为含 `{z}`、`{x}`、`{y}` 的 URL 模板。需要时用 `minTileZoom` 和 `maxTileZoom` 匹配服务能提供的层级。
 
 ```javascript
-import { tableFromGeoJSON } from '@antv/l7';
-
-const table = tableFromGeoJSON(points);
-await map.addLayer({ id: 'from-table', type: 'point', data: table });
+await map.addLayer({
+  id: 'raster-tile-data',
+  type: 'raster-tile',
+  data: '/tiles/{z}/{x}/{y}.png',
+});
 ```
 
-### `setData`
+### MVT
 
-[`map.setData(id, data)`](/api/layers/#setdata) 替换配置式图层的数据。筛选结果为空也可直接传入：它会清除旧要素，保留图层配置。下面以快速开始中的 `places` 图层为例。
+`data` 为 XYZ PBF URL 模板。`sourceLayer` 选瓦片文件中的子图层。需要交互时，可使用图层的 `onClick`。
 
 ```javascript
-const filtered = { ...points, features: points.features.filter(f => f.properties.visits >= 60) };
-await map.setData('places', filtered);
+await map.addLayer({
+  id: 'mvt-data',
+  type: 'mvt',
+  data: '/tiles/{z}/{x}/{y}.pbf', sourceLayer: 'roads',
+});
 ```
 
-更多输入见[数据格式](/documentation/data/formats/)，完整转换流程见 [GeoJSON 转 GeoArrow 示例](/examples/geoarrow/)。
+### COG
+
+`data` 可传 WGS84 COG URL，或已解码的 RGBA 像素或多波段数据。`maxSize` 限制 URL 解码后影像的长边，默认 2048 像素。
+
+```javascript
+await map.addLayer({
+  id: 'cog-data',
+  type: 'cog',
+  data: '/example-data/alps-relief.tif',
+});
+```
+
+### DEM
+
+`data` 可传 WGS84 DEM COG URL 或 `{ bounds, width, height, elevations }` 米制高程网格。可通过 `image` 传入同区域影像作贴图。
+
+```javascript
+await map.addLayer({
+  id: 'terrain-data',
+  type: 'terrain',
+  data: '/example-data/alps-dem.tif',
+});
+```
+
+### glTF / GLB
+
+`data` 是 glTF 或 GLB 文件 URL。`coordinates` 是 `[经度, 纬度, 高度?]`。如果 glTF 引用外部缓冲区或贴图，部署时一并保留相对路径。
+
+```javascript
+await map.addLayer({
+  id: 'model-data',
+  type: 'model',
+  data: '/example-data/airplane.glb', coordinates: [120.148, 30.249],
+});
+```
+
+### PLY / LAS / LAZ
+
+三种点云文件都使用 `point-cloud`。`data` 是文件 URL，`coordinates` 标记文件局部原点在地图上的位置。内存数据可用 `{ positions, colors? }`。
+
+```javascript
+await map.addLayer({
+  id: 'point-cloud-data',
+  type: 'point-cloud',
+  data: '/example-data/alps-cloud.ply', coordinates: [6.855, 45.828],
+});
+```
+
+## 准备可访问的数据地址
+
+本地文件可放到前端项目的静态资源目录。使用远程地址时，确认资源返回正确的内容，并允许当前站点跨域读取（CORS）。瓦片模板需要同时包含 `{z}`、`{x}` 和 `{y}`。要让远程 COG 按文件范围读取，文件服务还需支持 HTTP Range 请求。
+
+如果一个 GeoJSON 文件下载或解析过慢，可以先简化几何、按区域拆分，或在服务端制作 MVT 瓦片。`mvt` 读取已经生成的瓦片服务。浏览器中的 GeoJSON 转换方法见 [`tableFromGeoJSON`](/documentation/data/geojson/#tablefromgeojson)，检查加载问题见[常见问题](/documentation/faq/)。

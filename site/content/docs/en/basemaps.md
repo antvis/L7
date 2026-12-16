@@ -1,61 +1,91 @@
-# Built-in views and basemaps
+# Basemap overview
 
-The `map` option of `Map` controls how coordinates are projected, how the view moves, and whether there is a basemap behind your layers.
+Choose the view or basemap that L7 follows. The basemap provides geographic context; L7 layers draw your data above it.
 
-## Choose a view
+## Minimal example
 
-| `map` input | Use it for | Coordinates |
-| --- | --- | --- |
-| `{ type: 'none' }`, or omit `map` | Plot geographic data or display only your own layers | `[longitude, latitude]` in a Web Mercator view |
-| `{ type: 'cartesian' }` | Draw floor plans, exhibits, and other local data | `[x, y]`, with X pointing right and Y up |
-| `{ type: 'globe' }` | Show intercontinental routes or worldwide distributions | `[longitude, latitude]` projected onto a sphere |
-| Basemap factory or existing instance | Overlay data on a street, imagery, or terrain basemap | Follows the SDK’s coordinate conventions |
-| Custom `CameraProvider` | Synchronize L7 with an existing camera | Set by the provider, with Web Mercator as the default |
+With a `#map` element that has a height, set `map` when constructing [`Map`](/documentation/map/) to select the view. This example uses the built-in view without a basemap:
 
-The three built-in views accept `center`, `zoom`, `bearing`, and `pitch` and support panning and wheel zoom. The default center is `[0, 0]`. The default zoom is `3` for `none` and `0` for `cartesian` and `globe`.
+```typescript
+import { Map } from '@antv/l7';
 
-## Set a background without a basemap
-
-The `none` canvas is transparent by default. Set `backgroundColor` to a hex color or a 0–1 RGBA tuple to fill the canvas and include the color in exported PNGs. Use container CSS for a page-only background; CSS backgrounds are not exported.
-
-```javascript
-const map = new Map({ container: 'map', map: { type: 'none', backgroundColor: '#20242b' } });
+const map = new Map({ container: 'map', map: { type: 'none' } });
+await map.ready;
 ```
 
-## Draw a floor plan with planar coordinates
+## Choose a view or provider
 
-```javascript
+| `map` input | Use it for | Example and configuration |
+| --- | --- | --- |
+| `{ type: 'none' }` or omit `map` | Show only L7 layers on Web Mercator | [No basemap](/documentation/basemaps/configuration/#no-basemap-mercator) |
+| `{ type: 'cartesian' }` | Draw a floor plan or other local XY data | [Cartesian view](/documentation/basemaps/configuration/#cartesian-view) |
+| `{ type: 'globe' }` | Show geographic data on a sphere | [Globe view](/documentation/basemaps/configuration/#globe-view) |
+| An SDK instance or a factory | Add streets, imagery or terrain | [Connect or reuse an SDK map](#connect-or-reuse-an-sdk-map) |
+| A `CameraProvider` | Use an application-managed camera | [Custom CameraProvider](#custom-cameraprovider) |
+
+If an image or tile set is data you want to style, reorder or hide as part of the visualization, use an L7 [layer](/documentation/layers/) rather than putting it in the SDK style.
+
+## Connect or reuse an SDK map
+
+- **China compliance**: [Tianditu](/documentation/basemaps/configuration/#tianditu) (via MapLibre), [AMap](/documentation/basemaps/configuration/#amap), [Baidu Maps](/documentation/basemaps/configuration/#baidu-maps), and [Tencent Maps](/documentation/basemaps/configuration/#tencent-maps).
+- **Other SDKs**: [MapLibre](/documentation/basemaps/configuration/#maplibre-gl), [Mapbox](/documentation/basemaps/configuration/#mapbox-gl-js), and [Google Maps](/documentation/basemaps/configuration/#google-maps).
+
+The China compliance label identifies domestic basemap services, not a compliance determination for your application. Before public display, check service terms and attribution and confirm any map review and approval-number requirements under the [Regulations on Map Management](https://www.moj.gov.cn/pub/sfbgw/zcjd/201512/t20151214_390098.html).
+
+Install `maplibre-gl` to try this with a public demo style. No key is required:
+
+```typescript
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'cartesian', maxBounds: [[0, 0], [600, 400]], metersPerUnit: 0.02 },
+  map: (container) => new MapLibreMap({ container, style: 'https://demotiles.maplibre.org/style.json' }),
 });
-
 await map.ready;
-map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
 ```
 
-Use `[x, y]` for [GeoJSON overlays](/documentation/data/). At `zoom: 0` one world unit is one CSS pixel, and each zoom step doubles the scale. Negative zoom levels let you fit larger plans.
+The factory receives L7's container and can return a Promise. For an already mounted SDK map, use `new Map({ map: existingMap })`; L7 uses its container.
 
-Use a `bitmap` layer with `bounds: [minX, minY, maxX, maxY]` to place a floor plan image. Its dimensions in pixels and its world bounds are independent. To align top-left-origin image annotations `[u, v]` with the image, map them to `[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]`. Pass the plan extent to `fitBounds` to frame it. Use `maxBounds` to limit where the camera center can move.
+Read `map.instance` after `await map.ready` to access the SDK instance. The app manages SDK credentials, attribution, styles, gestures and lifecycle. To remove both maps, call `map.destroy()` first, then the SDK's teardown method. Match data coordinates to the SDK before overlaying layers.
 
-Omit `metersPerUnit` for arbitrary local units. Set it to a positive number to enable the physical scale bar and convert metre-based layer heights and offsets to world units. To migrate V2 SIMPLE data, pass the original XY coordinates directly and use `fitBounds` to restore the framing. Geographic XYZ, MVT and DEM tile grids require a geographic view.
+## Custom CameraProvider
 
-## Keep a fixed longitude range
+Keep L7 synchronized with a camera managed by your application. Use this for a custom renderer or view controller when you already have a camera and do not need an SDK adapter.
 
-By default, `none` projects longitude to the nearest world copy. For a fixed world map, set `wrapLongitude: false` and split geometries that cross the antimeridian at ±180°. This option applies to `none`.
+**Minimal example**
 
-```javascript
-const map = new Map({ container: 'map', map: { type: 'none', wrapLongitude: false } });
+```typescript
+import { Map, type CameraProvider, type CameraState } from '@antv/l7';
+
+let camera: CameraState = { longitude: 120.148, latitude: 30.249, zoom: 12, bearing: 0, pitch: 0 };
+const listeners = new Set<(state: CameraState) => void>();
+const provider: CameraProvider = {
+  getCameraState: () => camera,
+  onCameraChange: (listener) => { listeners.add(listener); },
+  offCameraChange: (listener) => { listeners.delete(listener); },
+  setCameraState(patch) {
+    camera = { ...camera, ...patch };
+    for (const listener of listeners) listener(camera);
+  },
+};
+const customMap = new Map({ container: 'map', map: provider });
+await customMap.ready;
 ```
 
-In standalone views, drag with the primary mouse button or one finger to pan. Right-drag or Ctrl-drag to rotate and tilt. Use the wheel or double-click to zoom. On touchscreens, pinch to zoom, twist to rotate, slide two fingers vertically together to tilt, or double-tap to zoom.
+**Configuration**
 
-Set `interactive: false` in the `map` configuration to disable all gestures. To disable individual gestures, set `dragPan`, `dragRotate`, `scrollZoom`, `doubleClickZoom`, `touchZoomRotate`, or `touchPitch` to `false`. `doubleClickZoom` covers mouse double-clicks and touch double-taps.
+Pass the provider object as `map` and supply a separate L7 `container`.
 
-Set `cooperativeGestures: true` on scrollable pages to keep unmodified wheel scrolling and one-finger swipes available to the page. Hold Ctrl or ⌘ to zoom with the wheel, or use two fingers to drag the map on touchscreens. Add `data-l7-no-gesture` to a custom overlay, such as a playback panel, to keep its input separate from map gestures.
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `getCameraState` | `() => CameraState` | - | Required. Returns the current camera state. |
+| `onCameraChange` | `(callback: (state: CameraState) => void) => void` | - | Required. Subscribe to camera changes. |
+| `offCameraChange` | `(callback: (state: CameraState) => void) => void` | - | Required. Unsubscribe the same callback. |
+| `setCameraState` | `(patch: Partial<CameraState>) => void` | - | Optional. Required for L7 setters and built-in camera buttons. Notify listeners after writing. |
+| `createViewport` | `NonNullable<CameraProvider['createViewport']>` | - | Optional. Receives `(width, height, dpr)`, with width and height in physical pixels. Returns a viewport with projection methods, `zoom`, `viewProjectionMatrix`, `centerWorld`, and `unitsPerMeter`. Omit it to use L7's default Web Mercator viewport. |
+| `getCanvas` | `() => HTMLCanvasElement \| undefined` | - | Optional. Supplies a readable basemap canvas for PNG export. |
+| `destroy` | `() => void` | - | Optional. Dispose a caller-owned provider in your app; L7 does not call this hook for a provider passed to `Map`. |
 
-To add streets and labels, see [basemap providers](/documentation/basemaps/providers/). To set the view or convert a point to pixels, see [camera and coordinate conversion](/documentation/basemaps/camera/).
-
-Try the [floor plan](/examples/floor-plan/) and [interactive globe](/examples/globe/) examples.
+The app owns the provider. Notify subscribed listeners whenever the camera changes. See [Map](/documentation/map/#getcamera) for the camera fields.

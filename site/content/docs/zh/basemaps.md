@@ -1,61 +1,91 @@
-# 内置视图与底图
+# 底图总览
 
-`Map` 的 `map` 选项决定坐标怎样投影、地图怎样移动，以及图层后面是否有底图。
+底图为数据提供地理参照，L7 图层叠加在它上方。只需要展示业务数据时，也可以直接用 L7 内置视图。
 
-## 选择视图
+## 最简案例
 
-| `map` 输入 | 适合用来做什么 | 坐标 |
-| --- | --- | --- |
-| `{ type: 'none' }`，也可省略 `map` | 查看经纬度数据，或只渲染自己的图层 | `[经度, 纬度]`，Web 墨卡托视图 |
-| `{ type: 'cartesian' }` | 绘制室内平面图、展位图或其他本地坐标数据 | `[x, y]`，X 向右、Y 向上 |
-| `{ type: 'globe' }` | 查看洲际路线或全球分布 | `[经度, 纬度]`，投影到球面 |
-| 底图工厂或已有实例 | 叠加在已有的街道、影像或地形底图上 | 采用底图 SDK 的坐标约定 |
-| 自定义 `CameraProvider` | 将 L7 与已有的相机状态同步 | 由提供者决定，默认使用 Web 墨卡托 |
+准备一个设置了高度的 `#map` 容器。在创建 [`Map`](/documentation/map/) 时，用 `map` 字段选择视图。下面使用不加载底图的内置视图：
 
-三种内置视图都接受 `center`、`zoom`、`bearing` 和 `pitch`，支持拖动和滚轮缩放。`none` 默认以 `[0, 0]` 为中心，缩放级别为 `3`。`cartesian` 和 `globe` 的默认缩放级别为 `0`。
+```typescript
+import { Map } from '@antv/l7';
 
-## 设置无底图背景色
-
-`none` 的画布默认透明。设置 `backgroundColor` 可为画布填色，颜色支持十六进制或 0–1 的 RGBA 元组，导出的 PNG 也会保留该颜色。只想修改页面底色时，仍可用容器 CSS；CSS 背景不会被导出。
-
-```javascript
-const map = new Map({ container: 'map', map: { type: 'none', backgroundColor: '#20242b' } });
+const map = new Map({ container: 'map', map: { type: 'none' } });
+await map.ready;
 ```
 
-## 用平面坐标绘制室内图
+## 选择视图或底图
 
-```javascript
+| `map` 入参 | 适用场景 | 案例和配置 |
+| --- | --- | --- |
+| `{ type: 'none' }` 或省略 `map` | 在 Web 墨卡托视图中只显示 L7 图层 | [无底图](/documentation/basemaps/configuration/#无底图-墨卡托) |
+| `{ type: 'cartesian' }` | 绘制室内图或其他局部 XY 数据 | [平面视图](/documentation/basemaps/configuration/#平面视图) |
+| `{ type: 'globe' }` | 在球面展示地理数据 | [地球视图](/documentation/basemaps/configuration/#地球视图) |
+| SDK 实例或工厂 | 使用街道、影像或地形底图 | [接入或复用 SDK 底图](#接入或复用-sdk-底图) |
+| `CameraProvider` | 跟随应用自行管理的相机 | [自定义 CameraProvider](#自定义-cameraprovider) |
+
+如果影像或瓦片是业务数据，需要单独设置样式、顺序或显隐，应该添加为 L7 [图层](/documentation/layers/)，而不是写入底图 SDK 的样式。
+
+## 接入或复用 SDK 底图
+
+- **国内合规**：[天地图](/documentation/basemaps/configuration/#天地图)（通过 MapLibre 接入）、[高德地图](/documentation/basemaps/configuration/#高德地图)、[百度地图](/documentation/basemaps/configuration/#百度地图)、[腾讯地图](/documentation/basemaps/configuration/#腾讯地图)。
+- **其他 SDK**：[MapLibre](/documentation/basemaps/configuration/#maplibre-gl)、[Mapbox](/documentation/basemaps/configuration/#mapbox-gl-js)、[Google 地图](/documentation/basemaps/configuration/#google-地图)。
+
+「国内合规」标记提示可选的国内底图服务，不等于对应用合规性的认定。公开展示前，请核对服务授权和署名要求，并按[《地图管理条例》](https://www.moj.gov.cn/pub/sfbgw/zcjd/201512/t20151214_390098.html)确认适用的地图审核和审图号要求。
+
+先安装 `maplibre-gl`，用公开的演示样式即可接入，无需 Key：
+
+```typescript
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'cartesian', maxBounds: [[0, 0], [600, 400]], metersPerUnit: 0.02 },
+  map: (container) => new MapLibreMap({ container, style: 'https://demotiles.maplibre.org/style.json' }),
 });
-
 await map.ready;
-map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
 ```
 
-[GeoJSON 叠加图层](/documentation/data/)使用 `[x, y]` 坐标。`zoom: 0` 时一个世界单位对应一个 CSS 像素，每增加一级缩放，屏幕尺寸翻倍。负缩放可以取景更大的平面图。
+工厂从 L7 取得容器，也可以异步返回实例。如果 SDK 地图已经挂载，直接用 `new Map({ map: existingMap })`；L7 会从实例取得容器，无需再传 `container`。
 
-用 `bitmap` 图层及其 `bounds: [minX, minY, maxX, maxY]` 放置平面图，图片像素尺寸和世界范围可以独立设置。图片左上角原点的标注 `[u, v]` 可以按 `[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]` 转换到世界坐标。用 `fitBounds` 取景，用 `maxBounds` 限制相机中心的移动范围。
+`await map.ready` 后可通过 `map.instance` 取得 SDK 实例。凭证、署名、底图样式、手势和实例生命周期由应用管理。需要同时卸载两者时，先调用 `map.destroy()`，再按 SDK 的方式销毁底图。叠加前核对业务数据与底图的坐标系是否一致。
 
-省略 `metersPerUnit` 时使用本地单位。设置正数后可显示物理比例尺，并将图层以米为单位的高度和偏移换算为世界单位。迁移 V2 SIMPLE 数据时可以直接传入原始 XY，并用 `fitBounds` 恢复取景。现有地理 XYZ、MVT、DEM 瓦片网格需要地理视图。
+## 自定义 CameraProvider
 
-## 固定经度范围
+让 L7 跟随应用管理的相机。已有自定义渲染器或视角控制器、不需要底图 SDK 适配时，可用这个接口同步相机。
 
-`none` 默认把经度投影到离视图中心最近的世界副本，便于跨越 ±180°。若要画一张固定世界范围的地图，设置 `wrapLongitude: false`，并在日期变更线处拆分跨线几何。此选项用于 `none`。
+**最简案例**
 
-```javascript
-const map = new Map({ container: 'map', map: { type: 'none', wrapLongitude: false } });
+```typescript
+import { Map, type CameraProvider, type CameraState } from '@antv/l7';
+
+let camera: CameraState = { longitude: 120.148, latitude: 30.249, zoom: 12, bearing: 0, pitch: 0 };
+const listeners = new Set<(state: CameraState) => void>();
+const provider: CameraProvider = {
+  getCameraState: () => camera,
+  onCameraChange: (listener) => { listeners.add(listener); },
+  offCameraChange: (listener) => { listeners.delete(listener); },
+  setCameraState(patch) {
+    camera = { ...camera, ...patch };
+    for (const listener of listeners) listener(camera);
+  },
+};
+const customMap = new Map({ container: 'map', map: provider });
+await customMap.ready;
 ```
 
-独立视图支持左键或单指拖动平移，右键或 Ctrl＋左键拖动旋转和倾斜，滚轮和双击缩放。触屏上可以双指捏合或扭转、双指平行上下滑动倾斜，也可以双击缩放。
+**配置**
 
-在 `map` 配置中设 `interactive: false` 可关闭全部手势。也可分别将 `dragPan`、`dragRotate`、`scrollZoom`、`doubleClickZoom`、`touchZoomRotate`、`touchPitch` 设为 `false`。`doubleClickZoom` 同时控制鼠标双击和触屏双击。
+将 provider 对象传给 `map`，并为 L7 单独指定 `container`。
 
-在可滚动页面中设置 `cooperativeGestures: true`，普通滚轮和单指滑动会交给页面。地图滚轮缩放需要按住 Ctrl 或 ⌘，触屏拖动地图时使用双指。自定义播放面板等覆盖在地图上的界面可添加 `data-l7-no-gesture`，将面板事件与地图手势隔离。
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `getCameraState` | `() => CameraState` | - | 必填，返回当前相机状态。 |
+| `onCameraChange` | `(callback: (state: CameraState) => void) => void` | - | 必填，登记相机变化回调。 |
+| `offCameraChange` | `(callback: (state: CameraState) => void) => void` | - | 必填，移除已登记的回调。 |
+| `setCameraState` | `(patch: Partial<CameraState>) => void` | - | 可选。L7 相机设置方法和内置相机按钮需要它；更新后应通知监听器。 |
+| `createViewport` | `NonNullable<CameraProvider['createViewport']>` | - | 可选。接收 `(width, height, dpr)`，宽高使用物理像素。返回的视口提供投影方法、`zoom`、`viewProjectionMatrix`、`centerWorld` 和 `unitsPerMeter`。省略时使用 L7 的 Web 墨卡托视口。 |
+| `getCanvas` | `() => HTMLCanvasElement \| undefined` | - | 可选，提供可读底图画布用于导出 PNG。 |
+| `destroy` | `() => void` | - | 可选。应用负责销毁自己传入的 provider，L7 不会代为调用。 |
 
-需要道路和地名时，继续看[接入底图服务](/documentation/basemaps/providers/)。设置初始视野、将点位换算成像素，参见[相机与坐标转换](/documentation/basemaps/camera/)。
-
-对应的在线示例见[平面坐标系](/examples/floor-plan/)和[交互式地球](/examples/globe/)。
+相机由应用管理。相机变化时需要通知已订阅的监听器。相机字段见[地图 Map](/documentation/map/#getcamera)。

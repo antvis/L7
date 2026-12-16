@@ -1,0 +1,984 @@
+# 图层配置
+
+查阅点、线、面、标注、瓦片、地形等 L7 图层的 `map.addLayer` 数据输入、样式配置、默认值和示例。
+
+选型见[图层总览](/documentation/layers/#选择图层)，案例沿用[快速开始](/documentation/quickstart/)中的 `map`。
+
+<span id="accessorvalue"></span> 表格中标为 `AccessorValue<T>` 的字段可接受 `T` 类型的常量、常量通道 `{ value: T }`、`({ properties, index }) => value` 函数，或字段通道 `{ field, scale?, fallback? }`。通道不能同时包含 `value` 和 `field`。常量和字段通道的值符合 JSON 格式时可序列化。比例尺选型见[数据驱动样式](/documentation/layers/style/)。
+
+<span id="colorvalue"></span> `ColorValue` 支持两种写法：十六进制字符串 `#rgb`、`#rrggbb`、`#rrggbbaa`（如 `'#1890ff80'`，末两位是不透明度）；或 `[r, g, b, a]` 元组（如 `[0, 0.5, 1, 0.5]`，四个通道都取 `0` 到 `1`）。不支持颜色名称或 `rgb()`、`rgba()` 字符串。
+
+## `point`
+
+将位置绘制为屏幕尺寸固定的圆形、方形或菱形标记。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'point-example',
+  type: 'point',
+  data: {
+    type: 'FeatureCollection',
+    features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [120.151, 30.248] } }],
+  },
+});
+```
+
+**配置** · `PointLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'point'` | - | 必填。选择此图层类型。 |
+| `data` | `DataInput` | - | 必填。`Point` 的 `DataInput`。GeoJSON 点坐标可带第三项高度，地理视图中单位为米，省略时为 0。 |
+| `shape` | `'circle' \| 'square' \| 'diamond'` | `circle` | 标记的形状。 |
+| `radius` | `AccessorValue<number>` | `5` | 半径，CSS 像素。 |
+| `fill` | `AccessorValue<ColorValue>` | `#3873d9` | 填充色。 |
+| `strokeWidth` | `AccessorValue<number>` | `0` | 向内绘制的描边宽度，单位为 CSS 像素。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | 描边颜色。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+| `pickable` | `boolean` | 有图层回调时为 `true`，否则为 `false` | 是否允许拾取要素。 |
+| `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
+| `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
+| `featureId` | `AccessorValue<FeatureId>` | `feature.id`，缺失时用行号 | 用于交互和要素状态的稳定 ID。同一 ID 的要素共享状态。 |
+| `hover` | `FeatureHighlight` | - | 悬停时临时高亮。支持 `fill` / `stroke`，需启用拾取。 |
+| `selection` | `FeatureHighlight` | - | 点击单选要素。支持与 `hover` 相同的颜色字段；已选要素优先应用选中样式。 |
+
+例如，设置 `radius: { field: 'size', fallback: 5 }` 可按 CSS 像素设置点的半径。
+
+[打开点图层示例](/examples/point-major-airports/)。
+
+## `line`
+
+使用实线或虚线绘制道路、边界和路径。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'line-example',
+  type: 'line',
+  data: '/example-data/rivers.geojson',
+  strokeWidth: 2,
+  strokeDasharray: [5, 5],
+});
+```
+
+**配置** · `LineLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'line'` | - | 必填。选择此图层类型。 |
+| `data` | `DataInput` | - | 必填。`LineString` 或 `MultiLineString`。GeoJSON 路径顶点可带第三项高度，地理视图中单位为米，省略时为 0。 |
+| `strokeWidth` | `AccessorValue<number>` | `1` | 线宽，CSS 像素。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | 线色。 |
+| `strokeDasharray` | `AccessorValue<[number, number] \| null>` | 实线 | 支持常量或逐要素设置虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。设为 `null` 或省略时绘制实线。 |
+| `strokeLinecap` | `'butt' \| 'square' \| 'round'` | `butt` | 路径端点的形状。 |
+| `strokeLinejoin` | `'miter' \| 'bevel' \| 'round'` | `miter` | 路径拐角的形状。尖角的延伸长度有限制。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+| `pickable` | `boolean` | 有图层回调时为 `true`，否则为 `false` | 是否允许拾取要素。 |
+| `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
+| `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
+| `featureId` | `AccessorValue<FeatureId>` | `feature.id`，缺失时用行号 | 用于交互和要素状态的稳定 ID。同一 ID 的要素共享状态。 |
+| `hover` | `FeatureHighlight` | - | 悬停时临时高亮。支持 `stroke`，需启用拾取。 |
+| `selection` | `FeatureHighlight` | - | 点击单选要素。支持与 `hover` 相同的颜色字段；已选要素优先应用选中样式。 |
+
+例如，设置 `strokeWidth: { field: 'width', fallback: 1 }` 可按 CSS 像素设置路径线宽。
+
+虚线在同一路径的折点处延续，`MultiLineString` 中的每条路径独立起算。端帽应用于路径端点。拾取虚线时，仅绘制的线段可以命中。
+
+[打开线图层示例](/examples/line-beijing-subway-dash/)。
+
+## `arc`
+
+沿大圆连接地理位置，可将弧线抬离地表。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'arc-example',
+  type: 'arc',
+  arcHeightScale: 0.5,
+  data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
+});
+```
+
+**配置** · `ArcLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'arc'` | - | 必填。选择此图层类型。 |
+| `data` | `DataInput` | - | 必填。`LineString` 或 `MultiLineString`，相邻点通过大圆路径连接。坐标第三项是端点高度，单位为米，省略时为 0。 |
+| `arcHeight` | `number` | `0` | 每对相邻坐标之间的弧线中点相对端点高度基线的抬升量，单位为米。 |
+| `arcHeightScale` | `AccessorValue<number>` | - | 与 deck.gl `getHeight` 的大圆模式一致的相对弧高系数。支持非负数、字段或函数。设置后优先于 `arcHeight`，设为 0 时按两端高度线性过渡。 |
+| `strokeWidth` | `AccessorValue<number>` | `1` | 线宽，CSS 像素。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | 线色。 |
+| `strokeDasharray` | `AccessorValue<[number, number] \| null>` | 实线 | 支持常量或逐要素设置虚线 `[线段长度, 间隔长度]`，单位为 CSS 像素，两个值都须为正有限值。设为 `null` 或省略时绘制实线。 |
+| `strokeLinecap` | `'butt' \| 'square' \| 'round'` | `butt` | 路径端点的形状。 |
+| `strokeLinejoin` | `'miter' \| 'bevel' \| 'round'` | `miter` | 路径拐角的形状。尖角的延伸长度有限制。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+| `pickable` | `boolean` | 有图层回调时为 `true`，否则为 `false` | 是否允许拾取要素。 |
+| `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
+| `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
+| `featureId` | `AccessorValue<FeatureId>` | `feature.id`，缺失时用行号 | 用于交互和要素状态的稳定 ID。同一 ID 的要素共享状态。 |
+| `hover` | `FeatureHighlight` | - | 悬停时临时高亮。支持 `stroke`，需启用拾取。 |
+| `selection` | `FeatureHighlight` | - | 点击单选要素。支持与 `hover` 相同的颜色字段；已选要素优先应用选中样式。 |
+
+例如，设置 `arcHeightScale: { field: 'flowRatio', fallback: 0.5 }` 可按路线强度调整弧线高度。
+
+在 Mercator 中，可倾斜相机查看弧高。在 Globe 中，弧线沿径向抬高。
+
+两端等高时，`arcHeightScale: 1` 的中点抬升量为大圆距离的一半。两种弧高模式都支持 Mercator 和独立 Globe。
+
+[打开弧线图层示例](/examples/arc-pacific/)。
+
+## `polygon`
+
+填充区域，并可添加描边、平铺图案或立体侧壁。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'polygon-example',
+  type: 'polygon',
+  data: '/example-data/countries.geojson',
+  fill: '#65a98d',
+});
+```
+
+**配置** · `PolygonLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'polygon'` | - | 必填。选择此图层类型。 |
+| `data` | `DataInput` | - | 必填。`Polygon` 或 `MultiPolygon`。 |
+| `fill` | `AccessorValue<ColorValue>` | `#1890ff`；使用填充图案时为 `#ffffff` | 设置填充色。使用图案时，用此颜色给图案着色。 |
+| `strokeWidth`、`stroke` | `AccessorValue<number>`、`AccessorValue<ColorValue>` | `0`、`#000000` | 平面多边形及其孔洞的描边宽度和颜色，宽度单位为 CSS 像素。 |
+| `fillPatternUrl`、`fillPatternSize` | `string`、`[number, number]` | 不设置；图片原尺寸 | 平面多边形的图案 URL 与重复尺寸 `[宽, 高]`，单位为 CSS 像素。图案在屏幕空间重复，可通过 `fill` 着色。 |
+| `elevation` | `AccessorValue<number>` | `0` | 顶面高程，单位为米。底面固定在 `Z=0`。 |
+| `extruded` | `boolean` | 设置 `elevation` 时开启 | 显示立体的顶面和侧壁，而不是平面填充。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+| `pickable` | `boolean` | 有图层回调时为 `true`，否则为 `false` | 是否允许拾取要素。 |
+| `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
+| `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
+| `featureId` | `AccessorValue<FeatureId>` | `feature.id`，缺失时用行号 | 用于交互和要素状态的稳定 ID。同一 ID 的要素共享状态。 |
+| `hover` | `FeatureHighlight` | - | 悬停时临时高亮。支持 `fill` / `stroke`，需启用拾取。 |
+| `selection` | `FeatureHighlight` | - | 点击单选要素。支持与 `hover` 相同的颜色字段；已选要素优先应用选中样式。 |
+
+例如，设置 `elevation: { field: 'heightMeters', fallback: 0 }` 可在立体视图中以米设置顶面高程。
+
+挤出面的拾取覆盖顶面和侧墙。Globe 中跨日期变更线的面沿短经度方向连接，孔洞与外环一起展开。
+
+[打开面图层示例](/examples/polygon-extruded-buildings/)。
+
+## `icon`
+
+用单张图片或图集在点位放置图标。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'icon-example',
+  type: 'icon',
+  data: '/example-data/airports.geojson',
+  iconUrl: '/example-data/airport-icon.png',
+});
+```
+
+**配置** · `IconLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'icon'` | - | 必填。选择此图层类型。 |
+| `data` | `DataInput` | - | 必填。`Point`。 |
+| `iconUrl` | `string` | - | 单图标 URL，与 `iconAtlasUrl` 二选一。 |
+| `iconAtlasUrl` | `string` | - | 雪碧图 URL，需配合非空 `iconMapping`。 |
+| `iconMapping` | `Record<string, IconMapping>` | - | 每项含 `x`、`y`、`width`、`height`，可选 `anchorX`、`anchorY`，单位为像素。 |
+| `iconKey` | `AccessorValue<string>` | 图集中的第一个映射键 | 选择映射键。 |
+| `height` | `AccessorValue<number>` | `16` | 图标显示高度，单位为 CSS 像素。 |
+| `tint` | `AccessorValue<ColorValue>` | `#ffffff` | 乘色。 |
+| `anchor` | `AccessorValue<[number, number]>` | 图集锚点或图片中心 | 归一化 `[x, y]` 锚点，从左上角 `[0, 0]` 到右下角 `[1, 1]`。 |
+| `offset` | `AccessorValue<[number, number]>` | `[0, 0]` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正。 |
+| `rotation` | `AccessorValue<number>` | `0` | 围绕锚点顺时针旋转的角度，单位为度。 |
+| `collision` | `boolean` | `false` | 隐藏同图层中相互重叠的图标。 |
+| `collisionGroup` | `string` | - | 与同名组的图标和文字共享避让空间，设置后启用避让。 |
+| `collisionPriority` | `AccessorValue<number>` | `0` | 数值越大越优先。同优先级按图层及数据顺序放置。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+| `pickable` | `boolean` | 有图层回调时为 `true`，否则为 `false` | 是否允许拾取要素。 |
+| `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
+| `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
+
+例如，设置 `height: { field: 'size', fallback: 16 }` 可按 CSS 像素设置图标高度。
+
+[打开图标图层示例](/examples/icon-airport-atlas/)。
+
+## `text`
+
+在点位或路径上绘制文字，可自动避让重叠标注。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'text-example',
+  type: 'text',
+  data: '/example-data/cities.geojson',
+  text: { field: 'name' },
+});
+```
+
+**配置** · `TextLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'text'` | - | 必填。选择此图层类型。 |
+| `data` | `DataInput` | - | 必填。点标注使用 `Point` 或 `MultiPoint`，沿线标注使用 `LineString` 或 `MultiLineString`。 |
+| `placement` | `'point' \| 'line'` | `point` | 在点位放置标注，或沿最长的可见线段放置；空间不足时隐藏标注。 |
+| `text` | `AccessorValue<string>` | - | 必填，返回标签字符串。 |
+| `fontSize` | `AccessorValue<number>` | `14` | 字号，单位为 CSS 像素。 |
+| `fontFamily` | `string` | `sans-serif` | 字体族。 |
+| `fontWeight` | `string` | `normal` | 字重。 |
+| `fill` | `AccessorValue<ColorValue>` | `#333333` | 文字颜色。 |
+| `haloColor` | `ColorValue` | 透明 | 描边颜色。 |
+| `anchor` | `AccessorValue<[number, number]>` | `[0.5, 0.5]` | 归一化 `[x, y]` 锚点。`[0, 0]` 将文字左上角对齐到点位。 |
+| `offset` | `AccessorValue<[number, number]>` | `[0, 0]` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正。 |
+| `collision` | `boolean` | `false` | 同一图层内隐藏相互重叠的文字。 |
+| `wrapWidth`、`lineHeight` | `number` | 不自动换行；基线间距为 `1.2 × fontSize` | 点标注的换行宽度、行基线间距，均以 CSS 像素为单位。点标注保留换行符。 |
+| `anchorCandidates` | `readonly [number, number][]` | - | 点标注的其他归一化锚点，主锚点发生碰撞时按顺序尝试。设置后启用避让。 |
+| `collisionGroup` | `string` | - | 与同名组的图标和文字共享避让空间，设置后启用避让。 |
+| `collisionPriority` | `AccessorValue<number>` | `0` | 开启避让时优先保留数值较大的文字。同优先级按数据顺序。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+| `pickable` | `boolean` | 有图层回调时为 `true`，否则为 `false` | 是否允许拾取要素。 |
+| `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
+| `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
+
+例如，设置 `text: { field: 'name', fallback: '' }` 可用要素名称作为标注文字。
+
+同一避让组内具有相同 GeoJSON 要素 ID 和点坐标的符号会一起参与放置，使用组内这些符号的最高优先级。参见[机场图标与代码](/examples/icon-text-airports/)。
+
+沿线模式将文字作为单行放在路径中央。锚点的纵向值决定基线与路径的对齐方式，偏移按路径的局部方向计算。
+
+[打开文字图层示例](/examples/text-capital-labels/)。
+
+## `mask`
+
+按区域裁剪指定的 L7 图层，或压暗区域外的画面。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'mask-example',
+  type: 'mask',
+  data: '/example-data/countries.geojson',
+});
+```
+
+**配置** · `MaskLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'mask'` | - | 必填。选择此图层类型。 |
+| `data` | `DataInput` | - | 必填。`Polygon` 或 `MultiPolygon`。 |
+| `targetLayerIds` | `string[]` | - | 要裁剪的图层 ID 数组。省略时在区域外绘制暗幕。同一目标匹配多个可见遮罩时，只用 `zIndex` 最小的一个；同值时取先添加的遮罩。遮罩不会叠加。 |
+| `clipMode` | `'inside' \| 'outside'` | `inside` | 指定保留遮罩的哪一侧。 |
+| `overlayColor` | `ColorValue` | `#00000080` | 暗幕颜色。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+
+[打开遮罩图层示例](/examples/mask-spotlight/)。
+
+## `heatmap`
+
+用连续色带呈现点数据的相对密度。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'heatmap-example',
+  type: 'heatmap',
+  data: '/example-data/cities.geojson',
+  radiusPixels: 25,
+});
+```
+
+**配置** · `HeatmapLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'heatmap'` | - | 必填。选择此图层类型。 |
+| `data` | `DataInput` | - | 必填。`Point`。 |
+| `radiusPixels` | `number` | `30` | 热力点半径，单位为 CSS 像素。 |
+| `intensity` | `number` | `0.05` | 密度强度。密集区域颜色过早饱和时可调低。 |
+| `weight` | `AccessorValue<number>` | `1` | 点权重。 |
+| `colorRamp` | `ColorValue[]` | 透明 → 蓝 → 青 → 绿 → 黄 → 红 | 由低到高的颜色数组。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+
+例如，设置 `weight: { field: 'visits', fallback: 1 }` 可让访问量高的位置对热度贡献更多。
+
+[打开热力图层示例](/examples/heatmap-quake-weight/)。
+
+## `grid`
+
+将点归入方形网格，按数量或权重着色。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'grid-example',
+  type: 'grid',
+  data: '/example-data/cities.geojson',
+  cellSizeMeters: 100000,
+});
+```
+
+**配置** · `GridLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'grid'` | - | 必填。选择此图层类型。 |
+| `data` | `DataInput` | - | 必填。`Point`。 |
+| `cellSizeMeters` | `number` | `50000` | 墨卡托米制边长。分析城市数据时可从 `1000` 米试起。 |
+| `weight` | `AccessorValue<number>` | `1` | 原始点权重。 |
+| `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 按单元格 `count`、`weightSum` 取色。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+| `pickable` | `boolean` | 有图层回调时为 `true`，否则为 `false` | 是否允许拾取要素。 |
+| `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
+| `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
+
+`weight` 读取原始点属性；`fill` 和拾取读取聚合后的 `count`（点数）和 `weightSum`（权重和）。例如，按每个网格内的城市人口总数分档着色：
+
+```typescript
+await map.updateLayer('grid-example', {
+  weight: { field: 'population', fallback: 0 },
+  fill: {
+    field: 'weightSum',
+    scale: { type: 'threshold', domain: [100000, 1000000], range: ['#deebf7', '#6baed6', '#08519c'] },
+  },
+});
+```
+
+[打开方格聚合图层示例](/examples/grid-ports/)。
+
+## `hexagon`
+
+将点归入固定大小的六边形网格，对聚合后的单元着色。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'hexagon-example',
+  type: 'hexagon',
+  data: '/example-data/cities.geojson',
+  radiusMeters: 100000,
+});
+```
+
+**配置** · `HexagonLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'hexagon'` | - | 必填。选择此图层类型。 |
+| `data` | `DataInput` | - | 必填。`Point`。 |
+| `radiusMeters` | `number` | `50000` | 墨卡托米制外接圆半径。分析城市数据时可从 `1000` 米试起。 |
+| `weight` | `AccessorValue<number>` | `1` | 原始点权重。 |
+| `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 按单元格 `count`、`weightSum` 取色。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+| `pickable` | `boolean` | 有图层回调时为 `true`，否则为 `false` | 是否允许拾取要素。 |
+| `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
+| `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
+
+例如，设置 `weight: { field: 'visits', fallback: 1 }` 可在聚合输入点时计入访问次数。
+
+[打开六边形聚合图层示例](/examples/hexbin-earthquakes/)。
+
+## `cluster`
+
+在低缩放级别聚合相邻点，放大后逐步显示单个点。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'cluster-example',
+  type: 'cluster',
+  data: '/example-data/cities.geojson',
+  clusterRadiusPixels: 50,
+});
+```
+
+**配置** · `ClusterLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'cluster'` | - | 必填。选择此图层类型。 |
+| `data` | `DataInput` | - | 必填。`Point`。 |
+| `clusterRadiusPixels` | `number` | `40` | 基于 512 像素瓦片网格。 |
+| `minPoints` | `number` | `2` | 构成一个簇的最少点数。 |
+| `maxClusterZoom` | `number` | `16` | 聚类的最高级别。继续放大时沿用该级别的聚类结果。 |
+| `radius` | `AccessorValue<number>` | `5` | 点半径，单位为 CSS 像素。可读取 `isCluster` 和 `pointCount`。 |
+| `fill` | `AccessorValue<ColorValue>` | `#3873d9` | 填充颜色，可读取 `isCluster` 和 `pointCount`。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+| `pickable` | `boolean` | 有图层回调时为 `true`，否则为 `false` | 是否允许拾取要素。 |
+| `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
+| `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
+
+簇的 `isCluster` 为 `true`，`pointCount` 是簇内原始点的数量；未聚合的点保留原始属性。例如，用 `radius: { field: 'pointCount', fallback: 5 }` 按点数调整簇的半径。
+
+[打开点聚合图层示例](/examples/cluster-airports/)。
+
+## `bitmap`
+
+将单张图片放入地图范围，或通过四个角点对齐。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'bitmap-example',
+  type: 'bitmap',
+  image: '/example-data/alps-relief.png',
+  bounds: [6.6796875, 45.583289756, 7.03125, 46.073230625],
+});
+```
+
+**配置** · `BitmapLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'bitmap'` | - | 必填。选择此图层类型。 |
+| `image` | `string` | - | 必填。图片 URL 或 data URL。 |
+| `bounds` | `BitmapBounds` | - | 必填。`[西, 南, 东, 北]` 或具名四角 `topLeft`、`topRight`、`bottomRight`、`bottomLeft`。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+
+[打开位图图层示例](/examples/bitmap-georeference/)。
+
+## `raster-tile`
+
+将 XYZ 栅格影像作为 L7 图层叠加到地图上。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'raster-tile-example',
+  type: 'raster-tile',
+  data: '/tiles/{z}/{x}/{y}.png',
+});
+```
+
+**配置** · `RasterTileLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'raster-tile'` | - | 必填。选择此图层类型。 |
+| `data` | `string \| string[] \| TileLoader<RasterTileImage>` | - | 必填。含 `{z}`、`{x}`、`{y}` 的 XYZ URL 模板或多模板数组。也可传入返回 `HTMLImageElement \| ImageBitmap \| null` 的加载函数。 |
+| `minTileZoom` | `number` | `0` | 最低瓦片级别。低于此级别时不加载。 |
+| `maxTileZoom` | `number` | `20` | 最高瓦片级别。地图继续放大时可显示该级别的瓦片。 |
+| `maxCacheSize` | `number` | `128` | 缓存瓦片数。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+
+自定义栅格瓦片加载函数可以请求并解码图片。将取消信号传给 `fetch()`，瓦片缺失时返回 `null`，L7 会尝试使用已加载的父瓦片。
+
+```typescript
+await map.addLayer({
+  id: 'custom-raster',
+  type: 'raster-tile',
+  async data({ z, x, y }, signal) {
+    const response = await fetch(`/tiles/${z}/${x}/${y}.png`, { signal });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(response.statusText);
+    return createImageBitmap(await response.blob());
+  },
+});
+```
+
+[打开栅格瓦片图层示例](/examples/raster-tile-overzoom/)。
+
+## `mvt`
+
+绘制并拾取 PBF 瓦片中的点、线和面。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'mvt-example',
+  type: 'mvt',
+  data: '/tiles/{z}/{x}/{y}.pbf',
+  sourceLayer: 'roads',
+  lineStroke: '#45748b',
+});
+```
+
+**配置** · `MvtLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'mvt'` | - | 必填。选择此图层类型。 |
+| `data` | `string \| TileLoader<ArrayBuffer \| Uint8Array>` | - | 必填。XYZ PBF URL 模板。也可传入返回 `ArrayBuffer \| Uint8Array \| null` 的加载函数。 |
+| `sourceLayer` | `string \| string[]` | 全部源图层 | 要渲染的一个或多个源图层名称。 |
+| `promoteId` | `string \| Record<string, string>` | 瓦片要素 ID | 稳定 ID 属性字段，或从源图层名到字段名的映射。 |
+| `minTileZoom` | `number` | `0` | 最低瓦片级别。 |
+| `maxTileZoom` | `number` | `20` | 最高瓦片级别。 |
+| `maxCacheSize` | `number` | `64` | 缓存瓦片数。 |
+| `pointRadius` | `AccessorValue<number>` | `3` | 点半径，单位为 CSS 像素。 |
+| `pointFill` | `AccessorValue<ColorValue>` | `#3873d9` | 点颜色。 |
+| `lineStrokeWidth` | `AccessorValue<number>` | `1` | 线宽，单位为 CSS 像素。 |
+| `lineStroke` | `AccessorValue<ColorValue>` | `#667788` | 线色。 |
+| `polygonFill` | `AccessorValue<ColorValue>` | `#6f8faf` | 面填充色。 |
+| `polygonStroke`、`polygonStrokeWidth` | `AccessorValue<ColorValue>`、`AccessorValue<number>` | `#000000`、`0` | 面描边颜色与 CSS 像素宽度。配置宽度后绘制描边。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+| `pickable` | `boolean` | 有图层回调时为 `true`，否则为 `false` | 是否允许拾取要素。 |
+| `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
+| `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
+| `hover` | `FeatureHighlight` | - | 悬停时临时高亮。支持 `fill` / `stroke`，需启用拾取。 |
+| `selection` | `FeatureHighlight` | - | 点击单选要素。支持与 `hover` 相同的颜色字段；已选要素优先应用选中样式。 |
+
+例如，设置 `pointRadius: { field: 'radius', fallback: 3 }` 可用瓦片要素属性设置点符号半径。
+
+用 `PickInfo.featureId` 更新 MVT 要素状态。ID 由源图层名和原始 ID 组成，缺少稳定 ID 的要素仍可拾取。
+
+通过 `map.addLayer()` 传入自定义瓦片加载函数时，L7 会提供标准 XYZ 坐标和 `AbortSignal`。将信号传给网络请求。返回 `null` 表示瓦片缺失，L7 会缓存该结果，栅格瓦片会尝试使用已加载的父瓦片。通过 JSON `LayerSpec` 配置图层时，`data` 使用 URL 模板。
+
+```typescript
+await map.addLayer({
+  id: 'roads',
+  type: 'mvt',
+  async data({ z, x, y }, signal) {
+    const response = await fetch(`/tiles?z=${z}&x=${x}&y=${y}`, { signal });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(response.statusText);
+    return response.arrayBuffer();
+  },
+});
+```
+
+[打开 MVT 矢量瓦片图层示例](/examples/mvt-source-layers/)。
+
+## `cog`
+
+绘制云优化 GeoTIFF 或内存栅格，支持波段运算与像元查询。
+
+**最简案例**
+
+把示例 TIFF 放到下面的地址。传入 URL 时需要注册可选 COG 加载器；传入内存数据时不需要。
+
+```typescript
+import '@antv/l7/loaders/cog';
+
+await map.addLayer({
+  id: 'cog-example',
+  type: 'cog',
+  data: '/example-data/alps-relief.tif',
+});
+map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
+```
+
+**配置** · `CogLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'cog'` | - | 必填。选择此图层类型。 |
+| `data` | `string \| CogImageData \| CogRasterData` | - | 必填。WGS84 COG URL、`CogImageData` 或 `CogRasterData`。内存格式都带 `bounds`、`width`、`height`，分别提供 RGBA 字节 `pixels` 或 `bands`。 |
+| `maxSize` | `number` | `2048` | 解码 COG URL 时对影像长边的限制，单位为像素。 |
+| `bounds` | `CogImageData['bounds']` | 数据原始范围 | 覆盖显示范围，顺序为 `[西, 南, 东, 北]`。 |
+| `analysis` | `RasterAnalysis` | 内存波段数据默认取首个波段 | 对 COG URL 或原始波段执行运算。RGBA 图像不支持波段运算。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+
+`operation` 为 `band` 时传一个从 0 开始的波段索引；`add`、`subtract`、`multiply`、`divide`、`normalizedDifference` 按运算顺序传两个。`domain: [min, max]` 控制灰度映射，要求 `min < max`，归一化差值默认用 `[-1, 1]`，其他运算默认用 `[0, 255]`。无效像元以透明色绘制。
+
+### `queryPixel`
+
+`layer.queryPixel(coordinates: [number, number]): CogPixel | null`
+
+用地图坐标查解码后的像元。返回从 0 开始的 `column`、`row` 和字节 `rgba`。开启分析时还返回原始 `bands` 与运算结果 `value`。范围外返回 `null`。无效像元的 `value` 为 `null`。
+
+```typescript
+const raster = await map.addLayer({
+  id: 'ndvi',
+  type: 'cog',
+  data: '/example-data/landsat-8-vegetation.tif',
+  analysis: { operation: 'normalizedDifference', bands: [2, 1] },
+});
+console.log(raster.queryPixel([130.565, 47.004])?.value);
+```
+
+[打开 COG 图层示例](/examples/raster-ndvi/)。
+
+## `column`
+
+在点位绘制方形底面的三维柱体。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'column-example',
+  type: 'column',
+  data: '/example-data/cities.geojson',
+  elevation: 5000,
+  radius: 2500,
+});
+```
+
+**配置** · `ColumnLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'column'` | - | 必填。选择此图层类型。 |
+| `data` | `DataInput` | - | 必填。`Point`。 |
+| `elevation` | `AccessorValue<number>` | `100` | 方柱顶面高程，单位为米。底面固定在 `Z=0`。 |
+| `radius` | `AccessorValue<number>` | `50` | 方形底面从中心到边的距离，单位为米。 |
+| `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 填充色。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+| `pickable` | `boolean` | 有图层回调时为 `true`，否则为 `false` | 是否允许拾取要素。 |
+| `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
+| `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
+
+例如，设置 `elevation: { field: 'heightMeters', fallback: 100 }` 可按米设置柱体高程。
+
+[打开柱体图层示例](/examples/column-earthquake-depth/)。
+
+## `terrain`
+
+用单个高程网格或 DEM 文件绘制带纹理或纯色的地形表面。
+
+**最简案例**
+
+先安装 `geotiff`，并将示例[高程文件](/example-data/alps-dem.tif)和[贴图](/example-data/alps-relief.png)放到下面的地址。`fitBounds` 会把快速开始的西湖视角移到阿尔卑斯山。
+
+```typescript
+import '@antv/l7/loaders/cog';
+
+await map.addLayer({
+  id: 'terrain-example',
+  type: 'terrain',
+  data: '/example-data/alps-dem.tif',
+  image: '/example-data/alps-relief.png',
+});
+map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
+```
+
+**配置** · `TerrainLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'terrain'` | - | 必填。选择此图层类型。 |
+| `data` | `string \| TerrainData` | - | 必填。WGS84 DEM COG URL 或含 `bounds`、`width`、`height`、米制 `elevations` 的 `TerrainData`。 |
+| `elevationScale` | `number` | `1` | 高程倍率。 |
+| `maxSize` | `number` | `128` | COG 长边采样上限，单位为像素。 |
+| `image` | `string \| TerrainImageData` | - | 贴图 URL 或含 `width`、`height`、RGBA `pixels` 的 `TerrainImageData`。 |
+| `fill` | `ColorValue` | `#6c9f5d` | 无贴图时的颜色。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+
+[打开地形图层示例](/examples/terrain-relief-texture/)。
+
+## `terrain-tile`
+
+在内置墨卡托或地球视图中，按需加载 Terrarium XYZ 高程瓦片并生成地形网格。
+
+**最简案例**
+
+把 URL 换成浏览器可访问的 Terrarium 瓦片服务。倾斜视角可观察高低起伏。
+
+```typescript
+const terrain = await map.addLayer({
+  id: 'terrain-example',
+  type: 'terrain-tile',
+  data: '/tiles/terrarium/{z}/{x}/{y}.png',
+});
+map.setPitch(45);
+```
+
+**配置** · `TerrainTileLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'terrain-tile'` | - | 必填。选择此图层类型。 |
+| `data` | `string` | - | 必填。含 `{z}`、`{x}`、`{y}` 的 Terrarium PNG URL 模板。 |
+| `image` | `string` | - | 可选。同一 XYZ 网格的影像 URL 模板。 |
+| `maxTileZoom` | `number` | `15` | 两个数据源共同支持的最高瓦片层级。 |
+| `elevationScale` | `number` | `1` | 高程倍率。 |
+| `fill` | `ColorValue` | `#6c9f5d` | 无影像时的颜色。 |
+| `depthWrite` | `boolean` | `true` | 设为 `false` 时，后绘制的图层可叠加在地形上。 |
+| `centerOnTerrain` | `boolean` | `false` | 开启后用相机中心处已绘制地形的高程作为垂直基准。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+
+### `setElevationScale`
+
+`terrain.setElevationScale(scale: number): void` 原地调整高程倍率。设为 `0` 时保留平面影像。
+
+### `queryElevation`
+
+`terrain.queryElevation(coordinates: [number, number]): number | null` 用 `[经度, 纬度]` 查询已绘制网格的原始高程（米）。它不应用高程倍率或垂直基准，也不会发起瓦片请求。对应地形尚未绘制时返回 `null`。
+
+### `projectOnTerrain`
+
+`terrain.projectOnTerrain(coordinates: [number, number], offset?: number): [number, number] | null` 将渲染地表上的锚点投影成相对地图容器的 CSS 像素。可选高度偏移 `offset` 以米计，默认为 `0`。方法会计入渲染时的高程倍率，对应瓦片未绘制时返回 `null`。
+
+[打开地形瓦片图层示例](/examples/hangzhou-terrain-route/)。
+
+## `model`
+
+将 glTF、GLB 或内存中的三维模型放置在地图位置上。
+
+**最简案例**
+
+```typescript
+import '@antv/l7/loaders/model';
+
+await map.addLayer({
+  id: 'model-example',
+  type: 'model',
+  data: '/example-data/airplane.glb',
+  coordinates: [120.148, 30.249],
+});
+```
+
+**配置** · `ModelLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'model'` | - | 必填。选择此图层类型。 |
+| `data` | `string \| ModelData` | - | 必填。glTF 或 GLB URL，或含 `primitives` 的 `ModelData`。每个网格含 `positions`，可选 `indices`、`color`。 |
+| `coordinates` | `[number, number] \| [number, number, number]` | - | 必填。`[经度, 纬度, 高度?]`，高度为米。 |
+| `scale` | `number \| [number, number, number]` | `1` | 每个模型单位对应的米数，可统一设置或按 XYZ 轴分别设置。 |
+| `rotation` | `[number, number, number]` | `[0, 0, 0]` | 模型 XYZ 轴的旋转度数。 |
+| `tint` | `ColorValue` | `#ffffff` | 乘色。 |
+| `animation` | `string` | - | 按名称循环播放 glTF 动画。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+| `pickable` | `boolean` | 有图层回调时为 `true`，否则为 `false` | 是否允许拾取要素。 |
+| `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
+| `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
+
+[打开模型图层示例](/examples/model-animated-ant/)。
+
+## `point-cloud`
+
+按地图锚点绘制局部 XYZ 采样点，支持逐点着色和按距离调整细节。
+
+**最简案例**
+
+```typescript
+import '@antv/l7/loaders/point-cloud';
+
+await map.addLayer({
+  id: 'point-cloud-example',
+  type: 'point-cloud',
+  data: '/example-data/alps-cloud.ply',
+  coordinates: [6.855, 45.828],
+});
+```
+
+**配置** · `PointCloudLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'point-cloud'` | - | 必填。选择此图层类型。 |
+| `data` | `PointCloudData \| string` | - | 必填。PLY、LAS、LAZ URL 或 `PointCloudData`。内存 `positions` 是东、北、上三轴米制坐标，`colors` 是可选的逐点 RGB 或 RGBA 字节。 |
+| `coordinates` | `[number, number] \| [number, number, number]` | - | 必填。局部原点对应的地图位置 `[经度, 纬度, 高度?]`。从文件 URL 加载时，原点的 XY 取文件包围盒中心，Z 取最低值。直接传入内存点云时不重新计算原点。 |
+| `pointDiameter` | `number` | `2` | 点直径，单位为 CSS 像素。 |
+| `fill` | `ColorValue` | `#61dafb` | 无逐点颜色时使用。 |
+| `lod` | `boolean` | `false` | 随视距减少绘制点数。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+| `pickable` | `boolean` | 有图层回调时为 `true`，否则为 `false` | 是否允许拾取要素。 |
+| `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
+| `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
+
+[打开点云图层示例](/examples/point-cloud-ply/)。
+
+## `trips`
+
+沿带时间戳的路径播放拖尾，也可停在指定时刻。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'trips-example',
+  type: 'trips',
+  data: {
+    type: 'FeatureCollection',
+    features: [{
+      type: 'Feature',
+      geometry: { type: 'LineString', coordinates: [[120.12, 30.24], [120.15, 30.25], [120.17, 30.26]] },
+      properties: { timestamps: [0, 10, 25] },
+    }],
+  },
+  trailDuration: 8,
+  speed: 2,
+});
+```
+
+**配置** · `TripsLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'trips'` | - | 必填。选择此图层类型。 |
+| `data` | `DataInput` | - | 必填。`LineString`。 |
+| `timestamps` | `AccessorValue<number[]>` | `properties.timestamps` | 递增的时间戳数组，每个坐标对应一个值。多条轨迹同步播放时，可减去同一个起始时间转成相对时间。 |
+| `strokeWidth` | `AccessorValue<number>` | `2` | 轨迹线宽，单位为 CSS 像素。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#47a3ff` | 线色。 |
+| `trailDuration` | `number` | 总时长的 20% | 尾迹长度，与时间戳同单位。 |
+| `speed` | `number` | `1` | 每秒推进的时间单位。 |
+| `currentTime` | `number` | 循环播放 | 固定在指定时间，省略时循环播放。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+| `pickable` | `boolean` | 有图层回调时为 `true`，否则为 `false` | 是否允许拾取要素。 |
+| `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
+| `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
+
+案例以秒为单位，每秒推进 2 秒，保留 8 秒尾迹。用 `await map.updateLayer('trips-example', { currentTime: 10 })` 跳到指定时刻，传入 `{ currentTime: undefined }` 恢复循环。只想显示完整静态路线时，用[线图层](#line)。
+
+[打开轨迹图层示例](/examples/trips-scrubber/)。
+
+## `wind`
+
+沿网格风场移动粒子，以动画呈现风速和风向。
+
+**最简案例**
+
+```typescript
+await map.addLayer({
+  id: 'wind-example',
+  type: 'wind',
+  data: '/example-data/wind-pacific.geojson',
+  particleCount: 800,
+});
+```
+
+**配置** · `WindLayerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
+| `type` | `'wind'` | - | 必填。选择此图层类型。 |
+| `data` | `DataInput` | - | 必填。经纬度网格 `Point` 样本。 |
+| `u` | `AccessorValue<number>` | `properties.u` | 东向风速，单位 m/s。 |
+| `v` | `AccessorValue<number>` | `properties.v` | 北向风速，单位 m/s。 |
+| `strokeWidth` | `AccessorValue<number>` | `2` | 粒子宽度，单位为 CSS 像素。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#47a3ff` | 粒子颜色。 |
+| `speedFactor` | `number` | `10000` | 模拟时间倍率，只改变粒子的运动速度，输入风速仍用 m/s。 |
+| `trailLengthPixels` | `number` | `12` | 粒子尾迹长度，单位为 CSS 像素。 |
+| `particleCount` | `number` | `1200` | 粒子数量。 |
+| `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
+| `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
+| `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
+| `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
+| `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
+
+例如，设置 `u: { field: 'eastward', fallback: 0 }` 可从指定字段读取东向风速，单位为米每秒。
+
+风场至少需要两条不同经度、两条不同纬度，以及一个四角都有样本的网格单元。设备性能有限时，可先用较少粒子。
+
+[打开风场图层示例](/examples/wind-pacific/)。

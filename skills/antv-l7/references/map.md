@@ -9,7 +9,7 @@
 | Render global routes or distributions on a sphere | `{ type: 'globe', center: [lng, lat], zoom }`. Check that the layer supports the projection. |
 | Use a third-party basemap | `(container) => sdkMap` or an async factory returning the SDK map. For an already mounted SDK map, use `new Map({ map: existingMap })` and L7 obtains its container. |
 
-Set `wrapLongitude: false` on `none` for a fixed world extent. Split cross-dateline geometries when using that option. [Built-in views](https://l7.antv.vision/documentation/basemaps/)
+Set `wrapLongitude: false` on `none` for a fixed world extent. Split cross-dateline geometries when using that option. [Basemap configuration](https://l7.antv.vision/documentation/basemaps/configuration/)
 
 ## View and basemap compatibility
 
@@ -52,7 +52,7 @@ map.fitBounds([[2, 44], [16, 52]], { padding: 24 });
 - **Tencent Maps** uses `new TMap.Map(container, { center: new TMap.LatLng(lat, lng), zoom })`. Use GCJ-02 for overlays. L7 zoom is SDK zoom minus 1. [West Lake example](https://l7.antv.vision/examples/tencent-basic/)
 - **Google Maps** uses `new google.maps.Map(container, { center: { lat, lng }, zoom })`. Match the basemap's coordinates. L7 zoom is SDK zoom minus 1. [Golden Gate example](https://l7.antv.vision/examples/google-maps-basic/)
 
-The application manages SDK credentials, attribution, and lifecycle. Access the SDK instance via `map.instance` after `await map.ready` if needed. When removing both maps, call `map.destroy()` first, then the SDK's teardown method. [Basemap providers](https://l7.antv.vision/documentation/basemaps/providers/)
+The application manages SDK credentials, attribution, and lifecycle. Access the SDK instance via `map.instance` after `await map.ready` if needed. When removing both maps, call `map.destroy()` first, then the SDK's teardown method. [Basemap providers](https://l7.antv.vision/documentation/basemaps/)
 
 ### Use AMap in a standalone page
 
@@ -140,4 +140,4 @@ Keep the map and its layers mounted. L7 preserves camera settings subject to the
 - Use `map.setCenter([lng, lat])` or `map.setCamera({ longitude, latitude, zoom, bearing, pitch })`. Pass `[[west, south], [east, north]]` and optional CSS-pixel `{ padding }` to `map.fitBounds`. In `simple`, use the corresponding XY pairs.
 - `map.project()` and `map.unproject()` use CSS pixels relative to the container. Handle `null`, for example when projecting a point behind the globe or unprojecting a pixel outside it.
 - In React or Vue, initialize in a mounted effect or lifecycle hook, reuse the map while data changes, and clean up on unmount. Guard async work against unmount or effect restart, including React Strict Mode. [React and Vue examples](https://l7.antv.vision/documentation/frameworks/)
-- `await map.exportImage()` returns a PNG `Blob` for a built-in view or a basemap with a readable canvas. Wait for tiles to load and enable `preserveDrawingBuffer` for Mapbox GL. [Map API](https://l7.antv.vision/api/map/)
+- `await map.exportImage()` returns a PNG `Blob` for a built-in view or a basemap with a readable canvas. Wait for tiles to load and enable `preserveDrawingBuffer` for Mapbox GL. [Map API](https://l7.antv.vision/documentation/map/)
