@@ -10,7 +10,6 @@ Use `Map` to add, update, remove, and pick layers. The examples use `map` and th
 | [`getLayer`](#getlayer) | Looks up a layer by ID |
 | [`updateLayer`](#updatelayer) | Updates layer configuration |
 | [`setData`](#setdata) | Replaces layer data |
-| [`addFeatureInteraction`](#addfeatureinteraction) | Bind a hover tooltip or single selection |
 | [`setFeatureStates`](#setfeaturestates) | Overrides feature color or visibility in a batch |
 | [`removeLayer`](#removelayer) | Removes a layer |
 | [`pick`](#pick) | Picks a feature at a canvas pixel |
@@ -55,11 +54,9 @@ Replaces `data` on a configuration-based layer and returns the updated layer. Th
 await map.setData('places', '/example-data/cities.geojson');
 ```
 
-### `addFeatureInteraction`
+### `hover` and `selection`
 
-`map.addFeatureInteraction(id: string, options: FeatureInteractionOptions): () => void`
-
-Bind any combination of hover tooltips, hover styling, and single selection to an existing pickable layer. `tooltip` accepts a property name or a callback returning plain text. `hover` and `selection` accept `fill` and `stroke` and require layer highlight support and a picked feature ID. Selection styling takes precedence on the same feature. Leaving a feature clears hover styling while preserving styles and visibility set through `setFeatureStates()`. Call the returned function to clear highlights and remove the tooltip. Replacing or removing the layer disposes of the binding.
+Configure `hover` for temporary styling or `selection` for single selection in `addLayer()` or `updateLayer()`. Both accept `{ fill?, stroke? }` on pickable `point`, `polygon`, `line`, `arc`, and `mvt` layers with feature IDs. They support the same color channels as `setFeatureStates()`. On the same feature, the selection style takes precedence. Highlights do not overwrite overrides set through `setFeatureStates()`. For text hints, use the map's `tooltip` option.
 
 ### `setFeatureStates`
 

@@ -5,20 +5,23 @@ import {
   type LayerContext,
   type LayerDisplayOptions,
   type LayerUpdate,
+  type PickInfo,
 } from '../layer';
 import { isLayer } from '../utils';
+import { FeatureInteraction } from './feature-interaction';
 
 interface LayerEntry {
   layer: Layer;
   config?: LayerConfig;
   display: LayerDisplayOptions;
+  interaction?: FeatureInteraction;
 }
 
 interface LayerManagerOptions {
   ready(): Promise<void>;
   context(): LayerContext;
   invalidate(): void;
-  beforeDestroy?(layer: Layer, replacement?: Layer): void;
+  beforeDestroy?(layer: Layer): void;
 }
 
 /** 管理图层构建事务、顺序和资源所有权。 */
@@ -54,7 +57,10 @@ export class LayerManager {
       }
       const config = custom ? undefined : { ...layerOrConfig };
       const { zIndex, minVisibleZoom, maxVisibleZoom } = { ...config, ...display };
-      this.entries.push({ layer, config, display: { zIndex, minVisibleZoom, maxVisibleZoom } });
+      this.entries.push({
+        layer, config, display: { zIndex, minVisibleZoom, maxVisibleZoom },
+        interaction: this.createInteraction(layer, config),
+      });
       this.options.invalidate();
       return layer;
     });
@@ -62,6 +68,18 @@ export class LayerManager {
 
   get(id: string): Layer | undefined {
     return this.entries.find(({ layer }) => layer.id === id)?.layer;
+  }
+
+  getInteraction(layer: Layer): FeatureInteraction | undefined {
+    return this.entries.find((entry) => entry.layer === layer)?.interaction;
+  }
+
+  hasHoverStyles(): boolean {
+    return this.entries.some(({ interaction }) => interaction?.hasHoverStyle);
+  }
+
+  selectFeature(info: PickInfo | null): void {
+    for (const { interaction } of this.entries) interaction?.click(info);
   }
 
   update(id: string, patch: LayerUpdate): Promise<Layer> {
@@ -91,11 +109,13 @@ export class LayerManager {
         throw new Error('[l7] Map 已销毁，不能更新图层');
       }
       await this.build(layer);
+      const interaction = this.createInteraction(layer, config);
       try {
-        if (!this.destroyed && this.entries.includes(entry)) this.options.beforeDestroy?.(previous, layer);
+        if (!this.destroyed && this.entries.includes(entry)) this.options.beforeDestroy?.(previous);
         if (this.destroyed || !this.entries.includes(entry)) {
           throw new Error('[l7] 图层更新完成前已被移除');
         }
+        interaction?.restoreSelection(entry.interaction);
       } catch (error) {
         layer.destroy();
         throw error;
@@ -104,6 +124,7 @@ export class LayerManager {
       entry.layer = layer;
       entry.config = config;
       entry.display = { zIndex, minVisibleZoom, maxVisibleZoom };
+      entry.interaction = interaction;
       previous.destroy();
       this.options.invalidate();
       return layer;
@@ -136,6 +157,13 @@ export class LayerManager {
     this.buildController = null;
     for (const { layer } of this.entries) layer.destroy();
     this.entries.length = 0;
+  }
+
+  private createInteraction(layer: Layer, config?: LayerConfig): FeatureInteraction | undefined {
+    if (!layer.pickable || !layer.setFeatureHighlights || !config) return;
+    const hover = 'hover' in config ? config.hover : undefined;
+    const selection = 'selection' in config ? config.selection : undefined;
+    if (hover || selection) return new FeatureInteraction(layer, hover, selection);
   }
 
   private enqueue<T>(task: () => Promise<T>): Promise<T> {
