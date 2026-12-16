@@ -8,6 +8,7 @@ export type {
   FeatureState,
   FeatureHighlight,
   FeatureStyleOptions,
+  GlowStyle,
   CommonLayerOptions,
 } from './layer';
 export type { PointOptions } from './point';
@@ -21,7 +22,7 @@ export type { HexagonOptions } from './hexagon';
 export type { ClusterOptions } from './cluster';
 export type { BitmapOptions } from './bitmap';
 export type { IconMapping, IconOptions } from './icon';
-export type { TextOptions } from './text';
+export type { TextOptions, TextBackgroundStyle } from './text';
 export type { MaskOptions } from './mask';
 export type { RasterTileOptions } from './raster-tile';
 export type { MvtOptions } from './mvt';

@@ -158,10 +158,12 @@ export class HeatmapLayer implements Layer {
 
     // pass 2：色带着色（主 pass）
     const colorize = this.colorizeModel!;
+    const globe = vp instanceof GlobeViewport ? vp : undefined;
+    const [centerX, centerY] = globe?.centerPixel ?? [0, 0];
     (colorize as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
       u_opacity: this.opacity,
-      u_viewport: [vp.width, vp.height],
-      u_globe_radius: vp instanceof GlobeViewport ? vp.radius : 0,
+      u_globe_radius: globe?.radius ?? 0,
+      u_globe_center: [centerX, vp.height - centerY],
     };
     colorize.draw(renderPass);
   }

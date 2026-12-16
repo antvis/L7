@@ -117,6 +117,40 @@ await map.ready;
 
 用 [`map.setProjection`](/documentation/map/#setprojection) 切换到墨卡托投影，已有图层会保留。需要动画时用 [`map.flyTo`](/documentation/map/#flyto)。对球体背面的点调用 [`map.project`](/documentation/map/#project) 会返回 `null`。参见[交互地球示例](/examples/globe/)。
 
+### 地球大气光环
+
+内置 `globe` 支持从球缘平滑向外衰减的大气光环。设为 `atmosphere: true` 使用默认效果，也可以传入样式对象。省略或设为 `false` 时关闭。
+
+```javascript
+const map = new Map({
+  container: 'map',
+  map: { type: 'globe', atmosphere: { color: '#76b8ff', thickness: 0.04, opacity: 0.65 } },
+});
+```
+
+`thickness` 是光环宽度占屏幕上地球半径的比例，默认 0.04。`opacity` 是边缘透明度，默认 0.65。颜色默认 `#76b8ff`。光环随 Globe 向墨卡托投影过渡淡出。
+
+如需在布局中调整内置 `globe` 的屏幕位置，用 `map: { type: 'globe', globeOffset: [120, 0] }` 设置初始偏移，或用 `map.setCamera({ globeOffset: [0, 0] })` 回到画布中心。偏移以 CSS 像素计，向右、向下为正。
+
+## 桌面和移动端手势
+
+`none`（无底图 Mercator）、`cartesian`（平面坐标）和 `globe`（独立地球）使用同一套手势。默认启用下表各项，可在 `map` 配置中分别设为 `false`，或用 `interactive: false` 关闭全部手势。
+
+| 配置 | 桌面端 | 移动端触屏 |
+| --- | --- | --- |
+| `dragPan` | 左键拖动平移 | 单指拖动平移，也可双指拖动 |
+| `dragRotate` | 右键拖动或 Ctrl＋左键拖动旋转、倾斜 | — |
+| `scrollZoom` | 鼠标滚轮或触控板滚动缩放 | — |
+| `doubleClickZoom` | 双击放大，Shift＋双击缩小 | 双击放大 |
+| `boxZoom` | Shift＋左键拖动框选缩放，Esc 取消 | — |
+| `keyboard` | 聚焦后，方向键平移，Shift＋方向键旋转或倾斜，`+`、`=`、`-` 缩放，按住 Shift 时缩放两级 | — |
+| `touchZoomRotate` | — | 双指捏合缩放、扭转旋转 |
+| `touchPitch` | — | 双指平行上下滑动倾斜 |
+
+在可滚动页面中设置 `cooperativeGestures: true`。普通滚动和单指滑动交给页面，Ctrl 或 ⌘＋滚动缩放地图，双指拖动平移，三指上下滑动倾斜。双指捏合和扭转仍可用。
+
+自定义播放面板等覆盖在地图上的界面可添加 `data-l7-no-gesture`，使面板上的输入不触发地图手势。外置底图实例的手势通过对应 SDK 配置。
+
 ## MapLibre GL
 
 使用 MapLibre GL 作为底图，在其地图样式上方绘制 L7 图层。适合自带样式和瓦片服务，或项目希望使用开源底图 SDK 的场景。

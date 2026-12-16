@@ -3,6 +3,7 @@ import {
   resolveBasemap,
   StandaloneCameraProvider,
   type CameraProvider,
+  type GlobeAtmosphereOptions,
   type MapInput,
 } from './basemap';
 import {
@@ -106,6 +107,7 @@ export class Map {
   private renderer: WebGLRenderer | null = null;
   private viewport: RenderViewport | null = null;
   private globeSurface: GlobeSurface | null = null;
+  private globeAtmosphere?: GlobeAtmosphereOptions;
   private resizeObserver: ResizeObserver | null = null;
   private navigation?: StandaloneNavigation;
   private readonly viewListeners = new Set<(view: MapViewState) => void>();
@@ -385,6 +387,7 @@ export class Map {
     this.ownsProvider = basemap.ownsProvider;
     this.basemapInstance = basemap.instance;
     this.renderer = renderer;
+    this.globeAtmosphere = basemap.atmosphere;
     this.provider.onCameraChange(this.onCameraChange);
     this.scheduler.renderNow();
     if (basemap.provider instanceof StandaloneCameraProvider && basemap.navigation
@@ -431,7 +434,7 @@ export class Map {
     }
     renderer.render((renderPass) => {
       if (viewport instanceof GlobeViewport) {
-        this.globeSurface ??= new GlobeSurface(renderer.device);
+        this.globeSurface ??= new GlobeSurface(renderer.device, this.globeAtmosphere);
         this.globeSurface.draw(renderPass, viewport);
       }
       const masks = layers.filter((layer) => layer.maskTargets && layer.drawMask);

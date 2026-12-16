@@ -23,6 +23,14 @@ describe('cameraForBounds', () => {
     expect(fitted.zoom).toBeGreaterThan(0);
   });
 
+  it('fits the globe inside the available space around an offset center', () => {
+    const viewport = new GlobeViewport({ ...camera, globeOffset: [0, -60] }, 800, 600, 2);
+    const fitted = cameraForBounds([[-180, -90], [180, 90]], viewport, 10);
+
+    expect(fitted).toMatchObject({ longitude: 0, latitude: 0 });
+    expect(fitted.zoom).toBeCloseTo(Math.log2(160 / 270));
+  });
+
   it('caps the zoom for a single point', () => {
     const viewport = new CartesianViewport(camera, 400, 300, 1);
     expect(cameraForBounds([[3, 4], [3, 4]], viewport, 0)).toEqual({
@@ -86,6 +94,18 @@ describe('flightCamera', () => {
     const endZoom = to === 'globe' ? samples[4].camera.zoom : samples[4].mercatorZoom;
     expect(startZoom).toBeCloseTo(start.zoom);
     expect(endZoom).toBeCloseTo(target.zoom);
+  });
+
+  it.each([
+    [undefined, [80, -40], [40, -20]],
+    [[80, -40], undefined, [40, -20]],
+    [[80, -40], [20, 60], [50, 10]],
+  ] as const)('interpolates the globe offset from %j to %j', (from, to, expected) => {
+    const halfway = flightCamera(
+      { ...start, globeOffset: from }, { ...target, globeOffset: to }, 'globe', 'globe', 0.5, ...size,
+    );
+
+    expect(halfway.camera.globeOffset).toEqual(expected);
   });
 
   it.each([['globe', 0], ['mercator', 1]] as const)(

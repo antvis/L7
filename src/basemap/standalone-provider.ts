@@ -26,7 +26,8 @@ export class StandaloneCameraProvider implements CameraProvider {
   }
 
   getCameraState(): CameraState {
-    return { ...this.state };
+    const { globeOffset } = this.state;
+    return { ...this.state, ...(globeOffset && { globeOffset: [...globeOffset] as const }) };
   }
 
   setProjection(projection: GeographicProjection): void {
@@ -112,6 +113,7 @@ export class StandaloneCameraProvider implements CameraProvider {
       camera.longitude = Math.max(-180, Math.min(180, camera.longitude));
     }
     camera.pitch = Math.max(0, Math.min(85, camera.pitch));
+    if (camera.globeOffset) camera.globeOffset = [...camera.globeOffset];
     this.state = camera;
     for (const listener of this.listeners) listener(this.getCameraState());
   }

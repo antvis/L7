@@ -8,11 +8,11 @@ export const siteUrl = 'https://l7.antv.vision';
 const siteName = 'AntV L7';
 const languages = { en: 'en', zh: 'zh-CN' };
 const ogLocales = { en: 'en_US', zh: 'zh_CN' };
-const globeAlt = { en: 'Interactive globe rendered with AntV L7', zh: '使用 AntV L7 渲染的交互式地球' };
+const globeAlt = { en: 'Nighttime Earth and flight routes rendered with AntV L7', zh: '使用 AntV L7 渲染的夜光地球与航线' };
 
 export function renderSeo({
   locale, section, subpath = '', title, description, type = 'website',
-  image = '/examples/globe.webp', imageAlt = globeAlt[locale], pageName,
+  image = '/examples/scene-night-lights-flights.webp', imageAlt = globeAlt[locale], pageName,
 }) {
   const enUrl = siteUrl + href('en', section) + subpath;
   const zhUrl = siteUrl + href('zh', section) + subpath;

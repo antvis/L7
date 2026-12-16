@@ -49,6 +49,9 @@ in float a_visible;
 #endif
 out vec2 v_uv;
 out vec4 v_color;
+#ifdef LABEL_BACKGROUND
+flat out vec2 v_background_size;
+#endif
 ${PROJECT_GLSL}
 void main(void) {
 #ifdef COLLISION
@@ -68,6 +71,10 @@ void main(void) {
   gl_Position = screenToNdc(screen);
   v_uv = mix(a_tlbr.xy, a_tlbr.zw, a_uv);
   v_color = a_color;
+#ifdef LABEL_BACKGROUND
+  v_background_size = a_rect.zw * a_transform.z;
+  if (a_tlbr.x < 0.0) v_uv = -1.0 - a_uv;
+#endif
 }
 `;
 
@@ -77,8 +84,29 @@ in vec2 v_uv;
 in vec4 v_color;
 uniform sampler2D u_atlas;
 uniform vec4 u_outline;
+#ifdef LABEL_BACKGROUND
+flat in vec2 v_background_size;
+uniform vec4 u_background_border_color;
+uniform vec2 u_background_shape;
+#endif
 out vec4 fragColor;
 void main(void) {
+#ifdef LABEL_BACKGROUND
+  if (v_uv.x < 0.0) {
+    vec2 halfSize = v_background_size * 0.5;
+    float radius = min(u_background_shape.x, min(halfSize.x, halfSize.y));
+    vec2 q = abs((-v_uv - 1.5) * v_background_size) - halfSize + radius;
+    float distance = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - radius;
+    float border = u_background_shape.y;
+    vec4 color = border > 0.0
+      ? mix(v_color, u_background_border_color, smoothstep(-border - 0.5, -border + 0.5, distance))
+      : v_color;
+    float alpha = color.a * (1.0 - smoothstep(-0.75, 0.0, distance));
+    if (alpha <= 0.0) discard;
+    fragColor = vec4(color.rgb, alpha);
+    return;
+  }
+#endif
   float d = texture(u_atlas, v_uv).r;
   // tiny-sdf 编码中字形内值高，当前 cutoff 使边缘位于 0.75
   float fill = smoothstep(0.65, 0.85, d);
@@ -90,6 +118,15 @@ void main(void) {
   fragColor = vec4(col.rgb, col.a * alpha);
 }
 `;
+
+export interface TextBackgroundStyle {
+  color: ColorValue;
+  /** 水平、垂直内边距，单位为 CSS 像素。默认 [6, 3]。 */
+  padding?: ScreenPair;
+  borderRadius?: number;
+  borderColor?: ColorValue;
+  borderWidth?: number;
+}
 
 export interface TextOptions extends PickableLayerOptions {
   /** 文本内容；支持按要素映射 */
@@ -104,6 +141,8 @@ export interface TextOptions extends PickableLayerOptions {
   fill?: AccessorValue<ColorValue>;
   /** 描边颜色（halo，深色描边保证文字在影像/热力背景上可读），默认无描边；v1 图层级常量 */
   haloColor?: ColorValue;
+  /** 点标注的背景，背景边界参与碰撞检测和拾取。 */
+  background?: TextBackgroundStyle;
   /** 归一化锚点 [x, y]，从左上角 [0, 0] 到右下角 [1, 1]，默认居中。 */
   anchor?: AccessorValue<ScreenPair>;
   /** CSS 像素偏移 [x, y]，向右和向下为正。 */
@@ -163,6 +202,12 @@ export class TextLayer implements Layer {
   private bounds: (SymbolBounds | undefined)[] = [];
   /** 描边色（halo），[0,0,0,0] 表示无描边 */
   private readonly outline: [number, number, number, number];
+  private readonly background?: {
+    color: ReturnType<typeof parseColor>;
+    padding: ScreenPair;
+    borderColor: ReturnType<typeof parseColor>;
+    shape: ScreenPair;
+  };
   private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
@@ -207,6 +252,12 @@ export class TextLayer implements Layer {
       }
     }
     this.outline = parseColor(options.haloColor ?? '#00000000');
+    if (options.background && !this.paths) {
+      const { color, padding = [6, 3], borderRadius = 4, borderWidth = 0, borderColor = color } = options.background;
+      this.background = { color: parseColor(color), padding, borderColor: parseColor(borderColor), shape: [borderRadius, borderWidth] };
+      this.background.color[3] *= resolveOpacity(options);
+      this.background.borderColor[3] *= resolveOpacity(options);
+    }
     // 文本涉及的全部字符（图集按需生成）
     this.charSet = [...new Set(this.texts.join('').replace(/[\r\n]/g, ''))];
   }
@@ -262,6 +313,14 @@ export class TextLayer implements Layer {
         this.anchorOffsets[f] = this.anchorCandidates.map(([x, y]) => [(anchorX - x) * width * scale, (anchorY - y) * height * scale]);
       }
       const bounds: SymbolBounds = [Infinity, Infinity, -Infinity, -Infinity];
+      const backgroundOffset = rect.length;
+      if (this.background) {
+        pos.push(this.positions[f * 2], this.positions[f * 2 + 1]);
+        rect.push(0, 0, 0, 0);
+        tlbr.push(-1, 0, 0, 0);
+        transforms.push(offsetX, offsetY, scale);
+        color.push(...this.background.color);
+      }
       for (const [lineIndex, line] of lines.entries()) {
         let cursor = this.paths ? 0 : -totalAdvance(line, atlas.cells) * anchorX;
         for (const ch of line) {
@@ -292,7 +351,20 @@ export class TextLayer implements Layer {
           cursor += gr.advance;
         }
       }
-      if (bounds[0] !== Infinity) this.bounds[f] = bounds;
+      if (bounds[0] !== Infinity) {
+        if (this.background && scale > 0) {
+          const [x, y] = this.background.padding;
+          bounds[0] -= x;
+          bounds[1] -= y;
+          bounds[2] += x;
+          bounds[3] += y;
+          rect[backgroundOffset] = (bounds[0] - offsetX) / scale;
+          rect[backgroundOffset + 1] = (bounds[1] - offsetY) / scale;
+          rect[backgroundOffset + 2] = (bounds[2] - bounds[0]) / scale;
+          rect[backgroundOffset + 3] = (bounds[3] - bounds[1]) / scale;
+        }
+        this.bounds[f] = bounds;
+      }
     }
 
     if (this.glyphOffsets.length) this.glyphOffsets[this.texts.length] = transforms.length / 3;
@@ -321,6 +393,7 @@ export class TextLayer implements Layer {
       defines: {
         ...(this.visibilityBuffer && { COLLISION: true }),
         ...(this.pathBuffer && { LINE_PLACEMENT: true }),
+        ...(this.background && { LABEL_BACKGROUND: true }),
       },
       topology: 'triangle-list',
       isInstanced: true,
@@ -359,6 +432,7 @@ export class TextLayer implements Layer {
     (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
       ...projectionUniforms(viewport as WebMercatorViewport),
       u_outline: this.outline,
+      ...(this.background && { u_background_border_color: this.background.borderColor, u_background_shape: this.background.shape }),
     };
     model.draw(renderPass);
   }

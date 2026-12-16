@@ -102,7 +102,7 @@ export class TerrainTileLayer implements Layer {
     const isFlying = globe?.isFlying ?? false;
     const key = `${isFlying}:${tiles.map(tileId).join('|')}`;
     if (key !== this.tileKey) {
-      const centerWorld = mercator?.centerWorld ?? (globe && lngLatToWorld(globe.unproject([viewport.width / 2, viewport.height / 2])));
+      const centerWorld = mercator?.centerWorld ?? (globe && lngLatToWorld(globe.unproject(globe.centerPixel)));
       this.updateRequests(tiles, key, centerWorld, isFlying);
     }
     if (!globe && !mercator) return;

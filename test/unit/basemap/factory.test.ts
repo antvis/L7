@@ -108,6 +108,17 @@ describe('独立无底图视图', () => {
     expect(viewport.projectDepth([120, 30])).toBeLessThan(1);
     expect(viewport.projectDepth([-60, -30])).toBeGreaterThan(1);
   });
+
+  it('applies the configured globe offset in CSS pixels', async () => {
+    const { provider } = await resolveBasemap({} as HTMLElement, {
+      type: 'globe', center: [120, 30], globeOffset: [30, -20],
+    });
+
+    expect(provider.getCameraState().globeOffset).toEqual([30, -20]);
+    const viewport = provider.createViewport!(800, 600, 2) as GlobeViewport;
+    expect(viewport.centerPixel[0]).toBeCloseTo(460);
+    expect(viewport.centerPixel[1]).toBeCloseTo(260);
+  });
 });
 
 describe('统一相机', () => {

@@ -5,6 +5,7 @@ import type { Point } from '../../../../src/layer/utils/geometry';
 import {
   crossesWrapCut,
   hitsStrokePath,
+  lineDistances,
   sameLineProjection,
   updateDashDistances,
 } from '../../../../src/layer/utils/line-stroke';
@@ -39,6 +40,25 @@ describe('stroke dashes and picking', () => {
     updateDashDistances([[[[0, 0], [6, 0], [6, -8], [11, -8]], [[20, 0]], [[20, 0], [23, 0]]]], distances, [[5, 5]], viewport);
 
     expect([...distances]).toEqual([0, 6, 6, 8, 4, 5, 0, 3]);
+  });
+
+  it('preserves distance slots when solid and dashed features share a layer', () => {
+    const viewport = new CartesianViewport(camera, 800, 600, 2);
+    const distances = new Float32Array(6);
+    updateDashDistances([[[[0, 0], [10, 0]]], [[[0, 0], [6, 0], [6, -8]]]],
+      distances, [null, [5, 5]], viewport);
+    expect([...distances]).toEqual([0, 0, 0, 6, 6, 8]);
+  });
+
+  it('counts radial elevation and horizontal chord distance in geographic views', () => {
+    const viewport = new WebMercatorViewport(camera, 800, 600);
+    const [start, raised, returned, across] = lineDistances(
+      [[0, 0], [0, 0, 637100.88], [0, 0], [90, 0]], viewport,
+    );
+    expect(start).toBe(0);
+    expect(raised).toBeCloseTo(0.1);
+    expect(returned).toBeCloseTo(0.2);
+    expect(across).toBeCloseTo(0.2 + Math.SQRT2);
   });
 
   it('does not restart the dash pattern when picking after a corner', () => {

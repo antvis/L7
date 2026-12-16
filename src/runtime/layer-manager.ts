@@ -8,6 +8,8 @@ import {
   type PickInfo,
 } from '../layer';
 import { assert, isLayer } from '../utils';
+import { LineLayer } from '../layer/line';
+import { ColumnLayer } from '../layer/column';
 import { FeatureInteraction } from './feature-interaction';
 
 interface LayerEntry {
@@ -101,6 +103,13 @@ export class LayerManager {
         return previous;
       }
       assert(current, 'Remove and re-add class-based layers to update their configuration');
+      if (keys.length === 1 && 'elevationScale' in patch &&
+          (previous instanceof LineLayer || previous instanceof ColumnLayer)) {
+        previous.elevationScale.setTarget(patch.elevationScale ?? 1);
+        entry.config = { ...current, elevationScale: patch.elevationScale } as LayerConfig;
+        this.options.invalidate();
+        return previous;
+      }
       const config = {
         ...current,
         ...display,
@@ -124,6 +133,10 @@ export class LayerManager {
         throw error;
       }
       const { zIndex, minVisibleZoom, maxVisibleZoom } = config;
+      if ((layer instanceof LineLayer || layer instanceof ColumnLayer) &&
+          (previous instanceof LineLayer || previous instanceof ColumnLayer)) {
+        layer.elevationScale.inherit(previous.elevationScale);
+      }
       entry.layer = layer;
       entry.config = config;
       entry.display = { zIndex, minVisibleZoom, maxVisibleZoom };
