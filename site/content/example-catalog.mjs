@@ -1,5 +1,7 @@
 // @ts-check
 
+const openFreeMapAttribution = '<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>';
+
 /** @type {import('./examples.mjs').Example[]} */
 export const additionalExamples = [
   {
@@ -337,19 +339,21 @@ export const additionalExamples = [
   {
     id: 'mvt-source-layers', category: 'data', size: [800, 480], background: '#101e30',
     requiresAMap: true,
+    attribution: openFreeMapAttribution,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
-      zh: ['MVT 子图层', '从同一个矢量瓦片选择河流与湖泊两个子图层。'],
-      en: ['Select MVT source layers', 'Read the rivers and lakes source layers from a single vector tile.'],
+      zh: ['MVT 子图层', '从同一个矢量瓦片选取水道和水域子图层，展示河流和湖泊。'],
+      en: ['Select MVT source layers', 'Select the waterway and water source layers to display rivers and lakes.'],
     },
   },
   {
     id: 'mvt-point-features', category: 'data', size: [800, 480], background: '#111728',
     requiresAMap: true,
+    attribution: openFreeMapAttribution,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
-      zh: ['MVT 点要素', '读取 Natural Earth 矢量瓦片中的城市点并分配颜色。'],
-      en: ['Points from vector tiles', 'Read Natural Earth city points from a vector tile and color them.'],
+      zh: ['MVT 点要素', '读取 OpenFreeMap 矢量瓦片中的城市点并分配颜色。'],
+      en: ['Points from vector tiles', 'Read OpenFreeMap city points from vector tiles and color them.'],
     },
   },
   {
@@ -834,6 +838,7 @@ export const additionalExamples = [
   {
     id: 'mvt-hydrography-style', category: 'layer', size: [800, 480], background: '#102828',
     requiresAMap: true,
+    attribution: openFreeMapAttribution,
     topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
     copy: {
       zh: ['矢量瓦片水系样式', '分别为矢量瓦片中的河流和湖泊设置线宽与填充。'],
@@ -843,10 +848,11 @@ export const additionalExamples = [
   {
     id: 'mvt-city-picking', category: 'layer', size: [800, 480], background: '#111728',
     requiresAMap: true,
+    attribution: openFreeMapAttribution,
     topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
     copy: {
-      zh: ['拾取矢量瓦片城市', '点击瓦片中的城市点查看源属性。'],
-      en: ['Pick cities in vector tiles', 'Click a city in the vector tile to read its source properties.'],
+      zh: ['拾取矢量瓦片城市', '悬停城市点查看名称，点击选中，再点一次取消选择。'],
+      en: ['Pick cities in vector tiles', 'Hover a city to see its name. Click to select it, then click again to clear the selection.'],
     },
   },
   {
@@ -860,11 +866,10 @@ export const additionalExamples = [
   },
   {
     id: 'trips-taxi-replay', category: 'layer', size: [780, 480], background: '#111728',
-    requiresAMap: true,
     topic: { zh: '动画', en: 'Animation' },
     copy: {
-      zh: ['纽约出租车回放', '用逐点时间戳回放样本出租车轨迹，并按运营方着色。'],
-      en: ['NYC taxi playback', 'Replay timestamped NYC taxi paths and color them by vendor.'],
+      zh: ['纽约出租车回放', '在 MapLibre 夜间底图上播放 10,000 条出租车轨迹，包含 996 条原始轨迹及同路线的错时回放。暖色和冷色尾迹区分运营方。'],
+      en: ['NYC taxi playback', 'Replay 10,000 taxi tracks on a dark MapLibre basemap using 996 original trips and staggered replays of the same routes. Warm and cool trails distinguish vendors.'],
     },
   },
   {
@@ -971,8 +976,8 @@ export const additionalExamples = [
     requiresAMap: true,
     topic: { zh: '拾取与更新', en: 'Picking and updates' },
     copy: {
-      zh: ['手动拾取湖泊', '双击水面，通过 map.pick 查询湖泊名称。'],
-      en: ['Pick a lake manually', 'Double-click the water and query the lake name with map.pick.'],
+      zh: ['手动拾取湖泊', '浏览全球 3,000 个湖泊，双击水面，通过 map.pick 查询湖泊名称。'],
+      en: ['Pick a lake manually', 'Explore 3,000 lakes worldwide. Double-click the water to look up a lake with map.pick.'],
     },
   },
   {

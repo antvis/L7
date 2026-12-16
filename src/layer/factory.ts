@@ -364,6 +364,7 @@ export type RasterTileLayerSpec = Omit<RasterTileLayerConfig, 'data'> & { data: 
 export type MvtLayerSpec = Omit<
   SerializableInteraction<MvtLayerConfig>,
   | 'data'
+  | 'filter'
   | 'pointRadius'
   | 'pointFill'
   | 'lineStrokeWidth'

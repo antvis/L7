@@ -24,6 +24,16 @@ describe('decodeMvtTile', () => {
     expect(decodeMvtTile(bytes, tileId)).toEqual(groups);
   });
 
+  it('filters features by source properties and layer before grouping', () => {
+    const bytes = makeMvtTile({ includeCodes: true });
+    const groups = decodeMvtTile(bytes, { x: 0, y: 0, z: 0 }, undefined, { districts: 'code' },
+      (properties, sourceLayer) => sourceLayer === 'districts' && properties.code === 'area-code',
+    );
+    expect(groups.points).toEqual([]);
+    expect(groups.lines).toEqual([]);
+    expect(groups.polygons.map(({ id }) => id)).toEqual([JSON.stringify(['districts', 'area-code'])]);
+  });
+
   it('按 source layer 提取属性 ID，缺失属性的要素不使用临时行号', () => {
     const bytes = makeMvtTile({ includeCodes: true });
     const groups = decodeMvtTile(bytes, { x: 0, y: 0, z: 0 }, undefined, { districts: 'code' });

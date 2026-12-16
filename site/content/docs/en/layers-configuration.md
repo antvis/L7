@@ -589,6 +589,7 @@ await map.addLayer({
 | `type` | `'mvt'` | - | Required. Selects the layer type. |
 | `data` | `string \| TileLoader<ArrayBuffer \| Uint8Array>` | - | Required. XYZ PBF URL template. Also accepts a loader returning `ArrayBuffer \| Uint8Array \| null`. |
 | `sourceLayer` | `string \| string[]` | All source layers | One or more source-layer names to render. |
+| `filter` | `(properties: Readonly<Record<string, unknown>>, sourceLayer: string) => boolean` | All features | Keep features that match the predicate before decoding geometry. Available in the runtime config. |
 | `promoteId` | `string \| Record<string, string>` | Tile feature ID | Property name for stable IDs, or a map of source-layer names to properties. |
 | `minTileZoom` | `number` | `0` | Minimum tile level. |
 | `maxTileZoom` | `number` | `20` | Maximum tile level. |

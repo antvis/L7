@@ -20,6 +20,7 @@ export function decodeMvtTile(
   tileId: Tile,
   sourceLayers?: readonly string[],
   promoteId?: string | Record<string, string>,
+  filter?: (properties: Readonly<Record<string, unknown>>, sourceLayer: string) => boolean,
 ): MvtFeatureGroups {
   const tile = new VectorTile(new PbfReader(bytes));
   const groups: MvtFeatureGroups = { points: [], lines: [], polygons: [] };
@@ -28,7 +29,9 @@ export function decodeMvtTile(
     const layer = tile.layers[name];
     if (!layer) continue;
     for (let index = 0; index < layer.length; index++) {
-      const value = layer.feature(index).toGeoJSON(tileId.x, tileId.y, tileId.z) as {
+      const rawFeature = layer.feature(index);
+      if (filter && !filter(rawFeature.properties, name)) continue;
+      const value = rawFeature.toGeoJSON(tileId.x, tileId.y, tileId.z) as {
         id?: string | number;
         geometry: GeoJsonGeometry;
         properties?: Record<string, unknown>;

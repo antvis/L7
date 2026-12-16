@@ -208,17 +208,16 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-nyc-taxi-glow', category: 'scene', size: [800, 500], background: '#0a1020',
-    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: {
       sources: [
         ['deck.gl Trips example data', 'https://github.com/visgl/deck.gl-data/tree/master/examples/trips'],
       ],
-      files: ['https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr'],
+      files: ['https://cdn.jsdelivr.net/gh/visgl/deck.gl-data@f530d039269d28b5570113946f809e29d31a8242/examples/trips/trips-v7.json'],
     },
     copy: {
-      zh: ['纽约出租车轨迹光点图', '沿 300 条出租车轨迹插值生成 10 万个光点，叠加显示曼哈顿及周边的行车路径。'],
-      en: ['New York taxi trails', 'Draw 100,000 points interpolated along 300 taxi trajectories to reveal travel patterns in and around Manhattan.'],
+      zh: ['纽约出租车轨迹光点图', '在 MapLibre 底图上用 10 万个光点勾勒行车网络，叠加 996 条原始出租车轨迹及同路线的错时回放，共 10,000 条。'],
+      en: ['New York taxi trails', 'Draw a network of 100,000 route points on a MapLibre basemap and animate 10,000 tracks using 996 original taxi trips and staggered replays of the same routes.'],
     },
   },
   {

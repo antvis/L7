@@ -589,6 +589,7 @@ await map.addLayer({
 | `type` | `'mvt'` | - | 必填。选择此图层类型。 |
 | `data` | `string \| TileLoader<ArrayBuffer \| Uint8Array>` | - | 必填。XYZ PBF URL 模板。也可传入返回 `ArrayBuffer \| Uint8Array \| null` 的加载函数。 |
 | `sourceLayer` | `string \| string[]` | 全部源图层 | 要渲染的一个或多个源图层名称。 |
+| `filter` | `(properties: Readonly<Record<string, unknown>>, sourceLayer: string) => boolean` | 全部要素 | 解码几何前按原始属性和源图层筛选要素。仅用于运行时配置。 |
 | `promoteId` | `string \| Record<string, string>` | 瓦片要素 ID | 稳定 ID 属性字段，或从源图层名到字段名的映射。 |
 | `minTileZoom` | `number` | `0` | 最低瓦片级别。 |
 | `maxTileZoom` | `number` | `20` | 最高瓦片级别。 |

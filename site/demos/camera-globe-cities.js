@@ -51,14 +51,16 @@ await map.addLayer({
   opacity: 0.32,
 });
 
+const { features: cities } = await fetch('https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 await map.addLayer({
   id: 'cities',
-  type: 'mvt',
-  data: 'https://mdn.alipayobjects.com/afts/file/Zpk6RIZofNgAAAAAREAAAAgAetugAQFr' + '#{z}/{x}/{y}',
-  maxTileZoom: 0,
-  sourceLayer: 'cities',
-  pointRadius: 2,
-  pointFill: '#a8d9ed',
+  type: 'point',
+  data: {
+    type: 'FeatureCollection',
+    features: cities.filter(({ properties }) => properties.population >= 250_000),
+  },
+  radius: 2,
+  fill: '#a8d9ed',
 });
 
 await map.addLayer({
