@@ -1,6 +1,6 @@
 import { Map } from '@antv/l7';
 
-const airports = await fetch('/example-data/airports.geojson').then((response) => response.json());
+const airports = await fetch('https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr').then((response) => response.json());
 const data = {
   type: 'FeatureCollection',
   features: airports.features.filter(({ geometry: { coordinates: [longitude, latitude] }, properties }) =>
@@ -9,20 +9,16 @@ const data = {
 };
 
 const container = document.querySelector('#map');
-container.style.background = '#e8f0f5';
 const map = new Map({
   container,
-  map: { type: 'none', center: [8, 49], zoom: 4.5, wrapLongitude: false },
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [8, 49], zoom: 5.5,
+      viewMode: '2D',
+      showOversea: true,
+      mapStyle: 'amap://styles/whitesmoke',
+    }),
 });
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/example-data/countries.geojson',
-  fill: '#f8f9f4',
-  stroke: '#b8c9ce',
-  strokeWidth: 1,
-});
-
 const selection = document.createElement('output');
 selection.style.cssText = 'position:absolute;left:12px;bottom:12px;padding:7px 10px;background:white;color:#1a3d53;border-radius:4px;font:13px sans-serif;pointer-events:none';
 selection.hidden = true;
@@ -42,7 +38,7 @@ await map.addLayer({
   ...symbols,
   id: 'airport-icons',
   type: 'icon',
-  iconUrl: '/example-data/airport-icon.png',
+  iconUrl: 'https://mdn.alipayobjects.com/afts/file/851KRKe-GSkAAAAAGWAAAAgAetugAQFr',
   height: ({ properties }) => properties.kind === 'Major airport' ? 16 : 10,
   tint: '#1d5d79',
 });

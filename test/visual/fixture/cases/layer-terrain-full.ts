@@ -19,8 +19,8 @@ export function createCase(): VisualCase {
         maxSize: 96,
         elevationScale: 7,
         fill: '#b4dec6',
-        data: new URL('../../../../site/public/example-data/alps-dem.tif', import.meta.url).href,
-        image: new URL('../../../../site/public/example-data/alps-relief.png', import.meta.url)
+        data: new URL('../alps-dem.tif', import.meta.url).href,
+        image: new URL('../alps-relief.png', import.meta.url)
           .href,
       } satisfies FullLayerConfig<'terrain'>);
     },

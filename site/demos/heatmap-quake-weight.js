@@ -1,25 +1,22 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [-122, 39],
-      zoom: 4.1,
-      renderWorldCopies: false,
-      maxBounds: [[-139, 23], [-104, 55]],
-      minZoom: 3,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/fiord',
+      zoom: 5.1,
+      viewMode: '2D',
+      zooms: [4, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 
 await map.addLayer({
   id: 'heatmap',
   type: 'heatmap',
-  data: '/example-data/earthquakes.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
   weight: ({ properties }) => Math.max(0, properties.magnitude),
   radiusPixels: 28,
   intensity: 0.042,

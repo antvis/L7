@@ -22,14 +22,14 @@ const map = new Map({
 await map.addLayer({
   id: 'world-overview',
   type: 'raster-tile',
-  data: '/example-data/world-tile.png' + '#{z}/{x}/{y}',
+  data: 'https://mdn.alipayobjects.com/afts/file/sp6ZTYa8ggMAAAAARXAAAAgAetugAQFr' + '#{z}/{x}/{y}',
   maxTileZoom: 0,
 });
 await map.addLayer({
   id: 'satellite-terrain',
   type: 'terrain-tile',
   data: 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png',
-  image: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+  image: 'https://gdtc.shipxy.com/tile.g?l=en&m=d&z={z}&x={x}&y={y}',
   depthWrite: false,
 });
 await map.addLayer({

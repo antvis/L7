@@ -17,10 +17,10 @@ const map = new Map({
 await map.addLayer({
   id: 'satellite',
   type: 'raster-tile',
-  data: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+  data: 'https://gdtc.shipxy.com/tile.g?l=en&m=d&z={z}&x={x}&y={y}',
 });
 
-const states = await fetch('/example-data/us-states.geojson').then((response) => response.json());
+const states = await fetch('https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr').then((response) => response.json());
 await map.addLayer({
   id: 'us-states',
   type: 'polygon',
@@ -46,7 +46,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'lakes',
   type: 'polygon',
-  data: '/example-data/great-lakes.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/TdqSTKNXaZgAAAAARnAAAAgAetugAQFr',
   fill: '#52e5f7',
   opacity: 0.32,
 });
@@ -54,7 +54,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'cities',
   type: 'mvt',
-  data: '/example-data/world.pbf' + '#{z}/{x}/{y}',
+  data: 'https://mdn.alipayobjects.com/afts/file/Zpk6RIZofNgAAAAAREAAAAgAetugAQFr' + '#{z}/{x}/{y}',
   maxTileZoom: 0,
   sourceLayer: 'cities',
   pointRadius: 2,

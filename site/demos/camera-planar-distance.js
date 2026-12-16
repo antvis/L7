@@ -16,7 +16,7 @@ map.fitBounds(
 await map.addLayer({
   id: 'floor',
   type: 'polygon',
-  data: '/example-data/indoor-floor.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/Ww_LRqERahoAAAAAQGAAAAgAetugAQFr',
   fill: { field: 'color' },
 });
 

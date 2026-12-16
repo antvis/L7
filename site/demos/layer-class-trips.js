@@ -1,22 +1,19 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [-73.98, 40.73],
-      zoom: 11.4,
-      renderWorldCopies: false,
-      maxBounds: [[-82, 32], [-65, 49]],
-      minZoom: 5,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/fiord',
+      zoom: 12.4,
+      viewMode: '2D',
+      zooms: [6, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 
-const data = '/example-data/nyc-trips.geojson';
+const data = 'https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr';
 await map.addLayer({
   id: 'streets',
   type: 'line',

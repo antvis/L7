@@ -1,7 +1,6 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
-const lakes = await fetch('/example-data/great-lakes.geojson').then((response) => response.json());
+const lakes = await fetch('https://mdn.alipayobjects.com/afts/file/TdqSTKNXaZgAAAAARnAAAAgAetugAQFr').then((response) => response.json());
 const labels = {
   Superior: [-87.5, 47.7],
   Michigan: [-87, 44],
@@ -13,16 +12,14 @@ const labels = {
 const container = document.getElementById('map');
 const map = new Map({
   container,
-  map: (container) => new MapLibreMap({
-    container,
-    bounds: [[-92.2, 41.2], [-76, 49.1]],
-    renderWorldCopies: false,
-    attributionControl: { compact: false },
-    maxBounds: [[-114, 27], [-54, 65]],
-    minZoom: 2.5,
-    maxPitch: 0,
-    style: 'https://tiles.openfreemap.org/styles/positron',
-  }),
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [-84.1, 45.15],
+      viewMode: '2D',
+      zooms: [3.5, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/whitesmoke',
+    }),
 });
 await map.ready;
 map.fitBounds([[-92.2, 41.2], [-76, 49.1]], { padding: 30 });

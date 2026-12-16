@@ -14,8 +14,13 @@ const labelCoordinates = {
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', backgroundColor: '#edf4f2', wrapLongitude: false, dragRotate: false, touchPitch: false },
   tooltip: ({ layer, properties }) => layer.id === 'districts' ? String(properties?.name ?? '') : null,
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [120.08, 30.22], zoom: 12,
+      viewMode: '2D',
+      mapStyle: 'amap://styles/whitesmoke',
+    }),
 });
 await map.ready;
 const bounds = [[119.98, 30.08], [120.19, 30.37]];

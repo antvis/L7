@@ -16,7 +16,7 @@ const map = new Map({
     }),
 });
 
-const data = await fetch('/example-data/cities.geojson').then((response) => response.json());
+const data = await fetch('https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 
 await map.addLayer({
   id: 'point',

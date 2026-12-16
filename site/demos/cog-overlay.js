@@ -1,26 +1,23 @@
 import { Map } from '@antv/l7';
 import '@antv/l7/loaders/cog';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [6.85, 45.85],
-      zoom: 9.65,
-      renderWorldCopies: false,
-      maxBounds: [[-5, 36], [23, 54]],
-      minZoom: 6,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/liberty',
+      zoom: 10.65,
+      viewMode: '2D',
+      zooms: [7, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/normal',
     }),
 });
 
 await map.addLayer({
   id: 'cog',
   type: 'cog',
-  data: '/example-data/alps-relief.tif',
+  data: 'https://mdn.alipayobjects.com/afts/file/6mT-SaNkjVcAAAAAT3AAAAgAetugAQFr',
   maxSize: 256,
   opacity: 0.84,
 });

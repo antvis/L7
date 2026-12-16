@@ -9,7 +9,7 @@ import type { LayerConfig } from '../../src';
 import { setupBrowserTests } from './utils';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const assetUrl = (file: string) => `/@fs${encodeURI(join(root, 'site', 'public', 'example-data', file))}`;
+const assetUrl = (file: string) => `/@fs${encodeURI(join(root, 'test', 'visual', 'fixture', file))}`;
 const coordinates: [number, number] = [6.86, 45.83];
 const loaders: { file: string; entry: string; layers: LayerConfig[] }[] = [
   {

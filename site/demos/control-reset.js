@@ -7,7 +7,7 @@ const map = new Map({
     center: [120.1478, 30.2455],
     zoom: 12,
     viewMode: '2D',
-    mapStyle: 'amap://styles/darkblue',
+    mapStyle: 'amap://styles/dark',
   }),
 });
 

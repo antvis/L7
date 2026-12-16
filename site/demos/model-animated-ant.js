@@ -19,7 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'ant-model',
   type: 'model',
-  data: '/example-data/ant.glb',
+  data: 'https://mdn.alipayobjects.com/afts/file/oOBWR6sttC0AAAAAaIAAAAgAetugAQFr',
   coordinates,
   animation: 'Bboy Hip Hop Move',
   scale: 65,

@@ -13,16 +13,16 @@ describe('Hangzhou terrain roadbook', () => {
     const source = (await readFile(new URL('../../site/demos/hangzhou-terrain-route.js', import.meta.url), 'utf8'))
       .replace("'@antv/l7'", JSON.stringify(`/@fs${encodeURI(modulePath)}`))
       .replace('const map = new Map', 'const map = window.roadbookMap = new Map');
-    const routeData = await readFile(new URL('../../site/public/example-data/hangzhou-terrain-route.geojson', import.meta.url));
+    const routeData = await readFile(new URL('./fixture/hangzhou-terrain-route.geojson', import.meta.url));
     const tile = new PNG({ width: 2, height: 2 });
     tile.data.set([129, 44, 0, 255, 129, 44, 0, 255, 129, 44, 0, 255, 129, 44, 0, 255]);
     const png = PNG.sync.write(tile);
     await page.route('https://elevation-tiles-prod.s3.amazonaws.com/**', (route) =>
       route.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: png }));
-    await page.route('https://server.arcgisonline.com/**', (route) =>
+    await page.route('https://gdtc.shipxy.com/**', (route) =>
       route.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: png }));
-    await page.route(baseUrl + '/example-data/hangzhou-terrain-route.geojson', (route) =>
-      route.fulfill({ contentType: 'application/json', body: routeData }));
+    await page.route('https://mdn.alipayobjects.com/afts/file/evGdTqmehRcAAAAAQBAAAAgAetugAQFr', (route) =>
+      route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: routeData }));
     await page.route(baseUrl + '/roadbook', (route) =>
       route.fulfill({ contentType: 'text/html', body: '<div id="map" style="width:640px;height:480px"></div><script type="module">' + source + '</script>' }));
     await page.goto(baseUrl + '/roadbook');
