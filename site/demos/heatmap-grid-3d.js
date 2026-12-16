@@ -1,16 +1,37 @@
-import { Map, tableFromGeoJSON } from '@antv/l7';
+import { Map } from '@antv/l7';
 
 // Grid-aggregated 3D heatmap: NYC taxi trip tracks binned into square cells,
 // with both color and column height driven by the per-cell trip count.
 
 const trips = await fetch('https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr').then((response) => response.json());
-const points = trips.features.flatMap(({ geometry: { coordinates } }) =>
-  coordinates.map(([longitude, latitude]) => ({
-    type: 'Feature',
-    geometry: { type: 'Point', coordinates: [longitude, latitude] },
-  })),
-);
-const data = tableFromGeoJSON({ type: 'FeatureCollection', features: points });
+// Near New York these steps make cells approximately 240 meters wide.
+const longitudeStep = 0.00285;
+const latitudeStep = 0.00216;
+const counts = new globalThis.Map();
+for (const { geometry: { coordinates } } of trips.features) {
+  const visited = new Set();
+  for (const [longitude, latitude] of coordinates) {
+    const column = Math.floor(longitude / longitudeStep);
+    const row = Math.floor(latitude / latitudeStep);
+    const key = `${column}:${row}`;
+    if (visited.has(key)) continue;
+    visited.add(key);
+    const cell = counts.get(key);
+    if (cell) {
+      cell.properties.count++;
+    } else {
+      counts.set(key, {
+        type: 'Feature',
+        geometry: {
+          type: 'Point',
+          coordinates: [(column + 0.5) * longitudeStep, (row + 0.5) * latitudeStep],
+        },
+        properties: { count: 1 },
+      });
+    }
+  }
+}
+const data = { type: 'FeatureCollection', features: [...counts.values()] };
 
 const map = new Map({
   container: 'map',

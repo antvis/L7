@@ -8,14 +8,14 @@ const data = await fetch('https://mdn.alipayobjects.com/afts/file/U-JuSasVmSgAAA
 
 const map = new Map({
   container: 'map',
-  map: { type: 'globe', center: [105, 25], zoom: 2.2 },
+  map: { type: 'globe', center: [105, 25], zoom: 0 },
 });
 
 await map.addLayer({
   id: 'temperature-grid',
   type: 'polygon',
   data,
-  fillColor: {
+  fill: {
     field: 'temp',
     scale: {
       type: 'threshold',

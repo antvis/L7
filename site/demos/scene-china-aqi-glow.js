@@ -22,9 +22,9 @@ await map.addLayer({
   id: 'aqi-heatmap',
   type: 'heatmap',
   data,
-  weight: ({ properties }) => Math.max(0, properties.aqi),
-  radiusPixels: 34,
-  intensity: 0.09,
+  weight: ({ properties }) => Math.max(0, properties.aqi) / 150,
+  radiusPixels: 25,
+  intensity: 0.2,
   colorRamp: ['#1a985000', '#66bd63', '#a6d96a', '#fee08b', '#f46d43', '#d73027', '#a50026'],
 });
 
@@ -32,15 +32,15 @@ await map.addLayer({
   id: 'aqi-points',
   type: 'point',
   data,
-  getRadius: 2.5,
-  getFillColor: {
+  radius: 2.5,
+  fill: {
     field: 'aqi',
     scale: {
-      type: 'linear',
-      domain: [0, 100, 150, 200, 300],
-      range: ['#66bd63', '#a6d96a', '#fee08b', '#f46d43', '#a50026'],
+      type: 'threshold',
+      domain: [51, 101, 151, 201, 301],
+      range: ['#66bd63', '#a6d96a', '#fee08b', '#f46d43', '#d73027', '#a50026'],
     },
   },
-  getStrokeWidth: 0.5,
-  getStrokeColor: '#00000059',
+  strokeWidth: 0.5,
+  stroke: '#00000059',
 });
