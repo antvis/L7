@@ -1,5 +1,7 @@
+import { Model } from '@luma.gl/engine';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { describe, it, expect, vi } from 'vitest';
+import { WebMercatorViewport } from '../../../../src/engine';
 import { buildTextAtlas } from '../../../../src/layer/text/atlas';
 import { TextLayer } from '../../../../src/layer/text/text-layer';
 import { tableFromGeoJSON, type FeatureCollection } from '../../../../src/source/geojson';
@@ -66,6 +68,34 @@ describe('TextLayer', () => {
     } finally {
       layer.destroy();
       device.destroy();
+    }
+  });
+
+  it('draws the configured label border and stops drawing after destroy', async () => {
+    const device = new NullDevice({});
+    const viewport = new WebMercatorViewport({ longitude: 116, latitude: 39, zoom: 4, bearing: 0, pitch: 0 }, 400, 300);
+    const pass = device.beginRenderPass({});
+    const draw = vi.spyOn(Model.prototype, 'draw');
+    const layer = new TextLayer(data, {
+      text: 'A', background: { color: '#234', borderColor: '#ff0000', borderRadius: 7, borderWidth: 2 },
+    });
+    try {
+      layer.draw(pass, viewport);
+      expect(draw).not.toHaveBeenCalled();
+      await layer.build({ device, viewport, invalidate: vi.fn() });
+      layer.draw(pass, viewport);
+      expect(draw).toHaveBeenCalledOnce();
+      expect(draw.mock.contexts[0]).toMatchObject({
+        props: { uniforms: { u_background_border_color: [1, 0, 0, 1], u_background_shape: [7, 2] } },
+      });
+      layer.destroy();
+      layer.draw(pass, viewport);
+      expect(draw).toHaveBeenCalledOnce();
+    } finally {
+      pass.end();
+      layer.destroy();
+      device.destroy();
+      draw.mockRestore();
     }
   });
 

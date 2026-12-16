@@ -85,6 +85,18 @@ describe('LineLayer', () => {
     }
   });
 
+  it.each([0, 300_000])('picks a great-circle path at its midpoint elevation (%s meters)', (elevation) => {
+    const viewport = new GlobeViewport({ longitude: 12, latitude: 55, zoom: 2, bearing: 0, pitch: 0 }, 800, 600, 1);
+    const route = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [{ geometry: { type: 'LineString', coordinates: [[-30, 45, elevation], [30, 45, elevation]] } }],
+    });
+    const layer = new LineLayer(route, { curve: 'great-circle', strokeWidth: 4, pickable: true });
+    const latitude = Math.atan(Math.tan(Math.PI / 4) / Math.cos(Math.PI / 6)) * 180 / Math.PI;
+    expect(layer.pick(viewport.project([0, latitude], elevation), viewport)).toBe(0);
+    expect(layer.pick(viewport.project([0, 45], elevation), viewport)).toBeNull();
+  });
+
   it('restarts the stroke gradient on each subpath and uses local 3D distance', () => {
     const device = new NullDevice({});
     const viewport = new CartesianViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 400, 300, 1, 2);

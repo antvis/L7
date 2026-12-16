@@ -262,7 +262,7 @@ describe('MvtLayer', () => {
       layer.build({ device, viewport, invalidate: vi.fn() });
       layer.draw(pass, viewport);
       await vi.waitFor(() => expect(warn).toHaveBeenCalledWith(
-        '[l7] MVT 瓦片加载失败:', '0/0/0', expect.objectContaining({ message: '503 Unavailable' }),
+        '[l7] MVT tile load failed:', '0/0/0', expect.objectContaining({ message: '[l7] HTTP 503 Unavailable' }),
       ));
       expect(fetchTile).toHaveBeenCalledWith('https://tiles/0/0/0.pbf', { signal: expect.any(AbortSignal) });
       expect(layer.pick([256, 256], viewport)).toBeNull();

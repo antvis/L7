@@ -1,3 +1,4 @@
+import { assert } from '../utils/assert';
 import type { FeatureHighlight, GlowStyle, Layer, LayerDisplayOptions } from './layer';
 import { PointLayer, type PointOptions } from './point';
 import { LineLayer, type LineOptions } from './line';
@@ -465,9 +466,7 @@ export type LayerSpec =
 
 /** 配置 → 图层实例：只接受 canonical type，避免 AI 在别名之间摇摆。 */
 export async function createLayer(config: LayerConfig): Promise<Layer> {
-  if (typeof config.id !== 'string' || config.id.trim().length === 0) {
-    throw new Error('[l7] 配置式图层必须提供非空 id');
-  }
+  assert(typeof config.id === 'string' && config.id.trim().length > 0, 'Layer config requires a non-empty id');
   switch (config.type) {
     case 'point': {
       return new PointLayer(await resolveData(config.data), config);
@@ -536,7 +535,5 @@ export async function createLayer(config: LayerConfig): Promise<Layer> {
       return new PointCloudLayer(config);
     }
   }
-  throw new Error(
-    `[l7] 不支持的 layer.type：${String((config as { type?: unknown }).type)}`,
-  );
+  assert(false, `Unsupported layer.type: ${String((config as { type?: unknown }).type)}`);
 }

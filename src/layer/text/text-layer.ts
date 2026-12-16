@@ -2,6 +2,7 @@ import { Model } from '@luma.gl/engine';
 import { Buffer, type RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
+import { assert } from '../../utils/assert';
 import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import {
   extractPositions,
@@ -220,9 +221,7 @@ export class TextLayer implements Layer {
     this.fontFamily = options.fontFamily ?? 'sans-serif';
     this.fontWeight = options.fontWeight ?? 'normal';
     this.texts = resolveAccessor<string>(data, options.text);
-    if (this.texts.some((text) => typeof text !== 'string')) {
-      throw new Error('[l7] text.text 只能产生字符串');
-    }
+    assert(this.texts.every((text) => typeof text === 'string'), 'text.text must resolve to strings');
     this.paths = options.placement === 'line' ? readPaths(data) : undefined;
     this.positions = this.paths ? new Float32Array(data.length * 2) : extractPositions(data);
     this.pathWidths = new Float32Array(this.paths ? data.length : 0);

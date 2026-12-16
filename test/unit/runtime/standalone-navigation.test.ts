@@ -127,6 +127,31 @@ describe('StandaloneNavigation', () => {
     expect(provider.getCameraState()).toEqual(center);
   });
 
+  it('clears a canceled zoom box and leaves the next mouse drag available for panning', () => {
+    const { send, frame, provider, container } = setup();
+    send('pointerdown', { shiftKey: true, clientX: 100, clientY: 80 });
+    send('pointermove', { clientX: 260, clientY: 180 });
+    frame();
+    send('pointercancel');
+    expect(container.box.remove).toHaveBeenCalledOnce();
+    send('pointerup', { clientX: 260, clientY: 180 });
+    expect(provider.getCameraState()).toEqual(center);
+
+    send('pointerdown');
+    send('pointermove', { clientX: 240 });
+    frame();
+    expect(provider.getCameraState().longitude).toBeLessThan(center.longitude);
+    expect(provider.getCameraState().zoom).toBe(center.zoom);
+  });
+
+  it('does not zoom when the Shift-drag box is released without dragging', () => {
+    const { send, provider, container } = setup();
+    send('pointerdown', { shiftKey: true });
+    send('pointerup', { shiftKey: true });
+    expect(container.append).not.toHaveBeenCalled();
+    expect(provider.getCameraState()).toEqual(center);
+  });
+
   it('handles the MapLibre keyboard shortcuts on the focusable map', () => {
     const { send, provider, container } = setup({}, 'globe', 2);
     expect(container.tabIndex).toBe(0);
@@ -207,6 +232,13 @@ describe('StandaloneNavigation', () => {
       touch('pointermove', 3, 200, 90);
       frame();
       expect(provider.getCameraState()).toMatchObject({ zoom: pinched.zoom, bearing: pinched.bearing, pitch: 18 });
+
+      touch('pointerup', 3, 200, 90);
+      touch('pointermove', 1, 120, 90);
+      touch('pointermove', 2, 280, 90);
+      frame();
+      expect(provider.getCameraState().zoom).toBeGreaterThan(pinched.zoom);
+      expect(provider.getCameraState().pitch).toBe(18);
     }
   });
 

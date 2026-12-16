@@ -77,7 +77,7 @@ describe('MaskLayer', () => {
   });
 
   it.each([{ ids: [] }, { ids: ['regions', '  '] }])('拒绝空目标列表或空白目标 ID：$ids', ({ ids }) => {
-    expect(() => new MaskLayer(data, { targetLayerIds: ids })).toThrow('至少一个非空图层 id');
+    expect(() => new MaskLayer(data, { targetLayerIds: ids })).toThrow('mask.targetLayerIds must contain at least one ID and no blank IDs');
   });
 
   it('裁剪拾取排除孔洞和首要素之外的区域', () => {
