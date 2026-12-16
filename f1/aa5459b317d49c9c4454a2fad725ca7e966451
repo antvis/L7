@@ -1,0 +1,106 @@
+src/layer/utils/mvt.ts
+  s_c7acadbd1d87c1::t_2c8c06c8507150 23,32-34
+site/content/examples.mjs
+  s_c7acadbd1d87c1::t_fda1d46a0d6667 216
+  s_c7acadbd1d87c1::t_0b08de9c8d75ed 219-220
+src/layer/utils/shader.ts
+  s_c7acadbd1d87c1::t_d8821dde0849ed 95,104-105
+  s_c7acadbd1d87c1::t_aa7b496c661a53 1-2,18-20,37-54,70,77,106-107,122-136,144,146-147
+src/layer/mvt/mvt-layer.ts
+  s_c7acadbd1d87c1::t_2c8c06c8507150 36-37,203-209
+src/layer/factory.ts
+  s_c7acadbd1d87c1::t_2c8c06c8507150 367
+site/content/docs/en/layers-configuration.md
+  s_c7acadbd1d87c1::t_6f55aa68d69374 592
+test/unit/basemap/gaode.test.ts
+  s_c7acadbd1d87c1::t_6824ddd225a261 6,126-144
+  s_c7acadbd1d87c1::t_de4f0dd8003f2c 145-146
+site/demos/mvt-city-picking.js
+  s_c7acadbd1d87c1::t_33244fb82144e3 3,14,24-25
+  s_c7acadbd1d87c1::t_2c8c06c8507150 7-8,26,29-31
+site/demos/camera-globe-cities.js
+  s_c7acadbd1d87c1::t_33244fb82144e3 54,57-63
+site/demos/mvt-source-layers.js
+  s_c7acadbd1d87c1::t_2c8c06c8507150 26
+  s_c7acadbd1d87c1::t_33244fb82144e3 12,18,24-25
+site/content/docs/zh/layers-configuration.md
+  s_c7acadbd1d87c1::t_6f55aa68d69374 592
+src/layer/utils/trips-picking.ts
+  s_c7acadbd1d87c1::t_07663e4179a589 1,4-13,21-24,26-28,30-58,62,69-70,74
+site/demos/pick-manual.js
+  s_c7acadbd1d87c1::t_6583e154414577 60
+  s_c7acadbd1d87c1::t_db9a6bf46a028c 3-11,13-49,61,65,70-82
+site/demos/scene-nyc-taxi-glow.js
+  s_c7acadbd1d87c1::t_3024086184f8c4 73,75-77,119
+  s_c7acadbd1d87c1::t_0b08de9c8d75ed 78-85
+  s_c7acadbd1d87c1::t_fda1d46a0d6667 4-9,54-57,59,68,70,92,97-107,109,111,120-121
+  s_c7acadbd1d87c1::t_6583e154414577 48,51
+  s_c7acadbd1d87c1::t_b11484994c1680 2,37-42,69,90,95-96,108,110,114-118,122-125
+  s_c7acadbd1d87c1::t_f273ffa44aa0ff 43-47,49-50,52-53,60
+  s_c7acadbd1d87c1::t_5125648e6f2ae7 58,74,112-113
+  s_c7acadbd1d87c1::t_67a14d1eab7888 65,86-89,91,93
+site/content/example-catalog.mjs
+  s_c7acadbd1d87c1::t_33244fb82144e3 3-4,342,352,355-356,841,851
+  s_c7acadbd1d87c1::t_0b08de9c8d75ed 871-872
+  s_c7acadbd1d87c1::t_2c8c06c8507150 854
+  s_c7acadbd1d87c1::t_db9a6bf46a028c 979-980
+  s_c7acadbd1d87c1::t_41d8b649b039b9 345-346
+  s_c7acadbd1d87c1::t_6f55aa68d69374 855
+src/layer/trips/trips-layer.ts
+  s_c7acadbd1d87c1::t_3e9b2178f179f1 25,55,96-100,115-118
+  s_c7acadbd1d87c1::t_d8821dde0849ed 62-91,101-110,126-127
+site/demos/mvt-point-features.js
+  s_c7acadbd1d87c1::t_33244fb82144e3 7-8,10,16,22-23
+  s_c7acadbd1d87c1::t_2c8c06c8507150 24
+site/demos/mvt-hydrography-style.js
+  s_c7acadbd1d87c1::t_33244fb82144e3 3,12,22-23
+  s_c7acadbd1d87c1::t_2c8c06c8507150 24
+test/unit/layer/utils/mvt.test.ts
+  s_c7acadbd1d87c1::t_6f55aa68d69374 27-36
+site/demos/trips-taxi-replay.js
+  s_c7acadbd1d87c1::t_fda1d46a0d6667 12-14,29-32,34,39-44,63,65,67-69,74-76,79-80,84,93-94
+  s_c7acadbd1d87c1::t_5125648e6f2ae7 11,33,46,85-86
+  s_c7acadbd1d87c1::t_0b08de9c8d75ed 51-58
+  s_c7acadbd1d87c1::t_f273ffa44aa0ff 18-22,24-25,27-28,35,73
+  s_c7acadbd1d87c1::t_6583e154414577 23,26
+  s_c7acadbd1d87c1::t_b11484994c1680 1-2,9-10,15-17,50,70,72,83,88-91,95-98
+  s_c7acadbd1d87c1::t_3024086184f8c4 45,47-49,92
+  s_c7acadbd1d87c1::t_53869655d2e337 59-62,64,66
+test/unit/layer/utils/trips-picking.test.ts
+  s_c7acadbd1d87c1::t_88e193b0188313 42-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "f1aa5459b317d49c9c4454a2fad725ca7e966451",
+  "prompts": {},
+  "sessions": {
+    "s_c7acadbd1d87c1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27da4-7f33-74a0-843f-3512a29db003",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_07663e4179a589": 12,
+    "t_0b08de9c8d75ed": 10,
+    "t_2c8c06c8507150": 3,
+    "t_3024086184f8c4": 8,
+    "t_33244fb82144e3": 1,
+    "t_3e9b2178f179f1": 11,
+    "t_41d8b649b039b9": 1,
+    "t_5125648e6f2ae7": 7,
+    "t_6583e154414577": 6,
+    "t_6824ddd225a261": 13,
+    "t_6f55aa68d69374": 3,
+    "t_a5f0d791b8b14d": 4,
+    "t_b11484994c1680": 6,
+    "t_d8821dde0849ed": 12,
+    "t_db9a6bf46a028c": 6,
+    "t_f273ffa44aa0ff": 6,
+    "t_fda1d46a0d6667": 7
+  }
+}
