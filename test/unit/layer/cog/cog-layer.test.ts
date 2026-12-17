@@ -77,9 +77,9 @@ describe('CogLayer', () => {
     const context = { device, viewport, invalidate: () => {} };
     try {
       const invalidBand = new CogLayer({ data: raster, analysis: { operation: 'band', bands: [3] } });
-      await expect(invalidBand.build(context)).rejects.toThrow('波段索引超出范围');
+      await expect(invalidBand.build(context)).rejects.toThrow('Raster analysis band index is out of range');
       const rgbaAnalysis = new CogLayer({ data: image, analysis: { operation: 'band', bands: [0] } });
-      await expect(rgbaAnalysis.build(context)).rejects.toThrow('原始波段数据');
+      await expect(rgbaAnalysis.build(context)).rejects.toThrow('Raster analysis requires a COG URL or raw band data');
       const aborted = new CogLayer({ data: image });
       const reason = new Error('aborted');
       await expect(aborted.build(context, AbortSignal.abort(reason))).rejects.toBe(reason);

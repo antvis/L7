@@ -7,7 +7,9 @@ import {
   type LayerUpdate,
   type PickInfo,
 } from '../layer';
-import { isLayer } from '../utils';
+import { assert, isLayer } from '../utils';
+import { LineLayer } from '../layer/line';
+import { ColumnLayer } from '../layer/column';
 import { FeatureInteraction } from './feature-interaction';
 
 interface LayerEntry {
@@ -40,22 +42,27 @@ export class LayerManager {
   add(layerOrConfig: Layer | LayerConfig, display: LayerDisplayOptions = {}): Promise<Layer> {
     return this.enqueue(async () => {
       await this.options.ready();
-      if (this.destroyed) throw new Error('[l7] Map 已销毁，不能添加图层');
-      if (this.get(layerOrConfig.id)) {
-        throw new Error(`[l7] layer.id 重复：${layerOrConfig.id}`);
-      }
+      assert(!this.destroyed, 'Cannot add a layer to a destroyed map');
+      const id = layerOrConfig.id;
+      assert(!this.get(id), `Duplicate layer.id: ${id}`);
       const custom = isLayer(layerOrConfig);
       const layer = custom ? layerOrConfig : await createLayer(layerOrConfig);
       if (this.destroyed) {
         layer.destroy();
-        throw new Error('[l7] Map 已销毁，不能添加图层');
+        assert(false, 'Cannot add a layer to a destroyed map');
       }
       await this.build(layer);
       if (this.destroyed) {
         layer.destroy();
-        throw new Error('[l7] Map 已销毁，不能添加图层');
+        assert(false, 'Cannot add a layer to a destroyed map');
       }
       const config = custom ? undefined : { ...layerOrConfig };
+      if (
+        (config?.type === 'raster-tile' || config?.type === 'mvt' || config?.type === 'terrain-tile') &&
+        this.options.context().viewport.projection === 'cartesian'
+      ) {
+        console.warn(`[l7] ${config.type} layer "${layer.id}" requires a geographic view; Cartesian views are not supported`);
+      }
       const { zIndex, minVisibleZoom, maxVisibleZoom } = { ...config, ...display };
       this.entries.push({
         layer, config, display: { zIndex, minVisibleZoom, maxVisibleZoom },
@@ -85,9 +92,9 @@ export class LayerManager {
   update(id: string, patch: LayerUpdate): Promise<Layer> {
     return this.enqueue(async () => {
       await this.options.ready();
-      if (this.destroyed) throw new Error('[l7] Map 已销毁，不能更新图层');
+      assert(!this.destroyed, 'Cannot update a layer on a destroyed map');
       const entry = this.entries.find(({ layer }) => layer.id === id);
-      if (!entry) throw new Error(`[l7] 图层不存在：${id}`);
+      assert(entry, `Layer not found: ${id}`);
       const { layer: previous, config: current, display } = entry;
       const keys = Object.keys(patch);
       if (keys.length && keys.every((key) => key === 'zIndex' || key === 'minVisibleZoom' || key === 'maxVisibleZoom')) {
@@ -95,7 +102,14 @@ export class LayerManager {
         this.options.invalidate();
         return previous;
       }
-      if (!current) throw new Error('[l7] 类式图层不支持 updateLayer，请移除后重新添加');
+      assert(current, 'Remove and re-add class-based layers to update their configuration');
+      if (keys.length === 1 && 'elevationScale' in patch &&
+          (previous instanceof LineLayer || previous instanceof ColumnLayer)) {
+        previous.elevationScale.setTarget(patch.elevationScale ?? 1);
+        entry.config = { ...current, elevationScale: patch.elevationScale } as LayerConfig;
+        this.options.invalidate();
+        return previous;
+      }
       const config = {
         ...current,
         ...display,
@@ -106,21 +120,23 @@ export class LayerManager {
       const layer = await createLayer(config);
       if (this.destroyed) {
         layer.destroy();
-        throw new Error('[l7] Map 已销毁，不能更新图层');
+        assert(false, 'Cannot update a layer on a destroyed map');
       }
       await this.build(layer);
       const interaction = this.createInteraction(layer, config);
       try {
         if (!this.destroyed && this.entries.includes(entry)) this.options.beforeDestroy?.(previous);
-        if (this.destroyed || !this.entries.includes(entry)) {
-          throw new Error('[l7] 图层更新完成前已被移除');
-        }
+        assert(!this.destroyed && this.entries.includes(entry), `Layer removed before update completed: ${id}`);
         interaction?.restoreSelection(entry.interaction);
       } catch (error) {
         layer.destroy();
         throw error;
       }
       const { zIndex, minVisibleZoom, maxVisibleZoom } = config;
+      if ((layer instanceof LineLayer || layer instanceof ColumnLayer) &&
+          (previous instanceof LineLayer || previous instanceof ColumnLayer)) {
+        layer.elevationScale.inherit(previous.elevationScale);
+      }
       entry.layer = layer;
       entry.config = config;
       entry.display = { zIndex, minVisibleZoom, maxVisibleZoom };

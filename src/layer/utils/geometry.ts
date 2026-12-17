@@ -1,6 +1,7 @@
 import { FixedSizeList, List } from 'apache-arrow';
 import type { DataTable } from '../../source';
 import type { LinePosition } from '../../source/geojson';
+import { assert } from '../../utils/assert';
 
 /** arrow 行视图的最小读取面 */
 type Row = { readonly length: number; get(i: number): unknown };
@@ -54,11 +55,9 @@ export function readLinePaths(data: DataTable): LinePosition[][][] {
 function readPathFeatures<T>(data: DataTable, read: (point: unknown) => T | null): T[][][] {
   if (data.length === 0) return [];
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
-  if (!geometry) throw new Error('[l7] 图层需要含几何列的数据');
+  assert(geometry, 'Layer data requires a geometry column');
   const childType = geometry.type.children[0].type;
-  if (!(childType instanceof FixedSizeList) && !(childType instanceof List)) {
-    throw new Error('[l7] line 图层需要 LineString / MultiLineString 几何');
-  }
+  assert(childType instanceof FixedSizeList || childType instanceof List, 'Expected LineString or MultiLineString geometry');
   const out: T[][][] = [];
   for (let i = 0; i < data.length; i++) {
     const row = geometry.get(i) as Row | null;
@@ -83,11 +82,9 @@ function readPolygonsRow(row: Row): Point[][][] {
 export function readPolygons(data: DataTable): Point[][][][] {
   if (data.length === 0) return [];
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
-  if (!geometry) throw new Error('[l7] 图层需要含几何列的数据');
+  assert(geometry, 'Layer data requires a geometry column');
   const childType = geometry.type.children[0].type;
-  if (!(childType instanceof List)) {
-    throw new Error('[l7] fill 图层需要 Polygon / MultiPolygon 几何');
-  }
+  assert(childType instanceof List, 'Expected Polygon or MultiPolygon geometry');
   const isPolygon = childType.children[0].type instanceof FixedSizeList;
   const out: Point[][][][] = [];
   for (let i = 0; i < data.length; i++) {
@@ -102,9 +99,10 @@ export function readPolygons(data: DataTable): Point[][][][] {
 export function extractPositions(data: DataTable): Float32Array {
   if (data.length === 0) return new Float32Array(0);
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
-  if (!(geometry?.type instanceof FixedSizeList) || (geometry.type.listSize !== 2 && geometry.type.listSize !== 3)) {
-    throw new Error('[l7] 点图层需要 Point 几何');
-  }
+  assert(
+    geometry?.type instanceof FixedSizeList && (geometry.type.listSize === 2 || geometry.type.listSize === 3),
+    'Expected Point geometry',
+  );
   const out = new Float32Array(data.length * 2);
   const { listSize } = geometry.type;
   const coords = geometry.getChildAt(0)!;

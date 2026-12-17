@@ -65,9 +65,12 @@ export function cameraForBounds(
       }
     }
   }
+  const [centerX, centerY] = viewport instanceof GlobeViewport ? viewport.centerPixel : [viewport.width / 2, viewport.height / 2];
+  const availableWidth = 2 * Math.min(centerX, viewport.width - centerX) / viewport.dpr;
+  const availableHeight = 2 * Math.min(centerY, viewport.height - centerY) / viewport.dpr;
   camera.zoom = Math.min(24, Math.log2(Math.min(
-    Math.max(1, width - padding * 2) / spanX,
-    Math.max(1, height - padding * 2) / spanY,
+    Math.max(1, availableWidth - padding * 2) / spanX,
+    Math.max(1, availableHeight - padding * 2) / spanY,
   )));
   return camera;
 }
@@ -94,6 +97,8 @@ export function flightCamera(
   const scale = (latitude: number) => Math.log2(2 * Math.PI * Math.min(width, height) * GLOBE_RADIUS_FACTOR
     * Math.max(0.087, Math.cos(latitude * Math.PI / 180)) / (512 * dpr));
   const latitude = mix(start.latitude, target.latitude);
+  const [startX, startY] = start.globeOffset ?? [0, 0];
+  const [targetX, targetY] = target.globeOffset ?? [0, 0];
   const mercatorZoom = mix(
     start.zoom + (from === 'globe' ? scale(start.latitude) : 0),
     target.zoom + (to === 'globe' ? scale(target.latitude) : 0),
@@ -107,6 +112,9 @@ export function flightCamera(
       zoom: from === to ? mix(start.zoom, target.zoom) : mercatorZoom - scale(latitude),
       bearing: start.bearing + shortestAngle(start.bearing, target.bearing) * time,
       pitch: mix(start.pitch, target.pitch),
+      ...((start.globeOffset || target.globeOffset) && {
+        globeOffset: [mix(startX, targetX), mix(startY, targetY)],
+      }),
     },
     mercatorZoom,
     mercatorWeight,

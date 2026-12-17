@@ -10,7 +10,7 @@ export function loadImage(url: string, signal?: AbortSignal): Promise<HTMLImageE
     const abort = (): void => {
       cleanup();
       img.src = '';
-      reject(new DOMException('图片加载已取消', 'AbortError'));
+      reject(new DOMException('Image load canceled', 'AbortError'));
     };
     if (signal?.aborted) {
       abort();
@@ -23,7 +23,7 @@ export function loadImage(url: string, signal?: AbortSignal): Promise<HTMLImageE
     };
     img.onerror = () => {
       cleanup();
-      reject(new Error(`图片加载失败: ${url}`));
+      reject(new Error(`[l7] Image load failed: ${url}`));
     };
     signal?.addEventListener('abort', abort, { once: true });
     img.src = url;

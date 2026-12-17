@@ -47,6 +47,16 @@ describe('ColumnLayer', () => {
     expect(layer.pick(globe.project([116, 39]), globe)).toBeNull();
   });
 
+  it('按圆形底面拾取圆柱', () => {
+    const viewport = new CartesianViewport(camera, 400, 300, 1, 2);
+    const column = new ColumnLayer(data, { radius: 40, shape: 'cylinder' });
+    const square = new ColumnLayer(data, { radius: 40 });
+    expect(column.pick(viewport.project([131, 39]), viewport)).toBe(0);
+    const corner = viewport.project([131, 54]);
+    expect(square.pick(corner, viewport)).toBe(0);
+    expect(column.pick(corner, viewport)).toBeNull();
+  });
+
   it('仅在构建成功后绘制，销毁后不再提交模型', () => {
     const device = new NullDevice({});
     const viewport = new CartesianViewport(camera, 400, 300, 1);
