@@ -23,7 +23,7 @@ import {
 } from '../utils';
 import { sampleGlobeSegment } from '../utils/geodesic';
 import { hitsTripTrail } from '../utils/trips-picking';
-import { LINE_WRAP_GLSL } from '../utils/line-stroke';
+import { LINE_JOIN_GLSL, LINE_WRAP_GLSL } from '../utils/line-stroke';
 import { ResourceTracker } from '../utils/resource-tracker';
 
 const SEG_CORNERS = new Float32Array([0, -1, 1, -1, 0, 1, 1, -1, 1, 1, 0, 1]);
@@ -53,46 +53,70 @@ flat out float v_end_cap;
 ${PROJECT_GLSL}
 ${LINE_WRAP_GLSL}
 
-vec2 joinOffset(vec2 incoming, vec2 outgoing, float side, float radius) {
-  vec2 incomingNormal = vec2(incoming.y, -incoming.x);
-  vec2 outgoingNormal = vec2(outgoing.y, -outgoing.x);
-  vec2 sum = incomingNormal + outgoingNormal;
-  vec2 miter = length(sum) > 1e-6 ? normalize(sum) : outgoingNormal;
-  float scale = radius / max(abs(dot(miter, outgoingNormal)), 0.25);
-  return miter * side * scale;
-}
+${LINE_JOIN_GLSL}
 
 void main(void) {
   if (crossesWrapCut(a_start, a_end)) {
     gl_Position = vec4(0.0, 0.0, 2.0, 1.0);
     return;
   }
-  vec3 startScreen = projectToScreen(a_start);
-  vec3 endScreen = projectToScreen(a_end);
-  vec2 s = startScreen.xy;
-  vec2 e = endScreen.xy;
-  vec2 previous = projectToScreen(a_previous).xy;
-  vec2 next = projectToScreen(a_next).xy;
-  vec2 dir = e - s;
-  float lengthPx = length(dir);
-  vec2 unitDir = dir / max(lengthPx, 1e-6);
-  vec2 incomingVector = s - previous;
-  vec2 outgoingVector = next - e;
-  vec2 incoming = a_start_cap > 0.5 || crossesWrapCut(a_previous, a_start)
-    ? unitDir
-    : normalize(incomingVector);
-  vec2 outgoing = a_end_cap > 0.5 || crossesWrapCut(a_end, a_next)
-    ? unitDir
-    : normalize(outgoingVector);
-  float radius = a_width * 0.5 * u_dpr;
+  vec4 startClip = projectPosition(a_start, 0.0);
+  vec4 endClip = projectPosition(a_end, 0.0);
+  float startTime = a_start_time;
+  float endTime = a_end_time;
   float startCap = a_start_cap;
   float endCap = a_end_cap;
+  bool mercator = u_projection == 0.0;
+  float startNear = startClip.z + startClip.w;
+  float endNear = endClip.z + endClip.w;
+  if (mercator && min(startNear, endNear) < 0.0) {
+    if (max(startNear, endNear) < 0.0) {
+      gl_Position = vec4(0.0, 0.0, 2.0, 1.0);
+      return;
+    }
+    // Clip position and time together before the perspective divide.
+    float t = startNear / (startNear - endNear);
+    vec4 clipped = mix(startClip, endClip, t);
+    float clippedTime = mix(startTime, endTime, t);
+    if (startNear < 0.0) {
+      startClip = clipped;
+      startTime = clippedTime;
+      startCap = 0.0;
+    } else {
+      endClip = clipped;
+      endTime = clippedTime;
+      endCap = 0.0;
+    }
+  }
+  vec3 startScreen = clipToScreen(startClip);
+  vec3 endScreen = clipToScreen(endClip);
+  vec2 s = startScreen.xy;
+  vec2 e = endScreen.xy;
+  vec2 dir = e - s;
+  float lengthPx = length(dir);
+  if (lengthPx < 1e-6) {
+    gl_Position = vec4(0.0, 0.0, 2.0, 1.0);
+    return;
+  }
+  vec2 unitDir = dir / lengthPx;
+  vec2 incoming = dir;
+  vec2 outgoing = dir;
+  if (a_start_cap < 0.5 && !crossesWrapCut(a_previous, a_start) && (!mercator || startNear >= 0.0)) {
+    vec4 previous = projectPosition(a_previous, 0.0);
+    if (!mercator || previous.z + previous.w >= 0.0) incoming = s - clipToScreen(previous).xy;
+  }
+  if (a_end_cap < 0.5 && !crossesWrapCut(a_end, a_next) && (!mercator || endNear >= 0.0)) {
+    vec4 next = projectPosition(a_next, 0.0);
+    if (!mercator || next.z + next.w >= 0.0) outgoing = clipToScreen(next).xy - e;
+  }
+  float radius = a_width * 0.5 * u_dpr;
   float start = -radius * startCap;
   float end = lengthPx + radius * endCap;
   float along = mix(start, end, a_corner.x);
-  vec2 startOffset = joinOffset(incoming, unitDir, a_corner.y, radius);
-  vec2 endOffset = joinOffset(unitDir, outgoing, a_corner.y, radius);
-  vec2 pos = s + unitDir * along + mix(startOffset, endOffset, a_corner.x);
+  vec2 from = a_corner.x == 0.0 ? incoming : dir;
+  vec2 to = a_corner.x == 0.0 ? dir : outgoing;
+  vec2 offset = lineJoin(from, to, unitDir, radius);
+  vec2 pos = s + unitDir * along + a_corner.y * offset;
   gl_Position = screenToNdc(vec3(pos, mix(startScreen.z, endScreen.z, a_corner.x)));
   v_color = a_color;
   v_screen_position = pos;
@@ -100,8 +124,8 @@ void main(void) {
   v_segment_direction = unitDir;
   v_segment_length = lengthPx;
   v_segment_radius = radius;
-  v_segment_start_time = a_start_time;
-  v_segment_end_time = a_end_time;
+  v_segment_start_time = startTime;
+  v_segment_end_time = endTime;
   v_start_cap = startCap;
   v_end_cap = endCap;
 }

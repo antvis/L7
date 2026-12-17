@@ -4,25 +4,24 @@ const map = new Map({
   container: 'map',
   map: (container) =>
     new window.AMap.Map(container, {
-      center: [6, 24],
-      zoom: 2,
+      center: [10, 44],
+      zoom: 4,
       viewMode: '2D',
-      zooms: [2.5, 20],
+      zooms: [4, 20],
       showOversea: true,
       mapStyle: 'amap://styles/dark',
     }),
 });
 
-// This small Natural Earth tileset contains the z=0 world tile.
-const tiles = 'https://mdn.alipayobjects.com/afts/file/Zpk6RIZofNgAAAAAREAAAAgAetugAQFr' + '#{z}/{x}/{y}';
+const tiles = 'https://tiles.openfreemap.org/planet/latest/{z}/{x}/{y}.pbf';
 
 await map.addLayer({
   id: 'mvt',
   type: 'mvt',
   data: tiles,
-  maxTileZoom: 0,
-
-  sourceLayer: 'cities',
+  maxTileZoom: 14,
+  sourceLayer: 'place',
+  filter: (properties) => properties.class === 'city',
   pointRadius: 4,
   pointFill: '#e2a5ee',
 });
