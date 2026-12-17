@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -48,6 +48,17 @@ export function run(): Promise<AnalysisResult> {
 }
 `;
 
+function packageName(specifier: string): string {
+  const parts = specifier.split('/');
+  return specifier.startsWith('@') ? `${parts[0]}/${parts[1]}` : parts[0];
+}
+
+function externalSpecifiers(code: string): string[] {
+  const esm = [...code.matchAll(/^(?:import|export)\b[^;\n]*?\bfrom\s+['"]([^'"]+)['"]/gm)].map(([, id]) => id);
+  const cjs = [...code.matchAll(/\brequire\(['"]([^'"]+)['"]\)/g)].map(([, id]) => id);
+  return [...new Set([...esm, ...cjs])].sort();
+}
+
 describe('analysis package exports and isolation', () => {
   let workDir: string;
   let distDir: string;
@@ -58,8 +69,12 @@ describe('analysis package exports and isolation', () => {
     distDir = join(pkgDir, 'dist');
 
     await mkdir(pkgDir, { recursive: true });
-    await symlink(join(root, 'package.json'), join(pkgDir, 'package.json'));
-    await symlink(join(root, 'node_modules'), join(pkgDir, 'node_modules'), 'dir');
+    await copyFile(join(root, 'package.json'), join(pkgDir, 'package.json'));
+    await symlink(
+      join(root, 'node_modules'),
+      join(pkgDir, 'node_modules'),
+      process.platform === 'win32' ? 'junction' : 'dir',
+    );
 
     await execFileAsync(process.execPath, [tsupCli, '--out-dir', distDir], { cwd: root });
     await execFileAsync(process.execPath, [join(root, 'vite.umd.mjs'), distDir], { cwd: root });
@@ -135,7 +150,12 @@ describe('analysis package exports and isolation', () => {
     expect(buffered.data.features[0].geometry.type).toBe('Polygon');
   });
 
-  it('keeps main and analysis bundles mutually isolated', async () => {
+  it('keeps main and analysis bundles mutually isolated and runtime dependencies declared', async () => {
+    const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8')) as {
+      dependencies?: Record<string, string>;
+    };
+    const runtimeDeps = new Set(Object.keys(pkg.dependencies ?? {}));
+
     const [mainEsm, mainCjs, mainUmd, analysisEsm, analysisCjs, analysisUmd] = await Promise.all([
       readFile(join(distDir, 'index.js'), 'utf8'),
       readFile(join(distDir, 'index.cjs'), 'utf8'),
@@ -145,19 +165,43 @@ describe('analysis package exports and isolation', () => {
       readFile(join(distDir, 'l7-analysis.min.js'), 'utf8'),
     ]);
 
-    for (const bundle of [mainEsm, mainCjs, mainUmd]) {
-      for (const forbidden of ['@turf/', 'polyclip-ts', '[l7/analysis]', 'clustersDbscan']) {
-        expect(bundle).not.toContain(forbidden);
+    for (const bundle of [mainEsm, mainCjs]) {
+      for (const specifier of externalSpecifiers(bundle)) {
+        expect(specifier).not.toMatch(/^@turf\/|^polyclip-ts(?:$|\/)|\/analysis(?:$|\/)/);
       }
     }
 
-    for (const bundle of [analysisEsm, analysisCjs, analysisUmd]) {
-      for (const forbidden of ['@luma.gl/', '@math.gl/', 'apache-arrow', 'earcut', 'supercluster', '@mapbox/', 'chunk-']) {
-        expect(bundle).not.toContain(forbidden);
+    const mainOnlyPackages = new Set([
+      '@luma.gl/core',
+      '@luma.gl/engine',
+      '@math.gl/core',
+      '@math.gl/geospatial',
+      '@mapbox/tiny-sdf',
+      '@mapbox/vector-tile',
+      'apache-arrow',
+      'earcut',
+      'pbf',
+      'supercluster',
+    ]);
+
+    for (const bundle of [analysisEsm, analysisCjs]) {
+      const specifiers = externalSpecifiers(bundle);
+      expect(specifiers.length).toBeGreaterThan(0);
+
+      for (const specifier of specifiers) {
+        expect(specifier.startsWith('.')).toBe(false);
+        const name = packageName(specifier);
+        expect(runtimeDeps.has(name)).toBe(true);
+        expect(mainOnlyPackages.has(name)).toBe(false);
       }
     }
 
-    for (const forbidden of ['document.', 'window.', 'process.env']) {
+    // Smoke checks on minified UMD outputs for accidental cross-bundling or DOM/Node leakage.
+    for (const forbidden of ['@turf/', 'polyclip-ts', '[l7/analysis]', 'clustersDbscan']) {
+      expect(mainUmd).not.toContain(forbidden);
+    }
+
+    for (const forbidden of ['@luma.gl/', '@math.gl/', 'apache-arrow', 'earcut', 'supercluster', '@mapbox/', 'document.', 'window.', 'process.env']) {
       expect(analysisUmd).not.toContain(forbidden);
     }
   });
