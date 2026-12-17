@@ -28,7 +28,12 @@ const layer = await map.addLayer({
   id: 'temperature',
   type: 'cog',
   data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/gfs-t2m-20261216-12z.tif',
-  analysis: { operation: 'band', bands: [0], domain: [-30, 40] },
+  analysis: {
+    operation: 'band',
+    bands: [0],
+    domain: [-30, 40],
+    colorRamp: ['#172554', '#1d4ed8', '#22d3ee', '#a3e635', '#facc15', '#f97316', '#ef4444', '#fef3c7'],
+  },
   opacity: 0.8,
 });
 

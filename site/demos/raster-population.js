@@ -29,7 +29,12 @@ const layer = await map.addLayer({
   id: 'population',
   type: 'cog',
   data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/china-pop-2020-2km.tif',
-  analysis: { operation: 'band', bands: [0], domain: [0, 5000] },
+  analysis: {
+    operation: 'band',
+    bands: [0],
+    domain: [0, 5000],
+    colorRamp: ['#0b1026', '#3b1d6e', '#c026d3', '#fbbf24', '#fff7d6'],
+  },
   opacity: 0.85,
 });
 

@@ -72,6 +72,31 @@ describe('CogLayer', () => {
     }
   });
 
+  it('色带按 domain 插值点亮像元，无色带时保持灰度', async () => {
+    const device = new NullDevice({});
+    const glow = new CogLayer({
+      data: raster,
+      analysis: { operation: 'band', bands: [0], domain: [0, 50], colorRamp: ['#000000', '#ff8000', '#ffffff'] },
+    });
+    try {
+      await glow.build({ device, viewport, invalidate: () => {} });
+      // 值 10 → t=0.2，乘以段数 2 后落在黑-橙段 40% 处 → (102, 51, 0)。
+      expect(glow.queryPixel([102, 27])).toMatchObject({ rgba: [102, 51, 0, 255], value: 10 });
+      // 值 50 → t=1，落在橙-白段末端 → (255, 255, 255)。
+      expect(glow.queryPixel([108, 27])).toMatchObject({ rgba: [255, 255, 255, 255], value: 50 });
+      const plain = new CogLayer({ data: raster, analysis: { operation: 'band', bands: [0] } });
+      try {
+        await plain.build({ device, viewport, invalidate: () => {} });
+        expect(plain.queryPixel([102, 27])).toMatchObject({ rgba: [10, 10, 10, 255] });
+      } finally {
+        plain.destroy();
+      }
+    } finally {
+      glow.destroy();
+      device.destroy();
+    }
+  });
+
   it('拒绝超出范围的波段、RGBA 像元运算和已取消的构建', async () => {
     const device = new NullDevice({});
     const context = { device, viewport, invalidate: () => {} };
