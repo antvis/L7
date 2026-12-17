@@ -82,8 +82,8 @@ describe('CogLayer', () => {
       await glow.build({ device, viewport, invalidate: () => {} });
       // 值 10 → t=0.2，乘以段数 2 后落在黑-橙段 40% 处 → (102, 51, 0)。
       expect(glow.queryPixel([102, 27])).toMatchObject({ rgba: [102, 51, 0, 255], value: 10 });
-      // 值 50 → t=1，落在橙-白段末端 → (255, 255, 255)。
-      expect(glow.queryPixel([108, 27])).toMatchObject({ rgba: [255, 255, 255, 255], value: 50 });
+      // 值 30 → t=0.6，乘以段数 2 后落在橙-白段 20% 处 → (255, 153, 51)。
+      expect(glow.queryPixel([108, 27])).toMatchObject({ rgba: [255, 153, 51, 255], value: 30 });
       const plain = new CogLayer({ data: raster, analysis: { operation: 'band', bands: [0] } });
       try {
         await plain.build({ device, viewport, invalidate: () => {} });
