@@ -1,24 +1,21 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from MapLibre GL JS Change layer color with buttons: https://maplibre.org/maplibre-gl-js/docs/examples/change-a-layers-color-with-buttons/
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [14, 48],
-      zoom: 3.05,
-      renderWorldCopies: false,
-      maxBounds: [[-28, 27], [42, 72]],
-      minZoom: 2,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/fiord',
+      zoom: 4.05,
+      viewMode: '2D',
+      zooms: [3, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 
-const data = await fetch('/example-data/ports.geojson').then((response) => response.json());
+const data = await fetch('https://mdn.alipayobjects.com/afts/file/5HHhSb9glyoAAAAAZ0AAAAgAetugAQFr').then((response) => response.json());
 
 const nearby = {
   ...data,
@@ -35,8 +32,8 @@ await map.addLayer({
   id: 'ports',
   type: 'point',
   data: nearby,
-  getRadius: 4,
-  getFillColor: '#8ee8e3',
+  radius: 4,
+  fill: '#8ee8e3',
 });
 
 await map.addComponent({
@@ -50,13 +47,13 @@ await map.addComponent({
       id: 'warm',
       label: 'Warm palette',
       icon: 'Amber',
-      onClick: ({ map }) => map.updateLayer('ports', { getFillColor: '#ffd185', getRadius: 6 }),
+      onClick: ({ map }) => map.updateLayer('ports', { fill: '#ffd185', radius: 6 }),
     },
     {
       id: 'cool',
       label: 'Cool palette',
       icon: 'Aqua',
-      onClick: ({ map }) => map.updateLayer('ports', { getFillColor: '#8ee8e3', getRadius: 4 }),
+      onClick: ({ map }) => map.updateLayer('ports', { fill: '#8ee8e3', radius: 4 }),
     },
   ],
 });

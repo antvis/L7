@@ -1,18 +1,15 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [-39, 17],
-      zoom: 0.8,
-      renderWorldCopies: false,
-      maxBounds: [[-130, -53], [23, 71]],
-      minZoom: 1.2,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/liberty',
+      zoom: 2,
+      viewMode: '2D',
+      zooms: [2.2, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/normal',
     }),
 });
 
@@ -20,8 +17,8 @@ await map.addLayer({
   id: 'polygon',
   type: 'polygon',
   opacity: 0.76,
-  data: '/example-data/countries.geojson',
-  getFillColor: {
+  data: 'https://mdn.alipayobjects.com/afts/file/y0GdSrsXC9sAAAAAUAAAAAgAetugAQFr',
+  fill: {
     field: 'continent',
     scale: {
       type: 'ordinal',

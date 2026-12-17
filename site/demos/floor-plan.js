@@ -1,10 +1,17 @@
 import { Map } from '@antv/l7';
 
-const floor = await fetch('/example-data/indoor-floor.geojson').then((response) => response.json());
+const floor = await fetch('https://mdn.alipayobjects.com/afts/file/Ww_LRqERahoAAAAAQGAAAAgAetugAQFr').then((response) => response.json());
 
 const container = document.getElementById('map');
 container.style.background = 'radial-gradient(ellipse at center, #243247, #141928)';
-const map = new Map({ container, map: { type: 'simple' } });
+const map = new Map({
+  container,
+  map: {
+    type: 'cartesian',
+    metersPerUnit: 1,
+    maxBounds: [[-122, -73], [122, 73]],
+  },
+});
 await map.ready;
 map.fitBounds(
   [
@@ -18,7 +25,7 @@ await map.addLayer({
   id: 'floor',
   type: 'polygon',
   data: floor,
-  getFillColor: { field: 'color' },
+  fill: { field: 'color' },
 });
 
 const labels = floor.features
@@ -36,10 +43,10 @@ await map.addLayer({
   id: 'labels',
   type: 'text',
   data: { type: 'FeatureCollection', features: labels },
-  getText: { field: 'label' },
-  getColor: '#ffffff',
-  outlineColor: '#253648',
-  getSize: 13,
+  text: { field: 'label' },
+  fill: '#ffffff',
+  haloColor: '#253648',
+  fontSize: 13,
 });
 
 await map.addComponent({ id: 'scale', type: 'scale', position: 'bottom-left', offsetX: 12, offsetY: -12 });

@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { Model } from '@luma.gl/engine';
+import { NullDevice } from '@luma.gl/core/test-utils';
+import { describe, expect, it, vi } from 'vitest';
+import { GlobeViewport, CartesianViewport, WebMercatorViewport } from '../../../../src/engine';
 import { ColumnLayer } from '../../../../src/layer/column';
 import { tableFromGeoJSON } from '../../../../src/source';
 
@@ -11,16 +14,75 @@ const data = tableFromGeoJSON({
     },
   ],
 });
+const camera = { longitude: 116, latitude: 39, zoom: 0, bearing: 0, pitch: 0 };
 
 describe('ColumnLayer', () => {
-  it('支持高度和半宽字段通道', () => {
+  it('支持高程和半径字段通道', () => {
     const layer = new ColumnLayer(data, {
       id: 'columns',
       pickable: true,
-      getElevation: { field: 'height' },
-      getRadius: { field: 'radius' },
+      elevation: { field: 'height' },
+      radius: { field: 'radius' },
     });
     expect(layer.id).toBe('columns');
     expect(layer.pickable).toBe(true);
+    expect(layer).toMatchObject({ elevations: Float32Array.of(300), radii: Float32Array.of(80) });
+  });
+
+  it('按投影后的实际柱体拾取，跳过背面和柱体外的像素', () => {
+    const layer = new ColumnLayer(data, { radius: { field: 'radius' } });
+    const cartesian = new CartesianViewport(camera, 400, 300, 1, 2);
+    const mercator = new WebMercatorViewport(camera, 400, 300);
+    const zoomed = new WebMercatorViewport({ ...camera, zoom: 15 }, 400, 300);
+
+    expect(layer.pick(cartesian.project([155, 39]), cartesian)).toBe(0);
+    expect(layer.pick(cartesian.project([157, 39]), cartesian)).toBeNull();
+    const [x, y] = mercator.project([116, 39]);
+    expect(layer.pick([x, y], mercator)).toBe(0);
+    expect(layer.pick([x + 2.5, y], mercator)).toBeNull();
+    const [zx, zy] = zoomed.project([116, 39]);
+    expect(layer.pick([zx + 20, zy], zoomed)).toBe(0);
+    expect(layer.pick([zx + 80, zy], zoomed)).toBeNull();
+    const globe = new GlobeViewport({ ...camera, longitude: -64, latitude: -39 }, 400, 300, 1);
+    expect(layer.pick(globe.project([116, 39]), globe)).toBeNull();
+  });
+
+  it('按圆形底面拾取圆柱', () => {
+    const viewport = new CartesianViewport(camera, 400, 300, 1, 2);
+    const column = new ColumnLayer(data, { radius: 40, shape: 'cylinder' });
+    const square = new ColumnLayer(data, { radius: 40 });
+    expect(column.pick(viewport.project([131, 39]), viewport)).toBe(0);
+    const corner = viewport.project([131, 54]);
+    expect(square.pick(corner, viewport)).toBe(0);
+    expect(column.pick(corner, viewport)).toBeNull();
+  });
+
+  it('仅在构建成功后绘制，销毁后不再提交模型', () => {
+    const device = new NullDevice({});
+    const viewport = new CartesianViewport(camera, 400, 300, 1);
+    const context = { device, viewport, invalidate: () => {} };
+    const pass = device.beginRenderPass({});
+    const draw = vi.spyOn(Model.prototype, 'draw');
+    const layer = new ColumnLayer(data, { fill: '#ff0000' });
+    const empty = new ColumnLayer(tableFromGeoJSON({ type: 'FeatureCollection', features: [] }));
+    try {
+      layer.draw(pass, viewport);
+      empty.build(context);
+      empty.draw(pass, viewport);
+      expect(draw).not.toHaveBeenCalled();
+
+      layer.build(context);
+      layer.draw(pass, viewport);
+      expect(draw).toHaveBeenCalledOnce();
+      layer.destroy();
+      layer.draw(pass, viewport);
+      expect(draw).toHaveBeenCalledOnce();
+    } finally {
+      pass.end();
+      layer.destroy();
+      empty.destroy();
+      device.destroy();
+      draw.mockRestore();
+    }
   });
 });

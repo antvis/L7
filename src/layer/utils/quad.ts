@@ -1,6 +1,7 @@
 import type { Device, RenderPass, Texture } from '@luma.gl/core';
 import { Model } from '@luma.gl/engine';
 import type { Viewport } from '../../engine';
+import { assert } from '../../utils/assert';
 import { OVER_BLEND } from './blend';
 import type { Point } from './geometry';
 import type { ResourceTracker } from './resource-tracker';
@@ -28,12 +29,10 @@ function validPoint(value: unknown): value is Point {
 
 export function boundsToCoordinates(bounds: BitmapBounds): QuadCoordinates {
   if (Array.isArray(bounds)) {
-    if (
-      bounds.length !== 4 ||
-      bounds.some((coordinate) => typeof coordinate !== 'number' || !Number.isFinite(coordinate))
-    ) {
-      throw new Error('[l7] bitmap.bounds 必须是四个有限数字');
-    }
+    assert(
+      bounds.length === 4 && bounds.every((coordinate) => typeof coordinate === 'number' && Number.isFinite(coordinate)),
+      'bitmap.bounds must contain four finite numbers',
+    );
     const [west, south, east, north] = bounds;
     return [
       [west, north],
@@ -42,20 +41,16 @@ export function boundsToCoordinates(bounds: BitmapBounds): QuadCoordinates {
       [west, south],
     ];
   }
-  if (
-    !bounds ||
-    !validPoint(bounds.topLeft) ||
-    !validPoint(bounds.topRight) ||
-    !validPoint(bounds.bottomRight) ||
-    !validPoint(bounds.bottomLeft)
-  ) {
-    throw new Error('[l7] bitmap.bounds 具名四角必须都是有限经纬度坐标');
-  }
+  assert(
+    bounds && validPoint(bounds.topLeft) && validPoint(bounds.topRight) &&
+    validPoint(bounds.bottomRight) && validPoint(bounds.bottomLeft),
+    'bitmap.bounds requires four corners with finite coordinates',
+  );
   return [bounds.topLeft, bounds.topRight, bounds.bottomRight, bounds.bottomLeft];
 }
 
 /**
- * 四角经纬度（左上、右上、右下、左下，deck.gl BitmapLayer 约定）
+ * 四角坐标（左上、右上、右下、左下，deck.gl BitmapLayer 约定）
  * → 两个三角形的顶点与 UV。WebGL 纹理上传后图片首行对应 v=0，
  * 故左上角取 (0,0)，图像正立。
  */
@@ -117,7 +112,7 @@ void main(void) {
 }
 `;
 
-type QuadImage = HTMLImageElement | { width: number; height: number; pixels: Uint8Array };
+type QuadImage = HTMLImageElement | ImageBitmap | { width: number; height: number; pixels: Uint8Array };
 
 /** Bitmap、COG 和栅格瓦片共用同一套纹理网格。 */
 export function createImageQuadModel(

@@ -1,22 +1,22 @@
 import { Map } from '@antv/l7';
 
-const { features } = await fetch('/example-data/cities.geojson').then((response) => response.json());
+const { features } = await fetch('https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 const cities = features
   .filter(({ properties }) => properties.population >= 250_000)
   .sort((a, b) => b.properties.population - a.properties.population);
 
-const container = document.getElementById('map');
-container.style.background = '#0a1620';
-const map = new Map({ container, map: { type: 'none', wrapLongitude: false } });
+const map = new Map({
+  container: 'map',
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [0, 20], zoom: 2,
+      viewMode: '2D',
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    }),
+});
 await map.ready;
 map.fitBounds([[-179, -56], [179, 76]], { padding: 18 });
-
-await map.addLayer({
-  id: 'land',
-  type: 'polygon',
-  data: '/world-land.geojson',
-  getFillColor: '#1b3340',
-});
 
 await map.addComponent({
   id: 'city-details', type: 'popup', coordinates: [0, 0], content: '', visible: false, offsetY: -8,
@@ -28,11 +28,11 @@ await map.addLayer({
   id: 'city-population',
   type: 'point',
   data: { type: 'FeatureCollection', features: cities },
-  getRadius: {
+  radius: {
     field: 'population',
     scale: { type: 'sqrt', domain, range: [2.6, 17], clamp: true },
   },
-  getFillColor: {
+  fill: {
     field: 'population',
     scale: { type: 'sqrt', domain, range: ['#34b6b7', '#74dfad', '#cef8d6'], clamp: true },
   },

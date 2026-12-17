@@ -4,15 +4,15 @@ Use `LayerSpec` for a layer configuration that can be written to JSON, for examp
 
 ## Save and restore a layer
 
-Save this object as `places.json`. `data` points to a GeoJSON file served by your app, and `getFillColor` uses a [field mapping](/documentation/layers/style/).
+Save this object as `places.json`. `data` points to a GeoJSON file served by your app, and `fill` uses a [field mapping](/documentation/layers/style/).
 
 ```json
 {
   "id": "saved-places",
   "type": "point",
   "data": "/places.geojson",
-  "getRadius": 8,
-  "getFillColor": {
+  "radius": 8,
+  "fill": {
     "field": "category",
     "scale": {
       "type": "ordinal",
@@ -34,7 +34,7 @@ const spec: LayerSpec = await response.json();
 await map.addLayer(spec);
 ```
 
-`LayerSpec` is a TypeScript type. For external JSON, check `id`, `type`, and the fields required by that layer before adding it. See the [layer API](/api/layers/) for supported types.
+`LayerSpec` is a TypeScript type. For external JSON, check `id`, `type`, and the fields required by that layer before adding it. See [layer configuration](/documentation/layers/configuration/) for supported types and fields.
 
 ## Choose LayerSpec or LayerConfig
 
@@ -44,4 +44,4 @@ await map.addLayer(spec);
 | Use functions, callbacks, or in-memory input | Use `LayerConfig` for options such as `onClick`, style functions, `DataTable`, `Uint8Array`, and decoded imagery. |
 | Save a configuration and handle events | Save a `LayerSpec` and supply [picking callbacks](/documentation/advanced/picking/) in your app after reading it. |
 
-A `LayerSpec` stores one layer. An application can store its [`CameraState`](/api/map/) separately and restore the map and layers in sequence. If you need to manage your own GPU resources, implement the [`Layer` interface](/api/layers/) and use `map.addLayer(instance)` to add it to the same render loop.
+A `LayerSpec` stores one layer. An application can store its [`CameraState`](/documentation/map/) separately and restore the map and layers in sequence.

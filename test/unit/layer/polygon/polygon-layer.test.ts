@@ -1,8 +1,14 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+import { NullDevice } from '@luma.gl/core/test-utils';
 import { PolygonLayer } from '../../../../src/layer/polygon/polygon-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
+import { CartesianViewport } from '../../../../src/engine';
 import type { Viewport } from '../../../../src/engine/camera';
-import { buildPolygonMesh } from '../../../../src/layer/utils/polygon';
+
+vi.mock('../../../../src/layer/utils', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../../../../src/layer/utils')>(),
+  loadImage: async () => ({ width: 2, height: 2, data: new Uint8Array(16) }),
+}));
 
 // 单位视口：经纬度数值即像素值
 const identityViewport: Viewport = {
@@ -41,6 +47,18 @@ describe('PolygonLayer', () => {
     expect(layer.pick([20, 5], identityViewport)).toBeNull();
   });
 
+  it('使用业务 ID 隐藏和恢复要素，保持行号', () => {
+    const layer = new PolygonLayer(data, { featureId: (_, index) => `feature-${index}` });
+    expect(layer.getFeatureId(0)).toBe('feature-0');
+    expect(layer.hasStableFeatureId('feature-0')).toBe(true);
+    expect(layer.hasStableFeatureId(0)).toBe(false);
+    layer.setFeatureStates(new Map([['feature-0', { visible: false }]]));
+    expect(layer.pick([5, 5], identityViewport)).toBeNull();
+    expect(layer.pick([55, 55], identityViewport)).toBe(1);
+    layer.setFeatureStates(new Map([['feature-0', null]]));
+    expect(layer.pick([5, 5], identityViewport)).toBe(0);
+  });
+
   it('洞内不命中（偶奇规则）', () => {
     const withHole = tableFromGeoJSON({
       type: 'FeatureCollection',
@@ -68,15 +86,63 @@ describe('PolygonLayer', () => {
     expect(layer.pick([55, 55], identityViewport)).toBe(0);
   });
 
-  it('挤出多边形生成顶面与四面侧墙', () => {
-    const mesh = buildPolygonMesh([[[square(0, 0, 10)]]], [120], true);
-    expect(mesh.positions).toHaveLength(30 * 3);
-    expect(mesh.shades).toHaveLength(30);
-    expect(Math.max(...mesh.positions.filter((_, index) => index % 3 === 2))).toBe(120);
+  it('提供 elevation 时自动开启 3D 挤出', () => {
+    const layer = new PolygonLayer(data, { elevation: 80 });
+    expect(layer).toMatchObject({ extruded: true, elevations: Float32Array.of(80, 80) });
   });
 
-  it('提供 getElevation 时自动开启 3D 挤出', () => {
-    const layer = new PolygonLayer(data, { getElevation: 80 });
-    expect((layer as unknown as { extruded: boolean }).extruded).toBe(true);
+  it('重叠挤出面优先拾取近处，隐藏或移动视口后更新命中', async () => {
+    const overlapping = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [
+        { geometry: { type: 'Polygon', coordinates: [square(0, 0, 10)] }, properties: { height: 80 } },
+        { geometry: { type: 'Polygon', coordinates: [square(0, 0, 10)] }, properties: { height: 20 } },
+      ],
+    });
+    const device = new NullDevice({});
+    const camera = { longitude: 0, latitude: 0, zoom: 0, pitch: 0, bearing: 0 };
+    const viewport = new CartesianViewport(camera, 100, 100, 1);
+    const moved = new CartesianViewport({ ...camera, longitude: 20 }, 100, 100, 1);
+    const layer = new PolygonLayer(overlapping, { elevation: { field: 'height' } });
+
+    try {
+      await layer.build({ device, viewport, invalidate: vi.fn() });
+      const pixel = viewport.project([4, 5]);
+      expect(layer.pickDepth(pixel, viewport)).toMatchObject({ featureIndex: 0 });
+      layer.setFeatureStates(new Map([[0, { visible: false }]]));
+      expect(layer.pick(pixel, viewport)).toBe(1);
+      expect(layer.pick(pixel, moved)).toBeNull();
+      expect(layer.pick(moved.project([4, 5]), moved)).toBe(1);
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
+    expect(layer.pickDepth(viewport.project([4, 5]), viewport)).toBeUndefined();
+  });
+
+  it('为纹理填充和描边构建模型，隐藏要素时填充和描边都不可拾取', async () => {
+    const device = new NullDevice({});
+    const invalidate = vi.fn();
+    const layer = new PolygonLayer(data, {
+      fillPatternUrl: 'test.png', stroke: '#336699', strokeWidth: 6,
+    });
+
+    try {
+      await layer.build({ device, viewport: identityViewport, invalidate });
+      expect(layer.pick([5, 5], identityViewport)).toBe(0);
+      expect(layer.pick([11, 5], identityViewport)).toBe(0);
+
+      layer.setFeatureStates(new Map([[0, { visible: false }]]));
+      expect(layer.pick([5, 5], identityViewport)).toBeNull();
+      expect(layer.pick([11, 5], identityViewport)).toBeNull();
+      expect(layer.pick([55, 55], identityViewport)).toBe(1);
+
+      layer.setFeatureStates(new Map([[0, null]]));
+      expect(layer.pick([11, 5], identityViewport)).toBe(0);
+      expect(invalidate).toHaveBeenCalled();
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
   });
 });

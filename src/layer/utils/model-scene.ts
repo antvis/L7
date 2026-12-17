@@ -5,10 +5,12 @@ import { Matrix4 } from '@math.gl/core/matrix';
 import { lngLatToWorld, MAX_LATITUDE } from '@math.gl/geospatial/web-mercator';
 import type { RenderViewport } from '../../engine';
 import { getLoaderRegistry } from '../../loader';
+import { assert } from '../../utils/assert';
 import { globePosition } from '../../utils/viewport';
 import type { RGBA } from './attributes';
 import { OVER_BLEND } from './blend';
 import { modelDataToGLTF, type ModelData } from './model';
+import { hitsModelBounds } from './model-picking';
 
 export interface ModelSceneOptions {
   coordinates: [number, number, number];
@@ -34,9 +36,7 @@ export async function loadModelScene(
   let source: GLTFWithBuffers;
   if (typeof input === 'string') {
     const dependencies = getLoaderRegistry().model;
-    if (!dependencies) {
-      throw new Error('[l7] 使用模型 URL 前请先 import "@antv/l7/loaders/model"');
-    }
+    assert(dependencies, 'Import "@antv/l7/loaders/model" before loading a model URL');
     const load = dependencies.load as LoadModel;
     source = await load(input, dependencies.GLTFLoader, { core: { fetch: { signal } } });
   } else {
@@ -45,9 +45,7 @@ export async function loadModelScene(
   signal?.throwIfAborted();
   const gltf = postProcessGLTF(source);
   const { animation } = options;
-  if (animation && !gltf.animations.some(({ name }) => name === animation)) {
-    throw new Error(`[l7] glTF 动画不存在：${animation}`);
-  }
+  assert(!animation || gltf.animations.some(({ name }) => name === animation), `glTF animation not found: ${animation}`);
   const { scenes, animator, destroy } = createScenegraphsFromGLTF(device, gltf, {
     modelOptions: { parameters: { ...OVER_BLEND, depthFormat: 'depth24plus-stencil8' } },
   });
@@ -77,32 +75,37 @@ export async function loadModelScene(
     material.setProps({ pbrMaterial: { baseColorFactor: color.map((channel, i) => channel * options.color[i]) } });
   }
 
+  const project = (viewport: RenderViewport) => {
+    const units = viewport.unitsPerMeter;
+    const worldX = x - Math.round((x - viewport.centerWorld[0]) / 512) * 512;
+    // 光照计算使用以模型锚点为原点的米制坐标，避免墨卡托坐标舍入影响几何法线。
+    const projection = new Matrix4(viewport.viewProjectionMatrix);
+    if (viewport.projection === 'globe') {
+      const [nx, ny, nz] = globePosition([longitude, latitude]);
+      const lon = longitude * Math.PI / 180;
+      const ex = -Math.sin(lon);
+      const ey = Math.cos(lon);
+      const radius = 1 + altitude * units;
+      projection.translate([nx * radius, ny * radius, nz * radius]).multiplyRight([
+        ex, ey, 0, 0,
+        -nz * ey, nz * ex, nx * ey - ny * ex, 0,
+        nx, ny, nz, 0,
+        0, 0, 0, 1,
+      ]);
+    } else {
+      const anchor = viewport.projection === 'cartesian'
+        ? [longitude, latitude, altitude * units]
+        : [worldX, y, altitude * units];
+      projection.translate(anchor);
+    }
+    projection.scale(units);
+    return projection;
+  };
+
   return {
     draw(renderPass: RenderPass, viewport: RenderViewport) {
       if (animation) animator.setTime(performance.now() - start);
-      const units = viewport.unitsPerMeter;
-      const worldX = x - Math.round((x - viewport.centerWorld[0]) / 512) * 512;
-      // 光照计算使用以模型锚点为原点的米制坐标，避免墨卡托坐标舍入影响几何法线。
-      const projection = new Matrix4(viewport.viewProjectionMatrix);
-      if (viewport.projection === 'globe') {
-        const [nx, ny, nz] = globePosition([longitude, latitude]);
-        const lon = longitude * Math.PI / 180;
-        const ex = -Math.sin(lon);
-        const ey = Math.cos(lon);
-        const radius = 1 + altitude * units;
-        projection.translate([nx * radius, ny * radius, nz * radius]).multiplyRight([
-          ex, ey, 0, 0,
-          -nz * ey, nz * ex, nx * ey - ny * ex, 0,
-          nx, ny, nz, 0,
-          0, 0, 0, 1,
-        ]);
-      } else {
-        const anchor = viewport.projection === 'simple'
-          ? [longitude, latitude, altitude]
-          : [worldX, y, altitude * units];
-        projection.translate(anchor);
-      }
-      projection.scale(units);
+      const projection = project(viewport);
       // 透视投影把相机原点映射到 clip-space 的 [0, 0, z, 0]。
       const inverse = projection.clone().invert();
       const eye = viewport.projection
@@ -122,6 +125,20 @@ export async function loadModelScene(
         });
         node.draw(renderPass);
       }, { worldMatrix: transform });
+    },
+    pick(pixel: [number, number], viewport: RenderViewport): boolean {
+      const projection = project(viewport);
+      const x = pixel[0] / viewport.width * 2 - 1;
+      const y = 1 - pixel[1] / viewport.height * 2;
+      let hit = false;
+      root.traverse((node, { worldMatrix }) => {
+        if (hit || !(node instanceof ModelNode)) return;
+        const bounds = node.getBounds();
+        if (!bounds) return;
+        const inverse = projection.clone().multiplyRight(worldMatrix).multiplyRight(node.matrix).invert();
+        hit = hitsModelBounds(inverse, x, y, bounds);
+      }, { worldMatrix: transform });
+      return hit;
     },
     destroy,
   };

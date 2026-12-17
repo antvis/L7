@@ -28,13 +28,13 @@ await map.addLayer({
   id: 'land',
   type: 'polygon',
   data: '/world-land.geojson',
-  getFillColor: '#386a73',
+  fill: '#386a73',
 });
 
 await map.addLayer({
   id: 'arc',
   type: 'arc',
   data,
-  getColor: { field: 'color' },
-  getWidth: 2.7,
+  stroke: { field: 'color' },
+  strokeWidth: 2.7,
 });

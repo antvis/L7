@@ -1,31 +1,28 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [6, 24],
-      zoom: 0.8,
-      renderWorldCopies: false,
-      maxBounds: [[-83, -53], [32, 69]],
-      minZoom: 1.5,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/dark',
+      zoom: 2,
+      viewMode: '2D',
+      zooms: [2.5, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 
 // This small Natural Earth tileset contains the z=0 world tile.
-const tiles = '/example-data/world.pbf' + '#{z}/{x}/{y}';
+const tiles = 'https://mdn.alipayobjects.com/afts/file/Zpk6RIZofNgAAAAAREAAAAgAetugAQFr' + '#{z}/{x}/{y}';
 
 await map.addLayer({
   id: 'mvt',
   type: 'mvt',
   data: tiles,
-  maxZoom: 0,
+  maxTileZoom: 0,
 
   sourceLayer: 'cities',
-  getPointRadius: 4,
-  getPointColor: '#e2a5ee',
+  pointRadius: 4,
+  pointFill: '#e2a5ee',
 });

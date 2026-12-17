@@ -1,30 +1,28 @@
 import { Map } from '@antv/l7';
 import '@antv/l7/loaders/point-cloud';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [6.85, 45.83],
-      zoom: 9.0,
+      zoom: 10,
+      viewMode: '3D',
       pitch: 51,
-      bearing: 12,
-      renderWorldCopies: false,
-      maxBounds: [[-5, 36], [23, 54]],
-      minZoom: 6,
+      rotation: 12,
       maxPitch: 51,
-      style: 'https://tiles.openfreemap.org/styles/liberty',
+      zooms: [7, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/normal',
     }),
 });
 
 await map.addLayer({
   id: 'point-cloud',
   type: 'point-cloud',
-  data: '/example-data/alps-cloud.ply',
+  data: 'https://mdn.alipayobjects.com/afts/file/jdYHRrJadRIAAAAARTAAAAgAetugAQFr',
   coordinates: [6.85547, 45.82826],
-  pointSize: 3.8,
+  pointDiameter: 3.8,
   lod: true,
 });
 

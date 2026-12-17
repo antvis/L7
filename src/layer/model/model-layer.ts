@@ -1,11 +1,12 @@
 import type { RenderPass } from '@luma.gl/core';
 import type { Viewport, RenderViewport } from '../../engine';
+import { assert } from '../../utils/assert';
 import { parseColor } from '../../utils/color';
-import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
-import { resolveLayerId, resolveOpacity, resolveVisible, type ColorValue, type ModelData } from '../utils';
+import type { PickableLayerOptions, Layer, LayerContext, PickInfo } from '../layer';
+import { resolveLayerId, resolveOpacity, resolvePickable, resolveVisible, type ColorValue, type ModelData } from '../utils';
 import { loadModelScene, type ModelSceneOptions } from '../utils/model-scene';
 
-export interface ModelOptions extends BaseLayerOptions {
+export interface ModelOptions extends PickableLayerOptions {
   /** glTF/GLB URL，或直接三角网格。 */
   data: string | ModelData;
   /** 地理锚点 [longitude, latitude, altitudeMeters?]。 */
@@ -15,7 +16,7 @@ export interface ModelOptions extends BaseLayerOptions {
   /** glTF 本地 XYZ 轴旋转角度（度）。 */
   rotation?: [number, number, number];
   /** 基础材质色乘色，默认白色。 */
-  color?: ColorValue;
+  tint?: ColorValue;
   /** 循环播放指定名称的 glTF 动画。 */
   animation?: string;
 }
@@ -24,7 +25,9 @@ export interface ModelOptions extends BaseLayerOptions {
 export class ModelLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;
-  readonly pickable = false;
+  readonly pickable: boolean;
+  onHover?: (info: PickInfo | null) => void;
+  onClick?: (info: PickInfo) => void;
   private readonly input: ModelOptions['data'];
   private readonly placement: ModelSceneOptions;
   private scene: Awaited<ReturnType<typeof loadModelScene>> | null = null;
@@ -33,18 +36,17 @@ export class ModelLayer implements Layer {
   constructor(options: ModelOptions) {
     this.id = resolveLayerId(options, 'model-layer');
     this.visible = resolveVisible(options);
+    this.pickable = resolvePickable(options);
+    this.onHover = options.onHover;
+    this.onClick = options.onClick;
     this.input = options.data;
 
     const [longitude, latitude, altitude = 0] = options.coordinates;
-    if (![longitude, latitude, altitude].every(Number.isFinite)) {
-      throw new Error('[l7] model.coordinates 必须是有限经纬度与高程');
-    }
+    assert([longitude, latitude, altitude].every(Number.isFinite), 'model.coordinates must contain finite longitude, latitude, and altitude');
     const scale = options.scale ?? 1;
     const scales: [number, number, number] = typeof scale === 'number' ? [scale, scale, scale] : [...scale];
-    if (!scales.every(Number.isFinite)) {
-      throw new Error('[l7] model.scale 只能包含有限数字');
-    }
-    const [r, g, b, a] = parseColor(options.color ?? '#ffffff');
+    assert(scales.every(Number.isFinite), 'model.scale must contain only finite numbers');
+    const [r, g, b, a] = parseColor(options.tint ?? '#ffffff');
     this.placement = {
       coordinates: [longitude, latitude, altitude],
       scale: scales,
@@ -66,8 +68,8 @@ export class ModelLayer implements Layer {
     if (this.placement.animation) this.invalidate();
   }
 
-  pick(): number | null {
-    return null;
+  pick(pixel: [number, number], viewport: Viewport): number | null {
+    return this.pickable && this.placement.color[3] > 0 && this.scene?.pick(pixel, viewport as RenderViewport) ? 0 : null;
   }
 
   destroy(): void {

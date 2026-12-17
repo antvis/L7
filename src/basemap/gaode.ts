@@ -1,4 +1,5 @@
 import type { CameraState } from '../engine';
+import { assert } from '../utils/assert';
 import type { CameraProvider } from './camera-provider';
 import {
   GaodeViewport,
@@ -76,11 +77,12 @@ export class GaodeCameraProvider implements CameraProvider {
   setCameraState(patch: Partial<CameraState>): void {
     const { longitude, latitude, zoom } = { ...this.getCameraState(), ...patch };
     const move = patch.longitude !== undefined || patch.latitude !== undefined || patch.zoom !== undefined;
-    if ((move && !this.map.setZoomAndCenter) ||
-        (patch.bearing !== undefined && !this.map.setRotation) ||
-        (patch.pitch !== undefined && !this.map.setPitch)) {
-      throw new Error('[l7] 当前底图不支持设置相机');
-    }
+    assert(
+      (!move || this.map.setZoomAndCenter) &&
+      (patch.bearing === undefined || this.map.setRotation) &&
+      (patch.pitch === undefined || this.map.setPitch),
+      'Basemap does not support camera updates',
+    );
     if (move) this.map.setZoomAndCenter?.(zoom + ZOOM_OFFSET, [longitude, latitude], true);
     if (patch.bearing !== undefined) this.map.setRotation?.(patch.bearing, true);
     if (patch.pitch !== undefined) this.map.setPitch?.(patch.pitch, true);

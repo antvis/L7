@@ -1,18 +1,14 @@
-import { Map, tdtStyle } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
-
-// 生产环境请切换为自己的 Key。
-const token = 'b72aa81ac2b3cae941d1eb213499e15e';
+import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [0, 0],
-      zoom: 1,
-      renderWorldCopies: false,
-      style: tdtStyle(token, 'terrain'),
+      zoom: 2,
+      viewMode: '2D',
+      showOversea: true,
+      mapStyle: 'amap://styles/whitesmoke',
     }),
 });
 await map.ready;
@@ -27,12 +23,12 @@ map.fitBounds(
 await map.addLayer({
   id: 'density',
   type: 'heatmap',
-  data: '/example-data/cities.geojson',
-  getWeight: {
+  data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
+  weight: {
     field: 'population',
     scale: { type: 'sqrt', domain: [0, 20_000_000], range: [1, 10], clamp: true },
   },
   radiusPixels: 32,
   intensity: 0.05,
-  colorRange: ['#34599500', '#3a7eae', '#57c79f', '#ffe285', '#f68358'],
+  colorRamp: ['#34599500', '#3a7eae', '#57c79f', '#ffe285', '#f68358'],
 });

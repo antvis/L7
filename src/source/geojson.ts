@@ -1,19 +1,24 @@
 import { FixedSizeList, Float64, Field, List, vectorFromArray, tableFromArrays } from 'apache-arrow';
+import { assert } from '../utils/assert';
 import type { Loader } from './loader';
-import type { DataTable } from './table';
+import type { DataTable, FeatureId } from './table';
 
 export type Position = [number, number];
+export type SpatialPosition = Position | [number, number, number];
+export type LinePosition = SpatialPosition;
 
 /** GeoJSON 几何（L7 当前支持的子集）。 */
 export type Geometry =
-  | { type: 'Point'; coordinates: Position }
-  | { type: 'LineString'; coordinates: Position[] }
-  | { type: 'MultiLineString'; coordinates: Position[][] }
+  | { type: 'Point'; coordinates: SpatialPosition }
+  | { type: 'MultiPoint'; coordinates: SpatialPosition[] }
+  | { type: 'LineString'; coordinates: LinePosition[] }
+  | { type: 'MultiLineString'; coordinates: LinePosition[][] }
   | { type: 'Polygon'; coordinates: Position[][] }
   | { type: 'MultiPolygon'; coordinates: Position[][][] };
 
 export type Feature = {
   type?: 'Feature';
+  id?: FeatureId;
   geometry: Geometry;
   properties?: Record<string, unknown> | null;
 };
@@ -30,6 +35,9 @@ export type PointCollection = FeatureCollection;
 // MultiLineString / Polygon 同构 List<List<FS2>>；MultiPolygon = List<List<List<FS2>>>
 const XY = new FixedSizeList(2, new Field('xy', new Float64()));
 const PATH = new List(new Field('coords', XY));
+const XYZ = new FixedSizeList(3, new Field('xyz', new Float64()));
+const PATH_3D = new List(new Field('coords', XYZ));
+const PATHS_3D = new List(new Field('paths', PATH_3D));
 const RINGS = new List(new Field('paths', PATH));
 const POLYGON = new List(new Field('rings', RINGS));
 
@@ -44,29 +52,58 @@ function arrowTypeFor(type: Geometry['type']) {
       return RINGS;
     case 'MultiPolygon':
       return POLYGON;
+    default:
+      assert(false, `Unsupported GeoJSON geometry: ${type}`);
   }
 }
 
 /** GeoJSON FeatureCollection → GeoArrow 列存（geometry + properties）。 */
 export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
-  const features = geojson.features;
-  if (features.length === 0) throw new Error('[l7] FeatureCollection 不能为空');
-  const type = features[0].geometry.type;
+  assert(
+    geojson?.type === 'FeatureCollection' && Array.isArray(geojson.features),
+    "Expected a GeoJSON FeatureCollection: { type: 'FeatureCollection', features }",
+    TypeError,
+  );
+  const features = geojson.features.flatMap((feature, index): Feature[] => {
+    const { geometry } = feature;
+    assert(geometry.coordinates !== null, `features[${index}].geometry.coordinates must not be null`, TypeError);
+    return geometry.type === 'MultiPoint'
+      ? geometry.coordinates.map((coordinates) => ({ ...feature, geometry: { type: 'Point', coordinates } }))
+      : [feature];
+  });
+  if (features.length === 0) return { arrow: tableFromArrays({}), length: 0 };
+  let type = features[0].geometry.type;
   for (const f of features) {
-    if (f.geometry.type !== type) {
-      throw new Error(`[l7] 一个集合一种几何类型：${type} 与 ${f.geometry.type} 混用`);
+    const next = f.geometry.type;
+    if (next === type || `Multi${next}` === type) continue;
+    assert(next === `Multi${type}`, `Cannot mix ${type} and ${next} geometries in one FeatureCollection`);
+    type = next;
+  }
+  const coordinates = features.map(({ geometry }) => geometry.type === type ? geometry.coordinates : [geometry.coordinates]);
+  let geometryType = arrowTypeFor(type);
+  if (type === 'Point' && (coordinates as SpatialPosition[]).some((position) => position.length === 3)) {
+    geometryType = XYZ;
+    for (const [index, [x, y, z = 0]] of (coordinates as SpatialPosition[]).entries()) {
+      coordinates[index] = [x, y, z];
+    }
+  } else if (type === 'LineString' || type === 'MultiLineString') {
+    const paths = (type === 'LineString' ? coordinates.map((path) => [path]) : coordinates) as LinePosition[][][];
+    if (paths.some((feature) => feature.some((path) => path.some((position) => position.length === 3)))) {
+      geometryType = type === 'LineString' ? PATH_3D : PATHS_3D;
+      for (const [index, feature] of paths.entries()) {
+        const normalized = feature.map((path) => path.map(([x, y, z = 0]) => [x, y, z] as LinePosition));
+        coordinates[index] = type === 'LineString' ? normalized[0] : normalized;
+      }
     }
   }
-  const geometry = vectorFromArray(
-    features.map((f) => f.geometry.coordinates),
-    arrowTypeFor(type),
-  );
+  const geometry = vectorFromArray(coordinates, geometryType);
   const arrow = tableFromArrays({
     // 运行时接受 Vector 列，类型签名未覆盖（tableFromArrays 只声明了数组）
     geometry: geometry as unknown as readonly unknown[],
     properties: features.map((f) => f.properties ?? {}),
   });
-  return { arrow, geometryColumn: 'geometry', length: arrow.numRows };
+  const featureIds = features.some(({ id }) => id !== undefined) ? features.map(({ id }) => id) : undefined;
+  return { arrow, geometryColumn: 'geometry', length: arrow.numRows, ...(featureIds && { featureIds }) };
 }
 
 export const geojsonLoader: Loader = async (input) => {

@@ -1,5 +1,7 @@
 import { luma, type Device, type RenderPass } from '@luma.gl/core';
 import { webgl2Adapter } from '@luma.gl/core/webgl';
+import type { ColorValue, RGBA } from '../layer/utils/attributes';
+import { parseColor } from '../utils/color';
 
 /** 渲染器：封装 GPU 设备，打开 RenderPass 供图层绘制。 */
 export interface Renderer {
@@ -11,25 +13,28 @@ export interface Renderer {
 export class WebGLRenderer implements Renderer {
   readonly device: Device;
 
-  private constructor(device: Device) {
+  private constructor(device: Device, private readonly clearColor: RGBA) {
     this.device = device;
   }
 
-  static async create(canvas: HTMLCanvasElement): Promise<WebGLRenderer> {
+  static async create(
+    canvas: HTMLCanvasElement,
+    backgroundColor: ColorValue = '#00000000',
+  ): Promise<WebGLRenderer> {
+    const [r, g, b, a] = parseColor(backgroundColor);
     const device = await luma.createDevice({
       type: 'webgl',
       adapters: [webgl2Adapter],
-      webgl: { stencil: true },
+      webgl: { stencil: true, premultipliedAlpha: true },
       // buffer 尺寸由调用方完全拥有（clientWidth × dpr），luma 不自动缩放
       createCanvasContext: { canvas, useDevicePixels: false, autoResize: false },
     });
-    return new WebGLRenderer(device);
+    return new WebGLRenderer(device, [r * a, g * a, b * a, a]);
   }
 
   render(draw: (renderPass: RenderPass) => void): void {
-    // 透明清屏：overlay 叠加在底图之上
     const renderPass = this.device.beginRenderPass({
-      clearColor: [0, 0, 0, 0],
+      clearColor: this.clearColor,
       clearStencil: 0,
     });
     draw(renderPass);

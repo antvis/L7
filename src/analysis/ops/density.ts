@@ -1,0 +1,28 @@
+import type { PointFeature } from '../types';
+import { pointSearch, requirePositive, result } from '../utils';
+
+/**
+ * Estimate point density per square kilometer in a disk around each target.
+ *
+ * @example
+ * await analyze({
+ *   type: 'density',
+ *   source: { data: stations },
+ *   targets: { data: grid },
+ *   radius: 500, // meters
+ * });
+ */
+export function density(source: PointFeature[], targets: PointFeature[], radius: number) {
+  requirePositive(radius, 'radius');
+  const search = pointSearch(source);
+  const earthRadiusKm = 6371.0088;
+  const angle = Math.min(Math.PI, radius / (earthRadiusKm * 1000));
+  const area = 4 * Math.PI * (earthRadiusKm * Math.sin(angle / 2)) ** 2;
+
+  const features = targets.map((target) => {
+    const count = search.nearby(target.geometry.coordinates, radius).length;
+    return { ...target, properties: { ...target.properties, density: count / area } };
+  });
+
+  return result(features);
+}

@@ -1,4 +1,5 @@
 import { parseColor } from '../../utils/color';
+import { assert } from '../../utils/assert';
 import { getLoaderRegistry } from '../../loader';
 import type { ColorValue } from './attributes';
 
@@ -20,6 +21,7 @@ export interface PointCloudChunk {
   colors: Float32Array;
   center: [number, number, number];
   counts: [number, number, number];
+  indexes?: Uint32Array;
 }
 
 const CHUNK_SIZE_METERS = 200;
@@ -27,6 +29,7 @@ const CHUNK_SIZE_METERS = 200;
 function reorderChunk(
   source: PointCloudAttributes,
   indexes: number[],
+  keepIndexes: boolean,
 ): PointCloudChunk {
   const order = [
     ...indexes.filter((_, index) => index % 16 === 0),
@@ -54,12 +57,14 @@ function reorderChunk(
     colors,
     center,
     counts: [Math.ceil(order.length / 16), Math.ceil(order.length / 4), order.length],
+    ...(keepIndexes && { indexes: Uint32Array.from(order) }),
   };
 }
 
 export function buildPointCloudChunks(
   attributes: PointCloudAttributes,
   lod: boolean,
+  keepIndexes = false,
 ): PointCloudChunk[] {
   if (!lod || attributes.pointCount === 0) {
     return [{
@@ -78,7 +83,7 @@ export function buildPointCloudChunks(
     if (indexes) indexes.push(index);
     else groups.set(key, [index]);
   }
-  return [...groups.values()].map((indexes) => reorderChunk(attributes, indexes));
+  return [...groups.values()].map((indexes) => reorderChunk(attributes, indexes, keepIndexes));
 }
 
 export function selectPointCloudLod(
@@ -119,15 +124,13 @@ export async function loadPointCloud(
   signal?: AbortSignal,
 ): Promise<PointCloudData> {
   const dependencies = getLoaderRegistry().pointCloud;
-  if (!dependencies) {
-    throw new Error('[l7] 使用点云 URL 前请先 import "@antv/l7/loaders/point-cloud"');
-  }
+  assert(dependencies, 'Import "@antv/l7/loaders/point-cloud" before loading a point cloud URL');
   const load = dependencies.load as LoadPointCloud;
   const mesh = await load(url, [dependencies.PLYLoader, dependencies.LASLoader], {
     core: { worker: true, fetch: { signal } },
   });
   const positions = mesh.attributes.POSITION?.value;
-  if (!positions) throw new Error('[l7] 点云文件缺少 POSITION 属性');
+  assert(positions, 'Point cloud file is missing the POSITION attribute');
   const bounds = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
   for (let index = 0; index < positions.length; index += 3) {
     bounds[0] = Math.min(bounds[0], positions[index]);
@@ -155,9 +158,7 @@ export function buildPointCloudAttributes(
   color: ColorValue,
   opacity: number,
 ): PointCloudAttributes {
-  if (data.positions.length % 3 !== 0) {
-    throw new Error('[l7] point-cloud.positions 长度必须是 3 的倍数');
-  }
+  assert(data.positions.length % 3 === 0, 'point-cloud.positions length must be a multiple of 3');
   const pointCount = data.positions.length / 3;
   const positions = data.positions instanceof Float32Array
     ? data.positions
@@ -173,9 +174,7 @@ export function buildPointCloudAttributes(
   }
 
   const channels = data.colors.length / pointCount;
-  if (channels !== 3 && channels !== 4) {
-    throw new Error('[l7] point-cloud.colors 必须为逐点 RGB 或 RGBA');
-  }
+  assert(channels === 3 || channels === 4, 'point-cloud.colors must contain RGB or RGBA values for each point');
   for (let index = 0; index < pointCount; index++) {
     const source = index * channels;
     const target = index * 4;

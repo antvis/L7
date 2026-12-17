@@ -1,65 +1,18 @@
-import { createArcCase } from './arc';
-import { createBitmapCase } from './bitmap';
-import { createClusterCase } from './cluster';
-import { createCogCase } from './cog';
-import { createColumnCase } from './column';
-import { createGridCase } from './grid';
-import { createHeatmapCase } from './heatmap';
-import { createHexagonCase } from './hexagon';
-import { createIconCase } from './icon';
-import { createLineCase } from './line';
-import { createMaskCase } from './mask';
-import { createModelCase } from './model';
-import { createPolygonCase } from './polygon';
-import { createTerrainCase } from './terrain';
-import { createTextCase } from './text';
-import { createTripsCase } from './trips';
-import type { VisualCase } from './types';
+/// <reference types="vite/client" />
 
-export const visualCaseNames = [
-  'line',
-  'polygon',
-  'arc',
-  'heatmap',
-  'grid',
-  'hexagon',
-  'cluster',
-  'bitmap',
-  'icon',
-  'text',
-  'mask',
-  'mask-outside',
-  'mask-spotlight',
-  'cog',
-  'trips',
-  'column',
-  'terrain',
-  'model',
-] as const;
+import type { VisualCase } from '../types';
 
-export type VisualCaseName = (typeof visualCaseNames)[number];
+export type VisualCaseName = `${'basemap' | 'component' | 'data' | 'layer'}-${string}-${string}`;
 
-const cases: Record<VisualCaseName, () => VisualCase> = {
-  arc: createArcCase,
-  bitmap: createBitmapCase,
-  cluster: createClusterCase,
-  cog: createCogCase,
-  column: createColumnCase,
-  grid: createGridCase,
-  heatmap: createHeatmapCase,
-  hexagon: createHexagonCase,
-  icon: createIconCase,
-  line: createLineCase,
-  mask: createMaskCase,
-  'mask-outside': () => createMaskCase('outside'),
-  'mask-spotlight': () => createMaskCase('spotlight'),
-  model: createModelCase,
-  polygon: createPolygonCase,
-  terrain: createTerrainCase,
-  text: createTextCase,
-  trips: createTripsCase,
-};
+const modules = import.meta.glob<() => VisualCase>('./{basemap,component,data,layer}-*-*.ts', {
+  eager: true,
+  import: 'createCase',
+});
+const cases = new Map(Object.entries(modules).map(([path, createCase]) => [path.slice(2, -3) as VisualCaseName, createCase]));
+export const visualCaseNames = [...cases.keys()].sort();
 
 export function createVisualCase(name: VisualCaseName): VisualCase {
-  return cases[name]();
+  const createCase = cases.get(name);
+  if (!createCase) throw new Error(`Unknown visual case: ${name}`);
+  return createCase();
 }

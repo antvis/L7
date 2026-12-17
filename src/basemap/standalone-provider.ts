@@ -1,32 +1,111 @@
-import { GlobeViewport, SimpleViewport, WebMercatorViewport, type CameraState, type GeographicProjection } from '../engine';
+import { GlobeViewport, CartesianViewport, WebMercatorViewport, type CameraFlightOptions, type CameraState, type GeographicProjection } from '../engine';
+import { flightCamera } from '../utils/camera';
+import { assert } from '../utils/assert';
 import type { CameraProvider } from './camera-provider';
+import type { CartesianBasemap, StandaloneBasemap } from './factory';
 
 export class StandaloneCameraProvider implements CameraProvider {
   private readonly listeners = new Set<(state: CameraState) => void>();
 
+  private flightFrame = 0;
+  private finishFlight?: (completed: boolean) => void;
+  private morph?: { mercatorZoom: number; mercatorWeight: number };
+
   constructor(
     private state: CameraState,
-    private mode: 'none' | 'simple' | 'globe',
+    private mode: StandaloneBasemap['type'],
     private readonly wrapLongitude = true,
+    private readonly cartesian?: Pick<CartesianBasemap, 'metersPerUnit' | 'maxBounds'>,
   ) {
+    const metersPerUnit = cartesian?.metersPerUnit;
+    assert(
+      metersPerUnit === undefined || (metersPerUnit > 0 && Number.isFinite(metersPerUnit) && Number.isFinite(1 / metersPerUnit)),
+      'metersPerUnit and its reciprocal must be positive and finite',
+    );
     this.setCameraState(state);
   }
 
   getCameraState(): CameraState {
-    return { ...this.state };
+    const { globeOffset } = this.state;
+    return { ...this.state, ...(globeOffset && { globeOffset: [...globeOffset] as const }) };
   }
 
   setProjection(projection: GeographicProjection): void {
-    if (this.mode === 'simple') throw new Error('[l7] simple 视图使用平面 XY 坐标，无法切换地理投影');
+    assert(this.mode !== 'cartesian', 'Cartesian views cannot switch to a geographic projection');
     const mode = projection === 'globe' ? 'globe' : 'none';
-    if (mode === this.mode) return;
+    if (mode === this.mode && !this.finishFlight) return;
+    this.stopFlight();
     this.mode = mode;
-    this.setCameraState({});
+    this.updateCamera({});
   }
 
   setCameraState(patch: Partial<CameraState>): void {
+    this.stopFlight();
+    this.updateCamera(patch);
+  }
+
+  flyTo(
+    { projection, duration = 1800, ...patch }: CameraFlightOptions,
+    getSize: () => readonly [number, number, number],
+  ): Promise<boolean> {
+    assert(this.mode !== 'cartesian', 'flyTo requires a built-in geographic view');
+    this.stopFlight();
+    const from = this.mode === 'globe' ? 'globe' : 'mercator';
+    const to = projection ?? from;
+    const start = this.state;
+    const target = { ...start, ...patch };
+    const limit = to === 'globe' ? 90 : 85.05112878;
+    target.latitude = Math.max(-limit, Math.min(limit, target.latitude));
+    target.pitch = Math.max(0, Math.min(85, target.pitch));
+    if (!this.wrapLongitude && to === 'mercator') {
+      target.longitude = Math.max(-180, Math.min(180, target.longitude));
+    }
+    const startTime = performance.now();
+    return new Promise((resolve) => {
+      this.finishFlight = resolve;
+      const frame = (now: number): void => {
+        const progress = duration > 0 ? Math.min(1, (now - startTime) / duration) : 1;
+        if (progress === 1) {
+          this.stopFlight(true);
+          this.mode = to === 'globe' ? 'globe' : 'none';
+          this.updateCamera(target);
+          return;
+        }
+        const { camera, mercatorZoom, mercatorWeight } = flightCamera(start, target, from, to, progress, ...getSize());
+        this.mode = from === to && to === 'mercator' ? 'none' : 'globe';
+        this.morph = mercatorWeight > 0 && this.mode === 'globe' ? { mercatorZoom, mercatorWeight } : undefined;
+        this.flightFrame = requestAnimationFrame(frame);
+        this.updateCamera(camera);
+      };
+      if (duration > 0) this.flightFrame = requestAnimationFrame(frame);
+      else frame(startTime);
+    });
+  }
+
+  destroy(): void {
+    this.stopFlight();
+    this.listeners.clear();
+  }
+
+  private stopFlight(completed = false): void {
+    if (this.flightFrame) cancelAnimationFrame(this.flightFrame);
+    this.flightFrame = 0;
+    this.morph = undefined;
+    const finish = this.finishFlight;
+    this.finishFlight = undefined;
+    finish?.(completed);
+  }
+
+  private updateCamera(patch: Partial<CameraState>): void {
     const camera = { ...this.state, ...patch };
-    if (this.mode !== 'simple') {
+    if (this.mode === 'cartesian') {
+      const bounds = this.cartesian?.maxBounds;
+      if (bounds) {
+        const [[minX, minY], [maxX, maxY]] = bounds;
+        camera.longitude = Math.max(minX, Math.min(maxX, camera.longitude));
+        camera.latitude = Math.max(minY, Math.min(maxY, camera.latitude));
+      }
+    } else {
       const limit = this.mode === 'globe' ? 90 : 85.05112878;
       camera.latitude = Math.max(-limit, Math.min(limit, camera.latitude));
     }
@@ -34,16 +113,22 @@ export class StandaloneCameraProvider implements CameraProvider {
       camera.longitude = Math.max(-180, Math.min(180, camera.longitude));
     }
     camera.pitch = Math.max(0, Math.min(85, camera.pitch));
+    if (camera.globeOffset) camera.globeOffset = [...camera.globeOffset];
     this.state = camera;
     for (const listener of this.listeners) listener(this.getCameraState());
   }
 
   createViewport(width: number, height: number, dpr: number, camera = this.state) {
     switch (this.mode) {
-      case 'simple':
-        return new SimpleViewport(camera, width, height, dpr);
-      case 'globe':
-        return new GlobeViewport(camera, width, height, dpr);
+      case 'cartesian':
+        return new CartesianViewport(camera, width, height, dpr, this.cartesian?.metersPerUnit);
+      case 'globe': {
+        const morph = this.morph;
+        const mercator = morph && new WebMercatorViewport(
+          { ...camera, zoom: morph.mercatorZoom }, width, height, dpr, this.wrapLongitude,
+        );
+        return new GlobeViewport(camera, width, height, dpr, mercator, morph?.mercatorWeight, Boolean(this.finishFlight));
+      }
       case 'none':
         return new WebMercatorViewport(camera, width, height, dpr, this.wrapLongitude);
     }

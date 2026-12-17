@@ -1,27 +1,24 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [-122, 39],
-      zoom: 4.1,
-      renderWorldCopies: false,
-      maxBounds: [[-139, 23], [-104, 55]],
-      minZoom: 3,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/dark',
+      zoom: 5.1,
+      viewMode: '2D',
+      zooms: [4, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 
 await map.addLayer({
   id: 'point',
   type: 'point',
-  data: '/example-data/earthquakes.geojson',
-  getRadius: 5,
-  getFillColor: {
+  data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
+  radius: 5,
+  fill: {
     field: 'magnitude',
     scale: { type: 'threshold', domain: [2, 4], range: ['#7b93cc', '#ffd37c', '#ff887a'] },
   },

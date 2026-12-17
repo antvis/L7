@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>West Lake map</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    #map { width: 100%; height: 100vh; height: 100dvh; background: #edf4f7; }
+    #error { position: absolute; z-index: 10; inset: 0 0 auto; margin: 0; padding: 12px; color: #861e29; background: #fff; }
+  </style>
+</head>
+<body>
+  <main id="map" aria-label="West Lake map"></main>
+  <p id="error" role="alert" hidden></p>
+  <script src="./l7.min.js"></script>
+  <script type="module">
+    const error = document.getElementById('error');
+    try {
+      if (!window.L7?.Map) throw new Error('The L7 3.x bundle l7.min.js was not loaded.');
+      const center = [120.148, 30.249];
+      const map = new window.L7.Map({ container: 'map', map: { type: 'none', center, zoom: 12 } });
+      await map.ready;
+      await map.addComponent({ id: 'zoom', type: 'control', buttons: ['zoom-in', 'zoom-out'] });
+      await map.addComponent({ id: 'details', type: 'popup', coordinates: center, content: '', visible: false });
+      await map.addLayer({
+        id: 'places', type: 'point', radius: 9, fill: '#1677ff',
+        data: {
+          type: 'FeatureCollection',
+          features: [{
+            type: 'Feature', geometry: { type: 'Point', coordinates: center },
+            properties: { name: 'West Lake' },
+          }],
+        },
+        onClick({ coordinate, properties }) {
+          if (!coordinate) return;
+          void map.updateComponent('details', {
+            coordinates: coordinate, content: String(properties?.name ?? ''), visible: true,
+          }).catch(console.error);
+        },
+      });
+    } catch (cause) {
+      error.textContent = cause instanceof Error ? cause.message : String(cause);
+      error.hidden = false;
+    }
+  </script>
+</body>
+</html>

@@ -46,9 +46,9 @@ void main(void) {
 
 export interface CellOptions extends PickableLayerOptions {
   /** 十六进制颜色或 RGBA 0-1 元组；函数收到聚合统计（count / weightSum） */
-  getFillColor?: AccessorValue<ColorValue>;
+  fill?: AccessorValue<ColorValue>;
   /** 聚合权重，默认 1 */
-  getWeight?: AccessorValue<number>;
+  weight?: AccessorValue<number>;
 }
 
 interface CellLayout {
@@ -80,14 +80,14 @@ export class CellLayer implements Layer {
     this.onClick = options.onClick;
     this.cells = aggregateCells(
       extractPositions(data),
-      resolveFloats(data, options.getWeight ?? 1),
+      resolveFloats(data, options.weight ?? 1),
       layout.key,
       layout.ring,
     );
     this.colors = resolveColorsFrom(
       (i) => this.cells[i].stats,
       this.cells.length,
-      options.getFillColor ?? '#1890ff',
+      options.fill ?? '#1890ff',
       resolveOpacity(options),
     );
   }

@@ -1,24 +1,21 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
-const rivers = await fetch('/example-data/rivers.geojson').then((response) => response.json());
-const names = ['Danube', 'Rhine', 'Rhône', 'Seine', 'Loire', 'Elbe', 'Vistula', 'Po', 'Ebro', 'Tagus'];
+const rivers = await fetch('https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
+const names = ['Danube', 'Rhine', 'Rhône', 'Seine', 'Loire', 'Elbe', 'Vistula', 'Po', 'Ebro', 'Tajo'];
 const features = rivers.features.filter(({ properties }) => names.includes(properties.name));
 const data = { type: 'FeatureCollection', features };
 
 const container = document.getElementById('map');
 const map = new Map({
   container,
-  map: (container) => new MapLibreMap({
-    container,
-    bounds: [[-11, 37], [31, 55]],
-    renderWorldCopies: false,
-    attributionControl: { compact: false },
-    maxBounds: [[-28, 27], [42, 72]],
-    minZoom: 2,
-    maxPitch: 0,
-    style: 'https://tiles.openfreemap.org/styles/dark',
-  }),
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [10, 46],
+      viewMode: '2D',
+      zooms: [3, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    }),
 });
 await map.ready;
 map.fitBounds([[-11, 37], [31, 55]], { padding: 24 });
@@ -30,8 +27,8 @@ await map.addLayer({
   id: 'rivers',
   type: 'line',
   data,
-  getColor: ({ properties }) => properties.name === 'Danube' ? '#f4c77b' : '#80dcd3',
-  getWidth: ({ properties }) => properties.name === 'Danube' ? 3.5 : 2.6,
+  stroke: ({ properties }) => properties.name === 'Danube' ? '#f4c77b' : '#80dcd3',
+  strokeWidth: ({ properties }) => properties.name === 'Danube' ? 3.5 : 2.6,
   onClick: ({ x, y, properties }) => {
     const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);
     if (coordinates) void map.updateComponent('river-details', {
@@ -55,8 +52,8 @@ await map.addLayer({
       type: 'Feature', properties: { name }, geometry: { type: 'Point', coordinates },
     })),
   },
-  getText: { field: 'name' },
-  getColor: '#effaf6',
-  getSize: 12,
-  outlineColor: '#172f38',
+  text: { field: 'name' },
+  fill: '#effaf6',
+  fontSize: 12,
+  haloColor: '#172f38',
 });

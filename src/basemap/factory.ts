@@ -1,4 +1,6 @@
 import type { CameraState } from '../engine';
+import type { ColorValue } from '../layer/utils/attributes';
+import { assert } from '../utils/assert';
 import {
   isBaiduInstance,
   isBasemapInstance,
@@ -35,11 +37,16 @@ export type BasemapFactory = (
 /** L7 独立视图手势选项。各项手势默认开启，协作手势默认关闭。 */
 export interface StandaloneInteractionOptions {
   interactive?: boolean;
+  /** 鼠标和触屏拖动平移。 */
   dragPan?: boolean;
   dragRotate?: boolean;
+  boxZoom?: boolean;
+  keyboard?: boolean;
   scrollZoom?: boolean;
+  /** 鼠标双击和触屏双击缩放。 */
   doubleClickZoom?: boolean;
   touchZoomRotate?: boolean;
+  /** 触屏双指倾斜。协作模式下需要三指。 */
   touchPitch?: boolean;
   cooperativeGestures?: boolean;
 }
@@ -51,13 +58,37 @@ export interface NoneBasemap extends StandaloneInteractionOptions {
   zoom?: number;
   bearing?: number;
   pitch?: number;
+  /** 画布背景色，会随 PNG 一同导出。默认透明。 */
+  backgroundColor?: ColorValue;
   /** 默认投影到最近的世界副本。关闭后保留固定世界，几何应在日期变更线处拆分。 */
   wrapLongitude?: boolean;
 }
 
-/** L7 内置视图。simple 使用平面坐标，globe 使用经纬度。 */
-export type StandaloneBasemap = NoneBasemap | (Omit<NoneBasemap, 'type' | 'wrapLongitude'> & {
-  type: 'simple' | 'globe';
+type LocalViewOptions = Omit<NoneBasemap, 'type' | 'wrapLongitude' | 'backgroundColor'>;
+
+/** 使用本地 [x, y] 坐标的正交视图。 */
+export interface CartesianBasemap extends LocalViewOptions {
+  type: 'cartesian';
+  /** 相机中心的允许范围，按 [minXY, maxXY] 排列。 */
+  maxBounds?: [[number, number], [number, number]];
+  /** 一个世界单位对应的米数。省略时使用本地单位。 */
+  metersPerUnit?: number;
+}
+
+export interface GlobeAtmosphereOptions {
+  /** 地球边缘辉光颜色。默认 #76b8ff。 */
+  color?: ColorValue;
+  /** 辉光宽度占屏幕上球体半径的比例。默认 0.04。 */
+  thickness?: number;
+  /** 球体边缘处的辉光透明度。默认 0.65。 */
+  opacity?: number;
+}
+
+/** L7 内置视图。 */
+export type StandaloneBasemap = NoneBasemap | CartesianBasemap | (LocalViewOptions & {
+  type: 'globe';
+  globeOffset?: CameraState['globeOffset'];
+  atmosphere?: boolean | GlobeAtmosphereOptions;
 });
 
 /** 受支持的外置底图 SDK 实例。 */
@@ -68,11 +99,13 @@ export type MapInput = BasemapFactory | BasemapInstance | CameraProvider | Stand
 
 export interface ResolvedBasemap {
   provider: CameraProvider;
+  backgroundColor?: ColorValue;
   /** 外置底图实例；无底图或自带 Provider 时为 null */
   instance: unknown;
   /** provider 是否由 L7 创建（destroy 时一并销毁） */
   ownsProvider: boolean;
   navigation?: StandaloneInteractionOptions;
+  atmosphere?: GlobeAtmosphereOptions;
 }
 
 function isCameraProvider(value: unknown): value is CameraProvider {
@@ -114,12 +147,10 @@ export async function resolveBasemap(
   }
   if (typeof map === 'function') {
     const instance = await map(container);
-    if (!isBasemapInstance(instance)) {
-      throw new Error('[l7] 底图工厂返回值不是受支持的底图实例');
-    }
+    assert(isBasemapInstance(instance), 'Basemap factory must return a supported basemap instance');
     return wrapInstance(instance);
   }
-  if (map.type === 'none' || map.type === 'simple' || map.type === 'globe') {
+  if (map.type === 'none' || map.type === 'cartesian' || map.type === 'globe') {
     return {
       provider: new StandaloneCameraProvider({
         longitude: map.center?.[0] ?? DEFAULT_CAMERA.longitude,
@@ -127,13 +158,14 @@ export async function resolveBasemap(
         zoom: map.zoom ?? (map.type === 'none' ? DEFAULT_CAMERA.zoom : 0),
         bearing: map.bearing ?? 0,
         pitch: map.pitch ?? 0,
-      }, map.type, map.type === 'none' ? map.wrapLongitude : undefined),
+        ...(map.type === 'globe' && map.globeOffset && { globeOffset: map.globeOffset }),
+      }, map.type, map.type === 'none' ? map.wrapLongitude : undefined, map.type === 'cartesian' ? map : undefined),
+      backgroundColor: map.type === 'none' ? map.backgroundColor : undefined,
+      atmosphere: map.type === 'globe' && map.atmosphere ? (map.atmosphere === true ? {} : map.atmosphere) : undefined,
       instance: null,
       ownsProvider: true,
       navigation: map,
     };
   }
-  throw new Error(
-    "[l7] 不支持的 map 输入：需为底图工厂、底图实例、CameraProvider 或 none / simple / globe 配置",
-  );
+  assert(false, 'Invalid map input: expected a basemap factory, instance, CameraProvider, or none/cartesian/globe config');
 }

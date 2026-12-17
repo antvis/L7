@@ -1,0 +1,482 @@
+# Map
+
+L7 `Map` API reference: configure a basemap, move the camera, add or update layers and components, pick features, and export PNG images.
+
+## Minimal example
+
+After [installing L7](/documentation/quickstart/#install-l7), give the page a `#map` element with a height. Construction is synchronous; wait for `ready` before reading or changing the camera.
+
+```typescript
+import { Map } from '@antv/l7';
+
+const map = new Map({ container: 'map' });
+await map.ready;
+```
+
+## MapOptions
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `container` | `string \| HTMLElement` | - | Container ID or DOM element. Required unless you pass an existing basemap SDK instance. |
+| `map` | `MapInput` | `{ type: 'none' }` | [Choose a built-in view or connect an external map or camera](#map-inputs). |
+| `tooltip` | `(info: PickInfo) => string \| null \| undefined` | - | Returns plain text for a hovered hit. Return `null`, `undefined`, or an empty string to hide it. Does not enable picking on layers. |
+| `onClick` | `(event: MapPointerEvent) => void` | - | Map clicks, including empty space. |
+| `onPointerMove` | `(event: MapPointerEvent) => void` | - | Mouse movement on the map, including within a single feature. |
+
+### `map` inputs
+
+`MapInput` accepts a built-in view (`none`, `cartesian`, or `globe`), a basemap factory, an existing SDK map, or a custom `CameraProvider`. Omitting `map` selects `none`. See [Basemaps](/documentation/basemaps/configuration/) for defaults, gestures and provider-specific setup.
+
+### Pointer events
+
+`MapPointerEvent.pixel` is the position in CSS pixels from the top left of the container. `coordinate` is the corresponding map position, or `null` if there is no intersection. `pickInfo` is `null` when no pickable feature is hit. `originalEvent` is the browser `MouseEvent`. For callbacks on an individual layer, see [picking](/documentation/advanced/picking/).
+
+## API overview
+
+| API | Reference |
+| --- | --- |
+| `ready`, `instance`, `getContainer`, `destroy` | [Instance lifecycle](#instance-lifecycle) |
+| `exportImage` | [Export a map](#export-a-map) |
+| `getCamera`, `setCamera`, `getCenter`, `setCenter`, `getZoom`, `setZoom`, `getBearing`, `setBearing`, `getPitch`, `setPitch`, `fitBounds`, `project`, `unproject` | [Camera and coordinates](#camera-and-coordinates) |
+| `flyTo` | [Camera flight](#flyto) |
+| `getProjection`, `setProjection` | [Projection switching](#setprojection) |
+| `subscribeView` | [Observe view changes](#subscribeview) |
+| `suspendGestures` | [Temporarily pause gestures](#suspendgestures) |
+| `addLayer`, `getLayer`, `updateLayer`, `setData`, `setFeatureStates`, `removeLayer`, `pick` | [Map methods for layers](#map-methods-for-layers) |
+| `addComponent`, `getComponent`, `updateComponent`, `removeComponent` | [Map methods for components](#map-methods-for-components) |
+
+## Instance lifecycle
+
+### `ready`
+
+`map.ready: Promise<void>`
+
+Resolves after the camera, renderer, and viewport are initialized, and rejects if initialization fails. Await it before calling camera methods. `addLayer` and `addComponent` already wait for it.
+
+```typescript
+await map.ready;
+```
+
+### `instance`
+
+`map.instance: unknown`
+
+Read the supplied basemap SDK instance after initialization. Built-in views and custom camera providers return `null`.
+
+```typescript
+await map.ready;
+console.log(map.instance);
+```
+
+### `getContainer`
+
+`map.getContainer(): HTMLElement`
+
+Returns the map container and can be called immediately after construction. With an external basemap instance, returns its container.
+
+```typescript
+const container = map.getContainer();
+```
+
+### `destroy`
+
+`map.destroy(): void`
+
+Releases L7 layers, components, canvases, and listeners. The application manages external SDK instances and camera providers it supplies.
+
+```typescript
+map.destroy();
+```
+
+## Map methods for layers
+
+The snippets use `map` and `places` from the [quick start](/documentation/quickstart/). They use new layer IDs so they can run on the same map.
+
+| Method | Purpose |
+| --- | --- |
+| [`addLayer`](#addlayer) | Builds and adds a layer |
+| [`getLayer`](#getlayer) | Looks up a layer by ID |
+| [`updateLayer`](#updatelayer) | Updates layer configuration |
+| [`setData`](#setdata) | Replaces layer data |
+| [`setFeatureStates`](#setfeaturestates) | Overrides feature color or visibility in a batch |
+| [`removeLayer`](#removelayer) | Removes a layer |
+| [`pick`](#pick) | Picks a feature at a canvas pixel |
+| [Shared options](#shared-options) | Layer configuration, display, and serialization |
+
+### `addLayer`
+
+`map.addLayer(config: LayerConfig, display?: LayerDisplayOptions): Promise<Layer>`
+
+Waits for map initialization and builds layers in call order. IDs must be unique. The optional display argument overrides matching config fields. The Promise rejects if the layer fails to build. The overloads for [`CogLayerConfig`](/documentation/layers/configuration/#querypixel) and [`TerrainTileLayerConfig`](/documentation/layers/configuration/#setelevationscale) expose their specialized methods on the returned layer.
+
+```typescript
+await map.addLayer({ id: 'sample-places', type: 'point', data: places }, { zIndex: 10 });
+```
+
+### `getLayer`
+
+`map.getLayer(id: string): Layer | undefined`
+
+Returns the current layer instance by ID. Returns `undefined` before the layer is added or after it is removed.
+
+```typescript
+const visible = map.getLayer('sample-places')?.visible;
+```
+
+### `updateLayer`
+
+`map.updateLayer(id: string, patch: LayerUpdate): Promise<Layer>`
+
+Shallow-merges config while retaining `id` and `type`. Supply complete replacement values for nested fields. It generally builds a new layer, then replaces the old instance in place after success. Display-only updates to `zIndex`, `minVisibleZoom`, and `maxVisibleZoom` update the existing layer without rebuilding it. The Promise rejects if the ID is missing or the update fails.
+
+```typescript
+const layer = await map.updateLayer('sample-places', { radius: 12 });
+```
+
+### `setData`
+
+`map.setData(id: string, data: LayerDataInput): Promise<Layer>`
+
+Replaces `data` on a configuration-based layer and returns the updated layer. The input depends on the layer type. For example, point layers accept `DataInput` and vector tiles use a URL template. Use `updateLayer(id, { image })` to replace bitmap imagery.
+
+```typescript
+await map.setData('sample-places', '/example-data/cities.geojson');
+```
+
+### `hover` and `selection`
+
+Configure `hover` for temporary styling or `selection` for single selection in `addLayer()` or `updateLayer()`. Both accept `{ fill?, stroke? }` on pickable `point`, `polygon`, `line`, `arc`, and `mvt` layers with feature IDs. They support the same color channels as `setFeatureStates()`. On the same feature, the selection style takes precedence. Highlights do not overwrite overrides set through `setFeatureStates()`. For text hints, use the map's `tooltip` option.
+
+### `setFeatureStates`
+
+`map.setFeatureStates(layerId: string, updates: ReadonlyMap<FeatureId, FeatureState | null>): void`
+
+Applies to `point`, `polygon`, `line`, `arc`, and `mvt`. Ordinary layers resolve IDs from `featureId`, the GeoJSON `feature.id`, or the row index, in that order. Points and polygons support `fill` overrides and `stroke` overrides when an outline is configured. Lines and arcs support `stroke`. Each entry replaces the override for its ID. Pass `null` to restore the base style. `visible: false` also excludes the feature from picking.
+
+MVT uses the field configured by [`promoteId`](/documentation/layers/configuration/#mvt) or the tile feature ID. Use the hit’s `featureId` to update state. Fragments with the same ID in a source layer share state, which is reapplied as tiles reload. Overrides belong to the current layer instance.
+
+Add a point layer and override the first feature's fill. The example uses row index `0` because `places` has no explicit feature IDs.
+
+```typescript
+import type { FeatureId, FeatureState } from '@antv/l7';
+
+await map.addLayer({ id: 'stateful-places', type: 'point', data: places, radius: 10, zIndex: 20 });
+map.setFeatureStates('stateful-places', new globalThis.Map<FeatureId, FeatureState>([
+  [0, { fill: '#f5222d' }],
+]));
+```
+
+### `removeLayer`
+
+`map.removeLayer(id: string): boolean`
+
+Removes and destroys the layer by ID. Returns `true` when it was present and `false` when the ID is absent.
+
+```typescript
+const removed = map.removeLayer('sample-places');
+```
+
+### `pick`
+
+`map.pick(pixel: [number, number]): PickInfo | null`
+
+Uses physical pixels relative to the top-left of the canvas. Searches the stack from top to bottom for the first visible, pickable hit allowed by the mask. `PickInfo` contains `layer`, `featureIndex`, `x`, `y`, CSS coordinates `pixel`, nullable map coordinates `coordinate`, and nullable `properties`. It also includes `featureId` when the layer supplies one. Returns `null` if nothing is hit.
+
+```typescript
+await map.addLayer({ id: 'pickable-places', type: 'point', data: places, pickable: true });
+const pixel = map.project([120.148, 30.249]);
+if (pixel) {
+  const dpr = window.devicePixelRatio || 1;
+  console.log(map.pick([pixel[0] * dpr, pixel[1] * dpr])?.properties);
+}
+```
+
+### Shared options
+
+`LayerConfig` is the union of the built-in layer configurations. Each config needs its own `id` and a `type`. See [Layer configuration](/documentation/layers/configuration/) for the complete options for each type.
+
+### `LayerDisplayOptions`
+
+`LayerDisplayOptions` controls stacking (`zIndex`) and the visible zoom range (`minVisibleZoom`, `maxVisibleZoom`). Rendering, masks, and picking use the same visible range. Tile options `minTileZoom` and `maxTileZoom` control tile selection.
+
+```typescript
+await map.updateLayer('sample-places', { zIndex: 10, minVisibleZoom: 6, maxVisibleZoom: 18 });
+```
+
+### `LayerSpec`
+
+`LayerSpec` describes JSON configuration with constants and field mappings. Runtime functions, callbacks, and `DataTable` use `LayerConfig`. Validate external JSON in your application before passing it to `addLayer`. See [serializable layers](/documentation/advanced/layer-spec/).
+
+```typescript
+import type { LayerSpec } from '@antv/l7';
+
+const spec: LayerSpec = { id: 'saved-places', type: 'point', data: '/places.geojson' };
+const json = JSON.stringify(spec);
+```
+
+## Map methods for components
+
+The examples use `map` from the [quick start](/documentation/quickstart/). See [Component configuration](/documentation/components/configuration/) for each type’s options, defaults, and examples.
+
+| Method | Purpose |
+| --- | --- |
+| [`addComponent`](#addcomponent) | Adds a control, popup, or scale |
+| [`getComponent`](#getcomponent) | Looks up a component by ID |
+| [`updateComponent`](#updatecomponent) | Updates component configuration |
+| [`removeComponent`](#removecomponent) | Removes a component |
+
+### `addComponent`
+
+`map.addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale>`
+
+Waits for initialization and returns `Promise<Control | Popup | Scale>`, narrowed by the config `type`. The Promise rejects for a duplicate ID.
+
+The supported `type` values are `control`, `popup`, and `scale`.
+
+```typescript
+const control = await map.addComponent({ id: 'navigation', type: 'control' });
+```
+
+### `getComponent`
+
+`map.getComponent(id: string): Control | Popup | Scale | undefined`
+
+Looks up an instance by ID. Returns `undefined` before it is added or after it is removed. Read its configuration through `options`.
+
+```typescript
+console.log(map.getComponent('navigation')?.options);
+```
+
+### `updateComponent`
+
+`map.updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Popup | Scale>`
+
+Shallow-merges the patch and resolves to the same instance. Each update type allows changes to its config fields except `id` and `type`. Match the patch to the target component type. The Promise rejects if the ID is missing.
+
+```typescript
+await map.updateComponent('navigation', { visible: false });
+```
+
+### `removeComponent`
+
+`map.removeComponent(id: string): boolean`
+
+Removes the component and cleans up its DOM and listeners. Returns `true` when the ID exists and `false` otherwise.
+
+```typescript
+const removed = map.removeComponent('navigation');
+```
+
+## Export a map
+
+### `exportImage`
+
+`map.exportImage(): Promise<Blob>`
+
+Returns a PNG at device-pixel resolution, composited from the basemap canvas and visible layers. Export works with built-in views and basemaps that expose a readable canvas, such as MapLibre GL, Mapbox GL, and AMap. Wait for the basemap and tiles to load. Mapbox GL requires `preserveDrawingBuffer`. DOM controls and popups stay on the page. See the [PNG export example](/examples/map-export-png/).
+
+```typescript
+const png = await map.exportImage();
+console.log(png.type); // image/png
+```
+
+## Camera and coordinates
+
+First await `map.ready`. `project` and `unproject` use CSS pixels. [Picking](#pick) uses physical pixels.
+
+### `setProjection`
+
+`map.setProjection(projection: 'mercator' | 'globe'): void`
+
+Built-in `none` and `globe` views can switch between Web Mercator and a globe. L7 retains layers, cached tiles, and camera settings. When switching to Mercator, L7 clamps the center latitude to the valid Mercator range. `raster-tile` and `mvt` use the same XYZ URLs in both views. Polar coverage depends on the source tiles. External basemaps manage projection through their own SDKs.
+
+```typescript
+await map.ready;
+map.setProjection('globe');
+```
+
+### `flyTo`
+
+`map.flyTo(options: CameraFlightOptions): Promise<boolean>`
+
+Animates the camera in L7’s built-in geographic views. `CameraFlightOptions` accepts any `CameraState` field plus optional `projection` and `duration`. Set `projection` to transition between Globe and Mercator; `zoom` uses the destination projection’s scale. The promise resolves to `true` on arrival or `false` if a new flight, camera update, gesture, or disposal interrupts it. The default duration is 1800 ms. Use 0 to move immediately.
+
+```typescript
+await map.ready;
+await map.flyTo({ projection: 'mercator', longitude: 6.8694, latitude: 45.9237, zoom: 12 });
+```
+
+### `subscribeView`
+
+`map.subscribeView(listener: (view: MapViewState) => void): () => void`
+
+Subscribe after `await map.ready`. The listener receives the current view immediately and receives updates when the camera, projection, viewport size, or DPR changes. Calls to `map.project()` use the same view.
+
+`MapViewState` includes `camera`, `projection`, `width`, `height`, and `dpr`. Width and height are in CSS pixels. Call the returned function to unsubscribe.
+
+```typescript
+await map.ready;
+const unsubscribe = map.subscribeView(({ camera }) => {
+  console.log(camera.zoom);
+});
+map.setZoom(8);
+unsubscribe();
+```
+
+### `suspendGestures`
+
+`map.suspendGestures(): () => void`
+
+Call after `await map.ready` to pause built-in gestures in standalone maps. Each call returns a release function. Gestures resume once all releases have been called. You can call the same release function more than once. Camera methods remain available. Third-party basemap SDKs manage their own gestures.
+
+```typescript
+const release = map.suspendGestures();
+try {
+  await editGeometry();
+} finally {
+  release();
+}
+```
+
+For custom DOM overlays, add `data-l7-no-gesture` to keep input separate from built-in map gestures.
+
+### `getProjection`
+
+`map.getProjection(): 'mercator' | 'globe' | 'cartesian'`
+
+Returns the projection L7 layers use. See the [globe and Mercator example](/examples/camera-globe-cities/).
+
+```typescript
+await map.ready;
+console.log(map.getProjection()); // 'mercator' for the initial 'none' view
+```
+
+### `getCamera`
+
+`map.getCamera(): CameraState`
+
+Reads `longitude`, `latitude`, `zoom`, `bearing` and `pitch`. Angles are in degrees. In a `cartesian` view, `longitude` and `latitude` represent X and Y.
+
+```typescript
+const camera = map.getCamera();
+```
+
+### `setCamera`
+
+`map.setCamera(patch: Partial<CameraState>): void`
+
+Updates the supplied fields. Use it to change several camera values together. Custom providers need `setCameraState` to accept writes.
+
+```typescript
+map.setCamera({ zoom: 13, pitch: 35 });
+```
+
+### `getCenter`
+
+`map.getCenter(): [number, number]`
+
+Returns the current `[longitude, latitude]`, or `[x, y]` in a `cartesian` view.
+
+```typescript
+const [longitude, latitude] = map.getCenter();
+```
+
+### `setCenter`
+
+`map.setCenter(center: [number, number]): void`
+
+Moves the center of the view. Use the same coordinate order as `getCenter`.
+
+```typescript
+map.setCenter([120.148, 30.249]);
+```
+
+### `getZoom`
+
+`map.getZoom(): number`
+
+Returns the L7 zoom level. See [basemap providers](/documentation/basemaps/configuration/) for SDK zoom conversions.
+
+```typescript
+const zoom = map.getZoom();
+```
+
+### `setZoom`
+
+`map.setZoom(zoom: number): void`
+
+Sets the L7 zoom level.
+
+```typescript
+map.setZoom(12);
+```
+
+### `getBearing`
+
+`map.getBearing(): number`
+
+Reads the bearing in degrees.
+
+```typescript
+const bearing = map.getBearing();
+```
+
+### `setBearing`
+
+`map.setBearing(bearing: number): void`
+
+Rotates the view by setting its bearing in degrees. Use 0 to reset the bearing.
+
+```typescript
+map.setBearing(30);
+```
+
+### `getPitch`
+
+`map.getPitch(): number`
+
+Reads the pitch in degrees.
+
+```typescript
+const pitch = map.getPitch();
+```
+
+### `setPitch`
+
+`map.setPitch(pitch: number): void`
+
+Sets the pitch in degrees. Use 0 for a top-down view.
+
+```typescript
+map.setPitch(45);
+```
+
+### `fitBounds`
+
+`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number }): void`
+
+Pass `[[west, south], [east, north]]` or `[x, y]` pairs in a `cartesian` view. `padding` applies to each side in CSS pixels and defaults to 0. The method recalculates center and zoom and resets bearing and pitch to 0.
+
+```typescript
+map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });
+```
+
+### `project`
+
+`map.project(coordinates: [number, number]): [number, number] | null`
+
+Converts map coordinates to CSS pixels relative to the container’s top-left corner. Returns `null` before the viewport is ready or for a point on the far side of the globe.
+
+```typescript
+const pixel = map.project([120.148, 30.249]);
+```
+
+### `unproject`
+
+`map.unproject(pixel: [number, number]): [number, number] | null`
+
+Converts container-relative CSS pixels to map coordinates. Returns `null` before the viewport is ready or if the pixel lies outside the globe.
+
+```typescript
+const coordinates = map.unproject([100, 100]);
+```

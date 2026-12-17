@@ -17,3 +17,28 @@ export function buildColumnVertices(): { corners: Float32Array; shades: Float32A
   }
   return { corners: Float32Array.from(corners), shades: Float32Array.from(shades) };
 }
+
+/** 单个圆柱的顶面和侧面，xy 为半径倍数，z 为高度倍数。 */
+export function buildCylinderVertices(): ReturnType<typeof buildColumnVertices> {
+  const sides = 16;
+  const corners = new Float32Array(sides * 9 * 3);
+  const shades = new Float32Array(sides * 9);
+  for (let side = 0; side < sides; side++) {
+    const start = 2 * Math.PI * side / sides;
+    const end = 2 * Math.PI * (side + 1) / sides;
+    const x0 = Math.cos(start);
+    const y0 = Math.sin(start);
+    const x1 = Math.cos(end);
+    const y1 = Math.sin(end);
+    const startShade = 0.75 + 0.18 * Math.cos(start + Math.PI / 3);
+    const endShade = 0.75 + 0.18 * Math.cos(end + Math.PI / 3);
+
+    corners.set([
+      0, 0, 1, x0, y0, 1, x1, y1, 1,
+      x0, y0, 0, x1, y1, 0, x1, y1, 1,
+      x0, y0, 0, x1, y1, 1, x0, y0, 1,
+    ], side * 27);
+    shades.set([1, 1, 1, startShade, endShade, endShade, startShade, endShade, startShade], side * 9);
+  }
+  return { corners, shades };
+}

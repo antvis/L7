@@ -1,6 +1,6 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
 
-const csv = await fetch('/example-data/china-city-migration.csv').then((response) => response.text());
+const csv = await fetch('https://mdn.alipayobjects.com/afts/file/kZ6rRIMR3ZIAAAAAXMAAAAgAetugAQFr').then((response) => response.text());
 const radians = Math.PI / 180;
 const bend = Math.tan(0.314);
 const segments = 30;
@@ -40,8 +40,8 @@ await map.addLayer({
   id: 'migration-halo',
   type: 'line',
   data: routes,
-  getWidth: 3,
-  getColor: '#792be4',
+  strokeWidth: 3,
+  stroke: '#792be4',
   opacity: 0.036,
 });
 
@@ -49,7 +49,7 @@ await map.addLayer({
   id: 'migration-arcs',
   type: 'line',
   data: routes,
-  getWidth: 0.8,
-  getColor: '#d791ff',
+  strokeWidth: 0.8,
+  stroke: '#d791ff',
   opacity: 0.18,
 });

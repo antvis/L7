@@ -1,5 +1,4 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Census regions by state FIPS code. This view covers the contiguous US and DC.
 // https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf
@@ -12,7 +11,7 @@ const regions = [
 const byFips = Object.fromEntries(regions.flatMap((region) =>
   region.ids.split(' ').map((id) => [id, region]),
 ));
-const states = await fetch('/example-data/us-states.geojson').then((response) => response.json());
+const states = await fetch('https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr').then((response) => response.json());
 const features = states.features.filter(({ id }) => byFips[id]).map((state) => ({
   ...state,
   properties: { ...state.properties, region: byFips[state.id].name, color: byFips[state.id].color },
@@ -21,50 +20,30 @@ const features = states.features.filter(({ id }) => byFips[id]).map((state) => (
 const container = document.getElementById('map');
 const map = new Map({
   container,
-  map: (container) => new MapLibreMap({
-    container,
-    bounds: [[-125, 24], [-66, 50]],
-    renderWorldCopies: false,
-    attributionControl: { compact: false },
-    maxBounds: [[-166, 7], [-41, 73]],
-    minZoom: 1.8,
-    maxPitch: 0,
-    style: 'https://tiles.openfreemap.org/styles/positron',
-  }),
+  tooltip: ({ layer, properties }) => layer.id === 'states' && properties ? `${properties.name} · ${properties.region}` : null,
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [-95.5, 37],
+      viewMode: '2D',
+      zooms: [2.8, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/whitesmoke',
+    }),
 });
 await map.ready;
 map.fitBounds([[-125, 24], [-66, 50]], { padding: 38 });
-
-await map.addComponent({
-  id: 'state-details', type: 'popup', coordinates: [0, 0], content: '', visible: false, offsetY: -10,
-});
 
 await map.addLayer({
   id: 'states',
   type: 'polygon',
   data: { type: 'FeatureCollection', features },
-  getFillColor: { field: 'color' },
+  fill: { field: 'color' },
   opacity: 0.64,
-  onClick: ({ x, y, properties }) => {
-    const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);
-    if (coordinates) void map.updateComponent('state-details', {
-      coordinates, content: `${properties.name} · ${properties.region}`, visible: true,
-    });
-  },
-});
-
-await map.addLayer({
-  id: 'state-boundaries',
-  type: 'line',
-  data: {
-    type: 'FeatureCollection',
-    features: features.map(({ geometry }) => ({
-      type: 'Feature',
-      geometry: { type: 'MultiLineString', coordinates: geometry.coordinates.flat() },
-    })),
-  },
-  getColor: '#567482',
-  getWidth: 0.9,
+  pickable: true,
+  stroke: '#567482',
+  strokeWidth: 0.9,
+  hover: { fill: '#f6d5a5', stroke: '#ad6d35' },
+  selection: { fill: '#ffb347', stroke: '#994a12' },
 });
 
 const legend = document.createElement('div');

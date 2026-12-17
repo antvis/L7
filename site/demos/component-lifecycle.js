@@ -1,27 +1,24 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [16, 46],
-      zoom: 3.9,
-      renderWorldCopies: false,
-      maxBounds: [[-28, 27], [42, 72]],
-      minZoom: 2,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/dark',
+      zoom: 4.9,
+      viewMode: '2D',
+      zooms: [3, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 
 await map.addLayer({
   id: 'line',
   type: 'line',
-  data: '/example-data/rivers.geojson',
-  getWidth: 1.8,
-  getColor: '#e4c98c',
+  data: 'https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr',
+  strokeWidth: 1.8,
+  stroke: '#e4c98c',
 });
 
 await map.addComponent({

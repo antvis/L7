@@ -1,6 +1,17 @@
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../engine';
-import type { DataTable } from '../source';
+import type { DataTable, FeatureId } from '../source';
+import type { AccessorValue, ColorValue } from './utils/attributes';
+import type { CollisionSymbol } from './utils/symbol-layout';
+
+export interface GlowStyle<Radius = AccessorValue<number>> {
+  /** 外发光向外扩展的距离（CSS 像素）。0 关闭该要素的发光。 */
+  radius: Radius;
+  /** 默认使用点的填色或线的描边颜色。 */
+  color?: ColorValue;
+  /** 发光起始透明度，范围 0–1，默认 0.5。 */
+  opacity?: number;
+}
 
 /** 图层构建时可用的运行时能力。 */
 export interface LayerContext {
@@ -14,9 +25,15 @@ export interface LayerContext {
 export interface PickInfo {
   layer: Layer;
   featureIndex: number;
+  /** 稳定要素标识（图层提供时）。 */
+  featureId?: FeatureId;
   /** 画布物理像素坐标 */
   x: number;
   y: number;
+  /** 相对地图容器左上角的 CSS 像素坐标。 */
+  pixel: [number, number];
+  /** 指针与地图平面或球面的交点，未相交时为 null。 */
+  coordinate: [number, number] | null;
   /** 命中要素的非几何属性 */
   properties: Record<string, unknown> | null;
 }
@@ -49,6 +66,25 @@ export interface PickableLayerOptions extends BaseLayerOptions {
   onClick?: (info: PickInfo) => void;
 }
 
+export interface FeatureStyleOptions extends PickableLayerOptions {
+  /** 默认使用 GeoJSON feature.id，缺失时使用行号。相同 ID 的要素共享状态。 */
+  featureId?: AccessorValue<FeatureId>;
+}
+
+export interface FeatureState {
+  visible?: boolean;
+  fill?: ColorValue;
+  stroke?: ColorValue;
+}
+
+export interface MeshPick {
+  featureIndex: number;
+  /** 归一化裁剪深度，越小越近。 */
+  depth: number;
+}
+
+export type FeatureHighlight = Pick<FeatureState, 'fill' | 'stroke'>;
+
 /** @deprecated 使用 BaseLayerOptions 或 PickableLayerOptions。 */
 export type CommonLayerOptions = PickableLayerOptions;
 
@@ -78,10 +114,22 @@ export interface Layer {
   containsMaskPoint?(pixel: [number, number], viewport: Viewport): boolean;
   /** 返回命中要素索引；未命中返回 null */
   pick(pixel: [number, number], viewport: Viewport): number | null;
+  /** 未命中返回 null，无深度拾取时返回 undefined。 */
+  pickDepth?(pixel: [number, number], viewport: Viewport): MeshPick | null | undefined;
+  readonly collisionGroup?: string;
+  getCollisionSymbols?(viewport: Viewport): CollisionSymbol[];
+  applyCollisionSymbols?(visible: ReadonlyMap<number, number>, viewport: Viewport): void;
   /**
    * 拾取要素的属性（PickInfo.properties 的来源）。
    * 聚合图层返回单元格统计；默认从 data 行取非几何属性。
    */
   getFeatureProperties?(index: number): Record<string, unknown> | null;
+  getFeatureId?(index: number): FeatureId | undefined;
+  /** 判断是否存在显式 ID，供数据替换时恢复选中状态。 */
+  hasStableFeatureId?(id: FeatureId): boolean;
+  /** 按 ID 替换状态；null 清除覆盖。 */
+  setFeatureStates?(updates: ReadonlyMap<FeatureId, FeatureState | null>): void;
+  /** 引擎生成的悬停或选中样式，独立于应用设置的要素状态。 */
+  setFeatureHighlights?(updates: ReadonlyMap<FeatureId, FeatureHighlight | null>): void;
   destroy(): void;
 }

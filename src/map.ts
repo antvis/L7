@@ -3,6 +3,7 @@ import {
   resolveBasemap,
   StandaloneCameraProvider,
   type CameraProvider,
+  type GlobeAtmosphereOptions,
   type MapInput,
 } from './basemap';
 import {
@@ -22,12 +23,14 @@ import {
   GlobeViewport,
   WebGLRenderer,
   WebMercatorViewport,
+  type CameraFlightOptions,
   type CameraState,
   type GeographicProjection,
   type RenderViewport,
 } from './engine';
 import {
   type CogLayerConfig,
+  type FeatureState,
   type LayerConfig,
   type LayerContext,
   type LayerDataInput,
@@ -39,8 +42,27 @@ import {
 } from './layer';
 import type { CogLayer } from './layer/cog';
 import type { TerrainTileLayer } from './layer/terrain-tile';
+import { placeSymbolLayers } from './layer/utils/symbol-layout';
 import { FrameScheduler, LayerManager, StandaloneNavigation } from './runtime';
-import { cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, resolveContainer } from './utils';
+import type { FeatureId } from './source';
+import { assert, cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, resolveContainer } from './utils';
+
+export interface MapViewState {
+  readonly camera: Readonly<CameraState>;
+  readonly projection: GeographicProjection | 'cartesian';
+  /** CSS pixels. */
+  readonly width: number;
+  readonly height: number;
+  readonly dpr: number;
+}
+
+export interface MapPointerEvent {
+  /** 相对地图容器左上角的 CSS 像素坐标。 */
+  pixel: [number, number];
+  coordinate: [number, number] | null;
+  pickInfo: PickInfo | null;
+  originalEvent: MouseEvent;
+}
 
 export interface MapOptions {
   /**
@@ -51,9 +73,15 @@ export interface MapOptions {
   /**
    * 底图。推荐工厂形态：L7 把容器递给实例化过程，SDK 加载/密钥仪式全在用户侧，
    * 不同 SDK 的构造方法留在工厂内。
-   * 亦接受已挂载的实例、CameraProvider 或 none / simple / globe 内置视图。
+   * 亦接受已挂载的实例、CameraProvider 或 none / cartesian / globe 内置视图。
    */
   map?: MapInput;
+  /** 为鼠标命中的可拾取要素返回提示文本；返回空值时隐藏提示。 */
+  tooltip?: (info: PickInfo) => string | null | undefined;
+  /** 点击地图时调用，空白处的 pickInfo 为 null。 */
+  onClick?: (event: MapPointerEvent) => void;
+  /** 指针在地图内移动时调用，包括同一要素内的连续移动。 */
+  onPointerMove?: (event: MapPointerEvent) => void;
 }
 
 /**
@@ -69,6 +97,8 @@ export class Map {
   private readonly scheduler: FrameScheduler;
   private readonly layerManager: LayerManager;
   private readonly components = new globalThis.Map<string, Control | Popup | Scale>();
+  private readonly tooltipCallback?: MapOptions['tooltip'];
+  private tooltip?: Popup;
   private controlOverlay?: HTMLElement;
   private initialCamera!: CameraState;
   private provider: CameraProvider | null = null;
@@ -77,23 +107,28 @@ export class Map {
   private renderer: WebGLRenderer | null = null;
   private viewport: RenderViewport | null = null;
   private globeSurface: GlobeSurface | null = null;
+  private globeAtmosphere?: GlobeAtmosphereOptions;
   private resizeObserver: ResizeObserver | null = null;
+  private navigation?: StandaloneNavigation;
+  private readonly viewListeners = new Set<(view: MapViewState) => void>();
+  private viewKey = '';
   private hovered: PickInfo | null = null;
+  private lastPointer?: MouseEvent;
+  private hoverRefreshQueued = false;
   private destroyed = false;
   private dpr = 1;
   private readonly readyPromise: Promise<void>;
 
   constructor(options: MapOptions) {
     this.mapInput = options.map;
+    this.tooltipCallback = options.tooltip;
 
     // 容器解析：实例直传 → 从实例派生；其余形态（工厂/裸跑/Provider）→ 必须显式提供
     const basemap = options.map;
     let container: HTMLElement;
     if (isBasemapInstance(basemap)) {
       container = getBasemapContainer(basemap);
-      if (!(container instanceof HTMLElement)) {
-        throw new Error('[l7] 底图实例的容器不可用');
-      }
+      assert(container instanceof HTMLElement, 'Basemap container is unavailable');
     } else {
       container = resolveContainer(options.container);
     }
@@ -116,7 +151,7 @@ export class Map {
       invalidate: this.scheduler.invalidate,
       beforeDestroy: this.beforeLayerDestroy,
     });
-    this.attachEvents();
+    this.attachEvents(options.onClick, options.onPointerMove);
     window.addEventListener('resize', this.scheduler.invalidate);
     this.detach.push(() => window.removeEventListener('resize', this.scheduler.invalidate));
     const ready = this.init();
@@ -142,23 +177,21 @@ export class Map {
   async exportImage(): Promise<Blob> {
     await this.layerManager.waitForIdle();
     await this.readyPromise;
-    if (!this.provider) throw new Error('[l7] Map 已销毁，不能导出图片');
+    assert(this.provider, 'Cannot export an image from a destroyed map');
     const basemap = this.provider.getCanvas?.();
-    if (this.basemapInstance && (!basemap?.width || !basemap.height)) {
-      throw new Error('[l7] 底图画布不可用，不能导出图片');
-    }
+    assert(!this.basemapInstance || (basemap?.width && basemap.height), 'Cannot export an image without the basemap canvas');
     this.scheduler.renderNow();
     const image = document.createElement('canvas');
     image.width = this.canvas.width;
     image.height = this.canvas.height;
     const context = image.getContext('2d');
-    if (!context) throw new Error('[l7] 无法创建图片导出画布');
+    assert(context, 'Could not create a 2D context for image export');
     if (basemap) context.drawImage(basemap, 0, 0, image.width, image.height);
     context.drawImage(this.canvas, 0, 0);
     return new Promise((resolve, reject) => {
       image.toBlob((blob) => {
         if (blob) resolve(blob);
-        else reject(new Error('[l7] 无法编码 PNG 图片'));
+        else reject(new Error('[l7] Could not encode the PNG image'));
       }, 'image/png');
     });
   }
@@ -174,9 +207,10 @@ export class Map {
   async addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale>;
   async addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale> {
     await this.readyPromise;
-    if (this.destroyed) throw new Error('[l7] Map 已销毁，不能添加组件');
-    if (config.type !== 'control' && config.type !== 'popup' && config.type !== 'scale') throw new Error(`[l7] 不支持的组件类型：${(config as { type: string }).type}`);
-    if (this.components.has(config.id)) throw new Error(`[l7] component.id 重复：${config.id}`);
+    assert(!this.destroyed, 'Cannot add a component to a destroyed map');
+    const { type } = config;
+    assert(type === 'control' || type === 'popup' || type === 'scale', `Unsupported component type: ${type}`);
+    assert(!this.components.has(config.id), `Duplicate component.id: ${config.id}`);
     this.controlOverlay ??= createControlOverlay(this.container);
     const component = config.type === 'control'
       ? new Control(this, this.controlOverlay, config, this.initialCamera)
@@ -194,7 +228,7 @@ export class Map {
   async updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Popup | Scale> {
     await this.readyPromise;
     const component = this.components.get(id);
-    if (!component) throw new Error(`[l7] 组件不存在：${id}`);
+    assert(component, `Component not found: ${id}`);
     component.update(patch);
     return component;
   }
@@ -207,30 +241,59 @@ export class Map {
     return true;
   }
 
-  /** 相机方法在 ready 完成后可用。simple 将 longitude / latitude 用作平面 X / Y。 */
+  /** 相机方法在 ready 完成后可用。平面视图将 longitude / latitude 用作 X / Y，也可用 getCenter / setCenter。 */
   getCamera(): CameraState {
-    if (!this.provider) throw new Error('[l7] 相机尚不可用，请等待 map.ready');
+    assert(this.provider, 'Camera is not ready; await map.ready');
     return this.provider.getCameraState();
   }
 
-  getProjection(): GeographicProjection | 'simple' {
-    if (!this.viewport) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
+  getProjection(): GeographicProjection | 'cartesian' {
+    assert(this.viewport, 'Viewport is not ready; await map.ready');
     return this.viewport.projection ?? 'mercator';
   }
 
   /** 切换内置经纬度视图的投影，保留相机参数和已添加的图层。 */
   setProjection(projection: GeographicProjection): void {
-    if (!this.provider) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
-    if (!(this.provider instanceof StandaloneCameraProvider)) {
-      throw new Error('[l7] setProjection 仅支持 L7 内置经纬度视图');
-    }
+    assert(this.provider, 'Viewport is not ready; await map.ready');
+    assert(this.provider instanceof StandaloneCameraProvider, 'setProjection requires a built-in geographic view');
     this.provider.setProjection(projection);
+  }
+
+  /** 飞到内置经纬度视图中的目标相机，可同时平滑切换投影。被打断时返回 false。 */
+  flyTo(options: CameraFlightOptions): Promise<boolean> {
+    assert(this.provider instanceof StandaloneCameraProvider, 'flyTo requires a ready built-in geographic view');
+    return this.provider.flyTo(options, () => {
+      const { width, height, dpr } = this.viewport!;
+      return [width, height, dpr];
+    });
+  }
+
+  /** Observe the current view and subsequent changes once the map is ready. */
+  subscribeView(listener: (view: MapViewState) => void): () => void {
+    const subscription = (view: MapViewState) => listener(view);
+    this.viewListeners.add(subscription);
+    const unsubscribe = () => {
+      this.viewListeners.delete(subscription);
+      if (this.viewListeners.size === 0) this.viewKey = '';
+    };
+    try {
+      this.notifyViewChange(subscription);
+    } catch (error) {
+      unsubscribe();
+      throw error;
+    }
+    return unsubscribe;
+  }
+
+  /** Pause built-in user gestures until the returned function is called. */
+  suspendGestures(): () => void {
+    return this.navigation?.suspend() ?? (() => {});
   }
 
   setCamera(patch: Partial<CameraState>): void {
     const provider = this.provider;
-    if (!provider) throw new Error('[l7] 相机尚不可用，请等待 map.ready');
-    if (!provider.setCameraState) throw new Error('[l7] 当前相机提供者不支持设置相机');
+    assert(provider, 'Camera is not ready; await map.ready');
+    assert(provider.setCameraState, 'Camera provider does not support camera updates');
     const viewport = this.viewport;
     provider.setCameraState(patch);
     if (viewport === this.viewport) this.onCameraChange();
@@ -271,7 +334,7 @@ export class Map {
 
   /** 适配 southwest / northeast 范围，padding 使用 CSS 像素。 */
   fitBounds(bounds: [[number, number], [number, number]], { padding = 0 } = {}): void {
-    if (!this.viewport) throw new Error('[l7] 视口尚不可用，请等待 map.ready');
+    assert(this.viewport, 'Viewport is not ready; await map.ready');
     this.setCamera(cameraForBounds(bounds, this.viewport, padding));
   }
 
@@ -287,8 +350,12 @@ export class Map {
   unproject([x, y]: [number, number]): [number, number] | null {
     const viewport = this.viewport;
     if (!viewport) return null;
-    const coordinates = viewport.unproject([x * viewport.dpr, y * viewport.dpr]);
-    return Number.isFinite(coordinates[0]) && Number.isFinite(coordinates[1]) ? coordinates : null;
+    return this.coordinateAt([x * viewport.dpr, y * viewport.dpr]);
+  }
+
+  private coordinateAt(pixel: [number, number]): [number, number] | null {
+    const coordinates = this.viewport?.unproject(pixel);
+    return coordinates && coordinates.every(Number.isFinite) ? coordinates : null;
   }
 
   private canvasSize(): [number, number] {
@@ -309,7 +376,7 @@ export class Map {
     // 部分 SDK 初始化时会清空容器，在底图工厂完成后挂载画布。
     this.container.appendChild(this.canvas);
     [this.canvas.width, this.canvas.height] = this.canvasSize();
-    const renderer = await WebGLRenderer.create(this.canvas);
+    const renderer = await WebGLRenderer.create(this.canvas, basemap.backgroundColor);
     if (this.destroyed) {
       renderer.device.destroy();
       if (basemap.ownsProvider) basemap.provider.destroy?.();
@@ -320,14 +387,14 @@ export class Map {
     this.ownsProvider = basemap.ownsProvider;
     this.basemapInstance = basemap.instance;
     this.renderer = renderer;
+    this.globeAtmosphere = basemap.atmosphere;
     this.provider.onCameraChange(this.onCameraChange);
     this.scheduler.renderNow();
     if (basemap.provider instanceof StandaloneCameraProvider && basemap.navigation
         && basemap.navigation.interactive !== false) {
-      const navigation = new StandaloneNavigation(
+      this.navigation = new StandaloneNavigation(
         this.container, this.canvas, basemap.provider, () => this.viewport, basemap.navigation,
       );
-      this.detach.push(() => navigation.destroy());
     }
     this.resizeObserver = new ResizeObserver(() => this.scheduler.renderNow());
     this.resizeObserver.observe(this.canvas);
@@ -361,12 +428,13 @@ export class Map {
       : new WebMercatorViewport(provider.getCameraState(), width, height, this.dpr);
     this.viewport = viewport;
     const layers = this.layerManager.visible(viewport.zoom);
+    placeSymbolLayers(layers, viewport);
     for (const component of this.components.values()) {
       component.refresh(viewport);
     }
     renderer.render((renderPass) => {
       if (viewport instanceof GlobeViewport) {
-        this.globeSurface ??= new GlobeSurface(renderer.device);
+        this.globeSurface ??= new GlobeSurface(renderer.device, this.globeAtmosphere);
         this.globeSurface.draw(renderPass, viewport);
       }
       const masks = layers.filter((layer) => layer.maskTargets && layer.drawMask);
@@ -389,15 +457,44 @@ export class Map {
       }
     });
     if (this.hovered && !layers.includes(this.hovered.layer)) {
-      const { layer } = this.hovered;
-      this.hovered = null;
-      layer.onHover?.(null);
+      this.clearHover();
     }
+    if (this.lastPointer && (this.tooltipCallback || this.layerManager.hasHoverStyles() || layers.some((layer) => layer.onHover))) {
+      this.scheduleHoverRefresh();
+    }
+    this.notifyViewChange();
   };
+
+  private notifyViewChange(initial?: (view: MapViewState) => void): void {
+    if (this.viewListeners.size === 0) return;
+    const viewport = this.viewport;
+    assert(viewport && this.provider, 'Viewport is not ready; await map.ready');
+    const camera = this.provider.getCameraState();
+    const { longitude, latitude, zoom, bearing, pitch } = camera;
+    const { width, height, dpr, projection = 'mercator' } = viewport;
+    const globe = viewport instanceof GlobeViewport ? viewport : undefined;
+    const key = [
+      width, height, dpr, projection, longitude, latitude, zoom, bearing, pitch,
+      globe?.mercatorWeight, globe?.mercator?.zoom, ...viewport.viewProjectionMatrix,
+    ].join(',');
+    if (!initial && key === this.viewKey) return;
+    this.viewKey = key;
+    const view = Object.freeze({
+      camera: Object.freeze({ ...camera }), projection, width: width / dpr, height: height / dpr, dpr,
+    });
+    if (initial) {
+      initial(view);
+      return;
+    }
+    for (const listener of [...this.viewListeners]) {
+      if (this.viewKey !== key) break;
+      if (this.viewListeners.has(listener)) listener(view);
+    }
+  }
 
   /** 添加图层：按调用顺序串行构建，返回图层实例并向调用者传播错误。 */
   addLayer(config: CogLayerConfig, display?: LayerDisplayOptions): Promise<Layer & Pick<CogLayer, 'queryPixel'>>;
-  addLayer(config: TerrainTileLayerConfig, display?: LayerDisplayOptions): Promise<Layer & Pick<TerrainTileLayer, 'setElevationScale' | 'queryElevation'>>;
+  addLayer(config: TerrainTileLayerConfig, display?: LayerDisplayOptions): Promise<Layer & Pick<TerrainTileLayer, 'setElevationScale' | 'queryElevation' | 'projectOnTerrain'>>;
   addLayer(layerOrConfig: Layer | LayerConfig, display?: LayerDisplayOptions): Promise<Layer>;
   addLayer(layerOrConfig: Layer | LayerConfig, display: LayerDisplayOptions = {}): Promise<Layer> {
     return this.layerManager.add(layerOrConfig, display);
@@ -416,15 +513,27 @@ export class Map {
     return this.updateLayer(id, { data } as LayerUpdate);
   }
 
+  /** 批量覆盖线或面要素的颜色和可见性，保留现有几何。null 清除覆盖。 */
+  setFeatureStates(id: string, updates: ReadonlyMap<FeatureId, FeatureState | null>): void {
+    const layer = this.getLayer(id);
+    assert(layer?.setFeatureStates, `Layer not found or does not support feature state: ${id}`);
+    layer.setFeatureStates(updates);
+    const hovered = this.hovered;
+    if (hovered?.layer === layer && hovered.featureId !== undefined && updates.get(hovered.featureId)?.visible === false) {
+      this.clearHover();
+    }
+  }
+
   removeLayer(id: string): boolean {
     return this.layerManager.remove(id);
   }
 
-  /** 以画布物理像素拾取自顶层向下的首个命中要素。 */
+  /** 以画布物理像素拾取。重叠三维网格按深度判断。 */
   pick(pixel: [number, number]): PickInfo | null {
     if (!this.viewport) return null;
     const layers = this.layerManager.visible(this.viewport.zoom);
     const masks = layers.filter((layer) => layer.maskTargets && layer.containsMaskPoint);
+    let hit: { layer: Layer; featureIndex: number; depth: number } | undefined;
     for (let i = layers.length - 1; i >= 0; i--) {
       const layer = layers[i];
       if (!layer.pickable) continue;
@@ -435,22 +544,35 @@ export class Map {
           continue;
         }
       }
+      const mesh = layer.pickDepth?.(pixel, this.viewport);
+      if (mesh !== undefined) {
+        if (mesh && (!hit || mesh.depth < hit.depth)) hit = { layer, ...mesh };
+        continue;
+      }
+      if (hit) continue;
       const featureIndex = layer.pick(pixel, this.viewport);
       if (featureIndex !== null) {
-        return {
-          layer,
-          featureIndex,
-          x: pixel[0],
-          y: pixel[1],
-          properties: layer.getFeatureProperties
-            ? layer.getFeatureProperties(featureIndex)
-            : layer.data
-              ? getProperties(layer.data, featureIndex)
-              : null,
-        };
+        hit = { layer, featureIndex, depth: Infinity };
+        break;
       }
     }
-    return null;
+    if (!hit) return null;
+    const { layer, featureIndex } = hit;
+    const featureId = layer.getFeatureId?.(featureIndex) ?? layer.data?.featureIds?.[featureIndex];
+    return {
+      layer,
+      featureIndex,
+      ...(featureId !== undefined && { featureId }),
+      x: pixel[0],
+      y: pixel[1],
+      pixel: [pixel[0] / this.viewport.dpr, pixel[1] / this.viewport.dpr],
+      coordinate: this.coordinateAt(pixel),
+      properties: layer.getFeatureProperties
+        ? layer.getFeatureProperties(featureIndex)
+        : layer.data
+          ? getProperties(layer.data, featureIndex)
+          : null,
+    };
   }
 
   destroy(): void {
@@ -458,9 +580,15 @@ export class Map {
     this.destroyed = true;
     for (const control of this.components.values()) control.destroy();
     this.components.clear();
+    this.tooltip?.destroy();
+    this.tooltip = undefined;
     this.controlOverlay?.remove();
     this.controlOverlay = undefined;
     this.scheduler.destroy();
+    this.navigation?.destroy();
+    this.navigation = undefined;
+    this.viewListeners.clear();
+    this.viewKey = '';
     this.resizeObserver?.disconnect();
     for (const fn of this.detach) fn();
     this.detach.length = 0;
@@ -469,6 +597,7 @@ export class Map {
     this.provider = null;
     this.viewport = null;
     this.hovered = null;
+    this.lastPointer = undefined;
     this.layerManager.destroy();
     this.globeSurface?.destroy();
     this.renderer?.device.destroy();
@@ -477,7 +606,7 @@ export class Map {
   }
 
   private layerContext(): LayerContext {
-    if (!this.renderer || !this.viewport) throw new Error('[l7] 图层运行时尚未就绪');
+    assert(this.renderer && this.viewport, 'Layer runtime is not ready');
     return {
       device: this.renderer.device,
       viewport: this.viewport,
@@ -486,37 +615,97 @@ export class Map {
   }
 
   private readonly beforeLayerDestroy = (layer: Layer): void => {
-    if (this.hovered?.layer !== layer) return;
-    this.hovered = null;
-    layer.onHover?.(null);
+    if (this.hovered?.layer === layer) this.clearHover();
   };
 
-  /** hover / click 事件代理（overlay canvas 不接事件，监听挂容器） */
-  private attachEvents(): void {
-    const onMove = (e: MouseEvent): void => {
-      if (isMapControlTarget(e.target, this.container)) {
-        onLeave();
-        return;
-      }
-      const info = this.pick(eventPixel(e, this.container, this.canvas));
-      const changed =
-        info?.layer !== this.hovered?.layer ||
-        info?.featureIndex !== this.hovered?.featureIndex;
-      if (!changed) return;
-      const prev = this.hovered;
-      this.hovered = info;
+  private clearHover(): void {
+    this.updateHover(null);
+  }
+
+  private scheduleHoverRefresh(): void {
+    if (this.hoverRefreshQueued) return;
+    this.hoverRefreshQueued = true;
+    // 等待当前帧完成，拾取时瓦片子图层和符号布局都已更新。
+    queueMicrotask(() => {
+      this.hoverRefreshQueued = false;
+      if (!this.lastPointer) return;
+      const pixel = eventPixel(this.lastPointer, this.container, this.canvas);
+      const [x, y] = pixel;
+      this.updateHover(x >= 0 && y >= 0 && x < this.canvas.width && y < this.canvas.height ? this.pick(pixel) : null);
+    });
+  }
+
+  private updateHover(info: PickInfo | null): void {
+    const prev = this.hovered;
+    const changed = info?.layer !== prev?.layer || (info?.featureId !== undefined
+      ? info.featureId !== prev?.featureId
+      : prev?.featureId !== undefined || info?.featureIndex !== prev?.featureIndex);
+    this.hovered = info;
+    if (prev && prev.layer !== info?.layer) this.layerManager.getInteraction(prev.layer)?.leave();
+    if (info) this.layerManager.getInteraction(info.layer)?.move(info.featureId);
+    this.updateTooltip(info);
+    if (changed) {
       prev?.layer.onHover?.(null);
       info?.layer.onHover?.(info);
+    }
+  }
+
+  private updateTooltip(info: PickInfo | null): void {
+    if (!this.tooltipCallback) return;
+    const coordinates = info?.coordinate;
+    const content = info && coordinates ? this.tooltipCallback(info) : undefined;
+    if (this.destroyed || this.hovered !== info) return;
+    const tooltip = this.tooltip;
+    if (!coordinates || content == null || content === '') {
+      if (tooltip?.options.visible) tooltip.update({ visible: false });
+    } else if (!tooltip) {
+      this.controlOverlay ??= createControlOverlay(this.container);
+      this.tooltip = new Popup(this, this.controlOverlay, {
+        id: 'map-tooltip', type: 'popup', coordinates, content,
+        visible: true, closeButton: false, interactive: false, offsetY: -10,
+      });
+    } else if (!tooltip.options.visible || content !== tooltip.options.content
+      || coordinates.some((value, index) => value !== tooltip.options.coordinates[index])) {
+      tooltip.update({ coordinates, content, visible: true });
+    } else {
+      tooltip.refresh();
+    }
+  }
+
+  /** hover / click 事件代理（overlay canvas 不接事件，监听挂容器） */
+  private attachEvents(onMapClick?: MapOptions['onClick'], onPointerMove?: MapOptions['onPointerMove']): void {
+    const pointerEvent = (originalEvent: MouseEvent, pixel: [number, number], pickInfo: PickInfo | null): MapPointerEvent => {
+      const dpr = this.viewport?.dpr ?? this.dpr;
+      return {
+        pixel: pickInfo?.pixel ?? [pixel[0] / dpr, pixel[1] / dpr],
+        coordinate: pickInfo ? pickInfo.coordinate : this.coordinateAt(pixel),
+        pickInfo,
+        originalEvent,
+      };
+    };
+    const onMove = (e: MouseEvent): void => {
+      if (isMapControlTarget(e.target, this.container)) {
+        this.lastPointer = undefined;
+        this.clearHover();
+        return;
+      }
+      this.lastPointer = e;
+      const pixel = eventPixel(e, this.container, this.canvas);
+      const info = this.pick(pixel);
+      this.updateHover(info);
+      onPointerMove?.(pointerEvent(e, pixel, info));
     };
     const onClick = (e: MouseEvent): void => {
       if (isMapControlTarget(e.target, this.container)) return;
-      const info = this.pick(eventPixel(e, this.container, this.canvas));
+      const pixel = eventPixel(e, this.container, this.canvas);
+      const info = this.pick(pixel);
+      this.layerManager.selectFeature(info);
       if (info) info.layer.onClick?.(info);
+      onMapClick?.(pointerEvent(e, pixel, info));
     };
     const onLeave = (): void => {
-      const prev = this.hovered;
-      this.hovered = null;
-      prev?.layer.onHover?.(null);
+      this.lastPointer = undefined;
+      this.clearHover();
     };
     this.container.addEventListener('mousemove', onMove);
     this.container.addEventListener('click', onClick);

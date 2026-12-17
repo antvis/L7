@@ -33,8 +33,8 @@ export function WestLakeMap() {
           geometry: { type: 'Point', coordinates },
         }],
       },
-      getRadius: 10,
-      getFillColor: '#1677ff',
+      radius: 10,
+      fill: '#1677ff',
     }).catch((error) => {
       if (!disposed) console.error(error);
     });
@@ -78,8 +78,8 @@ onMounted(() => {
         geometry: { type: 'Point', coordinates },
       }],
     },
-    getRadius: 10,
-    getFillColor: '#1677ff',
+    radius: 10,
+    fill: '#1677ff',
   }).catch((error) => {
     if (map) console.error(error);
   });
@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
 
 ## 数据变化时更新图层
 
-这两个例子都给容器设置了 `400px` 的高度，运行后会在画布中央看到一个蓝点。业务数据变化时，可以在已有地图上调用 `map.setData('west-lake', nextData)`。输入格式见 [GeoJSON 与表格数据](/documentation/data/)，图层更新方法见[图层 API](/api/layers/)。
+这两个例子都给容器设置了 `400px` 的高度，运行后会在画布中央看到一个蓝点。业务数据变化时，可以在已有地图上调用 [`map.setData('west-lake', nextData)`](/documentation/map/#setdata)。`nextData` 的格式见 [GeoJSON 输入](/documentation/data/geojson/#data)。
 
 ```javascript
 await map.setData('west-lake', '/places.geojson');

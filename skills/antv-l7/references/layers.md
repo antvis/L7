@@ -1,86 +1,116 @@
-# Data and layers
+# Layers
 
-## Prepare the input
+## Create and update
 
-- GeoJSON-backed layers accept a collection object, a fetchable URL, UTF-8 `Uint8Array`, or a `DataTable`. Use `tableFromGeoJSON(collection)` to share parsed data across compatible layers.
-- Convert CSV or JSON rows to GeoJSON first. Parse coordinate columns to finite numbers and keep the fields used for labels, styling, and picking in `properties`. Split mixed geometry collections or normalize compatible single and multi geometries. Explode `MultiPoint` into `Point` features and close polygon rings.
-- If filtering yields zero features, hide the existing layer with `map.updateLayer(id, { visible: false })`. When data returns, await `map.setData(id, data)` and show it again. For a large vector dataset, consider simplifying it or serving pre-generated MVT tiles.
-- Use real URLs or put local assets in the application's static directory. Paths such as `/example-data/…` belong to the example site until those files are copied into the application. Verify CORS on remote data and HTTP Range support for partial COG reads. [Data formats](https://l7.antv.vision/documentation/data/formats/)
+Use configuration objects and stable, unique IDs. With `map` and `center` from [Map](map.md), add a point:
 
-## Register optional file loaders
-
-File parsers are optional peer dependencies. When layer data is one of these file URLs, include the matching install command and side-effect import before `map.addLayer`. Decoded and in-memory inputs do not need them.
-
-| File URL | Install | Import in the application entry |
-| --- | --- | --- |
-| COG, DEM COG | `npm install geotiff` | `import '@antv/l7/loaders/cog';` |
-| glTF, GLB | `npm install @loaders.gl/core @loaders.gl/gltf` | `import '@antv/l7/loaders/model';` |
-| PLY, LAS, LAZ | `npm install @loaders.gl/core @loaders.gl/las @loaders.gl/ply` | `import '@antv/l7/loaders/point-cloud';` |
-
-### Plot points from parsed rows
-
-Run this with the `map` from the quick start. The sample rows represent parsed CSV records.
-
-```javascript
-const rows = [
-  { lng: '120.148', lat: '30.249', name: 'West Lake', visits: '82' },
-  { lng: '120.169', lat: '30.256', name: 'Hubin', visits: '56' },
-];
-
-const points = {
-  type: 'FeatureCollection',
-  features: rows.map(({ lng, lat, name, visits }) => ({
-    type: 'Feature',
-    geometry: { type: 'Point', coordinates: [Number(lng), Number(lat)] },
-    properties: { name, visits: Number(visits) },
-  })),
-};
-
-await map.addLayer({ id: 'visit-points', type: 'point', data: points, getRadius: 6 });
-```
-
-## Match geometry or format to `type`
-
-| `type` | Input and options to check |
-| --- | --- |
-| `point` | `Point`. Use `getRadius`, `getFillColor`, and optional [inset strokes](styling-and-interaction.md#style-points-icons-and-labels). |
-| `line`, `arc` | `LineString` or `MultiLineString`. Use `getWidth` and `getColor`. `arc` joins consecutive points along great circles. For dashes, see [line styling](styling-and-interaction.md#style-dashed-lines). |
-| `polygon` | `Polygon` or `MultiPolygon`. Use `getFillColor`. For buildings use `getElevation` in meters and `extruded`. |
-| `icon`, `text` | `Point`. Specify `iconUrl` or `iconAtlas` with `iconMapping` for icons, and `getText` for labels. See [symbol layout](styling-and-interaction.md#style-points-icons-and-labels). |
-| `mask` | `Polygon` or `MultiPolygon`. `targetIds` clips layers by ID with `clipMode: 'inside'` or `'outside'`. Omit `targetIds` for a veil outside the area. |
-| `heatmap` | `Point`. Density uses `radiusPixels`, `getWeight`, and `colorRange`. |
-| `grid`, `hexagon` | `Point`. Fixed cells use `cellSizeMeters` or `radiusMeters` in Mercator meters. `getWeight` reads input points. The cell's `getFillColor` reads statistics such as `count` and `weightSum`. |
-| `cluster` | `Point`. Groups nearby points by zoom. Style using rendered attributes such as `isCluster` and `pointCount`. |
-| `bitmap` | One georeferenced image. Pass `image` and `bounds` as `[west, south, east, north]` or named corners. |
-| `raster-tile`, `mvt` | XYZ templates in `data` with `{z}`, `{x}`, `{y}`. Use a Web Mercator or built-in globe view. For vector PBF tiles, `sourceLayer` selects the internal layer and `getPointColor`, `getLineColor`, and `getFillColor` style the geometries. |
-| `cog` | WGS84 COG URL or decoded raster data. Configure `analysis` for band operations. Call `queryPixel([lng, lat])` on the layer returned by `await map.addLayer(config)`. Band indices are zero-based. |
-| `column` | `Point`. `getRadius` and `getElevation` are in meters. |
-| `terrain` | WGS84 DEM COG or `{ bounds, width, height, elevations }` in meters. Add `image` for a coextensive texture. |
-| `model`, `point-cloud` | glTF/GLB mesh or PLY/LAS/LAZ point cloud URL, or the corresponding in-memory data. Set `coordinates: [lng, lat, altitude?]` to anchor the local origin. |
-| `trips` | `LineString` with one increasing timestamp per vertex. Use `properties.timestamps` or `getTimestamps`. `trailLength` uses timestamp units, `speed` advances timestamp units per second, and `currentTime` freezes playback at a specified time. |
-| `wind` | Gridded `Point` samples with eastward `u` and northward `v` in m/s. Supply at least one grid cell with all four corners and use `getU`/`getV` for alternate field names. |
-
-Tile `minZoom` and `maxZoom` describe available tile levels. Use `minVisibleZoom` and `maxVisibleZoom` to control when an entire layer is drawn. For exact options and layer-specific examples, see [Layer configurations](https://l7.antv.vision/api/layer-types/).
-
-### Use XYZ tiles on a globe
-
-Use the same Web Mercator XYZ URLs for `raster-tile` imagery and `mvt` vector data in both projections. L7 selects tiles for the visible side of the globe and reprojects them; no globe-specific tile service is required. Polar coverage is limited by the tile source. A view zoom below `0` still uses tile level `0` when `minZoom` is `0`. To switch the view without re-adding tile layers, use [`setProjection`](map.md#switch-geographic-projections).
-
-### Aggregate points into hexagons
-
-Reuse `points` from the row conversion. Each sample contributes its visit count, and each cell is colored by the sum of those visits.
-
-```javascript
+```typescript
 await map.addLayer({
-  id: 'visits-by-area',
-  type: 'hexagon',
-  data: points,
-  radiusMeters: 1000,
-  getWeight: { field: 'visits', fallback: 0 },
-  getFillColor: {
-    field: 'weightSum',
-    scale: { type: 'threshold', domain: [50, 75], range: ['#deebf7', '#6baed6', '#08519c'] },
+  id: 'places',
+  type: 'point',
+  data: {
+    type: 'FeatureCollection',
+    features: [{
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: center },
+      properties: { name: 'West Lake' },
+    }],
   },
-  onClick: ({ properties }) => console.log(properties?.weightSum),
+  radius: 8,
+  fill: '#1677ff',
 });
 ```
+
+- `await map.setData(id, data)` replaces input; `await map.updateLayer(id, patch)` updates options. Patches are shallow, so replace nested values in full. Updates can replace the layer instance; use the returned instance or `getLayer(id)` to read it again. Use `map.removeLayer(id)` to remove it.
+- Set `visible`, `opacity`, `zIndex`, and `minVisibleZoom`/`maxVisibleZoom` as needed. Higher `zIndex` draws above lower; ties follow add order. Visible zoom limits affect the layer, whereas `minTileZoom`/`maxTileZoom` describe source tile availability.
+
+## Vector layers and labels
+
+Choose one recipe to pass to `await map.addLayer(config)`. `points` and `namedPoints` are GeoJSON Point collections, `paths` contains line features, and `areas` contains polygons. Provide `properties.name` for labels and an accessible image for `markerUrl`.
+
+```typescript
+import type { LayerConfig } from '@antv/l7';
+
+const vectorRecipes = {
+  point: { id: 'points', type: 'point', data: points, radius: 6, fill: '#1677ff' },
+  line: { id: 'routes', type: 'line', data: paths, stroke: '#165dff', strokeWidth: 3 },
+  arc: { id: 'arcs', type: 'arc', data: paths, stroke: '#d97706', strokeWidth: 2 },
+  polygon: { id: 'areas', type: 'polygon', data: areas, fill: '#228b70', stroke: '#124438', strokeWidth: 1 },
+  icon: { id: 'markers', type: 'icon', data: points, iconUrl: markerUrl, height: 24 },
+  text: { id: 'labels', type: 'text', data: namedPoints, text: { field: 'name' }, fontSize: 14, offset: [0, -16] },
+  mask: { id: 'clip', type: 'mask', data: areas, targetLayerIds: ['routes'], clipMode: 'inside' },
+} satisfies Record<string, LayerConfig>;
+```
+
+- Use `line` for known paths and `arc` for great-circle connections.
+- Use `elevation: { field: 'heightMeters', fallback: 0 }` and a pitched camera for extruded polygons such as buildings. For flat polygons, `fillPatternUrl` adds a repeating pattern, with a white default `fill` instead of `#1890ff`.
+- A layer matched by several visible masks uses only the one with the lowest `zIndex`; ties go to the first added mask. The `mask` recipe needs the `routes` layer.
+
+## Aggregation and animation
+
+Use Point GeoJSON for `points`, line features with `properties.timestamps` for `tracks`, and a regular grid of Point features with `properties.u` and `properties.v` for `windGrid`.
+
+```typescript
+import type { LayerConfig } from '@antv/l7';
+
+const analysisRecipes = {
+  heatmap: { id: 'density', type: 'heatmap', data: points, radiusPixels: 25 },
+  grid: { id: 'counts', type: 'grid', data: points, cellSizeMeters: 10000 },
+  hexagon: { id: 'hex-counts', type: 'hexagon', data: points, radiusMeters: 5000 },
+  cluster: { id: 'clusters', type: 'cluster', data: points, clusterRadiusPixels: 45 },
+  trips: { id: 'replay', type: 'trips', data: tracks, trailDuration: 30, speed: 2 },
+  wind: { id: 'wind', type: 'wind', data: windGrid, particleCount: 600 },
+} satisfies Record<string, LayerConfig>;
+```
+
+- Use heatmaps for continuous density, grid and hexagon for comparable cells, and cluster for point groups that split as users zoom in. Grid and hexagon `fill` can read `count` or `weightSum`; `weight` reads the source points. Cluster styles can read `isCluster` and `pointCount`.
+- Trips require one increasing timestamp per vertex. Normalize tracks to a shared origin. `trailDuration` uses the same units as the timestamps. Update `currentTime` to scrub and set it to `undefined` to resume playback.
+- Wind needs at least one complete grid cell and eastward `u` and northward `v` values in m/s. Scattered observations are not a wind grid.
+
+## Imagery, tiles, and 3D
+
+Use the files, tiles, and loader rules in [Data](data.md). `imageBounds` is `[west, south, east, north]`; `anchor` is `[longitude, latitude, altitude?]`. The URL and template names refer to assets the application serves.
+
+```typescript
+import type { LayerConfig } from '@antv/l7';
+
+const imageryRecipes = {
+  bitmap: { id: 'overlay', type: 'bitmap', image: imageUrl, bounds: imageBounds },
+  'raster-tile': { id: 'imagery', type: 'raster-tile', data: rasterTemplate },
+  mvt: { id: 'vectors', type: 'mvt', data: vectorTemplate, sourceLayer, lineStroke: '#186ba8' },
+  cog: { id: 'geotiff', type: 'cog', data: cogUrl },
+  column: { id: 'columns', type: 'column', data: points, radius: 200, elevation: 1000 },
+  terrain: { id: 'terrain', type: 'terrain', data: demUrl },
+  'terrain-tile': { id: 'terrain-tiles', type: 'terrain-tile', data: terrariumTemplate },
+  model: { id: 'model', type: 'model', data: modelUrl, coordinates: anchor },
+  'point-cloud': { id: 'cloud', type: 'point-cloud', data: cloudUrl, coordinates: anchor },
+} satisfies Record<string, LayerConfig>;
+```
+
+Frame image and tile coverage. Add pitch to show relief or columns; column radius and elevation use meters. For a point-cloud file the anchor places its XY bounds center and minimum Z; decoded in-memory points are not recentered. Use the return value of `addLayer` for COG `queryPixel` or terrain tile methods such as `queryElevation`.
+
+## Data-driven styling
+
+Use a constant, `{ value }`, a function `({ properties, index }) => value`, or `{ field, scale?, fallback? }` on an option that supports `AccessorValue`. Colors accept hex or normalized RGBA tuples. Functions are runtime-only; use constants or mappings when saving [JSON configurations](advanced.md#save-a-layer-as-json).
+
+| Scale | Choose it for |
+| --- | --- |
+| `identity`, the default | Use the property directly. |
+| `linear`, `sqrt`, `log` | Map numbers to continuous values. Specify a domain or infer it. Log requires a positive domain. |
+| `quantize` | Divide a numeric span into equal intervals. |
+| `threshold` | Use explicit breaks. `domain` must increase strictly; `range` must have one extra value. |
+| `ordinal` | Map categories to values. Set the domain explicitly when stable category colors matter. |
+
+For a choropleth, join values to polygons by a stable region ID. Use matching legend breaks and reserve a separate color for missing values. L7 uses `fallback` before `scale.unknown`.
+
+```typescript
+await map.updateLayer('areas', {
+  fill: {
+    field: 'value',
+    scale: { type: 'threshold', domain: [20, 50], range: ['#dbeafe', '#60a5fa', '#1d4ed8'] },
+    fallback: '#94a3b8',
+  },
+});
+```
+
+Sources: [Layer overview](https://l7.antv.vision/documentation/layers/index.md), [configuration and defaults](https://l7.antv.vision/documentation/layers/configuration/index.md), [data-driven styling](https://l7.antv.vision/documentation/layers/style/index.md).

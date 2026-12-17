@@ -5,6 +5,7 @@
   <p>A high-performance engine for geospatial visual analytics, built for compliance, simplicity, and clarity.</p>
 
   <a href="https://github.com/antvis/L7/actions/workflows/build.yml?query=branch%3Av3"><img src="https://github.com/antvis/L7/actions/workflows/build.yml/badge.svg?branch=v3" alt="v3 build status" /></a>
+  <a href="https://coveralls.io/github/antvis/L7?branch=v3"><img src="https://coveralls.io/repos/github/antvis/L7/badge.svg?branch=v3" alt="v3 test coverage" /></a>
   <a href="https://www.npmjs.com/package/@antv/l7?activeTab=versions"><img src="https://img.shields.io/npm/v/@antv/l7?style=flat&amp;label=npm%20latest" alt="Latest version on npm" /></a>
   <a href="https://www.npmjs.com/package/@antv/l7"><img src="https://img.shields.io/npm/dm/@antv/l7?style=flat" alt="Monthly npm downloads" /></a>
   <a href="https://github.com/antvis/L7/blob/master/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="MIT license" /></a>
@@ -22,7 +23,6 @@ In L7, L stands for Location and 7 represents the seven continents, reflecting i
 
 <p align="center">
   <a href="https://l7.antv.vision/documentation/">Documentation</a> ·
-  <a href="https://l7.antv.vision/api/">API Reference</a> ·
   <a href="https://l7.antv.vision/examples/">Examples</a> ·
   <a href="https://l7.antv.vision/documentation/skill/">Agent Skill</a>
 </p>
@@ -51,12 +51,12 @@ In L7, L stands for Location and 7 represents the seven continents, reflecting i
     <td width="33%" valign="top">
       <h4>📊 Point aggregation</h4>
       <p>Find hotspots with a heatmap or compare counts in square or hexagonal cells. Group nearby points into clusters as you zoom out.</p>
-      <a href="https://l7.antv.vision/documentation/layers/aggregation/">Explore aggregation layers →</a>
+      <a href="https://l7.antv.vision/documentation/layers/">Explore aggregation layers →</a>
     </td>
     <td width="33%" valign="top">
       <h4>⛰️ Terrain and 3D data</h4>
       <p>Build terrain from elevation data and drape satellite imagery over it. Place glTF models or display point clouds from laser scans.</p>
-      <a href="https://l7.antv.vision/documentation/layers/3d/">Explore 3D layers →</a>
+      <a href="https://l7.antv.vision/documentation/layers/">Explore 3D layers →</a>
     </td>
     <td width="33%" valign="top">
       <h4>🖱️ Picking and controls</h4>
@@ -89,8 +89,8 @@ await map.addLayer({
   id: 'ports',
   type: 'point',
   data: '/example-data/ports.geojson',
-  getRadius: 3.5,
-  getFillColor: '#8be1cc',
+  radius: 3.5,
+  fill: '#8be1cc',
 });
 ```
 
@@ -109,19 +109,19 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 | Category | Name | Use and notes |
 | --- | --- | --- |
 | Basemap | No basemap (`none`) | Draw your own layers in the built-in Web Mercator view. |
-| Basemap | Cartesian view (`simple`) | Draw floor plans, site maps, and other data in local `[x, y]` coordinates. |
+| Basemap | Cartesian view (`cartesian`) | Draw floor plans, site maps, and other data in local `[x, y]` coordinates. |
 | Basemap | Globe (`globe`) | Show global distributions and long-distance routes on an interactive globe. |
 | Basemap | MapLibre GL JS | Display street or satellite basemaps from a MapLibre style. |
 | Basemap | Mapbox GL JS | Display Mapbox styles with a Mapbox access token. |
 | Basemap | AMap | Use the AMap SDK with an application key. The basemap uses GCJ-02 coordinates. |
 | Basemap | Tianditu | Use `tdtStyle` with MapLibre and a Tianditu token to display vector, imagery, or terrain basemaps with labels. |
 | Basemap | Custom XYZ tiles | Configure your own raster tile source in MapLibre for offline or internal basemaps. |
-| Layer | Point (`point`) | Plot stations, events, or other point locations as circles. |
-| Layer | Line (`line`) | Draw roads, rivers, and other paths. |
-| Layer | Arc (`arc`) | Connect locations along great-circle paths, such as flight routes. |
-| Layer | Polygon (`polygon`) | Fill boundaries or extrude building footprints by height. |
+| Layer | Point (`point`) | Plot stations, events, or other point locations with optional pulse animation. |
+| Layer | Line (`line`) | Draw roads, rivers, and elevated paths, with optional end colors, outer glow, and height transitions. |
+| Layer | Arc (`arc`) | Connect locations along great-circle paths, with optional arc height in Mercator and Globe. |
+| Layer | Polygon (`polygon`) | Fill boundaries or extrude building footprints from `Z=0` to `elevation` (meters). |
 | Layer | Icon (`icon`) | Mark locations with a single icon image or an icon atlas. |
-| Layer | Text (`text`) | Label locations with names, values, or other attributes. |
+| Layer | Text (`text`) | Label locations with names, values, or other attributes, with optional point label backgrounds. |
 | Layer | Mask (`mask`) | Clip target layers to the inside or outside of a polygon. |
 | Layer | Heatmap (`heatmap`) | Reveal hotspots by coloring point density or weighted density. |
 | Layer | Grid (`grid`) | Aggregate point counts or weights in square cells. |
@@ -131,9 +131,9 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 | Layer | Raster tile (`raster-tile`) | Overlay XYZ imagery or other raster tiles. |
 | Layer | Vector tile (`mvt`) | Style and pick features from Mapbox Vector Tiles. |
 | Layer | COG (`cog`) | Display imagery directly from a Cloud Optimized GeoTIFF. |
-| Layer | Column (`column`) | Use 3D columns to compare values at point locations. |
+| Layer | Column (`column`) | Compare values with square columns or cylinders. Set `elevation` and `radius` in meters, with optional height transitions. |
 | Layer | Terrain (`terrain`) | Build a surface from elevation data and optionally drape imagery over it. |
-| Layer | Terrain tiles (`terrain-tile`) | Load elevation tiles as the camera moves in the built-in Web Mercator view, with optional satellite imagery draped over the surface. |
+| Layer | Terrain tiles (`terrain-tile`) | Load elevation tiles as the camera moves in the built-in Globe and Web Mercator views, with optional satellite imagery draped over the surface. |
 | Layer | Model (`model`) | Place 3D models at geographic locations. |
 | Layer | Point cloud (`point-cloud`) | Display LiDAR scans and other 3D point clouds. |
 | Layer | Trips (`trips`) | Replay timestamped vehicle or flight paths. |

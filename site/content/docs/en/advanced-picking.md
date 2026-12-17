@@ -2,9 +2,28 @@
 
 Picking finds the feature under a position on the screen. Pickable layers can pass hit information to your app through `onClick` and `onHover`.
 
+## Enable hover tooltips and selection
+
+Use `tooltip` on the map for plain-text hover hints. Set `pickable: true` on the layer and configure `hover` or `selection` for highlighting. The tooltip and the two highlight styles are independent.
+
+```javascript
+const map = new Map({
+  container: 'map',
+  tooltip: ({ layer, properties }) => layer.id === 'districts' ? String(properties?.name ?? '') : null,
+});
+
+await map.addLayer({
+  id: 'districts', type: 'polygon', data: districts, pickable: true,
+  hover: { fill: '#f6d5a5' },
+  selection: { fill: '#ffb347', stroke: '#994a12' },
+});
+```
+
+Moving off a feature hides its tooltip and hover highlight. Clicking the selected feature again or clicking empty space clears the selection; clicking another layer clears the previous layer's selection. Point, line, arc and polygon layers keep the selection through `setData()` or `updateLayer()` when the selected feature has the same explicit ID, the layer is still pickable, and `selection` remains configured. Hover is recalculated when the camera or projection changes, even when the mouse stays still.
+
 ## Show a place name on click
 
-This example reuses `points` from [converting rows to GeoJSON](/documentation/data/). Add a hidden popup first, then update that same popup on each hit.
+This example reuses `points` from [converting rows to GeoJSON](/documentation/data/geojson/). Add a hidden popup first, then update that same popup on each hit.
 
 ```javascript
 await map.addComponent({
@@ -20,8 +39,8 @@ await map.addLayer({
   id: 'clickable-places',
   type: 'point',
   data: points,
-  getRadius: 9,
-  getFillColor: '#1677ff',
+  radius: 9,
+  fill: '#1677ff',
   onClick: ({ featureIndex, properties }) => {
     const coordinates = points.features[featureIndex].geometry.coordinates;
     void map.updateComponent('details', {
@@ -37,9 +56,11 @@ On layers that support picking, supplying `onClick` or `onHover` enables picking
 
 ## Read the hit
 
-`PickInfo` includes `layer`, `featureIndex`, physical pixel coordinates `x` and `y`, and nullable `properties`. For the point layer above, `featureIndex` identifies the original point. Clusters, grids, hexagons, and MVT use indexes in their own rendered data. Read their application attributes from `properties`.
+`PickInfo` includes `layer`, `featureIndex`, physical pixel coordinates `x` and `y`, CSS-pixel coordinates `pixel`, map coordinates `coordinate`, and nullable `properties`. A pointer outside the globe has a null `coordinate`. For the point layer above, `featureIndex` identifies the original point. Clusters, grids, hexagons, and MVT use indexes in their own rendered data. Read their application attributes from `properties`.
 
-L7 searches from the top of the stack down. Higher `zIndex` values come first. Ties favor the layer added later. The search skips invisible, non-pickable, or masked features. Clicking empty space produces no `onClick` callback. Try [clicking an airport to inspect its attributes](/examples/pick-airport-click/).
+L7 searches from the top of the stack down. Higher `zIndex` values come first. Ties favor the layer added later. The search skips invisible, non-pickable, or masked features. The map-level `onClick` callback receives `pickInfo: null` on empty space. Use `onPointerMove` for custom pointer handling, including movement within the same feature. Try [clicking an airport to inspect its attributes](/examples/pick-airport-click/).
+
+The trips layer picks the most recently rendered trail. When picking is enabled for `model`, a hit tests the mesh bounds and returns `featureIndex: 0`. For `point-cloud`, picking returns the original input index of a rendered point.
 
 ## Pick manually
 
@@ -56,4 +77,4 @@ if (pixel) {
 }
 ```
 
-See [coordinate conversion](/documentation/basemaps/camera/) for pixel conventions and [components](/documentation/components/) for popup updates.
+See [coordinate conversion](/documentation/map/#project) for pixel conventions and [popup configuration](/documentation/components/configuration/#popup) for popup updates.

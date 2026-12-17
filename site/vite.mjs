@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util';
 import { build as bundle } from 'esbuild';
 import { build, createServer, preview } from 'vite';
 import { codeToHtml } from 'shiki';
+import { generateBlog } from './utils/blog.mjs';
 import { generateDocumentation } from './utils/documentation.mjs';
 import { generateExamples } from './utils/example-pages.mjs';
 import { localExampleRunner } from './utils/local-example-runner.mjs';
@@ -24,7 +25,8 @@ const { values: args } = parseArgs({ args: process.argv.slice(3), options: { por
 const port = args.port === undefined ? undefined : Number(args.port);
 const docs = generateDocumentation(root);
 const examples = generateExamples(root);
-const seo = generateSiteSeo(root, [...docs.paths, ...examples.paths]);
+const blog = generateBlog(root);
+const seo = generateSiteSeo(root, [...docs.paths, ...examples.paths, ...blog.paths]);
 
 const analyticsId = 'G-VNKSY21YXT';
 const analyticsPlugin = {
@@ -111,11 +113,11 @@ const quickstartPlugin = {
 const config = {
   root,
   appType: 'mpa',
-  plugins: [docs.plugin, examples.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin, localExampleRunner(root, host)],
+  plugins: [docs.plugin, examples.plugin, blog.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin, localExampleRunner(root, host)],
   server: { host, port },
   preview: { host, port },
   resolve: { alias: { '@antv/l7': resolve(l7Source, 'index.ts') } },
-  build: { rollupOptions: { input: [...seo.input, ...docs.input, ...examples.input] } },
+  build: { rollupOptions: { input: [...seo.input, ...docs.input, ...examples.input, ...blog.input] } },
 };
 
 switch (process.argv[2]) {

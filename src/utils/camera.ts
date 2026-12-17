@@ -1,6 +1,6 @@
 import { WebMercatorViewport as MathViewport, lngLatToWorld, worldToLngLat } from '@math.gl/geospatial/web-mercator';
-import { GlobeViewport } from '../engine/globe-viewport';
-import type { CameraState, RenderViewport, Viewport } from '../engine/camera';
+import { GLOBE_RADIUS_FACTOR, GlobeViewport } from '../engine/globe-viewport';
+import type { CameraState, GeographicProjection, RenderViewport, Viewport } from '../engine/camera';
 
 /** Correct camera center so the coordinate at `from` moves to `to`. */
 export function centerForAnchor(
@@ -39,7 +39,7 @@ export function cameraForBounds(
 ): CameraState {
   const width = viewport.width / viewport.dpr;
   const height = viewport.height / viewport.dpr;
-  if (viewport.projection !== 'simple' && east < west) east += 360;
+  if (viewport.projection !== 'cartesian' && east < west) east += 360;
 
   if (!viewport.projection) {
     const result = new MathViewport({ width, height })
@@ -65,9 +65,58 @@ export function cameraForBounds(
       }
     }
   }
+  const [centerX, centerY] = viewport instanceof GlobeViewport ? viewport.centerPixel : [viewport.width / 2, viewport.height / 2];
+  const availableWidth = 2 * Math.min(centerX, viewport.width - centerX) / viewport.dpr;
+  const availableHeight = 2 * Math.min(centerY, viewport.height - centerY) / viewport.dpr;
   camera.zoom = Math.min(24, Math.log2(Math.min(
-    Math.max(1, width - padding * 2) / spanX,
-    Math.max(1, height - padding * 2) / spanY,
+    Math.max(1, availableWidth - padding * 2) / spanX,
+    Math.max(1, availableHeight - padding * 2) / spanY,
   )));
   return camera;
+}
+
+function shortestAngle(from: number, to: number): number {
+  const delta = to - from;
+  return delta - 360 * Math.round(delta / 360);
+}
+
+export function flightCamera(
+  start: CameraState,
+  target: CameraState,
+  from: GeographicProjection,
+  to: GeographicProjection,
+  progress: number,
+  width: number,
+  height: number,
+  dpr: number,
+): { camera: CameraState; mercatorZoom: number; mercatorWeight: number } {
+  const ease = (t: number) => t * t * (3 - 2 * t);
+  const time = ease(progress);
+  const mix = (a: number, b: number) => a + (b - a) * time;
+  // Match local screen scale along the center latitude, where the projections meet.
+  const scale = (latitude: number) => Math.log2(2 * Math.PI * Math.min(width, height) * GLOBE_RADIUS_FACTOR
+    * Math.max(0.087, Math.cos(latitude * Math.PI / 180)) / (512 * dpr));
+  const latitude = mix(start.latitude, target.latitude);
+  const [startX, startY] = start.globeOffset ?? [0, 0];
+  const [targetX, targetY] = target.globeOffset ?? [0, 0];
+  const mercatorZoom = mix(
+    start.zoom + (from === 'globe' ? scale(start.latitude) : 0),
+    target.zoom + (to === 'globe' ? scale(target.latitude) : 0),
+  );
+  const phase = to === 'mercator' ? (progress - 0.5) * 2 : (0.5 - progress) * 2;
+  const mercatorWeight = from === to ? Number(to === 'mercator') : ease(Math.max(0, Math.min(1, phase)));
+  return {
+    camera: {
+      longitude: start.longitude + shortestAngle(start.longitude, target.longitude) * time,
+      latitude,
+      zoom: from === to ? mix(start.zoom, target.zoom) : mercatorZoom - scale(latitude),
+      bearing: start.bearing + shortestAngle(start.bearing, target.bearing) * time,
+      pitch: mix(start.pitch, target.pitch),
+      ...((start.globeOffset || target.globeOffset) && {
+        globeOffset: [mix(startX, targetX), mix(startY, targetY)],
+      }),
+    },
+    mercatorZoom,
+    mercatorWeight,
+  };
 }

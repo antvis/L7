@@ -1,11 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import { createLayer, LAYER_TYPES } from '../../../src/layer/factory';
+import { createLayer, LAYER_TYPES, type LayerConfig } from '../../../src/layer/factory';
 import { ArcLayer } from '../../../src/layer/arc';
 import { WindLayer } from '../../../src/layer/wind';
 import { ColumnLayer } from '../../../src/layer/column';
 import { TripsLayer } from '../../../src/layer/trips';
 import { ModelLayer } from '../../../src/layer/model';
 import { PointCloudLayer } from '../../../src/layer/point-cloud';
+
+import { LineLayer } from '../../../src/layer/line';
+import { PolygonLayer } from '../../../src/layer/polygon';
+import { GridLayer } from '../../../src/layer/grid';
+import { HexagonLayer } from '../../../src/layer/hexagon';
+import { ClusterLayer } from '../../../src/layer/cluster';
+import { BitmapLayer } from '../../../src/layer/bitmap';
+import { IconLayer } from '../../../src/layer/icon';
+import { TextLayer } from '../../../src/layer/text';
+import { RasterTileLayer } from '../../../src/layer/raster-tile';
+import { CogLayer } from '../../../src/layer/cog';
+import { TerrainLayer } from '../../../src/layer/terrain';
+import { TerrainTileLayer } from '../../../src/layer/terrain-tile';
 
 const points = {
   type: 'FeatureCollection' as const,
@@ -17,6 +30,13 @@ const points = {
     },
   ],
 };
+
+const polygons = {
+  type: 'FeatureCollection',
+  features: [{
+    geometry: { type: 'Polygon', coordinates: [[[0, 0], [2, 0], [0, 2], [0, 0]]] },
+  }],
+} satisfies Extract<LayerConfig, { type: 'polygon' }>['data'];
 
 const lines = {
   type: 'FeatureCollection' as const,
@@ -32,6 +52,16 @@ const lines = {
 };
 
 describe('canonical LayerConfig factory', () => {
+  it.each(['point', 'column'] as const)('%s 拒绝 Polygon 几何', async (type) => {
+    await expect(createLayer({
+      id: 'wrong-geometry', type,
+      data: {
+        type: 'FeatureCollection',
+        features: [{ geometry: { type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] } }],
+      },
+    })).rejects.toThrow('Expected Point geometry');
+  });
+
   it('公开唯一 canonical type 清单供 UI / Schema / AI 工具消费', () => {
     expect(LAYER_TYPES).toEqual([
       'point',
@@ -66,14 +96,34 @@ describe('canonical LayerConfig factory', () => {
       type: 'point',
       data: points,
       pickable: true,
-      getRadius: {
+      radius: {
         field: 'value',
         scale: { type: 'sqrt', domain: [0, 100], range: [2, 10], clamp: true },
       },
-      getFillColor: { value: '#ff0000' },
+      fill: { value: '#ff0000' },
     });
     expect(layer.id).toBe('ai-points');
     expect(layer.pickable).toBe(true);
+  });
+
+  const xyz = '/tiles/{z}/{x}/{y}.png';
+  it.each([
+    [{ type: 'line', data: lines }, LineLayer],
+    [{ type: 'polygon', data: polygons }, PolygonLayer],
+    [{ type: 'grid', data: points }, GridLayer],
+    [{ type: 'hexagon', data: points }, HexagonLayer],
+    [{ type: 'cluster', data: points }, ClusterLayer],
+    [{ type: 'bitmap', image: '/overlay.png', bounds: [0, 0, 2, 2] as [number, number, number, number] }, BitmapLayer],
+    [{ type: 'icon', data: points, iconUrl: '/icon.png' }, IconLayer],
+    [{ type: 'text', data: points, text: '城市' }, TextLayer],
+    [{ type: 'raster-tile', data: xyz }, RasterTileLayer],
+    [{ type: 'cog', data: '/raster.tif' }, CogLayer],
+    [{ type: 'terrain', data: '/elevation.tif' }, TerrainLayer],
+    [{ type: 'terrain-tile', data: xyz }, TerrainTileLayer],
+  ] as const)('构建配置中的 %j', async (config, LayerClass) => {
+    const layer = await createLayer({ id: 'configured-layer', ...config });
+    expect(layer).toBeInstanceOf(LayerClass);
+    expect(layer.id).toBe('configured-layer');
   });
 
   it('arc 使用独立 ArcLayer', async () => {
@@ -81,7 +131,7 @@ describe('canonical LayerConfig factory', () => {
       id: 'great-circle-route',
       type: 'arc',
       data: lines,
-      getWidth: 2,
+      strokeWidth: 2,
     });
     expect(layer).toBeInstanceOf(ArcLayer);
     expect(layer.id).toBe('great-circle-route');
@@ -93,12 +143,12 @@ describe('canonical LayerConfig factory', () => {
       type: 'wind',
       data: {
         type: 'FeatureCollection',
-        features: [
+        features: ([
           [100, 20],
           [102, 20],
           [100, 22],
           [102, 22],
-        ].map((coordinates) => ({
+        ] satisfies [number, number][]).map((coordinates) => ({
           type: 'Feature' as const,
           geometry: { type: 'Point' as const, coordinates },
           properties: { u: 4, v: 2 },
@@ -113,7 +163,7 @@ describe('canonical LayerConfig factory', () => {
       id: 'density',
       type: 'heatmap',
       data: points,
-      getWeight: { field: 'value' },
+      weight: { field: 'value' },
     });
     expect(heatmap.id).toBe('density');
     expect(heatmap.pickable).toBe(false);
@@ -137,7 +187,8 @@ describe('canonical LayerConfig factory', () => {
       id: 'columns',
       type: 'column',
       data: points,
-      getElevation: { field: 'value' },
+      elevation: { field: 'value' },
+      radius: 50,
     });
     expect(trips).toBeInstanceOf(TripsLayer);
     expect(column).toBeInstanceOf(ColumnLayer);
@@ -168,9 +219,9 @@ describe('canonical LayerConfig factory', () => {
   it('运行时拒绝缺失 id 或未知 type 的 AI/JSON 配置', async () => {
     await expect(
       createLayer({ type: 'point', data: points } as never),
-    ).rejects.toThrow('非空 id');
+    ).rejects.toThrow('Layer config requires a non-empty id');
     await expect(
       createLayer({ id: 'unknown-layer', type: 'scatter', data: points } as never),
-    ).rejects.toThrow('不支持的 layer.type');
+    ).rejects.toThrow('Unsupported layer.type');
   });
 });

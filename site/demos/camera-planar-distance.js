@@ -2,7 +2,7 @@ import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'simple' },
+  map: { type: 'cartesian', metersPerUnit: 1 },
 });
 await map.ready;
 map.fitBounds(
@@ -16,8 +16,8 @@ map.fitBounds(
 await map.addLayer({
   id: 'floor',
   type: 'polygon',
-  data: '/example-data/indoor-floor.geojson',
-  getFillColor: { field: 'color' },
+  data: 'https://mdn.alipayobjects.com/afts/file/Ww_LRqERahoAAAAAQGAAAAgAetugAQFr',
+  fill: { field: 'color' },
 });
 
 await map.addComponent({

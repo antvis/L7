@@ -43,6 +43,6 @@ const paths = {
     type: 'Feature', properties: { color }, geometry: { type: 'LineString', coordinates },
   })),
 };
-await map.addLayer({ id: 'path-outline', type: 'line', data: paths, getWidth: 8, getColor: '#172e39' });
-await map.addLayer({ id: 'paths', type: 'line', data: paths, getWidth: 4.5, getColor: { field: 'color' } });
+await map.addLayer({ id: 'path-outline', type: 'line', data: paths, strokeWidth: 8, stroke: '#172e39' });
+await map.addLayer({ id: 'paths', type: 'line', data: paths, strokeWidth: 4.5, stroke: { field: 'color' } });
 await map.addComponent({ id: 'zoom', type: 'control', offsetX: -12, offsetY: 12 });

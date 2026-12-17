@@ -1,26 +1,23 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [-99, 42],
-      zoom: 3.6,
-      renderWorldCopies: false,
-      maxBounds: [[-166, 7], [-41, 73]],
-      minZoom: 1.8,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/positron',
+      zoom: 4.6,
+      viewMode: '2D',
+      zooms: [2.8, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/whitesmoke',
     }),
 });
 
 await map.addLayer({
   id: 'lakes',
   type: 'polygon',
-  data: '/example-data/lakes.geojson',
-  getFillColor: '#5199b8',
+  data: 'https://mdn.alipayobjects.com/afts/file/xIEoQJfoxOsAAAAAgNAAAAgAetugAQFr',
+  fill: '#5199b8',
 });
 
 const card = document.createElement('div');

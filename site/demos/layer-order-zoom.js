@@ -1,35 +1,25 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // OpenLayers Layer Z-Index: https://openlayers.org/en/latest/examples/layer-z-index.html
-const states = '/example-data/us-states.geojson';
+const states = 'https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr';
 const map = new Map({
   container: 'map',
-  map: (container) => new MapLibreMap({
-    container, center: [-84.2, 45.3], zoom: 5, renderWorldCopies: false,
-    maxBounds: [[-114, 27], [-54, 65]],
-    minZoom: 2.5,
-    maxPitch: 0,
-    style: {
-      version: 8,
-      sources: {
-        land: { type: 'geojson', data: '/world-land.geojson' },
-        states: { type: 'geojson', data: states },
-      },
-      layers: [
-        { id: 'water', type: 'background', paint: { 'background-color': '#e7f1f5' } },
-        { id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#f7f4eb' } },
-        { id: 'state-borders', type: 'line', source: 'states', paint: { 'line-color': '#947456' } },
-      ],
-    },
-  }),
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [-84.2, 45.3],
+      zoom: 6,
+      viewMode: '2D',
+      zooms: [3.5, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/whitesmoke',
+    }),
 });
 
 await map.addLayer({
-  id: 'states', type: 'polygon', data: states, getFillColor: '#e8b66d', opacity: 0.72, zIndex: 1,
+  id: 'states', type: 'polygon', data: states, fill: '#e8b66d', opacity: 0.72, zIndex: 1,
 });
 await map.addLayer({
-  id: 'lakes', type: 'polygon', data: '/example-data/great-lakes.geojson', getFillColor: '#368ca6',
+  id: 'lakes', type: 'polygon', data: 'https://mdn.alipayobjects.com/afts/file/TdqSTKNXaZgAAAAARnAAAAgAetugAQFr', fill: '#368ca6',
   zIndex: 2, minVisibleZoom: 5,
 });
 

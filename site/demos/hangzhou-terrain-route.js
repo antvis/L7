@@ -1,7 +1,7 @@
 import { Map } from '@antv/l7';
 
 const zh = document.documentElement.lang.startsWith('zh');
-const response = await fetch('/example-data/hangzhou-terrain-route.geojson');
+const response = await fetch('https://mdn.alipayobjects.com/afts/file/evGdTqmehRcAAAAAQBAAAAgAetugAQFr');
 if (!response.ok) throw new Error('Could not load the route.');
 const { geometry, properties } = await response.json();
 const coordinates = geometry.coordinates;
@@ -32,8 +32,8 @@ const terrain = await map.addLayer({
   id: 'terrain',
   type: 'terrain-tile',
   data: 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png',
-  image: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-  maxZoom: 15,
+  image: 'https://gdtc.shipxy.com/tile.g?l=en&m=d&z={z}&x={x}&y={y}',
+  maxTileZoom: 15,
 });
 
 const container = map.getContainer();
@@ -98,24 +98,27 @@ overview();
 let distance = 0;
 let frame = 0;
 let viewport;
-let projected = [];
-const pathData = (points) => 'M' + points.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join('L');
+const fullPath = element('full');
+const playedPath = element('played');
+let routePath = '';
+let pathEnds = [];
+const formatPoint = ([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`;
 const setMarker = (id, [x, y]) => {
   element(id).setAttribute('cx', x);
   element(id).setAttribute('cy', y);
 };
-const project = (point, view, oblique) =>
-  view.project(point, oblique ? (terrain.queryElevation(point) ?? 0) + 2 : 0)
-    .map((value) => value / view.dpr);
+const project = (point, view) =>
+  terrain.projectOnTerrain(point, map.getPitch() === 0 ? 0 : 2)
+  ?? view.project(point).map((value) => value / view.dpr);
 function updatePosition() {
   const end = Math.max(1, samples.findIndex((sample) => sample.distance >= distance));
   const a = samples[end - 1];
   const b = samples[end];
   const point = interpolate(a.point, b.point, (distance - a.distance) / (b.distance - a.distance));
   if (viewport) {
-    const head = project(point, viewport, map.getPitch() !== 0);
+    const head = project(point, viewport);
     setMarker('head', head);
-    element('played').setAttribute('d', pathData([...projected.slice(0, end), head]));
+    playedPath.setAttribute('d', routePath.slice(0, pathEnds[end - 1]) + 'L' + formatPoint(head));
   }
   const km = `${(distance / 1000).toFixed(2)} / ${(total / 1000).toFixed(2)} km`;
   element('distance').textContent = km;
@@ -170,11 +173,14 @@ await map.addLayer({
   build() {},
   draw(_pass, view) {
     viewport = view;
-    const oblique = map.getPitch() !== 0;
-    projected = samples.map(({ point }) => project(point, view, oblique));
-    const path = pathData(projected);
-    element('outline').setAttribute('d', path);
-    element('full').setAttribute('d', path);
+    const projected = samples.map(({ point }) => project(point, view));
+    routePath = '';
+    pathEnds = projected.map((point, index) => {
+      routePath += (index === 0 ? 'M' : 'L') + formatPoint(point);
+      return routePath.length;
+    });
+    element('outline').setAttribute('d', routePath);
+    fullPath.setAttribute('d', routePath);
     setMarker('start', projected[0]);
     setMarker('end', projected.at(-1));
     updatePosition();

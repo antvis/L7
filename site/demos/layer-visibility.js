@@ -1,36 +1,33 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from Leaflet Layer groups: https://leafletjs.com/examples/layers-control/
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [-88, 45],
-      zoom: 4,
-      renderWorldCopies: false,
-      maxBounds: [[-114, 27], [-54, 65]],
-      minZoom: 2.5,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/positron',
+      zoom: 5,
+      viewMode: '2D',
+      zooms: [3.5, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/whitesmoke',
     }),
 });
 
 await map.addLayer({
   id: 'rivers',
   type: 'line',
-  data: '/example-data/rivers.geojson',
-  getColor: '#237eac',
-  getWidth: 2.4,
+  data: 'https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr',
+  stroke: '#237eac',
+  strokeWidth: 2.4,
 });
 
 await map.addLayer({
   id: 'lakes',
   type: 'polygon',
-  data: '/example-data/lakes.geojson',
-  getFillColor: '#58a5c7',
+  data: 'https://mdn.alipayobjects.com/afts/file/xIEoQJfoxOsAAAAAgNAAAAgAetugAQFr',
+  fill: '#58a5c7',
 });
 
 const buttons = ['rivers', 'lakes'].map((id) => {

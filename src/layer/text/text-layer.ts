@@ -1,10 +1,12 @@
 import { Model } from '@luma.gl/engine';
-import type { RenderPass } from '@luma.gl/core';
+import { Buffer, type RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
+import { assert } from '../../utils/assert';
 import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import {
   extractPositions,
+  readPaths,
   OVER_BLEND,
   projectionUniforms,
   PROJECT_GLSL,
@@ -19,10 +21,11 @@ import {
   type ColorValue,
 } from '../utils';
 import { parseColor } from '../../utils/color';
-import { pickNearest } from '../point/pick';
 import { buildTextAtlas, centeredBaseline, totalAdvance } from './atlas';
 import { ResourceTracker } from '../utils/resource-tracker';
-import { pickSymbol, type ScreenPair, type SymbolBounds } from '../utils/symbol-layout';
+import { pickSymbol, placeSymbols, wrapText, type CollisionSymbol, type ScreenPair, type SymbolBounds } from '../utils/symbol-layout';
+import { projectLabelPath } from '../utils/path-label';
+import type { Point } from '../utils/geometry';
 
 // 每字符 6 顶点（2 三角形）的 UV 角序列
 const CHAR_UVS = new Float32Array([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1]);
@@ -30,22 +33,48 @@ const CHAR_UVS = new Float32Array([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1]);
 // SDF 图集基准字号（shader 中按要素尺寸缩放）
 const ATLAS_FONT_SIZE = 24;
 const VERTEX = `#version 300 es
+#ifndef LINE_PLACEMENT
 in vec2 a_pos;
+#endif
 in vec4 a_rect;   // 相对锚点 [x, y, w, h]（atlas 字号系）
 in vec2 a_uv;     // 角点 0/1
 in vec4 a_tlbr;   // 图集 UV
 in vec3 a_transform;
+#ifdef LINE_PLACEMENT
+in vec3 a_path;
+#endif
 in vec4 a_color;
+#ifdef COLLISION
+in float a_visible;
+#endif
 out vec2 v_uv;
 out vec4 v_color;
+#ifdef LABEL_BACKGROUND
+flat out vec2 v_background_size;
+#endif
 ${PROJECT_GLSL}
 void main(void) {
+#ifdef COLLISION
+  if (a_visible == 0.0) {
+    gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+    return;
+  }
+#endif
   vec2 px = a_rect.xy + a_uv * a_rect.zw;
+#ifdef LINE_PLACEMENT
+  mat2 rotation = mat2(a_path.x, a_path.y, -a_path.y, a_path.x);
+  vec3 screen = vec3((rotation * px * a_transform.z + a_transform.xy) * u_dpr, a_path.z);
+#else
   vec3 screen = projectToScreen(a_pos);
   screen.xy += (px * a_transform.z + a_transform.xy) * u_dpr;
+#endif
   gl_Position = screenToNdc(screen);
   v_uv = mix(a_tlbr.xy, a_tlbr.zw, a_uv);
   v_color = a_color;
+#ifdef LABEL_BACKGROUND
+  v_background_size = a_rect.zw * a_transform.z;
+  if (a_tlbr.x < 0.0) v_uv = -1.0 - a_uv;
+#endif
 }
 `;
 
@@ -55,8 +84,29 @@ in vec2 v_uv;
 in vec4 v_color;
 uniform sampler2D u_atlas;
 uniform vec4 u_outline;
+#ifdef LABEL_BACKGROUND
+flat in vec2 v_background_size;
+uniform vec4 u_background_border_color;
+uniform vec2 u_background_shape;
+#endif
 out vec4 fragColor;
 void main(void) {
+#ifdef LABEL_BACKGROUND
+  if (v_uv.x < 0.0) {
+    vec2 halfSize = v_background_size * 0.5;
+    float radius = min(u_background_shape.x, min(halfSize.x, halfSize.y));
+    vec2 q = abs((-v_uv - 1.5) * v_background_size) - halfSize + radius;
+    float distance = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - radius;
+    float border = u_background_shape.y;
+    vec4 color = border > 0.0
+      ? mix(v_color, u_background_border_color, smoothstep(-border - 0.5, -border + 0.5, distance))
+      : v_color;
+    float alpha = color.a * (1.0 - smoothstep(-0.75, 0.0, distance));
+    if (alpha <= 0.0) discard;
+    fragColor = vec4(color.rgb, alpha);
+    return;
+  }
+#endif
   float d = texture(u_atlas, v_uv).r;
   // tiny-sdf 编码中字形内值高，当前 cutoff 使边缘位于 0.75
   float fill = smoothstep(0.65, 0.85, d);
@@ -69,23 +119,47 @@ void main(void) {
 }
 `;
 
+export interface TextBackgroundStyle {
+  color: ColorValue;
+  /** 水平、垂直内边距，单位为 CSS 像素。默认 [6, 3]。 */
+  padding?: ScreenPair;
+  borderRadius?: number;
+  borderColor?: ColorValue;
+  borderWidth?: number;
+}
+
 export interface TextOptions extends PickableLayerOptions {
   /** 文本内容；支持按要素映射 */
-  getText: AccessorValue<string>;
+  text: AccessorValue<string>;
   /** 字号（px），默认 14；支持按要素映射 */
-  getSize?: AccessorValue<number>;
+  fontSize?: AccessorValue<number>;
   /** 字体族，默认 sans-serif */
   fontFamily?: string;
   /** 字重，默认 normal */
   fontWeight?: string;
   /** 十六进制颜色或 RGBA 0-1 元组，默认 #333333；支持按要素映射 */
-  getColor?: AccessorValue<ColorValue>;
+  fill?: AccessorValue<ColorValue>;
   /** 描边颜色（halo，深色描边保证文字在影像/热力背景上可读），默认无描边；v1 图层级常量 */
-  outlineColor?: ColorValue;
+  haloColor?: ColorValue;
+  /** 点标注的背景，背景边界参与碰撞检测和拾取。 */
+  background?: TextBackgroundStyle;
   /** 归一化锚点 [x, y]，从左上角 [0, 0] 到右下角 [1, 1]，默认居中。 */
-  getAnchor?: AccessorValue<ScreenPair>;
+  anchor?: AccessorValue<ScreenPair>;
   /** CSS 像素偏移 [x, y]，向右和向下为正。 */
-  getOffset?: AccessorValue<ScreenPair>;
+  offset?: AccessorValue<ScreenPair>;
+  /** CSS 像素最大行宽。默认只处理显式换行。 */
+  wrapWidth?: number;
+  /** 多行基线间距相对字号的倍数。 */
+  lineHeight?: number;
+  /** point 使用点锚点；line 在 LineString / MultiLineString 上沿路径排布单行文字。 */
+  placement?: 'point' | 'line';
+  /** 在图层内隐藏相互重叠的文字。默认关闭。 */
+  collision?: boolean;
+  collisionGroup?: string;
+  /** 默认锚点发生碰撞时按顺序尝试的其他锚点。 */
+  anchorCandidates?: readonly ScreenPair[];
+  /** 避让优先级，较大的值优先。同优先级按数据顺序。 */
+  collisionPriority?: AccessorValue<number>;
 }
 
 /** 文字图层：tiny-sdf 生成 SDF 图集，逐字符屏幕空间 quad（deck.gl TextLayer 同款方案）。 */
@@ -105,10 +179,35 @@ export class TextLayer implements Layer {
   private readonly colors: Float32Array;
   private readonly anchors: ScreenPair[];
   private readonly offsets: ScreenPair[];
-  private readonly customLayout: boolean;
+  private readonly maxWidth: number;
+  private readonly lineHeight: number;
+  private readonly paths?: Point[][][];
+  private readonly pathGlyphs: { advance: number; bounds: SymbolBounds }[] = [];
+  private readonly pathWidths: Float32Array;
+  private pathViewport?: Viewport;
+  private pathTransforms?: Float32Array;
+  private pathBuffer?: Buffer;
+  private readonly anchorCandidates?: readonly ScreenPair[];
+  private anchorOffsets: ScreenPair[][] = [];
+  private transforms?: Float32Array;
+  private transformBuffer?: Buffer;
+  private readonly collisionOrder?: number[];
+  readonly collisionGroup?: string;
+  readonly getCollisionSymbols?: (viewport: Viewport) => CollisionSymbol[];
+  private readonly glyphOffsets: Uint32Array;
+  private collisionViewport?: Viewport;
+  private visibleBounds: (SymbolBounds | undefined)[] = [];
+  private visibility?: Float32Array;
+  private visibilityBuffer?: Buffer;
   private bounds: (SymbolBounds | undefined)[] = [];
   /** 描边色（halo），[0,0,0,0] 表示无描边 */
   private readonly outline: [number, number, number, number];
+  private readonly background?: {
+    color: ReturnType<typeof parseColor>;
+    padding: ScreenPair;
+    borderColor: ReturnType<typeof parseColor>;
+    shape: ScreenPair;
+  };
   private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
@@ -121,25 +220,55 @@ export class TextLayer implements Layer {
     this.onClick = options.onClick;
     this.fontFamily = options.fontFamily ?? 'sans-serif';
     this.fontWeight = options.fontWeight ?? 'normal';
-    this.texts = resolveAccessor<string>(data, options.getText);
-    if (this.texts.some((text) => typeof text !== 'string')) {
-      throw new Error('[l7] text.getText 只能产生字符串');
+    this.texts = resolveAccessor<string>(data, options.text);
+    assert(this.texts.every((text) => typeof text === 'string'), 'text.text must resolve to strings');
+    this.paths = options.placement === 'line' ? readPaths(data) : undefined;
+    this.positions = this.paths ? new Float32Array(data.length * 2) : extractPositions(data);
+    this.pathWidths = new Float32Array(this.paths ? data.length : 0);
+    if (this.paths) this.texts = this.texts.map((text) => text.replace(/[\r\n]+/g, ' '));
+    this.sizes = resolveFloats(data, options.fontSize ?? 14);
+    this.colors = resolveColors(data, options.fill ?? '#333333', resolveOpacity(options));
+    this.anchors = resolveAccessor<ScreenPair>(data, options.anchor ?? [0.5, 0.5]);
+    this.offsets = resolveAccessor<ScreenPair>(data, options.offset ?? [0, 0]);
+    this.maxWidth = options.wrapWidth ?? Infinity;
+    this.lineHeight = options.lineHeight ?? 1.2;
+    this.anchorCandidates = this.paths ? undefined : options.anchorCandidates;
+    this.collisionGroup = options.collisionGroup;
+    const collision = options.collision || this.collisionGroup !== undefined || this.anchorCandidates?.length;
+    this.glyphOffsets = new Uint32Array(collision || this.paths ? data.length + 1 : 0);
+    if (collision) {
+      const priority = resolveFloats(data, options.collisionPriority ?? 0);
+      this.collisionOrder = Array.from(priority.keys()).sort((a, b) => priority[b] - priority[a]);
+      if (this.collisionGroup !== undefined || this.anchorCandidates?.length) {
+        this.getCollisionSymbols = (viewport) => {
+          this.updatePathLayout(viewport);
+          return this.bounds.flatMap((bounds, index) =>
+            bounds && this.colors[index * 4 + 3] > 0 ? [{
+              index, bounds, position: [this.positions[index * 2], this.positions[index * 2 + 1]] as const,
+              priority: priority[index], featureId: this.paths ? undefined : data.featureIds?.[index],
+              alternatives: this.anchorOffsets[index]?.map(([x, y]) => [bounds[0] + x, bounds[1] + y, bounds[2] + x, bounds[3] + y]),
+            }] : []);
+        };
+      }
     }
-    this.positions = extractPositions(data);
-    this.sizes = resolveFloats(data, options.getSize ?? 14);
-    this.colors = resolveColors(data, options.getColor ?? '#333333', resolveOpacity(options));
-    this.anchors = resolveAccessor<ScreenPair>(data, options.getAnchor ?? [0.5, 0.5]);
-    this.offsets = resolveAccessor<ScreenPair>(data, options.getOffset ?? [0, 0]);
-    this.customLayout = options.getAnchor !== undefined || options.getOffset !== undefined;
-    this.outline = parseColor(options.outlineColor ?? '#00000000');
+    this.outline = parseColor(options.haloColor ?? '#00000000');
+    if (options.background && !this.paths) {
+      const { color, padding = [6, 3], borderRadius = 4, borderWidth = 0, borderColor = color } = options.background;
+      this.background = { color: parseColor(color), padding, borderColor: parseColor(borderColor), shape: [borderRadius, borderWidth] };
+      this.background.color[3] *= resolveOpacity(options);
+      this.background.borderColor[3] *= resolveOpacity(options);
+    }
     // 文本涉及的全部字符（图集按需生成）
-    this.charSet = [...new Set(this.texts.join(''))];
+    this.charSet = [...new Set(this.texts.join('').replace(/[\r\n]/g, ''))];
   }
 
   /** SDF 图集依赖 canvas 2D，故 build 为异步（Map 会 await）。 */
   async build({ device }: LayerContext): Promise<void> {
-    if (this.positions.length === 0) return;
+    if (this.charSet.length === 0) return;
     this.resources.destroy();
+    this.collisionViewport = undefined;
+    this.pathViewport = undefined;
+    this.pathGlyphs.length = 0;
     const atlas = buildTextAtlas(this.charSet, {
       fontSize: ATLAS_FONT_SIZE,
       fontFamily: this.fontFamily,
@@ -160,7 +289,9 @@ export class TextLayer implements Layer {
     const transforms: number[] = [];
     const color: number[] = [];
     this.bounds = [];
+    this.anchorOffsets = [];
     for (let f = 0; f < this.texts.length; f++) {
+      if (this.glyphOffsets.length) this.glyphOffsets[f] = transforms.length / 3;
       const text = this.texts[f];
       if (!text) continue;
       const scale = this.sizes[f] / ATLAS_FONT_SIZE;
@@ -172,57 +303,121 @@ export class TextLayer implements Layer {
         this.colors[f * 4 + 2],
         this.colors[f * 4 + 3],
       ];
-      const advance = totalAdvance(text, atlas.cells);
-      const baseline = centeredBaseline(text, atlas.cells, anchorY);
-      let cursor = -advance * anchorX;
-      const bounds: SymbolBounds = [Infinity, Infinity, -Infinity, -Infinity];
-      for (const ch of text) {
-        const gr = atlas.cells.get(ch)!;
-        const x = cursor + gr.glyphLeft - atlas.buffer;
-        const y = baseline - gr.glyphTop - atlas.buffer;
-        const u0 = gr.x / atlas.width;
-        const v0 = gr.y / atlas.height;
-        const u1 = (gr.x + gr.width) / atlas.width;
-        const v1 = (gr.y + gr.height) / atlas.height;
-        pos.push(this.positions[f * 2], this.positions[f * 2 + 1]);
-        rect.push(x, y, gr.width, gr.height);
-        tlbr.push(u0, v0, u1, v1);
-        transforms.push(offsetX, offsetY, scale);
-        color.push(r, g, b, a);
-        if (this.customLayout && gr.glyphHeight > 0) {
-          bounds[0] = Math.min(bounds[0], (x + atlas.buffer) * scale + offsetX);
-          bounds[1] = Math.min(bounds[1], (y + atlas.buffer) * scale + offsetY);
-          bounds[2] = Math.max(bounds[2], (x + gr.width - atlas.buffer) * scale + offsetX);
-          bounds[3] = Math.max(bounds[3], (y + gr.height - atlas.buffer) * scale + offsetY);
-        }
-        cursor += gr.advance;
+      const lines = this.paths ? [text] : wrapText(text, this.maxWidth / scale, (character) => atlas.cells.get(character)!.advance);
+      const lineStep = this.lineHeight * ATLAS_FONT_SIZE;
+      const baseline = centeredBaseline(text, atlas.cells, anchorY) - (lines.length - 1) * lineStep * anchorY;
+      if (this.paths) this.pathWidths[f] = totalAdvance(text, atlas.cells) * scale;
+      if (this.anchorCandidates?.length) {
+        const width = Math.max(...lines.map((line) => totalAdvance(line, atlas.cells)));
+        const height = centeredBaseline(text, atlas.cells, 0) - centeredBaseline(text, atlas.cells, 1) + (lines.length - 1) * lineStep;
+        this.anchorOffsets[f] = this.anchorCandidates.map(([x, y]) => [(anchorX - x) * width * scale, (anchorY - y) * height * scale]);
       }
-      if (bounds[0] !== Infinity) this.bounds[f] = bounds;
+      const bounds: SymbolBounds = [Infinity, Infinity, -Infinity, -Infinity];
+      const backgroundOffset = rect.length;
+      if (this.background) {
+        pos.push(this.positions[f * 2], this.positions[f * 2 + 1]);
+        rect.push(0, 0, 0, 0);
+        tlbr.push(-1, 0, 0, 0);
+        transforms.push(offsetX, offsetY, scale);
+        color.push(...this.background.color);
+      }
+      for (const [lineIndex, line] of lines.entries()) {
+        let cursor = this.paths ? 0 : -totalAdvance(line, atlas.cells) * anchorX;
+        for (const ch of line) {
+          const gr = atlas.cells.get(ch)!;
+          const shift = this.paths ? -gr.advance / 2 : cursor;
+          const x = shift + gr.glyphLeft - atlas.buffer;
+          const y = baseline + lineIndex * lineStep - gr.glyphTop - atlas.buffer;
+          const u0 = gr.x / atlas.width;
+          const v0 = gr.y / atlas.height;
+          const u1 = (gr.x + gr.width) / atlas.width;
+          const v1 = (gr.y + gr.height) / atlas.height;
+          if (!this.paths) pos.push(this.positions[f * 2], this.positions[f * 2 + 1]);
+          rect.push(x, y, gr.width, gr.height);
+          tlbr.push(u0, v0, u1, v1);
+          transforms.push(offsetX, offsetY, scale);
+          color.push(r, g, b, a);
+          if (this.paths) this.pathGlyphs.push({
+            advance: (cursor + gr.advance / 2) * scale,
+            bounds: [(x + atlas.buffer) * scale, (y + atlas.buffer) * scale,
+              (x + gr.width - atlas.buffer) * scale, (y + gr.height - atlas.buffer) * scale],
+          });
+          if (gr.glyphHeight > 0) {
+            bounds[0] = Math.min(bounds[0], (x + atlas.buffer) * scale + offsetX);
+            bounds[1] = Math.min(bounds[1], (y + atlas.buffer) * scale + offsetY);
+            bounds[2] = Math.max(bounds[2], (x + gr.width - atlas.buffer) * scale + offsetX);
+            bounds[3] = Math.max(bounds[3], (y + gr.height - atlas.buffer) * scale + offsetY);
+          }
+          cursor += gr.advance;
+        }
+      }
+      if (bounds[0] !== Infinity) {
+        if (this.background && scale > 0) {
+          const [x, y] = this.background.padding;
+          bounds[0] -= x;
+          bounds[1] -= y;
+          bounds[2] += x;
+          bounds[3] += y;
+          rect[backgroundOffset] = (bounds[0] - offsetX) / scale;
+          rect[backgroundOffset + 1] = (bounds[1] - offsetY) / scale;
+          rect[backgroundOffset + 2] = (bounds[2] - bounds[0]) / scale;
+          rect[backgroundOffset + 3] = (bounds[3] - bounds[1]) / scale;
+        }
+        this.bounds[f] = bounds;
+      }
     }
 
+    if (this.glyphOffsets.length) this.glyphOffsets[this.texts.length] = transforms.length / 3;
+    if (this.collisionOrder) {
+      this.visibility = new Float32Array(transforms.length / 3);
+      this.visibilityBuffer = this.resources.add(device.createBuffer({
+        data: this.visibility, usage: Buffer.VERTEX | Buffer.COPY_DST,
+      }));
+    }
+
+    const transformData = Float32Array.from(transforms);
+    if (this.paths || this.anchorCandidates?.length) this.transforms = transformData;
+    this.transformBuffer = this.resources.add(device.createBuffer({
+      data: transformData, ...(this.transforms && { usage: Buffer.VERTEX | Buffer.COPY_DST }),
+    }));
+    if (this.paths) {
+      this.pathTransforms = new Float32Array(transforms.length);
+      this.pathBuffer = this.resources.add(device.createBuffer({
+        data: this.pathTransforms, usage: Buffer.VERTEX | Buffer.COPY_DST,
+      }));
+    }
     this.model = this.resources.add(new Model(device, {
       id: this.id,
       vs: VERTEX,
       fs: FRAGMENT,
+      defines: {
+        ...(this.visibilityBuffer && { COLLISION: true }),
+        ...(this.pathBuffer && { LINE_PLACEMENT: true }),
+        ...(this.background && { LABEL_BACKGROUND: true }),
+      },
       topology: 'triangle-list',
       isInstanced: true,
       bufferLayout: [
-        { name: 'a_pos', stepMode: 'instance', format: 'float32x2' },
+        ...(!this.paths ? [{ name: 'a_pos', stepMode: 'instance', format: 'float32x2' } as const] : []),
         { name: 'a_rect', stepMode: 'instance', format: 'float32x4' },
         { name: 'a_uv', stepMode: 'vertex', format: 'float32x2' },
         { name: 'a_tlbr', stepMode: 'instance', format: 'float32x4' },
         { name: 'a_transform', stepMode: 'instance', format: 'float32x3' },
+        ...(this.pathBuffer ? [{ name: 'a_path', stepMode: 'instance', format: 'float32x3' } as const] : []),
         { name: 'a_color', stepMode: 'instance', format: 'float32x4' },
+        ...(this.visibilityBuffer ? [{ name: 'a_visible', stepMode: 'instance', format: 'float32' } as const] : []),
       ],
       vertexCount: 6,
       instanceCount: transforms.length / 3,
       attributes: {
-        a_pos: this.resources.add(device.createBuffer({ data: Float32Array.from(pos) })),
+        ...(!this.paths && { a_pos: this.resources.add(device.createBuffer({ data: Float32Array.from(pos) })) }),
         a_rect: this.resources.add(device.createBuffer({ data: Float32Array.from(rect) })),
         a_uv: this.resources.add(device.createBuffer({ data: CHAR_UVS })),
         a_tlbr: this.resources.add(device.createBuffer({ data: Float32Array.from(tlbr) })),
-        a_transform: this.resources.add(device.createBuffer({ data: Float32Array.from(transforms) })),
+        a_transform: this.transformBuffer,
+        ...(this.pathBuffer && { a_path: this.pathBuffer }),
         a_color: this.resources.add(device.createBuffer({ data: Float32Array.from(color) })),
+        ...(this.visibilityBuffer && { a_visible: this.visibilityBuffer }),
       },
       bindings: { u_atlas: texture },
       parameters: OVER_BLEND,
@@ -232,21 +427,132 @@ export class TextLayer implements Layer {
   draw(renderPass: RenderPass, viewport: Viewport): void {
     const model = this.model;
     if (!model) return;
+    this.updatePathLayout(viewport);
+    this.updateCollision(viewport);
     (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
       ...projectionUniforms(viewport as WebMercatorViewport),
       u_outline: this.outline,
+      ...(this.background && { u_background_border_color: this.background.borderColor, u_background_shape: this.background.shape }),
     };
     model.draw(renderPass);
   }
 
   pick(pixel: [number, number], viewport: Viewport): number | null {
-    if (this.customLayout) return pickSymbol(this.positions, this.bounds, pixel, viewport);
-    return pickNearest(this.positions, pixel, viewport, this.sizes);
+    this.updatePathLayout(viewport);
+    this.updateCollision(viewport);
+    if (this.paths) return this.pickPath(pixel, viewport);
+    if (this.collisionOrder) {
+      return pickSymbol(this.positions, this.visibleBounds, pixel, viewport);
+    }
+    return pickSymbol(this.positions, this.bounds, pixel, viewport);
   }
 
   destroy(): void {
     this.resources.destroy();
     this.model = null;
     this.bounds = [];
+    this.visibleBounds = [];
+    this.visibility = undefined;
+    this.visibilityBuffer = undefined;
+    this.transforms = undefined;
+    this.transformBuffer = undefined;
+    this.anchorOffsets = [];
+    this.collisionViewport = undefined;
+    this.pathViewport = undefined;
+    this.pathBuffer = undefined;
+    this.pathTransforms = undefined;
+  }
+
+  private updateCollision(viewport: Viewport): void {
+    if (!this.collisionOrder || !this.visibility || this.collisionViewport === viewport) return;
+    this.visibleBounds = placeSymbols(this.positions, this.bounds, this.collisionOrder, viewport);
+    this.writeCollision(viewport);
+  }
+
+  applyCollisionSymbols(visible: ReadonlyMap<number, number>, viewport: Viewport): void {
+    this.visibleBounds = this.bounds.map((bounds, index) => {
+      const placement = visible.get(index);
+      if (!bounds || placement === undefined) return;
+      const [x, y] = this.anchorOffsets[index]?.[placement - 1] ?? [0, 0];
+      if (this.transforms && !this.paths) {
+        const [offsetX, offsetY] = this.offsets[index];
+        for (let glyph = this.glyphOffsets[index]; glyph < this.glyphOffsets[index + 1]; glyph++) {
+          this.transforms[glyph * 3] = offsetX + x;
+          this.transforms[glyph * 3 + 1] = offsetY + y;
+        }
+      }
+      return [bounds[0] + x, bounds[1] + y, bounds[2] + x, bounds[3] + y];
+    });
+    if (this.transforms && !this.paths) this.transformBuffer?.write(this.transforms);
+    this.writeCollision(viewport);
+  }
+
+  private writeCollision(viewport: Viewport): void {
+    if (!this.visibility) return;
+    this.collisionViewport = viewport;
+    for (let index = 0; index < this.texts.length; index++) {
+      this.visibility.fill(this.visibleBounds[index] ? 1 : 0, this.glyphOffsets[index], this.glyphOffsets[index + 1]);
+    }
+    this.visibilityBuffer?.write(this.visibility);
+  }
+
+  private updatePathLayout(viewport: Viewport): void {
+    if (!this.paths || !this.transforms || !this.pathTransforms || this.pathViewport === viewport) return;
+    this.pathViewport = viewport;
+    this.bounds = [];
+    for (let f = 0; f < this.paths.length; f++) {
+      const start = this.glyphOffsets[f];
+      const end = this.glyphOffsets[f + 1];
+      if (start === end) continue;
+      const path = projectLabelPath(this.paths[f], this.pathWidths[f], viewport);
+      if (!path) {
+        for (let glyph = start; glyph < end; glyph++) this.pathTransforms[glyph * 3 + 2] = 2;
+        continue;
+      }
+      this.positions.set(path.anchor, f * 2);
+      const [anchorX, anchorY] = viewport.project([this.positions[f * 2], this.positions[f * 2 + 1]]);
+      const [offsetX, offsetY] = this.offsets[f];
+      const bounds: SymbolBounds = [Infinity, Infinity, -Infinity, -Infinity];
+      for (let glyph = start; glyph < end; glyph++) {
+        const { advance, bounds: [left, top, right, bottom] } = this.pathGlyphs[glyph];
+        const { x, y, cos, sin, depth } = path.at(advance);
+        const tx = x + offsetX * cos - offsetY * sin;
+        const ty = y + offsetX * sin + offsetY * cos;
+        this.transforms[glyph * 3] = tx;
+        this.transforms[glyph * 3 + 1] = ty;
+        this.pathTransforms.set([cos, sin, depth], glyph * 3);
+        if (bottom <= top) continue;
+        const cx = tx - anchorX / viewport.dpr + (left + right) / 2 * cos - (top + bottom) / 2 * sin;
+        const cy = ty - anchorY / viewport.dpr + (left + right) / 2 * sin + (top + bottom) / 2 * cos;
+        const rx = (right - left) / 2 * Math.abs(cos) + (bottom - top) / 2 * Math.abs(sin);
+        const ry = (right - left) / 2 * Math.abs(sin) + (bottom - top) / 2 * Math.abs(cos);
+        bounds[0] = Math.min(bounds[0], cx - rx);
+        bounds[1] = Math.min(bounds[1], cy - ry);
+        bounds[2] = Math.max(bounds[2], cx + rx);
+        bounds[3] = Math.max(bounds[3], cy + ry);
+      }
+      if (bounds[0] !== Infinity) this.bounds[f] = bounds;
+    }
+    this.transformBuffer?.write(this.transforms);
+    this.pathBuffer?.write(this.pathTransforms);
+  }
+
+  private pickPath(pixel: Point, viewport: Viewport): number | null {
+    const [x, y] = pixel.map((value) => value / viewport.dpr);
+    const bounds = this.collisionOrder ? this.visibleBounds : this.bounds;
+    for (let f = 0; f < bounds.length; f++) {
+      if (!bounds[f]) continue;
+      for (let glyph = this.glyphOffsets[f]; glyph < this.glyphOffsets[f + 1]; glyph++) {
+        const index = glyph * 3;
+        const [cos, sin] = this.pathTransforms!.subarray(index, index + 2);
+        const dx = x - this.transforms![index];
+        const dy = y - this.transforms![index + 1];
+        const localX = dx * cos + dy * sin;
+        const localY = -dx * sin + dy * cos;
+        const [left, top, right, bottom] = this.pathGlyphs[glyph].bounds;
+        if (bottom > top && localX >= left && localX <= right && localY >= top && localY <= bottom) return f;
+      }
+    }
+    return null;
   }
 }

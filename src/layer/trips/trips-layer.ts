@@ -2,6 +2,7 @@ import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../../engine';
 import type { DataTable } from '../../source';
+import { assert } from '../../utils/assert';
 import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import {
   OVER_BLEND,
@@ -21,7 +22,7 @@ import {
   type Point,
 } from '../utils';
 import { sampleGlobeSegment } from '../utils/geodesic';
-import { hitsProjectedPath } from '../utils/path';
+import { hitsTripTrail } from '../utils/trips-picking';
 import { LINE_WRAP_GLSL } from '../utils/line-stroke';
 import { ResourceTracker } from '../utils/resource-tracker';
 
@@ -168,11 +169,11 @@ void main(void) {
 
 export interface TripsOptions extends PickableLayerOptions {
   /** 每个 LineString 路径点对应的时间数组，默认读取 timestamps 字段。 */
-  getTimestamps?: AccessorValue<number[]>;
-  getWidth?: AccessorValue<number>;
-  getColor?: AccessorValue<ColorValue>;
+  timestamps?: AccessorValue<number[]>;
+  strokeWidth?: AccessorValue<number>;
+  stroke?: AccessorValue<ColorValue>;
   /** 尾迹覆盖的时间长度，默认为整段时间的 20%。 */
-  trailLength?: number;
+  trailDuration?: number;
   /** 每秒推进的时间单位，默认 1。 */
   speed?: number;
   /** 固定时间；不传时自动循环。 */
@@ -192,6 +193,8 @@ export class TripsLayer implements Layer {
   private readonly widths: Float32Array;
   private readonly featureColors: Float32Array;
   private paths: Point[][][];
+  private pathTimes: number[][];
+  private renderedTime: number | undefined;
   private device: Device | null = null;
   private globe = false;
   private readonly minTime: number;
@@ -213,24 +216,21 @@ export class TripsLayer implements Layer {
     this.onClick = options.onClick;
     this.sourcePaths = readPaths(data);
     this.paths = this.sourcePaths;
-    this.widths = resolveFloats(data, options.getWidth ?? 2);
-    this.featureColors = resolveColors(data, options.getColor ?? '#47a3ff', resolveOpacity(options));
+    this.widths = resolveFloats(data, options.strokeWidth ?? 2);
+    this.featureColors = resolveColors(data, options.stroke ?? '#47a3ff', resolveOpacity(options));
     this.timestamps = resolveAccessor(
       data,
-      options.getTimestamps ?? { field: 'timestamps', fallback: [] },
+      options.timestamps ?? { field: 'timestamps', fallback: [] },
     ).map(toNumberArray);
+    this.pathTimes = this.timestamps;
 
     let minTime = Infinity;
     let maxTime = -Infinity;
     for (let index = 0; index < this.paths.length; index++) {
-      if (this.paths[index].length !== 1) {
-        throw new Error('[l7] TripsLayer v1 仅支持 LineString');
-      }
+      assert(this.paths[index].length === 1, 'TripsLayer only supports LineString geometry');
       const path = this.paths[index][0];
       const times = this.timestamps[index];
-      if (times.length !== path.length) {
-        throw new Error('[l7] trips 时间数组长度必须与路径点数一致');
-      }
+      assert(times.length === path.length, 'trips.timestamps must match the number of path points');
       for (const time of times) {
         minTime = Math.min(minTime, time);
         maxTime = Math.max(maxTime, time);
@@ -238,7 +238,7 @@ export class TripsLayer implements Layer {
     }
     this.minTime = minTime;
     this.loopLength = Math.max(maxTime - minTime, 1e-6);
-    this.trailLength = options.trailLength ?? this.loopLength * 0.2;
+    this.trailLength = options.trailDuration ?? this.loopLength * 0.2;
     this.speed = options.speed ?? 1;
     this.manualTime = options.currentTime;
   }
@@ -276,6 +276,7 @@ export class TripsLayer implements Layer {
       timestampValues[feature] = sampledTimes;
       return [sampled];
     }) : this.sourcePaths;
+    this.pathTimes = timestampValues;
     const segmentCount = this.paths.reduce((count, [path]) => count + Math.max(0, path.length - 1), 0);
     if (segmentCount === 0) return;
     const previous = new Float32Array(segmentCount * 2);
@@ -350,6 +351,7 @@ export class TripsLayer implements Layer {
     if (!this.model) return;
     const elapsed = ((performance.now() - this.startedAt) / 1000) * this.speed;
     const current = this.manualTime ?? this.minTime + (elapsed % this.loopLength);
+    this.renderedTime = current;
     const uniforms = {
       ...projectionUniforms(viewport),
       u_current_time: current,
@@ -363,10 +365,14 @@ export class TripsLayer implements Layer {
   }
 
   pick(pixel: [number, number], viewport: Viewport): number | null {
-    for (let feature = 0; feature < this.paths.length; feature++) {
-      const tolerance = ((this.widths[feature] / 2 + 2) * viewport.dpr) ** 2;
-      const path = this.paths[feature][0];
-      if (hitsProjectedPath(path, pixel, tolerance, viewport)) return feature;
+    if (this.renderedTime === undefined) return null;
+    for (let feature = this.paths.length - 1; feature >= 0; feature--) {
+      if (this.featureColors[feature * 4 + 3] === 0) continue;
+      const radius = this.widths[feature] * viewport.dpr / 2;
+      if (hitsTripTrail(
+        this.paths[feature][0], this.pathTimes[feature], pixel, viewport,
+        radius, this.renderedTime, this.loopLength, Math.max(this.trailLength, 1e-6),
+      )) return feature;
     }
     return null;
   }
@@ -375,6 +381,7 @@ export class TripsLayer implements Layer {
     this.resources.destroy();
     this.device = null;
     this.model = null;
+    this.renderedTime = undefined;
     this.invalidate = () => {};
   }
 }

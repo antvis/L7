@@ -5,6 +5,7 @@
   <p>一个高性能的地理空间数据可视分析引擎，合规，简洁，清晰！</p>
 
   <a href="https://github.com/antvis/L7/actions/workflows/build.yml?query=branch%3Av3"><img src="https://github.com/antvis/L7/actions/workflows/build.yml/badge.svg?branch=v3" alt="v3 构建状态" /></a>
+  <a href="https://coveralls.io/github/antvis/L7?branch=v3"><img src="https://coveralls.io/repos/github/antvis/L7/badge.svg?branch=v3" alt="v3 测试覆盖率" /></a>
   <a href="https://www.npmjs.com/package/@antv/l7?activeTab=versions"><img src="https://img.shields.io/npm/v/@antv/l7?style=flat&amp;label=npm%20latest" alt="npm 最新版本" /></a>
   <a href="https://www.npmjs.com/package/@antv/l7"><img src="https://img.shields.io/npm/dm/@antv/l7?style=flat" alt="npm 月下载量" /></a>
   <a href="https://github.com/antvis/L7/blob/master/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-green?style=flat" alt="MIT 开源协议" /></a>
@@ -22,7 +23,6 @@ L7 中的 L 代表 Location，7 代表世界七大洲，寓意能为全球位置
 
 <p align="center">
   <a href="https://l7.antv.vision/zh/documentation/">文档</a> ·
-  <a href="https://l7.antv.vision/zh/api/">API 参考</a> ·
   <a href="https://l7.antv.vision/zh/examples/">案例</a> ·
   <a href="https://l7.antv.vision/zh/documentation/skill/">Agent Skill</a>
 </p>
@@ -51,12 +51,12 @@ L7 中的 L 代表 Location，7 代表世界七大洲，寓意能为全球位置
     <td width="33%" valign="top">
       <h4>📊 点数据聚合</h4>
       <p>点太密时，用热力图找热点，用方格或蜂窝比较各区域的点数。缩小地图时，也可以把相邻点合并成一簇。</p>
-      <a href="https://l7.antv.vision/zh/documentation/layers/aggregation/">探索聚合图层 →</a>
+      <a href="https://l7.antv.vision/zh/documentation/layers/">探索聚合图层 →</a>
     </td>
     <td width="33%" valign="top">
       <h4>⛰️ 地形与三维数据</h4>
       <p>用高程数据绘制地形，再贴上卫星影像。也可以在地图上放置 glTF 模型，或查看激光扫描得到的点云。</p>
-      <a href="https://l7.antv.vision/zh/documentation/layers/3d/">探索三维图层 →</a>
+      <a href="https://l7.antv.vision/zh/documentation/layers/">探索三维图层 →</a>
     </td>
     <td width="33%" valign="top">
       <h4>🖱️ 要素拾取与控件</h4>
@@ -89,8 +89,8 @@ await map.addLayer({
   id: 'ports',
   type: 'point',
   data: '/example-data/ports.geojson',
-  getRadius: 3.5,
-  getFillColor: '#8be1cc',
+  radius: 3.5,
+  fill: '#8be1cc',
 });
 ```
 
@@ -109,7 +109,7 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 | 分类 | 名称 | 用途和说明 |
 | --- | --- | --- |
 | 底图 | 无底图（`none`） | 在内置 Web 墨卡托视图中绘制自己的图层。 |
-| 底图 | 平面坐标（`simple`） | 用本地 `[x, y]` 坐标绘制室内图、园区平面图等。 |
+| 底图 | 平面坐标（`cartesian`） | 用本地 `[x, y]` 坐标绘制室内图、园区平面图等。 |
 | 底图 | 地球（`globe`） | 在交互式球面上展示全球分布和长距离航线。 |
 | 底图 | MapLibre GL JS | 使用 MapLibre 样式显示街道或卫星影像底图。 |
 | 底图 | Mapbox GL JS | 使用 Mapbox 访问令牌加载 Mapbox 样式。 |
@@ -118,8 +118,8 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 | 底图 | 自定义 XYZ 瓦片 | 在 MapLibre 中配置自己的栅格瓦片源，用于离线或内网底图。 |
 | 图层 | 点（`point`） | 用圆点表示站点、事件等地理位置。 |
 | 图层 | 线（`line`） | 绘制道路、河流等路径。 |
-| 图层 | 大圆弧线（`arc`） | 沿大圆路径连接地点，例如绘制城市间的航线。 |
-| 图层 | 面（`polygon`） | 为区域填色，或按高度将建筑轮廓挤出为三维体块。 |
+| 图层 | 大圆弧线（`arc`） | 沿大圆路径连接地点，可在 Mercator 和 Globe 上设置弧高。 |
+| 图层 | 面（`polygon`） | 为区域填色，或将建筑轮廓从 `Z=0` 挤出至 `elevation` 指定的高程（米）。 |
 | 图层 | 图标（`icon`） | 使用单张图标或图标图集标记地点。 |
 | 图层 | 文字（`text`） | 在地图上标注地点名称、数值或其他属性。 |
 | 图层 | 遮罩（`mask`） | 裁剪目标图层，保留多边形内部或外部的内容。 |
@@ -131,9 +131,9 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 | 图层 | 栅格瓦片（`raster-tile`） | 叠加 XYZ 影像或其他栅格瓦片。 |
 | 图层 | 矢量瓦片（`mvt`） | 设置 MVT 要素的样式，并支持要素拾取。 |
 | 图层 | COG 影像（`cog`） | 直接读取并展示云优化 GeoTIFF 影像。 |
-| 图层 | 三维柱（`column`） | 用柱体高度比较各点位的数值。 |
+| 图层 | 三维柱（`column`） | 用方柱或圆柱比较各点位的数值。`elevation` 为柱顶高程，`radius` 为底面中心到边的距离，均以米为单位。 |
 | 图层 | 地形（`terrain`） | 用高程数据构建地表，可叠加影像贴图。 |
-| 图层 | 地形瓦片（`terrain-tile`） | 在内置 Web 墨卡托视图中随相机移动加载高程瓦片，可叠加卫星影像。 |
+| 图层 | 地形瓦片（`terrain-tile`） | 在内置 Globe 和 Web 墨卡托视图中随相机移动加载高程瓦片，可叠加卫星影像。 |
 | 图层 | 三维模型（`model`） | 在指定地理位置放置三维模型。 |
 | 图层 | 点云（`point-cloud`） | 展示 LiDAR 扫描等三维点云。 |
 | 图层 | 轨迹（`trips`） | 按时间戳回放车辆、航班等移动轨迹。 |

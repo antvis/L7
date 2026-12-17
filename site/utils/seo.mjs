@@ -4,15 +4,15 @@ import { staticPageSeo } from '../content/seo.mjs';
 import { href } from './header.mjs';
 import { escapeHtml } from './html.mjs';
 
-const siteUrl = 'https://l7.antv.vision';
+export const siteUrl = 'https://l7.antv.vision';
 const siteName = 'AntV L7';
 const languages = { en: 'en', zh: 'zh-CN' };
 const ogLocales = { en: 'en_US', zh: 'zh_CN' };
-const globeAlt = { en: 'Interactive globe rendered with AntV L7', zh: '使用 AntV L7 渲染的交互式地球' };
+const globeAlt = { en: 'Nighttime Earth and flight routes rendered with AntV L7', zh: '使用 AntV L7 渲染的夜光地球与航线' };
 
 export function renderSeo({
   locale, section, subpath = '', title, description, type = 'website',
-  image = '/examples/globe.webp', imageAlt = globeAlt[locale], pageName,
+  image = '/examples/scene-night-lights-flights.webp', imageAlt = globeAlt[locale], pageName,
 }) {
   const enUrl = siteUrl + href('en', section) + subpath;
   const zhUrl = siteUrl + href('zh', section) + subpath;
@@ -58,16 +58,17 @@ export function renderSeo({
 
 export function generateSiteSeo(root, routes) {
   const entries = new Map();
-  const paths = [...routes];
+  const paths = new Set(routes);
   for (const [locale, pages] of Object.entries(staticPageSeo)) {
     for (const [section, seo] of Object.entries(pages)) {
       const path = href(locale, section);
-      paths.push(path);
+      paths.add(path);
       entries.set(resolve(root, '.' + path, 'index.html'), { locale, section, ...seo });
     }
   }
   const sitemapUrl = siteUrl + '/sitemap.xml';
-  const sitemapEntries = paths.sort().map((path) => `  <url><loc>${escapeHtml(siteUrl + path)}</loc></url>`).join('\n');
+  const sitemapEntries = [...paths].sort().map((path) => `  <url><loc>${escapeHtml(siteUrl + path)}</loc></url>`).join('\n');
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries}\n</urlset>\n`;
 
   return {
     input: [...entries.keys()],
@@ -80,11 +81,16 @@ export function generateSiteSeo(root, routes) {
           return page ? html.replace('<!-- seo -->', () => renderSeo(page)) : html;
         },
       },
-      generateBundle() {
-        this.emitFile({
-          type: 'asset', fileName: 'sitemap.xml',
-          source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries}\n</urlset>\n`,
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+          if (new URL(req.url, siteUrl).pathname !== '/sitemap.xml') return next();
+          res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+          res.end(req.method === 'HEAD' ? undefined : sitemap);
         });
+      },
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap });
         this.emitFile({
           type: 'asset', fileName: 'robots.txt',
           source: `User-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`,

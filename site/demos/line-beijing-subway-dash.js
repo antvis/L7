@@ -16,10 +16,10 @@ map.fitBounds([[116.10, 39.67], [116.69, 40.21]], { padding: 24 });
 await map.addLayer({
   id: 'subway-lines',
   type: 'line',
-  data: 'https://gw.alipayobjects.com/os/basement_prod/0d2f0113-f48b-4db9-8adc-a3937243d5a3.json',
-  getWidth: 1.5,
-  getDashArray: [5, 5],
-  getColor: {
+  data: 'https://mdn.alipayobjects.com/afts/file/Y1wASo4MeiMAAAAAVMAAAAgAetugAQFr',
+  strokeWidth: 1.5,
+  strokeDasharray: [5, 5],
+  stroke: {
     field: '标准名称',
     scale: { type: 'ordinal', range: ['#5B8FF9', '#5CCEA1', '#F6BD16'] },
   },

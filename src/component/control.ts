@@ -62,7 +62,9 @@ export class Control extends BaseComponent<ControlConfig> {
       },
       'reset-view': {
         id: 'reset-view', label: '重置视角', icon: '', iconClass: 'l7-control-reset-icon',
-        onClick: ({ map }) => map.setCamera(initialCamera),
+        onClick: ({ map }) => map.setCamera(map.getCamera().globeOffset
+          ? { globeOffset: [0, 0], ...initialCamera }
+          : initialCamera),
       },
     };
     this.host.className = 'l7-control-host';

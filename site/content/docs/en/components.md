@@ -1,60 +1,26 @@
-# Map components
+# Component overview
 
-Use `map.addComponent(config)` to add controls, popups, and scale bars. Components are DOM elements above the map. Each has an `id` you can use to update or remove it.
+Components are DOM elements above the map. Use them for controls and information rather than rendering data. They do not appear in PNG exports.
 
-## Zoom and reset buttons
+## Choose a component
 
-```javascript
+| Component | What it displays | When to use it |
+| --- | --- | --- |
+| [`control`](/documentation/components/configuration/#control) | Zoom, reset, or custom buttons | Put common actions directly on the map |
+| [`popup`](/documentation/components/configuration/#popup) | Text or DOM content anchored at a map coordinate | Show landmark information or details about a selected feature |
+| [`scale`](/documentation/components/configuration/#scale) | The ground distance represented on screen | Help readers estimate distances |
+
+## Work with components
+
+Use `map` from the [quick start](/documentation/quickstart/) to put two button groups in the top-right corner: one for zooming and one for resetting the view.
+
+```typescript
 await map.addComponent({
   id: 'navigation',
   type: 'control',
-  position: 'right-top',
-  offsetX: -12,
-  offsetY: 12,
   buttons: [['zoom-in', 'zoom-out'], ['reset-view']],
 });
 ```
 
-`buttons` can be one group or several. By default, it shows zoom-in and zoom-out, which change zoom by one level. `reset-view` restores the camera from the time L7 finished initializing. For a custom button use `{ id, label, icon, onClick }`. The `icon` is text or a DOM element, and the handler receives `{ map, event }`.
-
-The default position is `top-right`. Positions starting with `left` or `right` stack buttons vertically. Those starting with `top` or `bottom` lay them out horizontally. Offsets use CSS pixels, positive to the right and downward. See the [component API](/api/components/) for all positions.
-
-## Show a popup
-
-```javascript
-await map.addComponent({
-  id: 'place-popup',
-  type: 'popup',
-  coordinates: [120.148, 30.249],
-  content: 'West Lake',
-  offsetY: -12,
-  closeButton: true,
-});
-```
-
-The popup follows its map `coordinates`. The close button hides it and keeps its ID and configuration. Show it again with `await map.updateComponent('place-popup', { visible: true })`. Strings display as plain text. Pass an `HTMLElement` for images, links, or buttons. See [picking](/documentation/advanced/picking/) to open a popup on layer clicks.
-
-## Add a scale bar
-
-```javascript
-await map.addComponent({
-  id: 'distance',
-  type: 'scale',
-  position: 'bottom-left',
-  offsetX: 12,
-  offsetY: -12,
-  unit: 'metric',
-  maxWidth: 100,
-});
-```
-
-`metric` displays meters or kilometers. `imperial` displays feet or miles. The scale bar updates with the camera. In a `simple` view, it treats coordinate units as meters. `maxWidth` is the maximum length in CSS pixels, including when the scale bar is vertical.
-
-## Update and remove components
-
-`addComponent` waits for map readiness. Find a component with `getComponent(id)`, change its options with `updateComponent(id, patch)`, or remove it with `removeComponent(id)`. `map.destroy()` removes all components.
-
-```javascript
-await map.updateComponent('place-popup', { visible: true });
-map.removeComponent('place-popup');
-```
+- [Component configuration](/documentation/components/configuration/): examples, options, and defaults for each type.
+- [Map methods for components](/documentation/map/#map-methods-for-components): add, find, update, and remove components by ID.

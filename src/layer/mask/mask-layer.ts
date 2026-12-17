@@ -2,6 +2,7 @@ import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import type { Viewport } from '../../engine';
 import type { DataTable } from '../../source';
+import { assert } from '../../utils/assert';
 import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
   buildPolygonMesh,
@@ -53,9 +54,9 @@ void main(void) {
 
 export interface MaskOptions extends BaseLayerOptions {
   /** 暗幕颜色（含透明度），默认 #00000080 */
-  color?: ColorValue;
+  overlayColor?: ColorValue;
   /** 开启裁剪时指定目标图层 id；不配置时保持暗幕聚光模式。 */
-  targetIds?: string[];
+  targetLayerIds?: string[];
   /** 保留目标图层在多边形内部或外部的部分，默认 inside。 */
   clipMode?: 'inside' | 'outside';
 }
@@ -86,23 +87,25 @@ export class MaskLayer implements Layer {
     this.data = data;
     this.visible = resolveVisible(options);
     const polygons = readPolygons(data);
-    if (polygons.length === 0 || polygons[0].length === 0) {
-      throw new Error('[l7] mask 图层需要至少一个 Polygon 要素');
+    if (data.length > 0) {
+      assert(polygons[0]?.length, 'Mask layer requires at least one Polygon feature');
     }
-    this.polygons = polygons[0];
-    this.veil = parseColor(options.color ?? '#00000080');
+    this.polygons = polygons[0] ?? [];
+    this.veil = parseColor(options.overlayColor ?? '#00000080');
     const opacity = resolveOpacity(options);
     this.veil[3] *= opacity;
-    if (options.targetIds) {
-      if (options.targetIds.length === 0 || options.targetIds.some((id) => id.trim().length === 0)) {
-        throw new Error('[l7] mask.targetIds 需要至少一个非空图层 id');
-      }
-      this.maskTargets = [...new Set(options.targetIds)];
+    if (options.targetLayerIds) {
+      assert(
+        options.targetLayerIds.length > 0 && options.targetLayerIds.every((id) => id.trim().length > 0),
+        'mask.targetLayerIds must contain at least one ID and no blank IDs',
+      );
+      this.maskTargets = [...new Set(options.targetLayerIds)];
       this.maskMode = options.clipMode ?? 'inside';
     }
   }
 
   build({ device, viewport }: LayerContext): void {
+    if (this.polygons.length === 0) return;
     this.device = device;
     this.buildModels(device, viewport.projection === 'globe');
   }

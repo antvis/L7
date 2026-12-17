@@ -1,17 +1,19 @@
 import type { Viewport } from '../../engine';
 import { distToSegmentSq } from '../line/distance';
+import type { LinePosition } from '../../source/geojson';
 import type { Point } from './geometry';
-import { crossesWrapCut } from './line-stroke';
+import { crossesWrapCut, projectLineDepth, projectLinePosition } from './line-stroke';
 
 /** 屏幕线段和 GPU 一样，在球面地平线处切断。 */
-export function hitsProjectedPath(path: Point[], pixel: Point, toleranceSq: number, viewport: Viewport): boolean {
+export function hitsProjectedPath(path: LinePosition[], pixel: Point, toleranceSq: number, viewport: Viewport, scale = 1): boolean {
   if (path.length < 2) return false;
-  let a = viewport.project(path[0]);
-  let aDepth = viewport.projectDepth?.(path[0]) ?? 0;
+  let a = projectLinePosition(path[0], viewport, scale);
+  let aDepth = projectLineDepth(path[0], viewport, scale);
   for (let index = 1; index < path.length; index++) {
-    const b = viewport.project(path[index]);
-    const bDepth = viewport.projectDepth?.(path[index]) ?? 0;
-    if ((aDepth <= 1 || bDepth <= 1) && !crossesWrapCut(path[index - 1], path[index], viewport)) {
+    const b = projectLinePosition(path[index], viewport, scale);
+    const bDepth = projectLineDepth(path[index], viewport, scale);
+    if ((aDepth <= 1 || bDepth <= 1) && (a[0] !== b[0] || a[1] !== b[1] || scale !== 0) &&
+        !crossesWrapCut(path[index - 1], path[index], viewport)) {
       if (aDepth > 1 || bDepth > 1) {
         const t = (1 - aDepth) / (bDepth - aDepth);
         const edge: Point = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];

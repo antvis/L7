@@ -1,10 +1,10 @@
-export const version = '3.0.0-alpha.1';
+export const version = '3.0.0-alpha.3';
 
 export { Map } from './map';
 export { tdtStyle } from './basemap';
 export { tableFromGeoJSON } from './source';
 
-export type { MapOptions } from './map';
+export type { MapOptions, MapPointerEvent, MapViewState } from './map';
 
 export type {
   BuiltInControlButton,
@@ -21,7 +21,9 @@ export type {
   MapInput,
   BasemapFactory,
   NoneBasemap,
+  CartesianBasemap,
   StandaloneBasemap,
+  GlobeAtmosphereOptions,
   StandaloneInteractionOptions,
   BasemapInstance,
   MapLibreInstance,
@@ -31,8 +33,8 @@ export type {
   GoogleInstance,
 } from './basemap';
 export type { CameraProvider } from './basemap';
-export type { CameraState, GeographicProjection, Viewport } from './engine';
-export type { DataTable, FeatureCollection, Feature, Geometry, DataInput } from './source';
+export type { CameraFlightOptions, CameraState, GeographicProjection, Viewport } from './engine';
+export type { DataTable, FeatureCollection, Feature, FeatureId, Geometry, DataInput, TileCoordinates, TileLoader } from './source';
 export type {
   Layer,
   LayerContext,
@@ -40,6 +42,10 @@ export type {
   BaseLayerOptions,
   LayerDisplayOptions,
   PickableLayerOptions,
+  FeatureState,
+  FeatureHighlight,
+  FeatureStyleOptions,
+  GlowStyle,
   CommonLayerOptions,
   RGBA,
   HexColor,
@@ -71,6 +77,7 @@ export type {
   IconOptions,
   IconMapping,
   TextOptions,
+  TextBackgroundStyle,
   MaskOptions,
   RasterTileOptions,
   MvtOptions,
