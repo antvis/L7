@@ -1,0 +1,35 @@
+test/unit/fixtures/utils/mvt-tile.ts
+  s_66381b013b0584::t_7bf81861ec3e39 3-7,17,21-31,42
+test/unit/layer/trips/trips-layer.test.ts
+  s_66381b013b0584::t_7bf81861ec3e39 83-140
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_66381b013b0584::t_7bf81861ec3e39 277-336
+test/unit/layer/terrain-tile/terrain-tile-layer.test.ts
+  s_66381b013b0584::t_cbaf0ced599358 8-9,16-20,206-328
+  s_66381b013b0584::t_0e6c948089e774 3
+  s_66381b013b0584::t_688de87c339020 108-152
+  s_66381b013b0584::t_5d8c567d02beee 329
+test/unit/layer/utils/mvt.test.ts
+  s_66381b013b0584::t_7bf81861ec3e39 44-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "263485b5033b751d369b8ed02a725c03d4791a5a",
+  "prompts": {},
+  "sessions": {
+    "s_66381b013b0584": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "25802400-6028-4d55-9231-f38f550556f9",
+        "model": "codefuse_official_channel/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_14f998b06e3e54": 90,
+    "t_4b505f04ff8dcb": 90,
+    "t_e52e14a1664d10": 90
+  }
+}
