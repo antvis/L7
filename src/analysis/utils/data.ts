@@ -75,12 +75,15 @@ export async function readFeatures({ data }: AnalysisInput): Promise<AnalysisFea
   }
 
   return collection.features.flatMap((feature, index): AnalysisFeature[] => {
-    if (!feature || typeof feature !== 'object') {
+    if (!feature || typeof feature !== 'object' || Array.isArray(feature) || feature.type !== 'Feature') {
       throw new Error(`[l7/analysis] Expected a GeoJSON Feature at features[${index}]`);
     }
 
     const { id, geometry, properties } = feature;
-    if (!geometry) return [];
+    if (geometry === null) return [];
+    if (!geometry || typeof geometry !== 'object' || Array.isArray(geometry)) {
+      throw new Error(`[l7/analysis] Invalid geometry at features[${index}]`);
+    }
 
     if (geometry.type === 'MultiPoint') {
       return arrayOf(geometry.coordinates, 'MultiPoint').map((position) => ({

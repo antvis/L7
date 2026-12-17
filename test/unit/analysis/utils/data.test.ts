@@ -99,6 +99,10 @@ describe('analysis data input', () => {
     const cases: [unknown, RegExp][] = [
       [{ type: 'FeatureCollection' }, /Expected a GeoJSON FeatureCollection/],
       [{ type: 'FeatureCollection', features: [null] }, /Expected a GeoJSON Feature at features\[0\]/],
+      [{ type: 'FeatureCollection', features: [{}] }, /Expected a GeoJSON Feature at features\[0\]/],
+      [{ type: 'FeatureCollection', features: [[]] }, /Expected a GeoJSON Feature at features\[0\]/],
+      [{ type: 'FeatureCollection', features: [{ type: 'Feature', properties: {} }] }, /Invalid geometry at features\[0\]/],
+      [{ type: 'FeatureCollection', features: [{ type: 'Feature', geometry: false, properties: {} }] }, /Invalid geometry at features\[0\]/],
       [
         { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Circle', coordinates: [0, 0] }, properties: {} }] },
         /Unsupported geometry type: Circle/,
@@ -114,7 +118,7 @@ describe('analysis data input', () => {
     }
   });
 
-  it('does not share mutable coordinates or properties with caller inputs', async () => {
+  it('does not share top-level properties or coordinate arrays with caller inputs', async () => {
     const from: [number, number] = [0, 0];
     const dist = await analyze({ type: 'distance', from, to: [0, 1] });
     (dist.data.features[0].geometry.coordinates as [number, number][])[0][0] = 99;
