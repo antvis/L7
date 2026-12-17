@@ -1,0 +1,37 @@
+site/demos/hangzhou-terrain-route.js
+  s_dd1a9c4817f405::t_f47d81702f0786 101-105,110-112,119,121,176-183
+src/layer/terrain-tile/terrain-tile-layer.ts
+  s_dd1a9c4817f405::t_f47d81702f0786 49-51,95,121-122,148-152,154-157,175
+  s_dd1a9c4817f405::t_895b5a335eadaf 153
+test/visual/terrain-roadbook.test.ts
+  s_dd1a9c4817f405::t_95a49adf45e930 1-45
+  s_dd1a9c4817f405::t_c0b9ac7a621a8a 46
+src/map.ts
+  s_dd1a9c4817f405::t_f47d81702f0786 404
+site/content/docs/en/layers-3d.md
+  s_dd1a9c4817f405::t_2079948164613b 45-46
+site/content/docs/zh/layers-3d.md
+  s_dd1a9c4817f405::t_c23cb01f253350 45-46
+test/unit/layer/terrain-tile/terrain-tile-layer.test.ts
+  s_dd1a9c4817f405::t_d7e0e70cf7836f 20-23,28-29,33,55,68-69,76,82,91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e1055bf04824daccb00514d73d8c345f80110d54",
+  "prompts": {},
+  "sessions": {
+    "s_dd1a9c4817f405": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb7-e9fe-7d42-87c7-cc6a359dc442",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_95a49adf45e930": 24,
+    "t_f47d81702f0786": 24
+  }
+}

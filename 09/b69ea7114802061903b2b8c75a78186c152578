@@ -1,0 +1,18 @@
+package.json
+  h_63dffd5e80151f 3
+src/index.ts
+  h_63dffd5e80151f 1
+test/unit/index.test.ts
+  h_63dffd5e80151f 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "09b69ea7114802061903b2b8c75a78186c152578",
+  "prompts": {},
+  "humans": {
+    "h_63dffd5e80151f": {
+      "author": "hustcc <i@hust.cc>"
+    }
+  }
+}

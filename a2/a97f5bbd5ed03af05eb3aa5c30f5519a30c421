@@ -1,0 +1,66 @@
+src/runtime/layer-manager.ts
+  s_dd1a9c4817f405::t_58cb5cd71c3217 8,13,19,26,62-65,75-86,121,123,127,140,175-180
+  s_dd1a9c4817f405::t_634ba0261b30d7 181
+site/content/docs/zh/api-layers.md
+  s_dd1a9c4817f405::t_58cb5cd71c3217 57,59
+src/runtime/feature-interaction.ts
+  s_dd1a9c4817f405::t_58cb5cd71c3217 9-11,14-15,18-19,22-23,27,32-35,43
+site/demos/scene-us-states.js
+  s_dd1a9c4817f405::t_58cb5cd71c3217 24
+site/content/docs/zh/api-map.md
+  s_dd1a9c4817f405::t_58cb5cd71c3217 11
+site/demos/scene-xihu-district.js
+  s_dd1a9c4817f405::t_58cb5cd71c3217 18
+package.json
+  s_dd1a9c4817f405::t_58cb5cd71c3217 3
+site/demos/scene-zhejiang-province.js
+  s_dd1a9c4817f405::t_58cb5cd71c3217 17
+site/demos/scene-administrative-divisions.js
+  s_dd1a9c4817f405::t_58cb5cd71c3217 26
+src/index.ts
+  s_dd1a9c4817f405::t_58cb5cd71c3217 1
+src/layer/factory.ts
+  s_dd1a9c4817f405::t_c790a7be644585 1
+  s_dd1a9c4817f405::t_58cb5cd71c3217 48-55,60,66,71,124
+src/map.ts
+  s_dd1a9c4817f405::t_58cb5cd71c3217 46,79-80,100-101,124,469,590-591,624,629,651-653,660-681,709
+test/unit/index.test.ts
+  s_dd1a9c4817f405::t_58cb5cd71c3217 7
+test/unit/map.test.ts
+  s_dd1a9c4817f405::t_58cb5cd71c3217 7,98,103-110,190-209,211-225,227-228,230,237-239,256,265,277-278,280-283,286,289-290,304-305,311,313-336,339-340,343-346,348-357,364-365,371-374,381,391,939
+  s_dd1a9c4817f405::t_c790a7be644585 91-94
+site/content/docs/zh/advanced-picking.md
+  s_dd1a9c4817f405::t_58cb5cd71c3217 7,10-16,22,61
+site/content/docs/en/advanced-picking.md
+  s_dd1a9c4817f405::t_58cb5cd71c3217 7,10-16,22,61
+test/visual/utils/browser-tests.ts
+  s_dd1a9c4817f405::t_58cb5cd71c3217 4,23,34-38,41
+skills/antv-l7/references/styling-and-interaction.md
+  s_dd1a9c4817f405::t_58cb5cd71c3217 71-93
+site/content/docs/en/api-map.md
+  s_dd1a9c4817f405::t_58cb5cd71c3217 11
+site/content/docs/en/api-layers.md
+  s_dd1a9c4817f405::t_58cb5cd71c3217 57,59
+site/demos/scene-hangzhou-districts.js
+  s_dd1a9c4817f405::t_58cb5cd71c3217 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "a2a97f5bbd5ed03af05eb3aa5c30f5519a30c421",
+  "prompts": {},
+  "sessions": {
+    "s_dd1a9c4817f405": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb7-e9fe-7d42-87c7-cc6a359dc442",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_58cb5cd71c3217": 55,
+    "t_c790a7be644585": 55
+  }
+}

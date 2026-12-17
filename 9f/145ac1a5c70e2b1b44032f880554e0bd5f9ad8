@@ -1,0 +1,78 @@
+src/layer/column/column-layer.ts
+  s_7076ab2cf1ae8d::t_59deadc2f7d1d4 5,134-137,168
+  s_7076ab2cf1ae8d::t_4a69f926c26356 3,22,69,71,93,129,138-157,159-166,174
+src/map.ts
+  s_7076ab2cf1ae8d::t_59deadc2f7d1d4 450,455,466-471,474-475,478-492
+src/layer/polygon/polygon-layer.ts
+  s_7076ab2cf1ae8d::t_59deadc2f7d1d4 5,213-214,226-228,233,250
+  s_7076ab2cf1ae8d::t_4a69f926c26356 3,30-31,102-103,166-167,229-232,234-249,251-252,274-275
+test/visual/pixels.test.ts
+  s_7076ab2cf1ae8d::t_198a6e635e2e88 118-145
+  s_7076ab2cf1ae8d::t_3976a1271eb9db 14-117
+src/layer/layer.ts
+  s_7076ab2cf1ae8d::t_59deadc2f7d1d4 67-72,102-103
+src/layer/line/line-layer.ts
+  s_7076ab2cf1ae8d::t_ed8a568d82ea2d 14,35,185,213-215,217,219-222,254,256-260
+src/source/geojson.ts
+  s_7076ab2cf1ae8d::t_d89b4f7074f42d 6-7,11-12,76-81
+test/unit/layer/arc/arc-layer.test.ts
+  s_7076ab2cf1ae8d::t_6bfb592d1de48e 7,94
+src/layer/point/point-layer.ts
+  s_7076ab2cf1ae8d::t_d89b4f7074f42d 25,48,61,93,104,115,135
+site/content/docs/en/api-layer-types.md
+  s_7076ab2cf1ae8d::t_198a6e635e2e88 29,51,110
+  s_7076ab2cf1ae8d::t_4d11c3c36f1ea5 111
+test/unit/layer/column/column-layer.test.ts
+  s_7076ab2cf1ae8d::t_6bfb592d1de48e 32,41-42
+src/layer/utils/polygon.ts
+  s_7076ab2cf1ae8d::t_85595829e10f56 16,18-32,34,38-48,89,152-153,155
+  s_7076ab2cf1ae8d::t_9145ce7d88f103 3,17,33,35-37,49-50,88,127,150-151,154,156-159
+src/layer/utils/point-sprite.ts
+  s_7076ab2cf1ae8d::t_d89b4f7074f42d 9-11,20-22,24
+src/layer/utils/geometry.ts
+  s_7076ab2cf1ae8d::t_d89b4f7074f42d 105,109,111-113,117-122
+  s_7076ab2cf1ae8d::t_ed8a568d82ea2d 50
+  s_7076ab2cf1ae8d::t_def0f627a83861 123
+src/layer/utils/geodesic.ts
+  s_7076ab2cf1ae8d::t_9145ce7d88f103 98,107-112
+  s_7076ab2cf1ae8d::t_fd3af29044dc17 113
+site/content/docs/zh/api-layer-types.md
+  s_7076ab2cf1ae8d::t_198a6e635e2e88 29,51,110
+  s_7076ab2cf1ae8d::t_c9be29c9770330 111
+src/layer/utils/mesh-pick.ts
+  s_7076ab2cf1ae8d::t_a2afd2690d78fb 1-17,20,22-79
+  s_7076ab2cf1ae8d::t_815ed647be856b 18-19,21
+src/layer/point/pick.ts
+  s_7076ab2cf1ae8d::t_d89b4f7074f42d 14,22-24
+src/layer/arc/arc-layer.ts
+  s_7076ab2cf1ae8d::t_ed8a568d82ea2d 5,19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9f145ac1a5c70e2b1b44032f880554e0bd5f9ad8",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_198a6e635e2e88": 85,
+    "t_3976a1271eb9db": 85,
+    "t_4a69f926c26356": 85,
+    "t_59deadc2f7d1d4": 85,
+    "t_6bfb592d1de48e": 85,
+    "t_815ed647be856b": 85,
+    "t_85595829e10f56": 85,
+    "t_9145ce7d88f103": 85,
+    "t_a2afd2690d78fb": 85,
+    "t_d89b4f7074f42d": 85,
+    "t_ed8a568d82ea2d": 85
+  }
+}

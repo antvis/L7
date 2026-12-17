@@ -1,0 +1,30 @@
+src/layer/utils/terrain-model.ts
+  s_a7cac55bbdebc0::t_23410524b3dd3b 133,145-147
+src/layer/utils/terrain-tile.ts
+  s_a7cac55bbdebc0::t_36838a99372a83 114-128,140-144,146-147
+test/unit/layer/utils/terrain-tile.test.ts
+  s_a7cac55bbdebc0::t_e046c673250c5f 27,30-32,34-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "14ab44487c26f193f7067e49e3e7bf179c2257bb",
+  "prompts": {},
+  "sessions": {
+    "s_a7cac55bbdebc0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2651a-278f-71d0-b034-229f2a0f37fe",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_5699a4f1a5244b": 90,
+    "t_6792758ae00132": 89,
+    "t_7d6790e90b8727": 90,
+    "t_c4d46eb8bb7d65": 89,
+    "t_d33d53f975dbc7": 89
+  }
+}

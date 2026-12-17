@@ -1,0 +1,25 @@
+src/source/geojson.ts
+  s_8946aa3f551dea::t_3e01fbd8b2a052 62
+  s_8946aa3f551dea::t_c06556389e7b8e 61,63
+test/unit/source/geojson.test.ts
+  s_8946aa3f551dea::t_9b3bc3aabd55df 32-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "b68e80252dab2ac68f4e88b54e60f8dd00ccd823",
+  "prompts": {},
+  "sessions": {
+    "s_8946aa3f551dea": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2781a-ca33-7153-8713-ccf2a7476c28",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_3e01fbd8b2a052": 4
+  }
+}

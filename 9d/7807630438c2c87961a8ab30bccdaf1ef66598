@@ -1,0 +1,46 @@
+src/layer/trips/trips-layer.ts
+  s_dd1a9c4817f405::t_145181bd490c03 24,195-196,224,282,357,371-378,387
+src/layer/utils/trips-picking.ts
+  s_dd1a9c4817f405::t_145181bd490c03 1-53
+test/unit/layer/trips/trips-layer.test.ts
+  s_dd1a9c4817f405::t_145181bd490c03 44-45,47
+site/content/docs/en/advanced-picking.md
+  s_dd1a9c4817f405::t_1bfb3ecb247caa 44-45
+site/content/docs/zh/advanced-picking.md
+  s_dd1a9c4817f405::t_50c759bbbd21d1 44-45
+src/layer/factory.ts
+  s_dd1a9c4817f405::t_cfe24ea621255b 407,416
+src/layer/model/model-layer.ts
+  s_dd1a9c4817f405::t_9b829c062ef342 4-5,8,27-29,38-40,74-75
+src/layer/point-cloud/point-cloud-layer.ts
+  s_dd1a9c4817f405::t_dd70752c6a679d 3-4,15,22,51,68-69,76-78,91-93,118,140-143,166,178,180-181,186-214
+src/layer/utils/model-picking.ts
+  s_dd1a9c4817f405::t_9da5523b78515d 1-24
+src/layer/utils/model-scene.ts
+  s_dd1a9c4817f405::t_b8343256122db1 12,81-107,111,132-145
+src/layer/utils/point-cloud-picking.ts
+  s_dd1a9c4817f405::t_0b28d9972ba1f5 1-43
+src/layer/utils/point-cloud.ts
+  s_dd1a9c4817f405::t_3af22106fc2099 23,31,59,66,85
+test/visual/picking-audit.test.ts
+  s_dd1a9c4817f405::t_4967e5d372ac6a 1-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9d7807630438c2c87961a8ab30bccdaf1ef66598",
+  "prompts": {},
+  "sessions": {
+    "s_dd1a9c4817f405": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb7-e9fe-7d42-87c7-cc6a359dc442",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_145181bd490c03": 24
+  }
+}

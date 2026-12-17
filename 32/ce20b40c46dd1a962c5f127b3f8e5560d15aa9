@@ -1,0 +1,104 @@
+src/basemap/index.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 3
+test/unit/layer/utils/symbol-layout.test.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 3,11
+src/basemap/factory.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 61-73,137,145,153
+test/unit/component/utils/scale.test.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 4,12,19,24-30,32,42-43,48,52
+src/layer/utils/shader.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 22
+  s_7076ab2cf1ae8d::t_5f938250e4e05e 1,83
+src/layer/column/column-layer.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 138
+  s_7076ab2cf1ae8d::t_6fd692ba2e3e12 1,137
+src/engine/camera.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 13,20-22
+  s_7076ab2cf1ae8d::t_72bd5b55d793be 19
+src/engine/cartesian-viewport.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 1-43
+src/layer/point-cloud/point-cloud-layer.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 142,145
+  s_7076ab2cf1ae8d::t_69e6ad30b6fb5f 1,144
+src/engine/index.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 3
+test/unit/layer/utils/line-stroke.test.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 2,36,45,53,63,77,87,96
+test/unit/basemap/standalone-provider.test.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 3,42
+src/basemap/standalone-provider.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 1,3,10,12,14-15,17-18,26-29,31,40-47,62-63
+  s_7076ab2cf1ae8d::t_225b75198d3164 16
+src/layer/utils/model-scene.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 101
+  s_7076ab2cf1ae8d::t_4010a5c5601a55 8,100
+test/unit/layer/column/column-layer.test.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 4,34,52
+src/map.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 213,219,221
+test/unit/utils/camera.test.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 3,11,27,56,60
+src/index.ts
+  s_7076ab2cf1ae8d::t_7766b6dec169a1 24
+README.md
+  s_7076ab2cf1ae8d::t_5e03ac8f5bad34 113
+README.zh-CN.md
+  s_7076ab2cf1ae8d::t_5e88450c5f29d1 113
+site/content/docs/en/api-map.md
+  s_7076ab2cf1ae8d::t_d86f99fcb53b8f 30,122-124,137,157,237
+site/content/docs/en/basemaps-camera.md
+  s_7076ab2cf1ae8d::t_0177b770f12f82 17
+site/content/docs/en/basemaps.md
+  s_7076ab2cf1ae8d::t_728feeeb652c88 10,15,32,39-43
+site/content/docs/en/components.md
+  s_7076ab2cf1ae8d::t_99f96f3de6f421 51
+site/content/docs/en/data.md
+  s_7076ab2cf1ae8d::t_9f8ac65df6bb39 16
+site/content/docs/zh/api-map.md
+  s_7076ab2cf1ae8d::t_b8261a07ba24c4 30,122-124,137,157,237
+site/content/docs/zh/basemaps-camera.md
+  s_7076ab2cf1ae8d::t_3bfda63fbcce97 17
+site/content/docs/zh/basemaps.md
+  s_7076ab2cf1ae8d::t_59fbcce7347e57 10,15,32,39-43
+site/content/docs/zh/components.md
+  s_7076ab2cf1ae8d::t_714c0c4d2f444c 51
+site/content/docs/zh/data.md
+  s_7076ab2cf1ae8d::t_b1a46c55f14f06 16
+site/demos/floor-plan.js
+  s_7076ab2cf1ae8d::t_7de8dec4462b95 7-14
+src/component/utils/scale.ts
+  s_7076ab2cf1ae8d::t_e41f0b9baf7e90 1,17-20
+src/layer/bitmap/bitmap-layer.ts
+  s_7076ab2cf1ae8d::t_cfe3ae69023ada 21,25
+src/layer/utils/quad.ts
+  s_7076ab2cf1ae8d::t_cd341ce07c4e0e 52,58
+src/utils/camera.ts
+  s_7076ab2cf1ae8d::t_bd9cb5a99e52cf 1,43
+src/utils/viewport.ts
+  s_7076ab2cf1ae8d::t_7d780b57ea679c 2-6
+test/unit/basemap/factory.test.ts
+  s_7076ab2cf1ae8d::t_83ad06d5bbbb68 72-90
+test/unit/layer/utils/quad.test.ts
+  s_7076ab2cf1ae8d::t_e007d33fafb169 52
+test/visual/pixels.test.ts
+  s_7076ab2cf1ae8d::t_44f02143b048ce 1023-1103,1159,1164
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "32ce20b40c46dd1a962c5f127b3f8e5560d15aa9",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_7766b6dec169a1": 52
+  }
+}

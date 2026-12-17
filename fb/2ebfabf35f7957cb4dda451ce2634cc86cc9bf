@@ -1,0 +1,38 @@
+site/demos/scene-west-lake-watercolor.js
+  s_c7acadbd1d87c1::t_ecebd598c90375 37-38,57,69
+site/content/examples.mjs
+  s_c7acadbd1d87c1::t_845e9c3748aab1 229,238-239
+  s_c7acadbd1d87c1::t_f54542b92a625e 223-228,231-237,240-241
+  s_c7acadbd1d87c1::t_a345ef4afccb55 230
+site/demos/scene-nyc-taxi-buildings.js
+  s_c7acadbd1d87c1::t_f54542b92a625e 1-3,17,40,49,102,105-163
+  s_c7acadbd1d87c1::t_845e9c3748aab1 4,103-104
+  s_c7acadbd1d87c1::t_a345ef4afccb55 5-16
+  s_c7acadbd1d87c1::t_d73e6cbd66019f 18-39,41-48,50-101
+site/demos/line-rivers.js
+  s_c7acadbd1d87c1::t_d27bfea3c69955 5-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "fb2ebfabf35f7957cb4dda451ce2634cc86cc9bf",
+  "prompts": {},
+  "sessions": {
+    "s_c7acadbd1d87c1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27da4-7f33-74a0-843f-3512a29db003",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0e16b9926c4795": 20,
+    "t_845e9c3748aab1": 22,
+    "t_a345ef4afccb55": 23,
+    "t_d73e6cbd66019f": 25,
+    "t_ecebd598c90375": 16,
+    "t_f54542b92a625e": 17
+  }
+}

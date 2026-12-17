@@ -1,0 +1,32 @@
+site/demos/scene-china-aqi-glow.js
+  s_7076ab2cf1ae8d::t_cd6810c9a26842 25-27,35-36,39-41,44-45
+site/demos/indoor-hysan-place.js
+  s_7076ab2cf1ae8d::t_e445c4806a540d 15-18,20-21,31,92,95,117-120,122-125,129,183
+  s_7076ab2cf1ae8d::t_e7f8ccb78e77cd 3,9-14,19,22-30,39,100-101,121
+  s_7076ab2cf1ae8d::t_61673ed762122b 130
+site/demos/heatmap-grid-3d.js
+  s_7076ab2cf1ae8d::t_e445c4806a540d 1,7-34
+site/demos/temperature-grid.js
+  s_7076ab2cf1ae8d::t_e445c4806a540d 11,18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "996f37f9b46b91d6b728d5130252f64ed14f1ece",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_cd6810c9a26842": 186,
+    "t_e445c4806a540d": 186,
+    "t_e7f8ccb78e77cd": 186
+  }
+}

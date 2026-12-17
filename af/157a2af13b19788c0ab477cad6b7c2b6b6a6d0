@@ -1,0 +1,221 @@
+src/layer/line/line-layer.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 6-7,29,40,42,53,59-71,90,102-107,125-126,129-131,159-164,175-183,201-216,220,225-227,230-231,246,256-257,262-264,272,276,282-283,300-303,309,318,321-322,325,353-354,357,362,364,366-367,388,391-398,421-423,439-444,460-465,477,481-483,486-487,490,493-500,505,512-513,529,535,543
+src/layer/point/point-layer.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 5,24,39-41,59-63,81-82,99-100,108-109,119,131,146-155,160-163
+src/layer/trips/trips-layer.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 5,230,233
+src/layer/utils/icon.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 1-2,28-29
+src/utils/assert.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 1-4
+test/unit/basemap/standalone-provider.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 25-41,58-59
+test/visual/fixture/cases/layer-column-full.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 12,35
+src/utils/color.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 1-2,8-11,14,17
+test/visual/fixture/cases/layer-line-full.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 61
+src/layer/point/pick.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 17,25
+src/layer/terrain-tile/terrain-tile-layer.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 105
+src/layer/text/text-layer.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 5,52-54,74-77,87-91,94-109,122-130,144-145,205-210,224,255-260,316-323,354-367,396,435
+src/layer/utils/column.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 20-44
+src/runtime/layer-manager.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 10-12,45-47,52,57,64,95,97,105-112,123,129,136-139
+site/content/docs/en/basemaps-configuration.md
+  s_1c768493fb4ea6::t_297ed4112fc890 120-153
+test/unit/layer/point/point-layer.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 59-89
+site/demos/scene-neon-globe.js
+  s_1c768493fb4ea6::t_297ed4112fc890 1-139
+site/demos/scene-night-lights-population.js
+  s_1c768493fb4ea6::t_297ed4112fc890 1-43
+src/layer/factory.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 1-2,239,243,251,256,261,264,269,275,278,469,538
+src/layer/raster-tile/raster-tile-layer.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 5,77-82,86,186
+src/layer/utils/point-cloud.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 2,127,133,161,177
+README.md
+  s_1c768493fb4ea6::t_297ed4112fc890 119-120,124,134
+src/component/control.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 65-67
+src/engine/camera.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 8-9
+src/layer/model/model-layer.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 3,45,48
+src/layer/icon/icon-layer.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 5,128-132,137
+test/unit/layer/cog/cog-layer.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 80,82
+test/unit/layer/utils/glow.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 1-34
+test/unit/utils/camera.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 26-33,99-109
+  s_1c768493fb4ea6::t_05100e9341629d 110
+test/unit/layer/utils/quad.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 35,52
+site/content/docs/en/layers-configuration.md
+  s_1c768493fb4ea6::t_297ed4112fc890 40-41,58-61,87-91,139-143,288,708,716,718,730,732-734
+test/unit/basemap/factory.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 68-70,111-121,158-159,161,290
+src/layer/utils/cog.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 3,54
+test/unit/runtime/layer-manager.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 2-3,68-111,119
+src/layer/utils/elevation-scale.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 1-63
+src/layer/wind/utils.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 2,58
+src/layer/utils/glow.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 1-28
+src/layer/utils/geometry.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 4,58,60,85,87,102-105
+test/unit/engine/globe-surface.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 1-40
+src/layer/utils/trips.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 1-2,17
+src/layer/utils/attributes.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 2,119,138,143-146,156,195,205,213,219-220,222-227,238-241,243,245,253,284,347
+src/index.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 26,48,80
+src/source/geojson.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 2,56,62-66,69,79-80
+src/engine/globe-viewport.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 23,47-48,50
+test/unit/layer/wind/utils.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 66
+src/basemap/index.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 3
+src/basemap/gaode.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 2,80-85
+src/layer/mask/mask-layer.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 5,90-91,98-101
+test/unit/layer/utils/elevation-scale.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 1-29
+test/unit/layer/trips/trips-layer.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 61-62
+test/unit/source/geojson.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 35,46-47,107
+test/unit/layer/column/column-layer.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 50-59
+src/runtime/standalone-navigation.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 2,8,18,21,27-28,39-42,74,90,109-113,118,127-133,142,146-149,158-164,171-177,181-188,220-222,238-308,323-324,336-337,359-363,367-370,373-374
+test/unit/layer/icon/icon-layer.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 52
+src/engine/globe-surface.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 3-4,19-20,23-31,33-37,43-49,65-66
+src/layer/utils/quad.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 4,32-35,44-48
+src/layer/utils/model.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 3,26
+test/unit/layer/utils/attributes.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 141-145,217,221,224,230,234
+test/unit/map.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 3,19-20,91-94,116,154,168,438-439,508-531,565,570,575,601,652,657,671,737,759,812-813,823
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 265
+src/layer/cog/cog-layer.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 4,85,88
+src/layer/mvt/mvt-layer.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 4,97,196
+src/map.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 6,48,110,131,180,182,188,194,210-213,231,246,251,257-258,264,295-296,337,390,437,471,519,609
+site/public/example-data/README.md
+  s_1c768493fb4ea6::t_297ed4112fc890 37-41
+src/layer/heatmap/heatmap-layer.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 161-162,165-166
+src/layer/utils/line-stroke.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 4,14-15,18,20,60-76,91,104,106,155,157,233-234
+src/layer/utils/model-scene.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 8,39,48
+site/content/docs/zh/layers-configuration.md
+  s_1c768493fb4ea6::t_297ed4112fc890 40-41,58-61,87-91,139-143,288,708,716,718,730-734
+src/layer/index.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 11,25
+site/demos/scene-night-lights-flights.js
+  s_1c768493fb4ea6::t_297ed4112fc890 1-57
+src/utils/camera.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 68-70,72-73,100-101,115-117
+site/content/examples.mjs
+  s_1c768493fb4ea6::t_297ed4112fc890 171,173-211,213-214
+src/layer/layer.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 7-15
+site/utils/seo.mjs
+  s_1c768493fb4ea6::t_297ed4112fc890 11,15
+src/basemap/maplibre.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 2,64
+src/basemap/standalone-provider.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 3,21-24,29-30,34,51,116
+src/basemap/factory.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 3,40,43-44,46,49,78-86,90-91,108,150,161,164,170
+src/layer/utils/image.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 13,26
+src/utils/index.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 1
+src/layer/utils/point-sprite.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 2,10-17,34-43,45-47,49-53,55-57,66-69,85-90
+src/layer/text/index.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 2
+site/content/docs/zh/basemaps-configuration.md
+  s_1c768493fb4ea6::t_297ed4112fc890 120-153
+src/layer/point-cloud/point-cloud-layer.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 4,96
+src/layer/utils/path.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 8,10-11,13-16
+test/unit/layer/line/line-layer.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 4,88-188
+  s_1c768493fb4ea6::t_b636fd1ebe0a29 189
+test/unit/layer/mask/mask-layer.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 80
+test/unit/layer/utils/line-stroke.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 8,45-62
+  s_1c768493fb4ea6::t_e1a75ed461ad76 63
+test/unit/layer/factory.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 62,222,225
+test/unit/runtime/standalone-navigation.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 2,7-13,42-44,46,48-49,62-63,80-172,183-184,198-202,225-288,304-305,334
+src/layer/column/column-layer.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 21,24,34,37,51-54,56,61,67,75,77-78,82-83,99,102,138-141,152-153,159,162,166,189
+test/visual/fixture/cases/layer-arc-full.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 37
+test/unit/layer/text/text-layer.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 1,4,53-100
+  s_1c768493fb4ea6::t_f04f0607872d43 101
+src/basemap/google.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 2,74
+README.zh-CN.md
+  s_1c768493fb4ea6::t_297ed4112fc890 134
+src/layer/utils/raster.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 1,35
+src/layer/heatmap/ramp.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 2,17,32,36
+test/visual/pixels.test.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 43-80,105-220,1286,1289,1303-1304,1711-1726
+src/utils/dom.ts
+  s_1c768493fb4ea6::t_297ed4112fc890 1-2,12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "af157a2af13b19788c0ab477cad6b7c2b6b6a6d0",
+  "prompts": {},
+  "sessions": {
+    "s_1c768493fb4ea6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27d50-4e11-7ce1-a8cb-f7ddc2c0cbcc",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_297ed4112fc890": 16,
+    "t_732dd303bd24d2": 16
+  }
+}

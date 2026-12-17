@@ -1,0 +1,24 @@
+test/unit/layer/point-cloud/point-cloud-layer.test.ts
+  s_dd1a9c4817f405::t_15520f3b6b4dcb 4,43-69
+test/unit/layer/model/model-layer.test.ts
+  s_dd1a9c4817f405::t_15520f3b6b4dcb 153-171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5da7cf19c1367454b8fc4ec8d793f990ac638620",
+  "prompts": {},
+  "sessions": {
+    "s_dd1a9c4817f405": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb7-e9fe-7d42-87c7-cc6a359dc442",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_15520f3b6b4dcb": 24
+  }
+}
