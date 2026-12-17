@@ -9,12 +9,15 @@ import {
 import {
   type ControlConfig,
   type ControlUpdate,
+  type DrawConfig,
+  type DrawUpdate,
   type PopupConfig,
   type PopupUpdate,
   type ScaleConfig,
   type ScaleUpdate,
 } from './component';
 import { Control } from './component/control';
+import { Draw } from './component/draw';
 import { Popup } from './component/popup';
 import { Scale } from './component/scale';
 import { createControlOverlay } from './component/utils';
@@ -96,7 +99,7 @@ export class Map {
   private readonly mapInput: MapInput | undefined;
   private readonly scheduler: FrameScheduler;
   private readonly layerManager: LayerManager;
-  private readonly components = new globalThis.Map<string, Control | Popup | Scale>();
+  private readonly components = new globalThis.Map<string, Control | Draw | Popup | Scale>();
   private readonly tooltipCallback?: MapOptions['tooltip'];
   private tooltip?: Popup;
   private controlOverlay?: HTMLElement;
@@ -202,30 +205,39 @@ export class Map {
   }
 
   async addComponent(config: ControlConfig): Promise<Control>;
+  async addComponent(config: DrawConfig): Promise<Draw>;
   async addComponent(config: PopupConfig): Promise<Popup>;
   async addComponent(config: ScaleConfig): Promise<Scale>;
-  async addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale>;
-  async addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale> {
+  async addComponent(config: ControlConfig | DrawConfig | PopupConfig | ScaleConfig): Promise<Control | Draw | Popup | Scale>;
+  async addComponent(config: ControlConfig | DrawConfig | PopupConfig | ScaleConfig): Promise<Control | Draw | Popup | Scale> {
     await this.readyPromise;
     assert(!this.destroyed, 'Cannot add a component to a destroyed map');
     const { type } = config;
-    assert(type === 'control' || type === 'popup' || type === 'scale', `Unsupported component type: ${type}`);
+    assert(type === 'control' || type === 'draw' || type === 'popup' || type === 'scale', `Unsupported component type: ${type}`);
     assert(!this.components.has(config.id), `Duplicate component.id: ${config.id}`);
     this.controlOverlay ??= createControlOverlay(this.container);
-    const component = config.type === 'control'
-      ? new Control(this, this.controlOverlay, config, this.initialCamera)
-      : config.type === 'popup'
-        ? new Popup(this, this.controlOverlay, config)
-        : new Scale(this.controlOverlay, config, this.viewport!);
+    let component: Control | Draw | Popup | Scale;
+    if (config.type === 'control') component = new Control(this, this.controlOverlay, config, this.initialCamera);
+    else if (config.type === 'draw') {
+      const draw = new Draw(this, this.controlOverlay, config);
+      component = draw;
+      try {
+        await draw.initialize();
+      } catch (error) {
+        draw.destroy();
+        throw error;
+      }
+    } else if (config.type === 'popup') component = new Popup(this, this.controlOverlay, config);
+    else component = new Scale(this.controlOverlay, config, this.viewport!);
     this.components.set(component.id, component);
     return component;
   }
 
-  getComponent(id: string): Control | Popup | Scale | undefined {
+  getComponent(id: string): Control | Draw | Popup | Scale | undefined {
     return this.components.get(id);
   }
 
-  async updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Popup | Scale> {
+  async updateComponent(id: string, patch: ControlUpdate | DrawUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Draw | Popup | Scale> {
     await this.readyPromise;
     const component = this.components.get(id);
     assert(component, `Component not found: ${id}`);

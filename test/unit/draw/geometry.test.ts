@@ -101,4 +101,25 @@ describe('draw geometry', () => {
     expect(centered.geometry).toEqual(moved.geometry);
     expect(centered.properties).toEqual(moved.properties);
   });
+
+  it('preserves z while using XY for handles and midpoint calculations', () => {
+    const point: Feature = {
+      type: 'Feature', id: 'point-3d',
+      geometry: { type: 'Point', coordinates: [1, 2, 100] },
+    };
+    expect(moveFeature(point, [3, 4]).geometry.coordinates).toEqual([4, 6, 100]);
+    const pointHandle = getHandles(point, false)[0];
+    expect(pointHandle.coordinates).toEqual([1, 2]);
+    expect(moveHandle(point, pointHandle, [7, 8]).geometry.coordinates).toEqual([7, 8, 100]);
+
+    const line: Feature = {
+      type: 'Feature', id: 'line-3d',
+      geometry: { type: 'LineString', coordinates: [[0, 0, 10], [4, 0, 20]] },
+    };
+    expect(moveFeature(line, [1, 2]).geometry.coordinates).toEqual([[1, 2, 10], [5, 2, 20]]);
+    const handles = getHandles(line, true);
+    expect(handles[0].coordinates).toEqual([0, 0]);
+    expect(handles.find((handle) => handle.kind === 'midpoint')?.coordinates).toEqual([2, 0]);
+    expect(moveHandle(line, handles[0], [2, 3]).geometry.coordinates).toEqual([[2, 3, 10], [4, 0, 20]]);
+  });
 });

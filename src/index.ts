@@ -18,6 +18,32 @@ export type {
 export type { PopupConfig, PopupUpdate } from './component';
 export type { ScaleConfig, ScaleUnit, ScaleUpdate } from './component';
 export type {
+  DrawAreaOptions,
+  DrawConfig,
+  DrawConstraintOptions,
+  DrawControlButton,
+  DrawControlItem,
+  DrawDistanceOptions,
+  DrawEditOptions,
+  DrawEventHandler,
+  DrawEventName,
+  DrawEventPayload,
+  DrawGeometryMode,
+  DrawHelperOptions,
+  DrawHistoryOptions,
+  DrawInteraction,
+  DrawMode,
+  DrawModeOptions,
+  DrawModeState,
+  DrawSnappingOptions,
+  DrawStyleOptions,
+  DrawUpdate,
+  DrawValidationContext,
+  DrawValidationPhase,
+  DrawValidationResult,
+  DrawVisibility,
+} from './component';
+export type {
   MapInput,
   BasemapFactory,
   NoneBasemap,
@@ -34,7 +60,7 @@ export type {
 } from './basemap';
 export type { CameraProvider } from './basemap';
 export type { CameraFlightOptions, CameraState, GeographicProjection, Viewport } from './engine';
-export type { DataTable, FeatureCollection, Feature, FeatureId, Geometry, DataInput, TileCoordinates, TileLoader } from './source';
+export type { DataTable, FeatureCollection, Feature, FeatureId, Geometry, Position, DataInput, TileCoordinates, TileLoader } from './source';
 export type {
   Layer,
   LayerContext,

@@ -1,4 +1,5 @@
 import type { Feature, FeatureId, Position } from '../../source';
+import { toPosition } from './geometry';
 
 export interface SnapProjection {
   project: (position: Position) => Position | null;
@@ -59,10 +60,10 @@ function nearestOnSegment(
 
 function visitCoordinates(feature: Feature, visit: (coordinates: Position[], closed: boolean) => void): void {
   const { geometry } = feature;
-  if (geometry.type === 'Point') visit([geometry.coordinates], false);
-  else if (geometry.type === 'MultiPoint') geometry.coordinates.forEach((position) => visit([position], false));
-  else if (geometry.type === 'LineString') visit(geometry.coordinates, false);
-  else if (geometry.type === 'MultiLineString') geometry.coordinates.forEach((line) => visit(line, false));
+  if (geometry.type === 'Point') visit([toPosition(geometry.coordinates)], false);
+  else if (geometry.type === 'MultiPoint') geometry.coordinates.forEach((position) => visit([toPosition(position)], false));
+  else if (geometry.type === 'LineString') visit(geometry.coordinates.map(toPosition), false);
+  else if (geometry.type === 'MultiLineString') geometry.coordinates.forEach((line) => visit(line.map(toPosition), false));
   else if (geometry.type === 'Polygon') geometry.coordinates.forEach((ring) => visit(ring, true));
   else geometry.coordinates.forEach((polygon) => polygon.forEach((ring) => visit(ring, true)));
 }

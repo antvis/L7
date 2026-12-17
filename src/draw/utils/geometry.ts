@@ -1,8 +1,24 @@
-import type { Feature, FeatureId, Geometry, Position } from '../../source';
+import type { Feature, FeatureId, Geometry, Position, SpatialPosition } from '../../source';
 import type { DrawGeometryMode } from '../types';
 import { lineDistance } from './measurement';
 
 const EARTH_RADIUS_METERS = 6_371_008.8;
+
+export function toPosition(position: SpatialPosition): Position {
+  return [position[0], position[1]];
+}
+
+function withXY(position: SpatialPosition, coordinates: Position): SpatialPosition {
+  return position.length === 3
+    ? [coordinates[0], coordinates[1], position[2]]
+    : [coordinates[0], coordinates[1]];
+}
+
+function moveXY(position: Position, delta: Position): Position;
+function moveXY(position: SpatialPosition, delta: Position): SpatialPosition;
+function moveXY(position: SpatialPosition, delta: Position): SpatialPosition {
+  return withXY(position, [position[0] + delta[0], position[1] + delta[1]]);
+}
 
 export interface DrawHandle {
   featureId: FeatureId;
@@ -89,10 +105,10 @@ export function createFeature(
 /** 将单几何与 Multi 几何统一为点或线/环路径，供命中、测量和编辑使用。 */
 export function geometryPaths(feature: Feature): Position[][] {
   const { geometry } = feature;
-  if (geometry.type === 'Point') return [[geometry.coordinates]];
-  if (geometry.type === 'MultiPoint') return geometry.coordinates.map((position) => [position]);
-  if (geometry.type === 'LineString') return [geometry.coordinates];
-  if (geometry.type === 'MultiLineString') return geometry.coordinates;
+  if (geometry.type === 'Point') return [[toPosition(geometry.coordinates)]];
+  if (geometry.type === 'MultiPoint') return geometry.coordinates.map((position) => [toPosition(position)]);
+  if (geometry.type === 'LineString') return [geometry.coordinates.map(toPosition)];
+  if (geometry.type === 'MultiLineString') return geometry.coordinates.map((line) => line.map(toPosition));
   if (geometry.type === 'Polygon') return geometry.coordinates;
   return geometry.coordinates.flatMap((polygon) => polygon);
 }
@@ -110,11 +126,11 @@ export function getHandles(feature: Feature, includeMidpoints: boolean): DrawHan
   }
   if (mode === 'point') {
     if (feature.geometry.type === 'Point') {
-      return [{ featureId: id, kind: 'vertex', index: 0, coordPath: [], coordinates: [...feature.geometry.coordinates] }];
+      return [{ featureId: id, kind: 'vertex', index: 0, coordPath: [], coordinates: toPosition(feature.geometry.coordinates) }];
     }
     if (feature.geometry.type === 'MultiPoint') {
       return feature.geometry.coordinates.map((position, index) => ({
-        featureId: id, kind: 'vertex', index, coordPath: [index], coordinates: [...position],
+        featureId: id, kind: 'vertex', index, coordPath: [index], coordinates: toPosition(position),
       }));
     }
   }
@@ -127,13 +143,13 @@ export function getHandles(feature: Feature, includeMidpoints: boolean): DrawHan
     paths.forEach((coordinates, part) => {
       const path = (index: number): number[] => multi ? [part, index] : [index];
       coordinates.forEach((position, index) => handles.push({
-        featureId: id, kind: 'vertex', index, coordPath: path(index), coordinates: [...position],
+        featureId: id, kind: 'vertex', index, coordPath: path(index), coordinates: toPosition(position),
       }));
       if (includeMidpoints) {
         for (let index = 0; index < coordinates.length - 1; index++) {
           handles.push({
             featureId: id, kind: 'midpoint', index, coordPath: path(index),
-            coordinates: midpoint(coordinates[index], coordinates[index + 1]),
+            coordinates: midpoint(toPosition(coordinates[index]), toPosition(coordinates[index + 1])),
           });
         }
       }
@@ -173,7 +189,6 @@ export function getHandles(feature: Feature, includeMidpoints: boolean): DrawHan
 
 export function moveFeature(feature: Feature, delta: Position): Feature {
   const next = structuredClone(feature);
-  const move = (position: Position): Position => [position[0] + delta[0], position[1] + delta[1]];
   const { geometry } = next;
   const center = feature.properties?.center;
   const radius = feature.properties?.radius;
@@ -183,22 +198,22 @@ export function moveFeature(feature: Feature, delta: Position): Feature {
     const ring = geometry.coordinates[0] ?? [];
     const closed = ring.length > 1 && samePosition(ring[0], ring[ring.length - 1]);
     const steps = Math.max(3, ring.length - (closed ? 1 : 0));
-    const movedCenter = move(center as Position);
+    const movedCenter = toPosition(moveXY(center as Position, delta));
     geometry.coordinates = createCircleWithRadius(movedCenter, radius, steps);
     next.properties!.center = movedCenter;
     return next;
   }
-  if (geometry.type === 'Point') geometry.coordinates = move(geometry.coordinates);
-  else if (geometry.type === 'MultiPoint') geometry.coordinates = geometry.coordinates.map(move);
-  else if (geometry.type === 'LineString') geometry.coordinates = geometry.coordinates.map(move);
+  if (geometry.type === 'Point') geometry.coordinates = moveXY(geometry.coordinates, delta);
+  else if (geometry.type === 'MultiPoint') geometry.coordinates = geometry.coordinates.map((position) => moveXY(position, delta));
+  else if (geometry.type === 'LineString') geometry.coordinates = geometry.coordinates.map((position) => moveXY(position, delta));
   else if (geometry.type === 'MultiLineString') {
-    geometry.coordinates = geometry.coordinates.map((line) => line.map(move));
+    geometry.coordinates = geometry.coordinates.map((line) => line.map((position) => moveXY(position, delta)));
   } else if (geometry.type === 'Polygon') {
-    geometry.coordinates = geometry.coordinates.map((ring) => ring.map(move));
+    geometry.coordinates = geometry.coordinates.map((ring) => ring.map((position) => moveXY(position, delta)));
   } else {
-    geometry.coordinates = geometry.coordinates.map((polygon) => polygon.map((ring) => ring.map(move)));
+    geometry.coordinates = geometry.coordinates.map((polygon) => polygon.map((ring) => ring.map((position) => moveXY(position, delta))));
   }
-  if (Array.isArray(next.properties?.center)) next.properties.center = move(next.properties.center as Position);
+  if (Array.isArray(next.properties?.center)) next.properties.center = moveXY(next.properties.center as Position, delta);
   return next;
 }
 
@@ -207,8 +222,9 @@ export function moveHandle(feature: Feature, handle: DrawHandle, position: Posit
   const mode = featureMode(next);
   const path = handle.coordPath ?? [handle.index];
   if (mode === 'point') {
-    if (next.geometry.type === 'MultiPoint') next.geometry.coordinates[path[0]] = [...position];
-    else if (next.geometry.type === 'Point') next.geometry.coordinates = [...position];
+    if (next.geometry.type === 'MultiPoint') {
+      next.geometry.coordinates[path[0]] = withXY(next.geometry.coordinates[path[0]], position);
+    } else if (next.geometry.type === 'Point') next.geometry.coordinates = withXY(next.geometry.coordinates, position);
     return next;
   }
   if (mode === 'circle') {
@@ -227,8 +243,12 @@ export function moveHandle(feature: Feature, handle: DrawHandle, position: Posit
     return next;
   }
   if (mode === 'line') {
-    if (next.geometry.type === 'MultiLineString') next.geometry.coordinates[path[0]][path[1]] = [...position];
-    else if (next.geometry.type === 'LineString') next.geometry.coordinates[handle.index] = [...position];
+    if (next.geometry.type === 'MultiLineString') {
+      const line = next.geometry.coordinates[path[0]];
+      line[path[1]] = withXY(line[path[1]], position);
+    } else if (next.geometry.type === 'LineString') {
+      next.geometry.coordinates[handle.index] = withXY(next.geometry.coordinates[handle.index], position);
+    }
     return next;
   }
   if (next.geometry.type === 'MultiPolygon') {
@@ -305,7 +325,7 @@ export function midpoint(start: Position, end: Position): Position {
 }
 
 export function featureAnchor(feature: Feature): Position {
-  if (feature.geometry.type === 'Point') return [...feature.geometry.coordinates];
+  if (feature.geometry.type === 'Point') return toPosition(feature.geometry.coordinates);
   if (feature.geometry.type === 'MultiPoint') {
     const points = feature.geometry.coordinates;
     return points.reduce<Position>((sum, position) => [
@@ -314,11 +334,11 @@ export function featureAnchor(feature: Feature): Position {
     ], [0, 0]);
   }
   if (feature.geometry.type === 'LineString') {
-    return [...feature.geometry.coordinates[feature.geometry.coordinates.length - 1]];
+    return toPosition(feature.geometry.coordinates[feature.geometry.coordinates.length - 1]);
   }
   if (feature.geometry.type === 'MultiLineString') {
     const line = feature.geometry.coordinates[feature.geometry.coordinates.length - 1];
-    return [...line[line.length - 1]];
+    return toPosition(line[line.length - 1]);
   }
   const polygons = feature.geometry.type === 'Polygon' ? [feature.geometry.coordinates] : feature.geometry.coordinates;
   const vertices = polygons.flatMap((polygon) => polygon[0].slice(0, -1));

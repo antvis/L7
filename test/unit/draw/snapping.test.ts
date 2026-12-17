@@ -148,4 +148,29 @@ describe('draw snapping', () => {
     expect(backtracked[0]).toBeLessThan(-10);
     expect(snapAngleToDegree([10, 1], [0, 0], 0)).toEqual([10, 1]);
   });
+
+  it('projects only XY when point and line coordinates contain z', () => {
+    const projected: Position[] = [];
+    const projectXY = (position: Position): Position => {
+      projected.push(position);
+      return position;
+    };
+    const point: Feature = {
+      type: 'Feature', geometry: { type: 'Point', coordinates: [0, 0, 100] },
+    };
+    const line3d: Feature = {
+      type: 'Feature', geometry: { type: 'LineString', coordinates: [[0, 0, 10], [10, 0, 20]] },
+    };
+
+    expect(findSnapPosition([0.2, 0.2], [0.2, 0.2], {
+      features: [point], project: projectXY, toCoordinate: true, toLine: true,
+      coordinateTolerance: 1, lineTolerance: 1,
+    })).toEqual([0, 0]);
+    expect(findSnapPosition([4, 0.2], [4, 0.2], {
+      features: [line3d], project: projectXY, toCoordinate: false, toLine: true,
+      coordinateTolerance: 0, lineTolerance: 1,
+    })).toEqual([4, 0]);
+    expect(projected.length).toBeGreaterThan(0);
+    expect(projected.every((position) => position.length === 2)).toBe(true);
+  });
 });
