@@ -1,5 +1,5 @@
 import type { AnalysisSpec } from '../types';
-import { metersBetween, result } from '../utils';
+import { metersBetween, result, xyz } from '../utils';
 
 /**
  * Measure the great-circle distance between two positions in meters.
@@ -12,10 +12,12 @@ import { metersBetween, result } from '../utils';
  * });
  */
 export function distance({ from, to }: Extract<AnalysisSpec, { type: 'distance' }>) {
-  const distance = metersBetween(from, to);
+  const start = xyz(from);
+  const end = xyz(to);
+  const distance = metersBetween(start, end);
   const line = {
     type: 'Feature' as const,
-    geometry: { type: 'LineString' as const, coordinates: [from, to] },
+    geometry: { type: 'LineString' as const, coordinates: [start, end] },
     properties: { distance },
   };
 
