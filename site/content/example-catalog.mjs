@@ -1047,6 +1047,95 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'draw-basic', category: 'component', size: [800, 480], background: '#e8f1f3',
+    topic: { zh: '地图绘制', en: 'Map drawing' },
+    data: { sources: [['OpenFreeMap', 'https://openfreemap.org/']] },
+    copy: {
+      zh: ['交互绘制与编辑', '绘制点、线、面、矩形和圆，编辑图形与节点，并查看距离、面积和 GeoJSON 状态。'],
+      en: ['Interactive drawing and editing', 'Draw points, lines, polygons, rectangles and circles, edit features and vertices, and inspect measurements and GeoJSON state.'],
+    },
+  },
+  {
+    id: 'draw-point', category: 'component', size: [800, 480], background: '#e8f1f3',
+    topic: { zh: '地图绘制', en: 'Map drawing' },
+    copy: {
+      zh: ['点绘制', '连续添加和移动点图形，查看普通与选中状态。'],
+      en: ['Point drawing', 'Add and move point features with normal and selected styles.'],
+    },
+  },
+  {
+    id: 'draw-line', category: 'component', size: [800, 480], background: '#e8f1f3',
+    topic: { zh: '地图绘制', en: 'Map drawing' },
+    copy: {
+      zh: ['线与距离测量', '绘制折线并查看分段距离和总长度。'],
+      en: ['Lines and distance', 'Draw a line and inspect segment distances and total length.'],
+    },
+  },
+  {
+    id: 'draw-polygon', category: 'component', size: [800, 480], background: '#e8f1f3',
+    topic: { zh: '地图绘制', en: 'Map drawing' },
+    copy: {
+      zh: ['面、面积与校验', '绘制多边形，显示面积并在完成时校验节点。'],
+      en: ['Polygons, area, and validation', 'Draw polygons, display area, and validate vertices on completion.'],
+    },
+  },
+  {
+    id: 'draw-shapes', category: 'component', size: [800, 480], background: '#e8f1f3',
+    topic: { zh: '地图绘制', en: 'Map drawing' },
+    copy: {
+      zh: ['矩形与圆', '通过点击或拖拽创建矩形和圆，并调整角点、圆心和半径。'],
+      en: ['Rectangles and circles', 'Create rectangles and circles by clicking or dragging, then edit corners, centers, and radii.'],
+    },
+  },
+  {
+    id: 'draw-editing', category: 'component', size: [800, 480], background: '#e8f1f3',
+    topic: { zh: '地图绘制', en: 'Map drawing' },
+    copy: {
+      zh: ['图形与节点编辑', '拖拽图形和节点，通过中点插点或右键删点；支持 Shift 多选、框选和触屏。'],
+      en: ['Feature and vertex editing', 'Drag features and vertices, insert or delete vertices, with Shift multi-select, box selection, and touch.'],
+    },
+  },
+  {
+    id: 'draw-multi', category: 'component', size: [800, 480], background: '#e8f1f3',
+    topic: { zh: '地图绘制', en: 'Map drawing' },
+    copy: {
+      zh: ['Multi 数据导入与编辑', '导入 MultiPoint、MultiLineString 和 MultiPolygon，整体拖拽或编辑任意 part 的节点。'],
+      en: ['Multi import and editing', 'Import MultiPoint, MultiLineString, and MultiPolygon, then drag whole features or edit any part.'],
+    },
+  },
+  {
+    id: 'draw-snapping', category: 'component', size: [800, 480], background: '#e8f1f3',
+    topic: { zh: '地图绘制', en: 'Map drawing' },
+    copy: {
+      zh: ['高级吸附', '吸附节点、边和中点，按角度约束新增节点，并显示参考点和参考线。'],
+      en: ['Advanced snapping', 'Snap to vertices, segments, and midpoints, constrain angles, and display snap guides.'],
+    },
+  },
+  {
+    id: 'draw-history', category: 'component', size: [800, 480], background: '#e8f1f3',
+    topic: { zh: '地图绘制', en: 'Map drawing' },
+    copy: {
+      zh: ['撤销、重做与快捷键', '使用工具栏或键盘快捷键恢复绘制历史。'],
+      en: ['Undo, redo, and shortcuts', 'Restore drawing history with toolbar buttons or keyboard shortcuts.'],
+    },
+  },
+  {
+    id: 'draw-style', category: 'component', size: [800, 480], background: '#0f172a',
+    topic: { zh: '地图绘制', en: 'Map drawing' },
+    copy: {
+      zh: ['自定义绘制主题', '动态配置 SVG 图标、图形、节点、提示和测量文字样式。'],
+      en: ['Custom drawing theme', 'Configure SVG icons, geometry, handles, helper content, and measurement styles.'],
+    },
+  },
+  {
+    id: 'draw-programmatic', category: 'component', size: [800, 480], background: '#e8f1f3',
+    topic: { zh: '地图绘制', en: 'Map drawing' },
+    copy: {
+      zh: ['编程式绘制与导出', '隐藏工具栏，通过 API 添加坐标、完成绘制、撤销并导出 GeoJSON。'],
+      en: ['Programmatic drawing and export', 'Hide the toolbar and use the API to append coordinates, finish, undo, and export GeoJSON.'],
+    },
+  },
+  {
     id: 'map-export-png', category: 'component', size: [800, 480], background: '#e6eff6',
     requiresAMap: true,
     topic: { zh: '地图工具', en: 'Map tools' },

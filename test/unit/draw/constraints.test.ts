@@ -1,0 +1,181 @@
+import { describe, expect, it } from 'vitest';
+import { createFeature, hasSelfIntersection, validateFeatureConstraints } from '../../../src/draw/utils';
+import type { Feature } from '../../../src/source';
+
+function feature(geometry: Feature['geometry']): Feature {
+  return { type: 'Feature', geometry };
+}
+
+const boundary = feature({
+  type: 'Polygon',
+  coordinates: [[
+    [0, 0], [10, 0], [10, 10], [0, 10], [0, 0],
+  ], [
+    [4, 4], [6, 4], [6, 6], [4, 6], [4, 4],
+  ]],
+});
+
+describe('draw constraints', () => {
+  it('detects self-intersecting lines and polygons without rejecting adjacent segments', () => {
+    const crossingLine = feature({ type: 'LineString', coordinates: [[0, 0], [2, 2], [0, 2], [2, 0]] });
+    const crossingPolygon = feature({
+      type: 'Polygon', coordinates: [[[0, 0], [2, 2], [0, 2], [2, 0], [0, 0]]],
+    });
+    const rectangle = createFeature('rectangle', [[0, 0], [2, 2]]);
+    expect(hasSelfIntersection(crossingLine)).toBe(true);
+    expect(hasSelfIntersection(crossingPolygon)).toBe(true);
+    expect(hasSelfIntersection(rectangle)).toBe(false);
+    expect(validateFeatureConstraints(crossingLine, { allowSelfIntersection: false })).toBe('图形不能自相交');
+  });
+
+  it('checks intersections across parts and rings while allowing shared endpoints', () => {
+    const crossingParts = feature({
+      type: 'MultiLineString',
+      coordinates: [[[0, 0], [2, 2]], [[0, 2], [2, 0]]],
+    });
+    const sharedEndpoint = feature({
+      type: 'MultiLineString',
+      coordinates: [[[0, 0], [1, 1]], [[1, 1], [2, 0]]],
+    });
+    const overlappingParts = feature({
+      type: 'MultiLineString',
+      coordinates: [[[0, 0], [2, 0]], [[1, 0], [3, 0]]],
+    });
+    const crossingHole = feature({
+      type: 'Polygon',
+      coordinates: [
+        [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]],
+        [[2, -1], [3, -1], [3, 2], [2, 2], [2, -1]],
+      ],
+    });
+    expect(hasSelfIntersection(crossingParts)).toBe(true);
+    expect(hasSelfIntersection(sharedEndpoint)).toBe(false);
+    expect(hasSelfIntersection(overlappingParts)).toBe(true);
+    expect(hasSelfIntersection(crossingHole)).toBe(true);
+    expect(hasSelfIntersection(boundary)).toBe(false);
+  });
+
+  it('rejects contained and overlapping MultiPolygon parts but allows point contact', () => {
+    const containedParts = feature({
+      type: 'MultiPolygon',
+      coordinates: [
+        [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]],
+        [[[2, 2], [3, 2], [3, 3], [2, 3], [2, 2]]],
+      ],
+    });
+    const touchingParts = feature({
+      type: 'MultiPolygon',
+      coordinates: [
+        [[[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]]],
+        [[[2, 2], [4, 2], [4, 4], [2, 4], [2, 2]]],
+      ],
+    });
+    expect(hasSelfIntersection(containedParts)).toBe(true);
+    expect(validateFeatureConstraints(containedParts, { allowSelfIntersection: false })).toBe('图形不能自相交');
+    expect(hasSelfIntersection(touchingParts)).toBe(false);
+  });
+
+  it('validates length, area and circle radius limits', () => {
+    const line = createFeature('line', [[0, 0], [1, 0]]);
+    const polygon = createFeature('rectangle', [[0, 0], [1, 1]]);
+    const circle = createFeature('circle', [[0, 0], [0, 1]]);
+    expect(validateFeatureConstraints(line, { minLength: 1, maxLength: 1_000_000 })).toBeUndefined();
+    expect(validateFeatureConstraints(line, { minLength: 1_000_000 })).toContain('长度不能小于');
+    expect(validateFeatureConstraints(line, { maxLength: 1 })).toContain('长度不能大于');
+    expect(validateFeatureConstraints(polygon, { minArea: 1 })).toBeUndefined();
+    expect(validateFeatureConstraints(polygon, { minArea: 1e12 })).toContain('面积不能小于');
+    expect(validateFeatureConstraints(polygon, { maxArea: 1 })).toContain('面积不能大于');
+    expect(validateFeatureConstraints(circle, { minRadius: 1, maxRadius: 1_000_000 })).toBeUndefined();
+    expect(validateFeatureConstraints(circle, { minRadius: 1_000_000 })).toContain('半径不能小于');
+    expect(validateFeatureConstraints(circle, { maxRadius: 1 })).toContain('半径不能大于');
+  });
+
+  it('requires all coordinates and segments to stay inside the container and outside holes', () => {
+    const inside = feature({ type: 'Point', coordinates: [2, 2] });
+    const inHole = feature({ type: 'Point', coordinates: [5, 5] });
+    const outside = feature({ type: 'Point', coordinates: [12, 2] });
+    const crossingHole = feature({ type: 'LineString', coordinates: [[2, 5], [8, 5]] });
+    expect(validateFeatureConstraints(inside, { containWithin: boundary })).toBeUndefined();
+    expect(validateFeatureConstraints(inHole, { containWithin: boundary })).toBe('图形必须位于指定范围内');
+    expect(validateFeatureConstraints(outside, { containWithin: boundary })).toBe('图形必须位于指定范围内');
+    expect(validateFeatureConstraints(crossingHole, { containWithin: boundary })).toBe('图形必须位于指定范围内');
+  });
+
+  it('allows boundary contact but rejects segments passing through holes at vertices', () => {
+    const outerBoundary = feature({ type: 'LineString', coordinates: [[0, 2], [0, 8]] });
+    const holeBoundary = feature({ type: 'LineString', coordinates: [[4, 4], [6, 4]] });
+    const outerBoundaryPoint = feature({ type: 'Point', coordinates: [0, 5] });
+    const holeBoundaryPoint = feature({ type: 'Point', coordinates: [4, 5] });
+    const tangentToHole = feature({ type: 'LineString', coordinates: [[2, 2], [4, 4], [2, 6]] });
+    const throughHoleVertices = feature({ type: 'LineString', coordinates: [[2, 2], [8, 8]] });
+    for (const valid of [outerBoundary, holeBoundary, outerBoundaryPoint, holeBoundaryPoint, tangentToHole]) {
+      expect(validateFeatureConstraints(valid, { containWithin: boundary })).toBeUndefined();
+    }
+    expect(validateFeatureConstraints(throughHoleVertices, { containWithin: boundary })).toBe('图形必须位于指定范围内');
+  });
+
+  it('prevents polygon interiors from covering container holes', () => {
+    const coveringHole = feature({
+      type: 'Polygon',
+      coordinates: [[[2, 2], [8, 2], [8, 8], [2, 8], [2, 2]]],
+    });
+    const excludingHole = feature({
+      type: 'Polygon',
+      coordinates: [
+        [[2, 2], [8, 2], [8, 8], [2, 8], [2, 2]],
+        [[4, 4], [6, 4], [6, 6], [4, 6], [4, 4]],
+      ],
+    });
+    expect(validateFeatureConstraints(coveringHole, { containWithin: boundary })).toBe('图形必须位于指定范围内');
+    expect(validateFeatureConstraints(excludingHole, { containWithin: boundary })).toBeUndefined();
+  });
+
+  it('rejects intersections with configured features', () => {
+    const crossing = feature({ type: 'LineString', coordinates: [[-1, 2], [2, 2]] });
+    const disjoint = feature({ type: 'LineString', coordinates: [[-2, -2], [-1, -1]] });
+    expect(validateFeatureConstraints(crossing, { preventIntersectionWith: [boundary] })).toBe('图形不能与指定图形相交');
+    expect(validateFeatureConstraints(disjoint, {
+      preventIntersectionWith: { type: 'FeatureCollection', features: [boundary] },
+    })).toBeUndefined();
+  });
+
+  it('detects symmetric containment, point contact and boundary contact', () => {
+    const large = feature({
+      type: 'Polygon',
+      coordinates: [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]],
+    });
+    const small = feature({
+      type: 'Polygon',
+      coordinates: [[[2, 2], [3, 2], [3, 3], [2, 3], [2, 2]]],
+    });
+    const line = feature({ type: 'LineString', coordinates: [[0, 0], [2, 0]] });
+    const pointOnLine = feature({ type: 'Point', coordinates: [1, 0] });
+    const samePoint = feature({ type: 'Point', coordinates: [0, 0] });
+    const points = feature({ type: 'MultiPoint', coordinates: [[5, 5], [1, 0]] });
+    const touchingPolygon = feature({
+      type: 'Polygon',
+      coordinates: [[[10, 2], [12, 2], [12, 4], [10, 4], [10, 2]]],
+    });
+    const lineInHole = feature({ type: 'LineString', coordinates: [[4.5, 4.5], [5.5, 5.5]] });
+    expect(validateFeatureConstraints(large, { preventIntersectionWith: [small] })).toBe('图形不能与指定图形相交');
+    expect(validateFeatureConstraints(small, { preventIntersectionWith: [large] })).toBe('图形不能与指定图形相交');
+    expect(validateFeatureConstraints(pointOnLine, { preventIntersectionWith: [line] })).toBe('图形不能与指定图形相交');
+    expect(validateFeatureConstraints(line, { preventIntersectionWith: [pointOnLine] })).toBe('图形不能与指定图形相交');
+    expect(validateFeatureConstraints(samePoint, { preventIntersectionWith: [line] })).toBe('图形不能与指定图形相交');
+    expect(validateFeatureConstraints(points, { preventIntersectionWith: [line] })).toBe('图形不能与指定图形相交');
+    expect(validateFeatureConstraints(large, { preventIntersectionWith: [touchingPolygon] })).toBe('图形不能与指定图形相交');
+    expect(validateFeatureConstraints(lineInHole, { preventIntersectionWith: [boundary] })).toBeUndefined();
+  });
+
+  it('supports MultiPolygon areas, containers and intersection targets', () => {
+    const multiPolygon = feature({
+      type: 'MultiPolygon',
+      coordinates: [[[[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]]]],
+    });
+    const inside = feature({ type: 'Point', coordinates: [1, 1] });
+    expect(validateFeatureConstraints(multiPolygon, { minArea: 1 })).toBeUndefined();
+    expect(validateFeatureConstraints(multiPolygon, { maxArea: 1 })).toContain('面积不能大于');
+    expect(validateFeatureConstraints(inside, { containWithin: multiPolygon })).toBeUndefined();
+    expect(validateFeatureConstraints(inside, { preventIntersectionWith: [multiPolygon] })).toBe('图形不能与指定图形相交');
+  });
+});

@@ -99,7 +99,7 @@
     },
     {
       "path": "dist/l7.min.js",
-      "limit": "300 Kb",
+      "limit": "320 Kb",
       "gzip": true
     }
   ],
