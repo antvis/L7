@@ -21,12 +21,8 @@ function xy(position: unknown): Position {
 }
 
 export function xyz(position: unknown): [number, number] | [number, number, number] {
-  if (!Array.isArray(position) || position.length < 2) {
-    throw new Error('[l7/analysis] Position must have at least two finite numbers');
-  }
-  const x = finite(position[0]);
-  const y = finite(position[1]);
-  return position.length < 3 ? [x, y] : [x, y, finite(position[2])];
+  const pair = xy(position);
+  return (position as unknown[]).length < 3 ? pair : [pair[0], pair[1], finite((position as unknown[])[2])];
 }
 
 export function geometryOf(geometry: Exclude<Geometry, { type: 'MultiPoint' }>): AnalysisFeature['geometry'] {
