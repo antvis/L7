@@ -1,0 +1,21 @@
+site/content/example-catalog.mjs
+  s_a7cac55bbdebc0::t_ac164169ef3b2f 751,760,769,778,787,796,805,814
+site/content/examples.mjs
+  s_a7cac55bbdebc0::t_1fc0bb870a6301 132,145,158,171,188,202,219
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "6ca0232139e853e51557460a23612b5d119ddad7",
+  "prompts": {},
+  "sessions": {
+    "s_a7cac55bbdebc0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2651a-278f-71d0-b034-229f2a0f37fe",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  }
+}
