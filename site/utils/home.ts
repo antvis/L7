@@ -22,16 +22,19 @@ const archLabels = {
     engineSub: '地理空间可视化引擎',
     map: 'Map',
     mapSub: '视图与相机',
-    mapItems: 'none · cartesian · globe · 底图工厂',
+    mapItems: 'none · globe 等 4 种',
     layers: 'Layers',
     layersSub: '图层',
-    layersItems: '点 · 线 · 面 · 热力图 · 地形 · 轨迹',
+    layersItems: '点 · 线 · 面 等 20+ 种',
     components: 'Components',
     componentsSub: '组件',
-    componentsItems: '弹窗 · 图例 · 缩放 · 比例尺',
+    componentsItems: '弹窗 · 图例 · 缩放',
     data: 'Data',
     dataSub: '数据源',
-    dataItems: 'GeoJSON · MVT · COG · glTF · 点云',
+    dataItems: 'GeoJSON 等 10+ 种',
+    analysis: 'Analysis',
+    analysisSub: '空间分析',
+    analysisItems: '缓冲区 · 聚类 等 20+ 种',
     toRender: 'WebGL 2 渲染',
     render: 'luma.gl',
     renderSub: 'WebGL 2 渲染引擎',
@@ -47,16 +50,19 @@ const archLabels = {
     engineSub: 'Geospatial visualization engine',
     map: 'Map',
     mapSub: 'Views and camera',
-    mapItems: 'none · cartesian · globe · basemap factory',
+    mapItems: 'none · globe · 4 total',
     layers: 'Layers',
     layersSub: 'Layers',
-    layersItems: 'Point · line · polygon · heatmap · terrain · trips',
+    layersItems: 'Point · line · 20+ types',
     components: 'Components',
     componentsSub: 'Components',
-    componentsItems: 'Popup · legend · zoom · scale bar',
+    componentsItems: 'Popup · legend · zoom',
     data: 'Data',
     dataSub: 'Data sources',
-    dataItems: 'GeoJSON · MVT · COG · glTF · point clouds',
+    dataItems: 'GeoJSON · 10+ formats',
+    analysis: 'Analysis',
+    analysisSub: 'Spatial analysis',
+    analysisItems: 'Buffer · 20+ ops',
     toRender: 'WebGL 2 rendering',
     render: 'luma.gl',
     renderSub: 'WebGL 2 rendering engine',
@@ -75,7 +81,7 @@ function architectureSvg(locale: Locale): string {
   const text = (x: number, y: number, content: string, attrs = '') =>
     `<text x="${x}" y="${y}" ${attrs}>${content}</text>`;
   const module = (x: number, title: string, sub: string, items: string) =>
-    `<g>${box(x, 192, 190, 158, 'fill="var(--background)" stroke="var(--border)" stroke-width="1"')}${text(x + 95, 226, title, 'text-anchor="middle" fill="var(--text)" font-size="17" font-weight="600"')}${text(x + 95, 250, sub, 'text-anchor="middle" fill="var(--muted)" font-size="13"')}${text(x + 95, 284, items, 'text-anchor="middle" fill="var(--muted)" font-size="12.5"')}</g>`;
+    `<g>${box(x, 192, 152, 158, 'fill="var(--background)" stroke="var(--border)" stroke-width="1"')}${text(x + 76, 226, title, 'text-anchor="middle" fill="var(--text)" font-size="16" font-weight="600"')}${text(x + 76, 250, sub, 'text-anchor="middle" fill="var(--muted)" font-size="12.5"')}${text(x + 76, 284, items, 'text-anchor="middle" fill="var(--muted)" font-size="12"')}</g>`;
   return `<svg viewBox="0 0 1000 640" role="img" aria-label="${t.engine} ${t.engineSub}" font-family="var(--font-body)">
     ${box(160, 16, 680, 76, 'fill="var(--surface-raised)" stroke="var(--border)" stroke-width="1"')}
     ${text(180, 44, t.app, 'fill="var(--text)" font-size="16" font-weight="600"')}
@@ -85,10 +91,11 @@ function architectureSvg(locale: Locale): string {
     ${box(80, 134, 840, 244, 'fill="rgba(198, 221, 213, 0.06)" stroke="#4d8a76" stroke-width="1.5"')}
     ${text(104, 172, t.engine, 'fill="var(--text)" font-size="20" font-weight="600"')}
     ${text(196, 172, t.engineSub, 'fill="var(--muted)" font-size="13.5"')}
-    ${module(96, t.map, t.mapSub, t.mapItems)}
-    ${module(302, t.layers, t.layersSub, t.layersItems)}
-    ${module(508, t.components, t.componentsSub, t.componentsItems)}
-    ${module(714, t.data, t.dataSub, t.dataItems)}
+    ${module(100, t.map, t.mapSub, t.mapItems)}
+    ${module(262, t.layers, t.layersSub, t.layersItems)}
+    ${module(424, t.components, t.componentsSub, t.componentsItems)}
+    ${module(586, t.data, t.dataSub, t.dataItems)}
+    ${module(748, t.analysis, t.analysisSub, t.analysisItems)}
     ${arrow(378, 416)}
     ${text(494, 402, t.toRender, 'fill="var(--muted)" font-size="12.5"')}
     ${box(160, 420, 680, 64, 'fill="var(--surface-raised)" stroke="var(--border)" stroke-width="1"')}
@@ -97,8 +104,8 @@ function architectureSvg(locale: Locale): string {
     ${box(160, 536, 680, 76, 'fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5 5"')}
     ${text(180, 564, t.basemap, 'fill="var(--text)" font-size="16" font-weight="600"')}
     ${text(500, 592, t.basemapChips, 'text-anchor="middle" fill="var(--muted)" font-size="13.5"')}
-    <path d="M 920 256 H 952 V 574 H 928" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" />
-    <path d="M 934 568 L 922 574 L 934 580" fill="none" stroke="var(--muted)" stroke-width="1.5" />
+    <path d="M 920 256 H 952 V 574 H 848" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5" />
+    <path d="M 856 568 L 846 574 L 856 580" fill="none" stroke="var(--muted)" stroke-width="1.5" />
     <path d="M 926 250 L 920 256 L 926 262" fill="none" stroke="var(--muted)" stroke-width="1.5" />
     <text transform="rotate(-90 966 415)" x="966" y="415" text-anchor="middle" fill="var(--muted)" font-size="12.5">${t.sync}</text>
   </svg>`;
