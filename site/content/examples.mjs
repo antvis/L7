@@ -317,20 +317,20 @@ export const exampleCatalog = [
     id: 'point-major-airports', category: 'scene', size: [800, 500], background: '#101e30',
     requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: { sources: [naturalEarth], files: ['https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr'] },
+    data: { sources: [['OurAirports', 'https://ourairports.com/data/']], files: ['https://mdn.alipayobjects.com/afts/file/xL-oTb-sazcAAAAAQ7AAAAgAetugAQFr/original'] },
     copy: {
-      zh: ['欧洲机场分布', '按 Natural Earth 的制图等级标出欧洲代表性机场，点击查看名称和代码。'],
-      en: ['European airports', 'Compare selected airports by Natural Earth map scale rank. Select a marker for its name and code.'],
+      zh: ['中国机场分布', '用大小和颜色区分中国的主要机场和区域机场，点击查看名称和代码。'],
+      en: ['Airports in China', 'Compare major and regional airports across China by marker size and color. Select a marker for its name and code.'],
     },
   },
   {
     id: 'line-rivers', category: 'scene', size: [800, 500], background: '#102828',
     requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: { sources: [naturalEarth], files: ['https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr'] },
+    data: { sources: [naturalEarth], files: ['https://mdn.alipayobjects.com/afts/file/O31NSq5YmjgAAAAAb1AAAAgAetugAQFr/original'] },
     copy: {
-      zh: ['欧洲主要河流', '沿真实河道查看多瑙河、莱茵河等主要河流，点击线段查看河名。'],
-      en: ['Major rivers of Europe', 'Follow the Danube, Rhine and other rivers along mapped waterways. Select a line for its name.'],
+      zh: ['中国及周边河网', '按 Natural Earth 制图等级显示中国及周边河网，突出主要河道，点击线段查看河名。'],
+      en: ['Rivers in and around China', 'Explore the river network in and around China styled by Natural Earth scale rank. Select a line for its name.'],
     },
   },
   {
@@ -339,11 +339,11 @@ export const exampleCatalog = [
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: {
       sources: [naturalEarth],
-      files: ['https://mdn.alipayobjects.com/afts/file/TdqSTKNXaZgAAAAARnAAAAgAetugAQFr'],
+      files: ['https://mdn.alipayobjects.com/afts/file/MNgzTbrZhDsAAAAAQ0AAAAgAetugAQFr/original'],
     },
     copy: {
-      zh: ['北美五大湖', '用多边形描绘五大湖的水面范围和岸线，点击湖面查看名称。'],
-      en: ['North American Great Lakes', 'Compare the five lakes by their mapped shorelines. Select a lake for its name.'],
+      zh: ['青藏高原湖泊', '用多边形描绘青藏高原湖泊的水面范围和岸线，点击湖面查看名称。'],
+      en: ['Lakes of the Tibetan Plateau', 'Explore the shorelines of Qinghai Lake, Nam Co, Siling Co and nearby lakes. Select a lake for its name.'],
     },
   },
   ...additionalExamples,

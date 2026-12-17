@@ -1,34 +1,20 @@
 import { Map } from '@antv/l7';
 
-const rivers = await fetch('https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
-const names = ['Danube', 'Rhine', 'Rhône', 'Seine', 'Loire', 'Elbe', 'Vistula', 'Po', 'Ebro', 'Tajo'];
-// Split the long jumps between disconnected paths in this dataset.
-const features = rivers.features.filter(({ properties }) => names.includes(properties.name)).map((feature) => {
-  const paths = [];
-  for (const coordinates of feature.geometry.coordinates) {
-    let start = 0;
-    for (let index = 1; index < coordinates.length; index++) {
-      const [lng, lat] = coordinates[index];
-      const [previousLng, previousLat] = coordinates[index - 1];
-      if (Math.hypot(lng - previousLng, lat - previousLat) <= 1) continue;
-      paths.push(coordinates.slice(start, index));
-      start = index;
-    }
-    paths.push(coordinates.slice(start));
-  }
-  return {
-    ...feature,
-    geometry: { ...feature.geometry, coordinates: paths.filter((path) => path.length >= 2) },
-  };
-});
-const data = { type: 'FeatureCollection', features };
+const bounds = [[73, 18], [135, 54]];
+const data = await fetch('https://mdn.alipayobjects.com/afts/file/O31NSq5YmjgAAAAAb1AAAAgAetugAQFr/original').then((response) => response.json());
+
+const isChinese = document.documentElement.lang === 'zh-CN';
+const chineseNames = {
+  Yangtze: '长江', 'Chang Jiang': '长江', Huang: '黄河', 'Heilong Jiang': '黑龙江',
+  Xi: '西江', Lancang: '澜沧江', Yarlung: '雅鲁藏布江',
+};
 
 const container = document.getElementById('map');
 const map = new Map({
   container,
   map: (container) =>
     new window.AMap.Map(container, {
-      center: [10, 46],
+      center: [104, 36],
       viewMode: '2D',
       zooms: [3, 20],
       showOversea: true,
@@ -36,7 +22,7 @@ const map = new Map({
     }),
 });
 await map.ready;
-map.fitBounds([[-11, 37], [31, 55]], { padding: 24 });
+map.fitBounds(bounds, { padding: 24 });
 
 await map.addComponent({
   id: 'river-details', type: 'popup', coordinates: [0, 0], content: '', visible: false, offsetY: -10,
@@ -45,29 +31,34 @@ await map.addLayer({
   id: 'rivers',
   type: 'line',
   data,
-  stroke: ({ properties }) => properties.name === 'Danube' ? '#f4c77b' : '#80dcd3',
-  strokeWidth: ({ properties }) => properties.name === 'Danube' ? 3.5 : 2.6,
+  stroke: ({ properties }) => properties.rank <= 2 ? '#f4c77b' : properties.rank <= 5 ? '#80dcd3' : '#519b9c',
+  strokeWidth: ({ properties }) => properties.rank <= 2 ? 2.8 : properties.rank <= 5 ? 1.8 : 0.9,
   onClick: ({ x, y, properties }) => {
     const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);
     if (coordinates) void map.updateComponent('river-details', {
-      coordinates, content: properties.name, visible: true,
+      coordinates,
+      content: (isChinese ? chineseNames[properties.name] ?? properties.name : properties.name)
+        || (isChinese ? '未命名河流' : 'Unnamed river'),
+      visible: true,
     });
   },
 });
 
 const labels = [
-  ['Danube', [19.1, 45.1]],
-  ['Rhine', [6.1, 51.6]],
-  ['Loire', [0.4, 46.7]],
-  ['Vistula', [20.0, 52.7]],
+  ['Yangtze', [114.3, 30.6]],
+  ['Huang', [109.9, 38]],
+  ['Heilong Jiang', [127.4, 49.8]],
+  ['Xi', [110.6, 23.6]],
+  ['Yarlung', [91.8, 29.35]],
 ];
 await map.addLayer({
   id: 'river-labels',
   type: 'text',
+  pickable: false,
   data: {
     type: 'FeatureCollection',
     features: labels.map(([name, coordinates]) => ({
-      type: 'Feature', properties: { name }, geometry: { type: 'Point', coordinates },
+      type: 'Feature', properties: { name: isChinese ? chineseNames[name] : name }, geometry: { type: 'Point', coordinates },
     })),
   },
   text: { field: 'name' },
