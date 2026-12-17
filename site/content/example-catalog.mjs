@@ -748,7 +748,7 @@ export const additionalExamples = [
   {
     id: 'column-building-heights', category: 'layer', size: [800, 480], background: '#14283f',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['纽约建筑高度柱图', '在楼宇中心绘制高度柱，比较曼哈顿天际线。'],
       en: ['NYC building height columns', 'Compare the Manhattan skyline using columns at building centers.'],
@@ -757,7 +757,7 @@ export const additionalExamples = [
   {
     id: 'column-earthquake-depth', category: 'layer', size: [800, 480], background: '#111728',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['阿拉斯加地震深度柱', '柱高表示震源深度，颜色表示震级。'],
       en: ['Alaska earthquake depth columns', 'Use column height for focal depth and color for magnitude.'],
@@ -766,7 +766,7 @@ export const additionalExamples = [
   {
     id: 'polygon-extruded-buildings', category: 'layer', size: [800, 480], background: '#15263b',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['曼哈顿建筑挤出', '按真实楼高将建筑轮廓挤出。'],
       en: ['Extruded Manhattan buildings', 'Extrude building footprints by their recorded heights.'],
@@ -775,7 +775,7 @@ export const additionalExamples = [
   {
     id: 'polygon-extrusion-toggle', category: 'layer', size: [800, 480], background: '#221b29',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['建筑平面与立体切换', '使用同一套建筑轮廓，在平面填色和高度挤出间切换。'],
       en: ['Flat and extruded footprints', 'Switch the same building footprints between flat fills and height extrusion.'],
@@ -784,7 +784,7 @@ export const additionalExamples = [
   {
     id: 'terrain-elevation-scale', category: 'layer', size: [800, 480], background: '#152a34',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['地形高程倍率', '在自然高程和夸张高程间切换，观察山脊形态。'],
       en: ['Terrain elevation scale', 'Switch between natural and exaggerated elevation to study ridgelines.'],
@@ -793,7 +793,7 @@ export const additionalExamples = [
   {
     id: 'model-airport-aircraft', category: 'layer', size: [760, 680], background: '#13293f',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['机场上的飞机模型', '按米制比例把波音 747 模型锚定到旧金山国际机场。'],
       en: ['Aircraft model at an airport', 'Anchor a Boeing 747 model scaled in meters at San Francisco International Airport.'],
@@ -802,7 +802,7 @@ export const additionalExamples = [
   {
     id: 'model-rotation', category: 'layer', size: [740, 640], background: '#192735',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['调整三维模型方位', '用地图按钮更改模型方位，查看同一模型的不同角度。'],
       en: ['Rotate a 3D model', 'Change a model’s heading with map buttons to see it from different angles.'],
@@ -811,7 +811,7 @@ export const additionalExamples = [
   {
     id: 'point-cloud-lod', category: 'layer', size: [800, 480], background: '#19172e',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['按距离调节点云细节', '开启分块 LOD，用按钮对比不同观察距离。'],
       en: ['Point cloud level of detail', 'Enable chunk-based level of detail and compare near and far views.'],
