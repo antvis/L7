@@ -413,6 +413,48 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'raster-night-lights', category: 'data', size: [800, 480], background: '#050a18',
+    topic: { zh: '栅格数据', en: 'Raster data' },
+    data: {
+      sources: [
+        ['Harvard Dataverse · Global NPP-VIIRS-like nighttime lights', 'https://doi.org/10.7910/DVN/YGIVCD'],
+      ],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/night-lights-2024.tif'],
+    },
+    copy: {
+      zh: ['2024 全球夜光 GeoTIFF', '把 2024 年夜光影像转成带地理参考的 GeoTIFF，用 COG 图层叠加在暗色底图上，城市灯光一目了然。'],
+      en: ['2024 global night lights GeoTIFF', 'Georeferenced GeoTIFF of the 2024 nighttime lights, drawn by the COG layer over a dark basemap.'],
+    },
+  },
+  {
+    id: 'raster-population', category: 'data', size: [800, 480], background: '#0d1420',
+    topic: { zh: '栅格数据', en: 'Raster data' },
+    data: {
+      sources: [
+        ['WorldPop · China 2020 population', 'https://www.worldpop.org/'],
+      ],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/china-pop-2020-2km.tif'],
+    },
+    copy: {
+      zh: ['中国人口密度栅格', 'WorldPop 2020 年中国 1 公里人口栅格（重采样到 2 公里），按人口密度着色，点击读取格点人数。'],
+      en: ['China population raster', 'WorldPop 2020 China 1 km population grid (resampled to 2 km), shaded by density. Click to read the cell value.'],
+    },
+  },
+  {
+    id: 'raster-temperature', category: 'data', size: [800, 480], background: '#101826',
+    topic: { zh: '栅格数据', en: 'Raster data' },
+    data: {
+      sources: [
+        ['NOAA GFS 0.25°', 'https://registry.opendata.aws/noaa-gfs-bdp-pds/'],
+      ],
+      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/gfs-t2m-20261216-12z.tif'],
+    },
+    copy: {
+      zh: ['GFS 0.25° 气温格点', 'GFS 2026-12-16 12Z 轮次的全球 2 米气温（0.25° 网格，单位 °C），点击地图读取最近格点温度。'],
+      en: ['GFS 0.25° temperature grid', 'Global 2 m temperature from the GFS 2026-12-16 12Z cycle (0.25° grid, °C). Click the map to read the nearest cell.'],
+    },
+  },
+  {
     id: 'raster-ndvi', category: 'data', size: [800, 480], background: '#182623',
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     requiresAMap: true,
