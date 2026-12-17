@@ -130,6 +130,7 @@ export function drawTerrainModel(
   referenceElevation = 0,
   lighting = 1,
   tile?: { origin: [number, number]; matrix?: number[] },
+  depthWrite?: boolean,
 ): void {
   (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
     ...projectionUniforms(viewport),
@@ -141,5 +142,7 @@ export function drawTerrainModel(
     u_color: color,
     u_has_image: hasImage ? 1 : 0,
   };
-  model.draw(renderPass);
+  model.draw(renderPass, depthWrite === undefined ? undefined : {
+    pipelineParameters: { depthWriteEnabled: depthWrite },
+  });
 }

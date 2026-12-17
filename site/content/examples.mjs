@@ -129,7 +129,7 @@ export const exampleCatalog = [
   },
   {
     id: 'terrain-relief-texture', category: 'scene', size: [800, 500], background: '#14252d',
-    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     attribution: 'Mapzen Terrain Tiles · 星图地球 © <a href="https://www.geovisearth.com/" target="_blank" rel="noopener">Geovis</a>',
     data: { sources: [
       ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
@@ -142,7 +142,7 @@ export const exampleCatalog = [
   },
   {
     id: 'globe-to-city', category: 'scene', size: [800, 500], background: '#101926',
-    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    topic: { zh: '地球', en: 'Globe' },
     attribution: 'Mapzen Terrain Tiles · © <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网 shipxy</a>',
     data: { sources: [
       ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
@@ -155,7 +155,7 @@ export const exampleCatalog = [
   },
   {
     id: 'hangzhou-terrain-route', category: 'scene', size: [800, 500], background: '#14251e',
-    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     attribution: 'Mapzen Terrain Tiles · © <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网 shipxy</a>',
     data: { sources: [
       ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
@@ -168,7 +168,7 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-night-lights-flights', category: 'scene', size: [920, 570], background: '#070a16',
-    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    topic: { zh: '地球', en: 'Globe' },
     attribution: 'Night lights: Harvard Dataverse · Routes © OpenFlights (ODbL) · Airports: OurAirports',
     data: {
       sources: [
@@ -185,7 +185,7 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-neon-globe', category: 'scene', size: [920, 731], background: '#020409',
-    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    topic: { zh: '地球', en: 'Globe' },
     attribution: 'Night lights: Harvard Dataverse · Imagery: Esri, Maxar, Earthstar Geographics, GIS User Community · Cities: GeoNames (CC BY 4.0) · Borders: Standard Map Service',
     data: { sources: [
       ['Harvard Dataverse · Global NPP-VIIRS-like nighttime lights', 'https://doi.org/10.7910/DVN/YGIVCD'],
@@ -199,7 +199,7 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-night-lights-population', category: 'scene', size: [920, 570], background: '#070a16',
-    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    topic: { zh: '地球', en: 'Globe' },
     attribution: 'Imagery: Esri, Maxar, Earthstar Geographics, GIS User Community · Population: GeoNames (CC BY 4.0)',
     data: {
       sources: [
@@ -216,7 +216,7 @@ export const exampleCatalog = [
   {
     id: 'model-animated-ant', category: 'scene', size: [800, 500], background: '#eef2f8',
     requiresAMap: true,
-    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     data: {
       sources: [
         ['Data notes', 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/README.md'],
@@ -246,17 +246,35 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-nyc-taxi-glow', category: 'scene', size: [800, 500], background: '#0a1020',
-    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: {
       sources: [
         ['deck.gl Trips example data', 'https://github.com/visgl/deck.gl-data/tree/master/examples/trips'],
       ],
-      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/nyc-trips.geojson'],
+      files: ['https://cdn.jsdelivr.net/gh/visgl/deck.gl-data@f530d039269d28b5570113946f809e29d31a8242/examples/trips/trips-v7.json'],
     },
     copy: {
-      zh: ['纽约出租车轨迹光点图', '沿 300 条出租车轨迹插值生成 10 万个光点，叠加显示曼哈顿及周边的行车路径。'],
-      en: ['New York taxi trails', 'Draw 100,000 points interpolated along 300 taxi trajectories to reveal travel patterns in and around Manhattan.'],
+      zh: ['纽约出租车轨迹光点图', '在 MapLibre 底图上用 10 万个光点勾勒行车网络，叠加 996 条原始出租车轨迹及同路线的错时回放，共 10,000 条。'],
+      en: ['New York taxi trails', 'Draw a network of 100,000 route points on a MapLibre basemap and animate 10,000 tracks using 996 original taxi trips and staggered replays of the same routes.'],
+    },
+  },
+  {
+    id: 'scene-nyc-taxi-buildings', category: 'scene', size: [800, 500], background: '#0a1020',
+    topic: { zh: '3D 场景', en: '3D scenes' },
+    data: {
+      sources: [
+        ['deck.gl Trips example data', 'https://github.com/visgl/deck.gl-data/tree/master/examples/trips'],
+        ['OpenFreeMap building tiles', 'https://openfreemap.org/'],
+        ['Overture Maps building footprints for the zoomed-out view', 'https://docs.overturemaps.org/guides/buildings/'],
+      ],
+      files: [
+        'https://cdn.jsdelivr.net/gh/visgl/deck.gl-data@f530d039269d28b5570113946f809e29d31a8242/examples/trips/trips-v7.json',
+        'https://mdn.alipayobjects.com/afts/file/1cEsQbgo4WIAAAAAgDAAAAgAetugAQFr',
+      ],
+    },
+    copy: {
+      zh: ['纽约出租车与 3D 楼群', '随地图加载纽约和新泽西两岸的 3D 楼宇，在城市路网上播放 10,000 条出租车轨迹，包含 996 条原始轨迹和同路线的错时回放。'],
+      en: ['NYC taxi trails and 3D buildings', 'Load 3D building tiles across New York and the New Jersey waterfront and animate 10,000 taxi tracks through the streets using 996 original trips and staggered replays.'],
     },
   },
   {

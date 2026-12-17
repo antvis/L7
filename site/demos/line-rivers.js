@@ -3,7 +3,25 @@ import { Map as MapLibreMap } from 'maplibre-gl';
 
 const rivers = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/rivers.geojson').then((response) => response.json());
 const names = ['Danube', 'Rhine', 'Rhône', 'Seine', 'Loire', 'Elbe', 'Vistula', 'Po', 'Ebro', 'Tajo'];
-const features = rivers.features.filter(({ properties }) => names.includes(properties.name));
+// Split the long jumps between disconnected paths in this dataset.
+const features = rivers.features.filter(({ properties }) => names.includes(properties.name)).map((feature) => {
+  const paths = [];
+  for (const coordinates of feature.geometry.coordinates) {
+    let start = 0;
+    for (let index = 1; index < coordinates.length; index++) {
+      const [lng, lat] = coordinates[index];
+      const [previousLng, previousLat] = coordinates[index - 1];
+      if (Math.hypot(lng - previousLng, lat - previousLat) <= 1) continue;
+      paths.push(coordinates.slice(start, index));
+      start = index;
+    }
+    paths.push(coordinates.slice(start));
+  }
+  return {
+    ...feature,
+    geometry: { ...feature.geometry, coordinates: paths.filter((path) => path.length >= 2) },
+  };
+});
 const data = { type: 'FeatureCollection', features };
 
 const container = document.getElementById('map');

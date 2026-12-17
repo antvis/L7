@@ -15,6 +15,7 @@ const map = new Map({
     new window.AMap.Map(container, {
       center: [105, 33],
       zoom: 4,
+      showOversea: true,
       mapStyle: 'amap://styles/dark',
     }),
 });

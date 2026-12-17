@@ -1,5 +1,7 @@
 // @ts-check
 
+const openFreeMapAttribution = '<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>';
+
 /** @type {import('./examples.mjs').Example[]} */
 export const additionalExamples = [
   {
@@ -337,19 +339,21 @@ export const additionalExamples = [
   {
     id: 'mvt-source-layers', category: 'data', size: [800, 480], background: '#101e30',
     requiresAMap: true,
+    attribution: openFreeMapAttribution,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
-      zh: ['MVT 子图层', '从同一个矢量瓦片选择河流与湖泊两个子图层。'],
-      en: ['Select MVT source layers', 'Read the rivers and lakes source layers from a single vector tile.'],
+      zh: ['MVT 子图层', '从同一个矢量瓦片选取水道和水域子图层，展示河流和湖泊。'],
+      en: ['Select MVT source layers', 'Select the waterway and water source layers to display rivers and lakes.'],
     },
   },
   {
     id: 'mvt-point-features', category: 'data', size: [800, 480], background: '#111728',
     requiresAMap: true,
+    attribution: openFreeMapAttribution,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
-      zh: ['MVT 点要素', '读取 Natural Earth 矢量瓦片中的城市点并分配颜色。'],
-      en: ['Points from vector tiles', 'Read Natural Earth city points from a vector tile and color them.'],
+      zh: ['MVT 点要素', '读取 OpenFreeMap 矢量瓦片中的城市点并分配颜色。'],
+      en: ['Points from vector tiles', 'Read OpenFreeMap city points from vector tiles and color them.'],
     },
   },
   {
@@ -783,7 +787,7 @@ export const additionalExamples = [
   {
     id: 'column-building-heights', category: 'layer', size: [800, 480], background: '#14283f',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['纽约建筑高度柱图', '在楼宇中心绘制高度柱，比较曼哈顿天际线。'],
       en: ['NYC building height columns', 'Compare the Manhattan skyline using columns at building centers.'],
@@ -792,7 +796,7 @@ export const additionalExamples = [
   {
     id: 'column-earthquake-depth', category: 'layer', size: [800, 480], background: '#111728',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['阿拉斯加地震深度柱', '柱高表示震源深度，颜色表示震级。'],
       en: ['Alaska earthquake depth columns', 'Use column height for focal depth and color for magnitude.'],
@@ -801,7 +805,7 @@ export const additionalExamples = [
   {
     id: 'polygon-extruded-buildings', category: 'layer', size: [800, 480], background: '#15263b',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['曼哈顿建筑挤出', '按真实楼高将建筑轮廓挤出。'],
       en: ['Extruded Manhattan buildings', 'Extrude building footprints by their recorded heights.'],
@@ -810,7 +814,7 @@ export const additionalExamples = [
   {
     id: 'polygon-extrusion-toggle', category: 'layer', size: [800, 480], background: '#221b29',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['建筑平面与立体切换', '使用同一套建筑轮廓，在平面填色和高度挤出间切换。'],
       en: ['Flat and extruded footprints', 'Switch the same building footprints between flat fills and height extrusion.'],
@@ -819,7 +823,7 @@ export const additionalExamples = [
   {
     id: 'terrain-elevation-scale', category: 'layer', size: [800, 480], background: '#152a34',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['地形高程倍率', '在自然高程和夸张高程间切换，观察山脊形态。'],
       en: ['Terrain elevation scale', 'Switch between natural and exaggerated elevation to study ridgelines.'],
@@ -828,7 +832,7 @@ export const additionalExamples = [
   {
     id: 'model-airport-aircraft', category: 'layer', size: [760, 680], background: '#13293f',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['机场上的飞机模型', '按米制比例把波音 747 模型锚定到旧金山国际机场。'],
       en: ['Aircraft model at an airport', 'Anchor a Boeing 747 model scaled in meters at San Francisco International Airport.'],
@@ -837,7 +841,7 @@ export const additionalExamples = [
   {
     id: 'model-rotation', category: 'layer', size: [740, 640], background: '#192735',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['调整三维模型方位', '用地图按钮更改模型方位，查看同一模型的不同角度。'],
       en: ['Rotate a 3D model', 'Change a model’s heading with map buttons to see it from different angles.'],
@@ -846,7 +850,7 @@ export const additionalExamples = [
   {
     id: 'point-cloud-lod', category: 'layer', size: [800, 480], background: '#19172e',
     requiresAMap: true,
-    topic: { zh: '地形与三维', en: 'Terrain and 3D' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
       zh: ['按距离调节点云细节', '开启分块 LOD，用按钮对比不同观察距离。'],
       en: ['Point cloud level of detail', 'Enable chunk-based level of detail and compare near and far views.'],
@@ -873,6 +877,7 @@ export const additionalExamples = [
   {
     id: 'mvt-hydrography-style', category: 'layer', size: [800, 480], background: '#102828',
     requiresAMap: true,
+    attribution: openFreeMapAttribution,
     topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
     copy: {
       zh: ['矢量瓦片水系样式', '分别为矢量瓦片中的河流和湖泊设置线宽与填充。'],
@@ -882,10 +887,11 @@ export const additionalExamples = [
   {
     id: 'mvt-city-picking', category: 'layer', size: [800, 480], background: '#111728',
     requiresAMap: true,
+    attribution: openFreeMapAttribution,
     topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
     copy: {
-      zh: ['拾取矢量瓦片城市', '点击瓦片中的城市点查看源属性。'],
-      en: ['Pick cities in vector tiles', 'Click a city in the vector tile to read its source properties.'],
+      zh: ['拾取矢量瓦片城市', '悬停城市点查看名称，点击选中，再点一次取消选择。'],
+      en: ['Pick cities in vector tiles', 'Hover a city to see its name. Click to select it, then click again to clear the selection.'],
     },
   },
   {
@@ -899,11 +905,10 @@ export const additionalExamples = [
   },
   {
     id: 'trips-taxi-replay', category: 'layer', size: [780, 480], background: '#111728',
-    requiresAMap: true,
     topic: { zh: '动画', en: 'Animation' },
     copy: {
-      zh: ['纽约出租车回放', '用逐点时间戳回放样本出租车轨迹，并按运营方着色。'],
-      en: ['NYC taxi playback', 'Replay timestamped NYC taxi paths and color them by vendor.'],
+      zh: ['纽约出租车回放', '在 MapLibre 夜间底图上播放 10,000 条出租车轨迹，包含 996 条原始轨迹及同路线的错时回放。暖色和冷色尾迹区分运营方。'],
+      en: ['NYC taxi playback', 'Replay 10,000 taxi tracks on a dark MapLibre basemap using 996 original trips and staggered replays of the same routes. Warm and cool trails distinguish vendors.'],
     },
   },
   {
@@ -1010,8 +1015,8 @@ export const additionalExamples = [
     requiresAMap: true,
     topic: { zh: '拾取与更新', en: 'Picking and updates' },
     copy: {
-      zh: ['手动拾取湖泊', '双击水面，通过 map.pick 查询湖泊名称。'],
-      en: ['Pick a lake manually', 'Double-click the water and query the lake name with map.pick.'],
+      zh: ['手动拾取湖泊', '浏览全球 3,000 个湖泊，双击水面，通过 map.pick 查询湖泊名称。'],
+      en: ['Pick a lake manually', 'Explore 3,000 lakes worldwide. Double-click the water to look up a lake with map.pick.'],
     },
   },
   {

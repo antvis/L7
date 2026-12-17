@@ -1381,7 +1381,9 @@ describe.sequential('rendered pixels', () => {
 
       gate = new Promise<void>((resolve) => { releaseTiles = resolve; });
       await map.evaluate((map) => map.setZoom(3));
-      await expect.poll(centerColor).toEqual([18, 183, 18]);
+      // The prefetched coarse level is already loaded, so the zoom-out keeps
+      // closer cached terrain instead of falling back to the global overview.
+      await expect.poll(centerColor).toEqual([183, 82, 23]);
       await map.evaluate((map) => map.setZoom(12));
       await expect.poll(centerColor).toEqual([183, 82, 23]);
       releaseTiles();
