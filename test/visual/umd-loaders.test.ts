@@ -45,6 +45,43 @@ describe('standalone UMD loaders', () => {
     if (outDir) await rm(outDir, { force: true, recursive: true });
   });
 
+  test('converts GeoJSON without unsafe-eval in the UMD bundle', async () => {
+    const page = await runtime.browser.newPage();
+    const url = `${runtime.baseUrl}/geojson-csp`;
+    await page.route(`${url}/l7.min.js`, (route) => route.fulfill({
+      contentType: 'text/javascript',
+      path: join(outDir, 'l7.min.js'),
+    }));
+    await page.route(`${url}/`, (route) => route.fulfill({
+      contentType: 'text/html',
+      headers: { 'Content-Security-Policy': "script-src 'self'" },
+      body: '<script src="./l7.min.js"></script><script src="./probe.js"></script>',
+    }));
+    // Run the conversion in a page script. page.evaluate can bypass the document's CSP.
+    await page.route(`${url}/probe.js`, (route) => route.fulfill({
+      contentType: 'text/javascript',
+      body: `
+        const table = L7.tableFromGeoJSON({
+          type: 'FeatureCollection',
+          features: [{
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: [0, 0] },
+            properties: { name: 'example' },
+          }],
+        });
+        document.title = String(table.arrow.numRows);
+      `,
+    }));
+
+    try {
+      await page.goto(`${url}/`);
+      expect((await page.pageErrors()).map((error) => error.message)).toEqual([]);
+      expect(await page.title()).toBe('1');
+    } finally {
+      await page.close();
+    }
+  });
+
   test('loads file data through separate classic scripts', async () => {
     const page = runtime.page;
     const url = `${runtime.baseUrl}/umd-loaders`;
