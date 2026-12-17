@@ -267,14 +267,20 @@ See the [Tianditu example](/examples/tianditu-vector/).
 
 **Minimal example**
 
-Load the AMap JS API with your browser key so `window.AMap` is available.
+Load the AMap JS API with the official [`@amap/amap-jsapi-loader`](https://www.npmjs.com/package/@amap/amap-jsapi-loader) package.
 
 ```javascript
 import { Map } from '@antv/l7';
+import AMapLoader from '@amap/amap-jsapi-loader';
+
+// Keys applied after 2021-12-02 also need a security code. See AMap's docs.
+window._AMapSecurityConfig = { securityJsCode: 'YOUR_SECURITY_CODE' };
+
+const AMap = await AMapLoader.load({ key: 'YOUR_AMAP_KEY', version: '2.0' });
 
 const map = new Map({
   container: 'map',
-  map: (container) => new window.AMap.Map(container, {
+  map: (container) => new AMap.Map(container, {
     center: [120.148, 30.249], zoom: 12, viewMode: '3D',
   }),
 });
@@ -291,7 +297,7 @@ await map.ready;
 | `zoom` | `number` | - | Initial SDK zoom. L7 zoom is SDK zoom minus `1`. |
 | `viewMode` | `'2D' \| '3D'` | - | Use `3D` for tilted views. |
 
-If the SDK loads on demand, return its map from an `async` factory. See the [AMap example](/examples/amap-basic/).
+If the SDK is already loaded by other means, `window.AMap` works the same way. See the [AMap example](/examples/amap-basic/).
 
 ## Baidu Maps
 

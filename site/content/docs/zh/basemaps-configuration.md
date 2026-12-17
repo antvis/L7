@@ -267,14 +267,20 @@ await map.ready;
 
 **最简案例**
 
-先用自己的浏览器 Key 加载高德地图 JS API，使 `window.AMap` 可用。
+使用官方的 [`@amap/amap-jsapi-loader`](https://www.npmjs.com/package/@amap/amap-jsapi-loader) 包加载高德地图 JS API。
 
 ```javascript
 import { Map } from '@antv/l7';
+import AMapLoader from '@amap/amap-jsapi-loader';
+
+// 2021-12-02 之后申请的 Key 还需配置安全密钥，见高德官方文档。
+window._AMapSecurityConfig = { securityJsCode: '你的安全密钥' };
+
+const AMap = await AMapLoader.load({ key: '你的Key', version: '2.0' });
 
 const map = new Map({
   container: 'map',
-  map: (container) => new window.AMap.Map(container, {
+  map: (container) => new AMap.Map(container, {
     center: [120.148, 30.249], zoom: 12, viewMode: '3D',
   }),
 });
@@ -291,7 +297,7 @@ await map.ready;
 | `zoom` | `number` | - | SDK 的初始缩放级别。L7 缩放级别比 SDK 小 `1`。 |
 | `viewMode` | `'2D' \| '3D'` | - | 需要倾斜视角时使用 `3D`。 |
 
-SDK 按需加载时，在 `async` 工厂内等待 SDK，再返回地图实例。参见[高德地图示例](/examples/amap-basic/)。
+SDK 已通过其他方式加载时，直接使用 `window.AMap` 也可以。参见[高德地图示例](/examples/amap-basic/)。
 
 ## 百度地图
 
