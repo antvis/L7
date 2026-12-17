@@ -10,6 +10,9 @@ import { renderSeo } from './seo.mjs';
 const posts = [{
   id: 'v3', slug: 'l7-3-0-preview', date: '2026-12-11', example: 'scene-china-migration-glow',
   caption: { zh: '在高德底图上绘制的城市迁徙弧线', en: 'City migration arcs drawn over an AMap basemap' },
+}, {
+  id: 'compliant-maps', slug: 'china-compliant-maps', date: '2026-12-18', example: 'tianditu-vector',
+  caption: { zh: '用天地图底图与官方省界数据绘制的合规地图', en: 'A compliant map built on a Tianditu basemap with official province boundaries' },
 }];
 const languages = { zh: 'zh-CN', en: 'en' };
 const blogIntro = { zh: '版本动态、设计思考和地图案例。', en: 'Release updates, design notes, and map stories.' };
@@ -57,7 +60,7 @@ function renderPage(locale, post, articles, highlighter) {
       </header>
       <figure class="blog-cover">
         <img src="${cover(post)}" alt="${escapeHtml(post.caption[locale])}" width="800" height="500">
-        <figcaption><a href="${exampleHref(post)}">${locale === 'zh' ? '查看示例：城市迁徙弧线图' : 'Explore the example: City migration arcs'} <span aria-hidden="true">&nearr;</span></a></figcaption>
+        <figcaption><a href="${exampleHref(post)}">${locale === 'zh' ? '查看示例：' : 'Explore the example: '}${escapeHtml(post.caption[locale])} <span aria-hidden="true">&nearr;</span></a></figcaption>
       </figure>
       <div class="docs-prose">${markdown.parse(post.body)}</div>
     </article>` : `<h1>${blogTitle}</h1>
