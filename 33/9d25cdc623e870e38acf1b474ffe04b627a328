@@ -1,0 +1,112 @@
+site/demos/pick-manual.js
+  s_69df91ea5a4fd1::t_7738cb5de9353b 3-11,13-49,60-61,65,70-82
+  s_69df91ea5a4fd1::t_e6c918f49b0749 2
+src/analysis/ops/distance.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 2,15-17,20
+src/layer/utils/terrain-model.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 133,145-147
+site/content/example-catalog.mjs
+  s_69df91ea5a4fd1::t_7738cb5de9353b 3-4,342,345-346,352,355-356,790,799,808,817,826,835,844,853,880,890,893-894,910-911,1018-1019
+src/layer/utils/terrain-tile.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 114-128,140-144,146-147
+test/unit/layer/utils/trips-picking.test.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 42-68
+test/visual/pixels.test.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 1384-1386
+src/layer/terrain-tile/terrain-tile-layer.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 17,50,112,120-122,144,174-175,199,220-225
+site/demos/raster-night-lights.js
+  s_69df91ea5a4fd1::t_3c5e1564ae0439 15
+src/analysis/utils/data.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 4-20,23-25,33,35-38,40-43,47-49,53-54,69,73-82,85,88,96
+site/content/examples.mjs
+  s_69df91ea5a4fd1::t_7738cb5de9353b 132,145,158,171,188,202,219,254-273,276-277
+site/demos/mvt-city-picking.js
+  s_69df91ea5a4fd1::t_7738cb5de9353b 3,7-8,12-16,24-26,29-31
+  s_69df91ea5a4fd1::t_3c5e1564ae0439 10
+site/demos/scene-west-lake-watercolor.js
+  s_69df91ea5a4fd1::t_7738cb5de9353b 37-38,57,69
+src/analysis/utils/index.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 1
+src/layer/utils/mvt.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 23,32-34
+test/unit/analysis/utils/data.test.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 1,78-141
+site/demos/scene-nyc-taxi-glow.js
+  s_69df91ea5a4fd1::t_7738cb5de9353b 4-9,36-61,65,68-70,73-93,95-125
+site/demos/camera-globe-cities.js
+  s_69df91ea5a4fd1::t_3c5e1564ae0439 23,49
+  s_69df91ea5a4fd1::t_7738cb5de9353b 54,57-63
+site/demos/mvt-point-features.js
+  s_69df91ea5a4fd1::t_7738cb5de9353b 6-12,16,22-24
+src/layer/utils/trips-picking.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 1,4-13,21-24,26-28,30-58,62,69-70,74
+src/layer/trips/trips-layer.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 26,56,63-92,97-111,116-119,127-128
+site/content/docs/en/layers-configuration.md
+  s_69df91ea5a4fd1::t_7738cb5de9353b 609
+site/demos/mvt-source-layers.js
+  s_69df91ea5a4fd1::t_7738cb5de9353b 10-14,18,24-26
+  s_69df91ea5a4fd1::t_3c5e1564ae0439 8
+test/unit/layer/utils/terrain-tile.test.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 27,30-32,34-35
+package.json
+  s_69df91ea5a4fd1::t_7738cb5de9353b 52-59,109-116
+  s_69df91ea5a4fd1::t_04ab0ea2360b3e 117
+src/layer/utils/shader.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 1-2,18-20,37-54,70,77,95,104-107,122-136,144,146-147
+src/layer/mvt/mvt-layer.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 36-37,203-209
+src/layer/factory.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 374
+site/demos/mvt-hydrography-style.js
+  s_69df91ea5a4fd1::t_7738cb5de9353b 3,10-14,22-24
+  s_69df91ea5a4fd1::t_3c5e1564ae0439 8
+site/demos/raster-population.js
+  s_69df91ea5a4fd1::t_3c5e1564ae0439 18
+test/unit/basemap/gaode.test.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 6,126-144
+  s_69df91ea5a4fd1::t_5de26d1195d538 145-146
+test/unit/layer/trips/trips-layer.test.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 83-140
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 277-336
+site/content/docs/zh/layers-configuration.md
+  s_69df91ea5a4fd1::t_7738cb5de9353b 609
+test/unit/layer/terrain-tile/terrain-tile-layer.test.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 3,8-9,16-20,108-152,206-328
+  s_69df91ea5a4fd1::t_253c5c04067075 329
+site/demos/scene-nyc-taxi-buildings.js
+  s_69df91ea5a4fd1::t_7738cb5de9353b 1-163
+site/demos/raster-temperature.js
+  s_69df91ea5a4fd1::t_3c5e1564ae0439 17
+site/demos/line-rivers.js
+  s_69df91ea5a4fd1::t_7738cb5de9353b 6-24
+site/demos/trips-taxi-replay.js
+  s_69df91ea5a4fd1::t_7738cb5de9353b 1,11-16,18-35,39-70,72-76,79-80,83-86,88-98
+test/unit/fixtures/utils/mvt-tile.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 3-7,17,21-31,42
+test/unit/layer/utils/mvt.test.ts
+  s_69df91ea5a4fd1::t_7738cb5de9353b 27-36,44-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "339d25cdc623e870e38acf1b474ffe04b627a328",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3c5e1564ae0439": 94,
+    "t_7738cb5de9353b": 94,
+    "t_f188151fe48f0d": 93
+  }
+}
