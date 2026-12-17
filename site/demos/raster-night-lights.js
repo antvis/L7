@@ -1,6 +1,5 @@
 import { Map } from '@antv/l7';
 import '@antv/l7/loaders/cog';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // 2024 global NPP-VIIRS-like nighttime lights (Harvard Dataverse, CC0),
 // converted from the hosted PNG into a georeferenced RGB GeoTIFF.
@@ -10,14 +9,10 @@ import { Map as MapLibreMap } from 'maplibre-gl';
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [105, 30],
-      zoom: 2.4,
-      renderWorldCopies: false,
-      minZoom: 1,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/dark',
+      zoom: 3,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 

@@ -414,6 +414,7 @@ export const additionalExamples = [
   },
   {
     id: 'raster-night-lights', category: 'data', size: [800, 480], background: '#050a18',
+    requiresAMap: true,
     topic: { zh: '栅格数据', en: 'Raster data' },
     data: {
       sources: [
@@ -428,6 +429,7 @@ export const additionalExamples = [
   },
   {
     id: 'raster-population', category: 'data', size: [800, 480], background: '#0d1420',
+    requiresAMap: true,
     topic: { zh: '栅格数据', en: 'Raster data' },
     data: {
       sources: [
@@ -442,6 +444,7 @@ export const additionalExamples = [
   },
   {
     id: 'raster-temperature', category: 'data', size: [800, 480], background: '#101826',
+    requiresAMap: true,
     topic: { zh: '栅格数据', en: 'Raster data' },
     data: {
       sources: [

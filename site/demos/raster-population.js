@@ -1,11 +1,10 @@
 import { Map } from '@antv/l7';
 import '@antv/l7/loaders/cog';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // WorldPop China 2020 population (CC BY 4.0), 1 km grid downsampled to 2 km.
-// The COG layer's band analysis maps cell values through a domain; the
-// grayscale result is tinted by the dark basemap underneath. Click to read
-// the population value of the nearest cell.
+// The COG layer's band analysis maps cell values through a glow colorRamp
+// over the dark AMap basemap. Click to read the population value of the
+// nearest cell.
 
 const map = new Map({
   container: 'map',
@@ -13,14 +12,10 @@ const map = new Map({
     if (event.coordinate) showPixel(event.coordinate);
   },
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [105, 33],
-      zoom: 3.6,
-      renderWorldCopies: false,
-      minZoom: 2,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/dark',
+      zoom: 4,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 

@@ -1,6 +1,5 @@
 import { Map } from '@antv/l7';
 import '@antv/l7/loaders/cog';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // GFS 0.25° global 2 m temperature, analysis cycle 2026-12-16 12Z
 // (NOAA/NCEP, public domain). The GRIB2 message was converted into a
@@ -12,14 +11,10 @@ const map = new Map({
     if (event.coordinate) showPixel(event.coordinate);
   },
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [105, 33],
-      zoom: 3.2,
-      renderWorldCopies: false,
-      minZoom: 2,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/dark',
+      zoom: 4,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 
