@@ -49,9 +49,14 @@
       }
     },
     "./analysis": {
-      "types": "./dist/analysis/index.d.ts",
-      "import": "./dist/analysis/index.js",
-      "require": "./dist/analysis/index.cjs"
+      "import": {
+        "types": "./dist/analysis/index.d.ts",
+        "default": "./dist/analysis/index.js"
+      },
+      "require": {
+        "types": "./dist/analysis/index.d.cts",
+        "default": "./dist/analysis/index.cjs"
+      }
     },
     "./loaders/point-cloud": {
       "import": {
@@ -100,6 +105,15 @@
     {
       "path": "dist/l7.min.js",
       "limit": "300 Kb",
+      "gzip": true
+    },
+    {
+      "path": "dist/l7-analysis.min.js",
+      "limit": "420 Kb"
+    },
+    {
+      "path": "dist/l7-analysis.min.js",
+      "limit": "110 Kb",
       "gzip": true
     }
   ],
