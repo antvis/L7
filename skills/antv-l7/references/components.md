@@ -1,47 +1,31 @@
-# Map components
+# Components
 
-Use a unique component `id` and `await map.addComponent` with `type: 'control'`, `'scale'`, or `'popup'`. Look up the instance with `map.getComponent(id)`. Call `await map.updateComponent(id, patch)` to change its options in place, or `map.removeComponent(id)` to remove it. [Component API](https://l7.antv.vision/api/components/)
+Use `await map.addComponent({ id, type, ...options })` with one of `control`, `popup`, or `scale`. Use `getComponent(id)` to look it up, `await map.updateComponent(id, patch)` to update the same instance, and `map.removeComponent(id)` to remove it.
 
-## Add controls and a scale bar
+- A `control` accepts a flat button array or nested groups, for example `buttons: ['zoom-in', 'zoom-out', 'reset-view']`. A custom button uses `{ id, label, icon, onClick }`.
+- A `scale` can use `unit: 'metric'` or `'imperial'`. In a `cartesian` view, set `metersPerUnit` on the view to show real distances.
+- A `popup` requires `coordinates` and `content`. A string is plain text; use an `HTMLElement` for DOM content. Closing a popup hides it; set `visible: true` to reopen it.
+- Render a legend as application HTML, not an L7 component. Reuse the categories or breaks and colors from the layer's style mapping.
 
-The control `buttons` can be a flat array or nested arrays of button groups. A custom button takes `id`, `label`, `icon`, and `onClick({ map, event })`. The scale `unit` supports `metric` and `imperial`, and `maxWidth` limits its length in CSS pixels.
+## Open a popup on click
 
-```javascript
+With `map`, `center`, and the `places` layer from [Map](map.md) and [Layers](layers.md), create one hidden popup and update it at the clicked map coordinate.
+
+```typescript
 await map.addComponent({
-  id: 'navigation',
-  type: 'control',
-  position: 'top-right',
-  buttons: [['zoom-in', 'zoom-out'], ['reset-view']],
-});
-
-await map.addComponent({
-  id: 'distance',
-  type: 'scale',
-  position: 'bottom-left',
-  unit: 'metric',
-});
-```
-
-Use `offsetX` and `offsetY` to move a component right or down in CSS pixels. Positions like `left-top` and `right-top` arrange controls or scales vertically. In a `simple` view, the scale treats one planar unit as one meter.
-
-## Show a popup for a picked point
-
-Create one hidden popup and update it as selections change. Use the quick start's `map`, `coordinates`, and inline `places` collection to find the original point by `featureIndex`.
-
-```javascript
-await map.addComponent({
-  id: 'details', type: 'popup', coordinates, content: '', visible: false,
+  id: 'details', type: 'popup', coordinates: center, content: '', visible: false,
 });
 
 await map.updateLayer('places', {
-  onClick({ featureIndex, properties }) {
+  onClick({ coordinate, properties }) {
+    if (!coordinate) return;
     void map.updateComponent('details', {
-      coordinates: places.features[featureIndex].geometry.coordinates,
-      content: String(properties?.name ?? 'Unnamed place'),
+      coordinates: coordinate,
+      content: String(properties?.name ?? ''),
       visible: true,
     }).catch(console.error);
   },
 });
 ```
 
-Popup coordinates use `[longitude, latitude]` or planar `[x, y]`. Pass plain text or an `HTMLElement` as `content`. The close button hides the popup, so pass `visible: true` to reopen it. [Picking and feature indexes](styling-and-interaction.md#pick-features)
+Sources: [Component configuration](https://l7.antv.vision/documentation/components/configuration/index.md), [Map API](https://l7.antv.vision/documentation/map/index.md#map-methods-for-components).

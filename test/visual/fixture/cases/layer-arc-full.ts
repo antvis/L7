@@ -34,7 +34,7 @@ export function createCase(): VisualCase {
         strokeDasharray: [16, 9],
         strokeLinecap: 'square',
         strokeLinejoin: 'bevel',
-      } satisfies FullLayerConfig<'arc'>,
+      } satisfies FullLayerConfig<'arc', 'strokeAnimation' | 'elevationScale' | 'transitions'>,
     ],
   };
 }

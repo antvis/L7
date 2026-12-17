@@ -9,6 +9,7 @@ export function createCase(): VisualCase {
       {
         id: 'building-towers',
         type: 'column',
+        shape: 'square',
         visible: true,
         opacity: 0.87,
         zIndex: 6,
@@ -31,7 +32,7 @@ export function createCase(): VisualCase {
           field: 'group',
           scale: { type: 'ordinal', domain: [0, 1, 2], range: ['#d8844e', '#29998e', '#6161a5'] },
         },
-      } satisfies FullLayerConfig<'column'>,
+      } satisfies FullLayerConfig<'column', 'elevationScale' | 'transitions'>,
     ],
   };
 }

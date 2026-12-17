@@ -3,8 +3,9 @@
 L7 是 AntV 的 Web 地理空间可视化引擎。你可以用它在浏览器里标出地点、绘制路径和区域，也可以叠加卫星影像、地形和三维数据。
 
 - [**快速开始** 创建地图并绘制第一个点图层。](/documentation/quickstart/)
-- [**准备数据** 将带经纬度的表格整理为 GeoJSON。](/documentation/data/)
-- [**接入底图** 在 MapLibre、高德、天地图、百度、腾讯或 Google 地图上叠加业务数据。](/documentation/basemaps/providers/)
+- [**地图 Map** 初始化地图并控制相机。](/documentation/map/)
+- [**接入底图** 在 MapLibre、高德、天地图、百度、腾讯或 Google 地图上叠加业务数据。](/documentation/basemaps/)
+- [**准备数据** 将带经纬度的表格整理为 GeoJSON。](/documentation/data/geojson/)
 - [**选择图层** 查看支持的图层类型与对应的数据格式。](/documentation/layers/)
 
 ## 一张 L7 地图由什么组成
@@ -16,7 +17,7 @@ L7 是 AntV 的 Web 地理空间可视化引擎。你可以用它在浏览器里
 | 图层 | 读取一份数据，决定怎么画 | 用散点标出站点，用线展示线路，用填色区分行政区 |
 | 组件 | 在图层上提供操作入口或展示信息 | 缩放按钮、比例尺和点击点位后出现的弹窗 |
 
-以公交站点为例，先把经纬度和站名整理为 [GeoJSON](/documentation/data/)，再用 [点图层](/documentation/layers/vector/) 绘制站点。用户点击站点时，图层通过 [拾取回调](/documentation/advanced/picking/) 返回站名，交给 [弹窗](/documentation/components/) 显示。底图可以随后添加。
+以公交站点为例，先把经纬度和站名整理为 [GeoJSON](/documentation/data/geojson/)，再用[点图层](/documentation/layers/configuration/#point)绘制站点。用户点击站点时，图层通过[拾取回调](/documentation/advanced/picking/)返回站名，交给[弹窗](/documentation/components/configuration/#popup)显示。
 
 例如在已有地图上加载公交站点文件。
 
@@ -24,6 +25,15 @@ L7 是 AntV 的 Web 地理空间可视化引擎。你可以用它在浏览器里
 await map.addLayer({ id: 'bus-stops', type: 'point', data: '/bus-stops.geojson' });
 ```
 
-已有项目可以对照 [2.x 迁移指南](/documentation/migration/)，开发时可在 [API 参考](/api/)查询类型、方法和选项。
+已有项目可以对照 [2.x 迁移指南](/documentation/migration/)。
+
+## `version`
+
+`version: string` 是当前加载的 `@antv/l7` 版本。反馈可复现问题时，可一并提供此版本。
+
+```typescript
+import { version } from '@antv/l7';
+console.log(version);
+```
 
 > 这套文档对应 L7 3.0 的 `Map` 和配置式图层 API。

@@ -37,6 +37,7 @@ const tiandituAttribution = '© <a href="https://www.tianditu.gov.cn/" target="_
 export const exampleCatalog = [
   {
     id: 'scene-administrative-divisions', category: 'scene', size: [960, 596], background: '#f0eff7',
+    requiresAMap: true,
     attribution: tiandituAttribution,
     topic: { zh: '行政地图', en: 'Administrative maps' },
     data: { sources: [tiandituDistrictSource, tiandituDistrictFiles.province] },
@@ -47,6 +48,7 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-zhejiang-province', category: 'scene', size: [960, 639], background: '#f0eff7',
+    requiresAMap: true,
     attribution: tiandituAttribution,
     topic: { zh: '行政地图', en: 'Administrative maps' },
     data: { sources: [tiandituDistrictSource, tiandituDistrictFiles.city] },
@@ -57,6 +59,7 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-hangzhou-districts', category: 'scene', size: [960, 639], background: '#eef4f8',
+    requiresAMap: true,
     attribution: tiandituAttribution,
     topic: { zh: '行政地图', en: 'Administrative maps' },
     data: { sources: [tiandituDistrictSource, tiandituDistrictFiles.county] },
@@ -67,6 +70,7 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-xihu-district', category: 'scene', size: [960, 639], background: '#edf4f2',
+    requiresAMap: true,
     attribution: tiandituAttribution,
     topic: { zh: '行政地图', en: 'Administrative maps' },
     data: { sources: [tiandituDistrictSource, tiandituDistrictFiles.county] },
@@ -77,12 +81,12 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-us-states', category: 'scene', size: [800, 500], background: '#102234',
+    requiresAMap: true,
     topic: { zh: '行政地图', en: 'Administrative maps' },
     data: {
       sources: [
         ['U.S. Census Bureau', 'https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf'],
         ['Leaflet', 'https://leafletjs.com/examples/choropleth/'],
-        openFreeMap,
       ],
       files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/us-states.geojson'],
     },
@@ -93,12 +97,12 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-germany-fuel-prices', category: 'scene', size: [800, 500], background: '#f7f8f5',
+    requiresAMap: true,
     topic: { zh: '动态地图', en: 'Animated maps' },
     data: {
       sources: [
         ['OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright'],
         ['Postcode boundaries (2026.02)', 'https://github.com/yetzt/postleitzahlen/releases/tag/2026.02'],
-        openFreeMap,
       ],
       files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/germany-postal-regions.geojson', 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/germany-fuel-prices.json'],
     },
@@ -163,12 +167,50 @@ export const exampleCatalog = [
     },
   },
   {
-    id: 'globe', category: 'scene', size: [800, 500], background: '#080e19',
+    id: 'scene-night-lights-flights', category: 'scene', size: [920, 570], background: '#070a16',
     topic: { zh: '三维地图与地球', en: '3D maps and globes' },
-    data: { sources: [openFreeMap] },
+    attribution: 'Night lights: Harvard Dataverse · Routes © OpenFlights (ODbL) · Airports: OurAirports',
+    data: {
+      sources: [
+        ['Harvard Dataverse · Global NPP-VIIRS-like nighttime lights', 'https://doi.org/10.7910/DVN/YGIVCD'],
+        ['OpenFlights', 'https://openflights.org/data.php'],
+        ['OurAirports', 'https://ourairports.com/data/'],
+      ],
+      files: ['https://mdn.alipayobjects.com/afts/img/m2iUSYbtpSsAAAAAgBAAAAgAetugAQFr/original', 'https://mdn.alipayobjects.com/afts/file/-nSUSYy2S5YAAAAAQEAAAAgAetugAQFr/original', 'https://mdn.alipayobjects.com/afts/file/MGWsSLf42t0AAAAARhAAAAgAetugAQFr/original'],
+    },
     copy: {
-      zh: ['交互式地球', '在美洲及周边海域旋转和缩放地球，查看海陆、地名和道路。'],
-      en: ['Interactive globe', 'Rotate and zoom the globe around the Americas and surrounding oceans to explore land, place names and roads.'],
+      zh: ['全球夜光与 3D 航线', '在 2024 年夜光地球上查看 30 个重点城市、24 个航空枢纽和 600 条航线。拖动地球浏览航线，光带沿弧线移动，弧线抬升幅度随航程增加。'],
+      en: ['Nighttime Earth and 3D flight routes', 'Explore 30 major cities, 24 aviation hubs, and 600 flight routes over 2024 nighttime lights. Drag to rotate the globe. Highlights travel along the arcs, and longer routes arch higher above the surface.'],
+    },
+  },
+  {
+    id: 'scene-neon-globe', category: 'scene', size: [920, 731], background: '#020409',
+    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    attribution: 'Night lights: Harvard Dataverse · Imagery: Esri, Maxar, Earthstar Geographics, GIS User Community · Cities: GeoNames (CC BY 4.0) · Borders: Standard Map Service',
+    data: { sources: [
+      ['Harvard Dataverse · Global NPP-VIIRS-like nighttime lights', 'https://doi.org/10.7910/DVN/YGIVCD'],
+      ['Esri World Imagery', 'https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9'],
+      ['GeoNames · Cities', 'https://www.geonames.org/'],
+    ], files: ['https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr', 'https://mdn.alipayobjects.com/afts/file/SNcxQr2D4FIAAAAAgDAAAAgAetugAQFr'] },
+    copy: {
+      zh: ['霓虹城市地球', '用城市人口驱动沿地表向外伸出的渐变光柱。移动鼠标高亮国界，点击城市标注查看选中样式。'],
+      en: ['Neon city globe', 'City population drives the height of glowing radial lines. Hover to highlight borders and click a city label to select it.'],
+    },
+  },
+  {
+    id: 'scene-night-lights-population', category: 'scene', size: [920, 570], background: '#070a16',
+    topic: { zh: '三维地图与地球', en: '3D maps and globes' },
+    attribution: 'Imagery: Esri, Maxar, Earthstar Geographics, GIS User Community · Population: GeoNames (CC BY 4.0)',
+    data: {
+      sources: [
+        ['Esri World Imagery', 'https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9'],
+        ['GeoNames · Cities', 'https://www.geonames.org/'],
+      ],
+      files: ['https://mdn.alipayobjects.com/afts/img/YDJnQ5n-PSkAAAAAgDAAAAgAetugAQFr/original', 'https://mdn.alipayobjects.com/afts/file/ac7xRaFaNmgAAAAARYAAAAgAetugAQFr/original'],
+    },
+    copy: {
+      zh: ['全球卫星影像与城市人口', '在 全球卫星影像上比较 GeoNames 数据中人口最多的 600 个城市。圆柱高度按人口平方根缩放，点击查看人数。'],
+      en: ['Satellite imagery and city populations', 'Compare the 600 most populous cities in the GeoNames data over global satellite imagery. Cylinder height uses a square-root population scale. Click a cylinder to see the population.'],
     },
   },
   {
@@ -204,11 +246,11 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-nyc-taxi-glow', category: 'scene', size: [800, 500], background: '#0a1020',
+    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: {
       sources: [
         ['deck.gl Trips example data', 'https://github.com/visgl/deck.gl-data/tree/master/examples/trips'],
-        openFreeMap,
       ],
       files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/nyc-trips.geojson'],
     },
@@ -219,6 +261,7 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-world-river-glow', category: 'scene', size: [800, 500], background: '#071520',
+    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: { sources: [naturalEarth, openFreeMap], files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/rivers.geojson'] },
     copy: {
@@ -244,6 +287,7 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-world-population-bubbles', category: 'scene', size: [800, 500], background: '#0a1620',
+    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: { sources: [naturalEarth], files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/cities.geojson', '/world-land.geojson'] },
     copy: {
@@ -253,6 +297,7 @@ export const exampleCatalog = [
   },
   {
     id: 'point-major-airports', category: 'scene', size: [800, 500], background: '#101e30',
+    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: { sources: [naturalEarth, openFreeMap], files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/airports.geojson'] },
     copy: {
@@ -262,6 +307,7 @@ export const exampleCatalog = [
   },
   {
     id: 'line-rivers', category: 'scene', size: [800, 500], background: '#102828',
+    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: { sources: [naturalEarth, openFreeMap], files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/rivers.geojson'] },
     copy: {
@@ -271,6 +317,7 @@ export const exampleCatalog = [
   },
   {
     id: 'polygon-lakes', category: 'scene', size: [800, 500], background: '#e9f1ea',
+    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: {
       sources: [naturalEarth, openFreeMap],
@@ -318,7 +365,7 @@ export const exampleCatalog = [
   {
     id: 'arcs', category: 'layer', size: [800, 520],
     background: '#101422',
-    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
+    requiresAMap: true,
     copy: {
       zh: ['大圆航线', '以不同颜色绘制上海与各地城市之间的测地线。'],
       en: ['Great-circle routes', 'Draw color-coded geodesic routes from Shanghai to cities around the world.'],
@@ -327,6 +374,7 @@ export const exampleCatalog = [
   {
     id: 'geoarrow', category: 'data', size: [800, 495],
     background: '#101923',
+    requiresAMap: true,
     copy: {
       zh: ['GeoJSON 转 GeoArrow', '将 GeoJSON 转为列式数据，并按字段数值设置点的半径。'],
       en: ['GeoJSON to GeoArrow', 'Convert GeoJSON into columnar data and size points by a numeric property.'],
@@ -335,10 +383,10 @@ export const exampleCatalog = [
   {
     id: 'density', category: 'layer', size: [800, 476],
     background: '#101c21',
-    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
+    requiresAMap: true,
     copy: {
-      zh: ['城市人口热力图', '在天地图上以人口为权重，展示 Natural Earth 城市的分布。'],
-      en: ['City population heatmap', 'Map Natural Earth cities with a population-weighted heatmap on Tianditu.'],
+      zh: ['城市人口热力图', '以人口为权重，展示 Natural Earth 城市的分布。'],
+      en: ['City population heatmap', 'Map Natural Earth cities with a population-weighted heatmap.'],
     },
   },
 ];

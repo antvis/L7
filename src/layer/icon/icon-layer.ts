@@ -2,6 +2,7 @@ import { Model } from '@luma.gl/engine';
 import { Buffer, type RenderPass } from '@luma.gl/core';
 import type { Viewport, WebMercatorViewport } from '../../engine';
 import type { DataTable } from '../../source';
+import { assert } from '../../utils/assert';
 import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import {
   buildIconFrames,
@@ -124,17 +125,16 @@ export class IconLayer implements Layer {
     this.id = resolveLayerId(options, 'icon-layer');
     this.data = data;
     const atlas = options.iconAtlasUrl ?? options.iconUrl;
-    if (!atlas) throw new Error('[l7] icon 图层需要 iconUrl 或 iconAtlasUrl');
-    if (options.iconAtlasUrl && (!options.iconMapping || Object.keys(options.iconMapping).length === 0)) {
-      throw new Error('[l7] iconAtlasUrl 需要非空 iconMapping');
-    }
+    assert(atlas, 'Icon layer requires iconUrl or iconAtlasUrl');
+    assert(
+      !options.iconAtlasUrl || (options.iconMapping && Object.keys(options.iconMapping).length > 0),
+      'iconAtlasUrl requires a non-empty iconMapping',
+    );
     this.atlas = atlas;
     this.iconMapping = options.iconMapping;
     const defaultIcon = options.iconMapping ? Object.keys(options.iconMapping)[0] : '__single__';
     this.iconNames = resolveAccessor(data, options.iconKey ?? defaultIcon);
-    if (this.iconNames.some((name) => typeof name !== 'string' || name.length === 0)) {
-      throw new Error('[l7] icon.iconKey 只能产生非空字符串');
-    }
+    assert(this.iconNames.every((name) => typeof name === 'string' && name.length > 0), 'icon.iconKey must resolve to non-empty strings');
     this.visible = resolveVisible(options);
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;

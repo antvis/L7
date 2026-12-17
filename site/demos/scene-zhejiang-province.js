@@ -13,7 +13,13 @@ const labelCoordinates = {
 
 const map = new Map({
   container: 'map',
-  map: { type: 'none', backgroundColor: '#f0eff7', wrapLongitude: false, dragRotate: false, touchPitch: false },
+  tooltip: ({ layer, properties }) => layer.id === 'cities' ? String(properties?.name ?? '') : null,
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [120.5, 29.1], zoom: 7,
+      viewMode: '2D',
+      mapStyle: 'amap://styles/whitesmoke',
+    }),
 });
 await map.ready;
 const bounds = [[118, 27], [123.15, 31.2]];
@@ -30,10 +36,6 @@ await map.addLayer({
   fill: ({ properties: { gb } }) => colors[Number(gb.slice(5, 7)) % colors.length],
   stroke: '#615e91',
   strokeWidth: 1,
-});
-
-map.addFeatureInteraction('cities', {
-  tooltip: 'name',
   hover: { fill: '#f6d5a5', stroke: '#ad6d35' },
   selection: { fill: '#ffb347', stroke: '#994a12' },
 });

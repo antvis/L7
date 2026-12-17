@@ -23,7 +23,6 @@ L7 中的 L 代表 Location，7 代表世界七大洲，寓意能为全球位置
 
 <p align="center">
   <a href="https://l7.antv.vision/zh/documentation/">文档</a> ·
-  <a href="https://l7.antv.vision/zh/api/">API 参考</a> ·
   <a href="https://l7.antv.vision/zh/examples/">案例</a> ·
   <a href="https://l7.antv.vision/zh/documentation/skill/">Agent Skill</a>
 </p>
@@ -52,12 +51,12 @@ L7 中的 L 代表 Location，7 代表世界七大洲，寓意能为全球位置
     <td width="33%" valign="top">
       <h4>📊 点数据聚合</h4>
       <p>点太密时，用热力图找热点，用方格或蜂窝比较各区域的点数。缩小地图时，也可以把相邻点合并成一簇。</p>
-      <a href="https://l7.antv.vision/zh/documentation/layers/aggregation/">探索聚合图层 →</a>
+      <a href="https://l7.antv.vision/zh/documentation/layers/">探索聚合图层 →</a>
     </td>
     <td width="33%" valign="top">
       <h4>⛰️ 地形与三维数据</h4>
       <p>用高程数据绘制地形，再贴上卫星影像。也可以在地图上放置 glTF 模型，或查看激光扫描得到的点云。</p>
-      <a href="https://l7.antv.vision/zh/documentation/layers/3d/">探索三维图层 →</a>
+      <a href="https://l7.antv.vision/zh/documentation/layers/">探索三维图层 →</a>
     </td>
     <td width="33%" valign="top">
       <h4>🖱️ 要素拾取与控件</h4>
@@ -132,7 +131,7 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 | 图层 | 栅格瓦片（`raster-tile`） | 叠加 XYZ 影像或其他栅格瓦片。 |
 | 图层 | 矢量瓦片（`mvt`） | 设置 MVT 要素的样式，并支持要素拾取。 |
 | 图层 | COG 影像（`cog`） | 直接读取并展示云优化 GeoTIFF 影像。 |
-| 图层 | 三维柱（`column`） | 用方柱比较各点位的数值。`elevation` 为柱顶高程，`radius` 为底面中心到边的距离，均以米为单位。 |
+| 图层 | 三维柱（`column`） | 用方柱或圆柱比较各点位的数值。`elevation` 为柱顶高程，`radius` 为底面中心到边的距离，均以米为单位。 |
 | 图层 | 地形（`terrain`） | 用高程数据构建地表，可叠加影像贴图。 |
 | 图层 | 地形瓦片（`terrain-tile`） | 在内置 Globe 和 Web 墨卡托视图中随相机移动加载高程瓦片，可叠加卫星影像。 |
 | 图层 | 三维模型（`model`） | 在指定地理位置放置三维模型。 |

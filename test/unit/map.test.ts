@@ -1,10 +1,10 @@
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { afterEach, beforeEach, describe, expect, it, test, vi } from 'vitest';
-import type { CameraProvider } from '../../src/basemap';
+import type { CameraProvider, StandaloneBasemap } from '../../src/basemap';
 import { WebGLRenderer } from '../../src/engine';
 import { LineLayer } from '../../src/layer/line';
 import type { FeatureCollection } from '../../src/source';
-import { Map as L7Map } from '../../src/map';
+import { Map as L7Map, type MapOptions } from '../../src/map';
 import { setupBrowserTests } from '../visual/utils';
 
 class TestElement extends EventTarget {
@@ -16,6 +16,8 @@ class TestElement extends EventTarget {
   disabled = false;
   textContent = '';
   readonly setAttribute = vi.fn();
+  readonly hasAttribute = () => false;
+  readonly removeAttribute = vi.fn();
 
   get childElementCount(): number {
     return this.children.filter((child) => child instanceof TestElement).length;
@@ -86,12 +88,24 @@ describe('Map API', () => {
     vi.unstubAllGlobals();
   });
 
-  function createMap(provider: 'none' | CameraProvider = 'none') {
+  function createMap(
+    provider: 'none' | CameraProvider | StandaloneBasemap = 'none',
+    tooltip?: MapOptions['tooltip'],
+  ) {
     map = new L7Map({
       container: container as unknown as HTMLElement,
       map: provider === 'none' ? { type: 'none', center: [0, 0], zoom: 2, interactive: false } : provider,
+      tooltip,
     });
     return map;
+  }
+
+  function dispatchMouse(
+    type: 'click' | 'mousemove',
+    [x, y]: [number, number] = [container.clientWidth / 2, container.clientHeight / 2],
+  ) {
+    const { left, top } = container.getBoundingClientRect();
+    container.dispatchEvent(Object.assign(new Event(type), { clientX: left + x, clientY: top + y }));
   }
 
   it('初始化前排队添加图层，就绪后可替换数据并拾取，销毁后清理画布', async () => {
@@ -99,7 +113,7 @@ describe('Map API', () => {
     const pending = map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true });
     expect(map.pick([400, 300])).toBeNull();
     expect(map.project([0, 0])).toBeNull();
-    expect(() => map.getCamera()).toThrow('等待 map.ready');
+    expect(() => map.getCamera()).toThrow('[l7] Camera is not ready; await map.ready');
 
     expect(await pending).toBe(map.getLayer('roads'));
     expect(canvas).toMatchObject({ width: 800, height: 600 });
@@ -137,7 +151,30 @@ describe('Map API', () => {
     expect(onClick).toHaveBeenCalledOnce();
     map.setFeatureStates('roads', new Map([['main-road', null]]));
     expect(map.pick([400, 300])?.featureId).toBe('main-road');
-    expect(() => map.setFeatureStates('missing', new Map())).toThrow('图层不存在');
+    expect(() => map.setFeatureStates('missing', new Map())).toThrow('Layer not found or does not support feature state: missing');
+  });
+
+  it.each(['raster-tile', 'mvt', 'terrain-tile'] as const)('cartesian 视图添加 %s 图层时只警告一次', async (type) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    map = new L7Map({
+      container: container as unknown as HTMLElement,
+      map: { type: 'cartesian', center: [0, 0], zoom: 0, interactive: false },
+    });
+    await map.addLayer({ id: 'roads', type: 'line', data: roads });
+    expect(warn).not.toHaveBeenCalled();
+
+    const layer = await map.addLayer({ id: 'tiles', type, data: '/tiles/{z}/{x}/{y}' });
+    expect(map.getLayer('tiles')).toBe(layer);
+    expect(warn).toHaveBeenCalledWith(`[l7] ${type} layer "tiles" requires a geographic view; Cartesian views are not supported`);
+    await map.updateLayer('tiles', { data: '/updated/{z}/{x}/{y}' });
+    expect(warn).toHaveBeenCalledOnce();
+  });
+
+  it('经纬度视图添加瓦片图层时不警告', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const map = createMap();
+    await map.addLayer({ id: 'tiles', type: 'raster-tile', data: '/tiles/{z}/{x}/{y}.png' });
+    expect(warn).not.toHaveBeenCalled();
   });
 
   it('地图事件报告 CSS 像素和地图坐标，空白点击与连续移动也会派发', async () => {
@@ -173,30 +210,59 @@ describe('Map API', () => {
     expect(onClick).toHaveBeenCalledTimes(2);
   });
 
-  it('内置要素交互复用拾取，悬停显示名称，单选切换或清除，解绑移除提示', async () => {
-    vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
+  it('仅配置 hover 时，高亮随相机移动刷新，不会被点击锁定', async () => {
     const map = createMap();
+    const hover = { stroke: '#ffdd99' } as const;
+    const layer = await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true, hover });
+    const highlights = vi.spyOn(layer, 'setFeatureHighlights');
+    const highlighted = new Map([['main-road', hover]]);
+
+    dispatchMouse('mousemove');
+    dispatchMouse('mousemove');
+    dispatchMouse('click');
+    expect(highlights).toHaveBeenCalledExactlyOnceWith(highlighted);
+
+    map.setCenter([70, 15]);
+    await Promise.resolve();
+    map.setCenter([0, 0]);
+    await Promise.resolve();
+    expect(highlights.mock.calls).toEqual([[highlighted], [new Map([['main-road', null]])], [highlighted]]);
+  });
+
+  it('仅配置 selection 时，点击选中，指针离开不清除选中', async () => {
+    const map = createMap();
+    const selection = { stroke: '#ffb347' } as const;
+    const layer = await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true, selection });
+    const highlights = vi.spyOn(layer, 'setFeatureHighlights');
+
+    dispatchMouse('mousemove');
+    expect(highlights).not.toHaveBeenCalled();
+
+    dispatchMouse('click');
+    container.dispatchEvent(new Event('mouseleave'));
+    expect(highlights).toHaveBeenCalledExactlyOnceWith(new Map([['main-road', selection]]));
+  });
+
+  it('图层高亮和地图提示复用拾取，单选可切换或清除', async () => {
+    vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
+    const map = createMap('none', ({ properties }) => String(properties?.name ?? ''));
     const onHover = vi.fn();
+    const hover = { stroke: '#ffdd99' } as const;
+    const selection = { stroke: '#ffb347' } as const;
     const layer = await map.addLayer({
-      id: 'roads', type: 'line', onHover,
+      id: 'roads', type: 'line', pickable: true, onHover, hover, selection,
       data: { type: 'FeatureCollection', features: [
         ...roads.features,
         { id: 'second-road', properties: { name: 'Second Road' }, geometry: { type: 'LineString', coordinates: [[-10, 10], [10, 10]] } },
       ] },
     });
     const update = vi.spyOn(layer, 'setFeatureHighlights');
-    const hover = { stroke: '#ffdd99' } as const;
-    const style = { stroke: '#ffb347' } as const;
-    const unbind = map.addFeatureInteraction('roads', { tooltip: 'name', hover, selection: style });
+    const mouse = (type: 'click' | 'mousemove', coordinate: [number, number]) => dispatchMouse(type, map.project(coordinate)!);
+
+    mouse('mousemove', [0, 0]);
     const [overlay] = container.children as TestElement[];
     const popup = (overlay.children as TestElement[]).find((element) => element.className === 'l7-popup')!;
     const [content] = popup.children as TestElement[];
-    const mouse = (type: string, coordinate: [number, number]) => {
-      const [x, y] = map.project(coordinate)!;
-      container.dispatchEvent(Object.assign(new Event(type), { clientX: x + 20, clientY: y + 10 }));
-    };
-
-    mouse('mousemove', [0, 0]);
     expect(popup.hidden).toBe(false);
     expect(content.children).toEqual(['Main Road']);
     expect(popup.style).toHaveProperty('pointerEvents', 'none');
@@ -210,7 +276,7 @@ describe('Map API', () => {
     expect(update).toHaveBeenLastCalledWith(new Map([['second-road', null]]));
 
     mouse('click', [0, 0]);
-    expect(update).toHaveBeenLastCalledWith(new Map([['main-road', style]]));
+    expect(update).toHaveBeenLastCalledWith(new Map([['main-road', selection]]));
     const selectionCalls = update.mock.calls.length;
     mouse('mousemove', [0, 0]);
     expect(update).toHaveBeenCalledTimes(selectionCalls);
@@ -219,7 +285,7 @@ describe('Map API', () => {
     container.dispatchEvent(new Event('mouseleave'));
     expect(update).toHaveBeenLastCalledWith(new Map([['second-road', null]]));
     mouse('click', [0, 10]);
-    expect(update).toHaveBeenLastCalledWith(new Map([['main-road', null], ['second-road', style]]));
+    expect(update).toHaveBeenLastCalledWith(new Map([['main-road', null], ['second-road', selection]]));
     mouse('click', [0, 10]);
     expect(update).toHaveBeenLastCalledWith(new Map([['second-road', null]]));
     mouse('click', [0, 0]);
@@ -231,32 +297,20 @@ describe('Map API', () => {
     const position = map.project([0, 0])!;
     expect(map.pick([position[0] * 2, position[1] * 2])).toBeNull();
     map.setFeatureStates('roads', new Map([['main-road', null]]));
-    mouse('click', [0, 0]);
-    unbind();
-    expect(update).toHaveBeenLastCalledWith(new Map([['main-road', null]]));
-    expect(popup.remove).toHaveBeenCalledOnce();
-    const calls = update.mock.calls.length;
-    unbind();
-    mouse('click', [0, 10]);
-    expect(update).toHaveBeenCalledTimes(calls);
-
-    map.addFeatureInteraction('roads', { tooltip: ({ properties }) => String(properties?.name) });
-    const rebound = overlay.children.at(-1) as TestElement;
-    await map.setData('roads', roads);
-    expect(rebound.remove).not.toHaveBeenCalled();
+    mouse('mousemove', [0, 0]);
+    expect(popup.hidden).toBe(false);
     expect(map.removeLayer('roads')).toBe(true);
-    expect(rebound.remove).toHaveBeenCalledOnce();
+    expect(popup.hidden).toBe(true);
+    expect(popup.remove).not.toHaveBeenCalled();
+    map.destroy();
+    expect(popup.remove).toHaveBeenCalledOnce();
   });
 
-  it('数据替换后恢复稳定 ID 的选中状态，沿用原解绑函数', async () => {
+  it('数据替换后仅恢复稳定 ID 的选中状态', async () => {
     const map = createMap();
-    const dispatch = (type: string) => container.dispatchEvent(Object.assign(new Event(type), {
-      clientX: 220, clientY: 160,
-    }));
-    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true });
     const selection = { stroke: '#ffb347' } as const;
-    const unbind = map.addFeatureInteraction('roads', { selection });
-    dispatch('click');
+    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true, selection });
+    dispatchMouse('click');
     const highlights = vi.spyOn(LineLayer.prototype, 'setFeatureHighlights');
 
     const replacement = await map.setData('roads', {
@@ -269,62 +323,85 @@ describe('Map API', () => {
     await map.setData('roads', { type: 'FeatureCollection', features: [] });
     await map.setData('roads', roads);
     expect(highlights).toHaveBeenCalledOnce();
-    dispatch('click');
-    unbind();
-    expect(highlights).toHaveBeenLastCalledWith(new Map([['main-road', null]]));
-
     await map.setData('roads', { type: 'FeatureCollection', features: [{ ...roads.features[0], id: undefined }] });
-    map.addFeatureInteraction('roads', { selection });
-    dispatch('click');
+    dispatchMouse('click');
+    expect(highlights).toHaveBeenLastCalledWith(new Map([[0, selection]]));
     highlights.mockClear();
     await map.setData('roads', { type: 'FeatureCollection', features: [{ ...roads.features[0], id: 0 }] });
     expect(highlights).not.toHaveBeenCalled();
   });
 
-  it('校验交互绑定，并允许仅拾取的自定义图层使用提示', async () => {
-    vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
+  it('更新选择样式后保留选中，关闭拾取后清除选中', async () => {
     const map = createMap();
-    expect(() => map.addFeatureInteraction('missing', {})).toThrow('图层不存在或未启用拾取');
-    await map.addLayer({ id: 'roads', type: 'line', data: roads });
-    expect(() => map.addFeatureInteraction('roads', { tooltip: 'name' })).toThrow('图层不存在或未启用拾取');
+    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true, selection: { stroke: '#ffb347' } });
+    dispatchMouse('click');
+    const highlights = vi.spyOn(LineLayer.prototype, 'setFeatureHighlights');
+    const selection = { stroke: '#abcdef' } as const;
+    const replacement = await map.updateLayer('roads', { selection });
+    expect(highlights.mock.contexts[0]).toBe(replacement);
+    expect(highlights).toHaveBeenCalledExactlyOnceWith(new Map([['main-road', selection]]));
+
+    highlights.mockClear();
+    await map.updateLayer('roads', { pickable: false });
+    expect(map.pick([400, 300])).toBeNull();
+    dispatchMouse('click');
+    await map.updateLayer('roads', { pickable: true });
+    expect(highlights).not.toHaveBeenCalled();
+    dispatchMouse('click');
+    expect(highlights).toHaveBeenCalledExactlyOnceWith(new Map([['main-road', selection]]));
+  });
+
+  it('提示复用同一个 Popup，可用于无高亮支持的图层且不启用拾取', async () => {
+    vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
+    const tooltip = vi.fn<NonNullable<MapOptions['tooltip']>>(({ properties }) => String(properties?.name ?? ''));
+    const map = createMap('none', tooltip);
+    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true });
+    await map.addLayer({ id: 'unpickable', type: 'line', data: roads, pickable: false });
     await map.addLayer({
       id: 'custom', visible: true, pickable: true,
-      build: vi.fn(), draw: vi.fn(), destroy: vi.fn(), pick: () => 0,
+      build: vi.fn(), draw: vi.fn(), destroy: vi.fn(), pick: ([, y]) => y < 250 ? 0 : null,
+      getFeatureProperties: () => ({ name: 'Custom' }),
     });
-    expect(() => map.addFeatureInteraction('custom', { hover: { fill: '#fff' } })).toThrow('图层不支持要素高亮');
-    map.addFeatureInteraction('custom', { tooltip: 'name' });
-    expect(() => map.addFeatureInteraction('custom', {})).toThrow('图层已绑定要素交互');
 
+    const move = (clientY: number) => container.dispatchEvent(Object.assign(new Event('mousemove'), { clientX: 220, clientY }));
+    move(250);
+    expect(tooltip).not.toHaveBeenCalled();
+    move(160);
     const [overlay] = container.children as TestElement[];
-    const popup = (overlay.children as TestElement[]).find((element) => element.className === 'l7-popup')!;
-    container.dispatchEvent(Object.assign(new Event('mousemove'), { clientX: 220, clientY: 160 }));
+    const popups = () => (overlay.children as TestElement[]).filter((element) => element.className === 'l7-popup');
+    const [popup] = popups();
+    const [content] = popup.children as TestElement[];
+    expect(content.children).toEqual(['Main Road']);
+    expect(tooltip).toHaveBeenLastCalledWith(expect.objectContaining({ layer: map.getLayer('roads') }));
+    move(100);
+    expect(content.children).toEqual(['Custom']);
+    expect(popups()).toEqual([popup]);
+    tooltip.mockReturnValueOnce(null);
+    move(160);
     expect(popup.hidden).toBe(true);
-    map.destroy();
-    expect(popup.remove).toHaveBeenCalledOnce();
   });
 
   it('更新同一要素的提示位置，并在提示回调返回空文本时隐藏', async () => {
     vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
-    const map = createMap();
-    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true });
     const tooltip = vi.fn(() => 'Main Road');
-    map.addFeatureInteraction('roads', { tooltip });
-    const [overlay] = container.children as TestElement[];
-    const popup = (overlay.children as TestElement[]).find((element) => element.className === 'l7-popup')!;
-    const [content] = popup.children as TestElement[];
-    const replaceChildren = vi.spyOn(content, 'replaceChildren');
+    const map = createMap('none', tooltip);
+    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true });
     const move = (clientX: number) => container.dispatchEvent(Object.assign(new Event('mousemove'), {
       clientX, clientY: 160,
     }));
 
     move(220);
+    const [overlay] = container.children as TestElement[];
+    const popup = (overlay.children as TestElement[]).find((element) => element.className === 'l7-popup')!;
+    const [content] = popup.children as TestElement[];
+    const replaceChildren = vi.spyOn(content, 'replaceChildren');
     expect(popup.hidden).toBe(false);
     expect(tooltip).toHaveBeenCalledWith(expect.objectContaining({ featureId: 'main-road' }));
     const originalLeft = Reflect.get(popup.style, 'left');
     move(224);
     expect(Reflect.get(popup.style, 'left')).not.toBe(originalLeft);
     move(224);
-    expect(replaceChildren).toHaveBeenCalledExactlyOnceWith('Main Road');
+    expect(replaceChildren).not.toHaveBeenCalled();
     tooltip.mockReturnValue('');
     move(224);
     expect(popup.hidden).toBe(true);
@@ -334,7 +411,7 @@ describe('Map API', () => {
     const map = createMap();
     const onHover = vi.fn();
     await map.addLayer({ id: 'roads', type: 'line', data: roads, onHover });
-    container.dispatchEvent(Object.assign(new Event('mousemove'), { clientX: 220, clientY: 160 }));
+    dispatchMouse('mousemove');
     map.setCenter([70, 15]);
     await Promise.resolve();
     expect(onHover.mock.calls.map(([info]) => info?.featureId ?? null)).toEqual(['main-road', null]);
@@ -358,8 +435,8 @@ describe('Map API', () => {
     await map.ready;
     expect(map.getCenter()).toEqual([15, 30]);
     expect(map.canSetCamera()).toBe(false);
-    expect(() => map.setZoom(5)).toThrow('不支持设置相机');
-    expect(() => map.setProjection('globe')).toThrow('仅支持');
+    expect(() => map.setZoom(5)).toThrow('Camera provider does not support camera updates');
+    expect(() => map.setProjection('globe')).toThrow('setProjection requires a built-in geographic view');
     map.destroy();
     expect(provider.offCameraChange).toHaveBeenCalledWith(provider.onCameraChange.mock.calls[0][0]);
     expect(provider.destroy).not.toHaveBeenCalled();
@@ -428,7 +505,30 @@ describe('Map API', () => {
     expect(map.removeComponent('toolbar')).toBe(true);
     expect(host.remove).toHaveBeenCalledOnce();
     expect(map.removeComponent('toolbar')).toBe(false);
-    await expect(map.updateComponent('toolbar', { visible: true })).rejects.toThrow('组件不存在');
+    await expect(map.updateComponent('toolbar', { visible: true })).rejects.toThrow('Component not found: toolbar');
+  });
+
+  it.each([
+    { initial: undefined, expected: [0, 0] },
+    { initial: [15, -10] as const, expected: [15, -10] },
+  ])('resets the globe offset to $expected', async ({ initial, expected }) => {
+    vi.stubGlobal('document', { createElement: (tag: string) => tag === 'canvas' ? canvas : new TestElement() });
+    const map = createMap({ type: 'globe', center: [0, 0], globeOffset: initial, interactive: false });
+    await map.addComponent({ id: 'toolbar', type: 'control', buttons: ['reset-view'] });
+    const [overlay] = container.children as TestElement[];
+    const [, host] = overlay.children as TestElement[];
+    const [toolbar] = host.children as TestElement[];
+    const [group] = toolbar.children as TestElement[];
+    const [reset] = group.children as TestElement[];
+
+    map.setCamera({ zoom: 4, globeOffset: [60, 20] });
+    expect(map.project([0, 0])).toEqual([260, 170]);
+    reset.dispatchEvent(new Event('click'));
+
+    expect(map.getCamera()).toMatchObject({ zoom: 0, globeOffset: expected });
+    const [x, y] = map.project([0, 0])!;
+    expect(x).toBeCloseTo(200 + expected[0]);
+    expect(y).toBeCloseTo(150 + expected[1]);
   });
 
   it('球面相机变化刷新弹窗，比例尺隐藏无法测量的范围', async () => {
@@ -462,17 +562,17 @@ describe('Map API', () => {
     expect(label.textContent).toMatch(/ mi$/);
     await map.updateComponent('scale', { maxWidth: 0 });
     expect(scale.hidden).toBe(true);
-    await expect(map.addComponent({ id: 'scale', type: 'scale' })).rejects.toThrow('重复');
+    await expect(map.addComponent({ id: 'scale', type: 'scale' })).rejects.toThrow('Duplicate component.id: scale');
     map.destroy();
     close.dispatchEvent(new Event('click'));
     expect(popup.options.visible).toBe(true);
     expect(overlay.remove).toHaveBeenCalledOnce();
-    await expect(map.addComponent({ id: 'scale', type: 'scale' })).rejects.toThrow('Map 已销毁');
+    await expect(map.addComponent({ id: 'scale', type: 'scale' })).rejects.toThrow('Cannot add a component to a destroyed map');
   });
 
   it('切换内置球面投影后保留相机，隐藏球背坐标', async () => {
     const map = createMap();
-    expect(() => map.getProjection()).toThrow('等待 map.ready');
+    expect(() => map.getProjection()).toThrow('Viewport is not ready; await map.ready');
     await map.ready;
     expect(map.getProjection()).toBe('mercator');
     map.setZoom(0);
@@ -498,7 +598,7 @@ describe('Map API', () => {
 
   it('flies a ready map through a blended viewport to its target projection', async () => {
     const map = createMap();
-    expect(() => map.flyTo({ zoom: 6 })).toThrow('仅支持已就绪');
+    expect(() => map.flyTo({ zoom: 6 })).toThrow('flyTo requires a ready built-in geographic view');
     await map.ready;
     const frames = vi.fn<typeof requestAnimationFrame>().mockReturnValue(1);
     vi.stubGlobal('requestAnimationFrame', frames);
@@ -549,12 +649,12 @@ describe('Map API', () => {
     await map.ready;
     expect(map.instance).toBe(basemap);
     expect(map.getContainer()).toBe(container);
-    expect(() => map?.setBearing(10)).toThrow('不支持设置相机');
+    expect(() => map?.setBearing(10)).toThrow('Basemap does not support camera updates');
     const onMove = basemap.on.mock.calls[0][1];
     expect(() => onMove()).not.toThrow();
 
     baseCanvas.width = 0;
-    await expect(map.exportImage()).rejects.toThrow('底图画布不可用');
+    await expect(map.exportImage()).rejects.toThrow('Cannot export an image without the basemap canvas');
     expect(basemap.redraw).toHaveBeenCalledBefore(basemap.getCanvas);
     map.destroy();
     expect(basemap.off.mock.calls).toEqual(basemap.on.mock.calls);
@@ -568,7 +668,7 @@ describe('Map API', () => {
       onCameraChange: vi.fn(), offCameraChange: vi.fn(),
     } satisfies CameraProvider;
     const map = createMap(provider);
-    expect(() => map.fitBounds([[-2, -2], [2, 2]])).toThrow('等待 map.ready');
+    expect(() => map.fitBounds([[-2, -2], [2, 2]])).toThrow('Viewport is not ready; await map.ready');
     await map.ready;
     map.setCenter([120, 20]);
     expect(map.project([120, 20])).toEqual([expect.closeTo(200), expect.closeTo(150)]);
@@ -634,7 +734,7 @@ describe('Map API', () => {
   it('publishes the current view, deduplicates unchanged views and stops after unsubscribe', async () => {
     const map = createMap();
     const listener = vi.fn();
-    expect(() => map.subscribeView(listener)).toThrow('等待 map.ready');
+    expect(() => map.subscribeView(listener)).toThrow('Viewport is not ready; await map.ready');
     await map.ready;
     expect(listener).not.toHaveBeenCalled();
     const unsubscribe = map.subscribeView(listener);
@@ -656,7 +756,7 @@ describe('Map API', () => {
 
   it('就绪前销毁地图，已排队的图层会拒绝且不挂载画布', async () => {
     const map = createMap();
-    const rejected = expect(map.addLayer({ id: 'roads', type: 'line', data: roads })).rejects.toThrow('Map 已销毁');
+    const rejected = expect(map.addLayer({ id: 'roads', type: 'line', data: roads })).rejects.toThrow('Cannot add a layer to a destroyed map');
 
     map.destroy();
     await map.ready;
@@ -709,8 +809,8 @@ describe('Map API', () => {
   });
 
   it.each([
-    { context: null, message: '无法创建图片导出画布' },
-    { context: { drawImage: vi.fn() }, message: '无法编码 PNG 图片' },
+    { context: null, message: 'Could not create a 2D context for image export' },
+    { context: { drawImage: vi.fn() }, message: 'Could not encode the PNG image' },
   ])('导出失败时返回错误：$message', async ({ context, message }) => {
     const image = Object.assign(new TestElement(), {
       getContext: () => context, toBlob: (callback: BlobCallback) => callback(null),
@@ -720,7 +820,7 @@ describe('Map API', () => {
     await expect(map.exportImage()).rejects.toThrow(message);
 
     map.destroy();
-    await expect(map.exportImage()).rejects.toThrow('Map 已销毁');
+    await expect(map.exportImage()).rejects.toThrow('Cannot export an image from a destroyed map');
   });
 });
 
@@ -859,14 +959,13 @@ describe.sequential('map', () => {
   test('refreshes a stationary hover through data and projection changes', async () => {
     const probe = await runtime.browser.newPage();
     try {
-      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 2 });
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 2 }, 'name');
       const data: FeatureCollection = {
         type: 'FeatureCollection',
         features: [{ id: 'center', properties: { name: 'Original' }, geometry: { type: 'Point', coordinates: [0, 0] } }],
       };
       await map.evaluate(async (map, data) => {
         await map.addLayer({ id: 'points', type: 'point', data, pickable: true });
-        map.addFeatureInteraction('points', { tooltip: 'name' });
       }, data);
       const { x, y, width, height } = (await probe.locator('#map').boundingBox())!;
       await probe.mouse.move(x + width / 2, y + height / 2);

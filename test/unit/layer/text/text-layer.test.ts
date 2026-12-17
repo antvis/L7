@@ -1,5 +1,7 @@
+import { Model } from '@luma.gl/engine';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { describe, it, expect, vi } from 'vitest';
+import { WebMercatorViewport } from '../../../../src/engine';
 import { buildTextAtlas } from '../../../../src/layer/text/atlas';
 import { TextLayer } from '../../../../src/layer/text/text-layer';
 import { tableFromGeoJSON, type FeatureCollection } from '../../../../src/source/geojson';
@@ -45,6 +47,55 @@ describe('TextLayer', () => {
     } finally {
       layer.destroy();
       device.destroy();
+    }
+  });
+
+  it('includes background padding in bounds and only picks the visible label after collision', async () => {
+    const device = new NullDevice({});
+    const layer = new TextLayer(data, {
+      text: 'A', fontSize: 24, background: { color: '#235', padding: [10, 5] },
+      collisionGroup: 'badges', collisionPriority: (_, index) => -index,
+    });
+    try {
+      await layer.build({ device, viewport: identityViewport, invalidate: vi.fn() });
+      const [symbol] = layer.getCollisionSymbols!(identityViewport);
+      const [left, top, right, bottom] = symbol.bounds;
+      expect([right - left, bottom - top]).toEqual([32, 22]);
+      placeSymbolLayers([layer], identityViewport);
+      const [x, y] = symbol.position;
+      expect(layer.pick([x + right - 1, y + (top + bottom) / 2], identityViewport)).toBe(0);
+      expect(layer.pick([x + right + 1, y + (top + bottom) / 2], identityViewport)).toBeNull();
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
+  it('draws the configured label border and stops drawing after destroy', async () => {
+    const device = new NullDevice({});
+    const viewport = new WebMercatorViewport({ longitude: 116, latitude: 39, zoom: 4, bearing: 0, pitch: 0 }, 400, 300);
+    const pass = device.beginRenderPass({});
+    const draw = vi.spyOn(Model.prototype, 'draw');
+    const layer = new TextLayer(data, {
+      text: 'A', background: { color: '#234', borderColor: '#ff0000', borderRadius: 7, borderWidth: 2 },
+    });
+    try {
+      layer.draw(pass, viewport);
+      expect(draw).not.toHaveBeenCalled();
+      await layer.build({ device, viewport, invalidate: vi.fn() });
+      layer.draw(pass, viewport);
+      expect(draw).toHaveBeenCalledOnce();
+      expect(draw.mock.contexts[0]).toMatchObject({
+        props: { uniforms: { u_background_border_color: [1, 0, 0, 1], u_background_shape: [7, 2] } },
+      });
+      layer.destroy();
+      layer.draw(pass, viewport);
+      expect(draw).toHaveBeenCalledOnce();
+    } finally {
+      pass.end();
+      layer.destroy();
+      device.destroy();
+      draw.mockRestore();
     }
   });
 

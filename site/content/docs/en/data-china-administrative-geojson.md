@@ -6,7 +6,7 @@ Province-level boundaries can provide geographic context for a nationwide themat
 
 The Ministry of Natural Resources' [Standard Map Service](https://bzdt.ch.mnr.gov.cn/) provides standard maps for checking territorial coverage and map representation. A standard map is not an administrative boundary GeoJSON dataset, and its map review number does not automatically apply to a map you convert, redraw, or overlay with thematic data.
 
-For interactive boundary polygons, obtain data from a source that documents its provenance, version, coordinate reference system, and permitted uses. A free download does not imply permission to redistribute. The [China administrative divisions demo](/examples/scene-administrative-divisions/) loads Tianditu GeoJSON from an external URL. L7 does not review maps published by applications. If you only need geographic context, you can also use a [Tianditu or AMap basemap](/documentation/basemaps/providers/) under its service terms and retain the required attribution and map review number.
+For interactive boundary polygons, obtain data from a source that documents its provenance, version, coordinate reference system, and permitted uses. A free download does not imply permission to redistribute. The [China administrative divisions demo](/examples/scene-administrative-divisions/) loads Tianditu GeoJSON from an external URL. L7 does not review maps published by applications. If you only need geographic context, you can also use a [Tianditu or AMap basemap](/documentation/basemaps/) under its service terms and retain the required attribution and map review number.
 
 ## Checks before public display
 
@@ -50,4 +50,4 @@ await map.addLayer({
 - `/data/province-boundaries.geojson`: available from [Tianditu's Administrative Area Visualization service](https://cloudcenter.tianditu.gov.cn/administrativeDivision/). Select China (`中国`) and province level (`省`), then download the `GeoJSON` format. Check the coordinate reference system and terms of use before loading the file. The download contains province-level boundaries, not an approved nationwide thematic map.
 - `/data/observations.geojson`: data prepared from your application's own observation locations and values. L7 does not include either file with this example.
 
-This code shows how to compose the layers. It is not a nationwide map template ready for public release. See [GeoJSON and tabular data](/documentation/data/) for input requirements and [3D layers](/documentation/layers/3d/) for column styling.
+This code shows how to compose the layers. It is not a nationwide map template ready for public release. See [GeoJSON and tabular data](/documentation/data/geojson/) for input requirements and [3D layers](/documentation/layers/configuration/#column) for column styling.

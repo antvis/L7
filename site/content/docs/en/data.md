@@ -1,99 +1,136 @@
-# GeoJSON and tabular data
+# Data formats
 
-Use GeoJSON for places, roads, and boundaries. Each feature has `geometry` for its location and shape and `properties` for fields such as names, categories, and counts.
+Choose an L7 layer for GeoJSON, raster or vector tiles, GeoTIFF, elevation grids, glTF models, and point clouds. Find required fields and loader imports.
 
-## API list
+## Choose a layer by format
 
-| API or input | Usage |
-| --- | --- |
-| [`addLayer({ data })`](#data) | Adds a layer and supplies its data. |
-| [`tableFromGeoJSON`](#tablefromgeojson) | Synchronously builds a reusable `DataTable`. |
-| [`setData`](#setdata) | Replaces data on an existing layer. |
-| [`updateLayer`](#setdata) | Updates layer options such as visibility. |
-
-## Check coordinates and geometry
-
-Geographic coordinates are in WGS84 decimal degrees, ordered `[longitude, latitude]`, for example `[120.148, 30.249]`. In a `cartesian` view, that pair is a planar `[x, y]` coordinate. See [built-in views](/documentation/basemaps/).
-
-| Geometry | Coordinate structure | Common layers |
+| Format | Input | Layer configuration |
 | --- | --- | --- |
-| `Point` | One coordinate pair | `point`, `icon`, `text`, aggregation layers, `column`, `wind` |
-| `LineString` | One path with at least two points | `line`, `arc`, `trips` |
-| `MultiLineString` | Multiple paths | `line`, `arc` |
-| `Polygon` | An outer ring and optional interior rings for holes | `polygon`, `mask` |
-| `MultiPolygon` | Multiple polygons | `polygon`, `mask` |
+| [GeoJSON](#geojson) | Points, lines, and polygons | [`point`](/documentation/layers/configuration/#point) |
+| [Bitmap](#bitmap) | PNG, JPEG, and other images | [`bitmap`](/documentation/layers/configuration/#bitmap) |
+| [XYZ](#xyz) | XYZ raster tiles | [`raster-tile`](/documentation/layers/configuration/#raster-tile) |
+| [MVT](#mvt) | MVT vector tiles | [`mvt`](/documentation/layers/configuration/#mvt) |
+| [COG](#cog) | WGS84 COG imagery | [`cog`](/documentation/layers/configuration/#cog) |
+| [DEM](#dem) | Elevation COG or regular elevation grid | [`terrain`](/documentation/layers/configuration/#terrain) |
+| [glTF / GLB](#gltf-glb) | 3D model | [`model`](/documentation/layers/configuration/#model) |
+| [PLY / LAS / LAZ](#ply-las-laz) | Point cloud | [`point-cloud`](/documentation/layers/configuration/#point-cloud) |
 
-Supply a `FeatureCollection`. It can be empty; otherwise, use one geometry type per collection. If your roads mix `LineString` with `MultiLineString`, wrap each single path in a `MultiLineString` with one path. You can do the same for `Polygon` and `MultiPolygon`. Split `MultiPoint` into individual `Point` features and keep the properties you need on each. The first and last coordinates of a polygon ring should match.
+The snippets use `map` from the [quick start](/documentation/quickstart/). Get `/example-data/` assets from the [examples](/examples/) and replace `/tiles/` with your tile service. Use [`fitBounds`](/documentation/map/#fitbounds) or [`setCenter`](/documentation/map/#setcenter) to view the loaded data.
 
-## Convert rows to points
+### Optional file loaders
 
-If your rows have city names or administrative codes but no coordinates, see the [sample China city coordinates](/documentation/data/china-city-coordinates/).
+L7 separates specialized file loaders such as `geotiff` and `@loaders.gl/*` from layer rendering. Neither the main `@antv/l7` entry nor the standalone UMD bundle (`l7.min.js`) includes these dependencies. This keeps applications that only draw GeoJSON or tiles from downloading parsers they do not use.
 
-After reading rows from JSON or CSV, convert coordinates to finite numbers and put the fields you want to use in `properties`. Use `points` below as the `data` in the [quick start](/documentation/quickstart/).
+The layers below need a loader **only when `data` is a matching file URL**. Decoded inputs do not need a loader. When using modules, install the listed dependencies and import the matching entry once before adding the layer. With UMD `<script>` tags, load `l7.min.js` first, then the loader file you need, and add the layer afterward. The UMD files are in `dist/` in the `@antv/l7` npm package; use files from the same version.
 
-```javascript
-const rows = [
-  { lng: '120.148', lat: '30.249', name: 'West Lake', visits: 82 },
-  { lng: '120.169', lat: '30.256', name: 'Hubin', visits: 56 },
-];
+| Layer `type` | `data` that requires a loader | Module dependencies | Module import | UMD loader file |
+| --- | --- | --- | --- | --- |
+| [`cog`](/documentation/layers/configuration/#cog) | COG imagery URL | `geotiff` | `import '@antv/l7/loaders/cog';` | `l7-loaders-cog.min.js` |
+| [`terrain`](/documentation/layers/configuration/#terrain) | DEM COG URL | `geotiff` | `import '@antv/l7/loaders/cog';` | `l7-loaders-cog.min.js` |
+| [`model`](/documentation/layers/configuration/#model) | glTF / GLB URL | `@loaders.gl/core`, `@loaders.gl/gltf` | `import '@antv/l7/loaders/model';` | `l7-loaders-model.min.js` |
+| [`point-cloud`](/documentation/layers/configuration/#point-cloud) | PLY / LAS / LAZ URL | `@loaders.gl/core`, `@loaders.gl/las`, `@loaders.gl/ply` | `import '@antv/l7/loaders/point-cloud';` | `l7-loaders-point-cloud.min.js` |
 
-const points = {
-  type: 'FeatureCollection',
-  features: rows.map(({ lng, lat, name, visits }) => ({
-    type: 'Feature',
-    geometry: { type: 'Point', coordinates: [Number(lng), Number(lat)] },
-    properties: { name, visits },
-  })),
-};
-```
+### GeoJSON
 
-Use `radius: { field: 'visits' }` to read the raw number, or use [a scale](/documentation/layers/style/) to map visits to a useful range of pixel sizes.
+`data` accepts a GeoJSON object, URL, UTF-8 bytes, or `DataTable`. Use `point`, `line`, or `polygon` depending on the geometry. Match the input geometry to the layer.
 
-## Load from a file and refresh data
-
-### `data`
-
-Layers that support GeoJSON take `DataInput`. The examples use `map` from the [quick start](/documentation/quickstart/) and `points` from the row conversion above.
-
-| Input | Usage |
-| --- | --- |
-| `FeatureCollection` | Pass the collection directly, including `features: []`. |
-| `string` | A GeoJSON URL accessible from the browser. |
-| `Uint8Array` | GeoJSON encoded as UTF-8 bytes. |
-| `DataTable` | A converted columnar table that can be shared by layers. |
-
-Put a GeoJSON file in the application’s static assets and pass its URL directly.
+See [supported GeoJSON geometry](/documentation/data/geojson/#check-coordinates-and-geometry) for mixed single and multi geometries and empty collections.
 
 ```javascript
-await map.addLayer({ id: 'from-url', type: 'point', data: '/places.geojson' });
+await map.addLayer({
+  id: 'point-data',
+  type: 'point',
+  data: '/example-data/cities.geojson',
+});
 ```
 
-For an existing collection or byte data, pass the object or `Uint8Array` directly.
+### Bitmap
+
+`image` is the image URL, and `bounds` is `[west, south, east, north]`. Use named corners to align a rotated image.
 
 ```javascript
-await map.addLayer({ id: 'from-object', type: 'point', data: points });
-const bytes = new TextEncoder().encode(JSON.stringify(points));
-await map.addLayer({ id: 'from-bytes', type: 'point', data: bytes });
+await map.addLayer({
+  id: 'bitmap-data',
+  type: 'bitmap',
+  image: '/example-data/alps-relief.png',
+  bounds: [6.6796875, 45.583289756, 7.03125, 46.073230625],
+});
 ```
 
-### `tableFromGeoJSON`
+### XYZ
 
-[`tableFromGeoJSON(collection)`](/api/#tablefromgeojson) synchronously returns an Apache Arrow table. Share it between layers that use the same geometry.
+`data` is a URL template with `{z}`, `{x}`, and `{y}`. Use `minTileZoom` and `maxTileZoom` to match the levels available from your tile server.
 
 ```javascript
-import { tableFromGeoJSON } from '@antv/l7';
-
-const table = tableFromGeoJSON(points);
-await map.addLayer({ id: 'from-table', type: 'point', data: table });
+await map.addLayer({
+  id: 'raster-tile-data',
+  type: 'raster-tile',
+  data: '/tiles/{z}/{x}/{y}.png',
+});
 ```
 
-### `setData`
+### MVT
 
-[`map.setData(id, data)`](/api/layers/#setdata) replaces the data on a config-based layer. Pass the filter result even if it is empty: this clears the previous features and keeps the layer configuration. This example uses the quick start’s `places` layer.
+`data` is an XYZ PBF URL template. `sourceLayer` selects a layer inside the tile. Use the layer’s `onClick` for interaction.
 
 ```javascript
-const filtered = { ...points, features: points.features.filter(f => f.properties.visits >= 60) };
-await map.setData('places', filtered);
+await map.addLayer({
+  id: 'mvt-data',
+  type: 'mvt',
+  data: '/tiles/{z}/{x}/{y}.pbf', sourceLayer: 'roads',
+});
 ```
 
-See [data formats](/documentation/data/formats/) for additional inputs or the [GeoJSON to GeoArrow example](/examples/geoarrow/) for the full conversion flow.
+### COG
+
+`data` accepts a WGS84 COG URL, decoded RGBA pixels, or decoded band data. `maxSize` caps the long side of imagery decoded from a URL and defaults to 2048 pixels.
+
+```javascript
+await map.addLayer({
+  id: 'cog-data',
+  type: 'cog',
+  data: '/example-data/alps-relief.tif',
+});
+```
+
+### DEM
+
+`data` accepts a WGS84 DEM COG URL or `{ bounds, width, height, elevations }`, with elevations in meters. Use `image` to drape a texture of the same area.
+
+```javascript
+await map.addLayer({
+  id: 'terrain-data',
+  type: 'terrain',
+  data: '/example-data/alps-dem.tif',
+});
+```
+
+### glTF / GLB
+
+`data` is a glTF or GLB URL. `coordinates` is `[longitude, latitude, altitude?]`. If a glTF file references external buffers or textures, preserve their relative paths when serving it.
+
+```javascript
+await map.addLayer({
+  id: 'model-data',
+  type: 'model',
+  data: '/example-data/airplane.glb', coordinates: [120.148, 30.249],
+});
+```
+
+### PLY / LAS / LAZ
+
+All three file formats use `point-cloud`. `data` is the file URL, and `coordinates` locates the file’s local origin on the map. Use `{ positions, colors? }` for in-memory data.
+
+```javascript
+await map.addLayer({
+  id: 'point-cloud-data',
+  type: 'point-cloud',
+  data: '/example-data/alps-cloud.ply', coordinates: [6.855, 45.828],
+});
+```
+
+## Make data accessible from the browser
+
+Put local files in your application’s public assets directory. For remote URLs, verify that the server returns the expected content and allows cross-origin reads from your site (CORS). Tile templates need `{z}`, `{x}`, and `{y}`. For partial reads from a remote COG, the file server needs to support HTTP Range requests.
+
+If a GeoJSON file takes too long to download or parse, simplify the geometry, split it by region, or generate MVT tiles on a server. The `mvt` layer reads pre-generated tiles. See [`tableFromGeoJSON`](/documentation/data/geojson/#tablefromgeojson) for conversion in the browser and [troubleshooting](/documentation/faq/) for loading problems.

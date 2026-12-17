@@ -1,5 +1,6 @@
 import { GlobeViewport, CartesianViewport, WebMercatorViewport, type CameraFlightOptions, type CameraState, type GeographicProjection } from '../engine';
 import { flightCamera } from '../utils/camera';
+import { assert } from '../utils/assert';
 import type { CameraProvider } from './camera-provider';
 import type { CartesianBasemap, StandaloneBasemap } from './factory';
 
@@ -17,19 +18,20 @@ export class StandaloneCameraProvider implements CameraProvider {
     private readonly cartesian?: Pick<CartesianBasemap, 'metersPerUnit' | 'maxBounds'>,
   ) {
     const metersPerUnit = cartesian?.metersPerUnit;
-    if (metersPerUnit !== undefined
-        && (!(metersPerUnit > 0) || !Number.isFinite(metersPerUnit) || !Number.isFinite(1 / metersPerUnit))) {
-      throw new Error('[l7] metersPerUnit 必须是正有限数');
-    }
+    assert(
+      metersPerUnit === undefined || (metersPerUnit > 0 && Number.isFinite(metersPerUnit) && Number.isFinite(1 / metersPerUnit)),
+      'metersPerUnit and its reciprocal must be positive and finite',
+    );
     this.setCameraState(state);
   }
 
   getCameraState(): CameraState {
-    return { ...this.state };
+    const { globeOffset } = this.state;
+    return { ...this.state, ...(globeOffset && { globeOffset: [...globeOffset] as const }) };
   }
 
   setProjection(projection: GeographicProjection): void {
-    if (this.mode === 'cartesian') throw new Error('[l7] cartesian 视图使用平面 XY 坐标，无法切换地理投影');
+    assert(this.mode !== 'cartesian', 'Cartesian views cannot switch to a geographic projection');
     const mode = projection === 'globe' ? 'globe' : 'none';
     if (mode === this.mode && !this.finishFlight) return;
     this.stopFlight();
@@ -46,7 +48,7 @@ export class StandaloneCameraProvider implements CameraProvider {
     { projection, duration = 1800, ...patch }: CameraFlightOptions,
     getSize: () => readonly [number, number, number],
   ): Promise<boolean> {
-    if (this.mode === 'cartesian') throw new Error('[l7] flyTo 仅支持 L7 内置经纬度视图');
+    assert(this.mode !== 'cartesian', 'flyTo requires a built-in geographic view');
     this.stopFlight();
     const from = this.mode === 'globe' ? 'globe' : 'mercator';
     const to = projection ?? from;
@@ -111,6 +113,7 @@ export class StandaloneCameraProvider implements CameraProvider {
       camera.longitude = Math.max(-180, Math.min(180, camera.longitude));
     }
     camera.pitch = Math.max(0, Math.min(85, camera.pitch));
+    if (camera.globeOffset) camera.globeOffset = [...camera.globeOffset];
     this.state = camera;
     for (const listener of this.listeners) listener(this.getCameraState());
   }

@@ -2,6 +2,7 @@ import type { Model } from '@luma.gl/engine';
 import type { Device, RenderPass, Texture } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
 import { TileSource, type TileLoader } from '../../source';
+import { assert } from '../../utils/assert';
 import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
   ancestorTile,
@@ -73,15 +74,16 @@ export class RasterTileLayer implements Layer {
     this.tileData = Array.isArray(options.data) ? [...options.data] : options.data;
     if (typeof this.tileData !== 'function') {
       const templates = Array.isArray(this.tileData) ? this.tileData : [this.tileData];
-      if (templates.length === 0 || templates.some((template) =>
-        typeof template !== 'string' || !['{z}', '{x}', '{y}'].every((token) => template.includes(token)),
-      )) {
-        throw new Error('[l7] raster-tile.data 需要非空 XYZ URL 模板或加载函数');
-      }
+      assert(
+        templates.length > 0 && templates.every((template) =>
+          typeof template === 'string' && ['{z}', '{x}', '{y}'].every((token) => template.includes(token)),
+        ),
+        'raster-tile.data requires XYZ URL templates or a loader function',
+      );
     }
     this.minZoom = options.minTileZoom ?? 0;
     this.maxZoom = options.maxTileZoom ?? 20;
-    if (this.maxZoom < this.minZoom) throw new Error('[l7] maxTileZoom 不能小于 minTileZoom');
+    assert(!(this.maxZoom < this.minZoom), 'maxTileZoom must not be less than minTileZoom');
     this.opacity = resolveOpacity(options);
     this.source = new TileSource({
       maxCacheSize: options.maxCacheSize ?? 128,
@@ -181,7 +183,7 @@ export class RasterTileLayer implements Layer {
       this.invalidate();
     }, 5000);
     this.retryTimers.set(id, timer);
-    console.warn('[l7] 瓦片加载失败:', id, error);
+    console.warn('[l7] Raster tile load failed:', id, error);
   }
 
   private loadedAncestor(tile: Tile, minLevel: number): Tile | undefined {

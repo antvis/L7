@@ -9,7 +9,6 @@ export function footer(locale: Locale, page: Page): string {
     [
       [t.pages.documentation, docs],
       [t.quickstart, docs + 'quickstart/'],
-      [t.pages.api, href(locale, 'api')],
       ['llms.txt', '/llms.txt'],
     ],
     [['GitHub', github], ['Issues', github + '/issues'], ['Discussions', github + '/discussions']],

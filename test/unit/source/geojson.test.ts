@@ -32,6 +32,7 @@ describe('geojsonLoader', () => {
   it('直接传入 features 数组时提示用 FeatureCollection 包装', () => {
     const input = collection.features as unknown as FeatureCollection;
     expect(() => tableFromGeoJSON(input)).toThrow("{ type: 'FeatureCollection', features }");
+    expect(() => tableFromGeoJSON(input)).toThrow(TypeError);
   });
 
   it('坐标为 null 时报告原始要素索引和字段名', () => {
@@ -42,7 +43,8 @@ describe('geojsonLoader', () => {
         { type: 'Feature', geometry: { type: 'Point', coordinates: null } },
       ],
     } as unknown as FeatureCollection;
-    expect(() => tableFromGeoJSON(input)).toThrow('features[1].geometry.coordinates 不能为 null');
+    expect(() => tableFromGeoJSON(input)).toThrow('[l7] features[1].geometry.coordinates must not be null');
+    expect(() => tableFromGeoJSON(input)).toThrow(TypeError);
   });
 
   it('GeoJSON Point → GeoArrow 列存', async () => {
@@ -102,7 +104,7 @@ describe('线/面几何解析', () => {
       { geometry: { type: 'Polygon', coordinates: [path] } },
     ] };
     expect(readPolygons(tableFromGeoJSON(polygons))).toEqual([[[path], [path]], [[path]]]);
-    expect(() => tableFromGeoJSON({ ...polygons, features: [...polygons.features, { geometry: { type: 'Point', coordinates: [0, 0] } }] })).toThrow('同类几何');
+    expect(() => tableFromGeoJSON({ ...polygons, features: [...polygons.features, { geometry: { type: 'Point', coordinates: [0, 0] } }] })).toThrow('Cannot mix MultiPolygon and Point geometries');
   });
 
   it('空集合可以经 UTF-8 数据入口载入', async () => {

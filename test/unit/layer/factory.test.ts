@@ -59,7 +59,7 @@ describe('canonical LayerConfig factory', () => {
         type: 'FeatureCollection',
         features: [{ geometry: { type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] } }],
       },
-    })).rejects.toThrow('需要 Point 几何');
+    })).rejects.toThrow('Expected Point geometry');
   });
 
   it('公开唯一 canonical type 清单供 UI / Schema / AI 工具消费', () => {
@@ -219,9 +219,9 @@ describe('canonical LayerConfig factory', () => {
   it('运行时拒绝缺失 id 或未知 type 的 AI/JSON 配置', async () => {
     await expect(
       createLayer({ type: 'point', data: points } as never),
-    ).rejects.toThrow('非空 id');
+    ).rejects.toThrow('Layer config requires a non-empty id');
     await expect(
       createLayer({ id: 'unknown-layer', type: 'scatter', data: points } as never),
-    ).rejects.toThrow('不支持的 layer.type');
+    ).rejects.toThrow('Unsupported layer.type');
   });
 });

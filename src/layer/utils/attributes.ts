@@ -1,5 +1,5 @@
 import type { DataTable } from '../../source';
-import { getProperties } from '../../utils';
+import { assert, getProperties } from '../../utils';
 import { parseColor } from '../../utils/color';
 
 export type RGBA = [number, number, number, number];
@@ -78,11 +78,13 @@ export type ScaleSpec<T> =
 /** 常量通道的规范化 JSON 形态。 */
 export interface ConstantChannel<T> {
   value: T;
+  field?: never;
 }
 
 /** 字段通道的规范化 JSON 形态。field 默认从 feature.properties 读取，支持点路径。 */
 export interface FieldChannel<T> {
   field: string;
+  value?: never;
   scale?: ScaleSpec<T>;
   fallback?: T;
 }
@@ -114,9 +116,7 @@ function isFieldChannel<T>(value: AccessorValue<T>): value is FieldChannel<T> {
 function fieldPath(field: string): string[] {
   const path = field.startsWith('properties.') ? field.slice('properties.'.length) : field;
   const keys = path.split('.');
-  if (path.length === 0 || keys.some((key) => key.length === 0)) {
-    throw new Error('[l7] channel.field 必须是非空点路径');
-  }
+  assert(keys.every(Boolean), 'channel.field must be a non-empty dot-separated path');
   return keys;
 }
 
@@ -135,19 +135,15 @@ function fieldValue(properties: Record<string, unknown>, path: string[]): unknow
 function fallbackValue<T>(channel: FieldChannel<T>): T {
   if ('fallback' in channel) return channel.fallback as T;
   if (channel.scale && 'unknown' in channel.scale) return channel.scale.unknown as T;
-  throw new Error(
-    `[l7] 字段 ${channel.field} 的值无法映射，且未配置 fallback 或 scale.unknown`,
-  );
+  assert(false, `Cannot map field "${channel.field}"; set fallback or scale.unknown`);
 }
 
 function numericDomain(values: unknown[], explicit?: Array<string | number>): [number, number] {
   if (explicit) {
-    if (
-      explicit.length !== 2 ||
-      explicit.some((value) => typeof value !== 'number' || !Number.isFinite(value))
-    ) {
-      throw new Error('[l7] 连续比例尺 domain 必须是两个有限数字');
-    }
+    assert(
+      explicit.length === 2 && explicit.every((value) => typeof value === 'number' && Number.isFinite(value)),
+      'Continuous scale domain must contain two finite numbers',
+    );
     return [explicit[0] as number, explicit[1] as number];
   }
   let min = Infinity;
@@ -157,7 +153,7 @@ function numericDomain(values: unknown[], explicit?: Array<string | number>): [n
     if (value < min) min = value;
     if (value > max) max = value;
   }
-  if (!Number.isFinite(min)) throw new Error('[l7] 数值比例尺没有可用数值');
+  assert(Number.isFinite(min), 'Numeric scale requires at least one finite value');
   return [min, max];
 }
 
@@ -196,7 +192,7 @@ function interpolate<T>(a: T, b: T, t: number): T {
 }
 
 function interpolateRange<T>(range: T[], t: number): T {
-  if (range.length === 0) throw new Error('[l7] scale.range 不能为空');
+  assert(range.length > 0, 'scale.range must not be empty');
   if (range.length === 1) return range[0];
   const scaled = t * (range.length - 1);
   const index = Math.max(0, Math.min(range.length - 2, Math.floor(scaled)));
@@ -206,9 +202,7 @@ function interpolateRange<T>(range: T[], t: number): T {
 function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
   const scale = channel.scale;
   if (!scale || scale.type == null || scale.type === 'identity') {
-    if (scale?.domain || scale?.range) {
-      throw new Error('[l7] identity 比例尺不接受 domain/range；请显式设置 scale.type');
-    }
+    assert(!scale?.domain && !scale?.range, 'Identity scales do not accept domain or range; set scale.type');
     return raw.map((value) =>
       value === null || value === undefined ? fallbackValue(channel) : (value as T),
     );
@@ -216,25 +210,21 @@ function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
 
   const type = scale.type;
   const range = scale.range;
-  if (!range || range.length === 0) throw new Error(`[l7] ${type} 比例尺需要非空 range`);
+  assert(range?.length, `${type} scale requires a non-empty range`);
 
   if (type === 'ordinal') {
     const domain =
       scale.domain ??
       [...new Set(raw.filter((value) => value !== null && value !== undefined))];
-    if (
-      domain.some(
+    assert(
+      domain.every(
         (value) =>
-          typeof value !== 'string' &&
-          typeof value !== 'boolean' &&
-          !(typeof value === 'number' && Number.isFinite(value)),
-      )
-    ) {
-      throw new Error('[l7] ordinal 比例尺 domain 只能包含字符串、有限数字或布尔值');
-    }
-    if (new Set(domain).size !== domain.length) {
-      throw new Error('[l7] ordinal 比例尺 domain 不能包含重复值');
-    }
+          typeof value === 'string' || typeof value === 'boolean' ||
+          (typeof value === 'number' && Number.isFinite(value)),
+      ),
+      'Ordinal scale domain must contain only strings, finite numbers, or booleans',
+    );
+    assert(new Set(domain).size === domain.length, 'Ordinal scale domain must not contain duplicates');
     const indexes = new Map<unknown, number>(domain.map((value, index) => [value, index]));
     return raw.map((value) => {
       const index = indexes.get(value);
@@ -245,20 +235,14 @@ function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
 
   if (type === 'threshold') {
     const thresholds = scale.domain;
-    if (
-      !thresholds ||
-      thresholds.some((value) => typeof value !== 'number' || !Number.isFinite(value))
-    ) {
-      throw new Error('[l7] threshold 比例尺需要数字 domain');
-    }
+    assert(
+      thresholds?.every((value) => typeof value === 'number' && Number.isFinite(value)),
+      'Threshold scale domain must contain only finite numbers',
+    );
     for (let index = 1; index < thresholds.length; index++) {
-      if ((thresholds[index] as number) <= (thresholds[index - 1] as number)) {
-        throw new Error('[l7] threshold 比例尺 domain 必须严格递增');
-      }
+      assert(!((thresholds[index] as number) <= (thresholds[index - 1] as number)), 'Threshold scale domain must be strictly increasing');
     }
-    if (range.length !== thresholds.length + 1) {
-      throw new Error('[l7] threshold 比例尺 range 长度必须等于 domain 长度 + 1');
-    }
+    assert(range.length === thresholds.length + 1, 'Threshold scale range must have one more entry than its domain');
     return raw.map((value) => {
       if (typeof value !== 'number' || !Number.isFinite(value)) return fallbackValue(channel);
       return range[thresholdIndex(thresholds, value)];
@@ -266,9 +250,7 @@ function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
   }
 
   const [domainMin, domainMax] = numericDomain(raw, scale.domain);
-  if (type === 'log' && (domainMin <= 0 || domainMax <= 0)) {
-    throw new Error('[l7] log 比例尺 domain 必须大于 0');
-  }
+  assert(type !== 'log' || !(domainMin <= 0 || domainMax <= 0), 'Log scale domain must be greater than 0');
   const min = transform(domainMin, type);
   const max = transform(domainMax, type);
   return raw.map((value) => {
@@ -299,9 +281,7 @@ export function resolveValuesFrom<T>(
   }
   const constantChannel = isConstantChannel(value);
   const fieldChannel = isFieldChannel(value);
-  if (constantChannel && fieldChannel) {
-    throw new Error('[l7] ChannelSpec 不能同时配置 value 和 field');
-  }
+  assert(!(constantChannel && fieldChannel), 'ChannelSpec cannot specify both value and field');
   if (constantChannel) return new Array<T>(length).fill(value.value);
   if (fieldChannel) {
     const path = fieldPath(value.field);
@@ -364,8 +344,6 @@ export function resolveFloatsFrom(
 }
 
 function checkedFloat32(values: unknown[]): Float32Array {
-  if (values.some((value) => typeof value !== 'number' || !Number.isFinite(value))) {
-    throw new Error('[l7] 数值通道只能产生有限数字');
-  }
+  assert(values.every((value) => typeof value === 'number' && Number.isFinite(value)), 'Numeric channel must resolve to finite numbers');
   return Float32Array.from(values as number[]);
 }

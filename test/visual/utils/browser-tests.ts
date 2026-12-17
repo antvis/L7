@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import type { Page } from 'playwright';
 import { afterAll, beforeAll } from 'vitest';
-import type { MapOptions } from '../../../src';
+import type { StandaloneBasemap } from '../../../src';
 import { startBrowser } from './browser';
 
 export function setupBrowserTests() {
@@ -20,7 +20,7 @@ export function setupBrowserTests() {
     await runtime?.close();
   });
 
-  async function openRuntimeMap(probe: Page, options?: MapOptions['map']) {
+  async function openRuntimeMap(probe: Page, options?: StandaloneBasemap, tooltipField?: string) {
     const url = `${runtime.baseUrl}/runtime-test`;
     await probe.route(url, (route) => route.fulfill({
       contentType: 'text/html',
@@ -31,11 +31,14 @@ export function setupBrowserTests() {
     const l7 = await probe.evaluateHandle<typeof import('../../../src')>(
       `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
     );
-    return probe.evaluateHandle(async ({ l7: { Map }, options }) => {
-      const map = new Map({ container: 'map', map: options });
+    return probe.evaluateHandle(async ({ l7: { Map }, options, tooltipField }) => {
+      const map = new Map({
+        container: 'map', map: options,
+        tooltip: tooltipField ? ({ properties }) => String(properties?.[tooltipField] ?? '') : undefined,
+      });
       await map.ready;
       return map;
-    }, { l7, options });
+    }, { l7, options, tooltipField });
   }
 
   return {

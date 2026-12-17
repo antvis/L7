@@ -1,6 +1,7 @@
 import { GlobeViewport, WebMercatorViewport, type RenderViewport, type Viewport } from '../../engine';
 import type { LinePosition } from '../../source/geojson';
 import type { Point } from './geometry';
+import { globePosition } from '../../utils/viewport';
 
 export const LINE_WRAP_GLSL = /* glsl */ `
 bool crossesWrapCut(vec2 a, vec2 b) {
@@ -10,13 +11,13 @@ bool crossesWrapCut(vec2 a, vec2 b) {
 }
 `;
 
-export function projectLinePosition(position: LinePosition, viewport: Viewport): Point {
-  return position.length === 2 ? viewport.project(position) : viewport.project([position[0], position[1]], position[2]);
+export function projectLinePosition(position: LinePosition, viewport: Viewport, scale = 1): Point {
+  return position.length === 2 ? viewport.project(position) : viewport.project([position[0], position[1]], position[2] * scale);
 }
 
-export function projectLineDepth(position: LinePosition, viewport: Viewport): number {
+export function projectLineDepth(position: LinePosition, viewport: Viewport, scale = 1): number {
   if (!viewport.projectDepth) return 0;
-  return position.length === 2 ? viewport.projectDepth(position) : viewport.projectDepth([position[0], position[1]], position[2]);
+  return position.length === 2 ? viewport.projectDepth(position) : viewport.projectDepth([position[0], position[1]], position[2] * scale);
 }
 
 export function crossesWrapCut(a: LinePosition, b: LinePosition, viewport: Viewport): boolean {
@@ -56,6 +57,23 @@ export function isClosedPath(path: LinePosition[]): boolean {
   return path.length > 2 && path[0][0] === last[0] && path[0][1] === last[1] && (path[0][2] ?? 0) === (last[2] ?? 0);
 }
 
+/** Accumulated 3D segment lengths in local or Earth-centered coordinates. */
+export function lineDistances(path: LinePosition[], viewport: Viewport): Float64Array {
+  const distance = new Float64Array(path.length);
+  const world = ([x, y, z = 0]: LinePosition) => {
+    if (viewport.projection === 'cartesian') return [x, y, z / (viewport.metersPerUnit ?? 1)];
+    const radius = 1 + z / 6371008.8;
+    return globePosition([x, y]).map((axis) => axis * radius);
+  };
+  let previous = world(path[0]);
+  for (let i = 1; i < path.length; i++) {
+    const next = world(path[i]);
+    distance[i] = distance[i - 1] + Math.hypot(next[0] - previous[0], next[1] - previous[1], next[2] - previous[2]);
+    previous = next;
+  }
+  return distance;
+}
+
 export function sameLineProjection(previous: RenderViewport | undefined, next: RenderViewport): boolean {
   return previous !== undefined &&
     previous.width === next.width && previous.height === next.height && previous.dpr === next.dpr &&
@@ -70,6 +88,7 @@ export function sameLineProjection(previous: RenderViewport | undefined, next: R
 /** Reuse the same projected lengths for the dash phase and interpolation across each join. */
 export function updateDashDistances(
   paths: LinePosition[][][], distances: Float32Array, dashArrays: readonly (readonly [number, number] | null)[], viewport: Viewport,
+  scale = 1,
 ): void {
   let offset = 0;
   for (const [index, feature] of paths.entries()) {
@@ -82,9 +101,9 @@ export function updateDashDistances(
       }
       const period = dash[0] + dash[1];
       let distance = 0;
-      let start = projectLinePosition(path[0], viewport);
+      let start = projectLinePosition(path[0], viewport, scale);
       for (let index = 1; index < path.length; index++) {
-        const end = projectLinePosition(path[index], viewport);
+        const end = projectLinePosition(path[index], viewport, scale);
         const length = crossesWrapCut(path[index - 1], path[index], viewport)
           ? 0 : Math.hypot(end[0] - start[0], end[1] - start[1]) / viewport.dpr;
         distances[offset++] = distance;
@@ -133,9 +152,9 @@ function triangleProgress(pixel: Point, a: Point, b: Point, c: Point): number | 
 
 export function hitsStrokePath(
   path: LinePosition[], pixel: Point, width: number, viewport: Viewport, dash?: readonly [number, number],
-  cap: LineCap = 'butt', join: LineJoin = 'miter',
+  cap: LineCap = 'butt', join: LineJoin = 'miter', scale = 1,
 ): boolean {
-  const projected = path.map((position) => projectLinePosition(position, viewport));
+  const projected = path.map((position) => projectLinePosition(position, viewport, scale));
   const radius = width * viewport.dpr * 0.5;
   const margin = 4 * Math.abs(radius);
   const period = dash ? dash[0] + dash[1] : 1;
@@ -211,8 +230,8 @@ export function hitsStrokePath(
       }
     }
     if (progress !== undefined && (!dash || (segmentOffset + progress * cssLength) % period < dash[0])) {
-      const startDepth = projectLineDepth(path[index], viewport);
-      const endDepth = projectLineDepth(path[index + 1], viewport);
+      const startDepth = projectLineDepth(path[index], viewport, scale);
+      const endDepth = projectLineDepth(path[index + 1], viewport, scale);
       if (startDepth + (endDepth - startDepth) * progress <= 1) return true;
     }
   }

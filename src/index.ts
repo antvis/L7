@@ -5,7 +5,6 @@ export { tdtStyle } from './basemap';
 export { tableFromGeoJSON } from './source';
 
 export type { MapOptions, MapPointerEvent, MapViewState } from './map';
-export type { FeatureInteractionOptions } from './runtime';
 
 export type {
   BuiltInControlButton,
@@ -24,6 +23,7 @@ export type {
   NoneBasemap,
   CartesianBasemap,
   StandaloneBasemap,
+  GlobeAtmosphereOptions,
   StandaloneInteractionOptions,
   BasemapInstance,
   MapLibreInstance,
@@ -45,6 +45,7 @@ export type {
   FeatureState,
   FeatureHighlight,
   FeatureStyleOptions,
+  GlowStyle,
   CommonLayerOptions,
   RGBA,
   HexColor,
@@ -76,6 +77,7 @@ export type {
   IconOptions,
   IconMapping,
   TextOptions,
+  TextBackgroundStyle,
   MaskOptions,
   RasterTileOptions,
   MvtOptions,
