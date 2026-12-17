@@ -18,6 +18,8 @@ type Copy = {
   dataDocs: string;
   codeHeading: string;
   codeIntro: string;
+  archHeading: string;
+  archIntro: string;
   footer: [string, string, string];
 };
 
@@ -68,6 +70,8 @@ export const copy: Record<Locale, Copy> = {
     dataDocs: '查看数据源',
     codeHeading: '从第一个图层开始',
     codeIntro: '用地图容器和图层配置搭建可视化。首个示例使用内置视图绘制散点。',
+    archHeading: '技术架构',
+    archIntro: '从你的应用到渲染引擎，四层结构各司其职：L7 负责地理可视化，底图与渲染引擎都可以替换。',
     footer: ['开发者', '社区', '相关'],
   },
   en: {
@@ -116,6 +120,8 @@ export const copy: Record<Locale, Copy> = {
     dataDocs: 'Explore data sources',
     codeHeading: 'Start with a single layer',
     codeIntro: 'Configure a map and add a layer. The first example plots points in a built-in view.',
+    archHeading: 'Architecture',
+    archIntro: 'From your application to the rendering engine, four layers with clear responsibilities: L7 handles geospatial visualization, while basemaps and rendering stay swappable.',
     footer: ['Developers', 'Community', 'Related'],
   },
 };
