@@ -23,7 +23,8 @@ const map = new Map({
 const layer = await map.addLayer({
   id: 'population',
   type: 'cog',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/china-pop-2020-2km.tif',
+  data: 'https://mdn.alipayobjects.com/afts/file/ffeoRKh6R8IAAAAAgCAAAAgAetugAQFr/original',
+  coordinateSystem: 'wgs84',
   analysis: {
     operation: 'band',
     bands: [0],

@@ -2,9 +2,8 @@ import { Map } from '@antv/l7';
 import '@antv/l7/loaders/cog';
 
 // 2024 global NPP-VIIRS-like nighttime lights (Harvard Dataverse, CC0),
-// converted from the hosted PNG into a georeferenced RGB GeoTIFF.
-// Rendered with the COG layer: the red band stands in for luminance and is
-// mapped through a warm glow ramp so cities light up against the dark basemap.
+// converted from the hosted PNG into a tiled COG using the red band as luminance.
+// The COG layer applies a warm glow ramp against the dark basemap.
 
 const map = new Map({
   container: 'map',
@@ -20,7 +19,8 @@ const map = new Map({
 await map.addLayer({
   id: 'night-lights',
   type: 'cog',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/night-lights-2024.tif',
+  data: 'https://mdn.alipayobjects.com/afts/file/TeNcRIMn6dMAAAAAYIAAAAgAetugAQFr/original',
+  blockSize: 256 * 1024,
   analysis: {
     operation: 'band',
     bands: [0],

@@ -3,6 +3,7 @@ import { Model } from '@luma.gl/engine';
 import type { Viewport } from '../../engine';
 import { assert } from '../../utils/assert';
 import { OVER_BLEND } from './blend';
+import { GCJ02_TO_WGS84_GLSL } from './gcj02';
 import type { Point } from './geometry';
 import type { ResourceTracker } from './resource-tracker';
 import { PROJECT_GLSL, projectionUniforms } from './shader';
@@ -100,6 +101,47 @@ const QUAD_VERTEX = `#version 300 es${QUAD_VERTEX_BODY}`;
 export const RASTER_TILE_VERTEX = `#version 300 es
 #define PROJECT_UNWRAPPED${QUAD_VERTEX_BODY}`;
 
+// A geographic TIFF's rows are evenly spaced in latitude. Interpolating its V
+// coordinate across a Mercator quad would place rows at the wrong latitudes.
+export const GEOGRAPHIC_IMAGE_VERTEX = `#version 300 es
+#define PROJECT_UNWRAPPED
+in vec2 a_pos;
+out vec2 v_world;
+uniform float u_longitude_offset;
+${PROJECT_GLSL}
+void main(void) {
+  vec2 position = vec2(a_pos.x + u_longitude_offset, a_pos.y);
+  v_world = mercatorPosition(position, 0.0, u_units_per_meter).xy;
+  vec4 clip = projectPosition(position, 0.0);
+  gl_Position = vec4(clip.xy, 0.0, clip.w);
+}
+`;
+
+export const GEOGRAPHIC_IMAGE_FRAGMENT = `#version 300 es
+precision highp float;
+in vec2 v_world;
+uniform sampler2D u_texture;
+uniform float u_opacity;
+uniform vec4 u_image_bounds;
+uniform float u_longitude_offset;
+uniform bool u_geographic_to_gcj02;
+out vec4 fragColor;
+${GCJ02_TO_WGS84_GLSL}
+void main(void) {
+  float lon = (v_world.x / 512.0 - 0.5) * 360.0 - u_longitude_offset;
+  float lat = degrees(atan(sinh((v_world.y / 512.0 - 0.5) * 6.283185307179586)));
+  vec2 samplePosition = vec2(lon, lat);
+  if (u_geographic_to_gcj02) samplePosition = gcj02ToWgs84(samplePosition);
+  vec2 uv = vec2(
+    (samplePosition.x - u_image_bounds.x) / (u_image_bounds.z - u_image_bounds.x),
+    (u_image_bounds.w - samplePosition.y) / (u_image_bounds.w - u_image_bounds.y)
+  );
+  if (u_geographic_to_gcj02 && (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0))))) discard;
+  vec4 c = texture(u_texture, uv);
+  fragColor = vec4(c.rgb, c.a * u_opacity);
+}
+`;
+
 const QUAD_FRAGMENT = `#version 300 es
 precision highp float;
 in vec2 v_uv;
@@ -122,9 +164,10 @@ export function createImageQuadModel(
   quad: ReturnType<typeof buildImageQuad>,
   image: QuadImage,
   vs = QUAD_VERTEX,
+  fs = QUAD_FRAGMENT,
 ): Model {
   const texture = resources.add(createQuadTexture(device, `${id}-texture`, image));
-  return createTexturedQuadModel(device, resources, id, quad, texture, vs);
+  return createTexturedQuadModel(device, resources, id, quad, texture, vs, fs);
 }
 
 export function createQuadTexture(device: Device, id: string, image: QuadImage): Texture {
@@ -145,11 +188,12 @@ export function createTexturedQuadModel(
   quad: ReturnType<typeof buildImageQuad>,
   texture: Texture,
   vs: string,
+  fs = QUAD_FRAGMENT,
 ): Model {
   return resources.add(new Model(device, {
     id,
     vs,
-    fs: QUAD_FRAGMENT,
+    fs,
     topology: 'triangle-list',
     bufferLayout: [
       { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
@@ -165,10 +209,13 @@ export function createTexturedQuadModel(
   }));
 }
 
-export function drawImageQuad(model: Model, renderPass: RenderPass, viewport: Viewport, opacity: number): void {
+export function drawImageQuad(
+  model: Model, renderPass: RenderPass, viewport: Viewport, opacity: number, uniforms: Record<string, unknown> = {},
+): void {
   (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
     ...projectionUniforms(viewport),
     u_opacity: opacity,
+    ...uniforms,
   };
   model.draw(renderPass);
 }

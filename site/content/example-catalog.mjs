@@ -359,7 +359,7 @@ export const additionalExamples = [
   {
     id: 'bitmap-georeference', category: 'data', size: [800, 480], background: '#162f3a',
     requiresAMap: true,
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    topic: { zh: '栅格数据', en: 'Raster data' },
     copy: {
       zh: ['影像四至范围', '将阿尔卑斯山阴影影像贴在给定的经纬度边界上。'],
       en: ['Georeference an image', 'Place the Alps shaded relief image using its geographic bounds.'],
@@ -368,7 +368,7 @@ export const additionalExamples = [
   {
     id: 'cog-file', category: 'data', size: [800, 480], background: '#142831',
     requiresAMap: true,
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    topic: { zh: '栅格数据', en: 'Raster data' },
     copy: {
       zh: ['读取 WGS84 COG', '直接加载带地理参考的阿尔卑斯山 RGB 影像。'],
       en: ['Load a WGS84 COG', 'Load a georeferenced RGB image of the Alps directly from a COG.'],
@@ -390,16 +390,16 @@ export const additionalExamples = [
   },
   {
     id: 'temperature-grid', category: 'data', size: [800, 480], background: '#0b1220',
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    topic: { zh: '栅格数据', en: 'Raster data' },
     data: {
       sources: [
-        ['Open-Meteo real-time temperature', 'https://open-meteo.com/'],
+        ['NOAA GFS 0.25°', 'https://registry.opendata.aws/noaa-gfs-bdp-pds/'],
       ],
-      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/temperature-grid.geojson'],
+      files: ['https://mdn.alipayobjects.com/afts/file/WRSuTI-00I4AAAAAgCAAAAgAetugAQFr/original'],
     },
     copy: {
-      zh: ['全球实时温度格网', '全球 2° 格网的实时气温铺满球面，冷蓝热红一眼看懂。'],
-      en: ['Global temperature grid', 'Real-time 2 m temperature on a global 2° grid, from deep blue to dark red.'],
+      zh: ['全球气温格网', '在地球上渲染 NOAA GFS 2026-12-16 12Z 轮次的全球 2 米气温，网格间距 0.25°，单位 °C。'],
+      en: ['Global temperature grid', 'Global 2 m temperature on a globe from the NOAA GFS 2026-12-16 12Z cycle (0.25° grid, °C).'],
     },
   },
   {
@@ -424,7 +424,7 @@ export const additionalExamples = [
       sources: [
         ['Harvard Dataverse · Global NPP-VIIRS-like nighttime lights', 'https://doi.org/10.7910/DVN/YGIVCD'],
       ],
-      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/night-lights-2024.tif'],
+      files: ['https://mdn.alipayobjects.com/afts/file/TeNcRIMn6dMAAAAAYIAAAAgAetugAQFr/original'],
     },
     copy: {
       zh: ['2024 全球夜光 GeoTIFF', '把 2024 年夜光影像转成带地理参考的 GeoTIFF，用 COG 图层叠加在暗色底图上，城市灯光一目了然。'],
@@ -439,7 +439,7 @@ export const additionalExamples = [
       sources: [
         ['WorldPop · China 2020 population', 'https://www.worldpop.org/'],
       ],
-      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/china-pop-2020-2km.tif'],
+      files: ['https://mdn.alipayobjects.com/afts/file/ffeoRKh6R8IAAAAAgCAAAAgAetugAQFr/original'],
     },
     copy: {
       zh: ['中国人口密度栅格', 'WorldPop 2020 年中国 1 公里人口栅格（重采样到 2 公里），按人口密度着色，点击读取格点人数。'],
@@ -454,7 +454,7 @@ export const additionalExamples = [
       sources: [
         ['NOAA GFS 0.25°', 'https://registry.opendata.aws/noaa-gfs-bdp-pds/'],
       ],
-      files: ['https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/gfs-t2m-20261216-12z.tif'],
+      files: ['https://mdn.alipayobjects.com/afts/file/WRSuTI-00I4AAAAAgCAAAAgAetugAQFr/original'],
     },
     copy: {
       zh: ['GFS 0.25° 气温格点', 'GFS 2026-12-16 12Z 轮次的全球 2 米气温（0.25° 网格，单位 °C），点击地图读取最近格点温度。'],
@@ -463,7 +463,7 @@ export const additionalExamples = [
   },
   {
     id: 'raster-ndvi', category: 'data', size: [800, 480], background: '#182623',
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    topic: { zh: '栅格数据', en: 'Raster data' },
     requiresAMap: true,
     data: {
       sources: [
@@ -480,7 +480,7 @@ export const additionalExamples = [
   {
     id: 'dem-grid', category: 'data', size: [800, 480], background: '#14242a',
     requiresAMap: true,
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    topic: { zh: '栅格数据', en: 'Raster data' },
     copy: {
       zh: ['读取高程数值网格', '从规则网格读取高程，并创建可旋转的三维地表。'],
       en: ['Read an elevation grid', 'Load a regular elevation grid into a rotatable 3D surface.'],
@@ -489,7 +489,7 @@ export const additionalExamples = [
   {
     id: 'dem-geotiff', category: 'data', size: [800, 480], background: '#111728',
     requiresAMap: true,
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    topic: { zh: '栅格数据', en: 'Raster data' },
     copy: {
       zh: ['从 COG 生成 DEM', '将 COG 第一波段作为高程，再用影像为地表贴图。'],
       en: ['Build terrain from a COG', 'Use the first COG band as elevation and drape the relief image over it.'],

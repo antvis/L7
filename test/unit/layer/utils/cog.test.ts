@@ -1,3 +1,4 @@
+import { fromUrl } from 'geotiff';
 import { describe, expect, it, vi } from 'vitest';
 
 const image = {
@@ -25,6 +26,7 @@ import { renderRaster } from '../../../../src/layer/utils/raster';
 describe('COG loader', () => {
   it('转换 RGB 并保留地理边界', async () => {
     const result = await loadCogImage('demo.tif', 2);
+    expect(fromUrl).toHaveBeenLastCalledWith('demo.tif', { blockSize: 64 * 1024 }, undefined);
     expect(result.bounds).toEqual([100, 20, 104, 22]);
     expect(result.width).toBe(2);
     expect([...result.pixels]).toEqual([255, 0, 0, 255, 0, 255, 0, 255]);
@@ -36,7 +38,8 @@ describe('COG loader', () => {
   });
 
   it('按指定顺序读取原始波段并显示归一化差值，保留 nodata 透明度', async () => {
-    const result = await loadCogRaster('multispectral.tif', 2, [3, 1]);
+    const result = await loadCogRaster('multispectral.tif', 2, [3, 1], undefined, 256 * 1024);
+    expect(fromUrl).toHaveBeenLastCalledWith('multispectral.tif', { blockSize: 256 * 1024 }, undefined);
     expect(image.readRasters).toHaveBeenLastCalledWith(expect.objectContaining({
       samples: [3, 1], width: 2, height: 1, resampleMethod: 'nearest',
     }));

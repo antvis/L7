@@ -3,7 +3,7 @@ import '@antv/l7/loaders/cog';
 
 // GFS 0.25° global 2 m temperature, analysis cycle 2026-12-16 12Z
 // (NOAA/NCEP, public domain). The GRIB2 message was converted into a
-// georeferenced GeoTIFF in °C. Click the map to read the cell temperature.
+// tiled COG in °C. Click the map to read the cell temperature.
 
 const map = new Map({
   container: 'map',
@@ -22,7 +22,7 @@ const map = new Map({
 const layer = await map.addLayer({
   id: 'temperature',
   type: 'cog',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/gfs-t2m-20261216-12z.tif',
+  data: 'https://mdn.alipayobjects.com/afts/file/WRSuTI-00I4AAAAAgCAAAAgAetugAQFr/original',
   analysis: {
     operation: 'band',
     bands: [0],

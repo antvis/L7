@@ -11,6 +11,55 @@ import { isMagenta, setupBrowserTests } from './utils';
 describe.sequential('rendered pixels', () => {
   const runtime = setupBrowserTests();
 
+  test('draws a global COG on both sides of the antimeridian', async () => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(page, { type: 'none', center: [180, 0], zoom: 2 });
+      await map.evaluate(async (map) => {
+        await map.addLayer({
+          id: 'world-image',
+          type: 'cog',
+          data: {
+            bounds: [-180, -90, 180, 90], width: 2, height: 1,
+            pixels: new Uint8Array([255, 0, 0, 255, 0, 255, 0, 255]),
+          },
+        });
+      });
+      const image = PNG.sync.read(await page.locator('canvas').screenshot());
+      const pixel = (x: number) => {
+        const start = (Math.floor(image.height / 2) * image.width + x) * 4;
+        return [...image.data.subarray(start, start + 4)];
+      };
+      expect(pixel(image.width / 2 - 50)).toEqual([0, 255, 0, 255]);
+      expect(pixel(image.width / 2 + 50)).toEqual([255, 0, 0, 255]);
+    } finally {
+      await page.close();
+    }
+  });
+
+  test('aligns the north and south rows of a geographic COG in Mercator', async () => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(page, { type: 'none', center: [110, 40], zoom: 2 });
+      const samples = await map.evaluate(async (map) => {
+        const pixels = new Uint8Array(4 * 64);
+        for (let row = 0; row < 64; row++) pixels.set(row < 32 ? [255, 0, 0, 255] : [0, 255, 0, 255], row * 4);
+        await map.addLayer({
+          id: 'latitude-grid', type: 'cog', data: { bounds: [100, 10, 120, 70], width: 1, height: 64, pixels },
+        });
+        return [44, 36].map((latitude) => map.project([110, latitude])!);
+      });
+      const image = PNG.sync.read(await page.locator('canvas').screenshot());
+      const pixels = samples.map(([x, y]) => {
+        const start = (Math.floor(y) * image.width + Math.floor(x)) * 4;
+        return [...image.data.subarray(start, start + 4)];
+      });
+      expect(pixels).toEqual([[255, 0, 0, 255], [0, 255, 0, 255]]);
+    } finally {
+      await page.close();
+    }
+  });
+
   test('gradients radial strokes by 3D distance and clips beams on the far side', async () => {
     const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
     try {

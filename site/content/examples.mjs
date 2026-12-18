@@ -393,6 +393,7 @@ export const exampleCatalog = [
     id: 'geoarrow', category: 'data', size: [800, 495],
     background: '#101923',
     requiresAMap: true,
+    topic: { zh: '表格与列式数据', en: 'Tables and columnar data' },
     copy: {
       zh: ['GeoJSON 转 GeoArrow', '将 GeoJSON 转为列式数据，并按字段数值设置点的半径。'],
       en: ['GeoJSON to GeoArrow', 'Convert GeoJSON into columnar data and size points by a numeric property.'],

@@ -49,11 +49,14 @@ function toBounds(values: number[]): CogImageData['bounds'] {
   return [values[0], values[1], values[2], values[3]];
 }
 
-async function openCog(url: string, maxSize: number, signal?: AbortSignal) {
+async function openCog(url: string, maxSize: number, signal?: AbortSignal, blockSize = 64 * 1024) {
   const dependency = getLoaderRegistry().cog;
   assert(dependency, 'Import "@antv/l7/loaders/cog" before loading a COG URL');
+  assert(Number.isSafeInteger(blockSize) && blockSize > 0, 'COG blockSize must be a positive integer');
   const fromUrl = dependency.fromUrl as FromUrl;
-  const tiff = await fromUrl(url, {}, signal);
+  // geotiff.js forwards block options to its source, but fromUrl's type omits them.
+  const options: Parameters<FromUrl>[1] & { blockSize: number } = { blockSize };
+  const tiff = await fromUrl(url, options, signal);
   const base = await tiff.getImage();
   const [width, height] = targetSize(base.getWidth(), base.getHeight(), maxSize);
   const image = await selectImage(tiff, width);
@@ -65,8 +68,9 @@ export async function loadCogImage(
   url: string,
   maxSize: number,
   signal?: AbortSignal,
+  blockSize?: number,
 ): Promise<CogImageData> {
-  const { image, width, height, bounds } = await openCog(url, maxSize, signal);
+  const { image, width, height, bounds } = await openCog(url, maxSize, signal, blockSize);
   const rgb = await image.readRGB({
     width,
     height,
@@ -95,8 +99,9 @@ export async function loadCogRaster(
   maxSize: number,
   samples: number[],
   signal?: AbortSignal,
+  blockSize?: number,
 ): Promise<CogRasterData> {
-  const { base, image, width, height, bounds } = await openCog(url, maxSize, signal);
+  const { base, image, width, height, bounds } = await openCog(url, maxSize, signal, blockSize);
   const bands = await image.readRasters({ samples, width, height, resampleMethod: 'nearest', signal });
   return { bounds, width, height, bands, noData: image.getGDALNoData() ?? base.getGDALNoData() };
 }
