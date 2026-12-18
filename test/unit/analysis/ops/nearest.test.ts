@@ -62,16 +62,19 @@ describe('nearest', () => {
     const sources = [
       point(179.9, 10),
       point(-179.95, -20),
+      point(180.05, 10),
+      point(-180.05, -20),
       point(10, 90),
       point(-45, -89.95),
       point(0, 0),
     ];
     const targets = [
-      // Filler targets so the KD-Tree performs multiple splits (exceeding LEAF_SIZE).
-      ...Array.from({ length: 24 }, (_, i) => point(-150 + i * 12, -60 + (i % 6) * 20)),
+      // Filler targets so KDBush performs multiple splits (exceeding default nodeSize 64).
+      ...Array.from({ length: 96 }, (_, i) => point(-150 + (i % 24) * 12, -60 + Math.floor(i / 24) * 35)),
       point(179.0, 10),
       point(-179.9, 10),
       point(179.9, -20),
+      point(181.0, 10),
       point(170, 90),
       point(10, 90),
       point(135, -89.95),
@@ -79,6 +82,23 @@ describe('nearest', () => {
       point(180, 0),
       point(-180, 0),
     ];
+
+    const { data } = await analyze({
+      type: 'nearest',
+      source: input(...sources),
+      target: input(...targets),
+    });
+
+    const expected = bruteNearest(sources, targets);
+    expect(data.features.map((f) => ({
+      nearestIndex: f.properties.nearestIndex,
+      distance: f.properties.distance,
+    }))).toEqual(expected);
+  });
+
+  it('handles antipodal-only targets with tie-breaking', async () => {
+    const sources = [point(0, 0), point(540, 0)];
+    const targets = [point(180, 0), point(-180, 0)];
 
     const { data } = await analyze({
       type: 'nearest',
