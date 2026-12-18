@@ -11,7 +11,7 @@ const basemap = new MapLibreMap({
     version: 8,
     sources: {
       land: { type: 'geojson', data: '/world-land.geojson' },
-      rivers: { type: 'geojson', data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/rivers.geojson' },
+      rivers: { type: 'geojson', data: 'https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr' },
     },
     layers: [
       { id: 'water', type: 'background', paint: { 'background-color': '#e6eff6' } },
@@ -23,7 +23,7 @@ const basemap = new MapLibreMap({
 });
 const loaded = basemap.once('idle');
 const map = new Map({ map: basemap });
-const airports = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/airports.geojson').then((response) => response.json());
+const airports = await fetch('https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr').then((response) => response.json());
 const codes = new Set(['LHR', 'CDG', 'AMS', 'FRA', 'MAD', 'FCO', 'VIE', 'CPH', 'LIS', 'BCN']);
 const data = { ...airports, features: airports.features.filter(({ properties }) => codes.has(properties.code)) };
 

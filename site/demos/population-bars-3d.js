@@ -4,7 +4,7 @@ import { Map } from '@antv/l7';
 // reprojected to WGS84 cell centers). Each column height encodes the number
 // of residents in that cell; color ramps from teal to warm yellow.
 
-const data = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/population-bars.geojson').then((response) => response.json());
+const data = await fetch('https://mdn.alipayobjects.com/afts/file/UIcBRZnuvTkAAAAAgDAAAAgAetugAQFr').then((response) => response.json());
 
 const map = new Map({
   container: 'map',

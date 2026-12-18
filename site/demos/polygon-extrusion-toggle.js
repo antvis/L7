@@ -21,7 +21,7 @@ const map = new Map({
 await map.addLayer({
   id: 'polygon',
   type: 'polygon',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/nyc-buildings.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/1cEsQbgo4WIAAAAAgDAAAAgAetugAQFr',
   elevation: { field: 'height' },
   fill: '#d29884',
 });

@@ -1,7 +1,7 @@
 import { Map } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
-const data = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/airports.geojson').then((response) => response.json());
+const data = await fetch('https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr').then((response) => response.json());
 for (const feature of data.features) {
   if (!feature.properties.code) delete feature.properties.code;
 }

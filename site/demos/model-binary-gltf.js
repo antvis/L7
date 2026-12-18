@@ -24,7 +24,7 @@ const map = new Map({
 await map.addLayer({
   id: 'model',
   type: 'model',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/avocado.glb',
+  data: 'https://mdn.alipayobjects.com/afts/file/8rplTLobEVoAAAAAQqAAAAgAetugAQFr',
   coordinates: [-122.46, 37.77],
   scale: 46000,
   rotation: [0, 0, 35],

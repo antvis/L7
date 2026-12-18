@@ -16,7 +16,7 @@ const map = new Map({
     }),
 });
 
-const data = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/rivers.geojson').then((response) => response.json());
+const data = await fetch('https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 
 const coordinates = data.features.flatMap(({ geometry }) =>
   geometry.type === 'LineString' ? [geometry.coordinates] : geometry.coordinates,

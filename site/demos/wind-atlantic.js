@@ -21,7 +21,7 @@ const map = new Map({
 await map.addLayer({
   id: 'wind',
   type: 'wind',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/wind-atlantic.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/_7S-RqkwjkQAAAAAgBAAAAgAetugAQFr',
   stroke: '#82dded',
   particleCount: 1600,
   trailLengthPixels: 16,

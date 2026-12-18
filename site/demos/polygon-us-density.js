@@ -22,7 +22,7 @@ await map.addLayer({
   id: 'polygon',
   type: 'polygon',
   opacity: 0.76,
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/us-states.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr',
   fill: {
     field: 'density',
     scale: {

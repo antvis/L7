@@ -27,7 +27,7 @@ map.fitBounds(
 await map.addLayer({
   id: 'density',
   type: 'heatmap',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/cities.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   weight: {
     field: 'population',
     scale: { type: 'sqrt', domain: [0, 20_000_000], range: [1, 10], clamp: true },

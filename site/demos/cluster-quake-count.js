@@ -21,7 +21,7 @@ const map = new Map({
 await map.addLayer({
   id: 'cluster',
   type: 'cluster',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/earthquakes.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
   clusterRadiusPixels: 34,
   radius: ({ properties }) => (properties.isCluster ? 6 + Math.sqrt(properties.pointCount) : 3),
   fill: ({ properties }) => (properties.isCluster ? '#85e6bd' : '#ffcf7d'),

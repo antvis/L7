@@ -16,7 +16,7 @@ const map = new Map({
     }),
 });
 
-const data = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/ports.geojson').then((response) => response.json());
+const data = await fetch('https://mdn.alipayobjects.com/afts/file/5HHhSb9glyoAAAAAZ0AAAAgAetugAQFr').then((response) => response.json());
 
 const features = data.features.filter(
   ({

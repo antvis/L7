@@ -1,7 +1,7 @@
 import { Map } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
-const rivers = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/rivers.geojson').then((response) => response.json());
+const rivers = await fetch('https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 const names = ['Danube', 'Rhine', 'Rhône', 'Seine', 'Loire', 'Elbe', 'Vistula', 'Po', 'Ebro', 'Tajo'];
 // Split the long jumps between disconnected paths in this dataset.
 const features = rivers.features.filter(({ properties }) => names.includes(properties.name)).map((feature) => {

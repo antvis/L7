@@ -1,6 +1,6 @@
 import { Map } from '@antv/l7';
 
-const airports = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/airports.geojson').then((response) => response.json());
+const airports = await fetch('https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr').then((response) => response.json());
 const data = {
   type: 'FeatureCollection',
   features: airports.features.filter(({ geometry: { coordinates: [longitude, latitude] }, properties }) =>
@@ -17,7 +17,7 @@ const map = new Map({
 await map.addLayer({
   id: 'land',
   type: 'polygon',
-  data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/countries.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/y0GdSrsXC9sAAAAAUAAAAAgAetugAQFr',
   fill: '#f8f9f4',
   stroke: '#b8c9ce',
   strokeWidth: 1,
@@ -42,7 +42,7 @@ await map.addLayer({
   ...symbols,
   id: 'airport-icons',
   type: 'icon',
-  iconUrl: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/airport-icon.png',
+  iconUrl: 'https://mdn.alipayobjects.com/afts/file/851KRKe-GSkAAAAAGWAAAAgAetugAQFr',
   height: ({ properties }) => properties.kind === 'Major airport' ? 16 : 10,
   tint: '#1d5d79',
 });

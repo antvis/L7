@@ -21,7 +21,7 @@ const map = new Map({ map: basemap });
 let active = 'NDVI';
 let position = center;
 let layer = await map.addLayer({
-  id: 'landsat', type: 'cog', data: 'https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/landsat-8-vegetation.tif', analysis: modes[active],
+  id: 'landsat', type: 'cog', data: 'https://mdn.alipayobjects.com/afts/file/nxYfSZmAcsEAAAAAVIAAAAgAetugAQFr', analysis: modes[active],
   bounds, opacity: 0.8,
 });
 const readout = document.createElement('div');

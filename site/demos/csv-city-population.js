@@ -16,7 +16,7 @@ const map = new Map({
     }),
 });
 
-const csv = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/city-population.csv').then((response) => response.text());
+const csv = await fetch('https://mdn.alipayobjects.com/afts/file/AbpYSYAfFcIAAAAAbqAAAAgAetugAQFr').then((response) => response.text());
 const features = csv
   .trim()
   .split('\n')

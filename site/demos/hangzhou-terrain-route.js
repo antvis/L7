@@ -1,7 +1,7 @@
 import { Map } from '@antv/l7';
 
 const zh = document.documentElement.lang.startsWith('zh');
-const response = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/hangzhou-terrain-route.geojson');
+const response = await fetch('https://mdn.alipayobjects.com/afts/file/evGdTqmehRcAAAAAQBAAAAgAetugAQFr');
 if (!response.ok) throw new Error('Could not load the route.');
 const { geometry, properties } = await response.json();
 const coordinates = geometry.coordinates;

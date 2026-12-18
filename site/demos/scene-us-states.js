@@ -12,7 +12,7 @@ const regions = [
 const byFips = Object.fromEntries(regions.flatMap((region) =>
   region.ids.split(' ').map((id) => [id, region]),
 ));
-const states = await fetch('https://pmtiles-data.oss-cn-beijing.aliyuncs.com/geo_data/l7-example-data/us-states.geojson').then((response) => response.json());
+const states = await fetch('https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr').then((response) => response.json());
 const features = states.features.filter(({ id }) => byFips[id]).map((state) => ({
   ...state,
   properties: { ...state.properties, region: byFips[state.id].name, color: byFips[state.id].color },
