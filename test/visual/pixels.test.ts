@@ -1115,17 +1115,31 @@ describe.sequential('rendered pixels', () => {
       const step = await map.evaluateHandle((map) => {
         const request = window.requestAnimationFrame;
         const cancel = window.cancelAnimationFrame;
-        let next: FrameRequestCallback | undefined;
-        window.requestAnimationFrame = (callback) => { next = callback; return 1; };
-        window.cancelAnimationFrame = () => { next = undefined; };
+        let nextId = 0;
+        const pending = new Map<number, FrameRequestCallback>();
+        const flush = (timestamp: number) => {
+          for (const [id, callback] of [...pending.entries()]) {
+            if (!pending.delete(id)) continue;
+            callback(timestamp);
+          }
+        };
+        window.requestAnimationFrame = (callback) => {
+          const id = ++nextId;
+          pending.set(id, callback);
+          return id;
+        };
+        window.cancelAnimationFrame = (id) => { pending.delete(id); };
         const start = performance.now();
         const finished = map.flyTo({ projection: 'mercator', longitude: 6.1, zoom: 5, duration: 10_000 });
         return {
-          advance(progress: number) { next?.(start + 10_000 * progress); },
+          advance(progress: number) { flush(start + 10_000 * progress); },
           async finish() {
-            next?.(start + 10_001);
-            window.requestAnimationFrame = request;
-            window.cancelAnimationFrame = cancel;
+            try {
+              flush(performance.now() + 10_001);
+            } finally {
+              window.requestAnimationFrame = request;
+              window.cancelAnimationFrame = cancel;
+            }
             return finished;
           },
         };
