@@ -267,14 +267,20 @@ See the [Tianditu example](/examples/tianditu-vector/).
 
 **Minimal example**
 
-Load the AMap JS API with your browser key so `window.AMap` is available.
+Load the AMap JS API with the official [`@amap/amap-jsapi-loader`](https://www.npmjs.com/package/@amap/amap-jsapi-loader) package.
 
 ```javascript
 import { Map } from '@antv/l7';
+import AMapLoader from '@amap/amap-jsapi-loader';
+
+// Keys applied after 2021-12-02 also need a security code. See AMap's docs.
+window._AMapSecurityConfig = { securityJsCode: 'YOUR_SECURITY_CODE' };
+
+const AMap = await AMapLoader.load({ key: 'YOUR_AMAP_KEY', version: '2.0' });
 
 const map = new Map({
   container: 'map',
-  map: (container) => new window.AMap.Map(container, {
+  map: (container) => new AMap.Map(container, {
     center: [120.148, 30.249], zoom: 12, viewMode: '3D',
   }),
 });
@@ -291,7 +297,7 @@ await map.ready;
 | `zoom` | `number` | - | Initial SDK zoom. L7 zoom is SDK zoom minus `1`. |
 | `viewMode` | `'2D' \| '3D'` | - | Use `3D` for tilted views. |
 
-If the SDK loads on demand, return its map from an `async` factory. See the [AMap example](/examples/amap-basic/).
+If the SDK is already loaded by other means, `window.AMap` works the same way. See the [AMap example](/examples/amap-basic/).
 
 ## Baidu Maps
 
@@ -299,13 +305,16 @@ If the SDK loads on demand, return its map from an `async` factory. See the [AMa
 
 **Minimal example**
 
-Load the Baidu Maps WebGL SDK with your browser key first.
+Load the Baidu Maps WebGL SDK with the official [`@baidumap/jsapi-loader`](https://www.npmjs.com/package/@baidumap/jsapi-loader) package.
 
 ```javascript
 import { Map } from '@antv/l7';
+import BMapLoader from '@baidumap/jsapi-loader';
+
+const BMapGL = await BMapLoader.load({ ak: 'YOUR_BAIDU_AK', version: 'gl' });
 
 const map = new Map({ container: 'map', map: (container) => {
-  const { Map: BaiduMap, Point } = window.BMapGL;
+  const { Map: BaiduMap, Point } = BMapGL;
   const basemap = new BaiduMap(container);
   basemap.centerAndZoom(new Point(116.397, 39.918), 12);
   return basemap;
@@ -322,7 +331,7 @@ await map.ready;
 | `center` | `BMapGL.Point` | - | Pass `new BMapGL.Point(lng, lat)` to `centerAndZoom`. Overlay data uses BD-09. |
 | `zoom` | `number` | - | Second argument to `centerAndZoom`. L7 zoom is SDK zoom minus `1.75`. |
 
-[Baidu Maps example](/examples/baidu-basic/).
+[Baidu Maps example](/examples/baidu-basic/). If the SDK is already loaded by other means, `window.BMapGL` works the same way.
 
 ## Tencent Maps
 
@@ -359,12 +368,16 @@ Draw L7 layers above a Google Maps JavaScript API map and follow its camera. Use
 
 **Minimal example**
 
-Load the Maps JavaScript API with your browser key first.
+Load the Maps JavaScript API with the official [`@googlemaps/js-api-loader`](https://www.npmjs.com/package/@googlemaps/js-api-loader) package.
 
 ```javascript
 import { Map } from '@antv/l7';
+import { setOptions, importLibrary } from '@googlemaps/js-api-loader';
 
-const map = new Map({ container: 'map', map: (container) => new window.google.maps.Map(container, {
+setOptions({ key: 'YOUR_GOOGLE_MAPS_KEY' });
+const { Map: GoogleMap } = await importLibrary('maps');
+
+const map = new Map({ container: 'map', map: (container) => new GoogleMap(container, {
   center: { lat: 37.8199, lng: -122.4783 },
   zoom: 14,
   mapTypeId: 'satellite',
@@ -382,4 +395,4 @@ await map.ready;
 | `zoom` | `number` | - | Initial SDK zoom. L7 zoom is SDK zoom minus `1`. |
 | `mapTypeId` | `string` | SDK default | Optional SDK basemap type. The example uses `satellite`. |
 
-Bearing and pitch depend on the SDK rendering mode. See the [Google Maps example](/examples/google-maps-basic/).
+Bearing and pitch depend on the SDK rendering mode. See the [Google Maps example](/examples/google-maps-basic/). If the API is already loaded by other means, `window.google.maps` works the same way.
