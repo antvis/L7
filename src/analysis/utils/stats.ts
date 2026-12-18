@@ -4,6 +4,10 @@ function isNumber(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value);
 }
 
+function ownValue(properties: Record<string, unknown>, field: string): unknown {
+  return Object.prototype.hasOwnProperty.call(properties, field) ? properties[field] : undefined;
+}
+
 export function requirePositive(value: number, label: string, allowZero = false): void {
   if (!Number.isFinite(value) || (allowZero ? value < 0 : value <= 0)) {
     throw new Error(`[l7/analysis] ${label} must be ${allowZero ? 'non-negative' : 'positive'} and finite`);
@@ -18,7 +22,7 @@ export function summarize(
     if (op === 'count') {
       const count = !field || field === '*'
         ? features.length
-        : features.filter(({ properties }) => properties[field] != null).length;
+        : features.filter(({ properties }) => ownValue(properties, field) != null).length;
       return [as, count];
     }
 
@@ -27,7 +31,7 @@ export function summarize(
     let min = Infinity;
     let max = -Infinity;
     for (const { properties } of features) {
-      const value = properties[field];
+      const value = ownValue(properties, field);
       if (!isNumber(value)) continue;
       count++;
       sum += value;
