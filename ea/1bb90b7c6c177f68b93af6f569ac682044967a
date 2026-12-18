@@ -1,0 +1,153 @@
+site/maps/jiangshan/style.css
+  s_f8746347df31b2::t_8aa545b75bf0b6 9,49-50,52-54,56
+  s_f8746347df31b2::t_4958019363993c 55
+site/maps/sushi/utils/index.ts
+  s_bb71ac5dbbeb82::t_cb51ef11d7d8ad 14
+  s_bb71ac5dbbeb82::t_6c49bf1c7e17fa 121-129,137,162
+  s_bb71ac5dbbeb82::t_11443b7c5abd48 1-13,15-26,28-120,130-136,142-143,171-173
+  s_bb71ac5dbbeb82::t_936e67132a62ba 144-161,163-170
+  s_bb71ac5dbbeb82::t_20ab327a85fd20 27,138-141
+site/content/blog-ancient-china-atlas.zh.md
+  s_f8746347df31b2::t_8aa545b75bf0b6 7,53
+site/maps/sushi/index.ts
+  s_bb71ac5dbbeb82::t_cb51ef11d7d8ad 1,6,14,17-18,39,99-119,182,306-313
+  s_bb71ac5dbbeb82::t_ea8f97ee3842b2 42,194-195,198,204-205,263,270,277,299
+  s_bb71ac5dbbeb82::t_e2262d79ac4d88 3,11-12,33,44-46,202-203,215-217,254,256-262,264-269,271-276,278-287,296-298,300-301,326-327,335-341
+  s_bb71ac5dbbeb82::t_c5f8f98136c7ec 82,206,232,323,325,328
+  s_bb71ac5dbbeb82::t_6c49bf1c7e17fa 4,200-201
+  s_bb71ac5dbbeb82::t_3d3f824856e912 27-31
+  s_bb71ac5dbbeb82::t_101e4a71089c1a 170-172,221-223
+  s_bb71ac5dbbeb82::t_20ab327a85fd20 2,5,7-10,13,15-16,19-26,32,34-38,40-41,43,47-81,83-98,120-169,173-181,183-193,196-197,199,207-214,218-220,224-231,233-253,255,288-295,302-305,314-322,324,329-334,342-345
+site/maps/sushi/map-view.ts
+  s_bb71ac5dbbeb82::t_e2262d79ac4d88 168
+  s_bb71ac5dbbeb82::t_4ad4e8bd82803c 1,3-40,42-80,82,86-87,99-100,102-105,107-133,135-142,144-149,158-164,166,169-174,187-189
+  s_bb71ac5dbbeb82::t_87ce6f6b06f373 41,179,182-185
+  s_bb71ac5dbbeb82::t_ea8f97ee3842b2 177-178,180
+  s_bb71ac5dbbeb82::t_936e67132a62ba 2,81,85,90,134
+  s_bb71ac5dbbeb82::t_781af7d883eac5 91-98,150-157
+  s_bb71ac5dbbeb82::t_8908f1f7992d2d 101
+  s_bb71ac5dbbeb82::t_6c49bf1c7e17fa 83-84,88-89,165
+  s_bb71ac5dbbeb82::t_4426c8de60fd90 106,143,167,175-176,181,186
+site/maps/sushi/index.html
+  s_bb71ac5dbbeb82::t_20ab327a85fd20 126
+  s_bb71ac5dbbeb82::t_936e67132a62ba 96-99
+  s_bb71ac5dbbeb82::t_58211d321a6c07 68-89,166
+  s_bb71ac5dbbeb82::t_ee3578c9218d63 53-56,116-120,139-142,160-162,169-178
+  s_bb71ac5dbbeb82::t_3d3f824856e912 7-9,12-42,101,133
+  s_bb71ac5dbbeb82::t_f2ccafc6286b8b 1-6,10-11,43-52,57-60,66-67,90-93,95,100,102-112,114-115,121-125,127-128,132,134-138,143-159,163-165,167-168,179-182
+  s_bb71ac5dbbeb82::t_ea8f97ee3842b2 61-62,64-65
+  s_bb71ac5dbbeb82::t_c5f8f98136c7ec 63,113,129-131
+  s_bb71ac5dbbeb82::t_87ce6f6b06f373 94
+site/maps/jiangshan/index.html
+  s_f8746347df31b2::t_8aa545b75bf0b6 59-61,63-67
+site/maps/jiangshan/index.ts
+  s_f8746347df31b2::t_8aa545b75bf0b6 2,50-51,62-63,74,347
+site/maps/sushi/traveler.ts
+  s_bb71ac5dbbeb82::t_4426c8de60fd90 1-2,4,6-18,22,24,28-61,63-64,66-88,90-98
+  s_bb71ac5dbbeb82::t_e2262d79ac4d88 3
+  s_bb71ac5dbbeb82::t_ea8f97ee3842b2 5,19-21,23,25-27,62,65,89
+site/maps/sushi/style.css
+  s_bb71ac5dbbeb82::t_b7f8aa12d1e00c 76
+  s_bb71ac5dbbeb82::t_c5f8f98136c7ec 169
+  s_bb71ac5dbbeb82::t_58211d321a6c07 103,106-119,275,277-278
+  s_bb71ac5dbbeb82::t_781af7d883eac5 20-21,24,67-73,97,164,166-167,214-217,232-247,268-270,274,283,288
+  s_bb71ac5dbbeb82::t_ea8f97ee3842b2 94,104-105,276
+  s_bb71ac5dbbeb82::t_4426c8de60fd90 101,307
+  s_bb71ac5dbbeb82::t_f4a688df2acb8f 300
+  s_bb71ac5dbbeb82::t_5980ac30dd2d14 1-19,22-23,25-66,74-75,77-78,80-93,96,99-100,102,120-123,126-130,132-146,153-163,168,170-213,218-231,248-267,271-273,279-282,284-287,290-299,302-306,308
+  s_bb71ac5dbbeb82::t_936e67132a62ba 147-148,150,301
+  s_bb71ac5dbbeb82::t_87ce6f6b06f373 124-125,165,289
+  s_bb71ac5dbbeb82::t_6c49bf1c7e17fa 149
+  s_bb71ac5dbbeb82::t_101e4a71089c1a 79,95,98,131,151-152
+site/vite.mjs
+  s_bb71ac5dbbeb82::t_b18835d23f56a9 32-49,136
+  s_bb71ac5dbbeb82::t_f2ccafc6286b8b 29-30,143
+  s_bb71ac5dbbeb82::t_daf025a782fed6 31
+site/content/blog-ancient-china-atlas.en.md
+  s_f8746347df31b2::t_8aa545b75bf0b6 7,53
+site/maps/sushi/README.md
+  s_bb71ac5dbbeb82::t_8908f1f7992d2d 1-4,6-9
+  s_bb71ac5dbbeb82::t_3d3f824856e912 5,10-16
+site/maps/sushi/data/README.md
+  s_bb71ac5dbbeb82::t_97db84b2401262 1-35
+site/maps/sushi/data/life-stages.json
+  s_bb71ac5dbbeb82::t_be6f26e8b0d120 1-270
+site/maps/sushi/data/life-years.md
+  s_bb71ac5dbbeb82::t_5e433d9dc6ec70 1-73
+site/maps/sushi/data/works.geojson
+  s_bb71ac5dbbeb82::t_4acfb5a7ea1b63 1-566
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "ea1bb90b7c6c177f68b93af6f569ac682044967a",
+  "prompts": {},
+  "sessions": {
+    "s_bb71ac5dbbeb82": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287b3-2b2f-76a0-ac30-68edabc156ce",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_f8746347df31b2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2889d-5247-77a2-9b0a-124cd7dd59f2",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0ca20019633acc": 12,
+    "t_101e4a71089c1a": 16,
+    "t_11443b7c5abd48": 16,
+    "t_13896b761bf863": 8,
+    "t_185bd0c2f359c1": 36,
+    "t_1b9e78efe866e0": 3,
+    "t_20ab327a85fd20": 16,
+    "t_21c40e37c1da56": 9,
+    "t_2202889988e260": 12,
+    "t_2aca437c4c6396": 7,
+    "t_3b40b463622794": 3,
+    "t_3ccd83ab6925db": 12,
+    "t_3ceeb61c71022b": 12,
+    "t_3d3f824856e912": 46,
+    "t_4426c8de60fd90": 25,
+    "t_4958019363993c": 1,
+    "t_4ad4e8bd82803c": 16,
+    "t_58211d321a6c07": 25,
+    "t_5980ac30dd2d14": 16,
+    "t_5bb3f03feb1592": 8,
+    "t_6c49bf1c7e17fa": 33,
+    "t_781af7d883eac5": 20,
+    "t_82b7564fa20147": 4,
+    "t_852022a82f81da": 7,
+    "t_87ce6f6b06f373": 28,
+    "t_8908f1f7992d2d": 16,
+    "t_8aa545b75bf0b6": 1,
+    "t_9139d3e3fbeb0c": 12,
+    "t_936e67132a62ba": 30,
+    "t_a0fd49e66b548a": 38,
+    "t_a13037a0f8c669": 11,
+    "t_ae358d104c4892": 29,
+    "t_b18835d23f56a9": 16,
+    "t_b7f8aa12d1e00c": 16,
+    "t_be33db6502ac13": 12,
+    "t_bee8ce59f2382e": 5,
+    "t_c5f8f98136c7ec": 36,
+    "t_cb51ef11d7d8ad": 20,
+    "t_d4eb374cb8176a": 12,
+    "t_de73c7e10f9b93": 12,
+    "t_e2262d79ac4d88": 28,
+    "t_e522ef9e2b9753": 36,
+    "t_e7e0cb5c279855": 12,
+    "t_ea8f97ee3842b2": 35,
+    "t_ee3578c9218d63": 20,
+    "t_f2ccafc6286b8b": 16,
+    "t_f4a688df2acb8f": 20,
+    "t_ff28558d23138a": 3
+  }
+}
