@@ -49,9 +49,9 @@ In L7, L stands for Location and 7 represents the seven continents, reflecting i
   </tr>
   <tr>
     <td width="33%" valign="top">
-      <h4>📊 Point aggregation</h4>
-      <p>Find hotspots with a heatmap or compare counts in square or hexagonal cells. Group nearby points into clusters as you zoom out.</p>
-      <a href="https://l7.antv.vision/documentation/layers/">Explore aggregation layers →</a>
+      <h4>📊 Spatial analysis</h4>
+      <p>Buffer, clip, and spatially join GeoJSON, or summarize points by area. Display the results on a map.</p>
+      <a href="https://l7.antv.vision/documentation/analysis/">Explore spatial analysis →</a>
     </td>
     <td width="33%" valign="top">
       <h4>⛰️ Terrain and 3D data</h4>

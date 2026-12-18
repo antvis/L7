@@ -1,18 +1,20 @@
-import { intersection as intersectPolygons } from 'polyclip-ts';
-import type { PolygonFeature } from '../types';
-import { polygonGeometry, result } from '../utils';
+import type { AnalysisOptions, PolygonFeature } from '../types';
+import { polygons, readPair, result } from '../utils';
 
 /**
  * Return the polygon overlap of each matching source and target pair.
  *
  * @example
- * await analyze({
- *   type: 'intersection',
+ * await intersection({
  *   source: { data: districts },
  *   target: { data: floodZones },
  * });
  */
-export function intersection(source: PolygonFeature[], target: PolygonFeature[]) {
+export async function intersection(options: AnalysisOptions<'intersection'>) {
+  const [sourceFeatures, targetFeatures] = await readPair(options.source, options.target);
+  const source = polygons(sourceFeatures);
+  const target = polygons(targetFeatures);
+  const { intersectPolygons, polygonGeometry } = await import('../utils/overlay');
   const features: PolygonFeature[] = [];
 
   for (const [sourceIndex, feature] of source.entries()) {

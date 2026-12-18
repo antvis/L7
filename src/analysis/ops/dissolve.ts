@@ -1,17 +1,19 @@
-import type { PolygonFeature } from '../types';
-import { mergedPolygons, polygonGeometry, result } from '../utils';
+import type { AnalysisOptions, PolygonFeature } from '../types';
+import { polygons, readFeatures, result } from '../utils';
 
 /**
  * Merge the polygons in each group, keeping just the grouping attribute.
  *
  * @example
- * await analyze({
- *   type: 'dissolve',
+ * await dissolve({
  *   source: { data: districts },
  *   field: 'city', // omit to merge all polygons
  * });
  */
-export function dissolve(source: PolygonFeature[], field?: string) {
+export async function dissolve(options: AnalysisOptions<'dissolve'>) {
+  const source = polygons(await readFeatures(options.source));
+  const { field } = options;
+  const { mergedPolygons, polygonGeometry } = await import('../utils/overlay');
   const groups = new Map<unknown, PolygonFeature[]>();
 
   for (const feature of source) {

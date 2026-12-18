@@ -1,6 +1,8 @@
 import { union } from 'polyclip-ts';
 import type { PolygonFeature } from '../types';
 
+export { difference as subtractPolygons, intersection as intersectPolygons } from 'polyclip-ts';
+
 type MultiPolygonCoordinates = Extract<PolygonFeature['geometry'], { type: 'MultiPolygon' }>['coordinates'];
 
 export function mergedPolygons(features: PolygonFeature[]): MultiPolygonCoordinates {

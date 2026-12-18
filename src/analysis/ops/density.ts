@@ -1,18 +1,21 @@
-import type { PointFeature } from '../types';
-import { pointSearch, requirePositive, result } from '../utils';
+import type { AnalysisOptions } from '../types';
+import { pointSearch, points, readPair, requirePositive, result } from '../utils';
 
 /**
  * Estimate point density per square kilometer in a disk around each target.
  *
  * @example
- * await analyze({
- *   type: 'density',
+ * await density({
  *   source: { data: stations },
  *   targets: { data: grid },
  *   radius: 500, // meters
  * });
  */
-export function density(source: PointFeature[], targets: PointFeature[], radius: number) {
+export async function density(options: AnalysisOptions<'density'>) {
+  const [sourceFeatures, targetFeatures] = await readPair(options.source, options.targets);
+  const source = points(sourceFeatures);
+  const targets = points(targetFeatures);
+  const { radius } = options;
   requirePositive(radius, 'radius');
   const search = pointSearch(source);
   const earthRadiusKm = 6371.0088;

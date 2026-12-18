@@ -1,17 +1,17 @@
-import type { AnalysisFeature } from '../types';
-import { matches, result } from '../utils';
+import type { AnalysisOptions } from '../types';
+import { matches, readPair, result } from '../utils';
 
 /**
  * Mark each source feature that is entirely within one target feature.
  *
  * @example
- * await analyze({
- *   type: 'within',
+ * await within({
  *   source: { data: stations },
  *   target: { data: districts },
  * });
  */
-export function within(source: AnalysisFeature[], target: AnalysisFeature[]) {
+export async function within(options: AnalysisOptions<'within'>) {
+  const [source, target] = await readPair(options.source, options.target);
   const features = source.map((feature) => {
     const within = target.some((other) => matches(feature, other, 'within'));
     return { ...feature, properties: { ...feature.properties, within } };

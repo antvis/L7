@@ -22,12 +22,7 @@ import {
   union,
   within,
 } from './ops';
-import type { AnalysisInput, AnalysisResult, AnalysisSpec } from './types';
-import { points, polygons, readFeatures } from './utils';
-
-async function readPair(source: AnalysisInput, target: AnalysisInput) {
-  return Promise.all([readFeatures(source), readFeatures(target)]);
-}
+import type { AnalysisResult, AnalysisSpec } from './types';
 
 /** Run a spatial operation without a map. Input and output are GeoJSON. */
 export async function analyze(spec: AnalysisSpec): Promise<AnalysisResult> {
@@ -36,87 +31,67 @@ export async function analyze(spec: AnalysisSpec): Promise<AnalysisResult> {
       return distance(spec);
 
     case 'length':
-      return length(await readFeatures(spec.source));
+      return length(spec);
 
     case 'area':
-      return area(polygons(await readFeatures(spec.source)));
+      return area(spec);
 
     case 'buffer':
-      return buffer(await readFeatures(spec.source), spec.distance);
+      return buffer(spec);
 
-    case 'filter-within': {
-      const [source, target] = await readPair(spec.points, spec.polygons);
-      return filterWithin(points(source), polygons(target), spec.includeBoundary ?? true);
-    }
+    case 'filter-within':
+      return filterWithin(spec);
 
-    case 'summarize-within': {
-      const [source, target] = await readPair(spec.points, spec.polygons);
-      return summarizeWithin(points(source), polygons(target), spec.aggregates, spec.includeBoundary ?? true);
-    }
+    case 'summarize-within':
+      return summarizeWithin(spec);
 
-    case 'summarize-nearby': {
-      const [source, around] = await readPair(spec.source, spec.around);
-      return summarizeNearby(points(source), points(around), spec.distance, spec.aggregates);
-    }
+    case 'summarize-nearby':
+      return summarizeNearby(spec);
 
     case 'intersects':
+      return intersects(spec);
+
     case 'contains':
-    case 'within': {
-      const [source, target] = await readPair(spec.source, spec.target);
-      if (spec.type === 'intersects') return intersects(source, target);
-      if (spec.type === 'contains') return contains(source, target);
-      return within(source, target);
-    }
+      return contains(spec);
 
-    case 'spatial-join': {
-      const [source, target] = await readPair(spec.source, spec.target);
-      return spatialJoin(source, target, spec.predicate ?? 'intersects');
-    }
+    case 'within':
+      return within(spec);
 
-    case 'nearest': {
-      const [source, target] = await readPair(spec.source, spec.target);
-      return nearest(points(source), points(target));
-    }
+    case 'spatial-join':
+      return spatialJoin(spec);
 
-    case 'intersection': {
-      const [source, target] = await readPair(spec.source, spec.target);
-      return intersection(polygons(source), polygons(target));
-    }
+    case 'nearest':
+      return nearest(spec);
 
-    case 'clip': {
-      const [source, mask] = await readPair(spec.source, spec.mask);
-      return clip(source, polygons(mask));
-    }
+    case 'intersection':
+      return intersection(spec);
+
+    case 'clip':
+      return clip(spec);
 
     case 'union':
-      return union(polygons(await readFeatures(spec.source)));
+      return union(spec);
 
-    case 'difference': {
-      const [source, target] = await readPair(spec.source, spec.target);
-      return difference(polygons(source), polygons(target));
-    }
+    case 'difference':
+      return difference(spec);
 
     case 'dissolve':
-      return dissolve(polygons(await readFeatures(spec.source)), spec.field);
+      return dissolve(spec);
 
     case 'bin':
-      return bin(points(await readFeatures(spec.source)), spec.shape ?? 'square', spec.size, spec.aggregates ?? []);
+      return bin(spec);
 
     case 'cluster':
-      return cluster(points(await readFeatures(spec.source)), spec.distance, spec.minPoints ?? 3);
+      return cluster(spec);
 
-    case 'density': {
-      const [source, targets] = await readPair(spec.source, spec.targets);
-      return density(points(source), points(targets), spec.radius);
-    }
+    case 'density':
+      return density(spec);
 
-    case 'interpolate': {
-      const [source, targets] = await readPair(spec.source, spec.targets);
-      return interpolate(points(source), points(targets), spec.field, spec.power ?? 2);
-    }
+    case 'interpolate':
+      return interpolate(spec);
 
     case 'contour':
-      return contour(points(await readFeatures(spec.source)), spec.field, spec.levels);
+      return contour(spec);
 
     default:
       throw new Error(`[l7/analysis] Unsupported operation: ${(spec as { type: string }).type}`);

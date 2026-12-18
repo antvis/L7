@@ -105,7 +105,8 @@ export function generateBlog(root) {
   let highlighter;
 
   async function render({ locale, post }, watch) {
-    const articles = await Promise.all((post ? [post] : posts).map(async (item) => {
+    const items = post ? [post] : [...posts].sort((a, b) => b.date.localeCompare(a.date));
+    const articles = await Promise.all(items.map(async (item) => {
       const file = resolve(root, 'content', `blog-${item.slug}.${locale}.md`);
       watch?.(file);
       const [heading, summary, ...body] = (await readFile(file, 'utf8')).trim().split(/\r?\n\r?\n/);
