@@ -580,7 +580,7 @@ await map.addLayer({
 });
 ```
 
-[Open the raster tile layer example](/examples/raster-tile-overzoom/).
+For a WMTS matrix set that uses the same grid and zoom levels as XYZ, set `TILEMATRIX={z}`, `TILECOL={x}`, and `TILEROW={y}` in the URL template. See [WMTS raster tiles](/examples/raster-tile-wmts/) and [raster tile overzoom](/examples/raster-tile-overzoom/).
 
 ## `mvt`
 
