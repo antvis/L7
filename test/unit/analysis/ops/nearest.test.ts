@@ -47,6 +47,14 @@ describe('nearest', () => {
     expect(data.features[0].properties).toEqual({ nearestIndex: null, distance: null });
   });
 
+  it('matches a single target point without tie-breaking queries', async () => {
+    const source = [point(0.8, 0)];
+    const target = [point(1, 0)];
+    const { data } = await analyze({ type: 'nearest', source: input(...source), target: input(...target) });
+
+    expect(data.features[0].properties).toEqual(bruteNearest(source, target)[0]);
+  });
+
   it('returns an empty collection when the source is empty', async () => {
     const { data, summary } = await analyze({
       type: 'nearest',

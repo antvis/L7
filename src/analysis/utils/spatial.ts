@@ -93,14 +93,11 @@ export function nearestPointIndex(features: readonly PointFeature[]) {
               nearestIndex = candidate;
             }
           }
-          if (!Number.isFinite(bestMeters)) return bruteNearest(features, coords);
           return { index: nearestIndex, distance: bestMeters };
         }
       }
 
-      const bestMeters = metersBetween(coords, features[first].geometry.coordinates);
-      if (!Number.isFinite(bestMeters)) return bruteNearest(features, coords);
-      return { index: first, distance: bestMeters };
+      return { index: first, distance: metersBetween(coords, features[first].geometry.coordinates) };
     },
   };
 }
