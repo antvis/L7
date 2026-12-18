@@ -29,25 +29,6 @@ const blog = generateBlog(root);
 const mapPaths = ['/maps/jiangshan/', '/maps/sushi/'];
 const seo = generateSiteSeo(root, [...docs.paths, ...examples.paths, ...blog.paths, ...mapPaths]);
 
-function redirectMapDirectories(server) {
-  server.middlewares.use((request, response, next) => {
-    const url = new URL(request.url ?? '/', `http://${host}`);
-    const directory = `${url.pathname}/`;
-    if ((request.method === 'GET' || request.method === 'HEAD') && mapPaths.includes(directory)) {
-      response.writeHead(308, { Location: `${directory}${url.search}` });
-      response.end();
-    } else {
-      next();
-    }
-  });
-}
-
-const mapDirectoryPlugin = {
-  name: 'l7-map-directories',
-  configureServer: redirectMapDirectories,
-  configurePreviewServer: redirectMapDirectories,
-};
-
 const analyticsId = 'G-VNKSY21YXT';
 const analyticsPlugin = {
   name: 'l7-google-analytics',
@@ -133,7 +114,7 @@ const quickstartPlugin = {
 const config = {
   root,
   appType: 'mpa',
-  plugins: [mapDirectoryPlugin, docs.plugin, examples.plugin, blog.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin, localExampleRunner(root, host)],
+  plugins: [docs.plugin, examples.plugin, blog.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin, localExampleRunner(root, host)],
   server: { host, port },
   preview: { host, port },
   resolve: { alias: {

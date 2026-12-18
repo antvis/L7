@@ -169,6 +169,7 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 
 - [PrettyMaps](https://prettymaps.hust.cc/) — 在线地图制作工具。
 - [历代江山图](https://l7.antv.vision/maps/jiangshan/) — 从战国到民国的交互式历史疆域地图。
+- [东坡行旅图](https://l7.antv.vision/maps/sushi/) — 在交互地图上回顾苏轼的生平行迹，阅读代表作品原文。
 - [Ant Design Charts](https://github.com/ant-design/ant-design-charts) — React 图表库，使用 L7 实现地图可视化。
 - [DataEase](https://github.com/dataease/dataease) — 用于数据分析和制作仪表板的开源 BI 工具。
 

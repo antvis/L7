@@ -319,8 +319,7 @@ button('play').onclick = () => {
   setPlaying(!playing);
 };
 
-const requestedYear = Number(new URLSearchParams(location.search).get('year'));
-show(firstFrameByYear.get(requestedYear) ?? 0);
+show(0);
 
 createMapView(mapContainer, byId('map-pulse'), selectStop).then(async (map) => {
   view = map;
