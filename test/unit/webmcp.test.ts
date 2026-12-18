@@ -151,4 +151,119 @@ describe('WebMCP', () => {
     await invoke('show_popup', { coordinates: [1, 2], text: '<b>2</b>' });
     expect(map.updateComponent).toHaveBeenCalledWith('result', { visible: true, coordinates: [1, 2], content: '<b>2</b>' });
   });
+
+  it('describes a layer without declared fields as an empty field list', async () => {
+    const { l7, invoke } = setup();
+    await registerWebMCP(l7, { layers: [{ id: 'areas', type: 'polygon' }] });
+    await expect(invoke('describe_data', { layerId: 'areas' })).resolves.toEqual({ layerId: 'areas', fields: [] });
+  });
+
+  it('applies query defaults, validates limits and filters, and strips unauthorized row fields', async () => {
+    const { l7, invoke } = setup();
+    const query = vi.fn<NonNullable<WebMCPLayer['query']>>()
+      .mockReturnValue([{ speed: 21, private: 'hidden', class: 'primary' }, { speed: 18 }, { other: 1 }]);
+    await registerWebMCP(l7, { layers: [{ ...roads, query }] });
+
+    const rows = await invoke('query_data', { layerId: 'roads' }) as { rows: Array<Record<string, unknown>> };
+    expect(query).toHaveBeenLastCalledWith(null, 20);
+    expect(rows.rows).toEqual([{ speed: 21, class: 'primary' }, { speed: 18 }, {}]);
+
+    await expect(invoke('query_data', { layerId: 'roads', limit: 0 })).rejects.toThrow('limit must be an integer from 1 to 50');
+    await expect(invoke('query_data', { layerId: 'roads', limit: 51 })).rejects.toThrow('limit must be an integer from 1 to 50');
+    await expect(invoke('query_data', { layerId: 'roads', limit: 1.5 })).rejects.toThrow('limit must be an integer from 1 to 50');
+    await expect(invoke('query_data', { layerId: 'roads', limit: Number.NaN })).rejects.toThrow('limit must be an integer from 1 to 50');
+
+    const bareQuery = vi.fn<NonNullable<WebMCPLayer['query']>>().mockReturnValue([{ speed: 1, class: 'x' }]);
+    await registerWebMCP(l7, { layers: [{ id: 'areas', type: 'polygon', query: bareQuery }] });
+    await expect(invoke('query_data', { layerId: 'areas' })).resolves.toEqual({ layerId: 'areas', rows: [{}] });
+  });
+
+  it('rejects queries and filters on layers or fields that are not exposed', async () => {
+    const { l7, invoke } = setup();
+    await registerWebMCP(l7, { layers: [{ ...roads, query: vi.fn() }, { id: 'areas', type: 'polygon' }] });
+    await expect(invoke('query_data', { layerId: 'areas' })).rejects.toThrow('Layer does not support data queries');
+    await expect(invoke('query_data', { layerId: 'roads', filter: { field: 'secret', op: 'eq', value: 1 } }))
+      .rejects.toThrow('Unknown field');
+    await expect(invoke('query_data', { layerId: 'roads', filter: { field: 'speed', op: 'eq', value: 'fast' } }))
+      .rejects.toThrow('Invalid value for field "speed"');
+    await expect(invoke('query_data', { layerId: 'roads', filter: { field: 'speed', op: 'between', min: 10, max: 5 } }))
+      .rejects.toThrow('between requires a numeric field and min <= max');
+    await expect(invoke('query_data', { layerId: 'roads', filter: { field: 'class', op: 'between', min: 1, max: 5 } }))
+      .rejects.toThrow('between requires a numeric field and min <= max');
+    await expect(invoke('query_data', { layerId: 'roads', filter: 'speed > 10' })).rejects.toThrow('Expected a filter object or null');
+  });
+
+  it('accepts valid eq and between filters for exposed fields', async () => {
+    const { l7, invoke } = setup();
+    const query = vi.fn<NonNullable<WebMCPLayer['query']>>().mockReturnValue([]);
+    await registerWebMCP(l7, { layers: [{ ...roads, query }] });
+    expect(await invoke('query_data', { layerId: 'roads', filter: { field: 'speed', op: 'eq', value: 30 } }))
+      .toEqual({ layerId: 'roads', rows: [] });
+    expect(query).toHaveBeenLastCalledWith({ field: 'speed', op: 'eq', value: 30 }, 20);
+    await invoke('query_data', { layerId: 'roads', filter: { field: 'speed', op: 'between', min: 10, max: 40 } });
+    expect(query).toHaveBeenLastCalledWith({ field: 'speed', op: 'between', min: 10, max: 40 }, 20);
+    await invoke('query_data', { layerId: 'roads', filter: { field: 'class', op: 'eq', value: null } });
+    expect(query).toHaveBeenLastCalledWith({ field: 'class', op: 'eq', value: null }, 20);
+  });
+
+  it('runs buffer analysis with a positive distance and rejects invalid operations', async () => {
+    const { l7, invoke } = setup();
+    const runAnalysis = vi.fn(() => ({ resultId: 'buffer-1' }));
+    await registerWebMCP(l7, { layers: [roads], runAnalysis });
+    await expect(invoke('run_spatial_analysis', { layerId: 'roads', operation: 'buffer', distanceMeters: 500 }))
+      .resolves.toEqual({ resultId: 'buffer-1' });
+    expect(runAnalysis).toHaveBeenLastCalledWith({ operation: 'buffer', layerId: 'roads', distanceMeters: 500 });
+    await expect(invoke('run_spatial_analysis', { layerId: 'roads', operation: 'buffer', distanceMeters: 0 }))
+      .rejects.toThrow('Expected a positive buffer distance in meters');
+    await expect(invoke('run_spatial_analysis', { layerId: 'roads', operation: 'buffer', distanceMeters: -5 }))
+      .rejects.toThrow('Expected a positive buffer distance in meters');
+    await expect(invoke('run_spatial_analysis', { layerId: 'roads', operation: 'buffer', distanceMeters: Number.NaN }))
+      .rejects.toThrow('Expected a positive buffer distance in meters');
+    await expect(invoke('run_spatial_analysis', { layerId: 'roads', operation: 'dissolve' }))
+      .rejects.toThrow('Unknown spatial analysis operation');
+  });
+
+  it('accepts literal style values and rejects out-of-range or malformed ones', async () => {
+    const { l7, invoke } = setup();
+    await registerWebMCP(l7, { layers: [roads, { ...roads, id: 'areas', type: 'polygon', editable: ['opacity', 'fill', 'radius'] }] });
+    expect(await invoke('set_layer_style', { layerId: 'roads', property: 'stroke', value: '#ff0000' }))
+      .toEqual({ layerId: 'roads', property: 'stroke', value: '#ff0000' });
+    expect(await invoke('set_layer_style', { layerId: 'roads', property: 'strokeWidth', value: 4 }))
+      .toMatchObject({ value: 4 });
+    await expect(invoke('set_layer_style', { layerId: 'roads', property: 'stroke', value: 42 }))
+      .rejects.toThrow('Expected a hex color');
+    await expect(invoke('set_layer_style', { layerId: 'roads', property: 'stroke', value: 'not-a-color' }))
+      .rejects.toThrow();
+    await expect(invoke('set_layer_style', { layerId: 'roads', property: 'strokeWidth', value: -1 }))
+      .rejects.toThrow('Expected a non-negative strokeWidth');
+    await expect(invoke('set_layer_style', { layerId: 'areas', property: 'opacity', value: 1.5 }))
+      .rejects.toThrow('opacity must be between 0 and 1');
+    await expect(invoke('set_layer_style', { layerId: 'areas', property: 'opacity', value: { field: 'speed', fallback: 1, scale: { type: 'linear', domain: [0, 10], range: [0, 1] } } }))
+      .rejects.toThrow('opacity only accepts a constant');
+  });
+
+  it('validates field-mapped styles for linear, threshold and ordinal scales', async () => {
+    const { l7, invoke } = setup();
+    await registerWebMCP(l7, { layers: [roads] });
+    const linear = { field: 'speed', fallback: '#aaa', scale: { type: 'linear', domain: [0, 100], range: ['#0f0', '#f00'] } };
+    const linearResult = await invoke('set_layer_style', { layerId: 'roads', property: 'stroke', value: linear });
+    expect(linearResult).toMatchObject({ value: { ...linear, scale: { ...linear.scale, clamp: true } } });
+
+    await expect(invoke('set_layer_style', { layerId: 'roads', property: 'stroke', value: { field: 'speed', fallback: '#aaa', scale: 'linear' } }))
+      .rejects.toThrow('A field style requires a scale');
+    await expect(invoke('set_layer_style', { layerId: 'roads', property: 'stroke', value: { field: 'speed', fallback: '#aaa', scale: { type: 'linear' } } }))
+      .rejects.toThrow('A scale requires domain and range arrays');
+    await expect(invoke('set_layer_style', { layerId: 'roads', property: 'stroke', value: { field: 'speed', fallback: '#aaa', scale: { type: 'linear', domain: [50, 0], range: ['#0f0', '#f00'] } } }))
+      .rejects.toThrow('A numeric scale requires an increasing numeric domain');
+    await expect(invoke('set_layer_style', { layerId: 'roads', property: 'stroke', value: { field: 'speed', fallback: '#aaa', scale: { type: 'linear', domain: [0, 50, 100], range: ['#0f0', '#f00'] } } }))
+      .rejects.toThrow('Invalid domain or range');
+    await expect(invoke('set_layer_style', { layerId: 'roads', property: 'stroke', value: { field: 'class', fallback: '#aaa', scale: { type: 'ordinal', domain: ['a'], range: ['#0f0', '#f00'] } } }))
+      .rejects.toThrow('ordinal requires one output per matching category');
+    await expect(invoke('set_layer_style', { layerId: 'roads', property: 'stroke', value: { field: 'speed', fallback: '#aaa', scale: { type: 'ordinal', domain: [10, 20], range: ['#0f0', '#f00'] } } }))
+      .resolves.toMatchObject({ value: { field: 'speed', fallback: '#aaa', scale: { type: 'ordinal', domain: [10, 20], range: ['#0f0', '#f00'] } } });
+
+    const ordinal = { field: 'class', fallback: '#aaa', scale: { type: 'ordinal', domain: ['primary', 'motorway'], range: ['#0f0', '#f00'] } };
+    await expect(invoke('set_layer_style', { layerId: 'roads', property: 'stroke', value: ordinal }))
+      .resolves.toMatchObject({ value: ordinal });
+  });
 });
