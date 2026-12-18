@@ -74,7 +74,6 @@ describe('nearest', () => {
       point(179.0, 10),
       point(-179.9, 10),
       point(179.9, -20),
-      point(181.0, 10),
       point(170, 90),
       point(10, 90),
       point(135, -89.95),
@@ -111,6 +110,44 @@ describe('nearest', () => {
       nearestIndex: f.properties.nearestIndex,
       distance: f.properties.distance,
     }))).toEqual(expected);
+  });
+
+  it('matches brute force on antipodal NaN, near-antipodal ties, and extreme longitudes', async () => {
+    const cases: Array<{ source: Feature<Point>[]; target: Feature<Point>[] }> = [
+      // P1: antipodal pair where @turf/distance returns NaN (1 - a < 0 by 1 ULP).
+      {
+        source: [point(0, 8)],
+        target: [point(180, -8)],
+      },
+      // P2: near-antipodal tie where Turf distances are identical but geokdbush differs by > 1 mm.
+      {
+        source: [point(0, 8)],
+        target: [point(179.999996, -8.000003), point(179.999999, -7.999995)],
+      },
+      // P3: extreme longitude where lon + 180 loses precision in float64.
+      {
+        source: [point(1e20, 0)],
+        target: [point(0, 0), point(100, 0)],
+      },
+      // Out-of-range target coordinates fall back cleanly.
+      {
+        source: [point(0, 0), point(179.9, 10)],
+        target: [point(1e20, 0), point(181, 10), point(10, 0)],
+      },
+    ];
+
+    for (const { source, target } of cases) {
+      const { data } = await analyze({
+        type: 'nearest',
+        source: input(...source),
+        target: input(...target),
+      });
+      const expected = bruteNearest(source, target);
+      expect(data.features.map((f) => ({
+        nearestIndex: f.properties.nearestIndex,
+        distance: f.properties.distance,
+      }))).toEqual(expected);
+    }
   });
 
   it('matches brute force on coincident duplicates and sub-micrometer near-ties', async () => {

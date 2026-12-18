@@ -5,12 +5,31 @@ import KDBush from 'kdbush';
 import type { PointFeature, PolygonFeature } from '../types';
 
 const HALF_EARTH_KM = Math.PI * 6371;
+// Fall back to exact scan near the antipode where asin(sqrt(h)) amplifies float64 rounding.
+const ANTIPODE_GUARD_KM = HALF_EARTH_KM - 100;
 // Tolerance in km (~1 mm) to catch float64 ties and near-ties for exact metersBetween resolution.
 const TIE_EPS_KM = 1e-6;
 
-function normalizeLon(lon: number): number {
-  if (lon >= -180 && lon <= 180) return lon;
-  return (((lon + 180) % 360) + 360) % 360 - 180;
+interface NearestMatch {
+  index: number | null;
+  distance: number | null;
+}
+
+function isGeoCoord(lon: number, lat: number): boolean {
+  return lon >= -180 && lon <= 180 && lat >= -90 && lat <= 90;
+}
+
+function bruteNearest(features: readonly PointFeature[], coords: number[]): NearestMatch {
+  let distance = Infinity;
+  let index: number | null = null;
+  for (let i = 0; i < features.length; i++) {
+    const next = metersBetween(coords, features[i].geometry.coordinates);
+    if (next < distance) {
+      distance = next;
+      index = i;
+    }
+  }
+  return { index, distance: index === null ? null : distance };
 }
 
 export function metersBetween(a: number[], b: number[]): number {
@@ -21,36 +40,48 @@ export function nearestPointIndex(features: readonly PointFeature[]) {
   const n = features.length;
   if (!n) {
     return {
-      nearest(): { index: number | null; distance: number | null } {
+      nearest(): NearestMatch {
         return { index: null, distance: null };
       },
     };
   }
 
+  for (let i = 0; i < n; i++) {
+    const [lon, lat] = features[i].geometry.coordinates;
+    if (!isGeoCoord(lon, lat)) {
+      return {
+        nearest(coords: number[]): NearestMatch {
+          return bruteNearest(features, coords);
+        },
+      };
+    }
+  }
+
   const index = new KDBush(n);
   for (let i = 0; i < n; i++) {
     const [lon, lat] = features[i].geometry.coordinates;
-    index.add(normalizeLon(lon), lat);
+    index.add(lon, lat);
   }
   index.finish();
 
   return {
-    nearest(coords: number[]): { index: number | null; distance: number | null } {
-      const qLon = normalizeLon(coords[0]);
-      const qLat = coords[1];
+    nearest(coords: number[]): NearestMatch {
+      const [qLon, qLat] = coords;
+      if (!isGeoCoord(qLon, qLat)) return bruteNearest(features, coords);
+
       const top = around(index, qLon, qLat, 2);
       const first = top[0];
+      const [lon0, lat0] = features[first].geometry.coordinates;
+      const d0 = geoDistance(qLon, qLat, lon0, lat0);
+      if (!Number.isFinite(d0) || d0 >= ANTIPODE_GUARD_KM) {
+        return bruteNearest(features, coords);
+      }
 
       if (top.length > 1) {
-        const [lon0, lat0] = features[first].geometry.coordinates;
         const [lon1, lat1] = features[top[1]].geometry.coordinates;
-        const d0 = geoDistance(qLon, qLat, normalizeLon(lon0), lat0);
-        const d1 = geoDistance(qLon, qLat, normalizeLon(lon1), lat1);
+        const d1 = geoDistance(qLon, qLat, lon1, lat1);
         if (!(d1 - d0 > TIE_EPS_KM)) {
-          const limitKm = d0 + TIE_EPS_KM;
-          const candidates = limitKm < HALF_EARTH_KM
-            ? around(index, qLon, qLat, Infinity, limitKm)
-            : around(index, qLon, qLat);
+          const candidates = around(index, qLon, qLat, Infinity, d0 + TIE_EPS_KM);
           let nearestIndex = first;
           let bestMeters = metersBetween(coords, features[first].geometry.coordinates);
           for (let i = 0; i < candidates.length; i++) {
@@ -62,11 +93,14 @@ export function nearestPointIndex(features: readonly PointFeature[]) {
               nearestIndex = candidate;
             }
           }
+          if (!Number.isFinite(bestMeters)) return bruteNearest(features, coords);
           return { index: nearestIndex, distance: bestMeters };
         }
       }
 
-      return { index: first, distance: metersBetween(coords, features[first].geometry.coordinates) };
+      const bestMeters = metersBetween(coords, features[first].geometry.coordinates);
+      if (!Number.isFinite(bestMeters)) return bruteNearest(features, coords);
+      return { index: first, distance: bestMeters };
     },
   };
 }
