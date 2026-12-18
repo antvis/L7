@@ -6,7 +6,7 @@
   --ink: #253d35;
   --muted: #60665b;
   --rule: #d8d7c9;
-  --era-color: #a54b36;
+  --era-color: #805640;
   --serif: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
 }
 
@@ -46,9 +46,14 @@ h1 { margin: 0; color: #2a352a; font: 700 24px/1.15 var(--serif); }
 .era h2 { margin: 3px 0 1px; color: var(--era-color); font: 700 48px/1.1 var(--serif); overflow-wrap: anywhere; }
 html[lang="en"] .era h2 { font-size: 29px; }
 .era time { color: #3c493e; font-size: 13px; font-weight: 650; }
-.era-area { margin: 8px 0 0; padding-top: 6px; border-top: 1px solid var(--rule); }
-.era-area dt { color: var(--muted); font-size: 11px; }
+.era-area { position: relative; margin: 8px 0 0; padding-top: 6px; border-top: 1px solid var(--rule); }
+.era-area dt { display: flex; align-items: center; gap: 2px; color: var(--muted); font-size: 11px; }
 .era-area dd { min-inline-size: 13ch; margin: 1px 0 0; color: var(--ink); font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#area-info { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 4px; background: transparent; }
+#area-info svg { width: 14px; height: 14px; }
+#area-info:is(:hover, :focus) { background: #e8ede4; color: var(--ink); }
+#area-tooltip { visibility: hidden; position: absolute; inset: calc(100% + 5px) auto auto 0; z-index: 1; width: max-content; max-width: min(250px, calc(100vw - 100px)); padding: 5px 8px; border-radius: 4px; background: var(--ink); color: var(--panel); font-size: 12px; }
+#area-info:is(:hover, :focus) + #area-tooltip { visibility: visible; }
 .era:has(#event:not([hidden])) { width: min(280px, calc(100% - 82px)); max-width: none; }
 #event { margin: 7px 0 0; padding-top: 6px; border-top: 1px solid var(--rule); color: #3d443b; font-size: 12px; line-height: 1.45; }
 

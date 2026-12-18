@@ -4,7 +4,7 @@ Explore historical territories from the Warring States through the Republic of C
 
 ## One map, seventeen moments
 
-The map opens on the Tang in 741 CE. Switch to the Three Kingdoms to see Wei, Shu Han, and Wu, or to the Southern Song to compare its territory with Jin, Western Xia, and Dali. Each button represents a selected year, not a boundary that stayed fixed throughout the period. Turn on **Include events** to play the changes within each period, read the original Chinese summaries, or move the slider to a specific phase.
+The map opens on the Warring States in 403 BCE. Switch to the Three Kingdoms to see Wei, Shu Han, and Wu, or to the Southern Song to compare its territory with Jin, Western Xia, and Dali. Each button represents a selected year, not a boundary that stayed fixed throughout the period. Turn on **Include events** to play the changes within each period, read the original Chinese summaries, or move the slider to a specific phase.
 
 ## 1. Prepare one GeoJSON snapshot per period
 
@@ -50,7 +50,7 @@ function showSnapshot(snapshot) {
   });
 }
 
-await showSnapshot('s_tang_a5'); // 741 CE
+await showSnapshot('s_zhanguo_a'); // 403 BCE
 ```
 
 ## 4. Show names with labels and picking

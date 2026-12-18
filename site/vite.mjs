@@ -26,8 +26,27 @@ const port = args.port === undefined ? undefined : Number(args.port);
 const docs = generateDocumentation(root);
 const examples = generateExamples(root);
 const blog = generateBlog(root);
-const jiangshanPath = '/maps/jiangshan/';
-const seo = generateSiteSeo(root, [...docs.paths, ...examples.paths, ...blog.paths, jiangshanPath]);
+const mapPaths = ['/maps/jiangshan/', '/maps/sushi/'];
+const seo = generateSiteSeo(root, [...docs.paths, ...examples.paths, ...blog.paths, ...mapPaths]);
+
+function redirectMapDirectories(server) {
+  server.middlewares.use((request, response, next) => {
+    const url = new URL(request.url ?? '/', `http://${host}`);
+    const directory = `${url.pathname}/`;
+    if ((request.method === 'GET' || request.method === 'HEAD') && mapPaths.includes(directory)) {
+      response.writeHead(308, { Location: `${directory}${url.search}` });
+      response.end();
+    } else {
+      next();
+    }
+  });
+}
+
+const mapDirectoryPlugin = {
+  name: 'l7-map-directories',
+  configureServer: redirectMapDirectories,
+  configurePreviewServer: redirectMapDirectories,
+};
 
 const analyticsId = 'G-VNKSY21YXT';
 const analyticsPlugin = {
@@ -114,14 +133,14 @@ const quickstartPlugin = {
 const config = {
   root,
   appType: 'mpa',
-  plugins: [docs.plugin, examples.plugin, blog.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin, localExampleRunner(root, host)],
+  plugins: [mapDirectoryPlugin, docs.plugin, examples.plugin, blog.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin, localExampleRunner(root, host)],
   server: { host, port },
   preview: { host, port },
   resolve: { alias: {
     '@antv/l7/analysis': resolve(l7Source, 'analysis/index.ts'),
     '@antv/l7': resolve(l7Source, 'index.ts'),
   } },
-  build: { rollupOptions: { input: [...seo.input, ...docs.input, ...examples.input, ...blog.input, resolve(root, `.${jiangshanPath}index.html`)] } },
+  build: { rollupOptions: { input: [...seo.input, ...docs.input, ...examples.input, ...blog.input, ...mapPaths.map((path) => resolve(root, `.${path}index.html`))] } },
 };
 
 switch (process.argv[2]) {
