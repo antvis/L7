@@ -267,14 +267,20 @@ await map.ready;
 
 **最简案例**
 
-先用自己的浏览器 Key 加载高德地图 JS API，使 `window.AMap` 可用。
+使用官方的 [`@amap/amap-jsapi-loader`](https://www.npmjs.com/package/@amap/amap-jsapi-loader) 包加载高德地图 JS API。
 
 ```javascript
 import { Map } from '@antv/l7';
+import AMapLoader from '@amap/amap-jsapi-loader';
+
+// 2021-12-02 之后申请的 Key 还需配置安全密钥，见高德官方文档。
+window._AMapSecurityConfig = { securityJsCode: '你的安全密钥' };
+
+const AMap = await AMapLoader.load({ key: '你的Key', version: '2.0' });
 
 const map = new Map({
   container: 'map',
-  map: (container) => new window.AMap.Map(container, {
+  map: (container) => new AMap.Map(container, {
     center: [120.148, 30.249], zoom: 12, viewMode: '3D',
   }),
 });
@@ -291,7 +297,7 @@ await map.ready;
 | `zoom` | `number` | - | SDK 的初始缩放级别。L7 缩放级别比 SDK 小 `1`。 |
 | `viewMode` | `'2D' \| '3D'` | - | 需要倾斜视角时使用 `3D`。 |
 
-SDK 按需加载时，在 `async` 工厂内等待 SDK，再返回地图实例。参见[高德地图示例](/examples/amap-basic/)。
+SDK 已通过其他方式加载时，直接使用 `window.AMap` 也可以。参见[高德地图示例](/examples/amap-basic/)。
 
 ## 百度地图
 
@@ -299,13 +305,16 @@ SDK 按需加载时，在 `async` 工厂内等待 SDK，再返回地图实例。
 
 **最简案例**
 
-先用自己的浏览器 Key 加载百度地图 WebGL SDK。
+使用官方的 [`@baidumap/jsapi-loader`](https://www.npmjs.com/package/@baidumap/jsapi-loader) 包加载百度地图 WebGL SDK。
 
 ```javascript
 import { Map } from '@antv/l7';
+import BMapLoader from '@baidumap/jsapi-loader';
+
+const BMapGL = await BMapLoader.load({ ak: '你的AK', version: 'gl' });
 
 const map = new Map({ container: 'map', map: (container) => {
-  const { Map: BaiduMap, Point } = window.BMapGL;
+  const { Map: BaiduMap, Point } = BMapGL;
   const basemap = new BaiduMap(container);
   basemap.centerAndZoom(new Point(116.397, 39.918), 12);
   return basemap;
@@ -322,7 +331,7 @@ await map.ready;
 | `center` | `BMapGL.Point` | - | 使用 `new BMapGL.Point(lng, lat)` 作为 `centerAndZoom` 的第一个参数。叠加数据使用 BD-09。 |
 | `zoom` | `number` | - | `centerAndZoom` 的第二个参数。L7 缩放级别比 SDK 小 `1.75`。 |
 
-[百度地图示例](/examples/baidu-basic/)。
+[百度地图示例](/examples/baidu-basic/)。SDK 已通过其他方式加载时，直接使用 `window.BMapGL` 也可以。
 
 ## 腾讯地图
 
@@ -359,12 +368,16 @@ await map.ready;
 
 **最简案例**
 
-先用自己的浏览器 Key 加载 Maps JavaScript API。
+使用官方的 [`@googlemaps/js-api-loader`](https://www.npmjs.com/package/@googlemaps/js-api-loader) 包加载 Maps JavaScript API。
 
 ```javascript
 import { Map } from '@antv/l7';
+import { setOptions, importLibrary } from '@googlemaps/js-api-loader';
 
-const map = new Map({ container: 'map', map: (container) => new window.google.maps.Map(container, {
+setOptions({ key: '你的Google Maps Key' });
+const { Map: GoogleMap } = await importLibrary('maps');
+
+const map = new Map({ container: 'map', map: (container) => new GoogleMap(container, {
   center: { lat: 37.8199, lng: -122.4783 },
   zoom: 14,
   mapTypeId: 'satellite',
@@ -382,4 +395,4 @@ await map.ready;
 | `zoom` | `number` | - | SDK 的初始缩放级别。L7 缩放级别比 SDK 小 `1`。 |
 | `mapTypeId` | `string` | SDK 默认 | 可选的 SDK 底图类型，示例使用 `satellite`。 |
 
-方位角和倾角支持取决于 SDK 渲染模式。参见 [Google 地图示例](/examples/google-maps-basic/)。
+方位角和倾角支持取决于 SDK 渲染模式。参见 [Google 地图示例](/examples/google-maps-basic/)。API 已通过其他方式加载时，直接使用 `window.google.maps` 也可以。

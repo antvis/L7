@@ -49,9 +49,9 @@ In L7, L stands for Location and 7 represents the seven continents, reflecting i
   </tr>
   <tr>
     <td width="33%" valign="top">
-      <h4>📊 Point aggregation</h4>
-      <p>Find hotspots with a heatmap or compare counts in square or hexagonal cells. Group nearby points into clusters as you zoom out.</p>
-      <a href="https://l7.antv.vision/documentation/layers/">Explore aggregation layers →</a>
+      <h4>📊 Spatial analysis</h4>
+      <p>Buffer, clip, and spatially join GeoJSON, or summarize points by area. Display the results on a map.</p>
+      <a href="https://l7.antv.vision/documentation/analysis/">Explore spatial analysis →</a>
     </td>
     <td width="33%" valign="top">
       <h4>⛰️ Terrain and 3D data</h4>
@@ -168,6 +168,7 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 ## 🧩 Who uses L7?
 
 - [PrettyMaps](https://prettymaps.hust.cc/) — An online map-making tool.
+- [Imperial China Atlas](https://l7.antv.vision/maps/jiangshan/) — An interactive atlas of historical territories, from the Warring States to the Republic of China era.
 - [Ant Design Charts](https://github.com/ant-design/ant-design-charts) — A React chart library that uses L7 for maps.
 - [DataEase](https://github.com/dataease/dataease) — An open-source BI tool for data analysis and dashboard creation.
 

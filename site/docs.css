@@ -356,6 +356,14 @@ SOFTWARE.
 .docs-table tr:last-child td {
   border: 0;
 }
+.docs-operator-list table,
+.docs-operator-list :is(th, td) {
+  min-width: 0;
+}
+.docs-operator-list a { white-space: nowrap; }
+@media (max-width: 600px) {
+  .docs-operator-list :is(th, td) { padding: 8px; }
+}
 .docs-callout {
   display: flex;
   gap: 12px;
@@ -422,6 +430,17 @@ SOFTWARE.
   display: block;
   margin: 14px 0 7px;
   font-size: 14px;
+}
+.docs-architecture {
+  --architecture-icon: #367663;
+  --architecture-tint: rgba(77, 138, 118, 0.06);
+  max-width: var(--architecture-max-width);
+  margin: 24px auto;
+}
+.docs-architecture > svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .docs-footer a:hover {
   color: var(--accent);

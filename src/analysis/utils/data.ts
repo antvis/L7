@@ -98,6 +98,10 @@ export async function readFeatures({ data }: AnalysisInput): Promise<AnalysisFea
   });
 }
 
+export function readPair(source: AnalysisInput, target: AnalysisInput) {
+  return Promise.all([readFeatures(source), readFeatures(target)]);
+}
+
 export function points(features: AnalysisFeature[]): PointFeature[] {
   if (features.some(({ geometry }) => geometry.type !== 'Point')) throw new Error('[l7/analysis] Expected Point features');
   return features as PointFeature[];

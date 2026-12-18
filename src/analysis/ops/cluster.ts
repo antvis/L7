@@ -1,18 +1,20 @@
 import { clustersDbscan } from '@turf/clusters-dbscan';
-import type { PointFeature } from '../types';
-import { requirePositive, result } from '../utils';
+import type { AnalysisOptions } from '../types';
+import { points, readFeatures, requirePositive, result } from '../utils';
 
 /**
  * Label each point with its DBSCAN cluster; noise has a null cluster ID.
  *
  * @example
- * await analyze({
- *   type: 'cluster',
+ * await cluster({
  *   source: { data: stations },
  *   distance: 500, // meters
  * });
  */
-export function cluster(source: PointFeature[], distance: number, minPoints: number) {
+export async function cluster(options: AnalysisOptions<'cluster'>) {
+  const source = points(await readFeatures(options.source));
+  const { distance } = options;
+  const minPoints = options.minPoints ?? 3;
   requirePositive(distance, 'distance');
   if (!Number.isInteger(minPoints) || minPoints < 1) {
     throw new Error('[l7/analysis] minPoints must be a positive integer');

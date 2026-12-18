@@ -1,5 +1,6 @@
 import { copy, type Locale } from '../content';
 import { quickstartHtml } from 'virtual:l7-home-quickstart';
+import { architectureSvg } from './architecture.mjs';
 import { href } from './header.mjs';
 
 const formats = {
@@ -12,6 +13,7 @@ const formats = {
   LAS: 'ply-las-laz',
   LAZ: 'ply-las-laz',
 };
+
 export function home(locale: Locale): string {
   const t = copy[locale];
   const docs = href(locale, 'documentation');
@@ -69,6 +71,11 @@ export function home(locale: Locale): string {
           ${quickstartHtml}
         </div>
       </div>
+    </section>
+    <section class="architecture container" aria-labelledby="architecture-title">
+      <h2 class="section-title" id="architecture-title">${t.archHeading}</h2>
+      <p class="arch-intro">${t.archIntro}</p>
+      ${architectureSvg(locale)}
     </section>
   </main>`;
 }

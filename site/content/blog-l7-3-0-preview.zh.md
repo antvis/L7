@@ -70,7 +70,7 @@ await map.updateLayer('earthquakes', { fill: '#ea580c' });
 
 讨论里有一个直接的问题：如果项目已经在用 ArcGIS、Cesium、OpenLayers 或 ECharts，为什么还需要 L7？3.0 不打算替代完整 GIS 平台，也不是让每张简单的地图图表都换引擎。我们想先验证一个更具体的场景：已有底图的业务应用，能不能用更少的接入工作，把空间数据叠加成可交互的地图，并和统计图表一起使用。
 
-社区也提出了空间分析、统计查询等需求。这些用例值得通过真实业务拆解，看看哪些属于 L7，哪些更适合留在应用或服务层。它们不是 3.0 正式版已经承诺的功能。
+社区也提出了空间分析和统计查询的需求。L7 3.0 的[空间分析 API](/documentation/analysis/)支持 GeoJSON 测量、裁剪、空间连接和区域统计。更广泛的统计查询需求，仍需结合实际业务判断放在应用层还是服务层。
 
 截至 2026 年 12 月 11 日，3.0 Alpha 已可试用，正式版计划在 2026 年 12 月底前发布，实际进度以 [GitHub Releases](https://github.com/antvis/L7/releases) 为准。可以从[快速开始](/documentation/quickstart/)或[可运行示例](/examples/)挑一张接近自己业务的地图。欢迎在 [#2927](https://github.com/antvis/L7/issues/2927) 里告诉我们：你现在用什么做地图、最难接入的是哪一步、什么会让你愿意试试 L7？
 
