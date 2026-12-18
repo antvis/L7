@@ -1,6 +1,6 @@
 import { isolines } from '@turf/isolines';
-import type { PointFeature } from '../types';
-import { geometryOf, numericField, result } from '../utils';
+import type { AnalysisOptions } from '../types';
+import { geometryOf, numericField, points, readFeatures, result } from '../utils';
 
 function isRegular(axis: Set<number>): boolean {
   const sorted = [...axis].sort((a, b) => a - b);
@@ -15,14 +15,15 @@ function isRegular(axis: Set<number>): boolean {
  * Extract isolines from a complete, evenly spaced rectangular point grid.
  *
  * @example
- * await analyze({
- *   type: 'contour',
+ * await contour({
  *   source: { data: grid },
  *   field: 'temperature',
  *   levels: [15, 20], // in the same unit as the field
  * });
  */
-export function contour(source: PointFeature[], field: string, levels: readonly number[]) {
+export async function contour(options: AnalysisOptions<'contour'>) {
+  const source = points(await readFeatures(options.source));
+  const { field, levels } = options;
   if (levels.some((level) => !Number.isFinite(level))) {
     throw new Error('[l7/analysis] Contour levels must be finite');
   }

@@ -49,9 +49,9 @@ L7 中的 L 代表 Location，7 代表世界七大洲，寓意能为全球位置
   </tr>
   <tr>
     <td width="33%" valign="top">
-      <h4>📊 点数据聚合</h4>
-      <p>点太密时，用热力图找热点，用方格或蜂窝比较各区域的点数。缩小地图时，也可以把相邻点合并成一簇。</p>
-      <a href="https://l7.antv.vision/zh/documentation/layers/">探索聚合图层 →</a>
+      <h4>📊 空间分析</h4>
+      <p>对 GeoJSON 做缓冲、裁剪、空间连接和区域统计，并将结果绘制到地图上。</p>
+      <a href="https://l7.antv.vision/zh/documentation/analysis/">查看空间分析 →</a>
     </td>
     <td width="33%" valign="top">
       <h4>⛰️ 地形与三维数据</h4>

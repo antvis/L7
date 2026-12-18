@@ -70,7 +70,7 @@ Existing apps don't need to upgrade in place to try the preview. Pick one map, m
 
 The discussion raised a direct question: if a project already uses ArcGIS, Cesium, OpenLayers, or ECharts, why does it need L7? We don't intend to replace a full GIS platform or ask every simple map chart to switch engines. We want to test a more specific use case: can a team with an existing basemap spend less time integrating spatial data, turn it into an interactive map, and use it alongside statistical charts?
 
-Community members also raised spatial analysis and statistical queries. Real projects can help us work out which of those capabilities belong in L7 and which are better left to the application or a service. They are not promises for the stable 3.0 release.
+Community members also asked for spatial analysis and statistical queries. The L7 3.0 [spatial analysis API](/documentation/analysis/) supports GeoJSON measurements, clipping, spatial joins, and summaries by area. Where broader statistical queries belong depends on the application and its data service.
 
 As of December 11, 2026, an Alpha is available on [GitHub Releases](https://github.com/antvis/L7/releases). The stable release is planned for the end of December 2026; check Releases for the actual status. Pick a map close to your use case from the [quick start](/documentation/quickstart/) or the [runnable examples](/examples/). Then tell us in [#2927](https://github.com/antvis/L7/issues/2927): what do you use today, what's the hardest part to integrate, and what would make L7 worth trying?
 

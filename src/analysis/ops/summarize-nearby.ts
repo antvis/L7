@@ -1,24 +1,22 @@
-import type { Aggregate, PointFeature } from '../types';
-import { pointSearch, requirePositive, result, summarize } from '../utils';
+import type { AnalysisOptions } from '../types';
+import { pointSearch, points, readPair, requirePositive, result, summarize } from '../utils';
 
 /**
  * Aggregate points within a radius of each center. The radius is inclusive.
  *
  * @example
- * await analyze({
- *   type: 'summarize-nearby',
+ * await summarizeNearby({
  *   source: { data: stations },
  *   around: { data: schools },
  *   distance: 500, // meters
  *   aggregates: [{ op: 'count', as: 'stations' }],
  * });
  */
-export function summarizeNearby(
-  source: PointFeature[],
-  around: PointFeature[],
-  distance: number,
-  aggregates: readonly Aggregate[],
-) {
+export async function summarizeNearby(options: AnalysisOptions<'summarize-nearby'>) {
+  const [sourceFeatures, aroundFeatures] = await readPair(options.source, options.around);
+  const source = points(sourceFeatures);
+  const around = points(aroundFeatures);
+  const { distance, aggregates } = options;
   requirePositive(distance, 'distance', true);
 
   const search = pointSearch(source);

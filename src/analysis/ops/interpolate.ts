@@ -1,18 +1,22 @@
-import type { PointFeature } from '../types';
-import { metersBetween, numericField, requirePositive, result } from '../utils';
+import type { AnalysisOptions } from '../types';
+import { metersBetween, numericField, points, readPair, requirePositive, result } from '../utils';
 
 /**
  * Estimate a field at target points using inverse distance weighting.
  *
  * @example
- * await analyze({
- *   type: 'interpolate',
+ * await interpolate({
  *   source: { data: stations },
  *   targets: { data: grid },
  *   field: 'temperature',
  * });
  */
-export function interpolate(source: PointFeature[], targets: PointFeature[], field: string, power: number) {
+export async function interpolate(options: AnalysisOptions<'interpolate'>) {
+  const [sourceFeatures, targetFeatures] = await readPair(options.source, options.targets);
+  const source = points(sourceFeatures);
+  const targets = points(targetFeatures);
+  const { field } = options;
+  const power = options.power ?? 2;
   requirePositive(power, 'power');
 
   const samples = source.flatMap((feature) => {

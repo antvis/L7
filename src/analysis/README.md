@@ -1,8 +1,9 @@
-# Experimental spatial analysis
+# Spatial analysis
 
-`@antv/l7/analysis` has one runtime export, `analyze`. It runs without a map in
-Node.js or a browser. For classic script tags, use `dist/l7-analysis.min.js`
-and call `L7Analysis.analyze`. No renderer or Arrow table is required.
+`@antv/l7/analysis` exports `analyze` and each operation as a named function.
+The functions run without a map in Node.js or a browser. For classic script
+tags, use `dist/l7-analysis.min.js` and call `L7Analysis.analyze` or a named
+operation such as `L7Analysis.buffer`. No renderer or Arrow table is required.
 
 ```ts
 import { analyze } from '@antv/l7/analysis';
@@ -14,6 +15,21 @@ const result = await analyze({
 });
 
 // result.data is a GeoJSON FeatureCollection.
+```
+
+When the operation is known in advance, import it by name so ESM bundlers can
+omit unused operations. Named functions take the same options without `type`
+and return a `Promise<AnalysisResult>`, with identical defaults and validation.
+Hyphenated operation names use camel case in exports (for example,
+`filter-within` becomes `filterWithin`).
+
+```ts
+import { buffer } from '@antv/l7/analysis';
+
+const result = await buffer({
+  source: { data: '/stations.geojson' },
+  distance: 500,
+});
 ```
 
 Each input accepts a GeoJSON `FeatureCollection`, an HTTP URL, or UTF-8 bytes.
@@ -36,5 +52,5 @@ L7 layer. Use longitude/latitude in WGS84; measurements ignore altitude.
 
 For summaries, `count` and `sum` are zero for empty groups, and
 `mean`, `min`, and `max` are null. Numeric summaries skip nonnumeric values.
-Topology and DBSCAN do not wrap across the antimeridian in this experiment.
+Topology and DBSCAN do not wrap across the antimeridian.
 Raster, terrain, and routing analysis are out of scope.

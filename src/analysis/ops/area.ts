@@ -1,17 +1,17 @@
 import { area as turfArea } from '@turf/area';
-import type { PolygonFeature } from '../types';
-import { result } from '../utils';
+import type { AnalysisOptions } from '../types';
+import { polygons, readFeatures, result } from '../utils';
 
 /**
  * Measure polygon area in square meters and return the sum in `summary.area`.
  *
  * @example
- * await analyze({
- *   type: 'area',
+ * await area({
  *   source: { data: districts },
  * });
  */
-export function area(features: PolygonFeature[]) {
+export async function area({ source }: AnalysisOptions<'area'>) {
+  const features = polygons(await readFeatures(source));
   let totalArea = 0;
 
   const measured = features.map((feature) => {

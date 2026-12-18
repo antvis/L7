@@ -1,6 +1,6 @@
 # Agent Skill
 
-L7 Agent Skill 可从数据生成可打开的地图，也能在现有 L7 3.x 应用中工作。随附独立 HTML 起点和内置图层配方。
+L7 Agent Skill 可以生成交互式地图、修改现有 L7 3.x 应用，也可以在不创建地图的情况下[分析 GeoJSON](/documentation/analysis/)。
 
 ## 安装 Skill
 
@@ -17,6 +17,12 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 ```text
 用 $antv-l7 把 night-markets.geojson 做成一张「夜市寻味地图」。
 用点标出每个摊位，按小吃类别上色。点击摊位时，弹窗显示摊位名称、招牌菜和营业时间。
+```
+
+做空间分析时，可以这样提问：
+
+```text
+用 $antv-l7 按 districts.geojson 的区界统计 night-markets.geojson 里的摊位数，返回带 stallCount 字段的区界 GeoJSON。
 ```
 
 相关链接：[Skill 源码](https://github.com/antvis/L7/tree/v3/skills/antv-l7)、[快速开始](/documentation/quickstart/)、[在线示例](/examples/)和 [llms.txt](/llms.txt)。

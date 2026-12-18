@@ -50,9 +50,9 @@ export const copy: Record<Locale, Copy> = {
         '选用街道、卫星影像或地形底图，叠加点线面，也能展示动态风场、回放车辆轨迹。',
       ],
       [
-        'layers/aggregation',
-        '点数据聚合',
-        '点太密时，用热力图找热点，用方格或蜂窝比较各区域的点数。缩小地图时，也可以把相邻点合并成一簇。',
+        'analysis',
+        '空间分析',
+        '对 GeoJSON 做缓冲、裁剪、空间连接和区域统计，并将结果绘制到地图上。',
       ],
       [
         'layers/3d',
@@ -71,7 +71,7 @@ export const copy: Record<Locale, Copy> = {
     codeHeading: '从第一个图层开始',
     codeIntro: '用地图容器和图层配置搭建可视化。首个示例使用内置视图绘制散点。',
     archHeading: '技术架构',
-    archIntro: '从你的应用到渲染引擎，四层结构各司其职：L7 负责地理可视化，底图与渲染引擎都可以替换。',
+    archIntro: 'L7 将空间数据绘制为交互式地图图层，由 luma.gl 驱动 GPU 渲染，也可以与第三方底图同步相机。',
     footer: ['开发者', '社区', '相关'],
   },
   en: {
@@ -100,9 +100,9 @@ export const copy: Record<Locale, Copy> = {
         'Choose a street, satellite, or terrain basemap. Overlay points, lines, and polygons, animate wind, or replay vehicle routes.',
       ],
       [
-        'layers/aggregation',
-        'Point aggregation',
-        'Find hotspots with a heatmap or compare counts in square or hexagonal cells. Group nearby points into clusters as you zoom out.',
+        'analysis',
+        'Spatial analysis',
+        'Buffer, clip, and spatially join GeoJSON, or summarize points by area. Display the results on a map.',
       ],
       [
         'layers/3d',
@@ -121,7 +121,7 @@ export const copy: Record<Locale, Copy> = {
     codeHeading: 'Start with a single layer',
     codeIntro: 'Configure a map and add a layer. The first example plots points in a built-in view.',
     archHeading: 'Architecture',
-    archIntro: 'From your application to the rendering engine, four layers with clear responsibilities: L7 handles geospatial visualization, while basemaps and rendering stay swappable.',
+    archIntro: 'L7 turns spatial data into interactive map layers. It renders with luma.gl and can sync its camera with a third-party basemap.',
     footer: ['Developers', 'Community', 'Related'],
   },
 };

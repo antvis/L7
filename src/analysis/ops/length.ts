@@ -1,17 +1,17 @@
 import { length as turfLength } from '@turf/length';
-import type { AnalysisFeature } from '../types';
-import { result } from '../utils';
+import type { AnalysisOptions } from '../types';
+import { readFeatures, result } from '../utils';
 
 /**
  * Measure line length or polygon perimeter in meters, including interior rings.
  *
  * @example
- * await analyze({
- *   type: 'length',
+ * await length({
  *   source: { data: roads },
  * });
  */
-export function length(features: AnalysisFeature[]) {
+export async function length({ source }: AnalysisOptions<'length'>) {
+  const features = await readFeatures(source);
   let totalLength = 0;
 
   const measured = features.map((feature) => {

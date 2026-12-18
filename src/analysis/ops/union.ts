@@ -1,17 +1,18 @@
-import type { PolygonFeature } from '../types';
-import { mergedPolygons, polygonGeometry, result } from '../utils';
+import type { AnalysisOptions } from '../types';
+import { polygons, readFeatures, result } from '../utils';
 
 /**
  * Merge all input areas into one Polygon or MultiPolygon without attributes.
  *
  * @example
- * await analyze({
- *   type: 'union',
+ * await union({
  *   source: { data: districts },
  * });
  */
-export function union(source: PolygonFeature[]) {
-  const coordinates = mergedPolygons(source);
+export async function union({ source }: AnalysisOptions<'union'>) {
+  const features = polygons(await readFeatures(source));
+  const { mergedPolygons, polygonGeometry } = await import('../utils/overlay');
+  const coordinates = mergedPolygons(features);
   if (!coordinates.length) return result([]);
 
   return result([{
