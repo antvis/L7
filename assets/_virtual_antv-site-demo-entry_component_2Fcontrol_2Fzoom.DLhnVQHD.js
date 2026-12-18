@@ -1,0 +1,1 @@
+import{f as e}from"./src.4QXUPdKL.js";import{i as t,t as n,y as r}from"./src.Bfn4rceG.js";n();var i=new t({id:`map`,map:new e({pitch:0,style:`normal`,center:[120.154672,30.241095],zoom:12})});i.on(`loaded`,()=>{let e=new r;i.addControl(e)});

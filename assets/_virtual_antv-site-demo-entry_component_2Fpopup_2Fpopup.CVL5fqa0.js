@@ -1,0 +1,1 @@
+import{f as e}from"./src.4QXUPdKL.js";import{_ as t,i as n,t as r}from"./src.Bfn4rceG.js";r();var i=new n({id:`map`,map:new e({pitch:0,style:`normal`,center:[120.154672,30.241095],zoom:12}),logoVisible:!1});i.on(`loaded`,()=>{let e=new t({title:`自定义标题`,html:`<p>Popup 示例的自定义内容</p>`,lngLat:{lng:120.154672,lat:30.241095}});i.addPopup(e)});

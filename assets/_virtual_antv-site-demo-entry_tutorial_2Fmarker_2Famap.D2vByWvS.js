@@ -1,0 +1,1 @@
+import{K as e,_ as t,i as n,t as r}from"./src.Bfn4rceG.js";import{f as i,t as a}from"./src.4QXUPdKL.js";r(),a();var o=new n({id:`map`,map:new i({style:`light`,center:[121.4316962,31.26082325],zoom:12.056})});o.on(`loaded`,()=>{let n=new t({offsets:[0,20]}).setText(`hello`),r=new e().setLnglat([121.4316962,31.26082325]).setPopup(n);o.addMarker(r)});

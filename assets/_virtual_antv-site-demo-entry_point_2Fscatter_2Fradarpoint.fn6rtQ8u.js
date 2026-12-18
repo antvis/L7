@@ -1,0 +1,1 @@
+import{i as e,it as t,t as n}from"./src.Bfn4rceG.js";import{f as r,t as i}from"./src.4QXUPdKL.js";n(),i();var a=new e({id:`map`,map:new r({center:[120,30],zoom:13})}),o=new t().source([{lng:120,lat:30}],{parser:{type:`json`,x:`lng`,y:`lat`}}).shape(`radar`).size(100).color(`#d00`).style({speed:5}).animate(!0);a.on(`loaded`,()=>{a.addLayer(o)});

@@ -1,0 +1,1 @@
+import{i as e,t}from"./src.Bfn4rceG.js";import{t as n}from"./l7-draw.min.BIpKW0Zc.js";import{f as r,t as i}from"./src.4QXUPdKL.js";t();var a=n();i();var o=new e({id:`map`,map:new r({style:`light`,center:[120.211944,30.288946],zoom:7.05})});o.on(`loaded`,()=>{let e=new a.DrawRect(o,{});e.enable(),e.on(a.DrawEvent.Change,e=>{console.log(e)})});

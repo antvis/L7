@@ -1,0 +1,1 @@
+import{i as e,t}from"./src.Bfn4rceG.js";import{n,t as r}from"./src.4QXUPdKL.js";t(),r(),new e({id:`map`,map:new n({style:`style1`,center:[107.054293,35.246265],zoom:4.056})});
