@@ -1,5 +1,6 @@
 import { Map } from '@antv/l7';
 
+// OurAirports point data with airport names, codes, and categories.
 const airports = await fetch('https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr').then((response) => response.json());
 const data = {
   type: 'FeatureCollection',
@@ -17,6 +18,7 @@ const map = new Map({
 await map.addLayer({
   id: 'land',
   type: 'polygon',
+  // Natural Earth country boundaries and selected attributes.
   data: 'https://mdn.alipayobjects.com/afts/file/y0GdSrsXC9sAAAAAUAAAAAgAetugAQFr',
   fill: '#f8f9f4',
   stroke: '#b8c9ce',
@@ -42,6 +44,7 @@ await map.addLayer({
   ...symbols,
   id: 'airport-icons',
   type: 'icon',
+  // PNG icon used to mark airport locations.
   iconUrl: 'https://mdn.alipayobjects.com/afts/file/851KRKe-GSkAAAAAGWAAAAgAetugAQFr',
   height: ({ properties }) => properties.kind === 'Major airport' ? 16 : 10,
   tint: '#1d5d79',

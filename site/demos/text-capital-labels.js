@@ -1,6 +1,7 @@
 import { Map } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
+// GeoNames city locations with names, population counts, and capital flags.
 const data = await fetch('https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 
 const map = new Map({

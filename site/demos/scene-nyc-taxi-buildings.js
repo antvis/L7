@@ -34,6 +34,7 @@ const basemap = new MapLibreMap({
     sources: {
       streets: {
         type: 'raster',
+        // Esri World Dark Gray Base raster tiles.
         tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'],
         tileSize: 256,
         maxzoom: 20,
@@ -67,9 +68,11 @@ const buildingMap = new MapLibreMap({
     sources: {
       'buildings-overview': {
         type: 'geojson',
+        // Overture Maps building footprints and heights for Manhattan.
         data: 'https://mdn.alipayobjects.com/afts/file/1cEsQbgo4WIAAAAAgDAAAAgAetugAQFr',
         attribution: 'Overture Maps, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
       },
+      // OpenFreeMap vector tile source for building footprints.
       buildings: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
     },
     layers: [{
@@ -100,6 +103,7 @@ basemap.on('move', () => buildingMap.jumpTo({
 }));
 basemap.on('resize', () => buildingMap.resize());
 
+// Sample NYC taxi trips with timestamped coordinates from the deck.gl dataset.
 const tripResponse = await fetch('https://cdn.jsdelivr.net/gh/visgl/deck.gl-data@f530d039269d28b5570113946f809e29d31a8242/examples/trips/trips-v7.json');
 if (!tripResponse.ok) throw new Error('Failed to load the NYC taxi trips');
 const trips = (await tripResponse.json()).map(({ vendor, path, timestamps }) => ({

@@ -20,6 +20,7 @@ const map = new Map({
     }),
 });
 
+// Manhattan building footprint centers with heights from Overture Maps.
 const rows = await fetch('https://mdn.alipayobjects.com/afts/file/EzVlSqBT30sAAAAAZ6AAAAgAetugAQFr').then((response) =>
   response.json(),
 );

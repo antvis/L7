@@ -19,6 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'night-lights',
   type: 'cog',
+  // 2024 global VIIRS-like night lights COG with relative brightness values.
   data: 'https://mdn.alipayobjects.com/afts/file/TeNcRIMn6dMAAAAAYIAAAAgAetugAQFr/original',
   blockSize: 256 * 1024,
   analysis: {

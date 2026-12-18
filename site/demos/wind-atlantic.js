@@ -21,6 +21,7 @@ const map = new Map({
 await map.addLayer({
   id: 'wind',
   type: 'wind',
+  // Open-Meteo snapshot of 10 m winds on a 1° Atlantic grid.
   data: 'https://mdn.alipayobjects.com/afts/file/_7S-RqkwjkQAAAAAgBAAAAgAetugAQFr',
   stroke: '#82dded',
   particleCount: 1600,

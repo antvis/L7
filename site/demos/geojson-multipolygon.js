@@ -16,6 +16,7 @@ const map = new Map({
     }),
 });
 
+// Natural Earth country boundaries and selected attributes.
 const data = await fetch('https://mdn.alipayobjects.com/afts/file/y0GdSrsXC9sAAAAAUAAAAAgAetugAQFr').then((response) => response.json());
 
 const islands = {

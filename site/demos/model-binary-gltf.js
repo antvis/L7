@@ -24,6 +24,7 @@ const map = new Map({
 await map.addLayer({
   id: 'model',
   type: 'model',
+  // Khronos Avocado GLB sample with textures.
   data: 'https://mdn.alipayobjects.com/afts/file/8rplTLobEVoAAAAAQqAAAAgAetugAQFr',
   coordinates: [-122.46, 37.77],
   scale: 46000,

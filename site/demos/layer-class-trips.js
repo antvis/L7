@@ -16,6 +16,7 @@ const map = new Map({
     }),
 });
 
+// Sampled NYC taxi routes from deck.gl with rebased timestamps.
 const data = 'https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr';
 await map.addLayer({
   id: 'streets',

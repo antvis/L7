@@ -12,6 +12,7 @@ const regions = [
 const byFips = Object.fromEntries(regions.flatMap((region) =>
   region.ids.split(' ').map((id) => [id, region]),
 ));
+// U.S. state boundaries and population density from the Leaflet choropleth sample.
 const states = await fetch('https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr').then((response) => response.json());
 const features = states.features.filter(({ id }) => byFips[id]).map((state) => ({
   ...state,

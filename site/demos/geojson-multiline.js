@@ -16,6 +16,7 @@ const map = new Map({
     }),
 });
 
+// Natural Earth river and lake centerlines with names and scale ranks.
 const data = await fetch('https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 
 const coordinates = data.features.flatMap(({ geometry }) =>

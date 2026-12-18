@@ -12,6 +12,7 @@ const basemap = new window.AMap.Map(container, {
 });
 const map = new Map({ container, map: basemap });
 
+// HydroLAKES polygons for the 3,000 largest lakes, with area in km².
 const { features } = await fetch('https://mdn.alipayobjects.com/afts/file/xIEoQJfoxOsAAAAAgNAAAAgAetugAQFr')
   .then((response) => response.json());
 

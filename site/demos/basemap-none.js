@@ -8,6 +8,7 @@ const map = new Map({
 await map.addLayer({
   id: 'ports',
   type: 'point',
+  // NGA World Port Index points with port names, ranks, and types.
   data: 'https://mdn.alipayobjects.com/afts/file/5HHhSb9glyoAAAAAZ0AAAAgAetugAQFr',
   radius: 3.5,
   fill: '#8be1cc',

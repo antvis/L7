@@ -19,6 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'point',
   type: 'point',
+  // NGA World Port Index points with port names, ranks, and types.
   data: 'https://mdn.alipayobjects.com/afts/file/5HHhSb9glyoAAAAAZ0AAAAgAetugAQFr',
   radius: 6,
   fill: '#ffc981',
@@ -27,6 +28,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'mask',
   type: 'mask',
+  // HydroLAKES polygons for the 3,000 largest lakes, with area in km².
   data: 'https://mdn.alipayobjects.com/afts/file/xIEoQJfoxOsAAAAAgNAAAAgAetugAQFr',
   targetLayerIds: ['point'],
   clipMode: 'outside',

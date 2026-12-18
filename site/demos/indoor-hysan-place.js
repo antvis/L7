@@ -1,8 +1,11 @@
 import { Map } from '@antv/l7';
 
 const [units, amenities, occupants] = await Promise.all([
+  // Indoor unit polygons by floor in Hysan Place, Hong Kong.
   fetch('https://mdn.alipayobjects.com/afts/file/JF3zQ7M0dz0AAAAAR7AAAAgAetugAQFr').then((response) => response.json()),
+  // Amenity locations by floor in Hysan Place, Hong Kong.
   fetch('https://mdn.alipayobjects.com/afts/file/wLJoS69AsVcAAAAAQmAAAAgAetugAQFr').then((response) => response.json()),
+  // Shop locations and labels by floor in Hysan Place, Hong Kong.
   fetch('https://mdn.alipayobjects.com/afts/file/uD09SYPHBykAAAAAQKAAAAgAetugAQFr').then((response) => response.json()),
 ]);
 

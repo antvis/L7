@@ -21,6 +21,7 @@ const map = new Map({
 await map.addLayer({
   id: 'cluster',
   type: 'cluster',
+  // OurAirports point data with airport names, codes, and categories.
   data: 'https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr',
   clusterRadiusPixels: 34,
   radius: ({ properties }) => (properties.isCluster ? 6 + Math.sqrt(properties.pointCount) : 3),

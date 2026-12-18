@@ -18,6 +18,7 @@ const map = new Map({
     }),
 });
 
+// NGA World Port Index points with port names, ranks, and types.
 const data = await fetch('https://mdn.alipayobjects.com/afts/file/5HHhSb9glyoAAAAAZ0AAAAgAetugAQFr').then((response) => response.json());
 
 const nearby = {

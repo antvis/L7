@@ -21,6 +21,7 @@ const map = new Map({
 await map.addLayer({
   id: 'polygon',
   type: 'polygon',
+  // Overture Maps building footprints and heights for Manhattan.
   data: 'https://mdn.alipayobjects.com/afts/file/1cEsQbgo4WIAAAAAgDAAAAgAetugAQFr',
   elevation: { field: 'height' },
   fill: '#d29884',

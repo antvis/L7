@@ -28,6 +28,7 @@ const map = new Map({
 await map.addLayer({
   id: 'shanghai-lujiazui',
   type: 'model',
+  // GLB model of the Lujiazui skyline in Shanghai.
   data: 'https://mdn.alipayobjects.com/afts/file/JHl2RIDpDecAAAAAgEAAAAgAetugAQFr',
   coordinates: [121.53191, 31.22888],
   scale: 1925,

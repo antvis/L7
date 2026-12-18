@@ -1,5 +1,6 @@
 import { Map } from '@antv/l7';
 
+// OpenFreeMap MVT tiles built from OpenStreetMap data.
 const tiles = 'https://tiles.openfreemap.org/planet/latest/{z}/{x}/{y}.pbf';
 
 const map = new Map({

@@ -20,6 +20,7 @@ await map.addLayer({
   id: 'polygon',
   type: 'polygon',
   opacity: 0.76,
+  // Natural Earth country boundaries and selected attributes.
   data: 'https://mdn.alipayobjects.com/afts/file/y0GdSrsXC9sAAAAAUAAAAAgAetugAQFr',
   fill: {
     field: 'continent',

@@ -22,6 +22,7 @@ await map.addLayer({
   id: 'polygon',
   type: 'polygon',
   opacity: 0.76,
+  // U.S. state boundaries and population density from the Leaflet choropleth sample.
   data: 'https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr',
   fill: {
     field: 'density',

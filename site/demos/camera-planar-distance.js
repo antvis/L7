@@ -16,6 +16,7 @@ map.fitBounds(
 await map.addLayer({
   id: 'floor',
   type: 'polygon',
+  // Exhibition floor plan in local meter coordinates with exhibit names.
   data: 'https://mdn.alipayobjects.com/afts/file/Ww_LRqERahoAAAAAQGAAAAgAetugAQFr',
   fill: { field: 'color' },
 });

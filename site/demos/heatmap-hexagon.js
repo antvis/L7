@@ -23,6 +23,7 @@ const map = new Map({
 await map.addLayer({
   id: 'heatmap-hexagon',
   type: 'hexagon',
+  // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
   data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
   radiusMeters: 320_000,
   fill: {

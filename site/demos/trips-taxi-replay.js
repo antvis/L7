@@ -20,6 +20,7 @@ const map = new Map({
         sources: {
           streets: {
             type: 'raster',
+            // Esri World Dark Gray Base raster tiles.
             tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'],
             tileSize: 256,
             maxzoom: 20,
@@ -36,6 +37,7 @@ const map = new Map({
     }),
 });
 
+// Sample NYC taxi trips with timestamped coordinates from the deck.gl dataset.
 const response = await fetch('https://cdn.jsdelivr.net/gh/visgl/deck.gl-data@f530d039269d28b5570113946f809e29d31a8242/examples/trips/trips-v7.json');
 const trips = (await response.json()).map(({ vendor, path, timestamps }) => ({
   type: 'Feature',

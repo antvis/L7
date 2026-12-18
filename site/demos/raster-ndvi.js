@@ -21,6 +21,7 @@ const map = new Map({ map: basemap });
 let active = 'NDVI';
 let position = center;
 let layer = await map.addLayer({
+  // Landsat 8 raster with green, red, and near-infrared bands for index calculations.
   id: 'landsat', type: 'cog', data: 'https://mdn.alipayobjects.com/afts/file/nxYfSZmAcsEAAAAAVIAAAAgAetugAQFr', analysis: modes[active],
   bounds, opacity: 0.8,
 });

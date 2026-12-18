@@ -24,6 +24,7 @@ const map = new Map({
 await map.addLayer({
   id: 'model',
   type: 'model',
+  // Boeing 747 GLB model used for aircraft markers.
   data: 'https://mdn.alipayobjects.com/afts/file/_0KlToIkzzIAAAAAgBAAAAgAetugAQFr',
   coordinates: [-122.38, 37.615, 32],
   scale: 32,

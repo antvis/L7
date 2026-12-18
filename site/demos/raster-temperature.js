@@ -22,6 +22,7 @@ const map = new Map({
 const layer = await map.addLayer({
   id: 'temperature',
   type: 'cog',
+  // NOAA GFS global 2 m temperature (0.25°, °C), 2026-12-16 12:00 UTC analysis.
   data: 'https://mdn.alipayobjects.com/afts/file/WRSuTI-00I4AAAAAgCAAAAgAetugAQFr/original',
   analysis: {
     operation: 'band',

@@ -1,6 +1,7 @@
 import { Map } from '@antv/l7';
 
 const zh = document.documentElement.lang.startsWith('zh');
+// Walking route in Hangzhou converted from the supplied KML track.
 const response = await fetch('https://mdn.alipayobjects.com/afts/file/evGdTqmehRcAAAAAQBAAAAgAetugAQFr');
 if (!response.ok) throw new Error('Could not load the route.');
 const { geometry, properties } = await response.json();
@@ -31,7 +32,9 @@ await map.ready;
 const terrain = await map.addLayer({
   id: 'terrain',
   type: 'terrain-tile',
+  // Mapzen Terrarium RGB tiles that encode terrain elevation.
   data: 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png',
+  // Shipxy maritime chart raster tiles.
   image: 'https://gdtc.shipxy.com/tile.g?l=en&m=d&z={z}&x={x}&y={y}',
   maxTileZoom: 15,
 });

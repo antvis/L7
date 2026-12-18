@@ -19,7 +19,9 @@ const map = new Map({
 await map.addLayer({
   id: 'icon',
   type: 'icon',
+  // OurAirports point data with airport names, codes, and categories.
   data: 'https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr',
+  // Sprite atlas containing transport marker icons.
   iconAtlasUrl: 'https://mdn.alipayobjects.com/afts/file/8BLrS5L-BucAAAAAKbAAAAgAetugAQFr',
   iconMapping: {
     'Major airport': { x: 0, y: 0, width: 64, height: 64 },

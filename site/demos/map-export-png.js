@@ -10,7 +10,9 @@ const basemap = new MapLibreMap({
   style: {
     version: 8,
     sources: {
+      // Natural Earth generalized land polygons for the global basemap.
       land: { type: 'geojson', data: '/world-land.geojson' },
+      // Natural Earth river and lake centerlines with names and scale ranks.
       rivers: { type: 'geojson', data: 'https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr' },
     },
     layers: [
@@ -23,6 +25,7 @@ const basemap = new MapLibreMap({
 });
 const loaded = basemap.once('idle');
 const map = new Map({ map: basemap });
+// OurAirports point data with airport names, codes, and categories.
 const airports = await fetch('https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr').then((response) => response.json());
 const codes = new Set(['LHR', 'CDG', 'AMS', 'FRA', 'MAD', 'FCO', 'VIE', 'CPH', 'LIS', 'BCN']);
 const data = { ...airports, features: airports.features.filter(({ properties }) => codes.has(properties.code)) };

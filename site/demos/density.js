@@ -27,6 +27,7 @@ map.fitBounds(
 await map.addLayer({
   id: 'density',
   type: 'heatmap',
+  // GeoNames city locations with names, population counts, and capital flags.
   data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   weight: {
     field: 'population',

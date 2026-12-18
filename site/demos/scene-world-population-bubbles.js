@@ -1,5 +1,6 @@
 import { Map } from '@antv/l7';
 
+// GeoNames city locations with names, population counts, and capital flags.
 const { features } = await fetch('https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 const cities = features
   .filter(({ properties }) => properties.population >= 250_000)
@@ -14,6 +15,7 @@ map.fitBounds([[-179, -56], [179, 76]], { padding: 18 });
 await map.addLayer({
   id: 'land',
   type: 'polygon',
+  // Natural Earth generalized land polygons for the global basemap.
   data: '/world-land.geojson',
   fill: '#1b3340',
 });

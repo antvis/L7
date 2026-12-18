@@ -1,6 +1,7 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
+// Natural Earth river and lake centerlines with names and scale ranks.
 const { features: rivers } = await fetch('https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 const features = rivers.flatMap(({ geometry }) => geometry.coordinates.flat().map((coordinates) => ({
   type: 'Feature',

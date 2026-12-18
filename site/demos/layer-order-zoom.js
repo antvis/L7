@@ -2,6 +2,7 @@ import { Map } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
 // OpenLayers Layer Z-Index: https://openlayers.org/en/latest/examples/layer-z-index.html
+// U.S. state boundaries and population density from the Leaflet choropleth sample.
 const states = 'https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr';
 const map = new Map({
   container: 'map',
@@ -13,6 +14,7 @@ const map = new Map({
     style: {
       version: 8,
       sources: {
+        // Natural Earth generalized land polygons for the global basemap.
         land: { type: 'geojson', data: '/world-land.geojson' },
         states: { type: 'geojson', data: states },
       },
@@ -29,6 +31,7 @@ await map.addLayer({
   id: 'states', type: 'polygon', data: states, fill: '#e8b66d', opacity: 0.72, zIndex: 1,
 });
 await map.addLayer({
+  // Natural Earth shoreline polygons for the five North American Great Lakes.
   id: 'lakes', type: 'polygon', data: 'https://mdn.alipayobjects.com/afts/file/TdqSTKNXaZgAAAAARnAAAAgAetugAQFr', fill: '#368ca6',
   zIndex: 2, minVisibleZoom: 5,
 });

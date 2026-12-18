@@ -15,6 +15,7 @@ const map = new Map({
     }),
 });
 
+// OpenFreeMap MVT tiles built from OpenStreetMap data.
 const tiles = 'https://tiles.openfreemap.org/planet/latest/{z}/{x}/{y}.pbf';
 
 await map.addLayer({

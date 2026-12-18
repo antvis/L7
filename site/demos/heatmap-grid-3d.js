@@ -4,6 +4,7 @@ import { Map as MapLibreMap } from 'maplibre-gl';
 // Grid-aggregated 3D heatmap: NYC taxi trip tracks binned into square cells,
 // with both color and column height driven by the per-cell trip count.
 
+// Sampled NYC taxi routes from deck.gl with rebased timestamps.
 const trips = await fetch('https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr').then((response) => response.json());
 const points = trips.features.flatMap(({ geometry: { coordinates } }) =>
   coordinates.map(([longitude, latitude]) => ({

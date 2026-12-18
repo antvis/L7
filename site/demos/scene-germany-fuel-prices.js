@@ -2,7 +2,9 @@ import { Map } from '@antv/l7';
 import { Map as MapLibreMap } from 'maplibre-gl';
 
 const [{ features }, prices] = await Promise.all([
+  // German postal boundaries merged by two-digit postal prefix.
   fetch('https://mdn.alipayobjects.com/afts/file/xDVQTLur70kAAAAAbBAAAAgAetugAQFr').then((response) => response.json()),
+  // Simulated daily fuel price differences by German postal region.
   fetch('https://mdn.alipayobjects.com/afts/file/mhRTQp8g7asAAAAAQTAAAAgAetugAQFr').then((response) => response.json()),
 ]);
 const dates = Object.keys(prices).sort();

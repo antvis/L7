@@ -22,6 +22,7 @@ const map = new Map({
 await map.addLayer({
   id: 'cog',
   type: 'cog',
+  // Alpine hillshade packaged as a georeferenced RGB COG.
   data: 'https://mdn.alipayobjects.com/afts/file/6mT-SaNkjVcAAAAAT3AAAAgAetugAQFr',
   maxSize: 256,
 });

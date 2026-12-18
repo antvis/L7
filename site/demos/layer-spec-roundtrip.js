@@ -34,4 +34,5 @@ const config = {
 };
 const restored = JSON.parse(JSON.stringify(config));
 
+// OurAirports point data with airport names, codes, and categories.
 await map.addLayer({ ...restored, data: 'https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr' });

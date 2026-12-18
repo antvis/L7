@@ -23,6 +23,7 @@ const map = new Map({
 const layer = await map.addLayer({
   id: 'population',
   type: 'cog',
+  // WorldPop 2020 China population density resampled to about 2 km (people/km²).
   data: 'https://mdn.alipayobjects.com/afts/file/ffeoRKh6R8IAAAAAgCAAAAgAetugAQFr/original',
   coordinateSystem: 'wgs84',
   analysis: {

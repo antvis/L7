@@ -1,8 +1,6 @@
 import { Map } from '@antv/l7';
 import '@antv/l7/loaders/cog';
 
-// NOAA GFS 0.25° global 2 m temperature in °C, analysis cycle 2026-12-16 12Z.
-
 const map = new Map({
   container: 'map',
   map: {
@@ -14,6 +12,7 @@ const map = new Map({
 await map.addLayer({
   id: 'temperature-grid',
   type: 'cog',
+  // NOAA GFS global 2 m temperature (0.25°, °C), 2026-12-16 12:00 UTC analysis.
   data: 'https://mdn.alipayobjects.com/afts/file/WRSuTI-00I4AAAAAgCAAAAgAetugAQFr/original',
   analysis: {
     operation: 'band',

@@ -19,6 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'bitmap',
   type: 'bitmap',
+  // Alpine hillshade image derived from Mapzen Terrain Tiles.
   image: 'https://mdn.alipayobjects.com/afts/file/LVABTphrpZAAAAAAR5AAAAgAetugAQFr',
   bounds: [6.6796875, 45.583289756, 7.03125, 46.073230625],
   opacity: 0.8,
