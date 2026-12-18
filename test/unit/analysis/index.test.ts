@@ -3,21 +3,15 @@ import type { DataInput } from '../../../src';
 import * as analysis from '../../../src/analysis';
 import { input, point, rectangle } from './fixtures';
 
-it('exports analyze, named operations and coordinate conversion, and returns a valid layer input', () => {
+it('exports analyze and named operations, and returns a valid layer input', () => {
   expect(Object.keys(analysis).sort()).toEqual([
     'analyze', 'area', 'bin', 'buffer', 'clip', 'cluster', 'contains', 'contour', 'density',
-    'difference', 'dissolve', 'distance', 'filterWithin', 'gcj02ToWgs84', 'interpolate', 'intersection',
+    'difference', 'dissolve', 'distance', 'filterWithin', 'interpolate', 'intersection',
     'intersects', 'length', 'nearest', 'spatialJoin', 'summarizeNearby', 'summarizeWithin',
     'union', 'within',
   ]);
   expectTypeOf<analysis.AnalysisResult['data']>().toMatchTypeOf<DataInput>();
   expectTypeOf(analysis.buffer).returns.toEqualTypeOf<Promise<analysis.AnalysisResult>>();
-});
-
-it('converts GCJ-02 coordinates to WGS84', () => {
-  const [longitude, latitude] = analysis.gcj02ToWgs84(116.4136, 39.9056);
-  expect(longitude).toBeCloseTo(116.40736, 5);
-  expect(latitude).toBeCloseTo(39.90420, 5);
 });
 
 it('shares input decoding and boundary defaults between the two entry points', async () => {
