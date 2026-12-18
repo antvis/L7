@@ -1,9 +1,11 @@
 import { NullDevice } from '@luma.gl/core/test-utils';
-import { describe, expect, it } from 'vitest';
+import { Model } from '@luma.gl/engine';
+import { describe, expect, it, vi } from 'vitest';
 import { GaodeViewport } from '../../../../src/basemap/gaode-viewport';
 import { GlobeViewport, WebMercatorViewport } from '../../../../src/engine';
 import { CogLayer } from '../../../../src/layer/cog';
 import type { CogImageData, CogRasterData } from '../../../../src/layer/utils/cog';
+import { getLoaderRegistry } from '../../../../src/loader';
 
 const image: CogImageData = {
   bounds: [100, 20, 110, 30], width: 1, height: 1, pixels: new Uint8Array([255, 0, 0, 255]),
@@ -83,6 +85,60 @@ describe('CogLayer', () => {
       await layer.build(context);
       expect(layer.queryPixel([116.4136, 39.9056])).toMatchObject({ column: 1, value: 20 });
     } finally {
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
+  it('从 COG URL 加载波段以供查询，转发分段大小和取消信号', async () => {
+    const device = new NullDevice({});
+    const registry = getLoaderRegistry();
+    const previous = registry.cog;
+    const readRasters = vi.fn(async () => [Float32Array.of(10, 20)]);
+    const fromUrl = vi.fn(async () => ({
+      getImage: async () => ({
+        getWidth: () => 2,
+        getHeight: () => 1,
+        getBoundingBox: () => [100, 20, 110, 30],
+        getGDALNoData: () => null,
+        readRasters,
+      }),
+    }));
+    registry.cog = { fromUrl };
+    const signal = new AbortController().signal;
+    const layer = new CogLayer({
+      data: 'population.tif',
+      blockSize: 128 * 1024,
+      analysis: { operation: 'band', bands: [1] },
+    });
+    try {
+      await layer.build({ device, viewport, invalidate: () => {} }, signal);
+      expect(fromUrl).toHaveBeenCalledWith('population.tif', { blockSize: 128 * 1024 }, signal);
+      expect(readRasters).toHaveBeenCalledWith({ width: 2, height: 1, samples: [1], resampleMethod: 'nearest', signal });
+      expect(layer.queryPixel([109, 25])).toEqual({ column: 1, row: 0, rgba: [20, 20, 20, 255], bands: [20], value: 20 });
+    } finally {
+      registry.cog = previous;
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
+  it('关闭世界重复时只绘制一次，销毁后跳过绘制', async () => {
+    const device = new NullDevice({});
+    const layer = new CogLayer({ data: image });
+    const singleWorld = new WebMercatorViewport(camera, 400, 300, 1, false);
+    const draw = vi.spyOn(Model.prototype, 'draw');
+    const pass = device.beginRenderPass({});
+    try {
+      await layer.build({ device, viewport: singleWorld, invalidate: () => {} });
+      layer.draw(pass, singleWorld);
+      layer.destroy();
+      layer.draw(pass, singleWorld);
+      expect(draw).toHaveBeenCalledExactlyOnceWith(pass);
+      expect(layer.pick()).toBeNull();
+    } finally {
+      draw.mockRestore();
+      pass.end();
       layer.destroy();
       device.destroy();
     }
