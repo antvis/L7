@@ -25,4 +25,6 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 用 $antv-l7 按 districts.geojson 的区界统计 night-markets.geojson 里的摊位数，返回带 stallCount 字段的区界 GeoJSON。
 ```
 
+Skill 帮编程智能体搭建应用。要让 AI 助手操作已经打开的地图，参见 [WebMCP 指南](/documentation/advanced/webmcp/)。
+
 相关链接：[Skill 源码](https://github.com/antvis/L7/tree/v3/skills/antv-l7)、[快速开始](/documentation/quickstart/)、[在线示例](/examples/)和 [llms.txt](/llms.txt)。

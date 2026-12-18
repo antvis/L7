@@ -24,7 +24,8 @@ In L7, L stands for Location and 7 represents the seven continents, reflecting i
 <p align="center">
   <a href="https://l7.antv.vision/documentation/">Documentation</a> ·
   <a href="https://l7.antv.vision/examples/">Examples</a> ·
-  <a href="https://l7.antv.vision/documentation/skill/">Agent Skill</a>
+  <a href="https://l7.antv.vision/documentation/skill/">Agent Skill</a> ·
+  <a href="https://l7.antv.vision/documentation/advanced/webmcp/">WebMCP</a>
 </p>
 
 ## ✨ Features

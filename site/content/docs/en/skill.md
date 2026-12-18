@@ -25,4 +25,6 @@ For spatial analysis:
 Use $antv-l7 to count the stalls in night-markets.geojson within each district in districts.geojson. Return the district GeoJSON with a stallCount field.
 ```
 
+The skill helps a coding agent build the application. To let an AI assistant operate a map that is already running, see the [WebMCP guide](/documentation/advanced/webmcp/).
+
 See also: [Skill source](https://github.com/antvis/L7/tree/v3/skills/antv-l7), [quick start](/documentation/quickstart/), [live examples](/examples/), and [llms.txt](/llms.txt).

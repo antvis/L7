@@ -4,6 +4,7 @@ export default defineConfig({
   entry: [
     'src/index.ts',
     'src/analysis/index.ts',
+    'src/webmcp/index.ts',
     'src/loader/cog.ts',
     'src/loader/model.ts',
     'src/loader/point-cloud.ts',

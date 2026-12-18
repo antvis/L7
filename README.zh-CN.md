@@ -24,7 +24,8 @@ L7 中的 L 代表 Location，7 代表世界七大洲，寓意能为全球位置
 <p align="center">
   <a href="https://l7.antv.vision/zh/documentation/">文档</a> ·
   <a href="https://l7.antv.vision/zh/examples/">案例</a> ·
-  <a href="https://l7.antv.vision/zh/documentation/skill/">Agent Skill</a>
+  <a href="https://l7.antv.vision/zh/documentation/skill/">Agent Skill</a> ·
+  <a href="https://l7.antv.vision/zh/documentation/advanced/webmcp/">WebMCP</a>
 </p>
 
 ## ✨ 核心特性
