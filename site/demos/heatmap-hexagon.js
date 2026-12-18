@@ -13,7 +13,6 @@ const map = new Map({
     pitch: 45,
     bearing: -18,
     renderWorldCopies: false,
-    maxBounds: [[-185, -70], [185, 85]],
     minZoom: 0.8,
     maxPitch: 45,
     style: 'https://tiles.openfreemap.org/styles/dark',

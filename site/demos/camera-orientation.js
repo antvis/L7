@@ -11,7 +11,6 @@ const map = new Map({
       pitch: 48,
       bearing: -28,
       renderWorldCopies: false,
-      maxBounds: [[-128, 33], [-116, 43]],
       minZoom: 6,
       maxPitch: 48,
       style: 'https://tiles.openfreemap.org/styles/positron',

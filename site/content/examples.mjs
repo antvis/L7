@@ -156,14 +156,14 @@ export const exampleCatalog = [
   {
     id: 'hangzhou-terrain-route', category: 'scene', size: [800, 500], background: '#14251e',
     topic: { zh: '3D 场景', en: '3D scenes' },
-    attribution: 'Mapzen Terrain Tiles · © <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网 shipxy</a>',
+    attribution: 'Mapzen Terrain Tiles · 星图地球 © <a href="https://www.geovisearth.com/" target="_blank" rel="noopener">Geovis</a>',
     data: { sources: [
       ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
-      ['Shipxy chart tiles', 'https://www.shipxy.com/'],
+      ['星图地球卫星影像', 'https://www.geovisearth.com/'],
     ], files: [['hangzhou-terrain-route.geojson', 'https://mdn.alipayobjects.com/afts/file/evGdTqmehRcAAAAAQBAAAAgAetugAQFr']] },
     copy: {
-      zh: ['三堤十里琅珰九溪路 · 3D 路书', '在三维地形与海图底图中播放杭州步行轨迹。进度按 KML 路线的累计距离推进。'],
-      en: ['Three Causeways to Jiuxi', 'Replay the Hangzhou walking route on 3D terrain with chart tiles. Playback follows cumulative distance along the KML route.'],
+      zh: ['三堤十里琅珰九溪路 · 3D 路书', '在叠加卫星影像的三维地形上播放杭州步行轨迹。进度按 KML 路线的累计距离推进。'],
+      en: ['Three Causeways to Jiuxi', 'Replay the Hangzhou walking route on 3D terrain draped with satellite imagery. Playback follows cumulative distance along the KML route.'],
     },
   },
   {
@@ -211,6 +211,25 @@ export const exampleCatalog = [
     copy: {
       zh: ['全球卫星影像与城市人口', '在 全球卫星影像上比较 GeoNames 数据中人口最多的 600 个城市。圆柱高度按人口平方根缩放，点击查看人数。'],
       en: ['Satellite imagery and city populations', 'Compare the 600 most populous cities in the GeoNames data over global satellite imagery. Cylinder height uses a square-root population scale. Click a cylinder to see the population.'],
+    },
+  },
+  {
+    id: 'population-bars-3d', category: 'scene', size: [920, 570], background: '#070a16',
+    topic: { zh: '地球', en: 'Globe' },
+    attribution: 'Night lights: Harvard Dataverse · Population: GHSL GHS-POP (CC BY 4.0)',
+    data: {
+      sources: [
+        ['GHSL GHS-POP 2020', 'https://ghsl.jrc.ec.europa.eu/ghs_pop_2023_bu/'],
+        ['Harvard Dataverse · Global NPP-VIIRS-like nighttime lights', 'https://doi.org/10.7910/DVN/YGIVCD'],
+      ],
+      files: [
+        ['population-bars.geojson', 'https://mdn.alipayobjects.com/afts/file/UIcBRZnuvTkAAAAAgDAAAAgAetugAQFr'],
+        ['Night lights texture', 'https://mdn.alipayobjects.com/afts/img/m2iUSYbtpSsAAAAAgBAAAAgAetugAQFr/original'],
+      ],
+    },
+    copy: {
+      zh: ['夜光地球与人口圆柱', '在夜光地球上优先展示人口较多的格点，相邻圆柱留出间距，柱高表示格点人口。'],
+      en: ['Nighttime Earth and population cylinders', 'Spaced cylinders prioritize the most populated grid cells. Height encodes the resident population of each displayed cell.'],
     },
   },
   {

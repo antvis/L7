@@ -2,7 +2,7 @@
 
 const openFreeMapAttribution = '<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>';
 
-/** @type {NonNullable<import('./examples.mjs').Example['data']>} */
+/** @satisfies {NonNullable<import('./examples.mjs').Example['data']>} */
 const gfsTemperatureData = {
   sources: [['NOAA GFS 0.25°', 'https://registry.opendata.aws/noaa-gfs-bdp-pds/']],
   files: [['gfs-t2m-20261216-12z-cog.tif', 'https://mdn.alipayobjects.com/afts/file/WRSuTI-00I4AAAAAgCAAAAgAetugAQFr/original']],
@@ -386,6 +386,7 @@ export const additionalExamples = [
   },
   {
     id: 'scene-china-aqi-glow', category: 'data', size: [800, 480], background: '#0a1026',
+    requiresAMap: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     data: {
       sources: [
@@ -394,31 +395,22 @@ export const additionalExamples = [
       files: [['china-aqi.geojson', 'https://mdn.alipayobjects.com/afts/file/348KQKsKuXgAAAAAQrAAAAgAetugAQFr']],
     },
     copy: {
-      zh: ['全国空气质量热力图', '314 个城市的实时 AQI 铺在球面上，热力与颜色按 AQI 等级映射。'],
-      en: ['China AQI heatmap', 'Hourly AQI from 314 cities on a globe, colored by pollution level.'],
+      zh: ['全国空气质量热力图', '在二维高德底图上展示 314 个城市的小时 AQI 热力分布。'],
+      en: ['China AQI heatmap', 'Hourly AQI from 314 cities shown as a heatmap on a 2D AMap basemap.'],
     },
   },
   {
     id: 'temperature-grid', category: 'data', size: [800, 480], background: '#0b1220',
     topic: { zh: '栅格数据', en: 'Raster data' },
-    data: gfsTemperatureData,
-    copy: {
-      zh: ['全球气温格网', '在地球上渲染 NOAA GFS 2026-12-16 12Z 轮次的全球 2 米气温，网格间距 0.25°，单位 °C。'],
-      en: ['Global temperature grid', 'Global 2 m temperature on a globe from the NOAA GFS 2026-12-16 12Z cycle (0.25° grid, °C).'],
-    },
-  },
-  {
-    id: 'population-bars-3d', category: 'data', size: [800, 480], background: '#0a1026',
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    attribution: 'Temperature: NOAA GFS · Borders: Standard Map Service',
     data: {
-      sources: [
-        ['GHSL GHS-POP 2020', 'https://ghsl.jrc.ec.europa.eu/ghs_pop_2023_bu/'],
-      ],
-      files: [['population-bars.geojson', 'https://mdn.alipayobjects.com/afts/file/UIcBRZnuvTkAAAAAgDAAAAgAetugAQFr']],
+      ...gfsTemperatureData,
+      sources: [...gfsTemperatureData.sources, ['Standard Map Service', 'https://bzdt.ch.mnr.gov.cn/']],
+      files: [...gfsTemperatureData.files, ['World administrative boundaries', 'https://mdn.alipayobjects.com/afts/file/SNcxQr2D4FIAAAAAgDAAAAgAetugAQFr']],
     },
     copy: {
-      zh: ['全球人口 3D 柱状图', '每个格点一根柱子，柱高就是那里住多少人。'],
-      en: ['Global population bars', 'One column per grid cell, its height encoding the resident population.'],
+      zh: ['全球气温格网', '在地球上渲染 NOAA GFS 2026-12-16 12Z 轮次的全球 2 米气温。点击地球读取最近的 0.25° 格点气温（°C）。'],
+      en: ['Global temperature grid', 'Global 2 m temperature on a globe from the NOAA GFS 2026-12-16 12Z cycle. Click the globe to read the nearest 0.25° cell in °C.'],
     },
   },
   {

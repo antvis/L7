@@ -49,7 +49,7 @@ import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'cartesian', maxBounds: [[0, 0], [600, 400]], metersPerUnit: 0.02 },
+  map: { type: 'cartesian', metersPerUnit: 0.02 },
 });
 
 await map.ready;

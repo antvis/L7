@@ -55,7 +55,6 @@ form.querySelector('button').onclick = async () => {
       center: [-122.403, 37.796],
       zoom: 11,
       pitch: 46,
-      maxBounds: [[-128, 33], [-116, 43]],
       minZoom: 6,
       maxPitch: 46,
       projection: 'mercator',

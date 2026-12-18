@@ -10,7 +10,6 @@ const map = new Map({
   map: {
     type: 'cartesian',
     metersPerUnit: 1,
-    maxBounds: [[-122, -73], [122, 73]],
   },
 });
 await map.ready;

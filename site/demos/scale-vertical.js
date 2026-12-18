@@ -9,7 +9,6 @@ const map = new Map({
       center: [8, 50],
       zoom: 4.0,
       renderWorldCopies: false,
-      maxBounds: [[-28, 27], [42, 72]],
       minZoom: 2,
       maxPitch: 0,
       style: 'https://tiles.openfreemap.org/styles/positron',

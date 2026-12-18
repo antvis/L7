@@ -8,7 +8,6 @@ const map = new Map({
       container,
       center: [-73.98, 40.73],
       zoom: 10.8,
-      maxBounds: [[-82, 32], [-65, 49]],
       minZoom: 5,
       maxPitch: 0,
       renderWorldCopies: false,

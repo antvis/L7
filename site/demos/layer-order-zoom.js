@@ -8,7 +8,6 @@ const map = new Map({
   container: 'map',
   map: (container) => new MapLibreMap({
     container, center: [-84.2, 45.3], zoom: 5, renderWorldCopies: false,
-    maxBounds: [[-114, 27], [-54, 65]],
     minZoom: 2.5,
     maxPitch: 0,
     style: {
