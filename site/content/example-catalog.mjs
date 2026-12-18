@@ -836,6 +836,16 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'raster-tile-wmts', category: 'layer', size: [800, 480], background: '#102838',
+    attribution: '<a href="https://nasa-gibs.github.io/gibs-api-docs/" target="_blank" rel="noopener">NASA GIBS</a>',
+    topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
+    data: { sources: [['NASA GIBS · Blue Marble', 'https://nasa-gibs.github.io/gibs-api-docs/access-basics/']] },
+    copy: {
+      zh: ['WMTS 栅格瓦片', '将 XYZ 坐标映射到 WMTS GetTile 参数，加载 NASA GIBS 的 Blue Marble 影像。'],
+      en: ['WMTS raster tiles', 'Map XYZ coordinates to WMTS GetTile parameters to display NASA Blue Marble imagery from GIBS.'],
+    },
+  },
+  {
     id: 'mvt-hydrography-style', category: 'layer', size: [800, 480], background: '#102828',
     requiresAMap: true,
     attribution: openFreeMapAttribution,

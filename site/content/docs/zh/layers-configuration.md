@@ -580,7 +580,7 @@ await map.addLayer({
 });
 ```
 
-[打开栅格瓦片图层示例](/examples/raster-tile-overzoom/)。
+如果 WMTS 瓦片矩阵集与 XYZ 的网格和层级编号一致，可在 URL 模板中设置 `TILEMATRIX={z}`、`TILECOL={x}` 和 `TILEROW={y}`。参见 [WMTS 栅格瓦片](/examples/raster-tile-wmts/)和[栅格瓦片超采样](/examples/raster-tile-overzoom/)。
 
 ## `mvt`
 
