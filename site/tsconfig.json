@@ -9,5 +9,5 @@
     "types": ["vite/client"],
     "skipLibCheck": true
   },
-  "include": ["index.ts", "content", "utils", "vite-env.d.ts"]
+  "include": ["index.ts", "content", "maps", "utils", "vite-env.d.ts"]
 }

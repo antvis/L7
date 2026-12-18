@@ -168,6 +168,7 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 ## 🧩 Who uses L7?
 
 - [PrettyMaps](https://prettymaps.hust.cc/) — An online map-making tool.
+- [Imperial China Atlas](https://l7.antv.vision/maps/jiangshan/) — An interactive atlas of historical territories, from the Warring States to the Republic of China era.
 - [Ant Design Charts](https://github.com/ant-design/ant-design-charts) — A React chart library that uses L7 for maps.
 - [DataEase](https://github.com/dataease/dataease) — An open-source BI tool for data analysis and dashboard creation.
 
