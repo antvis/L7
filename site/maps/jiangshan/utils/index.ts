@@ -1,3 +1,20 @@
+import type { Feature, FeatureCollection } from '@antv/l7';
+import { area, union } from '@antv/l7/analysis';
+
+export function collection(features: Feature[]): FeatureCollection {
+  return { type: 'FeatureCollection', features };
+}
+
+export async function measureArea(features: Feature[]) {
+  const data = {
+    type: 'FeatureCollection' as const,
+    features: features.map(({ geometry }) => ({ type: 'Feature' as const, geometry, properties: null })),
+  };
+  // Some historical stages have several main-polity polygons. Count any shared area only once.
+  const geometry = features.length > 1 ? (await union({ source: { data } })).data : data;
+  return (await area({ source: { data: geometry } })).summary.area;
+}
+
 export async function featherImage(url: string): Promise<Blob> {
   const image = new Image();
   image.src = url;

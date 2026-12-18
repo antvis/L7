@@ -26,9 +26,13 @@ svg.lucide { display: block; width: 18px; height: 18px; }
 h1 { margin: 0; color: #2a352a; font: 700 24px/1.15 var(--serif); }
 .title-group { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
 .subtitle { color: var(--muted); font-size: 11px; }
+.top-links { display: flex; flex: 0 0 auto; align-items: center; gap: 14px; }
 #article { display: inline-flex; align-items: center; flex-direction: row-reverse; gap: 5px; white-space: nowrap; text-decoration: none; color: var(--ink); }
 #article:hover { text-decoration: underline; }
 #article svg { width: 15px; height: 15px; }
+#github-star { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding-inline: 4px; color: var(--ink); font-size: 12px; font-weight: 500; text-decoration: none; }
+#github-star:hover { text-decoration: underline; }
+#github-star svg { width: 15px; height: 15px; }
 
 .map-window { min-height: 0; overflow: hidden; isolation: isolate; position: relative; background: #dfdbce; }
 #map, .map-overlays { position: absolute; inset: 0; }
@@ -42,6 +46,9 @@ h1 { margin: 0; color: #2a352a; font: 700 24px/1.15 var(--serif); }
 .era h2 { margin: 3px 0 1px; color: var(--era-color); font: 700 48px/1.1 var(--serif); overflow-wrap: anywhere; }
 html[lang="en"] .era h2 { font-size: 29px; }
 .era time { color: #3c493e; font-size: 13px; font-weight: 650; }
+.era-area { margin: 8px 0 0; padding-top: 6px; border-top: 1px solid var(--rule); }
+.era-area dt { color: var(--muted); font-size: 11px; }
+.era-area dd { min-inline-size: 13ch; margin: 1px 0 0; color: var(--ink); font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .era:has(#event:not([hidden])) { width: min(280px, calc(100% - 82px)); max-width: none; }
 #event { margin: 7px 0 0; padding-top: 6px; border-top: 1px solid var(--rule); color: #3d443b; font-size: 12px; line-height: 1.45; }
 
@@ -100,6 +107,7 @@ html[lang="en"] .timeline button span { font-size: 11px; }
   .title-group { display: grid; }
   .subtitle { font-size: 10px; }
   #article { font-size: 12px; }
+  .top-links { gap: 8px; }
   .era { inset: 11px auto auto 12px; padding: 8px 10px; }
   .era h2 { font-size: 35px; }
   html[lang="en"] .era h2 { font-size: 22px; }
@@ -108,6 +116,11 @@ html[lang="en"] .timeline button span { font-size: 11px; }
   .credits { inset: auto 12px 7px 12px; width: fit-content; max-width: calc(100% - 24px); }
   .dock { grid-template-columns: minmax(0, 1fr); grid-template-areas: "transport" "timeline" "phase"; gap: 2px; padding: 4px 12px max(4px, env(safe-area-inset-bottom)); }
   .transport { justify-self: center; }
+}
+
+@media (max-width: 480px) {
+  #article { justify-content: center; min-width: 28px; min-height: 32px; }
+  #article span { display: none; }
 }
 
 @media (max-height: 480px) and (orientation: landscape) {

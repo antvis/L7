@@ -117,7 +117,10 @@ const config = {
   plugins: [docs.plugin, examples.plugin, blog.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin, localExampleRunner(root, host)],
   server: { host, port },
   preview: { host, port },
-  resolve: { alias: { '@antv/l7': resolve(l7Source, 'index.ts') } },
+  resolve: { alias: {
+    '@antv/l7/analysis': resolve(l7Source, 'analysis/index.ts'),
+    '@antv/l7': resolve(l7Source, 'index.ts'),
+  } },
   build: { rollupOptions: { input: [...seo.input, ...docs.input, ...examples.input, ...blog.input, resolve(root, `.${jiangshanPath}index.html`)] } },
 };
 

@@ -1,7 +1,7 @@
-import { Map as L7Map, type Feature, type FeatureCollection } from '@antv/l7';
-import { ArrowUpRight, createIcons, LocateFixed, Maximize, Minimize, Minus, MountainSnow, Pause, Play, Plus, SkipBack, SkipForward } from 'lucide';
+import { Map as L7Map, type Feature } from '@antv/l7';
+import { ArrowUpRight, createIcons, LocateFixed, Maximize, Minimize, Minus, MountainSnow, Pause, Play, Plus, SkipBack, SkipForward, Star } from 'lucide';
 import snapshots from './snapshots.json';
-import { featherImage } from './utils';
+import { collection, featherImage, measureArea } from './utils';
 
 const styles = {
   main: { fill: 'var(--era-color)', zh: '主要政权', en: 'Main polity' },
@@ -28,6 +28,10 @@ const container = byId('map');
 const speed = byId('speed');
 const detail = byId('detail') as HTMLInputElement;
 const scrubber = byId('phase') as HTMLInputElement;
+const areaValue = byId('area-value');
+const areaFormatter = new Intl.NumberFormat(lang === 'zh' ? 'zh-CN' : 'en', { maximumSignificantDigits: 3 });
+const areaScale = lang === 'zh' ? 1e10 : 1e12;
+const areaUnit = lang === 'zh' ? '万 km²' : 'million km²';
 const year = (value: number, full = false) => lang === 'en'
   ? `${Math.abs(value)} ${value < 0 ? 'BCE' : 'CE'}`
   : `${value < 0 ? (full ? '公元前 ' : '前 ') : (full ? '公元 ' : '')}${Math.abs(value)}${full ? ' 年' : ''}`;
@@ -38,7 +42,11 @@ if (lang === 'en') {
   document.title = 'Imperial China Atlas: Historical Territories';
   const article = document.querySelector<HTMLAnchorElement>('#article')!;
   article.href = '/blog/ancient-china-atlas/';
+  article.ariaLabel = 'Read the article';
   article.querySelector('span')!.textContent = 'Read the article';
+  const star = byId('github-star');
+  star.title = star.ariaLabel = 'Star L7 on GitHub';
+  byId('area-label').textContent = 'Main polity area';
   byId('legend').setAttribute('aria-label', 'Legend');
   container.setAttribute('aria-label', 'Map of historical territories');
   timeline.setAttribute('aria-label', 'Select a period');
@@ -61,7 +69,7 @@ if (lang === 'en') {
   }
 }
 
-createIcons({ icons: { ArrowUpRight, LocateFixed, Maximize, Minimize, Minus, MountainSnow, Pause, Play, Plus, SkipBack, SkipForward } });
+createIcons({ icons: { ArrowUpRight, LocateFixed, Maximize, Minimize, Minus, MountainSnow, Pause, Play, Plus, SkipBack, SkipForward, Star } });
 
 if (document.fullscreenEnabled) {
   const fullscreen = button('fullscreen');
@@ -83,8 +91,6 @@ for (const style of Object.values(styles)) {
   item.textContent = style[lang];
   byId('legend').append(item);
 }
-
-const collection = (features: Feature[]): FeatureCollection => ({ type: 'FeatureCollection', features });
 
 async function loadData<T>(file: string): Promise<T> {
   const response = await fetch(`/atlas-data/${file}`);
@@ -151,6 +157,7 @@ async function init() {
     ? [properties.appear ?? -Infinity, properties.vanish ?? Infinity]
     : []);
   const details = new Map<number, Promise<PeriodDetail>>();
+  const areas = new Map<string, Promise<number | undefined>>();
   const play = button('play');
   const previous = button('previous');
   const next = button('next');
@@ -163,6 +170,18 @@ async function init() {
       throw error;
     });
     details.set(index, request);
+    return request;
+  }
+
+  function areaFor(id: string, territories: Territory[]) {
+    const cached = areas.get(id);
+    if (cached) return cached;
+    const request = measureArea(territories.filter(({ properties }) => properties.role === 'main')).catch((error) => {
+      areas.delete(id);
+      console.warn('Could not measure this territory', error);
+      return undefined;
+    });
+    areas.set(id, request);
     return request;
   }
 
@@ -267,6 +286,7 @@ async function init() {
         : year(phase?.from ?? snapshot.year, true);
       byId('active-era').textContent = snapshot[lang];
       byId('active-year').textContent = range;
+      areaValue.textContent = '—';
       byId('counter').textContent = phase ? `${phaseIndex + 1} / ${phaseCount}` : `${String(index + 1).padStart(2, '0')} / ${snapshots.length}`;
       document.documentElement.style.setProperty('--era-color', color);
       byId('event').textContent = phase?.event ?? '';
@@ -301,8 +321,11 @@ async function init() {
         updates.push(map.setData('rivers', collection(visible.filter(({ properties }) => properties.kind === 'river'))));
         updates.push(map.setData('lakes', collection(visible.filter(({ properties }) => properties.kind === 'lake'))));
       }
-      await Promise.all(updates);
-      if (request === revision) status.hidden = true;
+      const [squareMeters] = await Promise.all([areaFor(phase?.id ?? snapshot.id, selected), ...updates]);
+      if (request === revision) {
+        areaValue.textContent = squareMeters && Number.isFinite(squareMeters) ? `≈ ${areaFormatter.format(squareMeters / areaScale)} ${areaUnit}` : '—';
+        status.hidden = true;
+      }
     } catch (error) {
       console.error(error);
       waterEpoch = NaN;
