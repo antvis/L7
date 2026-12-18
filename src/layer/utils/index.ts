@@ -80,7 +80,7 @@ export {
 } from './point-cloud';
 
 export type { QuadCoordinates, BitmapBounds } from './quad';
-export { boundsToCoordinates, buildImageQuad, createImageQuadModel, createQuadTexture, createTexturedQuadModel, drawImageQuad, RASTER_TILE_VERTEX } from './quad';
+export { boundsToCoordinates, buildImageQuad, createImageQuadModel, createQuadTexture, createTexturedQuadModel, drawImageQuad, GEOGRAPHIC_IMAGE_FRAGMENT, GEOGRAPHIC_IMAGE_VERTEX, RASTER_TILE_VERTEX } from './quad';
 export { ancestorTile, buildTileQuad, sourceTile, tileFromId, tileId, visibleRasterTiles, visibleTiles, type Tile } from './tile';
 
 export {

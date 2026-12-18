@@ -3,7 +3,7 @@ import type { DataInput } from '../../../src';
 import * as analysis from '../../../src/analysis';
 import { input, point, rectangle } from './fixtures';
 
-it('exports analyze and every named operation, and returns a valid layer input', () => {
+it('exports analyze and named operations, and returns a valid layer input', () => {
   expect(Object.keys(analysis).sort()).toEqual([
     'analyze', 'area', 'bin', 'buffer', 'clip', 'cluster', 'contains', 'contour', 'density',
     'difference', 'dissolve', 'distance', 'filterWithin', 'interpolate', 'intersection',

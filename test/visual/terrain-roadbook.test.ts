@@ -19,7 +19,7 @@ describe('Hangzhou terrain roadbook', () => {
     const png = PNG.sync.write(tile);
     await page.route('https://elevation-tiles-prod.s3.amazonaws.com/**', (route) =>
       route.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: png }));
-    await page.route('https://gdtc.shipxy.com/**', (route) =>
+    await page.route('https://tiles1.geovisearth.com/base/v1/img/**', (route) =>
       route.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: png }));
     await page.route('https://mdn.alipayobjects.com/afts/file/evGdTqmehRcAAAAAQBAAAAgAetugAQFr', (route) =>
       route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: routeData }));

@@ -2,6 +2,16 @@
 
 const openFreeMapAttribution = '<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>';
 
+/** @satisfies {NonNullable<import('./examples.mjs').Example['data']>} */
+const gfsTemperatureData = {
+  sources: [['NOAA GFS 0.25°', 'https://registry.opendata.aws/noaa-gfs-bdp-pds/']],
+  files: [['gfs-t2m-20261216-12z-cog.tif', 'https://mdn.alipayobjects.com/afts/file/WRSuTI-00I4AAAAAgCAAAAgAetugAQFr/original']],
+  note: {
+    zh: '数据为 2026 年 12 月 16 日 12:00 UTC 的全球 2 米气温分析场。原始 GRIB2 转为 0.25° 的 WGS84 分块 GeoTIFF，温度由开尔文换算为 °C。',
+    en: 'Global 2 m temperature analysis for December 16, 2026 at 12:00 UTC. The original GRIB2 was converted to a tiled 0.25° WGS84 GeoTIFF with temperatures in °C.',
+  },
+};
+
 /** @type {import('./examples.mjs').Example[]} */
 export const additionalExamples = [
   {
@@ -359,7 +369,7 @@ export const additionalExamples = [
   {
     id: 'bitmap-georeference', category: 'data', size: [800, 480], background: '#162f3a',
     requiresAMap: true,
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    topic: { zh: '栅格数据', en: 'Raster data' },
     copy: {
       zh: ['影像四至范围', '将阿尔卑斯山阴影影像贴在给定的经纬度边界上。'],
       en: ['Georeference an image', 'Place the Alps shaded relief image using its geographic bounds.'],
@@ -368,7 +378,7 @@ export const additionalExamples = [
   {
     id: 'cog-file', category: 'data', size: [800, 480], background: '#142831',
     requiresAMap: true,
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    topic: { zh: '栅格数据', en: 'Raster data' },
     copy: {
       zh: ['读取 WGS84 COG', '直接加载带地理参考的阿尔卑斯山 RGB 影像。'],
       en: ['Load a WGS84 COG', 'Load a georeferenced RGB image of the Alps directly from a COG.'],
@@ -382,52 +392,89 @@ export const additionalExamples = [
       sources: [
         ['China National Environmental Monitoring Network hourly AQI (via quotsoft.net)', 'https://quotsoft.net/air/'],
       ],
-      files: ['https://mdn.alipayobjects.com/afts/file/348KQKsKuXgAAAAAQrAAAAgAetugAQFr'],
+      files: [['china-aqi.geojson', 'https://mdn.alipayobjects.com/afts/file/348KQKsKuXgAAAAAQrAAAAgAetugAQFr']],
     },
     copy: {
-      zh: ['全国空气质量热力图', '314 个城市的实时 AQI 按 AQI 等级映射热力与颜色。'],
-      en: ['China AQI heatmap', 'Hourly AQI from 314 cities mapped by pollution level.'],
+      zh: ['全国空气质量热力图', '在二维高德底图上展示 314 个城市的小时 AQI 热力分布。'],
+      en: ['China AQI heatmap', 'Hourly AQI from 314 cities shown as a heatmap on a 2D AMap basemap.'],
     },
   },
   {
     id: 'temperature-grid', category: 'data', size: [800, 480], background: '#0b1220',
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    topic: { zh: '栅格数据', en: 'Raster data' },
+    attribution: 'Temperature: NOAA GFS · Borders: Standard Map Service',
     data: {
-      sources: [
-        ['Open-Meteo real-time temperature', 'https://open-meteo.com/'],
-      ],
-      files: ['https://mdn.alipayobjects.com/afts/file/U-JuSasVmSgAAAAAgCAAAAgAetugAQFr'],
+      ...gfsTemperatureData,
+      sources: [...gfsTemperatureData.sources, ['Standard Map Service', 'https://bzdt.ch.mnr.gov.cn/']],
+      files: [...gfsTemperatureData.files, ['World administrative boundaries', 'https://mdn.alipayobjects.com/afts/file/SNcxQr2D4FIAAAAAgDAAAAgAetugAQFr']],
     },
     copy: {
-      zh: ['全球实时温度格网', '全球 2° 格网的实时气温铺满球面，冷蓝热红一眼看懂。'],
-      en: ['Global temperature grid', 'Real-time 2 m temperature on a global 2° grid, from deep blue to dark red.'],
+      zh: ['全球气温格网', '在地球上渲染 NOAA GFS 2026-12-16 12Z 轮次的全球 2 米气温。点击地球读取最近的 0.25° 格点气温（°C）。'],
+      en: ['Global temperature grid', 'Global 2 m temperature on a globe from the NOAA GFS 2026-12-16 12Z cycle. Click the globe to read the nearest 0.25° cell in °C.'],
     },
   },
   {
-    id: 'population-bars-3d', category: 'data', size: [800, 480], background: '#0a1026',
+    id: 'raster-night-lights', category: 'data', size: [800, 480], background: '#050a18',
     requiresAMap: true,
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    topic: { zh: '栅格数据', en: 'Raster data' },
     data: {
       sources: [
-        ['GHSL GHS-POP 2020', 'https://ghsl.jrc.ec.europa.eu/ghs_pop_2023_bu/'],
+        ['Harvard Dataverse · Global NPP-VIIRS-like nighttime lights', 'https://doi.org/10.7910/DVN/YGIVCD'],
       ],
-      files: ['https://mdn.alipayobjects.com/afts/file/UIcBRZnuvTkAAAAAgDAAAAgAetugAQFr'],
+      files: [['night-lights-2024-cog.tif', 'https://mdn.alipayobjects.com/afts/file/TeNcRIMn6dMAAAAAYIAAAAgAetugAQFr/original']],
+      note: {
+        zh: '将基于 2024 年 NPP-VIIRS-like V2 的着色夜光图提取红波段，转换为 WGS84 分块 GeoTIFF。像元值表示相对亮度。',
+        en: 'The red channel of the colored 2024 NPP-VIIRS-like V2 image was converted to a tiled WGS84 GeoTIFF. Pixel values represent relative brightness.',
+      },
     },
     copy: {
-      zh: ['全球人口 3D 柱状图', '每个格点一根柱子，柱高就是那里住多少人。'],
-      en: ['Global population bars', 'One column per grid cell, its height encoding the resident population.'],
+      zh: ['2024 全球夜光 GeoTIFF', '把 2024 年夜光影像转成带地理参考的 GeoTIFF，用 COG 图层叠加在暗色底图上，城市灯光一目了然。'],
+      en: ['2024 global night lights GeoTIFF', 'Georeferenced GeoTIFF of the 2024 nighttime lights, drawn by the COG layer over a dark basemap.'],
+    },
+  },
+  {
+    id: 'raster-population', category: 'data', size: [800, 480], background: '#0d1420',
+    requiresAMap: true,
+    topic: { zh: '栅格数据', en: 'Raster data' },
+    data: {
+      sources: [
+        ['WorldPop · China 2020 population', 'https://www.worldpop.org/'],
+      ],
+      files: [['china-pop-2020-2km.tif', 'https://mdn.alipayobjects.com/afts/file/ffeoRKh6R8IAAAAAgCAAAAgAetugAQFr/original']],
+      note: {
+        zh: 'WorldPop 2020 年中国人口密度估计由约 1 公里重采样至约 2 公里。像元值单位为人/km²，WGS84 栅格在高德底图上按 GCJ-02 坐标对齐。',
+        en: 'The WorldPop 2020 China population density estimates were resampled from about 1 km to 2 km. Values are in people/km². The WGS84 raster is aligned to AMap’s GCJ-02 coordinates.',
+      },
+    },
+    copy: {
+      zh: ['中国人口密度栅格', 'WorldPop 2020 年中国人口栅格重采样至约 2 公里，按人口密度着色，点击读取格点密度。'],
+      en: ['China population raster', 'WorldPop 2020 China 1 km population grid (resampled to 2 km), shaded by density. Click to read the cell value.'],
+    },
+  },
+  {
+    id: 'raster-temperature', category: 'data', size: [800, 480], background: '#101826',
+    requiresAMap: true,
+    topic: { zh: '栅格数据', en: 'Raster data' },
+    data: gfsTemperatureData,
+    copy: {
+      zh: ['GFS 0.25° 气温格点', 'GFS 2026-12-16 12Z 轮次的全球 2 米气温（0.25° 网格，单位 °C），点击地图读取最近格点温度。'],
+      en: ['GFS 0.25° temperature grid', 'Global 2 m temperature from the GFS 2026-12-16 12Z cycle (0.25° grid, °C). Click the map to read the nearest cell.'],
     },
   },
   {
     id: 'raster-ndvi', category: 'data', size: [800, 480], background: '#182623',
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    topic: { zh: '栅格数据', en: 'Raster data' },
     requiresAMap: true,
     data: {
       sources: [
         ['Sentinel Hub · NDVI', 'https://custom-scripts.sentinel-hub.com/custom-scripts/sentinel-2/ndvi/'],
         ['AMap JS API', 'https://lbs.amap.com/api/jsapi-v2/documentation'],
       ],
-      files: ['https://mdn.alipayobjects.com/afts/file/nxYfSZmAcsEAAAAAVIAAAAgAetugAQFr'],
+      files: [['landsat-8-vegetation.tif', 'https://mdn.alipayobjects.com/afts/file/nxYfSZmAcsEAAAAAVIAAAAgAetugAQFr']],
+      note: {
+        zh: '将 Landsat 8 影像裁片以最近邻重采样为 256 × 218 的 WGS84 GeoTIFF，保留第 3、4、5 波段的原始整数值，分别对应绿光、红光和近红外。',
+        en: 'The Landsat 8 crop was resampled by nearest neighbor to a 256 × 218 WGS84 GeoTIFF. It retains the original digital numbers for bands 3, 4, and 5 (green, red, and near infrared).',
+      },
     },
     copy: {
       zh: ['Landsat 植被指数与像元查询', '在高德卫星底图上切换 NDVI、NDWI 或波段差值，点击影像查看行列、波段原值和运算结果。'],
@@ -437,7 +484,7 @@ export const additionalExamples = [
   {
     id: 'dem-grid', category: 'data', size: [800, 480], background: '#14242a',
     requiresAMap: true,
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    topic: { zh: '栅格数据', en: 'Raster data' },
     copy: {
       zh: ['读取高程数值网格', '从规则网格读取高程，并创建可旋转的三维地表。'],
       en: ['Read an elevation grid', 'Load a regular elevation grid into a rotatable 3D surface.'],
@@ -446,7 +493,7 @@ export const additionalExamples = [
   {
     id: 'dem-geotiff', category: 'data', size: [800, 480], background: '#111728',
     requiresAMap: true,
-    topic: { zh: '专用数据格式', en: 'Specialized formats' },
+    topic: { zh: '栅格数据', en: 'Raster data' },
     copy: {
       zh: ['从 COG 生成 DEM', '将 COG 第一波段作为高程，再用影像为地表贴图。'],
       en: ['Build terrain from a COG', 'Use the first COG band as elevation and drape the relief image over it.'],
@@ -463,7 +510,6 @@ export const additionalExamples = [
   },
   {
     id: 'model-shanghai-lujiazui', category: 'data', size: [800, 480], background: '#0d1522', requiresSameOrigin: true,
-    requiresAMap: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
       zh: ['陆家嘴城市模型', '将上海陆家嘴沙盒模型对齐到真实坐标，叠加在暗色底图上。'],
@@ -648,28 +694,26 @@ export const additionalExamples = [
   },
   {
     id: 'heatmap-basic', category: 'layer', size: [800, 480], background: '#0a1226',
-    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     data: {
       sources: [
         ['USGS earthquake catalog', 'https://earthquake.usgs.gov/earthquakes/search/'],
       ],
-      files: ['https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr'],
+      files: [['earthquakes.geojson', 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr']],
     },
     copy: {
-      zh: ['全球地震热力图', '以震级为权重绘制平滑渐变热力图，观察地震活跃带。'],
-      en: ['Global earthquake heatmap', 'A smooth heatmap weighted by magnitude reveals seismic belts.'],
+      zh: ['全球地震热力图', '以震级为权重的平滑渐变热力图，铺在球面上观察地震活跃带。'],
+      en: ['Global earthquake heatmap', 'A smooth gradient heatmap weighted by magnitude, draped on the globe to reveal seismic belts.'],
     },
   },
   {
     id: 'heatmap-grid-3d', category: 'layer', size: [800, 480], background: '#0a1020',
-    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     data: {
       sources: [
         ['NYC taxi trip tracks', 'https://www1.nyc.gov/site/tlc/about/tlc-trip-record-data.page'],
       ],
-      files: ['https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr'],
+      files: [['nyc-trips.geojson', 'https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr']],
     },
     copy: {
       zh: ['网格 3D 热力图', '把纽约出租车轨迹聚合到方格中，颜色和柱高都随数量变化。'],
@@ -678,13 +722,12 @@ export const additionalExamples = [
   },
   {
     id: 'heatmap-hexagon', category: 'layer', size: [800, 480], background: '#0d1224',
-    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     data: {
       sources: [
         ['USGS earthquake catalog', 'https://earthquake.usgs.gov/earthquakes/search/'],
       ],
-      files: ['https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr'],
+      files: [['earthquakes.geojson', 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr']],
     },
     copy: {
       zh: ['蜂窝 3D 热力图', '全球地震按六边形聚合，颜色与高度同时表达各格的事件数量。'],
@@ -1018,7 +1061,7 @@ export const additionalExamples = [
         ['Natural Earth', 'https://www.naturalearthdata.com/downloads/'],
         ['Leaflet · Choropleth', 'https://leafletjs.com/examples/choropleth/'],
       ],
-      files: ['https://mdn.alipayobjects.com/afts/file/TdqSTKNXaZgAAAAARnAAAAgAetugAQFr', 'https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr'],
+      files: ['/world-land.geojson', ['great-lakes.geojson', 'https://mdn.alipayobjects.com/afts/file/TdqSTKNXaZgAAAAARnAAAAgAetugAQFr'], ['us-states.geojson', 'https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr']],
     },
     copy: {
       zh: ['五大湖图层排序与缩放显隐', '用 Swap 交换湖面和州界图层的叠放顺序。切换到 4 或 5 级，观察湖面从 5 级起显示。'],
@@ -1071,7 +1114,7 @@ export const additionalExamples = [
         ['OpenLayers · Map Export', 'https://openlayers.org/en/latest/examples/export-map.html'],
         ['Natural Earth', 'https://www.naturalearthdata.com/downloads/'],
       ],
-      files: ['https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr'],
+      files: ['/world-land.geojson', ['rivers.geojson', 'https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr'], ['airports.geojson', 'https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr']],
     },
     copy: {
       zh: ['导出欧洲机场地图', '拖动或缩放地图，点击 PNG 下载当前视图。图片包含高德底图和 L7 机场图层。'],

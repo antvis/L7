@@ -1,21 +1,24 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new window.AMap.Map(container, {
+    new MapLibreMap({
+      container,
       center: [6.85, 45.85],
-      zoom: 10.65,
-      viewMode: '2D',
-      zooms: [7, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/normal',
+      zoom: 9.65,
+      renderWorldCopies: false,
+      minZoom: 6,
+      maxPitch: 0,
+      style: 'https://tiles.openfreemap.org/styles/liberty',
     }),
 });
 
 await map.addLayer({
   id: 'bitmap',
   type: 'bitmap',
+  // Alpine hillshade image derived from Mapzen Terrain Tiles.
   image: 'https://mdn.alipayobjects.com/afts/file/LVABTphrpZAAAAAAR5AAAAgAetugAQFr',
   bounds: [6.6796875, 45.583289756, 7.03125, 46.073230625],
   opacity: 0.8,

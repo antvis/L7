@@ -1,20 +1,23 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from deck.gl TripsLayer: https://deck.gl/docs/api-reference/geo-layers/trips-layer
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new window.AMap.Map(container, {
+    new MapLibreMap({
+      container,
       center: [-73.98, 40.73],
-      zoom: 12.4,
-      viewMode: '2D',
-      zooms: [6, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/dark',
+      zoom: 11.4,
+      renderWorldCopies: false,
+      minZoom: 5,
+      maxPitch: 0,
+      style: 'https://tiles.openfreemap.org/styles/fiord',
     }),
 });
 
+// Sampled NYC taxi routes from deck.gl with rebased timestamps.
 const data = 'https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr';
 await map.addLayer({
   id: 'streets',

@@ -1,23 +1,26 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from Mapbox WebGL Wind: https://github.com/mapbox/webgl-wind
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new window.AMap.Map(container, {
+    new MapLibreMap({
+      container,
       center: [-115, 5],
-      zoom: 2.6,
-      viewMode: '2D',
-      zooms: [2.3, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/dark',
+      zoom: 1.6,
+      renderWorldCopies: false,
+      minZoom: 1.3,
+      maxPitch: 0,
+      style: 'https://tiles.openfreemap.org/styles/fiord',
     }),
 });
 
 await map.addLayer({
   id: 'wind',
   type: 'wind',
+  // Open-Meteo snapshot of 10 m winds on a 1° Pacific grid.
   data: 'https://mdn.alipayobjects.com/afts/file/1g7TTJPf7ZcAAAAAgBAAAAgAetugAQFr',
   stroke: {
     field: 'speed',

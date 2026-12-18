@@ -27,6 +27,7 @@ const map = new Map({
 await map.addLayer({
   id: 'land',
   type: 'polygon',
+  // Natural Earth generalized land polygons for the global basemap.
   data: '/world-land.geojson',
   fill: '#386a73',
 });

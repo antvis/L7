@@ -1,7 +1,9 @@
 import { Map } from '@antv/l7';
 
 const [cities, { arcs, hubs }] = await Promise.all([
+  // Coordinates, labels, and tiers for 30 cities shown on the globe.
   fetch('https://mdn.alipayobjects.com/afts/file/-nSUSYy2S5YAAAAAQEAAAAgAetugAQFr/original').then((response) => response.json()),
+  // Selected OpenFlights routes and OurAirports hubs for the animated arcs.
   fetch('https://mdn.alipayobjects.com/afts/file/MGWsSLf42t0AAAAARhAAAAgAetugAQFr/original').then((response) => response.json()),
 ]);
 
@@ -16,6 +18,7 @@ const map = new Map({
 
 await map.addLayer({
   id: 'night-lights', type: 'bitmap',
+  // Color-enhanced 2024 global VIIRS-like night lights image.
   image: 'https://mdn.alipayobjects.com/afts/img/m2iUSYbtpSsAAAAAgBAAAAgAetugAQFr/original',
   bounds: [-180, -90, 180, 90],
 });

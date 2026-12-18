@@ -47,6 +47,7 @@ fitLake();
 
 await map.addLayer({
   id: 'watercolor', type: 'bitmap',
+  // Watercolor basemap image of West Lake in Hangzhou.
   image: 'https://mdn.alipayobjects.com/afts/file/sCyFR5cNticAAAAAf3AAAAgAetugAQFr',
   bounds,
 });

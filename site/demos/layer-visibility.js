@@ -1,23 +1,26 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from Leaflet Layer groups: https://leafletjs.com/examples/layers-control/
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new window.AMap.Map(container, {
+    new MapLibreMap({
+      container,
       center: [-88, 45],
-      zoom: 5,
-      viewMode: '2D',
-      zooms: [3.5, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/whitesmoke',
+      zoom: 4,
+      renderWorldCopies: false,
+      minZoom: 2.5,
+      maxPitch: 0,
+      style: 'https://tiles.openfreemap.org/styles/positron',
     }),
 });
 
 await map.addLayer({
   id: 'rivers',
   type: 'line',
+  // Natural Earth river and lake centerlines with names and scale ranks.
   data: 'https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr',
   stroke: '#237eac',
   strokeWidth: 2.4,
@@ -26,6 +29,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'lakes',
   type: 'polygon',
+  // HydroLAKES polygons for the 3,000 largest lakes, with area in km².
   data: 'https://mdn.alipayobjects.com/afts/file/xIEoQJfoxOsAAAAAgNAAAAgAetugAQFr',
   fill: '#58a5c7',
 });

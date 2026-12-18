@@ -1,4 +1,5 @@
 export { assert } from './assert';
+export { gcj02ToWgs84 } from './gcj02';
 export { parseColor } from './color';
 export { resolveContainer, eventPixel, isMapControlTarget } from './dom';
 export { getProperties } from './data';

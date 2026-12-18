@@ -1,6 +1,6 @@
 import type { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
-import type { Viewport } from '../../engine';
+import { WebMercatorViewport, type Viewport } from '../../engine';
 import { assert } from '../../utils/assert';
 import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
 import {
@@ -8,6 +8,8 @@ import {
   buildImageQuad,
   createImageQuadModel,
   drawImageQuad,
+  GEOGRAPHIC_IMAGE_FRAGMENT,
+  GEOGRAPHIC_IMAGE_VERTEX,
   loadCogImage,
   loadCogRaster,
   rasterValue,
@@ -23,10 +25,12 @@ import {
 import { ResourceTracker } from '../utils/resource-tracker';
 
 export interface CogOptions extends BaseLayerOptions {
-  /** WGS84 COG URL，或已解码的 RGBA 影像或多波段栅格。 */
+  /** 当前地图坐标系中的 COG URL，或已解码的 RGBA 影像或多波段栅格。 */
   data: string | CogImageData | CogRasterData;
   /** 长边最大解码尺寸，默认 2048。 */
   maxSize?: number;
+  /** URL 分段读取的缓存块大小，单位为字节，默认 64 KiB。 */
+  blockSize?: number;
   /** 影像在当前地图坐标系中的 [西, 南, 东, 北] 范围。 */
   bounds?: CogImageData['bounds'];
   /** 使用从 0 开始的波段索引进行运算。 */
@@ -50,6 +54,7 @@ export class CogLayer implements Layer {
   readonly pickable = false;
   private readonly input: CogOptions['data'];
   private readonly maxSize: number;
+  private readonly blockSize?: number;
   private readonly bounds?: CogImageData['bounds'];
   private readonly opacity: number;
   private readonly analysis?: RasterAnalysis;
@@ -65,6 +70,7 @@ export class CogLayer implements Layer {
     this.visible = resolveVisible(options);
     this.input = options.data;
     this.maxSize = options.maxSize ?? 2048;
+    this.blockSize = options.blockSize;
     this.bounds = options.bounds;
     this.opacity = resolveOpacity(options);
     this.analysis = options.analysis ?? (typeof this.input !== 'string' && 'bands' in this.input
@@ -79,7 +85,7 @@ export class CogLayer implements Layer {
     let image: CogImageData;
     if (analysis) {
       if (typeof input === 'string') {
-        raster = await loadCogRaster(input, this.maxSize, analysis.bands, signal);
+        raster = await loadCogRaster(input, this.maxSize, analysis.bands, signal, this.blockSize);
       } else if ('bands' in input) {
         const bands = analysis.bands.map((index) => input.bands[index]);
         assert(bands.every(Boolean), 'Raster analysis band index is out of range');
@@ -90,7 +96,7 @@ export class CogLayer implements Layer {
       image = renderRaster(raster, analysis);
     } else {
       image = typeof input === 'string'
-        ? await loadCogImage(input, this.maxSize, signal)
+        ? await loadCogImage(input, this.maxSize, signal, this.blockSize)
         : input as CogImageData;
     }
     signal?.throwIfAborted();
@@ -98,20 +104,36 @@ export class CogLayer implements Layer {
     this.device = device;
     this.image = image;
     this.raster = raster;
-    this.buildModel(device, image, viewport.projection === 'globe');
+    this.buildModel(device, image, viewport);
   }
 
-  private buildModel(device: Device, image: CogImageData, globe: boolean): void {
+  private buildModel(device: Device, image: CogImageData, viewport: Viewport): void {
     this.resources.destroy();
-    this.globe = globe;
-    const quad = buildImageQuad(boundsToCoordinates(image.bounds), globe ? 64 : 1);
-    this.model = createImageQuadModel(device, this.resources, this.id, quad, image);
+    this.globe = viewport.projection === 'globe';
+    const mercator = viewport instanceof WebMercatorViewport;
+    const quad = buildImageQuad(boundsToCoordinates(image.bounds), this.globe ? 64 : 1);
+    this.model = mercator
+      ? createImageQuadModel(device, this.resources, this.id, quad, image, GEOGRAPHIC_IMAGE_VERTEX, GEOGRAPHIC_IMAGE_FRAGMENT)
+      : createImageQuadModel(device, this.resources, this.id, quad, image);
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
     const globe = viewport.projection === 'globe';
-    if (this.device && this.image && globe !== this.globe) this.buildModel(this.device, this.image, globe);
-    if (this.model) drawImageQuad(this.model, renderPass, viewport, this.opacity);
+    if (this.device && this.image && globe !== this.globe) this.buildModel(this.device, this.image, viewport);
+    if (!this.model || !this.image) return;
+    if (viewport instanceof WebMercatorViewport) {
+      const bounds = this.image.bounds;
+      const center = (viewport.centerWorld[0] / 512 - 0.5) * 360;
+      const offset = Math.round((center - (bounds[0] + bounds[2]) / 2) / 360) * 360;
+      // Shift the whole image so its two edges stay in different world copies.
+      for (const longitude of viewport.wrapLongitude ? [offset - 360, offset, offset + 360] : [0]) {
+        drawImageQuad(this.model, renderPass, viewport, this.opacity, {
+          u_image_bounds: bounds, u_longitude_offset: longitude,
+        });
+      }
+      return;
+    }
+    drawImageQuad(this.model, renderPass, viewport, this.opacity);
   }
 
   pick(): number | null {

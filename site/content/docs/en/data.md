@@ -10,7 +10,7 @@ Choose an L7 layer for GeoJSON, raster or vector tiles, GeoTIFF, elevation grids
 | [Bitmap](#bitmap) | PNG, JPEG, and other images | [`bitmap`](/documentation/layers/configuration/#bitmap) |
 | [XYZ](#xyz) | XYZ raster tiles | [`raster-tile`](/documentation/layers/configuration/#raster-tile) |
 | [MVT](#mvt) | MVT vector tiles | [`mvt`](/documentation/layers/configuration/#mvt) |
-| [COG](#cog) | WGS84 COG imagery | [`cog`](/documentation/layers/configuration/#cog) |
+| [COG](#cog) | COG imagery aligned with the basemap | [`cog`](/documentation/layers/configuration/#cog) |
 | [DEM](#dem) | Elevation COG or regular elevation grid | [`terrain`](/documentation/layers/configuration/#terrain) |
 | [glTF / GLB](#gltf-glb) | 3D model | [`model`](/documentation/layers/configuration/#model) |
 | [PLY / LAS / LAZ](#ply-las-laz) | Point cloud | [`point-cloud`](/documentation/layers/configuration/#point-cloud) |
@@ -83,7 +83,7 @@ await map.addLayer({
 
 ### COG
 
-`data` accepts a WGS84 COG URL, decoded RGBA pixels, or decoded band data. `maxSize` caps the long side of imagery decoded from a URL and defaults to 2048 pixels.
+`data` accepts a COG URL, decoded RGBA pixels, or decoded band data. Use the basemap’s longitude/latitude coordinate system for the raster grid. `maxSize` caps the long side of imagery decoded from a URL and defaults to 2048 pixels.
 
 ```javascript
 await map.addLayer({

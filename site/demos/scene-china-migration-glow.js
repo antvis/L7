@@ -1,5 +1,6 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
 
+// L7 sample CSV of movement between Chinese cities.
 const csv = await fetch('https://mdn.alipayobjects.com/afts/file/kZ6rRIMR3ZIAAAAAXMAAAAgAetugAQFr').then((response) => response.text());
 const radians = Math.PI / 180;
 const bend = Math.tan(0.314);

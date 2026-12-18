@@ -19,6 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'ant-model',
   type: 'model',
+  // Animated ant GLB model with idle and dance clips.
   data: 'https://mdn.alipayobjects.com/afts/file/oOBWR6sttC0AAAAAaIAAAAgAetugAQFr',
   coordinates,
   animation: 'Bboy Hip Hop Move',

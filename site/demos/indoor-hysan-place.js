@@ -1,33 +1,13 @@
 import { Map } from '@antv/l7';
 
-const [floorUnits, floorAmenities, floorOccupants] = await Promise.all([
+const [units, amenities, occupants] = await Promise.all([
+  // Indoor unit polygons by floor in Hysan Place, Hong Kong.
   fetch('https://mdn.alipayobjects.com/afts/file/JF3zQ7M0dz0AAAAAR7AAAAgAetugAQFr').then((response) => response.json()),
+  // Amenity locations by floor in Hysan Place, Hong Kong.
   fetch('https://mdn.alipayobjects.com/afts/file/wLJoS69AsVcAAAAAQmAAAAgAetugAQFr').then((response) => response.json()),
+  // Shop locations and labels by floor in Hysan Place, Hong Kong.
   fetch('https://mdn.alipayobjects.com/afts/file/uD09SYPHBykAAAAAQKAAAAgAetugAQFr').then((response) => response.json()),
 ]);
-
-// Convert the source coordinates to local meters for the indoor floor plan.
-const toLocal = ([longitude, latitude]) => [
-  (longitude - 114.1835) * 103_000,
-  (latitude - 22.28) * 111_000,
-];
-
-const units = {
-  ...floorUnits,
-  features: floorUnits.features.map((unit) => ({
-    ...unit,
-    geometry: { ...unit.geometry, coordinates: [unit.geometry.coordinates.map(toLocal)] },
-  })),
-};
-const toLocalPoints = (data) => ({
-  ...data,
-  features: data.features.filter(({ geometry }) => geometry).map((feature) => ({
-    ...feature,
-    geometry: { ...feature.geometry, coordinates: toLocal(feature.geometry.coordinates) },
-  })),
-});
-const amenities = toLocalPoints(floorAmenities);
-const occupants = toLocalPoints(floorOccupants);
 
 const levels = ['G/F', '1/F', '4/F', '6/F'];
 let currentLevel = '1/F';
@@ -36,7 +16,10 @@ const container = document.getElementById('map');
 container.style.background = 'radial-gradient(ellipse at center, #243247, #141928)';
 const map = new Map({
   container,
-  map: { type: 'cartesian', metersPerUnit: 1 },
+  map: {
+    type: 'cartesian',
+    metersPerUnit: 1,
+  },
 });
 await map.ready;
 
@@ -89,16 +72,18 @@ await map.addLayer({
     },
   },
   opacity: 0.92,
-  stroke: '#1c2c3f',
+  strokeColor: '#1c2c3f',
   strokeWidth: 0.6,
   pickable: true,
-  onClick: ({ coordinate: coordinates, properties }) => {
+  onClick: ({ x, y, properties }) => {
+    const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);
     if (!coordinates) return;
     const shop = occupants.features.find(
       (item) => item.properties.level === currentLevel
         && item.properties.name
-        && Math.abs(item.geometry.coordinates[0] - coordinates[0]) < 41.2
-        && Math.abs(item.geometry.coordinates[1] - coordinates[1]) < 44.4,
+        && item.geometry
+        && Math.abs(item.geometry.coordinates[0] - coordinates[0]) < 0.0004
+        && Math.abs(item.geometry.coordinates[1] - coordinates[1]) < 0.0004,
     );
     const content = shop ? `${shop.properties.name} · ${shop.properties.nameZh ?? ''}` : properties.category;
     void map.updateComponent('details', { coordinates, content, visible: true });
@@ -114,20 +99,15 @@ await map.addLayer({
   opacity: 0.9,
 });
 
-function shopLabels() {
-  return {
-    type: 'FeatureCollection',
-    features: filterLevel(occupants).features.filter(
-      ({ properties }) => properties.name,
-    ),
-  };
-}
-
 await map.addLayer({
   id: 'shop-labels',
   type: 'text',
-  data: shopLabels(),
-  collision: true,
+  data: {
+    type: 'FeatureCollection',
+    features: occupants.features.filter(
+      (feature) => feature.properties.level === currentLevel && feature.geometry,
+    ),
+  },
   text: { field: 'name' },
   fill: '#e8eef5',
   haloColor: '#141928',
@@ -180,6 +160,11 @@ async function updateLayers() {
   await Promise.all([
     map.setData('units', filterLevel(units)),
     map.setData('amenities', filterLevel(amenities)),
-    map.setData('shop-labels', shopLabels()),
+    map.setData('shop-labels', {
+      type: 'FeatureCollection',
+      features: occupants.features.filter(
+        (feature) => feature.properties.level === currentLevel && feature.geometry,
+      ),
+    }),
   ]);
 }
