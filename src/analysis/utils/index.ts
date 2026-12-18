@@ -2,4 +2,5 @@ export { geometryOf, points, polygons, readFeatures, readPair, result, xyz } fro
 export { cellRing, gridCell, toGrid } from './grid';
 export { matches } from './predicates';
 export { numericField, requirePositive, summarize } from './stats';
-export { metersBetween, nearestPointIndex, pointSearch } from './spatial';
+export { metersBetween, pointSearch } from './spatial';
+export { spherePointIndex } from './sphere-index';

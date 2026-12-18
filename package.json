@@ -137,8 +137,6 @@
     "@types/geojson": "^7946.0.16",
     "apache-arrow": "^21.2.0",
     "earcut": "^3.2.4",
-    "geokdbush": "^2.1.0",
-    "kdbush": "^4.1.0",
     "pbf": "^5.2.1",
     "polyclip-ts": "^0.16.8",
     "supercluster": "^9.1.0"

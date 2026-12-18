@@ -77,7 +77,7 @@ describe('nearest', () => {
       point(0, 0),
     ];
     const targets = [
-      // Filler targets so KDBush performs multiple splits (exceeding default nodeSize 64).
+      // Filler targets so the KD-Tree performs multiple splits (exceeding LEAF_SIZE).
       ...Array.from({ length: 96 }, (_, i) => point(-150 + (i % 24) * 12, -60 + Math.floor(i / 24) * 35)),
       point(179.0, 10),
       point(-179.9, 10),
@@ -127,7 +127,7 @@ describe('nearest', () => {
         source: [point(0, 8)],
         target: [point(180, -8)],
       },
-      // P2: near-antipodal tie where Turf distances are identical but geokdbush differs by > 1 mm.
+      // P2: near-antipodal tie where float64 rounding near the antipode causes tie discrepancies.
       {
         source: [point(0, 8)],
         target: [point(179.999996, -8.000003), point(179.999999, -7.999995)],
