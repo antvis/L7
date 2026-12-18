@@ -58,6 +58,16 @@
         "default": "./dist/analysis/index.cjs"
       }
     },
+    "./webmcp": {
+      "import": {
+        "types": "./dist/webmcp/index.d.ts",
+        "default": "./dist/webmcp/index.js"
+      },
+      "require": {
+        "types": "./dist/webmcp/index.d.cts",
+        "default": "./dist/webmcp/index.cjs"
+      }
+    },
     "./loaders/point-cloud": {
       "import": {
         "types": "./dist/loader/point-cloud.d.ts",

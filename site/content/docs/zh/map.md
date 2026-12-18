@@ -267,6 +267,10 @@ await map.updateComponent('navigation', { visible: false });
 const removed = map.removeComponent('navigation');
 ```
 
+## WebMCP
+
+使用 `@antv/l7/webmcp` 可以把当前地图的视角、图层和样式操作开放给支持 WebMCP 的 AI。参见 [WebMCP 指南](/documentation/advanced/webmcp/)，了解如何注册工具、在 Chrome 中调试，以及连接 AI 助手。
+
 ## 导出地图
 
 ### `exportImage`

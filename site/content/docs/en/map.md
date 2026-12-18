@@ -267,6 +267,10 @@ Removes the component and cleans up its DOM and listeners. Returns `true` when t
 const removed = map.removeComponent('navigation');
 ```
 
+## WebMCP
+
+Use `@antv/l7/webmcp` to expose view, layer, and styling operations for the current map to a WebMCP-capable agent. See the [WebMCP guide](/documentation/advanced/webmcp/) to register tools, test them in Chrome, and connect an agent.
+
 ## Export a map
 
 ### `exportImage`

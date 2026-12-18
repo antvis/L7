@@ -1,7 +1,7 @@
 ---
 name: antv-l7
 description: >-
-  Build and debug interactive maps or analyze GeoJSON with AntV L7 3.x.
+  Build and debug interactive maps, expose map tools with WebMCP, or analyze GeoJSON with AntV L7 3.x.
   Use when the task calls for L7, or when the user needs an interactive
   geographic map and has not chosen another engine.
 ---
@@ -29,5 +29,5 @@ Read only the chapters relevant to the task. Each chapter links to its source do
 | [Spatial analysis](references/analysis.md) | Operator selection, GeoJSON outputs, and displaying analysis results |
 | [Layers](references/layers.md) | All 22 built-in types, layer updates, data-driven styling |
 | [Components](references/components.md) | Controls, scale bars, popups |
-| [Advanced usage](references/advanced.md) | Picking, tooltips, selection, and serializable layers |
+| [Advanced usage](references/advanced.md) | Picking, tooltips, selection, serializable layers, and WebMCP |
 | [Migration and troubleshooting](references/troubleshooting.md) | Blank or misaligned maps, loading errors, and 2.x migration |
