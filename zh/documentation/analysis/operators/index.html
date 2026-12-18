@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>空间分析算子 API · L7 3.0 文档</title>
+  <meta name="description" content="按算子查找 L7 空间分析 API 的配置、返回值和示例。将结果绘制到地图上的示例见空间分析指南。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/analysis/operators/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/analysis/operators/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/analysis/operators/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/analysis/operators/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="空间分析算子 API · L7 3.0 文档">
+  <meta property="og:description" content="按算子查找 L7 空间分析 API 的配置、返回值和示例。将结果绘制到地图上的示例见空间分析指南。">
+  <meta property="og:url" content="https://l7.antv.vision/zh/documentation/analysis/operators/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="空间分析算子 API · L7 3.0 文档">
+  <meta name="twitter:description" content="按算子查找 L7 空间分析 API 的配置、返回值和示例。将结果绘制到地图上的示例见空间分析指南。">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"空间分析算子 API","item":"https://l7.antv.vision/zh/documentation/analysis/operators/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/analysis/operators/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/" aria-current="page">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/" aria-current="page">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">空间分析</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/analysis-operators.md">编辑此页 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>空间分析算子 API</h1>
+      <p class="docs-description">按算子查找 L7 空间分析 API 的配置、返回值和示例。将结果绘制到地图上的示例见<a href="/zh/documentation/analysis/">空间分析指南</a>。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#调用算子">调用算子</a><a href="#示例数据">示例数据</a><a href="#测量与缓冲">测量与缓冲</a><a href="#distance" class="docs-toc-nested">distance</a><a href="#length" class="docs-toc-nested">length</a><a href="#area" class="docs-toc-nested">area</a><a href="#buffer" class="docs-toc-nested">buffer</a><a href="#空间查询与连接">空间查询与连接</a><a href="#filter-within" class="docs-toc-nested">filter-within</a><a href="#intersects" class="docs-toc-nested">intersects</a><a href="#contains" class="docs-toc-nested">contains</a><a href="#within" class="docs-toc-nested">within</a><a href="#spatial-join" class="docs-toc-nested">spatial-join</a><a href="#nearest" class="docs-toc-nested">nearest</a><a href="#裁剪与叠加">裁剪与叠加</a><a href="#clip" class="docs-toc-nested">clip</a><a href="#intersection" class="docs-toc-nested">intersection</a><a href="#difference" class="docs-toc-nested">difference</a><a href="#union" class="docs-toc-nested">union</a><a href="#dissolve" class="docs-toc-nested">dissolve</a><a href="#统计与聚类">统计与聚类</a><a href="#summarize-within" class="docs-toc-nested">summarize-within</a><a href="#summarize-nearby" class="docs-toc-nested">summarize-nearby</a><a href="#bin" class="docs-toc-nested">bin</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#密度-插值与等值线">密度、插值与等值线</a><a href="#density" class="docs-toc-nested">density</a><a href="#interpolate" class="docs-toc-nested">interpolate</a><a href="#contour" class="docs-toc-nested">contour</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="调用算子"><a class="docs-heading-link" href="#调用算子">调用算子</a></h2><p>从 <code>@antv/l7/analysis</code> 导入算子。需要动态选择时，用 <code>analyze(spec: AnalysisSpec): Promise&lt;AnalysisResult&gt;</code>，并将 <code>spec.type</code> 设为对应的小节标题；直接调用算子时不用传 <code>type</code>。</p>
+<p>数据集参数均为 <code>AnalysisInput</code>，即用 <code>{ data }</code> 包装 GeoJSON <code>FeatureCollection</code>、URL 或 UTF-8 <code>Uint8Array</code>。结果包含 <code>data</code>（输出要素集合）和 <code>summary</code>（含输出要素数 <code>count</code>）。下文的要素属性均位于 <code>data.features[i].properties</code>。</p>
+<h2 id="示例数据"><a class="docs-heading-link" href="#示例数据">示例数据</a></h2><p>下面的代码只负责准备模拟 GeoJSON，不执行分析。运行用到 <code>sites</code>、<code>road</code> 等变量的示例时，先把这段代码放在同一个 JavaScript 模块里，再接上你想试的算子片段。不需要创建地图，也不需要请求数据文件。</p>
+<ul>
+<li><code>sites</code> 是带 <code>value</code> 属性的四个采样点，<code>centers</code> 是一个用于附近查询或估算的目标点。</li>
+<li><code>west</code> 和 <code>east</code> 是两个部分重叠的矩形，<code>districts</code> 是包含这两个矩形的集合。</li>
+<li><code>road</code> 是一条穿过这两个区域的线。</li>
+</ul>
+<p>分析自己的数据时，直接用 <code>{ data: 你的GeoJSON }</code> 替换对应变量，无需这段准备代码。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#6F42C1"> input</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> (</span><span style="color:#D73A49">...</span><span style="color:#E36209">features</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> ({ data: { type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">, features } });</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#6F42C1"> point</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> (</span><span style="color:#E36209">x</span><span style="color:#24292E">, </span><span style="color:#E36209">y</span><span style="color:#24292E">, </span><span style="color:#E36209">properties</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> {}) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> ({</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">, geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates: [x, y] }, properties,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#6F42C1"> rectangle</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> (</span><span style="color:#E36209">x0</span><span style="color:#24292E">, </span><span style="color:#E36209">x1</span><span style="color:#24292E">, </span><span style="color:#E36209">name</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> ({</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  geometry: {</span></span>
+<span class="line"><span style="color:#24292E">    type: </span><span style="color:#032F62">'Polygon'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    coordinates: [[[x0, </span><span style="color:#D73A49">-</span><span style="color:#005CC5">0.001</span><span style="color:#24292E">], [x1, </span><span style="color:#D73A49">-</span><span style="color:#005CC5">0.001</span><span style="color:#24292E">], [x1, </span><span style="color:#005CC5">0.003</span><span style="color:#24292E">], [x0, </span><span style="color:#005CC5">0.003</span><span style="color:#24292E">], [x0, </span><span style="color:#D73A49">-</span><span style="color:#005CC5">0.001</span><span style="color:#24292E">]]],</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">  properties: { name, region: </span><span style="color:#032F62">'A'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> sites</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> input</span><span style="color:#24292E">(</span></span>
+<span class="line"><span style="color:#6F42C1">  point</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">, { value: </span><span style="color:#005CC5">10</span><span style="color:#24292E"> }), </span><span style="color:#6F42C1">point</span><span style="color:#24292E">(</span><span style="color:#005CC5">0.002</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">, { value: </span><span style="color:#005CC5">30</span><span style="color:#24292E"> }),</span></span>
+<span class="line"><span style="color:#6F42C1">  point</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.002</span><span style="color:#24292E">, { value: </span><span style="color:#005CC5">10</span><span style="color:#24292E"> }), </span><span style="color:#6F42C1">point</span><span style="color:#24292E">(</span><span style="color:#005CC5">0.002</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.002</span><span style="color:#24292E">, { value: </span><span style="color:#005CC5">30</span><span style="color:#24292E"> }),</span></span>
+<span class="line"><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> centers</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> input</span><span style="color:#24292E">(</span><span style="color:#6F42C1">point</span><span style="color:#24292E">(</span><span style="color:#005CC5">0.0005</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.0005</span><span style="color:#24292E">));</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> west</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> input</span><span style="color:#24292E">(</span><span style="color:#6F42C1">rectangle</span><span style="color:#24292E">(</span><span style="color:#D73A49">-</span><span style="color:#005CC5">0.001</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.0015</span><span style="color:#24292E">, </span><span style="color:#032F62">'West'</span><span style="color:#24292E">));</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> east</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> input</span><span style="color:#24292E">(</span><span style="color:#6F42C1">rectangle</span><span style="color:#24292E">(</span><span style="color:#005CC5">0.0005</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.003</span><span style="color:#24292E">, </span><span style="color:#032F62">'East'</span><span style="color:#24292E">));</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> districts</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> input</span><span style="color:#24292E">(</span><span style="color:#D73A49">...</span><span style="color:#24292E">west.data.features, </span><span style="color:#D73A49">...</span><span style="color:#24292E">east.data.features);</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> road</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> input</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  geometry: { type: </span><span style="color:#032F62">'LineString'</span><span style="color:#24292E">, coordinates: [[</span><span style="color:#D73A49">-</span><span style="color:#005CC5">0.002</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.001</span><span style="color:#24292E">], [</span><span style="color:#005CC5">0.004</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.001</span><span style="color:#24292E">]] },</span></span>
+<span class="line"><span style="color:#24292E">  properties: {},</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="测量与缓冲"><a class="docs-heading-link" href="#测量与缓冲">测量与缓冲</a></h2><p>坐标使用 WGS84，测量不计高度。距离以米为单位，面积以平方米为单位。</p>
+<h3 id="distance"><a class="docs-heading-link" href="#distance"><code>distance</code></a></h3><p>返回两点连线，距离写入要素的 <code>distance</code> 属性和 <code>summary.distance</code>。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>from</code></td>
+<td><code>[经度, 纬度, 高度?]</code></td>
+<td>-</td>
+<td>必填，起点。</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td><code>[经度, 纬度, 高度?]</code></td>
+<td>-</td>
+<td>必填，终点。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { distance } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> distance</span><span style="color:#24292E">({ from: [</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">], to: [</span><span style="color:#005CC5">0.002</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">] }));</span></span></code></pre></div><h3 id="length"><a class="docs-heading-link" href="#length"><code>length</code></a></h3><p>计算线长或面周长（含内环），写入 <code>length</code> 属性，总值为 <code>summary.length</code>。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，线或面数据。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { length } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> length</span><span style="color:#24292E">({ source: road }));</span></span></code></pre></div><h3 id="area"><a class="docs-heading-link" href="#area"><code>area</code></a></h3><p>计算各面的面积，写入 <code>area</code> 属性，总值为 <code>summary.area</code>。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，面数据。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { area } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> area</span><span style="color:#24292E">({ source: districts }));</span></span></code></pre></div><h3 id="buffer"><a class="docs-heading-link" href="#buffer"><code>buffer</code></a></h3><p>为每个要素生成缓冲区，省略空结果。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，点、线或面数据。</td>
+</tr>
+<tr>
+<td><code>distance</code></td>
+<td><code>number</code></td>
+<td>-</td>
+<td>必填，有限距离（米）。负值可用于缩小面。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { buffer } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> buffer</span><span style="color:#24292E">({ source: sites, distance: </span><span style="color:#005CC5">100</span><span style="color:#24292E"> }));</span></span></code></pre></div><h2 id="空间查询与连接"><a class="docs-heading-link" href="#空间查询与连接">空间查询与连接</a></h2><h3 id="filter-within"><a class="docs-heading-link" href="#filter-within"><code>filter-within</code></a></h3><p>保留至少落在一个面内的点，重叠区域内的点只返回一次。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>points</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，待筛选的点。</td>
+</tr>
+<tr>
+<td><code>polygons</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，用于筛选的面。</td>
+</tr>
+<tr>
+<td><code>includeBoundary</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>是否保留边界上的点。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { filterWithin } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> filterWithin</span><span style="color:#24292E">({ points: sites, polygons: west }));</span></span></code></pre></div><h3 id="intersects"><a class="docs-heading-link" href="#intersects"><code>intersects</code></a></h3><p>为每个源要素添加布尔属性 <code>intersects</code>，表示是否接触或重叠任一目标。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，待标记的要素。</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，用于判断相交的要素。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { intersects } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> intersects</span><span style="color:#24292E">({ source: road, target: west }));</span></span></code></pre></div><h3 id="contains"><a class="docs-heading-link" href="#contains"><code>contains</code></a></h3><p>为每个源要素添加布尔属性 <code>contains</code>，表示是否包含至少一个完整的目标。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，待标记的要素。</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，用于判断是否被包含的要素。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { contains } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> contains</span><span style="color:#24292E">({ source: districts, target: sites }));</span></span></code></pre></div><h3 id="within"><a class="docs-heading-link" href="#within"><code>within</code></a></h3><p>为每个源要素添加布尔属性 <code>within</code>，表示是否位于至少一个目标内部。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，待标记的要素。</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，用于判断是否位于其内部的要素。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { within } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> within</span><span style="color:#24292E">({ source: sites, target: west }));</span></span></code></pre></div><h3 id="spatial-join"><a class="docs-heading-link" href="#spatial-join"><code>spatial-join</code></a></h3><p>在源要素上追加首个匹配目标的索引 <code>joinIndex</code> 和属性对象 <code>joined</code>，未匹配时均为 <code>null</code>。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，保留的源要素。</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，提供连接属性的目标要素。</td>
+</tr>
+<tr>
+<td><code>predicate</code></td>
+<td><code>&#39;intersects&#39; | &#39;contains&#39; | &#39;within&#39;</code></td>
+<td><code>&#39;intersects&#39;</code></td>
+<td>源与目标之间的匹配条件。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { spatialJoin } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> spatialJoin</span><span style="color:#24292E">({ source: sites, target: west, predicate: </span><span style="color:#032F62">'within'</span><span style="color:#24292E"> }));</span></span></code></pre></div><h3 id="nearest"><a class="docs-heading-link" href="#nearest"><code>nearest</code></a></h3><p>在源点上追加最近目标的索引 <code>nearestIndex</code> 和 <code>distance</code>（米）；没有目标时均为 <code>null</code>。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，发起查询的点。</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，待匹配的目标点。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { nearest } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> nearest</span><span style="color:#24292E">({ source: centers, target: sites }));</span></span></code></pre></div><h2 id="裁剪与叠加"><a class="docs-heading-link" href="#裁剪与叠加">裁剪与叠加</a></h2><h3 id="clip"><a class="docs-heading-link" href="#clip"><code>clip</code></a></h3><p>按合并后的遮罩裁剪要素，保留源属性。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，待裁剪的点、线或面。</td>
+</tr>
+<tr>
+<td><code>mask</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，作为遮罩的面。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { clip } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> clip</span><span style="color:#24292E">({ source: road, mask: west }));</span></span></code></pre></div><h3 id="intersection"><a class="docs-heading-link" href="#intersection"><code>intersection</code></a></h3><p>返回每对源面与目标面的重叠区域，附带 <code>sourceIndex</code>、<code>targetIndex</code> 和目标属性 <code>joined</code>。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，源面数据。</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，与源面求交的面数据。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { intersection } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> intersection</span><span style="color:#24292E">({ source: west, target: east }));</span></span></code></pre></div><h3 id="difference"><a class="docs-heading-link" href="#difference"><code>difference</code></a></h3><p>从每个源面扣除合并后的目标区域，省略空结果。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，待扣除区域的源面。</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，要扣除的面。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { difference } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> difference</span><span style="color:#24292E">({ source: west, target: east }));</span></span></code></pre></div><h3 id="union"><a class="docs-heading-link" href="#union"><code>union</code></a></h3><p>将所有输入面合并为一个面或多面要素，不保留源属性。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，待合并的面。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { union } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> union</span><span style="color:#24292E">({ source: districts }));</span></span></code></pre></div><h3 id="dissolve"><a class="docs-heading-link" href="#dissolve"><code>dissolve</code></a></h3><p>合并同组的面，每组返回一个要素。指定分组字段时，只保留该属性。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，待合并的面。</td>
+</tr>
+<tr>
+<td><code>field</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>分组字段；省略时合并为一组。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { dissolve } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> dissolve</span><span style="color:#24292E">({ source: districts, field: </span><span style="color:#032F62">'region'</span><span style="color:#24292E"> }));</span></span></code></pre></div><h2 id="统计与聚类"><a class="docs-heading-link" href="#统计与聚类">统计与聚类</a></h2><p><code>aggregates</code> 是 <code>Aggregate</code> 数组。用 <code>{ op: &#39;count&#39;, as: &#39;total&#39; }</code> 统计要素数；指定 <code>field</code> 时，不计该属性为 <code>null</code> 或缺失的要素。<code>sum</code>、<code>mean</code>、<code>min</code>、<code>max</code> 都需指定 <code>field</code> 和输出字段名 <code>as</code>，并跳过非数值。空组的 <code>count</code>、<code>sum</code> 为 <code>0</code>，其余为 <code>null</code>。</p>
+<h3 id="summarize-within"><a class="docs-heading-link" href="#summarize-within"><code>summarize-within</code></a></h3><p>将点的统计值写入各面的属性，重叠面分别统计。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>points</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，待统计的点。</td>
+</tr>
+<tr>
+<td><code>polygons</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，统计区域。</td>
+</tr>
+<tr>
+<td><code>aggregates</code></td>
+<td><code>readonly Aggregate[]</code></td>
+<td>-</td>
+<td>必填，要计算的统计值。</td>
+</tr>
+<tr>
+<td><code>includeBoundary</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>是否统计边界上的点。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { summarizeWithin } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> summarizeWithin</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  points: sites, polygons: districts, aggregates: [{ op: </span><span style="color:#032F62">'count'</span><span style="color:#24292E">, as: </span><span style="color:#032F62">'total'</span><span style="color:#24292E"> }],</span></span>
+<span class="line"><span style="color:#24292E">}));</span></span></code></pre></div><h3 id="summarize-nearby"><a class="docs-heading-link" href="#summarize-nearby"><code>summarize-nearby</code></a></h3><p>为各中心点统计半径内的点，包含边界上的点。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，待统计的点。</td>
+</tr>
+<tr>
+<td><code>around</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，统计中心点。</td>
+</tr>
+<tr>
+<td><code>distance</code></td>
+<td><code>number</code></td>
+<td>-</td>
+<td>必填，非负有限半径（米）。</td>
+</tr>
+<tr>
+<td><code>aggregates</code></td>
+<td><code>readonly Aggregate[]</code></td>
+<td>-</td>
+<td>必填，要计算的统计值。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { summarizeNearby } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> summarizeNearby</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  source: sites, around: centers, distance: </span><span style="color:#005CC5">150</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  aggregates: [{ op: </span><span style="color:#032F62">'count'</span><span style="color:#24292E">, as: </span><span style="color:#032F62">'total'</span><span style="color:#24292E"> }],</span></span>
+<span class="line"><span style="color:#24292E">}));</span></span></code></pre></div><h3 id="bin"><a class="docs-heading-link" href="#bin"><code>bin</code></a></h3><p>将点汇总到格网，返回有点落入的格网面、点数 <code>count</code> 及所配置的统计值。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，待汇总的点。</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>number</code></td>
+<td>-</td>
+<td>必填，正值，表示方格边长或六边形外接圆半径，单位为 Web Mercator 投影米。</td>
+</tr>
+<tr>
+<td><code>shape</code></td>
+<td><code>&#39;square&#39; | &#39;hexagon&#39;</code></td>
+<td><code>&#39;square&#39;</code></td>
+<td>网格形状。</td>
+</tr>
+<tr>
+<td><code>aggregates</code></td>
+<td><code>readonly Aggregate[]</code></td>
+<td><code>[]</code></td>
+<td>点数以外的统计配置。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { bin } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> bin</span><span style="color:#24292E">({ source: sites, size: </span><span style="color:#005CC5">200</span><span style="color:#24292E"> }));</span></span></code></pre></div><h3 id="cluster"><a class="docs-heading-link" href="#cluster"><code>cluster</code></a></h3><p>为点标记 DBSCAN 聚类编号 <code>cluster</code> 和状态 <code>dbscan</code>。噪声点的编号为 <code>null</code>，簇数为 <code>summary.clusters</code>。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，待聚类的点。</td>
+</tr>
+<tr>
+<td><code>distance</code></td>
+<td><code>number</code></td>
+<td>-</td>
+<td>必填，正邻域半径（米）。</td>
+</tr>
+<tr>
+<td><code>minPoints</code></td>
+<td><code>number</code></td>
+<td><code>3</code></td>
+<td>核心点邻域内的最少点数，取正整数。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { cluster } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> cluster</span><span style="color:#24292E">({ source: sites, distance: </span><span style="color:#005CC5">320</span><span style="color:#24292E"> }));</span></span></code></pre></div><h2 id="密度-插值与等值线"><a class="docs-heading-link" href="#密度-插值与等值线">密度、插值与等值线</a></h2><h3 id="density"><a class="docs-heading-link" href="#density"><code>density</code></a></h3><p>在各目标点的 <code>density</code> 属性中写入点密度，单位为点数/平方千米。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，待统计的点。</td>
+</tr>
+<tr>
+<td><code>targets</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，需要估算密度的位置。</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td><code>number</code></td>
+<td>-</td>
+<td>必填，正半径（米）。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { density } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> density</span><span style="color:#24292E">({ source: sites, targets: centers, radius: </span><span style="color:#005CC5">200</span><span style="color:#24292E"> }));</span></span></code></pre></div><h3 id="interpolate"><a class="docs-heading-link" href="#interpolate"><code>interpolate</code></a></h3><p>在目标点的 <code>field</code> 属性中写入反距离加权估计值；无数值样本时为 <code>null</code>。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，样本点。</td>
+</tr>
+<tr>
+<td><code>targets</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，需要插值的位置。</td>
+</tr>
+<tr>
+<td><code>field</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>必填，参与插值的样本数值字段。</td>
+</tr>
+<tr>
+<td><code>power</code></td>
+<td><code>number</code></td>
+<td><code>2</code></td>
+<td>正权重指数，越大越偏重近点。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { interpolate } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> interpolate</span><span style="color:#24292E">({ source: sites, targets: centers, field: </span><span style="color:#032F62">'value'</span><span style="color:#24292E"> }));</span></span></code></pre></div><h3 id="contour"><a class="docs-heading-link" href="#contour"><code>contour</code></a></h3><p>从点网格提取等值线，每条线的级别写入 <code>field</code> 属性。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>必填，至少 2 × 2 的完整等间距点网格。</td>
+</tr>
+<tr>
+<td><code>field</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>必填，网格点上的数值字段。</td>
+</tr>
+<tr>
+<td><code>levels</code></td>
+<td><code>readonly number[]</code></td>
+<td>-</td>
+<td>必填，等值线级别，单位与 <code>field</code> 相同。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { contour } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> contour</span><span style="color:#24292E">({ source: sites, field: </span><span style="color:#032F62">'value'</span><span style="color:#24292E">, levels: [</span><span style="color:#005CC5">20</span><span style="color:#24292E">] }));</span></span></code></pre></div></article>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/analysis/"><span>上一页</span><strong>空间分析</strong></a><a href="/zh/documentation/layers/" class="docs-next"><span>下一页</span><strong>图层总览</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 空间分析算子 API
+
+按算子查找 L7 空间分析 API 的配置、返回值和示例。将结果绘制到地图上的示例见[空间分析指南](/documentation/analysis/)。
+
+## 调用算子
+
+从 `@antv/l7/analysis` 导入算子。需要动态选择时，用 `analyze(spec: AnalysisSpec): Promise&lt;AnalysisResult&gt;`，并将 `spec.type` 设为对应的小节标题；直接调用算子时不用传 `type`。
+
+数据集参数均为 `AnalysisInput`，即用 `{ data }` 包装 GeoJSON `FeatureCollection`、URL 或 UTF-8 `Uint8Array`。结果包含 `data`（输出要素集合）和 `summary`（含输出要素数 `count`）。下文的要素属性均位于 `data.features[i].properties`。
+
+## 示例数据
+
+下面的代码只负责准备模拟 GeoJSON，不执行分析。运行用到 `sites`、`road` 等变量的示例时，先把这段代码放在同一个 JavaScript 模块里，再接上你想试的算子片段。不需要创建地图，也不需要请求数据文件。
+
+- `sites` 是带 `value` 属性的四个采样点，`centers` 是一个用于附近查询或估算的目标点。
+- `west` 和 `east` 是两个部分重叠的矩形，`districts` 是包含这两个矩形的集合。
+- `road` 是一条穿过这两个区域的线。
+
+分析自己的数据时，直接用 `{ data: 你的GeoJSON }` 替换对应变量，无需这段准备代码。
+
+```javascript
+const input = (...features) =&gt; ({ data: { type: &#39;FeatureCollection&#39;, features } });
+const point = (x, y, properties = {}) =&gt; ({
+  type: &#39;Feature&#39;, geometry: { type: &#39;Point&#39;, coordinates: [x, y] }, properties,
+});
+const rectangle = (x0, x1, name) =&gt; ({
+  type: &#39;Feature&#39;,
+  geometry: {
+    type: &#39;Polygon&#39;,
+    coordinates: [[[x0, -0.001], [x1, -0.001], [x1, 0.003], [x0, 0.003], [x0, -0.001]]],
+  },
+  properties: { name, region: &#39;A&#39; },
+});
+const sites = input(
+  point(0, 0, { value: 10 }), point(0.002, 0, { value: 30 }),
+  point(0, 0.002, { value: 10 }), point(0.002, 0.002, { value: 30 }),
+);
+const centers = input(point(0.0005, 0.0005));
+const west = input(rectangle(-0.001, 0.0015, &#39;West&#39;));
+const east = input(rectangle(0.0005, 0.003, &#39;East&#39;));
+const districts = input(...west.data.features, ...east.data.features);
+const road = input({
+  type: &#39;Feature&#39;,
+  geometry: { type: &#39;LineString&#39;, coordinates: [[-0.002, 0.001], [0.004, 0.001]] },
+  properties: {},
+});
+```
+
+## 测量与缓冲
+
+坐标使用 WGS84，测量不计高度。距离以米为单位，面积以平方米为单位。
+
+### `distance`
+
+返回两点连线，距离写入要素的 `distance` 属性和 `summary.distance`。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `from` | `[经度, 纬度, 高度?]` | - | 必填，起点。 |
+| `to` | `[经度, 纬度, 高度?]` | - | 必填，终点。 |
+
+```javascript
+import { distance } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await distance({ from: [0, 0], to: [0.002, 0] }));
+```
+
+### `length`
+
+计算线长或面周长（含内环），写入 `length` 属性，总值为 `summary.length`。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，线或面数据。 |
+
+```javascript
+import { length } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await length({ source: road }));
+```
+
+### `area`
+
+计算各面的面积，写入 `area` 属性，总值为 `summary.area`。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，面数据。 |
+
+```javascript
+import { area } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await area({ source: districts }));
+```
+
+### `buffer`
+
+为每个要素生成缓冲区，省略空结果。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，点、线或面数据。 |
+| `distance` | `number` | - | 必填，有限距离（米）。负值可用于缩小面。 |
+
+```javascript
+import { buffer } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await buffer({ source: sites, distance: 100 }));
+```
+
+## 空间查询与连接
+
+### `filter-within`
+
+保留至少落在一个面内的点，重叠区域内的点只返回一次。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `points` | `AnalysisInput` | - | 必填，待筛选的点。 |
+| `polygons` | `AnalysisInput` | - | 必填，用于筛选的面。 |
+| `includeBoundary` | `boolean` | `true` | 是否保留边界上的点。 |
+
+```javascript
+import { filterWithin } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await filterWithin({ points: sites, polygons: west }));
+```
+
+### `intersects`
+
+为每个源要素添加布尔属性 `intersects`，表示是否接触或重叠任一目标。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，待标记的要素。 |
+| `target` | `AnalysisInput` | - | 必填，用于判断相交的要素。 |
+
+```javascript
+import { intersects } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await intersects({ source: road, target: west }));
+```
+
+### `contains`
+
+为每个源要素添加布尔属性 `contains`，表示是否包含至少一个完整的目标。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，待标记的要素。 |
+| `target` | `AnalysisInput` | - | 必填，用于判断是否被包含的要素。 |
+
+```javascript
+import { contains } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await contains({ source: districts, target: sites }));
+```
+
+### `within`
+
+为每个源要素添加布尔属性 `within`，表示是否位于至少一个目标内部。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，待标记的要素。 |
+| `target` | `AnalysisInput` | - | 必填，用于判断是否位于其内部的要素。 |
+
+```javascript
+import { within } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await within({ source: sites, target: west }));
+```
+
+### `spatial-join`
+
+在源要素上追加首个匹配目标的索引 `joinIndex` 和属性对象 `joined`，未匹配时均为 `null`。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，保留的源要素。 |
+| `target` | `AnalysisInput` | - | 必填，提供连接属性的目标要素。 |
+| `predicate` | `&#39;intersects&#39; \| &#39;contains&#39; \| &#39;within&#39;` | `&#39;intersects&#39;` | 源与目标之间的匹配条件。 |
+
+```javascript
+import { spatialJoin } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await spatialJoin({ source: sites, target: west, predicate: &#39;within&#39; }));
+```
+
+### `nearest`
+
+在源点上追加最近目标的索引 `nearestIndex` 和 `distance`（米）；没有目标时均为 `null`。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，发起查询的点。 |
+| `target` | `AnalysisInput` | - | 必填，待匹配的目标点。 |
+
+```javascript
+import { nearest } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await nearest({ source: centers, target: sites }));
+```
+
+## 裁剪与叠加
+
+### `clip`
+
+按合并后的遮罩裁剪要素，保留源属性。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，待裁剪的点、线或面。 |
+| `mask` | `AnalysisInput` | - | 必填，作为遮罩的面。 |
+
+```javascript
+import { clip } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await clip({ source: road, mask: west }));
+```
+
+### `intersection`
+
+返回每对源面与目标面的重叠区域，附带 `sourceIndex`、`targetIndex` 和目标属性 `joined`。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，源面数据。 |
+| `target` | `AnalysisInput` | - | 必填，与源面求交的面数据。 |
+
+```javascript
+import { intersection } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await intersection({ source: west, target: east }));
+```
+
+### `difference`
+
+从每个源面扣除合并后的目标区域，省略空结果。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，待扣除区域的源面。 |
+| `target` | `AnalysisInput` | - | 必填，要扣除的面。 |
+
+```javascript
+import { difference } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await difference({ source: west, target: east }));
+```
+
+### `union`
+
+将所有输入面合并为一个面或多面要素，不保留源属性。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，待合并的面。 |
+
+```javascript
+import { union } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await union({ source: districts }));
+```
+
+### `dissolve`
+
+合并同组的面，每组返回一个要素。指定分组字段时，只保留该属性。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，待合并的面。 |
+| `field` | `string` | - | 分组字段；省略时合并为一组。 |
+
+```javascript
+import { dissolve } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await dissolve({ source: districts, field: &#39;region&#39; }));
+```
+
+## 统计与聚类
+
+`aggregates` 是 `Aggregate` 数组。用 `{ op: &#39;count&#39;, as: &#39;total&#39; }` 统计要素数；指定 `field` 时，不计该属性为 `null` 或缺失的要素。`sum`、`mean`、`min`、`max` 都需指定 `field` 和输出字段名 `as`，并跳过非数值。空组的 `count`、`sum` 为 `0`，其余为 `null`。
+
+### `summarize-within`
+
+将点的统计值写入各面的属性，重叠面分别统计。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `points` | `AnalysisInput` | - | 必填，待统计的点。 |
+| `polygons` | `AnalysisInput` | - | 必填，统计区域。 |
+| `aggregates` | `readonly Aggregate[]` | - | 必填，要计算的统计值。 |
+| `includeBoundary` | `boolean` | `true` | 是否统计边界上的点。 |
+
+```javascript
+import { summarizeWithin } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await summarizeWithin({
+  points: sites, polygons: districts, aggregates: [{ op: &#39;count&#39;, as: &#39;total&#39; }],
+}));
+```
+
+### `summarize-nearby`
+
+为各中心点统计半径内的点，包含边界上的点。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，待统计的点。 |
+| `around` | `AnalysisInput` | - | 必填，统计中心点。 |
+| `distance` | `number` | - | 必填，非负有限半径（米）。 |
+| `aggregates` | `readonly Aggregate[]` | - | 必填，要计算的统计值。 |
+
+```javascript
+import { summarizeNearby } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await summarizeNearby({
+  source: sites, around: centers, distance: 150,
+  aggregates: [{ op: &#39;count&#39;, as: &#39;total&#39; }],
+}));
+```
+
+### `bin`
+
+将点汇总到格网，返回有点落入的格网面、点数 `count` 及所配置的统计值。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，待汇总的点。 |
+| `size` | `number` | - | 必填，正值，表示方格边长或六边形外接圆半径，单位为 Web Mercator 投影米。 |
+| `shape` | `&#39;square&#39; \| &#39;hexagon&#39;` | `&#39;square&#39;` | 网格形状。 |
+| `aggregates` | `readonly Aggregate[]` | `[]` | 点数以外的统计配置。 |
+
+```javascript
+import { bin } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await bin({ source: sites, size: 200 }));
+```
+
+### `cluster`
+
+为点标记 DBSCAN 聚类编号 `cluster` 和状态 `dbscan`。噪声点的编号为 `null`，簇数为 `summary.clusters`。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，待聚类的点。 |
+| `distance` | `number` | - | 必填，正邻域半径（米）。 |
+| `minPoints` | `number` | `3` | 核心点邻域内的最少点数，取正整数。 |
+
+```javascript
+import { cluster } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await cluster({ source: sites, distance: 320 }));
+```
+
+## 密度、插值与等值线
+
+### `density`
+
+在各目标点的 `density` 属性中写入点密度，单位为点数/平方千米。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，待统计的点。 |
+| `targets` | `AnalysisInput` | - | 必填，需要估算密度的位置。 |
+| `radius` | `number` | - | 必填，正半径（米）。 |
+
+```javascript
+import { density } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await density({ source: sites, targets: centers, radius: 200 }));
+```
+
+### `interpolate`
+
+在目标点的 `field` 属性中写入反距离加权估计值；无数值样本时为 `null`。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，样本点。 |
+| `targets` | `AnalysisInput` | - | 必填，需要插值的位置。 |
+| `field` | `string` | - | 必填，参与插值的样本数值字段。 |
+| `power` | `number` | `2` | 正权重指数，越大越偏重近点。 |
+
+```javascript
+import { interpolate } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await interpolate({ source: sites, targets: centers, field: &#39;value&#39; }));
+```
+
+### `contour`
+
+从点网格提取等值线，每条线的级别写入 `field` 属性。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | 必填，至少 2 × 2 的完整等间距点网格。 |
+| `field` | `string` | - | 必填，网格点上的数值字段。 |
+| `levels` | `readonly number[]` | - | 必填，等值线级别，单位与 `field` 相同。 |
+
+```javascript
+import { contour } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await contour({ source: sites, field: &#39;value&#39;, levels: [20] }));
+```</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#调用算子">调用算子</a><a href="#示例数据">示例数据</a><a href="#测量与缓冲">测量与缓冲</a><a href="#distance" class="docs-toc-nested">distance</a><a href="#length" class="docs-toc-nested">length</a><a href="#area" class="docs-toc-nested">area</a><a href="#buffer" class="docs-toc-nested">buffer</a><a href="#空间查询与连接">空间查询与连接</a><a href="#filter-within" class="docs-toc-nested">filter-within</a><a href="#intersects" class="docs-toc-nested">intersects</a><a href="#contains" class="docs-toc-nested">contains</a><a href="#within" class="docs-toc-nested">within</a><a href="#spatial-join" class="docs-toc-nested">spatial-join</a><a href="#nearest" class="docs-toc-nested">nearest</a><a href="#裁剪与叠加">裁剪与叠加</a><a href="#clip" class="docs-toc-nested">clip</a><a href="#intersection" class="docs-toc-nested">intersection</a><a href="#difference" class="docs-toc-nested">difference</a><a href="#union" class="docs-toc-nested">union</a><a href="#dissolve" class="docs-toc-nested">dissolve</a><a href="#统计与聚类">统计与聚类</a><a href="#summarize-within" class="docs-toc-nested">summarize-within</a><a href="#summarize-nearby" class="docs-toc-nested">summarize-nearby</a><a href="#bin" class="docs-toc-nested">bin</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#密度-插值与等值线">密度、插值与等值线</a><a href="#density" class="docs-toc-nested">density</a><a href="#interpolate" class="docs-toc-nested">interpolate</a><a href="#contour" class="docs-toc-nested">contour</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

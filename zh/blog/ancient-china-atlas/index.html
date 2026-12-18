@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site blog-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>用 L7 3.0 绘制中国古代历代王朝江山地图 · AntV L7</title>
+  <meta name="description" content="从战国到民国，先看 17 张代表性疆域快照，再按 230 个历史阶段细看政权分布的变化。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/blog/ancient-china-atlas/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/blog/ancient-china-atlas/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/blog/ancient-china-atlas/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/blog/ancient-china-atlas/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="用 L7 3.0 绘制中国古代历代王朝江山地图 · AntV L7">
+  <meta property="og:description" content="从战国到民国，先看 17 张代表性疆域快照，再按 230 个历史阶段细看政权分布的变化。">
+  <meta property="og:url" content="https://l7.antv.vision/zh/blog/ancient-china-atlas/">
+  <meta property="og:image" content="https://l7.antv.vision/atlas-data/preview.webp">
+  <meta property="og:image:alt" content="公元 741 年的唐朝疆域示意图">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="用 L7 3.0 绘制中国古代历代王朝江山地图 · AntV L7">
+  <meta name="twitter:description" content="从战国到民国，先看 17 张代表性疆域快照，再按 230 个历史阶段细看政权分布的变化。">
+  <meta name="twitter:image" content="https://l7.antv.vision/atlas-data/preview.webp">
+  <meta name="twitter:image:alt" content="公元 741 年的唐朝疆域示意图">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://l7.antv.vision/zh/blog/"},{"@type":"ListItem","position":3,"name":"用 L7 3.0 绘制中国古代历代王朝江山地图","item":"https://l7.antv.vision/zh/blog/ancient-china-atlas/"}]}</script>
+  <script type="module" crossorigin src="/assets/index-Ce6mo6aj.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/header-svkL5e4m.js">
+  <link rel="modulepreload" crossorigin href="/assets/docs-CA3eRK0B.js">
+  <link rel="modulepreload" crossorigin href="/assets/shell-DYMYeMqr.js">
+  <link rel="stylesheet" crossorigin href="/assets/blog-Ba45rOTC.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/" aria-current="page">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/blog/ancient-china-atlas/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/" aria-current="page">博客</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <main id="main" class="blog-main container blog-detail"><article>
+      <a class="blog-back" href="/zh/blog/"><span aria-hidden="true">&larr;</span> 博客</a>
+      <header class="blog-heading">
+        <h1>用 L7 3.0 绘制中国古代历代王朝江山地图</h1>
+        <time datetime="2026-12-18">2026 年 12 月 18 日</time>
+        <p class="docs-description">从战国到民国，先看 17 张代表性疆域快照，再按 230 个历史阶段细看政权分布的变化。</p>
+        <p><a class="blog-preview" href="/maps/jiangshan/">打开交互地图 <span aria-hidden="true">&nearr;</span></a></p>
+      </header>
+      <figure class="blog-cover">
+        <img src="/atlas-data/preview.webp" alt="公元 741 年的唐朝疆域示意图" width="800" height="500">
+        <figcaption>公元 741 年的唐朝疆域示意图</figcaption>
+      </figure>
+      <div class="docs-prose"><h2>一张地图，十七个时间切片</h2>
+<p>地图默认从战国（公元前 403 年）开始。切到三国，会看到魏、蜀汉、吴并立；切到南宋，则能对照南宋、金、西夏和大理的分布。每个按钮对应一个代表年份，而不是整个朝代从始至终不变的版图。勾选「播放详细事件」后，时间轴会播放朝代内部的疆域变化，并显示对应的事件摘要；可用滑条直接查看本朝代的任一阶段。</p>
+<h2>1. 把数据整理成可切换的快照</h2>
+<p>原始 <code>data/atlas</code> 用要素 ID 描述每个快照，轮廓可能定义在别的文件里。导出时先解析引用，只取 <code>polities</code> 中的主要政权、并立政权和都护属地，再给每个要素加上 <code>snapshot</code>。保留下来的 <code>title</code> 用于标注和拾取，<code>role</code> 用于配色，<code>anchor</code> 决定标注摆在哪里。L7 收到的是标准 GeoJSON，不需要知道上游的快照格式。</p>
+<h2>2. 用内置视图和面图层画出疆域</h2>
+<p>历史疆域不需要叠在现代行政区划上。L7 3.0 的<a href="/zh/documentation/basemaps/">内置地图视图</a>通过 <code>type: &#39;none&#39;</code> 提供 Web Mercator 投影、平移与缩放，无需接入底图 SDK 或申请 Key。预览用 <code>bitmap</code> 图层按经纬度范围定位地形晕渲，再叠加历史疆域。平移、缩放时两层使用同一相机。一个面图层就能根据 <code>role</code> 区别设色：</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, center: [</span><span style="color:#005CC5">105</span><span style="color:#24292E">, </span><span style="color:#005CC5">36</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">3.2</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#6F42C1">  tooltip</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">layer</span><span style="color:#24292E">, </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span></span>
+<span class="line"><span style="color:#24292E">    layer.id </span><span style="color:#D73A49">===</span><span style="color:#032F62"> 'territories'</span><span style="color:#D73A49"> ?</span><span style="color:#24292E"> properties?.title </span><span style="color:#D73A49">:</span><span style="color:#005CC5"> null</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> colors</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> { main: </span><span style="color:#032F62">'#bb583d'</span><span style="color:#24292E">, rival: </span><span style="color:#032F62">'#497b73'</span><span style="color:#24292E">, protectorate: </span><span style="color:#032F62">'#bd8d42'</span><span style="color:#24292E"> };</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'territories'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'polygon'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: { type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">, features: [] },</span></span>
+<span class="line"><span style="color:#6F42C1">  fill</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> colors[properties.role],</span></span>
+<span class="line"><span style="color:#24292E">  stroke: </span><span style="color:#032F62">'#fffaf5'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  strokeWidth: </span><span style="color:#005CC5">1</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  pickable: </span><span style="color:#005CC5">true</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2>3. 用 <code>setData</code> 换朝代，不换视角</h2>
+<p>时间轴点选和播放用同一个快照切换函数。<code>setData</code> 替换疆域和标注图层的数据，<code>Map</code> 实例、地形和相机都保持不动。比如先在长江附近放大，再从三国切到西晋，镜头不会跳回全图。默认只载入代表快照，详细模式按朝代请求阶段数据。倍速只改变帧间等待时间；等这一帧更新完再排下一帧，避免更新积压。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> atlas</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> (</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> fetch</span><span style="color:#24292E">(</span><span style="color:#032F62">'/atlas-data/territories.geojson'</span><span style="color:#24292E">)).</span><span style="color:#6F42C1">json</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> showSnapshot</span><span style="color:#24292E">(</span><span style="color:#E36209">snapshot</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#D73A49">  return</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">(</span><span style="color:#032F62">'territories'</span><span style="color:#24292E">, {</span></span>
+<span class="line"><span style="color:#24292E">    type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    features: atlas.features.</span><span style="color:#6F42C1">filter</span><span style="color:#24292E">(({ </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> properties.snapshot </span><span style="color:#D73A49">===</span><span style="color:#24292E"> snapshot),</span></span>
+<span class="line"><span style="color:#24292E">  });</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#6F42C1"> showSnapshot</span><span style="color:#24292E">(</span><span style="color:#032F62">'s_zhanguo_a'</span><span style="color:#24292E">); </span><span style="color:#6A737D">// 公元前 403 年</span></span></code></pre></div><h2>4. 让图层自己回答「这里是谁」</h2>
+<p>山川不必烘焙进一张图。主要河流用线图层，湖泊用面图层，山脉和河湖名称交给标注图层。对有时间范围的水系，按阶段筛选要素；例如切换到不同时期，地图不会同时画出黄河的几条历史下游河道。</p>
+<p>大面积疆域直接在图上标名：把 <code>anchor</code> 转成点交给 <code>text</code> 图层，<code>text: { field: &#39;title&#39; }</code> 读取名称，<code>collision: true</code> 在空间不足时隐藏重叠标签。看不清小块边界时，可以放大或指向疆域：L7 的<a href="/zh/documentation/advanced/picking/">要素拾取</a>会把命中的面及其属性交给 <code>tooltip</code>。不需要另算鼠标对应的经纬度，也不用自己检查它落在哪个多边形里。</p>
+<h2>数据来源与许可</h2>
+<p>疆域数据来自<a href="https://github.com/DeanChensj/jiangshan-map/tree/f51e3ff7863cef9a9e58cbd2e6f97390082f3f0a/data/atlas">江山时序 Jiangshan Atlas</a>，其政权轮廓源自 <a href="https://github.com/aourednik/historical-basemaps">historical-basemaps</a>。疆域 GeoJSON、地形晕渲和本文封面单独按 <a href="/atlas-data/LICENSE.txt">GPL-3.0</a> 提供；L7 及本示例代码仍采用 MIT。没有打包或展示受 CHGIS / Hartwell 条款限制的郡、州、府级边界。陆地轮廓来自 Natural Earth。<a href="/atlas-data/NOTICE.md">完整署名与数据提取说明</a>。</p>
+<p>历史边界是示意性复原，既不是测绘成果，也不表示现代国界。</p>
+</div>
+    </article></main>
+</body>
+</html>

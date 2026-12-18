@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>Map · L7 3.0 Docs</title>
+  <meta name="description" content="L7 Map API reference: configure a basemap, move the camera, add or update layers and components, pick features, and export PNG images.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/map/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/map/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/map/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/map/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Map · L7 3.0 Docs">
+  <meta property="og:description" content="L7 Map API reference: configure a basemap, move the camera, add or update layers and components, pick features, and export PNG images.">
+  <meta property="og:url" content="https://l7.antv.vision/documentation/map/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Map · L7 3.0 Docs">
+  <meta name="twitter:description" content="L7 Map API reference: configure a basemap, move the camera, add or update layers and components, pick features, and export PNG images.">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"Map","item":"https://l7.antv.vision/documentation/map/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/map/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/" aria-current="page">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/" aria-current="page">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Map</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/map.md">Edit page <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>Map</h1>
+      <p class="docs-description">L7 <code>Map</code> API reference: configure a basemap, move the camera, add or update layers and components, pick features, and export PNG images.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#minimal-example">Minimal example</a><a href="#mapoptions">MapOptions</a><a href="#map-inputs" class="docs-toc-nested">map inputs</a><a href="#pointer-events" class="docs-toc-nested">Pointer events</a><a href="#api-overview">API overview</a><a href="#instance-lifecycle">Instance lifecycle</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#map-methods-for-layers">Map methods for layers</a><a href="#addlayer" class="docs-toc-nested">addLayer</a><a href="#getlayer" class="docs-toc-nested">getLayer</a><a href="#updatelayer" class="docs-toc-nested">updateLayer</a><a href="#setdata" class="docs-toc-nested">setData</a><a href="#hover-and-selection" class="docs-toc-nested">hover and selection</a><a href="#setfeaturestates" class="docs-toc-nested">setFeatureStates</a><a href="#removelayer" class="docs-toc-nested">removeLayer</a><a href="#pick" class="docs-toc-nested">pick</a><a href="#shared-options" class="docs-toc-nested">Shared options</a><a href="#layerdisplayoptions" class="docs-toc-nested">LayerDisplayOptions</a><a href="#layerspec" class="docs-toc-nested">LayerSpec</a><a href="#map-methods-for-components">Map methods for components</a><a href="#addcomponent" class="docs-toc-nested">addComponent</a><a href="#getcomponent" class="docs-toc-nested">getComponent</a><a href="#updatecomponent" class="docs-toc-nested">updateComponent</a><a href="#removecomponent" class="docs-toc-nested">removeComponent</a><a href="#webmcp">WebMCP</a><a href="#export-a-map">Export a map</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#camera-and-coordinates">Camera and coordinates</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#flyto" class="docs-toc-nested">flyTo</a><a href="#subscribeview" class="docs-toc-nested">subscribeView</a><a href="#suspendgestures" class="docs-toc-nested">suspendGestures</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="minimal-example"><a class="docs-heading-link" href="#minimal-example">Minimal example</a></h2><p>After <a href="/documentation/quickstart/#install-l7">installing L7</a>, give the page a <code>#map</code> element with a height. Construction is synchronous; wait for <code>ready</code> before reading or changing the camera.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E"> });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><h2 id="mapoptions"><a class="docs-heading-link" href="#mapoptions">MapOptions</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>container</code></td>
+<td><code>string | HTMLElement</code></td>
+<td>-</td>
+<td>Container ID or DOM element. Required unless you pass an existing basemap SDK instance.</td>
+</tr>
+<tr>
+<td><code>map</code></td>
+<td><code>MapInput</code></td>
+<td><code>{ type: &#39;none&#39; }</code></td>
+<td><a href="#map-inputs">Choose a built-in view or connect an external map or camera</a>.</td>
+</tr>
+<tr>
+<td><code>tooltip</code></td>
+<td><code>(info: PickInfo) =&gt; string | null | undefined</code></td>
+<td>-</td>
+<td>Returns plain text for a hovered hit. Return <code>null</code>, <code>undefined</code>, or an empty string to hide it. Does not enable picking on layers.</td>
+</tr>
+<tr>
+<td><code>onClick</code></td>
+<td><code>(event: MapPointerEvent) =&gt; void</code></td>
+<td>-</td>
+<td>Map clicks, including empty space.</td>
+</tr>
+<tr>
+<td><code>onPointerMove</code></td>
+<td><code>(event: MapPointerEvent) =&gt; void</code></td>
+<td>-</td>
+<td>Mouse movement on the map, including within a single feature.</td>
+</tr>
+</tbody></table>
+</div><h3 id="map-inputs"><a class="docs-heading-link" href="#map-inputs"><code>map</code> inputs</a></h3><p><code>MapInput</code> accepts a built-in view (<code>none</code>, <code>cartesian</code>, or <code>globe</code>), a basemap factory, an existing SDK map, or a custom <code>CameraProvider</code>. Omitting <code>map</code> selects <code>none</code>. See <a href="/documentation/basemaps/configuration/">Basemaps</a> for defaults, gestures and provider-specific setup.</p>
+<h3 id="pointer-events"><a class="docs-heading-link" href="#pointer-events">Pointer events</a></h3><p><code>MapPointerEvent.pixel</code> is the position in CSS pixels from the top left of the container. <code>coordinate</code> is the corresponding map position, or <code>null</code> if there is no intersection. <code>pickInfo</code> is <code>null</code> when no pickable feature is hit. <code>originalEvent</code> is the browser <code>MouseEvent</code>. For callbacks on an individual layer, see <a href="/documentation/advanced/picking/">picking</a>.</p>
+<h2 id="api-overview"><a class="docs-heading-link" href="#api-overview">API overview</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ready</code>, <code>instance</code>, <code>getContainer</code>, <code>destroy</code></td>
+<td><a href="#instance-lifecycle">Instance lifecycle</a></td>
+</tr>
+<tr>
+<td><code>exportImage</code></td>
+<td><a href="#export-a-map">Export a map</a></td>
+</tr>
+<tr>
+<td><code>getCamera</code>, <code>setCamera</code>, <code>getCenter</code>, <code>setCenter</code>, <code>getZoom</code>, <code>setZoom</code>, <code>getBearing</code>, <code>setBearing</code>, <code>getPitch</code>, <code>setPitch</code>, <code>fitBounds</code>, <code>project</code>, <code>unproject</code></td>
+<td><a href="#camera-and-coordinates">Camera and coordinates</a></td>
+</tr>
+<tr>
+<td><code>flyTo</code></td>
+<td><a href="#flyto">Camera flight</a></td>
+</tr>
+<tr>
+<td><code>getProjection</code>, <code>setProjection</code></td>
+<td><a href="#setprojection">Projection switching</a></td>
+</tr>
+<tr>
+<td><code>subscribeView</code></td>
+<td><a href="#subscribeview">Observe view changes</a></td>
+</tr>
+<tr>
+<td><code>suspendGestures</code></td>
+<td><a href="#suspendgestures">Temporarily pause gestures</a></td>
+</tr>
+<tr>
+<td><code>addLayer</code>, <code>getLayer</code>, <code>updateLayer</code>, <code>setData</code>, <code>setFeatureStates</code>, <code>removeLayer</code>, <code>pick</code></td>
+<td><a href="#map-methods-for-layers">Map methods for layers</a></td>
+</tr>
+<tr>
+<td><code>addComponent</code>, <code>getComponent</code>, <code>updateComponent</code>, <code>removeComponent</code></td>
+<td><a href="#map-methods-for-components">Map methods for components</a></td>
+</tr>
+</tbody></table>
+</div><h2 id="instance-lifecycle"><a class="docs-heading-link" href="#instance-lifecycle">Instance lifecycle</a></h2><h3 id="ready"><a class="docs-heading-link" href="#ready"><code>ready</code></a></h3><p><code>map.ready: Promise&lt;void&gt;</code></p>
+<p>Resolves after the camera, renderer, and viewport are initialized, and rejects if initialization fails. Await it before calling camera methods. <code>addLayer</code> and <code>addComponent</code> already wait for it.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><h3 id="instance"><a class="docs-heading-link" href="#instance"><code>instance</code></a></h3><p><code>map.instance: unknown</code></p>
+<p>Read the supplied basemap SDK instance after initialization. Built-in views and custom camera providers return <code>null</code>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.instance);</span></span></code></pre></div><h3 id="getcontainer"><a class="docs-heading-link" href="#getcontainer"><code>getContainer</code></a></h3><p><code>map.getContainer(): HTMLElement</code></p>
+<p>Returns the map container and can be called immediately after construction. With an external basemap instance, returns its container.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> container</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getContainer</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="destroy"><a class="docs-heading-link" href="#destroy"><code>destroy</code></a></h3><p><code>map.destroy(): void</code></p>
+<p>Releases L7 layers, components, canvases, and listeners. The application manages external SDK instances and camera providers it supplies.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">destroy</span><span style="color:#24292E">();</span></span></code></pre></div><h2 id="map-methods-for-layers"><a class="docs-heading-link" href="#map-methods-for-layers">Map methods for layers</a></h2><p>The snippets use <code>map</code> and <code>places</code> from the <a href="/documentation/quickstart/">quick start</a>. They use new layer IDs so they can run on the same map.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#addlayer"><code>addLayer</code></a></td>
+<td>Builds and adds a layer</td>
+</tr>
+<tr>
+<td><a href="#getlayer"><code>getLayer</code></a></td>
+<td>Looks up a layer by ID</td>
+</tr>
+<tr>
+<td><a href="#updatelayer"><code>updateLayer</code></a></td>
+<td>Updates layer configuration</td>
+</tr>
+<tr>
+<td><a href="#setdata"><code>setData</code></a></td>
+<td>Replaces layer data</td>
+</tr>
+<tr>
+<td><a href="#setfeaturestates"><code>setFeatureStates</code></a></td>
+<td>Overrides feature color or visibility in a batch</td>
+</tr>
+<tr>
+<td><a href="#removelayer"><code>removeLayer</code></a></td>
+<td>Removes a layer</td>
+</tr>
+<tr>
+<td><a href="#pick"><code>pick</code></a></td>
+<td>Picks a feature at a canvas pixel</td>
+</tr>
+<tr>
+<td><a href="#shared-options">Shared options</a></td>
+<td>Layer configuration, display, and serialization</td>
+</tr>
+</tbody></table>
+</div><h3 id="addlayer"><a class="docs-heading-link" href="#addlayer"><code>addLayer</code></a></h3><p><code>map.addLayer(config: LayerConfig, display?: LayerDisplayOptions): Promise&lt;Layer&gt;</code></p>
+<p>Waits for map initialization and builds layers in call order. IDs must be unique. The optional display argument overrides matching config fields. The Promise rejects if the layer fails to build. The overloads for <a href="/documentation/layers/configuration/#querypixel"><code>CogLayerConfig</code></a> and <a href="/documentation/layers/configuration/#setelevationscale"><code>TerrainTileLayerConfig</code></a> expose their specialized methods on the returned layer.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'sample-places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: places }, { zIndex: </span><span style="color:#005CC5">10</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="getlayer"><a class="docs-heading-link" href="#getlayer"><code>getLayer</code></a></h3><p><code>map.getLayer(id: string): Layer | undefined</code></p>
+<p>Returns the current layer instance by ID. Returns <code>undefined</code> before the layer is added or after it is removed.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> visible</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'sample-places'</span><span style="color:#24292E">)?.visible;</span></span></code></pre></div><h3 id="updatelayer"><a class="docs-heading-link" href="#updatelayer"><code>updateLayer</code></a></h3><p><code>map.updateLayer(id: string, patch: LayerUpdate): Promise&lt;Layer&gt;</code></p>
+<p>Shallow-merges config while retaining <code>id</code> and <code>type</code>. Supply complete replacement values for nested fields. It generally builds a new layer, then replaces the old instance in place after success. Display-only updates to <code>zIndex</code>, <code>minVisibleZoom</code>, and <code>maxVisibleZoom</code> update the existing layer without rebuilding it. The Promise rejects if the ID is missing or the update fails.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> layer</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'sample-places'</span><span style="color:#24292E">, { radius: </span><span style="color:#005CC5">12</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="setdata"><a class="docs-heading-link" href="#setdata"><code>setData</code></a></h3><p><code>map.setData(id: string, data: LayerDataInput): Promise&lt;Layer&gt;</code></p>
+<p>Replaces <code>data</code> on a configuration-based layer and returns the updated layer. The input depends on the layer type. For example, point layers accept <code>DataInput</code> and vector tiles use a URL template. Use <code>updateLayer(id, { image })</code> to replace bitmap imagery.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">(</span><span style="color:#032F62">'sample-places'</span><span style="color:#24292E">, </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="hover-and-selection"><a class="docs-heading-link" href="#hover-and-selection"><code>hover</code> and <code>selection</code></a></h3><p>Configure <code>hover</code> for temporary styling or <code>selection</code> for single selection in <code>addLayer()</code> or <code>updateLayer()</code>. Both accept <code>{ fill?, stroke? }</code> on pickable <code>point</code>, <code>polygon</code>, <code>line</code>, <code>arc</code>, and <code>mvt</code> layers with feature IDs. They support the same color channels as <code>setFeatureStates()</code>. On the same feature, the selection style takes precedence. Highlights do not overwrite overrides set through <code>setFeatureStates()</code>. For text hints, use the map&#39;s <code>tooltip</code> option.</p>
+<h3 id="setfeaturestates"><a class="docs-heading-link" href="#setfeaturestates"><code>setFeatureStates</code></a></h3><p><code>map.setFeatureStates(layerId: string, updates: ReadonlyMap&lt;FeatureId, FeatureState | null&gt;): void</code></p>
+<p>Applies to <code>point</code>, <code>polygon</code>, <code>line</code>, <code>arc</code>, and <code>mvt</code>. Ordinary layers resolve IDs from <code>featureId</code>, the GeoJSON <code>feature.id</code>, or the row index, in that order. Points and polygons support <code>fill</code> overrides and <code>stroke</code> overrides when an outline is configured. Lines and arcs support <code>stroke</code>. Each entry replaces the override for its ID. Pass <code>null</code> to restore the base style. <code>visible: false</code> also excludes the feature from picking.</p>
+<p>MVT uses the field configured by <a href="/documentation/layers/configuration/#mvt"><code>promoteId</code></a> or the tile feature ID. Use the hit’s <code>featureId</code> to update state. Fragments with the same ID in a source layer share state, which is reapplied as tiles reload. Overrides belong to the current layer instance.</p>
+<p>Add a point layer and override the first feature&#39;s fill. The example uses row index <code>0</code> because <code>places</code> has no explicit feature IDs.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#D73A49"> type</span><span style="color:#24292E"> { FeatureId, FeatureState } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'stateful-places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: places, radius: </span><span style="color:#005CC5">10</span><span style="color:#24292E">, zIndex: </span><span style="color:#005CC5">20</span><span style="color:#24292E"> });</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setFeatureStates</span><span style="color:#24292E">(</span><span style="color:#032F62">'stateful-places'</span><span style="color:#24292E">, </span><span style="color:#D73A49">new</span><span style="color:#24292E"> globalThis.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">&#x3C;</span><span style="color:#6F42C1">FeatureId</span><span style="color:#24292E">, </span><span style="color:#6F42C1">FeatureState</span><span style="color:#24292E">>([</span></span>
+<span class="line"><span style="color:#24292E">  [</span><span style="color:#005CC5">0</span><span style="color:#24292E">, { fill: </span><span style="color:#032F62">'#f5222d'</span><span style="color:#24292E"> }],</span></span>
+<span class="line"><span style="color:#24292E">]));</span></span></code></pre></div><h3 id="removelayer"><a class="docs-heading-link" href="#removelayer"><code>removeLayer</code></a></h3><p><code>map.removeLayer(id: string): boolean</code></p>
+<p>Removes and destroys the layer by ID. Returns <code>true</code> when it was present and <code>false</code> when the ID is absent.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> removed</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">removeLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'sample-places'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="pick"><a class="docs-heading-link" href="#pick"><code>pick</code></a></h3><p><code>map.pick(pixel: [number, number]): PickInfo | null</code></p>
+<p>Uses physical pixels relative to the top-left of the canvas. Searches the stack from top to bottom for the first visible, pickable hit allowed by the mask. <code>PickInfo</code> contains <code>layer</code>, <code>featureIndex</code>, <code>x</code>, <code>y</code>, CSS coordinates <code>pixel</code>, nullable map coordinates <code>coordinate</code>, and nullable <code>properties</code>. It also includes <code>featureId</code> when the layer supplies one. Returns <code>null</code> if nothing is hit.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'pickable-places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: places, pickable: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> });</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> pixel</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">project</span><span style="color:#24292E">([</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">]);</span></span>
+<span class="line"><span style="color:#D73A49">if</span><span style="color:#24292E"> (pixel) {</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> dpr</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> window.devicePixelRatio </span><span style="color:#D73A49">||</span><span style="color:#005CC5"> 1</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.</span><span style="color:#6F42C1">pick</span><span style="color:#24292E">([pixel[</span><span style="color:#005CC5">0</span><span style="color:#24292E">] </span><span style="color:#D73A49">*</span><span style="color:#24292E"> dpr, pixel[</span><span style="color:#005CC5">1</span><span style="color:#24292E">] </span><span style="color:#D73A49">*</span><span style="color:#24292E"> dpr])?.properties);</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><h3 id="shared-options"><a class="docs-heading-link" href="#shared-options">Shared options</a></h3><p><code>LayerConfig</code> is the union of the built-in layer configurations. Each config needs its own <code>id</code> and a <code>type</code>. See <a href="/documentation/layers/configuration/">Layer configuration</a> for the complete options for each type.</p>
+<h3 id="layerdisplayoptions"><a class="docs-heading-link" href="#layerdisplayoptions"><code>LayerDisplayOptions</code></a></h3><p><code>LayerDisplayOptions</code> controls stacking (<code>zIndex</code>) and the visible zoom range (<code>minVisibleZoom</code>, <code>maxVisibleZoom</code>). Rendering, masks, and picking use the same visible range. Tile options <code>minTileZoom</code> and <code>maxTileZoom</code> control tile selection.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'sample-places'</span><span style="color:#24292E">, { zIndex: </span><span style="color:#005CC5">10</span><span style="color:#24292E">, minVisibleZoom: </span><span style="color:#005CC5">6</span><span style="color:#24292E">, maxVisibleZoom: </span><span style="color:#005CC5">18</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="layerspec"><a class="docs-heading-link" href="#layerspec"><code>LayerSpec</code></a></h3><p><code>LayerSpec</code> describes JSON configuration with constants and field mappings. Runtime functions, callbacks, and <code>DataTable</code> use <code>LayerConfig</code>. Validate external JSON in your application before passing it to <code>addLayer</code>. See <a href="/documentation/advanced/layer-spec/">serializable layers</a>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#D73A49"> type</span><span style="color:#24292E"> { LayerSpec } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> spec</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> LayerSpec</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> { id: </span><span style="color:#032F62">'saved-places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: </span><span style="color:#032F62">'/places.geojson'</span><span style="color:#24292E"> };</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> json</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> JSON</span><span style="color:#24292E">.</span><span style="color:#6F42C1">stringify</span><span style="color:#24292E">(spec);</span></span></code></pre></div><h2 id="map-methods-for-components"><a class="docs-heading-link" href="#map-methods-for-components">Map methods for components</a></h2><p>The examples use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>. See <a href="/documentation/components/configuration/">Component configuration</a> for each type’s options, defaults, and examples.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#addcomponent"><code>addComponent</code></a></td>
+<td>Adds a control, popup, or scale</td>
+</tr>
+<tr>
+<td><a href="#getcomponent"><code>getComponent</code></a></td>
+<td>Looks up a component by ID</td>
+</tr>
+<tr>
+<td><a href="#updatecomponent"><code>updateComponent</code></a></td>
+<td>Updates component configuration</td>
+</tr>
+<tr>
+<td><a href="#removecomponent"><code>removeComponent</code></a></td>
+<td>Removes a component</td>
+</tr>
+</tbody></table>
+</div><h3 id="addcomponent"><a class="docs-heading-link" href="#addcomponent"><code>addComponent</code></a></h3><p><code>map.addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise&lt;Control | Popup | Scale&gt;</code></p>
+<p>Waits for initialization and returns <code>Promise&lt;Control | Popup | Scale&gt;</code>, narrowed by the config <code>type</code>. The Promise rejects for a duplicate ID.</p>
+<p>The supported <code>type</code> values are <code>control</code>, <code>popup</code>, and <code>scale</code>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> control</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'control'</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="getcomponent"><a class="docs-heading-link" href="#getcomponent"><code>getComponent</code></a></h3><p><code>map.getComponent(id: string): Control | Popup | Scale | undefined</code></p>
+<p>Looks up an instance by ID. Returns <code>undefined</code> before it is added or after it is removed. Read its configuration through <code>options</code>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.</span><span style="color:#6F42C1">getComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">)?.options);</span></span></code></pre></div><h3 id="updatecomponent"><a class="docs-heading-link" href="#updatecomponent"><code>updateComponent</code></a></h3><p><code>map.updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise&lt;Control | Popup | Scale&gt;</code></p>
+<p>Shallow-merges the patch and resolves to the same instance. Each update type allows changes to its config fields except <code>id</code> and <code>type</code>. Match the patch to the target component type. The Promise rejects if the ID is missing.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="removecomponent"><a class="docs-heading-link" href="#removecomponent"><code>removeComponent</code></a></h3><p><code>map.removeComponent(id: string): boolean</code></p>
+<p>Removes the component and cleans up its DOM and listeners. Returns <code>true</code> when the ID exists and <code>false</code> otherwise.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> removed</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">removeComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">);</span></span></code></pre></div><h2 id="webmcp"><a class="docs-heading-link" href="#webmcp">WebMCP</a></h2><p>Use <code>@antv/l7/webmcp</code> to expose view, layer, and styling operations for the current map to a WebMCP-capable agent. See the <a href="/documentation/advanced/webmcp/">WebMCP guide</a> to register tools, test them in Chrome, and connect an agent.</p>
+<h2 id="export-a-map"><a class="docs-heading-link" href="#export-a-map">Export a map</a></h2><h3 id="exportimage"><a class="docs-heading-link" href="#exportimage"><code>exportImage</code></a></h3><p><code>map.exportImage(): Promise&lt;Blob&gt;</code></p>
+<p>Returns a PNG at device-pixel resolution, composited from the basemap canvas and visible layers. Export works with built-in views and basemaps that expose a readable canvas, such as MapLibre GL, Mapbox GL, and AMap. Wait for the basemap and tiles to load. Mapbox GL requires <code>preserveDrawingBuffer</code>. DOM controls and popups stay on the page. See the <a href="/examples/map-export-png/">PNG export example</a>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> png</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">exportImage</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(png.type); </span><span style="color:#6A737D">// image/png</span></span></code></pre></div><h2 id="camera-and-coordinates"><a class="docs-heading-link" href="#camera-and-coordinates">Camera and coordinates</a></h2><p>First await <code>map.ready</code>. <code>project</code> and <code>unproject</code> use CSS pixels. <a href="#pick">Picking</a> uses physical pixels.</p>
+<h3 id="setprojection"><a class="docs-heading-link" href="#setprojection"><code>setProjection</code></a></h3><p><code>map.setProjection(projection: &#39;mercator&#39; | &#39;globe&#39;): void</code></p>
+<p>Built-in <code>none</code> and <code>globe</code> views can switch between Web Mercator and a globe. L7 retains layers, cached tiles, and camera settings. When switching to Mercator, L7 clamps the center latitude to the valid Mercator range. <code>raster-tile</code> and <code>mvt</code> use the same XYZ URLs in both views. Polar coverage depends on the source tiles. External basemaps manage projection through their own SDKs.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setProjection</span><span style="color:#24292E">(</span><span style="color:#032F62">'globe'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="flyto"><a class="docs-heading-link" href="#flyto"><code>flyTo</code></a></h3><p><code>map.flyTo(options: CameraFlightOptions): Promise&lt;boolean&gt;</code></p>
+<p>Animates the camera in L7’s built-in geographic views. <code>CameraFlightOptions</code> accepts any <code>CameraState</code> field plus optional <code>projection</code> and <code>duration</code>. Set <code>projection</code> to transition between Globe and Mercator; <code>zoom</code> uses the destination projection’s scale. The promise resolves to <code>true</code> on arrival or <code>false</code> if a new flight, camera update, gesture, or disposal interrupts it. The default duration is 1800 ms. Use 0 to move immediately.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">flyTo</span><span style="color:#24292E">({ projection: </span><span style="color:#032F62">'mercator'</span><span style="color:#24292E">, longitude: </span><span style="color:#005CC5">6.8694</span><span style="color:#24292E">, latitude: </span><span style="color:#005CC5">45.9237</span><span style="color:#24292E">, zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="subscribeview"><a class="docs-heading-link" href="#subscribeview"><code>subscribeView</code></a></h3><p><code>map.subscribeView(listener: (view: MapViewState) =&gt; void): () =&gt; void</code></p>
+<p>Subscribe after <code>await map.ready</code>. The listener receives the current view immediately and receives updates when the camera, projection, viewport size, or DPR changes. Calls to <code>map.project()</code> use the same view.</p>
+<p><code>MapViewState</code> includes <code>camera</code>, <code>projection</code>, <code>width</code>, <code>height</code>, and <code>dpr</code>. Width and height are in CSS pixels. Call the returned function to unsubscribe.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> unsubscribe</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">subscribeView</span><span style="color:#24292E">(({ </span><span style="color:#E36209">camera</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(camera.zoom);</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setZoom</span><span style="color:#24292E">(</span><span style="color:#005CC5">8</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#6F42C1">unsubscribe</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="suspendgestures"><a class="docs-heading-link" href="#suspendgestures"><code>suspendGestures</code></a></h3><p><code>map.suspendGestures(): () =&gt; void</code></p>
+<p>Call after <code>await map.ready</code> to pause built-in gestures in standalone maps. Each call returns a release function. Gestures resume once all releases have been called. You can call the same release function more than once. Camera methods remain available. Third-party basemap SDKs manage their own gestures.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> release</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">suspendGestures</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#D73A49">try</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">  await</span><span style="color:#6F42C1"> editGeometry</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">} </span><span style="color:#D73A49">finally</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6F42C1">  release</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><p>For custom DOM overlays, add <code>data-l7-no-gesture</code> to keep input separate from built-in map gestures.</p>
+<h3 id="getprojection"><a class="docs-heading-link" href="#getprojection"><code>getProjection</code></a></h3><p><code>map.getProjection(): &#39;mercator&#39; | &#39;globe&#39; | &#39;cartesian&#39;</code></p>
+<p>Returns the projection L7 layers use. See the <a href="/examples/camera-globe-cities/">globe and Mercator example</a>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.</span><span style="color:#6F42C1">getProjection</span><span style="color:#24292E">()); </span><span style="color:#6A737D">// 'mercator' for the initial 'none' view</span></span></code></pre></div><h3 id="getcamera"><a class="docs-heading-link" href="#getcamera"><code>getCamera</code></a></h3><p><code>map.getCamera(): CameraState</code></p>
+<p>Reads <code>longitude</code>, <code>latitude</code>, <code>zoom</code>, <code>bearing</code> and <code>pitch</code>. Angles are in degrees. In a <code>cartesian</code> view, <code>longitude</code> and <code>latitude</code> represent X and Y.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> camera</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getCamera</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setcamera"><a class="docs-heading-link" href="#setcamera"><code>setCamera</code></a></h3><p><code>map.setCamera(patch: Partial&lt;CameraState&gt;): void</code></p>
+<p>Updates the supplied fields. Use it to change several camera values together. Custom providers need <code>setCameraState</code> to accept writes.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setCamera</span><span style="color:#24292E">({ zoom: </span><span style="color:#005CC5">13</span><span style="color:#24292E">, pitch: </span><span style="color:#005CC5">35</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="getcenter"><a class="docs-heading-link" href="#getcenter"><code>getCenter</code></a></h3><p><code>map.getCenter(): [number, number]</code></p>
+<p>Returns the current <code>[longitude, latitude]</code>, or <code>[x, y]</code> in a <code>cartesian</code> view.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#24292E"> [</span><span style="color:#005CC5">longitude</span><span style="color:#24292E">, </span><span style="color:#005CC5">latitude</span><span style="color:#24292E">] </span><span style="color:#D73A49">=</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getCenter</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setcenter"><a class="docs-heading-link" href="#setcenter"><code>setCenter</code></a></h3><p><code>map.setCenter(center: [number, number]): void</code></p>
+<p>Moves the center of the view. Use the same coordinate order as <code>getCenter</code>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setCenter</span><span style="color:#24292E">([</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">]);</span></span></code></pre></div><h3 id="getzoom"><a class="docs-heading-link" href="#getzoom"><code>getZoom</code></a></h3><p><code>map.getZoom(): number</code></p>
+<p>Returns the L7 zoom level. See <a href="/documentation/basemaps/configuration/">basemap providers</a> for SDK zoom conversions.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> zoom</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getZoom</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setzoom"><a class="docs-heading-link" href="#setzoom"><code>setZoom</code></a></h3><p><code>map.setZoom(zoom: number): void</code></p>
+<p>Sets the L7 zoom level.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setZoom</span><span style="color:#24292E">(</span><span style="color:#005CC5">12</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="getbearing"><a class="docs-heading-link" href="#getbearing"><code>getBearing</code></a></h3><p><code>map.getBearing(): number</code></p>
+<p>Reads the bearing in degrees.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> bearing</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getBearing</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setbearing"><a class="docs-heading-link" href="#setbearing"><code>setBearing</code></a></h3><p><code>map.setBearing(bearing: number): void</code></p>
+<p>Rotates the view by setting its bearing in degrees. Use 0 to reset the bearing.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setBearing</span><span style="color:#24292E">(</span><span style="color:#005CC5">30</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="getpitch"><a class="docs-heading-link" href="#getpitch"><code>getPitch</code></a></h3><p><code>map.getPitch(): number</code></p>
+<p>Reads the pitch in degrees.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> pitch</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getPitch</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setpitch"><a class="docs-heading-link" href="#setpitch"><code>setPitch</code></a></h3><p><code>map.setPitch(pitch: number): void</code></p>
+<p>Sets the pitch in degrees. Use 0 for a top-down view.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setPitch</span><span style="color:#24292E">(</span><span style="color:#005CC5">45</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="fitbounds"><a class="docs-heading-link" href="#fitbounds"><code>fitBounds</code></a></h3><p><code>map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number }): void</code></p>
+<p>Pass <code>[[west, south], [east, north]]</code> or <code>[x, y]</code> pairs in a <code>cartesian</code> view. <code>padding</code> applies to each side in CSS pixels and defaults to 0. The method recalculates center and zoom and resets bearing and pitch to 0.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">fitBounds</span><span style="color:#24292E">([[</span><span style="color:#005CC5">120.10</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.20</span><span style="color:#24292E">], [</span><span style="color:#005CC5">120.22</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.30</span><span style="color:#24292E">]], { padding: </span><span style="color:#005CC5">24</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="project"><a class="docs-heading-link" href="#project"><code>project</code></a></h3><p><code>map.project(coordinates: [number, number]): [number, number] | null</code></p>
+<p>Converts map coordinates to CSS pixels relative to the container’s top-left corner. Returns <code>null</code> before the viewport is ready or for a point on the far side of the globe.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> pixel</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">project</span><span style="color:#24292E">([</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">]);</span></span></code></pre></div><h3 id="unproject"><a class="docs-heading-link" href="#unproject"><code>unproject</code></a></h3><p><code>map.unproject(pixel: [number, number]): [number, number] | null</code></p>
+<p>Converts container-relative CSS pixels to map coordinates. Returns <code>null</code> before the viewport is ready or if the pixel lies outside the globe.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> coordinates</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">unproject</span><span style="color:#24292E">([</span><span style="color:#005CC5">100</span><span style="color:#24292E">, </span><span style="color:#005CC5">100</span><span style="color:#24292E">]);</span></span></code></pre></div></article>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/frameworks/"><span>Previous</span><strong>Using L7 with React and Vue</strong></a><a href="/documentation/basemaps/" class="docs-next"><span>Next</span><strong>Basemap overview</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Map
+
+L7 `Map` API reference: configure a basemap, move the camera, add or update layers and components, pick features, and export PNG images.
+
+## Minimal example
+
+After [installing L7](/documentation/quickstart/#install-l7), give the page a `#map` element with a height. Construction is synchronous; wait for `ready` before reading or changing the camera.
+
+```typescript
+import { Map } from &#39;@antv/l7&#39;;
+
+const map = new Map({ container: &#39;map&#39; });
+await map.ready;
+```
+
+## MapOptions
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `container` | `string \| HTMLElement` | - | Container ID or DOM element. Required unless you pass an existing basemap SDK instance. |
+| `map` | `MapInput` | `{ type: &#39;none&#39; }` | [Choose a built-in view or connect an external map or camera](#map-inputs). |
+| `tooltip` | `(info: PickInfo) =&gt; string \| null \| undefined` | - | Returns plain text for a hovered hit. Return `null`, `undefined`, or an empty string to hide it. Does not enable picking on layers. |
+| `onClick` | `(event: MapPointerEvent) =&gt; void` | - | Map clicks, including empty space. |
+| `onPointerMove` | `(event: MapPointerEvent) =&gt; void` | - | Mouse movement on the map, including within a single feature. |
+
+### `map` inputs
+
+`MapInput` accepts a built-in view (`none`, `cartesian`, or `globe`), a basemap factory, an existing SDK map, or a custom `CameraProvider`. Omitting `map` selects `none`. See [Basemaps](/documentation/basemaps/configuration/) for defaults, gestures and provider-specific setup.
+
+### Pointer events
+
+`MapPointerEvent.pixel` is the position in CSS pixels from the top left of the container. `coordinate` is the corresponding map position, or `null` if there is no intersection. `pickInfo` is `null` when no pickable feature is hit. `originalEvent` is the browser `MouseEvent`. For callbacks on an individual layer, see [picking](/documentation/advanced/picking/).
+
+## API overview
+
+| API | Reference |
+| --- | --- |
+| `ready`, `instance`, `getContainer`, `destroy` | [Instance lifecycle](#instance-lifecycle) |
+| `exportImage` | [Export a map](#export-a-map) |
+| `getCamera`, `setCamera`, `getCenter`, `setCenter`, `getZoom`, `setZoom`, `getBearing`, `setBearing`, `getPitch`, `setPitch`, `fitBounds`, `project`, `unproject` | [Camera and coordinates](#camera-and-coordinates) |
+| `flyTo` | [Camera flight](#flyto) |
+| `getProjection`, `setProjection` | [Projection switching](#setprojection) |
+| `subscribeView` | [Observe view changes](#subscribeview) |
+| `suspendGestures` | [Temporarily pause gestures](#suspendgestures) |
+| `addLayer`, `getLayer`, `updateLayer`, `setData`, `setFeatureStates`, `removeLayer`, `pick` | [Map methods for layers](#map-methods-for-layers) |
+| `addComponent`, `getComponent`, `updateComponent`, `removeComponent` | [Map methods for components](#map-methods-for-components) |
+
+## Instance lifecycle
+
+### `ready`
+
+`map.ready: Promise&lt;void&gt;`
+
+Resolves after the camera, renderer, and viewport are initialized, and rejects if initialization fails. Await it before calling camera methods. `addLayer` and `addComponent` already wait for it.
+
+```typescript
+await map.ready;
+```
+
+### `instance`
+
+`map.instance: unknown`
+
+Read the supplied basemap SDK instance after initialization. Built-in views and custom camera providers return `null`.
+
+```typescript
+await map.ready;
+console.log(map.instance);
+```
+
+### `getContainer`
+
+`map.getContainer(): HTMLElement`
+
+Returns the map container and can be called immediately after construction. With an external basemap instance, returns its container.
+
+```typescript
+const container = map.getContainer();
+```
+
+### `destroy`
+
+`map.destroy(): void`
+
+Releases L7 layers, components, canvases, and listeners. The application manages external SDK instances and camera providers it supplies.
+
+```typescript
+map.destroy();
+```
+
+## Map methods for layers
+
+The snippets use `map` and `places` from the [quick start](/documentation/quickstart/). They use new layer IDs so they can run on the same map.
+
+| Method | Purpose |
+| --- | --- |
+| [`addLayer`](#addlayer) | Builds and adds a layer |
+| [`getLayer`](#getlayer) | Looks up a layer by ID |
+| [`updateLayer`](#updatelayer) | Updates layer configuration |
+| [`setData`](#setdata) | Replaces layer data |
+| [`setFeatureStates`](#setfeaturestates) | Overrides feature color or visibility in a batch |
+| [`removeLayer`](#removelayer) | Removes a layer |
+| [`pick`](#pick) | Picks a feature at a canvas pixel |
+| [Shared options](#shared-options) | Layer configuration, display, and serialization |
+
+### `addLayer`
+
+`map.addLayer(config: LayerConfig, display?: LayerDisplayOptions): Promise&lt;Layer&gt;`
+
+Waits for map initialization and builds layers in call order. IDs must be unique. The optional display argument overrides matching config fields. The Promise rejects if the layer fails to build. The overloads for [`CogLayerConfig`](/documentation/layers/configuration/#querypixel) and [`TerrainTileLayerConfig`](/documentation/layers/configuration/#setelevationscale) expose their specialized methods on the returned layer.
+
+```typescript
+await map.addLayer({ id: &#39;sample-places&#39;, type: &#39;point&#39;, data: places }, { zIndex: 10 });
+```
+
+### `getLayer`
+
+`map.getLayer(id: string): Layer | undefined`
+
+Returns the current layer instance by ID. Returns `undefined` before the layer is added or after it is removed.
+
+```typescript
+const visible = map.getLayer(&#39;sample-places&#39;)?.visible;
+```
+
+### `updateLayer`
+
+`map.updateLayer(id: string, patch: LayerUpdate): Promise&lt;Layer&gt;`
+
+Shallow-merges config while retaining `id` and `type`. Supply complete replacement values for nested fields. It generally builds a new layer, then replaces the old instance in place after success. Display-only updates to `zIndex`, `minVisibleZoom`, and `maxVisibleZoom` update the existing layer without rebuilding it. The Promise rejects if the ID is missing or the update fails.
+
+```typescript
+const layer = await map.updateLayer(&#39;sample-places&#39;, { radius: 12 });
+```
+
+### `setData`
+
+`map.setData(id: string, data: LayerDataInput): Promise&lt;Layer&gt;`
+
+Replaces `data` on a configuration-based layer and returns the updated layer. The input depends on the layer type. For example, point layers accept `DataInput` and vector tiles use a URL template. Use `updateLayer(id, { image })` to replace bitmap imagery.
+
+```typescript
+await map.setData(&#39;sample-places&#39;, &#39;/example-data/cities.geojson&#39;);
+```
+
+### `hover` and `selection`
+
+Configure `hover` for temporary styling or `selection` for single selection in `addLayer()` or `updateLayer()`. Both accept `{ fill?, stroke? }` on pickable `point`, `polygon`, `line`, `arc`, and `mvt` layers with feature IDs. They support the same color channels as `setFeatureStates()`. On the same feature, the selection style takes precedence. Highlights do not overwrite overrides set through `setFeatureStates()`. For text hints, use the map&#39;s `tooltip` option.
+
+### `setFeatureStates`
+
+`map.setFeatureStates(layerId: string, updates: ReadonlyMap&lt;FeatureId, FeatureState | null&gt;): void`
+
+Applies to `point`, `polygon`, `line`, `arc`, and `mvt`. Ordinary layers resolve IDs from `featureId`, the GeoJSON `feature.id`, or the row index, in that order. Points and polygons support `fill` overrides and `stroke` overrides when an outline is configured. Lines and arcs support `stroke`. Each entry replaces the override for its ID. Pass `null` to restore the base style. `visible: false` also excludes the feature from picking.
+
+MVT uses the field configured by [`promoteId`](/documentation/layers/configuration/#mvt) or the tile feature ID. Use the hit’s `featureId` to update state. Fragments with the same ID in a source layer share state, which is reapplied as tiles reload. Overrides belong to the current layer instance.
+
+Add a point layer and override the first feature&#39;s fill. The example uses row index `0` because `places` has no explicit feature IDs.
+
+```typescript
+import type { FeatureId, FeatureState } from &#39;@antv/l7&#39;;
+
+await map.addLayer({ id: &#39;stateful-places&#39;, type: &#39;point&#39;, data: places, radius: 10, zIndex: 20 });
+map.setFeatureStates(&#39;stateful-places&#39;, new globalThis.Map&lt;FeatureId, FeatureState&gt;([
+  [0, { fill: &#39;#f5222d&#39; }],
+]));
+```
+
+### `removeLayer`
+
+`map.removeLayer(id: string): boolean`
+
+Removes and destroys the layer by ID. Returns `true` when it was present and `false` when the ID is absent.
+
+```typescript
+const removed = map.removeLayer(&#39;sample-places&#39;);
+```
+
+### `pick`
+
+`map.pick(pixel: [number, number]): PickInfo | null`
+
+Uses physical pixels relative to the top-left of the canvas. Searches the stack from top to bottom for the first visible, pickable hit allowed by the mask. `PickInfo` contains `layer`, `featureIndex`, `x`, `y`, CSS coordinates `pixel`, nullable map coordinates `coordinate`, and nullable `properties`. It also includes `featureId` when the layer supplies one. Returns `null` if nothing is hit.
+
+```typescript
+await map.addLayer({ id: &#39;pickable-places&#39;, type: &#39;point&#39;, data: places, pickable: true });
+const pixel = map.project([120.148, 30.249]);
+if (pixel) {
+  const dpr = window.devicePixelRatio || 1;
+  console.log(map.pick([pixel[0] * dpr, pixel[1] * dpr])?.properties);
+}
+```
+
+### Shared options
+
+`LayerConfig` is the union of the built-in layer configurations. Each config needs its own `id` and a `type`. See [Layer configuration](/documentation/layers/configuration/) for the complete options for each type.
+
+### `LayerDisplayOptions`
+
+`LayerDisplayOptions` controls stacking (`zIndex`) and the visible zoom range (`minVisibleZoom`, `maxVisibleZoom`). Rendering, masks, and picking use the same visible range. Tile options `minTileZoom` and `maxTileZoom` control tile selection.
+
+```typescript
+await map.updateLayer(&#39;sample-places&#39;, { zIndex: 10, minVisibleZoom: 6, maxVisibleZoom: 18 });
+```
+
+### `LayerSpec`
+
+`LayerSpec` describes JSON configuration with constants and field mappings. Runtime functions, callbacks, and `DataTable` use `LayerConfig`. Validate external JSON in your application before passing it to `addLayer`. See [serializable layers](/documentation/advanced/layer-spec/).
+
+```typescript
+import type { LayerSpec } from &#39;@antv/l7&#39;;
+
+const spec: LayerSpec = { id: &#39;saved-places&#39;, type: &#39;point&#39;, data: &#39;/places.geojson&#39; };
+const json = JSON.stringify(spec);
+```
+
+## Map methods for components
+
+The examples use `map` from the [quick start](/documentation/quickstart/). See [Component configuration](/documentation/components/configuration/) for each type’s options, defaults, and examples.
+
+| Method | Purpose |
+| --- | --- |
+| [`addComponent`](#addcomponent) | Adds a control, popup, or scale |
+| [`getComponent`](#getcomponent) | Looks up a component by ID |
+| [`updateComponent`](#updatecomponent) | Updates component configuration |
+| [`removeComponent`](#removecomponent) | Removes a component |
+
+### `addComponent`
+
+`map.addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise&lt;Control | Popup | Scale&gt;`
+
+Waits for initialization and returns `Promise&lt;Control | Popup | Scale&gt;`, narrowed by the config `type`. The Promise rejects for a duplicate ID.
+
+The supported `type` values are `control`, `popup`, and `scale`.
+
+```typescript
+const control = await map.addComponent({ id: &#39;navigation&#39;, type: &#39;control&#39; });
+```
+
+### `getComponent`
+
+`map.getComponent(id: string): Control | Popup | Scale | undefined`
+
+Looks up an instance by ID. Returns `undefined` before it is added or after it is removed. Read its configuration through `options`.
+
+```typescript
+console.log(map.getComponent(&#39;navigation&#39;)?.options);
+```
+
+### `updateComponent`
+
+`map.updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise&lt;Control | Popup | Scale&gt;`
+
+Shallow-merges the patch and resolves to the same instance. Each update type allows changes to its config fields except `id` and `type`. Match the patch to the target component type. The Promise rejects if the ID is missing.
+
+```typescript
+await map.updateComponent(&#39;navigation&#39;, { visible: false });
+```
+
+### `removeComponent`
+
+`map.removeComponent(id: string): boolean`
+
+Removes the component and cleans up its DOM and listeners. Returns `true` when the ID exists and `false` otherwise.
+
+```typescript
+const removed = map.removeComponent(&#39;navigation&#39;);
+```
+
+## WebMCP
+
+Use `@antv/l7/webmcp` to expose view, layer, and styling operations for the current map to a WebMCP-capable agent. See the [WebMCP guide](/documentation/advanced/webmcp/) to register tools, test them in Chrome, and connect an agent.
+
+## Export a map
+
+### `exportImage`
+
+`map.exportImage(): Promise&lt;Blob&gt;`
+
+Returns a PNG at device-pixel resolution, composited from the basemap canvas and visible layers. Export works with built-in views and basemaps that expose a readable canvas, such as MapLibre GL, Mapbox GL, and AMap. Wait for the basemap and tiles to load. Mapbox GL requires `preserveDrawingBuffer`. DOM controls and popups stay on the page. See the [PNG export example](/examples/map-export-png/).
+
+```typescript
+const png = await map.exportImage();
+console.log(png.type); // image/png
+```
+
+## Camera and coordinates
+
+First await `map.ready`. `project` and `unproject` use CSS pixels. [Picking](#pick) uses physical pixels.
+
+### `setProjection`
+
+`map.setProjection(projection: &#39;mercator&#39; | &#39;globe&#39;): void`
+
+Built-in `none` and `globe` views can switch between Web Mercator and a globe. L7 retains layers, cached tiles, and camera settings. When switching to Mercator, L7 clamps the center latitude to the valid Mercator range. `raster-tile` and `mvt` use the same XYZ URLs in both views. Polar coverage depends on the source tiles. External basemaps manage projection through their own SDKs.
+
+```typescript
+await map.ready;
+map.setProjection(&#39;globe&#39;);
+```
+
+### `flyTo`
+
+`map.flyTo(options: CameraFlightOptions): Promise&lt;boolean&gt;`
+
+Animates the camera in L7’s built-in geographic views. `CameraFlightOptions` accepts any `CameraState` field plus optional `projection` and `duration`. Set `projection` to transition between Globe and Mercator; `zoom` uses the destination projection’s scale. The promise resolves to `true` on arrival or `false` if a new flight, camera update, gesture, or disposal interrupts it. The default duration is 1800 ms. Use 0 to move immediately.
+
+```typescript
+await map.ready;
+await map.flyTo({ projection: &#39;mercator&#39;, longitude: 6.8694, latitude: 45.9237, zoom: 12 });
+```
+
+### `subscribeView`
+
+`map.subscribeView(listener: (view: MapViewState) =&gt; void): () =&gt; void`
+
+Subscribe after `await map.ready`. The listener receives the current view immediately and receives updates when the camera, projection, viewport size, or DPR changes. Calls to `map.project()` use the same view.
+
+`MapViewState` includes `camera`, `projection`, `width`, `height`, and `dpr`. Width and height are in CSS pixels. Call the returned function to unsubscribe.
+
+```typescript
+await map.ready;
+const unsubscribe = map.subscribeView(({ camera }) =&gt; {
+  console.log(camera.zoom);
+});
+map.setZoom(8);
+unsubscribe();
+```
+
+### `suspendGestures`
+
+`map.suspendGestures(): () =&gt; void`
+
+Call after `await map.ready` to pause built-in gestures in standalone maps. Each call returns a release function. Gestures resume once all releases have been called. You can call the same release function more than once. Camera methods remain available. Third-party basemap SDKs manage their own gestures.
+
+```typescript
+const release = map.suspendGestures();
+try {
+  await editGeometry();
+} finally {
+  release();
+}
+```
+
+For custom DOM overlays, add `data-l7-no-gesture` to keep input separate from built-in map gestures.
+
+### `getProjection`
+
+`map.getProjection(): &#39;mercator&#39; | &#39;globe&#39; | &#39;cartesian&#39;`
+
+Returns the projection L7 layers use. See the [globe and Mercator example](/examples/camera-globe-cities/).
+
+```typescript
+await map.ready;
+console.log(map.getProjection()); // &#39;mercator&#39; for the initial &#39;none&#39; view
+```
+
+### `getCamera`
+
+`map.getCamera(): CameraState`
+
+Reads `longitude`, `latitude`, `zoom`, `bearing` and `pitch`. Angles are in degrees. In a `cartesian` view, `longitude` and `latitude` represent X and Y.
+
+```typescript
+const camera = map.getCamera();
+```
+
+### `setCamera`
+
+`map.setCamera(patch: Partial&lt;CameraState&gt;): void`
+
+Updates the supplied fields. Use it to change several camera values together. Custom providers need `setCameraState` to accept writes.
+
+```typescript
+map.setCamera({ zoom: 13, pitch: 35 });
+```
+
+### `getCenter`
+
+`map.getCenter(): [number, number]`
+
+Returns the current `[longitude, latitude]`, or `[x, y]` in a `cartesian` view.
+
+```typescript
+const [longitude, latitude] = map.getCenter();
+```
+
+### `setCenter`
+
+`map.setCenter(center: [number, number]): void`
+
+Moves the center of the view. Use the same coordinate order as `getCenter`.
+
+```typescript
+map.setCenter([120.148, 30.249]);
+```
+
+### `getZoom`
+
+`map.getZoom(): number`
+
+Returns the L7 zoom level. See [basemap providers](/documentation/basemaps/configuration/) for SDK zoom conversions.
+
+```typescript
+const zoom = map.getZoom();
+```
+
+### `setZoom`
+
+`map.setZoom(zoom: number): void`
+
+Sets the L7 zoom level.
+
+```typescript
+map.setZoom(12);
+```
+
+### `getBearing`
+
+`map.getBearing(): number`
+
+Reads the bearing in degrees.
+
+```typescript
+const bearing = map.getBearing();
+```
+
+### `setBearing`
+
+`map.setBearing(bearing: number): void`
+
+Rotates the view by setting its bearing in degrees. Use 0 to reset the bearing.
+
+```typescript
+map.setBearing(30);
+```
+
+### `getPitch`
+
+`map.getPitch(): number`
+
+Reads the pitch in degrees.
+
+```typescript
+const pitch = map.getPitch();
+```
+
+### `setPitch`
+
+`map.setPitch(pitch: number): void`
+
+Sets the pitch in degrees. Use 0 for a top-down view.
+
+```typescript
+map.setPitch(45);
+```
+
+### `fitBounds`
+
+`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number }): void`
+
+Pass `[[west, south], [east, north]]` or `[x, y]` pairs in a `cartesian` view. `padding` applies to each side in CSS pixels and defaults to 0. The method recalculates center and zoom and resets bearing and pitch to 0.
+
+```typescript
+map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });
+```
+
+### `project`
+
+`map.project(coordinates: [number, number]): [number, number] | null`
+
+Converts map coordinates to CSS pixels relative to the container’s top-left corner. Returns `null` before the viewport is ready or for a point on the far side of the globe.
+
+```typescript
+const pixel = map.project([120.148, 30.249]);
+```
+
+### `unproject`
+
+`map.unproject(pixel: [number, number]): [number, number] | null`
+
+Converts container-relative CSS pixels to map coordinates. Returns `null` before the viewport is ready or if the pixel lies outside the globe.
+
+```typescript
+const coordinates = map.unproject([100, 100]);
+```</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#minimal-example">Minimal example</a><a href="#mapoptions">MapOptions</a><a href="#map-inputs" class="docs-toc-nested">map inputs</a><a href="#pointer-events" class="docs-toc-nested">Pointer events</a><a href="#api-overview">API overview</a><a href="#instance-lifecycle">Instance lifecycle</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#map-methods-for-layers">Map methods for layers</a><a href="#addlayer" class="docs-toc-nested">addLayer</a><a href="#getlayer" class="docs-toc-nested">getLayer</a><a href="#updatelayer" class="docs-toc-nested">updateLayer</a><a href="#setdata" class="docs-toc-nested">setData</a><a href="#hover-and-selection" class="docs-toc-nested">hover and selection</a><a href="#setfeaturestates" class="docs-toc-nested">setFeatureStates</a><a href="#removelayer" class="docs-toc-nested">removeLayer</a><a href="#pick" class="docs-toc-nested">pick</a><a href="#shared-options" class="docs-toc-nested">Shared options</a><a href="#layerdisplayoptions" class="docs-toc-nested">LayerDisplayOptions</a><a href="#layerspec" class="docs-toc-nested">LayerSpec</a><a href="#map-methods-for-components">Map methods for components</a><a href="#addcomponent" class="docs-toc-nested">addComponent</a><a href="#getcomponent" class="docs-toc-nested">getComponent</a><a href="#updatecomponent" class="docs-toc-nested">updateComponent</a><a href="#removecomponent" class="docs-toc-nested">removeComponent</a><a href="#webmcp">WebMCP</a><a href="#export-a-map">Export a map</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#camera-and-coordinates">Camera and coordinates</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#flyto" class="docs-toc-nested">flyTo</a><a href="#subscribeview" class="docs-toc-nested">subscribeView</a><a href="#suspendgestures" class="docs-toc-nested">suspendGestures</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

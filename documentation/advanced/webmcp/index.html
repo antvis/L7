@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>WebMCP · L7 3.0 Docs</title>
+  <meta name="description" content="WebMCP lets a compatible AI agent operate the map the user already has open. Say, “Color the roads in three speed bands,” and the agent can find the layer, read its field metadata, and apply a style to that same map.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/advanced/webmcp/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/advanced/webmcp/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/advanced/webmcp/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/advanced/webmcp/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="WebMCP · L7 3.0 Docs">
+  <meta property="og:description" content="WebMCP lets a compatible AI agent operate the map the user already has open. Say, “Color the roads in three speed bands,” and the agent can find the layer, read its field metadata, and apply a style to that same map.">
+  <meta property="og:url" content="https://l7.antv.vision/documentation/advanced/webmcp/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WebMCP · L7 3.0 Docs">
+  <meta name="twitter:description" content="WebMCP lets a compatible AI agent operate the map the user already has open. Say, “Color the roads in three speed bands,” and the agent can find the layer, read its field metadata, and apply a style to that same map.">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"WebMCP","item":"https://l7.antv.vision/documentation/advanced/webmcp/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/advanced/webmcp/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/" aria-current="page">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/" aria-current="page">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Advanced usage</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/advanced-webmcp.md">Edit page <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>WebMCP</h1>
+      <p class="docs-description">WebMCP lets a compatible AI agent operate the map the user already has open. Say, “Color the roads in three speed bands,” and the agent can find the layer, read its field metadata, and apply a style to that same map.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#connect-a-map">Connect a map</a><a href="#test-in-chrome">Test in Chrome</a><a href="#let-an-agent-use-the-map">Let an agent use the map</a><a href="#tools-and-permissions">Tools and permissions</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="connect-a-map"><a class="docs-heading-link" href="#connect-a-map">Connect a map</a></h2><p>The page registers tools with <code>@antv/l7/webmcp</code>. The browser lets an agent connected to that page discover and call those tools. Registration does not start an MCP server or add a chat box. The application decides which layers, fields, and operations to expose.</p>
+<p>Start with <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>, add a sample road, and register the tools:</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { registerWebMCP } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/webmcp'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'line'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: {</span></span>
+<span class="line"><span style="color:#24292E">    type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    features: [{</span></span>
+<span class="line"><span style="color:#24292E">      type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      properties: { speed: </span><span style="color:#005CC5">24</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">      geometry: { type: </span><span style="color:#032F62">'LineString'</span><span style="color:#24292E">, coordinates: [[</span><span style="color:#005CC5">120.14</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.26</span><span style="color:#24292E">], [</span><span style="color:#005CC5">120.17</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.27</span><span style="color:#24292E">]] },</span></span>
+<span class="line"><span style="color:#24292E">    }],</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">  stroke: </span><span style="color:#032F62">'#365973'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  strokeWidth: </span><span style="color:#005CC5">5</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">fitBounds</span><span style="color:#24292E">([[</span><span style="color:#005CC5">120.135</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.255</span><span style="color:#24292E">], [</span><span style="color:#005CC5">120.175</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.275</span><span style="color:#24292E">]], { padding: </span><span style="color:#005CC5">32</span><span style="color:#24292E"> });</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> dispose</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#6F42C1"> registerWebMCP</span><span style="color:#24292E">(map, {</span></span>
+<span class="line"><span style="color:#24292E">  layers: [{</span></span>
+<span class="line"><span style="color:#24292E">    id: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    type: </span><span style="color:#032F62">'line'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    label: </span><span style="color:#032F62">'Roads'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    editable: [</span><span style="color:#032F62">'visible'</span><span style="color:#24292E">, </span><span style="color:#032F62">'stroke'</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">    fields: [{ name: </span><span style="color:#032F62">'speed'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'number'</span><span style="color:#24292E">, unit: </span><span style="color:#032F62">'km/h'</span><span style="color:#24292E"> }],</span></span>
+<span class="line"><span style="color:#24292E">  }],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#6A737D">// When removing the map, call dispose() before map.destroy().</span></span></code></pre></div><p>This example permits visibility and stroke changes on <code>roads</code>, not changes to other layers or their data. <code>fields</code> describes the fields the application chooses to expose; it does not discover all fields in the source. When the browser does not provide <code>document.modelContext</code>, registration is a no-op and the map still works.</p>
+<h2 id="test-in-chrome"><a class="docs-heading-link" href="#test-in-chrome">Test in Chrome</a></h2><ol>
+<li>In a Chrome version with WebMCP testing support, enable <code>chrome://flags/#enable-webmcp-testing</code> and restart. Open the map on <code>localhost</code> or HTTPS.</li>
+<li>Open <strong>DevTools → Application → WebMCP</strong>. Run <code>list_layers</code> with <code>{}</code> and check that it lists <code>roads</code>.</li>
+<li>Select <code>set_layer_style</code> and run it with the JSON below. The sample road has a speed of 24 km/h, so it should turn red.</li>
+</ol>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>json</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">{</span></span>
+<span class="line"><span style="color:#005CC5">  "layerId"</span><span style="color:#24292E">: </span><span style="color:#032F62">"roads"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">  "property"</span><span style="color:#24292E">: </span><span style="color:#032F62">"stroke"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">  "value"</span><span style="color:#24292E">: {</span></span>
+<span class="line"><span style="color:#005CC5">    "field"</span><span style="color:#24292E">: </span><span style="color:#032F62">"speed"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">    "fallback"</span><span style="color:#24292E">: </span><span style="color:#032F62">"#999999"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">    "scale"</span><span style="color:#24292E">: { </span><span style="color:#005CC5">"type"</span><span style="color:#24292E">: </span><span style="color:#032F62">"threshold"</span><span style="color:#24292E">, </span><span style="color:#005CC5">"domain"</span><span style="color:#24292E">: [</span><span style="color:#005CC5">30</span><span style="color:#24292E">, </span><span style="color:#005CC5">50</span><span style="color:#24292E">], </span><span style="color:#005CC5">"range"</span><span style="color:#24292E">: [</span><span style="color:#032F62">"#bb393e"</span><span style="color:#24292E">, </span><span style="color:#032F62">"#b16b16"</span><span style="color:#24292E">, </span><span style="color:#032F62">"#167853"</span><span style="color:#24292E">] }</span></span>
+<span class="line"><span style="color:#24292E">  }</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><p>Entering JSON manually tests the tool itself. If no tools appear, check <code>document.modelContext</code> in the console and confirm that the page called <code>registerWebMCP</code> and did not already dispose of the tools. See <a href="https://developer.chrome.com/docs/devtools/agents/webmcp-debugging">Chrome&#39;s WebMCP debugging guide</a> for browser setup.</p>
+<h2 id="let-an-agent-use-the-map"><a class="docs-heading-link" href="#let-an-agent-use-the-map">Let an agent use the map</a></h2><p>Connect a WebMCP-capable browser assistant or development tool to the tab with the map. For development, follow the <a href="https://developer.chrome.com/docs/devtools/agents/webmcp-debugging">Chrome DevTools for agents guide</a>. Then try this request in the assistant:</p>
+<aside class="docs-callout"><span aria-hidden="true">i</span><div><p>Find the Roads layer and color it by average speed: red below 30 km/h, orange from 30 to below 50, and green at 50 or above. Leave the other layers unchanged.</p>
+</div></aside><p>The user does not pick a tool or enter JSON. The agent can call <code>list_layers</code>, <code>describe_data</code>, and <code>set_layer_style</code>, then check whether the map changed. A separate chat that is not connected to the map tab cannot discover its tools automatically.</p>
+<h2 id="tools-and-permissions"><a class="docs-heading-link" href="#tools-and-permissions">Tools and permissions</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Tools</th>
+<th>Availability</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Map</td>
+<td><code>get_view</code>, <code>set_view</code></td>
+<td>Read the view. <code>set_view</code> is registered only if the camera can be updated.</td>
+</tr>
+<tr>
+<td>Layers</td>
+<td><code>list_layers</code>, <code>set_layer_visibility</code>, <code>set_layer_style</code></td>
+<td>Limited to exposed layers and properties in <code>editable</code>. Styles accept literals and <a href="/documentation/layers/style/">field mappings</a>.</td>
+</tr>
+<tr>
+<td>Layers</td>
+<td><code>set_layer_filter</code></td>
+<td>The layer provides <code>setFilter</code>. <code>filter: null</code> clears only the WebMCP display filter.</td>
+</tr>
+<tr>
+<td>Data</td>
+<td><code>describe_data</code>, <code>query_data</code></td>
+<td>Describe application-supplied fields. A layer with <code>query</code> can return a limited set of authorized records without changing the map.</td>
+</tr>
+<tr>
+<td>Basemaps</td>
+<td><code>set_basemap_preset</code></td>
+<td>The application provides <code>basemap.presets</code> and <code>basemap.setPreset</code>.</td>
+</tr>
+<tr>
+<td>Spatial analysis</td>
+<td><code>run_spatial_analysis</code></td>
+<td>The application implements buffers or counts within areas through <code>runAnalysis</code>, for example using <a href="/documentation/analysis/">L7 spatial analysis</a>.</td>
+</tr>
+<tr>
+<td>Components</td>
+<td><code>show_popup</code></td>
+<td><code>popupId</code> points to an existing <a href="/documentation/components/configuration/#popup">Popup</a>. The tool accepts plain text.</td>
+</tr>
+</tbody></table>
+</div></article>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/advanced/layer-spec/"><span>Previous</span><strong>Serializable layer configurations</strong></a><a href="/documentation/migration/" class="docs-next"><span>Next</span><strong>Migrate from L7 2.x</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># WebMCP
+
+WebMCP lets a compatible AI agent operate the map the user already has open. Say, “Color the roads in three speed bands,” and the agent can find the layer, read its field metadata, and apply a style to that same map.
+
+## Connect a map
+
+The page registers tools with `@antv/l7/webmcp`. The browser lets an agent connected to that page discover and call those tools. Registration does not start an MCP server or add a chat box. The application decides which layers, fields, and operations to expose.
+
+Start with `map` from the [quick start](/documentation/quickstart/), add a sample road, and register the tools:
+
+```typescript
+import { registerWebMCP } from &#39;@antv/l7/webmcp&#39;;
+
+await map.addLayer({
+  id: &#39;roads&#39;,
+  type: &#39;line&#39;,
+  data: {
+    type: &#39;FeatureCollection&#39;,
+    features: [{
+      type: &#39;Feature&#39;,
+      properties: { speed: 24 },
+      geometry: { type: &#39;LineString&#39;, coordinates: [[120.14, 30.26], [120.17, 30.27]] },
+    }],
+  },
+  stroke: &#39;#365973&#39;,
+  strokeWidth: 5,
+});
+map.fitBounds([[120.135, 30.255], [120.175, 30.275]], { padding: 32 });
+
+const dispose = await registerWebMCP(map, {
+  layers: [{
+    id: &#39;roads&#39;,
+    type: &#39;line&#39;,
+    label: &#39;Roads&#39;,
+    editable: [&#39;visible&#39;, &#39;stroke&#39;],
+    fields: [{ name: &#39;speed&#39;, type: &#39;number&#39;, unit: &#39;km/h&#39; }],
+  }],
+});
+// When removing the map, call dispose() before map.destroy().
+```
+
+This example permits visibility and stroke changes on `roads`, not changes to other layers or their data. `fields` describes the fields the application chooses to expose; it does not discover all fields in the source. When the browser does not provide `document.modelContext`, registration is a no-op and the map still works.
+
+## Test in Chrome
+
+1. In a Chrome version with WebMCP testing support, enable `chrome://flags/#enable-webmcp-testing` and restart. Open the map on `localhost` or HTTPS.
+2. Open **DevTools → Application → WebMCP**. Run `list_layers` with `{}` and check that it lists `roads`.
+3. Select `set_layer_style` and run it with the JSON below. The sample road has a speed of 24 km/h, so it should turn red.
+
+```json
+{
+  &quot;layerId&quot;: &quot;roads&quot;,
+  &quot;property&quot;: &quot;stroke&quot;,
+  &quot;value&quot;: {
+    &quot;field&quot;: &quot;speed&quot;,
+    &quot;fallback&quot;: &quot;#999999&quot;,
+    &quot;scale&quot;: { &quot;type&quot;: &quot;threshold&quot;, &quot;domain&quot;: [30, 50], &quot;range&quot;: [&quot;#bb393e&quot;, &quot;#b16b16&quot;, &quot;#167853&quot;] }
+  }
+}
+```
+
+Entering JSON manually tests the tool itself. If no tools appear, check `document.modelContext` in the console and confirm that the page called `registerWebMCP` and did not already dispose of the tools. See [Chrome&#39;s WebMCP debugging guide](https://developer.chrome.com/docs/devtools/agents/webmcp-debugging) for browser setup.
+
+## Let an agent use the map
+
+Connect a WebMCP-capable browser assistant or development tool to the tab with the map. For development, follow the [Chrome DevTools for agents guide](https://developer.chrome.com/docs/devtools/agents/webmcp-debugging). Then try this request in the assistant:
+
+&gt; Find the Roads layer and color it by average speed: red below 30 km/h, orange from 30 to below 50, and green at 50 or above. Leave the other layers unchanged.
+
+The user does not pick a tool or enter JSON. The agent can call `list_layers`, `describe_data`, and `set_layer_style`, then check whether the map changed. A separate chat that is not connected to the map tab cannot discover its tools automatically.
+
+## Tools and permissions
+
+| Category | Tools | Availability |
+| --- | --- | --- |
+| Map | `get_view`, `set_view` | Read the view. `set_view` is registered only if the camera can be updated. |
+| Layers | `list_layers`, `set_layer_visibility`, `set_layer_style` | Limited to exposed layers and properties in `editable`. Styles accept literals and [field mappings](/documentation/layers/style/). |
+| Layers | `set_layer_filter` | The layer provides `setFilter`. `filter: null` clears only the WebMCP display filter. |
+| Data | `describe_data`, `query_data` | Describe application-supplied fields. A layer with `query` can return a limited set of authorized records without changing the map. |
+| Basemaps | `set_basemap_preset` | The application provides `basemap.presets` and `basemap.setPreset`. |
+| Spatial analysis | `run_spatial_analysis` | The application implements buffers or counts within areas through `runAnalysis`, for example using [L7 spatial analysis](/documentation/analysis/). |
+| Components | `show_popup` | `popupId` points to an existing [Popup](/documentation/components/configuration/#popup). The tool accepts plain text. |</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#connect-a-map">Connect a map</a><a href="#test-in-chrome">Test in Chrome</a><a href="#let-an-agent-use-the-map">Let an agent use the map</a><a href="#tools-and-permissions">Tools and permissions</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

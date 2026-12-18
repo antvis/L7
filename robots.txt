@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://l7.antv.antgroup.com/sitemap-index.xml
+Sitemap: https://l7.antv.vision/sitemap.xml

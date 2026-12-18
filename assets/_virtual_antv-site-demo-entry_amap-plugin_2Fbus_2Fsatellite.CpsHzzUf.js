@@ -1,1 +1,0 @@
-import{i as e,t}from"./src.Bfn4rceG.js";import{f as n,t as r}from"./src.4QXUPdKL.js";t(),r();var i=new e({id:`map`,map:new n({center:[105,30],zoom:2})});i.on(`loaded`,()=>{i.map.add(new window.AMap.TileLayer.Satellite)});

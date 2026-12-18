@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>Component configuration · L7 3.0 Docs</title>
+  <meta name="description" content="Configure zoom and reset controls, popups, and scale bars in L7 with map.addComponent. Look up positions, offsets, button actions, and units.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/components/configuration/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/components/configuration/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/components/configuration/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/components/configuration/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Component configuration · L7 3.0 Docs">
+  <meta property="og:description" content="Configure zoom and reset controls, popups, and scale bars in L7 with map.addComponent. Look up positions, offsets, button actions, and units.">
+  <meta property="og:url" content="https://l7.antv.vision/documentation/components/configuration/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Component configuration · L7 3.0 Docs">
+  <meta name="twitter:description" content="Configure zoom and reset controls, popups, and scale bars in L7 with map.addComponent. Look up positions, offsets, button actions, and units.">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"Component configuration","item":"https://l7.antv.vision/documentation/components/configuration/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/components/configuration/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/" aria-current="page">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/" aria-current="page">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Components</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/components-configuration.md">Edit page <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>Component configuration</h1>
+      <p class="docs-description">Configure zoom and reset controls, popups, and scale bars in L7 with <code>map.addComponent</code>. Look up positions, offsets, button actions, and units.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#control">control</a><a href="#popup">popup</a><a href="#scale">scale</a></nav>
+      </details>
+      <article class="docs-prose"><p>The examples use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>. See the <a href="/documentation/components/">component overview</a> to choose a component.</p>
+<h2 id="control"><a class="docs-heading-link" href="#control"><code>control</code></a></h2><p>Place zoom, reset, and custom buttons above the map.</p>
+<p><strong>Minimal example</strong></p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'zoom-buttons'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'control'</span><span style="color:#24292E">, buttons: [</span><span style="color:#032F62">'zoom-in'</span><span style="color:#24292E">, </span><span style="color:#032F62">'zoom-out'</span><span style="color:#24292E">] });</span></span></code></pre></div><p><strong>Configuration</strong> · <code>ControlConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>Required and unique among components on the map.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>&#39;control&#39;</code></td>
+<td>-</td>
+<td>Required. Selects map controls.</td>
+</tr>
+<tr>
+<td><code>position</code></td>
+<td><code>ControlPosition</code></td>
+<td><code>top-right</code></td>
+<td>Dock at <code>top-left</code>, <code>top</code>, <code>top-right</code>, <code>bottom-left</code>, <code>bottom</code>, <code>bottom-right</code>, <code>left-top</code>, <code>left</code>, <code>left-bottom</code>, <code>right-top</code>, <code>right</code>, <code>right-bottom</code>. Positions starting with <code>left</code> or <code>right</code> are vertical; the others are horizontal.</td>
+</tr>
+<tr>
+<td><code>buttons</code></td>
+<td><code>ControlButtonGroup | readonly ControlButtonGroup[]</code></td>
+<td><code>[&#39;zoom-in&#39;, &#39;zoom-out&#39;]</code></td>
+<td>Pass a single button array or nested arrays for groups. Accepts <code>zoom-in</code>, <code>zoom-out</code>, <code>reset-view</code>, and custom buttons. Zoom buttons change zoom by one level. <code>reset-view</code> restores the initial camera. Built-ins are disabled when the camera is read-only.</td>
+</tr>
+<tr>
+<td><code>visible</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Whether to display the component.</td>
+</tr>
+<tr>
+<td><code>offsetX</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>Horizontal offset in CSS pixels from the docked position, positive to the right.</td>
+</tr>
+<tr>
+<td><code>offsetY</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>Vertical offset in CSS pixels from the docked position, positive downward.</td>
+</tr>
+</tbody></table>
+</div><p>A custom button object (<code>CustomControlButton</code>) takes an <code>id</code>, accessible <code>label</code>, <code>icon</code>, and <code>onClick({ map, event })</code>. The <code>icon</code> can be text or an <code>HTMLElement</code>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'custom-control'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'control'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  buttons: [{ id: </span><span style="color:#032F62">'home'</span><span style="color:#24292E">, label: </span><span style="color:#032F62">'West Lake'</span><span style="color:#24292E">, icon: </span><span style="color:#032F62">'⌂'</span><span style="color:#24292E">, </span><span style="color:#6F42C1">onClick</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">map</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">setCenter</span><span style="color:#24292E">([</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">]) }],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><a href="/examples/control-reset/">Open the example</a>.</p>
+<h2 id="popup"><a class="docs-heading-link" href="#popup"><code>popup</code></a></h2><p>Anchor plain text or a DOM element to a map coordinate.</p>
+<p><strong>Minimal example</strong></p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'place-popup'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'popup'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  coordinates: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">  content: </span><span style="color:#032F62">'West Lake'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><strong>Configuration</strong> · <code>PopupConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>Required and unique among components on the map.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>&#39;popup&#39;</code></td>
+<td>-</td>
+<td>Required. Selects a popup.</td>
+</tr>
+<tr>
+<td><code>coordinates</code></td>
+<td><code>[number, number]</code></td>
+<td>-</td>
+<td>Required. <code>[longitude, latitude]</code> or <code>[x, y]</code> in a planar view.</td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td><code>string | HTMLElement</code></td>
+<td>-</td>
+<td>Required. Plain text or an existing DOM element.</td>
+</tr>
+<tr>
+<td><code>closeButton</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Show a close button. Clicking it sets <code>visible</code> to <code>false</code>.</td>
+</tr>
+<tr>
+<td><code>interactive</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Whether the popup receives pointer events.</td>
+</tr>
+<tr>
+<td><code>visible</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Whether to display the component.</td>
+</tr>
+<tr>
+<td><code>offsetX</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>Horizontal offset in CSS pixels from the popup anchor, positive to the right.</td>
+</tr>
+<tr>
+<td><code>offsetY</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>Vertical offset in CSS pixels from the popup anchor, positive downward.</td>
+</tr>
+</tbody></table>
+</div><p>The popup follows its map <code>coordinates</code>. The close button hides it and keeps its ID and configuration. Show it again with <code>await map.updateComponent(&#39;place-popup&#39;, { visible: true })</code>. Strings display as plain text. Pass an <code>HTMLElement</code> for images, links, or buttons. See <a href="/documentation/advanced/picking/">picking</a> to open a popup on layer clicks.</p>
+<p><a href="/examples/popup-landmark/">Open the example</a>.</p>
+<h2 id="scale"><a class="docs-heading-link" href="#scale"><code>scale</code></a></h2><p>Show the distance represented by a segment at the current camera position.</p>
+<p><strong>Minimal example</strong></p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'distance'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'scale'</span><span style="color:#24292E">, unit: </span><span style="color:#032F62">'metric'</span><span style="color:#24292E"> });</span></span></code></pre></div><p><strong>Configuration</strong> · <code>ScaleConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>Required and unique among components on the map.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>&#39;scale&#39;</code></td>
+<td>-</td>
+<td>Required. Selects a scale bar.</td>
+</tr>
+<tr>
+<td><code>position</code></td>
+<td><code>ControlPosition</code></td>
+<td><code>bottom-left</code></td>
+<td>Dock at <code>top-left</code>, <code>top</code>, <code>top-right</code>, <code>bottom-left</code>, <code>bottom</code>, <code>bottom-right</code>, <code>left-top</code>, <code>left</code>, <code>left-bottom</code>, <code>right-top</code>, <code>right</code>, <code>right-bottom</code>. Positions starting with <code>left</code> or <code>right</code> are vertical; the others are horizontal.</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td><code>ScaleUnit</code></td>
+<td><code>metric</code></td>
+<td><code>metric</code> shows meters or kilometers; <code>imperial</code> shows feet or miles.</td>
+</tr>
+<tr>
+<td><code>maxWidth</code></td>
+<td><code>number</code></td>
+<td><code>100</code></td>
+<td>Maximum length in CSS pixels. Limits height in a vertical layout.</td>
+</tr>
+<tr>
+<td><code>visible</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Whether to display the component.</td>
+</tr>
+<tr>
+<td><code>offsetX</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>Horizontal offset in CSS pixels from the docked position, positive to the right.</td>
+</tr>
+<tr>
+<td><code>offsetY</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>Vertical offset in CSS pixels from the docked position, positive downward.</td>
+</tr>
+</tbody></table>
+</div><p>The scale bar updates with the camera. In a <a href="/documentation/basemaps/configuration/#cartesian-view">Cartesian view</a>, set <code>metersPerUnit</code> to show it.</p>
+<p><a href="/examples/scale-metric/">Open the example</a>.</p>
+</article>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/components/"><span>Previous</span><strong>Component overview</strong></a><a href="/documentation/advanced/picking/" class="docs-next"><span>Next</span><strong>Picking and layer interaction</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Component configuration
+
+Configure zoom and reset controls, popups, and scale bars in L7 with `map.addComponent`. Look up positions, offsets, button actions, and units.
+
+The examples use `map` from the [quick start](/documentation/quickstart/). See the [component overview](/documentation/components/) to choose a component.
+
+## `control`
+
+Place zoom, reset, and custom buttons above the map.
+
+**Minimal example**
+
+```typescript
+await map.addComponent({ id: &#39;zoom-buttons&#39;, type: &#39;control&#39;, buttons: [&#39;zoom-in&#39;, &#39;zoom-out&#39;] });
+```
+
+**Configuration** · `ControlConfig`
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `id` | `string` | - | Required and unique among components on the map. |
+| `type` | `&#39;control&#39;` | - | Required. Selects map controls. |
+| `position` | `ControlPosition` | `top-right` | Dock at `top-left`, `top`, `top-right`, `bottom-left`, `bottom`, `bottom-right`, `left-top`, `left`, `left-bottom`, `right-top`, `right`, `right-bottom`. Positions starting with `left` or `right` are vertical; the others are horizontal. |
+| `buttons` | `ControlButtonGroup \| readonly ControlButtonGroup[]` | `[&#39;zoom-in&#39;, &#39;zoom-out&#39;]` | Pass a single button array or nested arrays for groups. Accepts `zoom-in`, `zoom-out`, `reset-view`, and custom buttons. Zoom buttons change zoom by one level. `reset-view` restores the initial camera. Built-ins are disabled when the camera is read-only. |
+| `visible` | `boolean` | `true` | Whether to display the component. |
+| `offsetX` | `number` | `0` | Horizontal offset in CSS pixels from the docked position, positive to the right. |
+| `offsetY` | `number` | `0` | Vertical offset in CSS pixels from the docked position, positive downward. |
+
+A custom button object (`CustomControlButton`) takes an `id`, accessible `label`, `icon`, and `onClick({ map, event })`. The `icon` can be text or an `HTMLElement`.
+
+```typescript
+await map.addComponent({
+  id: &#39;custom-control&#39;,
+  type: &#39;control&#39;,
+  buttons: [{ id: &#39;home&#39;, label: &#39;West Lake&#39;, icon: &#39;⌂&#39;, onClick: ({ map }) =&gt; map.setCenter([120.148, 30.249]) }],
+});
+```
+
+[Open the example](/examples/control-reset/).
+
+## `popup`
+
+Anchor plain text or a DOM element to a map coordinate.
+
+**Minimal example**
+
+```typescript
+await map.addComponent({
+  id: &#39;place-popup&#39;,
+  type: &#39;popup&#39;,
+  coordinates: [120.148, 30.249],
+  content: &#39;West Lake&#39;,
+});
+```
+
+**Configuration** · `PopupConfig`
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `id` | `string` | - | Required and unique among components on the map. |
+| `type` | `&#39;popup&#39;` | - | Required. Selects a popup. |
+| `coordinates` | `[number, number]` | - | Required. `[longitude, latitude]` or `[x, y]` in a planar view. |
+| `content` | `string \| HTMLElement` | - | Required. Plain text or an existing DOM element. |
+| `closeButton` | `boolean` | `true` | Show a close button. Clicking it sets `visible` to `false`. |
+| `interactive` | `boolean` | `true` | Whether the popup receives pointer events. |
+| `visible` | `boolean` | `true` | Whether to display the component. |
+| `offsetX` | `number` | `0` | Horizontal offset in CSS pixels from the popup anchor, positive to the right. |
+| `offsetY` | `number` | `0` | Vertical offset in CSS pixels from the popup anchor, positive downward. |
+
+The popup follows its map `coordinates`. The close button hides it and keeps its ID and configuration. Show it again with `await map.updateComponent(&#39;place-popup&#39;, { visible: true })`. Strings display as plain text. Pass an `HTMLElement` for images, links, or buttons. See [picking](/documentation/advanced/picking/) to open a popup on layer clicks.
+
+[Open the example](/examples/popup-landmark/).
+
+## `scale`
+
+Show the distance represented by a segment at the current camera position.
+
+**Minimal example**
+
+```typescript
+await map.addComponent({ id: &#39;distance&#39;, type: &#39;scale&#39;, unit: &#39;metric&#39; });
+```
+
+**Configuration** · `ScaleConfig`
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `id` | `string` | - | Required and unique among components on the map. |
+| `type` | `&#39;scale&#39;` | - | Required. Selects a scale bar. |
+| `position` | `ControlPosition` | `bottom-left` | Dock at `top-left`, `top`, `top-right`, `bottom-left`, `bottom`, `bottom-right`, `left-top`, `left`, `left-bottom`, `right-top`, `right`, `right-bottom`. Positions starting with `left` or `right` are vertical; the others are horizontal. |
+| `unit` | `ScaleUnit` | `metric` | `metric` shows meters or kilometers; `imperial` shows feet or miles. |
+| `maxWidth` | `number` | `100` | Maximum length in CSS pixels. Limits height in a vertical layout. |
+| `visible` | `boolean` | `true` | Whether to display the component. |
+| `offsetX` | `number` | `0` | Horizontal offset in CSS pixels from the docked position, positive to the right. |
+| `offsetY` | `number` | `0` | Vertical offset in CSS pixels from the docked position, positive downward. |
+
+The scale bar updates with the camera. In a [Cartesian view](/documentation/basemaps/configuration/#cartesian-view), set `metersPerUnit` to show it.
+
+[Open the example](/examples/scale-metric/).</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#control">control</a><a href="#popup">popup</a><a href="#scale">scale</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

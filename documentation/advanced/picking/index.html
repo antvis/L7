@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>Picking and layer interaction · L7 3.0 Docs</title>
+  <meta name="description" content="Picking finds the feature under a position on the screen. Pickable layers can pass hit information to your app through onClick and onHover.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/advanced/picking/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/advanced/picking/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/advanced/picking/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/advanced/picking/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Picking and layer interaction · L7 3.0 Docs">
+  <meta property="og:description" content="Picking finds the feature under a position on the screen. Pickable layers can pass hit information to your app through onClick and onHover.">
+  <meta property="og:url" content="https://l7.antv.vision/documentation/advanced/picking/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Picking and layer interaction · L7 3.0 Docs">
+  <meta name="twitter:description" content="Picking finds the feature under a position on the screen. Pickable layers can pass hit information to your app through onClick and onHover.">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"Picking and layer interaction","item":"https://l7.antv.vision/documentation/advanced/picking/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/advanced/picking/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/" aria-current="page">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/" aria-current="page">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Advanced usage</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/advanced-picking.md">Edit page <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>Picking and layer interaction</h1>
+      <p class="docs-description">Picking finds the feature under a position on the screen. Pickable layers can pass hit information to your app through <code>onClick</code> and <code>onHover</code>.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#enable-hover-tooltips-and-selection">Enable hover tooltips and selection</a><a href="#show-a-place-name-on-click">Show a place name on click</a><a href="#read-the-hit">Read the hit</a><a href="#pick-manually">Pick manually</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="enable-hover-tooltips-and-selection"><a class="docs-heading-link" href="#enable-hover-tooltips-and-selection">Enable hover tooltips and selection</a></h2><p>Use <code>tooltip</code> on the map for plain-text hover hints. Set <code>pickable: true</code> on the layer and configure <code>hover</code> or <code>selection</code> for highlighting. The tooltip and the two highlight styles are independent.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  tooltip</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">layer</span><span style="color:#24292E">, </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> layer.id </span><span style="color:#D73A49">===</span><span style="color:#032F62"> 'districts'</span><span style="color:#D73A49"> ?</span><span style="color:#6F42C1"> String</span><span style="color:#24292E">(properties?.name </span><span style="color:#D73A49">??</span><span style="color:#032F62"> ''</span><span style="color:#24292E">) </span><span style="color:#D73A49">:</span><span style="color:#005CC5"> null</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'districts'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'polygon'</span><span style="color:#24292E">, data: districts, pickable: </span><span style="color:#005CC5">true</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  hover: { fill: </span><span style="color:#032F62">'#f6d5a5'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  selection: { fill: </span><span style="color:#032F62">'#ffb347'</span><span style="color:#24292E">, stroke: </span><span style="color:#032F62">'#994a12'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>Moving off a feature hides its tooltip and hover highlight. Clicking the selected feature again or clicking empty space clears the selection; clicking another layer clears the previous layer&#39;s selection. Point, line, arc and polygon layers keep the selection through <code>setData()</code> or <code>updateLayer()</code> when the selected feature has the same explicit ID, the layer is still pickable, and <code>selection</code> remains configured. Hover is recalculated when the camera or projection changes, even when the mouse stays still.</p>
+<h2 id="show-a-place-name-on-click"><a class="docs-heading-link" href="#show-a-place-name-on-click">Show a place name on click</a></h2><p>This example reuses <code>points</code> from <a href="/documentation/data/geojson/">converting rows to GeoJSON</a>. Add a hidden popup first, then update that same popup on each hit.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'details'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'popup'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  coordinates: [</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">  content: </span><span style="color:#032F62">''</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  visible: </span><span style="color:#005CC5">false</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  offsetY: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">10</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'clickable-places'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: points,</span></span>
+<span class="line"><span style="color:#24292E">  radius: </span><span style="color:#005CC5">9</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  onClick</span><span style="color:#24292E">: ({ </span><span style="color:#E36209">featureIndex</span><span style="color:#24292E">, </span><span style="color:#E36209">properties</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">    const</span><span style="color:#005CC5"> coordinates</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> points.features[featureIndex].geometry.coordinates;</span></span>
+<span class="line"><span style="color:#D73A49">    void</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'details'</span><span style="color:#24292E">, {</span></span>
+<span class="line"><span style="color:#24292E">      coordinates,</span></span>
+<span class="line"><span style="color:#24292E">      content: </span><span style="color:#6F42C1">String</span><span style="color:#24292E">(properties?.name </span><span style="color:#D73A49">??</span><span style="color:#032F62"> 'Unnamed place'</span><span style="color:#24292E">),</span></span>
+<span class="line"><span style="color:#24292E">      visible: </span><span style="color:#005CC5">true</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    }).</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">(console.error);</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>On layers that support picking, supplying <code>onClick</code> or <code>onHover</code> enables picking by default. Use <code>pickable: false</code> to disable it explicitly. <code>onHover</code> gets a <code>PickInfo</code> when a new feature is entered and <code>null</code> when the previous feature is left. Use it to update a tooltip or a selected row.</p>
+<h2 id="read-the-hit"><a class="docs-heading-link" href="#read-the-hit">Read the hit</a></h2><p><code>PickInfo</code> includes <code>layer</code>, <code>featureIndex</code>, physical pixel coordinates <code>x</code> and <code>y</code>, CSS-pixel coordinates <code>pixel</code>, map coordinates <code>coordinate</code>, and nullable <code>properties</code>. A pointer outside the globe has a null <code>coordinate</code>. For the point layer above, <code>featureIndex</code> identifies the original point. Clusters, grids, hexagons, and MVT use indexes in their own rendered data. Read their application attributes from <code>properties</code>.</p>
+<p>L7 searches from the top of the stack down. Higher <code>zIndex</code> values come first. Ties favor the layer added later. The search skips invisible, non-pickable, or masked features. The map-level <code>onClick</code> callback receives <code>pickInfo: null</code> on empty space. Use <code>onPointerMove</code> for custom pointer handling, including movement within the same feature. Try <a href="/examples/pick-airport-click/">clicking an airport to inspect its attributes</a>.</p>
+<p>The trips layer picks the most recently rendered trail. When picking is enabled for <code>model</code>, a hit tests the mesh bounds and returns <code>featureIndex: 0</code>. For <code>point-cloud</code>, picking returns the original input index of a rendered point.</p>
+<h2 id="pick-manually"><a class="docs-heading-link" href="#pick-manually">Pick manually</a></h2><p>Set <code>pickable: true</code> when adding the layer to pick without callbacks. <code>map.project()</code> returns CSS pixels, so multiply by the device pixel ratio before passing the coordinates to <code>map.pick()</code>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> pixel</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">project</span><span style="color:#24292E">([</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">]);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">if</span><span style="color:#24292E"> (pixel) {</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> dpr</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> window.devicePixelRatio </span><span style="color:#D73A49">||</span><span style="color:#005CC5"> 1</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> info</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">pick</span><span style="color:#24292E">([pixel[</span><span style="color:#005CC5">0</span><span style="color:#24292E">] </span><span style="color:#D73A49">*</span><span style="color:#24292E"> dpr, pixel[</span><span style="color:#005CC5">1</span><span style="color:#24292E">] </span><span style="color:#D73A49">*</span><span style="color:#24292E"> dpr]);</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(info?.properties);</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><p>See <a href="/documentation/map/#project">coordinate conversion</a> for pixel conventions and <a href="/documentation/components/configuration/#popup">popup configuration</a> for popup updates.</p>
+</article>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/components/configuration/"><span>Previous</span><strong>Component configuration</strong></a><a href="/documentation/advanced/layer-spec/" class="docs-next"><span>Next</span><strong>Serializable layer configurations</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Picking and layer interaction
+
+Picking finds the feature under a position on the screen. Pickable layers can pass hit information to your app through `onClick` and `onHover`.
+
+## Enable hover tooltips and selection
+
+Use `tooltip` on the map for plain-text hover hints. Set `pickable: true` on the layer and configure `hover` or `selection` for highlighting. The tooltip and the two highlight styles are independent.
+
+```javascript
+const map = new Map({
+  container: &#39;map&#39;,
+  tooltip: ({ layer, properties }) =&gt; layer.id === &#39;districts&#39; ? String(properties?.name ?? &#39;&#39;) : null,
+});
+
+await map.addLayer({
+  id: &#39;districts&#39;, type: &#39;polygon&#39;, data: districts, pickable: true,
+  hover: { fill: &#39;#f6d5a5&#39; },
+  selection: { fill: &#39;#ffb347&#39;, stroke: &#39;#994a12&#39; },
+});
+```
+
+Moving off a feature hides its tooltip and hover highlight. Clicking the selected feature again or clicking empty space clears the selection; clicking another layer clears the previous layer&#39;s selection. Point, line, arc and polygon layers keep the selection through `setData()` or `updateLayer()` when the selected feature has the same explicit ID, the layer is still pickable, and `selection` remains configured. Hover is recalculated when the camera or projection changes, even when the mouse stays still.
+
+## Show a place name on click
+
+This example reuses `points` from [converting rows to GeoJSON](/documentation/data/geojson/). Add a hidden popup first, then update that same popup on each hit.
+
+```javascript
+await map.addComponent({
+  id: &#39;details&#39;,
+  type: &#39;popup&#39;,
+  coordinates: [0, 0],
+  content: &#39;&#39;,
+  visible: false,
+  offsetY: -10,
+});
+
+await map.addLayer({
+  id: &#39;clickable-places&#39;,
+  type: &#39;point&#39;,
+  data: points,
+  radius: 9,
+  fill: &#39;#1677ff&#39;,
+  onClick: ({ featureIndex, properties }) =&gt; {
+    const coordinates = points.features[featureIndex].geometry.coordinates;
+    void map.updateComponent(&#39;details&#39;, {
+      coordinates,
+      content: String(properties?.name ?? &#39;Unnamed place&#39;),
+      visible: true,
+    }).catch(console.error);
+  },
+});
+```
+
+On layers that support picking, supplying `onClick` or `onHover` enables picking by default. Use `pickable: false` to disable it explicitly. `onHover` gets a `PickInfo` when a new feature is entered and `null` when the previous feature is left. Use it to update a tooltip or a selected row.
+
+## Read the hit
+
+`PickInfo` includes `layer`, `featureIndex`, physical pixel coordinates `x` and `y`, CSS-pixel coordinates `pixel`, map coordinates `coordinate`, and nullable `properties`. A pointer outside the globe has a null `coordinate`. For the point layer above, `featureIndex` identifies the original point. Clusters, grids, hexagons, and MVT use indexes in their own rendered data. Read their application attributes from `properties`.
+
+L7 searches from the top of the stack down. Higher `zIndex` values come first. Ties favor the layer added later. The search skips invisible, non-pickable, or masked features. The map-level `onClick` callback receives `pickInfo: null` on empty space. Use `onPointerMove` for custom pointer handling, including movement within the same feature. Try [clicking an airport to inspect its attributes](/examples/pick-airport-click/).
+
+The trips layer picks the most recently rendered trail. When picking is enabled for `model`, a hit tests the mesh bounds and returns `featureIndex: 0`. For `point-cloud`, picking returns the original input index of a rendered point.
+
+## Pick manually
+
+Set `pickable: true` when adding the layer to pick without callbacks. `map.project()` returns CSS pixels, so multiply by the device pixel ratio before passing the coordinates to `map.pick()`.
+
+```javascript
+await map.ready;
+const pixel = map.project([120.148, 30.249]);
+
+if (pixel) {
+  const dpr = window.devicePixelRatio || 1;
+  const info = map.pick([pixel[0] * dpr, pixel[1] * dpr]);
+  console.log(info?.properties);
+}
+```
+
+See [coordinate conversion](/documentation/map/#project) for pixel conventions and [popup configuration](/documentation/components/configuration/#popup) for popup updates.</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#enable-hover-tooltips-and-selection">Enable hover tooltips and selection</a><a href="#show-a-place-name-on-click">Show a place name on click</a><a href="#read-the-hit">Read the hit</a><a href="#pick-manually">Pick manually</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

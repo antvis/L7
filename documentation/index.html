@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>Introduction to L7 · L7 3.0 Docs</title>
+  <meta name="description" content="L7 is AntV’s geospatial visualization engine for the web. Use it to plot places, routes, and regions in the browser, or overlay satellite imagery, terrain, and 3D data.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Introduction to L7 · L7 3.0 Docs">
+  <meta property="og:description" content="L7 is AntV’s geospatial visualization engine for the web. Use it to plot places, routes, and regions in the browser, or overlay satellite imagery, terrain, and 3D data.">
+  <meta property="og:url" content="https://l7.antv.vision/documentation/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Introduction to L7 · L7 3.0 Docs">
+  <meta name="twitter:description" content="L7 is AntV’s geospatial visualization engine for the web. Use it to plot places, routes, and regions in the browser, or overlay satellite imagery, terrain, and 3D data.">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/" aria-current="page">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/" aria-current="page">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Getting started</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/overview.md">Edit page <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>Introduction to L7</h1>
+      <p class="docs-description">L7 is AntV’s geospatial visualization engine for the web. Use it to plot places, routes, and regions in the browser, or overlay satellite imagery, terrain, and 3D data.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#architecture">Architecture</a><a href="#what-goes-into-an-l7-map">What goes into an L7 map</a><a href="#version">version</a></nav>
+      </details>
+      <article class="docs-prose docs-overview"><ul>
+<li><a href="/documentation/quickstart/"><strong>Quick start</strong> Create a map and draw your first point layer.</a></li>
+<li><a href="/documentation/map/"><strong>Map</strong> Configure the map and control its camera.</a></li>
+<li><a href="/documentation/basemaps/"><strong>Connect a basemap</strong> Overlay data on MapLibre, AMap, Tianditu, Baidu, Tencent, or Google Maps.</a></li>
+<li><a href="/documentation/data/geojson/"><strong>Prepare data</strong> Convert longitude and latitude columns to GeoJSON.</a></li>
+<li><a href="/documentation/analysis/"><strong>Analyze spatial data</strong> Measure, clip, and summarize GeoJSON before rendering it.</a></li>
+<li><a href="/documentation/layers/"><strong>Choose a layer</strong> Find the layer types and the formats they accept.</a></li>
+</ul>
+<h2 id="architecture"><a class="docs-heading-link" href="#architecture">Architecture</a></h2><p>Your application uses <code>Map</code> to bring together layers, data, and map components. L7 renders with luma.gl and can synchronize its camera with an optional third-party basemap.</p>
+<figure class="docs-architecture"><svg viewBox="0 0 1000 600" role="img" aria-label="L7 3.0 Geospatial visualization engine" font-family="var(--font-body)">
+    <rect x="160" y="16" width="680" height="76" rx="8" fill="var(--surface-raised)" stroke="var(--border)" stroke-width="1" />
+    <text x="180" y="44" fill="var(--text)" font-size="14" font-weight="550">Your application</text>
+    <text x="500" y="72" text-anchor="middle" fill="var(--muted)" font-size="12.5">React · Vue · AI assistants (Agent Skill · MCP)</text>
+    <path d="M 480 92 V 130 M 476 125 L 480 130 L 484 125" fill="none" stroke="var(--muted)" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="494" y="116" fill="var(--muted)" font-size="12">Create a map and add layers</text>
+    <rect x="80" y="134" width="840" height="204" rx="8" fill="var(--architecture-tint, rgba(198, 221, 213, 0.06))" stroke="#4d8a76" />
+    <text x="104" y="172" fill="var(--text)" font-size="18" font-weight="550">L7 3.0</text>
+    <text x="188" y="172" fill="var(--muted)" font-size="12.5">Geospatial visualization engine</text>
+    <g>
+    <rect x="100" y="192" width="152" height="118" rx="8" fill="var(--background)" stroke="var(--border)" stroke-width="1" />
+    <svg x="168" y="204" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--architecture-icon, #77b09d)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
+    <text x="176" y="240" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="550">Map</text>
+    <text x="176" y="261" text-anchor="middle" fill="var(--muted)" font-size="12">Views and camera</text>
+    <path d="M 116 272 H 236" stroke="var(--border)" stroke-width="0.75" />
+    <text x="176" y="293" text-anchor="middle" fill="var(--muted)" font-size="12">Mercator · XY · Globe</text>
+  </g>
+    <g>
+    <rect x="262" y="192" width="152" height="118" rx="8" fill="var(--background)" stroke="var(--border)" stroke-width="1" />
+    <svg x="330" y="204" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--architecture-icon, #77b09d)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>
+    <text x="338" y="240" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="550">Data</text>
+    <text x="338" y="261" text-anchor="middle" fill="var(--muted)" font-size="12">Files, tiles and tables</text>
+    <path d="M 278 272 H 398" stroke="var(--border)" stroke-width="0.75" />
+    <text x="338" y="293" text-anchor="middle" fill="var(--muted)" font-size="12">GeoJSON · MVT · COG</text>
+  </g>
+    <g>
+    <rect x="424" y="192" width="152" height="118" rx="8" fill="var(--background)" stroke="var(--border)" stroke-width="1" />
+    <svg x="492" y="204" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--architecture-icon, #77b09d)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
+    <text x="500" y="240" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="550">Layers</text>
+    <text x="500" y="261" text-anchor="middle" fill="var(--muted)" font-size="12">Vector, raster and 3D</text>
+    <path d="M 440 272 H 560" stroke="var(--border)" stroke-width="0.75" />
+    <text x="500" y="293" text-anchor="middle" fill="var(--muted)" font-size="12">Point · Trips · Terrain</text>
+  </g>
+    <g>
+    <rect x="586" y="192" width="152" height="118" rx="8" fill="var(--background)" stroke="var(--border)" stroke-width="1" />
+    <svg x="654" y="204" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--architecture-icon, #77b09d)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/></svg>
+    <text x="662" y="240" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="550">Analysis</text>
+    <text x="662" y="261" text-anchor="middle" fill="var(--muted)" font-size="12">Spatial operations</text>
+    <path d="M 602 272 H 722" stroke="var(--border)" stroke-width="0.75" />
+    <text x="662" y="293" text-anchor="middle" fill="var(--muted)" font-size="12">Buffer · Clip · Spatial join</text>
+  </g>
+    <g>
+    <rect x="748" y="192" width="152" height="118" rx="8" fill="var(--background)" stroke="var(--border)" stroke-width="1" />
+    <svg x="816" y="204" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--architecture-icon, #77b09d)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-9l-4 4v-4H4V5Z"/><path d="M8 9h8m-8 3h5"/></svg>
+    <text x="824" y="240" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="550">Components</text>
+    <text x="824" y="261" text-anchor="middle" fill="var(--muted)" font-size="12">Map UI and controls</text>
+    <path d="M 764 272 H 884" stroke="var(--border)" stroke-width="0.75" />
+    <text x="824" y="293" text-anchor="middle" fill="var(--muted)" font-size="12">Control · Popup · Scale</text>
+  </g>
+    <path d="M 480 338 V 376 M 476 371 L 480 376 L 484 371" fill="none" stroke="var(--muted)" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="494" y="362" fill="var(--muted)" font-size="12">WebGL 2 rendering</text>
+    <rect x="160" y="380" width="680" height="64" rx="8" fill="var(--surface-raised)" stroke="var(--border)" stroke-width="1" />
+    <text x="180" y="418" fill="var(--text)" font-size="14" font-weight="550">luma.gl</text>
+    <text x="256" y="418" fill="var(--muted)" font-size="12.5">GPU rendering engine</text>
+    <rect x="160" y="496" width="680" height="76" rx="8" fill="none" stroke="var(--border)" stroke-dasharray="4 4" />
+    <text x="180" y="524" fill="var(--text)" font-size="14" font-weight="550">Basemap SDKs (optional)</text>
+    <text x="500" y="552" text-anchor="middle" fill="var(--muted)" font-size="12.5">MapLibre · Mapbox · AMap · Tianditu · Baidu · Tencent · Google</text>
+    <g fill="none" stroke="var(--muted)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 920 236 H 952 V 534 H 846" stroke-dasharray="4 4" />
+      <path d="M 852 530 L 846 534 L 852 538 M 925 232 L 920 236 L 925 240" />
+    </g>
+    <text transform="rotate(-90 966 385)" x="966" y="385" text-anchor="middle" fill="var(--muted)" font-size="12">Camera sync</text>
+  </svg></figure><h2 id="what-goes-into-an-l7-map"><a class="docs-heading-link" href="#what-goes-into-an-l7-map">What goes into an L7 map</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Map</code></td>
+<td>Connects a canvas, camera, and interactions to an HTML container</td>
+<td>Center the view on Hangzhou at street level</td>
+</tr>
+<tr>
+<td>Basemap</td>
+<td>Provides geographic context such as roads, boundaries, and labels</td>
+<td>Load a style in MapLibre, or use a view built into L7</td>
+</tr>
+<tr>
+<td>Layer</td>
+<td>Takes a dataset and decides how to draw it</td>
+<td>Plot stations as points, routes as lines, and districts as filled areas</td>
+</tr>
+<tr>
+<td>Component</td>
+<td>Adds controls or information above the layers</td>
+<td>Zoom buttons, scale bars, and a popup when a user clicks a point</td>
+</tr>
+</tbody></table>
+</div><p>To map bus stops, put their coordinates and names in <a href="/documentation/data/geojson/">GeoJSON</a> and draw them with a <a href="/documentation/layers/configuration/#point">point layer</a>. When a user clicks a stop, a <a href="/documentation/advanced/picking/">picking callback</a> returns its name so you can show it in a <a href="/documentation/components/configuration/#popup">popup</a>.</p>
+<p>For example, load a bus stop file on an existing map.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'bus-stops'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: </span><span style="color:#032F62">'/bus-stops.geojson'</span><span style="color:#24292E"> });</span></span></code></pre></div><p>For an existing project, see the <a href="/documentation/migration/">2.x migration guide</a>.</p>
+<h2 id="version"><a class="docs-heading-link" href="#version"><code>version</code></a></h2><p><code>version: string</code> is the version of the loaded <code>@antv/l7</code> package. Include it when reporting a reproducible issue.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { version } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(version);</span></span></code></pre></div><aside class="docs-callout"><span aria-hidden="true">i</span><div><p>These docs cover <code>Map</code> and configuration-based layers in L7 3.0.</p>
+</div></aside></article>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><div></div><a href="/documentation/quickstart/" class="docs-next"><span>Next</span><strong>Quick start</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Introduction to L7
+
+L7 is AntV’s geospatial visualization engine for the web. Use it to plot places, routes, and regions in the browser, or overlay satellite imagery, terrain, and 3D data.
+
+- [**Quick start** Create a map and draw your first point layer.](/documentation/quickstart/)
+- [**Map** Configure the map and control its camera.](/documentation/map/)
+- [**Connect a basemap** Overlay data on MapLibre, AMap, Tianditu, Baidu, Tencent, or Google Maps.](/documentation/basemaps/)
+- [**Prepare data** Convert longitude and latitude columns to GeoJSON.](/documentation/data/geojson/)
+- [**Analyze spatial data** Measure, clip, and summarize GeoJSON before rendering it.](/documentation/analysis/)
+- [**Choose a layer** Find the layer types and the formats they accept.](/documentation/layers/)
+
+## Architecture
+
+Your application uses `Map` to bring together layers, data, and map components. L7 renders with luma.gl and can synchronize its camera with an optional third-party basemap.
+
+&lt;!-- l7-architecture --&gt;
+
+## What goes into an L7 map
+
+| Concept | Purpose | Example |
+| --- | --- | --- |
+| `Map` | Connects a canvas, camera, and interactions to an HTML container | Center the view on Hangzhou at street level |
+| Basemap | Provides geographic context such as roads, boundaries, and labels | Load a style in MapLibre, or use a view built into L7 |
+| Layer | Takes a dataset and decides how to draw it | Plot stations as points, routes as lines, and districts as filled areas |
+| Component | Adds controls or information above the layers | Zoom buttons, scale bars, and a popup when a user clicks a point |
+
+To map bus stops, put their coordinates and names in [GeoJSON](/documentation/data/geojson/) and draw them with a [point layer](/documentation/layers/configuration/#point). When a user clicks a stop, a [picking callback](/documentation/advanced/picking/) returns its name so you can show it in a [popup](/documentation/components/configuration/#popup).
+
+For example, load a bus stop file on an existing map.
+
+```javascript
+await map.addLayer({ id: &#39;bus-stops&#39;, type: &#39;point&#39;, data: &#39;/bus-stops.geojson&#39; });
+```
+
+For an existing project, see the [2.x migration guide](/documentation/migration/).
+
+## `version`
+
+`version: string` is the version of the loaded `@antv/l7` package. Include it when reporting a reproducible issue.
+
+```typescript
+import { version } from &#39;@antv/l7&#39;;
+console.log(version);
+```
+
+&gt; These docs cover `Map` and configuration-based layers in L7 3.0.</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#architecture">Architecture</a><a href="#what-goes-into-an-l7-map">What goes into an L7 map</a><a href="#version">version</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>空间分析 · L7 3.0 文档</title>
+  <meta name="description" content="用 L7 3.0 的空间分析 API 对 GeoJSON 做测量、缓冲、裁剪和统计。可以在浏览器或 Node.js 中独立运行，也可以用计算结果绘制图层。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/analysis/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/analysis/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/analysis/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/analysis/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="空间分析 · L7 3.0 文档">
+  <meta property="og:description" content="用 L7 3.0 的空间分析 API 对 GeoJSON 做测量、缓冲、裁剪和统计。可以在浏览器或 Node.js 中独立运行，也可以用计算结果绘制图层。">
+  <meta property="og:url" content="https://l7.antv.vision/zh/documentation/analysis/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="空间分析 · L7 3.0 文档">
+  <meta name="twitter:description" content="用 L7 3.0 的空间分析 API 对 GeoJSON 做测量、缓冲、裁剪和统计。可以在浏览器或 Node.js 中独立运行，也可以用计算结果绘制图层。">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"空间分析","item":"https://l7.antv.vision/zh/documentation/analysis/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/analysis/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/" aria-current="page">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/" aria-current="page">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">空间分析</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/analysis.md">编辑此页 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>空间分析</h1>
+      <p class="docs-description">用 L7 3.0 的空间分析 API 对 GeoJSON 做测量、缓冲、裁剪和统计。可以在浏览器或 Node.js 中独立运行，也可以用计算结果绘制图层。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#绘制-500-米缓冲区">绘制 500 米缓冲区</a><a href="#输入与结果">输入与结果</a><a href="#算子列表">算子列表</a></nav>
+      </details>
+      <article class="docs-prose"><p>可以用 <code>analyze</code> 按 <code>type</code> 选择算子，也可以按名称直接导入算子。两种调用方式及各算子的返回值见<a href="/zh/documentation/analysis/operators/">空间分析算子 API</a>。</p>
+<h2 id="绘制-500-米缓冲区"><a class="docs-heading-link" href="#绘制-500-米缓冲区">绘制 500 米缓冲区</a></h2><p>沿用<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>places</code> 和 <code>map</code>，以西湖点位为中心计算缓冲区，再用<a href="/zh/documentation/layers/configuration/#polygon">面图层</a>展示。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { analyze } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#24292E"> { </span><span style="color:#005CC5">data</span><span style="color:#24292E"> } </span><span style="color:#D73A49">=</span><span style="color:#D73A49"> await</span><span style="color:#6F42C1"> analyze</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'buffer'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  source: { data: places },</span></span>
+<span class="line"><span style="color:#24292E">  distance: </span><span style="color:#005CC5">500</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'west-lake-buffer'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'polygon'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data,</span></span>
+<span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#13a88c'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  opacity: </span><span style="color:#005CC5">0.35</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="输入与结果"><a class="docs-heading-link" href="#输入与结果">输入与结果</a></h2><ul>
+<li>每份数据用 <code>{ data }</code> 传入。<code>data</code> 接收 GeoJSON <code>FeatureCollection</code>、可访问的 URL 或 UTF-8 编码的 <code>Uint8Array</code>。使用 WGS84 <code>[经度, 纬度]</code>，测量不计高度。</li>
+<li><code>analyze(spec)</code> 返回 <code>{ data, summary }</code>。<code>data</code> 是 <code>FeatureCollection</code>，<code>summary.count</code> 是输出要素数。结果为同一类几何时，可传给对应的点、线或面图层。</li>
+<li>通过普通 <code>&lt;script&gt;</code> 标签使用时，加载 npm 包中的 <code>dist/l7-analysis.min.js</code>，调用 <code>L7Analysis.analyze</code> 或 <code>L7Analysis.buffer</code> 等算子，无需加载 <code>l7.min.js</code>。</li>
+</ul>
+<p>拓扑运算和 DBSCAN 不处理跨反经线的环绕。目前不支持栅格分析、地形分析和路径规划。</p>
+<h2 id="算子列表"><a class="docs-heading-link" href="#算子列表">算子列表</a></h2><div class="docs-table docs-operator-list" tabindex="0">
+<table>
+  <thead>
+    <tr><th scope="col">分类</th><th scope="col">算子名</th><th scope="col">用途和说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="4">测量与缓冲</th><td><a href="./operators/#distance"><code>distance</code></a></td><td>测量两点之间的距离。</td></tr>
+    <tr><td><a href="./operators/#length"><code>length</code></a></td><td>测量线长或面周长。</td></tr>
+    <tr><td><a href="./operators/#area"><code>area</code></a></td><td>测量面的面积。</td></tr>
+    <tr><td><a href="./operators/#buffer"><code>buffer</code></a></td><td>按指定距离为要素生成缓冲区。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="6">空间查询与连接</th><td><a href="./operators/#filter-within"><code>filter-within</code></a></td><td>筛选落在指定面内的点。</td></tr>
+    <tr><td><a href="./operators/#intersects"><code>intersects</code></a></td><td>判断源要素是否与目标接触或重叠。</td></tr>
+    <tr><td><a href="./operators/#contains"><code>contains</code></a></td><td>判断源要素是否包含目标。</td></tr>
+    <tr><td><a href="./operators/#within"><code>within</code></a></td><td>判断源要素是否位于目标内部。</td></tr>
+    <tr><td><a href="./operators/#spatial-join"><code>spatial-join</code></a></td><td>按空间关系给源要素附加目标属性。</td></tr>
+    <tr><td><a href="./operators/#nearest"><code>nearest</code></a></td><td>查找最近的目标点及其距离。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="5">裁剪与叠加</th><td><a href="./operators/#clip"><code>clip</code></a></td><td>按面遮罩裁剪点、线或面。</td></tr>
+    <tr><td><a href="./operators/#intersection"><code>intersection</code></a></td><td>提取源面与目标面的重叠区域。</td></tr>
+    <tr><td><a href="./operators/#difference"><code>difference</code></a></td><td>从源面中扣除目标区域。</td></tr>
+    <tr><td><a href="./operators/#union"><code>union</code></a></td><td>将所有输入面合并为一个要素。</td></tr>
+    <tr><td><a href="./operators/#dissolve"><code>dissolve</code></a></td><td>按属性分组合并面。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="4">统计与聚类</th><td><a href="./operators/#summarize-within"><code>summarize-within</code></a></td><td>按多边形统计面内的点。</td></tr>
+    <tr><td><a href="./operators/#summarize-nearby"><code>summarize-nearby</code></a></td><td>统计各中心点指定半径内的点。</td></tr>
+    <tr><td><a href="./operators/#bin"><code>bin</code></a></td><td>按方格或六边形汇总点。</td></tr>
+    <tr><td><a href="./operators/#cluster"><code>cluster</code></a></td><td>用 DBSCAN 对点聚类并标记噪声。</td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="3">密度、插值与等值线</th><td><a href="./operators/#density"><code>density</code></a></td><td>估算目标点周围每平方千米的点数。</td></tr>
+    <tr><td><a href="./operators/#interpolate"><code>interpolate</code></a></td><td>用反距离加权估算目标点的数值。</td></tr>
+    <tr><td><a href="./operators/#contour"><code>contour</code></a></td><td>从规则点网格提取等值线。</td></tr>
+  </tbody>
+</table>
+</div></article>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/data/china-city-coordinates/"><span>上一页</span><strong>中国城市经纬度（示例数据）</strong></a><a href="/zh/documentation/analysis/operators/" class="docs-next"><span>下一页</span><strong>空间分析算子 API</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 空间分析
+
+用 L7 3.0 的空间分析 API 对 GeoJSON 做测量、缓冲、裁剪和统计。可以在浏览器或 Node.js 中独立运行，也可以用计算结果绘制图层。
+
+可以用 `analyze` 按 `type` 选择算子，也可以按名称直接导入算子。两种调用方式及各算子的返回值见[空间分析算子 API](/documentation/analysis/operators/)。
+
+## 绘制 500 米缓冲区
+
+沿用[快速开始](/documentation/quickstart/)中的 `places` 和 `map`，以西湖点位为中心计算缓冲区，再用[面图层](/documentation/layers/configuration/#polygon)展示。
+
+```javascript
+import { analyze } from &#39;@antv/l7/analysis&#39;;
+
+const { data } = await analyze({
+  type: &#39;buffer&#39;,
+  source: { data: places },
+  distance: 500,
+});
+
+await map.addLayer({
+  id: &#39;west-lake-buffer&#39;,
+  type: &#39;polygon&#39;,
+  data,
+  fill: &#39;#13a88c&#39;,
+  opacity: 0.35,
+});
+```
+
+## 输入与结果
+
+- 每份数据用 `{ data }` 传入。`data` 接收 GeoJSON `FeatureCollection`、可访问的 URL 或 UTF-8 编码的 `Uint8Array`。使用 WGS84 `[经度, 纬度]`，测量不计高度。
+- `analyze(spec)` 返回 `{ data, summary }`。`data` 是 `FeatureCollection`，`summary.count` 是输出要素数。结果为同一类几何时，可传给对应的点、线或面图层。
+- 通过普通 `&lt;script&gt;` 标签使用时，加载 npm 包中的 `dist/l7-analysis.min.js`，调用 `L7Analysis.analyze` 或 `L7Analysis.buffer` 等算子，无需加载 `l7.min.js`。
+
+拓扑运算和 DBSCAN 不处理跨反经线的环绕。目前不支持栅格分析、地形分析和路径规划。
+
+## 算子列表
+
+&lt;div class=&quot;docs-table docs-operator-list&quot; tabindex=&quot;0&quot;&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;分类&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;算子名&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;用途和说明&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope=&quot;rowgroup&quot; rowspan=&quot;4&quot;&gt;测量与缓冲&lt;/th&gt;&lt;td&gt;&lt;a href=&quot;./operators/#distance&quot;&gt;&lt;code&gt;distance&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;测量两点之间的距离。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#length&quot;&gt;&lt;code&gt;length&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;测量线长或面周长。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#area&quot;&gt;&lt;code&gt;area&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;测量面的面积。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#buffer&quot;&gt;&lt;code&gt;buffer&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;按指定距离为要素生成缓冲区。&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope=&quot;rowgroup&quot; rowspan=&quot;6&quot;&gt;空间查询与连接&lt;/th&gt;&lt;td&gt;&lt;a href=&quot;./operators/#filter-within&quot;&gt;&lt;code&gt;filter-within&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;筛选落在指定面内的点。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#intersects&quot;&gt;&lt;code&gt;intersects&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;判断源要素是否与目标接触或重叠。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#contains&quot;&gt;&lt;code&gt;contains&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;判断源要素是否包含目标。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#within&quot;&gt;&lt;code&gt;within&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;判断源要素是否位于目标内部。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#spatial-join&quot;&gt;&lt;code&gt;spatial-join&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;按空间关系给源要素附加目标属性。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#nearest&quot;&gt;&lt;code&gt;nearest&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;查找最近的目标点及其距离。&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope=&quot;rowgroup&quot; rowspan=&quot;5&quot;&gt;裁剪与叠加&lt;/th&gt;&lt;td&gt;&lt;a href=&quot;./operators/#clip&quot;&gt;&lt;code&gt;clip&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;按面遮罩裁剪点、线或面。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#intersection&quot;&gt;&lt;code&gt;intersection&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;提取源面与目标面的重叠区域。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#difference&quot;&gt;&lt;code&gt;difference&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;从源面中扣除目标区域。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#union&quot;&gt;&lt;code&gt;union&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;将所有输入面合并为一个要素。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#dissolve&quot;&gt;&lt;code&gt;dissolve&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;按属性分组合并面。&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope=&quot;rowgroup&quot; rowspan=&quot;4&quot;&gt;统计与聚类&lt;/th&gt;&lt;td&gt;&lt;a href=&quot;./operators/#summarize-within&quot;&gt;&lt;code&gt;summarize-within&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;按多边形统计面内的点。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#summarize-nearby&quot;&gt;&lt;code&gt;summarize-nearby&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;统计各中心点指定半径内的点。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#bin&quot;&gt;&lt;code&gt;bin&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;按方格或六边形汇总点。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#cluster&quot;&gt;&lt;code&gt;cluster&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;用 DBSCAN 对点聚类并标记噪声。&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;th scope=&quot;rowgroup&quot; rowspan=&quot;3&quot;&gt;密度、插值与等值线&lt;/th&gt;&lt;td&gt;&lt;a href=&quot;./operators/#density&quot;&gt;&lt;code&gt;density&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;估算目标点周围每平方千米的点数。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#interpolate&quot;&gt;&lt;code&gt;interpolate&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;用反距离加权估算目标点的数值。&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;a href=&quot;./operators/#contour&quot;&gt;&lt;code&gt;contour&lt;/code&gt;&lt;/a&gt;&lt;/td&gt;&lt;td&gt;从规则点网格提取等值线。&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#绘制-500-米缓冲区">绘制 500 米缓冲区</a><a href="#输入与结果">输入与结果</a><a href="#算子列表">算子列表</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

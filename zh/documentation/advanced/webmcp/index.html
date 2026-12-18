@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>WebMCP · L7 3.0 文档</title>
+  <meta name="description" content="WebMCP 让支持它的 AI 操作用户当前打开的地图。比如用户说「把道路按平均车速分三档着色」，AI 会查找图层、读取字段说明，再调用样式工具。变化直接显示在原来的地图上。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/advanced/webmcp/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/advanced/webmcp/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/advanced/webmcp/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/advanced/webmcp/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="WebMCP · L7 3.0 文档">
+  <meta property="og:description" content="WebMCP 让支持它的 AI 操作用户当前打开的地图。比如用户说「把道路按平均车速分三档着色」，AI 会查找图层、读取字段说明，再调用样式工具。变化直接显示在原来的地图上。">
+  <meta property="og:url" content="https://l7.antv.vision/zh/documentation/advanced/webmcp/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WebMCP · L7 3.0 文档">
+  <meta name="twitter:description" content="WebMCP 让支持它的 AI 操作用户当前打开的地图。比如用户说「把道路按平均车速分三档着色」，AI 会查找图层、读取字段说明，再调用样式工具。变化直接显示在原来的地图上。">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"WebMCP","item":"https://l7.antv.vision/zh/documentation/advanced/webmcp/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/advanced/webmcp/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/" aria-current="page">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/" aria-current="page">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">进阶使用</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/advanced-webmcp.md">编辑此页 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>WebMCP</h1>
+      <p class="docs-description">WebMCP 让支持它的 AI 操作用户当前打开的地图。比如用户说「把道路按平均车速分三档着色」，AI 会查找图层、读取字段说明，再调用样式工具。变化直接显示在原来的地图上。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#接入地图">接入地图</a><a href="#在-chrome-中验证">在 Chrome 中验证</a><a href="#让-ai-操作当前地图">让 AI 操作当前地图</a><a href="#工具与授权">工具与授权</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="接入地图"><a class="docs-heading-link" href="#接入地图">接入地图</a></h2><p>页面通过 <code>@antv/l7/webmcp</code> 注册工具，浏览器负责让连接到当前页面的 AI 发现和调用它们。不用另起 MCP 服务，也不会自动出现聊天框。应用决定开放哪些图层、字段和操作。</p>
+<p>从<a href="/zh/documentation/quickstart/">快速开始</a>里的 <code>map</code> 开始，添加一条示例道路，然后注册：</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { registerWebMCP } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/webmcp'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'line'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: {</span></span>
+<span class="line"><span style="color:#24292E">    type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    features: [{</span></span>
+<span class="line"><span style="color:#24292E">      type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      properties: { speed: </span><span style="color:#005CC5">24</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">      geometry: { type: </span><span style="color:#032F62">'LineString'</span><span style="color:#24292E">, coordinates: [[</span><span style="color:#005CC5">120.14</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.26</span><span style="color:#24292E">], [</span><span style="color:#005CC5">120.17</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.27</span><span style="color:#24292E">]] },</span></span>
+<span class="line"><span style="color:#24292E">    }],</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">  stroke: </span><span style="color:#032F62">'#365973'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  strokeWidth: </span><span style="color:#005CC5">5</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">fitBounds</span><span style="color:#24292E">([[</span><span style="color:#005CC5">120.135</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.255</span><span style="color:#24292E">], [</span><span style="color:#005CC5">120.175</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.275</span><span style="color:#24292E">]], { padding: </span><span style="color:#005CC5">32</span><span style="color:#24292E"> });</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> dispose</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#6F42C1"> registerWebMCP</span><span style="color:#24292E">(map, {</span></span>
+<span class="line"><span style="color:#24292E">  layers: [{</span></span>
+<span class="line"><span style="color:#24292E">    id: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    type: </span><span style="color:#032F62">'line'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    label: </span><span style="color:#032F62">'道路'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    editable: [</span><span style="color:#032F62">'visible'</span><span style="color:#24292E">, </span><span style="color:#032F62">'stroke'</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">    fields: [{ name: </span><span style="color:#032F62">'speed'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'number'</span><span style="color:#24292E">, unit: </span><span style="color:#032F62">'km/h'</span><span style="color:#24292E"> }],</span></span>
+<span class="line"><span style="color:#24292E">  }],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#6A737D">// 应用卸载地图时，先调用 dispose()，再调用 map.destroy()。</span></span></code></pre></div><p>示例只授权了 <code>roads</code> 的显隐和线条颜色，不能修改其他图层或替换数据。<code>fields</code> 描述应用主动开放的字段，不会自动枚举全部字段。浏览器不支持 <code>document.modelContext</code> 时，注册不会执行，地图仍能正常使用。</p>
+<h2 id="在-chrome-中验证"><a class="docs-heading-link" href="#在-chrome-中验证">在 Chrome 中验证</a></h2><ol>
+<li>在支持 WebMCP 测试的 Chrome 中，启用 <code>chrome://flags/#enable-webmcp-testing</code> 并重启。从 <code>localhost</code> 或 HTTPS 打开地图页。</li>
+<li>打开 <strong>DevTools → Application → WebMCP</strong>。先用 <code>{}</code> 运行 <code>list_layers</code>，确认工具返回 <code>roads</code>。</li>
+<li>选择 <code>set_layer_style</code>，用下方 JSON 运行工具。示例道路的车速是 24 km/h，运行后应显示为红色。</li>
+</ol>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>json</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">{</span></span>
+<span class="line"><span style="color:#005CC5">  "layerId"</span><span style="color:#24292E">: </span><span style="color:#032F62">"roads"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">  "property"</span><span style="color:#24292E">: </span><span style="color:#032F62">"stroke"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">  "value"</span><span style="color:#24292E">: {</span></span>
+<span class="line"><span style="color:#005CC5">    "field"</span><span style="color:#24292E">: </span><span style="color:#032F62">"speed"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">    "fallback"</span><span style="color:#24292E">: </span><span style="color:#032F62">"#999999"</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">    "scale"</span><span style="color:#24292E">: { </span><span style="color:#005CC5">"type"</span><span style="color:#24292E">: </span><span style="color:#032F62">"threshold"</span><span style="color:#24292E">, </span><span style="color:#005CC5">"domain"</span><span style="color:#24292E">: [</span><span style="color:#005CC5">30</span><span style="color:#24292E">, </span><span style="color:#005CC5">50</span><span style="color:#24292E">], </span><span style="color:#005CC5">"range"</span><span style="color:#24292E">: [</span><span style="color:#032F62">"#bb393e"</span><span style="color:#24292E">, </span><span style="color:#032F62">"#b16b16"</span><span style="color:#24292E">, </span><span style="color:#032F62">"#167853"</span><span style="color:#24292E">] }</span></span>
+<span class="line"><span style="color:#24292E">  }</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><p>这里手动填写 JSON，是为验证工具本身。如果面板里没有工具，先确认控制台中的 <code>document.modelContext</code> 可用，再确认页面调用了 <code>registerWebMCP</code>，且没有提前注销。相关浏览器步骤见 <a href="https://developer.chrome.com/docs/devtools/agents/webmcp-debugging">Chrome WebMCP 调试指南</a>。</p>
+<h2 id="让-ai-操作当前地图"><a class="docs-heading-link" href="#让-ai-操作当前地图">让 AI 操作当前地图</a></h2><p>让支持 WebMCP 的浏览器助手或开发工具连接到打开地图的标签页。开发阶段可以按 <a href="https://developer.chrome.com/docs/devtools/agents/webmcp-debugging">Chrome DevTools for agents 指南</a> 设置。然后在助手中试一句：</p>
+<aside class="docs-callout"><span aria-hidden="true">i</span><div><p>找到道路图层，按平均车速分三档着色：低于 30 km/h 用红色，30 到 50 用橙色，至少 50 用绿色。不要修改其他图层。</p>
+</div></aside><p>用户不需要选工具或填 JSON。助手可以依次调用 <code>list_layers</code>、<code>describe_data</code> 和 <code>set_layer_style</code>，最后检查当前地图是否变色。单独打开一个未连接此标签页的聊天窗口，不会自动看到这些工具。</p>
+<h2 id="工具与授权"><a class="docs-heading-link" href="#工具与授权">工具与授权</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>工具</th>
+<th>注册条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>地图</td>
+<td><code>get_view</code>、<code>set_view</code></td>
+<td>读取视角；只有相机可更新时才注册 <code>set_view</code>。</td>
+</tr>
+<tr>
+<td>图层</td>
+<td><code>list_layers</code>、<code>set_layer_visibility</code>、<code>set_layer_style</code></td>
+<td>只操作已列出的图层和 <code>editable</code> 明确许可的属性。支持常量或<a href="/zh/documentation/layers/style/">字段映射</a>。</td>
+</tr>
+<tr>
+<td>图层</td>
+<td><code>set_layer_filter</code></td>
+<td>图层提供 <code>setFilter</code>。<code>filter: null</code> 只清除 WebMCP 设置的显示筛选。</td>
+</tr>
+<tr>
+<td>数据</td>
+<td><code>describe_data</code>、<code>query_data</code></td>
+<td>前者返回应用提供的字段说明；后者需要图层提供 <code>query</code>，只返回少量授权记录，不改变画面。</td>
+</tr>
+<tr>
+<td>底图</td>
+<td><code>set_basemap_preset</code></td>
+<td>应用提供 <code>basemap.presets</code> 和 <code>basemap.setPreset</code>。</td>
+</tr>
+<tr>
+<td>空间分析</td>
+<td><code>run_spatial_analysis</code></td>
+<td>应用通过 <code>runAnalysis</code> 处理缓冲区或范围内计数，可接入 <a href="/zh/documentation/analysis/">L7 空间分析</a>。</td>
+</tr>
+<tr>
+<td>组件</td>
+<td><code>show_popup</code></td>
+<td><code>popupId</code> 指向已创建的 <a href="/zh/documentation/components/configuration/#popup">Popup</a>，只传纯文本。</td>
+</tr>
+</tbody></table>
+</div></article>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/advanced/layer-spec/"><span>上一页</span><strong>可序列化图层</strong></a><a href="/zh/documentation/migration/" class="docs-next"><span>下一页</span><strong>从 L7 2.x 迁移</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># WebMCP
+
+WebMCP 让支持它的 AI 操作用户当前打开的地图。比如用户说「把道路按平均车速分三档着色」，AI 会查找图层、读取字段说明，再调用样式工具。变化直接显示在原来的地图上。
+
+## 接入地图
+
+页面通过 `@antv/l7/webmcp` 注册工具，浏览器负责让连接到当前页面的 AI 发现和调用它们。不用另起 MCP 服务，也不会自动出现聊天框。应用决定开放哪些图层、字段和操作。
+
+从[快速开始](/documentation/quickstart/)里的 `map` 开始，添加一条示例道路，然后注册：
+
+```typescript
+import { registerWebMCP } from &#39;@antv/l7/webmcp&#39;;
+
+await map.addLayer({
+  id: &#39;roads&#39;,
+  type: &#39;line&#39;,
+  data: {
+    type: &#39;FeatureCollection&#39;,
+    features: [{
+      type: &#39;Feature&#39;,
+      properties: { speed: 24 },
+      geometry: { type: &#39;LineString&#39;, coordinates: [[120.14, 30.26], [120.17, 30.27]] },
+    }],
+  },
+  stroke: &#39;#365973&#39;,
+  strokeWidth: 5,
+});
+map.fitBounds([[120.135, 30.255], [120.175, 30.275]], { padding: 32 });
+
+const dispose = await registerWebMCP(map, {
+  layers: [{
+    id: &#39;roads&#39;,
+    type: &#39;line&#39;,
+    label: &#39;道路&#39;,
+    editable: [&#39;visible&#39;, &#39;stroke&#39;],
+    fields: [{ name: &#39;speed&#39;, type: &#39;number&#39;, unit: &#39;km/h&#39; }],
+  }],
+});
+// 应用卸载地图时，先调用 dispose()，再调用 map.destroy()。
+```
+
+示例只授权了 `roads` 的显隐和线条颜色，不能修改其他图层或替换数据。`fields` 描述应用主动开放的字段，不会自动枚举全部字段。浏览器不支持 `document.modelContext` 时，注册不会执行，地图仍能正常使用。
+
+## 在 Chrome 中验证
+
+1. 在支持 WebMCP 测试的 Chrome 中，启用 `chrome://flags/#enable-webmcp-testing` 并重启。从 `localhost` 或 HTTPS 打开地图页。
+2. 打开 **DevTools → Application → WebMCP**。先用 `{}` 运行 `list_layers`，确认工具返回 `roads`。
+3. 选择 `set_layer_style`，用下方 JSON 运行工具。示例道路的车速是 24 km/h，运行后应显示为红色。
+
+```json
+{
+  &quot;layerId&quot;: &quot;roads&quot;,
+  &quot;property&quot;: &quot;stroke&quot;,
+  &quot;value&quot;: {
+    &quot;field&quot;: &quot;speed&quot;,
+    &quot;fallback&quot;: &quot;#999999&quot;,
+    &quot;scale&quot;: { &quot;type&quot;: &quot;threshold&quot;, &quot;domain&quot;: [30, 50], &quot;range&quot;: [&quot;#bb393e&quot;, &quot;#b16b16&quot;, &quot;#167853&quot;] }
+  }
+}
+```
+
+这里手动填写 JSON，是为验证工具本身。如果面板里没有工具，先确认控制台中的 `document.modelContext` 可用，再确认页面调用了 `registerWebMCP`，且没有提前注销。相关浏览器步骤见 [Chrome WebMCP 调试指南](https://developer.chrome.com/docs/devtools/agents/webmcp-debugging)。
+
+## 让 AI 操作当前地图
+
+让支持 WebMCP 的浏览器助手或开发工具连接到打开地图的标签页。开发阶段可以按 [Chrome DevTools for agents 指南](https://developer.chrome.com/docs/devtools/agents/webmcp-debugging) 设置。然后在助手中试一句：
+
+&gt; 找到道路图层，按平均车速分三档着色：低于 30 km/h 用红色，30 到 50 用橙色，至少 50 用绿色。不要修改其他图层。
+
+用户不需要选工具或填 JSON。助手可以依次调用 `list_layers`、`describe_data` 和 `set_layer_style`，最后检查当前地图是否变色。单独打开一个未连接此标签页的聊天窗口，不会自动看到这些工具。
+
+## 工具与授权
+
+| 类别 | 工具 | 注册条件 |
+| --- | --- | --- |
+| 地图 | `get_view`、`set_view` | 读取视角；只有相机可更新时才注册 `set_view`。 |
+| 图层 | `list_layers`、`set_layer_visibility`、`set_layer_style` | 只操作已列出的图层和 `editable` 明确许可的属性。支持常量或[字段映射](/documentation/layers/style/)。 |
+| 图层 | `set_layer_filter` | 图层提供 `setFilter`。`filter: null` 只清除 WebMCP 设置的显示筛选。 |
+| 数据 | `describe_data`、`query_data` | 前者返回应用提供的字段说明；后者需要图层提供 `query`，只返回少量授权记录，不改变画面。 |
+| 底图 | `set_basemap_preset` | 应用提供 `basemap.presets` 和 `basemap.setPreset`。 |
+| 空间分析 | `run_spatial_analysis` | 应用通过 `runAnalysis` 处理缓冲区或范围内计数，可接入 [L7 空间分析](/documentation/analysis/)。 |
+| 组件 | `show_popup` | `popupId` 指向已创建的 [Popup](/documentation/components/configuration/#popup)，只传纯文本。 |</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#接入地图">接入地图</a><a href="#在-chrome-中验证">在 Chrome 中验证</a><a href="#让-ai-操作当前地图">让 AI 操作当前地图</a><a href="#工具与授权">工具与授权</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

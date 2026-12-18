@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>Spatial analysis operator API · L7 3.0 Docs</title>
+  <meta name="description" content="Look up the options, results, and examples for each L7 spatial operator. To display a result on a map, see the spatial analysis guide.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/analysis/operators/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/analysis/operators/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/analysis/operators/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/analysis/operators/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Spatial analysis operator API · L7 3.0 Docs">
+  <meta property="og:description" content="Look up the options, results, and examples for each L7 spatial operator. To display a result on a map, see the spatial analysis guide.">
+  <meta property="og:url" content="https://l7.antv.vision/documentation/analysis/operators/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Spatial analysis operator API · L7 3.0 Docs">
+  <meta name="twitter:description" content="Look up the options, results, and examples for each L7 spatial operator. To display a result on a map, see the spatial analysis guide.">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"Spatial analysis operator API","item":"https://l7.antv.vision/documentation/analysis/operators/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/analysis/operators/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/" aria-current="page">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/" aria-current="page">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Spatial analysis</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/analysis-operators.md">Edit page <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>Spatial analysis operator API</h1>
+      <p class="docs-description">Look up the options, results, and examples for each L7 spatial operator. To display a result on a map, see the <a href="/documentation/analysis/">spatial analysis guide</a>.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#call-an-operator">Call an operator</a><a href="#sample-data">Sample data</a><a href="#measurements-and-buffers">Measurements and buffers</a><a href="#distance" class="docs-toc-nested">distance</a><a href="#length" class="docs-toc-nested">length</a><a href="#area" class="docs-toc-nested">area</a><a href="#buffer" class="docs-toc-nested">buffer</a><a href="#spatial-queries-and-joins">Spatial queries and joins</a><a href="#filter-within" class="docs-toc-nested">filter-within</a><a href="#intersects" class="docs-toc-nested">intersects</a><a href="#contains" class="docs-toc-nested">contains</a><a href="#within" class="docs-toc-nested">within</a><a href="#spatial-join" class="docs-toc-nested">spatial-join</a><a href="#nearest" class="docs-toc-nested">nearest</a><a href="#clipping-and-overlay">Clipping and overlay</a><a href="#clip" class="docs-toc-nested">clip</a><a href="#intersection" class="docs-toc-nested">intersection</a><a href="#difference" class="docs-toc-nested">difference</a><a href="#union" class="docs-toc-nested">union</a><a href="#dissolve" class="docs-toc-nested">dissolve</a><a href="#summaries-and-clustering">Summaries and clustering</a><a href="#summarize-within" class="docs-toc-nested">summarize-within</a><a href="#summarize-nearby" class="docs-toc-nested">summarize-nearby</a><a href="#bin" class="docs-toc-nested">bin</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#density-interpolation-and-contours">Density, interpolation, and contours</a><a href="#density" class="docs-toc-nested">density</a><a href="#interpolate" class="docs-toc-nested">interpolate</a><a href="#contour" class="docs-toc-nested">contour</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="call-an-operator"><a class="docs-heading-link" href="#call-an-operator">Call an operator</a></h2><p>Import a named operator from <code>@antv/l7/analysis</code>. To select an operator dynamically, use <code>analyze(spec: AnalysisSpec): Promise&lt;AnalysisResult&gt;</code> and set <code>spec.type</code> to the corresponding section title. Named calls omit <code>type</code>.</p>
+<p>Each dataset parameter takes an <code>AnalysisInput</code>: <code>{ data }</code> wrapping a GeoJSON <code>FeatureCollection</code>, a URL, or a UTF-8 <code>Uint8Array</code>. Results contain <code>data</code> (the output collection) and <code>summary</code> (including the output feature <code>count</code>). Feature properties described below are in <code>data.features[i].properties</code>.</p>
+<h2 id="sample-data"><a class="docs-heading-link" href="#sample-data">Sample data</a></h2><p>This block prepares synthetic GeoJSON; it does not run any analysis. To run an example that uses <code>sites</code>, <code>road</code>, or the other variables below, put this block and the operator snippet in the same JavaScript module. No map or network requests are needed.</p>
+<ul>
+<li><code>sites</code> contains four sample points with a <code>value</code> property. <code>centers</code> contains one point for nearby queries or estimates.</li>
+<li><code>west</code> and <code>east</code> are two overlapping rectangles. <code>districts</code> contains both rectangles.</li>
+<li><code>road</code> is a line that crosses both areas.</li>
+</ul>
+<p>To analyze your own data, replace the example variables with <code>{ data: yourGeoJSON }</code> and skip this setup block.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#6F42C1"> input</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> (</span><span style="color:#D73A49">...</span><span style="color:#E36209">features</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> ({ data: { type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">, features } });</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#6F42C1"> point</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> (</span><span style="color:#E36209">x</span><span style="color:#24292E">, </span><span style="color:#E36209">y</span><span style="color:#24292E">, </span><span style="color:#E36209">properties</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> {}) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> ({</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">, geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates: [x, y] }, properties,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#6F42C1"> rectangle</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> (</span><span style="color:#E36209">x0</span><span style="color:#24292E">, </span><span style="color:#E36209">x1</span><span style="color:#24292E">, </span><span style="color:#E36209">name</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> ({</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  geometry: {</span></span>
+<span class="line"><span style="color:#24292E">    type: </span><span style="color:#032F62">'Polygon'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    coordinates: [[[x0, </span><span style="color:#D73A49">-</span><span style="color:#005CC5">0.001</span><span style="color:#24292E">], [x1, </span><span style="color:#D73A49">-</span><span style="color:#005CC5">0.001</span><span style="color:#24292E">], [x1, </span><span style="color:#005CC5">0.003</span><span style="color:#24292E">], [x0, </span><span style="color:#005CC5">0.003</span><span style="color:#24292E">], [x0, </span><span style="color:#D73A49">-</span><span style="color:#005CC5">0.001</span><span style="color:#24292E">]]],</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">  properties: { name, region: </span><span style="color:#032F62">'A'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> sites</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> input</span><span style="color:#24292E">(</span></span>
+<span class="line"><span style="color:#6F42C1">  point</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">, { value: </span><span style="color:#005CC5">10</span><span style="color:#24292E"> }), </span><span style="color:#6F42C1">point</span><span style="color:#24292E">(</span><span style="color:#005CC5">0.002</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">, { value: </span><span style="color:#005CC5">30</span><span style="color:#24292E"> }),</span></span>
+<span class="line"><span style="color:#6F42C1">  point</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.002</span><span style="color:#24292E">, { value: </span><span style="color:#005CC5">10</span><span style="color:#24292E"> }), </span><span style="color:#6F42C1">point</span><span style="color:#24292E">(</span><span style="color:#005CC5">0.002</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.002</span><span style="color:#24292E">, { value: </span><span style="color:#005CC5">30</span><span style="color:#24292E"> }),</span></span>
+<span class="line"><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> centers</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> input</span><span style="color:#24292E">(</span><span style="color:#6F42C1">point</span><span style="color:#24292E">(</span><span style="color:#005CC5">0.0005</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.0005</span><span style="color:#24292E">));</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> west</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> input</span><span style="color:#24292E">(</span><span style="color:#6F42C1">rectangle</span><span style="color:#24292E">(</span><span style="color:#D73A49">-</span><span style="color:#005CC5">0.001</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.0015</span><span style="color:#24292E">, </span><span style="color:#032F62">'West'</span><span style="color:#24292E">));</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> east</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> input</span><span style="color:#24292E">(</span><span style="color:#6F42C1">rectangle</span><span style="color:#24292E">(</span><span style="color:#005CC5">0.0005</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.003</span><span style="color:#24292E">, </span><span style="color:#032F62">'East'</span><span style="color:#24292E">));</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> districts</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> input</span><span style="color:#24292E">(</span><span style="color:#D73A49">...</span><span style="color:#24292E">west.data.features, </span><span style="color:#D73A49">...</span><span style="color:#24292E">east.data.features);</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> road</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> input</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  geometry: { type: </span><span style="color:#032F62">'LineString'</span><span style="color:#24292E">, coordinates: [[</span><span style="color:#D73A49">-</span><span style="color:#005CC5">0.002</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.001</span><span style="color:#24292E">], [</span><span style="color:#005CC5">0.004</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.001</span><span style="color:#24292E">]] },</span></span>
+<span class="line"><span style="color:#24292E">  properties: {},</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="measurements-and-buffers"><a class="docs-heading-link" href="#measurements-and-buffers">Measurements and buffers</a></h2><p>Use WGS84 coordinates. Measurements ignore altitude. Distances are in meters and areas in square meters.</p>
+<h3 id="distance"><a class="docs-heading-link" href="#distance"><code>distance</code></a></h3><p>Returns the line connecting two points. The distance is in the <code>distance</code> property and <code>summary.distance</code>.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>from</code></td>
+<td><code>[longitude, latitude, altitude?]</code></td>
+<td>-</td>
+<td>Required. Start point.</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td><code>[longitude, latitude, altitude?]</code></td>
+<td>-</td>
+<td>Required. End point.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { distance } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> distance</span><span style="color:#24292E">({ from: [</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">], to: [</span><span style="color:#005CC5">0.002</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">] }));</span></span></code></pre></div><h3 id="length"><a class="docs-heading-link" href="#length"><code>length</code></a></h3><p>Measures line lengths or polygon perimeters, including holes. Writes <code>length</code> per feature and the total in <code>summary.length</code>.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Lines or polygons.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { length } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> length</span><span style="color:#24292E">({ source: road }));</span></span></code></pre></div><h3 id="area"><a class="docs-heading-link" href="#area"><code>area</code></a></h3><p>Measures each polygon&#39;s <code>area</code> and returns the total in <code>summary.area</code>.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Polygons.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { area } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> area</span><span style="color:#24292E">({ source: districts }));</span></span></code></pre></div><h3 id="buffer"><a class="docs-heading-link" href="#buffer"><code>buffer</code></a></h3><p>Builds a buffer area around each input feature and omits empty results.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Points, lines, or polygons.</td>
+</tr>
+<tr>
+<td><code>distance</code></td>
+<td><code>number</code></td>
+<td>-</td>
+<td>Required. Finite distance in meters. A negative value shrinks polygons.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { buffer } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> buffer</span><span style="color:#24292E">({ source: sites, distance: </span><span style="color:#005CC5">100</span><span style="color:#24292E"> }));</span></span></code></pre></div><h2 id="spatial-queries-and-joins"><a class="docs-heading-link" href="#spatial-queries-and-joins">Spatial queries and joins</a></h2><h3 id="filter-within"><a class="docs-heading-link" href="#filter-within"><code>filter-within</code></a></h3><p>Keeps points that fall within at least one polygon, returning each matching point only once.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>points</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Points to filter.</td>
+</tr>
+<tr>
+<td><code>polygons</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Areas to filter against.</td>
+</tr>
+<tr>
+<td><code>includeBoundary</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Whether to keep points on polygon boundaries.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { filterWithin } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> filterWithin</span><span style="color:#24292E">({ points: sites, polygons: west }));</span></span></code></pre></div><h3 id="intersects"><a class="docs-heading-link" href="#intersects"><code>intersects</code></a></h3><p>Adds a boolean <code>intersects</code> property to each source feature, true when it touches or overlaps any target.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Features to label.</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Features to test for intersection.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { intersects } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> intersects</span><span style="color:#24292E">({ source: road, target: west }));</span></span></code></pre></div><h3 id="contains"><a class="docs-heading-link" href="#contains"><code>contains</code></a></h3><p>Adds a boolean <code>contains</code> property to each source feature, true when it contains at least one complete target.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Features to label.</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Features to test as possible contents.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { contains } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> contains</span><span style="color:#24292E">({ source: districts, target: sites }));</span></span></code></pre></div><h3 id="within"><a class="docs-heading-link" href="#within"><code>within</code></a></h3><p>Adds a boolean <code>within</code> property to each source feature, true when it is within at least one target.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Features to label.</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Features to test as possible containers.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { within } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> within</span><span style="color:#24292E">({ source: sites, target: west }));</span></span></code></pre></div><h3 id="spatial-join"><a class="docs-heading-link" href="#spatial-join"><code>spatial-join</code></a></h3><p>Adds the first matching target&#39;s index (<code>joinIndex</code>) and properties (<code>joined</code>) to each source feature. Both are <code>null</code> when unmatched.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Features to retain.</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Features whose properties can be joined.</td>
+</tr>
+<tr>
+<td><code>predicate</code></td>
+<td><code>&#39;intersects&#39; | &#39;contains&#39; | &#39;within&#39;</code></td>
+<td><code>&#39;intersects&#39;</code></td>
+<td>Relationship from the source to the target.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { spatialJoin } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> spatialJoin</span><span style="color:#24292E">({ source: sites, target: west, predicate: </span><span style="color:#032F62">'within'</span><span style="color:#24292E"> }));</span></span></code></pre></div><h3 id="nearest"><a class="docs-heading-link" href="#nearest"><code>nearest</code></a></h3><p>Adds the closest target&#39;s <code>nearestIndex</code> and <code>distance</code> in meters to each source point. Both are <code>null</code> when there are no targets.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Query points.</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Candidate points.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { nearest } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> nearest</span><span style="color:#24292E">({ source: centers, target: sites }));</span></span></code></pre></div><h2 id="clipping-and-overlay"><a class="docs-heading-link" href="#clipping-and-overlay">Clipping and overlay</a></h2><h3 id="clip"><a class="docs-heading-link" href="#clip"><code>clip</code></a></h3><p>Clips features to the combined mask, preserving source properties.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Points, lines, or polygons to clip.</td>
+</tr>
+<tr>
+<td><code>mask</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Polygons that define the clipping area.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { clip } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> clip</span><span style="color:#24292E">({ source: road, mask: west }));</span></span></code></pre></div><h3 id="intersection"><a class="docs-heading-link" href="#intersection"><code>intersection</code></a></h3><p>Returns the overlap of each source and target pair, with <code>sourceIndex</code>, <code>targetIndex</code>, and <code>joined</code> (the target properties).</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Source polygons.</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Polygons to intersect with the source.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { intersection } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> intersection</span><span style="color:#24292E">({ source: west, target: east }));</span></span></code></pre></div><h3 id="difference"><a class="docs-heading-link" href="#difference"><code>difference</code></a></h3><p>Subtracts the combined target area from each source polygon and omits empty results.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Polygons to subtract from.</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Polygons to subtract.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { difference } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> difference</span><span style="color:#24292E">({ source: west, target: east }));</span></span></code></pre></div><h3 id="union"><a class="docs-heading-link" href="#union"><code>union</code></a></h3><p>Merges all input polygons into one polygon or multipolygon without retaining source properties.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Polygons to merge.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { union } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> union</span><span style="color:#24292E">({ source: districts }));</span></span></code></pre></div><h3 id="dissolve"><a class="docs-heading-link" href="#dissolve"><code>dissolve</code></a></h3><p>Merges polygons into one feature per group. If given a grouping field, it retains only that property.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Polygons to merge.</td>
+</tr>
+<tr>
+<td><code>field</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>Grouping property. Omit to merge all polygons as one group.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { dissolve } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> dissolve</span><span style="color:#24292E">({ source: districts, field: </span><span style="color:#032F62">'region'</span><span style="color:#24292E"> }));</span></span></code></pre></div><h2 id="summaries-and-clustering"><a class="docs-heading-link" href="#summaries-and-clustering">Summaries and clustering</a></h2><p><code>aggregates</code> is an array of <code>Aggregate</code> objects. Use <code>{ op: &#39;count&#39;, as: &#39;total&#39; }</code> to count features, or add <code>field</code> to count non-null values of that property. For <code>sum</code>, <code>mean</code>, <code>min</code>, and <code>max</code>, specify <code>field</code> and <code>as</code>. Numeric operations skip nonnumeric values. For empty groups, <code>count</code> and <code>sum</code> are <code>0</code>, and <code>mean</code>, <code>min</code>, and <code>max</code> are <code>null</code>.</p>
+<h3 id="summarize-within"><a class="docs-heading-link" href="#summarize-within"><code>summarize-within</code></a></h3><p>Adds point statistics to each polygon&#39;s properties. Overlapping polygons are summarized separately.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>points</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Points to summarize.</td>
+</tr>
+<tr>
+<td><code>polygons</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Areas to summarize by.</td>
+</tr>
+<tr>
+<td><code>aggregates</code></td>
+<td><code>readonly Aggregate[]</code></td>
+<td>-</td>
+<td>Required. Statistics to compute.</td>
+</tr>
+<tr>
+<td><code>includeBoundary</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Whether to include points on polygon boundaries.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { summarizeWithin } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> summarizeWithin</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  points: sites, polygons: districts, aggregates: [{ op: </span><span style="color:#032F62">'count'</span><span style="color:#24292E">, as: </span><span style="color:#032F62">'total'</span><span style="color:#24292E"> }],</span></span>
+<span class="line"><span style="color:#24292E">}));</span></span></code></pre></div><h3 id="summarize-nearby"><a class="docs-heading-link" href="#summarize-nearby"><code>summarize-nearby</code></a></h3><p>Summarizes points at or within the radius of each center, adding the statistics to the center points.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Points to summarize.</td>
+</tr>
+<tr>
+<td><code>around</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Center points.</td>
+</tr>
+<tr>
+<td><code>distance</code></td>
+<td><code>number</code></td>
+<td>-</td>
+<td>Required. Finite, nonnegative radius in meters.</td>
+</tr>
+<tr>
+<td><code>aggregates</code></td>
+<td><code>readonly Aggregate[]</code></td>
+<td>-</td>
+<td>Required. Statistics to compute.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { summarizeNearby } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> summarizeNearby</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  source: sites, around: centers, distance: </span><span style="color:#005CC5">150</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  aggregates: [{ op: </span><span style="color:#032F62">'count'</span><span style="color:#24292E">, as: </span><span style="color:#032F62">'total'</span><span style="color:#24292E"> }],</span></span>
+<span class="line"><span style="color:#24292E">}));</span></span></code></pre></div><h3 id="bin"><a class="docs-heading-link" href="#bin"><code>bin</code></a></h3><p>Groups points into cells. Returns occupied cell polygons with <code>count</code> and any requested statistics.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Points to group.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>number</code></td>
+<td>-</td>
+<td>Required. Positive square side length or hexagon circumradius in Web Mercator meters.</td>
+</tr>
+<tr>
+<td><code>shape</code></td>
+<td><code>&#39;square&#39; | &#39;hexagon&#39;</code></td>
+<td><code>&#39;square&#39;</code></td>
+<td>Cell shape.</td>
+</tr>
+<tr>
+<td><code>aggregates</code></td>
+<td><code>readonly Aggregate[]</code></td>
+<td><code>[]</code></td>
+<td>Statistics to compute in addition to the point count.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { bin } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> bin</span><span style="color:#24292E">({ source: sites, size: </span><span style="color:#005CC5">200</span><span style="color:#24292E"> }));</span></span></code></pre></div><h3 id="cluster"><a class="docs-heading-link" href="#cluster"><code>cluster</code></a></h3><p>Labels points with a DBSCAN <code>cluster</code> ID and <code>dbscan</code> status. Noise points have a <code>null</code> ID, and <code>summary.clusters</code> counts clusters.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Points to cluster.</td>
+</tr>
+<tr>
+<td><code>distance</code></td>
+<td><code>number</code></td>
+<td>-</td>
+<td>Required. Positive neighborhood radius in meters.</td>
+</tr>
+<tr>
+<td><code>minPoints</code></td>
+<td><code>number</code></td>
+<td><code>3</code></td>
+<td>Minimum points in a core point&#39;s neighborhood. Must be a positive integer.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { cluster } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> cluster</span><span style="color:#24292E">({ source: sites, distance: </span><span style="color:#005CC5">320</span><span style="color:#24292E"> }));</span></span></code></pre></div><h2 id="density-interpolation-and-contours"><a class="docs-heading-link" href="#density-interpolation-and-contours">Density, interpolation, and contours</a></h2><h3 id="density"><a class="docs-heading-link" href="#density"><code>density</code></a></h3><p>Adds <code>density</code> at each target point, in points per square kilometer.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Points to count.</td>
+</tr>
+<tr>
+<td><code>targets</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Points where density is estimated.</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td><code>number</code></td>
+<td>-</td>
+<td>Required. Positive radius in meters.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { density } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> density</span><span style="color:#24292E">({ source: sites, targets: centers, radius: </span><span style="color:#005CC5">200</span><span style="color:#24292E"> }));</span></span></code></pre></div><h3 id="interpolate"><a class="docs-heading-link" href="#interpolate"><code>interpolate</code></a></h3><p>Adds an inverse-distance-weighted estimate to <code>field</code> at each target point. When no numeric samples exist, the value is <code>null</code>.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Sample points.</td>
+</tr>
+<tr>
+<td><code>targets</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Points where values are estimated.</td>
+</tr>
+<tr>
+<td><code>field</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>Required. Numeric property to interpolate.</td>
+</tr>
+<tr>
+<td><code>power</code></td>
+<td><code>number</code></td>
+<td><code>2</code></td>
+<td>Positive weighting exponent. Higher values favor closer points.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { interpolate } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> interpolate</span><span style="color:#24292E">({ source: sites, targets: centers, field: </span><span style="color:#032F62">'value'</span><span style="color:#24292E"> }));</span></span></code></pre></div><h3 id="contour"><a class="docs-heading-link" href="#contour"><code>contour</code></a></h3><p>Extracts contour lines from a point grid, writing each line&#39;s level to the <code>field</code> property.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source</code></td>
+<td><code>AnalysisInput</code></td>
+<td>-</td>
+<td>Required. Complete, evenly spaced grid of at least 2 × 2 points.</td>
+</tr>
+<tr>
+<td><code>field</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>Required. Numeric property on the grid points.</td>
+</tr>
+<tr>
+<td><code>levels</code></td>
+<td><code>readonly number[]</code></td>
+<td>-</td>
+<td>Required. Contour levels in the same unit as <code>field</code>.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { contour } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#6F42C1"> contour</span><span style="color:#24292E">({ source: sites, field: </span><span style="color:#032F62">'value'</span><span style="color:#24292E">, levels: [</span><span style="color:#005CC5">20</span><span style="color:#24292E">] }));</span></span></code></pre></div></article>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/analysis/"><span>Previous</span><strong>Spatial analysis</strong></a><a href="/documentation/layers/" class="docs-next"><span>Next</span><strong>Layer overview</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Spatial analysis operator API
+
+Look up the options, results, and examples for each L7 spatial operator. To display a result on a map, see the [spatial analysis guide](/documentation/analysis/).
+
+## Call an operator
+
+Import a named operator from `@antv/l7/analysis`. To select an operator dynamically, use `analyze(spec: AnalysisSpec): Promise&lt;AnalysisResult&gt;` and set `spec.type` to the corresponding section title. Named calls omit `type`.
+
+Each dataset parameter takes an `AnalysisInput`: `{ data }` wrapping a GeoJSON `FeatureCollection`, a URL, or a UTF-8 `Uint8Array`. Results contain `data` (the output collection) and `summary` (including the output feature `count`). Feature properties described below are in `data.features[i].properties`.
+
+## Sample data
+
+This block prepares synthetic GeoJSON; it does not run any analysis. To run an example that uses `sites`, `road`, or the other variables below, put this block and the operator snippet in the same JavaScript module. No map or network requests are needed.
+
+- `sites` contains four sample points with a `value` property. `centers` contains one point for nearby queries or estimates.
+- `west` and `east` are two overlapping rectangles. `districts` contains both rectangles.
+- `road` is a line that crosses both areas.
+
+To analyze your own data, replace the example variables with `{ data: yourGeoJSON }` and skip this setup block.
+
+```javascript
+const input = (...features) =&gt; ({ data: { type: &#39;FeatureCollection&#39;, features } });
+const point = (x, y, properties = {}) =&gt; ({
+  type: &#39;Feature&#39;, geometry: { type: &#39;Point&#39;, coordinates: [x, y] }, properties,
+});
+const rectangle = (x0, x1, name) =&gt; ({
+  type: &#39;Feature&#39;,
+  geometry: {
+    type: &#39;Polygon&#39;,
+    coordinates: [[[x0, -0.001], [x1, -0.001], [x1, 0.003], [x0, 0.003], [x0, -0.001]]],
+  },
+  properties: { name, region: &#39;A&#39; },
+});
+const sites = input(
+  point(0, 0, { value: 10 }), point(0.002, 0, { value: 30 }),
+  point(0, 0.002, { value: 10 }), point(0.002, 0.002, { value: 30 }),
+);
+const centers = input(point(0.0005, 0.0005));
+const west = input(rectangle(-0.001, 0.0015, &#39;West&#39;));
+const east = input(rectangle(0.0005, 0.003, &#39;East&#39;));
+const districts = input(...west.data.features, ...east.data.features);
+const road = input({
+  type: &#39;Feature&#39;,
+  geometry: { type: &#39;LineString&#39;, coordinates: [[-0.002, 0.001], [0.004, 0.001]] },
+  properties: {},
+});
+```
+
+## Measurements and buffers
+
+Use WGS84 coordinates. Measurements ignore altitude. Distances are in meters and areas in square meters.
+
+### `distance`
+
+Returns the line connecting two points. The distance is in the `distance` property and `summary.distance`.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `from` | `[longitude, latitude, altitude?]` | - | Required. Start point. |
+| `to` | `[longitude, latitude, altitude?]` | - | Required. End point. |
+
+```javascript
+import { distance } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await distance({ from: [0, 0], to: [0.002, 0] }));
+```
+
+### `length`
+
+Measures line lengths or polygon perimeters, including holes. Writes `length` per feature and the total in `summary.length`.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Lines or polygons. |
+
+```javascript
+import { length } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await length({ source: road }));
+```
+
+### `area`
+
+Measures each polygon&#39;s `area` and returns the total in `summary.area`.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Polygons. |
+
+```javascript
+import { area } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await area({ source: districts }));
+```
+
+### `buffer`
+
+Builds a buffer area around each input feature and omits empty results.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Points, lines, or polygons. |
+| `distance` | `number` | - | Required. Finite distance in meters. A negative value shrinks polygons. |
+
+```javascript
+import { buffer } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await buffer({ source: sites, distance: 100 }));
+```
+
+## Spatial queries and joins
+
+### `filter-within`
+
+Keeps points that fall within at least one polygon, returning each matching point only once.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `points` | `AnalysisInput` | - | Required. Points to filter. |
+| `polygons` | `AnalysisInput` | - | Required. Areas to filter against. |
+| `includeBoundary` | `boolean` | `true` | Whether to keep points on polygon boundaries. |
+
+```javascript
+import { filterWithin } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await filterWithin({ points: sites, polygons: west }));
+```
+
+### `intersects`
+
+Adds a boolean `intersects` property to each source feature, true when it touches or overlaps any target.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Features to label. |
+| `target` | `AnalysisInput` | - | Required. Features to test for intersection. |
+
+```javascript
+import { intersects } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await intersects({ source: road, target: west }));
+```
+
+### `contains`
+
+Adds a boolean `contains` property to each source feature, true when it contains at least one complete target.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Features to label. |
+| `target` | `AnalysisInput` | - | Required. Features to test as possible contents. |
+
+```javascript
+import { contains } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await contains({ source: districts, target: sites }));
+```
+
+### `within`
+
+Adds a boolean `within` property to each source feature, true when it is within at least one target.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Features to label. |
+| `target` | `AnalysisInput` | - | Required. Features to test as possible containers. |
+
+```javascript
+import { within } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await within({ source: sites, target: west }));
+```
+
+### `spatial-join`
+
+Adds the first matching target&#39;s index (`joinIndex`) and properties (`joined`) to each source feature. Both are `null` when unmatched.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Features to retain. |
+| `target` | `AnalysisInput` | - | Required. Features whose properties can be joined. |
+| `predicate` | `&#39;intersects&#39; \| &#39;contains&#39; \| &#39;within&#39;` | `&#39;intersects&#39;` | Relationship from the source to the target. |
+
+```javascript
+import { spatialJoin } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await spatialJoin({ source: sites, target: west, predicate: &#39;within&#39; }));
+```
+
+### `nearest`
+
+Adds the closest target&#39;s `nearestIndex` and `distance` in meters to each source point. Both are `null` when there are no targets.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Query points. |
+| `target` | `AnalysisInput` | - | Required. Candidate points. |
+
+```javascript
+import { nearest } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await nearest({ source: centers, target: sites }));
+```
+
+## Clipping and overlay
+
+### `clip`
+
+Clips features to the combined mask, preserving source properties.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Points, lines, or polygons to clip. |
+| `mask` | `AnalysisInput` | - | Required. Polygons that define the clipping area. |
+
+```javascript
+import { clip } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await clip({ source: road, mask: west }));
+```
+
+### `intersection`
+
+Returns the overlap of each source and target pair, with `sourceIndex`, `targetIndex`, and `joined` (the target properties).
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Source polygons. |
+| `target` | `AnalysisInput` | - | Required. Polygons to intersect with the source. |
+
+```javascript
+import { intersection } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await intersection({ source: west, target: east }));
+```
+
+### `difference`
+
+Subtracts the combined target area from each source polygon and omits empty results.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Polygons to subtract from. |
+| `target` | `AnalysisInput` | - | Required. Polygons to subtract. |
+
+```javascript
+import { difference } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await difference({ source: west, target: east }));
+```
+
+### `union`
+
+Merges all input polygons into one polygon or multipolygon without retaining source properties.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Polygons to merge. |
+
+```javascript
+import { union } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await union({ source: districts }));
+```
+
+### `dissolve`
+
+Merges polygons into one feature per group. If given a grouping field, it retains only that property.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Polygons to merge. |
+| `field` | `string` | - | Grouping property. Omit to merge all polygons as one group. |
+
+```javascript
+import { dissolve } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await dissolve({ source: districts, field: &#39;region&#39; }));
+```
+
+## Summaries and clustering
+
+`aggregates` is an array of `Aggregate` objects. Use `{ op: &#39;count&#39;, as: &#39;total&#39; }` to count features, or add `field` to count non-null values of that property. For `sum`, `mean`, `min`, and `max`, specify `field` and `as`. Numeric operations skip nonnumeric values. For empty groups, `count` and `sum` are `0`, and `mean`, `min`, and `max` are `null`.
+
+### `summarize-within`
+
+Adds point statistics to each polygon&#39;s properties. Overlapping polygons are summarized separately.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `points` | `AnalysisInput` | - | Required. Points to summarize. |
+| `polygons` | `AnalysisInput` | - | Required. Areas to summarize by. |
+| `aggregates` | `readonly Aggregate[]` | - | Required. Statistics to compute. |
+| `includeBoundary` | `boolean` | `true` | Whether to include points on polygon boundaries. |
+
+```javascript
+import { summarizeWithin } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await summarizeWithin({
+  points: sites, polygons: districts, aggregates: [{ op: &#39;count&#39;, as: &#39;total&#39; }],
+}));
+```
+
+### `summarize-nearby`
+
+Summarizes points at or within the radius of each center, adding the statistics to the center points.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Points to summarize. |
+| `around` | `AnalysisInput` | - | Required. Center points. |
+| `distance` | `number` | - | Required. Finite, nonnegative radius in meters. |
+| `aggregates` | `readonly Aggregate[]` | - | Required. Statistics to compute. |
+
+```javascript
+import { summarizeNearby } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await summarizeNearby({
+  source: sites, around: centers, distance: 150,
+  aggregates: [{ op: &#39;count&#39;, as: &#39;total&#39; }],
+}));
+```
+
+### `bin`
+
+Groups points into cells. Returns occupied cell polygons with `count` and any requested statistics.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Points to group. |
+| `size` | `number` | - | Required. Positive square side length or hexagon circumradius in Web Mercator meters. |
+| `shape` | `&#39;square&#39; \| &#39;hexagon&#39;` | `&#39;square&#39;` | Cell shape. |
+| `aggregates` | `readonly Aggregate[]` | `[]` | Statistics to compute in addition to the point count. |
+
+```javascript
+import { bin } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await bin({ source: sites, size: 200 }));
+```
+
+### `cluster`
+
+Labels points with a DBSCAN `cluster` ID and `dbscan` status. Noise points have a `null` ID, and `summary.clusters` counts clusters.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Points to cluster. |
+| `distance` | `number` | - | Required. Positive neighborhood radius in meters. |
+| `minPoints` | `number` | `3` | Minimum points in a core point&#39;s neighborhood. Must be a positive integer. |
+
+```javascript
+import { cluster } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await cluster({ source: sites, distance: 320 }));
+```
+
+## Density, interpolation, and contours
+
+### `density`
+
+Adds `density` at each target point, in points per square kilometer.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Points to count. |
+| `targets` | `AnalysisInput` | - | Required. Points where density is estimated. |
+| `radius` | `number` | - | Required. Positive radius in meters. |
+
+```javascript
+import { density } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await density({ source: sites, targets: centers, radius: 200 }));
+```
+
+### `interpolate`
+
+Adds an inverse-distance-weighted estimate to `field` at each target point. When no numeric samples exist, the value is `null`.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Sample points. |
+| `targets` | `AnalysisInput` | - | Required. Points where values are estimated. |
+| `field` | `string` | - | Required. Numeric property to interpolate. |
+| `power` | `number` | `2` | Positive weighting exponent. Higher values favor closer points. |
+
+```javascript
+import { interpolate } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await interpolate({ source: sites, targets: centers, field: &#39;value&#39; }));
+```
+
+### `contour`
+
+Extracts contour lines from a point grid, writing each line&#39;s level to the `field` property.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `source` | `AnalysisInput` | - | Required. Complete, evenly spaced grid of at least 2 × 2 points. |
+| `field` | `string` | - | Required. Numeric property on the grid points. |
+| `levels` | `readonly number[]` | - | Required. Contour levels in the same unit as `field`. |
+
+```javascript
+import { contour } from &#39;@antv/l7/analysis&#39;;
+
+console.log(await contour({ source: sites, field: &#39;value&#39;, levels: [20] }));
+```</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#call-an-operator">Call an operator</a><a href="#sample-data">Sample data</a><a href="#measurements-and-buffers">Measurements and buffers</a><a href="#distance" class="docs-toc-nested">distance</a><a href="#length" class="docs-toc-nested">length</a><a href="#area" class="docs-toc-nested">area</a><a href="#buffer" class="docs-toc-nested">buffer</a><a href="#spatial-queries-and-joins">Spatial queries and joins</a><a href="#filter-within" class="docs-toc-nested">filter-within</a><a href="#intersects" class="docs-toc-nested">intersects</a><a href="#contains" class="docs-toc-nested">contains</a><a href="#within" class="docs-toc-nested">within</a><a href="#spatial-join" class="docs-toc-nested">spatial-join</a><a href="#nearest" class="docs-toc-nested">nearest</a><a href="#clipping-and-overlay">Clipping and overlay</a><a href="#clip" class="docs-toc-nested">clip</a><a href="#intersection" class="docs-toc-nested">intersection</a><a href="#difference" class="docs-toc-nested">difference</a><a href="#union" class="docs-toc-nested">union</a><a href="#dissolve" class="docs-toc-nested">dissolve</a><a href="#summaries-and-clustering">Summaries and clustering</a><a href="#summarize-within" class="docs-toc-nested">summarize-within</a><a href="#summarize-nearby" class="docs-toc-nested">summarize-nearby</a><a href="#bin" class="docs-toc-nested">bin</a><a href="#cluster" class="docs-toc-nested">cluster</a><a href="#density-interpolation-and-contours">Density, interpolation, and contours</a><a href="#density" class="docs-toc-nested">density</a><a href="#interpolate" class="docs-toc-nested">interpolate</a><a href="#contour" class="docs-toc-nested">contour</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

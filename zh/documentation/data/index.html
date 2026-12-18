@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>数据格式 · L7 3.0 文档</title>
+  <meta name="description" content="按 GeoJSON、栅格或矢量瓦片、GeoTIFF、高程网格、glTF 模型和点云选图层，查必填字段和解析器依赖。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/data/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/data/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/data/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/data/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="数据格式 · L7 3.0 文档">
+  <meta property="og:description" content="按 GeoJSON、栅格或矢量瓦片、GeoTIFF、高程网格、glTF 模型和点云选图层，查必填字段和解析器依赖。">
+  <meta property="og:url" content="https://l7.antv.vision/zh/documentation/data/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="数据格式 · L7 3.0 文档">
+  <meta name="twitter:description" content="按 GeoJSON、栅格或矢量瓦片、GeoTIFF、高程网格、glTF 模型和点云选图层，查必填字段和解析器依赖。">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"数据格式","item":"https://l7.antv.vision/zh/documentation/data/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/data/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/" aria-current="page">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/" aria-current="page">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">数据</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/data.md">编辑此页 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>数据格式</h1>
+      <p class="docs-description">按 GeoJSON、栅格或矢量瓦片、GeoTIFF、高程网格、glTF 模型和点云选图层，查必填字段和解析器依赖。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#按格式选图层">按格式选图层</a><a href="#按需启用文件解析器" class="docs-toc-nested">按需启用文件解析器</a><a href="#geojson" class="docs-toc-nested">GeoJSON</a><a href="#bitmap" class="docs-toc-nested">Bitmap</a><a href="#xyz" class="docs-toc-nested">XYZ</a><a href="#mvt" class="docs-toc-nested">MVT</a><a href="#cog" class="docs-toc-nested">COG</a><a href="#dem" class="docs-toc-nested">DEM</a><a href="#gltf-glb" class="docs-toc-nested">glTF / GLB</a><a href="#ply-las-laz" class="docs-toc-nested">PLY / LAS / LAZ</a><a href="#准备可访问的数据地址">准备可访问的数据地址</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="按格式选图层"><a class="docs-heading-link" href="#按格式选图层">按格式选图层</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>格式</th>
+<th>输入</th>
+<th>图层配置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#geojson">GeoJSON</a></td>
+<td>点、线和面</td>
+<td><a href="/zh/documentation/layers/configuration/#point"><code>point</code></a></td>
+</tr>
+<tr>
+<td><a href="#bitmap">Bitmap</a></td>
+<td>PNG、JPEG 等图片</td>
+<td><a href="/zh/documentation/layers/configuration/#bitmap"><code>bitmap</code></a></td>
+</tr>
+<tr>
+<td><a href="#xyz">XYZ</a></td>
+<td>XYZ 栅格瓦片</td>
+<td><a href="/zh/documentation/layers/configuration/#raster-tile"><code>raster-tile</code></a></td>
+</tr>
+<tr>
+<td><a href="#mvt">MVT</a></td>
+<td>MVT 矢量瓦片</td>
+<td><a href="/zh/documentation/layers/configuration/#mvt"><code>mvt</code></a></td>
+</tr>
+<tr>
+<td><a href="#cog">COG</a></td>
+<td>与底图坐标系一致的 COG 影像</td>
+<td><a href="/zh/documentation/layers/configuration/#cog"><code>cog</code></a></td>
+</tr>
+<tr>
+<td><a href="#dem">DEM</a></td>
+<td>高程 COG 或规则高程网格</td>
+<td><a href="/zh/documentation/layers/configuration/#terrain"><code>terrain</code></a></td>
+</tr>
+<tr>
+<td><a href="#gltf-glb">glTF / GLB</a></td>
+<td>三维模型</td>
+<td><a href="/zh/documentation/layers/configuration/#model"><code>model</code></a></td>
+</tr>
+<tr>
+<td><a href="#ply-las-laz">PLY / LAS / LAZ</a></td>
+<td>点云</td>
+<td><a href="/zh/documentation/layers/configuration/#point-cloud"><code>point-cloud</code></a></td>
+</tr>
+</tbody></table>
+</div><p>代码中的 <code>map</code> 来自<a href="/zh/documentation/quickstart/">快速开始</a>。<code>/example-data/</code> 文件可从<a href="/zh/examples/">示例站</a>获取，<code>/tiles/</code> 模板换成实际服务。加载后可用 <a href="/zh/documentation/map/#fitbounds"><code>fitBounds</code></a> 或 <a href="/zh/documentation/map/#setcenter"><code>setCenter</code></a> 对准数据。</p>
+<h3 id="按需启用文件解析器"><a class="docs-heading-link" href="#按需启用文件解析器">按需启用文件解析器</a></h3><p>L7 将 <code>geotiff</code> 和 <code>@loaders.gl/*</code> 等专用解析器与图层渲染分开。主入口 <code>@antv/l7</code> 和独立 UMD（<code>l7.min.js</code>）都不内置这些依赖，避免只绘制 GeoJSON 或瓦片的应用也下载用不到的解析代码。</p>
+<p>下表中的图层<strong>只在 <code>data</code> 传入对应文件 URL 时</strong>需要注册解析器，传入已解码数据则不需要。使用模块入口时，先安装表中列出的依赖，再导入对应的解析器入口一次。通过 <code>&lt;script&gt;</code> 使用 UMD 时，先加载 <code>l7.min.js</code>，再加载所需的解析器文件，最后添加图层。UMD 文件均位于 <code>@antv/l7</code> npm 包的 <code>dist/</code> 目录，请使用同一版本的文件。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>图层 <code>type</code></th>
+<th>需要解析器的 <code>data</code></th>
+<th>模块依赖</th>
+<th>模块入口导入</th>
+<th>UMD 解析器文件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="/zh/documentation/layers/configuration/#cog"><code>cog</code></a></td>
+<td>COG 影像 URL</td>
+<td><code>geotiff</code></td>
+<td><code>import &#39;@antv/l7/loaders/cog&#39;;</code></td>
+<td><code>l7-loaders-cog.min.js</code></td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#terrain"><code>terrain</code></a></td>
+<td>DEM COG URL</td>
+<td><code>geotiff</code></td>
+<td><code>import &#39;@antv/l7/loaders/cog&#39;;</code></td>
+<td><code>l7-loaders-cog.min.js</code></td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#model"><code>model</code></a></td>
+<td>glTF / GLB URL</td>
+<td><code>@loaders.gl/core</code>、<code>@loaders.gl/gltf</code></td>
+<td><code>import &#39;@antv/l7/loaders/model&#39;;</code></td>
+<td><code>l7-loaders-model.min.js</code></td>
+</tr>
+<tr>
+<td><a href="/zh/documentation/layers/configuration/#point-cloud"><code>point-cloud</code></a></td>
+<td>PLY / LAS / LAZ URL</td>
+<td><code>@loaders.gl/core</code>、<code>@loaders.gl/las</code>、<code>@loaders.gl/ply</code></td>
+<td><code>import &#39;@antv/l7/loaders/point-cloud&#39;;</code></td>
+<td><code>l7-loaders-point-cloud.min.js</code></td>
+</tr>
+</tbody></table>
+</div><h3 id="geojson"><a class="docs-heading-link" href="#geojson">GeoJSON</a></h3><p><code>data</code> 接收 GeoJSON 对象、URL、UTF-8 字节或 <code>DataTable</code>。点用 <code>point</code>，线用 <code>line</code>，面用 <code>polygon</code>。输入的几何和图层必须匹配。</p>
+<p>单几何和多几何的混用规则，以及空集合的处理方式，见 <a href="/zh/documentation/data/geojson/#%E6%9F%A5%E7%9C%8B%E5%9D%90%E6%A0%87%E5%92%8C%E5%87%A0%E4%BD%95">GeoJSON 几何类型</a>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="bitmap"><a class="docs-heading-link" href="#bitmap">Bitmap</a></h3><p><code>image</code> 是图片 URL，<code>bounds</code> 是 <code>[西, 南, 东, 北]</code>。可以用具名四角来对齐旋转的影像。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'bitmap-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'bitmap'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  bounds: [</span><span style="color:#005CC5">6.6796875</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.583289756</span><span style="color:#24292E">, </span><span style="color:#005CC5">7.03125</span><span style="color:#24292E">, </span><span style="color:#005CC5">46.073230625</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="xyz"><a class="docs-heading-link" href="#xyz">XYZ</a></h3><p><code>data</code> 为含 <code>{z}</code>、<code>{x}</code>、<code>{y}</code> 的 URL 模板。需要时用 <code>minTileZoom</code> 和 <code>maxTileZoom</code> 匹配服务能提供的层级。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'raster-tile-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'raster-tile'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="mvt"><a class="docs-heading-link" href="#mvt">MVT</a></h3><p><code>data</code> 为 XYZ PBF URL 模板。<code>sourceLayer</code> 选瓦片文件中的子图层。需要交互时，可使用图层的 <code>onClick</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'mvt-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E">, sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="cog"><a class="docs-heading-link" href="#cog">COG</a></h3><p><code>data</code> 可传 COG URL，或已解码的 RGBA 像素或多波段数据。栅格网格使用底图对应的经纬度坐标系。<code>maxSize</code> 限制 URL 解码后影像的长边，默认 2048 像素。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'cog-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cog'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-relief.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="dem"><a class="docs-heading-link" href="#dem">DEM</a></h3><p><code>data</code> 可传 WGS84 DEM COG URL 或 <code>{ bounds, width, height, elevations }</code> 米制高程网格。可通过 <code>image</code> 传入同区域影像作贴图。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'terrain-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'terrain'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-dem.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="gltf-glb"><a class="docs-heading-link" href="#gltf-glb">glTF / GLB</a></h3><p><code>data</code> 是 glTF 或 GLB 文件 URL。<code>coordinates</code> 是 <code>[经度, 纬度, 高度?]</code>。如果 glTF 引用外部缓冲区或贴图，部署时一并保留相对路径。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'model-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'model'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/airplane.glb'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="ply-las-laz"><a class="docs-heading-link" href="#ply-las-laz">PLY / LAS / LAZ</a></h3><p>三种点云文件都使用 <code>point-cloud</code>。<code>data</code> 是文件 URL，<code>coordinates</code> 标记文件局部原点在地图上的位置。内存数据可用 <code>{ positions, colors? }</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-cloud-data'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point-cloud'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-cloud.ply'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#005CC5">6.855</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.828</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="准备可访问的数据地址"><a class="docs-heading-link" href="#准备可访问的数据地址">准备可访问的数据地址</a></h2><p>本地文件可放到前端项目的静态资源目录。使用远程地址时，确认资源返回正确的内容，并允许当前站点跨域读取（CORS）。瓦片模板需要同时包含 <code>{z}</code>、<code>{x}</code> 和 <code>{y}</code>。要让远程 COG 按文件范围读取，文件服务还需支持 HTTP Range 请求。</p>
+<p>如果一个 GeoJSON 文件下载或解析过慢，可以先简化几何、按区域拆分，或在服务端制作 MVT 瓦片。<code>mvt</code> 读取已经生成的瓦片服务。浏览器中的 GeoJSON 转换方法见 <a href="/zh/documentation/data/geojson/#tablefromgeojson"><code>tableFromGeoJSON</code></a>，检查加载问题见<a href="/zh/documentation/faq/">常见问题</a>。</p>
+</article>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/basemaps/configuration/"><span>上一页</span><strong>底图配置</strong></a><a href="/zh/documentation/data/geojson/" class="docs-next"><span>下一页</span><strong>GeoJSON 与表格数据</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 数据格式
+
+按 GeoJSON、栅格或矢量瓦片、GeoTIFF、高程网格、glTF 模型和点云选图层，查必填字段和解析器依赖。
+
+## 按格式选图层
+
+| 格式 | 输入 | 图层配置 |
+| --- | --- | --- |
+| [GeoJSON](#geojson) | 点、线和面 | [`point`](/documentation/layers/configuration/#point) |
+| [Bitmap](#bitmap) | PNG、JPEG 等图片 | [`bitmap`](/documentation/layers/configuration/#bitmap) |
+| [XYZ](#xyz) | XYZ 栅格瓦片 | [`raster-tile`](/documentation/layers/configuration/#raster-tile) |
+| [MVT](#mvt) | MVT 矢量瓦片 | [`mvt`](/documentation/layers/configuration/#mvt) |
+| [COG](#cog) | 与底图坐标系一致的 COG 影像 | [`cog`](/documentation/layers/configuration/#cog) |
+| [DEM](#dem) | 高程 COG 或规则高程网格 | [`terrain`](/documentation/layers/configuration/#terrain) |
+| [glTF / GLB](#gltf-glb) | 三维模型 | [`model`](/documentation/layers/configuration/#model) |
+| [PLY / LAS / LAZ](#ply-las-laz) | 点云 | [`point-cloud`](/documentation/layers/configuration/#point-cloud) |
+
+代码中的 `map` 来自[快速开始](/documentation/quickstart/)。`/example-data/` 文件可从[示例站](/examples/)获取，`/tiles/` 模板换成实际服务。加载后可用 [`fitBounds`](/documentation/map/#fitbounds) 或 [`setCenter`](/documentation/map/#setcenter) 对准数据。
+
+### 按需启用文件解析器
+
+L7 将 `geotiff` 和 `@loaders.gl/*` 等专用解析器与图层渲染分开。主入口 `@antv/l7` 和独立 UMD（`l7.min.js`）都不内置这些依赖，避免只绘制 GeoJSON 或瓦片的应用也下载用不到的解析代码。
+
+下表中的图层**只在 `data` 传入对应文件 URL 时**需要注册解析器，传入已解码数据则不需要。使用模块入口时，先安装表中列出的依赖，再导入对应的解析器入口一次。通过 `&lt;script&gt;` 使用 UMD 时，先加载 `l7.min.js`，再加载所需的解析器文件，最后添加图层。UMD 文件均位于 `@antv/l7` npm 包的 `dist/` 目录，请使用同一版本的文件。
+
+| 图层 `type` | 需要解析器的 `data` | 模块依赖 | 模块入口导入 | UMD 解析器文件 |
+| --- | --- | --- | --- | --- |
+| [`cog`](/documentation/layers/configuration/#cog) | COG 影像 URL | `geotiff` | `import &#39;@antv/l7/loaders/cog&#39;;` | `l7-loaders-cog.min.js` |
+| [`terrain`](/documentation/layers/configuration/#terrain) | DEM COG URL | `geotiff` | `import &#39;@antv/l7/loaders/cog&#39;;` | `l7-loaders-cog.min.js` |
+| [`model`](/documentation/layers/configuration/#model) | glTF / GLB URL | `@loaders.gl/core`、`@loaders.gl/gltf` | `import &#39;@antv/l7/loaders/model&#39;;` | `l7-loaders-model.min.js` |
+| [`point-cloud`](/documentation/layers/configuration/#point-cloud) | PLY / LAS / LAZ URL | `@loaders.gl/core`、`@loaders.gl/las`、`@loaders.gl/ply` | `import &#39;@antv/l7/loaders/point-cloud&#39;;` | `l7-loaders-point-cloud.min.js` |
+
+### GeoJSON
+
+`data` 接收 GeoJSON 对象、URL、UTF-8 字节或 `DataTable`。点用 `point`，线用 `line`，面用 `polygon`。输入的几何和图层必须匹配。
+
+单几何和多几何的混用规则，以及空集合的处理方式，见 [GeoJSON 几何类型](/documentation/data/geojson/#查看坐标和几何)。
+
+```javascript
+await map.addLayer({
+  id: &#39;point-data&#39;,
+  type: &#39;point&#39;,
+  data: &#39;/example-data/cities.geojson&#39;,
+});
+```
+
+### Bitmap
+
+`image` 是图片 URL，`bounds` 是 `[西, 南, 东, 北]`。可以用具名四角来对齐旋转的影像。
+
+```javascript
+await map.addLayer({
+  id: &#39;bitmap-data&#39;,
+  type: &#39;bitmap&#39;,
+  image: &#39;/example-data/alps-relief.png&#39;,
+  bounds: [6.6796875, 45.583289756, 7.03125, 46.073230625],
+});
+```
+
+### XYZ
+
+`data` 为含 `{z}`、`{x}`、`{y}` 的 URL 模板。需要时用 `minTileZoom` 和 `maxTileZoom` 匹配服务能提供的层级。
+
+```javascript
+await map.addLayer({
+  id: &#39;raster-tile-data&#39;,
+  type: &#39;raster-tile&#39;,
+  data: &#39;/tiles/{z}/{x}/{y}.png&#39;,
+});
+```
+
+### MVT
+
+`data` 为 XYZ PBF URL 模板。`sourceLayer` 选瓦片文件中的子图层。需要交互时，可使用图层的 `onClick`。
+
+```javascript
+await map.addLayer({
+  id: &#39;mvt-data&#39;,
+  type: &#39;mvt&#39;,
+  data: &#39;/tiles/{z}/{x}/{y}.pbf&#39;, sourceLayer: &#39;roads&#39;,
+});
+```
+
+### COG
+
+`data` 可传 COG URL，或已解码的 RGBA 像素或多波段数据。栅格网格使用底图对应的经纬度坐标系。`maxSize` 限制 URL 解码后影像的长边，默认 2048 像素。
+
+```javascript
+await map.addLayer({
+  id: &#39;cog-data&#39;,
+  type: &#39;cog&#39;,
+  data: &#39;/example-data/alps-relief.tif&#39;,
+});
+```
+
+### DEM
+
+`data` 可传 WGS84 DEM COG URL 或 `{ bounds, width, height, elevations }` 米制高程网格。可通过 `image` 传入同区域影像作贴图。
+
+```javascript
+await map.addLayer({
+  id: &#39;terrain-data&#39;,
+  type: &#39;terrain&#39;,
+  data: &#39;/example-data/alps-dem.tif&#39;,
+});
+```
+
+### glTF / GLB
+
+`data` 是 glTF 或 GLB 文件 URL。`coordinates` 是 `[经度, 纬度, 高度?]`。如果 glTF 引用外部缓冲区或贴图，部署时一并保留相对路径。
+
+```javascript
+await map.addLayer({
+  id: &#39;model-data&#39;,
+  type: &#39;model&#39;,
+  data: &#39;/example-data/airplane.glb&#39;, coordinates: [120.148, 30.249],
+});
+```
+
+### PLY / LAS / LAZ
+
+三种点云文件都使用 `point-cloud`。`data` 是文件 URL，`coordinates` 标记文件局部原点在地图上的位置。内存数据可用 `{ positions, colors? }`。
+
+```javascript
+await map.addLayer({
+  id: &#39;point-cloud-data&#39;,
+  type: &#39;point-cloud&#39;,
+  data: &#39;/example-data/alps-cloud.ply&#39;, coordinates: [6.855, 45.828],
+});
+```
+
+## 准备可访问的数据地址
+
+本地文件可放到前端项目的静态资源目录。使用远程地址时，确认资源返回正确的内容，并允许当前站点跨域读取（CORS）。瓦片模板需要同时包含 `{z}`、`{x}` 和 `{y}`。要让远程 COG 按文件范围读取，文件服务还需支持 HTTP Range 请求。
+
+如果一个 GeoJSON 文件下载或解析过慢，可以先简化几何、按区域拆分，或在服务端制作 MVT 瓦片。`mvt` 读取已经生成的瓦片服务。浏览器中的 GeoJSON 转换方法见 [`tableFromGeoJSON`](/documentation/data/geojson/#tablefromgeojson)，检查加载问题见[常见问题](/documentation/faq/)。</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#按格式选图层">按格式选图层</a><a href="#按需启用文件解析器" class="docs-toc-nested">按需启用文件解析器</a><a href="#geojson" class="docs-toc-nested">GeoJSON</a><a href="#bitmap" class="docs-toc-nested">Bitmap</a><a href="#xyz" class="docs-toc-nested">XYZ</a><a href="#mvt" class="docs-toc-nested">MVT</a><a href="#cog" class="docs-toc-nested">COG</a><a href="#dem" class="docs-toc-nested">DEM</a><a href="#gltf-glb" class="docs-toc-nested">glTF / GLB</a><a href="#ply-las-laz" class="docs-toc-nested">PLY / LAS / LAZ</a><a href="#准备可访问的数据地址">准备可访问的数据地址</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

@@ -1,1 +1,0 @@
-import{ft as e,i as t,t as n}from"./src.Bfn4rceG.js";import{f as r,t as i}from"./src.4QXUPdKL.js";n(),i();var a=new t({id:`map`,map:new r({center:[120.1025,30.2594],style:`dark`,zoom:10})});a.on(`loaded`,()=>{let t=new e().shape(`plane`).style({opacity:.8,width:.074,height:.061,center:[120.1025,30.2594]}).active(!0).color(`#ff0`);a.addLayer(t)});

@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>Basemap configuration · L7 3.0 Docs</title>
+  <meta name="description" content="Configure L7&#39;s Mercator, Cartesian, and globe views, or connect MapLibre, Mapbox, Tianditu, AMap, Baidu Maps, Tencent Maps, or Google Maps as a basemap.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/basemaps/configuration/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/basemaps/configuration/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/basemaps/configuration/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/basemaps/configuration/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Basemap configuration · L7 3.0 Docs">
+  <meta property="og:description" content="Configure L7&#39;s Mercator, Cartesian, and globe views, or connect MapLibre, Mapbox, Tianditu, AMap, Baidu Maps, Tencent Maps, or Google Maps as a basemap.">
+  <meta property="og:url" content="https://l7.antv.vision/documentation/basemaps/configuration/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Basemap configuration · L7 3.0 Docs">
+  <meta name="twitter:description" content="Configure L7&#39;s Mercator, Cartesian, and globe views, or connect MapLibre, Mapbox, Tianditu, AMap, Baidu Maps, Tencent Maps, or Google Maps as a basemap.">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"Basemap configuration","item":"https://l7.antv.vision/documentation/basemaps/configuration/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/basemaps/configuration/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/" aria-current="page">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/" aria-current="page">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Basemaps</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/basemaps-configuration.md">Edit page <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>Basemap configuration</h1>
+      <p class="docs-description">Configure L7&#39;s Mercator, Cartesian, and globe views, or connect MapLibre, Mapbox, Tianditu, AMap, Baidu Maps, Tencent Maps, or Google Maps as a basemap.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#no-basemap-mercator">No basemap (Mercator)</a><a href="#cartesian-view">Cartesian view</a><a href="#place-and-frame-a-floor-plan" class="docs-toc-nested">Place and frame a floor plan</a><a href="#globe-view">Globe view</a><a href="#globe-atmosphere" class="docs-toc-nested">Globe atmosphere</a><a href="#desktop-and-mobile-gestures">Desktop and mobile gestures</a><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-js">Mapbox GL JS</a><a href="#tianditu">Tianditu</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a><a href="#amap">AMap</a><a href="#baidu-maps">Baidu Maps</a><a href="#tencent-maps">Tencent Maps</a><a href="#google-maps">Google Maps</a></nav>
+      </details>
+      <article class="docs-prose"><p>Give the <code>#map</code> container a height before running the examples. SDK tables cover only options relevant to L7 integration. See <a href="/documentation/basemaps/">Basemaps</a> for instance reuse and teardown.</p>
+<h2 id="no-basemap-mercator"><a class="docs-heading-link" href="#no-basemap-mercator">No basemap (Mercator)</a></h2><p>Use Web Mercator without a background map. Choose it for thematic maps, data-only views, or prototypes that do not need a basemap SDK. Omitting <code>map</code> selects this view.</p>
+<p><strong>Minimal example</strong></p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, backgroundColor: </span><span style="color:#032F62">'#20242b'</span><span style="color:#24292E"> } });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p><strong>Configuration</strong></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>type</code></td>
+<td><code>&#39;none&#39;</code></td>
+<td>-</td>
+<td>Required in the <code>map</code> options object. Also the default when <code>map</code> is omitted.</td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td><code>[number, number]</code></td>
+<td><code>[0, 0]</code></td>
+<td>Initial <code>[longitude, latitude]</code> in degrees.</td>
+</tr>
+<tr>
+<td><code>zoom</code></td>
+<td><code>number</code></td>
+<td><code>3</code></td>
+<td>Initial zoom on the Mercator scale.</td>
+</tr>
+<tr>
+<td><code>bearing</code>, <code>pitch</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>Initial bearing and pitch in degrees.</td>
+</tr>
+<tr>
+<td><code>backgroundColor</code></td>
+<td><code>ColorValue</code></td>
+<td>Transparent</td>
+<td>Canvas fill. Use a hex color or RGBA channels in the range 0–1; the fill appears in PNG exports.</td>
+</tr>
+<tr>
+<td><code>wrapLongitude</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Project to the nearest world copy. For a fixed world, use <code>false</code> and split geometries that cross ±180°.</td>
+</tr>
+<tr>
+<td><code>interactive</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Disable all built-in gestures when <code>false</code>; camera methods still work.</td>
+</tr>
+<tr>
+<td><code>dragPan</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Drag with the primary mouse button or one finger to pan.</td>
+</tr>
+<tr>
+<td><code>dragRotate</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Right-drag or Ctrl-drag to rotate and tilt.</td>
+</tr>
+<tr>
+<td><code>scrollZoom</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Scroll the wheel to zoom.</td>
+</tr>
+<tr>
+<td><code>doubleClickZoom</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Double-click or double-tap to zoom.</td>
+</tr>
+<tr>
+<td><code>touchZoomRotate</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Pinch or twist with two fingers to zoom or rotate.</td>
+</tr>
+<tr>
+<td><code>touchPitch</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Drag both fingers vertically together to tilt.</td>
+</tr>
+<tr>
+<td><code>cooperativeGestures</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Set <code>true</code> to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan.</td>
+</tr>
+</tbody></table>
+</div><p><a href="/examples/basemap-none/">No-basemap example</a>.</p>
+<h2 id="cartesian-view"><a class="docs-heading-link" href="#cartesian-view">Cartesian view</a></h2><p>Draw floor plans or other local data on an orthographic XY plane. Choose it when the source data is measured in local units rather than longitude and latitude, such as indoor layouts or venue diagrams.</p>
+<p><strong>Minimal example</strong></p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'cartesian'</span><span style="color:#24292E">, metersPerUnit: </span><span style="color:#005CC5">0.02</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">fitBounds</span><span style="color:#24292E">([[</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">], [</span><span style="color:#005CC5">600</span><span style="color:#24292E">, </span><span style="color:#005CC5">400</span><span style="color:#24292E">]], { padding: </span><span style="color:#005CC5">24</span><span style="color:#24292E"> });</span></span></code></pre></div><p><strong>Configuration</strong></p>
+<p>Pass these options in the <code>map</code> field of <code>new Map({ container, map: { ... } })</code>.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>type</code></td>
+<td><code>&#39;cartesian&#39;</code></td>
+<td>-</td>
+<td>Required. Selects the local plane.</td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td><code>[number, number]</code></td>
+<td><code>[0, 0]</code></td>
+<td>Initial local <code>[x, y]</code> center. X points right and Y up.</td>
+</tr>
+<tr>
+<td><code>zoom</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>At zero, one local unit is one CSS pixel. Each additional step doubles the scale. Use negative zooms to frame larger plans.</td>
+</tr>
+<tr>
+<td><code>bearing</code>, <code>pitch</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>Camera bearing and pitch in degrees.</td>
+</tr>
+<tr>
+<td><code>metersPerUnit</code></td>
+<td><code>number</code></td>
+<td>-</td>
+<td>Meters per local unit; must be finite and positive. For example, <code>0.02</code> means 2 cm per unit. Enables the physical <a href="/documentation/components/configuration/#scale">scale bar</a> and converts meter-based layer heights to local units.</td>
+</tr>
+<tr>
+<td><code>maxBounds</code></td>
+<td><code>[[number, number], [number, number]]</code></td>
+<td>Unrestricted</td>
+<td>Limits the camera center to <code>[[minX, minY], [maxX, maxY]]</code>. Does not clip layers or frame the view.</td>
+</tr>
+<tr>
+<td><code>interactive</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Disable all built-in gestures when <code>false</code>; camera methods still work.</td>
+</tr>
+<tr>
+<td><code>dragPan</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Drag with the primary mouse button or one finger to pan.</td>
+</tr>
+<tr>
+<td><code>dragRotate</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Right-drag or Ctrl-drag to rotate and tilt.</td>
+</tr>
+<tr>
+<td><code>scrollZoom</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Scroll the wheel to zoom.</td>
+</tr>
+<tr>
+<td><code>doubleClickZoom</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Double-click or double-tap to zoom.</td>
+</tr>
+<tr>
+<td><code>touchZoomRotate</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Pinch or twist with two fingers to zoom or rotate.</td>
+</tr>
+<tr>
+<td><code>touchPitch</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Drag both fingers vertically together to tilt.</td>
+</tr>
+<tr>
+<td><code>cooperativeGestures</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Set <code>true</code> to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan.</td>
+</tr>
+</tbody></table>
+</div><h3 id="place-and-frame-a-floor-plan"><a class="docs-heading-link" href="#place-and-frame-a-floor-plan">Place and frame a floor plan</a></h3><p>Use local <code>[x, y]</code> coordinates in <a href="/documentation/data/geojson/">GeoJSON</a>. Place a floor plan in a <a href="/documentation/layers/configuration/#bitmap">bitmap layer</a> with <code>bounds: [minX, minY, maxX, maxY]</code>, then use <a href="/documentation/map/#fitbounds"><code>map.fitBounds</code></a> to frame the same extent. Image size and world bounds are independent. Map top-left-origin image annotations <code>[u, v]</code> to <code>[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]</code>.</p>
+<p>You can reuse the original XY coordinates when migrating L7 2.x SIMPLE data. Geographic XYZ, MVT and DEM tiles require a geographic view. See the <a href="/examples/floor-plan/">floor plan example</a>.</p>
+<h2 id="globe-view"><a class="docs-heading-link" href="#globe-view">Globe view</a></h2><p>Project longitude and latitude onto a sphere. Use this view for intercontinental routes, global point distributions, or terrain seen from orbit, especially when the data crosses the antimeridian.</p>
+<p><strong>Minimal example</strong></p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: { type: </span><span style="color:#032F62">'globe'</span><span style="color:#24292E">, center: [</span><span style="color:#005CC5">120.15</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">] } });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p>The view starts without imagery; add a <a href="/documentation/layers/configuration/#raster-tile">raster tile layer</a> to see the surface.</p>
+<p><strong>Configuration</strong></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>type</code></td>
+<td><code>&#39;globe&#39;</code></td>
+<td>-</td>
+<td>Required. Selects the spherical view.</td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td><code>[number, number]</code></td>
+<td><code>[0, 0]</code></td>
+<td>Initial <code>[longitude, latitude]</code> in degrees.</td>
+</tr>
+<tr>
+<td><code>zoom</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>Initial zoom on the globe scale.</td>
+</tr>
+<tr>
+<td><code>bearing</code>, <code>pitch</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>Initial bearing and pitch in degrees.</td>
+</tr>
+<tr>
+<td><code>interactive</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Disable all built-in gestures when <code>false</code>; camera methods still work.</td>
+</tr>
+<tr>
+<td><code>dragPan</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Drag with the primary mouse button or one finger to pan.</td>
+</tr>
+<tr>
+<td><code>dragRotate</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Right-drag or Ctrl-drag to rotate and tilt.</td>
+</tr>
+<tr>
+<td><code>scrollZoom</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Scroll the wheel to zoom.</td>
+</tr>
+<tr>
+<td><code>doubleClickZoom</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Double-click or double-tap to zoom.</td>
+</tr>
+<tr>
+<td><code>touchZoomRotate</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Pinch or twist with two fingers to zoom or rotate.</td>
+</tr>
+<tr>
+<td><code>touchPitch</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Drag both fingers vertically together to tilt.</td>
+</tr>
+<tr>
+<td><code>cooperativeGestures</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Set <code>true</code> to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan.</td>
+</tr>
+</tbody></table>
+</div><p>Use <a href="/documentation/map/#setprojection"><code>map.setProjection</code></a> to switch to Mercator without removing layers, or <a href="/documentation/map/#flyto"><code>map.flyTo</code></a> to animate the change. <a href="/documentation/map/#project"><code>map.project</code></a> returns <code>null</code> for points on the far side. See the <a href="/examples/globe/">interactive globe example</a>.</p>
+<h3 id="globe-atmosphere"><a class="docs-heading-link" href="#globe-atmosphere">Globe atmosphere</a></h3><p>Set <code>atmosphere: true</code> on the built-in <code>globe</code> view for a halo that blends smoothly across the edge of the Earth and fades outward. Pass a style object to customize it. Omit it or set it to <code>false</code> to turn it off.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'globe'</span><span style="color:#24292E">, atmosphere: { color: </span><span style="color:#032F62">'#76b8ff'</span><span style="color:#24292E">, thickness: </span><span style="color:#005CC5">0.04</span><span style="color:#24292E">, opacity: </span><span style="color:#005CC5">0.65</span><span style="color:#24292E"> } },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>thickness</code> is the halo width as a fraction of the on-screen globe radius and defaults to 0.04. Edge <code>opacity</code> defaults to 0.65 and <code>color</code> defaults to <code>#76b8ff</code>. The halo fades out as Globe transitions to Mercator.</p>
+<p>For layout adjustments in the built-in <code>globe</code> view, set an initial screen offset with <code>map: { type: &#39;globe&#39;, globeOffset: [120, 0] }</code>. Call <code>map.setCamera({ globeOffset: [0, 0] })</code> to recenter the globe. The offset uses CSS pixels, positive to the right and down.</p>
+<h2 id="desktop-and-mobile-gestures"><a class="docs-heading-link" href="#desktop-and-mobile-gestures">Desktop and mobile gestures</a></h2><p><code>none</code> (Mercator without a basemap), <code>cartesian</code> (planar coordinates), and <code>globe</code> (standalone globe) share the same gestures. All interactions below are enabled by default. Set individual options to <code>false</code> in the <code>map</code> configuration, or set <code>interactive: false</code> to disable them all.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Desktop</th>
+<th>Mobile touchscreen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dragPan</code></td>
+<td>Primary-button drag to pan</td>
+<td>One- or two-finger drag to pan</td>
+</tr>
+<tr>
+<td><code>dragRotate</code></td>
+<td>Right-drag or Ctrl+primary drag to rotate and tilt</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>scrollZoom</code></td>
+<td>Scroll with the mouse wheel or trackpad to zoom</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>doubleClickZoom</code></td>
+<td>Double-click to zoom in, Shift+double-click to zoom out</td>
+<td>Double-tap to zoom in</td>
+</tr>
+<tr>
+<td><code>boxZoom</code></td>
+<td>Shift+primary drag to zoom to a box, Escape to cancel</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>keyboard</code></td>
+<td>Focus the map, then use arrows to pan, Shift+arrows to rotate or tilt, and <code>+</code>, <code>=</code>, or <code>-</code> to zoom. Hold Shift to zoom by two levels.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>touchZoomRotate</code></td>
+<td>—</td>
+<td>Pinch to zoom and twist to rotate</td>
+</tr>
+<tr>
+<td><code>touchPitch</code></td>
+<td>—</td>
+<td>Slide two fingers up or down together to tilt</td>
+</tr>
+</tbody></table>
+</div><p>Set <code>cooperativeGestures: true</code> on scrollable pages. Unmodified scrolling and one-finger swipes stay with the page. Hold Ctrl or ⌘ while scrolling to zoom the map, drag with two fingers to pan, or slide three fingers vertically to tilt. Two-finger pinch and twist remain available.</p>
+<p>Add <code>data-l7-no-gesture</code> to custom overlays such as playback controls so their input does not trigger map gestures. Configure gestures on external basemap instances through their respective SDKs.</p>
+<h2 id="maplibre-gl"><a class="docs-heading-link" href="#maplibre-gl">MapLibre GL</a></h2><p>Draw L7 layers above a MapLibre GL basemap. Use it when you want to bring your own map style or tile service, or keep the basemap in an open-source SDK.</p>
+<p><strong>Minimal example</strong></p>
+<p>Install <code>maplibre-gl</code>. The public demo style below does not need a key.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map </span><span style="color:#D73A49">as</span><span style="color:#24292E"> MapLibreMap } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'maplibre-gl'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'maplibre-gl/dist/maplibre-gl.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> MapLibreMap</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">    container,</span></span>
+<span class="line"><span style="color:#24292E">    style: </span><span style="color:#032F62">'https://demotiles.maplibre.org/style.json'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    center: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">    zoom: </span><span style="color:#005CC5">5</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  }),</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p><strong>Configuration</strong></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>container</code></td>
+<td><code>HTMLElement</code></td>
+<td>-</td>
+<td>Use the element received by the L7 factory.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td><code>string | StyleSpecification</code></td>
+<td>-</td>
+<td>SDK style URL or object with sources, layers and labels. Credentials depend on the style and its tile sources.</td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td><code>[number, number]</code></td>
+<td>SDK default</td>
+<td>Optional initial <code>[longitude, latitude]</code> in degrees.</td>
+</tr>
+<tr>
+<td><code>zoom</code></td>
+<td><code>number</code></td>
+<td>SDK default</td>
+<td>Optional initial SDK zoom. L7 uses the same zoom scale.</td>
+</tr>
+</tbody></table>
+</div><p>Use an SDK raster source for background XYZ tiles, or a <a href="/documentation/layers/configuration/#raster-tile">raster tile layer</a> to manage them as L7 data. See the <a href="/examples/maplibre-basic/">MapLibre example</a>.</p>
+<h2 id="mapbox-gl-js"><a class="docs-heading-link" href="#mapbox-gl-js">Mapbox GL JS</a></h2><p>Overlay L7 layers on a Mapbox GL JS map. Use it when your project already relies on Mapbox styles, imagery, or an existing Mapbox map.</p>
+<p><strong>Minimal example</strong></p>
+<p>Install <code>mapbox-gl</code> and provide a Mapbox access token.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> mapboxgl </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'mapbox-gl'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'mapbox-gl/dist/mapbox-gl.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#24292E"> mapboxgl.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">    container,</span></span>
+<span class="line"><span style="color:#24292E">    accessToken: </span><span style="color:#032F62">'YOUR_MAPBOX_TOKEN'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    style: </span><span style="color:#032F62">'mapbox://styles/mapbox/streets-v12'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  }),</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p><strong>Configuration</strong></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>container</code></td>
+<td><code>HTMLElement</code></td>
+<td>-</td>
+<td>Use the element received by the L7 factory.</td>
+</tr>
+<tr>
+<td><code>accessToken</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>Required for the Mapbox-hosted style shown above.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td><code>string | StyleSpecification</code></td>
+<td>-</td>
+<td>Mapbox GL style URL or object.</td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td><code>[number, number]</code></td>
+<td>SDK default</td>
+<td>Optional initial <code>[longitude, latitude]</code> in degrees.</td>
+</tr>
+<tr>
+<td><code>zoom</code></td>
+<td><code>number</code></td>
+<td>SDK default</td>
+<td>Optional initial SDK zoom. L7 uses the same zoom scale.</td>
+</tr>
+<tr>
+<td><code>preserveDrawingBuffer</code></td>
+<td><code>boolean</code></td>
+<td>SDK default</td>
+<td>Set <code>true</code> in the SDK to enable <a href="/documentation/map/#exportimage"><code>map.exportImage()</code></a>.</td>
+</tr>
+</tbody></table>
+</div><p><a href="/examples/mapbox-streets/">Mapbox streets example</a>.</p>
+<h2 id="tianditu"><a class="docs-heading-link" href="#tianditu">Tianditu</a></h2><p><strong>China compliance</strong>. Use Tianditu through MapLibre GL when a map for China needs street tiles, imagery, or raster relief with labels beneath the L7 layers.</p>
+<p><strong>Minimal example</strong></p>
+<p>Install <code>maplibre-gl</code> and provide a Tianditu developer key.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map, tdtStyle } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map </span><span style="color:#D73A49">as</span><span style="color:#24292E"> MapLibreMap } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'maplibre-gl'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'maplibre-gl/dist/maplibre-gl.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> MapLibreMap</span><span style="color:#24292E">({ container, style: </span><span style="color:#6F42C1">tdtStyle</span><span style="color:#24292E">(</span><span style="color:#032F62">'YOUR_TOKEN'</span><span style="color:#24292E">) }),</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><h3 id="tdtstyle"><a class="docs-heading-link" href="#tdtstyle"><code>tdtStyle</code></a></h3><p><code>tdtStyle(tk: string, type?: &#39;vector&#39; | &#39;image&#39; | &#39;terrain&#39;)</code></p>
+<p>Pass <code>tk</code> and <code>type</code> to <code>tdtStyle()</code> and the remaining options to MapLibre GL.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tk</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>Required. Tianditu developer key.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>&#39;vector&#39; | &#39;image&#39; | &#39;terrain&#39;</code></td>
+<td><code>vector</code></td>
+<td>Choose <code>vector</code> for streets, <code>image</code> for satellite imagery, or <code>terrain</code> for raster relief, not a 3D mesh. All presets include labels.</td>
+</tr>
+<tr>
+<td><code>container</code></td>
+<td><code>HTMLElement</code></td>
+<td>-</td>
+<td>Use the element supplied by the L7 factory in <code>MapLibreMap</code>.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td><code>StyleSpecification</code></td>
+<td>-</td>
+<td>Pass the MapLibre v8 style returned by <code>tdtStyle()</code> to the SDK.</td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td><code>[number, number]</code></td>
+<td>SDK default</td>
+<td>Optional initial <code>[longitude, latitude]</code> in degrees.</td>
+</tr>
+<tr>
+<td><code>zoom</code></td>
+<td><code>number</code></td>
+<td>SDK default</td>
+<td>Optional initial MapLibre zoom. L7 uses the same scale.</td>
+</tr>
+</tbody></table>
+</div><p>See the <a href="/examples/tianditu-vector/">Tianditu example</a>.</p>
+<h2 id="amap"><a class="docs-heading-link" href="#amap">AMap</a></h2><p><strong>China compliance</strong>. Use AMap streets and place names as context for store locations, traffic, or city operations in China, or add L7 overlays to an existing AMap application.</p>
+<p><strong>Minimal example</strong></p>
+<p>Load the AMap JS API with the official <a href="https://www.npmjs.com/package/@amap/amap-jsapi-loader"><code>@amap/amap-jsapi-loader</code></a> package.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> AMapLoader </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@amap/amap-jsapi-loader'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Keys applied after 2021-12-02 also need a security code. See AMap's docs.</span></span>
+<span class="line"><span style="color:#24292E">window._AMapSecurityConfig </span><span style="color:#D73A49">=</span><span style="color:#24292E"> { securityJsCode: </span><span style="color:#032F62">'YOUR_SECURITY_CODE'</span><span style="color:#24292E"> };</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> AMap</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> AMapLoader.</span><span style="color:#6F42C1">load</span><span style="color:#24292E">({ key: </span><span style="color:#032F62">'YOUR_AMAP_KEY'</span><span style="color:#24292E">, version: </span><span style="color:#032F62">'2.0'</span><span style="color:#24292E"> });</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#24292E"> AMap.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">(container, {</span></span>
+<span class="line"><span style="color:#24292E">    center: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E">, viewMode: </span><span style="color:#032F62">'3D'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  }),</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p><strong>Configuration</strong></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>key</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>Use the app’s browser key when loading the AMap SDK.</td>
+</tr>
+<tr>
+<td><code>container</code></td>
+<td><code>HTMLElement</code></td>
+<td>-</td>
+<td>First argument to <code>AMap.Map</code>; supplied by the L7 factory.</td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td><code>[number, number]</code></td>
+<td>-</td>
+<td>Initial <code>[longitude, latitude]</code>. In China, overlay data must use the same GCJ-02 coordinate system as the basemap.</td>
+</tr>
+<tr>
+<td><code>zoom</code></td>
+<td><code>number</code></td>
+<td>-</td>
+<td>Initial SDK zoom. L7 zoom is SDK zoom minus <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>viewMode</code></td>
+<td><code>&#39;2D&#39; | &#39;3D&#39;</code></td>
+<td>-</td>
+<td>Use <code>3D</code> for tilted views.</td>
+</tr>
+</tbody></table>
+</div><p>If the SDK is already loaded by other means, <code>window.AMap</code> works the same way. See the <a href="/examples/amap-basic/">AMap example</a>.</p>
+<h2 id="baidu-maps"><a class="docs-heading-link" href="#baidu-maps">Baidu Maps</a></h2><p><strong>China compliance</strong>. Use Baidu Maps WebGL (<code>BMapGL</code>) when a project already uses a Baidu basemap or its overlay data is in BD-09 coordinates.</p>
+<p><strong>Minimal example</strong></p>
+<p>Load the Baidu Maps WebGL SDK with the official <a href="https://www.npmjs.com/package/@baidumap/jsapi-loader"><code>@baidumap/jsapi-loader</code></a> package.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> BMapLoader </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@baidumap/jsapi-loader'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> BMapGL</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> BMapLoader.</span><span style="color:#6F42C1">load</span><span style="color:#24292E">({ ak: </span><span style="color:#032F62">'YOUR_BAIDU_AK'</span><span style="color:#24292E">, version: </span><span style="color:#032F62">'gl'</span><span style="color:#24292E"> });</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, </span><span style="color:#6F42C1">map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#24292E"> { </span><span style="color:#E36209">Map</span><span style="color:#24292E">: </span><span style="color:#005CC5">BaiduMap</span><span style="color:#24292E">, </span><span style="color:#005CC5">Point</span><span style="color:#24292E"> } </span><span style="color:#D73A49">=</span><span style="color:#24292E"> BMapGL;</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> basemap</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> BaiduMap</span><span style="color:#24292E">(container);</span></span>
+<span class="line"><span style="color:#24292E">  basemap.</span><span style="color:#6F42C1">centerAndZoom</span><span style="color:#24292E">(</span><span style="color:#D73A49">new</span><span style="color:#6F42C1"> Point</span><span style="color:#24292E">(</span><span style="color:#005CC5">116.397</span><span style="color:#24292E">, </span><span style="color:#005CC5">39.918</span><span style="color:#24292E">), </span><span style="color:#005CC5">12</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#D73A49">  return</span><span style="color:#24292E"> basemap;</span></span>
+<span class="line"><span style="color:#24292E">} });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p><strong>Configuration</strong></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ak</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>Baidu browser key used to load the WebGL SDK.</td>
+</tr>
+<tr>
+<td><code>container</code></td>
+<td><code>HTMLElement</code></td>
+<td>-</td>
+<td>The argument to <code>BMapGL.Map</code> comes from the L7 factory.</td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td><code>BMapGL.Point</code></td>
+<td>-</td>
+<td>Pass <code>new BMapGL.Point(lng, lat)</code> to <code>centerAndZoom</code>. Overlay data uses BD-09.</td>
+</tr>
+<tr>
+<td><code>zoom</code></td>
+<td><code>number</code></td>
+<td>-</td>
+<td>Second argument to <code>centerAndZoom</code>. L7 zoom is SDK zoom minus <code>1.75</code>.</td>
+</tr>
+</tbody></table>
+</div><p><a href="/examples/baidu-basic/">Baidu Maps example</a>. If the SDK is already loaded by other means, <code>window.BMapGL</code> works the same way.</p>
+<h2 id="tencent-maps"><a class="docs-heading-link" href="#tencent-maps">Tencent Maps</a></h2><p><strong>China compliance</strong>. Use Tencent Maps JavaScript API GL (<code>TMap</code>) when a domestic application already uses a Tencent basemap and you want to add data visualizations such as routes or points of interest.</p>
+<p><strong>Minimal example</strong></p>
+<p>Load the Tencent GL SDK with your browser key first.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, </span><span style="color:#6F42C1">map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#24292E"> window.TMap.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">(container, {</span></span>
+<span class="line"><span style="color:#24292E">  center: </span><span style="color:#D73A49">new</span><span style="color:#24292E"> window.TMap.</span><span style="color:#6F42C1">LatLng</span><span style="color:#24292E">(</span><span style="color:#005CC5">30.249</span><span style="color:#24292E">, </span><span style="color:#005CC5">120.148</span><span style="color:#24292E">),</span></span>
+<span class="line"><span style="color:#24292E">  zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">}) });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p><strong>Configuration</strong></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>key</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>Tencent browser key used to load the GL SDK.</td>
+</tr>
+<tr>
+<td><code>container</code></td>
+<td><code>HTMLElement</code></td>
+<td>-</td>
+<td>First argument to <code>TMap.Map</code>; supplied by the L7 factory.</td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td><code>TMap.LatLng</code></td>
+<td>-</td>
+<td>Initial <code>LatLng(lat, lng)</code>. L7 overlays still take <code>[longitude, latitude]</code>, in GCJ-02.</td>
+</tr>
+<tr>
+<td><code>zoom</code></td>
+<td><code>number</code></td>
+<td>-</td>
+<td>Initial SDK zoom. L7 zoom is SDK zoom minus <code>1</code>.</td>
+</tr>
+</tbody></table>
+</div><p><a href="/examples/tencent-basic/">Tencent Maps example</a>.</p>
+<h2 id="google-maps"><a class="docs-heading-link" href="#google-maps">Google Maps</a></h2><p>Draw L7 layers above a Google Maps JavaScript API map and follow its camera. Use it when a project already uses Google Maps for street or satellite context.</p>
+<p><strong>Minimal example</strong></p>
+<p>Load the Maps JavaScript API with the official <a href="https://www.npmjs.com/package/@googlemaps/js-api-loader"><code>@googlemaps/js-api-loader</code></a> package.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { setOptions, importLibrary } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@googlemaps/js-api-loader'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">setOptions</span><span style="color:#24292E">({ key: </span><span style="color:#032F62">'YOUR_GOOGLE_MAPS_KEY'</span><span style="color:#24292E"> });</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#24292E"> { </span><span style="color:#E36209">Map</span><span style="color:#24292E">: </span><span style="color:#005CC5">GoogleMap</span><span style="color:#24292E"> } </span><span style="color:#D73A49">=</span><span style="color:#D73A49"> await</span><span style="color:#6F42C1"> importLibrary</span><span style="color:#24292E">(</span><span style="color:#032F62">'maps'</span><span style="color:#24292E">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, </span><span style="color:#6F42C1">map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> GoogleMap</span><span style="color:#24292E">(container, {</span></span>
+<span class="line"><span style="color:#24292E">  center: { lat: </span><span style="color:#005CC5">37.8199</span><span style="color:#24292E">, lng: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">122.4783</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  zoom: </span><span style="color:#005CC5">14</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  mapTypeId: </span><span style="color:#032F62">'satellite'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">}) });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p><strong>Configuration</strong></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>key</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>Browser key used to load the Maps JavaScript API.</td>
+</tr>
+<tr>
+<td><code>container</code></td>
+<td><code>HTMLElement</code></td>
+<td>-</td>
+<td>First argument to <code>google.maps.Map</code>; supplied by the L7 factory.</td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td><code>{ lat: number; lng: number }</code></td>
+<td>-</td>
+<td>Initial center. L7 overlay coordinates use <code>[longitude, latitude]</code>; match the basemap coordinate system.</td>
+</tr>
+<tr>
+<td><code>zoom</code></td>
+<td><code>number</code></td>
+<td>-</td>
+<td>Initial SDK zoom. L7 zoom is SDK zoom minus <code>1</code>.</td>
+</tr>
+<tr>
+<td><code>mapTypeId</code></td>
+<td><code>string</code></td>
+<td>SDK default</td>
+<td>Optional SDK basemap type. The example uses <code>satellite</code>.</td>
+</tr>
+</tbody></table>
+</div><p>Bearing and pitch depend on the SDK rendering mode. See the <a href="/examples/google-maps-basic/">Google Maps example</a>. If the API is already loaded by other means, <code>window.google.maps</code> works the same way.</p>
+</article>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/basemaps/"><span>Previous</span><strong>Basemap overview</strong></a><a href="/documentation/data/" class="docs-next"><span>Next</span><strong>Data formats</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Basemap configuration
+
+Configure L7&#39;s Mercator, Cartesian, and globe views, or connect MapLibre, Mapbox, Tianditu, AMap, Baidu Maps, Tencent Maps, or Google Maps as a basemap.
+
+Give the `#map` container a height before running the examples. SDK tables cover only options relevant to L7 integration. See [Basemaps](/documentation/basemaps/) for instance reuse and teardown.
+
+## No basemap (Mercator)
+
+Use Web Mercator without a background map. Choose it for thematic maps, data-only views, or prototypes that do not need a basemap SDK. Omitting `map` selects this view.
+
+**Minimal example**
+
+```typescript
+import { Map } from &#39;@antv/l7&#39;;
+
+const map = new Map({ container: &#39;map&#39;, map: { type: &#39;none&#39;, backgroundColor: &#39;#20242b&#39; } });
+await map.ready;
+```
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `type` | `&#39;none&#39;` | - | Required in the `map` options object. Also the default when `map` is omitted. |
+| `center` | `[number, number]` | `[0, 0]` | Initial `[longitude, latitude]` in degrees. |
+| `zoom` | `number` | `3` | Initial zoom on the Mercator scale. |
+| `bearing`, `pitch` | `number` | `0` | Initial bearing and pitch in degrees. |
+| `backgroundColor` | `ColorValue` | Transparent | Canvas fill. Use a hex color or RGBA channels in the range 0–1; the fill appears in PNG exports. |
+| `wrapLongitude` | `boolean` | `true` | Project to the nearest world copy. For a fixed world, use `false` and split geometries that cross ±180°. |
+| `interactive` | `boolean` | `true` | Disable all built-in gestures when `false`; camera methods still work. |
+| `dragPan` | `boolean` | `true` | Drag with the primary mouse button or one finger to pan. |
+| `dragRotate` | `boolean` | `true` | Right-drag or Ctrl-drag to rotate and tilt. |
+| `scrollZoom` | `boolean` | `true` | Scroll the wheel to zoom. |
+| `doubleClickZoom` | `boolean` | `true` | Double-click or double-tap to zoom. |
+| `touchZoomRotate` | `boolean` | `true` | Pinch or twist with two fingers to zoom or rotate. |
+| `touchPitch` | `boolean` | `true` | Drag both fingers vertically together to tilt. |
+| `cooperativeGestures` | `boolean` | `false` | Set `true` to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan. |
+
+[No-basemap example](/examples/basemap-none/).
+
+## Cartesian view
+
+Draw floor plans or other local data on an orthographic XY plane. Choose it when the source data is measured in local units rather than longitude and latitude, such as indoor layouts or venue diagrams.
+
+**Minimal example**
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: { type: &#39;cartesian&#39;, metersPerUnit: 0.02 },
+});
+
+await map.ready;
+map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
+```
+
+**Configuration**
+
+Pass these options in the `map` field of `new Map({ container, map: { ... } })`.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `type` | `&#39;cartesian&#39;` | - | Required. Selects the local plane. |
+| `center` | `[number, number]` | `[0, 0]` | Initial local `[x, y]` center. X points right and Y up. |
+| `zoom` | `number` | `0` | At zero, one local unit is one CSS pixel. Each additional step doubles the scale. Use negative zooms to frame larger plans. |
+| `bearing`, `pitch` | `number` | `0` | Camera bearing and pitch in degrees. |
+| `metersPerUnit` | `number` | - | Meters per local unit; must be finite and positive. For example, `0.02` means 2 cm per unit. Enables the physical [scale bar](/documentation/components/configuration/#scale) and converts meter-based layer heights to local units. |
+| `maxBounds` | `[[number, number], [number, number]]` | Unrestricted | Limits the camera center to `[[minX, minY], [maxX, maxY]]`. Does not clip layers or frame the view. |
+| `interactive` | `boolean` | `true` | Disable all built-in gestures when `false`; camera methods still work. |
+| `dragPan` | `boolean` | `true` | Drag with the primary mouse button or one finger to pan. |
+| `dragRotate` | `boolean` | `true` | Right-drag or Ctrl-drag to rotate and tilt. |
+| `scrollZoom` | `boolean` | `true` | Scroll the wheel to zoom. |
+| `doubleClickZoom` | `boolean` | `true` | Double-click or double-tap to zoom. |
+| `touchZoomRotate` | `boolean` | `true` | Pinch or twist with two fingers to zoom or rotate. |
+| `touchPitch` | `boolean` | `true` | Drag both fingers vertically together to tilt. |
+| `cooperativeGestures` | `boolean` | `false` | Set `true` to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan. |
+
+### Place and frame a floor plan
+
+Use local `[x, y]` coordinates in [GeoJSON](/documentation/data/geojson/). Place a floor plan in a [bitmap layer](/documentation/layers/configuration/#bitmap) with `bounds: [minX, minY, maxX, maxY]`, then use [`map.fitBounds`](/documentation/map/#fitbounds) to frame the same extent. Image size and world bounds are independent. Map top-left-origin image annotations `[u, v]` to `[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]`.
+
+You can reuse the original XY coordinates when migrating L7 2.x SIMPLE data. Geographic XYZ, MVT and DEM tiles require a geographic view. See the [floor plan example](/examples/floor-plan/).
+
+## Globe view
+
+Project longitude and latitude onto a sphere. Use this view for intercontinental routes, global point distributions, or terrain seen from orbit, especially when the data crosses the antimeridian.
+
+**Minimal example**
+
+```typescript
+import { Map } from &#39;@antv/l7&#39;;
+
+const map = new Map({ container: &#39;map&#39;, map: { type: &#39;globe&#39;, center: [120.15, 30.25] } });
+await map.ready;
+```
+
+The view starts without imagery; add a [raster tile layer](/documentation/layers/configuration/#raster-tile) to see the surface.
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `type` | `&#39;globe&#39;` | - | Required. Selects the spherical view. |
+| `center` | `[number, number]` | `[0, 0]` | Initial `[longitude, latitude]` in degrees. |
+| `zoom` | `number` | `0` | Initial zoom on the globe scale. |
+| `bearing`, `pitch` | `number` | `0` | Initial bearing and pitch in degrees. |
+| `interactive` | `boolean` | `true` | Disable all built-in gestures when `false`; camera methods still work. |
+| `dragPan` | `boolean` | `true` | Drag with the primary mouse button or one finger to pan. |
+| `dragRotate` | `boolean` | `true` | Right-drag or Ctrl-drag to rotate and tilt. |
+| `scrollZoom` | `boolean` | `true` | Scroll the wheel to zoom. |
+| `doubleClickZoom` | `boolean` | `true` | Double-click or double-tap to zoom. |
+| `touchZoomRotate` | `boolean` | `true` | Pinch or twist with two fingers to zoom or rotate. |
+| `touchPitch` | `boolean` | `true` | Drag both fingers vertically together to tilt. |
+| `cooperativeGestures` | `boolean` | `false` | Set `true` to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan. |
+
+Use [`map.setProjection`](/documentation/map/#setprojection) to switch to Mercator without removing layers, or [`map.flyTo`](/documentation/map/#flyto) to animate the change. [`map.project`](/documentation/map/#project) returns `null` for points on the far side. See the [interactive globe example](/examples/globe/).
+
+### Globe atmosphere
+
+Set `atmosphere: true` on the built-in `globe` view for a halo that blends smoothly across the edge of the Earth and fades outward. Pass a style object to customize it. Omit it or set it to `false` to turn it off.
+
+```javascript
+const map = new Map({
+  container: &#39;map&#39;,
+  map: { type: &#39;globe&#39;, atmosphere: { color: &#39;#76b8ff&#39;, thickness: 0.04, opacity: 0.65 } },
+});
+```
+
+`thickness` is the halo width as a fraction of the on-screen globe radius and defaults to 0.04. Edge `opacity` defaults to 0.65 and `color` defaults to `#76b8ff`. The halo fades out as Globe transitions to Mercator.
+
+For layout adjustments in the built-in `globe` view, set an initial screen offset with `map: { type: &#39;globe&#39;, globeOffset: [120, 0] }`. Call `map.setCamera({ globeOffset: [0, 0] })` to recenter the globe. The offset uses CSS pixels, positive to the right and down.
+
+## Desktop and mobile gestures
+
+`none` (Mercator without a basemap), `cartesian` (planar coordinates), and `globe` (standalone globe) share the same gestures. All interactions below are enabled by default. Set individual options to `false` in the `map` configuration, or set `interactive: false` to disable them all.
+
+| Option | Desktop | Mobile touchscreen |
+| --- | --- | --- |
+| `dragPan` | Primary-button drag to pan | One- or two-finger drag to pan |
+| `dragRotate` | Right-drag or Ctrl+primary drag to rotate and tilt | — |
+| `scrollZoom` | Scroll with the mouse wheel or trackpad to zoom | — |
+| `doubleClickZoom` | Double-click to zoom in, Shift+double-click to zoom out | Double-tap to zoom in |
+| `boxZoom` | Shift+primary drag to zoom to a box, Escape to cancel | — |
+| `keyboard` | Focus the map, then use arrows to pan, Shift+arrows to rotate or tilt, and `+`, `=`, or `-` to zoom. Hold Shift to zoom by two levels. | — |
+| `touchZoomRotate` | — | Pinch to zoom and twist to rotate |
+| `touchPitch` | — | Slide two fingers up or down together to tilt |
+
+Set `cooperativeGestures: true` on scrollable pages. Unmodified scrolling and one-finger swipes stay with the page. Hold Ctrl or ⌘ while scrolling to zoom the map, drag with two fingers to pan, or slide three fingers vertically to tilt. Two-finger pinch and twist remain available.
+
+Add `data-l7-no-gesture` to custom overlays such as playback controls so their input does not trigger map gestures. Configure gestures on external basemap instances through their respective SDKs.
+
+## MapLibre GL
+
+Draw L7 layers above a MapLibre GL basemap. Use it when you want to bring your own map style or tile service, or keep the basemap in an open-source SDK.
+
+**Minimal example**
+
+Install `maplibre-gl`. The public demo style below does not need a key.
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
+import &#39;maplibre-gl/dist/maplibre-gl.css&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: (container) =&gt; new MapLibreMap({
+    container,
+    style: &#39;https://demotiles.maplibre.org/style.json&#39;,
+    center: [120.148, 30.249],
+    zoom: 5,
+  }),
+});
+await map.ready;
+```
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `container` | `HTMLElement` | - | Use the element received by the L7 factory. |
+| `style` | `string \| StyleSpecification` | - | SDK style URL or object with sources, layers and labels. Credentials depend on the style and its tile sources. |
+| `center` | `[number, number]` | SDK default | Optional initial `[longitude, latitude]` in degrees. |
+| `zoom` | `number` | SDK default | Optional initial SDK zoom. L7 uses the same zoom scale. |
+
+Use an SDK raster source for background XYZ tiles, or a [raster tile layer](/documentation/layers/configuration/#raster-tile) to manage them as L7 data. See the [MapLibre example](/examples/maplibre-basic/).
+
+## Mapbox GL JS
+
+Overlay L7 layers on a Mapbox GL JS map. Use it when your project already relies on Mapbox styles, imagery, or an existing Mapbox map.
+
+**Minimal example**
+
+Install `mapbox-gl` and provide a Mapbox access token.
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+import mapboxgl from &#39;mapbox-gl&#39;;
+import &#39;mapbox-gl/dist/mapbox-gl.css&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: (container) =&gt; new mapboxgl.Map({
+    container,
+    accessToken: &#39;YOUR_MAPBOX_TOKEN&#39;,
+    style: &#39;mapbox://styles/mapbox/streets-v12&#39;,
+  }),
+});
+await map.ready;
+```
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `container` | `HTMLElement` | - | Use the element received by the L7 factory. |
+| `accessToken` | `string` | - | Required for the Mapbox-hosted style shown above. |
+| `style` | `string \| StyleSpecification` | - | Mapbox GL style URL or object. |
+| `center` | `[number, number]` | SDK default | Optional initial `[longitude, latitude]` in degrees. |
+| `zoom` | `number` | SDK default | Optional initial SDK zoom. L7 uses the same zoom scale. |
+| `preserveDrawingBuffer` | `boolean` | SDK default | Set `true` in the SDK to enable [`map.exportImage()`](/documentation/map/#exportimage). |
+
+[Mapbox streets example](/examples/mapbox-streets/).
+
+## Tianditu
+
+**China compliance**. Use Tianditu through MapLibre GL when a map for China needs street tiles, imagery, or raster relief with labels beneath the L7 layers.
+
+**Minimal example**
+
+Install `maplibre-gl` and provide a Tianditu developer key.
+
+```typescript
+import { Map, tdtStyle } from &#39;@antv/l7&#39;;
+import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
+import &#39;maplibre-gl/dist/maplibre-gl.css&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: (container) =&gt; new MapLibreMap({ container, style: tdtStyle(&#39;YOUR_TOKEN&#39;) }),
+});
+await map.ready;
+```
+
+### `tdtStyle`
+
+`tdtStyle(tk: string, type?: &#39;vector&#39; | &#39;image&#39; | &#39;terrain&#39;)`
+
+Pass `tk` and `type` to `tdtStyle()` and the remaining options to MapLibre GL.
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `tk` | `string` | - | Required. Tianditu developer key. |
+| `type` | `&#39;vector&#39; \| &#39;image&#39; \| &#39;terrain&#39;` | `vector` | Choose `vector` for streets, `image` for satellite imagery, or `terrain` for raster relief, not a 3D mesh. All presets include labels. |
+| `container` | `HTMLElement` | - | Use the element supplied by the L7 factory in `MapLibreMap`. |
+| `style` | `StyleSpecification` | - | Pass the MapLibre v8 style returned by `tdtStyle()` to the SDK. |
+| `center` | `[number, number]` | SDK default | Optional initial `[longitude, latitude]` in degrees. |
+| `zoom` | `number` | SDK default | Optional initial MapLibre zoom. L7 uses the same scale. |
+
+See the [Tianditu example](/examples/tianditu-vector/).
+
+## AMap
+
+**China compliance**. Use AMap streets and place names as context for store locations, traffic, or city operations in China, or add L7 overlays to an existing AMap application.
+
+**Minimal example**
+
+Load the AMap JS API with the official [`@amap/amap-jsapi-loader`](https://www.npmjs.com/package/@amap/amap-jsapi-loader) package.
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+import AMapLoader from &#39;@amap/amap-jsapi-loader&#39;;
+
+// Keys applied after 2021-12-02 also need a security code. See AMap&#39;s docs.
+window._AMapSecurityConfig = { securityJsCode: &#39;YOUR_SECURITY_CODE&#39; };
+
+const AMap = await AMapLoader.load({ key: &#39;YOUR_AMAP_KEY&#39;, version: &#39;2.0&#39; });
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: (container) =&gt; new AMap.Map(container, {
+    center: [120.148, 30.249], zoom: 12, viewMode: &#39;3D&#39;,
+  }),
+});
+await map.ready;
+```
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `key` | `string` | - | Use the app’s browser key when loading the AMap SDK. |
+| `container` | `HTMLElement` | - | First argument to `AMap.Map`; supplied by the L7 factory. |
+| `center` | `[number, number]` | - | Initial `[longitude, latitude]`. In China, overlay data must use the same GCJ-02 coordinate system as the basemap. |
+| `zoom` | `number` | - | Initial SDK zoom. L7 zoom is SDK zoom minus `1`. |
+| `viewMode` | `&#39;2D&#39; \| &#39;3D&#39;` | - | Use `3D` for tilted views. |
+
+If the SDK is already loaded by other means, `window.AMap` works the same way. See the [AMap example](/examples/amap-basic/).
+
+## Baidu Maps
+
+**China compliance**. Use Baidu Maps WebGL (`BMapGL`) when a project already uses a Baidu basemap or its overlay data is in BD-09 coordinates.
+
+**Minimal example**
+
+Load the Baidu Maps WebGL SDK with the official [`@baidumap/jsapi-loader`](https://www.npmjs.com/package/@baidumap/jsapi-loader) package.
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+import BMapLoader from &#39;@baidumap/jsapi-loader&#39;;
+
+const BMapGL = await BMapLoader.load({ ak: &#39;YOUR_BAIDU_AK&#39;, version: &#39;gl&#39; });
+
+const map = new Map({ container: &#39;map&#39;, map: (container) =&gt; {
+  const { Map: BaiduMap, Point } = BMapGL;
+  const basemap = new BaiduMap(container);
+  basemap.centerAndZoom(new Point(116.397, 39.918), 12);
+  return basemap;
+} });
+await map.ready;
+```
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `ak` | `string` | - | Baidu browser key used to load the WebGL SDK. |
+| `container` | `HTMLElement` | - | The argument to `BMapGL.Map` comes from the L7 factory. |
+| `center` | `BMapGL.Point` | - | Pass `new BMapGL.Point(lng, lat)` to `centerAndZoom`. Overlay data uses BD-09. |
+| `zoom` | `number` | - | Second argument to `centerAndZoom`. L7 zoom is SDK zoom minus `1.75`. |
+
+[Baidu Maps example](/examples/baidu-basic/). If the SDK is already loaded by other means, `window.BMapGL` works the same way.
+
+## Tencent Maps
+
+**China compliance**. Use Tencent Maps JavaScript API GL (`TMap`) when a domestic application already uses a Tencent basemap and you want to add data visualizations such as routes or points of interest.
+
+**Minimal example**
+
+Load the Tencent GL SDK with your browser key first.
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+
+const map = new Map({ container: &#39;map&#39;, map: (container) =&gt; new window.TMap.Map(container, {
+  center: new window.TMap.LatLng(30.249, 120.148),
+  zoom: 12,
+}) });
+await map.ready;
+```
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `key` | `string` | - | Tencent browser key used to load the GL SDK. |
+| `container` | `HTMLElement` | - | First argument to `TMap.Map`; supplied by the L7 factory. |
+| `center` | `TMap.LatLng` | - | Initial `LatLng(lat, lng)`. L7 overlays still take `[longitude, latitude]`, in GCJ-02. |
+| `zoom` | `number` | - | Initial SDK zoom. L7 zoom is SDK zoom minus `1`. |
+
+[Tencent Maps example](/examples/tencent-basic/).
+
+## Google Maps
+
+Draw L7 layers above a Google Maps JavaScript API map and follow its camera. Use it when a project already uses Google Maps for street or satellite context.
+
+**Minimal example**
+
+Load the Maps JavaScript API with the official [`@googlemaps/js-api-loader`](https://www.npmjs.com/package/@googlemaps/js-api-loader) package.
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+import { setOptions, importLibrary } from &#39;@googlemaps/js-api-loader&#39;;
+
+setOptions({ key: &#39;YOUR_GOOGLE_MAPS_KEY&#39; });
+const { Map: GoogleMap } = await importLibrary(&#39;maps&#39;);
+
+const map = new Map({ container: &#39;map&#39;, map: (container) =&gt; new GoogleMap(container, {
+  center: { lat: 37.8199, lng: -122.4783 },
+  zoom: 14,
+  mapTypeId: &#39;satellite&#39;,
+}) });
+await map.ready;
+```
+
+**Configuration**
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `key` | `string` | - | Browser key used to load the Maps JavaScript API. |
+| `container` | `HTMLElement` | - | First argument to `google.maps.Map`; supplied by the L7 factory. |
+| `center` | `{ lat: number; lng: number }` | - | Initial center. L7 overlay coordinates use `[longitude, latitude]`; match the basemap coordinate system. |
+| `zoom` | `number` | - | Initial SDK zoom. L7 zoom is SDK zoom minus `1`. |
+| `mapTypeId` | `string` | SDK default | Optional SDK basemap type. The example uses `satellite`. |
+
+Bearing and pitch depend on the SDK rendering mode. See the [Google Maps example](/examples/google-maps-basic/). If the API is already loaded by other means, `window.google.maps` works the same way.</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#no-basemap-mercator">No basemap (Mercator)</a><a href="#cartesian-view">Cartesian view</a><a href="#place-and-frame-a-floor-plan" class="docs-toc-nested">Place and frame a floor plan</a><a href="#globe-view">Globe view</a><a href="#globe-atmosphere" class="docs-toc-nested">Globe atmosphere</a><a href="#desktop-and-mobile-gestures">Desktop and mobile gestures</a><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-js">Mapbox GL JS</a><a href="#tianditu">Tianditu</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a><a href="#amap">AMap</a><a href="#baidu-maps">Baidu Maps</a><a href="#tencent-maps">Tencent Maps</a><a href="#google-maps">Google Maps</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>地图 Map · L7 3.0 文档</title>
+  <meta name="description" content="L7 Map API 参考：接入底图、控制相机、添加和更新图层与组件、拾取要素，以及导出 PNG。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/map/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/map/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/map/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/map/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="地图 Map · L7 3.0 文档">
+  <meta property="og:description" content="L7 Map API 参考：接入底图、控制相机、添加和更新图层与组件、拾取要素，以及导出 PNG。">
+  <meta property="og:url" content="https://l7.antv.vision/zh/documentation/map/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="地图 Map · L7 3.0 文档">
+  <meta name="twitter:description" content="L7 Map API 参考：接入底图、控制相机、添加和更新图层与组件、拾取要素，以及导出 PNG。">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"地图 Map","item":"https://l7.antv.vision/zh/documentation/map/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/map/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/" aria-current="page">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/" aria-current="page">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Map</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/map.md">编辑此页 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>地图 Map</h1>
+      <p class="docs-description">L7 <code>Map</code> API 参考：接入底图、控制相机、添加和更新图层与组件、拾取要素，以及导出 PNG。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#最简案例">最简案例</a><a href="#mapoptions">MapOptions</a><a href="#map-的传入方式" class="docs-toc-nested">map 的传入方式</a><a href="#指针事件" class="docs-toc-nested">指针事件</a><a href="#api-速查">API 速查</a><a href="#实例生命周期">实例生命周期</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#map-上的图层方法">Map 上的图层方法</a><a href="#addlayer" class="docs-toc-nested">addLayer</a><a href="#getlayer" class="docs-toc-nested">getLayer</a><a href="#updatelayer" class="docs-toc-nested">updateLayer</a><a href="#setdata" class="docs-toc-nested">setData</a><a href="#hover-和-selection" class="docs-toc-nested">hover 和 selection</a><a href="#setfeaturestates" class="docs-toc-nested">setFeatureStates</a><a href="#removelayer" class="docs-toc-nested">removeLayer</a><a href="#pick" class="docs-toc-nested">pick</a><a href="#通用配置" class="docs-toc-nested">通用配置</a><a href="#layerdisplayoptions" class="docs-toc-nested">LayerDisplayOptions</a><a href="#layerspec" class="docs-toc-nested">LayerSpec</a><a href="#map-上的组件方法">Map 上的组件方法</a><a href="#addcomponent" class="docs-toc-nested">addComponent</a><a href="#getcomponent" class="docs-toc-nested">getComponent</a><a href="#updatecomponent" class="docs-toc-nested">updateComponent</a><a href="#removecomponent" class="docs-toc-nested">removeComponent</a><a href="#webmcp">WebMCP</a><a href="#导出地图">导出地图</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#相机和坐标">相机和坐标</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#flyto" class="docs-toc-nested">flyTo</a><a href="#subscribeview" class="docs-toc-nested">subscribeView</a><a href="#suspendgestures" class="docs-toc-nested">suspendGestures</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="最简案例"><a class="docs-heading-link" href="#最简案例">最简案例</a></h2><p><a href="/zh/documentation/quickstart/#%E5%AE%89%E8%A3%85-l7">安装 L7</a> 后，为页面上的 <code>#map</code> 元素设置高度。构造函数同步返回实例；读取或修改相机之前，先等待 <code>ready</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E"> });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><h2 id="mapoptions"><a class="docs-heading-link" href="#mapoptions">MapOptions</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>container</code></td>
+<td><code>string | HTMLElement</code></td>
+<td>-</td>
+<td>容器 ID 或 DOM 元素。除直接传入底图 SDK 实例外，此字段必填。</td>
+</tr>
+<tr>
+<td><code>map</code></td>
+<td><code>MapInput</code></td>
+<td><code>{ type: &#39;none&#39; }</code></td>
+<td><a href="#map-%E7%9A%84%E4%BC%A0%E5%85%A5%E6%96%B9%E5%BC%8F">选择内置视图，或接入外部底图或相机</a>。</td>
+</tr>
+<tr>
+<td><code>tooltip</code></td>
+<td><code>(info: PickInfo) =&gt; string | null | undefined</code></td>
+<td>-</td>
+<td>为悬停命中的要素返回纯文本提示。返回 <code>null</code>、<code>undefined</code> 或空字符串时隐藏。不自动启用图层拾取。</td>
+</tr>
+<tr>
+<td><code>onClick</code></td>
+<td><code>(event: MapPointerEvent) =&gt; void</code></td>
+<td>-</td>
+<td>地图点击，包括空白处。</td>
+</tr>
+<tr>
+<td><code>onPointerMove</code></td>
+<td><code>(event: MapPointerEvent) =&gt; void</code></td>
+<td>-</td>
+<td>鼠标在地图内连续移动，包括同一要素内。</td>
+</tr>
+</tbody></table>
+</div><h3 id="map-的传入方式"><a class="docs-heading-link" href="#map-的传入方式"><code>map</code> 的传入方式</a></h3><p><code>MapInput</code> 接受内置视图（<code>none</code>、<code>cartesian</code>、<code>globe</code>）、底图工厂、已有 SDK 地图实例，或自定义 <code>CameraProvider</code>。省略 <code>map</code> 时选择 <code>none</code>。各视图默认值、手势配置及服务接入方式见<a href="/zh/documentation/basemaps/configuration/">底图</a>。</p>
+<h3 id="指针事件"><a class="docs-heading-link" href="#指针事件">指针事件</a></h3><p><code>MapPointerEvent.pixel</code> 是相对容器左上角的 CSS 像素；<code>coordinate</code> 是对应的地图坐标，没有交点时为 <code>null</code>。未命中可拾取要素时，<code>pickInfo</code> 为 <code>null</code>。<code>originalEvent</code> 是浏览器的 <code>MouseEvent</code>。图层上的独立回调见<a href="/zh/documentation/advanced/picking/">拾取与图层交互</a>。</p>
+<h2 id="api-速查"><a class="docs-heading-link" href="#api-速查">API 速查</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>参考</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ready</code>、<code>instance</code>、<code>getContainer</code>、<code>destroy</code></td>
+<td><a href="#%E5%AE%9E%E4%BE%8B%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F">实例生命周期</a></td>
+</tr>
+<tr>
+<td><code>exportImage</code></td>
+<td><a href="#%E5%AF%BC%E5%87%BA%E5%9C%B0%E5%9B%BE">导出地图</a></td>
+</tr>
+<tr>
+<td><code>getCamera</code>、<code>setCamera</code>、<code>getCenter</code>、<code>setCenter</code>、<code>getZoom</code>、<code>setZoom</code>、<code>getBearing</code>、<code>setBearing</code>、<code>getPitch</code>、<code>setPitch</code>、<code>fitBounds</code>、<code>project</code>、<code>unproject</code></td>
+<td><a href="#%E7%9B%B8%E6%9C%BA%E5%92%8C%E5%9D%90%E6%A0%87">相机和坐标</a></td>
+</tr>
+<tr>
+<td><code>flyTo</code></td>
+<td><a href="#flyto">相机飞行</a></td>
+</tr>
+<tr>
+<td><code>getProjection</code>、<code>setProjection</code></td>
+<td><a href="#setprojection">投影切换</a></td>
+</tr>
+<tr>
+<td><code>subscribeView</code></td>
+<td><a href="#subscribeview">订阅视口变化</a></td>
+</tr>
+<tr>
+<td><code>suspendGestures</code></td>
+<td><a href="#suspendgestures">暂时暂停手势</a></td>
+</tr>
+<tr>
+<td><code>addLayer</code>、<code>getLayer</code>、<code>updateLayer</code>、<code>setData</code>、<code>setFeatureStates</code>、<code>removeLayer</code>、<code>pick</code></td>
+<td><a href="#map-%E4%B8%8A%E7%9A%84%E5%9B%BE%E5%B1%82%E6%96%B9%E6%B3%95">Map 上的图层方法</a></td>
+</tr>
+<tr>
+<td><code>addComponent</code>、<code>getComponent</code>、<code>updateComponent</code>、<code>removeComponent</code></td>
+<td><a href="#map-%E4%B8%8A%E7%9A%84%E7%BB%84%E4%BB%B6%E6%96%B9%E6%B3%95">Map 上的组件方法</a></td>
+</tr>
+</tbody></table>
+</div><h2 id="实例生命周期"><a class="docs-heading-link" href="#实例生命周期">实例生命周期</a></h2><h3 id="ready"><a class="docs-heading-link" href="#ready"><code>ready</code></a></h3><p><code>map.ready: Promise&lt;void&gt;</code></p>
+<p>相机、渲染器和视口初始化后兑现，初始化失败时拒绝。调用相机方法前先等待它。<code>addLayer</code> 和 <code>addComponent</code> 已在内部等待。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><h3 id="instance"><a class="docs-heading-link" href="#instance"><code>instance</code></a></h3><p><code>map.instance: unknown</code></p>
+<p>就绪后读取应用提供的底图 SDK 实例。使用内置视图或自定义 <code>CameraProvider</code> 时返回 <code>null</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.instance);</span></span></code></pre></div><h3 id="getcontainer"><a class="docs-heading-link" href="#getcontainer"><code>getContainer</code></a></h3><p><code>map.getContainer(): HTMLElement</code></p>
+<p>返回地图容器，可在构造后立即调用。传入外部底图实例时，返回该实例的容器。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> container</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getContainer</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="destroy"><a class="docs-heading-link" href="#destroy"><code>destroy</code></a></h3><p><code>map.destroy(): void</code></p>
+<p>释放 L7 的图层、组件、画布和监听器。外部底图 SDK 与应用传入的 <code>CameraProvider</code> 由应用管理。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">destroy</span><span style="color:#24292E">();</span></span></code></pre></div><h2 id="map-上的图层方法"><a class="docs-heading-link" href="#map-上的图层方法">Map 上的图层方法</a></h2><p>本节示例复用<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>map</code> 和 <code>places</code>，并使用新的图层 ID，可以在同一张地图上运行。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#addlayer"><code>addLayer</code></a></td>
+<td>构建并添加图层</td>
+</tr>
+<tr>
+<td><a href="#getlayer"><code>getLayer</code></a></td>
+<td>按 ID 查找图层</td>
+</tr>
+<tr>
+<td><a href="#updatelayer"><code>updateLayer</code></a></td>
+<td>更新图层配置</td>
+</tr>
+<tr>
+<td><a href="#setdata"><code>setData</code></a></td>
+<td>替换图层数据</td>
+</tr>
+<tr>
+<td><a href="#setfeaturestates"><code>setFeatureStates</code></a></td>
+<td>批量覆盖要素的颜色或可见性</td>
+</tr>
+<tr>
+<td><a href="#removelayer"><code>removeLayer</code></a></td>
+<td>移除图层</td>
+</tr>
+<tr>
+<td><a href="#pick"><code>pick</code></a></td>
+<td>按画布像素拾取</td>
+</tr>
+<tr>
+<td><a href="#%E9%80%9A%E7%94%A8%E9%85%8D%E7%BD%AE">通用配置</a></td>
+<td>图层配置、显示范围和序列化</td>
+</tr>
+</tbody></table>
+</div><h3 id="addlayer"><a class="docs-heading-link" href="#addlayer"><code>addLayer</code></a></h3><p><code>map.addLayer(config: LayerConfig, display?: LayerDisplayOptions): Promise&lt;Layer&gt;</code></p>
+<p>等待地图初始化，按调用顺序构建图层。<code>id</code> 必须唯一。第二个参数的显示选项优先于配置中的同名字段。图层构建失败时 Promise 拒绝。<a href="/zh/documentation/layers/configuration/#querypixel"><code>CogLayerConfig</code></a> 和 <a href="/zh/documentation/layers/configuration/#setelevationscale"><code>TerrainTileLayerConfig</code></a> 的重载会在返回类型中提供各自的专属方法。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'sample-places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: places }, { zIndex: </span><span style="color:#005CC5">10</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="getlayer"><a class="docs-heading-link" href="#getlayer"><code>getLayer</code></a></h3><p><code>map.getLayer(id: string): Layer | undefined</code></p>
+<p>按 ID 返回当前图层实例。图层还未添加完成或已移除时返回 <code>undefined</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> visible</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'sample-places'</span><span style="color:#24292E">)?.visible;</span></span></code></pre></div><h3 id="updatelayer"><a class="docs-heading-link" href="#updatelayer"><code>updateLayer</code></a></h3><p><code>map.updateLayer(id: string, patch: LayerUpdate): Promise&lt;Layer&gt;</code></p>
+<p>浅合并配置，保留 <code>id</code> 和 <code>type</code>。嵌套字段传入完整的新值。一般先构建新图层，成功后在原位置替换旧实例。只更新 <code>zIndex</code>、<code>minVisibleZoom</code> 或 <code>maxVisibleZoom</code> 时会原地更新，不重建图层。ID 不存在或更新失败时 Promise 拒绝。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> layer</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'sample-places'</span><span style="color:#24292E">, { radius: </span><span style="color:#005CC5">12</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="setdata"><a class="docs-heading-link" href="#setdata"><code>setData</code></a></h3><p><code>map.setData(id: string, data: LayerDataInput): Promise&lt;Layer&gt;</code></p>
+<p>替换配置式图层的 <code>data</code> 并返回更新后的图层。数据类型由图层决定，例如点图层可用 <code>DataInput</code>，矢量瓦片用 URL 模板。<code>bitmap</code> 使用 <code>updateLayer(id, { image })</code> 替换影像。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">(</span><span style="color:#032F62">'sample-places'</span><span style="color:#24292E">, </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="hover-和-selection"><a class="docs-heading-link" href="#hover-和-selection"><code>hover</code> 和 <code>selection</code></a></h3><p>在 <code>addLayer()</code> 或 <code>updateLayer()</code> 中配置 <code>hover</code> 设置临时悬停样式，或配置 <code>selection</code> 启用点击单选。两项均接受 <code>{ fill?, stroke? }</code>，适用于能拾取且返回要素 ID 的 <code>point</code>、<code>polygon</code>、<code>line</code>、<code>arc</code> 和 <code>mvt</code> 图层。支持的颜色通道与 <code>setFeatureStates()</code> 相同。同一要素同时命中时，选中样式优先。高亮不会覆盖应用通过 <code>setFeatureStates()</code> 保存的状态。文本提示使用地图的 <code>tooltip</code> 选项。</p>
+<h3 id="setfeaturestates"><a class="docs-heading-link" href="#setfeaturestates"><code>setFeatureStates</code></a></h3><p><code>map.setFeatureStates(layerId: string, updates: ReadonlyMap&lt;FeatureId, FeatureState | null&gt;): void</code></p>
+<p>适用于 <code>point</code>、<code>polygon</code>、<code>line</code>、<code>arc</code> 和 <code>mvt</code>。普通图层依次使用 <code>featureId</code>、GeoJSON <code>feature.id</code> 或行号。点和面可覆盖 <code>fill</code>，已配置描边的点和面可覆盖 <code>stroke</code>，线和弧线可覆盖 <code>stroke</code>。每项更新替换该 ID 的覆盖值。传入 <code>null</code> 恢复默认样式，<code>visible: false</code> 会同时隐藏要素并跳过拾取。</p>
+<p>MVT 使用 <a href="/zh/documentation/layers/configuration/#mvt"><code>promoteId</code></a> 指定的字段或瓦片要素 ID。用拾取结果的 <code>featureId</code> 更新状态，同一源图层中 ID 相同的片段共享状态，瓦片重载后会重新应用。覆盖值属于当前图层实例。</p>
+<p>下面添加一个点图层并覆盖第一个要素的填充色。<code>places</code> 没有显式要素 ID，所以使用行号 <code>0</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#D73A49"> type</span><span style="color:#24292E"> { FeatureId, FeatureState } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'stateful-places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: places, radius: </span><span style="color:#005CC5">10</span><span style="color:#24292E">, zIndex: </span><span style="color:#005CC5">20</span><span style="color:#24292E"> });</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setFeatureStates</span><span style="color:#24292E">(</span><span style="color:#032F62">'stateful-places'</span><span style="color:#24292E">, </span><span style="color:#D73A49">new</span><span style="color:#24292E"> globalThis.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">&#x3C;</span><span style="color:#6F42C1">FeatureId</span><span style="color:#24292E">, </span><span style="color:#6F42C1">FeatureState</span><span style="color:#24292E">>([</span></span>
+<span class="line"><span style="color:#24292E">  [</span><span style="color:#005CC5">0</span><span style="color:#24292E">, { fill: </span><span style="color:#032F62">'#f5222d'</span><span style="color:#24292E"> }],</span></span>
+<span class="line"><span style="color:#24292E">]));</span></span></code></pre></div><h3 id="removelayer"><a class="docs-heading-link" href="#removelayer"><code>removeLayer</code></a></h3><p><code>map.removeLayer(id: string): boolean</code></p>
+<p>按 ID 移除并销毁已添加的图层。找到时返回 <code>true</code>，ID 不存在时返回 <code>false</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> removed</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">removeLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'sample-places'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="pick"><a class="docs-heading-link" href="#pick"><code>pick</code></a></h3><p><code>map.pick(pixel: [number, number]): PickInfo | null</code></p>
+<p>使用相对于画布左上角的物理像素，从叠放顶层向下找首个可见、可拾取且位于遮罩范围内的命中。<code>PickInfo</code> 包含 <code>layer</code>、<code>featureIndex</code>、<code>x</code>、<code>y</code>、CSS 像素 <code>pixel</code>、可为空的地图坐标 <code>coordinate</code> 和 <code>properties</code>。图层提供要素标识时还返回 <code>featureId</code>。无命中时返回 <code>null</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'pickable-places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: places, pickable: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> });</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> pixel</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">project</span><span style="color:#24292E">([</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">]);</span></span>
+<span class="line"><span style="color:#D73A49">if</span><span style="color:#24292E"> (pixel) {</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> dpr</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> window.devicePixelRatio </span><span style="color:#D73A49">||</span><span style="color:#005CC5"> 1</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.</span><span style="color:#6F42C1">pick</span><span style="color:#24292E">([pixel[</span><span style="color:#005CC5">0</span><span style="color:#24292E">] </span><span style="color:#D73A49">*</span><span style="color:#24292E"> dpr, pixel[</span><span style="color:#005CC5">1</span><span style="color:#24292E">] </span><span style="color:#D73A49">*</span><span style="color:#24292E"> dpr])?.properties);</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><h3 id="通用配置"><a class="docs-heading-link" href="#通用配置">通用配置</a></h3><p><code>LayerConfig</code> 是各内置图层配置的联合类型。每个配置需要唯一的 <code>id</code> 和一个 <code>type</code>。各类型的完整字段见<a href="/zh/documentation/layers/configuration/">图层配置</a>。</p>
+<h3 id="layerdisplayoptions"><a class="docs-heading-link" href="#layerdisplayoptions"><code>LayerDisplayOptions</code></a></h3><p><code>LayerDisplayOptions</code> 控制叠放顺序（<code>zIndex</code>）和可见缩放范围（<code>minVisibleZoom</code>、<code>maxVisibleZoom</code>）。绘制、遮罩与拾取使用同一可见范围。瓦片配置中的 <code>minTileZoom</code> 和 <code>maxTileZoom</code> 用于选择瓦片层级。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'sample-places'</span><span style="color:#24292E">, { zIndex: </span><span style="color:#005CC5">10</span><span style="color:#24292E">, minVisibleZoom: </span><span style="color:#005CC5">6</span><span style="color:#24292E">, maxVisibleZoom: </span><span style="color:#005CC5">18</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="layerspec"><a class="docs-heading-link" href="#layerspec"><code>LayerSpec</code></a></h3><p><code>LayerSpec</code> 用于 JSON 配置，可保存常量和字段映射。运行时函数、事件回调和 <code>DataTable</code> 使用 <code>LayerConfig</code>。外部 JSON 需要应用校验后再传给 <code>addLayer</code>。参见<a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#D73A49"> type</span><span style="color:#24292E"> { LayerSpec } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> spec</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> LayerSpec</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> { id: </span><span style="color:#032F62">'saved-places'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: </span><span style="color:#032F62">'/places.geojson'</span><span style="color:#24292E"> };</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> json</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> JSON</span><span style="color:#24292E">.</span><span style="color:#6F42C1">stringify</span><span style="color:#24292E">(spec);</span></span></code></pre></div><h2 id="map-上的组件方法"><a class="docs-heading-link" href="#map-上的组件方法">Map 上的组件方法</a></h2><p>本节示例沿用<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>map</code>。各类型的参数、默认值和使用示例见<a href="/zh/documentation/components/configuration/">组件配置</a>。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#addcomponent"><code>addComponent</code></a></td>
+<td>添加控件、弹窗或比例尺</td>
+</tr>
+<tr>
+<td><a href="#getcomponent"><code>getComponent</code></a></td>
+<td>按 ID 查找组件</td>
+</tr>
+<tr>
+<td><a href="#updatecomponent"><code>updateComponent</code></a></td>
+<td>更新组件配置</td>
+</tr>
+<tr>
+<td><a href="#removecomponent"><code>removeComponent</code></a></td>
+<td>移除组件</td>
+</tr>
+</tbody></table>
+</div><h3 id="addcomponent"><a class="docs-heading-link" href="#addcomponent"><code>addComponent</code></a></h3><p><code>map.addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise&lt;Control | Popup | Scale&gt;</code></p>
+<p>等待地图初始化，返回 <code>Promise&lt;Control | Popup | Scale&gt;</code>，具体返回类型由配置的 <code>type</code> 决定。相同 ID 重复添加时 Promise 拒绝。</p>
+<p><code>type</code> 支持 <code>control</code>、<code>popup</code> 和 <code>scale</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> control</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'control'</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="getcomponent"><a class="docs-heading-link" href="#getcomponent"><code>getComponent</code></a></h3><p><code>map.getComponent(id: string): Control | Popup | Scale | undefined</code></p>
+<p>按 ID 查找当前实例。未添加或已移除时返回 <code>undefined</code>。用 <code>options</code> 读取配置。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.</span><span style="color:#6F42C1">getComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">)?.options);</span></span></code></pre></div><h3 id="updatecomponent"><a class="docs-heading-link" href="#updatecomponent"><code>updateComponent</code></a></h3><p><code>map.updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise&lt;Control | Popup | Scale&gt;</code></p>
+<p>浅合并补丁并返回同一实例的 Promise。各更新类型允许修改原配置中除 <code>id</code> 和 <code>type</code> 外的字段。按目标组件类型传入补丁。ID 不存在时 Promise 拒绝。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="removecomponent"><a class="docs-heading-link" href="#removecomponent"><code>removeComponent</code></a></h3><p><code>map.removeComponent(id: string): boolean</code></p>
+<p>移除组件并销毁其 DOM 和监听器。ID 存在时返回 <code>true</code>，否则返回 <code>false</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> removed</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">removeComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">);</span></span></code></pre></div><h2 id="webmcp"><a class="docs-heading-link" href="#webmcp">WebMCP</a></h2><p>使用 <code>@antv/l7/webmcp</code> 可以把当前地图的视角、图层和样式操作开放给支持 WebMCP 的 AI。参见 <a href="/zh/documentation/advanced/webmcp/">WebMCP 指南</a>，了解如何注册工具、在 Chrome 中调试，以及连接 AI 助手。</p>
+<h2 id="导出地图"><a class="docs-heading-link" href="#导出地图">导出地图</a></h2><h3 id="exportimage"><a class="docs-heading-link" href="#exportimage"><code>exportImage</code></a></h3><p><code>map.exportImage(): Promise&lt;Blob&gt;</code></p>
+<p>以设备像素分辨率导出 PNG，合成当前底图画布和可见图层。支持 L7 内置视图和能提供可读画布的底图，例如 MapLibre GL、Mapbox GL 和高德。导出前等待底图和瓦片加载，Mapbox GL 需启用 <code>preserveDrawingBuffer</code>。DOM 控件与弹窗留在页面上。参见 <a href="/zh/examples/map-export-png/">PNG 导出示例</a>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> png</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">exportImage</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(png.type); </span><span style="color:#6A737D">// image/png</span></span></code></pre></div><h2 id="相机和坐标"><a class="docs-heading-link" href="#相机和坐标">相机和坐标</a></h2><p>先执行 <code>await map.ready</code>。<code>project</code> 和 <code>unproject</code> 使用 CSS 像素，<a href="#pick">拾取</a>使用物理像素。</p>
+<h3 id="setprojection"><a class="docs-heading-link" href="#setprojection"><code>setProjection</code></a></h3><p><code>map.setProjection(projection: &#39;mercator&#39; | &#39;globe&#39;): void</code></p>
+<p>内置 <code>none</code> 和 <code>globe</code> 视图可在 Web Mercator 平面与球面之间切换。图层实例、瓦片缓存和相机参数继续使用。切到平面时，极区中心纬度会限制到 Web Mercator 的有效范围。<code>raster-tile</code> 和 <code>mvt</code> 使用同一套 XYZ 地址，球面的极区覆盖范围取决于瓦片数据。外部底图通过各自的 SDK 管理投影。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setProjection</span><span style="color:#24292E">(</span><span style="color:#032F62">'globe'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="flyto"><a class="docs-heading-link" href="#flyto"><code>flyTo</code></a></h3><p><code>map.flyTo(options: CameraFlightOptions): Promise&lt;boolean&gt;</code></p>
+<p>在 L7 内置经纬度视图中按帧更新相机。<code>CameraFlightOptions</code> 接受任意 <code>CameraState</code> 字段以及可选的 <code>projection</code>、<code>duration</code>。指定 <code>projection</code> 可在球面与墨卡托之间平滑过渡，<code>zoom</code> 使用目标投影的级别。飞行结束返回 <code>true</code>，被新飞行、直接设置相机、手势或销毁打断时返回 <code>false</code>。<code>duration</code> 默认 1800 毫秒，设为 0 可立即到达。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">flyTo</span><span style="color:#24292E">({ projection: </span><span style="color:#032F62">'mercator'</span><span style="color:#24292E">, longitude: </span><span style="color:#005CC5">6.8694</span><span style="color:#24292E">, latitude: </span><span style="color:#005CC5">45.9237</span><span style="color:#24292E">, zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="subscribeview"><a class="docs-heading-link" href="#subscribeview"><code>subscribeView</code></a></h3><p><code>map.subscribeView(listener: (view: MapViewState) =&gt; void): () =&gt; void</code></p>
+<p>在 <code>await map.ready</code> 之后订阅。监听器立即收到当前视口，并在相机、投影、视口尺寸或 DPR 变化时收到更新。此时 <code>map.project()</code> 使用同一视口。</p>
+<p><code>MapViewState</code> 包含 <code>camera</code>、<code>projection</code>、<code>width</code>、<code>height</code> 和 <code>dpr</code>。宽高以 CSS 像素计。调用返回的函数取消订阅。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> unsubscribe</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">subscribeView</span><span style="color:#24292E">(({ </span><span style="color:#E36209">camera</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(camera.zoom);</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setZoom</span><span style="color:#24292E">(</span><span style="color:#005CC5">8</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#6F42C1">unsubscribe</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="suspendgestures"><a class="docs-heading-link" href="#suspendgestures"><code>suspendGestures</code></a></h3><p><code>map.suspendGestures(): () =&gt; void</code></p>
+<p>在 <code>await map.ready</code> 之后调用，可暂停 L7 独立地图的内置手势。每次调用都返回一个释放函数，全部释放后手势才会恢复。同一个释放函数可以重复调用。相机 API 仍可用，第三方底图的手势由对应 SDK 管理。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> release</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">suspendGestures</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#D73A49">try</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">  await</span><span style="color:#6F42C1"> editGeometry</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">} </span><span style="color:#D73A49">finally</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6F42C1">  release</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre></div><p>自定义 DOM 覆盖物可添加 <code>data-l7-no-gesture</code>，将覆盖物的输入与内置地图手势分开。</p>
+<h3 id="getprojection"><a class="docs-heading-link" href="#getprojection"><code>getProjection</code></a></h3><p><code>map.getProjection(): &#39;mercator&#39; | &#39;globe&#39; | &#39;cartesian&#39;</code></p>
+<p>读取 L7 图层当前使用的投影。见<a href="/zh/examples/camera-globe-cities/">球面和平面切换示例</a>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.</span><span style="color:#6F42C1">getProjection</span><span style="color:#24292E">()); </span><span style="color:#6A737D">// 初始的 none 视图输出 'mercator'</span></span></code></pre></div><h3 id="getcamera"><a class="docs-heading-link" href="#getcamera"><code>getCamera</code></a></h3><p><code>map.getCamera(): CameraState</code></p>
+<p>读取 <code>longitude</code>、<code>latitude</code>、<code>zoom</code>、<code>bearing</code> 和 <code>pitch</code>。角度单位为度。<code>cartesian</code> 视图的 <code>longitude</code> 和 <code>latitude</code> 表示 X 和 Y。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> camera</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getCamera</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setcamera"><a class="docs-heading-link" href="#setcamera"><code>setCamera</code></a></h3><p><code>map.setCamera(patch: Partial&lt;CameraState&gt;): void</code></p>
+<p>更新所提供的字段，适合同时调整多个相机参数。自定义相机提供者需要实现 <code>setCameraState</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setCamera</span><span style="color:#24292E">({ zoom: </span><span style="color:#005CC5">13</span><span style="color:#24292E">, pitch: </span><span style="color:#005CC5">35</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="getcenter"><a class="docs-heading-link" href="#getcenter"><code>getCenter</code></a></h3><p><code>map.getCenter(): [number, number]</code></p>
+<p>返回当前中心 <code>[经度, 纬度]</code>。<code>cartesian</code> 视图返回 <code>[x, y]</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#24292E"> [</span><span style="color:#005CC5">longitude</span><span style="color:#24292E">, </span><span style="color:#005CC5">latitude</span><span style="color:#24292E">] </span><span style="color:#D73A49">=</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getCenter</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setcenter"><a class="docs-heading-link" href="#setcenter"><code>setCenter</code></a></h3><p><code>map.setCenter(center: [number, number]): void</code></p>
+<p>移动视图中心，坐标顺序与 <code>getCenter</code> 相同。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setCenter</span><span style="color:#24292E">([</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">]);</span></span></code></pre></div><h3 id="getzoom"><a class="docs-heading-link" href="#getzoom"><code>getZoom</code></a></h3><p><code>map.getZoom(): number</code></p>
+<p>读取 L7 的缩放级别。各服务的级别换算参见<a href="/zh/documentation/basemaps/configuration/">底图接入</a>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> zoom</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getZoom</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setzoom"><a class="docs-heading-link" href="#setzoom"><code>setZoom</code></a></h3><p><code>map.setZoom(zoom: number): void</code></p>
+<p>设置 L7 的缩放级别。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setZoom</span><span style="color:#24292E">(</span><span style="color:#005CC5">12</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="getbearing"><a class="docs-heading-link" href="#getbearing"><code>getBearing</code></a></h3><p><code>map.getBearing(): number</code></p>
+<p>读取以度为单位的旋转角度。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> bearing</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getBearing</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setbearing"><a class="docs-heading-link" href="#setbearing"><code>setBearing</code></a></h3><p><code>map.setBearing(bearing: number): void</code></p>
+<p>以度为单位旋转视图，设为 0 可恢复朝向。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setBearing</span><span style="color:#24292E">(</span><span style="color:#005CC5">30</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="getpitch"><a class="docs-heading-link" href="#getpitch"><code>getPitch</code></a></h3><p><code>map.getPitch(): number</code></p>
+<p>读取以度为单位的俯仰角。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> pitch</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">getPitch</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setpitch"><a class="docs-heading-link" href="#setpitch"><code>setPitch</code></a></h3><p><code>map.setPitch(pitch: number): void</code></p>
+<p>以度为单位设置俯仰角，0 为俯视。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setPitch</span><span style="color:#24292E">(</span><span style="color:#005CC5">45</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="fitbounds"><a class="docs-heading-link" href="#fitbounds"><code>fitBounds</code></a></h3><p><code>map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number }): void</code></p>
+<p><code>bounds</code> 为 <code>[[西, 南], [东, 北]]</code>，<code>cartesian</code> 视图使用 <code>[x, y]</code>。<code>padding</code> 为各边 CSS 像素留白，默认 0。重新计算中心和缩放，并将旋转、俯仰设为 0。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">fitBounds</span><span style="color:#24292E">([[</span><span style="color:#005CC5">120.10</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.20</span><span style="color:#24292E">], [</span><span style="color:#005CC5">120.22</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.30</span><span style="color:#24292E">]], { padding: </span><span style="color:#005CC5">24</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="project"><a class="docs-heading-link" href="#project"><code>project</code></a></h3><p><code>map.project(coordinates: [number, number]): [number, number] | null</code></p>
+<p>将地图坐标转换为相对于容器左上角的 CSS 像素。视口未就绪或坐标位于球面背面时返回 <code>null</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> pixel</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">project</span><span style="color:#24292E">([</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">]);</span></span></code></pre></div><h3 id="unproject"><a class="docs-heading-link" href="#unproject"><code>unproject</code></a></h3><p><code>map.unproject(pixel: [number, number]): [number, number] | null</code></p>
+<p>将容器相对 CSS 像素转换为地图坐标。视口未就绪或像素在球面外时返回 <code>null</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> coordinates</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">unproject</span><span style="color:#24292E">([</span><span style="color:#005CC5">100</span><span style="color:#24292E">, </span><span style="color:#005CC5">100</span><span style="color:#24292E">]);</span></span></code></pre></div></article>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/frameworks/"><span>上一页</span><strong>在 React 和 Vue 中使用</strong></a><a href="/zh/documentation/basemaps/" class="docs-next"><span>下一页</span><strong>底图总览</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 地图 Map
+
+L7 `Map` API 参考：接入底图、控制相机、添加和更新图层与组件、拾取要素，以及导出 PNG。
+
+## 最简案例
+
+[安装 L7](/documentation/quickstart/#安装-l7) 后，为页面上的 `#map` 元素设置高度。构造函数同步返回实例；读取或修改相机之前，先等待 `ready`。
+
+```typescript
+import { Map } from &#39;@antv/l7&#39;;
+
+const map = new Map({ container: &#39;map&#39; });
+await map.ready;
+```
+
+## MapOptions
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `container` | `string \| HTMLElement` | - | 容器 ID 或 DOM 元素。除直接传入底图 SDK 实例外，此字段必填。 |
+| `map` | `MapInput` | `{ type: &#39;none&#39; }` | [选择内置视图，或接入外部底图或相机](#map-的传入方式)。 |
+| `tooltip` | `(info: PickInfo) =&gt; string \| null \| undefined` | - | 为悬停命中的要素返回纯文本提示。返回 `null`、`undefined` 或空字符串时隐藏。不自动启用图层拾取。 |
+| `onClick` | `(event: MapPointerEvent) =&gt; void` | - | 地图点击，包括空白处。 |
+| `onPointerMove` | `(event: MapPointerEvent) =&gt; void` | - | 鼠标在地图内连续移动，包括同一要素内。 |
+
+### `map` 的传入方式
+
+`MapInput` 接受内置视图（`none`、`cartesian`、`globe`）、底图工厂、已有 SDK 地图实例，或自定义 `CameraProvider`。省略 `map` 时选择 `none`。各视图默认值、手势配置及服务接入方式见[底图](/documentation/basemaps/configuration/)。
+
+### 指针事件
+
+`MapPointerEvent.pixel` 是相对容器左上角的 CSS 像素；`coordinate` 是对应的地图坐标，没有交点时为 `null`。未命中可拾取要素时，`pickInfo` 为 `null`。`originalEvent` 是浏览器的 `MouseEvent`。图层上的独立回调见[拾取与图层交互](/documentation/advanced/picking/)。
+
+## API 速查
+
+| API | 参考 |
+| --- | --- |
+| `ready`、`instance`、`getContainer`、`destroy` | [实例生命周期](#实例生命周期) |
+| `exportImage` | [导出地图](#导出地图) |
+| `getCamera`、`setCamera`、`getCenter`、`setCenter`、`getZoom`、`setZoom`、`getBearing`、`setBearing`、`getPitch`、`setPitch`、`fitBounds`、`project`、`unproject` | [相机和坐标](#相机和坐标) |
+| `flyTo` | [相机飞行](#flyto) |
+| `getProjection`、`setProjection` | [投影切换](#setprojection) |
+| `subscribeView` | [订阅视口变化](#subscribeview) |
+| `suspendGestures` | [暂时暂停手势](#suspendgestures) |
+| `addLayer`、`getLayer`、`updateLayer`、`setData`、`setFeatureStates`、`removeLayer`、`pick` | [Map 上的图层方法](#map-上的图层方法) |
+| `addComponent`、`getComponent`、`updateComponent`、`removeComponent` | [Map 上的组件方法](#map-上的组件方法) |
+
+## 实例生命周期
+
+### `ready`
+
+`map.ready: Promise&lt;void&gt;`
+
+相机、渲染器和视口初始化后兑现，初始化失败时拒绝。调用相机方法前先等待它。`addLayer` 和 `addComponent` 已在内部等待。
+
+```typescript
+await map.ready;
+```
+
+### `instance`
+
+`map.instance: unknown`
+
+就绪后读取应用提供的底图 SDK 实例。使用内置视图或自定义 `CameraProvider` 时返回 `null`。
+
+```typescript
+await map.ready;
+console.log(map.instance);
+```
+
+### `getContainer`
+
+`map.getContainer(): HTMLElement`
+
+返回地图容器，可在构造后立即调用。传入外部底图实例时，返回该实例的容器。
+
+```typescript
+const container = map.getContainer();
+```
+
+### `destroy`
+
+`map.destroy(): void`
+
+释放 L7 的图层、组件、画布和监听器。外部底图 SDK 与应用传入的 `CameraProvider` 由应用管理。
+
+```typescript
+map.destroy();
+```
+
+## Map 上的图层方法
+
+本节示例复用[快速开始](/documentation/quickstart/)中的 `map` 和 `places`，并使用新的图层 ID，可以在同一张地图上运行。
+
+| 方法 | 用途 |
+| --- | --- |
+| [`addLayer`](#addlayer) | 构建并添加图层 |
+| [`getLayer`](#getlayer) | 按 ID 查找图层 |
+| [`updateLayer`](#updatelayer) | 更新图层配置 |
+| [`setData`](#setdata) | 替换图层数据 |
+| [`setFeatureStates`](#setfeaturestates) | 批量覆盖要素的颜色或可见性 |
+| [`removeLayer`](#removelayer) | 移除图层 |
+| [`pick`](#pick) | 按画布像素拾取 |
+| [通用配置](#通用配置) | 图层配置、显示范围和序列化 |
+
+### `addLayer`
+
+`map.addLayer(config: LayerConfig, display?: LayerDisplayOptions): Promise&lt;Layer&gt;`
+
+等待地图初始化，按调用顺序构建图层。`id` 必须唯一。第二个参数的显示选项优先于配置中的同名字段。图层构建失败时 Promise 拒绝。[`CogLayerConfig`](/documentation/layers/configuration/#querypixel) 和 [`TerrainTileLayerConfig`](/documentation/layers/configuration/#setelevationscale) 的重载会在返回类型中提供各自的专属方法。
+
+```typescript
+await map.addLayer({ id: &#39;sample-places&#39;, type: &#39;point&#39;, data: places }, { zIndex: 10 });
+```
+
+### `getLayer`
+
+`map.getLayer(id: string): Layer | undefined`
+
+按 ID 返回当前图层实例。图层还未添加完成或已移除时返回 `undefined`。
+
+```typescript
+const visible = map.getLayer(&#39;sample-places&#39;)?.visible;
+```
+
+### `updateLayer`
+
+`map.updateLayer(id: string, patch: LayerUpdate): Promise&lt;Layer&gt;`
+
+浅合并配置，保留 `id` 和 `type`。嵌套字段传入完整的新值。一般先构建新图层，成功后在原位置替换旧实例。只更新 `zIndex`、`minVisibleZoom` 或 `maxVisibleZoom` 时会原地更新，不重建图层。ID 不存在或更新失败时 Promise 拒绝。
+
+```typescript
+const layer = await map.updateLayer(&#39;sample-places&#39;, { radius: 12 });
+```
+
+### `setData`
+
+`map.setData(id: string, data: LayerDataInput): Promise&lt;Layer&gt;`
+
+替换配置式图层的 `data` 并返回更新后的图层。数据类型由图层决定，例如点图层可用 `DataInput`，矢量瓦片用 URL 模板。`bitmap` 使用 `updateLayer(id, { image })` 替换影像。
+
+```typescript
+await map.setData(&#39;sample-places&#39;, &#39;/example-data/cities.geojson&#39;);
+```
+
+### `hover` 和 `selection`
+
+在 `addLayer()` 或 `updateLayer()` 中配置 `hover` 设置临时悬停样式，或配置 `selection` 启用点击单选。两项均接受 `{ fill?, stroke? }`，适用于能拾取且返回要素 ID 的 `point`、`polygon`、`line`、`arc` 和 `mvt` 图层。支持的颜色通道与 `setFeatureStates()` 相同。同一要素同时命中时，选中样式优先。高亮不会覆盖应用通过 `setFeatureStates()` 保存的状态。文本提示使用地图的 `tooltip` 选项。
+
+### `setFeatureStates`
+
+`map.setFeatureStates(layerId: string, updates: ReadonlyMap&lt;FeatureId, FeatureState | null&gt;): void`
+
+适用于 `point`、`polygon`、`line`、`arc` 和 `mvt`。普通图层依次使用 `featureId`、GeoJSON `feature.id` 或行号。点和面可覆盖 `fill`，已配置描边的点和面可覆盖 `stroke`，线和弧线可覆盖 `stroke`。每项更新替换该 ID 的覆盖值。传入 `null` 恢复默认样式，`visible: false` 会同时隐藏要素并跳过拾取。
+
+MVT 使用 [`promoteId`](/documentation/layers/configuration/#mvt) 指定的字段或瓦片要素 ID。用拾取结果的 `featureId` 更新状态，同一源图层中 ID 相同的片段共享状态，瓦片重载后会重新应用。覆盖值属于当前图层实例。
+
+下面添加一个点图层并覆盖第一个要素的填充色。`places` 没有显式要素 ID，所以使用行号 `0`。
+
+```typescript
+import type { FeatureId, FeatureState } from &#39;@antv/l7&#39;;
+
+await map.addLayer({ id: &#39;stateful-places&#39;, type: &#39;point&#39;, data: places, radius: 10, zIndex: 20 });
+map.setFeatureStates(&#39;stateful-places&#39;, new globalThis.Map&lt;FeatureId, FeatureState&gt;([
+  [0, { fill: &#39;#f5222d&#39; }],
+]));
+```
+
+### `removeLayer`
+
+`map.removeLayer(id: string): boolean`
+
+按 ID 移除并销毁已添加的图层。找到时返回 `true`，ID 不存在时返回 `false`。
+
+```typescript
+const removed = map.removeLayer(&#39;sample-places&#39;);
+```
+
+### `pick`
+
+`map.pick(pixel: [number, number]): PickInfo | null`
+
+使用相对于画布左上角的物理像素，从叠放顶层向下找首个可见、可拾取且位于遮罩范围内的命中。`PickInfo` 包含 `layer`、`featureIndex`、`x`、`y`、CSS 像素 `pixel`、可为空的地图坐标 `coordinate` 和 `properties`。图层提供要素标识时还返回 `featureId`。无命中时返回 `null`。
+
+```typescript
+await map.addLayer({ id: &#39;pickable-places&#39;, type: &#39;point&#39;, data: places, pickable: true });
+const pixel = map.project([120.148, 30.249]);
+if (pixel) {
+  const dpr = window.devicePixelRatio || 1;
+  console.log(map.pick([pixel[0] * dpr, pixel[1] * dpr])?.properties);
+}
+```
+
+### 通用配置
+
+`LayerConfig` 是各内置图层配置的联合类型。每个配置需要唯一的 `id` 和一个 `type`。各类型的完整字段见[图层配置](/documentation/layers/configuration/)。
+
+### `LayerDisplayOptions`
+
+`LayerDisplayOptions` 控制叠放顺序（`zIndex`）和可见缩放范围（`minVisibleZoom`、`maxVisibleZoom`）。绘制、遮罩与拾取使用同一可见范围。瓦片配置中的 `minTileZoom` 和 `maxTileZoom` 用于选择瓦片层级。
+
+```typescript
+await map.updateLayer(&#39;sample-places&#39;, { zIndex: 10, minVisibleZoom: 6, maxVisibleZoom: 18 });
+```
+
+### `LayerSpec`
+
+`LayerSpec` 用于 JSON 配置，可保存常量和字段映射。运行时函数、事件回调和 `DataTable` 使用 `LayerConfig`。外部 JSON 需要应用校验后再传给 `addLayer`。参见[可序列化图层](/documentation/advanced/layer-spec/)。
+
+```typescript
+import type { LayerSpec } from &#39;@antv/l7&#39;;
+
+const spec: LayerSpec = { id: &#39;saved-places&#39;, type: &#39;point&#39;, data: &#39;/places.geojson&#39; };
+const json = JSON.stringify(spec);
+```
+
+## Map 上的组件方法
+
+本节示例沿用[快速开始](/documentation/quickstart/)中的 `map`。各类型的参数、默认值和使用示例见[组件配置](/documentation/components/configuration/)。
+
+| 方法 | 用途 |
+| --- | --- |
+| [`addComponent`](#addcomponent) | 添加控件、弹窗或比例尺 |
+| [`getComponent`](#getcomponent) | 按 ID 查找组件 |
+| [`updateComponent`](#updatecomponent) | 更新组件配置 |
+| [`removeComponent`](#removecomponent) | 移除组件 |
+
+### `addComponent`
+
+`map.addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise&lt;Control | Popup | Scale&gt;`
+
+等待地图初始化，返回 `Promise&lt;Control | Popup | Scale&gt;`，具体返回类型由配置的 `type` 决定。相同 ID 重复添加时 Promise 拒绝。
+
+`type` 支持 `control`、`popup` 和 `scale`。
+
+```typescript
+const control = await map.addComponent({ id: &#39;navigation&#39;, type: &#39;control&#39; });
+```
+
+### `getComponent`
+
+`map.getComponent(id: string): Control | Popup | Scale | undefined`
+
+按 ID 查找当前实例。未添加或已移除时返回 `undefined`。用 `options` 读取配置。
+
+```typescript
+console.log(map.getComponent(&#39;navigation&#39;)?.options);
+```
+
+### `updateComponent`
+
+`map.updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise&lt;Control | Popup | Scale&gt;`
+
+浅合并补丁并返回同一实例的 Promise。各更新类型允许修改原配置中除 `id` 和 `type` 外的字段。按目标组件类型传入补丁。ID 不存在时 Promise 拒绝。
+
+```typescript
+await map.updateComponent(&#39;navigation&#39;, { visible: false });
+```
+
+### `removeComponent`
+
+`map.removeComponent(id: string): boolean`
+
+移除组件并销毁其 DOM 和监听器。ID 存在时返回 `true`，否则返回 `false`。
+
+```typescript
+const removed = map.removeComponent(&#39;navigation&#39;);
+```
+
+## WebMCP
+
+使用 `@antv/l7/webmcp` 可以把当前地图的视角、图层和样式操作开放给支持 WebMCP 的 AI。参见 [WebMCP 指南](/documentation/advanced/webmcp/)，了解如何注册工具、在 Chrome 中调试，以及连接 AI 助手。
+
+## 导出地图
+
+### `exportImage`
+
+`map.exportImage(): Promise&lt;Blob&gt;`
+
+以设备像素分辨率导出 PNG，合成当前底图画布和可见图层。支持 L7 内置视图和能提供可读画布的底图，例如 MapLibre GL、Mapbox GL 和高德。导出前等待底图和瓦片加载，Mapbox GL 需启用 `preserveDrawingBuffer`。DOM 控件与弹窗留在页面上。参见 [PNG 导出示例](/examples/map-export-png/)。
+
+```typescript
+const png = await map.exportImage();
+console.log(png.type); // image/png
+```
+
+## 相机和坐标
+
+先执行 `await map.ready`。`project` 和 `unproject` 使用 CSS 像素，[拾取](#pick)使用物理像素。
+
+### `setProjection`
+
+`map.setProjection(projection: &#39;mercator&#39; | &#39;globe&#39;): void`
+
+内置 `none` 和 `globe` 视图可在 Web Mercator 平面与球面之间切换。图层实例、瓦片缓存和相机参数继续使用。切到平面时，极区中心纬度会限制到 Web Mercator 的有效范围。`raster-tile` 和 `mvt` 使用同一套 XYZ 地址，球面的极区覆盖范围取决于瓦片数据。外部底图通过各自的 SDK 管理投影。
+
+```typescript
+await map.ready;
+map.setProjection(&#39;globe&#39;);
+```
+
+### `flyTo`
+
+`map.flyTo(options: CameraFlightOptions): Promise&lt;boolean&gt;`
+
+在 L7 内置经纬度视图中按帧更新相机。`CameraFlightOptions` 接受任意 `CameraState` 字段以及可选的 `projection`、`duration`。指定 `projection` 可在球面与墨卡托之间平滑过渡，`zoom` 使用目标投影的级别。飞行结束返回 `true`，被新飞行、直接设置相机、手势或销毁打断时返回 `false`。`duration` 默认 1800 毫秒，设为 0 可立即到达。
+
+```typescript
+await map.ready;
+await map.flyTo({ projection: &#39;mercator&#39;, longitude: 6.8694, latitude: 45.9237, zoom: 12 });
+```
+
+### `subscribeView`
+
+`map.subscribeView(listener: (view: MapViewState) =&gt; void): () =&gt; void`
+
+在 `await map.ready` 之后订阅。监听器立即收到当前视口，并在相机、投影、视口尺寸或 DPR 变化时收到更新。此时 `map.project()` 使用同一视口。
+
+`MapViewState` 包含 `camera`、`projection`、`width`、`height` 和 `dpr`。宽高以 CSS 像素计。调用返回的函数取消订阅。
+
+```typescript
+await map.ready;
+const unsubscribe = map.subscribeView(({ camera }) =&gt; {
+  console.log(camera.zoom);
+});
+map.setZoom(8);
+unsubscribe();
+```
+
+### `suspendGestures`
+
+`map.suspendGestures(): () =&gt; void`
+
+在 `await map.ready` 之后调用，可暂停 L7 独立地图的内置手势。每次调用都返回一个释放函数，全部释放后手势才会恢复。同一个释放函数可以重复调用。相机 API 仍可用，第三方底图的手势由对应 SDK 管理。
+
+```typescript
+const release = map.suspendGestures();
+try {
+  await editGeometry();
+} finally {
+  release();
+}
+```
+
+自定义 DOM 覆盖物可添加 `data-l7-no-gesture`，将覆盖物的输入与内置地图手势分开。
+
+### `getProjection`
+
+`map.getProjection(): &#39;mercator&#39; | &#39;globe&#39; | &#39;cartesian&#39;`
+
+读取 L7 图层当前使用的投影。见[球面和平面切换示例](/examples/camera-globe-cities/)。
+
+```typescript
+await map.ready;
+console.log(map.getProjection()); // 初始的 none 视图输出 &#39;mercator&#39;
+```
+
+### `getCamera`
+
+`map.getCamera(): CameraState`
+
+读取 `longitude`、`latitude`、`zoom`、`bearing` 和 `pitch`。角度单位为度。`cartesian` 视图的 `longitude` 和 `latitude` 表示 X 和 Y。
+
+```typescript
+const camera = map.getCamera();
+```
+
+### `setCamera`
+
+`map.setCamera(patch: Partial&lt;CameraState&gt;): void`
+
+更新所提供的字段，适合同时调整多个相机参数。自定义相机提供者需要实现 `setCameraState`。
+
+```typescript
+map.setCamera({ zoom: 13, pitch: 35 });
+```
+
+### `getCenter`
+
+`map.getCenter(): [number, number]`
+
+返回当前中心 `[经度, 纬度]`。`cartesian` 视图返回 `[x, y]`。
+
+```typescript
+const [longitude, latitude] = map.getCenter();
+```
+
+### `setCenter`
+
+`map.setCenter(center: [number, number]): void`
+
+移动视图中心，坐标顺序与 `getCenter` 相同。
+
+```typescript
+map.setCenter([120.148, 30.249]);
+```
+
+### `getZoom`
+
+`map.getZoom(): number`
+
+读取 L7 的缩放级别。各服务的级别换算参见[底图接入](/documentation/basemaps/configuration/)。
+
+```typescript
+const zoom = map.getZoom();
+```
+
+### `setZoom`
+
+`map.setZoom(zoom: number): void`
+
+设置 L7 的缩放级别。
+
+```typescript
+map.setZoom(12);
+```
+
+### `getBearing`
+
+`map.getBearing(): number`
+
+读取以度为单位的旋转角度。
+
+```typescript
+const bearing = map.getBearing();
+```
+
+### `setBearing`
+
+`map.setBearing(bearing: number): void`
+
+以度为单位旋转视图，设为 0 可恢复朝向。
+
+```typescript
+map.setBearing(30);
+```
+
+### `getPitch`
+
+`map.getPitch(): number`
+
+读取以度为单位的俯仰角。
+
+```typescript
+const pitch = map.getPitch();
+```
+
+### `setPitch`
+
+`map.setPitch(pitch: number): void`
+
+以度为单位设置俯仰角，0 为俯视。
+
+```typescript
+map.setPitch(45);
+```
+
+### `fitBounds`
+
+`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number }): void`
+
+`bounds` 为 `[[西, 南], [东, 北]]`，`cartesian` 视图使用 `[x, y]`。`padding` 为各边 CSS 像素留白，默认 0。重新计算中心和缩放，并将旋转、俯仰设为 0。
+
+```typescript
+map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });
+```
+
+### `project`
+
+`map.project(coordinates: [number, number]): [number, number] | null`
+
+将地图坐标转换为相对于容器左上角的 CSS 像素。视口未就绪或坐标位于球面背面时返回 `null`。
+
+```typescript
+const pixel = map.project([120.148, 30.249]);
+```
+
+### `unproject`
+
+`map.unproject(pixel: [number, number]): [number, number] | null`
+
+将容器相对 CSS 像素转换为地图坐标。视口未就绪或像素在球面外时返回 `null`。
+
+```typescript
+const coordinates = map.unproject([100, 100]);
+```</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#最简案例">最简案例</a><a href="#mapoptions">MapOptions</a><a href="#map-的传入方式" class="docs-toc-nested">map 的传入方式</a><a href="#指针事件" class="docs-toc-nested">指针事件</a><a href="#api-速查">API 速查</a><a href="#实例生命周期">实例生命周期</a><a href="#ready" class="docs-toc-nested">ready</a><a href="#instance" class="docs-toc-nested">instance</a><a href="#getcontainer" class="docs-toc-nested">getContainer</a><a href="#destroy" class="docs-toc-nested">destroy</a><a href="#map-上的图层方法">Map 上的图层方法</a><a href="#addlayer" class="docs-toc-nested">addLayer</a><a href="#getlayer" class="docs-toc-nested">getLayer</a><a href="#updatelayer" class="docs-toc-nested">updateLayer</a><a href="#setdata" class="docs-toc-nested">setData</a><a href="#hover-和-selection" class="docs-toc-nested">hover 和 selection</a><a href="#setfeaturestates" class="docs-toc-nested">setFeatureStates</a><a href="#removelayer" class="docs-toc-nested">removeLayer</a><a href="#pick" class="docs-toc-nested">pick</a><a href="#通用配置" class="docs-toc-nested">通用配置</a><a href="#layerdisplayoptions" class="docs-toc-nested">LayerDisplayOptions</a><a href="#layerspec" class="docs-toc-nested">LayerSpec</a><a href="#map-上的组件方法">Map 上的组件方法</a><a href="#addcomponent" class="docs-toc-nested">addComponent</a><a href="#getcomponent" class="docs-toc-nested">getComponent</a><a href="#updatecomponent" class="docs-toc-nested">updateComponent</a><a href="#removecomponent" class="docs-toc-nested">removeComponent</a><a href="#webmcp">WebMCP</a><a href="#导出地图">导出地图</a><a href="#exportimage" class="docs-toc-nested">exportImage</a><a href="#相机和坐标">相机和坐标</a><a href="#setprojection" class="docs-toc-nested">setProjection</a><a href="#flyto" class="docs-toc-nested">flyTo</a><a href="#subscribeview" class="docs-toc-nested">subscribeView</a><a href="#suspendgestures" class="docs-toc-nested">suspendGestures</a><a href="#getprojection" class="docs-toc-nested">getProjection</a><a href="#getcamera" class="docs-toc-nested">getCamera</a><a href="#setcamera" class="docs-toc-nested">setCamera</a><a href="#getcenter" class="docs-toc-nested">getCenter</a><a href="#setcenter" class="docs-toc-nested">setCenter</a><a href="#getzoom" class="docs-toc-nested">getZoom</a><a href="#setzoom" class="docs-toc-nested">setZoom</a><a href="#getbearing" class="docs-toc-nested">getBearing</a><a href="#setbearing" class="docs-toc-nested">setBearing</a><a href="#getpitch" class="docs-toc-nested">getPitch</a><a href="#setpitch" class="docs-toc-nested">setPitch</a><a href="#fitbounds" class="docs-toc-nested">fitBounds</a><a href="#project" class="docs-toc-nested">project</a><a href="#unproject" class="docs-toc-nested">unproject</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

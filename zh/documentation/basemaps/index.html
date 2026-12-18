@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>底图总览 · L7 3.0 文档</title>
+  <meta name="description" content="底图为数据提供地理参照，L7 图层叠加在它上方。只需要展示业务数据时，也可以直接用 L7 内置视图。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/basemaps/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/basemaps/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/basemaps/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/basemaps/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="底图总览 · L7 3.0 文档">
+  <meta property="og:description" content="底图为数据提供地理参照，L7 图层叠加在它上方。只需要展示业务数据时，也可以直接用 L7 内置视图。">
+  <meta property="og:url" content="https://l7.antv.vision/zh/documentation/basemaps/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="底图总览 · L7 3.0 文档">
+  <meta name="twitter:description" content="底图为数据提供地理参照，L7 图层叠加在它上方。只需要展示业务数据时，也可以直接用 L7 内置视图。">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"底图总览","item":"https://l7.antv.vision/zh/documentation/basemaps/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/basemaps/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/" aria-current="page">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/" aria-current="page">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">底图</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/basemaps.md">编辑此页 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>底图总览</h1>
+      <p class="docs-description">底图为数据提供地理参照，L7 图层叠加在它上方。只需要展示业务数据时，也可以直接用 L7 内置视图。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#最简案例">最简案例</a><a href="#选择视图或底图">选择视图或底图</a><a href="#接入或复用-sdk-底图">接入或复用 SDK 底图</a><a href="#自定义-cameraprovider">自定义 CameraProvider</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="最简案例"><a class="docs-heading-link" href="#最简案例">最简案例</a></h2><p>准备一个设置了高度的 <code>#map</code> 容器。在创建 <a href="/zh/documentation/map/"><code>Map</code></a> 时，用 <code>map</code> 字段选择视图。下面使用不加载底图的内置视图：</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E"> } });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><h2 id="选择视图或底图"><a class="docs-heading-link" href="#选择视图或底图">选择视图或底图</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>map</code> 入参</th>
+<th>适用场景</th>
+<th>案例和配置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{ type: &#39;none&#39; }</code> 或省略 <code>map</code></td>
+<td>在 Web 墨卡托视图中只显示 L7 图层</td>
+<td><a href="/zh/documentation/basemaps/configuration/#%E6%97%A0%E5%BA%95%E5%9B%BE-%E5%A2%A8%E5%8D%A1%E6%89%98">无底图</a></td>
+</tr>
+<tr>
+<td><code>{ type: &#39;cartesian&#39; }</code></td>
+<td>绘制室内图或其他局部 XY 数据</td>
+<td><a href="/zh/documentation/basemaps/configuration/#%E5%B9%B3%E9%9D%A2%E8%A7%86%E5%9B%BE">平面视图</a></td>
+</tr>
+<tr>
+<td><code>{ type: &#39;globe&#39; }</code></td>
+<td>在球面展示地理数据</td>
+<td><a href="/zh/documentation/basemaps/configuration/#%E5%9C%B0%E7%90%83%E8%A7%86%E5%9B%BE">地球视图</a></td>
+</tr>
+<tr>
+<td>SDK 实例或工厂</td>
+<td>使用街道、影像或地形底图</td>
+<td><a href="#%E6%8E%A5%E5%85%A5%E6%88%96%E5%A4%8D%E7%94%A8-sdk-%E5%BA%95%E5%9B%BE">接入或复用 SDK 底图</a></td>
+</tr>
+<tr>
+<td><code>CameraProvider</code></td>
+<td>跟随应用自行管理的相机</td>
+<td><a href="#%E8%87%AA%E5%AE%9A%E4%B9%89-cameraprovider">自定义 CameraProvider</a></td>
+</tr>
+</tbody></table>
+</div><p>如果影像或瓦片是业务数据，需要单独设置样式、顺序或显隐，应该添加为 L7 <a href="/zh/documentation/layers/">图层</a>，而不是写入底图 SDK 的样式。</p>
+<h2 id="接入或复用-sdk-底图"><a class="docs-heading-link" href="#接入或复用-sdk-底图">接入或复用 SDK 底图</a></h2><ul>
+<li><strong>国内合规</strong>：<a href="/zh/documentation/basemaps/configuration/#%E5%A4%A9%E5%9C%B0%E5%9B%BE">天地图</a>（通过 MapLibre 接入）、<a href="/zh/documentation/basemaps/configuration/#%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE">高德地图</a>、<a href="/zh/documentation/basemaps/configuration/#%E7%99%BE%E5%BA%A6%E5%9C%B0%E5%9B%BE">百度地图</a>、<a href="/zh/documentation/basemaps/configuration/#%E8%85%BE%E8%AE%AF%E5%9C%B0%E5%9B%BE">腾讯地图</a>。</li>
+<li><strong>其他 SDK</strong>：<a href="/zh/documentation/basemaps/configuration/#maplibre-gl">MapLibre</a>、<a href="/zh/documentation/basemaps/configuration/#mapbox-gl-js">Mapbox</a>、<a href="/zh/documentation/basemaps/configuration/#google-%E5%9C%B0%E5%9B%BE">Google 地图</a>。</li>
+</ul>
+<p>「国内合规」标记提示可选的国内底图服务，不等于对应用合规性的认定。公开展示前，请核对服务授权和署名要求，并按<a href="https://www.moj.gov.cn/pub/sfbgw/zcjd/201512/t20151214_390098.html">《地图管理条例》</a>确认适用的地图审核和审图号要求。</p>
+<p>先安装 <code>maplibre-gl</code>，用公开的演示样式即可接入，无需 Key：</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map </span><span style="color:#D73A49">as</span><span style="color:#24292E"> MapLibreMap } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'maplibre-gl'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'maplibre-gl/dist/maplibre-gl.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> MapLibreMap</span><span style="color:#24292E">({ container, style: </span><span style="color:#032F62">'https://demotiles.maplibre.org/style.json'</span><span style="color:#24292E"> }),</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p>工厂从 L7 取得容器，也可以异步返回实例。如果 SDK 地图已经挂载，直接用 <code>new Map({ map: existingMap })</code>；L7 会从实例取得容器，无需再传 <code>container</code>。</p>
+<p><code>await map.ready</code> 后可通过 <code>map.instance</code> 取得 SDK 实例。凭证、署名、底图样式、手势和实例生命周期由应用管理。需要同时卸载两者时，先调用 <code>map.destroy()</code>，再按 SDK 的方式销毁底图。叠加前核对业务数据与底图的坐标系是否一致。</p>
+<h2 id="自定义-cameraprovider"><a class="docs-heading-link" href="#自定义-cameraprovider">自定义 CameraProvider</a></h2><p>让 L7 跟随应用管理的相机。已有自定义渲染器或视角控制器、不需要底图 SDK 适配时，可用这个接口同步相机。</p>
+<p><strong>最简案例</strong></p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map, </span><span style="color:#D73A49">type</span><span style="color:#24292E"> CameraProvider, </span><span style="color:#D73A49">type</span><span style="color:#24292E"> CameraState } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">let</span><span style="color:#24292E"> camera</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> CameraState</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> { longitude: </span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, latitude: </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">, zoom: </span><span style="color:#005CC5">12</span><span style="color:#24292E">, bearing: </span><span style="color:#005CC5">0</span><span style="color:#24292E">, pitch: </span><span style="color:#005CC5">0</span><span style="color:#24292E"> };</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> listeners</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Set</span><span style="color:#24292E">&#x3C;(</span><span style="color:#E36209">state</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> CameraState</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#005CC5"> void</span><span style="color:#24292E">>();</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> provider</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> CameraProvider</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6F42C1">  getCameraState</span><span style="color:#24292E">: () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> camera,</span></span>
+<span class="line"><span style="color:#6F42C1">  onCameraChange</span><span style="color:#24292E">: (</span><span style="color:#E36209">listener</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> { listeners.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">(listener); },</span></span>
+<span class="line"><span style="color:#6F42C1">  offCameraChange</span><span style="color:#24292E">: (</span><span style="color:#E36209">listener</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> { listeners.</span><span style="color:#6F42C1">delete</span><span style="color:#24292E">(listener); },</span></span>
+<span class="line"><span style="color:#6F42C1">  setCameraState</span><span style="color:#24292E">(</span><span style="color:#E36209">patch</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#24292E">    camera </span><span style="color:#D73A49">=</span><span style="color:#24292E"> { </span><span style="color:#D73A49">...</span><span style="color:#24292E">camera, </span><span style="color:#D73A49">...</span><span style="color:#24292E">patch };</span></span>
+<span class="line"><span style="color:#D73A49">    for</span><span style="color:#24292E"> (</span><span style="color:#D73A49">const</span><span style="color:#005CC5"> listener</span><span style="color:#D73A49"> of</span><span style="color:#24292E"> listeners) </span><span style="color:#6F42C1">listener</span><span style="color:#24292E">(camera);</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">};</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> customMap</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: provider });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> customMap.ready;</span></span></code></pre></div><p><strong>配置</strong></p>
+<p>将 provider 对象传给 <code>map</code>，并为 L7 单独指定 <code>container</code>。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>getCameraState</code></td>
+<td><code>() =&gt; CameraState</code></td>
+<td>-</td>
+<td>必填，返回当前相机状态。</td>
+</tr>
+<tr>
+<td><code>onCameraChange</code></td>
+<td><code>(callback: (state: CameraState) =&gt; void) =&gt; void</code></td>
+<td>-</td>
+<td>必填，登记相机变化回调。</td>
+</tr>
+<tr>
+<td><code>offCameraChange</code></td>
+<td><code>(callback: (state: CameraState) =&gt; void) =&gt; void</code></td>
+<td>-</td>
+<td>必填，移除已登记的回调。</td>
+</tr>
+<tr>
+<td><code>setCameraState</code></td>
+<td><code>(patch: Partial&lt;CameraState&gt;) =&gt; void</code></td>
+<td>-</td>
+<td>可选。L7 相机设置方法和内置相机按钮需要它；更新后应通知监听器。</td>
+</tr>
+<tr>
+<td><code>createViewport</code></td>
+<td><code>NonNullable&lt;CameraProvider[&#39;createViewport&#39;]&gt;</code></td>
+<td>-</td>
+<td>可选。接收 <code>(width, height, dpr)</code>，宽高使用物理像素。返回的视口提供投影方法、<code>zoom</code>、<code>viewProjectionMatrix</code>、<code>centerWorld</code> 和 <code>unitsPerMeter</code>。省略时使用 L7 的 Web 墨卡托视口。</td>
+</tr>
+<tr>
+<td><code>getCanvas</code></td>
+<td><code>() =&gt; HTMLCanvasElement | undefined</code></td>
+<td>-</td>
+<td>可选，提供可读底图画布用于导出 PNG。</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td><code>() =&gt; void</code></td>
+<td>-</td>
+<td>可选。应用负责销毁自己传入的 provider，L7 不会代为调用。</td>
+</tr>
+</tbody></table>
+</div><p>相机由应用管理。相机变化时需要通知已订阅的监听器。相机字段见<a href="/zh/documentation/map/#getcamera">地图 Map</a>。</p>
+</article>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/map/"><span>上一页</span><strong>地图 Map</strong></a><a href="/zh/documentation/basemaps/configuration/" class="docs-next"><span>下一页</span><strong>底图配置</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 底图总览
+
+底图为数据提供地理参照，L7 图层叠加在它上方。只需要展示业务数据时，也可以直接用 L7 内置视图。
+
+## 最简案例
+
+准备一个设置了高度的 `#map` 容器。在创建 [`Map`](/documentation/map/) 时，用 `map` 字段选择视图。下面使用不加载底图的内置视图：
+
+```typescript
+import { Map } from &#39;@antv/l7&#39;;
+
+const map = new Map({ container: &#39;map&#39;, map: { type: &#39;none&#39; } });
+await map.ready;
+```
+
+## 选择视图或底图
+
+| `map` 入参 | 适用场景 | 案例和配置 |
+| --- | --- | --- |
+| `{ type: &#39;none&#39; }` 或省略 `map` | 在 Web 墨卡托视图中只显示 L7 图层 | [无底图](/documentation/basemaps/configuration/#无底图-墨卡托) |
+| `{ type: &#39;cartesian&#39; }` | 绘制室内图或其他局部 XY 数据 | [平面视图](/documentation/basemaps/configuration/#平面视图) |
+| `{ type: &#39;globe&#39; }` | 在球面展示地理数据 | [地球视图](/documentation/basemaps/configuration/#地球视图) |
+| SDK 实例或工厂 | 使用街道、影像或地形底图 | [接入或复用 SDK 底图](#接入或复用-sdk-底图) |
+| `CameraProvider` | 跟随应用自行管理的相机 | [自定义 CameraProvider](#自定义-cameraprovider) |
+
+如果影像或瓦片是业务数据，需要单独设置样式、顺序或显隐，应该添加为 L7 [图层](/documentation/layers/)，而不是写入底图 SDK 的样式。
+
+## 接入或复用 SDK 底图
+
+- **国内合规**：[天地图](/documentation/basemaps/configuration/#天地图)（通过 MapLibre 接入）、[高德地图](/documentation/basemaps/configuration/#高德地图)、[百度地图](/documentation/basemaps/configuration/#百度地图)、[腾讯地图](/documentation/basemaps/configuration/#腾讯地图)。
+- **其他 SDK**：[MapLibre](/documentation/basemaps/configuration/#maplibre-gl)、[Mapbox](/documentation/basemaps/configuration/#mapbox-gl-js)、[Google 地图](/documentation/basemaps/configuration/#google-地图)。
+
+「国内合规」标记提示可选的国内底图服务，不等于对应用合规性的认定。公开展示前，请核对服务授权和署名要求，并按[《地图管理条例》](https://www.moj.gov.cn/pub/sfbgw/zcjd/201512/t20151214_390098.html)确认适用的地图审核和审图号要求。
+
+先安装 `maplibre-gl`，用公开的演示样式即可接入，无需 Key：
+
+```typescript
+import { Map } from &#39;@antv/l7&#39;;
+import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
+import &#39;maplibre-gl/dist/maplibre-gl.css&#39;;
+
+const map = new Map({
+  container: &#39;map&#39;,
+  map: (container) =&gt; new MapLibreMap({ container, style: &#39;https://demotiles.maplibre.org/style.json&#39; }),
+});
+await map.ready;
+```
+
+工厂从 L7 取得容器，也可以异步返回实例。如果 SDK 地图已经挂载，直接用 `new Map({ map: existingMap })`；L7 会从实例取得容器，无需再传 `container`。
+
+`await map.ready` 后可通过 `map.instance` 取得 SDK 实例。凭证、署名、底图样式、手势和实例生命周期由应用管理。需要同时卸载两者时，先调用 `map.destroy()`，再按 SDK 的方式销毁底图。叠加前核对业务数据与底图的坐标系是否一致。
+
+## 自定义 CameraProvider
+
+让 L7 跟随应用管理的相机。已有自定义渲染器或视角控制器、不需要底图 SDK 适配时，可用这个接口同步相机。
+
+**最简案例**
+
+```typescript
+import { Map, type CameraProvider, type CameraState } from &#39;@antv/l7&#39;;
+
+let camera: CameraState = { longitude: 120.148, latitude: 30.249, zoom: 12, bearing: 0, pitch: 0 };
+const listeners = new Set&lt;(state: CameraState) =&gt; void&gt;();
+const provider: CameraProvider = {
+  getCameraState: () =&gt; camera,
+  onCameraChange: (listener) =&gt; { listeners.add(listener); },
+  offCameraChange: (listener) =&gt; { listeners.delete(listener); },
+  setCameraState(patch) {
+    camera = { ...camera, ...patch };
+    for (const listener of listeners) listener(camera);
+  },
+};
+const customMap = new Map({ container: &#39;map&#39;, map: provider });
+await customMap.ready;
+```
+
+**配置**
+
+将 provider 对象传给 `map`，并为 L7 单独指定 `container`。
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `getCameraState` | `() =&gt; CameraState` | - | 必填，返回当前相机状态。 |
+| `onCameraChange` | `(callback: (state: CameraState) =&gt; void) =&gt; void` | - | 必填，登记相机变化回调。 |
+| `offCameraChange` | `(callback: (state: CameraState) =&gt; void) =&gt; void` | - | 必填，移除已登记的回调。 |
+| `setCameraState` | `(patch: Partial&lt;CameraState&gt;) =&gt; void` | - | 可选。L7 相机设置方法和内置相机按钮需要它；更新后应通知监听器。 |
+| `createViewport` | `NonNullable&lt;CameraProvider[&#39;createViewport&#39;]&gt;` | - | 可选。接收 `(width, height, dpr)`，宽高使用物理像素。返回的视口提供投影方法、`zoom`、`viewProjectionMatrix`、`centerWorld` 和 `unitsPerMeter`。省略时使用 L7 的 Web 墨卡托视口。 |
+| `getCanvas` | `() =&gt; HTMLCanvasElement \| undefined` | - | 可选，提供可读底图画布用于导出 PNG。 |
+| `destroy` | `() =&gt; void` | - | 可选。应用负责销毁自己传入的 provider，L7 不会代为调用。 |
+
+相机由应用管理。相机变化时需要通知已订阅的监听器。相机字段见[地图 Map](/documentation/map/#getcamera)。</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#最简案例">最简案例</a><a href="#选择视图或底图">选择视图或底图</a><a href="#接入或复用-sdk-底图">接入或复用 SDK 底图</a><a href="#自定义-cameraprovider">自定义 CameraProvider</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>GeoJSON and tabular data · L7 3.0 Docs</title>
+  <meta name="description" content="Load GeoJSON in L7, convert CSV or JSON rows to points, reuse a DataTable, and refresh layer data with map.setData().">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/data/geojson/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/data/geojson/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/data/geojson/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/data/geojson/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="GeoJSON and tabular data · L7 3.0 Docs">
+  <meta property="og:description" content="Load GeoJSON in L7, convert CSV or JSON rows to points, reuse a DataTable, and refresh layer data with map.setData().">
+  <meta property="og:url" content="https://l7.antv.vision/documentation/data/geojson/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GeoJSON and tabular data · L7 3.0 Docs">
+  <meta name="twitter:description" content="Load GeoJSON in L7, convert CSV or JSON rows to points, reuse a DataTable, and refresh layer data with map.setData().">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"GeoJSON and tabular data","item":"https://l7.antv.vision/documentation/data/geojson/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/data/geojson/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/" aria-current="page">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/" aria-current="page">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Data</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/data-geojson.md">Edit page <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>GeoJSON and tabular data</h1>
+      <p class="docs-description">Load GeoJSON in L7, convert CSV or JSON rows to points, reuse a <code>DataTable</code>, and refresh layer data with <code>map.setData()</code>.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#api-list">API list</a><a href="#check-coordinates-and-geometry">Check coordinates and geometry</a><a href="#convert-rows-to-points">Convert rows to points</a><a href="#load-from-a-file-and-refresh-data">Load from a file and refresh data</a><a href="#data" class="docs-toc-nested">data</a><a href="#tablefromgeojson" class="docs-toc-nested">tableFromGeoJSON</a><a href="#setdata" class="docs-toc-nested">setData</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="api-list"><a class="docs-heading-link" href="#api-list">API list</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>API or input</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#data"><code>addLayer({ data })</code></a></td>
+<td>Adds a layer and supplies its data.</td>
+</tr>
+<tr>
+<td><a href="#tablefromgeojson"><code>tableFromGeoJSON</code></a></td>
+<td>Synchronously builds a reusable <code>DataTable</code>.</td>
+</tr>
+<tr>
+<td><a href="#setdata"><code>setData</code></a></td>
+<td>Replaces data on an existing layer.</td>
+</tr>
+</tbody></table>
+</div><h2 id="check-coordinates-and-geometry"><a class="docs-heading-link" href="#check-coordinates-and-geometry">Check coordinates and geometry</a></h2><p>For built-in geographic views, use WGS84 decimal degrees ordered <code>[longitude, latitude]</code>, for example <code>[120.148, 30.249]</code>. For SDK basemaps, match the provider&#39;s coordinate system. In <code>cartesian</code>, the pair is a local <code>[x, y]</code> coordinate. See <a href="/documentation/basemaps/">Basemaps</a>.</p>
+<p>Each feature has <code>geometry</code> for its position and shape and <code>properties</code> for data such as names, categories, and counts.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Geometry</th>
+<th>Coordinate structure</th>
+<th>Common layers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Point</code></td>
+<td>One coordinate pair</td>
+<td><code>point</code>, <code>icon</code>, <code>text</code>, aggregation layers, <code>column</code>, <code>wind</code></td>
+</tr>
+<tr>
+<td><code>MultiPoint</code></td>
+<td>Multiple point coordinates</td>
+<td>The same layers as <code>Point</code></td>
+</tr>
+<tr>
+<td><code>LineString</code></td>
+<td>One path with at least two points</td>
+<td><code>line</code>, <code>arc</code>, <code>trips</code></td>
+</tr>
+<tr>
+<td><code>MultiLineString</code></td>
+<td>Multiple paths</td>
+<td><code>line</code>, <code>arc</code></td>
+</tr>
+<tr>
+<td><code>Polygon</code></td>
+<td>An outer ring and optional interior rings for holes</td>
+<td><code>polygon</code>, <code>mask</code></td>
+</tr>
+<tr>
+<td><code>MultiPolygon</code></td>
+<td>Multiple polygons</td>
+<td><code>polygon</code>, <code>mask</code></td>
+</tr>
+</tbody></table>
+</div><p>Supply a <code>FeatureCollection</code>. A collection can be empty. Otherwise, use one geometry family: points, lines, or polygons. L7 accepts <code>Point</code> with <code>MultiPoint</code>, <code>LineString</code> with <code>MultiLineString</code>, or <code>Polygon</code> with <code>MultiPolygon</code> without manual conversion. Each <code>MultiPoint</code> coordinate becomes a separate point row and inherits the feature ID and properties. For lines and polygons, conversion preserves row order and feature IDs. The first and last coordinates of a polygon ring should match.</p>
+<h2 id="convert-rows-to-points"><a class="docs-heading-link" href="#convert-rows-to-points">Convert rows to points</a></h2><p>If your rows have city names or administrative codes but no coordinates, see the <a href="/documentation/data/china-city-coordinates/">sample China city coordinates</a>.</p>
+<p>After reading rows from JSON or CSV, convert coordinates to finite numbers and put the fields you want to use in <code>properties</code>. Use <code>points</code> below as the <code>data</code> in the <a href="/documentation/quickstart/">quick start</a>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> rows</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> [</span></span>
+<span class="line"><span style="color:#24292E">  { lng: </span><span style="color:#032F62">'120.148'</span><span style="color:#24292E">, lat: </span><span style="color:#032F62">'30.249'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'West Lake'</span><span style="color:#24292E">, visits: </span><span style="color:#005CC5">82</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  { lng: </span><span style="color:#032F62">'120.169'</span><span style="color:#24292E">, lat: </span><span style="color:#032F62">'30.256'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Hubin'</span><span style="color:#24292E">, visits: </span><span style="color:#005CC5">56</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">];</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> points</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  features: rows.</span><span style="color:#6F42C1">map</span><span style="color:#24292E">(({ </span><span style="color:#E36209">lng</span><span style="color:#24292E">, </span><span style="color:#E36209">lat</span><span style="color:#24292E">, </span><span style="color:#E36209">name</span><span style="color:#24292E">, </span><span style="color:#E36209">visits</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> ({</span></span>
+<span class="line"><span style="color:#24292E">    type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">    geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#6F42C1">Number</span><span style="color:#24292E">(lng), </span><span style="color:#6F42C1">Number</span><span style="color:#24292E">(lat)] },</span></span>
+<span class="line"><span style="color:#24292E">    properties: { name, visits },</span></span>
+<span class="line"><span style="color:#24292E">  })),</span></span>
+<span class="line"><span style="color:#24292E">};</span></span></code></pre></div><p>Use <code>radius: { field: &#39;visits&#39; }</code> to read the raw number, or use <a href="/documentation/layers/style/">a scale</a> to map visits to a useful range of pixel sizes.</p>
+<h2 id="load-from-a-file-and-refresh-data"><a class="docs-heading-link" href="#load-from-a-file-and-refresh-data">Load from a file and refresh data</a></h2><h3 id="data"><a class="docs-heading-link" href="#data"><code>data</code></a></h3><p>Layers that support GeoJSON take <code>DataInput</code>. The examples use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a> and <code>points</code> from the row conversion above.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>FeatureCollection</code></td>
+<td>Pass the collection directly, including <code>features: []</code>.</td>
+</tr>
+<tr>
+<td><code>string</code></td>
+<td>A GeoJSON URL accessible from the browser.</td>
+</tr>
+<tr>
+<td><code>Uint8Array</code></td>
+<td>GeoJSON encoded as UTF-8 bytes.</td>
+</tr>
+<tr>
+<td><code>DataTable</code></td>
+<td>A converted columnar table that can be shared by layers.</td>
+</tr>
+</tbody></table>
+</div><p>Put a GeoJSON file in the application’s static assets and pass its URL directly.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'from-url'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: </span><span style="color:#032F62">'/places.geojson'</span><span style="color:#24292E"> });</span></span></code></pre></div><p>For an existing collection or byte data, pass the object or <code>Uint8Array</code> directly.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'from-object'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: points });</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> bytes</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> TextEncoder</span><span style="color:#24292E">().</span><span style="color:#6F42C1">encode</span><span style="color:#24292E">(</span><span style="color:#005CC5">JSON</span><span style="color:#24292E">.</span><span style="color:#6F42C1">stringify</span><span style="color:#24292E">(points));</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'from-bytes'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: bytes });</span></span></code></pre></div><h3 id="tablefromgeojson"><a class="docs-heading-link" href="#tablefromgeojson"><code>tableFromGeoJSON</code></a></h3><p><code>tableFromGeoJSON(collection: FeatureCollection): DataTable</code> synchronously converts a GeoJSON collection. <code>length</code> counts rows, <code>arrow</code> is the Apache Arrow table, and <code>geometryColumn</code> names the geometry column. An empty collection returns a zero-row table without <code>geometryColumn</code>. Share the result between compatible layers.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { tableFromGeoJSON } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> table</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> tableFromGeoJSON</span><span style="color:#24292E">(points);</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'from-table'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">, data: table });</span></span></code></pre></div><h3 id="setdata"><a class="docs-heading-link" href="#setdata"><code>setData</code></a></h3><p><a href="/documentation/map/#setdata"><code>map.setData(id, data)</code></a> replaces the data on a config-based layer. Pass the filter result even if it is empty: this clears the previous features and keeps the layer configuration. This example uses the quick start’s <code>places</code> layer.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> filtered</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> { </span><span style="color:#D73A49">...</span><span style="color:#24292E">points, features: points.features.</span><span style="color:#6F42C1">filter</span><span style="color:#24292E">(</span><span style="color:#E36209">f</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> f.properties.visits </span><span style="color:#D73A49">>=</span><span style="color:#005CC5"> 60</span><span style="color:#24292E">) };</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">(</span><span style="color:#032F62">'places'</span><span style="color:#24292E">, filtered);</span></span></code></pre></div><p>See <a href="/documentation/data/">data formats</a> for additional inputs or the <a href="/examples/geoarrow/">GeoJSON to GeoArrow example</a> for the full conversion flow.</p>
+</article>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/data/"><span>Previous</span><strong>Data formats</strong></a><a href="/documentation/data/china-administrative-geojson/" class="docs-next"><span>Next</span><strong>China administrative boundary GeoJSON</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># GeoJSON and tabular data
+
+Load GeoJSON in L7, convert CSV or JSON rows to points, reuse a `DataTable`, and refresh layer data with `map.setData()`.
+
+## API list
+
+| API or input | Usage |
+| --- | --- |
+| [`addLayer({ data })`](#data) | Adds a layer and supplies its data. |
+| [`tableFromGeoJSON`](#tablefromgeojson) | Synchronously builds a reusable `DataTable`. |
+| [`setData`](#setdata) | Replaces data on an existing layer. |
+
+## Check coordinates and geometry
+
+For built-in geographic views, use WGS84 decimal degrees ordered `[longitude, latitude]`, for example `[120.148, 30.249]`. For SDK basemaps, match the provider&#39;s coordinate system. In `cartesian`, the pair is a local `[x, y]` coordinate. See [Basemaps](/documentation/basemaps/).
+
+Each feature has `geometry` for its position and shape and `properties` for data such as names, categories, and counts.
+
+| Geometry | Coordinate structure | Common layers |
+| --- | --- | --- |
+| `Point` | One coordinate pair | `point`, `icon`, `text`, aggregation layers, `column`, `wind` |
+| `MultiPoint` | Multiple point coordinates | The same layers as `Point` |
+| `LineString` | One path with at least two points | `line`, `arc`, `trips` |
+| `MultiLineString` | Multiple paths | `line`, `arc` |
+| `Polygon` | An outer ring and optional interior rings for holes | `polygon`, `mask` |
+| `MultiPolygon` | Multiple polygons | `polygon`, `mask` |
+
+Supply a `FeatureCollection`. A collection can be empty. Otherwise, use one geometry family: points, lines, or polygons. L7 accepts `Point` with `MultiPoint`, `LineString` with `MultiLineString`, or `Polygon` with `MultiPolygon` without manual conversion. Each `MultiPoint` coordinate becomes a separate point row and inherits the feature ID and properties. For lines and polygons, conversion preserves row order and feature IDs. The first and last coordinates of a polygon ring should match.
+
+## Convert rows to points
+
+If your rows have city names or administrative codes but no coordinates, see the [sample China city coordinates](/documentation/data/china-city-coordinates/).
+
+After reading rows from JSON or CSV, convert coordinates to finite numbers and put the fields you want to use in `properties`. Use `points` below as the `data` in the [quick start](/documentation/quickstart/).
+
+```javascript
+const rows = [
+  { lng: &#39;120.148&#39;, lat: &#39;30.249&#39;, name: &#39;West Lake&#39;, visits: 82 },
+  { lng: &#39;120.169&#39;, lat: &#39;30.256&#39;, name: &#39;Hubin&#39;, visits: 56 },
+];
+
+const points = {
+  type: &#39;FeatureCollection&#39;,
+  features: rows.map(({ lng, lat, name, visits }) =&gt; ({
+    type: &#39;Feature&#39;,
+    geometry: { type: &#39;Point&#39;, coordinates: [Number(lng), Number(lat)] },
+    properties: { name, visits },
+  })),
+};
+```
+
+Use `radius: { field: &#39;visits&#39; }` to read the raw number, or use [a scale](/documentation/layers/style/) to map visits to a useful range of pixel sizes.
+
+## Load from a file and refresh data
+
+### `data`
+
+Layers that support GeoJSON take `DataInput`. The examples use `map` from the [quick start](/documentation/quickstart/) and `points` from the row conversion above.
+
+| Input | Usage |
+| --- | --- |
+| `FeatureCollection` | Pass the collection directly, including `features: []`. |
+| `string` | A GeoJSON URL accessible from the browser. |
+| `Uint8Array` | GeoJSON encoded as UTF-8 bytes. |
+| `DataTable` | A converted columnar table that can be shared by layers. |
+
+Put a GeoJSON file in the application’s static assets and pass its URL directly.
+
+```javascript
+await map.addLayer({ id: &#39;from-url&#39;, type: &#39;point&#39;, data: &#39;/places.geojson&#39; });
+```
+
+For an existing collection or byte data, pass the object or `Uint8Array` directly.
+
+```javascript
+await map.addLayer({ id: &#39;from-object&#39;, type: &#39;point&#39;, data: points });
+const bytes = new TextEncoder().encode(JSON.stringify(points));
+await map.addLayer({ id: &#39;from-bytes&#39;, type: &#39;point&#39;, data: bytes });
+```
+
+### `tableFromGeoJSON`
+
+`tableFromGeoJSON(collection: FeatureCollection): DataTable` synchronously converts a GeoJSON collection. `length` counts rows, `arrow` is the Apache Arrow table, and `geometryColumn` names the geometry column. An empty collection returns a zero-row table without `geometryColumn`. Share the result between compatible layers.
+
+```javascript
+import { tableFromGeoJSON } from &#39;@antv/l7&#39;;
+
+const table = tableFromGeoJSON(points);
+await map.addLayer({ id: &#39;from-table&#39;, type: &#39;point&#39;, data: table });
+```
+
+### `setData`
+
+[`map.setData(id, data)`](/documentation/map/#setdata) replaces the data on a config-based layer. Pass the filter result even if it is empty: this clears the previous features and keeps the layer configuration. This example uses the quick start’s `places` layer.
+
+```javascript
+const filtered = { ...points, features: points.features.filter(f =&gt; f.properties.visits &gt;= 60) };
+await map.setData(&#39;places&#39;, filtered);
+```
+
+See [data formats](/documentation/data/) for additional inputs or the [GeoJSON to GeoArrow example](/examples/geoarrow/) for the full conversion flow.</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#api-list">API list</a><a href="#check-coordinates-and-geometry">Check coordinates and geometry</a><a href="#convert-rows-to-points">Convert rows to points</a><a href="#load-from-a-file-and-refresh-data">Load from a file and refresh data</a><a href="#data" class="docs-toc-nested">data</a><a href="#tablefromgeojson" class="docs-toc-nested">tableFromGeoJSON</a><a href="#setdata" class="docs-toc-nested">setData</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

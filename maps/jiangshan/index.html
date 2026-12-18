@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="description" content="在交互地图上查看从战国至民国的历史疆域。切换 17 个代表年份，或播放 230 个历史阶段，结合山脉、河湖与事件摘要对照疆域变化。">
+  <link rel="canonical" href="https://l7.antv.vision/maps/jiangshan/">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>中国古代历代王朝江山地图</title>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:url" content="https://l7.antv.vision/maps/jiangshan/">
+  <meta property="og:title" content="中国古代历代王朝江山地图">
+  <meta property="og:description" content="从战国到民国，在同一张交互地图上对照 17 个代表年份与 230 个历史阶段的疆域变化。">
+  <meta property="og:image" content="https://l7.antv.vision/atlas-data/preview.webp">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="公元 741 年唐朝及并立政权的疆域示意图，叠加山脉与河湖">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "中国古代历代王朝江山地图",
+      "alternateName": "Imperial China Atlas",
+      "url": "https://l7.antv.vision/maps/jiangshan/",
+      "description": "从战国至民国的中国历史疆域交互地图，包含 17 个代表年份和 230 个可播放的历史阶段。",
+      "applicationCategory": "EducationalApplication",
+      "inLanguage": ["zh-CN", "en"],
+      "image": "https://l7.antv.vision/atlas-data/preview.webp",
+      "isAccessibleForFree": true
+    }
+  </script>
+  <script type="module" crossorigin src="/assets/index-D1qhvGkC.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-BXl3LOEh.js">
+  <link rel="modulepreload" crossorigin href="/assets/map-CmgKorKF.js">
+  <link rel="modulepreload" crossorigin href="/assets/lucide-A5W-A_Nk.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-CgZyvsBM.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="identity">
+      <span class="seal" aria-hidden="true"><i data-lucide="mountain-snow"></i></span>
+      <div class="title-group">
+        <h1 id="title">历代江山图</h1>
+        <span class="subtitle"><span id="timeline-title">朝代时间轴</span> <span aria-hidden="true">·</span> <span id="coverage">前 403 年 — 公元 1936 年</span></span>
+      </div>
+    </div>
+    <div class="top-links">
+      <a id="article" href="/zh/blog/ancient-china-atlas/" aria-label="阅读文章"><i data-lucide="arrow-up-right" aria-hidden="true"></i><span>阅读文章</span></a>
+      <a id="github-star" href="https://github.com/antvis/L7" target="_blank" rel="noopener" aria-label="在 GitHub 上为 L7 点 Star" title="在 GitHub 上为 L7 点 Star"><i data-lucide="star" aria-hidden="true"></i><span>Star</span></a>
+    </div>
+  </header>
+
+  <main class="map-window">
+    <div id="map" role="region" aria-label="历史疆域地图"></div>
+    <div class="map-overlays">
+      <div class="era" id="era" aria-live="polite" aria-atomic="true">
+        <div class="era-index"><span id="snapshot-label">疆域快照</span><span id="counter">01 / 17</span></div>
+        <h2 id="active-era">战国</h2>
+        <time id="active-year">公元前 403 年</time>
+        <dl class="era-area">
+          <dt>
+            <span id="area-label">主要政权面积</span>
+            <button id="area-info" type="button" aria-label="面积估算说明" aria-describedby="area-tooltip"><i data-lucide="info" aria-hidden="true"></i></button>
+            <span id="area-tooltip" role="tooltip">按示意多边形估算，仅作演示参考</span>
+          </dt>
+          <dd id="area-value">—</dd>
+        </dl>
+        <p id="event" lang="zh-CN" hidden></p>
+      </div>
+      <ul class="legend" id="legend" aria-label="图例"></ul>
+      <div class="map-actions" id="map-actions" role="group" aria-label="地图控件">
+        <button id="fullscreen" type="button" title="浏览器全屏" aria-label="浏览器全屏" hidden><span class="when-idle"><i data-lucide="maximize" aria-hidden="true"></i></span><span class="when-active"><i data-lucide="minimize" aria-hidden="true"></i></span></button>
+        <button id="zoom-in" type="button" title="放大地图" aria-label="放大地图" disabled><i data-lucide="plus" aria-hidden="true"></i></button>
+        <button id="zoom-out" type="button" title="缩小地图" aria-label="缩小地图" disabled><i data-lucide="minus" aria-hidden="true"></i></button>
+        <button id="overview" type="button" title="重置视角" aria-label="重置视角" disabled><i data-lucide="locate-fixed" aria-hidden="true"></i></button>
+      </div>
+      <p id="status" role="status">正在加载疆域…</p>
+      <footer class="credits">
+        <span id="disclaimer">历史疆域示意</span> · <a id="source" href="https://github.com/DeanChensj/jiangshan-map">江山时序</a> · <a href="/atlas-data/NOTICE.md" id="license">来源与许可</a>
+      </footer>
+    </div>
+  </main>
+
+  <section class="dock" aria-labelledby="timeline-title">
+    <div class="transport" id="transport" role="group" aria-label="播放控件">
+      <div class="playback">
+        <button id="previous" type="button" title="上一期" aria-label="上一期" disabled><i data-lucide="skip-back" aria-hidden="true"></i></button>
+        <button id="play" type="button" title="播放" aria-label="播放" disabled><span class="when-idle"><i data-lucide="play" aria-hidden="true"></i></span><span class="when-active"><i data-lucide="pause" aria-hidden="true"></i></span></button>
+        <button id="next" type="button" title="下一期" aria-label="下一期" disabled><i data-lucide="skip-forward" aria-hidden="true"></i></button>
+      </div>
+      <div class="play-options">
+        <div class="speed" id="speed" role="group" aria-label="播放倍速">
+          <button type="button" data-speed="1" aria-pressed="false">1×</button>
+          <button type="button" data-speed="2" aria-pressed="true">2×</button>
+          <button type="button" data-speed="4" aria-pressed="false">4×</button>
+          <button type="button" data-speed="8" aria-pressed="false">8×</button>
+        </div>
+        <label class="detail"><input id="detail" type="checkbox" disabled><span>播放详细事件</span></label>
+      </div>
+    </div>
+    <div class="timeline" id="timeline" role="group" aria-label="选择朝代"></div>
+    <div class="phase-tools">
+      <input id="phase" type="range" min="0" max="0" step="1" value="0" aria-label="朝代内阶段" hidden>
+    </div>
+  </section>
+</body>
+</html>

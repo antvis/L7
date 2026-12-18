@@ -1,1 +1,0 @@
-export{t as FBXLoader}from"./FBXLoader.rdziB7Sg.js";

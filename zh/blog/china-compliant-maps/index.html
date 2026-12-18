@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site blog-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>在中国做一张合规的地图：从底图到数据的四条路 · AntV L7</title>
+  <meta name="description" content="底图、边界数据、坐标系、审图号——把「地图合规」拆成四件可以逐件检查的事。每件事都给出 L7 3.0 的做法和可以直接跑的代码，照着做，小白也能画出一张经得起检查的中国地图。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/blog/china-compliant-maps/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/blog/china-compliant-maps/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/blog/china-compliant-maps/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/blog/china-compliant-maps/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="在中国做一张合规的地图：从底图到数据的四条路 · AntV L7">
+  <meta property="og:description" content="底图、边界数据、坐标系、审图号——把「地图合规」拆成四件可以逐件检查的事。每件事都给出 L7 3.0 的做法和可以直接跑的代码，照着做，小白也能画出一张经得起检查的中国地图。">
+  <meta property="og:url" content="https://l7.antv.vision/zh/blog/china-compliant-maps/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/tianditu-vector.webp">
+  <meta property="og:image:alt" content="用天地图底图与官方省界数据绘制的合规地图">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="在中国做一张合规的地图：从底图到数据的四条路 · AntV L7">
+  <meta name="twitter:description" content="底图、边界数据、坐标系、审图号——把「地图合规」拆成四件可以逐件检查的事。每件事都给出 L7 3.0 的做法和可以直接跑的代码，照着做，小白也能画出一张经得起检查的中国地图。">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/tianditu-vector.webp">
+  <meta name="twitter:image:alt" content="用天地图底图与官方省界数据绘制的合规地图">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://l7.antv.vision/zh/blog/"},{"@type":"ListItem","position":3,"name":"在中国做一张合规的地图：从底图到数据的四条路","item":"https://l7.antv.vision/zh/blog/china-compliant-maps/"}]}</script>
+  <script type="module" crossorigin src="/assets/index-L2BRJoxz.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/assets/header-svkL5e4m.js">
+  <link rel="modulepreload" crossorigin href="/assets/docs-CA3eRK0B.js">
+  <link rel="modulepreload" crossorigin href="/assets/shell-DYMYeMqr.js">
+  <link rel="stylesheet" crossorigin href="/assets/blog-Ba45rOTC.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/" aria-current="page">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/blog/china-compliant-maps/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/" aria-current="page">博客</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <main id="main" class="blog-main container blog-detail"><article>
+      <a class="blog-back" href="/zh/blog/"><span aria-hidden="true">&larr;</span> 博客</a>
+      <header class="blog-heading">
+        <h1>在中国做一张合规的地图：从底图到数据的四条路</h1>
+        <time datetime="2026-12-18">2026 年 12 月 18 日</time>
+        <p class="docs-description">底图、边界数据、坐标系、审图号——把「地图合规」拆成四件可以逐件检查的事。每件事都给出 L7 3.0 的做法和可以直接跑的代码，照着做，小白也能画出一张经得起检查的中国地图。</p>
+        
+      </header>
+      <figure class="blog-cover">
+        <img src="/examples/tianditu-vector.webp" alt="用天地图底图与官方省界数据绘制的合规地图" width="800" height="500">
+        <figcaption><a href="/zh/examples/tianditu-vector/">查看示例：用天地图底图与官方省界数据绘制的合规地图 <span aria-hidden="true">&nearr;</span></a></figcaption>
+      </figure>
+      <div class="docs-prose"><p>先说一个常见的场景。产品说：「把全国三百家门店画到地图上，下周上线。」你打开编辑器，装个地图库，贴一段代码，点位出来了——半天搞定 demo。但上线前的评审会上，第一个问题往往不是技术问题：这张图，合规吗？</p>
+<p>地图合规在中国不是玄学，它是一组可以逐项检查的具体事情。这篇文章把它们拆开，每一条都告诉你怎么查、怎么改。所有代码都基于 L7 3.0，复制进去改个 Key 就能跑。</p>
+<h2>三个常见的翻车现场</h2>
+<p>在讲「怎么做」之前，先看看「做错了」长什么样。这三个场景几乎覆盖了绝大多数合规问题：</p>
+<p><strong>点位整体偏移了几百米。</strong> 你的数据是 GPS 采集的（WGS-84 坐标），底图是高德（GCJ-02 坐标）。两套坐标系相差几百米，画出来的门店全部飘到马路对面、河对岸。这不是 bug，是坐标系没对齐——也是新手最常踩的坑。</p>
+<p><strong>全国地图缺了一块。</strong> 从国外数据源（比如 Natural Earth）随手下载的边界文件，常常没有台湾、藏南、阿克赛钦的完整画法，南海诸岛也可能缺失。这样的图一旦公开，问题就不是技术问题了。</p>
+<p><strong>底图本身不合规。</strong> 直接用了未经审批的境外底图服务，或者把别人的审图号贴到自己的专题图上。地图上线前需要确认资质和审图要求，这一步没有任何库能替你完成。</p>
+<p>三个场景对应三件事：底图、数据、坐标系。下面逐个说怎么处理，最后还有第四条路——干脆不用底图。</p>
+<h2>方法一：站在合规底图上</h2>
+<p>最直接的办法：用国内持证服务方提供的底图。高德、天地图、百度地图都是互联网地图服务的主要提供方，底图本身的审图和资质由服务方承担，你负责按服务条款使用。</p>
+<p>以高德为例，用官方加载器引入 JS API，再把实例交给 L7：</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> AMapLoader </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@amap/amap-jsapi-loader'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// 2021-12-02 之后申请的 Key 还需配置安全密钥，见高德官方文档。</span></span>
+<span class="line"><span style="color:#24292E">window._AMapSecurityConfig </span><span style="color:#D73A49">=</span><span style="color:#24292E"> { securityJsCode: </span><span style="color:#032F62">'你的安全密钥'</span><span style="color:#24292E"> };</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> AMap</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> AMapLoader.</span><span style="color:#6F42C1">load</span><span style="color:#24292E">({ key: </span><span style="color:#032F62">'你的Key'</span><span style="color:#24292E">, version: </span><span style="color:#032F62">'2.0'</span><span style="color:#24292E"> });</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#24292E"> AMap.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">(container, {</span></span>
+<span class="line"><span style="color:#24292E">    center: [</span><span style="color:#005CC5">116.397</span><span style="color:#24292E">, </span><span style="color:#005CC5">39.909</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">5</span><span style="color:#24292E">, viewMode: </span><span style="color:#032F62">'3D'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  }),</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p>不想依赖商业服务？天地图是自然资源部旗下的公共服务，L7 3.0 内置了 <code>tdtStyle</code>，配合 MapLibre 就能接入矢量、影像或地形底图：</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map, tdtStyle } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map </span><span style="color:#D73A49">as</span><span style="color:#24292E"> MapLibreMap } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'maplibre-gl'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'maplibre-gl/dist/maplibre-gl.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  map</span><span style="color:#24292E">: (</span><span style="color:#E36209">container</span><span style="color:#24292E">) </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> MapLibreMap</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">    container,</span></span>
+<span class="line"><span style="color:#24292E">    style: </span><span style="color:#6F42C1">tdtStyle</span><span style="color:#24292E">(</span><span style="color:#032F62">'你的天地图Key'</span><span style="color:#24292E">, </span><span style="color:#032F62">'vector'</span><span style="color:#24292E">),</span></span>
+<span class="line"><span style="color:#24292E">    center: [</span><span style="color:#005CC5">105</span><span style="color:#24292E">, </span><span style="color:#005CC5">34</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">4</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  }),</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p>要注意的是：底图合规不等于你的图合规。在底图上叠加了业务数据的专题图，是否需要单独送审、要不要标注审图号，要按《地图管理条例》和实际发布场景确认。L7 提供接入能力，合规判断仍然在你手里。</p>
+<h2>方法二：边界数据用官方来源</h2>
+<p>底图解决了「画布」，你的业务数据里还可能有行政区划边界——按省份填色、按城市聚合，都绕不开边界 GeoJSON。</p>
+<p>这里最容易犯的错是随手找一个「能下载的 GeoJSON」。判断一个边界文件能不能用，看四件事：来源是否可追溯、版本是否明确、坐标系是什么、许可是否允许你这样用。免费下载不等于可以再分发。</p>
+<p>更稳妥的做法是用官方渠道：</p>
+<ul>
+<li>自然资源部的<a href="https://bzdt.ch.mnr.gov.cn/">标准地图服务</a>提供标准地图，用来核对国界、省界、台湾岛、南海诸岛的画法是否完整。注意：标准地图的审图号不能自动套用到你加工过的专题图上。</li>
+<li>L7 官网的<a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON 指南</a>给出了天地图行政区划服务的下载路径和核对清单，<a href="/zh/documentation/data/china-city-coordinates/">361 城市坐标</a>则提供了覆盖 333 个地级行政区、四个直辖市、港澳和台湾 22 个县市的城市级点位，省得你自己找坐标。</li>
+</ul>
+<p>拿到边界数据后，叠加图层就是常规操作：</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'provinces'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'polygon'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/data/province-boundaries.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#e9edf2'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  stroke: </span><span style="color:#032F62">'#72859a'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  strokeWidth: </span><span style="color:#005CC5">1</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2>方法三：坐标系对齐</h2>
+<p>这是纯技术问题，但翻车率最高。国内主要底图的坐标系各不相同，L7 文档在每家底图的配置页都标明了坐标系和缩放差值：</p>
+<table>
+<thead>
+<tr>
+<th>底图</th>
+<th>坐标系</th>
+<th>L7 缩放级别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>高德</td>
+<td>GCJ-02</td>
+<td>比 SDK 小 1</td>
+</tr>
+<tr>
+<td>百度地图</td>
+<td>BD-09</td>
+<td>比 SDK 小 1.75</td>
+</tr>
+<tr>
+<td>腾讯地图</td>
+<td>GCJ-02</td>
+<td>比 SDK 小 1</td>
+</tr>
+<tr>
+<td>天地图 / 内置视图</td>
+<td>WGS-84</td>
+<td>与 SDK 一致</td>
+</tr>
+</tbody></table>
+<p>规则很简单：<strong>叠加数据的坐标系要和底图一致</strong>。GPS 原始数据是 WGS-84，叠到高德底图前先转成 GCJ-02；用百度底图就转 BD-09。转换库很多，但转换方向别搞反——搞反了偏移照样存在，还更难排查。</p>
+<p>一个自检的小技巧：先把一个已知地标（比如天安门）画上去，看它落不在落在本该在的位置。偏了，先查坐标系，再查别的。</p>
+<h2>方法四：不用底图，用内置视图</h2>
+<p>如果业务只需要「数据说话」——比如各省 GDP 填色、门店分布热力——其实可以连底图 SDK 都不引。L7 3.0 内置了 Web Mercator 视图，配上合规的边界数据，就能画出一张完整的专题地图：</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'none'</span><span style="color:#24292E">, center: [</span><span style="color:#005CC5">105</span><span style="color:#24292E">, </span><span style="color:#005CC5">34</span><span style="color:#24292E">], zoom: </span><span style="color:#005CC5">4</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'provinces'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'polygon'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/data/province-boundaries.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#e9edf2'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  stroke: </span><span style="color:#032F62">'#72859a'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  strokeWidth: </span><span style="color:#005CC5">1</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>type: &#39;none&#39;</code> 意味着没有第三方底图服务，也就没有底图资质问题；你要对外的只有数据本身，而数据的合规性由方法二保证。对内网部署、离线环境、或者「不想多接一个地图服务」的场景，这条路特别合适。</p>
+<h2>为什么说这是 3.0 的优势</h2>
+<p>把上面四条路放到社区里对比一下：主流的可视化库大多把「中国合规」留给用户自己解决——底图自己接、边界自己找、坐标系自己查文档。这些事不是做不到，而是每换一个项目都要重新踩一遍。</p>
+<p>L7 3.0 把它们做成了默认能力：高德、天地图、百度、腾讯的接入方式写进了官方文档，每家标明坐标系和缩放差值；<code>tdtStyle</code> 内置在主包里；中国行政区划数据和城市坐标有专门的文档页，来源、许可、核对清单一应俱全；连给 AI 助手用的 Agent Skill 也同步了这些约定。你在文档里查到的每一段代码，都默认运行在合规的路径上。</p>
+<h2>上线前的四条检查</h2>
+<p>最后把全文收成一张清单，发布前逐条打勾：</p>
+<ol>
+<li><strong>底图</strong>：用的是国内持证服务方，或无底图的内置视图；保留了服务方要求的标识。</li>
+<li><strong>数据</strong>：边界来自可追溯的官方渠道，全国图完整呈现台湾、藏南、南海诸岛；简化、裁剪后重新核对过。</li>
+<li><strong>坐标系</strong>：叠加数据与底图坐标系一致，已知地标落位正确。</li>
+<li><strong>审图</strong>：确认自己的专题图是否需要送审；需要的话先审后发，审图号按要求标注，不套用底图的审图号。</li>
+</ol>
+<p>合规不是发布前的一道审批，而是画图时的每一步选择。底图选对、数据用对、坐标对齐，图就经得起看。L7 3.0 能做的，是让每一步都有文档可查、有代码可抄——剩下的判断，交给你。</p>
+</div>
+    </article></main>
+</body>
+</html>
