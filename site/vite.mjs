@@ -26,8 +26,8 @@ const port = args.port === undefined ? undefined : Number(args.port);
 const docs = generateDocumentation(root);
 const examples = generateExamples(root);
 const blog = generateBlog(root);
-const jiangshanPath = '/maps/jiangshan/';
-const seo = generateSiteSeo(root, [...docs.paths, ...examples.paths, ...blog.paths, jiangshanPath]);
+const mapPaths = ['/maps/jiangshan/', '/maps/sushi/'];
+const seo = generateSiteSeo(root, [...docs.paths, ...examples.paths, ...blog.paths, ...mapPaths]);
 
 const analyticsId = 'G-VNKSY21YXT';
 const analyticsPlugin = {
@@ -121,7 +121,7 @@ const config = {
     '@antv/l7/analysis': resolve(l7Source, 'analysis/index.ts'),
     '@antv/l7': resolve(l7Source, 'index.ts'),
   } },
-  build: { rollupOptions: { input: [...seo.input, ...docs.input, ...examples.input, ...blog.input, resolve(root, `.${jiangshanPath}index.html`)] } },
+  build: { rollupOptions: { input: [...seo.input, ...docs.input, ...examples.input, ...blog.input, ...mapPaths.map((path) => resolve(root, `.${path}index.html`))] } },
 };
 
 switch (process.argv[2]) {

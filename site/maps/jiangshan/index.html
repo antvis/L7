@@ -56,11 +56,15 @@
     <div id="map" role="region" aria-label="历史疆域地图"></div>
     <div class="map-overlays">
       <div class="era" id="era" aria-live="polite" aria-atomic="true">
-        <div class="era-index"><span id="snapshot-label">疆域快照</span><span id="counter">10 / 17</span></div>
-        <h2 id="active-era">唐</h2>
-        <time id="active-year">公元 741 年</time>
+        <div class="era-index"><span id="snapshot-label">疆域快照</span><span id="counter">01 / 17</span></div>
+        <h2 id="active-era">战国</h2>
+        <time id="active-year">公元前 403 年</time>
         <dl class="era-area">
-          <dt id="area-label">主要政权面积</dt>
+          <dt>
+            <span id="area-label">主要政权面积</span>
+            <button id="area-info" type="button" aria-label="面积估算说明" aria-describedby="area-tooltip"><i data-lucide="info" aria-hidden="true"></i></button>
+            <span id="area-tooltip" role="tooltip">按示意多边形估算，仅作演示参考</span>
+          </dt>
           <dd id="area-value">—</dd>
         </dl>
         <p id="event" lang="zh-CN" hidden></p>

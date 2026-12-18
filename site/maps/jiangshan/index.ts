@@ -1,5 +1,5 @@
 import { Map as L7Map, type Feature } from '@antv/l7';
-import { ArrowUpRight, createIcons, LocateFixed, Maximize, Minimize, Minus, MountainSnow, Pause, Play, Plus, SkipBack, SkipForward, Star } from 'lucide';
+import { ArrowUpRight, createIcons, Info, LocateFixed, Maximize, Minimize, Minus, MountainSnow, Pause, Play, Plus, SkipBack, SkipForward, Star } from 'lucide';
 import snapshots from './snapshots.json';
 import { collection, featherImage, measureArea } from './utils';
 
@@ -47,6 +47,8 @@ if (lang === 'en') {
   const star = byId('github-star');
   star.title = star.ariaLabel = 'Star L7 on GitHub';
   byId('area-label').textContent = 'Main polity area';
+  button('area-info').ariaLabel = 'Area estimate information';
+  byId('area-tooltip').textContent = 'Estimated from schematic polygons for demonstration only.';
   byId('legend').setAttribute('aria-label', 'Legend');
   container.setAttribute('aria-label', 'Map of historical territories');
   timeline.setAttribute('aria-label', 'Select a period');
@@ -57,8 +59,8 @@ if (lang === 'en') {
   byId('snapshot-label').textContent = 'Historical snapshot';
   byId('timeline-title').textContent = 'Dynasty timeline';
   byId('coverage').textContent = '403 BCE – 1936 CE';
-  byId('active-era').textContent = 'Tang';
-  byId('active-year').textContent = '741 CE';
+  byId('active-era').textContent = snapshots[0].en;
+  byId('active-year').textContent = year(snapshots[0].year);
   byId('map-actions').setAttribute('aria-label', 'Map controls');
   byId('transport').setAttribute('aria-label', 'Playback controls');
   speed.ariaLabel = 'Playback speed';
@@ -69,7 +71,7 @@ if (lang === 'en') {
   }
 }
 
-createIcons({ icons: { ArrowUpRight, LocateFixed, Maximize, Minimize, Minus, MountainSnow, Pause, Play, Plus, SkipBack, SkipForward, Star } });
+createIcons({ icons: { ArrowUpRight, Info, LocateFixed, Maximize, Minimize, Minus, MountainSnow, Pause, Play, Plus, SkipBack, SkipForward, Star } });
 
 if (document.fullscreenEnabled) {
   const fullscreen = button('fullscreen');
@@ -342,7 +344,7 @@ async function init() {
     }
   }
 
-  await show(snapshots.findIndex(({ id }) => id === 's_tang_a5'));
+  await show(0);
   play.disabled = false;
   detail.disabled = false;
 }
