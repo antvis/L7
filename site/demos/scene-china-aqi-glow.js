@@ -25,7 +25,8 @@ await map.addLayer({
   type: 'heatmap',
   data,
   weight: ({ properties }) => Math.max(0, properties.aqi),
-  radiusPixels: 34,
-  intensity: 0.09,
-  colorRamp: ['#1a985000', '#66bd63', '#a6d96a', '#fee08b', '#f46d43', '#d73027', '#a50026'],
+  radiusPixels: 26,
+  // Leave headroom for nearby cities whose heat kernels overlap.
+  intensity: 0.0055,
+  colorRamp: ['#2866d900', '#3186e563', '#26c6c5a6', '#f7d675d1', '#ff9a62e6', '#fc6b62f2'],
 });
