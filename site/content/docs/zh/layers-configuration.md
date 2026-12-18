@@ -674,11 +674,10 @@ map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 | --- | --- | --- | --- |
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `'cog'` | - | 必填。选择此图层类型。 |
-| `data` | `string \| CogImageData \| CogRasterData` | - | 必填。WGS84 COG URL、`CogImageData` 或 `CogRasterData`。内存格式都带 `bounds`、`width`、`height`，分别提供 RGBA 字节 `pixels` 或 `bands`。 |
+| `data` | `string \| CogImageData \| CogRasterData` | - | 必填。与底图坐标系一致的 COG URL、`CogImageData` 或 `CogRasterData`。内存格式都带 `bounds`、`width`、`height`，分别提供 RGBA 字节 `pixels` 或 `bands`。 |
 | `maxSize` | `number` | `2048` | 解码 COG URL 时对影像长边的限制，单位为像素。 |
 | `blockSize` | `number` | `65536` | COG URL 分段读取的缓存块大小，单位为字节。 |
 | `bounds` | `CogImageData['bounds']` | 数据原始范围 | 覆盖显示范围，顺序为 `[西, 南, 东, 北]`。 |
-| `coordinateSystem` | `'map' \| 'wgs84'` | `'map'` | 在高德底图上叠加中国区域的 WGS84 栅格时，设为 `'wgs84'` 以转换底图坐标后采样。 |
 | `analysis` | `RasterAnalysis` | 内存波段数据默认取首个波段 | 对 COG URL 或原始波段执行运算。RGBA 图像不支持波段运算。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |

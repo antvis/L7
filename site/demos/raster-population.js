@@ -1,7 +1,7 @@
 import { Map } from '@antv/l7';
 import '@antv/l7/loaders/cog';
 
-// WorldPop China 2020 population (CC BY 4.0), 1 km grid downsampled to 2 km.
+// WorldPop China 2020 population (CC BY 4.0), 0.033° grid resampled to GCJ-02.
 // The COG layer's band analysis maps cell values through a glow colorRamp
 // over the dark AMap basemap. Click to read the population value of the
 // nearest cell.
@@ -23,9 +23,8 @@ const map = new Map({
 const layer = await map.addLayer({
   id: 'population',
   type: 'cog',
-  // WorldPop 2020 China population density resampled to about 2 km (people/km²).
-  data: 'https://mdn.alipayobjects.com/afts/file/ffeoRKh6R8IAAAAAgCAAAAgAetugAQFr/original',
-  coordinateSystem: 'wgs84',
+  // WorldPop 2020 China population density in GCJ-02 (people/km²).
+  data: 'https://mdn.alipayobjects.com/afts/file/faXgRZRvB94AAAAAgDAAAAgAetugAQFr/original',
   analysis: {
     operation: 'band',
     bands: [0],

@@ -73,16 +73,14 @@ describe('CogLayer', () => {
     }
   });
 
-  it('将高德拾取坐标转换为 WGS84 后查询栅格', async () => {
+  it('直接按高德底图坐标查询已对齐的栅格', async () => {
     const device = new NullDevice({});
+    const context = { device, viewport: new GaodeViewport({}, camera, 400, 300, 1), invalidate: () => {} };
     const layer = new CogLayer({
-      coordinateSystem: 'wgs84',
       data: { bounds: [116.4, 39.89, 116.42, 39.92], width: 2, height: 1, bands: [[10, 20]] },
     });
     try {
-      await layer.build({ device, viewport: new GaodeViewport({}, camera, 400, 300, 1), invalidate: () => {} });
-      expect(layer.queryPixel([116.4136, 39.9056])).toMatchObject({ column: 0, value: 10 });
-      await layer.build({ device, viewport, invalidate: () => {} });
+      await layer.build(context);
       expect(layer.queryPixel([116.4136, 39.9056])).toMatchObject({ column: 1, value: 20 });
     } finally {
       layer.destroy();

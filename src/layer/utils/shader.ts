@@ -3,6 +3,9 @@ import { GlobeViewport, WebMercatorViewport, type RenderViewport, type Viewport 
 
 /**
  * 共享投影 GLSL。顶点坐标由当前视口解释为经纬度或平面 XY。
+ * projectRelativeMercator evaluates the difference in atanh(sin(latitude))
+ * relative to the origin. Its small-argument series preserves float precision.
+ * mixProjection clips the globe's back hemisphere during the transition.
  */
 export const PROJECT_GLSL = /* glsl */ `
 uniform mat4 u_view_projection;
@@ -24,10 +27,13 @@ vec3 globeNormal(vec2 pos) {
   return vec3(cos(angle.y) * cos(angle.x), cos(angle.y) * sin(angle.x), sin(angle.y));
 }
 
+float mercatorLatitude(float latitude) {
+  return asinh(tan(radians(clamp(latitude, -85.05112878, 85.05112878))));
+}
+
 vec3 mercatorPosition(vec2 pos, float elevation, float unitsPerMeter) {
-  float latitude = clamp(pos.y, -85.05112878, 85.05112878);
   float x = (pos.x / 360.0 + 0.5) * 512.0;
-  float y = (0.5 + asinh(tan(radians(latitude))) / 6.283185307179586) * 512.0;
+  float y = (0.5 + mercatorLatitude(pos.y) / 6.283185307179586) * 512.0;
 #ifndef PROJECT_UNWRAPPED
   if (u_wrap_longitude) x -= floor((x - u_center_world_x) / 512.0 + 0.5) * 512.0;
 #endif
@@ -41,10 +47,8 @@ vec4 projectRelativeMercator(vec2 pos, vec3 offset) {
 #endif
   float latitude = clamp(pos.y, -85.05112878, 85.05112878);
   float delta = radians(latitude - u_mercator_origin.y);
-  // Mercator y is atanh(sin(latitude)). Subtract the origin before evaluating atanh.
   float sineDifference = 2.0 * sin(delta * 0.5) * cos(radians(u_mercator_origin.y) + delta * 0.5);
   float ratio = sineDifference / (u_mercator_origin.w - u_mercator_origin.z * sineDifference);
-  // The small-argument form avoids rounding away the difference in log((1 + ratio) / (1 - ratio)).
   float y = abs(ratio) < 0.01
     ? ratio * (1.0 + ratio * ratio / 3.0)
     : atanh(clamp(ratio, -0.99999994, 0.99999994));
@@ -59,7 +63,6 @@ vec3 worldPosition(vec2 pos, float elevation) {
 }
 
 vec4 mixProjection(vec4 globe, vec4 mercator) {
-  // Keep the globe's back hemisphere clipped while both projections are active.
   vec3 ndc = mix(globe.xyz, mercator.xyz / max(mercator.w, 1e-6), u_mercator_weight);
   if (globe.z > 1.0) ndc.z = globe.z;
   float w = mix(1.0, max(mercator.w, 1e-6), u_mercator_weight);

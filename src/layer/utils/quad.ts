@@ -3,7 +3,6 @@ import { Model } from '@luma.gl/engine';
 import type { Viewport } from '../../engine';
 import { assert } from '../../utils/assert';
 import { OVER_BLEND } from './blend';
-import { GCJ02_TO_WGS84_GLSL } from './gcj02';
 import type { Point } from './geometry';
 import type { ResourceTracker } from './resource-tracker';
 import { PROJECT_GLSL, projectionUniforms } from './shader';
@@ -106,37 +105,26 @@ export const RASTER_TILE_VERTEX = `#version 300 es
 export const GEOGRAPHIC_IMAGE_VERTEX = `#version 300 es
 #define PROJECT_UNWRAPPED
 in vec2 a_pos;
-out vec2 v_world;
+out vec2 v_lon_mercator_y;
 uniform float u_longitude_offset;
 ${PROJECT_GLSL}
 void main(void) {
-  vec2 position = vec2(a_pos.x + u_longitude_offset, a_pos.y);
-  v_world = mercatorPosition(position, 0.0, u_units_per_meter).xy;
-  vec4 clip = projectPosition(position, 0.0);
+  v_lon_mercator_y = vec2(a_pos.x, mercatorLatitude(a_pos.y));
+  vec4 clip = projectPosition(a_pos + vec2(u_longitude_offset, 0.0), 0.0);
   gl_Position = vec4(clip.xy, 0.0, clip.w);
 }
 `;
 
 export const GEOGRAPHIC_IMAGE_FRAGMENT = `#version 300 es
 precision highp float;
-in vec2 v_world;
+in vec2 v_lon_mercator_y;
 uniform sampler2D u_texture;
 uniform float u_opacity;
 uniform vec4 u_image_bounds;
-uniform float u_longitude_offset;
-uniform bool u_geographic_to_gcj02;
 out vec4 fragColor;
-${GCJ02_TO_WGS84_GLSL}
 void main(void) {
-  float lon = (v_world.x / 512.0 - 0.5) * 360.0 - u_longitude_offset;
-  float lat = degrees(atan(sinh((v_world.y / 512.0 - 0.5) * 6.283185307179586)));
-  vec2 samplePosition = vec2(lon, lat);
-  if (u_geographic_to_gcj02) samplePosition = gcj02ToWgs84(samplePosition);
-  vec2 uv = vec2(
-    (samplePosition.x - u_image_bounds.x) / (u_image_bounds.z - u_image_bounds.x),
-    (u_image_bounds.w - samplePosition.y) / (u_image_bounds.w - u_image_bounds.y)
-  );
-  if (u_geographic_to_gcj02 && (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0))))) discard;
+  vec2 coordinate = vec2(v_lon_mercator_y.x, degrees(atan(sinh(v_lon_mercator_y.y))));
+  vec2 uv = (coordinate - u_image_bounds.xw) / (u_image_bounds.zy - u_image_bounds.xw);
   vec4 c = texture(u_texture, uv);
   fragColor = vec4(c.rgb, c.a * u_opacity);
 }

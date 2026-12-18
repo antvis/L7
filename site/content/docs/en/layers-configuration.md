@@ -674,10 +674,9 @@ map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 | --- | --- | --- | --- |
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `'cog'` | - | Required. Selects the layer type. |
-| `data` | `string \| CogImageData \| CogRasterData` | - | Required. A WGS84 COG URL, `CogImageData`, or `CogRasterData`. Both in-memory formats include `bounds`, `width`, and `height`, plus RGBA byte `pixels` or `bands`, respectively. |
+| `data` | `string \| CogImageData \| CogRasterData` | - | Required. A COG URL in the basemap coordinate system, `CogImageData`, or `CogRasterData`. Both in-memory formats include `bounds`, `width`, and `height`, plus RGBA byte `pixels` or `bands`, respectively. |
 | `maxSize` | `number` | `2048` | Maximum decoded side length, in pixels, for COG URLs. |
 | `blockSize` | `number` | `65536` | Cache block size in bytes for range reads from COG URLs. |
-| `coordinateSystem` | `'map' \| 'wgs84'` | `'map'` | Use `'wgs84'` to sample a China-region WGS84 raster in AMap's GCJ-02 coordinates. |
 | `bounds` | `CogImageData['bounds']` | Data bounds | Overrides the display extent in `[west, south, east, north]` order. |
 | `analysis` | `RasterAnalysis` | First band for in-memory band data | Apply band operations to a COG URL or raw bands. RGBA images do not support band operations. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |

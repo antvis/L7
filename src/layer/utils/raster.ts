@@ -36,30 +36,25 @@ export function renderRaster(raster: CogRasterData, analysis: RasterAnalysis): C
   const { bounds, width, height, bands: [left, right], noData } = raster;
   const [min, max] = analysis.domain ?? (analysis.operation === 'normalizedDifference' ? [-1, 1] : [0, 255]);
   assert(min < max, 'Raster analysis domain must be strictly increasing');
-  const ramp = analysis.colorRamp?.map((color) => {
-    const [r, g, b] = parseColor(color);
-    return [r, g, b] as const;
-  });
+  const ramp = analysis.colorRamp?.map(parseColor);
   assert(!ramp || ramp.length >= 2, 'Raster analysis colorRamp needs at least two colors');
   const pixels = new Uint8Array(width * height * 4);
   for (let i = 0; i < width * height; i++) {
     const value = rasterValue(analysis.operation, left[i], right?.[i], noData);
     if (value === null) continue;
     const offset = i * 4;
+    const normalized = Math.max(0, Math.min(1, (value - min) / (max - min)));
     if (ramp) {
-      const t = Math.max(0, Math.min(1, (value - min) / (max - min))) * (ramp.length - 1);
+      const t = normalized * (ramp.length - 1);
       const index = Math.min(Math.floor(t), ramp.length - 2);
       const frac = t - index;
-      const [r0, g0, b0] = ramp[index];
-      const [r1, g1, b1] = ramp[index + 1];
-      pixels[offset] = Math.round(255 * (r0 + (r1 - r0) * frac));
-      pixels[offset + 1] = Math.round(255 * (g0 + (g1 - g0) * frac));
-      pixels[offset + 2] = Math.round(255 * (b0 + (b1 - b0) * frac));
+      const start = ramp[index];
+      const end = ramp[index + 1];
+      for (let channel = 0; channel < 3; channel++) {
+        pixels[offset + channel] = Math.round(255 * (start[channel] + (end[channel] - start[channel]) * frac));
+      }
     } else {
-      const gray = Math.round(255 * Math.max(0, Math.min(1, (value - min) / (max - min))));
-      pixels[offset] = gray;
-      pixels[offset + 1] = gray;
-      pixels[offset + 2] = gray;
+      pixels.fill(Math.round(255 * normalized), offset, offset + 3);
     }
     pixels[offset + 3] = 255;
   }

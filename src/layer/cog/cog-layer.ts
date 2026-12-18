@@ -1,6 +1,5 @@
 import type { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
-import { GaodeViewport } from '../../basemap/gaode-viewport';
 import { WebMercatorViewport, type Viewport } from '../../engine';
 import { assert } from '../../utils/assert';
 import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
@@ -23,11 +22,10 @@ import {
   type RasterAnalysis,
   type RGBA,
 } from '../utils';
-import { gcj02ToWgs84 } from '../utils/gcj02';
 import { ResourceTracker } from '../utils/resource-tracker';
 
 export interface CogOptions extends BaseLayerOptions {
-  /** WGS84 COG URL，或已解码的 RGBA 影像或多波段栅格。 */
+  /** 当前地图坐标系中的 COG URL，或已解码的 RGBA 影像或多波段栅格。 */
   data: string | CogImageData | CogRasterData;
   /** 长边最大解码尺寸，默认 2048。 */
   maxSize?: number;
@@ -35,8 +33,6 @@ export interface CogOptions extends BaseLayerOptions {
   blockSize?: number;
   /** 影像在当前地图坐标系中的 [西, 南, 东, 北] 范围。 */
   bounds?: CogImageData['bounds'];
-  /** 中国区域 WGS84 影像叠加高德时，按 GCJ-02 底图坐标采样。 */
-  coordinateSystem?: 'map' | 'wgs84';
   /** 使用从 0 开始的波段索引进行运算。 */
   analysis?: RasterAnalysis;
 }
@@ -60,13 +56,11 @@ export class CogLayer implements Layer {
   private readonly maxSize: number;
   private readonly blockSize?: number;
   private readonly bounds?: CogImageData['bounds'];
-  private readonly coordinateSystem?: CogOptions['coordinateSystem'];
   private readonly opacity: number;
   private readonly analysis?: RasterAnalysis;
   private readonly resources = new ResourceTracker();
   private device: Device | null = null;
   private globe = false;
-  private reprojectToGaode = false;
   private model: Model | null = null;
   private image: CogImageData | null = null;
   private raster: CogRasterData | null = null;
@@ -78,7 +72,6 @@ export class CogLayer implements Layer {
     this.maxSize = options.maxSize ?? 2048;
     this.blockSize = options.blockSize;
     this.bounds = options.bounds;
-    this.coordinateSystem = options.coordinateSystem;
     this.opacity = resolveOpacity(options);
     this.analysis = options.analysis ?? (typeof this.input !== 'string' && 'bands' in this.input
       ? { operation: 'band', bands: [0] }
@@ -117,13 +110,8 @@ export class CogLayer implements Layer {
   private buildModel(device: Device, image: CogImageData, viewport: Viewport): void {
     this.resources.destroy();
     this.globe = viewport.projection === 'globe';
-    this.reprojectToGaode = viewport instanceof GaodeViewport && this.coordinateSystem === 'wgs84';
     const mercator = viewport instanceof WebMercatorViewport;
-    const [west, south, east, north] = image.bounds;
-    // Cover the small GCJ-02 displacement at the edges before inverse sampling.
-    const quad = buildImageQuad(boundsToCoordinates(this.reprojectToGaode
-      ? [west - 0.02, south - 0.02, east + 0.02, north + 0.02]
-      : image.bounds), this.globe ? 64 : 1);
+    const quad = buildImageQuad(boundsToCoordinates(image.bounds), this.globe ? 64 : 1);
     this.model = mercator
       ? createImageQuadModel(device, this.resources, this.id, quad, image, GEOGRAPHIC_IMAGE_VERTEX, GEOGRAPHIC_IMAGE_FRAGMENT)
       : createImageQuadModel(device, this.resources, this.id, quad, image);
@@ -133,14 +121,14 @@ export class CogLayer implements Layer {
     const globe = viewport.projection === 'globe';
     if (this.device && this.image && globe !== this.globe) this.buildModel(this.device, this.image, viewport);
     if (!this.model || !this.image) return;
-    const [west, , east] = this.image.bounds;
     if (viewport instanceof WebMercatorViewport) {
+      const bounds = this.image.bounds;
       const center = (viewport.centerWorld[0] / 512 - 0.5) * 360;
-      const offset = Math.round((center - (west + east) / 2) / 360) * 360;
+      const offset = Math.round((center - (bounds[0] + bounds[2]) / 2) / 360) * 360;
       // Shift the whole image so its two edges stay in different world copies.
       for (const longitude of viewport.wrapLongitude ? [offset - 360, offset, offset + 360] : [0]) {
         drawImageQuad(this.model, renderPass, viewport, this.opacity, {
-          u_image_bounds: this.image.bounds, u_longitude_offset: longitude, u_geographic_to_gcj02: this.reprojectToGaode,
+          u_image_bounds: bounds, u_longitude_offset: longitude,
         });
       }
       return;
@@ -156,13 +144,12 @@ export class CogLayer implements Layer {
   queryPixel([longitude, latitude]: [number, number]): CogPixel | null {
     if (!this.image) return null;
     const { bounds: [west, south, east, north], width, height, pixels } = this.image;
-    const worldLongitude = longitude >= west && longitude <= east
+    const x = longitude >= west && longitude <= east
       ? longitude
       : longitude - 360 * Math.round((longitude - (west + east) / 2) / 360);
-    const [x, y] = this.reprojectToGaode ? gcj02ToWgs84(worldLongitude, latitude) : [worldLongitude, latitude];
-    if (!(x >= west && x <= east && y >= south && y <= north)) return null;
+    if (!(x >= west && x <= east && latitude >= south && latitude <= north)) return null;
     const column = Math.min(width - 1, Math.floor(width * (x - west) / (east - west)));
-    const row = Math.min(height - 1, Math.floor(height * (north - y) / (north - south)));
+    const row = Math.min(height - 1, Math.floor(height * (north - latitude) / (north - south)));
     const index = row * width + column;
     const offset = index * 4;
     const rgba: RGBA = [pixels[offset], pixels[offset + 1], pixels[offset + 2], pixels[offset + 3]];
