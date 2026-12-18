@@ -3,3 +3,4 @@ export { cellRing, gridCell, toGrid } from './grid';
 export { matches } from './predicates';
 export { numericField, requirePositive, summarize } from './stats';
 export { metersBetween, pointSearch } from './spatial';
+export { spherePointIndex } from './sphere-index';
