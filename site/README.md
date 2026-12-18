@@ -18,6 +18,7 @@ npm run dev
 | 示例 | `/examples/` | `demos/`、`content/examples.mjs`、`content/example-catalog.mjs` | 提供中英文标题、描述（含数据来源，模拟数据须注明）、可运行代码和同 `id` 的缩略图。数据文件放 `public/example-data/`，通过 `/example-data/` 引用，保留来源与署名。 |
 | 文档 | `/documentation/` | `content/docs/{en,zh}/`、`content/chapters.json` | 以一级标题和简介开头，正文用二级或三级标题，跨文档链接用英文路由。 |
 | 博客 | `/blog/` | `content/blog-<slug>.<locale>.md`、`utils/blog.mjs` | 以一级标题和简介开头。 |
+| 地图工具 | `/maps/<name>/` | `maps/<name>/index.html`、`vite.mjs` | 独立工具页，保持同一路径，不加语言前缀。 |
 
 开发预览和构建都会从现有路由生成 `/llms.txt`、`/sitemap.xml` 和各文档的 `index.md`。`llms.txt` 按中文和英文两组列出完整 Markdown 链接，并从正文提取主题；Markdown 文档之间的链接保留在 Markdown 版本。`sitemap.xml` 只列正式 HTML 页面。新增文档时同步登记章节路由和中英文 Markdown。
 

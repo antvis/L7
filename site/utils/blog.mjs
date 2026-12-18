@@ -8,6 +8,10 @@ import { escapeHtml } from './html.mjs';
 import { renderSeo } from './seo.mjs';
 
 const posts = [{
+  id: 'ancient-china-atlas', slug: 'ancient-china-atlas', date: '2026-12-18',
+  image: '/atlas-data/preview.webp', preview: { zh: '/maps/jiangshan/', en: '/maps/jiangshan/?lang=en' },
+  caption: { zh: '公元 741 年的唐朝疆域示意图', en: 'Schematic map of Tang territory in 741 CE' },
+}, {
   id: 'v3', slug: 'l7-3-0-preview', date: '2026-12-11', example: 'scene-china-migration-glow',
   caption: { zh: '在高德底图上绘制的城市迁徙弧线', en: 'City migration arcs drawn over an AMap basemap' },
 }, {
@@ -22,8 +26,8 @@ function renderPage(locale, post, articles, highlighter) {
   const indexHref = href(locale, 'blog');
   const blogTitle = navigation[locale].pages.blog;
   const postHref = ({ slug }) => indexHref + slug + '/';
-  const cover = ({ example }) => `/examples/${example}.webp`;
-  const exampleHref = ({ example }) => href(locale, 'examples') + example + '/';
+  const cover = ({ image, example }) => image ?? `/examples/${example}.webp`;
+  const previewHref = ({ preview, example }) => preview?.[locale] ?? href(locale, 'examples') + example + '/';
   const dateFormatter = new Intl.DateTimeFormat(languages[locale], { dateStyle: 'long', timeZone: 'UTC' });
   const date = (value) => {
     const day = new Date(value);
@@ -57,10 +61,11 @@ function renderPage(locale, post, articles, highlighter) {
         <h1>${escapeHtml(post.title)}</h1>
         ${date(post.date)}
         <p class="docs-description">${markdown.parseInline(post.summary)}</p>
+        ${post.preview ? `<p><a class="blog-preview" href="${previewHref(post)}">${locale === 'zh' ? '打开交互地图' : 'Open the interactive map'} <span aria-hidden="true">&nearr;</span></a></p>` : ''}
       </header>
       <figure class="blog-cover">
         <img src="${cover(post)}" alt="${escapeHtml(post.caption[locale])}" width="800" height="500">
-        <figcaption><a href="${exampleHref(post)}">${locale === 'zh' ? '查看示例：' : 'Explore the example: '}${escapeHtml(post.caption[locale])} <span aria-hidden="true">&nearr;</span></a></figcaption>
+        <figcaption>${post.preview ? escapeHtml(post.caption[locale]) : `<a href="${previewHref(post)}">${locale === 'zh' ? '查看示例：' : 'Explore the example: '}${escapeHtml(post.caption[locale])} <span aria-hidden="true">&nearr;</span></a>`}</figcaption>
       </figure>
       <div class="docs-prose">${markdown.parse(post.body)}</div>
     </article>` : `<h1>${blogTitle}</h1>
