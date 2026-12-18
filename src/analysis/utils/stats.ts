@@ -43,6 +43,7 @@ export function summarize(
 }
 
 export function numericField(feature: AnalysisFeature, field: string): number | undefined {
+  if (!Object.prototype.hasOwnProperty.call(feature.properties, field)) return undefined;
   const value = feature.properties[field];
   return isNumber(value) ? value : undefined;
 }
