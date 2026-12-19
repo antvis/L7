@@ -36,10 +36,10 @@ const dispose = await registerWebMCP(map, {
     fields: [{ name: 'speed', type: 'number', unit: 'km/h' }],
   }],
 });
-// When removing the map, call dispose() before map.destroy().
+// Call dispose() to unregister early; map.destroy() also unregisters tools automatically.
 ```
 
-This example permits visibility and stroke changes on `roads`, not changes to other layers or their data. `fields` describes the fields the application chooses to expose; it does not discover all fields in the source. When the browser does not provide `document.modelContext`, registration is a no-op and the map still works.
+This example permits visibility and stroke changes on `roads`, not changes to other layers or their data. `fields` describes the fields the application chooses to expose; it does not discover all fields in the source. Only the latest active registration is kept per `document.modelContext`; disposing rejects in-flight async tool calls immediately so stale results are not returned, though already-started host callbacks may still finish. When the browser does not provide `document.modelContext`, registration is a no-op and the map still works.
 
 ## Test in Chrome
 

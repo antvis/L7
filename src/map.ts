@@ -593,7 +593,13 @@ export class Map {
     this.destroyed = true;
     const destroyListeners = [...this.destroyListeners];
     this.destroyListeners.clear();
-    for (const fn of destroyListeners) fn();
+    for (const fn of destroyListeners) {
+      try {
+        fn();
+      } catch (error) {
+        console.error('[l7] Destroy listener failed:', error);
+      }
+    }
     for (const control of this.components.values()) control.destroy();
     this.components.clear();
     this.tooltip?.destroy();

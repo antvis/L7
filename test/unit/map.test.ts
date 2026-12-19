@@ -803,6 +803,25 @@ describe('Map API', () => {
     expect(late).toHaveBeenCalledOnce();
   });
 
+  it('onDestroy 回调抛错时隔离异常并继续释放其余资源', async () => {
+    const map = createMap();
+    await map.ready;
+    const error = new Error('listener boom');
+    const afterThrow = vi.fn();
+    const logError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    map.onDestroy(() => { throw error; });
+    map.onDestroy(afterThrow);
+
+    try {
+      expect(() => map.destroy()).not.toThrow();
+      expect(logError).toHaveBeenCalledWith('[l7] Destroy listener failed:', error);
+      expect(afterThrow).toHaveBeenCalledOnce();
+      expect(canvas.remove).toHaveBeenCalledOnce();
+    } finally {
+      logError.mockRestore();
+    }
+  });
+
   it('以设备像素分辨率先合成底图，再合成覆盖层并导出 PNG', async () => {
     const baseCanvas = new TestElement();
     const provider = {

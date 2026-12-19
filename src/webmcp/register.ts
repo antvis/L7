@@ -12,7 +12,11 @@ type ModelContext = {
 
 const activeRegistrations = new WeakMap<ModelContext, () => void>();
 
-/** Expose tools for one map. Unregisters automatically when the map is destroyed or superseded. */
+/**
+ * Expose tools for one map. Only the latest active registration is kept per document.modelContext;
+ * map.destroy() unregisters automatically and rejects in-flight async tool calls so stale results
+ * are not returned (already-started host callbacks are not cancelled).
+ */
 export async function registerWebMCP(map: Map, options: WebMCPOptions = {}): Promise<() => void> {
   const document = map.getContainer().ownerDocument as Document & { modelContext?: ModelContext };
   const context = document.modelContext;
@@ -34,13 +38,27 @@ export async function registerWebMCP(map: Map, options: WebMCPOptions = {}): Pro
     if (!signal.aborted) registration.abort();
   };
 
+  unwatch = map.onDestroy?.(dispose);
+  if (signal.aborted) return dispose;
+
   activeRegistrations.get(context)?.();
   activeRegistrations.set(context, dispose);
-  unwatch = map.onDestroy?.(dispose);
 
-  if (signal.aborted) return dispose;
   try {
-    await map.ready;
+    await new Promise<void>((resolve, reject) => {
+      const onAbort = () => resolve();
+      inFlight.add(onAbort);
+      map.ready.then(
+        () => {
+          inFlight.delete(onAbort);
+          resolve();
+        },
+        (error) => {
+          inFlight.delete(onAbort);
+          reject(error);
+        },
+      );
+    });
     if (signal.aborted) return dispose;
 
     const { layers = [], basemap, popupId, runAnalysis } = options;
