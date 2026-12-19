@@ -211,7 +211,7 @@ function parseHex(hex: string): ParsedColor | null {
  */
 function parseRgb(colorStr: string): ParsedColor | null {
   const rgbaMatch = colorStr.match(
-    /rgba?\s*\(\s*(\d+(?:\.\d+)?%?)\s*[,\s]\s*(\d+(?:\.\d+)?%?)\s*[,\s]\s*(\d+(?:\.\d+)?%?)\s*(?:[,/]\s*(\d*\.?\d+%?))?\s*\)/i,
+    /rgba?\s*\(\s*(-?\d*\.?\d+%?)\s*[,\s]\s*(-?\d*\.?\d+%?)\s*[,\s]\s*(-?\d*\.?\d+%?)\s*(?:[,/]\s*(-?\d*\.?\d+%?))?\s*\)/i,
   );
 
   if (!rgbaMatch) {
@@ -239,7 +239,7 @@ function parseRgb(colorStr: string): ParsedColor | null {
  */
 function parseHsl(colorStr: string): ParsedColor | null {
   const hslaMatch = colorStr.match(
-    /hsla?\s*\(\s*(\d+(?:\.\d+)?)\s*[,\s]\s*(\d+(?:\.\d+)?)%\s*[,\s]\s*(\d+(?:\.\d+)?)%\s*(?:[,/]\s*(\d*\.?\d+%?))?\s*\)/i,
+    /hsla?\s*\(\s*(-?\d*\.?\d+)\s*[,\s]\s*(-?\d*\.?\d+)%\s*[,\s]\s*(-?\d*\.?\d+)%\s*(?:[,/]\s*(-?\d*\.?\d+%?))?\s*\)/i,
   );
 
   if (!hslaMatch) {
@@ -247,8 +247,9 @@ function parseHsl(colorStr: string): ParsedColor | null {
   }
 
   const h = parseFloat(hslaMatch[1]);
-  const s = parseFloat(hslaMatch[2]) / 100;
-  const l = parseFloat(hslaMatch[3]) / 100;
+  // CSS clamps saturation and lightness to 0%..100%
+  const s = clamp01(parseFloat(hslaMatch[2]) / 100);
+  const l = clamp01(parseFloat(hslaMatch[3]) / 100);
   let opacity = 1;
 
   if (hslaMatch[4] !== undefined) {
@@ -268,7 +269,7 @@ function parseColorValue(value: string): number | null {
   if (value.endsWith('%')) {
     const percent = parseFloat(value);
     if (isNaN(percent)) return null;
-    return Math.round((percent / 100) * 255);
+    return Math.round(clamp01(percent / 100) * 255);
   }
   const num = parseFloat(value);
   if (isNaN(num)) return null;
@@ -279,10 +280,12 @@ function parseColorValue(value: string): number | null {
  * 解析透明度值
  */
 function parseAlphaValue(value: string): number {
-  if (value.endsWith('%')) {
-    return parseFloat(value) / 100;
-  }
-  return parseFloat(value);
+  const alpha = value.endsWith('%') ? parseFloat(value) / 100 : parseFloat(value);
+  return clamp01(alpha);
+}
+
+function clamp01(value: number): number {
+  return Math.min(1, Math.max(0, value));
 }
 
 /**
