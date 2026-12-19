@@ -1,3 +1,4 @@
+import '../../../../src/loader/model';
 import type { FullLayerConfig, VisualCase } from '../types';
 
 export function createCase(): VisualCase {
@@ -12,7 +13,6 @@ export function createCase(): VisualCase {
     map: { ...camera, type: 'none', backgroundColor: '#e8f0f6' },
     layers: [],
     async afterAdd(map) {
-      await import('../../../../src/loader/model');
       const realNow = performance.now;
       performance.now = () => 1000;
       try {

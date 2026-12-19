@@ -839,7 +839,7 @@ map.setPitch(45);
 
 ## `model`
 
-将 glTF、GLB 或内存中的三维模型放置在地图位置上。
+将 glTF、GLB 或内存中的三维模型放置在地图位置上。添加图层前需导入 `@antv/l7/loaders/model`，内存网格也一样。
 
 **最简案例**
 

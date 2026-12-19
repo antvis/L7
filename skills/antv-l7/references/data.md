@@ -20,12 +20,12 @@ Use application-served assets instead of assuming `/example-data/` exists. For r
 
 ### Optional loaders
 
-For the file URLs below, install the matching peer dependencies and import the entry once before adding the layer. Decoded inputs do not need the file loader. With the standalone UMD bundle, load the matching loader script from the same version after `l7.min.js`.
+For the inputs below, install the matching peer dependencies and import the entry once before adding the layer. The model entry also enables rendering, so it is required for in-memory meshes. Other decoded inputs do not need a loader. With the standalone UMD bundle, load the matching script from the same version after `l7.min.js`.
 
-| File URL | Peer dependencies | ES module import | UMD script |
+| Input | Peer dependencies | ES module import | UMD script |
 | --- | --- | --- | --- |
 | COG or DEM COG | `geotiff` | `@antv/l7/loaders/cog` | `l7-loaders-cog.min.js` |
-| glTF or GLB | `@loaders.gl/core`, `@loaders.gl/gltf` | `@antv/l7/loaders/model` | `l7-loaders-model.min.js` |
+| glTF, GLB, or in-memory mesh | `@loaders.gl/core`, `@loaders.gl/gltf` | `@antv/l7/loaders/model` | `l7-loaders-model.min.js` |
 | PLY, LAS, or LAZ | `@loaders.gl/core`, `@loaders.gl/las`, `@loaders.gl/ply` | `@antv/l7/loaders/point-cloud` | `l7-loaders-point-cloud.min.js` |
 
 Sources: [GeoJSON and tabular data](https://l7.antv.vision/documentation/data/geojson/index.md), [data formats](https://l7.antv.vision/documentation/data/index.md).

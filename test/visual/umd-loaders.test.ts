@@ -23,7 +23,13 @@ const loaders: { file: string; entry: string; layers: LayerConfig[] }[] = [
   {
     file: 'l7-loaders-model.min.js',
     entry: '@antv/l7/loaders/model',
-    layers: [{ id: 'model', type: 'model', data: assetUrl('avocado.glb'), coordinates }],
+    layers: [
+      { id: 'model', type: 'model', data: assetUrl('avocado.glb'), coordinates },
+      {
+        id: 'mesh', type: 'model', coordinates, rotation: [-90, 0, 0], pickable: true,
+        data: { primitives: [{ positions: [-10000, -10000, 0, 10000, -10000, 0, 0, 10000, 0] }] },
+      },
+    ],
   },
   {
     file: 'l7-loaders-point-cloud.min.js',
@@ -45,7 +51,7 @@ describe('standalone UMD loaders', () => {
     if (outDir) await rm(outDir, { force: true, recursive: true });
   });
 
-  test('loads file data through separate classic scripts', async () => {
+  test('enables file loaders and model rendering through separate classic scripts', async () => {
     const page = runtime.page;
     const url = `${runtime.baseUrl}/umd-loaders`;
     await page.route(url, (route) => route.fulfill({
@@ -68,7 +74,9 @@ describe('standalone UMD loaders', () => {
 
     try {
       for (const { entry, layers } of loaders) {
-        await expect(map.evaluate((map, config) => map.addLayer(config), layers[0])).rejects.toThrow(entry);
+        for (const config of layers) {
+          await expect(map.evaluate((map, config) => map.addLayer(config), config)).rejects.toThrow(entry);
+        }
       }
       for (const { file, layers } of loaders) {
         await page.addScriptTag({ path: join(outDir, file) });
@@ -78,6 +86,11 @@ describe('standalone UMD loaders', () => {
         }, layers);
         expect(ids).toEqual(layers.map(({ id }) => id));
       }
+      const picked = await map.evaluate(async (map, center) => {
+        await map.exportImage();
+        return map.pick(map.project(center)!)?.layer.id;
+      }, coordinates);
+      expect(picked).toBe('mesh');
     } finally {
       await map.evaluate((map) => map.destroy());
     }
