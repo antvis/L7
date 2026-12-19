@@ -13,6 +13,26 @@ type ModelContext = {
 const activeRegistrations = new WeakMap<ModelContext, () => void>();
 const latestAttempts = new WeakMap<ModelContext, symbol>();
 
+/** Reject an in-flight async tool call immediately on dispose so stale results are not returned. */
+function rejectOnAbort(result: object | Promise<object>, signal: AbortSignal, inFlight: Set<() => void>) {
+  if (!result || typeof (result as PromiseLike<object>).then !== 'function') return result;
+  return new Promise<object>((resolve, reject) => {
+    const onAbort = () => reject(signal.reason);
+    if (signal.aborted) onAbort();
+    else inFlight.add(onAbort);
+    (result as PromiseLike<object>).then(
+      (value) => {
+        inFlight.delete(onAbort);
+        resolve(value);
+      },
+      (error) => {
+        inFlight.delete(onAbort);
+        reject(error);
+      },
+    );
+  });
+}
+
 /**
  * Expose tools for one map. Call the returned disposer before destroying the map.
  * Only the latest active registration is kept per document.modelContext; disposing rejects
@@ -63,23 +83,7 @@ export async function registerWebMCP(map: Map, options: WebMCPOptions = {}): Pro
       if (signal.aborted) return dispose;
       await context.registerTool({ ...tool, execute(input) {
         signal.throwIfAborted();
-        const result = tool.execute(input);
-        if (!result || typeof (result as PromiseLike<object>).then !== 'function') return result;
-        return new Promise<object>((resolve, reject) => {
-          const onAbort = () => reject(signal.reason);
-          if (signal.aborted) onAbort();
-          else inFlight.add(onAbort);
-          (result as PromiseLike<object>).then(
-            (value) => {
-              inFlight.delete(onAbort);
-              resolve(value);
-            },
-            (error) => {
-              inFlight.delete(onAbort);
-              reject(error);
-            },
-          );
-        });
+        return rejectOnAbort(tool.execute(input), signal, inFlight);
       } }, { signal });
     }
   } catch (error) {
