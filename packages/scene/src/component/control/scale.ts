@@ -102,12 +102,15 @@ export default class Scale extends Control<IScaleControlOption> {
     scale.innerHTML = text;
   }
   private getRoundNum(num: number) {
-    const pow10 = Math.pow(10, (Math.floor(num) + '').length - 1);
-    let d = num / pow10;
+    // below 1 the integer part always has one digit, so take the exponent from log10
+    const exponent = num < 1 ? Math.floor(Math.log10(num)) : (Math.floor(num) + '').length - 1;
+    // multiply for negative exponents: 0.3 * 10 is 3, but 0.3 / 0.1 is 2.9999999999999996
+    let d = exponent < 0 ? num * Math.pow(10, -exponent) : num / Math.pow(10, exponent);
 
     d = d >= 10 ? 10 : d >= 5 ? 5 : d >= 3 ? 3 : d >= 2 ? 2 : 1;
 
-    return pow10 * d;
+    // divide for negative exponents: 3 / 10 is 0.3, but 3 * 0.1 is 0.30000000000000004
+    return exponent < 0 ? d / Math.pow(10, -exponent) : d * Math.pow(10, exponent);
   }
 
   private updateMetric(maxMeters: number) {

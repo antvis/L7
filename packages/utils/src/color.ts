@@ -139,7 +139,9 @@ export function generateLinearRamp(
   const step = domain[1] - domain[0];
 
   for (let i = 0; i < colorRamp.colors.length; ++i) {
-    const value = Math.max((colorRamp.positions[i] - domain[0]) / step, 0);
+    // addColorStop throws an IndexSizeError for offsets outside [0, 1], which happens
+    // when a ramp position lies outside the domain
+    const value = Math.min(Math.max((colorRamp.positions[i] - domain[0]) / step, 0), 1);
     gradient.addColorStop(value, colorRamp.colors[i]);
   }
   ctx.fillStyle = gradient;
