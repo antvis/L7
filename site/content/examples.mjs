@@ -249,23 +249,6 @@ export const exampleCatalog = [
     },
   },
   {
-    id: 'scene-power-grid', category: 'scene', size: [800, 500], background: '#0a0f1a',
-    attribution: tiandituAttribution,
-    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: {
-      sources: [tiandituDistrictSource],
-      files: [['Guangdong GeoJSON', 'https://cdn.jsdelivr.net/npm/@lzxue/l7-tianditu-data@0.2.0/provinces/440000/cities.json']],
-      note: {
-        zh: '仅行政区划来自天地图。厂站位置、名称和接线均为模拟数据。',
-        en: 'Only the boundaries come from Tianditu. All facilities and connections are simulated.',
-      },
-    },
-    copy: {
-      zh: ['广东模拟电网', '在广东 21 个地市展示 10,000 个模拟厂站和约 1.6 万条线路。悬停查看电压与名称，拖动厂站调整位置，拖动空白处平移地图。'],
-      en: ['Simulated Guangdong power grid', 'Explore 10,000 simulated sites and about 16,000 lines across Guangdong. Hover for names and voltages, drag a site to move it, or drag the background to pan.'],
-    },
-  },
-  {
     id: 'scene-west-lake-watercolor', category: 'scene', size: [800, 500], background: '#f2f4eb',
     requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
