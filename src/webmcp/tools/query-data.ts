@@ -11,6 +11,7 @@ export function queryData(getLayer: LayerLookup) {
     const limit = input.limit ?? 20;
     assert(isFiniteNumber(limit) && Number.isInteger(limit) && limit >= 1 && limit <= 50, 'limit must be an integer from 1 to 50');
     const rows = await layer.query(readFilter(layer, input.filter ?? null), limit);
+    getLayer(layer.id); // Assert the layer was not removed while awaiting the host query.
     return { layerId: layer.id, rows: rows.slice(0, limit).map((row) => Object.fromEntries(
       (layer.fields ?? []).filter(({ name }) => Object.prototype.hasOwnProperty.call(row, name)).map(({ name }) => [name, row[name]]),
     )) };
