@@ -8,6 +8,7 @@ export function showPopup(map: Map, popupId: string) {
       assert(map.getComponent(popupId)?.type === 'popup', 'The WebMCP popup is unavailable');
       assert(isCoordinate(input.coordinates) && typeof input.text === 'string' && input.text.length, 'Expected popup coordinates and text');
       await map.updateComponent(popupId, { visible: true, coordinates: input.coordinates, content: input.text });
+      assert(map.getComponent(popupId)?.type === 'popup', 'The WebMCP popup is unavailable');
       return { id: popupId, visible: true };
     });
 }

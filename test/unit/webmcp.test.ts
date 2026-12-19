@@ -13,33 +13,57 @@ const roads: WebMCPLayer = {
   fields: [{ name: 'speed', type: 'number', unit: 'km/h' }, { name: 'class', type: 'string' }],
 };
 
-function setup() {
+function setup({ rejectDuplicate = false } = {}) {
   const tools = new Map<string, Tool>();
   const registerTool = vi.fn(async (tool: Tool, { signal }: { signal: AbortSignal }) => {
+    if (rejectDuplicate && tools.has(tool.name)) throw new Error(`Duplicate tool: ${tool.name}`);
     tools.set(tool.name, tool);
     signal.addEventListener('abort', () => tools.delete(tool.name));
   });
   const document: { modelContext?: { registerTool: typeof registerTool } } = { modelContext: { registerTool } };
   const camera = { longitude: 1, latitude: 2, zoom: 3, pitch: 0, bearing: 0 };
-  const layer = { visible: true };
+  const layers = new Map<string, { visible: boolean }>([
+    ['roads', { visible: true }],
+    ['areas', { visible: true }],
+    ['private', { visible: true }],
+  ]);
+  const components = new Map<string, { type: string }>([['result', { type: 'popup' }]]);
+  const destroyListeners = new Set<() => void>();
+  let destroyed = false;
   const map = {
     ready: Promise.resolve(),
     getContainer: () => ({ ownerDocument: document }),
     getCamera: () => ({ ...camera }),
     getProjection: () => 'mercator',
     canSetCamera: vi.fn(() => true),
+    onDestroy: vi.fn((listener: () => void) => {
+      if (destroyed) {
+        listener();
+        return () => {};
+      }
+      destroyListeners.add(listener);
+      return () => { destroyListeners.delete(listener); };
+    }),
+    destroy: () => {
+      if (destroyed) return;
+      destroyed = true;
+      const listeners = [...destroyListeners];
+      destroyListeners.clear();
+      for (const fn of listeners) fn();
+    },
     setCamera: vi.fn((patch: object) => Object.assign(camera, patch)),
     fitBounds: vi.fn(),
-    getLayer: (id: string) => ['roads', 'areas', 'private'].includes(id) ? layer : undefined,
-    updateLayer: vi.fn(async (_id: string, patch: { visible?: boolean }) => {
+    getLayer: (id: string) => layers.get(id),
+    updateLayer: vi.fn(async (id: string, patch: { visible?: boolean }) => {
+      const layer = layers.get(id)!;
       if (patch.visible !== undefined) layer.visible = patch.visible;
       return layer;
     }),
-    getComponent: (id: string) => id === 'result' ? { type: 'popup' } : undefined,
+    getComponent: (id: string) => components.get(id),
     updateComponent: vi.fn(),
   };
   const invoke = async (name: string, input: object = {}) => tools.get(name)!.execute(input);
-  return { map, l7: map as unknown as L7Map, document, registerTool, tools, invoke };
+  return { map, l7: map as unknown as L7Map, document, registerTool, tools, layers, components, destroyListeners, invoke };
 }
 
 describe('WebMCP', () => {
@@ -265,5 +289,157 @@ describe('WebMCP', () => {
     const ordinal = { field: 'class', fallback: '#aaa', scale: { type: 'ordinal', domain: ['primary', 'motorway'], range: ['#0f0', '#f00'] } };
     await expect(invoke('set_layer_style', { layerId: 'roads', property: 'stroke', value: ordinal }))
       .resolves.toMatchObject({ value: ordinal });
+  });
+
+  it('unregisters tools automatically when the map is destroyed and detaches on manual dispose', async () => {
+    const { l7, map, tools, destroyListeners } = setup();
+    const dispose = await registerWebMCP(l7, { layers: [roads] });
+    expect(destroyListeners.size).toBe(1);
+    dispose();
+    expect(destroyListeners.size).toBe(0);
+
+    await registerWebMCP(l7, { layers: [roads] });
+    expect(tools.size).toBeGreaterThan(0);
+    const view = tools.get('get_view')!;
+    map.destroy();
+    expect(tools.size).toBe(0);
+    expect(() => view.execute({})).toThrow();
+  });
+
+  it('does not register tools when the map is destroyed before ready or mid-registration', async () => {
+    const beforeReady = setup();
+    let resolveReady!: () => void;
+    beforeReady.map.ready = new Promise<void>((resolve) => { resolveReady = resolve; });
+    const pending = registerWebMCP(beforeReady.l7, { layers: [roads] });
+    beforeReady.map.destroy();
+    resolveReady();
+    await pending;
+    expect(beforeReady.registerTool).not.toHaveBeenCalled();
+    expect(beforeReady.tools.size).toBe(0);
+
+    const alreadyDestroyed = setup();
+    alreadyDestroyed.map.destroy();
+    await registerWebMCP(alreadyDestroyed.l7, { layers: [roads] });
+    expect(alreadyDestroyed.registerTool).not.toHaveBeenCalled();
+
+    const midLoop = setup();
+    midLoop.registerTool.mockImplementationOnce(async (tool, { signal }) => {
+      midLoop.tools.set(tool.name, tool);
+      signal.addEventListener('abort', () => midLoop.tools.delete(tool.name));
+      midLoop.map.destroy();
+    });
+    await registerWebMCP(midLoop.l7, { layers: [roads] });
+    expect(midLoop.registerTool).toHaveBeenCalledTimes(1);
+    expect(midLoop.tools.size).toBe(0);
+  });
+
+  it('aborts in-flight async tool calls when disposed or destroyed', async () => {
+    const { l7, tools } = setup();
+    let resolveQuery!: (rows: readonly Record<string, number>[]) => void;
+    let rejectFilter!: (error: Error) => void;
+    const dispose = await registerWebMCP(l7, {
+      layers: [{
+        ...roads,
+        query: () => new Promise((resolve) => { resolveQuery = resolve; }),
+        setFilter: () => new Promise((_, reject) => { rejectFilter = reject; }),
+      }],
+    });
+
+    const queryCall = tools.get('query_data')!.execute({ layerId: 'roads' }) as Promise<unknown>;
+    const filterCall = tools.get('set_layer_filter')!.execute({ layerId: 'roads', filter: null }) as Promise<unknown>;
+    dispose();
+    await expect(queryCall).rejects.toThrow();
+    await expect(filterCall).rejects.toThrow();
+    resolveQuery([{ speed: 42 }]);
+    rejectFilter(new Error('late failure'));
+    await Promise.resolve();
+
+    const syncAbort = setup();
+    const disposeSync = await registerWebMCP(syncAbort.l7, {
+      layers: [{ ...roads, query: () => { disposeSync(); return Promise.resolve([{ speed: 1 }]); } }],
+    });
+    await expect(syncAbort.invoke('query_data', { layerId: 'roads' })).rejects.toThrow();
+  });
+
+  it('replaces prior registrations on the same modelContext and isolates separate documents', async () => {
+    const first = setup({ rejectDuplicate: true });
+    const second = setup({ rejectDuplicate: true });
+    second.map.getContainer = () => ({ ownerDocument: first.document });
+
+    const disposeFirst = await registerWebMCP(first.l7, {
+      layers: [{ ...roads, query: vi.fn(() => []) }],
+      popupId: 'result',
+    });
+    expect(first.tools.has('query_data')).toBe(true);
+    expect(first.tools.has('show_popup')).toBe(true);
+
+    const disposeSecond = await registerWebMCP(second.l7, { layers: [{ id: 'areas', type: 'polygon' }] });
+    expect(first.tools.has('query_data')).toBe(false);
+    expect(first.tools.has('show_popup')).toBe(false);
+    expect(first.tools.has('get_view')).toBe(true);
+
+    disposeFirst();
+    first.map.destroy();
+    expect(first.tools.has('get_view')).toBe(true);
+
+    const otherDoc = setup({ rejectDuplicate: true });
+    await registerWebMCP(otherDoc.l7, { layers: [roads] });
+    disposeSecond();
+    expect(first.tools.size).toBe(0);
+    expect(otherDoc.tools.has('get_view')).toBe(true);
+  });
+
+  it('cancels an earlier concurrent registration when superseded on the same modelContext', async () => {
+    const first = setup({ rejectDuplicate: true });
+    const second = setup({ rejectDuplicate: true });
+    second.map.getContainer = () => ({ ownerDocument: first.document });
+    let resolveFirst!: () => void;
+    first.map.ready = new Promise<void>((resolve) => { resolveFirst = resolve; });
+
+    const pendingFirst = registerWebMCP(first.l7, { layers: [roads] });
+    await registerWebMCP(second.l7, { layers: [{ id: 'areas', type: 'polygon' }] });
+    resolveFirst();
+    await pendingFirst;
+
+    expect(await first.invoke('list_layers')).toEqual({ layers: [
+      { id: 'areas', label: 'areas', type: 'polygon', visible: true, editable: [], filterable: false },
+    ] });
+  });
+
+  it('rejects tools when a layer or popup is removed before or during async execution', async () => {
+    const { l7, layers, components, invoke } = setup();
+    let resolveQuery!: (rows: readonly Record<string, number>[]) => void;
+    let resolveFilter!: () => void;
+    let resolveAnalysis!: (res: { summary: Record<string, number> }) => void;
+    const runAnalysis = vi.fn(() => new Promise<{ summary: Record<string, number> }>((resolve) => { resolveAnalysis = resolve; }));
+
+    await registerWebMCP(l7, {
+      layers: [
+        {
+          ...roads,
+          query: () => new Promise((resolve) => { resolveQuery = resolve; }),
+          setFilter: () => new Promise((resolve) => { resolveFilter = resolve; }),
+        },
+        { id: 'areas', type: 'polygon' },
+      ],
+      popupId: 'result',
+      runAnalysis,
+    });
+
+    const pendingQuery = invoke('query_data', { layerId: 'roads' });
+    const pendingFilter = invoke('set_layer_filter', { layerId: 'roads', filter: null });
+    const pendingAnalysis = invoke('run_spatial_analysis', { operation: 'count_within', layerId: 'roads', areaLayerId: 'areas' });
+    layers.delete('roads');
+    resolveQuery([{ speed: 60 }]);
+    resolveFilter();
+    resolveAnalysis({ summary: { count: 1 } });
+
+    await expect(pendingQuery).rejects.toThrow('Unknown or unavailable');
+    await expect(pendingFilter).rejects.toThrow('Unknown or unavailable');
+    await expect(pendingAnalysis).rejects.toThrow('Unknown or unavailable');
+    await expect(invoke('set_layer_visibility', { layerId: 'roads', visible: false })).rejects.toThrow('Unknown or unavailable');
+
+    components.delete('result');
+    await expect(invoke('show_popup', { coordinates: [1, 2], text: 'hi' })).rejects.toThrow('popup is unavailable');
   });
 });

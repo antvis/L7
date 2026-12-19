@@ -9,14 +9,20 @@ export function runSpatialAnalysis(getLayer: LayerLookup, runAnalysis: NonNullab
       objectSchema({ ...layerIdSchema, operation: { const: 'buffer' }, distanceMeters: { ...number, exclusiveMinimum: 0 } }),
       objectSchema({ ...layerIdSchema, operation: { const: 'count_within' }, areaLayerId: text }),
     ],
-  }, (input) => {
+  }, async (input) => {
     const { id: layerId } = getLayer(input.layerId);
     if (input.operation === 'buffer') {
       const { distanceMeters } = input;
       assert(isFiniteNumber(distanceMeters) && distanceMeters > 0, 'Expected a positive buffer distance in meters');
-      return runAnalysis({ operation: 'buffer', layerId, distanceMeters });
+      const result = await runAnalysis({ operation: 'buffer', layerId, distanceMeters });
+      getLayer(layerId);
+      return result;
     }
     assert(input.operation === 'count_within', 'Unknown spatial analysis operation');
-    return runAnalysis({ operation: 'count_within', layerId, areaLayerId: getLayer(input.areaLayerId).id });
+    const areaLayerId = getLayer(input.areaLayerId).id;
+    const result = await runAnalysis({ operation: 'count_within', layerId, areaLayerId });
+    getLayer(layerId);
+    getLayer(areaLayerId);
+    return result;
   });
 }

@@ -9,6 +9,7 @@ export function setLayerFilter(getLayer: LayerLookup) {
       assert(layer.setFilter, 'Layer does not support display filters');
       const filter = readFilter(layer, input.filter);
       await layer.setFilter(filter);
+      getLayer(layer.id);
       return { layerId: layer.id, filter };
     });
 }

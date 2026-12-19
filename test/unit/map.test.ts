@@ -785,6 +785,24 @@ describe('Map API', () => {
     expect(canvas.remove).toHaveBeenCalledOnce();
   });
 
+  it('销毁地图时触发 onDestroy 回调，支持提前退订且已销毁后立即触发', async () => {
+    const map = createMap();
+    await map.ready;
+    const onDestroyed = vi.fn();
+    const unsubscribed = vi.fn();
+    map.onDestroy(onDestroyed);
+    const off = map.onDestroy(unsubscribed);
+    off();
+
+    map.destroy();
+    expect(onDestroyed).toHaveBeenCalledOnce();
+    expect(unsubscribed).not.toHaveBeenCalled();
+
+    const late = vi.fn();
+    map.onDestroy(late);
+    expect(late).toHaveBeenCalledOnce();
+  });
+
   it('以设备像素分辨率先合成底图，再合成覆盖层并导出 PNG', async () => {
     const baseCanvas = new TestElement();
     const provider = {
