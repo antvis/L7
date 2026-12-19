@@ -104,6 +104,7 @@
     "size": "limit-size",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "test:package": "node scripts/verify-package.mjs",
     "test:watch": "vitest",
     "lint": "eslint src test"
   },

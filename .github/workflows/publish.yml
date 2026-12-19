@@ -25,6 +25,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify npm package
+        run: npm run test:package -- --skip-build
+
       - name: Publish to NPM
         env:
           REF_NAME: ${{ github.ref_name }}

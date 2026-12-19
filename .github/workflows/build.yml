@@ -54,5 +54,8 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify npm package
+        run: npm run test:package -- --skip-build
+
       - name: Check bundle sizes
         run: npm run size
