@@ -839,7 +839,7 @@ map.setPitch(45);
 
 ## `model`
 
-Anchor a glTF, GLB, or in-memory 3D model at a map location.
+Anchor a glTF, GLB, or in-memory 3D model at a map location. Import `@antv/l7/loaders/model` before adding the layer, including for in-memory meshes.
 
 **Minimal example**
 
