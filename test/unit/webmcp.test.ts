@@ -28,29 +28,17 @@ function setup({ rejectDuplicate = false } = {}) {
     ['private', { visible: true }],
   ]);
   const components = new Map<string, { type: string }>([['result', { type: 'popup' }]]);
-  const destroyListeners = new Set<() => void>();
   let destroyed = false;
   const map = {
     ready: Promise.resolve(),
     getContainer: () => ({ ownerDocument: document }),
-    getCamera: () => ({ ...camera }),
+    getCamera: () => {
+      if (destroyed) throw new Error('Camera is not ready; await map.ready');
+      return { ...camera };
+    },
     getProjection: () => 'mercator',
     canSetCamera: vi.fn(() => true),
-    onDestroy: vi.fn((listener: () => void) => {
-      if (destroyed) {
-        listener();
-        return () => {};
-      }
-      destroyListeners.add(listener);
-      return () => { destroyListeners.delete(listener); };
-    }),
-    destroy: () => {
-      if (destroyed) return;
-      destroyed = true;
-      const listeners = [...destroyListeners];
-      destroyListeners.clear();
-      for (const fn of listeners) fn();
-    },
+    destroy: () => { destroyed = true; },
     setCamera: vi.fn((patch: object) => Object.assign(camera, patch)),
     fitBounds: vi.fn(),
     getLayer: (id: string) => layers.get(id),
@@ -63,7 +51,7 @@ function setup({ rejectDuplicate = false } = {}) {
     updateComponent: vi.fn(),
   };
   const invoke = async (name: string, input: object = {}) => tools.get(name)!.execute(input);
-  return { map, l7: map as unknown as L7Map, document, registerTool, tools, layers, components, destroyListeners, invoke };
+  return { map, l7: map as unknown as L7Map, document, registerTool, tools, layers, components, invoke };
 }
 
 describe('WebMCP', () => {
@@ -291,52 +279,26 @@ describe('WebMCP', () => {
       .resolves.toMatchObject({ value: ordinal });
   });
 
-  it('unregisters tools automatically when the map is destroyed and detaches on manual dispose', async () => {
-    const { l7, map, tools, destroyListeners } = setup();
-    const dispose = await registerWebMCP(l7, { layers: [roads] });
-    expect(destroyListeners.size).toBe(1);
-    dispose();
-    expect(destroyListeners.size).toBe(0);
+  it('rejects registration for a destroyed or failed map without disturbing an active registration', async () => {
+    const active = setup({ rejectDuplicate: true });
+    await registerWebMCP(active.l7, { layers: [roads] });
+    expect(active.tools.size).toBe(6);
 
-    await registerWebMCP(l7, { layers: [roads] });
-    expect(tools.size).toBeGreaterThan(0);
-    const view = tools.get('get_view')!;
-    map.destroy();
-    expect(tools.size).toBe(0);
-    expect(() => view.execute({})).toThrow();
+    const destroyedMap = setup({ rejectDuplicate: true });
+    destroyedMap.map.getContainer = () => ({ ownerDocument: active.document });
+    destroyedMap.map.destroy();
+    await expect(registerWebMCP(destroyedMap.l7, { layers: [roads] })).rejects.toThrow('Camera is not ready');
+    expect(active.tools.size).toBe(6);
+    expect(await active.invoke('get_view')).toMatchObject({ longitude: 1, latitude: 2, zoom: 3 });
+
+    const failedMap = setup({ rejectDuplicate: true });
+    failedMap.map.getContainer = () => ({ ownerDocument: active.document });
+    failedMap.map.ready = Promise.reject(new Error('init failed'));
+    await expect(registerWebMCP(failedMap.l7, { layers: [roads] })).rejects.toThrow('init failed');
+    expect(active.tools.size).toBe(6);
   });
 
-  it('does not register tools when the map is destroyed before ready or mid-registration', async () => {
-    const beforeReady = setup();
-    beforeReady.map.ready = new Promise<void>(() => {});
-    const pending = registerWebMCP(beforeReady.l7, { layers: [roads] });
-    beforeReady.map.destroy();
-    await pending;
-    expect(beforeReady.registerTool).not.toHaveBeenCalled();
-    expect(beforeReady.tools.size).toBe(0);
-
-    const failedReady = setup();
-    failedReady.map.ready = Promise.reject(new Error('init failed'));
-    await expect(registerWebMCP(failedReady.l7, { layers: [roads] })).rejects.toThrow('init failed');
-    expect(failedReady.tools.size).toBe(0);
-
-    const alreadyDestroyed = setup();
-    alreadyDestroyed.map.destroy();
-    await registerWebMCP(alreadyDestroyed.l7, { layers: [roads] });
-    expect(alreadyDestroyed.registerTool).not.toHaveBeenCalled();
-
-    const midLoop = setup();
-    midLoop.registerTool.mockImplementationOnce(async (tool, { signal }) => {
-      midLoop.tools.set(tool.name, tool);
-      signal.addEventListener('abort', () => midLoop.tools.delete(tool.name));
-      midLoop.map.destroy();
-    });
-    await registerWebMCP(midLoop.l7, { layers: [roads] });
-    expect(midLoop.registerTool).toHaveBeenCalledTimes(1);
-    expect(midLoop.tools.size).toBe(0);
-  });
-
-  it('aborts in-flight async tool calls when disposed or destroyed', async () => {
+  it('aborts in-flight async tool calls when disposed', async () => {
     const { l7, tools } = setup();
     let resolveQuery!: (rows: readonly Record<string, number>[]) => void;
     let rejectFilter!: (error: Error) => void;
@@ -382,15 +344,7 @@ describe('WebMCP', () => {
     expect(first.tools.has('get_view')).toBe(true);
 
     disposeFirst();
-    first.map.destroy();
     expect(first.tools.has('get_view')).toBe(true);
-
-    const destroyedThird = setup({ rejectDuplicate: true });
-    destroyedThird.map.getContainer = () => ({ ownerDocument: first.document });
-    destroyedThird.map.destroy();
-    await registerWebMCP(destroyedThird.l7, { layers: [roads] });
-    expect(first.tools.size).toBe(6);
-    expect(await first.invoke('get_view')).toMatchObject({ longitude: 1, latitude: 2, zoom: 3 });
 
     const otherDoc = setup({ rejectDuplicate: true });
     await registerWebMCP(otherDoc.l7, { layers: [roads] });
@@ -399,7 +353,7 @@ describe('WebMCP', () => {
     expect(otherDoc.tools.has('get_view')).toBe(true);
   });
 
-  it('cancels an earlier concurrent registration when superseded on the same modelContext', async () => {
+  it('cancels an earlier concurrent registration when superseded during ready or registerTool', async () => {
     const first = setup({ rejectDuplicate: true });
     const second = setup({ rejectDuplicate: true });
     second.map.getContainer = () => ({ ownerDocument: first.document });
@@ -409,9 +363,25 @@ describe('WebMCP', () => {
     const pendingFirst = registerWebMCP(first.l7, { layers: [roads] });
     await registerWebMCP(second.l7, { layers: [{ id: 'areas', type: 'polygon' }] });
     resolveFirst();
-    await pendingFirst;
+    (await pendingFirst)();
 
     expect(await first.invoke('list_layers')).toEqual({ layers: [
+      { id: 'areas', label: 'areas', type: 'polygon', visible: true, editable: [], filterable: false },
+    ] });
+
+    const midFirst = setup({ rejectDuplicate: true });
+    const midSecond = setup({ rejectDuplicate: true });
+    midSecond.map.getContainer = () => ({ ownerDocument: midFirst.document });
+    let supersede!: Promise<() => void>;
+    midFirst.registerTool.mockImplementationOnce(async (tool, { signal }) => {
+      midFirst.tools.set(tool.name, tool);
+      signal.addEventListener('abort', () => midFirst.tools.delete(tool.name));
+      supersede = registerWebMCP(midSecond.l7, { layers: [{ id: 'areas', type: 'polygon' }] });
+      await supersede;
+    });
+    await registerWebMCP(midFirst.l7, { layers: [roads] });
+    await supersede;
+    expect(await midFirst.invoke('list_layers')).toEqual({ layers: [
       { id: 'areas', label: 'areas', type: 'polygon', visible: true, editable: [], filterable: false },
     ] });
   });

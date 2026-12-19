@@ -36,10 +36,10 @@ const dispose = await registerWebMCP(map, {
     fields: [{ name: 'speed', type: 'number', unit: 'km/h' }],
   }],
 });
-// 调用 dispose() 可随时注销工具；调用 map.destroy() 时也会自动注销。
+// 应用卸载地图时，先调用 dispose()，再调用 map.destroy()。
 ```
 
-示例只授权了 `roads` 的显隐和线条颜色，不能修改其他图层或替换数据。`fields` 描述应用主动开放的字段，不会自动枚举全部字段。同一个 `document.modelContext` 只保留最后一次有效的地图注册；注销时会立即拒绝在途异步工具的返回结果，但不保证终止已触发的宿主回调。浏览器不支持 `document.modelContext` 时，注册不会执行，地图仍能正常使用。
+示例只授权了 `roads` 的显隐和线条颜色，不能修改其他图层或替换数据。`fields` 描述应用主动开放的字段，不会自动枚举全部字段。同一个 `document.modelContext` 只保留最后一次有效的地图注册；调用 `dispose()` 会立即拒绝在途异步工具的返回结果，但不保证终止已触发的宿主回调。浏览器不支持 `document.modelContext` 时，注册不会执行，地图仍能正常使用。
 
 ## 在 Chrome 中验证
 

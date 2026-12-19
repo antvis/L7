@@ -4,23 +4,43 @@ import {
   setLayerFilter, setLayerStyle, setLayerVisibility, setView, showPopup,
 } from './tools';
 import type { Tool, WebMCPOptions } from './types';
-import { layerLookup } from './utils';
+import { layerLookup, readView } from './utils';
 
 type ModelContext = {
   registerTool(tool: Tool, options: { signal: AbortSignal }): void | Promise<void>;
 };
 
 const activeRegistrations = new WeakMap<ModelContext, () => void>();
+const latestAttempts = new WeakMap<ModelContext, symbol>();
 
 /**
- * Expose tools for one map. Only the latest active registration is kept per document.modelContext;
- * map.destroy() unregisters automatically and rejects in-flight async tool calls so stale results
- * are not returned (already-started host callbacks are not cancelled).
+ * Expose tools for one map. Call the returned disposer before destroying the map.
+ * Only the latest active registration is kept per document.modelContext; disposing rejects
+ * in-flight async tool calls so stale results are not returned (already-started host callbacks are not cancelled).
  */
 export async function registerWebMCP(map: Map, options: WebMCPOptions = {}): Promise<() => void> {
   const document = map.getContainer().ownerDocument as Document & { modelContext?: ModelContext };
   const context = document.modelContext;
   if (typeof context?.registerTool !== 'function') return () => {};
+
+  const attempt = Symbol();
+  latestAttempts.set(context, attempt);
+
+  await map.ready;
+  if (latestAttempts.get(context) !== attempt) return () => {};
+  readView(map);
+
+  const { layers = [], basemap, popupId, runAnalysis } = options;
+  const getLayer = layerLookup(map, layers);
+  const tools = [getView(map)];
+  if (map.canSetCamera()) tools.push(setView(map));
+  tools.push(listLayers(map, layers), setLayerVisibility(map, getLayer), setLayerStyle(map, getLayer), describeData(getLayer));
+
+  if (layers.some((layer) => layer.setFilter)) tools.push(setLayerFilter(getLayer));
+  if (layers.some((layer) => layer.query)) tools.push(queryData(getLayer));
+  if (basemap?.presets.length) tools.push(setBasemapPreset(basemap));
+  if (runAnalysis) tools.push(runSpatialAnalysis(getLayer, runAnalysis));
+  if (popupId && map.getComponent(popupId)?.type === 'popup') tools.push(showPopup(map, popupId));
 
   const registration = new AbortController();
   const { signal } = registration;
@@ -30,49 +50,15 @@ export async function registerWebMCP(map: Map, options: WebMCPOptions = {}): Pro
     inFlight.clear();
   }, { once: true });
 
-  let unwatch: (() => void) | undefined;
   const dispose = () => {
     if (activeRegistrations.get(context) === dispose) activeRegistrations.delete(context);
-    unwatch?.();
-    unwatch = undefined;
     if (!signal.aborted) registration.abort();
   };
-
-  unwatch = map.onDestroy?.(dispose);
-  if (signal.aborted) return dispose;
 
   activeRegistrations.get(context)?.();
   activeRegistrations.set(context, dispose);
 
   try {
-    await new Promise<void>((resolve, reject) => {
-      const onAbort = () => resolve();
-      inFlight.add(onAbort);
-      map.ready.then(
-        () => {
-          inFlight.delete(onAbort);
-          resolve();
-        },
-        (error) => {
-          inFlight.delete(onAbort);
-          reject(error);
-        },
-      );
-    });
-    if (signal.aborted) return dispose;
-
-    const { layers = [], basemap, popupId, runAnalysis } = options;
-    const getLayer = layerLookup(map, layers);
-    const tools = [getView(map)];
-    if (map.canSetCamera()) tools.push(setView(map));
-    tools.push(listLayers(map, layers), setLayerVisibility(map, getLayer), setLayerStyle(map, getLayer), describeData(getLayer));
-
-    if (layers.some((layer) => layer.setFilter)) tools.push(setLayerFilter(getLayer));
-    if (layers.some((layer) => layer.query)) tools.push(queryData(getLayer));
-    if (basemap?.presets.length) tools.push(setBasemapPreset(basemap));
-    if (runAnalysis) tools.push(runSpatialAnalysis(getLayer, runAnalysis));
-    if (popupId && map.getComponent(popupId)?.type === 'popup') tools.push(showPopup(map, popupId));
-
     for (const tool of tools) {
       if (signal.aborted) return dispose;
       await context.registerTool({ ...tool, execute(input) {

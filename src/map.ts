@@ -111,7 +111,6 @@ export class Map {
   private resizeObserver: ResizeObserver | null = null;
   private navigation?: StandaloneNavigation;
   private readonly viewListeners = new Set<(view: MapViewState) => void>();
-  private readonly destroyListeners = new Set<() => void>();
   private viewKey = '';
   private hovered: PickInfo | null = null;
   private lastPointer?: MouseEvent;
@@ -200,18 +199,6 @@ export class Map {
   /** @internal */
   canSetCamera(): boolean {
     return Boolean(this.provider?.setCameraState);
-  }
-
-  /** @internal */
-  onDestroy(listener: () => void): () => void {
-    if (this.destroyed) {
-      listener();
-      return () => {};
-    }
-    this.destroyListeners.add(listener);
-    return () => {
-      this.destroyListeners.delete(listener);
-    };
   }
 
   async addComponent(config: ControlConfig): Promise<Control>;
@@ -591,15 +578,6 @@ export class Map {
   destroy(): void {
     if (this.destroyed) return;
     this.destroyed = true;
-    const destroyListeners = [...this.destroyListeners];
-    this.destroyListeners.clear();
-    for (const fn of destroyListeners) {
-      try {
-        fn();
-      } catch (error) {
-        console.error('[l7] Destroy listener failed:', error);
-      }
-    }
     for (const control of this.components.values()) control.destroy();
     this.components.clear();
     this.tooltip?.destroy();
