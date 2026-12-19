@@ -33,6 +33,11 @@ jobs:
             npm publish --access public --tag alpha
           elif [[ "$REF_NAME" == *"-beta"* ]]; then
             npm publish --access public --tag beta
+          elif [[ "$REF_NAME" == *"-rc"* ]]; then
+            npm publish --access public --tag rc
+          elif [[ "$REF_NAME" == *-* ]]; then
+            echo "Unsupported prerelease tag: $REF_NAME" >&2
+            exit 1
           else
             npm publish --access public --tag latest
           fi
