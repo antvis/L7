@@ -14,16 +14,9 @@ export function runSpatialAnalysis(getLayer: LayerLookup, runAnalysis: NonNullab
     if (input.operation === 'buffer') {
       const { distanceMeters } = input;
       assert(isFiniteNumber(distanceMeters) && distanceMeters > 0, 'Expected a positive buffer distance in meters');
-      const result = await runAnalysis({ operation: 'buffer', layerId, distanceMeters });
-      getLayer(layerId); // Assert the layer was not removed during async analysis.
-      return result;
+      return runAnalysis({ operation: 'buffer', layerId, distanceMeters });
     }
     assert(input.operation === 'count_within', 'Unknown spatial analysis operation');
-    const areaLayerId = getLayer(input.areaLayerId).id;
-    const result = await runAnalysis({ operation: 'count_within', layerId, areaLayerId });
-    // Assert neither input layer was removed during async analysis.
-    getLayer(layerId);
-    getLayer(areaLayerId);
-    return result;
+    return runAnalysis({ operation: 'count_within', layerId, areaLayerId: getLayer(input.areaLayerId).id });
   });
 }
