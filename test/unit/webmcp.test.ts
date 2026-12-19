@@ -324,6 +324,14 @@ describe('WebMCP', () => {
       layers: [{ ...roads, query: () => { disposeSync(); return Promise.resolve([{ speed: 1 }]); } }],
     });
     await expect(syncAbort.invoke('query_data', { layerId: 'roads' })).rejects.toThrow();
+
+    const syncAnalysis = setup();
+    const disposeAnalysis = await registerWebMCP(syncAnalysis.l7, {
+      layers: [roads],
+      runAnalysis: () => { disposeAnalysis(); return { summary: { count: 1 } }; },
+    });
+    await expect(syncAnalysis.invoke('run_spatial_analysis', { operation: 'buffer', layerId: 'roads', distanceMeters: 100 }))
+      .rejects.toThrow();
   });
 
   it('replaces prior registrations on the same modelContext and isolates separate documents', async () => {
@@ -386,7 +394,7 @@ describe('WebMCP', () => {
     ] });
   });
 
-  it('rejects tools when a layer or popup is removed before or during async execution', async () => {
+  it('rejects tools for removed layers or popups at entry without rejecting already-started host callbacks', async () => {
     const { l7, layers, components, invoke } = setup();
     let resolveQuery!: (rows: readonly Record<string, number>[]) => void;
     let resolveFilter!: () => void;
@@ -414,10 +422,15 @@ describe('WebMCP', () => {
     resolveFilter();
     resolveAnalysis({ summary: { count: 1 } });
 
-    await expect(pendingQuery).rejects.toThrow('Unknown or unavailable');
-    await expect(pendingFilter).rejects.toThrow('Unknown or unavailable');
-    await expect(pendingAnalysis).rejects.toThrow('Unknown or unavailable');
+    await expect(pendingQuery).resolves.toEqual({ layerId: 'roads', rows: [{ speed: 60 }] });
+    await expect(pendingFilter).resolves.toEqual({ layerId: 'roads', filter: null });
+    await expect(pendingAnalysis).resolves.toEqual({ summary: { count: 1 } });
+
     await expect(invoke('set_layer_visibility', { layerId: 'roads', visible: false })).rejects.toThrow('Unknown or unavailable');
+    await expect(invoke('query_data', { layerId: 'roads' })).rejects.toThrow('Unknown or unavailable');
+    await expect(invoke('set_layer_filter', { layerId: 'roads', filter: null })).rejects.toThrow('Unknown or unavailable');
+    await expect(invoke('run_spatial_analysis', { operation: 'count_within', layerId: 'roads', areaLayerId: 'areas' }))
+      .rejects.toThrow('Unknown or unavailable');
 
     components.delete('result');
     await expect(invoke('show_popup', { coordinates: [1, 2], text: 'hi' })).rejects.toThrow('popup is unavailable');

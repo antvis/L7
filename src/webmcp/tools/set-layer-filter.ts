@@ -9,7 +9,6 @@ export function setLayerFilter(getLayer: LayerLookup) {
       assert(layer.setFilter, 'Layer does not support display filters');
       const filter = readFilter(layer, input.filter);
       await layer.setFilter(filter);
-      getLayer(layer.id); // Assert the layer was not removed while awaiting the host callback.
       return { layerId: layer.id, filter };
     });
 }
