@@ -120,7 +120,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">    fields: [{ name: </span><span style="color:#032F62">'speed'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'number'</span><span style="color:#24292E">, unit: </span><span style="color:#032F62">'km/h'</span><span style="color:#24292E"> }],</span></span>
 <span class="line"><span style="color:#24292E">  }],</span></span>
 <span class="line"><span style="color:#24292E">});</span></span>
-<span class="line"><span style="color:#6A737D">// 应用卸载地图时，先调用 dispose()，再调用 map.destroy()。</span></span></code></pre></div><p>示例只授权了 <code>roads</code> 的显隐和线条颜色，不能修改其他图层或替换数据。<code>fields</code> 描述应用主动开放的字段，不会自动枚举全部字段。浏览器不支持 <code>document.modelContext</code> 时，注册不会执行，地图仍能正常使用。</p>
+<span class="line"><span style="color:#6A737D">// 应用卸载地图时，先调用 dispose()，再调用 map.destroy()。</span></span></code></pre></div><p>示例只授权了 <code>roads</code> 的显隐和线条颜色，不能修改其他图层或替换数据。<code>fields</code> 描述应用主动开放的字段，不会自动枚举全部字段。同一个 <code>document.modelContext</code> 只保留最后一次有效的地图注册；调用 <code>dispose()</code> 会立即拒绝在途异步工具的返回结果，但不保证终止已触发的宿主回调。浏览器不支持 <code>document.modelContext</code> 时，注册不会执行，地图仍能正常使用。</p>
 <h2 id="在-chrome-中验证"><a class="docs-heading-link" href="#在-chrome-中验证">在 Chrome 中验证</a></h2><ol>
 <li>在支持 WebMCP 测试的 Chrome 中，启用 <code>chrome://flags/#enable-webmcp-testing</code> 并重启。从 <code>localhost</code> 或 HTTPS 打开地图页。</li>
 <li>打开 <strong>DevTools → Application → WebMCP</strong>。先用 <code>{}</code> 运行 <code>list_layers</code>，确认工具返回 <code>roads</code>。</li>
@@ -226,7 +226,7 @@ const dispose = await registerWebMCP(map, {
 // 应用卸载地图时，先调用 dispose()，再调用 map.destroy()。
 ```
 
-示例只授权了 `roads` 的显隐和线条颜色，不能修改其他图层或替换数据。`fields` 描述应用主动开放的字段，不会自动枚举全部字段。浏览器不支持 `document.modelContext` 时，注册不会执行，地图仍能正常使用。
+示例只授权了 `roads` 的显隐和线条颜色，不能修改其他图层或替换数据。`fields` 描述应用主动开放的字段，不会自动枚举全部字段。同一个 `document.modelContext` 只保留最后一次有效的地图注册；调用 `dispose()` 会立即拒绝在途异步工具的返回结果，但不保证终止已触发的宿主回调。浏览器不支持 `document.modelContext` 时，注册不会执行，地图仍能正常使用。
 
 ## 在 Chrome 中验证
 

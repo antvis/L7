@@ -120,7 +120,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">    fields: [{ name: </span><span style="color:#032F62">'speed'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'number'</span><span style="color:#24292E">, unit: </span><span style="color:#032F62">'km/h'</span><span style="color:#24292E"> }],</span></span>
 <span class="line"><span style="color:#24292E">  }],</span></span>
 <span class="line"><span style="color:#24292E">});</span></span>
-<span class="line"><span style="color:#6A737D">// When removing the map, call dispose() before map.destroy().</span></span></code></pre></div><p>This example permits visibility and stroke changes on <code>roads</code>, not changes to other layers or their data. <code>fields</code> describes the fields the application chooses to expose; it does not discover all fields in the source. When the browser does not provide <code>document.modelContext</code>, registration is a no-op and the map still works.</p>
+<span class="line"><span style="color:#6A737D">// When removing the map, call dispose() before map.destroy().</span></span></code></pre></div><p>This example permits visibility and stroke changes on <code>roads</code>, not changes to other layers or their data. <code>fields</code> describes the fields the application chooses to expose; it does not discover all fields in the source. Only the latest active registration is kept per <code>document.modelContext</code>; calling <code>dispose()</code> rejects in-flight async tool calls immediately so stale results are not returned, though already-started host callbacks may still finish. When the browser does not provide <code>document.modelContext</code>, registration is a no-op and the map still works.</p>
 <h2 id="test-in-chrome"><a class="docs-heading-link" href="#test-in-chrome">Test in Chrome</a></h2><ol>
 <li>In a Chrome version with WebMCP testing support, enable <code>chrome://flags/#enable-webmcp-testing</code> and restart. Open the map on <code>localhost</code> or HTTPS.</li>
 <li>Open <strong>DevTools → Application → WebMCP</strong>. Run <code>list_layers</code> with <code>{}</code> and check that it lists <code>roads</code>.</li>
@@ -226,7 +226,7 @@ const dispose = await registerWebMCP(map, {
 // When removing the map, call dispose() before map.destroy().
 ```
 
-This example permits visibility and stroke changes on `roads`, not changes to other layers or their data. `fields` describes the fields the application chooses to expose; it does not discover all fields in the source. When the browser does not provide `document.modelContext`, registration is a no-op and the map still works.
+This example permits visibility and stroke changes on `roads`, not changes to other layers or their data. `fields` describes the fields the application chooses to expose; it does not discover all fields in the source. Only the latest active registration is kept per `document.modelContext`; calling `dispose()` rejects in-flight async tool calls immediately so stale results are not returned, though already-started host callbacks may still finish. When the browser does not provide `document.modelContext`, registration is a no-op and the map still works.
 
 ## Test in Chrome
 
