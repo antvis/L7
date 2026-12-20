@@ -1,10 +1,10 @@
-import { fileURLToPath } from 'node:url';
 import type { Page } from 'playwright';
 import { afterAll, beforeAll } from 'vitest';
 import type { StandaloneBasemap } from '../../../src';
 import { startBrowser } from './browser';
 
 export function setupBrowserTests() {
+  const moduleUrl = `/@fs${new URL('../../../src/index.ts', import.meta.url).pathname}`;
   let runtime: Awaited<ReturnType<typeof startBrowser>>;
   let page: Page;
 
@@ -27,9 +27,8 @@ export function setupBrowserTests() {
       body: '<div id="map" style="width:400px;height:300px"></div>',
     }), { times: 1 });
     await probe.goto(url);
-    const modulePath = fileURLToPath(new URL('../../../src/index.ts', import.meta.url));
     const l7 = await probe.evaluateHandle<typeof import('../../../src')>(
-      `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
+      `import(${JSON.stringify(moduleUrl)})`,
     );
     return probe.evaluateHandle(async ({ l7: { Map }, options, tooltipField }) => {
       const map = new Map({
@@ -42,6 +41,7 @@ export function setupBrowserTests() {
   }
 
   return {
+    moduleUrl,
     get browser() { return runtime.browser; },
     get baseUrl() { return runtime.baseUrl; },
     get page() { return page; },

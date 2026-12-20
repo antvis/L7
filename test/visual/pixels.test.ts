@@ -1461,8 +1461,7 @@ describe.sequential('rendered pixels', () => {
     const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 500 }, deviceScaleFactor: 1 });
     try {
       const source = await readFile(new URL('../../site/demos/terrain-relief-texture.js', import.meta.url), 'utf8');
-      const modulePath = fileURLToPath(new URL('../../src/index.ts', import.meta.url));
-      const localImport = `import { Map } from ${JSON.stringify(`/@fs${encodeURI(modulePath)}`)};`;
+      const localImport = `import { Map } from ${JSON.stringify(runtime.moduleUrl)};`;
       const script = source.replace(/^import \{ Map \} from '[^']+';/m, localImport)
         .replace('const map = new Map', 'const map = window.terrainDemo = new Map');
       const demoUrl = `${runtime.baseUrl}/runtime-terrain-demo`;
@@ -1834,9 +1833,8 @@ describe.sequential('rendered pixels', () => {
         body: '<div id="map" style="width: 400px; height: 300px"></div>',
       }));
       await probe.goto(url);
-      const modulePath = fileURLToPath(new URL('../../src/index.ts', import.meta.url));
       const l7 = await probe.evaluateHandle<typeof import('../../src')>(
-        `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
+        `import(${JSON.stringify(runtime.moduleUrl)})`,
       );
       const result = await probe.evaluate(async ({ type, l7 }) => {
         const { Map } = l7;
