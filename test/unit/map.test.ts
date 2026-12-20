@@ -699,6 +699,36 @@ describe('Map API', () => {
     expect(provider.setCameraState).toHaveBeenCalledTimes(4);
   });
 
+  it('fitBounds 带 duration 时平滑飞行到与瞬时适配相同的目标相机', async () => {
+    const map = createMap();
+    await map.ready;
+    // 先用瞬时适配记录目标相机
+    map.fitBounds([[110, 15], [130, 25]], { padding: 20 });
+    const target = { center: map.getCenter(), zoom: map.getZoom() };
+    // 移到别处，再带动画飞回
+    map.setCenter([30, 0]);
+    map.setZoom(6);
+    map.setBearing(30);
+
+    const frames = vi.fn<typeof requestAnimationFrame>().mockReturnValue(1);
+    vi.stubGlobal('requestAnimationFrame', frames);
+    const now = vi.spyOn(performance, 'now').mockReturnValue(100);
+    try {
+      const flight = map.fitBounds([[110, 15], [130, 25]], { padding: 20, duration: 64 });
+      expect(flight).toBeInstanceOf(Promise);
+      frames.mock.lastCall![0](132);
+      // 中途：相机在飞行中，尚未到达
+      expect(map.getZoom()).not.toBe(target.zoom);
+      frames.mock.lastCall![0](164);
+      await expect(flight).resolves.toBe(true);
+      expect(map.getCenter()).toEqual(target.center);
+      expect(map.getZoom()).toBe(target.zoom);
+      expect(map.getBearing()).toBe(0);
+    } finally {
+      now.mockRestore();
+    }
+  });
+
   it('缩放越过图层范围时清除悬停，鼠标离开后重新进入可拾取', async () => {
     const map = createMap();
     const onHover = vi.fn();
