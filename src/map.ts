@@ -468,10 +468,10 @@ export class Map {
         renderPass.setParameters({ stencilReference: 0 });
         mask.drawMask!(renderPass, viewport);
       }
+      if (viewport instanceof GlobeViewport) {
+        this.globeSurface?.drawLighting(renderPass, viewport);
+      }
     });
-    if (viewport instanceof GlobeViewport) {
-      this.globeSurface?.drawLighting(renderPass, viewport);
-    }
     if (this.hovered && !layers.includes(this.hovered.layer)) {
       this.clearHover();
     }
