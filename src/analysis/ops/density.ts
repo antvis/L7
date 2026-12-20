@@ -1,5 +1,5 @@
 import type { AnalysisOptions } from '../types';
-import { pointSearch, points, readPair, requirePositive, result } from '../utils';
+import { points, readPair, requirePositive, result, spherePointIndex } from '../utils';
 
 /**
  * Estimate point density per square kilometer in a disk around each target.
@@ -17,13 +17,15 @@ export async function density(options: AnalysisOptions<'density'>) {
   const targets = points(targetFeatures);
   const { radius } = options;
   requirePositive(radius, 'radius');
-  const search = pointSearch(source);
+  if (!targets.length) return result([]);
+
+  const index = spherePointIndex(source);
   const earthRadiusKm = 6371.0088;
   const angle = Math.min(Math.PI, radius / (earthRadiusKm * 1000));
   const area = 4 * Math.PI * (earthRadiusKm * Math.sin(angle / 2)) ** 2;
 
   const features = targets.map((target) => {
-    const count = search.nearby(target.geometry.coordinates, radius).length;
+    const count = index.nearby(target.geometry.coordinates, radius).length;
     return { ...target, properties: { ...target.properties, density: count / area } };
   });
 
