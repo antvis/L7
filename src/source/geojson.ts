@@ -107,9 +107,13 @@ export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
 }
 
 export const geojsonLoader: Loader = async (input) => {
-  const text =
-    typeof input === 'string'
-      ? await (await fetch(input)).text()
-      : new TextDecoder().decode(input);
+  let text: string;
+  if (typeof input === 'string') {
+    const response = await fetch(input);
+    assert(response.ok, `GeoJSON request failed: ${response.status}`);
+    text = await response.text();
+  } else {
+    text = new TextDecoder().decode(input);
+  }
   return tableFromGeoJSON(JSON.parse(text) as FeatureCollection);
 };
