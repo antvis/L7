@@ -367,7 +367,7 @@ await map.addLayer({
 | `radiusPixels` | `number` | `30` | 热力点半径，单位为 CSS 像素。 |
 | `intensity` | `number` | `0.05` | 密度强度。密集区域颜色过早饱和时可调低。 |
 | `weight` | `AccessorValue<number>` | `1` | 点权重。 |
-| `colorRamp` | `ColorValue[]` | 透明 → 蓝 → 青 → 绿 → 黄 → 红 | 由低到高的颜色数组。 |
+| `colorRamp` | `ColorValue[]` | 透明 → 蓝 → 青 → 绿 → 黄 → 红 | 按密度从低到高传入至少两种颜色组成的数组。不支持插值函数或色带配置对象。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
