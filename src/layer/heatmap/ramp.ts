@@ -14,6 +14,7 @@ export const DEFAULT_RAMP: ColorValue[] = [
 
 /** 色带烘进着色器（构造期固定，避免 uniform 数组上传语义）。 */
 export function buildColorizeFragment(ramp: ColorValue[]): string {
+  assert(Array.isArray(ramp), 'heatmap.colorRamp must be an array of colors');
   assert(ramp.length >= 2, 'heatmap.colorRamp requires at least two colors');
   const colors = ramp.map((c) => parseColor(c));
   const declares = colors
