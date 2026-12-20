@@ -7,7 +7,9 @@ import { input, point } from '../fixtures';
 const aggregates = [{ op: 'count', as: 'count' }] as const;
 const numericAggregates = [
   { op: 'count', as: 'count' },
+  { op: 'count', field: 'weight', as: 'fieldCount' },
   { op: 'sum', field: 'weight', as: 'total' },
+  { op: 'mean', field: 'weight', as: 'avgWeight' },
   { op: 'min', field: 'weight', as: 'minWeight' },
   { op: 'max', field: 'weight', as: 'maxWeight' },
 ] as const;
@@ -25,6 +27,8 @@ function seeded(seed: number): () => number {
 function bruteSummarize(source: Feature<Point>[], around: Feature<Point>[], radius: number) {
   return around.map((center) => {
     let count = 0;
+    let fieldCount = 0;
+    let numericCount = 0;
     let total = 0;
     let minWeight = Infinity;
     let maxWeight = -Infinity;
@@ -32,7 +36,9 @@ function bruteSummarize(source: Feature<Point>[], around: Feature<Point>[], radi
       if (!(metersBetween(center.geometry.coordinates, item.geometry.coordinates) <= radius)) continue;
       count++;
       const weight = item.properties?.weight;
+      if (weight != null) fieldCount++;
       if (typeof weight === 'number' && Number.isFinite(weight)) {
+        numericCount++;
         total += weight;
         minWeight = Math.min(minWeight, weight);
         maxWeight = Math.max(maxWeight, weight);
@@ -40,9 +46,11 @@ function bruteSummarize(source: Feature<Point>[], around: Feature<Point>[], radi
     }
     return {
       count,
+      fieldCount,
       total,
-      minWeight: count ? minWeight : null,
-      maxWeight: count ? maxWeight : null,
+      avgWeight: numericCount ? total / numericCount : null,
+      minWeight: numericCount ? minWeight : null,
+      maxWeight: numericCount ? maxWeight : null,
     };
   });
 }
@@ -81,7 +89,9 @@ describe('summarize-nearby', () => {
     });
     expect(emptySource.data.features[0].properties).toEqual({
       count: 0,
+      fieldCount: 0,
       total: 0,
+      avgWeight: null,
       minWeight: null,
       maxWeight: null,
     });
@@ -232,5 +242,61 @@ describe('summarize-nearby', () => {
       const expected = bruteSummarize(source, around, radius);
       expect(data.features.map(({ properties }) => properties)).toEqual(expected);
     }
+  });
+
+  it('covers mean, field count, decimals, negatives, nulls, and non-numeric values', async () => {
+    const filler = Array.from(
+      { length: 48 },
+      (_, i) => point(-150 + (i % 12) * 20, -60 + Math.floor(i / 12) * 20, { weight: i * 0.5 }),
+    );
+    const source = [
+      ...filler,
+      // Mixed valid decimals/negatives plus null, missing, string, and NaN around (120, 30).
+      point(120.001, 30.001, { weight: -12.75 }),
+      point(120.002, 30.001, { weight: 3.5 }),
+      point(120.001, 30.002, { weight: 21.25 }),
+      point(120.002, 30.002, { weight: null }),
+      point(120.0, 30.001),
+      point(120.001, 30.0, { weight: 'invalid' }),
+      point(120.0, 30.0, { weight: Number.NaN }),
+      // Matched points with no finite numeric values around (10, 10).
+      point(10.001, 10.001, { weight: null }),
+      point(10.002, 10.001),
+      point(10.001, 10.002, { weight: 'text' }),
+    ];
+    const around = [point(120, 30), point(10, 10), point(50, 50)];
+
+    const { data } = await analyze({
+      type: 'summarize-nearby',
+      source: input(...source),
+      around: input(...around),
+      distance: 1000,
+      aggregates: numericAggregates,
+    });
+    const expected = bruteSummarize(source, around, 1000);
+
+    for (let i = 0; i < around.length; i++) {
+      const actual = data.features[i].properties;
+      expect(actual.count).toBe(expected[i].count);
+      expect(actual.fieldCount).toBe(expected[i].fieldCount);
+      expect(actual.minWeight).toBe(expected[i].minWeight);
+      expect(actual.maxWeight).toBe(expected[i].maxWeight);
+      expect(actual.total).toBeCloseTo(expected[i].total, 10);
+      if (expected[i].avgWeight === null) {
+        expect(actual.avgWeight).toBeNull();
+      } else {
+        expect(actual.avgWeight).toBeCloseTo(expected[i].avgWeight, 10);
+      }
+    }
+
+    // Explicitly verify non-empty neighborhood without any finite numeric weights.
+    expect(data.features[1].properties).toEqual({
+      count: 3,
+      fieldCount: 1,
+      total: 0,
+      avgWeight: null,
+      minWeight: null,
+      maxWeight: null,
+    });
   });
 });
