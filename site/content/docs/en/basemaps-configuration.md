@@ -103,6 +103,7 @@ The view starts without imagery; add a [raster tile layer](/documentation/layers
 | Option | Type | Default | Usage and notes |
 | --- | --- | --- | --- |
 | `type` | `'globe'` | - | Required. Selects the spherical view. |
+| `lighting` | `GlobeLightingOptions` | - | Globe lighting, see [Globe lighting](#globe-lighting). |
 | `center` | `[number, number]` | `[0, 0]` | Initial `[longitude, latitude]` in degrees. |
 | `zoom` | `number` | `0` | Initial zoom on the globe scale. |
 | `bearing`, `pitch` | `number` | `0` | Initial bearing and pitch in degrees. |
@@ -131,6 +132,25 @@ const map = new Map({
 `thickness` is the halo width as a fraction of the on-screen globe radius and defaults to 0.04. Edge `opacity` defaults to 0.65 and `color` defaults to `#76b8ff`. The halo fades out as Globe transitions to Mercator.
 
 For layout adjustments in the built-in `globe` view, set an initial screen offset with `map: { type: 'globe', globeOffset: [120, 0] }`. Call `map.setCamera({ globeOffset: [0, 0] })` to recenter the globe. The offset uses CSS pixels, positive to the right and down.
+
+### Globe lighting
+
+The built-in `globe` view renders day/night shading and a soft terminator from the sub-solar point. Pass `lighting` in the `map` configuration, or update it at runtime with [`map.setLighting`](/documentation/map/#setlighting):
+
+```javascript
+const map = new Map({
+  container: 'map',
+  map: { type: 'globe', lighting: { sun: [90, 0] } },
+});
+```
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `sun` | `[number, number]` | - | Required. The sub-solar point as `[longitude, latitude]` in degrees. |
+| `ambient` | `number` | `0.06` | Minimum brightness of the night side, from 0 to 1. |
+| `softness` | `number` | `0.12` | Width of the terminator transition, at least 0.01. Larger values soften the terminator. |
+
+Call `map.setLighting(null)` to turn lighting off. Lighting renders only in the built-in `globe` view; other views ignore it. See the [Moon example](/examples/scene-moon/).
 
 ## Desktop and mobile gestures
 

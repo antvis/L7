@@ -40,6 +40,7 @@ await map.ready;
 | `getCamera`, `setCamera`, `getCenter`, `setCenter`, `getZoom`, `setZoom`, `getBearing`, `setBearing`, `getPitch`, `setPitch`, `fitBounds`, `project`, `unproject` | [Camera and coordinates](#camera-and-coordinates) |
 | `flyTo` | [Camera flight](#flyto) |
 | `getProjection`, `setProjection` | [Projection switching](#setprojection) |
+| `setLighting`, `getLighting` | [Lighting](#setlighting) |
 | `subscribeView` | [Observe view changes](#subscribeview) |
 | `suspendGestures` | [Temporarily pause gestures](#suspendgestures) |
 | `addLayer`, `getLayer`, `updateLayer`, `setData`, `setFeatureStates`, `removeLayer`, `pick` | [Map methods for layers](#map-methods-for-layers) |
@@ -343,6 +344,28 @@ try {
 ```
 
 For custom DOM overlays, add `data-l7-no-gesture` to keep input separate from built-in map gestures.
+
+### `setLighting`
+
+`map.setLighting(lighting: GlobeLightingOptions | null): void`
+
+Updates the lighting of the built-in `globe` view. In `GlobeLightingOptions`, `sun` is the required sub-solar point as `[longitude, latitude]` in degrees; `ambient` sets the minimum brightness of the night side and defaults to 0.06; `softness` sets the width of the terminator transition and defaults to 0.12. Pass `null` to turn lighting off. Lighting renders only in the built-in `globe` view; other views ignore it. For the configuration form, see [basemap configuration](/documentation/basemaps-configuration/#globe-lighting); for the effect, see the [Moon example](/examples/scene-moon/).
+
+```typescript
+await map.ready;
+map.setLighting({ sun: [90, 0] });
+```
+
+### `getLighting`
+
+`map.getLighting(): GlobeLightingOptions | null`
+
+Returns the current lighting options, or `null` when lighting is not set.
+
+```typescript
+await map.ready;
+console.log(map.getLighting()); // { sun: [90, 0] }
+```
 
 ### `getProjection`
 

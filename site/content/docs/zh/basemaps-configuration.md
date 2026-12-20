@@ -103,6 +103,7 @@ await map.ready;
 | 配置 | 类型 | 默认值 | 用法和说明 |
 | --- | --- | --- | --- |
 | `type` | `'globe'` | - | 必填，选择球面视图。 |
+| `lighting` | `GlobeLightingOptions` | - | 球面光照，见[地球光照](#地球光照)。 |
 | `center` | `[number, number]` | `[0, 0]` | 初始 `[经度, 纬度]`，单位为度。 |
 | `zoom` | `number` | `0` | 初始球面缩放级别。 |
 | `bearing`、`pitch` | `number` | `0` | 初始方位角和倾角，单位为度。 |
@@ -131,6 +132,25 @@ const map = new Map({
 `thickness` 是光环宽度占屏幕上地球半径的比例，默认 0.04。`opacity` 是边缘透明度，默认 0.65。颜色默认 `#76b8ff`。光环随 Globe 向墨卡托投影过渡淡出。
 
 如需在布局中调整内置 `globe` 的屏幕位置，用 `map: { type: 'globe', globeOffset: [120, 0] }` 设置初始偏移，或用 `map.setCamera({ globeOffset: [0, 0] })` 回到画布中心。偏移以 CSS 像素计，向右、向下为正。
+
+### 地球光照
+
+内置 `globe` 支持按太阳直射点渲染昼夜明暗与晨昏线。在 `map` 配置中传入 `lighting`，或运行时用 [`map.setLighting`](/documentation/map/#setlighting) 更新：
+
+```javascript
+const map = new Map({
+  container: 'map',
+  map: { type: 'globe', lighting: { sun: [90, 0] } },
+});
+```
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `sun` | `[number, number]` | - | 必填，太阳直射点 `[经度, 纬度]`，单位为度。 |
+| `ambient` | `number` | `0.06` | 夜半球最低亮度，范围 0 到 1。 |
+| `softness` | `number` | `0.12` | 晨昏线过渡宽度，最小 0.01，越大晨昏线越柔和。 |
+
+用 `map.setLighting(null)` 关闭光照。光照只在内置 `globe` 视图渲染，其他视图忽略该配置。参见[月球示例](/examples/scene-moon/)。
 
 ## 桌面和移动端手势
 
