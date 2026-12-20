@@ -20,7 +20,7 @@ const map = new Map({
 
 await map.addLayer({
   id: 'moon', type: 'bitmap',
-  // NASA LRO LROC WAC global mosaic (public domain).
-  image: 'https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_1k.jpg',
+  // NASA LRO LROC WAC global mosaic (public domain), 2K copy in site/public.
+  image: '/example-data/moon-lroc-2k.jpg',
   bounds: [-180, -90, 180, 90],
 });
