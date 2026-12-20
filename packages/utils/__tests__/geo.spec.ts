@@ -1,5 +1,5 @@
 import type { IBounds } from '../src/geo';
-import { boundsContains, lnglatDistance, padBounds } from '../src/geo';
+import { boundsContains, flow, getAngle, lnglatDistance, padBounds } from '../src/geo';
 
 describe('geo', () => {
   it('padBounds', () => {
@@ -40,5 +40,44 @@ describe('geo', () => {
     const meters = lnglatDistance([116, 39], [117, 39], 'meters');
     const kilometers = lnglatDistance([116, 39], [117, 39], 'kilometers');
     expect(kilometers).toBeCloseTo(meters / 1000, 5);
+  });
+
+  it('getAngle handles axis-aligned vectors', () => {
+    expect(getAngle([0, 1], [0, 1])).toBe(0);
+    expect(getAngle([0, 1], [1, 0])).toBe(90);
+    expect(getAngle([0, 1], [0, -1])).toBe(180);
+    expect(getAngle([0, 1], [-1, 0])).toBe(270);
+    expect(getAngle([0, 1], [0, 0])).toBe(0);
+  });
+
+  it('getAngle is continuous around the vertical axis', () => {
+    expect(getAngle([0, 1], [1e-9, -1])).toBeCloseTo(180);
+    expect(getAngle([0, 1], [-1e-9, -1])).toBeCloseTo(180);
+    expect(getAngle([0, 1], [1e-9, 1])).toBeCloseTo(0);
+    expect(getAngle([0, 1], [-1e-9, 1])).toBeCloseTo(360);
+    expect(getAngle([0, 1], [1, 1])).toBeCloseTo(45);
+    expect(getAngle([0, 1], [-1, -1])).toBeCloseTo(225);
+  });
+
+  it('flow gives vertical segments the same rotation as nearby ones', () => {
+    const exact = flow([
+      [0, 0],
+      [0, 1],
+    ])!;
+    const nearly = flow([
+      [0, 0],
+      [1e-9, 1],
+    ])!;
+    expect(exact[0].rotation).toBe(180);
+    expect(nearly[0].rotation).toBeCloseTo(180);
+  });
+
+  it('flow gives a finite rotation for repeated points', () => {
+    const path = flow([
+      [0, 0],
+      [0, 0],
+      [1, 0],
+    ])!;
+    expect(path.every((p) => Number.isFinite(p.rotation))).toBe(true);
   });
 });

@@ -290,30 +290,11 @@ export function calAngle(v1: Point, v2: Point) {
   return (Math.acos(dotMul(v1, v2) / (getMod(v1) * getMod(v2))) * 180) / Math.PI;
 }
 
+// Heading of v2 in degrees, clockwise from +y, in [0, 360).
 export function getAngle(v1: Point, v2: Point) {
-  // if(v2[0] < 0) {
-  //   return calAngle(v1, v2) + 180
-  // } else {
-  //   return calAngle(v1, v2)
-  // }
-
-  if (v2[0] > 0) {
-    if (v2[1] > 0) {
-      // 1
-      return 90 - (Math.atan(v2[1] / v2[0]) * 180) / Math.PI;
-    } else {
-      // 2
-      return 90 + (Math.atan(-v2[1] / v2[0]) * 180) / Math.PI;
-    }
-  } else {
-    if (v2[1] < 0) {
-      // 3
-      return 180 + (90 - (Math.atan(v2[1] / v2[0]) * 180) / Math.PI);
-    } else {
-      // 4
-      return 270 + (Math.atan(v2[1] / -v2[0]) * 180) / Math.PI;
-    }
-  }
+  // atan2 handles the axis-aligned cases that the old atan(y / x) branches got
+  // wrong (x === 0 divided by zero and flipped north/south, [0, 0] gave NaN).
+  return ((Math.atan2(v2[0], v2[1]) * 180) / Math.PI + 360) % 360;
 }
 interface IPathPoint {
   start: Point;
