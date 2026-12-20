@@ -2,6 +2,9 @@ import type { PointFeature } from '../types';
 import { metersBetween } from './spatial';
 
 const DEG_TO_RAD = Math.PI / 180;
+// Matches @turf/helpers earthRadius so unit-sphere chords align with metersBetween.
+const EARTH_RADIUS_M = 6371008.8;
+const MAX_GEODESIC_M = Math.PI * EARTH_RADIUS_M;
 const LEAF_SIZE = 16;
 // Unit-sphere chord tolerance (~6.4 um on Earth) to resolve float64 near-ties via metersBetween.
 const CHORD_EPS = 1e-12;
@@ -29,6 +32,17 @@ function bruteNearest(features: readonly PointFeature[], coords: number[]): Near
     }
   }
   return { index, distance: index === null ? null : distance };
+}
+
+function bruteNearby(features: readonly PointFeature[], coords: number[], radius: number): PointFeature[] {
+  if (!(radius >= 0)) return [];
+  const matches: PointFeature[] = [];
+  for (let i = 0; i < features.length; i++) {
+    if (metersBetween(coords, features[i].geometry.coordinates) <= radius) {
+      matches.push(features[i]);
+    }
+  }
+  return matches;
 }
 
 function swapNode(
@@ -123,7 +137,7 @@ function buildTree(
 }
 
 /**
- * Build a flat 3D unit-sphere KD-Tree over point features for exact geodesic nearest queries.
+ * Build a flat 3D unit-sphere KD-Tree over point features for exact geodesic nearest and radius queries.
  */
 export function spherePointIndex(features: readonly PointFeature[]) {
   const n = features.length;
@@ -131,6 +145,9 @@ export function spherePointIndex(features: readonly PointFeature[]) {
     return {
       nearest(): NearestMatch {
         return { index: null, distance: null };
+      },
+      nearby(): PointFeature[] {
+        return [];
       },
     };
   }
@@ -146,6 +163,9 @@ export function spherePointIndex(features: readonly PointFeature[]) {
       return {
         nearest(coords: number[]): NearestMatch {
           return bruteNearest(features, coords);
+        },
+        nearby(coords: number[], radius: number): PointFeature[] {
+          return bruteNearby(features, coords, radius);
         },
       };
     }
@@ -168,6 +188,9 @@ export function spherePointIndex(features: readonly PointFeature[]) {
   let bestDist2 = Infinity;
   let limit2 = Infinity;
   const candidateIds: number[] = [];
+  let qCoords: number[] = [];
+  let qRadius = 0;
+  let nearbyMatches: PointFeature[] = [];
 
   function consider(pos: number, d2: number): void {
     const origIndex = ids[pos];
@@ -227,6 +250,39 @@ export function spherePointIndex(features: readonly PointFeature[]) {
     }
   }
 
+  function searchNearby(left: number, right: number, axis: number): void {
+    if (right - left <= LEAF_SIZE) {
+      for (let i = left; i <= right; i++) {
+        const dx = qx - xs[i];
+        const dy = qy - ys[i];
+        const dz = qz - zs[i];
+        if (dx * dx + dy * dy + dz * dz <= limit2) {
+          const feature = features[ids[i]];
+          if (metersBetween(qCoords, feature.geometry.coordinates) <= qRadius) {
+            nearbyMatches.push(feature);
+          }
+        }
+      }
+      return;
+    }
+
+    const mid = (left + right) >>> 1;
+    const dx = qx - xs[mid];
+    const dy = qy - ys[mid];
+    const dz = qz - zs[mid];
+    if (dx * dx + dy * dy + dz * dz <= limit2) {
+      const feature = features[ids[mid]];
+      if (metersBetween(qCoords, feature.geometry.coordinates) <= qRadius) {
+        nearbyMatches.push(feature);
+      }
+    }
+
+    const diff = axis === 0 ? dx : axis === 1 ? dy : dz;
+    const nextAxis = axis === 2 ? 0 : axis + 1;
+    if (diff <= 0 || diff * diff <= limit2) searchNearby(left, mid - 1, nextAxis);
+    if (diff >= 0 || diff * diff <= limit2) searchNearby(mid + 1, right, nextAxis);
+  }
+
   return {
     nearest(coords: number[]): NearestMatch {
       const [qLon, qLat] = coords;
@@ -262,6 +318,39 @@ export function spherePointIndex(features: readonly PointFeature[]) {
       }
 
       return { index: nearestIndex, distance: bestMeters };
+    },
+
+    nearby(coords: number[], radius: number): PointFeature[] {
+      if (!(radius >= 0)) return [];
+      const [qLon, qLat] = coords;
+      if (!isGeoCoord(qLon, qLat) || radius >= MAX_GEODESIC_M) {
+        return bruteNearby(features, coords, radius);
+      }
+
+      const bound = 2 * Math.sin(radius / (2 * EARTH_RADIUS_M)) + CHORD_EPS;
+      const searchLimit2 = bound * bound;
+      if (searchLimit2 >= ANTIPODE_GUARD_D2) {
+        return bruteNearby(features, coords, radius);
+      }
+
+      const lonRad = qLon * DEG_TO_RAD;
+      const latRad = qLat * DEG_TO_RAD;
+      const cosLat = Math.cos(latRad);
+      qx = cosLat * Math.cos(lonRad);
+      qy = cosLat * Math.sin(lonRad);
+      qz = Math.sin(latRad);
+
+      limit2 = searchLimit2;
+      qCoords = coords;
+      qRadius = radius;
+      nearbyMatches = [];
+
+      searchNearby(0, n - 1, 0);
+
+      const matches = nearbyMatches;
+      nearbyMatches = [];
+      qCoords = [];
+      return matches;
     },
   };
 }
