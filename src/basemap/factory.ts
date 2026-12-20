@@ -84,11 +84,23 @@ export interface GlobeAtmosphereOptions {
   opacity?: number;
 }
 
+/** 球面光照选项：太阳直射点驱动的昼夜明暗。 */
+export interface GlobeLightingOptions {
+  /** 太阳直射点 [经度, 纬度]。 */
+  sun: [number, number];
+  /** 夜半球环境光强度 0–1。默认 0.06。 */
+  ambient?: number;
+  /** 晨昏线过渡半宽（法线点积空间）。默认 0.12。 */
+  softness?: number;
+}
+
 /** L7 内置视图。 */
 export type StandaloneBasemap = NoneBasemap | CartesianBasemap | (LocalViewOptions & {
   type: 'globe';
   globeOffset?: CameraState['globeOffset'];
   atmosphere?: boolean | GlobeAtmosphereOptions;
+  /** 球面光照：太阳直射点驱动的昼夜明暗。 */
+  lighting?: GlobeLightingOptions;
 });
 
 /** 受支持的外置底图 SDK 实例。 */
@@ -106,6 +118,7 @@ export interface ResolvedBasemap {
   ownsProvider: boolean;
   navigation?: StandaloneInteractionOptions;
   atmosphere?: GlobeAtmosphereOptions;
+  lighting?: GlobeLightingOptions;
 }
 
 function isCameraProvider(value: unknown): value is CameraProvider {
@@ -162,6 +175,7 @@ export async function resolveBasemap(
       }, map.type, map.type === 'none' ? map.wrapLongitude : undefined, map.type === 'cartesian' ? map : undefined),
       backgroundColor: map.type === 'none' ? map.backgroundColor : undefined,
       atmosphere: map.type === 'globe' && map.atmosphere ? (map.atmosphere === true ? {} : map.atmosphere) : undefined,
+      lighting: map.type === 'globe' ? map.lighting : undefined,
       instance: null,
       ownsProvider: true,
       navigation: map,

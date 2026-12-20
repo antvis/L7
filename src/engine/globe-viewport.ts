@@ -15,6 +15,7 @@ export class GlobeViewport implements RenderViewport {
   readonly radius: number;
   private readonly inverse: Matrix4;
   private readonly normal: [number, number, number];
+  private readonly viewRotation: Matrix4;
 
   constructor(
     camera: CameraState,
@@ -44,6 +45,7 @@ export class GlobeViewport implements RenderViewport {
       ]);
     this.normal = [view[2], view[6], view[10]];
     view[14] = 0;
+    this.viewRotation = view.clone();
     const [offsetX, offsetY] = camera.globeOffset ?? [0, 0];
     const offsetScale = dpr * (1 - mercatorWeight);
     this.viewProjectionMatrix = new Matrix4()
@@ -52,6 +54,17 @@ export class GlobeViewport implements RenderViewport {
       .multiplyRight(view);
     this.inverse = this.viewProjectionMatrix.clone().invert();
     this.centerWorld = globePosition([camera.longitude, camera.latitude]);
+  }
+
+  /** 世界单位方向向量变换到视空间（仅旋转，用于光照等屏幕空间效果）。 */
+  worldDirectionToView(direction: readonly [number, number, number]): [number, number, number] {
+    const m = this.viewRotation;
+    const [x, y, z] = direction;
+    return [
+      m[0] * x + m[4] * y + m[8] * z,
+      m[1] * x + m[5] * y + m[9] * z,
+      m[2] * x + m[6] * y + m[10] * z,
+    ];
   }
 
   get centerPixel(): [number, number] {

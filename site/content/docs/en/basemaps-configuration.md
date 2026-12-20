@@ -96,7 +96,7 @@ const map = new Map({ container: 'map', map: { type: 'globe', center: [120.15, 3
 await map.ready;
 ```
 
-The view starts without imagery; add a [raster tile layer](/documentation/layers/configuration/#raster-tile) to see the surface. The globe is not limited to Earth: drape a full Moon mosaic with a [bitmap layer](/documentation/layers/configuration/#bitmap) to render the Moon; see the [Moon example](/examples/scene-moon/).
+The view starts without imagery; add a [raster tile layer](/documentation/layers/configuration/#raster-tile) to see the surface. The globe is not limited to Earth: drape a full Moon mosaic with a [bitmap layer](/documentation/layers/configuration/#bitmap) to render the Moon; see the [Moon example](/examples/scene-moon/). The globe view supports a `lighting` option: pass the sub-solar point as [longitude, latitude] to render day/night shading with a soft terminator, updatable at runtime via `map.setLighting()`.
 
 **Configuration**
 

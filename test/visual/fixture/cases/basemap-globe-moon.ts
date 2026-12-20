@@ -8,6 +8,8 @@ export function createCase(): VisualCase {
       ...camera,
       type: 'globe',
       atmosphere: { color: '#9aa0a6', thickness: 0.03, opacity: 0.4 },
+      // 固定直射点保证快照确定性；直射经度 90° 时晨昏线纵贯月面。
+      lighting: { sun: [90, 0], ambient: 0.06, softness: 0.12 },
     },
     layers: [
       {

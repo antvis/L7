@@ -96,7 +96,7 @@ const map = new Map({ container: 'map', map: { type: 'globe', center: [120.15, 3
 await map.ready;
 ```
 
-初始视图没有影像，可添加[栅格瓦片图层](/documentation/layers/configuration/#raster-tile)来显示地表。球面不限于地球：用[位图图层](/documentation/layers/configuration/#bitmap)铺一张全月球影像即可渲染月球，参见[月球示例](/examples/scene-moon/)。
+初始视图没有影像，可添加[栅格瓦片图层](/documentation/layers/configuration/#raster-tile)来显示地表。球面不限于地球：用[位图图层](/documentation/layers/configuration/#bitmap)铺一张全月球影像即可渲染月球，参见[月球示例](/examples/scene-moon/)。globe 视图支持 `lighting` 配置：传入太阳直射点经纬度即可渲染昼夜明暗与晨昏线，运行时可用 `map.setLighting()` 更新。
 
 **配置**
 
