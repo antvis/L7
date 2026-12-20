@@ -15,7 +15,7 @@ export function createCase(): VisualCase {
       {
         id: 'moon',
         type: 'bitmap',
-        image: new URL('../moon-lroc.jpg', import.meta.url).href,
+        image: '/moon-lroc.jpg',
         bounds: [-180, -90, 180, 90],
       },
     ],
