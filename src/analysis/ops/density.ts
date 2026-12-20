@@ -25,7 +25,7 @@ export async function density(options: AnalysisOptions<'density'>) {
   const area = 4 * Math.PI * (earthRadiusKm * Math.sin(angle / 2)) ** 2;
 
   const features = targets.map((target) => {
-    const count = index.nearby(target.geometry.coordinates, radius).length;
+    const count = index.nearbyIndices(target.geometry.coordinates, radius).length;
     return { ...target, properties: { ...target.properties, density: count / area } };
   });
 
