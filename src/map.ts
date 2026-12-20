@@ -337,6 +337,7 @@ export class Map {
   /** 球面光照（globe 视图）：太阳直射点驱动的昼夜明暗。传 null 关闭。 */
   setLighting(lighting: GlobeLightingOptions | null): void {
     this.globeLighting = lighting;
+    this.globeSurface?.setLighting(lighting);
     this.scheduler.renderNow();
   }
 
@@ -447,7 +448,7 @@ export class Map {
     }
     renderer.render((renderPass) => {
       if (viewport instanceof GlobeViewport) {
-        this.globeSurface ??= new GlobeSurface(renderer.device, this.globeAtmosphere);
+        this.globeSurface ??= new GlobeSurface(renderer.device, this.globeAtmosphere, this.globeLighting);
         this.globeSurface.draw(renderPass, viewport);
       }
       const masks = layers.filter((layer) => layer.maskTargets && layer.drawMask);
