@@ -16,10 +16,9 @@ export function resolveContainer(
 /** 事件坐标：CSS 像素 → 画布物理像素。 */
 export function eventPixel(
   e: MouseEvent,
-  container: HTMLElement,
   canvas: HTMLCanvasElement,
 ): [number, number] {
-  const rect = container.getBoundingClientRect();
+  const rect = canvas.getBoundingClientRect();
   return [
     (e.clientX - rect.left) * (canvas.width / rect.width),
     (e.clientY - rect.top) * (canvas.height / rect.height),
