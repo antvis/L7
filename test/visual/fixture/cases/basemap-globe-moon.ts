@@ -15,8 +15,8 @@ export function createCase(): VisualCase {
       {
         id: 'moon',
         type: 'bitmap',
-        // NASA LRO LROC WAC global mosaic (public domain), same as the site demo.
-        image: 'https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_1k.jpg',
+        // NASA LRO LROC WAC global mosaic (public domain), served locally from public/.
+        image: '/moon-lroc.jpg',
         bounds: [-180, -90, 180, 90],
       },
     ],
