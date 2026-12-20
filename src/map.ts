@@ -4,6 +4,7 @@ import {
   StandaloneCameraProvider,
   type CameraProvider,
   type GlobeAtmosphereOptions,
+  type GlobeLightingOptions,
   type MapInput,
 } from './basemap';
 import {
@@ -108,6 +109,7 @@ export class Map {
   private viewport: RenderViewport | null = null;
   private globeSurface: GlobeSurface | null = null;
   private globeAtmosphere?: GlobeAtmosphereOptions;
+  private globeLighting: GlobeLightingOptions | null = null;
   private resizeObserver: ResizeObserver | null = null;
   private navigation?: StandaloneNavigation;
   private readonly viewListeners = new Set<(view: MapViewState) => void>();
@@ -332,6 +334,17 @@ export class Map {
     this.setCamera({ pitch });
   }
 
+  /** 球面光照（globe 视图）：太阳直射点驱动的昼夜明暗。传 null 关闭。 */
+  setLighting(lighting: GlobeLightingOptions | null): void {
+    this.globeLighting = lighting;
+    this.globeSurface?.setLighting(lighting);
+    this.scheduler.renderNow();
+  }
+
+  getLighting(): GlobeLightingOptions | null {
+    return this.globeLighting;
+  }
+
   /** 适配 southwest / northeast 范围，padding 使用 CSS 像素。 */
   fitBounds(bounds: [[number, number], [number, number]], { padding = 0 } = {}): void {
     assert(this.viewport, 'Viewport is not ready; await map.ready');
@@ -388,6 +401,7 @@ export class Map {
     this.basemapInstance = basemap.instance;
     this.renderer = renderer;
     this.globeAtmosphere = basemap.atmosphere;
+    this.globeLighting = basemap.lighting ?? null;
     this.provider.onCameraChange(this.onCameraChange);
     this.scheduler.renderNow();
     if (basemap.provider instanceof StandaloneCameraProvider && basemap.navigation
@@ -434,7 +448,7 @@ export class Map {
     }
     renderer.render((renderPass) => {
       if (viewport instanceof GlobeViewport) {
-        this.globeSurface ??= new GlobeSurface(renderer.device, this.globeAtmosphere);
+        this.globeSurface ??= new GlobeSurface(renderer.device, this.globeAtmosphere, this.globeLighting);
         this.globeSurface.draw(renderPass, viewport);
       }
       const masks = layers.filter((layer) => layer.maskTargets && layer.drawMask);
@@ -454,6 +468,9 @@ export class Map {
         layer.draw(renderPass, viewport);
         renderPass.setParameters({ stencilReference: 0 });
         mask.drawMask!(renderPass, viewport);
+      }
+      if (viewport instanceof GlobeViewport) {
+        this.globeSurface?.drawLighting(renderPass, viewport);
       }
     });
     if (this.hovered && !layers.includes(this.hovered.layer)) {
