@@ -154,6 +154,15 @@ export const exampleCatalog = [
     },
   },
   {
+    id: 'scene-moon', category: 'scene', size: [800, 500], background: '#0b0b0d',
+    topic: { zh: '地球', en: 'Globe' },
+    attribution: 'Moon imagery: <a href="https://svs.gsfc.nasa.gov/4720/" target="_blank" rel="noopener">NASA LRO LROC WAC global mosaic</a> (public domain)',
+    copy: {
+      zh: ['月球', '用球面视图渲染月球：一张 NASA 全月影像铺在球面上，拖动即可环游月面。'],
+      en: ['The Moon', 'Render the Moon with the globe view: a NASA global mosaic draped on the sphere. Drag to explore the surface.'],
+    },
+  },
+  {
     id: 'hangzhou-terrain-route', category: 'scene', size: [800, 500], background: '#14251e',
     topic: { zh: '3D 场景', en: '3D scenes' },
     attribution: 'Mapzen Terrain Tiles · 星图地球 © <a href="https://www.geovisearth.com/" target="_blank" rel="noopener">Geovis</a>',
