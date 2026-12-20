@@ -110,7 +110,8 @@ export class ClusterLayer implements Layer {
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
     const vp = viewport as WebMercatorViewport;
-    const zoom = Math.max(0, Math.min(this.maxZoom, Math.floor(vp.zoom)));
+    // supercluster 在 maxZoom + 1 层存放原始点，更高层级复用这组数据。
+    const zoom = Math.max(0, Math.min(this.maxZoom + 1, Math.floor(vp.zoom)));
     if (zoom !== this.clusteredZoom) this.applyClusters(zoom);
     const model = this.model;
     if (!model) return;
