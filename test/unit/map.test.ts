@@ -1,7 +1,7 @@
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { afterEach, beforeEach, describe, expect, it, test, vi } from 'vitest';
 import type { CameraProvider, StandaloneBasemap } from '../../src/basemap';
-import { WebGLRenderer } from '../../src/engine';
+import { WebGLRenderer, GlobeSurface } from '../../src/engine';
 import { LineLayer } from '../../src/layer/line';
 import type { FeatureCollection } from '../../src/source';
 import { Map as L7Map, type MapOptions } from '../../src/map';
@@ -594,6 +594,24 @@ describe('Map API', () => {
     map.setFeatureStates('center', new Map([['center', null]]));
     expect(map.pick([400, 300])?.featureId).toBe('center');
     expect(map.getProjection()).toBe('mercator');
+  });
+
+  it('球面光照配置初始化读取，setLighting 更新并转发到球面渲染器', async () => {
+    const initial = { sun: [90, 0], ambient: 0.06, softness: 0.12 } as const;
+    const map = createMap({ type: 'globe', center: [0, 0], lighting: initial });
+    await map.ready;
+    expect(map.getLighting()).toEqual(initial);
+    map.setZoom(0);
+
+    const forward = vi.spyOn(GlobeSurface.prototype, 'setLighting');
+    const updated = { sun: [-90, 45] };
+    map.setLighting(updated);
+    expect(map.getLighting()).toBe(updated);
+    expect(forward).toHaveBeenCalledWith(updated);
+
+    map.setLighting(null);
+    expect(map.getLighting()).toBeNull();
+    expect(forward).toHaveBeenLastCalledWith(null);
   });
 
   it('flies a ready map through a blended viewport to its target projection', async () => {
