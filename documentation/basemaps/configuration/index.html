@@ -89,7 +89,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">Configure L7&#39;s Mercator, Cartesian, and globe views, or connect MapLibre, Mapbox, Tianditu, AMap, Baidu Maps, Tencent Maps, or Google Maps as a basemap.</p>
       <details class="docs-inline-toc">
         <summary>On this page</summary>
-        <nav aria-label="On this page"><a href="#no-basemap-mercator">No basemap (Mercator)</a><a href="#cartesian-view">Cartesian view</a><a href="#place-and-frame-a-floor-plan" class="docs-toc-nested">Place and frame a floor plan</a><a href="#globe-view">Globe view</a><a href="#globe-atmosphere" class="docs-toc-nested">Globe atmosphere</a><a href="#desktop-and-mobile-gestures">Desktop and mobile gestures</a><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-js">Mapbox GL JS</a><a href="#tianditu">Tianditu</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a><a href="#amap">AMap</a><a href="#baidu-maps">Baidu Maps</a><a href="#tencent-maps">Tencent Maps</a><a href="#google-maps">Google Maps</a></nav>
+        <nav aria-label="On this page"><a href="#no-basemap-mercator">No basemap (Mercator)</a><a href="#cartesian-view">Cartesian view</a><a href="#place-and-frame-a-floor-plan" class="docs-toc-nested">Place and frame a floor plan</a><a href="#globe-view">Globe view</a><a href="#globe-atmosphere" class="docs-toc-nested">Globe atmosphere</a><a href="#globe-lighting" class="docs-toc-nested">Globe lighting</a><a href="#desktop-and-mobile-gestures">Desktop and mobile gestures</a><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-js">Mapbox GL JS</a><a href="#tianditu">Tianditu</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a><a href="#amap">AMap</a><a href="#baidu-maps">Baidu Maps</a><a href="#tencent-maps">Tencent Maps</a><a href="#google-maps">Google Maps</a></nav>
       </details>
       <article class="docs-prose"><p>Give the <code>#map</code> container a height before running the examples. SDK tables cover only options relevant to L7 integration. See <a href="/documentation/basemaps/">Basemaps</a> for instance reuse and teardown.</p>
 <h2 id="no-basemap-mercator"><a class="docs-heading-link" href="#no-basemap-mercator">No basemap (Mercator)</a></h2><p>Use Web Mercator without a background map. Choose it for thematic maps, data-only views, or prototypes that do not need a basemap SDK. Omitting <code>map</code> selects this view.</p>
@@ -306,7 +306,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: { type: </span><span style="color:#032F62">'globe'</span><span style="color:#24292E">, center: [</span><span style="color:#005CC5">120.15</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">] } });</span></span>
-<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p>The view starts without imagery; add a <a href="/documentation/layers/configuration/#raster-tile">raster tile layer</a> to see the surface.</p>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p>The view starts without imagery; add a <a href="/documentation/layers/configuration/#raster-tile">raster tile layer</a> to see the surface. The globe is not limited to Earth: drape a full Moon mosaic with a <a href="/documentation/layers/configuration/#bitmap">bitmap layer</a> to render the Moon; see the <a href="/examples/scene-moon/">Moon example</a>. The globe view supports a <code>lighting</code> option: pass the sub-solar point as [longitude, latitude] to render day/night shading with a soft terminator, updatable at runtime via <code>map.setLighting()</code>.</p>
 <p><strong>Configuration</strong></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -322,6 +322,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>&#39;globe&#39;</code></td>
 <td>-</td>
 <td>Required. Selects the spherical view.</td>
+</tr>
+<tr>
+<td><code>lighting</code></td>
+<td><code>GlobeLightingOptions</code></td>
+<td>-</td>
+<td>Globe lighting, see <a href="#globe-lighting">Globe lighting</a>.</td>
 </tr>
 <tr>
 <td><code>center</code></td>
@@ -397,6 +403,39 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'globe'</span><span style="color:#24292E">, atmosphere: { color: </span><span style="color:#032F62">'#76b8ff'</span><span style="color:#24292E">, thickness: </span><span style="color:#005CC5">0.04</span><span style="color:#24292E">, opacity: </span><span style="color:#005CC5">0.65</span><span style="color:#24292E"> } },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>thickness</code> is the halo width as a fraction of the on-screen globe radius and defaults to 0.04. Edge <code>opacity</code> defaults to 0.65 and <code>color</code> defaults to <code>#76b8ff</code>. The halo fades out as Globe transitions to Mercator.</p>
 <p>For layout adjustments in the built-in <code>globe</code> view, set an initial screen offset with <code>map: { type: &#39;globe&#39;, globeOffset: [120, 0] }</code>. Call <code>map.setCamera({ globeOffset: [0, 0] })</code> to recenter the globe. The offset uses CSS pixels, positive to the right and down.</p>
+<h3 id="globe-lighting"><a class="docs-heading-link" href="#globe-lighting">Globe lighting</a></h3><p>The built-in <code>globe</code> view renders day/night shading and a soft terminator from the sub-solar point. Pass <code>lighting</code> in the <code>map</code> configuration, or update it at runtime with <a href="/documentation/map/#setlighting"><code>map.setLighting</code></a>:</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  map: { type: </span><span style="color:#032F62">'globe'</span><span style="color:#24292E">, lighting: { sun: [</span><span style="color:#005CC5">90</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">] } },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sun</code></td>
+<td><code>[number, number]</code></td>
+<td>-</td>
+<td>Required. The sub-solar point as <code>[longitude, latitude]</code> in degrees.</td>
+</tr>
+<tr>
+<td><code>ambient</code></td>
+<td><code>number</code></td>
+<td><code>0.06</code></td>
+<td>Minimum brightness of the night side, from 0 to 1.</td>
+</tr>
+<tr>
+<td><code>softness</code></td>
+<td><code>number</code></td>
+<td><code>0.12</code></td>
+<td>Width of the terminator transition, at least 0.01. Larger values soften the terminator.</td>
+</tr>
+</tbody></table>
+</div><p>Call <code>map.setLighting(null)</code> to turn lighting off. Lighting renders only in the built-in <code>globe</code> view; other views ignore it. See the <a href="/examples/scene-moon/">Moon example</a>.</p>
 <h2 id="desktop-and-mobile-gestures"><a class="docs-heading-link" href="#desktop-and-mobile-gestures">Desktop and mobile gestures</a></h2><p><code>none</code> (Mercator without a basemap), <code>cartesian</code> (planar coordinates), and <code>globe</code> (standalone globe) share the same gestures. All interactions below are enabled by default. Set individual options to <code>false</code> in the <code>map</code> configuration, or set <code>interactive: false</code> to disable them all.</p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -935,13 +974,14 @@ const map = new Map({ container: &#39;map&#39;, map: { type: &#39;globe&#39;, ce
 await map.ready;
 ```
 
-The view starts without imagery; add a [raster tile layer](/documentation/layers/configuration/#raster-tile) to see the surface.
+The view starts without imagery; add a [raster tile layer](/documentation/layers/configuration/#raster-tile) to see the surface. The globe is not limited to Earth: drape a full Moon mosaic with a [bitmap layer](/documentation/layers/configuration/#bitmap) to render the Moon; see the [Moon example](/examples/scene-moon/). The globe view supports a `lighting` option: pass the sub-solar point as [longitude, latitude] to render day/night shading with a soft terminator, updatable at runtime via `map.setLighting()`.
 
 **Configuration**
 
 | Option | Type | Default | Usage and notes |
 | --- | --- | --- | --- |
 | `type` | `&#39;globe&#39;` | - | Required. Selects the spherical view. |
+| `lighting` | `GlobeLightingOptions` | - | Globe lighting, see [Globe lighting](#globe-lighting). |
 | `center` | `[number, number]` | `[0, 0]` | Initial `[longitude, latitude]` in degrees. |
 | `zoom` | `number` | `0` | Initial zoom on the globe scale. |
 | `bearing`, `pitch` | `number` | `0` | Initial bearing and pitch in degrees. |
@@ -970,6 +1010,25 @@ const map = new Map({
 `thickness` is the halo width as a fraction of the on-screen globe radius and defaults to 0.04. Edge `opacity` defaults to 0.65 and `color` defaults to `#76b8ff`. The halo fades out as Globe transitions to Mercator.
 
 For layout adjustments in the built-in `globe` view, set an initial screen offset with `map: { type: &#39;globe&#39;, globeOffset: [120, 0] }`. Call `map.setCamera({ globeOffset: [0, 0] })` to recenter the globe. The offset uses CSS pixels, positive to the right and down.
+
+### Globe lighting
+
+The built-in `globe` view renders day/night shading and a soft terminator from the sub-solar point. Pass `lighting` in the `map` configuration, or update it at runtime with [`map.setLighting`](/documentation/map/#setlighting):
+
+```javascript
+const map = new Map({
+  container: &#39;map&#39;,
+  map: { type: &#39;globe&#39;, lighting: { sun: [90, 0] } },
+});
+```
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `sun` | `[number, number]` | - | Required. The sub-solar point as `[longitude, latitude]` in degrees. |
+| `ambient` | `number` | `0.06` | Minimum brightness of the night side, from 0 to 1. |
+| `softness` | `number` | `0.12` | Width of the terminator transition, at least 0.01. Larger values soften the terminator. |
+
+Call `map.setLighting(null)` to turn lighting off. Lighting renders only in the built-in `globe` view; other views ignore it. See the [Moon example](/examples/scene-moon/).
 
 ## Desktop and mobile gestures
 
@@ -1239,7 +1298,7 @@ Bearing and pitch depend on the SDK rendering mode. See the [Google Maps example
     <aside class="docs-toc">
       <nav aria-label="On this page">
         <p><span aria-hidden="true">≡</span> On this page</p>
-        <a href="#no-basemap-mercator">No basemap (Mercator)</a><a href="#cartesian-view">Cartesian view</a><a href="#place-and-frame-a-floor-plan" class="docs-toc-nested">Place and frame a floor plan</a><a href="#globe-view">Globe view</a><a href="#globe-atmosphere" class="docs-toc-nested">Globe atmosphere</a><a href="#desktop-and-mobile-gestures">Desktop and mobile gestures</a><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-js">Mapbox GL JS</a><a href="#tianditu">Tianditu</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a><a href="#amap">AMap</a><a href="#baidu-maps">Baidu Maps</a><a href="#tencent-maps">Tencent Maps</a><a href="#google-maps">Google Maps</a>
+        <a href="#no-basemap-mercator">No basemap (Mercator)</a><a href="#cartesian-view">Cartesian view</a><a href="#place-and-frame-a-floor-plan" class="docs-toc-nested">Place and frame a floor plan</a><a href="#globe-view">Globe view</a><a href="#globe-atmosphere" class="docs-toc-nested">Globe atmosphere</a><a href="#globe-lighting" class="docs-toc-nested">Globe lighting</a><a href="#desktop-and-mobile-gestures">Desktop and mobile gestures</a><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-js">Mapbox GL JS</a><a href="#tianditu">Tianditu</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a><a href="#amap">AMap</a><a href="#baidu-maps">Baidu Maps</a><a href="#tencent-maps">Tencent Maps</a><a href="#google-maps">Google Maps</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
     </aside>
