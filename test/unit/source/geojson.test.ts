@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { geojsonLoader, tableFromGeoJSON, type FeatureCollection } from '../../../src/source/geojson';
 import { readPaths, readPolygons } from '../../../src/layer/utils/geometry';
 
@@ -11,6 +11,24 @@ const collection = {
 };
 
 describe('geojsonLoader', () => {
+  it('从 URL 加载 GeoJSON', async () => {
+    const url = `data:application/geo+json,${encodeURIComponent(JSON.stringify(collection))}`;
+    const data = await geojsonLoader(url);
+    expect(data.length).toBe(2);
+  });
+
+  it('HTTP 请求失败时报告状态码，不把响应体当作 GeoJSON 加载', async () => {
+    const response = new Response(JSON.stringify(collection), { status: 404 });
+    const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(response);
+
+    try {
+      await expect(geojsonLoader('/stations.geojson')).rejects.toThrow('GeoJSON request failed: 404');
+      expect(response.bodyUsed).toBe(false);
+    } finally {
+      fetch.mockRestore();
+    }
+  });
+
   it('空集合转换为没有几何类型的零行表', async () => {
     const empty = { type: 'FeatureCollection' as const, features: [] };
     const input = new TextEncoder().encode(JSON.stringify(empty));
