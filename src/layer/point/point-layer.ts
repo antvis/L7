@@ -32,7 +32,7 @@ export interface PointOptions extends FeatureStyleOptions {
   radius?: AccessorValue<number>;
   /** #rgb/#rrggbb/#rrggbbaa 或 RGBA 0-1 元组；支持 accessor / ChannelSpec。 */
   fill?: AccessorValue<ColorValue>;
-  /** 向内绘制的描边宽度（CSS px），默认 0。 */
+  /** 描边宽度（CSS px），默认 0；以边界为中心线向内外各绘制一半（同 SVG/canvas），点外轮廓为 radius + strokeWidth/2。 */
   strokeWidth?: AccessorValue<number>;
   /** 描边颜色，默认黑色。 */
   stroke?: AccessorValue<ColorValue>;
