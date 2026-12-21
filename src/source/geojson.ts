@@ -28,9 +28,6 @@ export type FeatureCollection = {
   features: Feature[];
 };
 
-/** 兼容别名：早期仅支持 Point 时的类型名。 */
-export type PointCollection = FeatureCollection;
-
 // GeoArrow 结构：Point = FS2；LineString = List<FS2>；
 // MultiLineString / Polygon 同构 List<List<FS2>>；MultiPolygon = List<List<List<FS2>>>
 const XY = new FixedSizeList(2, new Field('xy', new Float64()));

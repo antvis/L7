@@ -266,10 +266,10 @@ export type LineLayerSpec = Omit<
 
 export type ArcLayerSpec = Omit<
   SerializableInteraction<ArcLayerConfig>,
-  'data' | 'strokeWidth' | 'stroke' | 'strokeEnd' | 'strokeDasharray' | 'featureId' | 'arcHeightScale' | 'glow'
+  'data' | 'strokeWidth' | 'stroke' | 'strokeEnd' | 'strokeDasharray' | 'featureId' | 'arcHeight' | 'glow'
 > & {
   data: SerializableDataInput;
-  arcHeightScale?: SerializableAccessorValue<number>;
+  arcHeight?: SerializableAccessorValue<number>;
   strokeWidth?: SerializableAccessorValue<number>;
   stroke?: SerializableAccessorValue<ColorValue>;
   strokeEnd?: SerializableAccessorValue<ColorValue>;
@@ -370,24 +370,24 @@ export type RasterTileLayerSpec = Omit<RasterTileLayerConfig, 'data'> & { data: 
 
 export type MvtLayerSpec = Omit<
   SerializableInteraction<MvtLayerConfig>,
-  | 'data'
-  | 'filter'
-  | 'pointRadius'
-  | 'pointFill'
-  | 'lineStrokeWidth'
-  | 'lineStroke'
-  | 'polygonFill'
-  | 'polygonStroke'
-  | 'polygonStrokeWidth'
+  'data' | 'filter' | 'point' | 'line' | 'polygon'
 > & {
   data: string;
-  pointRadius?: SerializableAccessorValue<number>;
-  pointFill?: SerializableAccessorValue<ColorValue>;
-  lineStrokeWidth?: SerializableAccessorValue<number>;
-  lineStroke?: SerializableAccessorValue<ColorValue>;
-  polygonFill?: SerializableAccessorValue<ColorValue>;
-  polygonStroke?: SerializableAccessorValue<ColorValue>;
-  polygonStrokeWidth?: SerializableAccessorValue<number>;
+  point?: {
+    radius?: SerializableAccessorValue<number>;
+    fill?: SerializableAccessorValue<ColorValue>;
+    stroke?: SerializableAccessorValue<ColorValue>;
+    strokeWidth?: SerializableAccessorValue<number>;
+  };
+  line?: {
+    stroke?: SerializableAccessorValue<ColorValue>;
+    strokeWidth?: SerializableAccessorValue<number>;
+  };
+  polygon?: {
+    fill?: SerializableAccessorValue<ColorValue>;
+    stroke?: SerializableAccessorValue<ColorValue>;
+    strokeWidth?: SerializableAccessorValue<number>;
+  };
 };
 
 export type CogLayerSpec = Omit<CogLayerConfig, 'data'> & { data: string };

@@ -78,5 +78,7 @@ The user does not pick a tool or enter JSON. The agent can call `list_layers`, `
 | Layers | `set_layer_filter` | The layer provides `setFilter`. `filter: null` clears only the WebMCP display filter. |
 | Data | `describe_data`, `query_data` | Describe application-supplied fields. A layer with `query` can return a limited set of authorized records without changing the map. |
 | Basemaps | `set_basemap_preset` | The application provides `basemap.presets` and `basemap.setPreset`. |
-| Spatial analysis | `run_spatial_analysis` | The application implements buffers or counts within areas through `runAnalysis`, for example using [L7 spatial analysis](/documentation/analysis/). |
+| Spatial analysis | `run_spatial_analysis` | At least one layer explicitly provides GeoJSON `analysisData`. The tool calls [L7 spatial analysis](/documentation/analysis/) without reading the map's layer data. |
 | Components | `show_popup` | `popupId` points to an existing [Popup](/documentation/components/configuration/#popup). The tool accepts plain text. |
+
+`analysisData` replaces the `runAnalysis` callback. `buffer` takes a distance in meters and returns `{ data, summary }`; `data` includes buffered geometries and the input feature properties. Only provide data the assistant may read. `count_within` requires `analysisData` on both the point and polygon layers and returns only `{ summary: { count } }`. Each point is counted once, even if it falls within multiple polygons.

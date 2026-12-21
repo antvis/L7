@@ -14,7 +14,7 @@ Use constants for uniform styling, field mappings to map attributes through a sc
 | [`text`](/documentation/layers/configuration/#text) | `text`, `fontSize`, `fill` | Text, font size, and color |
 | [`heatmap`](/documentation/layers/configuration/#heatmap) | `weight` | Point contribution to density |
 | [`grid`](/documentation/layers/configuration/#grid), [`hexagon`](/documentation/layers/configuration/#hexagon) | `weight`, `fill` | Input point weights and cell fill |
-| [`mvt`](/documentation/layers/configuration/#mvt) | `pointRadius`, `pointFill`, `lineStrokeWidth`, `lineStroke`, `polygonFill` | Styles by tile geometry |
+| [`mvt`](/documentation/layers/configuration/#mvt) | `point`, `line`, `polygon` (nested groups with `radius`, `fill`, `stroke`, `strokeWidth`) | Styles by tile geometry |
 | [`trips`](/documentation/layers/configuration/#trips) | `timestamps`, `strokeWidth`, `stroke` | Path timestamps, width, and color |
 | [`wind`](/documentation/layers/configuration/#wind) | `u`, `v`, `strokeWidth`, `stroke` | Wind components, particle width, and color |
 
@@ -40,7 +40,7 @@ await map.addLayer({
 
 | Option | Type | Default | Usage and notes |
 | --- | --- | --- | --- |
-| `field` | `string` | - | Required property path. Dot paths select nested fields. |
+| `field` | `string` | - | Required path relative to `feature.properties`, such as `visits` or `stats.count`. |
 | `scale.type` | `ScaleType` | `identity` | Selects the mapping mode. |
 | `scale.domain` | `number[] \| (string \| number \| boolean)[]` | - | Input bounds, breakpoints, or categories depending on the scale; required for `threshold`. |
 | `scale.range` | `T[]` | - | Output values for the channel. Not supported by `identity`; required for other scale types. |

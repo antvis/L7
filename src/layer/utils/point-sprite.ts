@@ -23,6 +23,9 @@ in float a_stroke_width;
 in vec4 a_stroke_color;
 out float v_inner_radius;
 out vec4 v_stroke_color;
+#ifdef POINT_GLOW
+out float v_stroke_outer;
+#endif
 #endif
 ${PROJECT_GLSL}
 void main(void) {
@@ -38,6 +41,12 @@ void main(void) {
   float diameter = core_diameter;
 #ifdef POINT_GLOW
   if (core_diameter > 0.0) diameter += 2.0 * a_glow_radius;
+#endif
+#ifdef POINT_STROKE
+  // 描边以边界为中心线（半内半外，同 SVG/canvas），精灵直径外扩 strokeWidth 容纳外侧一半
+  diameter += a_stroke_width;
+#endif
+#ifdef POINT_GLOW
   v_core_radius = core_diameter / max(2.0 * diameter, 0.001);
 #endif
   gl_PointSize = diameter * u_dpr;
@@ -46,10 +55,9 @@ void main(void) {
   v_color.a *= u_pulse_opacity;
 #endif
 #ifdef POINT_STROKE
+  v_inner_radius = max(0.0, (core_diameter - a_stroke_width) / max(2.0 * diameter, 0.001));
 #ifdef POINT_GLOW
-  v_inner_radius = max(0.0, (core_diameter * 0.5 - a_stroke_width) / max(diameter, 0.001));
-#else
-  v_inner_radius = max(0.0, 0.5 - a_stroke_width / max(diameter, 0.001));
+  v_stroke_outer = (core_diameter + a_stroke_width) / max(2.0 * diameter, 0.001);
 #endif
   v_stroke_color = a_stroke_color;
 #ifdef POINT_PULSE
@@ -70,6 +78,9 @@ ${GLOW_FRAGMENT_GLSL}
 #ifdef POINT_STROKE
 in float v_inner_radius;
 in vec4 v_stroke_color;
+#ifdef POINT_GLOW
+in float v_stroke_outer;
+#endif
 #endif
 out vec4 fragColor;
 void main(void) {
@@ -82,16 +93,25 @@ void main(void) {
   float radius = length(offset);
 #endif
   if (radius > 0.5 || v_color.a < 0.0) discard;
+#ifdef POINT_STROKE
+  if (radius > v_inner_radius) {
+#ifdef POINT_GLOW
+    // 描边外侧一半压在辉光区上，描边优先；再往外继续画辉光
+    if (radius > v_stroke_outer) {
+      fragColor = shadeGlow(v_color, 2.0 * v_core_radius, 2.0 * radius);
+      return;
+    }
+#endif
+    fragColor = v_stroke_color;
+    return;
+  }
+#endif
 #ifdef POINT_GLOW
   if (v_core_radius < 0.5 && radius > v_core_radius) {
     fragColor = shadeGlow(v_color, 2.0 * v_core_radius, 2.0 * radius);
     return;
   }
 #endif
-#ifdef POINT_STROKE
-  fragColor = radius > v_inner_radius ? v_stroke_color : v_color;
-#else
   fragColor = v_color;
-#endif
 }
 `;

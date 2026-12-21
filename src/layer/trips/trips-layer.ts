@@ -241,7 +241,7 @@ export class TripsLayer implements Layer {
     this.sourcePaths = readPaths(data);
     this.paths = this.sourcePaths;
     this.widths = resolveFloats(data, options.strokeWidth ?? 2);
-    this.featureColors = resolveColors(data, options.stroke ?? '#47a3ff', resolveOpacity(options));
+    this.featureColors = resolveColors(data, options.stroke ?? '#1890ff', resolveOpacity(options));
     this.timestamps = resolveAccessor(
       data,
       options.timestamps ?? { field: 'timestamps', fallback: [] },

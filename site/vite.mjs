@@ -33,8 +33,7 @@ const analyticsId = 'G-VNKSY21YXT';
 const analyticsPlugin = {
   name: 'l7-google-analytics',
   apply: 'build',
-  transformIndexHtml(_html, { path }) {
-    if (path.endsWith('/examples/preview/index.html')) return;
+  transformIndexHtml() {
     return [
       {
         tag: 'script',

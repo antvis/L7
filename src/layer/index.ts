@@ -9,7 +9,6 @@ export type {
   FeatureHighlight,
   FeatureStyleOptions,
   GlowStyle,
-  CommonLayerOptions,
 } from './layer';
 export type { PointOptions } from './point';
 export type { LineOptions } from './line';

@@ -27,12 +27,9 @@ export interface PickInfo {
   featureIndex: number;
   /** 稳定要素标识（图层提供时）。 */
   featureId?: FeatureId;
-  /** 画布物理像素坐标 */
-  x: number;
-  y: number;
   /** 相对地图容器左上角的 CSS 像素坐标。 */
   pixel: [number, number];
-  /** 指针与地图平面或球面的交点，未相交时为 null。 */
+  /** 指针与地图平面或球面的交点（与底图同坐标基准），未相交时为 null。 */
   coordinate: [number, number] | null;
   /** 命中要素的非几何属性 */
   properties: Record<string, unknown> | null;
@@ -85,9 +82,6 @@ export interface MeshPick {
 
 export type FeatureHighlight = Pick<FeatureState, 'fill' | 'stroke'>;
 
-/** @deprecated 使用 BaseLayerOptions 或 PickableLayerOptions。 */
-export type CommonLayerOptions = PickableLayerOptions;
-
 /** 运行时图层接口：Map 负责在 draw/pick 之前完成 build。 */
 export interface Layer {
   /** 场景内稳定标识。 */
@@ -110,11 +104,20 @@ export interface Layer {
   readonly maskMode?: 'inside' | 'outside';
   /** 向 stencil 写入当前遮罩；普通图层不实现。 */
   drawMask?(renderPass: RenderPass, viewport: Viewport): void;
-  /** 判断屏幕点是否位于裁剪区域内；普通图层不实现。 */
+  /**
+   * @internal 引擎内部契约：pixel 为画布物理像素（viewport.project 输出口径）。
+   * 判断屏幕点是否位于遮罩裁剪区域内；普通图层不实现。
+   */
   containsMaskPoint?(pixel: [number, number], viewport: Viewport): boolean;
-  /** 返回命中要素索引；未命中返回 null */
+  /**
+   * @internal 引擎内部契约：pixel 为画布物理像素（viewport.project 输出口径）。
+   * 用户面拾取请使用 Map.pick（CSS 像素）。返回命中要素索引；未命中返回 null。
+   */
   pick(pixel: [number, number], viewport: Viewport): number | null;
-  /** 未命中返回 null，无深度拾取时返回 undefined。 */
+  /**
+   * @internal 引擎内部契约：pixel 为画布物理像素（viewport.project 输出口径）。
+   * 未命中返回 null，无深度拾取时返回 undefined。
+   */
   pickDepth?(pixel: [number, number], viewport: Viewport): MeshPick | null | undefined;
   readonly collisionGroup?: string;
   getCollisionSymbols?(viewport: Viewport): CollisionSymbol[];

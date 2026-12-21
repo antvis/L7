@@ -25,7 +25,6 @@ await map.addLayer({
   maxTileZoom: 14,
   sourceLayer: ['waterway', 'water'],
   filter: (properties, sourceLayer) => sourceLayer === 'waterway' || properties.class === 'lake',
-  lineStrokeWidth: 1.8,
-  lineStroke: '#8ee1ff',
-  polygonFill: '#3e9fc6',
+  line: { strokeWidth: 1.8, stroke: '#8ee1ff' },
+  polygon: { fill: '#3e9fc6' },
 });

@@ -34,8 +34,8 @@ await map.addLayer({
 | `data` | `DataInput` | - | 必填。`Point` 的 `DataInput`。GeoJSON 点坐标可带第三项高度，地理视图中单位为米，省略时为 0。 |
 | `shape` | `'circle' \| 'square' \| 'diamond'` | `circle` | 标记的形状。 |
 | `radius` | `AccessorValue<number>` | `5` | 半径，CSS 像素。 |
-| `fill` | `AccessorValue<ColorValue>` | `#3873d9` | 填充色。 |
-| `strokeWidth` | `AccessorValue<number>` | `0` | 向内绘制的描边宽度，单位为 CSS 像素。 |
+| `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 填充色。 |
+| `strokeWidth` | `AccessorValue<number>` | `0` | 描边宽度，单位为 CSS 像素。以点的边界为中心线，向内外各绘制一半。 |
 | `stroke` | `AccessorValue<ColorValue>` | `#000000` | 描边颜色。 |
 | `glow` | `GlowStyle` | 关闭 | 可选外发光，见[外发光](#外发光)。 |
 | `pulse` | `{ duration: number; radiusScale?: number }` | - | 可选 `{ duration: number, radiusScale?: number }`。每轮从 `radius` 扩张并淡出，`duration` 为周期毫秒数，最大半径为 `radius × radiusScale`（默认 2 倍）。 |
@@ -120,7 +120,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'arc-example',
   type: 'arc',
-  arcHeightScale: 0.5,
+  arcHeight: 0.5,
   data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
 });
 ```
@@ -132,8 +132,7 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `'arc'` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`LineString` 或 `MultiLineString`，相邻点通过大圆路径连接。坐标第三项是端点高度，单位为米，省略时为 0。 |
-| `arcHeight` | `number` | `0` | 每对相邻坐标之间的弧线中点相对端点高度基线的抬升量，单位为米。 |
-| `arcHeightScale` | `AccessorValue<number>` | - | 与 deck.gl `getHeight` 的大圆模式一致的相对弧高系数。支持非负数、字段或函数。设置后优先于 `arcHeight`，设为 0 时按两端高度线性过渡。 |
+| `arcHeight` | `AccessorValue<number>` | `0` | 弧顶抬升倍率，抬升高度 = 大圆距离 × arcHeight（deck.gl `getHeight` 语义）。支持非负数、字段或函数；设为 0 时平直并按两端高度线性过渡。 |
 | `strokeWidth` | `AccessorValue<number>` | `1` | 线宽，CSS 像素。 |
 | `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | 线色。 |
 | `strokeEnd` | `AccessorValue<ColorValue>` | - | 同 [`line`](#line)。 |
@@ -156,11 +155,11 @@ await map.addLayer({
 | `hover` | `FeatureHighlight` | - | 悬停时临时高亮。支持 `stroke`，需启用拾取。 |
 | `selection` | `FeatureHighlight` | - | 点击单选要素。支持与 `hover` 相同的颜色字段；已选要素优先应用选中样式。 |
 
-例如，设置 `arcHeightScale: { field: 'flowRatio', fallback: 0.5 }` 可按路线强度调整弧线高度。
+例如，设置 `arcHeight: { field: 'flowRatio', fallback: 0.5 }` 可按路线强度调整弧线高度。
 
 在 Mercator 中，可倾斜相机查看弧高。在 Globe 中，弧线沿径向抬高。
 
-两端等高时，`arcHeightScale: 1` 的中点抬升量为大圆距离的一半。两种弧高模式都支持 Mercator 和独立 Globe。
+两端等高时，`arcHeight: 1` 的中点抬升量为大圆距离的一半。
 
 [打开弧线图层示例](/examples/arc-pacific/)。
 
@@ -231,9 +230,8 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `'icon'` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`Point`。 |
-| `iconUrl` | `string` | - | 单图标 URL，与 `iconAtlasUrl` 二选一。 |
-| `iconAtlasUrl` | `string` | - | 雪碧图 URL，需配合非空 `iconMapping`。 |
-| `iconMapping` | `Record<string, IconMapping>` | - | 每项含 `x`、`y`、`width`、`height`，可选 `anchorX`、`anchorY`，单位为像素。 |
+| `iconUrl` | `string` | - | 必填，单图标或雪碧图 URL。 |
+| `iconMapping` | `Record<string, IconMapping>` | - | 省略时使用整张图片。使用雪碧图时提供非空映射，每项含 `x`、`y`、`width`、`height`，可选 `anchorX`、`anchorY`，单位为像素。 |
 | `iconKey` | `AccessorValue<string>` | 图集中的第一个映射键 | 选择映射键。 |
 | `height` | `AccessorValue<number>` | `16` | 图标显示高度，单位为 CSS 像素。 |
 | `tint` | `AccessorValue<ColorValue>` | `#ffffff` | 乘色。 |
@@ -353,7 +351,7 @@ await map.addLayer({
   id: 'heatmap-example',
   type: 'heatmap',
   data: '/example-data/cities.geojson',
-  radiusPixels: 25,
+  radius: 25,
 });
 ```
 
@@ -364,7 +362,7 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `'heatmap'` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`Point`。 |
-| `radiusPixels` | `number` | `30` | 热力点半径，单位为 CSS 像素。 |
+| `radius` | `number` | `30` | 热力点扩散半径，单位为 CSS 像素。 |
 | `intensity` | `number` | `0.05` | 密度强度。密集区域颜色过早饱和时可调低。 |
 | `weight` | `AccessorValue<number>` | `1` | 点权重。 |
 | `colorRamp` | `ColorValue[]` | 透明 → 蓝 → 青 → 绿 → 黄 → 红 | 按密度从低到高传入至少两种颜色组成的数组。不支持插值函数或色带配置对象。 |
@@ -437,7 +435,7 @@ await map.addLayer({
   id: 'hexagon-example',
   type: 'hexagon',
   data: '/example-data/cities.geojson',
-  radiusMeters: 100000,
+  radius: 100000,
 });
 ```
 
@@ -448,7 +446,7 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `'hexagon'` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`Point`。 |
-| `radiusMeters` | `number` | `50000` | 墨卡托米制外接圆半径。分析城市数据时可从 `1000` 米试起。 |
+| `radius` | `number` | `50000` | 六边形外接圆半径，单位为墨卡托投影米，不是地面距离。 |
 | `weight` | `AccessorValue<number>` | `1` | 原始点权重。 |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 按单元格 `count`、`weightSum` 取色。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
@@ -475,7 +473,8 @@ await map.addLayer({
   id: 'cluster-example',
   type: 'cluster',
   data: '/example-data/cities.geojson',
-  clusterRadiusPixels: 50,
+  radius: 6,
+  clusterRadius: 50,
 });
 ```
 
@@ -486,11 +485,11 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `'cluster'` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`Point`。 |
-| `clusterRadiusPixels` | `number` | `40` | 基于 512 像素瓦片网格。 |
+| `radius` | `AccessorValue<number>` | `5` | 点的绘制半径，单位为 CSS 像素。可读取 `isCluster` 和 `pointCount`。 |
+| `clusterRadius` | `number` | `40` | 聚类距离，按 512 像素瓦片网格计。 |
 | `minPoints` | `number` | `2` | 构成一个簇的最少点数。 |
 | `maxClusterZoom` | `number` | `16` | 聚类的最高级别。继续放大时沿用该级别的聚类结果。 |
-| `radius` | `AccessorValue<number>` | `5` | 点半径，单位为 CSS 像素。可读取 `isCluster` 和 `pointCount`。 |
-| `fill` | `AccessorValue<ColorValue>` | `#3873d9` | 填充颜色，可读取 `isCluster` 和 `pointCount`。 |
+| `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 填充颜色，可读取 `isCluster` 和 `pointCount`。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -594,7 +593,7 @@ await map.addLayer({
   type: 'mvt',
   data: '/tiles/{z}/{x}/{y}.pbf',
   sourceLayer: 'roads',
-  lineStroke: '#45748b',
+  line: { stroke: '#45748b' },
 });
 ```
 
@@ -611,12 +610,9 @@ await map.addLayer({
 | `minTileZoom` | `number` | `0` | 最低瓦片级别。 |
 | `maxTileZoom` | `number` | `20` | 最高瓦片级别。 |
 | `maxCacheSize` | `number` | `64` | 缓存瓦片数。 |
-| `pointRadius` | `AccessorValue<number>` | `3` | 点半径，单位为 CSS 像素。 |
-| `pointFill` | `AccessorValue<ColorValue>` | `#3873d9` | 点颜色。 |
-| `lineStrokeWidth` | `AccessorValue<number>` | `1` | 线宽，单位为 CSS 像素。 |
-| `lineStroke` | `AccessorValue<ColorValue>` | `#667788` | 线色。 |
-| `polygonFill` | `AccessorValue<ColorValue>` | `#6f8faf` | 面填充色。 |
-| `polygonStroke`、`polygonStrokeWidth` | `AccessorValue<ColorValue>`、`AccessorValue<number>` | `#000000`、`0` | 面描边颜色与 CSS 像素宽度。配置宽度后绘制描边。 |
+| `point` | `{ radius?: AccessorValue<number>; fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `radius: 3`、`fill: #1890ff` | 点要素样式，字段语义同 `point` 图层。`radius` 为 CSS 像素半径；配置 `strokeWidth` 后绘制描边，描边以边界为中心线。 |
+| `line` | `{ stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `strokeWidth: 1`、`stroke: #1890ff` | 线要素样式，字段语义同 `line` 图层。`strokeWidth` 为 CSS 像素宽度。 |
+| `polygon` | `{ fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `fill: #1890ff` | 面要素样式，字段语义同 `polygon` 图层。配置 `strokeWidth` 后绘制描边。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -628,7 +624,7 @@ await map.addLayer({
 | `hover` | `FeatureHighlight` | - | 悬停时临时高亮。支持 `fill` / `stroke`，需启用拾取。 |
 | `selection` | `FeatureHighlight` | - | 点击单选要素。支持与 `hover` 相同的颜色字段；已选要素优先应用选中样式。 |
 
-例如，设置 `pointRadius: { field: 'radius', fallback: 3 }` 可用瓦片要素属性设置点符号半径。
+例如，设置 `point: { radius: { field: 'radius', fallback: 3 } }` 可用瓦片要素属性设置点符号半径。
 
 用 `PickInfo.featureId` 更新 MVT 要素状态。ID 由源图层名和原始 ID 组成，缺少稳定 ID 的要素仍可拾取。
 
@@ -948,7 +944,7 @@ await map.addLayer({
 | `data` | `DataInput` | - | 必填。`LineString`。 |
 | `timestamps` | `AccessorValue<number[]>` | `properties.timestamps` | 递增的时间戳数组，每个坐标对应一个值。多条轨迹同步播放时，可减去同一个起始时间转成相对时间。 |
 | `strokeWidth` | `AccessorValue<number>` | `2` | 轨迹线宽，单位为 CSS 像素。 |
-| `stroke` | `AccessorValue<ColorValue>` | `#47a3ff` | 线色。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | 线色。 |
 | `trailDuration` | `number` | 总时长的 20% | 尾迹长度，与时间戳同单位。 |
 | `speed` | `number` | `1` | 每秒推进的时间单位。 |
 | `currentTime` | `number` | 循环播放 | 固定在指定时间，省略时循环播放。 |
@@ -990,7 +986,7 @@ await map.addLayer({
 | `u` | `AccessorValue<number>` | `properties.u` | 东向风速，单位 m/s。 |
 | `v` | `AccessorValue<number>` | `properties.v` | 北向风速，单位 m/s。 |
 | `strokeWidth` | `AccessorValue<number>` | `2` | 粒子宽度，单位为 CSS 像素。 |
-| `stroke` | `AccessorValue<ColorValue>` | `#47a3ff` | 粒子颜色。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | 粒子颜色。 |
 | `speedFactor` | `number` | `10000` | 模拟时间倍率，只改变粒子的运动速度，输入风速仍用 m/s。 |
 | `trailLengthPixels` | `number` | `12` | 粒子尾迹长度，单位为 CSS 像素。 |
 | `particleCount` | `number` | `1200` | 粒子数量。 |

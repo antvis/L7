@@ -20,7 +20,7 @@ await map.addLayer({
   type: 'cluster',
   // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
   data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
-  clusterRadiusPixels: 34,
+  clusterRadius: 34,
   radius: ({ properties }) => (properties.isCluster ? 6 + Math.sqrt(properties.pointCount) : 3),
   fill: ({ properties }) => (properties.isCluster ? '#85e6bd' : '#ffcf7d'),
 

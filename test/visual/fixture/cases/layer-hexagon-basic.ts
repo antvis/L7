@@ -36,7 +36,7 @@ export function createCase() {
         id: 'hexagon',
         type: 'hexagon',
         data: { type: 'FeatureCollection', features },
-        radiusMeters: 90_000,
+        radius: 90_000,
         fill: {
           field: 'count',
           scale: {

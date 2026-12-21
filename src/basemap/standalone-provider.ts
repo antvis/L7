@@ -4,6 +4,12 @@ import { assert } from '../utils/assert';
 import type { CameraProvider } from './camera-provider';
 import type { CartesianBasemap, StandaloneBasemap } from './factory';
 
+export interface CameraLimits {
+  minZoom?: number;
+  maxZoom?: number;
+  maxBounds?: CartesianBasemap['maxBounds'];
+}
+
 export class StandaloneCameraProvider implements CameraProvider {
   private readonly listeners = new Set<(state: CameraState) => void>();
 
@@ -16,8 +22,10 @@ export class StandaloneCameraProvider implements CameraProvider {
     private mode: StandaloneBasemap['type'],
     private readonly wrapLongitude = true,
     private readonly cartesian?: Pick<CartesianBasemap, 'metersPerUnit' | 'maxBounds'>,
+    private readonly limits: CameraLimits = {},
   ) {
     const metersPerUnit = cartesian?.metersPerUnit;
+    assert((limits.minZoom ?? -Infinity) <= (limits.maxZoom ?? Infinity), 'minZoom must not exceed maxZoom');
     assert(
       metersPerUnit === undefined || (metersPerUnit > 0 && Number.isFinite(metersPerUnit) && Number.isFinite(1 / metersPerUnit)),
       'metersPerUnit and its reciprocal must be positive and finite',
@@ -44,6 +52,12 @@ export class StandaloneCameraProvider implements CameraProvider {
     this.updateCamera(patch);
   }
 
+  constrainGestureZoom(zoom: number): number {
+    const { minZoom, maxZoom } = this.limits;
+    const gestureZoom = Math.max(minZoom ?? -10, Math.min(maxZoom ?? 24, zoom));
+    return Math.min(maxZoom ?? Infinity, gestureZoom);
+  }
+
   flyTo(
     { projection, duration = 1800, ...patch }: CameraFlightOptions,
     getSize: () => readonly [number, number, number],
@@ -53,13 +67,7 @@ export class StandaloneCameraProvider implements CameraProvider {
     const from = this.mode === 'globe' ? 'globe' : 'mercator';
     const to = projection ?? from;
     const start = this.state;
-    const target = { ...start, ...patch };
-    const limit = to === 'globe' ? 90 : 85.05112878;
-    target.latitude = Math.max(-limit, Math.min(limit, target.latitude));
-    target.pitch = Math.max(0, Math.min(85, target.pitch));
-    if (!this.wrapLongitude && to === 'mercator') {
-      target.longitude = Math.max(-180, Math.min(180, target.longitude));
-    }
+    const target = this.constrainCamera({ ...start, ...patch }, to === 'globe' ? 'globe' : 'none');
     const startTime = performance.now();
     return new Promise((resolve) => {
       this.finishFlight = resolve;
@@ -71,7 +79,9 @@ export class StandaloneCameraProvider implements CameraProvider {
           this.updateCamera(target);
           return;
         }
-        const { camera, mercatorZoom, mercatorWeight } = flightCamera(start, target, from, to, progress, ...getSize());
+        const { camera, mercatorZoom, mercatorWeight } = flightCamera(
+          start, target, from, to, progress, ...getSize(), !this.limits.maxBounds,
+        );
         this.mode = from === to && to === 'mercator' ? 'none' : 'globe';
         this.morph = mercatorWeight > 0 && this.mode === 'globe' ? { mercatorZoom, mercatorWeight } : undefined;
         this.flightFrame = requestAnimationFrame(frame);
@@ -96,25 +106,28 @@ export class StandaloneCameraProvider implements CameraProvider {
     finish?.(completed);
   }
 
-  private updateCamera(patch: Partial<CameraState>): void {
-    const camera = { ...this.state, ...patch };
-    if (this.mode === 'cartesian') {
-      const bounds = this.cartesian?.maxBounds;
-      if (bounds) {
-        const [[minX, minY], [maxX, maxY]] = bounds;
-        camera.longitude = Math.max(minX, Math.min(maxX, camera.longitude));
-        camera.latitude = Math.max(minY, Math.min(maxY, camera.latitude));
-      }
-    } else {
-      const limit = this.mode === 'globe' ? 90 : 85.05112878;
+  private constrainCamera(camera: CameraState, mode: StandaloneBasemap['type']): CameraState {
+    const { minZoom = -Infinity, maxZoom = Infinity, maxBounds = this.cartesian?.maxBounds } = this.limits;
+    camera.zoom = Math.max(minZoom, Math.min(maxZoom, camera.zoom));
+    if (maxBounds) {
+      const [[minX, minY], [maxX, maxY]] = maxBounds;
+      camera.longitude = Math.max(minX, Math.min(maxX, camera.longitude));
+      camera.latitude = Math.max(minY, Math.min(maxY, camera.latitude));
+    }
+    if (mode !== 'cartesian') {
+      const limit = mode === 'globe' ? 90 : 85.05112878;
       camera.latitude = Math.max(-limit, Math.min(limit, camera.latitude));
     }
-    if (this.mode === 'none' && !this.wrapLongitude) {
+    if (mode === 'none' && !this.wrapLongitude) {
       camera.longitude = Math.max(-180, Math.min(180, camera.longitude));
     }
     camera.pitch = Math.max(0, Math.min(85, camera.pitch));
     if (camera.globeOffset) camera.globeOffset = [...camera.globeOffset];
-    this.state = camera;
+    return camera;
+  }
+
+  private updateCamera(patch: Partial<CameraState>): void {
+    this.state = this.constrainCamera({ ...this.state, ...patch }, this.mode);
     for (const listener of this.listeners) listener(this.getCameraState());
   }
 

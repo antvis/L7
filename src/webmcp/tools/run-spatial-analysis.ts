@@ -1,8 +1,9 @@
+import { analyze } from '../../analysis/analyze';
 import { assert } from '../../utils';
-import type { LayerLookup, WebMCPOptions } from '../types';
+import type { LayerLookup } from '../types';
 import { defineTool, isFiniteNumber, layerIdSchema, number, objectSchema, text } from '../utils';
 
-export function runSpatialAnalysis(getLayer: LayerLookup, runAnalysis: NonNullable<WebMCPOptions['runAnalysis']>) {
+export function runSpatialAnalysis(getLayer: LayerLookup) {
   return defineTool('run_spatial_analysis', 'Buffer an exposed layer (meters) or count its points within an exposed area layer.', {
     type: 'object',
     oneOf: [
@@ -10,13 +11,19 @@ export function runSpatialAnalysis(getLayer: LayerLookup, runAnalysis: NonNullab
       objectSchema({ ...layerIdSchema, operation: { const: 'count_within' }, areaLayerId: text }),
     ],
   }, async (input) => {
-    const { id: layerId } = getLayer(input.layerId);
+    const { id, analysisData } = getLayer(input.layerId);
+    assert(analysisData, `Analysis data is unavailable for layer: ${id}`);
     if (input.operation === 'buffer') {
       const { distanceMeters } = input;
       assert(isFiniteNumber(distanceMeters) && distanceMeters > 0, 'Expected a positive buffer distance in meters');
-      return runAnalysis({ operation: 'buffer', layerId, distanceMeters });
+      return analyze({ type: 'buffer', source: { data: analysisData }, distance: distanceMeters });
     }
     assert(input.operation === 'count_within', 'Unknown spatial analysis operation');
-    return runAnalysis({ operation: 'count_within', layerId, areaLayerId: getLayer(input.areaLayerId).id });
-  });
+    const area = getLayer(input.areaLayerId);
+    assert(area.analysisData, `Analysis data is unavailable for layer: ${area.id}`);
+    const { summary } = await analyze({
+      type: 'filter-within', points: { data: analysisData }, polygons: { data: area.analysisData },
+    });
+    return { summary };
+  }, true);
 }
