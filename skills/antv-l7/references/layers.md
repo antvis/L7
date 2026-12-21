@@ -22,7 +22,7 @@ await map.addLayer({
 ```
 
 - `await map.setData(id, data)` replaces input; `await map.updateLayer(id, patch)` updates options. Patches are shallow, so replace nested values in full. Updates can replace the layer instance; use the returned instance or `getLayer(id)` to read it again. Use `map.removeLayer(id)` to remove it.
-- Set `visible`, `opacity`, `zIndex`, and `minVisibleZoom`/`maxVisibleZoom` as needed. Higher `zIndex` draws above lower; ties follow add order. Visible zoom limits affect the layer, whereas `minTileZoom`/`maxTileZoom` describe source tile availability.
+- Set `visible`, `opacity`, `zIndex`, and `minVisibleZoom`/`maxVisibleZoom` directly on the config as needed. The second argument to `addLayer` is only for custom `Layer` instances. Higher `zIndex` draws above lower; ties follow add order. Visible zoom limits affect the layer, whereas `minTileZoom`/`maxTileZoom` describe source tile availability.
 
 ## Vector layers and labels
 
@@ -42,7 +42,8 @@ const vectorRecipes = {
 } satisfies Record<string, LayerConfig>;
 ```
 
-- Use `line` for known paths and `arc` for great-circle connections.
+- Use `line` for known paths and `arc` for great-circle connections. Set `arcHeight` to lift the arc in proportion to the great-circle distance.
+- Use `iconUrl` for both single icons and sprite atlases. Omit `iconMapping` to use the entire image; for an atlas, provide a non-empty `iconMapping` and use `iconKey` to choose a sprite per feature.
 - Use `elevation: { field: 'heightMeters', fallback: 0 }` and a pitched camera for extruded polygons such as buildings. For flat polygons, `fillPatternUrl` adds a repeating pattern, with a white default `fill` instead of `#1890ff`.
 - A layer matched by several visible masks uses only the one with the lowest `zIndex`; ties go to the first added mask. The `mask` recipe needs the `routes` layer.
 
@@ -91,7 +92,7 @@ Frame image and tile coverage. Add pitch to show relief or columns; column radiu
 
 ## Data-driven styling
 
-Use a constant, `{ value }`, a function `({ properties, index }) => value`, or `{ field, scale?, fallback? }` on an option that supports `AccessorValue`. Colors accept hex or normalized RGBA tuples. Functions are runtime-only; use constants or mappings when saving [JSON configurations](advanced.md#save-a-layer-as-json).
+Use a constant, `{ value }`, a function `({ properties, index }) => value`, or `{ field, scale?, fallback? }` on an option that supports `AccessorValue`. Use a path relative to `feature.properties` for `field`, such as `name` or `stats.count`. Colors accept hex or normalized RGBA tuples. Functions are runtime-only; use constants or mappings when saving [JSON configurations](advanced.md#save-a-layer-as-json).
 
 | Scale | Choose it for |
 | --- | --- |
