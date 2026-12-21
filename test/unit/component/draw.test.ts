@@ -682,7 +682,7 @@ describe.sequential('Draw advanced interactions', () => {
       await drag([-2, 0], [35, 20]);
       await expect.poll(() => draw.evaluate((draw) => draw.get('touch-point')?.geometry.coordinates))
         .not.toEqual(beforeDrag);
-      expect(await map.evaluate((map) => map.getContainer().style.touchAction)).toBe(initialTouchAction);
+      await expect.poll(() => map.evaluate((map) => map.getContainer().style.touchAction)).toBe(initialTouchAction);
 
       await draw.evaluate((draw) => draw.setMode('point', { continueDrawing: false }));
       expect(await map.evaluate((map) => map.getContainer().style.touchAction)).toBe('none');
@@ -693,8 +693,10 @@ describe.sequential('Draw advanced interactions', () => {
       await draw.evaluate((draw) => draw.setMode('line'));
       await tap([0, 0]);
       await tap([2, 0]);
-      await tap([2, 2]);
-      await tap([2, 2]);
+      // 两次 tap 之间不要插入 evaluate 往返，确保在双击窗口内完成收尾。
+      const finish = await pixel([2, 2]);
+      await probe.touchscreen.tap(bounds.x + finish[0], bounds.y + finish[1]);
+      await probe.touchscreen.tap(bounds.x + finish[0], bounds.y + finish[1]);
       await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(3);
       expect(await draw.evaluate((draw) => {
         const feature = draw.getAll().features.at(-1)!;
