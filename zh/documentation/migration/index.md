@@ -14,6 +14,7 @@
 | `layer.on('click', handler)` | 用 `onClick` 和 `onHover` 配置[拾取交互](https://l7.antv.vision/zh/documentation/advanced/picking/index.md)。 |
 | 底图适配类 | 按[底图服务](https://l7.antv.vision/zh/documentation/basemaps/index.md)传入原 SDK 实例或创建实例的工厂。 |
 | `scene.addPopup(...)`、`scene.addControl(...)` | 使用 `map.addComponent`，参见[地图组件](https://l7.antv.vision/zh/documentation/components/index.md)。 |
+| `scene.addMarker(...)`、`marker.setLnglat(...)` | 添加 `type: 'marker'` 组件，用 `map.updateComponent` 更新 `coordinates`。参见 [Marker 配置](https://l7.antv.vision/zh/documentation/components/configuration/index.md#marker)。 |
 
 下面是在 3.0 中创建地图和添加散点的最小写法，`points` 为非空的 GeoJSON 点集合。
 

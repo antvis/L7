@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>组件配置 · L7 3.0 文档</title>
-  <meta name="description" content="用 L7 的 map.addComponent 配置缩放和复位控件、弹窗与比例尺，查找位置、偏移、按钮动作和单位等选项。">
+  <meta name="description" content="用 L7 的 map.addComponent 配置地图控件、弹窗、点位标记和比例尺。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/components/configuration/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/components/configuration/">
@@ -17,13 +17,13 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="组件配置 · L7 3.0 文档">
-  <meta property="og:description" content="用 L7 的 map.addComponent 配置缩放和复位控件、弹窗与比例尺，查找位置、偏移、按钮动作和单位等选项。">
+  <meta property="og:description" content="用 L7 的 map.addComponent 配置地图控件、弹窗、点位标记和比例尺。">
   <meta property="og:url" content="https://l7.antv.vision/zh/documentation/components/configuration/">
   <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
   <meta property="og:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="组件配置 · L7 3.0 文档">
-  <meta name="twitter:description" content="用 L7 的 map.addComponent 配置缩放和复位控件、弹窗与比例尺，查找位置、偏移、按钮动作和单位等选项。">
+  <meta name="twitter:description" content="用 L7 的 map.addComponent 配置地图控件、弹窗、点位标记和比例尺。">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
   <meta name="twitter:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"组件配置","item":"https://l7.antv.vision/zh/documentation/components/configuration/"}]}</script>
@@ -86,10 +86,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
       </div>
       <h1>组件配置</h1>
-      <p class="docs-description">用 L7 的 <code>map.addComponent</code> 配置缩放和复位控件、弹窗与比例尺，查找位置、偏移、按钮动作和单位等选项。</p>
+      <p class="docs-description">用 L7 的 <code>map.addComponent</code> 配置地图控件、弹窗、点位标记和比例尺。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#control">control</a><a href="#popup">popup</a><a href="#scale">scale</a></nav>
+        <nav aria-label="本页内容"><a href="#control">control</a><a href="#popup">popup</a><a href="#marker">marker</a><a href="#scale">scale</a></nav>
       </details>
       <article class="docs-prose"><p>案例沿用<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>map</code>。按用途查找组件见<a href="/zh/documentation/components/">组件总览</a>。</p>
 <h2 id="control"><a class="docs-heading-link" href="#control"><code>control</code></a></h2><p>在地图上方放置缩放、复位或自定义按钮。</p>
@@ -227,6 +227,111 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tbody></table>
 </div><p>弹窗跟随 <code>coordinates</code> 对应的地图位置。关闭按钮会隐藏弹窗，保留它的 ID 和配置。之后可用 <code>await map.updateComponent(&#39;place-popup&#39;, { visible: true })</code> 重新打开。字符串按纯文本显示。需要图片、链接或按钮时，传入组装好的 <code>HTMLElement</code>。点击图层后打开弹窗的例子见<a href="/zh/documentation/advanced/picking/">拾取</a>。</p>
 <p><a href="/zh/examples/popup-landmark/">打开示例</a>。</p>
+<h2 id="marker"><a class="docs-heading-link" href="#marker"><code>marker</code></a></h2><p>在地图坐标上放置默认图钉或自定义 DOM。Marker 适合上车点等少量可交互点位；批量点用 <code>icon</code> 或 <code>point</code> 图层，详情用 <code>popup</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'pickup'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'marker'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#005CC5">4.9</span><span style="color:#24292E">, </span><span style="color:#005CC5">52.37</span><span style="color:#24292E">], draggable: </span><span style="color:#005CC5">true</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  icon: </span><span style="color:#032F62">'car'</span><span style="color:#24292E">, color: </span><span style="color:#032F62">'#157a50'</span><span style="color:#24292E">, size: </span><span style="color:#005CC5">32</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  onDragEnd</span><span style="color:#24292E">({ </span><span style="color:#E36209">coordinates</span><span style="color:#24292E">, </span><span style="color:#E36209">cancelled</span><span style="color:#24292E"> }) {</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (</span><span style="color:#D73A49">!</span><span style="color:#24292E">cancelled) console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(coordinates);</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><strong>配置</strong> · <code>MarkerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>用法和说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>必填，同一地图内组件 ID 唯一。</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>&#39;marker&#39;</code></td>
+<td>-</td>
+<td>必填，选择点位标记。</td>
+</tr>
+<tr>
+<td><code>coordinates</code></td>
+<td><code>[number, number]</code></td>
+<td>-</td>
+<td>必填。经纬度视图用当前底图基准的 <code>[经度, 纬度]</code>，笛卡尔视图用 <code>[x, y]</code>。</td>
+</tr>
+<tr>
+<td><code>element</code></td>
+<td><code>HTMLElement</code></td>
+<td>默认图钉</td>
+<td>自定义可交互内容时可用原生按钮或链接。</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td><code>MarkerIcon</code></td>
+<td><code>&#39;pin&#39;</code></td>
+<td>图钉内的符号：<code>pin</code>（圆点）、<code>flag</code>（旗帜）、<code>car</code>（汽车）、<code>parking</code>（字母 P）、<code>restaurant</code>（刀叉）。</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td><code>string</code></td>
+<td><code>&#39;#1764d5&#39;</code></td>
+<td>内置图钉的 CSS 底色，图钉内的符号保持白色。</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>number</code></td>
+<td><code>24</code></td>
+<td>内置图钉的宽度，单位为 CSS 像素，高度等比缩放。</td>
+</tr>
+<tr>
+<td><code>anchor</code></td>
+<td><code>MarkerAnchor</code></td>
+<td><code>&#39;bottom&#39;</code></td>
+<td>对准坐标的位置：<code>center</code>、<code>top</code>、<code>bottom</code>、<code>left</code>、<code>right</code>、<code>top-left</code>、<code>top-right</code>、<code>bottom-left</code>、<code>bottom-right</code>。</td>
+</tr>
+<tr>
+<td><code>offsetX</code> / <code>offsetY</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>偏移量，单位为 CSS 像素；向右 / 向下为正。</td>
+</tr>
+<tr>
+<td><code>visible</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Globe 背面的标记会自动隐藏，不改变此配置。</td>
+</tr>
+<tr>
+<td><code>draggable</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>独立视图（含 Globe）支持鼠标和触屏拖拽；外置底图的手势处理因适配器而异。</td>
+</tr>
+<tr>
+<td><code>onClick</code></td>
+<td><code>(event: MarkerClickEvent) =&gt; void</code></td>
+<td>-</td>
+<td>点击标记时触发，拖拽后不额外触发。</td>
+</tr>
+<tr>
+<td><code>onDragStart</code> / <code>onDrag</code></td>
+<td><code>(event: MarkerDragEvent) =&gt; void</code></td>
+<td>-</td>
+<td>分别在越过拖拽阈值和拖拽期间坐标变化时触发。</td>
+</tr>
+<tr>
+<td><code>onDragEnd</code></td>
+<td><code>(event: MarkerDragEndEvent) =&gt; void</code></td>
+<td>-</td>
+<td>拖拽完成或浏览器取消手势时触发一次。</td>
+</tr>
+</tbody></table>
+</div><p>传入 <code>element</code> 会替换整个默认图钉，<code>icon</code>、<code>color</code>、<code>size</code> 不影响自定义 DOM。</p>
+<p>回调提供 <code>coordinates</code> 和 <code>originalEvent</code>。坐标随拖拽自动更新。拖出球面松手时保留最后一个有效坐标；浏览器取消手势时恢复起点，<code>onDragEnd</code> 返回 <code>cancelled: true</code>。可用 <code>map.updateComponent</code> 主动移动标记，或在 <code>onClick</code> 中更新独立的 Popup。Marker 是 DOM 叠加层，不包含在 <code>map.exportImage()</code> 中。</p>
+<p><a href="/zh/examples/marker-pickup/">拖动上车点</a> · <a href="/zh/examples/marker-globe/">地球上的城市标记</a></p>
 <h2 id="scale"><a class="docs-heading-link" href="#scale"><code>scale</code></a></h2><p>显示当前视角下一段屏幕长度代表的实际距离。</p>
 <p><strong>最简案例</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'distance'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'scale'</span><span style="color:#24292E">, unit: </span><span style="color:#032F62">'metric'</span><span style="color:#24292E"> });</span></span></code></pre></div><p><strong>配置</strong> · <code>ScaleConfig</code></p>
@@ -295,7 +400,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
       <textarea id="docs-markdown" hidden># 组件配置
 
-用 L7 的 `map.addComponent` 配置缩放和复位控件、弹窗与比例尺，查找位置、偏移、按钮动作和单位等选项。
+用 L7 的 `map.addComponent` 配置地图控件、弹窗、点位标记和比例尺。
 
 案例沿用[快速开始](/documentation/quickstart/)中的 `map`。按用途查找组件见[组件总览](/documentation/components/)。
 
@@ -366,6 +471,45 @@ await map.addComponent({
 
 [打开示例](/examples/popup-landmark/)。
 
+## `marker`
+
+在地图坐标上放置默认图钉或自定义 DOM。Marker 适合上车点等少量可交互点位；批量点用 `icon` 或 `point` 图层，详情用 `popup`。
+
+```typescript
+await map.addComponent({
+  id: &#39;pickup&#39;, type: &#39;marker&#39;, coordinates: [4.9, 52.37], draggable: true,
+  icon: &#39;car&#39;, color: &#39;#157a50&#39;, size: 32,
+  onDragEnd({ coordinates, cancelled }) {
+    if (!cancelled) console.log(coordinates);
+  },
+});
+```
+
+**配置** · `MarkerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内组件 ID 唯一。 |
+| `type` | `&#39;marker&#39;` | - | 必填，选择点位标记。 |
+| `coordinates` | `[number, number]` | - | 必填。经纬度视图用当前底图基准的 `[经度, 纬度]`，笛卡尔视图用 `[x, y]`。 |
+| `element` | `HTMLElement` | 默认图钉 | 自定义可交互内容时可用原生按钮或链接。 |
+| `icon` | `MarkerIcon` | `&#39;pin&#39;` | 图钉内的符号：`pin`（圆点）、`flag`（旗帜）、`car`（汽车）、`parking`（字母 P）、`restaurant`（刀叉）。 |
+| `color` | `string` | `&#39;#1764d5&#39;` | 内置图钉的 CSS 底色，图钉内的符号保持白色。 |
+| `size` | `number` | `24` | 内置图钉的宽度，单位为 CSS 像素，高度等比缩放。 |
+| `anchor` | `MarkerAnchor` | `&#39;bottom&#39;` | 对准坐标的位置：`center`、`top`、`bottom`、`left`、`right`、`top-left`、`top-right`、`bottom-left`、`bottom-right`。 |
+| `offsetX` / `offsetY` | `number` | `0` | 偏移量，单位为 CSS 像素；向右 / 向下为正。 |
+| `visible` | `boolean` | `true` | Globe 背面的标记会自动隐藏，不改变此配置。 |
+| `draggable` | `boolean` | `false` | 独立视图（含 Globe）支持鼠标和触屏拖拽；外置底图的手势处理因适配器而异。 |
+| `onClick` | `(event: MarkerClickEvent) =&gt; void` | - | 点击标记时触发，拖拽后不额外触发。 |
+| `onDragStart` / `onDrag` | `(event: MarkerDragEvent) =&gt; void` | - | 分别在越过拖拽阈值和拖拽期间坐标变化时触发。 |
+| `onDragEnd` | `(event: MarkerDragEndEvent) =&gt; void` | - | 拖拽完成或浏览器取消手势时触发一次。 |
+
+传入 `element` 会替换整个默认图钉，`icon`、`color`、`size` 不影响自定义 DOM。
+
+回调提供 `coordinates` 和 `originalEvent`。坐标随拖拽自动更新。拖出球面松手时保留最后一个有效坐标；浏览器取消手势时恢复起点，`onDragEnd` 返回 `cancelled: true`。可用 `map.updateComponent` 主动移动标记，或在 `onClick` 中更新独立的 Popup。Marker 是 DOM 叠加层，不包含在 `map.exportImage()` 中。
+
+[拖动上车点](/examples/marker-pickup/) · [地球上的城市标记](/examples/marker-globe/)
+
 ## `scale`
 
 显示当前视角下一段屏幕长度代表的实际距离。
@@ -396,7 +540,7 @@ await map.addComponent({ id: &#39;distance&#39;, type: &#39;scale&#39;, unit: &#
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#control">control</a><a href="#popup">popup</a><a href="#scale">scale</a>
+        <a href="#control">control</a><a href="#popup">popup</a><a href="#marker">marker</a><a href="#scale">scale</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>

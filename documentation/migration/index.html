@@ -130,6 +130,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>scene.addPopup(...)</code>, <code>scene.addControl(...)</code></td>
 <td>Use <code>map.addComponent</code>. See <a href="/documentation/components/">map components</a>.</td>
 </tr>
+<tr>
+<td><code>scene.addMarker(...)</code>, <code>marker.setLnglat(...)</code></td>
+<td>Add a <code>type: &#39;marker&#39;</code> component and update <code>coordinates</code> with <code>map.updateComponent</code>. See <a href="/documentation/components/configuration/#marker">Marker configuration</a>.</td>
+</tr>
 </tbody></table>
 </div><p>Here is the minimal 3.0 version of creating a map and adding points. <code>points</code> is a nonempty GeoJSON point collection.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
@@ -156,6 +160,7 @@ L7 3.0 uses `Map` to manage the camera, layers, and components. Start by migrati
 | `layer.on(&#39;click&#39;, handler)` | Use `onClick` and `onHover` for [picking](/documentation/advanced/picking/). |
 | Basemap adapter classes | Pass the SDK instance or a factory as shown in [basemap providers](/documentation/basemaps/). |
 | `scene.addPopup(...)`, `scene.addControl(...)` | Use `map.addComponent`. See [map components](/documentation/components/). |
+| `scene.addMarker(...)`, `marker.setLnglat(...)` | Add a `type: &#39;marker&#39;` component and update `coordinates` with `map.updateComponent`. See [Marker configuration](/documentation/components/configuration/#marker). |
 
 Here is the minimal 3.0 version of creating a map and adding points. `points` is a nonempty GeoJSON point collection.
 

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>Component configuration · L7 3.0 Docs</title>
-  <meta name="description" content="Configure zoom and reset controls, popups, and scale bars in L7 with map.addComponent. Look up positions, offsets, button actions, and units.">
+  <meta name="description" content="Configure controls, popups, markers, and scale bars in L7 with map.addComponent.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/documentation/components/configuration/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/components/configuration/">
@@ -17,13 +17,13 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Component configuration · L7 3.0 Docs">
-  <meta property="og:description" content="Configure zoom and reset controls, popups, and scale bars in L7 with map.addComponent. Look up positions, offsets, button actions, and units.">
+  <meta property="og:description" content="Configure controls, popups, markers, and scale bars in L7 with map.addComponent.">
   <meta property="og:url" content="https://l7.antv.vision/documentation/components/configuration/">
   <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
   <meta property="og:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Component configuration · L7 3.0 Docs">
-  <meta name="twitter:description" content="Configure zoom and reset controls, popups, and scale bars in L7 with map.addComponent. Look up positions, offsets, button actions, and units.">
+  <meta name="twitter:description" content="Configure controls, popups, markers, and scale bars in L7 with map.addComponent.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
   <meta name="twitter:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"Component configuration","item":"https://l7.antv.vision/documentation/components/configuration/"}]}</script>
@@ -86,10 +86,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
       </div>
       <h1>Component configuration</h1>
-      <p class="docs-description">Configure zoom and reset controls, popups, and scale bars in L7 with <code>map.addComponent</code>. Look up positions, offsets, button actions, and units.</p>
+      <p class="docs-description">Configure controls, popups, markers, and scale bars in L7 with <code>map.addComponent</code>.</p>
       <details class="docs-inline-toc">
         <summary>On this page</summary>
-        <nav aria-label="On this page"><a href="#control">control</a><a href="#popup">popup</a><a href="#scale">scale</a></nav>
+        <nav aria-label="On this page"><a href="#control">control</a><a href="#popup">popup</a><a href="#marker">marker</a><a href="#scale">scale</a></nav>
       </details>
       <article class="docs-prose"><p>The examples use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>. See the <a href="/documentation/components/">component overview</a> to choose a component.</p>
 <h2 id="control"><a class="docs-heading-link" href="#control"><code>control</code></a></h2><p>Place zoom, reset, and custom buttons above the map.</p>
@@ -227,6 +227,111 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tbody></table>
 </div><p>The popup follows its map <code>coordinates</code>. The close button hides it and keeps its ID and configuration. Show it again with <code>await map.updateComponent(&#39;place-popup&#39;, { visible: true })</code>. Strings display as plain text. Pass an <code>HTMLElement</code> for images, links, or buttons. See <a href="/documentation/advanced/picking/">picking</a> to open a popup on layer clicks.</p>
 <p><a href="/examples/popup-landmark/">Open the example</a>.</p>
+<h2 id="marker"><a class="docs-heading-link" href="#marker"><code>marker</code></a></h2><p>Place a pin or custom DOM at a map coordinate. Use Marker for a few interactive locations, such as a pickup point. Use an <code>icon</code> or <code>point</code> layer for many features and a <code>popup</code> for details.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'pickup'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'marker'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#005CC5">4.9</span><span style="color:#24292E">, </span><span style="color:#005CC5">52.37</span><span style="color:#24292E">], draggable: </span><span style="color:#005CC5">true</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  icon: </span><span style="color:#032F62">'car'</span><span style="color:#24292E">, color: </span><span style="color:#032F62">'#157a50'</span><span style="color:#24292E">, size: </span><span style="color:#005CC5">32</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">  onDragEnd</span><span style="color:#24292E">({ </span><span style="color:#E36209">coordinates</span><span style="color:#24292E">, </span><span style="color:#E36209">cancelled</span><span style="color:#24292E"> }) {</span></span>
+<span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (</span><span style="color:#D73A49">!</span><span style="color:#24292E">cancelled) console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(coordinates);</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><strong>Configuration</strong> · <code>MarkerConfig</code></p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Usage and notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>-</td>
+<td>Required and unique among components on the map.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>&#39;marker&#39;</code></td>
+<td>-</td>
+<td>Required. Selects a marker.</td>
+</tr>
+<tr>
+<td><code>coordinates</code></td>
+<td><code>[number, number]</code></td>
+<td>-</td>
+<td>Required. Use <code>[longitude, latitude]</code> in the current map datum, or <code>[x, y]</code> in a Cartesian view.</td>
+</tr>
+<tr>
+<td><code>element</code></td>
+<td><code>HTMLElement</code></td>
+<td>Built-in pin</td>
+<td>Use a native button or link for custom interactive content.</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td><code>MarkerIcon</code></td>
+<td><code>&#39;pin&#39;</code></td>
+<td>Symbol inside the pin: <code>pin</code> (dot), <code>flag</code>, <code>car</code>, <code>parking</code> (P), or <code>restaurant</code> (cutlery).</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td><code>string</code></td>
+<td><code>&#39;#1764d5&#39;</code></td>
+<td>CSS color of the built-in pin. The symbol stays white.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>number</code></td>
+<td><code>24</code></td>
+<td>Built-in pin width in CSS pixels. Height scales proportionally.</td>
+</tr>
+<tr>
+<td><code>anchor</code></td>
+<td><code>MarkerAnchor</code></td>
+<td><code>&#39;bottom&#39;</code></td>
+<td>The part of the marker aligned with the coordinate: <code>center</code>, <code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>, <code>top-left</code>, <code>top-right</code>, <code>bottom-left</code>, or <code>bottom-right</code>.</td>
+</tr>
+<tr>
+<td><code>offsetX</code> / <code>offsetY</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>Offset in CSS pixels; positive values move right / down.</td>
+</tr>
+<tr>
+<td><code>visible</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Globe markers behind the surface are hidden without changing this option.</td>
+</tr>
+<tr>
+<td><code>draggable</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Mouse or touch drag in standalone views, including Globe. External basemaps may handle gestures differently.</td>
+</tr>
+<tr>
+<td><code>onClick</code></td>
+<td><code>(event: MarkerClickEvent) =&gt; void</code></td>
+<td>-</td>
+<td>Fires on click, not after a drag.</td>
+</tr>
+<tr>
+<td><code>onDragStart</code> / <code>onDrag</code></td>
+<td><code>(event: MarkerDragEvent) =&gt; void</code></td>
+<td>-</td>
+<td>Fires when the pointer crosses the drag threshold / when the coordinate changes during a drag.</td>
+</tr>
+<tr>
+<td><code>onDragEnd</code></td>
+<td><code>(event: MarkerDragEndEvent) =&gt; void</code></td>
+<td>-</td>
+<td>Fires once when a drag finishes or the browser cancels the pointer gesture.</td>
+</tr>
+</tbody></table>
+</div><p><code>element</code> replaces the built-in pin entirely; <code>icon</code>, <code>color</code>, and <code>size</code> do not affect custom DOM.</p>
+<p>Callbacks receive <code>coordinates</code> and <code>originalEvent</code>. The component updates its coordinates while dragging. Releasing outside the globe keeps the last valid coordinate. If the browser cancels the gesture, the marker returns to its starting coordinate and <code>onDragEnd</code> reports <code>cancelled: true</code>. Use <code>map.updateComponent</code> to move the marker in code or <code>onClick</code> to update a separate Popup. Markers are DOM overlays and are not included in <code>map.exportImage()</code>.</p>
+<p><a href="/examples/marker-pickup/">Draggable pickup point</a> · <a href="/examples/marker-globe/">Globe markers</a></p>
 <h2 id="scale"><a class="docs-heading-link" href="#scale"><code>scale</code></a></h2><p>Show the distance represented by a segment at the current camera position.</p>
 <p><strong>Minimal example</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'distance'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'scale'</span><span style="color:#24292E">, unit: </span><span style="color:#032F62">'metric'</span><span style="color:#24292E"> });</span></span></code></pre></div><p><strong>Configuration</strong> · <code>ScaleConfig</code></p>
@@ -295,7 +400,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
       <textarea id="docs-markdown" hidden># Component configuration
 
-Configure zoom and reset controls, popups, and scale bars in L7 with `map.addComponent`. Look up positions, offsets, button actions, and units.
+Configure controls, popups, markers, and scale bars in L7 with `map.addComponent`.
 
 The examples use `map` from the [quick start](/documentation/quickstart/). See the [component overview](/documentation/components/) to choose a component.
 
@@ -366,6 +471,45 @@ The popup follows its map `coordinates`. The close button hides it and keeps its
 
 [Open the example](/examples/popup-landmark/).
 
+## `marker`
+
+Place a pin or custom DOM at a map coordinate. Use Marker for a few interactive locations, such as a pickup point. Use an `icon` or `point` layer for many features and a `popup` for details.
+
+```typescript
+await map.addComponent({
+  id: &#39;pickup&#39;, type: &#39;marker&#39;, coordinates: [4.9, 52.37], draggable: true,
+  icon: &#39;car&#39;, color: &#39;#157a50&#39;, size: 32,
+  onDragEnd({ coordinates, cancelled }) {
+    if (!cancelled) console.log(coordinates);
+  },
+});
+```
+
+**Configuration** · `MarkerConfig`
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `id` | `string` | - | Required and unique among components on the map. |
+| `type` | `&#39;marker&#39;` | - | Required. Selects a marker. |
+| `coordinates` | `[number, number]` | - | Required. Use `[longitude, latitude]` in the current map datum, or `[x, y]` in a Cartesian view. |
+| `element` | `HTMLElement` | Built-in pin | Use a native button or link for custom interactive content. |
+| `icon` | `MarkerIcon` | `&#39;pin&#39;` | Symbol inside the pin: `pin` (dot), `flag`, `car`, `parking` (P), or `restaurant` (cutlery). |
+| `color` | `string` | `&#39;#1764d5&#39;` | CSS color of the built-in pin. The symbol stays white. |
+| `size` | `number` | `24` | Built-in pin width in CSS pixels. Height scales proportionally. |
+| `anchor` | `MarkerAnchor` | `&#39;bottom&#39;` | The part of the marker aligned with the coordinate: `center`, `top`, `bottom`, `left`, `right`, `top-left`, `top-right`, `bottom-left`, or `bottom-right`. |
+| `offsetX` / `offsetY` | `number` | `0` | Offset in CSS pixels; positive values move right / down. |
+| `visible` | `boolean` | `true` | Globe markers behind the surface are hidden without changing this option. |
+| `draggable` | `boolean` | `false` | Mouse or touch drag in standalone views, including Globe. External basemaps may handle gestures differently. |
+| `onClick` | `(event: MarkerClickEvent) =&gt; void` | - | Fires on click, not after a drag. |
+| `onDragStart` / `onDrag` | `(event: MarkerDragEvent) =&gt; void` | - | Fires when the pointer crosses the drag threshold / when the coordinate changes during a drag. |
+| `onDragEnd` | `(event: MarkerDragEndEvent) =&gt; void` | - | Fires once when a drag finishes or the browser cancels the pointer gesture. |
+
+`element` replaces the built-in pin entirely; `icon`, `color`, and `size` do not affect custom DOM.
+
+Callbacks receive `coordinates` and `originalEvent`. The component updates its coordinates while dragging. Releasing outside the globe keeps the last valid coordinate. If the browser cancels the gesture, the marker returns to its starting coordinate and `onDragEnd` reports `cancelled: true`. Use `map.updateComponent` to move the marker in code or `onClick` to update a separate Popup. Markers are DOM overlays and are not included in `map.exportImage()`.
+
+[Draggable pickup point](/examples/marker-pickup/) · [Globe markers](/examples/marker-globe/)
+
 ## `scale`
 
 Show the distance represented by a segment at the current camera position.
@@ -396,7 +540,7 @@ The scale bar updates with the camera. In a [Cartesian view](/documentation/base
     <aside class="docs-toc">
       <nav aria-label="On this page">
         <p><span aria-hidden="true">≡</span> On this page</p>
-        <a href="#control">control</a><a href="#popup">popup</a><a href="#scale">scale</a>
+        <a href="#control">control</a><a href="#popup">popup</a><a href="#marker">marker</a><a href="#scale">scale</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
     </aside>

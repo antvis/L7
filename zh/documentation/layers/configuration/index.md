@@ -233,8 +233,8 @@ await map.addLayer({
 | `iconUrl` | `string` | - | 必填，单图标或雪碧图 URL。 |
 | `iconMapping` | `Record<string, IconMapping>` | - | 省略时使用整张图片。使用雪碧图时提供非空映射，每项含 `x`、`y`、`width`、`height`，可选 `anchorX`、`anchorY`，单位为像素。 |
 | `iconKey` | `AccessorValue<string>` | 图集中的第一个映射键 | 选择映射键。 |
-| `height` | `AccessorValue<number>` | `16` | 图标显示高度，单位为 CSS 像素。 |
-| `tint` | `AccessorValue<ColorValue>` | `#ffffff` | 乘色。 |
+| `height` | `AccessorValue<number>` | `16` | 图标显示高度，单位为 CSS 像素；宽度按原图比例缩放。 |
+| `tint` | `AccessorValue<ColorValue>` | `#ffffff` | 与原图颜色相乘；白色保留原图颜色。 |
 | `anchor` | `AccessorValue<[number, number]>` | 图集锚点或图片中心 | 归一化 `[x, y]` 锚点，从左上角 `[0, 0]` 到右下角 `[1, 1]`。 |
 | `offset` | `AccessorValue<[number, number]>` | `[0, 0]` | `[x, y]` 偏移量，单位为 CSS 像素，向右和向下为正。 |
 | `rotation` | `AccessorValue<number>` | `0` | 围绕锚点顺时针旋转的角度，单位为度。 |
@@ -898,7 +898,7 @@ await map.addLayer({
 | `type` | `'point-cloud'` | - | 必填。选择此图层类型。 |
 | `data` | `PointCloudData \| string` | - | 必填。PLY、LAS、LAZ URL 或 `PointCloudData`。内存 `positions` 是东、北、上三轴米制坐标，`colors` 是可选的逐点 RGB 或 RGBA 字节。 |
 | `coordinates` | `[number, number] \| [number, number, number]` | - | 必填。局部原点对应的地图位置 `[经度, 纬度, 高度?]`。从文件 URL 加载时，原点的 XY 取文件包围盒中心，Z 取最低值。直接传入内存点云时不重新计算原点。 |
-| `pointDiameter` | `number` | `2` | 点直径，单位为 CSS 像素。 |
+| `radius` | `number` | `1` | 点半径，单位为 CSS 像素；显示直径为半径的两倍。 |
 | `fill` | `ColorValue` | `#61dafb` | 无逐点颜色时使用。 |
 | `lod` | `boolean` | `false` | 随视距减少绘制点数。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
@@ -945,7 +945,7 @@ await map.addLayer({
 | `timestamps` | `AccessorValue<number[]>` | `properties.timestamps` | 递增的时间戳数组，每个坐标对应一个值。多条轨迹同步播放时，可减去同一个起始时间转成相对时间。 |
 | `strokeWidth` | `AccessorValue<number>` | `2` | 轨迹线宽，单位为 CSS 像素。 |
 | `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | 线色。 |
-| `trailDuration` | `number` | 总时长的 20% | 尾迹长度，与时间戳同单位。 |
+| `trailDuration` | `number` | 总时长的 20% | 尾迹覆盖的时间，与 `timestamps` 同单位。 |
 | `speed` | `number` | `1` | 每秒推进的时间单位。 |
 | `currentTime` | `number` | 循环播放 | 固定在指定时间，省略时循环播放。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |

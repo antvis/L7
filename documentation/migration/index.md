@@ -14,6 +14,7 @@ L7 3.0 uses `Map` to manage the camera, layers, and components. Start by migrati
 | `layer.on('click', handler)` | Use `onClick` and `onHover` for [picking](https://l7.antv.vision/documentation/advanced/picking/index.md). |
 | Basemap adapter classes | Pass the SDK instance or a factory as shown in [basemap providers](https://l7.antv.vision/documentation/basemaps/index.md). |
 | `scene.addPopup(...)`, `scene.addControl(...)` | Use `map.addComponent`. See [map components](https://l7.antv.vision/documentation/components/index.md). |
+| `scene.addMarker(...)`, `marker.setLnglat(...)` | Add a `type: 'marker'` component and update `coordinates` with `map.updateComponent`. See [Marker configuration](https://l7.antv.vision/documentation/components/configuration/index.md#marker). |
 
 Here is the minimal 3.0 version of creating a map and adding points. `points` is a nonempty GeoJSON point collection.
 

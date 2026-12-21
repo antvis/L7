@@ -8,6 +8,7 @@ Components are DOM elements above the map. Use them for controls and information
 | --- | --- | --- |
 | [`control`](https://l7.antv.vision/documentation/components/configuration/index.md#control) | Zoom, reset, or custom buttons | Put common actions directly on the map |
 | [`popup`](https://l7.antv.vision/documentation/components/configuration/index.md#popup) | Text or DOM content anchored at a map coordinate | Show landmark information or details about a selected feature |
+| [`marker`](https://l7.antv.vision/documentation/components/configuration/index.md#marker) | A pin or custom DOM anchored at a map coordinate | Show or drag a few key locations; use a point or icon layer for many features |
 | [`scale`](https://l7.antv.vision/documentation/components/configuration/index.md#scale) | The ground distance represented on screen | Help readers estimate distances |
 
 ## Work with components

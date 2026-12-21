@@ -1,6 +1,6 @@
 # 组件配置
 
-用 L7 的 `map.addComponent` 配置缩放和复位控件、弹窗与比例尺，查找位置、偏移、按钮动作和单位等选项。
+用 L7 的 `map.addComponent` 配置地图控件、弹窗、点位标记和比例尺。
 
 案例沿用[快速开始](https://l7.antv.vision/zh/documentation/quickstart/index.md)中的 `map`。按用途查找组件见[组件总览](https://l7.antv.vision/zh/documentation/components/index.md)。
 
@@ -70,6 +70,45 @@ await map.addComponent({
 弹窗跟随 `coordinates` 对应的地图位置。关闭按钮会隐藏弹窗，保留它的 ID 和配置。之后可用 `await map.updateComponent('place-popup', { visible: true })` 重新打开。字符串按纯文本显示。需要图片、链接或按钮时，传入组装好的 `HTMLElement`。点击图层后打开弹窗的例子见[拾取](https://l7.antv.vision/zh/documentation/advanced/picking/index.md)。
 
 [打开示例](https://l7.antv.vision/zh/examples/popup-landmark/)。
+
+## `marker`
+
+在地图坐标上放置默认图钉或自定义 DOM。Marker 适合上车点等少量可交互点位；批量点用 `icon` 或 `point` 图层，详情用 `popup`。
+
+```typescript
+await map.addComponent({
+  id: 'pickup', type: 'marker', coordinates: [4.9, 52.37], draggable: true,
+  icon: 'car', color: '#157a50', size: 32,
+  onDragEnd({ coordinates, cancelled }) {
+    if (!cancelled) console.log(coordinates);
+  },
+});
+```
+
+**配置** · `MarkerConfig`
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 必填，同一地图内组件 ID 唯一。 |
+| `type` | `'marker'` | - | 必填，选择点位标记。 |
+| `coordinates` | `[number, number]` | - | 必填。经纬度视图用当前底图基准的 `[经度, 纬度]`，笛卡尔视图用 `[x, y]`。 |
+| `element` | `HTMLElement` | 默认图钉 | 自定义可交互内容时可用原生按钮或链接。 |
+| `icon` | `MarkerIcon` | `'pin'` | 图钉内的符号：`pin`（圆点）、`flag`（旗帜）、`car`（汽车）、`parking`（字母 P）、`restaurant`（刀叉）。 |
+| `color` | `string` | `'#1764d5'` | 内置图钉的 CSS 底色，图钉内的符号保持白色。 |
+| `size` | `number` | `24` | 内置图钉的宽度，单位为 CSS 像素，高度等比缩放。 |
+| `anchor` | `MarkerAnchor` | `'bottom'` | 对准坐标的位置：`center`、`top`、`bottom`、`left`、`right`、`top-left`、`top-right`、`bottom-left`、`bottom-right`。 |
+| `offsetX` / `offsetY` | `number` | `0` | 偏移量，单位为 CSS 像素；向右 / 向下为正。 |
+| `visible` | `boolean` | `true` | Globe 背面的标记会自动隐藏，不改变此配置。 |
+| `draggable` | `boolean` | `false` | 独立视图（含 Globe）支持鼠标和触屏拖拽；外置底图的手势处理因适配器而异。 |
+| `onClick` | `(event: MarkerClickEvent) => void` | - | 点击标记时触发，拖拽后不额外触发。 |
+| `onDragStart` / `onDrag` | `(event: MarkerDragEvent) => void` | - | 分别在越过拖拽阈值和拖拽期间坐标变化时触发。 |
+| `onDragEnd` | `(event: MarkerDragEndEvent) => void` | - | 拖拽完成或浏览器取消手势时触发一次。 |
+
+传入 `element` 会替换整个默认图钉，`icon`、`color`、`size` 不影响自定义 DOM。
+
+回调提供 `coordinates` 和 `originalEvent`。坐标随拖拽自动更新。拖出球面松手时保留最后一个有效坐标；浏览器取消手势时恢复起点，`onDragEnd` 返回 `cancelled: true`。可用 `map.updateComponent` 主动移动标记，或在 `onClick` 中更新独立的 Popup。Marker 是 DOM 叠加层，不包含在 `map.exportImage()` 中。
+
+[拖动上车点](https://l7.antv.vision/zh/examples/marker-pickup/) · [地球上的城市标记](https://l7.antv.vision/zh/examples/marker-globe/)
 
 ## `scale`
 

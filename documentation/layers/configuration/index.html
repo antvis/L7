@@ -773,13 +773,13 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>height</code></td>
 <td><code>AccessorValue&lt;number&gt;</code></td>
 <td><code>16</code></td>
-<td>Icon height in CSS pixels.</td>
+<td>Icon height in CSS pixels. Width scales to preserve the aspect ratio.</td>
 </tr>
 <tr>
 <td><code>tint</code></td>
 <td><code>AccessorValue&lt;ColorValue&gt;</code></td>
 <td><code>#ffffff</code></td>
-<td>Multiplicative tint.</td>
+<td>Multiplies the original image colors. White leaves them unchanged.</td>
 </tr>
 <tr>
 <td><code>anchor</code></td>
@@ -2474,10 +2474,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Required. Map position of the local origin as <code>[longitude, latitude, altitude?]</code>. For a file URL, the origin uses the bounding box center for XY and the lowest Z. L7 does not recalculate the origin for in-memory points.</td>
 </tr>
 <tr>
-<td><code>pointDiameter</code></td>
+<td><code>radius</code></td>
 <td><code>number</code></td>
-<td><code>2</code></td>
-<td>Point diameter in CSS pixels.</td>
+<td><code>1</code></td>
+<td>Point radius in CSS pixels. The displayed diameter is twice the radius.</td>
 </tr>
 <tr>
 <td><code>fill</code></td>
@@ -2606,7 +2606,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>trailDuration</code></td>
 <td><code>number</code></td>
 <td>20% of total duration</td>
-<td>Trail duration in timestamp units.</td>
+<td>Time covered by the trail, in the same units as <code>timestamps</code>.</td>
 </tr>
 <tr>
 <td><code>speed</code></td>
@@ -3020,8 +3020,8 @@ await map.addLayer({
 | `iconUrl` | `string` | - | Required URL of a single icon or sprite atlas. |
 | `iconMapping` | `Record&lt;string, IconMapping&gt;` | - | Omit to use the whole image as one icon. For an atlas, provide a non-empty mapping with pixel values `x`, `y`, `width`, `height`, and optional `anchorX` and `anchorY`. |
 | `iconKey` | `AccessorValue&lt;string&gt;` | First mapping key | Selects a mapping key. |
-| `height` | `AccessorValue&lt;number&gt;` | `16` | Icon height in CSS pixels. |
-| `tint` | `AccessorValue&lt;ColorValue&gt;` | `#ffffff` | Multiplicative tint. |
+| `height` | `AccessorValue&lt;number&gt;` | `16` | Icon height in CSS pixels. Width scales to preserve the aspect ratio. |
+| `tint` | `AccessorValue&lt;ColorValue&gt;` | `#ffffff` | Multiplies the original image colors. White leaves them unchanged. |
 | `anchor` | `AccessorValue&lt;[number, number]&gt;` | Atlas anchor or image center | Normalized `[x, y]` anchor from `[0, 0]` at the top left to `[1, 1]` at the bottom right. |
 | `offset` | `AccessorValue&lt;[number, number]&gt;` | `[0, 0]` | `[x, y]` offset in CSS pixels. Positive values move right and down. |
 | `rotation` | `AccessorValue&lt;number&gt;` | `0` | Clockwise rotation in degrees about the anchor. |
@@ -3685,7 +3685,7 @@ await map.addLayer({
 | `type` | `&#39;point-cloud&#39;` | - | Required. Selects the layer type. |
 | `data` | `PointCloudData \| string` | - | Required. A PLY, LAS, or LAZ URL, or `PointCloudData`. In-memory `positions` are east, north, and up coordinates in meters. Optional `colors` are RGB or RGBA bytes per point. |
 | `coordinates` | `[number, number] \| [number, number, number]` | - | Required. Map position of the local origin as `[longitude, latitude, altitude?]`. For a file URL, the origin uses the bounding box center for XY and the lowest Z. L7 does not recalculate the origin for in-memory points. |
-| `pointDiameter` | `number` | `2` | Point diameter in CSS pixels. |
+| `radius` | `number` | `1` | Point radius in CSS pixels. The displayed diameter is twice the radius. |
 | `fill` | `ColorValue` | `#61dafb` | Fallback when per-point colors are absent. |
 | `lod` | `boolean` | `false` | Draws fewer points at a distance. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
@@ -3732,7 +3732,7 @@ await map.addLayer({
 | `timestamps` | `AccessorValue&lt;number[]&gt;` | `properties.timestamps` | Increasing timestamp values, one per coordinate. For synchronized playback, subtract the same start time from all timestamps. |
 | `strokeWidth` | `AccessorValue&lt;number&gt;` | `2` | Trail width in CSS pixels. |
 | `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | Line color. |
-| `trailDuration` | `number` | 20% of total duration | Trail duration in timestamp units. |
+| `trailDuration` | `number` | 20% of total duration | Time covered by the trail, in the same units as `timestamps`. |
 | `speed` | `number` | `1` | Timestamp units advanced per second. |
 | `currentTime` | `number` | Loop playback | Freezes at the specified time. Omit to loop playback. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |

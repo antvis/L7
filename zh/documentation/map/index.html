@@ -293,12 +293,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>移除组件</td>
 </tr>
 </tbody></table>
-</div><h3 id="addcomponent"><a class="docs-heading-link" href="#addcomponent"><code>addComponent</code></a></h3><p><code>map.addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise&lt;Control | Popup | Scale&gt;</code></p>
-<p>等待地图初始化，返回 <code>Promise&lt;Control | Popup | Scale&gt;</code>，具体返回类型由配置的 <code>type</code> 决定。相同 ID 重复添加时 Promise 拒绝。</p>
-<p><code>type</code> 支持 <code>control</code>、<code>popup</code> 和 <code>scale</code>。</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> control</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'control'</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="getcomponent"><a class="docs-heading-link" href="#getcomponent"><code>getComponent</code></a></h3><p><code>map.getComponent(id: string): Control | Popup | Scale | undefined</code></p>
+</div><h3 id="addcomponent"><a class="docs-heading-link" href="#addcomponent"><code>addComponent</code></a></h3><p><code>map.addComponent(config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise&lt;Control | Marker | Popup | Scale&gt;</code></p>
+<p>等待地图初始化后返回新组件。相同 ID 重复添加时 Promise 拒绝。</p>
+<p><code>type</code> 支持 <code>control</code>、<code>marker</code>、<code>popup</code> 和 <code>scale</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> control</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'control'</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="getcomponent"><a class="docs-heading-link" href="#getcomponent"><code>getComponent</code></a></h3><p><code>map.getComponent(id: string): Control | Marker | Popup | Scale | undefined</code></p>
 <p>按 ID 查找当前实例。未添加或已移除时返回 <code>undefined</code>。用 <code>options</code> 读取配置。</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.</span><span style="color:#6F42C1">getComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">)?.options);</span></span></code></pre></div><h3 id="updatecomponent"><a class="docs-heading-link" href="#updatecomponent"><code>updateComponent</code></a></h3><p><code>map.updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise&lt;Control | Popup | Scale&gt;</code></p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.</span><span style="color:#6F42C1">getComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">)?.options);</span></span></code></pre></div><h3 id="updatecomponent"><a class="docs-heading-link" href="#updatecomponent"><code>updateComponent</code></a></h3><p><code>map.updateComponent(id: string, patch: ControlUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise&lt;Control | Marker | Popup | Scale&gt;</code></p>
 <p>浅合并补丁并返回同一实例的 Promise。各更新类型允许修改原配置中除 <code>id</code> 和 <code>type</code> 外的字段。按目标组件类型传入补丁。ID 不存在时 Promise 拒绝。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">, { visible: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="removecomponent"><a class="docs-heading-link" href="#removecomponent"><code>removeComponent</code></a></h3><p><code>map.removeComponent(id: string): boolean</code></p>
 <p>移除组件并销毁其 DOM 和监听器。ID 存在时返回 <code>true</code>，否则返回 <code>false</code>。</p>
@@ -599,11 +599,11 @@ const json = JSON.stringify(spec);
 
 ### `addComponent`
 
-`map.addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise&lt;Control | Popup | Scale&gt;`
+`map.addComponent(config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise&lt;Control | Marker | Popup | Scale&gt;`
 
-等待地图初始化，返回 `Promise&lt;Control | Popup | Scale&gt;`，具体返回类型由配置的 `type` 决定。相同 ID 重复添加时 Promise 拒绝。
+等待地图初始化后返回新组件。相同 ID 重复添加时 Promise 拒绝。
 
-`type` 支持 `control`、`popup` 和 `scale`。
+`type` 支持 `control`、`marker`、`popup` 和 `scale`。
 
 ```typescript
 const control = await map.addComponent({ id: &#39;navigation&#39;, type: &#39;control&#39; });
@@ -611,7 +611,7 @@ const control = await map.addComponent({ id: &#39;navigation&#39;, type: &#39;co
 
 ### `getComponent`
 
-`map.getComponent(id: string): Control | Popup | Scale | undefined`
+`map.getComponent(id: string): Control | Marker | Popup | Scale | undefined`
 
 按 ID 查找当前实例。未添加或已移除时返回 `undefined`。用 `options` 读取配置。
 
@@ -621,7 +621,7 @@ console.log(map.getComponent(&#39;navigation&#39;)?.options);
 
 ### `updateComponent`
 
-`map.updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise&lt;Control | Popup | Scale&gt;`
+`map.updateComponent(id: string, patch: ControlUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise&lt;Control | Marker | Popup | Scale&gt;`
 
 浅合并补丁并返回同一实例的 Promise。各更新类型允许修改原配置中除 `id` 和 `type` 外的字段。按目标组件类型传入补丁。ID 不存在时 Promise 拒绝。
 

@@ -233,8 +233,8 @@ await map.addLayer({
 | `iconUrl` | `string` | - | Required URL of a single icon or sprite atlas. |
 | `iconMapping` | `Record<string, IconMapping>` | - | Omit to use the whole image as one icon. For an atlas, provide a non-empty mapping with pixel values `x`, `y`, `width`, `height`, and optional `anchorX` and `anchorY`. |
 | `iconKey` | `AccessorValue<string>` | First mapping key | Selects a mapping key. |
-| `height` | `AccessorValue<number>` | `16` | Icon height in CSS pixels. |
-| `tint` | `AccessorValue<ColorValue>` | `#ffffff` | Multiplicative tint. |
+| `height` | `AccessorValue<number>` | `16` | Icon height in CSS pixels. Width scales to preserve the aspect ratio. |
+| `tint` | `AccessorValue<ColorValue>` | `#ffffff` | Multiplies the original image colors. White leaves them unchanged. |
 | `anchor` | `AccessorValue<[number, number]>` | Atlas anchor or image center | Normalized `[x, y]` anchor from `[0, 0]` at the top left to `[1, 1]` at the bottom right. |
 | `offset` | `AccessorValue<[number, number]>` | `[0, 0]` | `[x, y]` offset in CSS pixels. Positive values move right and down. |
 | `rotation` | `AccessorValue<number>` | `0` | Clockwise rotation in degrees about the anchor. |
@@ -898,7 +898,7 @@ await map.addLayer({
 | `type` | `'point-cloud'` | - | Required. Selects the layer type. |
 | `data` | `PointCloudData \| string` | - | Required. A PLY, LAS, or LAZ URL, or `PointCloudData`. In-memory `positions` are east, north, and up coordinates in meters. Optional `colors` are RGB or RGBA bytes per point. |
 | `coordinates` | `[number, number] \| [number, number, number]` | - | Required. Map position of the local origin as `[longitude, latitude, altitude?]`. For a file URL, the origin uses the bounding box center for XY and the lowest Z. L7 does not recalculate the origin for in-memory points. |
-| `pointDiameter` | `number` | `2` | Point diameter in CSS pixels. |
+| `radius` | `number` | `1` | Point radius in CSS pixels. The displayed diameter is twice the radius. |
 | `fill` | `ColorValue` | `#61dafb` | Fallback when per-point colors are absent. |
 | `lod` | `boolean` | `false` | Draws fewer points at a distance. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
@@ -945,7 +945,7 @@ await map.addLayer({
 | `timestamps` | `AccessorValue<number[]>` | `properties.timestamps` | Increasing timestamp values, one per coordinate. For synchronized playback, subtract the same start time from all timestamps. |
 | `strokeWidth` | `AccessorValue<number>` | `2` | Trail width in CSS pixels. |
 | `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | Line color. |
-| `trailDuration` | `number` | 20% of total duration | Trail duration in timestamp units. |
+| `trailDuration` | `number` | 20% of total duration | Time covered by the trail, in the same units as `timestamps`. |
 | `speed` | `number` | `1` | Timestamp units advanced per second. |
 | `currentTime` | `number` | Loop playback | Freezes at the specified time. Omit to loop playback. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |

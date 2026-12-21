@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | [`control`](https://l7.antv.vision/zh/documentation/components/configuration/index.md#control) | 缩放、复位或自定义按钮 | 给地图提供常用操作入口 |
 | [`popup`](https://l7.antv.vision/zh/documentation/components/configuration/index.md#popup) | 锚定到地图坐标的文本或 DOM 内容 | 展示地标信息或被点击要素的详情 |
+| [`marker`](https://l7.antv.vision/zh/documentation/components/configuration/index.md#marker) | 锚定在地图坐标上的图钉或自定义 DOM | 标记或拖动少量关键点；批量点用点图层或图标图层 |
 | [`scale`](https://l7.antv.vision/zh/documentation/components/configuration/index.md#scale) | 屏幕长度代表的实际距离 | 帮助读者判断地图上的距离 |
 
 ## 使用组件
