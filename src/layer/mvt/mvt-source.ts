@@ -52,6 +52,7 @@ class MvtSource {
     const subscriber: Subscriber = { invalidate, visible: [] };
     this.subscribers.add(subscriber);
     return {
+      get visible() { return subscriber.visible; },
       request: (requested: readonly string[], displayed: readonly string[]) => {
         if (!requested.length && !displayed.length && !subscriber.visible.length) return;
         subscriber.visible = [...requested, ...displayed];

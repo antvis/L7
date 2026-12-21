@@ -1,3 +1,4 @@
+import { PbfWriter } from 'pbf';
 import { describe, expect, it } from 'vitest';
 import { decodeMvtTile, selectMvtFeatures } from '../../../../src/layer/utils/mvt';
 import { makeMvtTile } from '../../fixtures/utils';
@@ -30,6 +31,29 @@ describe('decodeMvtTile', () => {
     expect(groups.points).toEqual([]);
     expect(groups.lines).toEqual([]);
     expect(groups.polygons.map(({ id }) => id)).toEqual([JSON.stringify(['districts', 'area-code'])]);
+  });
+
+  it('keeps raw properties for filtering without letting them overwrite feature metadata', () => {
+    const writer = new PbfWriter();
+    writer.writeMessage(3, (_, layer) => {
+      layer.writeStringField(1, 'roads');
+      layer.writeStringField(3, 'sourceLayer');
+      layer.writeStringField(3, 'id');
+      layer.writeMessage(4, (_, value) => value.writeStringField(1, 'custom-layer'), undefined);
+      layer.writeMessage(4, (_, value) => value.writeStringField(1, 'custom-id'), undefined);
+      layer.writeMessage(2, (_, feature) => {
+        feature.writeVarintField(1, 1);
+        feature.writePackedVarint(2, [0, 0, 1, 1]);
+        feature.writeVarintField(3, 1);
+        feature.writePackedVarint(4, [9, 200, 200]);
+      }, undefined);
+    }, undefined);
+    const tile = decodeMvtTile(writer.finish(), { z: 0, x: 0, y: 0 }, 'id');
+    const groups = selectMvtFeatures(tile, ['roads'], (properties) =>
+      properties.id === 'custom-id' && properties.sourceLayer === 'custom-layer');
+
+    expect(groups.points[0]?.id).toBe(JSON.stringify(['roads', 'custom-id']));
+    expect(groups.points[0]?.properties).toEqual({ sourceLayer: 'roads', id: 1 });
   });
 
   it('按 source layer 提取属性 ID，缺失属性的要素不使用临时行号', () => {

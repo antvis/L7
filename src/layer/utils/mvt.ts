@@ -43,7 +43,7 @@ export function decodeMvtTile(
               ? { id: JSON.stringify(field === undefined ? [name, z, x, y, id] : [name, id]) }
               : {}),
             geometry: raw.toGeoJSON(x, y, z).geometry as Feature['geometry'],
-            properties: { sourceLayer: name, ...(raw.id === undefined ? {} : { id: raw.id }), ...properties },
+            properties: { ...properties, sourceLayer: name, ...(raw.id === undefined ? {} : { id: raw.id }) },
           };
           return feature;
         },

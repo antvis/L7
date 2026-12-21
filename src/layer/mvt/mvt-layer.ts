@@ -168,18 +168,29 @@ export class MvtLayer implements Layer {
     this.subscription = undefined;
     this.featureStates.clear();
     this.featureHighlights.clear();
-    for (const child of this.children) child.layer.destroy();
-    this.children = [];
-    this.tileChildren.clear();
-    this.displayed = [];
-    this.lastKey = '';
+    this.clearChildren();
     this.context = null;
+  }
+
+  /** @internal Keep pending requests alive until the replacement layer's first draw. */
+  inheritVisibleTiles(previous: MvtLayer): void {
+    if (this.source !== previous.source || !this.visible) return;
+    const visible = previous.subscription?.visible;
+    if (visible?.length) this.subscription?.request([], visible);
   }
 
   /** @internal Hidden layers must not keep shared tiles pinned. */
   releaseVisibleTiles(): void {
     this.subscription?.request([], []);
+    this.clearChildren();
+  }
+
+  private clearChildren(): void {
+    for (const child of this.children) child.layer.destroy();
+    this.children = [];
+    this.tileChildren.clear();
     this.displayed = [];
+    this.lastKey = '';
   }
 
   private selectTiles(tiles: Tile[]): Tile[] {
@@ -251,7 +262,12 @@ export class MvtLayer implements Layer {
     const tile = this.source.get(id)!;
     let groups = this.selections.get(tile);
     if (!groups) {
-      groups = selectMvtFeatures(tile, this.sourceLayers, this.options.filter);
+      try {
+        groups = selectMvtFeatures(tile, this.sourceLayers, this.options.filter);
+      } catch (error) {
+        console.warn('[l7] MVT tile feature selection failed:', this.id, id, error);
+        groups = { points: [], lines: [], polygons: [] };
+      }
       this.selections.set(tile, groups);
     }
     return groups;

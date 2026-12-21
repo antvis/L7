@@ -139,6 +139,9 @@ export class LayerManager {
           (previous instanceof LineLayer || previous instanceof ColumnLayer)) {
         layer.elevationScale.inherit(previous.elevationScale);
       }
+      if (layer instanceof MvtLayer && previous instanceof MvtLayer) {
+        layer.inheritVisibleTiles(previous);
+      }
       entry.layer = layer;
       entry.config = config;
       entry.display = { zIndex, minVisibleZoom, maxVisibleZoom };

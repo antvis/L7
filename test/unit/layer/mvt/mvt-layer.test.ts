@@ -66,7 +66,7 @@ describe('MvtLayer', () => {
     layer.destroy();
   });
 
-  it('shares one request and decode across independently filtered and styled layers', async () => {
+  it('shares a request and decode while keeping each layer filter and style independent', async () => {
     const bytes = makeMvtTile({ includeCodes: true });
     const load = vi.fn(async () => bytes);
     const data = { tiles: load };
@@ -75,10 +75,13 @@ describe('MvtLayer', () => {
       filter: (properties) => properties.code === undefined,
     });
     const second = new MvtLayer({ id: 'inner', data, sourceLayer: 'districts', line: { strokeWidth: 3 } });
+    const error = new Error('filter failed');
+    const bad = new MvtLayer({ id: 'bad', data, filter: () => { throw error; } });
     const device = new NullDevice({});
     const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
     const invalidations = [vi.fn(), vi.fn()];
     const decode = vi.spyOn(VectorTileFeature.prototype, 'toGeoJSON');
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const pass = device.beginRenderPass({});
     try {
       for (const [index, layer] of [first, second].entries()) {
@@ -88,6 +91,9 @@ describe('MvtLayer', () => {
       await vi.waitFor(() => {
         for (const invalidate of invalidations) expect(invalidate).toHaveBeenCalledOnce();
       });
+      bad.build({ device, viewport, invalidate: vi.fn() });
+      bad.draw(pass, viewport);
+      expect(warn).toHaveBeenCalledWith('[l7] MVT tile feature selection failed:', 'bad', '0/0/0', error);
       first.draw(pass, viewport);
       expect(decode).toHaveBeenCalledTimes(2);
       second.draw(pass, viewport);
@@ -103,8 +109,10 @@ describe('MvtLayer', () => {
       expect(second.pick([325, 325], viewport)).not.toBeNull();
       expect(load).toHaveBeenCalledOnce();
     } finally {
+      warn.mockRestore();
       decode.mockRestore();
       pass.end();
+      bad.destroy();
       first.destroy();
       second.destroy();
       device.destroy();
@@ -133,6 +141,37 @@ describe('MvtLayer', () => {
     } finally {
       first.destroy();
       second.destroy();
+    }
+  });
+
+  it.each([false, true])('draws reloaded tiles after hiding a layer with data-driven style %s', async (dataDriven) => {
+    const load = vi.fn<TileLoader<Uint8Array>>().mockResolvedValueOnce(makeMvtTile()).mockResolvedValue(null);
+    const data = { tiles: load, maxCacheSize: 0 };
+    const first = new MvtLayer({ data, pickable: true, point: dataDriven ? { radius: () => 3 } : undefined });
+    const second = new MvtLayer({ data, pickable: true });
+    const device = new NullDevice({});
+    const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
+    const invalidate = vi.fn();
+    const pass = device.beginRenderPass({});
+    try {
+      for (const layer of [first, second]) layer.build({ device, viewport, invalidate });
+      first.draw(pass, viewport);
+      await vi.waitFor(() => expect(invalidate).toHaveBeenCalledTimes(2));
+      first.draw(pass, viewport);
+      expect(first.pick([225, 200], viewport)).not.toBeNull();
+
+      first.releaseVisibleTiles();
+      second.draw(pass, viewport);
+      await vi.waitFor(() => expect(invalidate).toHaveBeenCalledTimes(4));
+      second.draw(pass, viewport);
+      first.draw(pass, viewport);
+      expect(load).toHaveBeenCalledTimes(2);
+      expect(first.pick([225, 200], viewport)).toBeNull();
+    } finally {
+      pass.end();
+      first.destroy();
+      second.destroy();
+      device.destroy();
     }
   });
 

@@ -3,6 +3,7 @@ import { NullDevice } from '@luma.gl/core/test-utils';
 import { CartesianViewport, WebMercatorViewport } from '../../../src/engine';
 import type { Layer, LayerContext } from '../../../src/layer';
 import { LayerManager } from '../../../src/runtime';
+import type { TileLoader } from '../../../src/source';
 import { makeMvtTile } from '../fixtures/utils';
 
 const context = {
@@ -85,22 +86,32 @@ describe('LayerManager', () => {
     expect(manager.visible(7)).toEqual([custom]);
   });
 
-  it('keeps the loaded MVT source when updating a drawing layer', async () => {
+  it.each(['loaded', 'in-flight'])('keeps a %s MVT tile when updating a drawing layer', async (state) => {
     const device = new NullDevice({});
     const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
     const invalidate = vi.fn();
     const manager = new LayerManager({ ready: async () => {}, context: () => ({ device, viewport, invalidate }), invalidate });
-    const load = vi.fn(async () => makeMvtTile());
+    let finish!: () => void;
+    const load = vi.fn<TileLoader<Uint8Array>>(() => new Promise((resolve) => {
+      finish = () => resolve(makeMvtTile());
+    }));
     const pass = device.beginRenderPass({});
     try {
       const layer = await manager.add({ id: 'roads', type: 'mvt', data: { tiles: load }, pickable: true });
       invalidate.mockClear();
       layer.draw(pass, viewport);
-      await vi.waitFor(() => expect(invalidate).toHaveBeenCalledOnce());
-      layer.draw(pass, viewport);
-      expect(layer.pick([225, 200], viewport)).not.toBeNull();
+      if (state === 'loaded') {
+        finish();
+        await vi.waitFor(() => expect(invalidate).toHaveBeenCalledOnce());
+      }
 
       const restyled = await manager.update('roads', { line: { stroke: '#eeeeee', strokeWidth: 4 } });
+      expect(load.mock.calls[0][1].aborted).toBe(false);
+      if (state === 'in-flight') {
+        invalidate.mockClear();
+        finish();
+        await vi.waitFor(() => expect(invalidate).toHaveBeenCalledOnce());
+      }
       restyled.draw(pass, viewport);
       expect(restyled.pick([225, 200], viewport)).not.toBeNull();
       expect(load).toHaveBeenCalledOnce();
