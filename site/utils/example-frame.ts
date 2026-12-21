@@ -56,7 +56,7 @@ export async function getAMapRunnerUrl(origin: string): Promise<URL | undefined>
 
 export function createExampleDocument(
   source: string,
-  engines: Record<string, string>,
+  engineSource: string,
   run: number,
   { background, attribution, requiresAMap, locale, assets = {} }: {
     background: string;
@@ -104,11 +104,14 @@ export function createExampleDocument(
       addEventListener('unhandledrejection', (event) => reportError(event.reason));
 
       const moduleUrl = (text) => URL.createObjectURL(new Blob([text], { type: 'text/javascript' }));
-      const engines = JSON.parse(${scriptString(JSON.stringify(engines))});
+      const engine = moduleUrl(${scriptString(engineSource)});
       const imports = document.createElement('script');
       imports.type = 'importmap';
       imports.textContent = JSON.stringify({ imports: {
-        ...Object.fromEntries(Object.entries(engines).map(([name, text]) => [name, moduleUrl(text)])),
+        '@antv/l7': engine,
+        '@antv/l7/loaders/cog': engine,
+        '@antv/l7/loaders/model': engine,
+        '@antv/l7/loaders/point-cloud': engine,
         'maplibre-gl': moduleUrl(${scriptString(mapLibreModule)}),
       } });
       document.head.append(imports);

@@ -31,13 +31,18 @@ float mercatorLatitude(float latitude) {
   return asinh(tan(radians(clamp(latitude, -85.05112878, 85.05112878))));
 }
 
-vec3 mercatorPosition(vec2 pos, float elevation, float unitsPerMeter) {
+vec3 mercatorPosition(vec2 pos, float elevation, float unitsPerMeter, float wrapAnchor) {
   float x = (pos.x / 360.0 + 0.5) * 512.0;
   float y = (0.5 + mercatorLatitude(pos.y) / 6.283185307179586) * 512.0;
 #ifndef PROJECT_UNWRAPPED
-  if (u_wrap_longitude) x -= floor((x - u_center_world_x) / 512.0 + 0.5) * 512.0;
+  float anchorX = (wrapAnchor / 360.0 + 0.5) * 512.0;
+  if (u_wrap_longitude) x -= floor((anchorX - u_center_world_x) / 512.0 + 0.5) * 512.0;
 #endif
   return vec3(x, y, elevation * unitsPerMeter);
+}
+
+vec3 mercatorPosition(vec2 pos, float elevation, float unitsPerMeter) {
+  return mercatorPosition(pos, elevation, unitsPerMeter, pos.x);
 }
 
 vec4 projectRelativeMercator(vec2 pos, vec3 offset) {
@@ -69,11 +74,17 @@ vec4 mixProjection(vec4 globe, vec4 mercator) {
   return vec4(ndc * w, w);
 }
 
-vec4 projectPosition(vec2 pos, float elevation) {
+// A shared longitude keeps all vertices of a surface in the same world copy.
+vec4 projectPosition(vec2 pos, float elevation, float wrapAnchor) {
   if (u_mercator_relative) return projectRelativeMercator(pos, vec3(0.0, 0.0, elevation));
-  vec4 clip = u_view_projection * vec4(worldPosition(pos, elevation), 1.0);
+  vec3 world = u_projection == 0.0 ? mercatorPosition(pos, elevation, u_units_per_meter, wrapAnchor) : worldPosition(pos, elevation);
+  vec4 clip = u_view_projection * vec4(world, 1.0);
   if (u_mercator_weight == 0.0) return clip;
-  return mixProjection(clip, u_mercator_matrix * vec4(mercatorPosition(pos, elevation, u_mercator_units_per_meter), 1.0));
+  return mixProjection(clip, u_mercator_matrix * vec4(mercatorPosition(pos, elevation, u_mercator_units_per_meter, wrapAnchor), 1.0));
+}
+
+vec4 projectPosition(vec2 pos, float elevation) {
+  return projectPosition(pos, elevation, pos.x);
 }
 
 vec4 projectOffset(vec2 pos, vec3 offset) {
@@ -104,8 +115,12 @@ vec3 clipToScreen(vec4 clip) {
   );
 }
 
+vec3 projectToScreen(vec2 pos, float elevation, float wrapAnchor) {
+  return clipToScreen(projectPosition(pos, elevation, wrapAnchor));
+}
+
 vec3 projectToScreen(vec2 pos, float elevation) {
-  return clipToScreen(projectPosition(pos, elevation));
+  return projectToScreen(pos, elevation, pos.x);
 }
 
 vec3 projectToScreen(vec2 pos) {

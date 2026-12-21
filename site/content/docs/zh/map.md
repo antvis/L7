@@ -106,13 +106,15 @@ map.destroy();
 
 ### `addLayer`
 
-`map.addLayer(config: LayerConfig, display?: LayerDisplayOptions): Promise<Layer>`
+`map.addLayer(config: LayerConfig): Promise<Layer>`
 
-等待地图初始化，按调用顺序构建图层。`id` 必须唯一。第二个参数的显示选项优先于配置中的同名字段。图层构建失败时 Promise 拒绝。[`CogLayerConfig`](/documentation/layers/configuration/#querypixel) 和 [`TerrainTileLayerConfig`](/documentation/layers/configuration/#setelevationscale) 的重载会在返回类型中提供各自的专属方法。
+等待地图初始化，按调用顺序构建图层。`id` 必须唯一，显示选项直接写在图层配置中。图层构建失败时 Promise 拒绝。[`CogLayerConfig`](/documentation/layers/configuration/#querypixel) 和 [`TerrainTileLayerConfig`](/documentation/layers/configuration/#setelevationscale) 的重载会在返回类型中提供各自的专属方法。
 
 ```typescript
-await map.addLayer({ id: 'sample-places', type: 'point', data: places }, { zIndex: 10 });
+await map.addLayer({ id: 'sample-places', type: 'point', data: places, zIndex: 10 });
 ```
+
+添加自定义 `Layer` 实例时，可以用 `map.addLayer(layer, display?)` 传入可选的 `LayerDisplayOptions`。
 
 ### `getLayer`
 
@@ -154,7 +156,7 @@ await map.setData('sample-places', '/example-data/cities.geojson');
 
 适用于 `point`、`polygon`、`line`、`arc` 和 `mvt`。普通图层依次使用 `featureId`、GeoJSON `feature.id` 或行号。点和面可覆盖 `fill`，已配置描边的点和面可覆盖 `stroke`，线和弧线可覆盖 `stroke`。每项更新替换该 ID 的覆盖值。传入 `null` 恢复默认样式，`visible: false` 会同时隐藏要素并跳过拾取。
 
-MVT 使用 [`promoteId`](/documentation/layers/configuration/#mvt) 指定的字段或瓦片要素 ID。用拾取结果的 `featureId` 更新状态，同一源图层中 ID 相同的片段共享状态，瓦片重载后会重新应用。覆盖值属于当前图层实例。
+用拾取结果的 `featureId` 更新 MVT 要素状态。原始 ID 只在当前瓦片和源图层内有效；用 [`data.promoteId`](/documentation/layers/configuration/#mvt) 指定稳定的业务 ID 后，同一源图层中该 ID 相同的片段才会跨瓦片共享状态。覆盖值属于当前图层实例，瓦片重载后会重新应用。
 
 下面添加一个点图层并覆盖第一个要素的填充色。`places` 没有显式要素 ID，所以使用行号 `0`。
 
@@ -181,14 +183,13 @@ const removed = map.removeLayer('sample-places');
 
 `map.pick(pixel: [number, number]): PickInfo | null`
 
-使用相对于画布左上角的物理像素，从叠放顶层向下找首个可见、可拾取且位于遮罩范围内的命中。`PickInfo` 包含 `layer`、`featureIndex`、`x`、`y`、CSS 像素 `pixel`、可为空的地图坐标 `coordinate` 和 `properties`。图层提供要素标识时还返回 `featureId`。无命中时返回 `null`。
+使用相对于容器左上角的 CSS 像素（与 `project` / `unproject` 同口径），从叠放顶层向下找首个可见、可拾取且位于遮罩范围内的命中。`PickInfo` 包含 `layer`、`featureIndex`、CSS 像素 `pixel`、可为空的地图坐标 `coordinate` 和 `properties`。图层提供要素标识时还返回 `featureId`。无命中时返回 `null`。
 
 ```typescript
 await map.addLayer({ id: 'pickable-places', type: 'point', data: places, pickable: true });
 const pixel = map.project([120.148, 30.249]);
 if (pixel) {
-  const dpr = window.devicePixelRatio || 1;
-  console.log(map.pick([pixel[0] * dpr, pixel[1] * dpr])?.properties);
+  console.log(map.pick(pixel)?.properties);
 }
 ```
 
@@ -228,11 +229,11 @@ const json = JSON.stringify(spec);
 
 ### `addComponent`
 
-`map.addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale>`
+`map.addComponent(config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Marker | Popup | Scale>`
 
-等待地图初始化，返回 `Promise<Control | Popup | Scale>`，具体返回类型由配置的 `type` 决定。相同 ID 重复添加时 Promise 拒绝。
+等待地图初始化后返回新组件。相同 ID 重复添加时 Promise 拒绝。
 
-`type` 支持 `control`、`popup` 和 `scale`。
+`type` 支持 `control`、`marker`、`popup` 和 `scale`。TypeScript 根据 `config.type` 推断返回的组件类型。
 
 ```typescript
 const control = await map.addComponent({ id: 'navigation', type: 'control' });
@@ -240,7 +241,7 @@ const control = await map.addComponent({ id: 'navigation', type: 'control' });
 
 ### `getComponent`
 
-`map.getComponent(id: string): Control | Popup | Scale | undefined`
+`map.getComponent(id: string): Control | Marker | Popup | Scale | undefined`
 
 按 ID 查找当前实例。未添加或已移除时返回 `undefined`。用 `options` 读取配置。
 
@@ -250,7 +251,7 @@ console.log(map.getComponent('navigation')?.options);
 
 ### `updateComponent`
 
-`map.updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Popup | Scale>`
+`map.updateComponent(id: string, patch: ControlUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Marker | Popup | Scale>`
 
 浅合并补丁并返回同一实例的 Promise。各更新类型允许修改原配置中除 `id` 和 `type` 外的字段。按目标组件类型传入补丁。ID 不存在时 Promise 拒绝。
 
@@ -287,7 +288,7 @@ console.log(png.type); // image/png
 
 ## 相机和坐标
 
-先执行 `await map.ready`。`project` 和 `unproject` 使用 CSS 像素，[拾取](#pick)使用物理像素。
+先执行 `await map.ready`。`project`、`unproject` 和[拾取](#pick)都使用 CSS 像素。
 
 ### `setProjection`
 
@@ -480,12 +481,13 @@ map.setPitch(45);
 
 ### `fitBounds`
 
-`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number }): void`
+`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number | number[], duration?: number }): Promise<boolean> | undefined`
 
-`bounds` 为 `[[西, 南], [东, 北]]`，`cartesian` 视图使用 `[x, y]`。`padding` 为各边 CSS 像素留白，默认 0。重新计算中心和缩放，并将旋转、俯仰设为 0。
+`bounds` 为 `[[西, 南], [东, 北]]`，`cartesian` 视图使用 `[x, y]`。`padding` 遵循 CSS 简写规则，单位为 CSS 像素，默认 `0`。重新计算中心和缩放，并将旋转、俯仰设为 0。传入 `duration`（毫秒）时平滑飞行到目标视野而非瞬移；动画适配返回与 `flyTo` 一致的 Promise（被打断时 resolve `false`），瞬时适配返回 `undefined`。
 
 ```typescript
 map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });
+await map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: [24, 48], duration: 700 });
 ```
 
 ### `project`

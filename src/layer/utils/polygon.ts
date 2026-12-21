@@ -1,9 +1,12 @@
-import type { Viewport } from '../../engine';
+import { lngLatToWorld, MAX_LATITUDE } from '@math.gl/geospatial/web-mercator';
+import { WebMercatorViewport, type Viewport } from '../../engine';
 import { triangulate } from '../polygon/triangulate';
 import { globeLongitudeDelta } from './geodesic';
 import type { Point } from './geometry';
+import { meshPickPoint, meshVertexClip } from './mesh-pick';
 
 export interface PolygonMesh {
+  /** Longitude, latitude, elevation, and the polygon's wrap anchor. */
   positions: Float32Array;
   featureIndexes: Uint32Array;
   shades: Float32Array;
@@ -13,7 +16,12 @@ function samePoint(a: Point, b: Point): boolean {
   return a[0] === b[0] && a[1] === b[1];
 }
 
+function mercatorPoint([longitude, latitude]: Point): Point {
+  return lngLatToWorld([longitude, Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, latitude))]);
+}
+
 const globePolygons = new WeakMap<Point[][], { rings: Point[][]; longitude: number }>();
+const polygonAnchors = new WeakMap<Point[][], number>();
 
 function longitudeNear(longitude: number, reference: number): number {
   return longitude + 360 * Math.round((reference - longitude) / 360);
@@ -30,19 +38,31 @@ function unwrapRing(ring: Point[], reference: number): Point[] {
   });
 }
 
+function longitudeMidpoint(ring: Point[]): number {
+  let min = ring[0]?.[0] ?? 0;
+  let max = min;
+  for (const [x] of ring) {
+    min = Math.min(min, x);
+    max = Math.max(max, x);
+  }
+  return (min + max) / 2;
+}
+
+function polygonWrapAnchor(rings: Point[][]): number {
+  const cached = polygonAnchors.get(rings);
+  if (cached !== undefined) return cached;
+  const anchor = longitudeMidpoint(rings[0] ?? []);
+  polygonAnchors.set(rings, anchor);
+  return anchor;
+}
+
 /** 展开跨日期变更线的环，并让内外环使用同一经度区间。 */
 function unwrapGlobePolygon(rings: Point[][]): { rings: Point[][]; longitude: number } {
   const cached = globePolygons.get(rings);
   if (cached) return cached;
   const anchor = rings[0]?.[0]?.[0] ?? 0;
   const outer = unwrapRing(rings[0] ?? [], anchor);
-  let min = anchor;
-  let max = anchor;
-  for (const [x] of outer) {
-    min = Math.min(min, x);
-    max = Math.max(max, x);
-  }
-  const longitude = (min + max) / 2;
+  const longitude = longitudeMidpoint(outer);
   const polygon = { rings: [outer, ...rings.slice(1).map((ring) => unwrapRing(ring, longitude))], longitude };
   globePolygons.set(rings, polygon);
   return polygon;
@@ -71,27 +91,31 @@ export function buildPolygonMesh(
   polygons: Point[][][][],
   elevations: ArrayLike<number>,
   extruded: boolean,
-  globe = false,
+  projection?: Viewport['projection'],
 ): PolygonMesh {
   const positions: number[] = [];
   const featureIndexes: number[] = [];
   const shades: number[] = [];
-
-  const write = (point: Point, elevation: number, featureIndex: number, shade: number): void => {
-    positions.push(point[0], point[1], elevation);
-    featureIndexes.push(featureIndex);
-    shades.push(shade);
-  };
+  const globe = projection === 'globe';
+  // Triangulate the rendered shape so Mercator distortion and pole clamping cannot fold the triangles.
+  const project = projection === undefined ? mercatorPoint : undefined;
 
   for (let featureIndex = 0; featureIndex < polygons.length; featureIndex++) {
     const elevation = extruded ? Math.max(0, elevations[featureIndex] ?? 0) : 0;
     for (const polygon of polygons[featureIndex]) {
-      const rings = globe ? unwrapGlobePolygon(polygon).rings : polygon;
-      for (const triangle of triangulate(rings)) {
+      const unwrapped = globe ? unwrapGlobePolygon(polygon) : undefined;
+      const rings = unwrapped?.rings ?? polygon;
+      const anchor = unwrapped?.longitude ?? polygonWrapAnchor(polygon);
+      const write = (point: Point, height: number, shade: number): void => {
+        positions.push(point[0], point[1], height, anchor);
+        featureIndexes.push(featureIndex);
+        shades.push(shade);
+      };
+      for (const triangle of triangulate(rings, project)) {
         if (globe) {
-          subdivideGlobeTriangle(triangle[0], triangle[1], triangle[2], (point) => write(point, elevation, featureIndex, 1));
+          subdivideGlobeTriangle(triangle[0], triangle[1], triangle[2], (point) => write(point, elevation, 1));
         } else {
-          for (const point of triangle) write(point, elevation, featureIndex, 1);
+          for (const point of triangle) write(point, elevation, 1);
         }
       }
       if (!extruded || elevation === 0) continue;
@@ -105,12 +129,12 @@ export function buildPolygonMesh(
           const dy = b[1] - a[1];
           const length = Math.hypot(dx, dy) || 1;
           const light = Math.max(0.48, Math.min(0.86, 0.66 + (dy * -0.4 - dx * 0.6) / length * 0.18));
-          write(a, 0, featureIndex, light);
-          write(b, 0, featureIndex, light);
-          write(b, elevation, featureIndex, light);
-          write(a, 0, featureIndex, light);
-          write(b, elevation, featureIndex, light);
-          write(a, elevation, featureIndex, light);
+          write(a, 0, light);
+          write(b, 0, light);
+          write(b, elevation, light);
+          write(a, 0, light);
+          write(b, elevation, light);
+          write(a, elevation, light);
         }
       }
     }
@@ -123,8 +147,14 @@ export function buildPolygonMesh(
   };
 }
 
-export function containsProjectedRing(ring: Point[], pixel: Point, viewport: Viewport): boolean {
+export function containsProjectedRing(ring: Point[], pixel: Point, viewport: Viewport, wrapAnchor?: number): boolean {
   if (viewport.projection === 'globe') return containsProjectedPolygon([ring], pixel, viewport);
+  if (wrapAnchor !== undefined && viewport instanceof WebMercatorViewport && viewport.wrapLongitude) {
+    return containsRing(ring, meshPickPoint(pixel, viewport), (vertex) => {
+      const [x, y, , w] = meshVertexClip(viewport, vertex, 0, 0, 0, wrapAnchor);
+      return [x / w, y / w];
+    });
+  }
   return containsRing(ring, pixel, (point) => viewport.project(point));
 }
 
@@ -158,8 +188,9 @@ export function containsProjectedPolygon(rings: Point[][], pixel: Point, viewpor
     return inside;
   }
   let inside = false;
+  const anchor = polygonWrapAnchor(rings);
   for (const ring of rings) {
-    if (containsProjectedRing(ring, pixel, viewport)) inside = !inside;
+    if (containsProjectedRing(ring, pixel, viewport, anchor)) inside = !inside;
   }
   return inside;
 }

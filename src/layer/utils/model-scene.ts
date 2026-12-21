@@ -1,6 +1,6 @@
 import type { Device, RenderPass } from '@luma.gl/core';
-import { ModelNode } from '@luma.gl/engine';
-import { createScenegraphsFromGLTF, postProcessGLTF, type GLTFWithBuffers } from '@luma.gl/engine/gltf';
+import type { ModelNode } from '@luma.gl/engine';
+import type { GLTFWithBuffers } from '@luma.gl/engine/gltf';
 import { Matrix4 } from '@math.gl/core/matrix';
 import { lngLatToWorld, MAX_LATITUDE } from '@math.gl/geospatial/web-mercator';
 import type { RenderViewport } from '../../engine';
@@ -20,12 +20,6 @@ export interface ModelSceneOptions {
   animation?: string;
 }
 
-type LoadModel = (
-  url: string,
-  loader: unknown,
-  options: { core: { fetch: { signal?: AbortSignal } } },
-) => Promise<GLTFWithBuffers>;
-
 /** 将 luma.gl glTF 场景放入地图的投影视口。 */
 export async function loadModelScene(
   device: Device,
@@ -33,15 +27,12 @@ export async function loadModelScene(
   options: ModelSceneOptions,
   signal?: AbortSignal,
 ) {
-  let source: GLTFWithBuffers;
-  if (typeof input === 'string') {
-    const dependencies = getLoaderRegistry().model;
-    assert(dependencies, 'Import "@antv/l7/loaders/model" before loading a model URL');
-    const load = dependencies.load as LoadModel;
-    source = await load(input, dependencies.GLTFLoader, { core: { fetch: { signal } } });
-  } else {
-    source = modelDataToGLTF(input);
-  }
+  const dependencies = getLoaderRegistry().model;
+  assert(dependencies, 'Import "@antv/l7/loaders/model" before adding a model layer');
+  const { load, GLTFLoader, createScenegraphsFromGLTF, postProcessGLTF } = dependencies;
+  const source = typeof input === 'string'
+    ? await load(input, GLTFLoader, { core: { fetch: { signal } } }) as GLTFWithBuffers
+    : modelDataToGLTF(input);
   signal?.throwIfAborted();
   const gltf = postProcessGLTF(source);
   const { animation } = options;
@@ -58,7 +49,7 @@ export async function loadModelScene(
   const transform = new Matrix4().rotateX(Math.PI / 2).rotateZ(rz).rotateY(ry).rotateX(rx).scale(options.scale);
   const materials = new Set<NonNullable<ModelNode['model']['material']>>();
   root.traverse((node) => {
-    if (!(node instanceof ModelNode)) return;
+    if (!(node instanceof dependencies.ModelNode)) return;
     if (node.model.material) materials.add(node.model.material);
     node.model.shaderInputs.setProps({
       lighting: {
@@ -113,7 +104,7 @@ export async function loadModelScene(
         : inverse.transform([0, 0, 1, 0]);
       const camera = [eye[0] / eye[3], eye[1] / eye[3], eye[2] / eye[3]];
       root.traverse((node, { worldMatrix }) => {
-        if (!(node instanceof ModelNode)) return;
+        if (!(node instanceof dependencies.ModelNode)) return;
         const modelMatrix = worldMatrix.clone().multiplyRight(node.matrix);
         node.model.shaderInputs.setProps({
           pbrProjection: {
@@ -132,7 +123,7 @@ export async function loadModelScene(
       const y = 1 - pixel[1] / viewport.height * 2;
       let hit = false;
       root.traverse((node, { worldMatrix }) => {
-        if (hit || !(node instanceof ModelNode)) return;
+        if (hit || !(node instanceof dependencies.ModelNode)) return;
         const bounds = node.getBounds();
         if (!bounds) return;
         const inverse = projection.clone().multiplyRight(worldMatrix).multiplyRight(node.matrix).invert();

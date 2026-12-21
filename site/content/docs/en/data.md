@@ -19,15 +19,15 @@ The snippets use `map` from the [quick start](/documentation/quickstart/). Get `
 
 ### Optional file loaders
 
-L7 separates specialized file loaders such as `geotiff` and `@loaders.gl/*` from layer rendering. Neither the main `@antv/l7` entry nor the standalone UMD bundle (`l7.min.js`) includes these dependencies. This keeps applications that only draw GeoJSON or tiles from downloading parsers they do not use.
+Neither the main `@antv/l7` entry nor the standalone UMD bundle (`l7.min.js`) includes specialized file loaders such as `geotiff` and `@loaders.gl/*`. The glTF rendering backend is also outside the main bundle.
 
-The layers below need a loader **only when `data` is a matching file URL**. Decoded inputs do not need a loader. When using modules, install the listed dependencies and import the matching entry once before adding the layer. With UMD `<script>` tags, load `l7.min.js` first, then the loader file you need, and add the layer afterward. The UMD files are in `dist/` in the `@antv/l7` npm package; use files from the same version.
+The `model` layer always requires its extension, including for in-memory meshes. The other layers below require a loader only for matching file URLs. When using modules, install the listed dependencies and import the matching entry once before adding the layer. With UMD `<script>` tags, load `l7.min.js` first, then the loader file you need, and add the layer afterward. The UMD files are in `dist/` in the `@antv/l7` npm package; use files from the same version.
 
 | Layer `type` | `data` that requires a loader | Module dependencies | Module import | UMD loader file |
 | --- | --- | --- | --- | --- |
 | [`cog`](/documentation/layers/configuration/#cog) | COG imagery URL | `geotiff` | `import '@antv/l7/loaders/cog';` | `l7-loaders-cog.min.js` |
 | [`terrain`](/documentation/layers/configuration/#terrain) | DEM COG URL | `geotiff` | `import '@antv/l7/loaders/cog';` | `l7-loaders-cog.min.js` |
-| [`model`](/documentation/layers/configuration/#model) | glTF / GLB URL | `@loaders.gl/core`, `@loaders.gl/gltf` | `import '@antv/l7/loaders/model';` | `l7-loaders-model.min.js` |
+| [`model`](/documentation/layers/configuration/#model) | glTF / GLB URL or in-memory mesh | `@loaders.gl/core`, `@loaders.gl/gltf` | `import '@antv/l7/loaders/model';` | `l7-loaders-model.min.js` |
 | [`point-cloud`](/documentation/layers/configuration/#point-cloud) | PLY / LAS / LAZ URL | `@loaders.gl/core`, `@loaders.gl/las`, `@loaders.gl/ply` | `import '@antv/l7/loaders/point-cloud';` | `l7-loaders-point-cloud.min.js` |
 
 ### GeoJSON
@@ -71,13 +71,13 @@ await map.addLayer({
 
 ### MVT
 
-`data` is an XYZ PBF URL template. `sourceLayer` selects a layer inside the tile. Use the layer’s `onClick` for interaction.
+`data.tiles` is an XYZ PBF URL template. `sourceLayer` selects a layer inside the tile. Pass the same `data` object to multiple drawing layers to share loaded tiles. Use the layer’s `onClick` for interaction.
 
 ```javascript
 await map.addLayer({
   id: 'mvt-data',
   type: 'mvt',
-  data: '/tiles/{z}/{x}/{y}.pbf', sourceLayer: 'roads',
+  data: { tiles: '/tiles/{z}/{x}/{y}.pbf' }, sourceLayer: 'roads',
 });
 ```
 

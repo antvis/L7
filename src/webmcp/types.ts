@@ -1,3 +1,4 @@
+import type { FeatureCollection } from 'geojson';
 import type { JsonPrimitive, LayerType } from '../layer';
 
 export type WebMCPFilter =
@@ -19,6 +20,8 @@ export interface WebMCPLayer {
   type: LayerType;
   editable?: readonly ('visible' | 'opacity' | 'fill' | 'stroke' | 'radius' | 'strokeWidth')[];
   fields?: readonly WebMCPField[];
+  /** GeoJSON explicitly exposed for analysis. Buffer results include feature properties. */
+  analysisData?: FeatureCollection;
   /** Apply a display-only filter. null clears only the WebMCP filter. */
   setFilter?: (filter: WebMCPFilter | null) => void | Promise<void>;
   query?: (filter: WebMCPFilter | null, limit: number) =>
@@ -35,9 +38,6 @@ export interface WebMCPOptions {
   basemap?: { presets: readonly string[]; setPreset: (preset: string) => void | Promise<void> };
   /** ID of an existing Popup to use for plain-text results. */
   popupId?: string;
-  runAnalysis?: (input: WebMCPAnalysis) =>
-    { summary: Record<string, number>; resultId?: string }
-    | Promise<{ summary: Record<string, number>; resultId?: string }>;
 }
 
 export type LayerLookup = (id: unknown) => WebMCPLayer;

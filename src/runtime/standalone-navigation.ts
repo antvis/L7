@@ -99,7 +99,7 @@ export class StandaloneNavigation {
   }
 
   private pixel(event: MouseEvent): Pixel {
-    return eventPixel(event, this.container, this.canvas);
+    return eventPixel(event, this.canvas);
   }
 
   private readonly onDown = (event: PointerEvent): void => {
@@ -302,14 +302,14 @@ export class StandaloneNavigation {
     if (!viewport.unproject(anchor).every(Number.isFinite)) return;
     const delta = Math.log2(Math.min(viewport.width / width, viewport.height / height));
     if (delta <= 0) return;
-    const zoom = Math.min(24, this.provider.getCameraState().zoom + delta);
+    const zoom = this.provider.constrainGestureZoom(this.provider.getCameraState().zoom + delta);
     this.changeCamera({ zoom }, anchor, this.viewCenter(viewport));
   }
 
   private zoomBy(delta: number, pixel: Pixel): void {
     this.frame.renderNow();
     const { zoom } = this.provider.getCameraState();
-    const next = Math.max(-10, Math.min(24, zoom + delta));
+    const next = this.provider.constrainGestureZoom(zoom + delta);
     if (next !== zoom) this.changeCamera({ zoom: next }, pixel, pixel);
   }
 
@@ -368,7 +368,7 @@ export class StandaloneNavigation {
       const anchor: Pixel = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
       const destination: Pixel = this.options.dragPan === false ? anchor : [(c[0] + d[0]) / 2, (c[1] + d[1]) / 2];
       const patch = this.options.touchZoomRotate !== false && fromLength > 0 && toLength > 0 ? {
-        zoom: Math.max(-10, Math.min(24, zoom + Math.log2(toLength / fromLength))),
+        zoom: this.provider.constrainGestureZoom(zoom + Math.log2(toLength / fromLength)),
         bearing: bearing - angle * 180 / Math.PI,
       } : {};
       this.changeCamera(patch, anchor, destination);

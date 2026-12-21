@@ -54,8 +54,8 @@ void main(void) {
 `;
 
 export interface HeatmapOptions extends BaseLayerOptions {
-  /** 热力点半径（px），默认 30 */
-  radiusPixels?: number;
+  /** 热力点扩散半径（CSS px），默认 30。 */
+  radius?: number;
   /** 热力强度（密度归一化缩放），默认 0.05；点密集时调低 */
   intensity?: number;
   /** 按要素的热力权重，默认 1 */
@@ -93,7 +93,7 @@ export class HeatmapLayer implements Layer {
     this.data = data;
     this.positions = extractPositions(data);
     this.weights = resolveFloats(data, options.weight ?? 1);
-    this.radius = options.radiusPixels ?? 30;
+    this.radius = options.radius ?? 30;
     this.intensity = options.intensity ?? 0.05;
     this.opacity = resolveOpacity(options);
     this.visible = resolveVisible(options);

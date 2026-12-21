@@ -1,6 +1,6 @@
 import { describe, it, expect, expectTypeOf } from 'vitest';
 import * as api from '../../src/index';
-import type { CogPixel, Map } from '../../src/index';
+import type { CogPixel, ControlConfig, Map, MarkerConfig, PopupConfig, ScaleConfig } from '../../src/index';
 
 describe('index', () => {
   it('exposes the package version', () => {
@@ -9,15 +9,19 @@ describe('index', () => {
 
   it('infers component types from the map API', () => {
     const control = (map: Map) => map.addComponent({ id: 'control', type: 'control' });
+    const marker = (map: Map) => map.addComponent({ id: 'marker', type: 'marker', coordinates: [0, 0] });
     const popup = (map: Map) => map.addComponent({ id: 'popup', type: 'popup', coordinates: [0, 0], content: '' });
     const scale = (map: Map) => map.addComponent({ id: 'scale', type: 'scale' });
+    const component = (map: Map, config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig) => map.addComponent(config);
     expectTypeOf(control).returns.resolves.toMatchTypeOf<{ type: 'control' }>();
+    expectTypeOf(marker).returns.resolves.toMatchTypeOf<{ type: 'marker' }>();
     expectTypeOf(popup).returns.resolves.toMatchTypeOf<{ type: 'popup' }>();
     expectTypeOf(scale).returns.resolves.toMatchTypeOf<{ type: 'scale'; options: { unit?: 'metric' | 'imperial' } }>();
+    expectTypeOf(component).returns.resolves.toHaveProperty('type').toEqualTypeOf<'control' | 'marker' | 'popup' | 'scale'>();
   });
 
   it('exposes the map and public runtime helpers', () => {
-    expect(Object.keys(api).sort()).toEqual(['Map', 'gcj02ToWgs84', 'tableFromGeoJSON', 'tdtStyle', 'version']);
+    expect(Object.keys(api).sort()).toEqual(['Map', '__lumaCore', '__lumaGlsl', '__lumaWgsl', 'gcj02ToWgs84', 'tableFromGeoJSON', 'tdtStyle', 'version', 'wgs84ToGcj02']);
   });
 
   it('infers pixel queries from a COG layer config', () => {

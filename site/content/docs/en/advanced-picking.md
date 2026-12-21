@@ -56,7 +56,7 @@ On layers that support picking, supplying `onClick` or `onHover` enables picking
 
 ## Read the hit
 
-`PickInfo` includes `layer`, `featureIndex`, physical pixel coordinates `x` and `y`, CSS-pixel coordinates `pixel`, map coordinates `coordinate`, and nullable `properties`. A pointer outside the globe has a null `coordinate`. For the point layer above, `featureIndex` identifies the original point. Clusters, grids, hexagons, and MVT use indexes in their own rendered data. Read their application attributes from `properties`.
+`PickInfo` includes `layer`, `featureIndex`, CSS-pixel coordinates `pixel`, map coordinates `coordinate`, and nullable `properties`. A pointer outside the globe has a null `coordinate`. For the point layer above, `featureIndex` identifies the original point. Clusters, grids, hexagons, and MVT use indexes in their own rendered data. Read their application attributes from `properties`.
 
 L7 searches from the top of the stack down. Higher `zIndex` values come first. Ties favor the layer added later. The search skips invisible, non-pickable, or masked features. The map-level `onClick` callback receives `pickInfo: null` on empty space. Use `onPointerMove` for custom pointer handling, including movement within the same feature. Try [clicking an airport to inspect its attributes](/examples/pick-airport-click/).
 
@@ -64,15 +64,14 @@ The trips layer picks the most recently rendered trail. When picking is enabled 
 
 ## Pick manually
 
-Set `pickable: true` when adding the layer to pick without callbacks. `map.project()` returns CSS pixels, so multiply by the device pixel ratio before passing the coordinates to `map.pick()`.
+Set `pickable: true` when adding the layer to pick without callbacks. `map.pick` takes the same container CSS pixels as `map.project()`.
 
 ```javascript
 await map.ready;
 const pixel = map.project([120.148, 30.249]);
 
 if (pixel) {
-  const dpr = window.devicePixelRatio || 1;
-  const info = map.pick([pixel[0] * dpr, pixel[1] * dpr]);
+  const info = map.pick(pixel);
   console.log(info?.properties);
 }
 ```

@@ -10,12 +10,15 @@ import {
 import {
   type ControlConfig,
   type ControlUpdate,
+  type MarkerConfig,
+  type MarkerUpdate,
   type PopupConfig,
   type PopupUpdate,
   type ScaleConfig,
   type ScaleUpdate,
 } from './component';
 import { Control } from './component/control';
+import { Marker } from './component/marker';
 import { Popup } from './component/popup';
 import { Scale } from './component/scale';
 import { createControlOverlay } from './component/utils';
@@ -46,7 +49,7 @@ import type { TerrainTileLayer } from './layer/terrain-tile';
 import { placeSymbolLayers } from './layer/utils/symbol-layout';
 import { FrameScheduler, LayerManager, StandaloneNavigation } from './runtime';
 import type { FeatureId } from './source';
-import { assert, cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, resolveContainer } from './utils';
+import { assert, cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, parseCSSPadding, resolveContainer } from './utils';
 
 export interface MapViewState {
   readonly camera: Readonly<CameraState>;
@@ -60,6 +63,7 @@ export interface MapViewState {
 export interface MapPointerEvent {
   /** 相对地图容器左上角的 CSS 像素坐标。 */
   pixel: [number, number];
+  /** 与底图同坐标基准的地图坐标。 */
   coordinate: [number, number] | null;
   pickInfo: PickInfo | null;
   originalEvent: MouseEvent;
@@ -77,6 +81,12 @@ export interface MapOptions {
    * 亦接受已挂载的实例、CameraProvider 或 none / cartesian / globe 内置视图。
    */
   map?: MapInput;
+  /** 内置视图的最小缩放级别。外置底图和自定义 Provider 自行配置。 */
+  minZoom?: number;
+  /** 内置视图的最大缩放级别。外置底图和自定义 Provider 自行配置。 */
+  maxZoom?: number;
+  /** 内置视图的相机中心范围，按 [最小坐标, 最大坐标] 排列，不跨日期变更线。 */
+  maxBounds?: [[number, number], [number, number]];
   /** 为鼠标命中的可拾取要素返回提示文本；返回空值时隐藏提示。 */
   tooltip?: (info: PickInfo) => string | null | undefined;
   /** 点击地图时调用，空白处的 pickInfo 为 null。 */
@@ -97,7 +107,7 @@ export class Map {
   private readonly mapInput: MapInput | undefined;
   private readonly scheduler: FrameScheduler;
   private readonly layerManager: LayerManager;
-  private readonly components = new globalThis.Map<string, Control | Popup | Scale>();
+  private readonly components = new globalThis.Map<string, Control | Marker | Popup | Scale>();
   private readonly tooltipCallback?: MapOptions['tooltip'];
   private tooltip?: Popup;
   private controlOverlay?: HTMLElement;
@@ -156,7 +166,8 @@ export class Map {
     this.attachEvents(options.onClick, options.onPointerMove);
     window.addEventListener('resize', this.scheduler.invalidate);
     this.detach.push(() => window.removeEventListener('resize', this.scheduler.invalidate));
-    const ready = this.init();
+    const { minZoom, maxZoom, maxBounds } = options;
+    const ready = this.init({ minZoom, maxZoom, maxBounds });
     // 无人 await ready 时不产生 unhandled rejection
     ready.catch((e) => console.error('[l7] Map init failed:', e));
     this.readyPromise = ready;
@@ -203,31 +214,34 @@ export class Map {
     return Boolean(this.provider?.setCameraState);
   }
 
-  async addComponent(config: ControlConfig): Promise<Control>;
-  async addComponent(config: PopupConfig): Promise<Popup>;
-  async addComponent(config: ScaleConfig): Promise<Scale>;
-  async addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale>;
-  async addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale> {
+  addComponent(config: ControlConfig): Promise<Control>;
+  addComponent(config: MarkerConfig): Promise<Marker>;
+  addComponent(config: PopupConfig): Promise<Popup>;
+  addComponent(config: ScaleConfig): Promise<Scale>;
+  addComponent(config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Marker | Popup | Scale>;
+  async addComponent(config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Marker | Popup | Scale> {
     await this.readyPromise;
     assert(!this.destroyed, 'Cannot add a component to a destroyed map');
     const { type } = config;
-    assert(type === 'control' || type === 'popup' || type === 'scale', `Unsupported component type: ${type}`);
+    assert(type === 'control' || type === 'marker' || type === 'popup' || type === 'scale', `Unsupported component type: ${type}`);
     assert(!this.components.has(config.id), `Duplicate component.id: ${config.id}`);
     this.controlOverlay ??= createControlOverlay(this.container);
     const component = config.type === 'control'
       ? new Control(this, this.controlOverlay, config, this.initialCamera)
       : config.type === 'popup'
         ? new Popup(this, this.controlOverlay, config)
-        : new Scale(this.controlOverlay, config, this.viewport!);
+        : config.type === 'marker'
+          ? new Marker(this, this.controlOverlay, config)
+          : new Scale(this.controlOverlay, config, this.viewport!);
     this.components.set(component.id, component);
     return component;
   }
 
-  getComponent(id: string): Control | Popup | Scale | undefined {
+  getComponent(id: string): Control | Marker | Popup | Scale | undefined {
     return this.components.get(id);
   }
 
-  async updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Popup | Scale> {
+  async updateComponent(id: string, patch: ControlUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Marker | Popup | Scale> {
     await this.readyPromise;
     const component = this.components.get(id);
     assert(component, `Component not found: ${id}`);
@@ -301,6 +315,7 @@ export class Map {
     if (viewport === this.viewport) this.onCameraChange();
   }
 
+  /** 地图中心，与底图同坐标基准：高德/腾讯=GCJ-02，百度=BD-09，其余=WGS-84。 */
   getCenter(): [number, number] {
     const { longitude, latitude } = this.getCamera();
     return [longitude, latitude];
@@ -345,13 +360,24 @@ export class Map {
     return this.globeLighting;
   }
 
-  /** 适配 southwest / northeast 范围，padding 使用 CSS 像素。 */
-  fitBounds(bounds: [[number, number], [number, number]], { padding = 0 } = {}): void {
+  /**
+   * 适配 southwest / northeast 范围。padding 遵循 CSS 简写规则，单位为 CSS 像素，默认 0。
+   * bounds 与底图同坐标基准；球面保留 globeOffset，按可用空间缩放。
+   * duration 为毫秒；大于 0 时平滑飞行到目标视野（复用 flyTo），缺省瞬时到达。
+   * 瞬时适配返回 undefined；动画适配返回与 flyTo 一致的 Promise，被打断时 resolve false。
+   */
+  fitBounds(
+    bounds: [[number, number], [number, number]],
+    { padding, duration = 0 }: { padding?: number | number[]; duration?: number } = {},
+  ): Promise<boolean> | undefined {
     assert(this.viewport, 'Viewport is not ready; await map.ready');
-    this.setCamera(cameraForBounds(bounds, this.viewport, padding));
+    const camera = cameraForBounds(bounds, this.viewport, parseCSSPadding(padding));
+    if (duration > 0) return this.flyTo({ ...camera, duration });
+    this.setCamera(camera);
+    return undefined;
   }
 
-  /** 地图坐标 → 相对容器左上角的 CSS 像素。球面背面返回 null。 */
+  /** 地图坐标（与底图同基准）→ 相对容器左上角的 CSS 像素。球面背面返回 null。 */
   project(coordinates: [number, number]): [number, number] | null {
     const viewport = this.viewport;
     if (!viewport || (viewport.projectDepth?.(coordinates) ?? 0) > 1) return null;
@@ -359,7 +385,7 @@ export class Map {
     return [x / viewport.dpr, y / viewport.dpr];
   }
 
-  /** 相对容器左上角的 CSS 像素 → 地图坐标。球面外返回 null。 */
+  /** 相对容器左上角的 CSS 像素 → 地图坐标（与底图同基准）。球面外返回 null。 */
   unproject([x, y]: [number, number]): [number, number] | null {
     const viewport = this.viewport;
     if (!viewport) return null;
@@ -379,8 +405,8 @@ export class Map {
     ];
   }
 
-  private async init(): Promise<void> {
-    const basemap = await resolveBasemap(this.container, this.mapInput);
+  private async init(limits: Pick<MapOptions, 'minZoom' | 'maxZoom' | 'maxBounds'>): Promise<void> {
+    const basemap = await resolveBasemap(this.container, this.mapInput, limits);
     if (this.destroyed) {
       if (basemap.ownsProvider) basemap.provider.destroy?.();
       return;
@@ -441,7 +467,7 @@ export class Map {
       ? provider.createViewport(width, height, this.dpr)
       : new WebMercatorViewport(provider.getCameraState(), width, height, this.dpr);
     this.viewport = viewport;
-    const layers = this.layerManager.visible(viewport.zoom);
+    const layers = this.layerManager.layersForRender(viewport.zoom);
     placeSymbolLayers(layers, viewport);
     for (const component of this.components.values()) {
       component.refresh(viewport);
@@ -510,10 +536,11 @@ export class Map {
   }
 
   /** 添加图层：按调用顺序串行构建，返回图层实例并向调用者传播错误。 */
-  addLayer(config: CogLayerConfig, display?: LayerDisplayOptions): Promise<Layer & Pick<CogLayer, 'queryPixel'>>;
-  addLayer(config: TerrainTileLayerConfig, display?: LayerDisplayOptions): Promise<Layer & Pick<TerrainTileLayer, 'setElevationScale' | 'queryElevation' | 'projectOnTerrain'>>;
-  addLayer(layerOrConfig: Layer | LayerConfig, display?: LayerDisplayOptions): Promise<Layer>;
-  addLayer(layerOrConfig: Layer | LayerConfig, display: LayerDisplayOptions = {}): Promise<Layer> {
+  addLayer(config: CogLayerConfig): Promise<Layer & Pick<CogLayer, 'queryPixel'>>;
+  addLayer(config: TerrainTileLayerConfig): Promise<Layer & Pick<TerrainTileLayer, 'setElevationScale' | 'queryElevation' | 'projectOnTerrain'>>;
+  addLayer(layer: Layer, display?: LayerDisplayOptions): Promise<Layer>;
+  addLayer(layerOrConfig: Layer | LayerConfig): Promise<Layer>;
+  addLayer(layerOrConfig: Layer | LayerConfig, display?: LayerDisplayOptions): Promise<Layer> {
     return this.layerManager.add(layerOrConfig, display);
   }
 
@@ -545,8 +572,15 @@ export class Map {
     return this.layerManager.remove(id);
   }
 
-  /** 以画布物理像素拾取。重叠三维网格按深度判断。 */
+  /** 以相对容器左上角的 CSS 像素拾取，与 project / MapPointerEvent.pixel 同口径。重叠三维网格按深度判断。 */
   pick(pixel: [number, number]): PickInfo | null {
+    const viewport = this.viewport;
+    if (!viewport) return null;
+    return this.pickDevice([pixel[0] * viewport.dpr, pixel[1] * viewport.dpr]);
+  }
+
+  /** @internal 以画布物理像素拾取（viewport.project 输出口径），供内部事件链路复用。 */
+  private pickDevice(pixel: [number, number]): PickInfo | null {
     if (!this.viewport) return null;
     const layers = this.layerManager.visible(this.viewport.zoom);
     const masks = layers.filter((layer) => layer.maskTargets && layer.containsMaskPoint);
@@ -580,8 +614,6 @@ export class Map {
       layer,
       featureIndex,
       ...(featureId !== undefined && { featureId }),
-      x: pixel[0],
-      y: pixel[1],
       pixel: [pixel[0] / this.viewport.dpr, pixel[1] / this.viewport.dpr],
       coordinate: this.coordinateAt(pixel),
       properties: layer.getFeatureProperties
@@ -646,9 +678,9 @@ export class Map {
     queueMicrotask(() => {
       this.hoverRefreshQueued = false;
       if (!this.lastPointer) return;
-      const pixel = eventPixel(this.lastPointer, this.container, this.canvas);
+      const pixel = eventPixel(this.lastPointer, this.canvas);
       const [x, y] = pixel;
-      this.updateHover(x >= 0 && y >= 0 && x < this.canvas.width && y < this.canvas.height ? this.pick(pixel) : null);
+      this.updateHover(x >= 0 && y >= 0 && x < this.canvas.width && y < this.canvas.height ? this.pickDevice(pixel) : null);
     });
   }
 
@@ -707,15 +739,15 @@ export class Map {
         return;
       }
       this.lastPointer = e;
-      const pixel = eventPixel(e, this.container, this.canvas);
-      const info = this.pick(pixel);
+      const pixel = eventPixel(e, this.canvas);
+      const info = this.pickDevice(pixel);
       this.updateHover(info);
       onPointerMove?.(pointerEvent(e, pixel, info));
     };
     const onClick = (e: MouseEvent): void => {
       if (isMapControlTarget(e.target, this.container)) return;
-      const pixel = eventPixel(e, this.container, this.canvas);
-      const info = this.pick(pixel);
+      const pixel = eventPixel(e, this.canvas);
+      const info = this.pickDevice(pixel);
       this.layerManager.selectFeature(info);
       if (info) info.layer.onClick?.(info);
       onMapClick?.(pointerEvent(e, pixel, info));

@@ -266,15 +266,6 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'geojson-multipolygon', category: 'data', size: [800, 480], background: '#102828',
-    requiresAMap: true,
-    topic: { zh: 'GeoJSON', en: 'GeoJSON' },
-    copy: {
-      zh: ['分离岛屿几何', '从国家数据中筛选出由多块陆地构成的 MultiPolygon。'],
-      en: ['Island multipolygons', 'Filter the countries to features made of multiple polygons.'],
-    },
-  },
-  {
     id: 'geojson-feature-filter', category: 'data', size: [800, 480], background: '#111728',
     requiresAMap: true,
     topic: { zh: 'GeoJSON', en: 'GeoJSON' },
@@ -352,8 +343,8 @@ export const additionalExamples = [
     attribution: openFreeMapAttribution,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
-      zh: ['MVT 子图层', '从同一个矢量瓦片选取水道和水域子图层，展示河流和湖泊。'],
-      en: ['Select MVT source layers', 'Select the waterway and water source layers to display rivers and lakes.'],
+      zh: ['共享 MVT 数据源', '从同一个 OpenFreeMap 矢量瓦片源绘制湖泊、水道外框和水道内线。'],
+      en: ['Share an MVT source', 'Draw lakes, river casings, and river lines from one OpenFreeMap vector tile source.'],
     },
   },
   {
@@ -510,6 +501,7 @@ export const additionalExamples = [
   },
   {
     id: 'model-shanghai-lujiazui', category: 'data', size: [800, 480], background: '#0d1522', requiresSameOrigin: true,
+    requiresAMap: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
       zh: ['陆家嘴城市模型', '将上海陆家嘴沙盒模型对齐到真实坐标，叠加在暗色底图上。'],
@@ -708,6 +700,7 @@ export const additionalExamples = [
   },
   {
     id: 'heatmap-grid-3d', category: 'layer', size: [800, 480], background: '#0a1020',
+    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     data: {
       sources: [
@@ -722,6 +715,7 @@ export const additionalExamples = [
   },
   {
     id: 'heatmap-hexagon', category: 'layer', size: [800, 480], background: '#0d1224',
+    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     data: {
       sources: [
@@ -838,8 +832,8 @@ export const additionalExamples = [
     requiresAMap: true,
     topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
-      zh: ['机场上的飞机模型', '按米制比例把波音 747 模型锚定到旧金山国际机场。'],
-      en: ['Aircraft model at an airport', 'Anchor a Boeing 747 model scaled in meters at San Francisco International Airport.'],
+      zh: ['机场上的飞机模型', '按米制比例把波音 747 模型锚定到上海浦东国际机场。'],
+      en: ['Aircraft model at an airport', 'Anchor a Boeing 747 model scaled in meters at Shanghai Pudong International Airport.'],
     },
   },
   {
@@ -919,6 +913,7 @@ export const additionalExamples = [
   },
   {
     id: 'trips-taxi-replay', category: 'layer', size: [780, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '动画', en: 'Animation' },
     copy: {
       zh: ['纽约出租车回放', '在 MapLibre 夜间底图上播放 10,000 条出租车轨迹，包含 996 条原始轨迹及同路线的错时回放。暖色和冷色尾迹区分运营方。'],
@@ -1208,6 +1203,24 @@ export const additionalExamples = [
     copy: {
       zh: ['球面背后的弹窗', '旋转地球，观察地点转到球面背后时弹窗隐藏。'],
       en: ['Globe popup visibility', 'Rotate the globe to see a popup disappear as its landmark moves behind the globe.'],
+    },
+  },
+  {
+    id: 'marker-pickup', category: 'component', size: [800, 480], background: '#bcdbe8',
+    topic: { zh: '点位标记', en: 'Markers' },
+    data: { sources: [['Natural Earth', 'https://www.naturalearthdata.com/']], files: ['/world-land.geojson'] },
+    copy: {
+      zh: ['拖动上车点', '拖动绿色上车点，或点击其他图钉查看坐标。示例使用五种内置图标；点位为模拟数据，陆地边界来自 Natural Earth。'],
+      en: ['Draggable pickup point', 'Drag the green pickup pin or select another pin for its coordinates. Five built-in icons mark sample locations; land boundaries are from Natural Earth.'],
+    },
+  },
+  {
+    id: 'marker-globe', category: 'component', size: [800, 480], background: '#0b1524',
+    topic: { zh: '点位标记', en: 'Markers' },
+    data: { sources: [['Natural Earth', 'https://www.naturalearthdata.com/']], files: ['/world-land.geojson'] },
+    copy: {
+      zh: ['地球上的城市标记', '拖动自定义城市标签，或旋转地球查看背面隐藏效果。陆地边界来自 Natural Earth。'],
+      en: ['City markers on the globe', 'Drag custom city labels or rotate the globe to see them disappear behind it. Land boundaries are from Natural Earth.'],
     },
   },
   {

@@ -1,6 +1,6 @@
 # Component configuration
 
-Configure zoom and reset controls, popups, and scale bars in L7 with `map.addComponent`. Look up positions, offsets, button actions, and units.
+Configure controls, popups, markers, and scale bars in L7 with `map.addComponent`.
 
 The examples use `map` from the [quick start](/documentation/quickstart/). See the [component overview](/documentation/components/) to choose a component.
 
@@ -70,6 +70,45 @@ await map.addComponent({
 The popup follows its map `coordinates`. The close button hides it and keeps its ID and configuration. Show it again with `await map.updateComponent('place-popup', { visible: true })`. Strings display as plain text. Pass an `HTMLElement` for images, links, or buttons. See [picking](/documentation/advanced/picking/) to open a popup on layer clicks.
 
 [Open the example](/examples/popup-landmark/).
+
+## `marker`
+
+Place a pin or custom DOM at a map coordinate. Use Marker for a few interactive locations, such as a pickup point. Use an `icon` or `point` layer for many features and a `popup` for details.
+
+```typescript
+await map.addComponent({
+  id: 'pickup', type: 'marker', coordinates: [4.9, 52.37], draggable: true,
+  icon: 'car', color: '#157a50', size: 32,
+  onDragEnd({ coordinates, cancelled }) {
+    if (!cancelled) console.log(coordinates);
+  },
+});
+```
+
+**Configuration** · `MarkerConfig`
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `id` | `string` | - | Required and unique among components on the map. |
+| `type` | `'marker'` | - | Required. Selects a marker. |
+| `coordinates` | `[number, number]` | - | Required. Use `[longitude, latitude]` in the current map datum, or `[x, y]` in a Cartesian view. |
+| `element` | `HTMLElement` | Built-in pin | Use a native button or link for custom interactive content. |
+| `icon` | `MarkerIcon` | `'pin'` | Symbol inside the pin: `pin` (dot), `flag`, `car`, `parking` (P), or `restaurant` (cutlery). |
+| `color` | `string` | `'#1764d5'` | CSS color of the built-in pin. The symbol stays white. |
+| `size` | `number` | `24` | Built-in pin width in CSS pixels. Height scales proportionally. |
+| `anchor` | `MarkerAnchor` | `'bottom'` | The part of the marker aligned with the coordinate: `center`, `top`, `bottom`, `left`, `right`, `top-left`, `top-right`, `bottom-left`, or `bottom-right`. |
+| `offsetX` / `offsetY` | `number` | `0` | Offset in CSS pixels; positive values move right / down. |
+| `visible` | `boolean` | `true` | Globe markers behind the surface are hidden without changing this option. |
+| `draggable` | `boolean` | `false` | Mouse or touch drag in standalone views, including Globe. External basemaps may handle gestures differently. |
+| `onClick` | `(event: MarkerClickEvent) => void` | - | Fires on click, not after a drag. |
+| `onDragStart` / `onDrag` | `(event: MarkerDragEvent) => void` | - | Fires when the pointer crosses the drag threshold / when the coordinate changes during a drag. |
+| `onDragEnd` | `(event: MarkerDragEndEvent) => void` | - | Fires once when a drag finishes or the browser cancels the pointer gesture. |
+
+`element` replaces the built-in pin entirely; `icon`, `color`, and `size` do not affect custom DOM.
+
+Callbacks receive `coordinates` and `originalEvent`. The component updates its coordinates while dragging. Releasing outside the globe keeps the last valid coordinate. If the browser cancels the gesture, the marker returns to its starting coordinate and `onDragEnd` reports `cancelled: true`. Use `map.updateComponent` to move the marker in code or `onClick` to update a separate Popup. Markers are DOM overlays and are not included in `map.exportImage()`.
+
+[Draggable pickup point](/examples/marker-pickup/) · [Globe markers](/examples/marker-globe/)
 
 ## `scale`
 

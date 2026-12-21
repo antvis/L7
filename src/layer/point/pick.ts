@@ -2,7 +2,7 @@ import type { Viewport } from '../../engine';
 
 /**
  * CPU 拾取：返回距离 pixel 最近或绘制在最上方的要素索引。
- * radius 传数值为统一半径（物理像素），传 Float32Array 为逐要素尺寸（px）。
+ * radius 传数值为统一半径，传 Float32Array 为逐要素直径（均为 CSS 像素）。
  * v0 O(n)，GPU 拾取留待迭代。
  */
 export function pickPoint(
@@ -15,14 +15,15 @@ export function pickPoint(
   order: 'nearest' | 'topmost' = 'nearest',
   elevations?: Float32Array,
   radiusScale = 1,
+  strokeWidths?: Float32Array,
 ): number | null {
   let best = -1;
   let bestDist = Infinity;
   for (let offset = 0; offset < positions.length; offset += 2) {
     const i = order === 'topmost' ? positions.length - 2 - offset : offset;
     if (isVisible && !isVisible(i / 2)) continue;
-    const r =
-      (typeof radius === 'number' ? radius : radius[i / 2] * radiusScale / 2 + 2) * viewport.dpr;
+    const r = (typeof radius === 'number' ? radius
+      : radius[i / 2] * radiusScale / 2 + Math.max(2, (strokeWidths?.[i / 2] ?? 0) / 2)) * viewport.dpr;
     const coordinates: [number, number] = [positions[i], positions[i + 1]];
     const elevation = elevations?.[i / 2];
     if ((viewport.projectDepth?.(coordinates, elevation) ?? 0) > 1) continue;

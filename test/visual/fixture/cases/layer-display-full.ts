@@ -35,7 +35,7 @@ export function createCase(): VisualCase {
     async afterAdd(map) {
       const hit = (coordinate: [number, number]) => {
         const [x, y] = map.project(coordinate)!;
-        return map.pick([x * devicePixelRatio, y * devicePixelRatio])?.layer.id;
+        return map.pick([x, y])?.layer.id;
       };
       if (hit([0, 0]) !== 'foreground' || hit([-22, 0]) || hit([22, 0])) {
         throw new Error(

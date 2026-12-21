@@ -274,6 +274,7 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-nyc-taxi-glow', category: 'scene', size: [800, 500], background: '#0a1020',
+    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: {
       sources: [
@@ -393,7 +394,7 @@ export const exampleCatalog = [
     topic: { zh: '视图与坐标', en: 'Views and coordinates' },
     data: {
       sources: [['Data notes', '/example-data/README.md']],
-      files: [['hysan-units.geojson', 'https://mdn.alipayobjects.com/afts/file/JF3zQ7M0dz0AAAAAR7AAAAgAetugAQFr'], ['hysan-amenities.geojson', 'https://mdn.alipayobjects.com/afts/file/wLJoS69AsVcAAAAAQmAAAAgAetugAQFr'], ['hysan-occupants.geojson', 'https://mdn.alipayobjects.com/afts/file/uD09SYPHBykAAAAAQKAAAAgAetugAQFr']],
+      files: [['hysan-units.geojson', '/example-data/hysan-units.geojson'], ['hysan-amenities.geojson', '/example-data/hysan-amenities.geojson'], ['hysan-occupants.geojson', '/example-data/hysan-occupants.geojson']],
     },
     copy: {
       zh: ['香港商场室内地图', '用香港地政总署三维室内图数据渲染希慎广场四个楼层，可切换楼层查看商铺与设施。'],

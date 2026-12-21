@@ -14,6 +14,7 @@
 | `layer.on('click', handler)` | 用 `onClick` 和 `onHover` 配置[拾取交互](/documentation/advanced/picking/)。 |
 | 底图适配类 | 按[底图服务](/documentation/basemaps/)传入原 SDK 实例或创建实例的工厂。 |
 | `scene.addPopup(...)`、`scene.addControl(...)` | 使用 `map.addComponent`，参见[地图组件](/documentation/components/)。 |
+| `scene.addMarker(...)`、`marker.setLnglat(...)` | 添加 `type: 'marker'` 组件，用 `map.updateComponent` 更新 `coordinates`。参见 [Marker 配置](/documentation/components/configuration/#marker)。 |
 
 下面是在 3.0 中创建地图和添加散点的最小写法，`points` 为非空的 GeoJSON 点集合。
 

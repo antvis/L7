@@ -81,7 +81,7 @@ export interface ConstantChannel<T> {
   field?: never;
 }
 
-/** 字段通道的规范化 JSON 形态。field 默认从 feature.properties 读取，支持点路径。 */
+/** 字段通道的规范化 JSON 形态。field 是相对于 feature.properties 的点路径。 */
 export interface FieldChannel<T> {
   field: string;
   value?: never;
@@ -102,9 +102,6 @@ export type AccessorValue<T, P = Record<string, unknown>> =
 /** AI / JSON 场景允许的通道子集。 */
 export type SerializableAccessorValue<T> = T | ChannelSpec<T>;
 
-/** @deprecated 使用 AccessorValue。 */
-export type ValueOrAccessor<T, P = Record<string, unknown>> = AccessorValue<T, P>;
-
 function isConstantChannel<T>(value: AccessorValue<T>): value is ConstantChannel<T> {
   return typeof value === 'object' && value !== null && !Array.isArray(value) && 'value' in value;
 }
@@ -114,8 +111,7 @@ function isFieldChannel<T>(value: AccessorValue<T>): value is FieldChannel<T> {
 }
 
 function fieldPath(field: string): string[] {
-  const path = field.startsWith('properties.') ? field.slice('properties.'.length) : field;
-  const keys = path.split('.');
+  const keys = field.split('.');
   assert(keys.every(Boolean), 'channel.field must be a non-empty dot-separated path');
   return keys;
 }

@@ -20,7 +20,7 @@ const renderViewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom
 describe('PointLayer', () => {
   const data = tableFromGeoJSON({
     type: 'FeatureCollection',
-    features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [10, 10] }, properties: { size: 3 } }],
+    features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [10, 10] }, properties: { size: 3, width: 10 } }],
   });
 
   it.each([
@@ -54,6 +54,16 @@ describe('PointLayer', () => {
       layer.destroy();
       device.destroy();
     }
+  });
+
+  it('picks the outer stroke but not the glow', () => {
+    const layer = new PointLayer(data, {
+      radius: 10,
+      strokeWidth: { field: 'width' },
+      glow: { radius: 12 },
+    });
+    expect(layer.pick([24, 10], identityViewport)).toBe(0);
+    expect(layer.pick([26, 10], identityViewport)).toBeNull();
   });
 
   it('脉冲更新渲染半径与拾取范围，并在周期结束后重置', () => {

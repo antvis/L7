@@ -54,8 +54,8 @@ export interface PointCloudOptions extends PickableLayerOptions {
   data: PointCloudData | string;
   /** 点云锚点 [longitude, latitude, altitudeMeters?]。 */
   coordinates: [number, number] | [number, number, number];
-  /** 点直径（CSS px），默认 2。 */
-  pointDiameter?: number;
+  /** 点半径（CSS px），默认 1。 */
+  radius?: number;
   /** 未提供逐点颜色时使用的颜色。 */
   fill?: ColorValue;
   /** 固定空间分块并按视距降低绘制点数，默认 false。 */
@@ -78,7 +78,7 @@ export class PointCloudLayer implements Layer {
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
   private readonly anchor: [number, number, number];
-  private readonly pointSize: number;
+  private readonly radius: number;
   private readonly input: PointCloudData | string;
   private readonly color: ColorValue;
   private readonly opacity: number;
@@ -95,7 +95,7 @@ export class PointCloudLayer implements Layer {
     const [longitude, latitude, altitude = 0] = options.coordinates;
     assert([longitude, latitude, altitude].every(Number.isFinite), 'point-cloud.coordinates must contain finite longitude, latitude, and altitude');
     this.anchor = [longitude, latitude, altitude];
-    this.pointSize = options.pointDiameter ?? 2;
+    this.radius = options.radius ?? 1;
     this.input = options.data;
     this.color = options.fill ?? '#61dafb';
     this.opacity = resolveOpacity(options);
@@ -147,7 +147,7 @@ export class PointCloudLayer implements Layer {
     const uniforms = {
       ...projectionUniforms(viewport),
       u_anchor: this.anchor,
-      u_point_size: this.pointSize,
+      u_point_size: this.radius * 2,
     };
     const metersPerUnit = viewport.metersPerUnit ?? 1;
     const projectOffset = (offset: [number, number, number]) => viewport.project(
@@ -186,7 +186,7 @@ export class PointCloudLayer implements Layer {
   pick([pixelX, pixelY]: [number, number], viewport: Viewport): number | null {
     if (!this.pickable) return null;
     const m = pointCloudMatrix(this.anchor, viewport as RenderViewport);
-    const radiusSq = (this.pointSize * viewport.dpr / 2) ** 2;
+    const radiusSq = (this.radius * viewport.dpr) ** 2;
     let closest = 1;
     let hit: number | null = null;
     for (const { picking, drawnCount } of this.chunks) {

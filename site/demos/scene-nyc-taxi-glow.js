@@ -1,5 +1,4 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Sample NYC taxi trips with timestamped coordinates from the deck.gl dataset.
 const response = await fetch('https://cdn.jsdelivr.net/gh/visgl/deck.gl-data@f530d039269d28b5570113946f809e29d31a8242/examples/trips/trips-v7.json');
@@ -35,31 +34,12 @@ const points = tableFromGeoJSON({ type: 'FeatureCollection', features });
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
-      center: [-73.974, 40.746],
-      zoom: 11.65,
-      minZoom: 6,
-      renderWorldCopies: false,
-      style: {
-        version: 8,
-        sources: {
-          streets: {
-            type: 'raster',
-            // Esri World Dark Gray Base raster tiles.
-            tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'],
-            tileSize: 256,
-            maxzoom: 20,
-            attribution: 'Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, and the GIS user community',
-          },
-        },
-        layers: [{
-          id: 'streets',
-          type: 'raster',
-          source: 'streets',
-          paint: { 'raster-brightness-max': 0.60 },
-        }],
-      },
+    new window.AMap.Map(container, {
+      center: [-73.95, 40.7515],
+      viewMode: '2D',
+      zooms: [6, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 

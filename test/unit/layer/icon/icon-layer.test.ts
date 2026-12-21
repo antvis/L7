@@ -42,13 +42,9 @@ describe('IconLayer', () => {
     expect(new IconLayer(data, { iconUrl: 'x', visible: false }).visible).toBe(false);
   });
 
-  it('iconAtlasUrl 必须提供 iconMapping', () => {
-    expect(() => new IconLayer(data, { iconAtlasUrl: 'x' })).toThrow('iconMapping');
-  });
-
   it.each([
-    [{}, 'iconUrl'],
-    [{ iconAtlasUrl: 'x', iconMapping: {} }, 'iconMapping'],
+    [{ iconUrl: '' }, 'iconUrl'],
+    [{ iconUrl: 'x', iconMapping: {} }, 'iconMapping'],
     [{ iconUrl: 'x', iconKey: '' }, 'icon.iconKey must resolve to non-empty strings'],
   ] as const)('拒绝非法图标配置 %#', (options, message) => {
     expect(() => new IconLayer(data, options)).toThrow(message);
@@ -61,7 +57,7 @@ describe('IconLayer', () => {
     const draw = vi.spyOn(Model.prototype, 'draw');
     const pass = device.beginRenderPass({});
     const options = {
-      iconAtlasUrl: 'atlas.png',
+      iconUrl: 'atlas.png',
       iconMapping: { pin: { x: 0, y: 0, width: 8, height: 16 } },
       height: 16,
     };

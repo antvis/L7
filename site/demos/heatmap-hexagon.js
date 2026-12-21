@@ -1,22 +1,17 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Hexagon-aggregated heatmap: global earthquakes binned into hexagonal cells,
 // with color and height driven by the per-cell event count.
 
 const map = new Map({
   container: 'map',
-  map: (container) => new MapLibreMap({
-    container,
-    center: [140, -8],
-    zoom: 1.35,
-    pitch: 45,
-    bearing: -18,
-    renderWorldCopies: false,
-    minZoom: 0.8,
-    maxPitch: 45,
-    style: 'https://tiles.openfreemap.org/styles/dark',
-  }),
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [140, -8],
+      zoom: 2.35,
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    }),
 });
 
 await map.addLayer({
@@ -24,7 +19,7 @@ await map.addLayer({
   type: 'hexagon',
   // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
   data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
-  radiusMeters: 320_000,
+  radius: 320_000,
   fill: {
     field: 'count',
     scale: {
