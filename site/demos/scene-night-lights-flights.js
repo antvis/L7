@@ -25,7 +25,7 @@ await map.addLayer({
 
 await map.addLayer({
   id: 'flight-paths', type: 'arc', data: arcs,
-  arcHeightScale: 0.15,
+  arcHeight: 0.15,
   stroke: ({ properties }) => properties.stroke.slice(0, 7),
   strokeWidth: ({ properties }) => properties.width * 1.65,
   glow: { radius: ({ properties }) => properties.width >= 0.95 ? 4 : 0, opacity: 0.45 },

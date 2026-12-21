@@ -4,7 +4,6 @@ import { PNG } from 'pngjs';
 import { describe, expect, test } from 'vitest';
 import type { Geometry, LayerSpec } from '../../src';
 import { GlobeViewport, WebMercatorViewport } from '../../src/engine';
-import { densifyArc } from '../../src/layer/utils/geodesic';
 import type { VisualCaseName } from './fixture/cases';
 import { isMagenta, setupBrowserTests } from './utils';
 
@@ -958,30 +957,25 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
-  test.each(['meters', 'relative'] as const)('draws and picks %s arcs in Globe and Mercator with the same layer', async (mode) => {
+  test('draws and picks relative arcs in Globe and Mercator with the same layer', async () => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
     try {
       const start: [number, number] = [-16, 27];
       const end: [number, number] = [16, 27];
       const radians = Math.PI / 180;
-      const relativeHeight = 6_370_972 * Math.asin(Math.cos(27 * radians) * Math.sin(16 * radians));
-      const arcHeight = mode === 'relative' ? relativeHeight : 1_500_000;
+      const raisedHeight = 6_370_972 * Math.asin(Math.cos(27 * radians) * Math.sin(16 * radians));
       const camera = { longitude: 0, latitude: 15, zoom: 0, bearing: 0, pitch: 20 };
       const map = await runtime.openMap(probe, { type: 'globe', center: [0, 15], zoom: 0, pitch: 20 });
-      const layer = await map.evaluateHandle(async (map, { start, end, arcHeight, mode }) => map.addLayer({
-        id: 'raised', type: 'arc', stroke: '#ff00ff', strokeWidth: 6, pickable: true,
-        ...(mode === 'relative' ? { arcHeightScale: 1 } : { arcHeight }),
+      const layer = await map.evaluateHandle(async (map, { start, end }) => map.addLayer({
+        id: 'raised', type: 'arc', stroke: '#ff00ff', strokeWidth: 6, pickable: true, arcHeight: 1,
         data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [start, end] } }] },
-      }), { start, end, arcHeight, mode });
-      const samples = densifyArc(start, end);
-      const midpoint: [number, number] = mode === 'relative'
-        ? [0, Math.atan(Math.tan(27 * radians) / Math.cos(16 * radians)) / radians]
-        : samples[(samples.length - 1) / 2];
+      }), { start, end });
+      const midpoint: [number, number] = [0, Math.atan(Math.tan(27 * radians) / Math.cos(16 * radians)) / radians];
 
       for (const projection of ['globe', 'mercator'] as const) {
         const viewport = projection === 'globe' ? new GlobeViewport(camera, 400, 300, 1)
           : new WebMercatorViewport(camera, 400, 300);
-        const raised = viewport.project(midpoint, arcHeight);
+        const raised = viewport.project(midpoint, raisedHeight);
         const ground = viewport.project(midpoint);
         const result = await map.evaluate((map, { projection, raised, ground, layer }) => {
           map.setProjection(projection);
@@ -1005,7 +999,7 @@ describe.sequential('rendered pixels', () => {
       const map = await runtime.openMap(probe, { type: 'globe', center: [0, 0], zoom: 0 });
       await map.evaluate(async (map) => {
         await map.addLayer({
-          id: 'long-arc', type: 'arc', arcHeightScale: 1, stroke: '#ff00ff', strokeWidth: 6,
+          id: 'long-arc', type: 'arc', arcHeight: 1, stroke: '#ff00ff', strokeWidth: 6,
           data: { type: 'FeatureCollection', features: [
             { geometry: { type: 'LineString', coordinates: [[-80, 0], [80, 0]] } },
           ] },
