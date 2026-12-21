@@ -31,7 +31,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
   <script type="module" crossorigin src="/assets/shell-DYMYeMqr.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-D_Qgok-G.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-DGaFTNen.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -180,7 +180,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <div class="example-sidebar-topic">
           <h2>GeoJSON</h2>
           <ul>
-            <li><a href="/examples/geojson-url/">Load GeoJSON from a URL</a></li><li><a href="/examples/geojson-inline/">Inline port GeoJSON</a></li><li><a href="/examples/geojson-multiline/">Merge river lines</a></li><li><a href="/examples/geojson-multipolygon/">Island multipolygons</a></li><li><a href="/examples/geojson-feature-filter/">Filter major cities</a></li><li><a href="/examples/geojson-bounds/">Fit selected data</a></li>
+            <li><a href="/examples/geojson-url/">Load GeoJSON from a URL</a></li><li><a href="/examples/geojson-inline/">Inline port GeoJSON</a></li><li><a href="/examples/geojson-multiline/">Merge river lines</a></li><li><a href="/examples/geojson-feature-filter/">Filter major cities</a></li><li><a href="/examples/geojson-bounds/">Fit selected data</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Tables and columnar data</h2>
@@ -326,19 +326,17 @@ gtag('config', 'G-VNKSY21YXT');</script>
             </div>
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
-import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
 
 const map = new Map({
   container: &#39;map&#39;,
   map: (container) =&gt;
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [-85, 47],
-      zoom: 4.0,
-      renderWorldCopies: false,
-      minZoom: 2.5,
-      maxPitch: 0,
-      style: &#39;https://tiles.openfreemap.org/styles/positron&#39;,
+      zoom: 5,
+      viewMode: &#39;2D&#39;,
+      zooms: [3.5, 20],
+      showOversea: true,
+      mapStyle: &#39;amap://styles/whitesmoke&#39;,
     }),
 });
 

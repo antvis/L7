@@ -31,7 +31,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
   <script type="module" crossorigin src="/assets/shell-DYMYeMqr.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-D_Qgok-G.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-DGaFTNen.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -180,7 +180,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <div class="example-sidebar-topic">
           <h2>GeoJSON</h2>
           <ul>
-            <li><a href="/zh/examples/geojson-url/">加载公开 GeoJSON</a></li><li><a href="/zh/examples/geojson-inline/">内联港口数据</a></li><li><a href="/zh/examples/geojson-multiline/">合并河流支线</a></li><li><a href="/zh/examples/geojson-multipolygon/">分离岛屿几何</a></li><li><a href="/zh/examples/geojson-feature-filter/">筛选百万级城市</a></li><li><a href="/zh/examples/geojson-bounds/">根据点数据计算视野</a></li>
+            <li><a href="/zh/examples/geojson-url/">加载公开 GeoJSON</a></li><li><a href="/zh/examples/geojson-inline/">内联港口数据</a></li><li><a href="/zh/examples/geojson-multiline/">合并河流支线</a></li><li><a href="/zh/examples/geojson-feature-filter/">筛选百万级城市</a></li><li><a href="/zh/examples/geojson-bounds/">根据点数据计算视野</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>表格与列式数据</h2>
@@ -326,7 +326,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
             </div>
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
-import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
 
 // OurAirports point data with airport names, codes, and categories.
 const data = await fetch(&#39;https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr&#39;).then((response) =&gt; response.json());
@@ -340,14 +339,13 @@ const majorAirports = {
 const map = new Map({
   container: &#39;map&#39;,
   map: (container) =&gt;
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [-1, 49],
-      zoom: 4.6,
-      renderWorldCopies: false,
-      minZoom: 2,
-      maxPitch: 0,
-      style: &#39;https://tiles.openfreemap.org/styles/positron&#39;,
+      zoom: 5.6,
+      viewMode: &#39;2D&#39;,
+      zooms: [3, 20],
+      showOversea: true,
+      mapStyle: &#39;amap://styles/whitesmoke&#39;,
     }),
 });
 

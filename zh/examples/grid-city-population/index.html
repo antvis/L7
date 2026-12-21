@@ -31,7 +31,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
   <script type="module" crossorigin src="/assets/shell-DYMYeMqr.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-D_Qgok-G.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-DGaFTNen.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -180,7 +180,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <div class="example-sidebar-topic">
           <h2>GeoJSON</h2>
           <ul>
-            <li><a href="/zh/examples/geojson-url/">加载公开 GeoJSON</a></li><li><a href="/zh/examples/geojson-inline/">内联港口数据</a></li><li><a href="/zh/examples/geojson-multiline/">合并河流支线</a></li><li><a href="/zh/examples/geojson-multipolygon/">分离岛屿几何</a></li><li><a href="/zh/examples/geojson-feature-filter/">筛选百万级城市</a></li><li><a href="/zh/examples/geojson-bounds/">根据点数据计算视野</a></li>
+            <li><a href="/zh/examples/geojson-url/">加载公开 GeoJSON</a></li><li><a href="/zh/examples/geojson-inline/">内联港口数据</a></li><li><a href="/zh/examples/geojson-multiline/">合并河流支线</a></li><li><a href="/zh/examples/geojson-feature-filter/">筛选百万级城市</a></li><li><a href="/zh/examples/geojson-bounds/">根据点数据计算视野</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>表格与列式数据</h2>
@@ -326,7 +326,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
             </div>
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map, tdtStyle } from &#39;@antv/l7&#39;;
-import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
 
 // 生产环境请切换为自己的 Key。
 const token = &#39;b72aa81ac2b3cae941d1eb213499e15e&#39;;
@@ -334,12 +333,11 @@ const token = &#39;b72aa81ac2b3cae941d1eb213499e15e&#39;;
 const map = new Map({
   container: &#39;map&#39;,
   map: (container) =&gt;
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [112, 31],
-      zoom: 2.7,
-      renderWorldCopies: false,
-      style: tdtStyle(token, &#39;vector&#39;),
+      zoom: 3.7,
+      viewMode: &#39;2D&#39;,
+      mapStyle: &#39;amap://styles/whitesmoke&#39;,
     }),
 });
 

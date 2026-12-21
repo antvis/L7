@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>Aircraft model at an airport · L7 Examples</title>
-  <meta name="description" content="Anchor a Boeing 747 model scaled in meters at San Francisco International Airport.">
+  <meta name="description" content="Anchor a Boeing 747 model scaled in meters at Shanghai Pudong International Airport.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/examples/model-airport-aircraft/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/model-airport-aircraft/">
@@ -17,13 +17,13 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Aircraft model at an airport · L7 Examples">
-  <meta property="og:description" content="Anchor a Boeing 747 model scaled in meters at San Francisco International Airport.">
+  <meta property="og:description" content="Anchor a Boeing 747 model scaled in meters at Shanghai Pudong International Airport.">
   <meta property="og:url" content="https://l7.antv.vision/examples/model-airport-aircraft/">
   <meta property="og:image" content="https://l7.antv.vision/examples/model-airport-aircraft.webp">
   <meta property="og:image:alt" content="Aircraft model at an airport">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Aircraft model at an airport · L7 Examples">
-  <meta name="twitter:description" content="Anchor a Boeing 747 model scaled in meters at San Francisco International Airport.">
+  <meta name="twitter:description" content="Anchor a Boeing 747 model scaled in meters at Shanghai Pudong International Airport.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/model-airport-aircraft.webp">
   <meta name="twitter:image:alt" content="Aircraft model at an airport">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Aircraft model at an airport","item":"https://l7.antv.vision/examples/model-airport-aircraft/"}]}</script>
@@ -31,7 +31,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
   <script type="module" crossorigin src="/assets/shell-DYMYeMqr.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-D_Qgok-G.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-DGaFTNen.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -180,7 +180,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <div class="example-sidebar-topic">
           <h2>GeoJSON</h2>
           <ul>
-            <li><a href="/examples/geojson-url/">Load GeoJSON from a URL</a></li><li><a href="/examples/geojson-inline/">Inline port GeoJSON</a></li><li><a href="/examples/geojson-multiline/">Merge river lines</a></li><li><a href="/examples/geojson-multipolygon/">Island multipolygons</a></li><li><a href="/examples/geojson-feature-filter/">Filter major cities</a></li><li><a href="/examples/geojson-bounds/">Fit selected data</a></li>
+            <li><a href="/examples/geojson-url/">Load GeoJSON from a URL</a></li><li><a href="/examples/geojson-inline/">Inline port GeoJSON</a></li><li><a href="/examples/geojson-multiline/">Merge river lines</a></li><li><a href="/examples/geojson-feature-filter/">Filter major cities</a></li><li><a href="/examples/geojson-bounds/">Fit selected data</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Tables and columnar data</h2>
@@ -300,7 +300,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
               <span class="example-category">Layers</span>
               <h1>Aircraft model at an airport</h1>
             </div>
-            <p class="example-description">Anchor a Boeing 747 model scaled in meters at San Francisco International Airport.</p>
+            <p class="example-description">Anchor a Boeing 747 model scaled in meters at Shanghai Pudong International Airport.</p>
             
           </div>
           <div class="example-heading-actions">
@@ -327,23 +327,22 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
 import &#39;@antv/l7/loaders/model&#39;;
-import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
 
 // Adapted from deck.gl ScenegraphLayer: https://deck.gl/docs/api-reference/mesh-layers/scenegraph-layer. Boeing 747 by manilov.ap, CC BY 4.0.
 
 const map = new Map({
   container: &#39;map&#39;,
   map: (container) =&gt;
-    new MapLibreMap({
-      container,
-      center: [-122.38, 37.615],
-      zoom: 13.6,
+    new window.AMap.Map(container, {
+      center: [121.81258, 31.14219],
+      zoom: 14.6,
+      viewMode: &#39;3D&#39;,
       pitch: 46,
-      bearing: 18,
-      renderWorldCopies: false,
-      minZoom: 6,
+      rotation: 18,
       maxPitch: 46,
-      style: &#39;https://tiles.openfreemap.org/styles/liberty&#39;,
+      zooms: [7, 20],
+      showOversea: true,
+      mapStyle: &#39;amap://styles/normal&#39;,
     }),
 });
 
@@ -352,7 +351,7 @@ await map.addLayer({
   type: &#39;model&#39;,
   // Boeing 747 GLB model used for aircraft markers.
   data: &#39;https://mdn.alipayobjects.com/afts/file/_0KlToIkzzIAAAAAgBAAAAgAetugAQFr&#39;,
-  coordinates: [-122.38, 37.615, 32],
+  coordinates: [121.804, 31.1498, 32],
   scale: 32,
   rotation: [0, 0, 30],
 });

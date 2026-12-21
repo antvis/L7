@@ -31,7 +31,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
   <script type="module" crossorigin src="/assets/shell-DYMYeMqr.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-D_Qgok-G.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-DGaFTNen.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -180,7 +180,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <div class="example-sidebar-topic">
           <h2>GeoJSON</h2>
           <ul>
-            <li><a href="/zh/examples/geojson-url/">加载公开 GeoJSON</a></li><li><a href="/zh/examples/geojson-inline/">内联港口数据</a></li><li><a href="/zh/examples/geojson-multiline/">合并河流支线</a></li><li><a href="/zh/examples/geojson-multipolygon/">分离岛屿几何</a></li><li><a href="/zh/examples/geojson-feature-filter/">筛选百万级城市</a></li><li><a href="/zh/examples/geojson-bounds/">根据点数据计算视野</a></li>
+            <li><a href="/zh/examples/geojson-url/">加载公开 GeoJSON</a></li><li><a href="/zh/examples/geojson-inline/">内联港口数据</a></li><li><a href="/zh/examples/geojson-multiline/">合并河流支线</a></li><li><a href="/zh/examples/geojson-feature-filter/">筛选百万级城市</a></li><li><a href="/zh/examples/geojson-bounds/">根据点数据计算视野</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>表格与列式数据</h2>
@@ -318,7 +318,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="蜂窝 3D 热力图" data-example-frame style="background-color: #0d1224" tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="蜂窝 3D 热力图" data-example-frame style="background-color: #0d1224" data-requires-amap tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">正在加载地图…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -332,24 +332,19 @@ gtag('config', 'G-VNKSY21YXT');</script>
             </div>
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
-import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
 
 // Hexagon-aggregated heatmap: global earthquakes binned into hexagonal cells,
 // with color and height driven by the per-cell event count.
 
 const map = new Map({
   container: &#39;map&#39;,
-  map: (container) =&gt; new MapLibreMap({
-    container,
-    center: [140, -8],
-    zoom: 1.35,
-    pitch: 45,
-    bearing: -18,
-    renderWorldCopies: false,
-    minZoom: 0.8,
-    maxPitch: 45,
-    style: &#39;https://tiles.openfreemap.org/styles/dark&#39;,
-  }),
+  map: (container) =&gt;
+    new window.AMap.Map(container, {
+      center: [140, -8],
+      zoom: 2.35,
+      showOversea: true,
+      mapStyle: &#39;amap://styles/dark&#39;,
+    }),
 });
 
 await map.addLayer({

@@ -31,7 +31,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
   <script type="module" crossorigin src="/assets/shell-DYMYeMqr.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-D_Qgok-G.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-DGaFTNen.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -180,7 +180,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <div class="example-sidebar-topic">
           <h2>GeoJSON</h2>
           <ul>
-            <li><a href="/zh/examples/geojson-url/">加载公开 GeoJSON</a></li><li><a href="/zh/examples/geojson-inline/">内联港口数据</a></li><li><a href="/zh/examples/geojson-multiline/">合并河流支线</a></li><li><a href="/zh/examples/geojson-multipolygon/">分离岛屿几何</a></li><li><a href="/zh/examples/geojson-feature-filter/">筛选百万级城市</a></li><li><a href="/zh/examples/geojson-bounds/">根据点数据计算视野</a></li>
+            <li><a href="/zh/examples/geojson-url/">加载公开 GeoJSON</a></li><li><a href="/zh/examples/geojson-inline/">内联港口数据</a></li><li><a href="/zh/examples/geojson-multiline/">合并河流支线</a></li><li><a href="/zh/examples/geojson-feature-filter/">筛选百万级城市</a></li><li><a href="/zh/examples/geojson-bounds/">根据点数据计算视野</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>表格与列式数据</h2>
@@ -312,7 +312,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="纽约出租车回放" data-example-frame style="background-color: #111728" tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="纽约出租车回放" data-example-frame style="background-color: #111728" data-requires-amap tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">正在加载地图…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -326,41 +326,19 @@ gtag('config', 'G-VNKSY21YXT');</script>
             </div>
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map, tableFromGeoJSON } from &#39;@antv/l7&#39;;
-import { Map as MapLibreMap } from &#39;maplibre-gl&#39;;
 
 // Adapted from deck.gl TripsLayer: https://deck.gl/docs/api-reference/geo-layers/trips-layer
 
 const map = new Map({
   container: &#39;map&#39;,
   map: (container) =&gt;
-    new MapLibreMap({
-      container,
-      center: [-73.984, 40.734],
-      zoom: 12.05,
-      bearing: -23,
-      pitch: 33,
-      minZoom: 6,
-      maxPitch: 55,
-      renderWorldCopies: false,
-      style: {
-        version: 8,
-        sources: {
-          streets: {
-            type: &#39;raster&#39;,
-            // Esri World Dark Gray Base raster tiles.
-            tiles: [&#39;https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}&#39;],
-            tileSize: 256,
-            maxzoom: 20,
-            attribution: &#39;Esri, HERE, Garmin, © &lt;a href=&quot;https://www.openstreetmap.org/copyright&quot;&gt;OpenStreetMap contributors&lt;/a&gt;, and the GIS user community&#39;,
-          },
-        },
-        layers: [{
-          id: &#39;streets&#39;,
-          type: &#39;raster&#39;,
-          source: &#39;streets&#39;,
-          paint: { &#39;raster-brightness-max&#39;: 0.60 },
-        }],
-      },
+    new window.AMap.Map(container, {
+      center: [-73.98, 40.73],
+      zoom: 12.4,
+      viewMode: &#39;2D&#39;,
+      zooms: [6, 20],
+      showOversea: true,
+      mapStyle: &#39;amap://styles/dark&#39;,
     }),
 });
 
