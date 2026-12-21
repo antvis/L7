@@ -4,7 +4,7 @@ import { setupBrowserTests } from '../../visual/utils';
 describe.sequential('Attribution', () => {
   const runtime = setupBrowserTests();
 
-  test('renders deduplicated entries and collapses by default', { timeout: 30_000 }, async () => {
+  test('renders entries as given and collapses by default', { timeout: 30_000 }, async () => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 2 });
     try {
       const url = `${runtime.baseUrl}/attribution-test`;
@@ -22,9 +22,8 @@ describe.sequential('Attribution', () => {
           map: { type: 'none', center: [3, 4], zoom: 3 },
           attribution: {
             entries: [
-              { id: 'osm', label: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright' },
-              { id: 'osm', label: 'duplicate should be dropped' },
-              { id: 'nasa', label: 'Imagery © NASA' },
+              { label: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright' },
+              { label: 'Imagery © NASA' },
             ],
           },
         });

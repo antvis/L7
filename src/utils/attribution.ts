@@ -2,8 +2,6 @@ import type { ControlPosition } from '../component/control';
 import { POSITION } from '../component/utils';
 
 export interface AttributionEntry {
-  /** Data source identifier, used for deduplication. */
-  id: string;
   /** Display text, e.g. '© OpenStreetMap contributors'. */
   label: string;
   /** Click-through link. */
@@ -16,7 +14,7 @@ export interface AttributionOptions {
   offsetY?: number;
   /** Collapses to an info icon, defaults to true. */
   collapsible?: boolean;
-  /** Additional entries; merged with basemap defaults and deduplicated by id. */
+  /** Additional entries; rendered as given, callers are responsible for deduplication. */
   entries?: AttributionEntry[];
 }
 
@@ -27,10 +25,6 @@ export function createAttribution(
   entries: AttributionEntry[],
 ): (() => void) | undefined {
   if (!entries.length) return undefined;
-
-  // 底图适配器的默认条目未来在此拼在用户条目之前；按 id 去重，先到先得。
-  const byId = new Map<string, AttributionEntry>();
-  for (const entry of entries) if (!byId.has(entry.id)) byId.set(entry.id, entry);
 
   const host = document.createElement('div');
   host.className = 'l7-attribution';
@@ -48,7 +42,7 @@ export function createAttribution(
 
   const panel = document.createElement('div');
   panel.className = 'l7-attribution-panel';
-  panel.replaceChildren(...[...byId.values()].map((entry) => {
+  panel.replaceChildren(...entries.map((entry) => {
     const item: HTMLAnchorElement | HTMLSpanElement = entry.url
       ? Object.assign(document.createElement('a'), { href: entry.url, target: '_blank', rel: 'noreferrer noopener' })
       : document.createElement('span');
