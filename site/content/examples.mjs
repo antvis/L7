@@ -310,7 +310,7 @@ export const exampleCatalog = [
     id: 'scene-world-river-glow', category: 'scene', size: [800, 500], background: '#071520',
     requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: { sources: [naturalEarth, openFreeMap], files: [['rivers.geojson', 'https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr']] },
+    data: { sources: [naturalEarth, openFreeMap], files: [['rivers.geojson', 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson']] },
     copy: {
       zh: ['北美河网光点图', '用河道采样点描绘北美主要河网，放大可沿光点查看河流走向。'],
       en: ['Glowing rivers of North America', 'Trace North America’s major river networks with points sampled from river geometries. Zoom in to follow individual rivers.'],
@@ -356,7 +356,7 @@ export const exampleCatalog = [
     id: 'line-rivers', category: 'scene', size: [800, 500], background: '#102828',
     requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: { sources: [naturalEarth, openFreeMap], files: [['rivers.geojson', 'https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr']] },
+    data: { sources: [naturalEarth, openFreeMap], files: [['rivers.geojson', 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson']] },
     copy: {
       zh: ['欧洲主要河流', '沿真实河道查看多瑙河、莱茵河等主要河流，点击线段查看河名。'],
       en: ['Major rivers of Europe', 'Follow the Danube, Rhine and other rivers along mapped waterways. Select a line for its name.'],

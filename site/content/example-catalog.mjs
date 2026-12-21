@@ -51,15 +51,6 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'shipxy-image', category: 'basemap', size: [800, 480], background: '#10222a',
-    topic: { zh: '船讯网', en: 'Shipxy' },
-    attribution: '© <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网 shipxy</a>',
-    copy: {
-      zh: ['船讯网海图底图', '叠加船讯网瓦片底图，查看城市散点。'],
-      en: ['Shipxy chart basemap', 'Overlay L7 city markers on Shipxy chart tiles.'],
-    },
-  },
-  {
     id: 'tianditu-terrain', category: 'basemap', size: [800, 480], background: '#dde9f1',
     topic: { zh: '天地图', en: 'Tianditu' },
     attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
@@ -687,11 +678,16 @@ export const additionalExamples = [
   {
     id: 'heatmap-basic', category: 'layer', size: [800, 480], background: '#0a1226',
     topic: { zh: '聚合', en: 'Aggregation' },
+    attribution: 'Earthquakes: USGS · Borders: Standard Map Service',
     data: {
       sources: [
         ['USGS earthquake catalog', 'https://earthquake.usgs.gov/earthquakes/search/'],
+        ['Standard Map Service', 'https://bzdt.ch.mnr.gov.cn/'],
       ],
-      files: [['earthquakes.geojson', 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr']],
+      files: [
+        ['earthquakes.geojson', 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr'],
+        ['World administrative boundaries', 'https://mdn.alipayobjects.com/afts/file/SNcxQr2D4FIAAAAAgDAAAAgAetugAQFr'],
+      ],
     },
     copy: {
       zh: ['全球地震热力图', '以震级为权重的平滑渐变热力图，铺在球面上观察地震活跃带。'],
@@ -709,8 +705,8 @@ export const additionalExamples = [
       files: [['nyc-trips.geojson', 'https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr']],
     },
     copy: {
-      zh: ['网格 3D 热力图', '把纽约出租车轨迹聚合到方格中，颜色和柱高都随数量变化。'],
-      en: ['Grid 3D heatmap', 'Bin NYC taxi tracks into square cells where color and column height both follow the count.'],
+      zh: ['网格 3D 热力图', '把纽约出租车轨迹聚合到方格中，颜色和柱高都随数量变化。点击柱体查看该网格的轨迹数。'],
+      en: ['Grid 3D heatmap', 'Bin NYC taxi tracks into square cells where color and column height both follow the count. Click a column to see its trip count.'],
     },
   },
   {
@@ -1109,7 +1105,7 @@ export const additionalExamples = [
         ['OpenLayers · Map Export', 'https://openlayers.org/en/latest/examples/export-map.html'],
         ['Natural Earth', 'https://www.naturalearthdata.com/downloads/'],
       ],
-      files: ['/world-land.geojson', ['rivers.geojson', 'https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr'], ['airports.geojson', 'https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr']],
+      files: ['/world-land.geojson', ['rivers.geojson', 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson'], ['airports.geojson', 'https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr']],
     },
     copy: {
       zh: ['导出欧洲机场地图', '拖动或缩放地图，点击 PNG 下载当前视图。图片包含高德底图和 L7 机场图层。'],

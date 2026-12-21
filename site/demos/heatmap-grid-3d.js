@@ -49,6 +49,20 @@ const map = new Map({
     }),
 });
 
+const locale = document.documentElement.lang || 'en';
+const formatCount = (count) => locale.startsWith('zh')
+  ? `${count} 条轨迹`
+  : `${count} trip${count === 1 ? '' : 's'}`;
+
+await map.addComponent({
+  id: 'cell-details',
+  type: 'popup',
+  coordinates: [0, 0],
+  content: '',
+  visible: false,
+  offsetY: -10,
+});
+
 await map.addLayer({
   id: 'heatmap-grid-3d',
   type: 'column',
@@ -60,4 +74,11 @@ await map.addLayer({
     scale: { type: 'linear', range: ['#2b5f8e', '#3fae9c', '#e9d06a', '#f2836b'] },
   },
   opacity: 0.92,
+  onClick: ({ featureIndex, properties }) => {
+    void map.updateComponent('cell-details', {
+      coordinates: data.features[featureIndex].geometry.coordinates,
+      content: formatCount(properties.count),
+      visible: true,
+    });
+  },
 });

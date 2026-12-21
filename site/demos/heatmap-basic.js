@@ -2,7 +2,10 @@ import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'globe', center: [122, 8], zoom: 1.6 },
+  map: {
+    type: 'globe', center: [122, 8], zoom: 1.6,
+    atmosphere: { color: '#76b8ff', thickness: 0.08, opacity: 0.85 },
+  },
 });
 
 await map.addLayer({
@@ -14,4 +17,14 @@ await map.addLayer({
   radiusPixels: 30,
   intensity: 0.12,
   colorRamp: ['#0b1e5400', '#1d4e89', '#2a9d8f', '#e9c46a', '#f4a261', '#e76f51'],
+});
+
+await map.addLayer({
+  id: 'administrative-boundaries',
+  type: 'polygon',
+  // World country and region boundaries.
+  data: 'https://mdn.alipayobjects.com/afts/file/SNcxQr2D4FIAAAAAgDAAAAgAetugAQFr',
+  fill: '#00000000',
+  stroke: '#15243dcc',
+  strokeWidth: 0.8,
 });
