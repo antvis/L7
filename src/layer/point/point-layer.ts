@@ -159,7 +159,7 @@ export class PointLayer implements Layer {
   pick(pixel: [number, number], viewport: Viewport): number | null {
     return pickPoint(
       this.positions, pixel, viewport, this.sizes, this.shape,
-      (index) => this.styles.visibleAt(index), 'topmost', this.elevations, this.radiusScale,
+      (index) => this.styles.visibleAt(index), 'topmost', this.elevations, this.radiusScale, this.stroke?.widths,
     );
   }
 

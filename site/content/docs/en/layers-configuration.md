@@ -34,8 +34,8 @@ await map.addLayer({
 | `data` | `DataInput` | - | Required. Point coordinates accept an optional third value for elevation, in meters in geographic views. Elevation defaults to `0`. |
 | `shape` | `'circle' \| 'square' \| 'diamond'` | `circle` | Marker shape. |
 | `radius` | `AccessorValue<number>` | `5` | Radius in CSS pixels. |
-| `fill` | `AccessorValue<ColorValue>` | `#3873d9` | Fill color. |
-| `strokeWidth` | `AccessorValue<number>` | `0` | Inset stroke width in CSS pixels. |
+| `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Fill color. |
+| `strokeWidth` | `AccessorValue<number>` | `0` | Stroke width in CSS pixels. Half is drawn inside the point boundary and half outside. |
 | `stroke` | `AccessorValue<ColorValue>` | `#000000` | Stroke color. |
 | `glow` | `GlowStyle` | Disabled | Optional outer glow. See [Outer glow](#outer-glow). |
 | `pulse` | `{ duration: number; radiusScale?: number }` | - | Optional `{ duration: number, radiusScale?: number }`. The point expands and fades each cycle. `duration` is the cycle length in milliseconds and the maximum radius is `radius × radiusScale` (defaults to twice the radius). |
@@ -488,7 +488,7 @@ await map.addLayer({
 | `minPoints` | `number` | `2` | Minimum points per cluster. |
 | `maxClusterZoom` | `number` | `16` | Highest zoom for clustering. Zooming in further reuses the result from that level. |
 | `radius` | `AccessorValue<number>` | `5` | Radius in CSS pixels. Can read `isCluster` or `pointCount`. |
-| `fill` | `AccessorValue<ColorValue>` | `#3873d9` | Fill color. Can read `isCluster` or `pointCount`. |
+| `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Fill color. Can read `isCluster` or `pointCount`. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -609,9 +609,9 @@ await map.addLayer({
 | `minTileZoom` | `number` | `0` | Minimum tile level. |
 | `maxTileZoom` | `number` | `20` | Maximum tile level. |
 | `maxCacheSize` | `number` | `64` | Tile cache size. |
-| `point` | `{ radius?: AccessorValue<number>; fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `radius: 3`, `fill: #3873d9` | Point feature styles with the same field semantics as the `point` layer. `radius` is in CSS pixels. Set `strokeWidth` to draw a boundary-centered stroke. |
-| `line` | `{ stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `strokeWidth: 1`, `stroke: #667788` | Line feature styles with the same field semantics as the `line` layer. `strokeWidth` is in CSS pixels. |
-| `polygon` | `{ fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `fill: #6f8faf` | Polygon feature styles with the same field semantics as the `polygon` layer. Set `strokeWidth` to enable outlines. |
+| `point` | `{ radius?: AccessorValue<number>; fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `radius: 3`, `fill: #1890ff` | Point feature styles with the same field semantics as the `point` layer. `radius` is in CSS pixels. Set `strokeWidth` to draw a boundary-centered stroke. |
+| `line` | `{ stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `strokeWidth: 1`, `stroke: #1890ff` | Line feature styles with the same field semantics as the `line` layer. `strokeWidth` is in CSS pixels. |
+| `polygon` | `{ fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `fill: #1890ff` | Polygon feature styles with the same field semantics as the `polygon` layer. Set `strokeWidth` to enable outlines. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -943,7 +943,7 @@ await map.addLayer({
 | `data` | `DataInput` | - | Required. `LineString`. |
 | `timestamps` | `AccessorValue<number[]>` | `properties.timestamps` | Increasing timestamp values, one per coordinate. For synchronized playback, subtract the same start time from all timestamps. |
 | `strokeWidth` | `AccessorValue<number>` | `2` | Trail width in CSS pixels. |
-| `stroke` | `AccessorValue<ColorValue>` | `#47a3ff` | Line color. |
+| `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | Line color. |
 | `trailDuration` | `number` | 20% of total duration | Trail duration in timestamp units. |
 | `speed` | `number` | `1` | Timestamp units advanced per second. |
 | `currentTime` | `number` | Loop playback | Freezes at the specified time. Omit to loop playback. |
@@ -985,7 +985,7 @@ await map.addLayer({
 | `u` | `AccessorValue<number>` | `properties.u` | Eastward wind in m/s. |
 | `v` | `AccessorValue<number>` | `properties.v` | Northward wind in m/s. |
 | `strokeWidth` | `AccessorValue<number>` | `2` | Particle width in CSS pixels. |
-| `stroke` | `AccessorValue<ColorValue>` | `#47a3ff` | Particle color. |
+| `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | Particle color. |
 | `speedFactor` | `number` | `10000` | Simulation time multiplier. It changes how fast particles move; input wind speeds still use m/s. |
 | `trailLengthPixels` | `number` | `12` | Particle trail length in CSS pixels. |
 | `particleCount` | `number` | `1200` | Particle count. |

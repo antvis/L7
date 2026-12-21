@@ -799,7 +799,7 @@ describe.sequential('rendered pixels', () => {
           type: 'FeatureCollection' as const,
           features: [{
             geometry: { type: 'Point' as const, coordinates },
-            properties: { width: 4, rotation: 90 },
+            properties: { width: 10, rotation: 90 },
           }],
         };
         const layers: LayerSpec[] = [
@@ -822,9 +822,9 @@ describe.sequential('rendered pixels', () => {
         const [x, y] = map.project(coordinates)!;
         const pick = (dx: number, dy: number) =>
           map.pick([x + dx, y + dy])?.layer.id ?? null;
-        return { x, y, picks: [pick(8, 0), pick(-40, -14), pick(32, -8), pick(-14, -30)] };
+        return { x, y, picks: [pick(14, 0), pick(16, 0), pick(-40, -14), pick(32, -8), pick(-14, -30)] };
       }, iconUrl);
-      expect(result.picks).toEqual(['point', 'icon', 'text', null]);
+      expect(result.picks).toEqual(['point', null, 'icon', 'text', null]);
 
       const screenshot = PNG.sync.read(await probe.locator('canvas').screenshot({ scale: 'css' }));
       const rgb = (dx: number, dy: number) => {
@@ -832,7 +832,7 @@ describe.sequential('rendered pixels', () => {
         return Array.from(screenshot.data.subarray(offset, offset + 3));
       };
       expect(rgb(0, 0)).toEqual([255, 0, 0]);
-      expect(rgb(8, 0)).toEqual([0, 255, 0]);
+      expect(rgb(14, 0)).toEqual([0, 255, 0]);
       expect(rgb(-40, -14)).toEqual([0, 0, 255]);
       const textPixels = Array.from({ length: 20 }, (_, y) =>
         Array.from({ length: 20 }, (_, x) => rgb(x + 25, y - 15)),

@@ -34,8 +34,8 @@ await map.addLayer({
 | `data` | `DataInput` | - | 必填。`Point` 的 `DataInput`。GeoJSON 点坐标可带第三项高度，地理视图中单位为米，省略时为 0。 |
 | `shape` | `'circle' \| 'square' \| 'diamond'` | `circle` | 标记的形状。 |
 | `radius` | `AccessorValue<number>` | `5` | 半径，CSS 像素。 |
-| `fill` | `AccessorValue<ColorValue>` | `#3873d9` | 填充色。 |
-| `strokeWidth` | `AccessorValue<number>` | `0` | 向内绘制的描边宽度，单位为 CSS 像素。 |
+| `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 填充色。 |
+| `strokeWidth` | `AccessorValue<number>` | `0` | 描边宽度，单位为 CSS 像素。以点的边界为中心线，向内外各绘制一半。 |
 | `stroke` | `AccessorValue<ColorValue>` | `#000000` | 描边颜色。 |
 | `glow` | `GlowStyle` | 关闭 | 可选外发光，见[外发光](#外发光)。 |
 | `pulse` | `{ duration: number; radiusScale?: number }` | - | 可选 `{ duration: number, radiusScale?: number }`。每轮从 `radius` 扩张并淡出，`duration` 为周期毫秒数，最大半径为 `radius × radiusScale`（默认 2 倍）。 |
@@ -488,7 +488,7 @@ await map.addLayer({
 | `minPoints` | `number` | `2` | 构成一个簇的最少点数。 |
 | `maxClusterZoom` | `number` | `16` | 聚类的最高级别。继续放大时沿用该级别的聚类结果。 |
 | `radius` | `AccessorValue<number>` | `5` | 点半径，单位为 CSS 像素。可读取 `isCluster` 和 `pointCount`。 |
-| `fill` | `AccessorValue<ColorValue>` | `#3873d9` | 填充颜色，可读取 `isCluster` 和 `pointCount`。 |
+| `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 填充颜色，可读取 `isCluster` 和 `pointCount`。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -609,9 +609,9 @@ await map.addLayer({
 | `minTileZoom` | `number` | `0` | 最低瓦片级别。 |
 | `maxTileZoom` | `number` | `20` | 最高瓦片级别。 |
 | `maxCacheSize` | `number` | `64` | 缓存瓦片数。 |
-| `point` | `{ radius?: AccessorValue<number>; fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `radius: 3`、`fill: #3873d9` | 点要素样式，字段语义同 `point` 图层。`radius` 为 CSS 像素半径；配置 `strokeWidth` 后绘制描边，描边以边界为中心线。 |
-| `line` | `{ stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `strokeWidth: 1`、`stroke: #667788` | 线要素样式，字段语义同 `line` 图层。`strokeWidth` 为 CSS 像素宽度。 |
-| `polygon` | `{ fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `fill: #6f8faf` | 面要素样式，字段语义同 `polygon` 图层。配置 `strokeWidth` 后绘制描边。 |
+| `point` | `{ radius?: AccessorValue<number>; fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `radius: 3`、`fill: #1890ff` | 点要素样式，字段语义同 `point` 图层。`radius` 为 CSS 像素半径；配置 `strokeWidth` 后绘制描边，描边以边界为中心线。 |
+| `line` | `{ stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `strokeWidth: 1`、`stroke: #1890ff` | 线要素样式，字段语义同 `line` 图层。`strokeWidth` 为 CSS 像素宽度。 |
+| `polygon` | `{ fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `fill: #1890ff` | 面要素样式，字段语义同 `polygon` 图层。配置 `strokeWidth` 后绘制描边。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -943,7 +943,7 @@ await map.addLayer({
 | `data` | `DataInput` | - | 必填。`LineString`。 |
 | `timestamps` | `AccessorValue<number[]>` | `properties.timestamps` | 递增的时间戳数组，每个坐标对应一个值。多条轨迹同步播放时，可减去同一个起始时间转成相对时间。 |
 | `strokeWidth` | `AccessorValue<number>` | `2` | 轨迹线宽，单位为 CSS 像素。 |
-| `stroke` | `AccessorValue<ColorValue>` | `#47a3ff` | 线色。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | 线色。 |
 | `trailDuration` | `number` | 总时长的 20% | 尾迹长度，与时间戳同单位。 |
 | `speed` | `number` | `1` | 每秒推进的时间单位。 |
 | `currentTime` | `number` | 循环播放 | 固定在指定时间，省略时循环播放。 |
@@ -985,7 +985,7 @@ await map.addLayer({
 | `u` | `AccessorValue<number>` | `properties.u` | 东向风速，单位 m/s。 |
 | `v` | `AccessorValue<number>` | `properties.v` | 北向风速，单位 m/s。 |
 | `strokeWidth` | `AccessorValue<number>` | `2` | 粒子宽度，单位为 CSS 像素。 |
-| `stroke` | `AccessorValue<ColorValue>` | `#47a3ff` | 粒子颜色。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | 粒子颜色。 |
 | `speedFactor` | `number` | `10000` | 模拟时间倍率，只改变粒子的运动速度，输入风速仍用 m/s。 |
 | `trailLengthPixels` | `number` | `12` | 粒子尾迹长度，单位为 CSS 像素。 |
 | `particleCount` | `number` | `1200` | 粒子数量。 |
