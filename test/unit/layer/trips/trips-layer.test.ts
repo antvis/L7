@@ -80,4 +80,62 @@ describe('TripsLayer', () => {
       device.destroy();
     }
   });
+
+  it('球面构建保留单点路径并细分其余路径', () => {
+    const device = new NullDevice({});
+    const mixed = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [
+        { geometry: { type: 'LineString', coordinates: [[116, 39]] }, properties: { timestamps: [0] } },
+        {
+          geometry: { type: 'LineString', coordinates: [[116, 39], [117, 40], [118, 39]] },
+          properties: { timestamps: [0, 5, 10] },
+        },
+      ],
+    });
+    const layer = new TripsLayer(mixed, { currentTime: 5 });
+    const globe = new GlobeViewport(camera, 640, 480, 1);
+    const pass = device.beginRenderPass({});
+    try {
+      layer.build({ device, viewport: globe, invalidate: vi.fn() });
+      layer.draw(pass, globe);
+      expect(layer.pick(globe.project([117, 40]), globe)).toBe(1);
+      expect(layer.pick(globe.project([116, 39]), globe)).toBeNull();
+    } finally {
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
+  it('拾取时跳过完全透明的要素', () => {
+    const device = new NullDevice({});
+    const duplicated = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [
+        {
+          geometry: { type: 'LineString', coordinates: [[116, 39], [117, 40], [118, 39]] },
+          properties: { timestamps: [0, 5, 10] },
+        },
+        {
+          geometry: { type: 'LineString', coordinates: [[116, 39], [117, 40], [118, 39]] },
+          properties: { timestamps: [0, 5, 10] },
+        },
+      ],
+    });
+    const layer = new TripsLayer(duplicated, {
+      currentTime: 5,
+      stroke: ({ index }) => (index === 0 ? '#ff0000' : '#00000000'),
+    });
+    const pass = device.beginRenderPass({});
+    try {
+      layer.build({ device, viewport, invalidate: vi.fn() });
+      layer.draw(pass, viewport);
+      expect(layer.pick(viewport.project([117, 40]), viewport)).toBe(0);
+    } finally {
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
 });

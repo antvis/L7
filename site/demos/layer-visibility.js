@@ -18,6 +18,7 @@ const map = new Map({
 await map.addLayer({
   id: 'rivers',
   type: 'line',
+  // Natural Earth river and lake centerlines with names and scale ranks.
   data: 'https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr',
   stroke: '#237eac',
   strokeWidth: 2.4,
@@ -26,6 +27,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'lakes',
   type: 'polygon',
+  // HydroLAKES polygons for the 3,000 largest lakes, with area in km².
   data: 'https://mdn.alipayobjects.com/afts/file/xIEoQJfoxOsAAAAAgNAAAAgAetugAQFr',
   fill: '#58a5c7',
 });

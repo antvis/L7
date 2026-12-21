@@ -18,6 +18,7 @@ const map = new Map({
 await map.addLayer({
   id: 'cluster',
   type: 'cluster',
+  // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
   data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
   clusterRadiusPixels: 34,
   radius: ({ properties }) => (properties.isCluster ? 6 + Math.sqrt(properties.pointCount) : 3),

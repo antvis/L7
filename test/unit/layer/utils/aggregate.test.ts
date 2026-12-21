@@ -51,20 +51,20 @@ describe('aggregateCells', () => {
 describe('buildCellVertices', () => {
   it('凸环扇形剖分：四边形 → 2 三角形 6 顶点', () => {
     const cells: AggregatedCell[] = [
-      { ring: [[0, 0], [10, 0], [10, 10], [0, 10]], stats: { count: 1, weightSum: 1 } },
+      { ring: [[0, 0], [10, 0], [10, 10], [0, 10]], stats: { count: 1, weightSum: 1 }, centerLongitude: 5 },
     ];
     const { positions, vertColors } = buildCellVertices(
       cells,
       new Float32Array([1, 0, 0, 1]),
     );
-    expect(positions.length).toBe(12); // 6 顶点 × 2
+    expect(Array.from(positions)).toEqual([0, 0, 5, 10, 0, 5, 10, 10, 5, 0, 0, 5, 10, 10, 5, 0, 10, 5]);
     expect(vertColors.length).toBe(24); // 6 顶点 × 4
   });
 });
 
 describe('pickCell', () => {
   const cells: AggregatedCell[] = [
-    { ring: [[0, 0], [10, 0], [10, 10], [0, 10]], stats: { count: 1, weightSum: 1 } },
+    { ring: [[0, 0], [10, 0], [10, 10], [0, 10]], stats: { count: 1, weightSum: 1 }, centerLongitude: 5 },
   ];
 
   it('环内命中环外不中', () => {

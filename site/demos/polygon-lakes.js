@@ -1,5 +1,6 @@
 import { Map } from '@antv/l7';
 
+// Natural Earth shoreline polygons for the five North American Great Lakes.
 const lakes = await fetch('https://mdn.alipayobjects.com/afts/file/TdqSTKNXaZgAAAAARnAAAAgAetugAQFr').then((response) => response.json());
 const labels = {
   Superior: [-87.5, 47.7],

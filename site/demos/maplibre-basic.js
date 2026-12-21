@@ -9,7 +9,6 @@ const map = new Map({
       container,
       center: [14, 48],
       zoom: 3.05,
-      maxBounds: [[-28, 27], [42, 72]],
       minZoom: 2,
       maxPitch: 0,
       renderWorldCopies: false,
@@ -20,6 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'cities',
   type: 'point',
+  // GeoNames city locations with names, population counts, and capital flags.
   data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   radius: 3.4,
   fill: '#a53f43',

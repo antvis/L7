@@ -1,6 +1,7 @@
 import { Map } from '@antv/l7';
 
 // 天地图行政区域可视化导出的 CGCS2000 经纬度，GeoJSON 通过 TopThink CDN 加载。
+// Tianditu province-level administrative boundaries for China.
 const response = await fetch('https://jsdelivr.topthink.com/npm/@lzxue/l7-tianditu-data@0.2.0/provinces.json');
 if (!response.ok) throw new Error(`加载天地图行政区划失败（HTTP ${response.status}）`);
 const { features } = await response.json();

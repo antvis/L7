@@ -5,6 +5,7 @@ const codes = new Set((
   'LHR CDG FRA MAD ATH AMS ZRH MUC VIE CPH DUB LIS BRU FCO OSL HEL ARN WAW VNO RIX TLL BUD PRG ' +
   'EDI NCL LPL BRS BOD TLS OPO BIO ALC VLC CTA NAP VCE GVA LYS BRE NRK KRK LJU SJJ SKP BOJ'
 ).split(' '));
+// OurAirports point data with airport names, codes, and categories.
 const airports = await fetch('https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr').then((response) => response.json());
 const features = airports.features.filter(({ properties }) => codes.has(properties.code));
 

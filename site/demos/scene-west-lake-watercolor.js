@@ -34,6 +34,8 @@ const points = {
 // 独立运行时，请先加载高德 JS API。
 const map = new Map({
   container: 'map',
+  tooltip: ({ layer, properties }) =>
+    layer.id === 'landmark-points' ? `${properties.name}：${properties.description}` : null,
   map: (container) => new window.AMap.Map(container, {
     center: [120.144, 30.244], zoom: 14, viewMode: '2D',
     mapStyle: 'amap://styles/normal',
@@ -45,31 +47,15 @@ fitLake();
 
 await map.addLayer({
   id: 'watercolor', type: 'bitmap',
+  // Watercolor basemap image of West Lake in Hangzhou.
   image: 'https://mdn.alipayobjects.com/afts/file/sCyFR5cNticAAAAAf3AAAAgAetugAQFr',
   bounds,
 });
 
-const content = document.createElement('div');
-const title = document.createElement('strong');
-const description = document.createElement('div');
-content.style.cssText = 'width:min(200px, 55vw);line-height:1.5;padding-block:4px;';
-content.append(title, description);
-const popup = await map.addComponent({
-  id: 'landmark', type: 'popup', coordinates: [120.144, 30.244],
-  content, visible: false, closeButton: false, offsetY: -10,
-});
-content.closest('.l7-popup')?.style.setProperty('pointer-events', 'none');
-
 await map.addLayer({
   id: 'landmark-points', type: 'point', data: points, pickable: true,
   radius: 5.5, fill: { field: 'color' }, stroke: '#fffdf4', strokeWidth: 1.5,
-  onHover: (hit) => {
-    if (!hit) return popup.update({ visible: false });
-    const { geometry: { coordinates }, properties } = points.features[hit.featureIndex];
-    title.textContent = properties.name;
-    description.textContent = properties.description;
-    popup.update({ coordinates, visible: true });
-  },
+  hover: { stroke: '#594035' },
 });
 await map.addLayer({
   id: 'landmark-labels', type: 'text', data: points, pickable: false,
@@ -81,6 +67,6 @@ await map.addComponent({
   id: 'navigation', type: 'control', position: 'top-right', offsetX: -12, offsetY: 12,
   buttons: ['zoom-in', 'zoom-out', {
     id: 'fit-lake', label: '返回西湖全景', icon: '↺',
-    onClick: () => { popup.update({ visible: false }); fitLake(); },
+    onClick: fitLake,
   }],
 });

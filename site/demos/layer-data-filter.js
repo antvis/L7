@@ -15,6 +15,7 @@ const map = new Map({
     }),
 });
 
+// USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
 const data = await fetch('https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr').then((response) => response.json());
 
 await map.addLayer({

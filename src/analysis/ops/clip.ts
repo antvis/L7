@@ -1,8 +1,7 @@
 import { booleanPointInPolygon } from '@turf/boolean-point-in-polygon';
 import { lineSplit } from '@turf/line-split';
-import { intersection } from 'polyclip-ts';
-import type { AnalysisFeature, PolygonFeature, Position } from '../types';
-import { mergedPolygons, polygonGeometry, result } from '../utils';
+import type { AnalysisFeature, AnalysisOptions, PolygonFeature, Position } from '../types';
+import { polygons, readPair, result } from '../utils';
 
 function clippedLine(
   geometry: Extract<AnalysisFeature['geometry'], { type: 'LineString' | 'MultiLineString' }>,
@@ -35,14 +34,16 @@ function clippedLine(
  * Clip points, lines, or polygons to a polygon mask, keeping source attributes.
  *
  * @example
- * await analyze({
- *   type: 'clip',
+ * await clip({
  *   source: { data: roads },
  *   mask: { data: cityBoundary },
  * });
  */
-export function clip(source: AnalysisFeature[], mask: PolygonFeature[]) {
-  const merged = mergedPolygons(mask);
+export async function clip(options: AnalysisOptions<'clip'>) {
+  const [source, mask] = await readPair(options.source, options.mask);
+  const maskPolygons = polygons(mask);
+  const { intersectPolygons, mergedPolygons, polygonGeometry } = await import('../utils/overlay');
+  const merged = mergedPolygons(maskPolygons);
   if (!merged.length) return result([]);
 
   const maskGeometry = polygonGeometry(merged);
@@ -65,7 +66,7 @@ export function clip(source: AnalysisFeature[], mask: PolygonFeature[]) {
 
       case 'Polygon':
       case 'MultiPolygon': {
-        const coordinates = intersection(geometry.coordinates, merged);
+        const coordinates = intersectPolygons(geometry.coordinates, merged);
         return coordinates.length ? [{ ...feature, geometry: polygonGeometry(coordinates) }] : [];
       }
     }

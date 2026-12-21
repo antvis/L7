@@ -1,5 +1,6 @@
 import { Map } from '@antv/l7';
 
+// USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
 const data = await fetch('https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr').then((response) => response.json());
 
 const map = new Map({

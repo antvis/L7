@@ -3,6 +3,7 @@ import { Map } from '@antv/l7';
 // Grid-aggregated 3D heatmap: NYC taxi trip tracks binned into square cells,
 // with both color and column height driven by the per-cell trip count.
 
+// Sampled NYC taxi routes from deck.gl with rebased timestamps.
 const trips = await fetch('https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr').then((response) => response.json());
 // Near New York these steps make cells approximately 240 meters wide.
 const longitudeStep = 0.00285;
@@ -43,7 +44,6 @@ const map = new Map({
       pitch: 54,
       rotation: -22,
       maxPitch: 54,
-      zooms: [11, 20],
       showOversea: true,
       mapStyle: 'amap://styles/dark',
     }),

@@ -4,10 +4,13 @@
     "allowJs": true,
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "paths": { "@antv/l7": ["./node_modules/@antv/l7/src/index.ts"] },
+    "paths": {
+      "@antv/l7": ["./node_modules/@antv/l7/src/index.ts"],
+      "@antv/l7/analysis": ["./node_modules/@antv/l7/src/analysis/index.ts"]
+    },
     "strict": true,
     "types": ["vite/client"],
     "skipLibCheck": true
   },
-  "include": ["index.ts", "content", "utils", "vite-env.d.ts"]
+  "include": ["index.ts", "content", "maps", "utils", "vite-env.d.ts"]
 }

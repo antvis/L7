@@ -16,6 +16,7 @@ const map = new Map({
     }),
 });
 
+// Regular grid of Alpine elevations in meters, derived from Mapzen Terrain Tiles.
 const terrain = await fetch('https://mdn.alipayobjects.com/afts/file/UxveT5vUDxwAAAAAQbAAAAgAetugAQFr').then((response) => response.json());
 
 await map.addLayer({

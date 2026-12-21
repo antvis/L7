@@ -18,6 +18,7 @@ const map = new Map({
 await map.addLayer({
   id: 'point',
   type: 'point',
+  // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
   data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
   radius: {
     field: 'magnitude',
@@ -27,6 +28,7 @@ await map.addLayer({
   opacity: 0.72,
 });
 
+// U.S. state boundaries and population density from the Leaflet choropleth sample.
 const states = await fetch('https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr').then((response) => response.json());
 
 await map.addLayer({

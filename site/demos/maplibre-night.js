@@ -18,7 +18,6 @@ const map = new Map({
       bounds: [[72.3, 7.8], [81.3, 19.8]],
       fitBoundsOptions: { padding: 32 },
       attributionControl: { compact: false },
-      maxBounds: [[62, 2], [87, 22]],
       minZoom: 3.5,
       maxPitch: 0,
       renderWorldCopies: false,

@@ -9,10 +9,6 @@ const map = new Map({
     new window.AMap.Map(container, {
       center: [140, -8],
       zoom: 2.35,
-      viewMode: '3D',
-      pitch: 45,
-      rotation: -18,
-      maxPitch: 45,
       showOversea: true,
       mapStyle: 'amap://styles/dark',
     }),
@@ -21,6 +17,7 @@ const map = new Map({
 await map.addLayer({
   id: 'heatmap-hexagon',
   type: 'hexagon',
+  // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
   data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
   radiusMeters: 320_000,
   fill: {

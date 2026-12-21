@@ -111,8 +111,21 @@ export function buildTerrainTileMesh(
   return { positions, slopes, ...GRID };
 }
 
-/** Keep a loaded ancestor wherever a target tile is missing. Draw disjoint tiles. */
-export function selectTerrainTiles(target: Tile[], hasTile: (id: string) => boolean): Tile[] {
+/** Loaded ancestor for each target tile, coarse tiles first. */
+export interface TerrainTileSelection {
+  tiles: Tile[];
+  /** Ancestors covered by finer selected tiles; draw them as depth-free underlays. */
+  underlays: Set<string>;
+}
+
+/**
+ * Keep every target's finest loaded ancestor so partial detail stays visible while
+ * coarser tiles load. Overlapping ancestors are returned coarse-first and must be
+ * drawn as underlays beneath their selected descendants.
+ */
+export function selectTerrainTiles(
+  target: Tile[], hasTile: (id: string) => boolean,
+): TerrainTileSelection {
   const selected = new Map<string, Tile>();
   for (let tile of target) {
     while (true) {
@@ -124,11 +137,12 @@ export function selectTerrainTiles(target: Tile[], hasTile: (id: string) => bool
       tile = ancestorTile(tile, tile.z - 1);
     }
   }
-  return [...selected.values()].filter((tile) => {
-    while (tile.z > 0) {
-      tile = ancestorTile(tile, tile.z - 1);
-      if (selected.has(tileId(tile))) return false;
+  const underlays = new Set<string>();
+  for (const tile of selected.values()) {
+    for (let z = tile.z - 1; z >= 0; z--) {
+      const id = tileId(ancestorTile(tile, z));
+      if (selected.has(id)) underlays.add(id);
     }
-    return true;
-  });
+  }
+  return { tiles: [...selected.values()].sort((a, b) => a.z - b.z), underlays };
 }

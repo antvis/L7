@@ -24,7 +24,8 @@ In L7, L stands for Location and 7 represents the seven continents, reflecting i
 <p align="center">
   <a href="https://l7.antv.vision/documentation/">Documentation</a> ·
   <a href="https://l7.antv.vision/examples/">Examples</a> ·
-  <a href="https://l7.antv.vision/documentation/skill/">Agent Skill</a>
+  <a href="https://l7.antv.vision/documentation/skill/">Agent Skill</a> ·
+  <a href="https://l7.antv.vision/documentation/advanced/webmcp/">WebMCP</a>
 </p>
 
 ## ✨ Features
@@ -49,9 +50,9 @@ In L7, L stands for Location and 7 represents the seven continents, reflecting i
   </tr>
   <tr>
     <td width="33%" valign="top">
-      <h4>📊 Point aggregation</h4>
-      <p>Find hotspots with a heatmap or compare counts in square or hexagonal cells. Group nearby points into clusters as you zoom out.</p>
-      <a href="https://l7.antv.vision/documentation/layers/">Explore aggregation layers →</a>
+      <h4>📊 Spatial analysis</h4>
+      <p>Buffer, clip, and spatially join GeoJSON, or summarize points by area. Display the results on a map.</p>
+      <a href="https://l7.antv.vision/documentation/analysis/">Explore spatial analysis →</a>
     </td>
     <td width="33%" valign="top">
       <h4>⛰️ Terrain and 3D data</h4>
@@ -168,8 +169,12 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 ## 🧩 Who uses L7?
 
 - [PrettyMaps](https://prettymaps.hust.cc/) — An online map-making tool.
+- [Imperial China Atlas](https://l7.antv.vision/maps/jiangshan/) — An interactive atlas of historical territories, from the Warring States to the Republic of China era.
+- [Dongpo Journey Atlas](https://l7.antv.vision/maps/sushi/) — An interactive map of Su Shi's life and travels, with original texts of selected works.
 - [Ant Design Charts](https://github.com/ant-design/ant-design-charts) — A React chart library that uses L7 for maps.
 - [DataEase](https://github.com/dataease/dataease) — An open-source BI tool for data analysis and dashboard creation.
+- [L7 PowerGrid](https://william-xue.github.io/L7-PowerGrid/) — An interactive map of 10,000 simulated power grid sites and their connections in Guangdong.
+- [3D Moon Map](https://moon.hust.cc/) — An interactive 3D moon map built with the L7 3.0 globe, rendering NASA imagery and LOLA elevation data with Apollo and Luna landing sites.
 
 ## ⚖️ License
 

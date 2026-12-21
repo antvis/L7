@@ -18,6 +18,7 @@ const map = new Map({
 await map.addLayer({
   id: 'wind',
   type: 'wind',
+  // Open-Meteo snapshot of 10 m winds on a 1° Pacific grid.
   data: 'https://mdn.alipayobjects.com/afts/file/1g7TTJPf7ZcAAAAAgBAAAAgAetugAQFr',
   stroke: {
     field: 'speed',

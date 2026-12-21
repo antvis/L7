@@ -1,4 +1,3 @@
-import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { setupBrowserTests } from '../../visual/utils';
 
@@ -24,9 +23,8 @@ describe.sequential('Control', () => {
         body: '<body style="margin:0"><div id="map" style="width:420px;height:300px"></div></body>',
       }));
       await probe.goto(url);
-      const modulePath = fileURLToPath(new URL('../../../src/index.ts', import.meta.url));
       const l7 = await probe.evaluateHandle<typeof import('../../../src')>(
-        `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
+        `import(${JSON.stringify(runtime.moduleUrl)})`,
       );
       const map = await probe.evaluateHandle(async ({ Map }) => {
         const map = new Map({ container: 'map', map: { type: 'none', center: [3, 4], zoom: 3 } });
@@ -134,9 +132,8 @@ describe.sequential('Control', () => {
         body: '<div id="map" style="width:420px;height:300px"></div>',
       }));
       await probe.goto(url);
-      const modulePath = fileURLToPath(new URL('../../../src/index.ts', import.meta.url));
       const l7 = await probe.evaluateHandle<typeof import('../../../src')>(
-        `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
+        `import(${JSON.stringify(runtime.moduleUrl)})`,
       );
       const map = await probe.evaluateHandle(async ({ Map }) => {
         const map = new Map({

@@ -13,6 +13,7 @@ const map = new Map({
     }),
 });
 
+// GeoNames city locations with names, population counts, and capital flags.
 const data = await fetch('https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 
 const table = tableFromGeoJSON({

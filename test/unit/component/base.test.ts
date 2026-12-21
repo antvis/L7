@@ -1,4 +1,3 @@
-import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { setupBrowserTests } from '../../visual/utils';
 
@@ -12,9 +11,8 @@ describe.sequential('BaseComponent', () => {
       body: '<div id="map" style="width:400px;height:300px"></div>',
     }));
     await runtime.page.goto(url);
-    const modulePath = fileURLToPath(new URL('../../../src/index.ts', import.meta.url));
     const l7 = await runtime.page.evaluateHandle<typeof import('../../../src')>(
-      `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
+      `import(${JSON.stringify(runtime.moduleUrl)})`,
     );
     const result = await runtime.page.evaluate(async ({ Map }) => {
       const map = new Map({ container: 'map', map: { type: 'cartesian', center: [0, 0] } });

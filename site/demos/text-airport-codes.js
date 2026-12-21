@@ -1,5 +1,6 @@
 import { Map } from '@antv/l7';
 
+// OurAirports point data with airport names, codes, and categories.
 const data = await fetch('https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr').then((response) => response.json());
 const majorAirports = {
   ...data,

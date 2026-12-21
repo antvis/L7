@@ -1,16 +1,18 @@
 import { Map } from '@antv/l7';
 
-// This small Natural Earth tileset contains the z=0 world tile.
-const tiles = 'https://mdn.alipayobjects.com/afts/file/Zpk6RIZofNgAAAAAREAAAAgAetugAQFr' + '#{z}/{x}/{y}';
+// OpenFreeMap MVT tiles built from OpenStreetMap data.
+const tiles = 'https://tiles.openfreemap.org/planet/latest/{z}/{x}/{y}.pbf';
 
 const map = new Map({
   container: 'map',
+  tooltip: ({ layer, properties }) =>
+    layer.id === 'mvt' ? String(properties?.['name:en'] ?? properties?.name ?? '') : null,
   map: (container) =>
     new window.AMap.Map(container, {
       center: [14, 48],
       zoom: 4.05,
       viewMode: '2D',
-      zooms: [3, 20],
+      zooms: [4, 20],
       showOversea: true,
       mapStyle: 'amap://styles/dark',
     }),
@@ -20,21 +22,12 @@ await map.addLayer({
   id: 'mvt',
   type: 'mvt',
   data: tiles,
-  maxTileZoom: 0,
-  sourceLayer: 'cities',
+  maxTileZoom: 14,
+  sourceLayer: 'place',
+  filter: (properties) => properties.class === 'city',
   pointRadius: 6,
   pointFill: '#f6c997',
-  onClick: ({ x, y, properties }) => {
-    const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);
-    if (coordinates)
-      void map.updateComponent('city', { coordinates, content: properties.name, visible: true });
-  },
-});
-
-await map.addComponent({
-  id: 'city',
-  type: 'popup',
-  coordinates: [14, 48],
-  content: '',
-  visible: false,
+  pickable: true,
+  hover: { fill: '#fff2bb' },
+  selection: { fill: '#ff8b55' },
 });

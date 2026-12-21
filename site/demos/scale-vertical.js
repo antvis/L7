@@ -16,6 +16,7 @@ const map = new Map({
 await map.addLayer({
   id: 'line',
   type: 'line',
+  // Natural Earth river and lake centerlines with names and scale ranks.
   data: 'https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr',
   strokeWidth: 2.2,
   stroke: '#91e2db',

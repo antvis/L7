@@ -11,6 +11,7 @@ const basemap = new window.AMap.Map('map', {
 });
 const loaded = new Promise((resolve) => basemap.on('complete', resolve));
 const map = new Map({ map: basemap });
+// OurAirports point data with airport names, codes, and categories.
 const airports = await fetch('https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr').then((response) => response.json());
 const codes = new Set(['LHR', 'CDG', 'AMS', 'FRA', 'MAD', 'FCO', 'VIE', 'CPH', 'LIS', 'BCN']);
 const data = { ...airports, features: airports.features.filter(({ properties }) => codes.has(properties.code)) };

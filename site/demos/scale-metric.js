@@ -18,6 +18,7 @@ const map = new Map({
 await map.addLayer({
   id: 'polygon',
   type: 'polygon',
+  // HydroLAKES polygons for the 3,000 largest lakes, with area in km².
   data: 'https://mdn.alipayobjects.com/afts/file/xIEoQJfoxOsAAAAAgNAAAAgAetugAQFr',
   fill: '#75c3e2',
 });

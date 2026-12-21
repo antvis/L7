@@ -16,6 +16,7 @@ const map = new Map({
 await map.addLayer({
   id: 'heatmap',
   type: 'heatmap',
+  // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
   data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
   weight: ({ properties }) => Math.max(0, properties.magnitude),
   radiusPixels: 28,

@@ -13,6 +13,7 @@ const map = new Map({
     }),
 });
 
+// GeoNames city coordinates and population counts in CSV format.
 const csv = await fetch('https://mdn.alipayobjects.com/afts/file/AbpYSYAfFcIAAAAAbqAAAAgAetugAQFr').then((response) => response.text());
 const features = csv
   .trim()

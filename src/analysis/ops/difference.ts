@@ -1,18 +1,20 @@
-import { difference as subtractPolygons } from 'polyclip-ts';
-import type { PolygonFeature } from '../types';
-import { mergedPolygons, polygonGeometry, result } from '../utils';
+import type { AnalysisOptions } from '../types';
+import { polygons, readPair, result } from '../utils';
 
 /**
  * Subtract the combined target area from each source polygon.
  *
  * @example
- * await analyze({
- *   type: 'difference',
+ * await difference({
  *   source: { data: districts },
  *   target: { data: lakes },
  * });
  */
-export function difference(source: PolygonFeature[], target: PolygonFeature[]) {
+export async function difference(options: AnalysisOptions<'difference'>) {
+  const [sourceFeatures, targetFeatures] = await readPair(options.source, options.target);
+  const source = polygons(sourceFeatures);
+  const target = polygons(targetFeatures);
+  const { mergedPolygons, polygonGeometry, subtractPolygons } = await import('../utils/overlay');
   const mask = mergedPolygons(target);
   if (!mask.length) return result(source);
 

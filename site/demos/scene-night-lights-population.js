@@ -1,5 +1,6 @@
 import { Map } from '@antv/l7';
 
+// Locations and population counts of the 600 most populous cities in the GeoNames snapshot.
 const cities = await fetch('https://mdn.alipayobjects.com/afts/file/ac7xRaFaNmgAAAAARYAAAAgAetugAQFr/original').then((response) => response.json());
 const map = new Map({
   container: 'map',
@@ -8,6 +9,7 @@ const map = new Map({
 
 await map.addLayer({
   id: 'satellite-imagery', type: 'bitmap',
+  // Esri World Imagery reprojected to a global equirectangular image.
   image: 'https://mdn.alipayobjects.com/afts/img/YDJnQ5n-PSkAAAAAgDAAAAgAetugAQFr/original',
   bounds: [-180, -85.05112878, 180, 85.05112878],
 });

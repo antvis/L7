@@ -16,6 +16,7 @@ map.fitBounds([[116.10, 39.67], [116.69, 40.21]], { padding: 24 });
 await map.addLayer({
   id: 'subway-lines',
   type: 'line',
+  // OpenStreetMap Beijing subway routes converted to GCJ-02 for AMap.
   data: 'https://mdn.alipayobjects.com/afts/file/Y1wASo4MeiMAAAAAVMAAAAgAetugAQFr',
   strokeWidth: 1.5,
   strokeDasharray: [5, 5],

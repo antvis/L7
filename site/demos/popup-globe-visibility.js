@@ -8,6 +8,7 @@ const map = new Map({
 await map.addLayer({
   id: 'land',
   type: 'polygon',
+  // Natural Earth generalized land polygons for the global basemap.
   data: '/world-land.geojson',
   fill: '#427069',
 });
@@ -15,6 +16,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'cities',
   type: 'point',
+  // GeoNames city locations with names, population counts, and capital flags.
   data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   radius: 5,
   fill: '#86d3bb',

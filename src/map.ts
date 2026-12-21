@@ -4,6 +4,7 @@ import {
   StandaloneCameraProvider,
   type CameraProvider,
   type GlobeAtmosphereOptions,
+  type GlobeLightingOptions,
   type MapInput,
 } from './basemap';
 import {
@@ -111,6 +112,7 @@ export class Map {
   private viewport: RenderViewport | null = null;
   private globeSurface: GlobeSurface | null = null;
   private globeAtmosphere?: GlobeAtmosphereOptions;
+  private globeLighting: GlobeLightingOptions | null = null;
   private resizeObserver: ResizeObserver | null = null;
   private navigation?: StandaloneNavigation;
   private readonly viewListeners = new Set<(view: MapViewState) => void>();
@@ -204,11 +206,7 @@ export class Map {
     return Boolean(this.provider?.setCameraState);
   }
 
-  async addComponent(config: ControlConfig): Promise<Control>;
   async addComponent(config: DrawConfig): Promise<Draw>;
-  async addComponent(config: PopupConfig): Promise<Popup>;
-  async addComponent(config: ScaleConfig): Promise<Scale>;
-  async addComponent(config: ControlConfig | DrawConfig | PopupConfig | ScaleConfig): Promise<Control | Draw | Popup | Scale>;
   async addComponent(config: ControlConfig | DrawConfig | PopupConfig | ScaleConfig): Promise<Control | Draw | Popup | Scale> {
     await this.readyPromise;
     assert(!this.destroyed, 'Cannot add a component to a destroyed map');
@@ -344,10 +342,31 @@ export class Map {
     this.setCamera({ pitch });
   }
 
-  /** 适配 southwest / northeast 范围，padding 使用 CSS 像素。 */
-  fitBounds(bounds: [[number, number], [number, number]], { padding = 0 } = {}): void {
+  /** 球面光照（globe 视图）：太阳直射点驱动的昼夜明暗。传 null 关闭。 */
+  setLighting(lighting: GlobeLightingOptions | null): void {
+    this.globeLighting = lighting;
+    this.globeSurface?.setLighting(lighting);
+    this.scheduler.renderNow();
+  }
+
+  getLighting(): GlobeLightingOptions | null {
+    return this.globeLighting;
+  }
+
+  /**
+   * 适配 southwest / northeast 范围，padding 使用 CSS 像素。
+   * duration 为毫秒；大于 0 时平滑飞行到目标视野（复用 flyTo），缺省瞬时到达。
+   * 瞬时适配返回 undefined；动画适配返回与 flyTo 一致的 Promise，被打断时 resolve false。
+   */
+  fitBounds(
+    bounds: [[number, number], [number, number]],
+    { padding = 0, duration = 0 } = {},
+  ): Promise<boolean> | undefined {
     assert(this.viewport, 'Viewport is not ready; await map.ready');
-    this.setCamera(cameraForBounds(bounds, this.viewport, padding));
+    const camera = cameraForBounds(bounds, this.viewport, padding);
+    if (duration > 0) return this.flyTo({ ...camera, duration });
+    this.setCamera(camera);
+    return undefined;
   }
 
   /** 地图坐标 → 相对容器左上角的 CSS 像素。球面背面返回 null。 */
@@ -400,6 +419,7 @@ export class Map {
     this.basemapInstance = basemap.instance;
     this.renderer = renderer;
     this.globeAtmosphere = basemap.atmosphere;
+    this.globeLighting = basemap.lighting ?? null;
     this.provider.onCameraChange(this.onCameraChange);
     this.scheduler.renderNow();
     if (basemap.provider instanceof StandaloneCameraProvider && basemap.navigation
@@ -446,7 +466,7 @@ export class Map {
     }
     renderer.render((renderPass) => {
       if (viewport instanceof GlobeViewport) {
-        this.globeSurface ??= new GlobeSurface(renderer.device, this.globeAtmosphere);
+        this.globeSurface ??= new GlobeSurface(renderer.device, this.globeAtmosphere, this.globeLighting);
         this.globeSurface.draw(renderPass, viewport);
       }
       const masks = layers.filter((layer) => layer.maskTargets && layer.drawMask);
@@ -466,6 +486,9 @@ export class Map {
         layer.draw(renderPass, viewport);
         renderPass.setParameters({ stencilReference: 0 });
         mask.drawMask!(renderPass, viewport);
+      }
+      if (viewport instanceof GlobeViewport) {
+        this.globeSurface?.drawLighting(renderPass, viewport);
       }
     });
     if (this.hovered && !layers.includes(this.hovered.layer)) {
@@ -641,7 +664,7 @@ export class Map {
     queueMicrotask(() => {
       this.hoverRefreshQueued = false;
       if (!this.lastPointer) return;
-      const pixel = eventPixel(this.lastPointer, this.container, this.canvas);
+      const pixel = eventPixel(this.lastPointer, this.canvas);
       const [x, y] = pixel;
       this.updateHover(x >= 0 && y >= 0 && x < this.canvas.width && y < this.canvas.height ? this.pick(pixel) : null);
     });
@@ -702,14 +725,14 @@ export class Map {
         return;
       }
       this.lastPointer = e;
-      const pixel = eventPixel(e, this.container, this.canvas);
+      const pixel = eventPixel(e, this.canvas);
       const info = this.pick(pixel);
       this.updateHover(info);
       onPointerMove?.(pointerEvent(e, pixel, info));
     };
     const onClick = (e: MouseEvent): void => {
       if (isMapControlTarget(e.target, this.container)) return;
-      const pixel = eventPixel(e, this.container, this.canvas);
+      const pixel = eventPixel(e, this.canvas);
       const info = this.pick(pixel);
       this.layerManager.selectFeature(info);
       if (info) info.layer.onClick?.(info);

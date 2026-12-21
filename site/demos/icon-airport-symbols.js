@@ -2,6 +2,7 @@ import { Map } from '@antv/l7';
 
 // Adapted from deck.gl IconLayer: https://deck.gl/docs/api-reference/layers/icon-layer
 
+// OurAirports point data with airport names, codes, and categories.
 const data = await fetch('https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr').then((response) => response.json());
 
 const map = new Map({
@@ -24,6 +25,7 @@ await map.addLayer({
     ...data,
     features: data.features.filter(({ properties }) => properties.kind === 'Major airport'),
   },
+  // PNG icon used to mark airport locations.
   iconUrl: 'https://mdn.alipayobjects.com/afts/file/851KRKe-GSkAAAAAGWAAAAgAetugAQFr',
   height: 19,
   tint: '#a8f6e7',

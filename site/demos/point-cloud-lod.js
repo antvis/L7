@@ -20,6 +20,7 @@ const map = new Map({
 await map.addLayer({
   id: 'point-cloud',
   type: 'point-cloud',
+  // Colored point cloud sampled from Alpine elevation and hillshade data.
   data: 'https://mdn.alipayobjects.com/afts/file/jdYHRrJadRIAAAAARTAAAAgAetugAQFr',
   coordinates: [6.85547, 45.82826],
   pointDiameter: 3.8,

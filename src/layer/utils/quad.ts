@@ -100,6 +100,36 @@ const QUAD_VERTEX = `#version 300 es${QUAD_VERTEX_BODY}`;
 export const RASTER_TILE_VERTEX = `#version 300 es
 #define PROJECT_UNWRAPPED${QUAD_VERTEX_BODY}`;
 
+// A geographic TIFF's rows are evenly spaced in latitude. Interpolating its V
+// coordinate across a Mercator quad would place rows at the wrong latitudes.
+export const GEOGRAPHIC_IMAGE_VERTEX = `#version 300 es
+#define PROJECT_UNWRAPPED
+in vec2 a_pos;
+out vec2 v_lon_mercator_y;
+uniform float u_longitude_offset;
+${PROJECT_GLSL}
+void main(void) {
+  v_lon_mercator_y = vec2(a_pos.x, mercatorLatitude(a_pos.y));
+  vec4 clip = projectPosition(a_pos + vec2(u_longitude_offset, 0.0), 0.0);
+  gl_Position = vec4(clip.xy, 0.0, clip.w);
+}
+`;
+
+export const GEOGRAPHIC_IMAGE_FRAGMENT = `#version 300 es
+precision highp float;
+in vec2 v_lon_mercator_y;
+uniform sampler2D u_texture;
+uniform float u_opacity;
+uniform vec4 u_image_bounds;
+out vec4 fragColor;
+void main(void) {
+  vec2 coordinate = vec2(v_lon_mercator_y.x, degrees(atan(sinh(v_lon_mercator_y.y))));
+  vec2 uv = (coordinate - u_image_bounds.xw) / (u_image_bounds.zy - u_image_bounds.xw);
+  vec4 c = texture(u_texture, uv);
+  fragColor = vec4(c.rgb, c.a * u_opacity);
+}
+`;
+
 const QUAD_FRAGMENT = `#version 300 es
 precision highp float;
 in vec2 v_uv;
@@ -122,9 +152,10 @@ export function createImageQuadModel(
   quad: ReturnType<typeof buildImageQuad>,
   image: QuadImage,
   vs = QUAD_VERTEX,
+  fs = QUAD_FRAGMENT,
 ): Model {
   const texture = resources.add(createQuadTexture(device, `${id}-texture`, image));
-  return createTexturedQuadModel(device, resources, id, quad, texture, vs);
+  return createTexturedQuadModel(device, resources, id, quad, texture, vs, fs);
 }
 
 export function createQuadTexture(device: Device, id: string, image: QuadImage): Texture {
@@ -145,11 +176,12 @@ export function createTexturedQuadModel(
   quad: ReturnType<typeof buildImageQuad>,
   texture: Texture,
   vs: string,
+  fs = QUAD_FRAGMENT,
 ): Model {
   return resources.add(new Model(device, {
     id,
     vs,
-    fs: QUAD_FRAGMENT,
+    fs,
     topology: 'triangle-list',
     bufferLayout: [
       { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
@@ -165,10 +197,13 @@ export function createTexturedQuadModel(
   }));
 }
 
-export function drawImageQuad(model: Model, renderPass: RenderPass, viewport: Viewport, opacity: number): void {
+export function drawImageQuad(
+  model: Model, renderPass: RenderPass, viewport: Viewport, opacity: number, uniforms: Record<string, unknown> = {},
+): void {
   (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
     ...projectionUniforms(viewport),
     u_opacity: opacity,
+    ...uniforms,
   };
   model.draw(renderPass);
 }

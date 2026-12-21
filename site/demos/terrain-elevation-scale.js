@@ -1,5 +1,6 @@
 import { Map } from '@antv/l7';
 
+// Regular grid of Alpine elevations in meters, derived from Mapzen Terrain Tiles.
 const terrain = await fetch('https://mdn.alipayobjects.com/afts/file/UxveT5vUDxwAAAAAQbAAAAgAetugAQFr').then((response) => response.json());
 
 const map = new Map({

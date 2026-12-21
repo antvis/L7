@@ -1,5 +1,6 @@
 :root {
   --content-max-width: 1280px;
+  --architecture-max-width: 920px;
   --button-radius: 4px;
   --brand-primary: #afa4ff;
   --button-primary: var(--brand-primary);

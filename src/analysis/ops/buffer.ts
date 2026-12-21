@@ -1,18 +1,18 @@
 import { buffer as turfBuffer } from '@turf/buffer';
-import type { AnalysisFeature } from '../types';
-import { geometryOf, result } from '../utils';
+import type { AnalysisOptions } from '../types';
+import { geometryOf, readFeatures, result } from '../utils';
 
 /**
  * Buffer points, lines, or polygons. A negative distance erodes polygons.
  *
  * @example
- * await analyze({
- *   type: 'buffer',
+ * await buffer({
  *   source: { data: stations },
  *   distance: 500, // meters
  * });
  */
-export function buffer(features: AnalysisFeature[], distance: number) {
+export async function buffer({ source, distance }: AnalysisOptions<'buffer'>) {
+  const features = await readFeatures(source);
   if (!Number.isFinite(distance)) {
     throw new Error('[l7/analysis] distance must be finite');
   }

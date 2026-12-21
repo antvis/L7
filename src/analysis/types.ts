@@ -47,6 +47,10 @@ export type AnalysisSpec =
   | (Source<'interpolate'> & { targets: AnalysisInput; field: string; power?: number })
   | (Source<'contour'> & { field: string; levels: readonly number[] });
 
+export type AnalysisOptions<Type extends AnalysisSpec['type']> = Omit<{
+  [Spec in AnalysisSpec as Spec['type']]: Spec;
+}[Type], 'type'>;
+
 export interface AnalysisResult {
   data: FeatureCollection<Geometry, Record<string, unknown>>;
   summary: Record<string, number>;

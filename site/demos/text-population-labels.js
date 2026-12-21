@@ -1,7 +1,11 @@
-import { Map } from '@antv/l7';
+import { Map, tdtStyle } from '@antv/l7';
+
+// 生产环境请切换为自己的 Key。
+const token = 'b72aa81ac2b3cae941d1eb213499e15e';
 
 // Adapted from deck.gl TextLayer: https://deck.gl/docs/api-reference/layers/text-layer
 
+// GeoNames city locations with names, population counts, and capital flags.
 const data = await fetch('https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 
 const map = new Map({

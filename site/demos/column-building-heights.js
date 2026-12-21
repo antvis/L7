@@ -2,6 +2,7 @@ import { Map } from '@antv/l7';
 
 // Adapted from deck.gl ColumnLayer: https://deck.gl/docs/api-reference/layers/column-layer
 
+// Manhattan building footprint centers with heights from Overture Maps.
 const rows = await fetch('https://mdn.alipayobjects.com/afts/file/EzVlSqBT30sAAAAAZ6AAAAgAetugAQFr').then((response) =>
   response.json(),
 );

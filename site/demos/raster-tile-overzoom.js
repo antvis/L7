@@ -16,6 +16,7 @@ const map = new Map({
 await map.addLayer({
   id: 'raster-tile',
   type: 'raster-tile',
+  // Natural Earth land rendered as one zoom-0 Web Mercator tile.
   data: 'https://mdn.alipayobjects.com/afts/file/sp6ZTYa8ggMAAAAARXAAAAgAetugAQFr' + '#{z}/{x}/{y}',
   maxTileZoom: 0,
   opacity: 0.52,

@@ -1,5 +1,6 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
 
+// Natural Earth river and lake centerlines with names and scale ranks.
 const { features: rivers } = await fetch('https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 const features = rivers.flatMap(({ geometry }) => geometry.coordinates.flat().map((coordinates) => ({
   type: 'Feature',
@@ -18,8 +19,6 @@ const map = new Map({
       mapStyle: 'amap://styles/dark',
     }),
 });
-await map.ready;
-map.fitBounds([[-132, 20], [-58, 61]], { padding: 16 });
 
 await map.addLayer({
   id: 'river-halo',

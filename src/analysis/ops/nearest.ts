@@ -1,32 +1,27 @@
-import type { PointFeature } from '../types';
-import { metersBetween, result } from '../utils';
+import type { AnalysisOptions } from '../types';
+import { points, readPair, result, spherePointIndex } from '../utils';
 
 /**
  * Attach the nearest target's index and distance in meters to each source point.
  *
  * @example
- * await analyze({
- *   type: 'nearest',
+ * await nearest({
  *   source: { data: schools },
  *   target: { data: stations },
  * });
  */
-export function nearest(source: PointFeature[], target: PointFeature[]) {
+export async function nearest(options: AnalysisOptions<'nearest'>) {
+  const [sourceFeatures, targetFeatures] = await readPair(options.source, options.target);
+  const source = points(sourceFeatures);
+  const target = points(targetFeatures);
+  if (!source.length) return result([]);
+
+  const index = spherePointIndex(target);
   const features = source.map((point) => {
-    let distance = Infinity;
-    let nearestIndex: number | null = null;
-
-    for (let i = 0; i < target.length; i++) {
-      const next = metersBetween(point.geometry.coordinates, target[i].geometry.coordinates);
-      if (next < distance) {
-        distance = next;
-        nearestIndex = i;
-      }
-    }
-
+    const { index: nearestIndex, distance } = index.nearest(point.geometry.coordinates);
     return {
       ...point,
-      properties: { ...point.properties, nearestIndex, distance: nearestIndex === null ? null : distance },
+      properties: { ...point.properties, nearestIndex, distance },
     };
   });
 

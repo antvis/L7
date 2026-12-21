@@ -10,7 +10,7 @@
 | [Bitmap](#bitmap) | PNG、JPEG 等图片 | [`bitmap`](/documentation/layers/configuration/#bitmap) |
 | [XYZ](#xyz) | XYZ 栅格瓦片 | [`raster-tile`](/documentation/layers/configuration/#raster-tile) |
 | [MVT](#mvt) | MVT 矢量瓦片 | [`mvt`](/documentation/layers/configuration/#mvt) |
-| [COG](#cog) | WGS84 COG 影像 | [`cog`](/documentation/layers/configuration/#cog) |
+| [COG](#cog) | 与底图坐标系一致的 COG 影像 | [`cog`](/documentation/layers/configuration/#cog) |
 | [DEM](#dem) | 高程 COG 或规则高程网格 | [`terrain`](/documentation/layers/configuration/#terrain) |
 | [glTF / GLB](#gltf-glb) | 三维模型 | [`model`](/documentation/layers/configuration/#model) |
 | [PLY / LAS / LAZ](#ply-las-laz) | 点云 | [`point-cloud`](/documentation/layers/configuration/#point-cloud) |
@@ -83,7 +83,7 @@ await map.addLayer({
 
 ### COG
 
-`data` 可传 WGS84 COG URL，或已解码的 RGBA 像素或多波段数据。`maxSize` 限制 URL 解码后影像的长边，默认 2048 像素。
+`data` 可传 COG URL，或已解码的 RGBA 像素或多波段数据。栅格网格使用底图对应的经纬度坐标系。`maxSize` 限制 URL 解码后影像的长边，默认 2048 像素。
 
 ```javascript
 await map.addLayer({

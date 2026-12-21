@@ -11,6 +11,7 @@ const regions = [
 const byFips = Object.fromEntries(regions.flatMap((region) =>
   region.ids.split(' ').map((id) => [id, region]),
 ));
+// U.S. state boundaries and population density from the Leaflet choropleth sample.
 const states = await fetch('https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr').then((response) => response.json());
 const features = states.features.filter(({ id }) => byFips[id]).map((state) => ({
   ...state,
@@ -20,7 +21,6 @@ const features = states.features.filter(({ id }) => byFips[id]).map((state) => (
 const container = document.getElementById('map');
 const map = new Map({
   container,
-  tooltip: ({ layer, properties }) => layer.id === 'states' && properties ? `${properties.name} · ${properties.region}` : null,
   map: (container) =>
     new window.AMap.Map(container, {
       center: [-95.5, 37],
@@ -42,6 +42,10 @@ await map.addLayer({
   pickable: true,
   stroke: '#567482',
   strokeWidth: 0.9,
+});
+
+map.addFeatureInteraction('states', {
+  tooltip: ({ properties }) => `${properties.name} · ${properties.region}`,
   hover: { fill: '#f6d5a5', stroke: '#ad6d35' },
   selection: { fill: '#ffb347', stroke: '#994a12' },
 });

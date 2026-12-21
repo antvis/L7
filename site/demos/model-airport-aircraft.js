@@ -7,7 +7,7 @@ const map = new Map({
   container: 'map',
   map: (container) =>
     new window.AMap.Map(container, {
-      center: [-122.38, 37.615],
+      center: [121.81258, 31.14219],
       zoom: 14.6,
       viewMode: '3D',
       pitch: 46,
@@ -22,8 +22,9 @@ const map = new Map({
 await map.addLayer({
   id: 'model',
   type: 'model',
+  // Boeing 747 GLB model used for aircraft markers.
   data: 'https://mdn.alipayobjects.com/afts/file/_0KlToIkzzIAAAAAgBAAAAgAetugAQFr',
-  coordinates: [-122.38, 37.615, 32],
+  coordinates: [121.804, 31.1498, 32],
   scale: 32,
   rotation: [0, 0, 30],
 });

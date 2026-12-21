@@ -20,7 +20,9 @@ const map = new Map({
 await map.addLayer({
   id: 'terrain',
   type: 'terrain',
+  // Georeferenced Alpine elevation raster derived from Mapzen Terrain Tiles.
   data: 'https://mdn.alipayobjects.com/afts/file/JaG-Qavs7MkAAAAAS0AAAAgAetugAQFr',
+  // Alpine hillshade image derived from Mapzen Terrain Tiles.
   image: 'https://mdn.alipayobjects.com/afts/file/LVABTphrpZAAAAAAR5AAAAgAetugAQFr',
   elevationScale: 1.6,
 });
