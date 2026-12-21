@@ -1,6 +1,6 @@
 {
   "name": "@antv/l7",
-  "version": "3.0.0-alpha.4",
+  "version": "3.0.0-rc.1",
   "description": "A Large-scale WebGL/WebGPU-powered Geospatial Data Visualization Engine.",
   "type": "module",
   "sideEffects": [
