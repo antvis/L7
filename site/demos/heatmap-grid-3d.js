@@ -74,9 +74,10 @@ await map.addLayer({
     scale: { type: 'linear', range: ['#2b5f8e', '#3fae9c', '#e9d06a', '#f2836b'] },
   },
   opacity: 0.92,
-  onClick: ({ featureIndex, properties }) => {
+  onClick: ({ coordinate, properties }) => {
+    if (!coordinate) return;
     void map.updateComponent('cell-details', {
-      coordinates: data.features[featureIndex].geometry.coordinates,
+      coordinates: coordinate,
       content: formatCount(properties.count),
       visible: true,
     });
