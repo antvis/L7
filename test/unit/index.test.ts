@@ -21,7 +21,7 @@ describe('index', () => {
   });
 
   it('exposes the map and public runtime helpers', () => {
-    expect(Object.keys(api).sort()).toEqual(['Map', '__lumaCore', 'gcj02ToWgs84', 'tableFromGeoJSON', 'tdtStyle', 'version', 'wgs84ToGcj02']);
+    expect(Object.keys(api).sort()).toEqual(['Map', '__lumaCore', '__lumaGlsl', '__lumaWgsl', 'gcj02ToWgs84', 'tableFromGeoJSON', 'tdtStyle', 'version', 'wgs84ToGcj02']);
   });
 
   it('infers pixel queries from a COG layer config', () => {
