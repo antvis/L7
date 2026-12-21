@@ -17,6 +17,7 @@ import {
   type ScaleConfig,
   type ScaleUpdate,
 } from './component';
+import { Attribution, type AttributionOptions } from './component/attribution';
 import { Control } from './component/control';
 import { Marker } from './component/marker';
 import { Popup } from './component/popup';
@@ -93,6 +94,8 @@ export interface MapOptions {
   onClick?: (event: MapPointerEvent) => void;
   /** 指针在地图内移动时调用，包括同一要素内的连续移动。 */
   onPointerMove?: (event: MapPointerEvent) => void;
+  /** L7 为内置视图渲染的署名条目；外置底图 SDK 自带署名。 */
+  attribution?: AttributionOptions;
 }
 
 /**
@@ -110,6 +113,8 @@ export class Map {
   private readonly components = new globalThis.Map<string, Control | Marker | Popup | Scale>();
   private readonly tooltipCallback?: MapOptions['tooltip'];
   private tooltip?: Popup;
+  private readonly attributionOptions?: AttributionOptions;
+  private attribution?: Attribution;
   private controlOverlay?: HTMLElement;
   private initialCamera!: CameraState;
   private provider: CameraProvider | null = null;
@@ -134,6 +139,7 @@ export class Map {
   constructor(options: MapOptions) {
     this.mapInput = options.map;
     this.tooltipCallback = options.tooltip;
+    this.attributionOptions = options.attribution;
 
     // 容器解析：实例直传 → 从实例派生；其余形态（工厂/裸跑/Provider）→ 必须显式提供
     const basemap = options.map;
@@ -429,6 +435,7 @@ export class Map {
     this.globeAtmosphere = basemap.atmosphere;
     this.globeLighting = basemap.lighting ?? null;
     this.provider.onCameraChange(this.onCameraChange);
+    this.mountAttribution();
     this.scheduler.renderNow();
     if (basemap.provider instanceof StandaloneCameraProvider && basemap.navigation
         && basemap.navigation.interactive !== false) {
@@ -447,6 +454,18 @@ export class Map {
     };
     resolution.addEventListener('change', onResolutionChange, { once: true });
     this.detach.push(() => resolution.removeEventListener('change', onResolutionChange));
+  }
+
+  private mountAttribution(): void {
+    const options = this.attributionOptions;
+    const entries = options?.entries;
+    if (!entries?.length || this.attribution) return;
+    this.controlOverlay ??= createControlOverlay(this.container);
+    this.attribution = new Attribution(this.controlOverlay, options);
+    // 底图适配器的默认条目未来在此拼在用户条目之前；按 id 去重，先到先得。
+    const byId = new globalThis.Map<string, NonNullable<AttributionOptions['entries']>[number]>();
+    for (const entry of entries) if (!byId.has(entry.id)) byId.set(entry.id, entry);
+    this.attribution.setEntries([...byId.values()]);
   }
 
   private readonly onCameraChange = (): void => {
@@ -631,6 +650,8 @@ export class Map {
     this.components.clear();
     this.tooltip?.destroy();
     this.tooltip = undefined;
+    this.attribution?.destroy();
+    this.attribution = undefined;
     this.controlOverlay?.remove();
     this.controlOverlay = undefined;
     this.scheduler.destroy();

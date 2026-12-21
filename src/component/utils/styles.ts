@@ -47,6 +47,18 @@ export const componentStyles = `
 .l7-popup-close:hover { background: #f1f5f9; }
 .l7-popup-close:focus-visible { outline: 2px solid #1764d5; }
 .l7-control-host, .l7-popup, .l7-scale { z-index: 1; }
+.l7-attribution { position: absolute; display: flex; align-items: center; gap: 4px; width: max-content;
+  max-width: 60%; pointer-events: auto; }
+.l7-attribution-toggle { box-sizing: border-box; width: 18px; height: 18px; padding: 0;
+  border: 1px solid #d5dce4; border-radius: 50%; background: rgba(255, 255, 255, 0.88); color: #344252;
+  font: italic 11px/1 Georgia, serif; cursor: pointer; }
+.l7-attribution-panel { box-sizing: border-box; padding: 2px 6px; border: 1px solid #d5dce4; border-radius: 5px;
+  background: rgba(255, 255, 255, 0.88); color: #6b7280; font: 11px/16px system-ui, sans-serif; }
+.l7-attribution-item { color: inherit; }
+a.l7-attribution-item:hover { color: #1764d5; }
+.l7-attribution-item + .l7-attribution-item::before { content: '|'; margin: 0 4px; color: #d5dce4; }
+.l7-attribution:not([data-collapsible='true']) .l7-attribution-toggle { display: none; }
+.l7-attribution[data-collapsible='true'][data-expanded='false'] .l7-attribution-panel { display: none; }
 .l7-marker { position: absolute; width: max-content; pointer-events: auto;
   transform: translate(var(--l7-anchor-x, -50%), var(--l7-anchor-y, -50%)); }
 .l7-marker[data-anchor$='left'] { --l7-anchor-x: 0%; }
