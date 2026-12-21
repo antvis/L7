@@ -15,7 +15,7 @@ container.innerHTML = `<div style="position:absolute;z-index:3;top:10px;left:10p
   <time></time> &middot; ${label} <b></b></div>`;
 
 const basemap = new window.AMap.Map(container, {
-  center: [115, 17.5], zoom: 5, mapStyle: 'amap://styles/whitesmoke', viewMode: '2D', scrollWheel: false,
+  center: [115, 17.5], zoom: 5, mapStyle: 'amap://styles/whitesmoke', viewMode: '2D',
 });
 const map = new Map({ map: basemap });
 await map.ready;

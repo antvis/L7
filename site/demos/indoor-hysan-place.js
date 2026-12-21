@@ -2,14 +2,14 @@ import { Map } from '@antv/l7';
 
 const [units, amenities, occupants] = await Promise.all([
   // Indoor unit polygons by floor in Hysan Place, Hong Kong.
-  fetch('https://mdn.alipayobjects.com/afts/file/JF3zQ7M0dz0AAAAAR7AAAAgAetugAQFr').then((response) => response.json()),
+  fetch('/example-data/hysan-units.geojson').then((response) => response.json()),
   // Amenity locations by floor in Hysan Place, Hong Kong.
-  fetch('https://mdn.alipayobjects.com/afts/file/wLJoS69AsVcAAAAAQmAAAAgAetugAQFr').then((response) => response.json()),
+  fetch('/example-data/hysan-amenities.geojson').then((response) => response.json()),
   // Shop locations and labels by floor in Hysan Place, Hong Kong.
-  fetch('https://mdn.alipayobjects.com/afts/file/uD09SYPHBykAAAAAQKAAAAgAetugAQFr').then((response) => response.json()),
+  fetch('/example-data/hysan-occupants.geojson').then((response) => response.json()),
 ]);
 
-const levels = ['G/F', '1/F', '4/F', '6/F'];
+const levels = ['G/F', '1/F', '3/F', '5/F'];
 let currentLevel = '1/F';
 
 const container = document.getElementById('map');
@@ -127,34 +127,23 @@ for (const feature of units.features) {
 }
 map.fitBounds(bounds, { padding: 36 });
 
-const bar = document.createElement('div');
-bar.style.cssText = 'position:absolute;top:12px;left:12px;z-index:10;display:flex;gap:6px;';
-container.append(bar);
-
-for (const level of levels) {
-  const button = document.createElement('button');
-  button.textContent = level;
-  button.dataset.level = level;
-  button.style.cssText = [
-    'padding:5px 12px', 'border:1px solid #3d5a7a', 'border-radius:4px',
-    'background:#1c2c3f', 'color:#cfdcea', 'font-size:12px', 'cursor:pointer',
-  ].join(';');
-  if (level === currentLevel) {
-    button.style.background = '#3d6ea5';
-    button.style.color = '#ffffff';
-  }
-  button.addEventListener('click', () => {
-    if (level === currentLevel) return;
-    currentLevel = level;
-    for (const other of bar.children) {
-      const active = other.dataset.level === currentLevel;
-      other.style.background = active ? '#3d6ea5' : '#1c2c3f';
-      other.style.color = active ? '#ffffff' : '#cfdcea';
-    }
-    updateLayers();
-  });
-  bar.append(button);
-}
+await map.addComponent({
+  id: 'levels',
+  type: 'control',
+  position: 'top-left',
+  offsetX: 14,
+  offsetY: 14,
+  buttons: levels.map((level) => ({
+    id: level,
+    label: `Switch to ${level}`,
+    icon: level,
+    onClick: () => {
+      if (level === currentLevel) return;
+      currentLevel = level;
+      void updateLayers();
+    },
+  })),
+});
 
 async function updateLayers() {
   await Promise.all([
