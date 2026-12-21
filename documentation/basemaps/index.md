@@ -30,7 +30,7 @@ If an image or tile set is data you want to style, reorder or hide as part of th
 - **China compliance**: [Tianditu](https://l7.antv.vision/documentation/basemaps/configuration/index.md#tianditu) (via MapLibre), [AMap](https://l7.antv.vision/documentation/basemaps/configuration/index.md#amap), [Baidu Maps](https://l7.antv.vision/documentation/basemaps/configuration/index.md#baidu-maps), and [Tencent Maps](https://l7.antv.vision/documentation/basemaps/configuration/index.md#tencent-maps).
 - **Other SDKs**: [MapLibre](https://l7.antv.vision/documentation/basemaps/configuration/index.md#maplibre-gl), [Mapbox](https://l7.antv.vision/documentation/basemaps/configuration/index.md#mapbox-gl-js), and [Google Maps](https://l7.antv.vision/documentation/basemaps/configuration/index.md#google-maps).
 
-The China compliance label identifies domestic basemap services, not a compliance determination for your application. Before public display, check service terms and attribution and confirm any map review and approval-number requirements under the [Regulations on Map Management](https://www.moj.gov.cn/pub/sfbgw/zcjd/201512/t20151214_390098.html).
+The China compliance label identifies domestic basemap services, not a compliance determination for your application. Before public display, check service terms and [attribution](https://l7.antv.vision/documentation/map/index.md#attribution) and confirm any map review and approval-number requirements under the [Regulations on Map Management](https://www.moj.gov.cn/pub/sfbgw/zcjd/201512/t20151214_390098.html).
 
 Install `maplibre-gl` to try this with a public demo style. No key is required:
 

@@ -30,7 +30,7 @@ await map.ready;
 - **国内合规**：[天地图](https://l7.antv.vision/zh/documentation/basemaps/configuration/index.md#%E5%A4%A9%E5%9C%B0%E5%9B%BE)（通过 MapLibre 接入）、[高德地图](https://l7.antv.vision/zh/documentation/basemaps/configuration/index.md#%E9%AB%98%E5%BE%B7%E5%9C%B0%E5%9B%BE)、[百度地图](https://l7.antv.vision/zh/documentation/basemaps/configuration/index.md#%E7%99%BE%E5%BA%A6%E5%9C%B0%E5%9B%BE)、[腾讯地图](https://l7.antv.vision/zh/documentation/basemaps/configuration/index.md#%E8%85%BE%E8%AE%AF%E5%9C%B0%E5%9B%BE)。
 - **其他 SDK**：[MapLibre](https://l7.antv.vision/zh/documentation/basemaps/configuration/index.md#maplibre-gl)、[Mapbox](https://l7.antv.vision/zh/documentation/basemaps/configuration/index.md#mapbox-gl-js)、[Google 地图](https://l7.antv.vision/zh/documentation/basemaps/configuration/index.md#google-%E5%9C%B0%E5%9B%BE)。
 
-「国内合规」标记提示可选的国内底图服务，不等于对应用合规性的认定。公开展示前，请核对服务授权和署名要求，并按[《地图管理条例》](https://www.moj.gov.cn/pub/sfbgw/zcjd/201512/t20151214_390098.html)确认适用的地图审核和审图号要求。
+「国内合规」标记提示可选的国内底图服务，不等于对应用合规性的认定。公开展示前，请核对服务授权和[署名要求](https://l7.antv.vision/zh/documentation/map/index.md#%E7%89%88%E6%9D%83%E4%BF%A1%E6%81%AF)，并按[《地图管理条例》](https://www.moj.gov.cn/pub/sfbgw/zcjd/201512/t20151214_390098.html)确认适用的地图审核和审图号要求。
 
 先安装 `maplibre-gl`，用公开的演示样式即可接入，无需 Key：
 
