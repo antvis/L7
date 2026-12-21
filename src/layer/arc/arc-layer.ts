@@ -6,13 +6,13 @@ import { readLinePaths } from '../utils/geometry';
 
 export interface ArcOptions extends Omit<LineOptions, 'curve'> {
   /**
-   * 弧顶抬升倍率：抬升高度 = 大圆距离 × arcHeight，默认 0（平直大圆测地线）。
-   * 对应 deck ArcLayer 的 getHeight；绝对高程请写入坐标 z 值。
+   * Arc apex lift ratio: lift height = great-circle distance × arcHeight, defaults to 0 (flat great-circle geodesic).
+   * Corresponds to deck ArcLayer's getHeight; write absolute elevation into the coordinate z value.
    */
   arcHeight?: AccessorValue<number>;
 }
 
-/** 大圆弧线图层：复用 LineLayer 的线段渲染，使用大圆插值，弧顶按大圆距离倍率抬升。 */
+/** Great-circle arc layer: reuses LineLayer's segment rendering with great-circle interpolation; the apex lifts by a fraction of the great-circle distance. */
 export class ArcLayer extends LineLayer {
   constructor(data: DataTable, options: ArcOptions = {}) {
     const { arcHeight, ...lineOptions } = options;

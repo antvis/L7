@@ -71,7 +71,7 @@ in float v_width;
 in float v_trail_length;
 out vec4 fragColor;
 void main(void) {
-  // WebGL gl_PointCoord 与屏幕坐标同为 y 向下，不再额外翻转。
+  // WebGL gl_PointCoord is y-down like screen coordinates, so no extra flip is needed.
   vec2 p = (gl_PointCoord - 0.5) * v_sprite_size;
   float along = dot(p, v_direction);
   float across = abs(dot(p, vec2(-v_direction.y, v_direction.x)));
@@ -85,23 +85,23 @@ void main(void) {
 `;
 
 export interface WindOptions extends BaseLayerOptions {
-  /** 东向风速，单位 m/s；默认读取 properties.u。 */
+  /** Eastward wind speed in m/s; defaults to reading properties.u. */
   u?: AccessorValue<number>;
-  /** 北向风速，单位 m/s；默认读取 properties.v。 */
+  /** Northward wind speed in m/s; defaults to reading properties.v. */
   v?: AccessorValue<number>;
-  /** 粒子宽度（CSS px），默认 2。 */
+  /** Particle width (CSS px), defaults to 2. */
   strokeWidth?: AccessorValue<number>;
-  /** 粒子颜色，默认 #1890ff。 */
+  /** Particle color, defaults to #1890ff. */
   stroke?: AccessorValue<ColorValue>;
-  /** 模拟时间倍率，默认 10000；不改变 u/v 的 m/s 单位。 */
+  /** Simulation time multiplier, defaults to 10000; does not change the m/s unit of u/v. */
   speedFactor?: number;
-  /** 粒子尾迹长度（CSS px），默认 12。 */
+  /** Particle trail length (CSS px), defaults to 12. */
   trailLengthPixels?: number;
-  /** 屏幕中的粒子数量，默认 1200。 */
+  /** Number of particles on screen, defaults to 1200. */
   particleCount?: number;
 }
 
-/** 风场图层：粒子持续沿规则 Point u/v 风场平流，并绘制渐隐短尾迹。 */
+/** Wind layer: particles advect continuously along a regular Point u/v wind field, drawing short fading trails. */
 export class WindLayer implements Layer {
   readonly id: string;
   readonly data: DataTable;

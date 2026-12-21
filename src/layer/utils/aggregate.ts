@@ -2,11 +2,11 @@ import type { Point } from './geometry';
 import type { Viewport } from '../../engine';
 import { containsProjectedRing, containsRing, subdivideGlobeTriangle } from './polygon';
 
-/** Web Mercator 赤道周长（米） */
+/** Web Mercator equatorial circumference (meters) */
 export const EARTH_WIDTH = 40075016.686;
 const MAX_LATITUDE = 85.05112878;
 
-/** 经纬度 → 墨卡托米（x: 0..EARTH_WIDTH；y 向下，北极为 0）。 */
+/** Longitude/latitude → Mercator meters (x: 0..EARTH_WIDTH; y downward, 0 at the north pole). */
 export function toMercatorMeters(lng: number, lat: number): [number, number] {
   const latitude = Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, lat));
   const x = ((lng + 180) / 360) * EARTH_WIDTH;
@@ -16,7 +16,7 @@ export function toMercatorMeters(lng: number, lat: number): [number, number] {
   return [x, y];
 }
 
-/** 墨卡托米 → 经纬度。 */
+/** Mercator meters → longitude/latitude. */
 export function fromMercatorMeters(x: number, y: number): [number, number] {
   const lng = (x / EARTH_WIDTH) * 360 - 180;
   const lat =
@@ -25,13 +25,13 @@ export function fromMercatorMeters(x: number, y: number): [number, number] {
   return [lng, lat];
 }
 
-/** 单元格聚合统计。 */
+/** Aggregation statistics per cell. */
 export type CellStats = {
   count: number;
   weightSum: number;
 };
 
-/** 聚合单元格：经纬度环（凸）+ 统计。 */
+/** Aggregated cell: longitude/latitude ring (convex) + statistics. */
 export interface AggregatedCell {
   ring: Point[];
   stats: CellStats;
@@ -39,8 +39,8 @@ export interface AggregatedCell {
 }
 
 /**
- * 通用单元格聚合：逐点定位单元格，输出统计与单元格环。
- * cellKey / keyRing 由具体网格（方格 / 六边形）提供。
+ * Generic cell aggregation: locates the cell per point and outputs statistics and cell rings.
+ * cellKey / keyRing are provided by the concrete grid (square / hexagon).
  */
 export function aggregateCells(
   positions: Float32Array,
@@ -66,7 +66,7 @@ export function aggregateCells(
   return cells;
 }
 
-/** 凸环扇形剖分 → 独立三角形顶点（经度、纬度、单元格中心经度）和颜色。 */
+/** Fan-triangulates a convex ring → standalone triangle vertices (longitude, latitude, cell-center longitude) and colors. */
 export function buildCellVertices(
   cells: AggregatedCell[],
   colors: Float32Array,
@@ -96,7 +96,7 @@ export function buildCellVertices(
   };
 }
 
-/** 屏幕空间偶奇规则：点在投影后的单元格环内 → 返回单元格索引。 */
+/** Screen-space even-odd rule: point inside the projected cell ring → returns the cell index. */
 export function pickCell(
   cells: AggregatedCell[],
   pixel: [number, number],

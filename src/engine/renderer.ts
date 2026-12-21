@@ -3,13 +3,13 @@ import { webgl2Adapter } from '@luma.gl/core/webgl';
 import type { ColorValue, RGBA } from '../layer/utils/attributes';
 import { parseColor } from '../utils/color';
 
-/** 渲染器：封装 GPU 设备，打开 RenderPass 供图层绘制。 */
+/** Renderer: wraps the GPU device and opens a RenderPass for layer drawing. */
 export interface Renderer {
   readonly device: Device;
   render(draw: (renderPass: RenderPass) => void): void;
 }
 
-/** WebGL2 渲染器（WebGPU 后端留待后续迭代）。 */
+/** WebGL2 renderer (WebGPU backend is left for a later iteration). */
 export class WebGLRenderer implements Renderer {
   readonly device: Device;
 
@@ -26,7 +26,7 @@ export class WebGLRenderer implements Renderer {
       type: 'webgl',
       adapters: [webgl2Adapter],
       webgl: { stencil: true, premultipliedAlpha: true },
-      // buffer 尺寸由调用方完全拥有（clientWidth × dpr），luma 不自动缩放
+      // The buffer size is fully owned by the caller (clientWidth × dpr); luma does not resize it automatically
       createCanvasContext: { canvas, useDevicePixels: false, autoResize: false },
     });
     return new WebGLRenderer(device, [r * a, g * a, b * a, a]);

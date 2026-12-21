@@ -9,12 +9,12 @@ import {
 } from './gaode-viewport';
 
 /**
- * AMap 与 maplibre 的瓦片像素口径差：同尺度下 AMap zoom 比 maplibre 大 1
- * （2.x amap 适配器同款校准，ZOOM_OFFSET = 1）。
+ * Tile-pixel scale difference between AMap and maplibre: at the same scale, AMap zoom is 1 larger than maplibre
+ * (same calibration as the 2.x amap adapter, ZOOM_OFFSET = 1).
  */
 const ZOOM_OFFSET = 1;
 
-/** 外置高德 AMap.Map 实例的结构类型（旋转为 getRotation）。 */
+/** Structural type of an external AMap.Map instance (rotation exposed as getRotation). */
 export interface GaodeInstance {
   getCenter(): { lng: number; lat: number };
   getZoom(): number;
@@ -31,9 +31,9 @@ export interface GaodeInstance {
   containerToLngLat?(pixel: [number, number]): GaodeLngLat;
 }
 
-/** 高德底图实例的 CameraProvider 实现。 */
+/** CameraProvider implementation for AMap basemap instances. */
 export class GaodeCameraProvider implements CameraProvider {
-  /** AMap 影像按 GCJ-02 绘制，坐标 API 与其同基准。 */
+  /** AMap imagery is drawn in GCJ-02; coordinate APIs share the same datum. */
   readonly datum = 'gcj02' as const;
   private readonly listeners = new Set<(state: CameraState) => void>();
   private readonly events = [

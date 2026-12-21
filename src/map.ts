@@ -61,9 +61,9 @@ export interface MapViewState {
 }
 
 export interface MapPointerEvent {
-  /** 相对地图容器左上角的 CSS 像素坐标。 */
+  /** CSS-pixel coordinates relative to the map container's top-left corner. */
   pixel: [number, number];
-  /** 与底图同坐标基准的地图坐标。 */
+  /** Map coordinates in the same datum as the basemap. */
   coordinate: [number, number] | null;
   pickInfo: PickInfo | null;
   originalEvent: MouseEvent;
@@ -71,34 +71,34 @@ export interface MapPointerEvent {
 
 export interface MapOptions {
   /**
-   * 容器：id 或 DOM 元素。底图工厂 / 裸跑 / CameraProvider 形态必填；
-   * 实例直传时从实例派生（container 字段被忽略）。
+   * container: id or DOM element. Required for basemap factory / built-in view / CameraProvider modes;
+   * derived from the instance when one is passed directly (the container field is ignored).
    */
   container?: string | HTMLElement;
   /**
-   * 底图。推荐工厂形态：L7 把容器递给实例化过程，SDK 加载/密钥仪式全在用户侧，
-   * 不同 SDK 的构造方法留在工厂内。
-   * 亦接受已挂载的实例、CameraProvider 或 none / cartesian / globe 内置视图。
+   * basemap. The factory form is recommended: L7 hands the container to the instantiation process, SDK loading and key handling stay on the user side,
+   * and each SDK's construction details remain inside its factory.
+   * Also accepts a mounted instance, a CameraProvider, or the built-in none / cartesian / globe views.
    */
   map?: MapInput;
-  /** 内置视图的最小缩放级别。外置底图和自定义 Provider 自行配置。 */
+  /** Minimum zoom of the built-in views. External basemaps and custom providers configure their own. */
   minZoom?: number;
-  /** 内置视图的最大缩放级别。外置底图和自定义 Provider 自行配置。 */
+  /** Maximum zoom of the built-in views. External basemaps and custom providers configure their own. */
   maxZoom?: number;
-  /** 内置视图的相机中心范围，按 [最小坐标, 最大坐标] 排列，不跨日期变更线。 */
+  /** Camera center bounds of the built-in views, as [min coordinate, max coordinate], without crossing the antimeridian. */
   maxBounds?: [[number, number], [number, number]];
-  /** 为鼠标命中的可拾取要素返回提示文本；返回空值时隐藏提示。 */
+  /** Returns tooltip text for the hovered pickable feature; hides the tooltip when an empty value is returned. */
   tooltip?: (info: PickInfo) => string | null | undefined;
-  /** 点击地图时调用，空白处的 pickInfo 为 null。 */
+  /** Called when the map is clicked; pickInfo is null on empty areas. */
   onClick?: (event: MapPointerEvent) => void;
-  /** 指针在地图内移动时调用，包括同一要素内的连续移动。 */
+  /** Called when the pointer moves within the map, including continuous movement within the same feature. */
   onPointerMove?: (event: MapPointerEvent) => void;
 }
 
 /**
- * L7 顶级入口：虚拟地图容器。
- * 同步构造，内部异步初始化（底图工厂 / GPU 设备创建），就绪前 addLayer 自动入队。
- * L7 不实例化、不销毁任何底图 SDK——实例归用户所有。
+ * L7 top-level entry: a virtual map container.
+ * Constructed synchronously, initialized asynchronously (basemap factory / GPU device creation); addLayer calls are queued automatically until ready.
+ * L7 neither instantiates nor destroys any basemap SDK — instances belong to the user.
  */
 export class Map {
   private readonly container: HTMLElement;
@@ -135,7 +135,7 @@ export class Map {
     this.mapInput = options.map;
     this.tooltipCallback = options.tooltip;
 
-    // 容器解析：实例直传 → 从实例派生；其余形态（工厂/裸跑/Provider）→ 必须显式提供
+    // Container resolution: instance passed directly → derived from it; other modes (factory / built-in view / Provider) → must be provided explicitly
     const basemap = options.map;
     let container: HTMLElement;
     if (isBasemapInstance(basemap)) {
@@ -146,12 +146,12 @@ export class Map {
     }
     this.container = container;
 
-    // overlay canvas 需要容器作为定位基准
+    // the overlay canvas needs the container as its positioning reference
     if (getComputedStyle(container).position === 'static') {
       container.style.position = 'relative';
     }
     const canvas = document.createElement('canvas');
-    // z-index 保证 overlay 盖在底图 canvas 之上
+    // z-index keeps the overlay above the basemap canvas
     canvas.style.cssText =
       'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;';
     this.canvas = canvas;
@@ -168,7 +168,7 @@ export class Map {
     this.detach.push(() => window.removeEventListener('resize', this.scheduler.invalidate));
     const { minZoom, maxZoom, maxBounds } = options;
     const ready = this.init({ minZoom, maxZoom, maxBounds });
-    // 无人 await ready 时不产生 unhandled rejection
+    // avoids unhandled rejections when nobody awaits ready
     ready.catch((e) => console.error('[l7] Map init failed:', e));
     this.readyPromise = ready;
   }
@@ -177,7 +177,7 @@ export class Map {
     return this.readyPromise;
   }
 
-  /** 外置底图实例（工厂返回或用户直传），无底图或自带 Provider 时为 null */
+  /** External basemap instance (returned by a factory or passed directly); null with no basemap or when a Provider is supplied */
   get instance(): unknown {
     return this.basemapInstance;
   }
@@ -186,7 +186,7 @@ export class Map {
     return this.container;
   }
 
-  /** 将当前底图和可见图层合成为设备像素分辨率的 PNG。 */
+  /** Composites the current basemap and visible layers into a device-pixel-resolution PNG. */
   async exportImage(): Promise<Blob> {
     await this.layerManager.waitForIdle();
     await this.readyPromise;
@@ -257,7 +257,7 @@ export class Map {
     return true;
   }
 
-  /** 相机方法在 ready 完成后可用。平面视图将 longitude / latitude 用作 X / Y，也可用 getCenter / setCenter。 */
+  /** Camera methods become available after ready. The planar view uses longitude / latitude as X / Y; getCenter / setCenter also work. */
   getCamera(): CameraState {
     assert(this.provider, 'Camera is not ready; await map.ready');
     return this.provider.getCameraState();
@@ -268,14 +268,14 @@ export class Map {
     return this.viewport.projection ?? 'mercator';
   }
 
-  /** 切换内置经纬度视图的投影，保留相机参数和已添加的图层。 */
+  /** Switches the projection of the built-in longitude/latitude view, keeping camera parameters and added layers. */
   setProjection(projection: GeographicProjection): void {
     assert(this.provider, 'Viewport is not ready; await map.ready');
     assert(this.provider instanceof StandaloneCameraProvider, 'setProjection requires a built-in geographic view');
     this.provider.setProjection(projection);
   }
 
-  /** 飞到内置经纬度视图中的目标相机，可同时平滑切换投影。被打断时返回 false。 */
+  /** Flies to a target camera in the built-in longitude/latitude view, optionally switching projection smoothly at the same time. Returns false when interrupted. */
   flyTo(options: CameraFlightOptions): Promise<boolean> {
     assert(this.provider instanceof StandaloneCameraProvider, 'flyTo requires a ready built-in geographic view');
     return this.provider.flyTo(options, () => {
@@ -315,7 +315,7 @@ export class Map {
     if (viewport === this.viewport) this.onCameraChange();
   }
 
-  /** 地图中心，与底图同坐标基准：高德/腾讯=GCJ-02，百度=BD-09，其余=WGS-84。 */
+  /** Map center in the same datum as the basemap: AMap/Tencent = GCJ-02, Baidu = BD-09, others = WGS-84. */
   getCenter(): [number, number] {
     const { longitude, latitude } = this.getCamera();
     return [longitude, latitude];
@@ -349,7 +349,7 @@ export class Map {
     this.setCamera({ pitch });
   }
 
-  /** 球面光照（globe 视图）：太阳直射点驱动的昼夜明暗。传 null 关闭。 */
+  /** Globe lighting (globe view): day/night shading driven by the sun's subsolar point. Pass null to disable. */
   setLighting(lighting: GlobeLightingOptions | null): void {
     this.globeLighting = lighting;
     this.globeSurface?.setLighting(lighting);
@@ -361,10 +361,10 @@ export class Map {
   }
 
   /**
-   * 适配 southwest / northeast 范围。padding 遵循 CSS 简写规则，单位为 CSS 像素，默认 0。
-   * bounds 与底图同坐标基准；球面保留 globeOffset，按可用空间缩放。
-   * duration 为毫秒；大于 0 时平滑飞行到目标视野（复用 flyTo），缺省瞬时到达。
-   * 瞬时适配返回 undefined；动画适配返回与 flyTo 一致的 Promise，被打断时 resolve false。
+   * Fits the southwest / northeast bounds. padding follows CSS shorthand rules in CSS pixels, defaults to 0.
+   * bounds share the basemap datum; the globe keeps globeOffset and scales to the available space.
+   * duration is in milliseconds; when greater than 0 the map flies smoothly to the target view (reusing flyTo), otherwise it arrives instantly.
+   * Instant fitting returns undefined; animated fitting returns the same Promise as flyTo, resolving false when interrupted.
    */
   fitBounds(
     bounds: [[number, number], [number, number]],
@@ -377,7 +377,7 @@ export class Map {
     return undefined;
   }
 
-  /** 地图坐标（与底图同基准）→ 相对容器左上角的 CSS 像素。球面背面返回 null。 */
+  /** Map coordinates (same datum as the basemap) → CSS pixels relative to the container's top-left corner. Returns null on the far side of the globe. */
   project(coordinates: [number, number]): [number, number] | null {
     const viewport = this.viewport;
     if (!viewport || (viewport.projectDepth?.(coordinates) ?? 0) > 1) return null;
@@ -385,7 +385,7 @@ export class Map {
     return [x / viewport.dpr, y / viewport.dpr];
   }
 
-  /** 相对容器左上角的 CSS 像素 → 地图坐标（与底图同基准）。球面外返回 null。 */
+  /** CSS pixels relative to the container's top-left corner → map coordinates (same datum as the basemap). Returns null outside the globe. */
   unproject([x, y]: [number, number]): [number, number] | null {
     const viewport = this.viewport;
     if (!viewport) return null;
@@ -412,7 +412,7 @@ export class Map {
       return;
     }
 
-    // 部分 SDK 初始化时会清空容器，在底图工厂完成后挂载画布。
+    // Some SDKs clear the container during initialization, so the canvas is mounted after the basemap factory completes.
     this.container.appendChild(this.canvas);
     [this.canvas.width, this.canvas.height] = this.canvasSize();
     const renderer = await WebGLRenderer.create(this.canvas, basemap.backgroundColor);
@@ -450,9 +450,9 @@ export class Map {
   }
 
   private readonly onCameraChange = (): void => {
-    // 相机事件同步渲染（mapbox beforeRender 同款思路）：底图事件触发时
-    // 相机状态已是新值，立即重绘让 overlay 与底图同帧上屏——
-    // 置 dirty 走 rAF 会落后底图一帧，快速拖拽时表现为图层错位。
+    // Camera events render synchronously (same idea as mapbox beforeRender): when a basemap event fires,
+    // the camera state already holds the new values, so redrawing immediately puts the overlay and basemap on screen in the same frame —
+    // deferring via a dirty flag and rAF would lag one frame behind the basemap, showing as layer misalignment during fast drags.
     if (!this.renderer || !this.provider) return;
     this.scheduler.renderNow();
   };
@@ -535,7 +535,7 @@ export class Map {
     }
   }
 
-  /** 添加图层：按调用顺序串行构建，返回图层实例并向调用者传播错误。 */
+  /** Adds a layer: built serially in call order; returns the layer instance and propagates errors to the caller. */
   addLayer(config: CogLayerConfig): Promise<Layer & Pick<CogLayer, 'queryPixel'>>;
   addLayer(config: TerrainTileLayerConfig): Promise<Layer & Pick<TerrainTileLayer, 'setElevationScale' | 'queryElevation' | 'projectOnTerrain'>>;
   addLayer(layer: Layer, display?: LayerDisplayOptions): Promise<Layer>;
@@ -548,7 +548,7 @@ export class Map {
     return this.layerManager.get(id);
   }
 
-  /** 更新配置式图层：新实例构建成功后在原顺序位置替换。 */
+  /** Updates a config-style layer: the new instance replaces the old one in its original order after building successfully. */
   updateLayer(id: string, patch: LayerUpdate): Promise<Layer> {
     return this.layerManager.update(id, patch);
   }
@@ -557,7 +557,7 @@ export class Map {
     return this.updateLayer(id, { data } as LayerUpdate);
   }
 
-  /** 批量覆盖线或面要素的颜色和可见性，保留现有几何。null 清除覆盖。 */
+  /** Bulk-overrides the color and visibility of line or polygon features while keeping existing geometry. null clears the overrides. */
   setFeatureStates(id: string, updates: ReadonlyMap<FeatureId, FeatureState | null>): void {
     const layer = this.getLayer(id);
     assert(layer?.setFeatureStates, `Layer not found or does not support feature state: ${id}`);
@@ -572,14 +572,14 @@ export class Map {
     return this.layerManager.remove(id);
   }
 
-  /** 以相对容器左上角的 CSS 像素拾取，与 project / MapPointerEvent.pixel 同口径。重叠三维网格按深度判断。 */
+  /** Picks using CSS pixels relative to the container's top-left corner, same convention as project / MapPointerEvent.pixel. Overlapping 3D meshes are resolved by depth. */
   pick(pixel: [number, number]): PickInfo | null {
     const viewport = this.viewport;
     if (!viewport) return null;
     return this.pickDevice([pixel[0] * viewport.dpr, pixel[1] * viewport.dpr]);
   }
 
-  /** @internal 以画布物理像素拾取（viewport.project 输出口径），供内部事件链路复用。 */
+  /** @internal Picks using canvas physical pixels (the viewport.project output convention), reused by internal event chains. */
   private pickDevice(pixel: [number, number]): PickInfo | null {
     if (!this.viewport) return null;
     const layers = this.layerManager.visible(this.viewport.zoom);
@@ -650,7 +650,7 @@ export class Map {
     this.layerManager.destroy();
     this.globeSurface?.destroy();
     this.renderer?.device.destroy();
-    // 底图实例归用户所有，L7 不销毁
+    // the basemap instance belongs to the user; L7 does not destroy it
     this.canvas.remove();
   }
 
@@ -674,7 +674,7 @@ export class Map {
   private scheduleHoverRefresh(): void {
     if (this.hoverRefreshQueued) return;
     this.hoverRefreshQueued = true;
-    // 等待当前帧完成，拾取时瓦片子图层和符号布局都已更新。
+    // Waits for the current frame so tile sublayers and symbol layout are up to date at pick time.
     queueMicrotask(() => {
       this.hoverRefreshQueued = false;
       if (!this.lastPointer) return;
@@ -721,7 +721,7 @@ export class Map {
     }
   }
 
-  /** hover / click 事件代理（overlay canvas 不接事件，监听挂容器） */
+  /** hover / click event proxy (the overlay canvas takes no events; listeners attach to the container) */
   private attachEvents(onMapClick?: MapOptions['onClick'], onPointerMove?: MapOptions['onPointerMove']): void {
     const pointerEvent = (originalEvent: MouseEvent, pixel: [number, number], pickInfo: PickInfo | null): MapPointerEvent => {
       const dpr = this.viewport?.dpr ?? this.dpr;

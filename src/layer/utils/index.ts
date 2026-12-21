@@ -1,4 +1,4 @@
-/** 图层共享纯函数 API：值映射、共享投影、几何读取、单元格聚合。 */
+/** Shared pure-function layer APIs: value mapping, shared projection, geometry reading, cell aggregation. */
 
 export type {
   RGBA,

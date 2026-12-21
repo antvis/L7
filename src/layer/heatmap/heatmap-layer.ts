@@ -16,7 +16,7 @@ import {
 import { DEFAULT_RAMP, buildColorizeFragment } from './ramp';
 import { ResourceTracker } from '../utils/resource-tracker';
 
-// 密度累积：高斯样点相加写入离屏 fbo 的 R 通道
+// Density accumulation: Gaussian splats add up into the R channel of an offscreen fbo
 const SPLAT_VERTEX = `#version 300 es
 in vec2 a_pos;
 in float a_weight;
@@ -43,7 +43,7 @@ void main(void) {
 }
 `;
 
-// 全屏三角形（无属性），采样密度纹理着色
+// Fullscreen triangle (no attributes) sampling the density texture for shading
 const COLORIZE_VERTEX = `#version 300 es
 out vec2 v_uv;
 void main(void) {
@@ -54,19 +54,19 @@ void main(void) {
 `;
 
 export interface HeatmapOptions extends BaseLayerOptions {
-  /** 热力点扩散半径（CSS px），默认 30。 */
+  /** Heat splat radius (CSS px), defaults to 30. */
   radius?: number;
-  /** 热力强度（密度归一化缩放），默认 0.05；点密集时调低 */
+  /** Heat intensity (density normalization scale), defaults to 0.05; lower it for dense points */
   intensity?: number;
-  /** 按要素的热力权重，默认 1 */
+  /** Per-feature heat weight, defaults to 1 */
   weight?: AccessorValue<number>;
-  /** 色带（低→高的颜色序列），默认 deck.gl 风格透明渐入蓝→青→绿→黄→红 */
+  /** Color ramp (low→high color sequence); defaults to a deck.gl-style transparent fade into blue→cyan→green→yellow→red */
   colorRamp?: ColorValue[];
 }
 
 /**
- * 经典热力图：离屏高斯累积 → 色带着色（deck.gl HeatmapLayer 同款两段式）。
- * 屏空间连续场，不参与拾取。
+ * Classic heatmap: offscreen Gaussian accumulation → color-ramp shading (same two-pass approach as deck.gl HeatmapLayer).
+ * A continuous screen-space field; not pickable.
  */
 export class HeatmapLayer implements Layer {
   readonly id: string;
@@ -121,8 +121,8 @@ export class HeatmapLayer implements Layer {
         a_pos: this.splatResources.add(device.createBuffer({ data: this.positions })),
         a_weight: this.splatResources.add(device.createBuffer({ data: this.weights })),
       },
-      // 累积通道：加法混合。luma 只有显式传 operation 才会设置 blendFunc，
-      // 缺省时落在 WebGL 默认 (SRC_ALPHA, 1-SRC_ALPHA) 上，alpha=1 的样点会整体覆盖
+      // Accumulation pass: additive blending. luma only sets blendFunc when operation is passed explicitly;
+      // otherwise it falls back to the WebGL default (SRC_ALPHA, 1-SRC_ALPHA), where alpha=1 splats overwrite everything
       parameters: {
         blend: true,
         blendColorOperation: 'add',
@@ -141,12 +141,12 @@ export class HeatmapLayer implements Layer {
     if (!device || !splat) return;
     const vp = viewport;
 
-    // 画布尺寸变化时重建离屏目标。
+    // Rebuild the offscreen target when the canvas size changes.
     if (!this.fbo || this.fbo.width !== vp.width || this.fbo.height !== vp.height) {
       this.rebuildTargets(device, vp.width, vp.height);
     }
 
-    // pass 1：密度累积（离屏）
+    // pass 1: density accumulation (offscreen)
     const accPass = device.beginRenderPass({ framebuffer: this.fbo, clearColor: [0, 0, 0, 0] });
     (splat as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
       ...projectionUniforms(vp),
@@ -156,7 +156,7 @@ export class HeatmapLayer implements Layer {
     splat.draw(accPass);
     accPass.end();
 
-    // pass 2：色带着色（主 pass）
+    // pass 2: color-ramp shading (main pass)
     const colorize = this.colorizeModel!;
     const globe = vp instanceof GlobeViewport ? vp : undefined;
     const [centerX, centerY] = globe?.centerPixel ?? [0, 0];
@@ -168,7 +168,7 @@ export class HeatmapLayer implements Layer {
     colorize.draw(renderPass);
   }
 
-  /** 热力为屏空间连续场，无要素可拾取。 */
+  /** The heatmap is a continuous screen-space field; no features to pick. */
   pick(): number | null {
     return null;
   }
@@ -187,7 +187,7 @@ export class HeatmapLayer implements Layer {
       topology: 'triangle-list',
       vertexCount: 3,
       bindings: { u_density: this.fbo.colorAttachments[0] },
-      // splat 累积用独立的加法混合，屏幕合成用标准 over 混合
+      // Splat accumulation uses separate additive blending; screen compositing uses standard over blending
       parameters: OVER_BLEND,
     }));
   }

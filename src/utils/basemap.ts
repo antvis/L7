@@ -5,7 +5,7 @@ import type { GoogleInstance } from '../basemap/google';
 import type { MapLibreInstance } from '../basemap/maplibre';
 import type { TencentInstance } from '../basemap/tencent';
 
-/** maplibre 形状的完整方法面（与 MapLibreInstance 声明一致，适配器全部消费项）。 */
+/** The full method surface of the maplibre shape (matches the MapLibreInstance declaration; everything the adapter consumes). */
 const MAPLIBRE_METHODS = [
   'getCenter',
   'getZoom',
@@ -16,7 +16,7 @@ const MAPLIBRE_METHODS = [
   'off',
 ] as const;
 
-/** 高德形状的完整方法面（旋转为 getRotation，事件为 mapmove 系）。 */
+/** The full method surface of the AMap shape (rotation via getRotation, events from the mapmove family). */
 const GAODE_METHODS = [
   'getCenter',
   'getZoom',
@@ -60,7 +60,7 @@ export function isGoogleInstance(value: unknown): value is GoogleInstance {
   ]);
 }
 
-/** 判断实例是否提供所需的相机与事件方法。 */
+/** Whether the instance provides the required camera and event methods. */
 export function isBasemapInstance(value: unknown): value is BasemapInstance {
   return isTencentInstance(value) || isMapLibreInstance(value) || isGaodeInstance(value)
     || isBaiduInstance(value) || isGoogleInstance(value);

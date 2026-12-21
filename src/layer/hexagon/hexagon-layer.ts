@@ -3,11 +3,11 @@ import { CellLayer, type CellOptions } from '../cell-layer';
 import { hexKey, hexCenter, hexCorners } from './hex';
 
 export interface HexagonOptions extends CellOptions {
-  /** 六边形外接圆半径（墨卡托投影米），默认 50000。 */
+  /** Hexagon circumradius (Mercator projected meters), defaults to 50000. */
   radius?: number;
 }
 
-/** 尖顶六边形聚合图层。 */
+/** Pointy-top hexagon aggregation layer. */
 export class HexagonLayer extends CellLayer {
   constructor(data: DataTable, options: HexagonOptions = {}) {
     const radius = options.radius ?? 50000;

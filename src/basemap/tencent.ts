@@ -25,7 +25,7 @@ export interface TencentInstance {
 }
 
 export class TencentCameraProvider implements CameraProvider {
-  /** 腾讯影像按 GCJ-02 绘制，坐标 API 与其同基准。 */
+  /** Tencent imagery is drawn in GCJ-02; the coordinate API shares the same datum. */
   readonly datum = 'gcj02' as const;
   private readonly listeners = new Set<(state: CameraState) => void>();
   private readonly events = ['drag', 'pan', 'rotate', 'pitch', 'zoom'];

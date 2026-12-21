@@ -2,10 +2,10 @@ import type { Viewport } from '../../engine';
 import type { Layer } from '../layer';
 import type { FeatureId } from '../../source';
 
-/** 屏幕坐标中的二维向量。 */
+/** 2D vector in screen coordinates. */
 export type ScreenPair = readonly [number, number];
 
-/** [left, top, right, bottom]，相对于符号锚点的 CSS 像素。 */
+/** [left, top, right, bottom] in CSS pixels relative to the symbol anchor. */
 export type SymbolBounds = [number, number, number, number];
 
 export interface CollisionSymbol {
@@ -27,7 +27,7 @@ export function transformedBounds(bounds: SymbolBounds, transform: Float32Array,
   return [cx - rx, cy - ry, cx + rx, cy + ry];
 }
 
-/** 保留手动换行，优先按词折行，过长的词按字形折行。 */
+/** Keeps manual line breaks; wraps by word first, breaking overlong words by glyph. */
 export function wrapText(text: string, maxWidth: number, advance: (character: string) => number): string[] {
   return text.split(/\r\n?|\n/).flatMap((paragraph) => {
     if (maxWidth === Infinity) return [paragraph];
@@ -65,7 +65,7 @@ export function wrapText(text: string, maxWidth: number, advance: (character: st
   });
 }
 
-/** 按优先顺序放置屏幕空间符号；仅返回当前视口内可见且互不相交的边界。 */
+/** Places screen-space symbols in priority order; returns only bounds that are visible in the current viewport and mutually non-overlapping. */
 export function placeSymbols(
   positions: Float32Array,
   bounds: readonly (SymbolBounds | undefined)[],
@@ -121,7 +121,7 @@ function symbolGrid(viewport: Viewport): (boxes: SymbolBounds[]) => boolean {
   };
 }
 
-/** 同名组共享碰撞空间。同一位置的同 ID 符号整体参与避让。 */
+/** Groups with the same name share collision space. Symbols with the same ID at the same location avoid collisions as a whole. */
 export function placeSymbolLayers(layers: readonly Layer[], viewport: Viewport): void {
   type Candidate = { priority: number; symbols: { layer: Layer; index: number; boxes: SymbolBounds[] }[] };
   const groups = new Map<string | Layer, Map<string, Candidate>>();

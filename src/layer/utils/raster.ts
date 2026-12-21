@@ -3,9 +3,9 @@ import { parseColor } from '../../utils/color';
 import type { CogImageData, CogRasterData } from './cog';
 
 export type RasterAnalysis = {
-  /** 灰度映射范围。归一化差值默认 [-1, 1]，其他运算默认 [0, 255]。 */
+  /** Grayscale mapping range. Defaults to [-1, 1] for normalized differences, [0, 255] otherwise. */
   domain?: [min: number, max: number];
-  /** 可选色带：至少两个 #rgb/#rrggbb 颜色，按 domain 均匀插值，替代默认灰度。 */
+  /** Optional color ramp: at least two #rgb/#rrggbb colors, evenly interpolated over the domain, replacing the default grayscale. */
   colorRamp?: string[];
 } & (
   | { operation: 'band'; bands: [number] }

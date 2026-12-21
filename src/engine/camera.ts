@@ -1,6 +1,6 @@
 /**
- * 相机状态：overlay 模型的唯一真相源。
- * 经纬度与底图同坐标基准：高德/腾讯=GCJ-02，百度=BD-09，其余=WGS-84。
+ * Camera state: the single source of truth for the overlay model.
+ * Longitude/latitude share the basemap's datum: AMap/Tencent=GCJ-02, Baidu=BD-09, others=WGS-84.
  */
 export interface CameraState {
   longitude: number;
@@ -8,32 +8,32 @@ export interface CameraState {
   zoom: number;
   bearing: number;
   pitch: number;
-  /** 内置地球球心相对画布中心的 CSS 像素偏移，向右、向下为正。 */
+  /** CSS-pixel offset of the built-in globe center relative to the canvas center, positive right/down. */
   globeOffset?: readonly [number, number];
 }
 
-/** 内置经纬度视图可切换的投影。 */
+/** Switchable projections for the built-in longitude/latitude view. */
 export type GeographicProjection = 'mercator' | 'globe';
 
-/** 相机飞行目标。zoom 使用目标投影的缩放级别。 */
+/** Camera flight target. zoom uses the target projection's zoom level. */
 export interface CameraFlightOptions extends Partial<CameraState> {
   projection?: GeographicProjection;
-  /** 毫秒，默认 1800。设置为 0 可立即到达。 */
+  /** Milliseconds, defaults to 1800. Set to 0 to arrive immediately. */
   duration?: number;
 }
 
-/** 视口：地图坐标与屏幕像素的双向投影。width/height 为物理像素。 */
+/** Viewport: bidirectional projection between map coordinates and screen pixels. width/height are physical pixels. */
 export interface Viewport {
   readonly width: number;
   readonly height: number;
-  /** 物理像素 / CSS 像素 */
+  /** Physical pixels / CSS pixels */
   readonly dpr: number;
   readonly projection?: 'cartesian' | 'globe';
-  /** 本地平面坐标中一个世界单位对应的米数。 */
+  /** Meters per world unit in local planar coordinates. */
   readonly metersPerUnit?: number;
   project(coordinates: [number, number], elevation?: number): [number, number];
   unproject(pixel: [number, number]): [number, number];
-  /** 球面裁剪深度，大于 1 表示位于背面。 */
+  /** Spherical clip depth; greater than 1 means behind the globe. */
   projectDepth?(coordinates: [number, number], elevation?: number): number;
 }
 

@@ -1,6 +1,6 @@
 import { assert } from './assert';
 
-/** 解析 CSS 颜色（#rgb / #rrggbb / #rrggbbaa）为 RGBA 0-1 元组。 */
+/** Parses CSS colors (#rgb / #rrggbb / #rrggbbaa) into an RGBA 0-1 tuple. */
 export function parseColor(
   color: string | [number, number, number, number],
 ): [number, number, number, number] {

@@ -2,11 +2,11 @@ import type { DataTable } from '../../source';
 import { CellLayer, type CellOptions } from '../cell-layer';
 
 export interface GridOptions extends CellOptions {
-  /** 网格边长（墨卡托米），默认 50000 */
+  /** Grid cell edge length (Mercator meters), defaults to 50000 */
   cellSizeMeters?: number;
 }
 
-/** 方格聚合图层。 */
+/** Grid aggregation layer. */
 export class GridLayer extends CellLayer {
   constructor(data: DataTable, options: GridOptions = {}) {
     const size = options.cellSizeMeters ?? 50000;

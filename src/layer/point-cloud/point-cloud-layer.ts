@@ -50,15 +50,15 @@ void main(void) {
 `;
 
 export interface PointCloudOptions extends PickableLayerOptions {
-  /** 内存点云，或 PLY / LAS / LAZ URL。 */
+  /** In-memory point cloud, or a PLY / LAS / LAZ URL. */
   data: PointCloudData | string;
-  /** 点云锚点 [longitude, latitude, altitudeMeters?]。 */
+  /** Point cloud anchor [longitude, latitude, altitudeMeters?]. */
   coordinates: [number, number] | [number, number, number];
-  /** 点半径（CSS px），默认 1。 */
+  /** Point radius (CSS px), defaults to 1. */
   radius?: number;
-  /** 未提供逐点颜色时使用的颜色。 */
+  /** Color used when no per-point colors are provided. */
   fill?: ColorValue;
-  /** 固定空间分块并按视距降低绘制点数，默认 false。 */
+  /** Chunks space on fixed boundaries and reduces drawn points with view distance, defaults to false. */
   lod?: boolean;
 }
 
@@ -70,7 +70,7 @@ interface DrawableChunk {
   drawnCount: number;
 }
 
-/** 点云图层：默认单 buffer，启用 LOD 时按固定空间块绘制。 */
+/** Point cloud layer: single buffer by default; draws by fixed spatial chunks when LOD is enabled. */
 export class PointCloudLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;

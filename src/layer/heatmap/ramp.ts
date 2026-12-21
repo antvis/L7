@@ -2,7 +2,7 @@ import { parseColor } from '../../utils/color';
 import { assert } from '../../utils/assert';
 import type { ColorValue } from '../utils';
 
-// deck.gl 默认色带风格：低端透明渐入，热力柔和融进底图
+// deck.gl default ramp style: transparent fade-in at the low end so heat blends softly into the basemap
 export const DEFAULT_RAMP: ColorValue[] = [
   '#0000ff00',
   '#0000ff',
@@ -12,7 +12,7 @@ export const DEFAULT_RAMP: ColorValue[] = [
   '#ff0000',
 ];
 
-/** 色带烘进着色器（构造期固定，避免 uniform 数组上传语义）。 */
+/** Bakes the color ramp into the shader (fixed at construction, avoiding uniform-array upload semantics). */
 export function buildColorizeFragment(ramp: ColorValue[]): string {
   assert(
     Array.isArray(ramp) && ramp.length >= 2,

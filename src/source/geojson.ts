@@ -7,7 +7,7 @@ export type Position = [number, number];
 export type SpatialPosition = Position | [number, number, number];
 export type LinePosition = SpatialPosition;
 
-/** GeoJSON 几何（L7 当前支持的子集）。 */
+/** GeoJSON geometry (the subset L7 currently supports). */
 export type Geometry =
   | { type: 'Point'; coordinates: SpatialPosition }
   | { type: 'MultiPoint'; coordinates: SpatialPosition[] }
@@ -28,8 +28,8 @@ export type FeatureCollection = {
   features: Feature[];
 };
 
-// GeoArrow 结构：Point = FS2；LineString = List<FS2>；
-// MultiLineString / Polygon 同构 List<List<FS2>>；MultiPolygon = List<List<List<FS2>>>
+// GeoArrow layout: Point = FS2; LineString = List<FS2>;
+// MultiLineString / Polygon share List<List<FS2>>; MultiPolygon = List<List<List<FS2>>>
 const XY = new FixedSizeList(2, new Field('xy', new Float64()));
 const PATH = new List(new Field('coords', XY));
 const XYZ = new FixedSizeList(3, new Field('xyz', new Float64()));
@@ -54,7 +54,7 @@ function arrowTypeFor(type: Geometry['type']) {
   }
 }
 
-/** GeoJSON FeatureCollection → GeoArrow 列存（geometry + properties）。 */
+/** GeoJSON FeatureCollection → GeoArrow columnar storage (geometry + properties). */
 export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
   assert(
     geojson?.type === 'FeatureCollection' && Array.isArray(geojson.features),
@@ -95,7 +95,7 @@ export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
   }
   const geometry = vectorFromArray(coordinates, geometryType);
   const arrow = tableFromArrays({
-    // 运行时接受 Vector 列，类型签名未覆盖（tableFromArrays 只声明了数组）
+    // The runtime accepts Vector columns even though the type signature does not cover them (tableFromArrays only declares arrays)
     geometry: geometry as unknown as readonly unknown[],
     properties: features.map((f) => f.properties ?? {}),
   });

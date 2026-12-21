@@ -63,22 +63,22 @@ void main(void) {
 `;
 
 export interface PolygonOptions extends FeatureStyleOptions {
-  /** 十六进制颜色或 RGBA 0-1 元组；支持按要素映射 */
+  /** Hex color or RGBA 0-1 tuple; per-feature mapping supported */
   fill?: AccessorValue<ColorValue>;
-  /** 平面轮廓宽度，单位为 CSS 像素。 */
+  /** Planar outline width in CSS pixels. */
   strokeWidth?: AccessorValue<number>;
   stroke?: AccessorValue<ColorValue>;
-  /** 重复填充图案的图片 URL。 */
+  /** Image URL of the repeating fill pattern. */
   fillPatternUrl?: string;
-  /** 图案的 CSS 像素宽高。默认使用图片本身的尺寸。 */
+  /** Pattern size in CSS pixels. Defaults to the image's own dimensions. */
   fillPatternSize?: ScreenPair;
-  /** 挤出顶面高程（米），默认 0；底面固定在 Z=0。 */
+  /** Extruded top elevation (meters), defaults to 0; the base stays at Z=0. */
   elevation?: AccessorValue<number>;
-  /** 是否生成顶面与侧墙；默认在配置 elevation 时开启。 */
+  /** Whether to generate the top face and side walls; enabled by default when elevation is set. */
   extruded?: boolean;
 }
 
-/** 面图层：Polygon / MultiPolygon → earcut 三角剖分填充（deck.gl SolidPolygonLayer 同款方案）。 */
+/** Polygon layer: Polygon / MultiPolygon → earcut triangulated fill (same approach as deck.gl SolidPolygonLayer). */
 export class PolygonLayer implements Layer {
   readonly id: string;
   readonly data: DataTable;
@@ -86,7 +86,7 @@ export class PolygonLayer implements Layer {
   readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
-  /** 逐要素多边形（经纬度），CPU 拾取复用 */
+  /** Per-feature polygons (longitude/latitude), reused by CPU picking */
   private readonly polygons: Point[][][][];
   private readonly styles: FeatureStyles;
   private readonly elevations: Float32Array;
@@ -207,7 +207,7 @@ export class PolygonLayer implements Layer {
     this.outline?.draw(renderPass, viewport);
   }
 
-  /** 屏幕空间偶奇规则：所有环统一计数，洞自动抵消。 */
+  /** Screen-space even-odd rule: all rings count together, holes cancel out automatically. */
   pick(pixel: [number, number], viewport: Viewport): number | null {
     const hit = this.pickDepth(pixel, viewport);
     if (hit !== undefined) return hit?.featureIndex ?? null;

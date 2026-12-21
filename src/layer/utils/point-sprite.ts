@@ -1,7 +1,7 @@
 import { PROJECT_GLSL } from './shader';
 import { GLOW_FRAGMENT_GLSL } from './glow';
 
-/** 点精灵顶点着色器：gl.POINTS，逐要素尺寸/颜色（point / cluster 共用）。 */
+/** Point-sprite vertex shader: gl.POINTS with per-feature size/color (shared by point / cluster). */
 export const SPRITE_VERTEX = `#version 300 es
 in vec2 a_pos;
 in float a_size;
@@ -43,7 +43,7 @@ void main(void) {
   if (core_diameter > 0.0) diameter += 2.0 * a_glow_radius;
 #endif
 #ifdef POINT_STROKE
-  // 描边以边界为中心线（半内半外，同 SVG/canvas），精灵直径外扩 strokeWidth 容纳外侧一半
+  // The stroke is centered on the boundary (half inside, half outside, like SVG/canvas); the sprite diameter grows by strokeWidth to fit the outer half
   diameter += a_stroke_width;
 #endif
 #ifdef POINT_GLOW
@@ -67,7 +67,7 @@ void main(void) {
 }
 `;
 
-/** 点精灵片元着色器：圆形裁剪。 */
+/** Point-sprite fragment shader: circular clipping. */
 export const SPRITE_FRAGMENT = `#version 300 es
 precision highp float;
 in vec4 v_color;
@@ -96,7 +96,7 @@ void main(void) {
 #ifdef POINT_STROKE
   if (radius > v_inner_radius) {
 #ifdef POINT_GLOW
-    // 描边外侧一半压在辉光区上，描边优先；再往外继续画辉光
+    // The outer half of the stroke overlays the glow area, stroke wins; the glow continues further out
     if (radius > v_stroke_outer) {
       fragColor = shadeGlow(v_color, 2.0 * v_core_radius, 2.0 * radius);
       return;

@@ -9,7 +9,7 @@ import { PROJECT_GLSL, projectionUniforms } from './shader';
 
 export type QuadCoordinates = [Point, Point, Point, Point];
 
-/** deck.gl BitmapLayer 风格 bounds：轴对齐盒或具名四角。 */
+/** deck.gl BitmapLayer-style bounds: an axis-aligned box or named corners. */
 export type BitmapBounds =
   | [west: number, south: number, east: number, north: number]
   | {
@@ -50,9 +50,9 @@ export function boundsToCoordinates(bounds: BitmapBounds): QuadCoordinates {
 }
 
 /**
- * 四角坐标（左上、右上、右下、左下，deck.gl BitmapLayer 约定）
- * → 两个三角形的顶点与 UV。WebGL 纹理上传后图片首行对应 v=0，
- * 故左上角取 (0,0)，图像正立。
+ * Corner coordinates (top-left, top-right, bottom-right, bottom-left, deck.gl BitmapLayer convention)
+ * → vertices and UVs of two triangles. After WebGL texture upload the first image row maps to v=0,
+ * so the top-left corner takes (0,0) and the image stands upright.
  */
 export function buildImageQuad(
   coordinates: QuadCoordinates,
@@ -82,7 +82,7 @@ export function buildImageQuad(
   return { positions, uvs };
 }
 
-/** 四角地理钉定的纹理 quad 着色器。 */
+/** Shader for a texture quad georeferenced by its four corners. */
 const QUAD_VERTEX_BODY = `
 in vec2 a_pos;
 in vec2 a_uv;
@@ -96,7 +96,7 @@ void main(void) {
 
 const QUAD_VERTEX = `#version 300 es${QUAD_VERTEX_BODY}`;
 
-// 瓦片列已确定世界副本，四角保持连续经度。
+// The tile column has fixed its world copy, so corners keep continuous longitudes.
 export const RASTER_TILE_VERTEX = `#version 300 es
 #define PROJECT_UNWRAPPED${QUAD_VERTEX_BODY}`;
 
@@ -144,7 +144,7 @@ void main(void) {
 
 type QuadImage = HTMLImageElement | ImageBitmap | { width: number; height: number; pixels: Uint8Array };
 
-/** Bitmap、COG 和栅格瓦片共用同一套纹理网格。 */
+/** Bitmap, COG and raster tiles share the same textured-mesh setup. */
 export function createImageQuadModel(
   device: Device,
   resources: ResourceTracker,

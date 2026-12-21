@@ -1,9 +1,9 @@
 import type { Viewport } from '../../engine';
 
 /**
- * CPU 拾取：返回距离 pixel 最近或绘制在最上方的要素索引。
- * radius 传数值为统一半径，传 Float32Array 为逐要素直径（均为 CSS 像素）。
- * v0 O(n)，GPU 拾取留待迭代。
+ * CPU picking: returns the feature index nearest to pixel or drawn on top.
+ * radius takes a number for a uniform radius, or a Float32Array of per-feature diameters (both in CSS pixels).
+ * v0 is O(n); GPU picking is left for a later iteration.
  */
 export function pickPoint(
   positions: Float32Array,

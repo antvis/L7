@@ -2,7 +2,7 @@ interface Destroyable {
   destroy(): void;
 }
 
-/** 记录图层创建的 GPU 资源，并按创建顺序的逆序释放。 */
+/** Tracks GPU resources created by a layer and releases them in reverse creation order. */
 export class ResourceTracker {
   private readonly resources: Destroyable[] = [];
 
