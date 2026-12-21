@@ -1,21 +1,20 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from deck.gl Trips data: https://github.com/visgl/deck.gl-data/tree/master/examples/trips
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [-74.006, 40.711],
-      zoom: 13.0,
+      zoom: 14,
+      viewMode: '3D',
       pitch: 50,
-      bearing: -30,
-      renderWorldCopies: false,
-      minZoom: 6,
+      rotation: -30,
       maxPitch: 50,
-      style: 'https://tiles.openfreemap.org/styles/dark',
+      zooms: [7, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 

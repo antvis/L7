@@ -1,17 +1,15 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [-93, 40],
-      zoom: 3.3,
-      renderWorldCopies: false,
-      minZoom: 1.8,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/dark',
+      zoom: 4.3,
+      viewMode: '2D',
+      zooms: [2.8, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 

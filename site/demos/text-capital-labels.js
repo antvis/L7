@@ -1,5 +1,4 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // GeoNames city locations with names, population counts, and capital flags.
 const data = await fetch('https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
@@ -7,14 +6,13 @@ const data = await fetch('https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAA
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [14, 48],
-      zoom: 3.05,
-      renderWorldCopies: false,
-      minZoom: 2,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/fiord',
+      zoom: 4.05,
+      viewMode: '2D',
+      zooms: [3, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 

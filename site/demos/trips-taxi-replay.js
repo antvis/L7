@@ -1,39 +1,17 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from deck.gl TripsLayer: https://deck.gl/docs/api-reference/geo-layers/trips-layer
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
-      center: [-73.984, 40.734],
-      zoom: 12.05,
-      bearing: -23,
-      pitch: 33,
-      minZoom: 6,
-      maxPitch: 55,
-      renderWorldCopies: false,
-      style: {
-        version: 8,
-        sources: {
-          streets: {
-            type: 'raster',
-            // Esri World Dark Gray Base raster tiles.
-            tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'],
-            tileSize: 256,
-            maxzoom: 20,
-            attribution: 'Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, and the GIS user community',
-          },
-        },
-        layers: [{
-          id: 'streets',
-          type: 'raster',
-          source: 'streets',
-          paint: { 'raster-brightness-max': 0.60 },
-        }],
-      },
+    new window.AMap.Map(container, {
+      center: [-73.98, 40.73],
+      zoom: 12.4,
+      viewMode: '2D',
+      zooms: [6, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 

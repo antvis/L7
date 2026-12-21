@@ -1,19 +1,17 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from Leaflet Layer groups: https://leafletjs.com/examples/layers-control/
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [-88, 45],
-      zoom: 4,
-      renderWorldCopies: false,
-      minZoom: 2.5,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/positron',
+      zoom: 5,
+      viewMode: '2D',
+      zooms: [3.5, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/whitesmoke',
     }),
 });
 

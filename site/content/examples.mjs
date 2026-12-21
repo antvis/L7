@@ -274,6 +274,7 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-nyc-taxi-glow', category: 'scene', size: [800, 500], background: '#0a1020',
+    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: {
       sources: [

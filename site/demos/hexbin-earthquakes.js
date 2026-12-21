@@ -1,19 +1,17 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from deck.gl HexagonLayer: https://deck.gl/docs/api-reference/aggregation-layers/hexagon-layer
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [-151, 62],
-      zoom: 3.75,
-      renderWorldCopies: false,
-      minZoom: 3,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/fiord',
+      zoom: 4.75,
+      viewMode: '2D',
+      zooms: [4, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 
