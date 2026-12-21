@@ -5,11 +5,11 @@ export interface PopupConfig {
   id: string;
   type: 'popup';
   coordinates: [number, number];
-  /** 字符串作为文本显示；需要自定义内容时可传入 DOM 元素。 */
+  /** A string is rendered as text; pass a DOM element for custom content. */
   content: string | HTMLElement;
   visible?: boolean;
   closeButton?: boolean;
-  /** 弹窗是否响应指针事件，默认 true。 */
+  /** Whether the popup responds to pointer events, defaults to true. */
   interactive?: boolean;
   offsetX?: number;
   offsetY?: number;
@@ -28,7 +28,7 @@ export class Popup extends BaseComponent<PopupConfig> {
     this.content.className = 'l7-popup-content';
     this.close.className = 'l7-popup-close';
     this.close.type = 'button';
-    this.close.setAttribute('aria-label', '关闭弹窗');
+    this.close.setAttribute('aria-label', 'Close popup');
     this.close.textContent = '×';
     this.close.addEventListener('click', () => this.update({ visible: false }), { signal: this.events.signal });
     this.host.append(this.content, this.close);
