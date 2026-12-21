@@ -229,11 +229,11 @@ const json = JSON.stringify(spec);
 
 ### `addComponent`
 
-`map.addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale>`
+`map.addComponent(config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Marker | Popup | Scale>`
 
-等待地图初始化，返回 `Promise<Control | Popup | Scale>`，具体返回类型由配置的 `type` 决定。相同 ID 重复添加时 Promise 拒绝。
+等待地图初始化后返回新组件。相同 ID 重复添加时 Promise 拒绝。
 
-`type` 支持 `control`、`popup` 和 `scale`。
+`type` 支持 `control`、`marker`、`popup` 和 `scale`。
 
 ```typescript
 const control = await map.addComponent({ id: 'navigation', type: 'control' });
@@ -241,7 +241,7 @@ const control = await map.addComponent({ id: 'navigation', type: 'control' });
 
 ### `getComponent`
 
-`map.getComponent(id: string): Control | Popup | Scale | undefined`
+`map.getComponent(id: string): Control | Marker | Popup | Scale | undefined`
 
 按 ID 查找当前实例。未添加或已移除时返回 `undefined`。用 `options` 读取配置。
 
@@ -251,7 +251,7 @@ console.log(map.getComponent('navigation')?.options);
 
 ### `updateComponent`
 
-`map.updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Popup | Scale>`
+`map.updateComponent(id: string, patch: ControlUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Marker | Popup | Scale>`
 
 浅合并补丁并返回同一实例的 Promise。各更新类型允许修改原配置中除 `id` 和 `type` 外的字段。按目标组件类型传入补丁。ID 不存在时 Promise 拒绝。
 

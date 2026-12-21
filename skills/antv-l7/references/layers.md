@@ -85,11 +85,11 @@ const imageryRecipes = {
   terrain: { id: 'terrain', type: 'terrain', data: demUrl },
   'terrain-tile': { id: 'terrain-tiles', type: 'terrain-tile', data: terrariumTemplate },
   model: { id: 'model', type: 'model', data: modelUrl, coordinates: anchor },
-  'point-cloud': { id: 'cloud', type: 'point-cloud', data: cloudUrl, coordinates: anchor },
+  'point-cloud': { id: 'cloud', type: 'point-cloud', data: cloudUrl, coordinates: anchor, radius: 2 },
 } satisfies Record<string, LayerConfig>;
 ```
 
-Frame image and tile coverage. Add pitch to show relief or columns; column radius and elevation use meters. For a point-cloud file the anchor places its XY bounds center and minimum Z; decoded in-memory points are not recentered. Use the return value of `addLayer` for COG `queryPixel` or terrain tile methods such as `queryElevation`.
+Frame image and tile coverage. Add pitch to show relief or columns; column radius and elevation use meters. Point-cloud radius is in CSS pixels. For a point-cloud file the anchor places its XY bounds center and minimum Z; decoded in-memory points are not recentered. Use the return value of `addLayer` for COG `queryPixel` or terrain tile methods such as `queryElevation`.
 
 ## Data-driven styling
 

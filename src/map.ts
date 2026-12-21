@@ -10,12 +10,15 @@ import {
 import {
   type ControlConfig,
   type ControlUpdate,
+  type MarkerConfig,
+  type MarkerUpdate,
   type PopupConfig,
   type PopupUpdate,
   type ScaleConfig,
   type ScaleUpdate,
 } from './component';
 import { Control } from './component/control';
+import { Marker } from './component/marker';
 import { Popup } from './component/popup';
 import { Scale } from './component/scale';
 import { createControlOverlay } from './component/utils';
@@ -104,7 +107,7 @@ export class Map {
   private readonly mapInput: MapInput | undefined;
   private readonly scheduler: FrameScheduler;
   private readonly layerManager: LayerManager;
-  private readonly components = new globalThis.Map<string, Control | Popup | Scale>();
+  private readonly components = new globalThis.Map<string, Control | Marker | Popup | Scale>();
   private readonly tooltipCallback?: MapOptions['tooltip'];
   private tooltip?: Popup;
   private controlOverlay?: HTMLElement;
@@ -211,27 +214,29 @@ export class Map {
     return Boolean(this.provider?.setCameraState);
   }
 
-  async addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale> {
+  async addComponent(config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Marker | Popup | Scale> {
     await this.readyPromise;
     assert(!this.destroyed, 'Cannot add a component to a destroyed map');
     const { type } = config;
-    assert(type === 'control' || type === 'popup' || type === 'scale', `Unsupported component type: ${type}`);
+    assert(type === 'control' || type === 'marker' || type === 'popup' || type === 'scale', `Unsupported component type: ${type}`);
     assert(!this.components.has(config.id), `Duplicate component.id: ${config.id}`);
     this.controlOverlay ??= createControlOverlay(this.container);
     const component = config.type === 'control'
       ? new Control(this, this.controlOverlay, config, this.initialCamera)
       : config.type === 'popup'
         ? new Popup(this, this.controlOverlay, config)
-        : new Scale(this.controlOverlay, config, this.viewport!);
+        : config.type === 'marker'
+          ? new Marker(this, this.controlOverlay, config)
+          : new Scale(this.controlOverlay, config, this.viewport!);
     this.components.set(component.id, component);
     return component;
   }
 
-  getComponent(id: string): Control | Popup | Scale | undefined {
+  getComponent(id: string): Control | Marker | Popup | Scale | undefined {
     return this.components.get(id);
   }
 
-  async updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Popup | Scale> {
+  async updateComponent(id: string, patch: ControlUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Marker | Popup | Scale> {
     await this.readyPromise;
     const component = this.components.get(id);
     assert(component, `Component not found: ${id}`);

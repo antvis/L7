@@ -8,6 +8,7 @@ Components are DOM elements above the map. Use them for controls and information
 | --- | --- | --- |
 | [`control`](/documentation/components/configuration/#control) | Zoom, reset, or custom buttons | Put common actions directly on the map |
 | [`popup`](/documentation/components/configuration/#popup) | Text or DOM content anchored at a map coordinate | Show landmark information or details about a selected feature |
+| [`marker`](/documentation/components/configuration/#marker) | A pin or custom DOM anchored at a map coordinate | Show or drag a few key locations; use a point or icon layer for many features |
 | [`scale`](/documentation/components/configuration/#scale) | The ground distance represented on screen | Help readers estimate distances |
 
 ## Work with components

@@ -14,6 +14,7 @@ L7 3.0 uses `Map` to manage the camera, layers, and components. Start by migrati
 | `layer.on('click', handler)` | Use `onClick` and `onHover` for [picking](/documentation/advanced/picking/). |
 | Basemap adapter classes | Pass the SDK instance or a factory as shown in [basemap providers](/documentation/basemaps/). |
 | `scene.addPopup(...)`, `scene.addControl(...)` | Use `map.addComponent`. See [map components](/documentation/components/). |
+| `scene.addMarker(...)`, `marker.setLnglat(...)` | Add a `type: 'marker'` component and update `coordinates` with `map.updateComponent`. See [Marker configuration](/documentation/components/configuration/#marker). |
 
 Here is the minimal 3.0 version of creating a map and adding points. `points` is a nonempty GeoJSON point collection.
 

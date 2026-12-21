@@ -29,7 +29,7 @@ export function createCase(): VisualCase {
         coordinates: [0, 0, 15],
         data: { positions },
         fill: '#316687',
-        pointDiameter: 5,
+        radius: 2.5,
         lod: true,
       } satisfies FullLayerConfig<'point-cloud'>,
     ],
