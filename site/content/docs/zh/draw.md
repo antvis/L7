@@ -141,7 +141,7 @@ await map.updateComponent('editor', {
 });
 ```
 
-长度单位为米，面积单位为平方米。内置约束同时作用于创建和编辑，并在自定义 `validate` 之前执行。校验失败时不会提交编辑，并触发包含原因的 `error` 事件。
+长度单位为米，面积单位为平方米。内置约束同时作用于创建、绘制节点和编辑，并在自定义 `validate` 之前执行。校验失败时不会提交编辑，并触发包含原因的 `error` 事件。
 
 - `allowSelfIntersection: false` 检查整个 Feature 的跨 part/ring 交叉。
 - `containWithin` 允许边界接触，但不允许进入孔或穿越外边界。

@@ -68,7 +68,7 @@ The second `validate` argument is a `DrawValidationContext`:
 | `mode` | `DrawGeometryMode` | Current drawing mode |
 | `phase` | `DrawValidationPhase` | Validation phase: `'provisional' \| 'commit' \| 'finish'` |
 
-`provisional` fires while a drag preview moves, `commit` when a vertex insertion, deletion, or move is committed, and `finish` when a feature is finished.
+`provisional` fires for drag previews and real-time validation of drawn vertices, `commit` when a vertex insertion, deletion, or move is committed, and `finish` when a feature is finished.
 
 ```typescript
 draw.setMode('polygon', {
@@ -112,7 +112,7 @@ All switches default to `true`. Setting `editable: false` disables the entire ed
 | `containWithin` | `Feature` | Requires coordinates and segments to stay inside a Polygon/MultiPolygon and outside its holes |
 | `preventIntersectionWith` | `FeatureCollection \| Feature[]` | Rejects intersections, including touching and full containment |
 
-Built-in constraints run before custom `validate` during provisional previews, edit commits, and final creation. Failures emit `error` with a reason. If any feature fails validation during a batch move, the entire batch rolls back.
+Built-in constraints run before custom `validate` during provisional previews, drawn vertices, edit commits, and final creation. Failures emit `error` with a reason and the vertex is not added. If any feature fails validation during a batch move, the entire batch rolls back.
 
 ### DrawSnappingOptions
 

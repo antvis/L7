@@ -68,7 +68,7 @@ const draw = await map.addComponent({ id: 'editor', type: 'draw' });
 | `mode` | `DrawGeometryMode` | 当前绘制模式 |
 | `phase` | `DrawValidationPhase` | 校验阶段：`'provisional' \| 'commit' \| 'finish'` |
 
-`provisional` 在拖拽移动的预览过程中触发，`commit` 在节点插点、删点或移动提交时触发，`finish` 在完成绘制时触发。
+`provisional` 在拖拽预览和绘制节点实时校验中触发，`commit` 在节点插点、删点或移动提交时触发，`finish` 在完成绘制时触发。
 
 ```typescript
 draw.setMode('polygon', {
@@ -112,7 +112,7 @@ draw.setMode('polygon', {
 | `containWithin` | `Feature` | 要求坐标和线段位于指定 Polygon/MultiPolygon 内，且不进入孔 |
 | `preventIntersectionWith` | `FeatureCollection \| Feature[]` | 禁止与指定图形相交，包含边界接触和完全包含 |
 
-内置约束先于自定义 `validate` 执行，并应用于创建预览、编辑提交和最终完成阶段；失败时触发包含原因的 `error`。批量移动中任一图形校验失败，整批移动都会回滚。
+内置约束先于自定义 `validate` 执行，并应用于创建预览、绘制节点、编辑提交和最终完成阶段；失败时触发包含原因的 `error`，该节点不会被添加。批量移动中任一图形校验失败，整批移动都会回滚。
 
 ### DrawSnappingOptions
 

@@ -141,7 +141,7 @@ await map.updateComponent('editor', {
 });
 ```
 
-Lengths use meters and areas use square meters. Built-in constraints apply to creation and editing before custom `validate`. Invalid edits are not committed and emit `error` with a reason.
+Lengths use meters and areas use square meters. Built-in constraints apply to creation, drawn vertices, and editing before custom `validate`. Invalid edits are not committed and emit `error` with a reason.
 
 - `allowSelfIntersection: false` checks intersections across the whole Feature, including parts and rings.
 - `containWithin` permits boundary contact but rejects holes and exterior crossings.

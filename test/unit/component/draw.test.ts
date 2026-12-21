@@ -324,17 +324,19 @@ describe.sequential('Draw', () => {
       };
 
       await click([12, 5]);
-      await click([8, 5]);
-      await click([8, 5], 2);
       expect(await draw.evaluate((draw) => draw.getAll().features.length)).toBe(0);
+      expect(await draw.evaluate((draw) => draw.getModeState())).toBe('ready');
       expect(await map.evaluate((map) => map.getContainer().dataset.fenceError)).toContain('范围');
-      await draw.evaluate((draw) => draw.abortDrawing());
-      await map.evaluate((map) => { delete map.getContainer().dataset.fenceError; });
 
-      await click([1, 5]);
-      await click([5, 5], 2);
+      await click([8, 5]);
+      expect(await draw.evaluate((draw) => draw.getModeState())).toBe('drawing');
+      await click([12, 5]);
+      expect(await draw.evaluate((draw) => draw.getModeState())).toBe('drawing');
+      expect(await map.evaluate((map) => map.getContainer().dataset.fenceError)).toContain('范围');
+
+      await click([6, 5]);
+      await click([6, 5], 2);
       await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(1);
-      expect(await map.evaluate((map) => map.getContainer().dataset.fenceError)).toBeUndefined();
       await map.evaluate((map) => map.destroy());
     } finally {
       await probe.close();

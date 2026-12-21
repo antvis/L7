@@ -160,6 +160,7 @@ export class Draw extends BaseComponent<DrawConfig> {
   private selectedId?: FeatureId;
   private readonly selectedIds = new Set<FeatureId>();
   private draft?: Draft;
+  private lastPointAt?: { position: Position; time: number };
   private activeDrag?: ActiveDrag;
   private boxSelect?: BoxSelect;
   private pointerDraft?: PointerDraft;
@@ -628,6 +629,16 @@ export class Draw extends BaseComponent<DrawConfig> {
   private minPoints(mode: DrawGeometryMode): number {
     const defaults = mode === 'line' ? 2 : mode === 'polygon' ? 3 : mode === 'point' ? 1 : 2;
     return this.modeOptions(mode).minPoints ?? defaults;
+  }
+
+  private validateDraftNode(mode: DrawGeometryMode, coordinates: Position[]): boolean {
+    // 草稿未成形时按单点校验，长度/面积类约束自然跳过，围栏与禁交立即生效。
+    let candidate: Feature;
+    if (coordinates.length >= this.minPoints(mode)) candidate = createFeature(mode, coordinates);
+    else {
+      candidate = { type: 'Feature', geometry: { type: 'Point', coordinates: [...coordinates[coordinates.length - 1]] }, properties: {} };
+    }
+    return this.validate(candidate, 'provisional', mode);
   }
 
   private canCreate(): boolean {
@@ -1306,8 +1317,6 @@ export class Draw extends BaseComponent<DrawConfig> {
     }
     if (this.isGeometryMode(this.mode)) {
       this.stop(event);
-      // 仅过滤"可完成草稿"的多击余波；草稿不足时放行，让双击首击继续贡献节点。
-      if (event.detail > 1 && (!this.draft || this.draftCoordinates(this.draft).length >= this.minPoints(this.mode))) return;
       const position = this.snappedPosition(this.coordinates(event), this.pixel(event));
       if (!position || !this.canCreate()) {
         if (!this.canCreate()) this.reportError(new Error('[l7] 已达到最大绘制数量'));
@@ -1316,6 +1325,10 @@ export class Draw extends BaseComponent<DrawConfig> {
       const interaction = this.modeOptions(this.mode).interaction ?? 'click-move';
       if (interaction === 'click-drag') return;
       if (this.mode === 'point') {
+        // 双击尾击与连续快速点击同一位置时去重，避免堆叠重复点。
+        const last = this.lastPointAt;
+        if (last && samePosition(last.position, position) && event.timeStamp - last.time < 500) return;
+        this.lastPointAt = { position: [...position] as Position, time: event.timeStamp };
         this.draft = { mode: 'point', coordinates: [position] };
         this.emit('drawstart');
         this.finishDrawing();
@@ -1334,6 +1347,7 @@ export class Draw extends BaseComponent<DrawConfig> {
           return;
         }
       }
+      if (!this.validateDraftNode(this.mode, this.draft ? [...this.draft.coordinates, position] : [position])) return;
       this.startDraft(this.mode, position);
       if ((this.mode === 'rectangle' || this.mode === 'circle') && this.draft!.coordinates.length === 2) {
         this.finishDrawing();
