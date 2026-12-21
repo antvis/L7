@@ -1,6 +1,6 @@
 import { lngLatToWorld, MAX_LATITUDE } from '@math.gl/geospatial/web-mercator';
 import { WebMercatorViewport, type Viewport } from '../../engine';
-import { triangulate } from '../polygon/triangulate';
+import { forEachTriangle } from '../polygon/triangulate';
 import { globeLongitudeDelta } from './geodesic';
 import type { Point } from './geometry';
 import { meshPickPoint, meshVertexClip } from './mesh-pick';
@@ -111,13 +111,16 @@ export function buildPolygonMesh(
         featureIndexes.push(featureIndex);
         shades.push(shade);
       };
-      for (const triangle of triangulate(rings, project)) {
+      const writeTop = (point: Point): void => write(point, elevation, 1);
+      forEachTriangle(rings, (a, b, c) => {
         if (globe) {
-          subdivideGlobeTriangle(triangle[0], triangle[1], triangle[2], (point) => write(point, elevation, 1));
+          subdivideGlobeTriangle(a, b, c, writeTop);
         } else {
-          for (const point of triangle) write(point, elevation, 1);
+          writeTop(a);
+          writeTop(b);
+          writeTop(c);
         }
-      }
+      }, project);
       if (!extruded || elevation === 0) continue;
       for (const ring of rings) {
         if (ring.length < 2) continue;

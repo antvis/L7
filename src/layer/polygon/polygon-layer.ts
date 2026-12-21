@@ -1,7 +1,7 @@
 import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass, Texture } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
-import { tableFromGeoJSON, type DataTable, type FeatureId } from '../../source';
+import type { DataTable, FeatureId } from '../../source';
 import type { FeatureHighlight, FeatureState, FeatureStyleOptions, Layer, LayerContext, MeshPick, PickInfo } from '../layer';
 import {
   buildPolygonMesh,
@@ -121,18 +121,12 @@ export class PolygonLayer implements Layer {
     if (!this.extruded && options.strokeWidth !== undefined) {
       const widths = resolveFloats(data, options.strokeWidth);
       const colors = resolveAccessor(data, options.stroke ?? '#000000');
-      const outlineData = tableFromGeoJSON({
-        type: 'FeatureCollection',
-        features: this.polygons.map((polygon, index) => ({
-          id: this.styles.idAt(index),
-          geometry: { type: 'MultiLineString', coordinates: polygon.flat() },
-        })),
-      });
+      const outlineData = { ...data, featureIds: this.polygons.map((_, index) => this.styles.idAt(index)) };
       this.outline = new LineLayer(outlineData, {
         id: this.id + '-outline', opacity,
         strokeWidth: (_, index) => widths[index],
         stroke: (_, index) => colors[index],
-      });
+      }, { source: this.polygons.map((polygon) => polygon.flat()) });
     }
   }
 

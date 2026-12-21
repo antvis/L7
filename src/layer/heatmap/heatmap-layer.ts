@@ -16,6 +16,8 @@ import {
 import { DEFAULT_RAMP, buildColorizeFragment } from './ramp';
 import { ResourceTracker } from '../utils/resource-tracker';
 
+const DENSITY_SCALE = 0.5;
+
 // 密度累积：高斯样点相加写入离屏 fbo 的 R 通道
 const SPLAT_VERTEX = `#version 300 es
 in vec2 a_pos;
@@ -141,16 +143,19 @@ export class HeatmapLayer implements Layer {
     if (!device || !splat) return;
     const vp = viewport;
 
-    // 画布尺寸变化时重建离屏目标。
-    if (!this.fbo || this.fbo.width !== vp.width || this.fbo.height !== vp.height) {
-      this.rebuildTargets(device, vp.width, vp.height);
+    // 小半径保留原分辨率，避免离屏采样把热点抹掉。
+    const scale = this.radius * vp.dpr >= 4 ? DENSITY_SCALE : 1;
+    const width = Math.max(1, Math.round(vp.width * scale));
+    const height = Math.max(1, Math.round(vp.height * scale));
+    if (!this.fbo || this.fbo.width !== width || this.fbo.height !== height) {
+      this.rebuildTargets(device, width, height);
     }
 
     // pass 1：密度累积（离屏）
     const accPass = device.beginRenderPass({ framebuffer: this.fbo, clearColor: [0, 0, 0, 0] });
     (splat as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
       ...projectionUniforms(vp),
-      u_radius: this.radius,
+      u_radius: this.radius * scale,
       u_intensity: this.intensity,
     };
     splat.draw(accPass);
@@ -175,10 +180,16 @@ export class HeatmapLayer implements Layer {
 
   private rebuildTargets(device: Device, width: number, height: number): void {
     this.targetResources.destroy();
+    const density = this.targetResources.add(device.createTexture({
+      width,
+      height,
+      format: 'rgba8unorm',
+      sampler: { minFilter: 'linear', magFilter: 'linear' },
+    }));
     this.fbo = this.targetResources.add(device.createFramebuffer({
       width,
       height,
-      colorAttachments: ['rgba8unorm'],
+      colorAttachments: [density],
     }));
     this.colorizeModel = this.targetResources.add(new Model(device, {
       id: `${this.id}-colorize`,
@@ -186,7 +197,7 @@ export class HeatmapLayer implements Layer {
       fs: this.colorizeFragment,
       topology: 'triangle-list',
       vertexCount: 3,
-      bindings: { u_density: this.fbo.colorAttachments[0] },
+      bindings: { u_density: density },
       // splat 累积用独立的加法混合，屏幕合成用标准 over 混合
       parameters: OVER_BLEND,
     }));

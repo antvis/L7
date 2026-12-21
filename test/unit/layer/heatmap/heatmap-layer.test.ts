@@ -61,7 +61,7 @@ describe('HeatmapLayer', () => {
 
       layer.draw(pass, new WebMercatorViewport(camera, 400, 360));
       layer.draw(pass, new WebMercatorViewport(camera, 480, 360));
-      expect(createFramebuffer.mock.calls.map(([{ width, height }]) => [width, height])).toEqual([[400, 300], [400, 360], [480, 360]]);
+      expect(createFramebuffer.mock.calls.map(([{ width, height }]) => [width, height])).toEqual([[200, 150], [200, 180], [240, 180]]);
       expect(release).toHaveBeenCalledOnce();
       const releaseLast = vi.spyOn(createFramebuffer.mock.results[2].value, 'destroy');
       layer.destroy();

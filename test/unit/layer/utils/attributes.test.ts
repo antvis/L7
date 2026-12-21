@@ -240,6 +240,7 @@ describe('值映射（deck.gl accessor 模式）', () => {
   it('颜色常量 → RGBA，alpha 乘 opacity', () => {
     const colors = resolveColors(data, '#ff0000', 0.5);
     expect([...colors]).toEqual([1, 0, 0, 0.5, 1, 0, 0, 0.5]);
+    expect([...resolveColors(data, [0, 1, 0, 0.5], 0.5)]).toEqual([0, 1, 0, 0.25, 0, 1, 0, 0.25]);
   });
 
   it('颜色函数 → 逐要素 RGBA', () => {
@@ -250,6 +251,8 @@ describe('值映射（deck.gl accessor 模式）', () => {
 
   it('数值 → Float32Array', () => {
     expect([...resolveFloats(data, (d) => d.properties!.v as number)]).toEqual([5, 10]);
+    expect([...resolveFloats(data, 2.5)]).toEqual([2.5, 2.5]);
+    expect(() => resolveFloats(data, NaN)).toThrow('must resolve to finite numbers');
   });
 
   it('大数据推断 domain 不使用参数展开', () => {

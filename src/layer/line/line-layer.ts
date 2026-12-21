@@ -271,7 +271,9 @@ export class LineLayer implements Layer {
   private dashViewport?: RenderViewport;
   private dashElevationScale?: number;
 
-  constructor(data: DataTable, options: LineOptions = {}, arcPaths?: LinePosition[][][]) {
+  constructor(data: DataTable, options: LineOptions = {}, paths?: { arc: LinePosition[][][] } | { source: LinePosition[][][] }) {
+    const arcPaths = paths && 'arc' in paths ? paths.arc : undefined;
+    const sourcePaths = paths && 'source' in paths ? paths.source : undefined;
     this.id = resolveLayerId(options, 'line-layer');
     this.elevationScale = new ElevationScale(options);
     this.data = data;
@@ -284,7 +286,7 @@ export class LineLayer implements Layer {
     this.cap = options.strokeLinecap ?? 'butt';
     this.join = options.strokeLinejoin ?? 'miter';
     this.greatCircle = options.curve === 'great-circle';
-    this.sourcePaths = arcPaths ? [] : readLinePaths(data).map((feature) => feature.map((path) =>
+    this.sourcePaths = arcPaths ? [] : (sourcePaths ?? readLinePaths(data)).map((feature) => feature.map((path) =>
       path.filter(([x, y, z = 0], index) => index === 0 ||
         x !== path[index - 1][0] || y !== path[index - 1][1] || z !== (path[index - 1][2] ?? 0)),
     ));

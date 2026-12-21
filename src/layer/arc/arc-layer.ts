@@ -28,6 +28,6 @@ export class ArcLayer extends LineLayer {
       ...lineOptions,
       id: options.id ?? 'arc-layer',
       curve: 'great-circle',
-    }, paths);
+    }, { arc: paths });
   }
 }

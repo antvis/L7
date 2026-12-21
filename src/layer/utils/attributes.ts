@@ -310,8 +310,20 @@ export function resolveColorsFrom(
   value: AccessorValue<ColorValue>,
   opacity = 1,
 ): Float32Array {
-  const values = resolveValuesFrom(propertiesOf, length, value);
   const out = new Float32Array(length * 4);
+  if (length === 0) return out;
+  if (typeof value === 'string' || Array.isArray(value)) {
+    const [r, g, b, a] = parseColor(value);
+    const alpha = a * opacity;
+    for (let offset = 0; offset < out.length; offset += 4) {
+      out[offset] = r;
+      out[offset + 1] = g;
+      out[offset + 2] = b;
+      out[offset + 3] = alpha;
+    }
+    return out;
+  }
+  const values = resolveValuesFrom(propertiesOf, length, value);
   for (let index = 0; index < length; index++) {
     const [r, g, b, a] = parseColor(values[index]);
     out[index * 4] = r;
@@ -327,7 +339,7 @@ export function resolveFloats(
   data: DataTable,
   value: AccessorValue<number>,
 ): Float32Array {
-  return checkedFloat32(resolveAccessor(data, value));
+  return resolveFloatsFrom((index) => getProperties(data, index), data.length, value);
 }
 
 /** 数值求值（任意属性源，如聚合单元格统计）→ 逐项 Float32Array。 */
@@ -336,6 +348,10 @@ export function resolveFloatsFrom(
   length: number,
   value: AccessorValue<number>,
 ): Float32Array {
+  if (typeof value === 'number') {
+    assert(length === 0 || Number.isFinite(value), 'Numeric channel must resolve to finite numbers');
+    return new Float32Array(length).fill(value);
+  }
   return checkedFloat32(resolveValuesFrom(propertiesOf, length, value));
 }
 

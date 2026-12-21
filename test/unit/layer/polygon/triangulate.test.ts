@@ -1,5 +1,6 @@
-import { describe, it, expect } from 'vitest';
-import { triangulate } from '../../../../src/layer/polygon/triangulate';
+import { describe, it, expect, vi } from 'vitest';
+import { forEachTriangle } from '../../../../src/layer/polygon/triangulate';
+import type { Point } from '../../../../src/layer/utils';
 
 const square = (x: number, y: number, w: number): [number, number][] => [
   [x, y],
@@ -9,19 +10,18 @@ const square = (x: number, y: number, w: number): [number, number][] => [
   [x, y],
 ];
 
-describe('triangulate', () => {
+describe('forEachTriangle', () => {
   it('矩形 → 2 个三角形', () => {
-    const tris = triangulate([square(0, 0, 10)]);
-    expect(tris.length).toBe(2);
-    expect(tris[0].length).toBe(3);
+    const write = vi.fn();
+    forEachTriangle([square(0, 0, 10)], write);
+    expect(write).toHaveBeenCalledTimes(2);
   });
 
-  it('带洞多边形顶点数不变', () => {
-    const tris = triangulate([square(0, 0, 10), square(2, 2, 4)]);
-    // 洞不产生填充三角形的面积覆盖洞内区域（earcut 保证拓扑正确）
-    expect(tris.length).toBeGreaterThanOrEqual(2);
-    for (const tri of tris) {
-      for (const [x] of tri) expect(x).toBeGreaterThanOrEqual(0);
-    }
+  it('保留多边形洞的面积', () => {
+    let area = 0;
+    forEachTriangle([square(0, 0, 10), square(2, 2, 4)], (a: Point, b: Point, c: Point) => {
+      area += Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2;
+    });
+    expect(area).toBe(84);
   });
 });
