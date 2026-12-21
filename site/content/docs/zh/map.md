@@ -19,6 +19,7 @@ await map.ready;
 | --- | --- | --- | --- |
 | `container` | `string \| HTMLElement` | - | 容器 ID 或 DOM 元素。除直接传入底图 SDK 实例外，此字段必填。 |
 | `map` | `MapInput` | `{ type: 'none' }` | [选择内置视图，或接入外部底图或相机](#map-的传入方式)。 |
+| `attribution` | `AttributionOptions` | - | 在内置视图角落展示版权信息。见[版权信息](#版权信息)。 |
 | `tooltip` | `(info: PickInfo) => string \| null \| undefined` | - | 为悬停命中的要素返回纯文本提示。返回 `null`、`undefined` 或空字符串时隐藏。不自动启用图层拾取。 |
 | `onClick` | `(event: MapPointerEvent) => void` | - | 地图点击，包括空白处。 |
 | `onPointerMove` | `(event: MapPointerEvent) => void` | - | 鼠标在地图内连续移动，包括同一要素内。 |
@@ -30,6 +31,31 @@ await map.ready;
 ### 指针事件
 
 `MapPointerEvent.pixel` 是相对容器左上角的 CSS 像素；`coordinate` 是对应的地图坐标，没有交点时为 `null`。未命中可拾取要素时，`pickInfo` 为 `null`。`originalEvent` 是浏览器的 `MouseEvent`。图层上的独立回调见[拾取与图层交互](/documentation/advanced/picking/)。
+
+## 版权信息
+
+`attribution` 在内置视图（`none`、`cartesian`、`globe`）的角落展示版权信息，收起为信息图标，点击展开。接入外部底图 SDK 时由 SDK 自行渲染版权信息，此配置不生效。
+
+```typescript
+const map = new Map({
+  container: 'map',
+  attribution: {
+    entries: [
+      { label: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright' },
+      { label: 'Imagery © NASA' },
+    ],
+  },
+});
+```
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `entries` | `AttributionEntry[]` | - | 要展示的条目，按传入原样渲染，去重由调用方负责。为空或省略时不渲染。 |
+| `position` | `ControlPosition` | `bottom-right` | 停靠位置：`top-left`、`top`、`top-right`、`bottom-left`、`bottom`、`bottom-right`、`left-top`、`left`、`left-bottom`、`right-top`、`right`、`right-bottom`。以 `left` 或 `right` 开头为纵向，其余为横向。 |
+| `offsetX`, `offsetY` | `number` | `0` | 相对停靠角的像素偏移。 |
+| `collapsible` | `boolean` | `true` | 收起为信息图标；`false` 时面板始终展开。 |
+
+`AttributionEntry` 为 `{ label: string; url?: string }`，带 `url` 的条目在新标签页打开。公开展示前，请核对底图服务的授权和署名要求，见[底图](/documentation/basemaps/#接入或复用-sdk-底图)。
 
 ## API 速查
 

@@ -19,6 +19,7 @@ await map.ready;
 | --- | --- | --- | --- |
 | `container` | `string \| HTMLElement` | - | Container ID or DOM element. Required unless you pass an existing basemap SDK instance. |
 | `map` | `MapInput` | `{ type: 'none' }` | [Choose a built-in view or connect an external map or camera](#map-inputs). |
+| `attribution` | `AttributionOptions` | - | Shows attribution entries in a corner of built-in views. See [Attribution](#attribution). |
 | `tooltip` | `(info: PickInfo) => string \| null \| undefined` | - | Returns plain text for a hovered hit. Return `null`, `undefined`, or an empty string to hide it. Does not enable picking on layers. |
 | `onClick` | `(event: MapPointerEvent) => void` | - | Map clicks, including empty space. |
 | `onPointerMove` | `(event: MapPointerEvent) => void` | - | Mouse movement on the map, including within a single feature. |
@@ -30,6 +31,31 @@ await map.ready;
 ### Pointer events
 
 `MapPointerEvent.pixel` is the position in CSS pixels from the top left of the container. `coordinate` is the corresponding map position, or `null` if there is no intersection. `pickInfo` is `null` when no pickable feature is hit. `originalEvent` is the browser `MouseEvent`. For callbacks on an individual layer, see [picking](/documentation/advanced/picking/).
+
+## Attribution
+
+`attribution` renders credit lines in a corner of built-in views (`none`, `cartesian`, `globe`). The control collapses to an info icon and expands on click. External basemap SDKs render their own attribution; this option does not apply to them.
+
+```typescript
+const map = new Map({
+  container: 'map',
+  attribution: {
+    entries: [
+      { label: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright' },
+      { label: 'Imagery © NASA' },
+    ],
+  },
+});
+```
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `entries` | `AttributionEntry[]` | - | Entries to display, rendered as given; deduplicate before passing. Nothing renders when empty or omitted. |
+| `position` | `ControlPosition` | `bottom-right` | Dock at `top-left`, `top`, `top-right`, `bottom-left`, `bottom`, `bottom-right`, `left-top`, `left`, `left-bottom`, `right-top`, `right`, `right-bottom`. Positions starting with `left` or `right` are vertical; the others are horizontal. |
+| `offsetX`, `offsetY` | `number` | `0` | Pixel offset from the docked corner. |
+| `collapsible` | `boolean` | `true` | Collapse to an info icon; `false` keeps the panel always expanded. |
+
+`AttributionEntry` is `{ label: string; url?: string }`. Entries with a `url` open in a new tab. Before public display, check basemap service terms and attribution requirements — see [Basemaps](/documentation/basemaps/#connect-or-reuse-an-sdk-map).
 
 ## API overview
 
