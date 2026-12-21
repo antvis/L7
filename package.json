@@ -110,11 +110,11 @@
   "limit-size": [
     {
       "path": "dist/l7.min.js",
-      "limit": "1.1 Mb"
+      "limit": "750 Kb"
     },
     {
       "path": "dist/l7.min.js",
-      "limit": "310 Kb",
+      "limit": "225 Kb",
       "gzip": true
     },
     {
@@ -130,6 +130,7 @@
   "dependencies": {
     "@luma.gl/core": "^10.0.0",
     "@luma.gl/engine": "^10.0.0",
+    "@luma.gl/shaders": "^10.0.0",
     "@mapbox/tiny-sdf": "^2.3.0",
     "@mapbox/vector-tile": "^3.0.0",
     "@math.gl/core": "^5.0.5",

@@ -1,3 +1,11 @@
+import * as lumaCore from '@luma.gl/core/api';
+import * as lumaGlsl from '@luma.gl/shaders/glsl';
+import * as lumaWgsl from '@luma.gl/shaders/wgsl';
+
+// Internal namespaces shared with the standalone Model loader.
+// Warning: Not intended for public use
+export { lumaCore as __lumaCore, lumaGlsl as __lumaGlsl, lumaWgsl as __lumaWgsl };
+
 export const version = '3.0.0-alpha.3';
 
 export { Map } from './map';

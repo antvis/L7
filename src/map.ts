@@ -214,6 +214,11 @@ export class Map {
     return Boolean(this.provider?.setCameraState);
   }
 
+  addComponent(config: ControlConfig): Promise<Control>;
+  addComponent(config: MarkerConfig): Promise<Marker>;
+  addComponent(config: PopupConfig): Promise<Popup>;
+  addComponent(config: ScaleConfig): Promise<Scale>;
+  addComponent(config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Marker | Popup | Scale>;
   async addComponent(config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Marker | Popup | Scale> {
     await this.readyPromise;
     assert(!this.destroyed, 'Cannot add a component to a destroyed map');

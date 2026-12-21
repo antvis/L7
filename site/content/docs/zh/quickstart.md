@@ -63,4 +63,4 @@ await map.addLayer({
 });
 ```
 
-用文件 URL 添加 `cog`、`terrain`、`model` 或 `point-cloud` 图层时，请[按需启用对应的解析器](/documentation/data/#按需启用文件解析器)。如果用 `<script>` 加载 `l7.min.js`，需要另加载相应的 UMD 解析器文件；传入已解码数据时不需要。
+添加 `model` 图层前请[加载模型扩展](/documentation/data/#按需启用文件解析器)，内存网格也一样。`cog`、`terrain` 和 `point-cloud` 只在传入文件 URL 时需要解析器。如果用 `<script>` 加载 `l7.min.js`，请另加载相应的 UMD 文件。
