@@ -76,7 +76,7 @@ Shortcuts work while the map container has focus. Click the map or a draw tool t
 
 ### Editing and multi-selection
 
-Rectangles support corner editing, while circles support center and radius editing. Use `edit` to independently disable feature dragging, vertex dragging, midpoint insertion, and vertex deletion. See [feature and vertex editing](/examples/draw-editing/) and [rectangles and circles](/examples/draw-shapes/).
+Rectangles support corner editing, while circles support center and radius editing. Use `edit` to independently disable feature dragging, vertex dragging, midpoint insertion, and vertex deletion. See [editing all kinds of shapes](/examples/draw-editing/).
 
 For multi-selection, `getSelected()` still returns the primary feature, while `getSelectedIds()` and `getSelectedFeatures()` return the full selection. Use `selectFeatures(ids)` to replace the selection programmatically; the last valid ID becomes primary.
 
@@ -103,7 +103,7 @@ draw.deleteAll();
 draw.setFeatureProperty(ids[0], 'name', 'Protected area');
 ```
 
-Creation and editing support `Point`, `MultiPoint`, `LineString`, `MultiLineString`, `Polygon`, and `MultiPolygon`. Multi features can be dragged as a whole or edited at any part/ring vertex or midpoint, and exports retain the original Multi geometry type. The [Multi import and editing example](/examples/draw-multi/) covers all three Multi geometries.
+Creation and editing support `Point`, `MultiPoint`, `LineString`, `MultiLineString`, `Polygon`, and `MultiPolygon`. Multi features can be dragged as a whole or edited at any part/ring vertex or midpoint, and exports retain the original Multi geometry type. The [editing all kinds of shapes example](/examples/draw-editing/) covers all three Multi geometries.
 
 Public data excludes temporary vertices, midpoints, guides, and selection state. `get()` and `getAll()` return copies. Set `bbox: true` to include a bounding box on exported features.
 
@@ -119,7 +119,7 @@ draw.redo();
 console.log(draw.canUndo(), draw.canRedo());
 ```
 
-`undo()` and `redo()` return whether history was restored. See [undo, redo, and shortcuts](/examples/draw-history/) for toolbar and keyboard interactions.
+`undo()` and `redo()` return whether history was restored. See [editing all kinds of shapes](/examples/draw-editing/) for toolbar and keyboard interactions.
 
 ## Geometry constraints
 
@@ -148,7 +148,7 @@ Lengths use meters and areas use square meters. Built-in constraints apply to cr
 - `preventIntersectionWith` includes touching and full containment.
 - If any feature violates a constraint during a batch move, the entire batch is rejected.
 
-See [polygons, area, and validation](/examples/draw-polygon/) for custom validation and area measurements.
+See [interactive drawing and editing](/examples/draw-basic/) for custom validation and area measurements.
 
 ## Snapping
 
@@ -174,7 +174,7 @@ The editor snaps to its own features by default. `snapping.data` also accepts a 
 
 `toMidpoint` works independently. `toDegree` constrains new vertices when no other snap matches, with `backTracking` controlling reverse directions. `toCustom` runs before built-in snapping.
 
-Set `showGuides: true` to display guides and reference lines, use `styles.snapColor` for their color, and listen to `snap`/`unsnap` for state changes. See the [advanced snapping example](/examples/draw-snapping/).
+Set `showGuides: true` to display guides and reference lines, use `styles.snapColor` for their color, and listen to `snap`/`unsnap` for state changes.
 
 ## Helper and styles
 
@@ -209,4 +209,4 @@ await map.updateComponent('editor', {
 });
 ```
 
-See [custom drawing theme](/examples/draw-style/) for runtime updates and [lines and distance](/examples/draw-line/) for measurements. See the [Draw API](/documentation/draw/configuration/) for all configuration, methods, and events.
+See [interactive drawing and editing](/examples/draw-basic/) for measurements and [programmatic drawing and export](/examples/draw-programmatic/) for API-driven usage. See the [Draw API](/documentation/draw/configuration/) for all configuration, methods, and events.

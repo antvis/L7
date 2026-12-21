@@ -42,4 +42,11 @@ describe('DrawHistory', () => {
     history.record(data(3));
     expect(history.canRedo).toBe(false);
   });
+
+  it('returns undefined for undo and redo on empty stacks', () => {
+    const history = new DrawHistory();
+    history.setMaxSize();
+    expect(history.undo(data(0))).toBeUndefined();
+    expect(history.redo(data(0))).toBeUndefined();
+  });
 });

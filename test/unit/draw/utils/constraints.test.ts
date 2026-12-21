@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createFeature, hasSelfIntersection, validateFeatureConstraints } from '../../../src/draw/utils';
-import type { Feature } from '../../../src/source';
+import { createFeature, hasSelfIntersection, validateFeatureConstraints } from '../../../../src/draw/utils';
+import type { Feature } from '../../../../src/source';
 
 function feature(geometry: Feature['geometry']): Feature {
   return { type: 'Feature', geometry };
@@ -177,5 +177,78 @@ describe('draw constraints', () => {
     expect(validateFeatureConstraints(multiPolygon, { maxArea: 1 })).toContain('面积不能大于');
     expect(validateFeatureConstraints(inside, { containWithin: multiPolygon })).toBeUndefined();
     expect(validateFeatureConstraints(inside, { preventIntersectionWith: [multiPolygon] })).toBe('图形不能与指定图形相交');
+  });
+
+  it('closes unclosed polygon rings when checking self-intersections', () => {
+    const unclosedBowtie = feature({ type: 'Polygon', coordinates: [[[0, 0], [2, 2], [0, 2], [2, 0]]] });
+    expect(hasSelfIntersection(unclosedBowtie)).toBe(true);
+    const unclosedSquare = feature({ type: 'Polygon', coordinates: [[[0, 0], [10, 0], [10, 10], [0, 10]]] });
+    expect(hasSelfIntersection(unclosedSquare)).toBe(false);
+  });
+
+  it('handles containers whose holes are concave', () => {
+    const container = feature({
+      type: 'Polygon',
+      coordinates: [
+        [[0, 0], [100, 0], [100, 100], [0, 100], [0, 0]],
+        [[10, 10], [40, 10], [40, 12], [14, 12], [14, 20], [10, 20]],
+      ],
+    });
+    const farAway = feature({
+      type: 'Polygon',
+      coordinates: [[[20, 40], [30, 40], [30, 40], [30, 50], [20, 50], [20, 40]]],
+    });
+    expect(validateFeatureConstraints(farAway, { containWithin: container })).toBeUndefined();
+    const degenerateContainer = feature({
+      type: 'Polygon',
+      coordinates: [
+        [[0, 0], [100, 0], [100, 100], [0, 100], [0, 0]],
+        [[70, 70], [80, 70], [80, 70], [70, 70]],
+      ],
+    });
+    expect(validateFeatureConstraints(farAway, { containWithin: degenerateContainer })).toBeUndefined();
+    const emptyHoleContainer = feature({
+      type: 'Polygon',
+      coordinates: [[[0, 0], [100, 0], [100, 100], [0, 100], [0, 0]], []],
+    });
+    expect(validateFeatureConstraints(farAway, { containWithin: emptyHoleContainer })).toBeUndefined();
+    const crossingHole = feature({
+      type: 'Polygon',
+      coordinates: [[[16, 9], [24, 9], [24, 13], [16, 13], [16, 9]]],
+    });
+    expect(validateFeatureConstraints(crossingHole, { containWithin: container })).toBe('图形必须位于指定范围内');
+    expect(validateFeatureConstraints(feature({ type: 'Point', coordinates: [12, 14] }), { containWithin: container }))
+      .toBe('图形必须位于指定范围内');
+  });
+
+  it('allows boundary contact on containers with unclosed rings', () => {
+    const unclosed = feature({ type: 'Polygon', coordinates: [[[0, 0], [10, 0], [10, 10], [0, 10]]] });
+    expect(validateFeatureConstraints(feature({ type: 'Point', coordinates: [0, 5] }), { containWithin: unclosed }))
+      .toBeUndefined();
+    expect(validateFeatureConstraints(feature({ type: 'Point', coordinates: [12, 5] }), { containWithin: unclosed }))
+      .toBe('图形必须位于指定范围内');
+  });
+
+  it('tolerates zero-length segments and detects foldback overlap', () => {
+    const zeroLength = feature({ type: 'LineString', coordinates: [[0, 0], [0, 0], [1, 0]] });
+    expect(hasSelfIntersection(zeroLength)).toBe(false);
+    const foldback = feature({ type: 'LineString', coordinates: [[0, 0], [2, 0], [1, 0]] });
+    expect(hasSelfIntersection(foldback)).toBe(true);
+  });
+
+  it('returns undefined without options and ignores non-polygon containers', () => {
+    const line = feature({ type: 'LineString', coordinates: [[0, 0], [1, 0]] });
+    expect(validateFeatureConstraints(line)).toBeUndefined();
+    expect(validateFeatureConstraints(feature({ type: 'Point', coordinates: [50, 50] }), { containWithin: line }))
+      .toBeUndefined();
+  });
+
+  it('treats circle features without a numeric radius as radius zero and skips empty rings', () => {
+    const circle = feature({ type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] });
+    circle.properties = { drawType: 'circle' };
+    expect(validateFeatureConstraints(circle, { minRadius: 1 })).toBe('半径不能小于 1 米');
+
+    const empty = feature({ type: 'Polygon', coordinates: [[]] });
+    expect(validateFeatureConstraints(empty, { preventIntersectionWith: [boundary] })).toBeUndefined();
   });
 });

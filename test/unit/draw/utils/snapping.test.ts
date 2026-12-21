@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { findSnapPosition, snapAngleToDegree } from '../../../src/draw/utils';
-import type { Feature, Position } from '../../../src/source';
+import { findSnapPosition, snapAngleToDegree } from '../../../../src/draw/utils';
+import type { Feature, Position } from '../../../../src/source';
 
 const line: Feature = {
   type: 'Feature', id: 'line-1',
@@ -172,5 +172,70 @@ describe('draw snapping', () => {
     })).toEqual([4, 0]);
     expect(projected.length).toBeGreaterThan(0);
     expect(projected.every((position) => position.length === 2)).toBe(true);
+  });
+
+  it('keeps positions equal to the anchor before snapping angles', () => {
+    expect(snapAngleToDegree([0, 0], [0, 0], 90)).toEqual([0, 0]);
+    const anchored = snapAngleToDegree([10, 1], [0, 0], 90, false, [0, 0]);
+    expect(anchored[0]).toBeGreaterThan(10);
+  });
+
+  it('falls back to the pointer position for unreachable and degenerate geometry', () => {
+    const unreachable: Feature = {
+      type: 'Feature', id: 'unreachable',
+      geometry: { type: 'LineString', coordinates: [[0, 0], [4, 0]] },
+    };
+    expect(findSnapPosition([4, 0.2], [4, 0.2], {
+      features: [unreachable],
+      project: (position) => (position[1] === 0 ? null : position),
+      unproject: () => null,
+      toCoordinate: true, toLine: true, toMidpoint: true, coordinateTolerance: 1, lineTolerance: 1,
+    })).toEqual([4, 0.2]);
+
+    const degenerate: Feature = {
+      type: 'Feature', id: 'degenerate',
+      geometry: { type: 'LineString', coordinates: [[0, 0], [4, 0]] },
+    };
+    expect(findSnapPosition([2, 2], [2, 2], {
+      features: [degenerate], project: () => [0, 0], toCoordinate: false, toLine: true,
+      coordinateTolerance: 0, lineTolerance: 1,
+    })).toEqual([2, 2]);
+
+    const twoPoints: Feature = {
+      type: 'Feature', id: 'two-points',
+      geometry: { type: 'MultiPoint', coordinates: [[0, 0], [0, 1]] },
+    };
+    expect(findSnapPosition([0.5, 0.5], [0.5, 0.5], {
+      features: [twoPoints], project, toCoordinate: true, toLine: false,
+      coordinateTolerance: 2, lineTolerance: 0,
+    })).toEqual([0, 0]);
+
+    expect(findSnapPosition([4, 5], [4, 5], {
+      features: [line], project, toCoordinate: false, toLine: true,
+      coordinateTolerance: 0, lineTolerance: 1,
+    })).toEqual([4, 5]);
+  });
+
+  it('keeps the original position when projection or unprojection fails', () => {
+    expect(findSnapPosition([4, 0.2], [4, 0.2], {
+      features: [line], project, unproject: () => null, toCoordinate: false, toLine: true,
+      coordinateTolerance: 0, lineTolerance: 1,
+    })).toEqual([4, 0.2]);
+
+    expect(snapAngleToDegree([10, 1], [0, 0], 90, false, undefined, {
+      project: () => null,
+      unproject: () => null,
+    })).toEqual([10, 1]);
+
+    const projectUnlessPrevious = (value: Position): Position | null => (value[0] === 1 && value[1] === 1 ? null : value);
+    expect(snapAngleToDegree([10, 1], [0, 0], 90, false, [1, 1], {
+      project: projectUnlessPrevious,
+      unproject: () => null,
+    })).toEqual([10, 1]);
+
+    expect(snapAngleToDegree([10, 1], [0, 0], 90, false, undefined, {
+      project: (value) => value,
+      unproject: () => null,
+    })).toEqual([10, 1]);
   });
 });

@@ -76,7 +76,7 @@ draw.setMode('circle', {
 
 ### 编辑与多选
 
-矩形支持角点调整，圆支持圆心和半径调整。通过 `edit` 可分别关闭整体拖拽、节点拖拽、中点插点和节点删除。交互示例见[图形与节点编辑](/examples/draw-editing/)和[矩形与圆](/examples/draw-shapes/)。
+矩形支持角点调整，圆支持圆心和半径调整。通过 `edit` 可分别关闭整体拖拽、节点拖拽、中点插点和节点删除。交互示例见[多种图形的编辑](/examples/draw-editing/)。
 
 多选后，`getSelected()` 仍返回主选中项，`getSelectedIds()` 和 `getSelectedFeatures()` 返回全部选中项。也可用 `selectFeatures(ids)` 替换选中集，最后一个有效 ID 会成为主选中项。
 
@@ -103,7 +103,7 @@ draw.deleteAll();
 draw.setFeatureProperty(ids[0], 'name', '重点区域');
 ```
 
-创建和编辑支持 `Point`、`MultiPoint`、`LineString`、`MultiLineString`、`Polygon`、`MultiPolygon`。Multi 图形可整体拖拽，也可编辑指定 part/ring 的节点和中点，导出时保留原 Multi 类型。[Multi 数据导入与编辑示例](/examples/draw-multi/)展示了这三种 Multi 几何。
+创建和编辑支持 `Point`、`MultiPoint`、`LineString`、`MultiLineString`、`Polygon`、`MultiPolygon`。Multi 图形可整体拖拽，也可编辑指定 part/ring 的节点和中点，导出时保留原 Multi 类型。[多种图形的编辑示例](/examples/draw-editing/)展示了这三种 Multi 几何。
 
 公开数据不会包含临时节点、中点、辅助线或选中状态。`get()` 和 `getAll()` 返回副本；设置 `bbox: true` 时，导出要素包含 `bbox`。
 
@@ -119,7 +119,7 @@ draw.redo();
 console.log(draw.canUndo(), draw.canRedo());
 ```
 
-`undo()` 和 `redo()` 返回是否恢复成功。工具栏和快捷键操作见[撤销、重做与快捷键](/examples/draw-history/)。
+`undo()` 和 `redo()` 返回是否恢复成功。工具栏和快捷键操作见[多种图形的编辑](/examples/draw-editing/)。
 
 ## 几何约束
 
@@ -148,7 +148,7 @@ await map.updateComponent('editor', {
 - `preventIntersectionWith` 包含边界接触和完全包含。
 - 批量移动中任一选中图形违反约束，整批移动都不会提交。
 
-自定义校验和面积显示见[面、面积与校验](/examples/draw-polygon/)。
+自定义校验和面积显示见[交互绘制与编辑](/examples/draw-basic/)。
 
 ## 吸附
 
@@ -174,7 +174,7 @@ await map.updateComponent('editor', {
 
 `toMidpoint` 可独立开启；`toDegree` 在未命中其他吸附时约束新增节点角度，`backTracking` 控制是否允许回退；`toCustom` 优先于内置吸附。
 
-设置 `showGuides: true` 显示参考点和参考线，`styles.snapColor` 设置颜色；通过 `snap`、`unsnap` 事件监听状态变化。完整交互见[高级吸附示例](/examples/draw-snapping/)。
+设置 `showGuides: true` 显示参考点和参考线，`styles.snapColor` 设置颜色；通过 `snap`、`unsnap` 事件监听状态变化。
 
 ## 提示与样式
 
@@ -209,4 +209,4 @@ await map.updateComponent('editor', {
 });
 ```
 
-动态更新效果见[自定义绘制主题](/examples/draw-style/)，距离显示见[线与距离测量](/examples/draw-line/)。更多配置、方法和事件见 [Draw API](/documentation/draw/configuration/)。
+距离与面积显示见[交互绘制与编辑](/examples/draw-basic/)，编程式操作见[编程式绘制与导出](/examples/draw-programmatic/)。更多配置、方法和事件见 [Draw API](/documentation/draw/configuration/)。

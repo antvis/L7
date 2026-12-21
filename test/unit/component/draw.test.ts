@@ -244,3 +244,656 @@ describe.sequential('Draw', () => {
     }
   }, 30_000);
 });
+
+describe.sequential('Draw advanced interactions', () => {
+  const runtime = setupBrowserTests();
+
+  test('supports history, keyboard shortcuts and custom controls', async () => {
+    const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 4 });
+      const draw = await map.evaluateHandle(async (map) => map.addComponent({
+        id: 'history-editor', type: 'draw',
+        controls: ['point', 'undo', 'redo', {
+          id: 'export', label: '导出数据', icon: 'E',
+          onClick: ({ map }) => { map.getContainer().dataset.exported = 'true'; },
+        }],
+      }));
+      expect(await draw.evaluate((draw) => draw.canUndo())).toBe(false);
+      await draw.evaluate((draw) => draw.add({ id: 'p1', geometry: { type: 'Point', coordinates: [0, 0] } }));
+      await draw.evaluate((draw) => draw.add({ id: 'p2', geometry: { type: 'Point', coordinates: [1, 1] } }));
+      expect(await draw.evaluate((draw) => draw.getAll().features.length)).toBe(2);
+      expect(await draw.evaluate((draw) => draw.undo())).toBe(true);
+      expect(await draw.evaluate((draw) => draw.getAll().features.length)).toBe(1);
+      expect(await draw.evaluate((draw) => draw.redo())).toBe(true);
+      expect(await draw.evaluate((draw) => draw.getAll().features.length)).toBe(2);
+
+      await probe.locator('#map').focus();
+      await probe.keyboard.press('Control+z');
+      await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(1);
+      await probe.keyboard.press('Control+Shift+z');
+      await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(2);
+      await draw.evaluate((draw) => draw.selectFeature('p1'));
+      await probe.keyboard.press('Delete');
+      await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.map((feature) => feature.id))).toEqual(['p2']);
+      await draw.evaluate((draw) => draw.undo());
+      expect(await draw.evaluate((draw) => draw.getAll().features.map((feature) => feature.id).sort())).toEqual(['p1', 'p2']);
+
+      await probe.getByRole('button', { name: '导出数据' }).click();
+      expect(await probe.locator('#map').getAttribute('data-exported')).toBe('true');
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('snaps coordinates and shows configurable helper content', async () => {
+    const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 4 });
+      const draw = await map.evaluateHandle(async (map) => map.addComponent({
+        id: 'snap-editor', type: 'draw',
+        data: {
+          type: 'FeatureCollection',
+          features: [{
+            type: 'Feature', id: 'snap-line', geometry: { type: 'LineString', coordinates: [[0, 0], [4, 0]] },
+          }],
+        },
+        snapping: { toCoordinate: true, toLine: true, coordinateTolerance: 12, lineTolerance: 12 },
+        helper: { draw: '开始绘制', drawContinue: '继续绘制', drawFinish: '完成绘制' },
+      }));
+      const bounds = (await probe.locator('#map').boundingBox())!;
+      const click = async (position: [number, number], clickCount = 1): Promise<void> => {
+        const pixel = await map.evaluate((map, coordinates) => map.project(coordinates)!, position);
+        await probe.mouse.click(bounds.x + pixel[0], bounds.y + pixel[1], { clickCount });
+      };
+
+      await draw.evaluate((draw) => draw.setMode('point', { continueDrawing: false }));
+      await click([0.05, 0.02]);
+      await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(2);
+      expect(await draw.evaluate((draw) => draw.getAll().features.at(-1)?.geometry.coordinates)).toEqual([0, 0]);
+
+      await draw.evaluate((draw) => draw.setMode('line'));
+      await click([1, 0.02]);
+      await click([2, 1], 2);
+      await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(3);
+      const firstVertex = await draw.evaluate((draw) => {
+        const feature = draw.getAll().features.at(-1)!;
+        return feature.geometry.type === 'LineString' ? feature.geometry.coordinates[0] : null;
+      });
+      expect(firstVertex?.[0]).toBeCloseTo(1, 1);
+      expect(firstVertex?.[1]).toBeCloseTo(0, 6);
+
+      await draw.evaluate((draw) => draw.setMode('point'));
+      const pixel = await map.evaluate((map) => map.project([2, 2])!);
+      await probe.mouse.move(bounds.x + pixel[0], bounds.y + pixel[1]);
+      expect(await probe.locator('.l7-draw-helper').textContent()).toBe('开始绘制');
+      await draw.evaluate((draw) => draw.setHelper('自定义提示'));
+      expect(await probe.locator('.l7-draw-helper').textContent()).toBe('自定义提示');
+      await map.evaluate(async (map) => {
+        await map.updateComponent('snap-editor', {
+          helper: false,
+          styles: { normalColor: '#111111', activeColor: '#ff0000', measurementColor: '#222222' },
+        });
+      });
+      expect(await probe.locator('.l7-draw-helper').isHidden()).toBe(true);
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('selects, box-selects, moves and deletes multiple features as one history transaction', async () => {
+    const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 4 });
+      const draw = await map.evaluateHandle(async (map) => {
+        const draw = await map.addComponent({
+          id: 'multi-select-editor', type: 'draw', controls: false,
+          data: {
+            type: 'FeatureCollection',
+            features: [
+              { type: 'Feature', id: 'p1', geometry: { type: 'Point', coordinates: [-2, 0] } },
+              { type: 'Feature', id: 'p2', geometry: { type: 'Point', coordinates: [2, 0] } },
+              { type: 'Feature', id: 'p3', geometry: { type: 'Point', coordinates: [0, 2] } },
+            ],
+          },
+        });
+        draw.on('selectionchange', ({ features }) => {
+          map.getContainer().dataset.selection = features?.map((feature) => String(feature.id)).join(',');
+        });
+        draw.on('dragend', ({ features }) => {
+          map.getContainer().dataset.dragCount = String(features?.length ?? 0);
+        });
+        return draw;
+      });
+      const bounds = (await probe.locator('#map').boundingBox())!;
+      const pixel = (position: [number, number]) => map.evaluate((map, coordinates) => map.project(coordinates)!, position);
+      const click = async (position: [number, number], shiftKey = false) => {
+        const point = await pixel(position);
+        if (shiftKey) await probe.keyboard.down('Shift');
+        await probe.mouse.click(bounds.x + point[0], bounds.y + point[1]);
+        if (shiftKey) await probe.keyboard.up('Shift');
+      };
+      const coordinates = () => draw.evaluate((draw) => Object.fromEntries(
+        draw.getAll().features.map((feature) => [feature.id, feature.geometry.coordinates]),
+      ));
+
+      await draw.evaluate((draw) => draw.selectFeatures(['p1', 'p2']));
+      expect(await draw.evaluate((draw) => draw.getSelectedIds())).toEqual(['p1', 'p2']);
+      expect(await draw.evaluate((draw) => draw.getSelected()?.id)).toBe('p2');
+      expect(await draw.evaluate((draw) => draw.getSelectedFeatures().length)).toBe(2);
+      expect(await probe.locator('#map').getAttribute('data-selection')).toBe('p1,p2');
+
+      await draw.evaluate((draw) => draw.selectFeature('p1'));
+      await click([2, 0], true);
+      expect(await draw.evaluate((draw) => draw.getSelectedIds())).toEqual(['p1', 'p2']);
+      await click([-2, 0], true);
+      expect(await draw.evaluate((draw) => draw.getSelectedIds())).toEqual(['p2']);
+
+      await draw.evaluate((draw) => draw.selectFeatures(['p1', 'p2']));
+      const before = await coordinates();
+      const start = await pixel([-2, 0]);
+      await probe.mouse.move(bounds.x + start[0], bounds.y + start[1]);
+      await probe.mouse.down();
+      await probe.mouse.move(bounds.x + start[0] + 35, bounds.y + start[1] + 20, { steps: 5 });
+      await probe.mouse.up();
+      await expect.poll(() => probe.locator('#map').getAttribute('data-drag-count')).toBe('2');
+      const moved = await coordinates();
+      expect(moved.p1[0] - before.p1[0]).toBeCloseTo(moved.p2[0] - before.p2[0], 8);
+      expect(moved.p1[1] - before.p1[1]).toBeCloseTo(moved.p2[1] - before.p2[1], 8);
+
+      await draw.evaluate((draw) => draw.undo());
+      expect(await coordinates()).toEqual(before);
+      await draw.evaluate((draw) => draw.redo());
+      expect(await coordinates()).toEqual(moved);
+
+      await draw.evaluate((draw) => draw.deselectFeature());
+      const first = await pixel(moved.p1);
+      const second = await pixel(moved.p2);
+      await probe.keyboard.down('Shift');
+      await probe.mouse.move(bounds.x + first[0] - 15, bounds.y + first[1] - 15);
+      await probe.mouse.down();
+      await probe.mouse.move(bounds.x + second[0] + 15, bounds.y + second[1] + 15, { steps: 5 });
+      await probe.mouse.up();
+      await probe.keyboard.up('Shift');
+      await expect.poll(() => draw.evaluate((draw) => draw.getSelectedIds().sort())).toEqual(['p1', 'p2']);
+
+      await draw.evaluate((draw) => draw.deleteSelected());
+      expect(await draw.evaluate((draw) => draw.getAll().features.map((feature) => feature.id))).toEqual(['p3']);
+      expect(await draw.evaluate((draw) => draw.getSelectedIds())).toEqual([]);
+      await draw.evaluate((draw) => draw.undo());
+      expect(await draw.evaluate((draw) => draw.getAll().features.length)).toBe(3);
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('supports midpoint, angle and custom snapping with visual guides and events', async () => {
+    const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 4 });
+      const draw = await map.evaluateHandle(async (map) => {
+        const draw = await map.addComponent({
+          id: 'advanced-snap-editor', type: 'draw', controls: false,
+          data: {
+            type: 'FeatureCollection',
+            features: [{
+              type: 'Feature', id: 'guide-line',
+              geometry: { type: 'LineString', coordinates: [[0, 0], [4, 0]] },
+            }],
+          },
+          snapping: {
+            toCoordinate: false, toLine: false, toMidpoint: true,
+            coordinateTolerance: 15, showGuides: true,
+          },
+        });
+        draw.on('snap', () => {
+          const container = map.getContainer();
+          container.dataset.snapCount = String(Number(container.dataset.snapCount ?? 0) + 1);
+        });
+        draw.on('unsnap', () => {
+          const container = map.getContainer();
+          container.dataset.unsnapCount = String(Number(container.dataset.unsnapCount ?? 0) + 1);
+        });
+        return draw;
+      });
+      const bounds = (await probe.locator('#map').boundingBox())!;
+      const pixel = (position: [number, number]) => map.evaluate((map, coordinates) => map.project(coordinates)!, position);
+      const click = async (position: [number, number]) => {
+        const point = await pixel(position);
+        await probe.mouse.click(bounds.x + point[0], bounds.y + point[1]);
+      };
+      const move = async (position: [number, number]) => {
+        const point = await pixel(position);
+        await probe.mouse.move(bounds.x + point[0], bounds.y + point[1]);
+      };
+
+      await draw.evaluate((draw) => draw.setMode('line'));
+      await click([1, 1]);
+      await move([2.05, 0.05]);
+      await expect.poll(() => map.evaluate((map) =>
+        map.getLayer('advanced-snap-editor-handles')?.data?.featureIds?.includes('draw-snap-guide'),
+      )).toBe(true);
+      expect(await probe.locator('#map').getAttribute('data-snap-count')).toBe('1');
+      await move([3, 3]);
+      await expect.poll(() => map.evaluate((map) =>
+        map.getLayer('advanced-snap-editor-handles')?.data?.featureIds?.includes('draw-snap-guide') ?? false,
+      )).toBe(false);
+      expect(await probe.locator('#map').getAttribute('data-unsnap-count')).toBe('1');
+      await draw.evaluate((draw) => draw.abortDrawing());
+
+      await map.evaluate(async (map) => {
+        await map.updateComponent('advanced-snap-editor', {
+          snapping: { toCoordinate: false, toLine: false, toDegree: { degree: 90 }, showGuides: true },
+        });
+      });
+      await draw.evaluate((draw) => draw.setMode('line'));
+      await click([0, 0]);
+      await click([1, 0.1]);
+      await draw.evaluate((draw) => draw.finishDrawing());
+      const angleLine = await draw.evaluate((draw) => {
+        const feature = draw.getAll().features.at(-1)!;
+        return feature.geometry.type === 'LineString' ? feature.geometry.coordinates : [];
+      });
+      expect(Math.abs(angleLine[1][0] - angleLine[0][0])).toBeGreaterThan(0.9);
+      expect(angleLine[1][1]).toBeCloseTo(angleLine[0][1], 8);
+
+      await map.evaluate(async (map) => {
+        await map.updateComponent('advanced-snap-editor', {
+          snapping: { toCustom: (position) => [Math.round(position[0]), Math.round(position[1])] },
+        });
+      });
+      await draw.evaluate((draw) => draw.setMode('point', { continueDrawing: false }));
+      await click([1.2, 1.2]);
+      expect(await draw.evaluate((draw) => draw.getAll().features.at(-1)?.geometry.coordinates)).toEqual([1, 1]);
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('supports real touch drawing, editing and runtime touch opt-out', async () => {
+    const probe = await runtime.browser.newPage({ hasTouch: true, viewport: { width: 800, height: 600 } });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 4 });
+      const initialTouchAction = await map.evaluate((map) => map.getContainer().style.touchAction);
+      const draw = await map.evaluateHandle(async (map) => map.addComponent({
+        id: 'touch-editor', type: 'draw', controls: false, touchBuffer: 25,
+        data: {
+          type: 'FeatureCollection',
+          features: [{
+            type: 'Feature', id: 'touch-point', geometry: { type: 'Point', coordinates: [-2, 0] },
+          }],
+        },
+      }));
+      const bounds = (await probe.locator('#map').boundingBox())!;
+      const session = await probe.context().newCDPSession(probe);
+      const pixel = (position: [number, number]) => map.evaluate((map, coordinates) => map.project(coordinates)!, position);
+      const tap = async (position: [number, number]) => {
+        const point = await pixel(position);
+        await probe.touchscreen.tap(bounds.x + point[0], bounds.y + point[1]);
+      };
+      const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: number[][] = []) =>
+        session.send('Input.dispatchTouchEvent', {
+          type, touchPoints: points.map(([x, y], id) => ({ x, y, id })),
+        });
+      const drag = async (position: [number, number], offset: [number, number]) => {
+        const point = await pixel(position);
+        const x = bounds.x + point[0];
+        const y = bounds.y + point[1];
+        await touch('touchStart', [[x, y]]);
+        for (let step = 1; step <= 5; step++) {
+          await touch('touchMove', [[x + offset[0] * step / 5, y + offset[1] * step / 5]]);
+        }
+        await touch('touchEnd');
+      };
+
+      const beforeDrag = await draw.evaluate((draw) => draw.get('touch-point')?.geometry.coordinates);
+      await drag([-2, 0], [35, 20]);
+      await expect.poll(() => draw.evaluate((draw) => draw.get('touch-point')?.geometry.coordinates))
+        .not.toEqual(beforeDrag);
+      expect(await map.evaluate((map) => map.getContainer().style.touchAction)).toBe(initialTouchAction);
+
+      await draw.evaluate((draw) => draw.setMode('point', { continueDrawing: false }));
+      expect(await map.evaluate((map) => map.getContainer().style.touchAction)).toBe('none');
+      await tap([1, 1]);
+      await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(2);
+      expect(await map.evaluate((map) => map.getContainer().style.touchAction)).toBe(initialTouchAction);
+
+      await draw.evaluate((draw) => draw.setMode('line'));
+      await tap([0, 0]);
+      await tap([2, 0]);
+      await tap([2, 2]);
+      await tap([2, 2]);
+      await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(3);
+      expect(await draw.evaluate((draw) => {
+        const feature = draw.getAll().features.at(-1)!;
+        return feature.geometry.type === 'LineString' ? feature.geometry.coordinates.length : 0;
+      })).toBe(3);
+
+      await draw.evaluate((draw) => draw.setMode('rectangle'));
+      await tap([-3, -2]);
+      await tap([-1, -1]);
+      await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(4);
+
+      await draw.evaluate((draw) => draw.setMode('circle', { steps: 6 }));
+      await tap([1, -2]);
+      await tap([1, -1]);
+      await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(5);
+      expect(await draw.evaluate((draw) => {
+        const feature = draw.getAll().features.at(-1)!;
+        return feature.geometry.type === 'Polygon' ? feature.geometry.coordinates[0].length : 0;
+      })).toBe(7);
+
+      await draw.evaluate((draw) => draw.setMode('point', { continueDrawing: false }));
+      await map.evaluate(async (map) => map.updateComponent('touch-editor', { touchEnabled: false }));
+      expect(await map.evaluate((map) => map.getContainer().style.touchAction)).toBe(initialTouchAction);
+      await tap([3, 3]);
+      await probe.waitForTimeout(200);
+      expect(await draw.evaluate((draw) => draw.getAll().features.length)).toBe(5);
+
+      await map.evaluate(async (map) => map.updateComponent('touch-editor', { touchEnabled: true }));
+      await draw.evaluate((draw) => draw.setMode('point', { continueDrawing: false }));
+      await tap([-3, 3]);
+      await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(6);
+      await map.evaluate((map) => map.removeComponent('touch-editor'));
+      expect(await map.evaluate((map) => map.getContainer().style.touchAction)).toBe(initialTouchAction);
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 45_000);
+
+  test('keeps failed operations atomic and supports zero IDs and one Draw per map', async () => {
+    const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 4 });
+      const draw = await map.evaluateHandle(async (map) => map.addComponent({
+        id: 'atomic-editor', type: 'draw', controls: false,
+        data: {
+          type: 'FeatureCollection',
+          features: [{ type: 'Feature', id: 0, geometry: { type: 'Point', coordinates: [0, 0] } }],
+        },
+      }));
+      await draw.evaluate((draw) => draw.selectFeature(0));
+      expect(await draw.evaluate((draw) => draw.getSelected()?.id)).toBe(0);
+      expect(await draw.evaluate((draw) => draw.getSelectedIds())).toEqual([0]);
+      await expect.poll(() => map.evaluate((map) => map.getLayer('atomic-editor-handles')?.data?.length)).toBeGreaterThan(0);
+
+      await draw.evaluate((draw) => draw.add({ id: 'p1', geometry: { type: 'Point', coordinates: [1, 1] } }));
+      const duplicate = await draw.evaluate((draw) => {
+        try {
+          draw.add({ id: 'p1', geometry: { type: 'Point', coordinates: [2, 2] } });
+          return '';
+        } catch (error) {
+          return (error as Error).message;
+        }
+      });
+      expect(duplicate).toContain('ID 重复');
+      await draw.evaluate((draw) => draw.undo());
+      expect(await draw.evaluate((draw) => draw.getAll().features.map((feature) => feature.id))).toEqual([0]);
+      await draw.evaluate((draw) => draw.redo());
+      expect(await draw.evaluate((draw) => draw.getAll().features.map((feature) => feature.id))).toEqual([0, 'p1']);
+
+      const propertyResult = await draw.evaluate((draw) => {
+        try {
+          draw.setFeatureProperty('p1', 'invalid', () => true);
+        } catch {
+          // The failed value must not enter the store.
+        }
+        return {
+          invalid: draw.get('p1')?.properties?.invalid,
+          count: draw.getAll().features.length,
+        };
+      });
+      expect(propertyResult).toEqual({ count: 2 });
+      await expect(map.evaluate(async (map) => map.addComponent({ id: 'second-draw', type: 'draw' })))
+        .rejects.toThrow('每个 Map 只能添加一个 Draw 组件');
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('rolls back cancelled and rejected drags without empty history entries', async () => {
+    const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 4 });
+      const bounds = (await probe.locator('#map').boundingBox())!;
+      const startDrag = async (position: [number, number], offset: [number, number]) => {
+        const start = await map.evaluate((map, coordinates) => map.project(coordinates)!, position);
+        await probe.mouse.move(bounds.x + start[0], bounds.y + start[1]);
+        await probe.mouse.down();
+        await probe.mouse.move(bounds.x + start[0] + offset[0], bounds.y + start[1] + offset[1], { steps: 5 });
+      };
+      const draw = await map.evaluateHandle(async (map) => {
+        const draw = await map.addComponent({
+          id: 'rollback-editor', type: 'draw', controls: false,
+          data: {
+            type: 'FeatureCollection',
+            features: [{
+              type: 'Feature', id: 'line', geometry: { type: 'LineString', coordinates: [[-2, 0], [2, 0]] },
+            }],
+          },
+          modeOptions: { line: { validate: (_feature, { phase }) => phase !== 'commit' } },
+        });
+        draw.selectFeature('line');
+        return draw;
+      });
+      await startDrag([1, 0], [30, 20]);
+      await probe.mouse.up();
+      expect(await draw.evaluate((draw) => draw.get('line')?.geometry.coordinates)).toEqual([[-2, 0], [2, 0]]);
+      expect(await draw.evaluate((draw) => draw.canUndo())).toBe(false);
+      await map.evaluate((map) => map.removeComponent('rollback-editor'));
+
+      const undoDraw = await map.evaluateHandle(async (map) => {
+        const draw = await map.addComponent({ id: 'undo-drag-editor', type: 'draw', controls: false });
+        draw.add({ id: 'line', geometry: { type: 'LineString', coordinates: [[-2, 0], [2, 0]] } });
+        draw.selectFeature('line');
+        return draw;
+      });
+      await startDrag([1, 0], [40, 20]);
+      expect(await undoDraw.evaluate((draw) => draw.undo())).toBe(true);
+      expect(await undoDraw.evaluate((draw) => draw.getAll().features.length)).toBe(0);
+      expect(await undoDraw.evaluate((draw) => draw.redo())).toBe(true);
+      expect(await undoDraw.evaluate((draw) => draw.get('line')?.geometry.coordinates)).toEqual([[-2, 0], [2, 0]]);
+      await probe.mouse.up();
+
+      await startDrag([1, 0], [40, 20]);
+      await probe.locator('#map').evaluate((container) => {
+        container.dispatchEvent(new PointerEvent('pointercancel', { pointerId: 1, pointerType: 'mouse', bubbles: true }));
+      });
+      await probe.mouse.up();
+      expect(await undoDraw.evaluate((draw) => draw.get('line')?.geometry.coordinates)).toEqual([[-2, 0], [2, 0]]);
+      expect(await undoDraw.evaluate((draw) => draw.undo())).toBe(true);
+      expect(await undoDraw.evaluate((draw) => draw.getAll().features.length)).toBe(0);
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 45_000);
+
+  test('avoids self snapping, clears guides and ignores polygon holes during hit testing', async () => {
+    const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [5, 5], zoom: 4 });
+      const bounds = (await probe.locator('#map').boundingBox())!;
+      const click = async (position: [number, number]) => {
+        const pixel = await map.evaluate((map, coordinates) => map.project(coordinates)!, position);
+        await probe.mouse.click(bounds.x + pixel[0], bounds.y + pixel[1]);
+      };
+      const draw = await map.evaluateHandle(async (map) => {
+        const draw = await map.addComponent({
+          id: 'snap-cleanup-editor', type: 'draw', controls: false,
+          data: {
+            type: 'FeatureCollection',
+            features: [{
+              type: 'Feature', id: 'line', geometry: { type: 'LineString', coordinates: [[3, 6], [7, 6]] },
+            }],
+          },
+          snapping: { toCoordinate: true, toLine: true, lineTolerance: 20, showGuides: true },
+        });
+        draw.selectFeature('line');
+        draw.on('unsnap', () => {
+          const container = map.getContainer();
+          container.dataset.unsnapCount = String(Number(container.dataset.unsnapCount ?? 0) + 1);
+        });
+        return draw;
+      });
+      const start = await map.evaluate((map) => map.project([4, 6])!);
+      await probe.mouse.move(bounds.x + start[0], bounds.y + start[1]);
+      await probe.mouse.down();
+      await probe.mouse.move(bounds.x + start[0], bounds.y + start[1] + 30, { steps: 5 });
+      await probe.mouse.up();
+      const movedY = await draw.evaluate((draw) => {
+        const feature = draw.get('line')!;
+        return feature.geometry.type === 'LineString' ? feature.geometry.coordinates[0][1] : 6;
+      });
+      expect(movedY).not.toBe(6);
+      await map.evaluate(async (map) => {
+        await map.updateComponent('snap-cleanup-editor', {
+          snapping: { toCustom: () => [5, 5], showGuides: true },
+        });
+      });
+      const next = await map.evaluate((map, y) => map.project([4, y])!, movedY);
+      await probe.mouse.move(bounds.x + next[0], bounds.y + next[1]);
+      await probe.mouse.down();
+      await probe.mouse.move(bounds.x + next[0], bounds.y + next[1] + 20, { steps: 5 });
+      await probe.mouse.up();
+      await expect.poll(() => map.evaluate((map) =>
+        map.getLayer('snap-cleanup-editor-handles')?.data?.featureIds?.includes('draw-snap-guide') ?? false,
+      )).toBe(false);
+      expect(await probe.locator('#map').getAttribute('data-unsnap-count')).toBe('1');
+      await map.evaluate((map) => map.removeComponent('snap-cleanup-editor'));
+
+      await map.evaluate(async (map) => map.addComponent({
+        id: 'hole-editor', type: 'draw', controls: false,
+        data: {
+          type: 'FeatureCollection',
+          features: [{
+            type: 'Feature', id: 'polygon',
+            geometry: {
+              type: 'Polygon',
+              coordinates: [
+                [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]],
+                [[4, 4], [6, 4], [6, 6], [4, 6], [4, 4]],
+              ],
+            },
+          }],
+        },
+      }));
+      await click([5, 5]);
+      expect(await map.evaluate(async (map) => {
+        const draw = await map.getComponent('hole-editor');
+        return draw?.type === 'draw' ? draw.getSelectedIds() : [];
+      })).toEqual([]);
+      await click([2, 2]);
+      expect(await map.evaluate(async (map) => {
+        const draw = await map.getComponent('hole-editor');
+        return draw?.type === 'draw' ? draw.getSelectedIds() : [];
+      })).toEqual(['polygon']);
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 45_000);
+});
+
+describe.sequential('Draw Multi editing', () => {
+  const runtime = setupBrowserTests();
+
+  test('imports, renders and edits Multi features', async () => {
+    const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 4 });
+      const draw = await map.evaluateHandle(async (map) => map.addComponent({
+        id: 'multi-editor', type: 'draw',
+        distance: { enabled: true, showTotal: true },
+        area: { enabled: true },
+        data: {
+          type: 'FeatureCollection',
+          features: [
+            {
+              type: 'Feature', id: 'multi-point',
+              geometry: { type: 'MultiPoint', coordinates: [[0, 0], [4, 4]] },
+            },
+            {
+              type: 'Feature', id: 'multi-line',
+              geometry: {
+                type: 'MultiLineString',
+                coordinates: [[[0, 0], [1, 0], [2, 0]], [[4, 4], [5, 5], [6, 6]]],
+              },
+            },
+            {
+              type: 'Feature', id: 'multi-polygon',
+              geometry: {
+                type: 'MultiPolygon',
+                coordinates: [
+                  [[[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]]],
+                  [[[4, 4], [6, 4], [6, 6], [4, 6], [4, 4]]],
+                ],
+              },
+            },
+          ],
+        },
+      }));
+      expect(await draw.evaluate((draw) => draw.getAll().features.length)).toBe(3);
+      expect(await map.evaluate((map) => map.getLayer('multi-editor-point')?.data?.length)).toBeGreaterThan(0);
+      expect(await map.evaluate((map) => map.getLayer('multi-editor-line')?.data?.length)).toBeGreaterThan(0);
+      expect(await map.evaluate((map) => map.getLayer('multi-editor-polygon')?.data?.length)).toBeGreaterThan(0);
+      expect(await map.evaluate((map) => map.getLayer('multi-editor-measurements')?.data?.length)).toBeGreaterThan(0);
+
+      const bounds = (await probe.locator('#map').boundingBox())!;
+      const drag = async (from: Position, offset: Position): Promise<void> => {
+        const start = await map.evaluate((map, coordinates) => map.project(coordinates)!, from);
+        await probe.mouse.move(bounds.x + start[0], bounds.y + start[1]);
+        await probe.mouse.down();
+        await probe.mouse.move(bounds.x + start[0] + offset[0], bounds.y + start[1] + offset[1], { steps: 5 });
+        await probe.mouse.up();
+      };
+
+      await draw.evaluate((draw) => draw.selectFeature('multi-polygon'));
+      await drag([6, 4], [25, 10]);
+      await expect.poll(() => draw.evaluate((draw) => {
+        const feature = draw.get('multi-polygon')!;
+        return feature.geometry.type === 'MultiPolygon' ? feature.geometry.coordinates[1][0][1][0] : null;
+      })).not.toBe(6);
+      expect(await draw.evaluate((draw) => {
+        const feature = draw.get('multi-polygon')!;
+        return feature.geometry.type === 'MultiPolygon' ? feature.geometry.coordinates[0][0][1] : null;
+      })).toEqual([2, 0]);
+      expect(await draw.evaluate((draw) => draw.undo())).toBe(true);
+      expect(await draw.evaluate((draw) => {
+        const feature = draw.get('multi-polygon')!;
+        return feature.geometry.type === 'MultiPolygon' ? feature.geometry.coordinates[1][0][1] : null;
+      })).toEqual([6, 4]);
+
+      await draw.evaluate((draw) => draw.selectFeature('multi-line'));
+      await drag([4.5, 4.5], [15, 10]);
+      await expect.poll(() => draw.evaluate((draw) => {
+        const feature = draw.get('multi-line')!;
+        return feature.geometry.type === 'MultiLineString' ? feature.geometry.coordinates[1].length : 0;
+      })).toBe(4);
+      expect(await draw.evaluate((draw) => {
+        const feature = draw.get('multi-line')!;
+        return feature.geometry.type === 'MultiLineString' ? feature.geometry.coordinates[0].length : 0;
+      })).toBe(3);
+
+      await draw.evaluate((draw) => draw.selectFeature('multi-point'));
+      await drag([4, 4], [20, 20]);
+      await expect.poll(() => draw.evaluate((draw) => {
+        const feature = draw.get('multi-point')!;
+        return feature.geometry.type === 'MultiPoint' ? feature.geometry.coordinates[1][0] : null;
+      })).not.toBe(4);
+      expect(await draw.evaluate((draw) => {
+        const feature = draw.get('multi-point')!;
+        return feature.geometry.type === 'MultiPoint' ? feature.geometry.coordinates[0] : null;
+      })).toEqual([0, 0]);
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+});

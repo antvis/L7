@@ -44,7 +44,7 @@ const draw = await map.addComponent({ id: 'editor', type: 'draw' });
 
 The default toolbar order is `select`, `point`, `line`, `polygon`, `rectangle`, `circle`, `undo`, `redo`, `delete`, `clear`. `controls` also accepts custom buttons in the format described by the [component API](/documentation/components/configuration/#control).
 
-Data APIs support `Point`, `MultiPoint`, `LineString`, `MultiLineString`, `Polygon`, and `MultiPolygon`. Multi features are edited by part/ring and retain their geometry type on export. See the [drawing guide](/documentation/draw/) and [Multi example](/examples/draw-multi/).
+Data APIs support `Point`, `MultiPoint`, `LineString`, `MultiLineString`, `Polygon`, and `MultiPolygon`. Multi features are edited by part/ring and retain their geometry type on export. See the [drawing guide](/documentation/draw/) and the [Multi editing example](/examples/draw-editing/).
 
 ### DrawModeOptions
 
@@ -126,7 +126,7 @@ Built-in constraints run before custom `validate` during provisional previews, e
 | `filter` | `(feature: Feature) => boolean` | Filters features that can participate in snapping |
 | `data` | `'draw' \| FeatureCollection \| Feature[] \| function` | Snapping data, default `'draw'`; a function receives the current position and returns data |
 
-Order is custom, vertices/segments/midpoints, then angle snapping when nothing else matches. Use `styles.snapColor` for guide styling and `snap`/`unsnap` for state notifications. See the [advanced snapping example](/examples/draw-snapping/) for a complete configuration.
+Order is custom, vertices/segments/midpoints, then angle snapping when nothing else matches. Use `styles.snapColor` for guide styling and `snap`/`unsnap` for state notifications.
 
 ### DrawHelperOptions
 

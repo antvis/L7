@@ -44,7 +44,7 @@ const draw = await map.addComponent({ id: 'editor', type: 'draw' });
 
 默认工具栏按钮依次为 `select`、`point`、`line`、`polygon`、`rectangle`、`circle`、`undo`、`redo`、`delete`、`clear`。`controls` 也可接收自定义按钮，格式见[组件 API](/documentation/components/configuration/#control)。
 
-数据 API 支持 `Point`、`MultiPoint`、`LineString`、`MultiLineString`、`Polygon` 和 `MultiPolygon`。Multi 图形按 part/ring 编辑节点，导出保持原几何类型；交互说明见[地图绘制](/documentation/draw/)和 [Multi 示例](/examples/draw-multi/)。
+数据 API 支持 `Point`、`MultiPoint`、`LineString`、`MultiLineString`、`Polygon` 和 `MultiPolygon`。Multi 图形按 part/ring 编辑节点，导出保持原几何类型；交互说明见[地图绘制](/documentation/draw/)和 [Multi 编辑示例](/examples/draw-editing/)。
 
 ### DrawModeOptions
 
@@ -126,7 +126,7 @@ draw.setMode('polygon', {
 | `filter` | `(feature: Feature) => boolean` | 过滤可参与吸附的图形 |
 | `data` | `'draw' \| FeatureCollection \| Feature[] \| function` | 吸附数据，默认 `'draw'`；函数接收当前位置并返回数据 |
 
-吸附顺序为自定义、节点/边/中点、未命中时的角度吸附。`styles.snapColor` 控制参考样式，`snap` 和 `unsnap` 通知状态变化。完整配置见[高级吸附示例](/examples/draw-snapping/)。
+吸附顺序为自定义、节点/边/中点、未命中时的角度吸附。`styles.snapColor` 控制参考样式，`snap` 和 `unsnap` 通知状态变化。
 
 ### DrawHelperOptions
 

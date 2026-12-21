@@ -61,4 +61,31 @@ describe('DrawStore', () => {
     store.deleteAll();
     expect(store.length).toBe(0);
   });
+
+  it('replaces all data through set and exposes internal read-only access', () => {
+    const store = new DrawStore();
+    store.add(point);
+    store.set({
+      type: 'FeatureCollection',
+      features: [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] } }],
+    });
+    expect(store.length).toBe(1);
+    expect(store.getFeatures()[0].geometry.type).toBe('Polygon');
+    expect(store.getFeatures()[0].id).toMatch(/^draw-/);
+  });
+
+  it('rejects unsupported geometries and missing features', () => {
+    const store = new DrawStore();
+    expect(() => store.add({ type: 'Feature', geometry: { type: 'GeometryCollection', geometries: [] } }))
+      .toThrow(/暂不支持编辑/);
+    expect(() => store.update({ type: 'Feature', id: 'missing', geometry: { type: 'Point', coordinates: [0, 0] } }))
+      .toThrow(/不存在/);
+    expect(() => store.setProperty('missing', 'name', 'value')).toThrow(/不存在/);
+  });
+
+  it('seeds the store from constructor data and returns undefined for missing ids', () => {
+    const store = new DrawStore({ type: 'FeatureCollection', features: [point] });
+    expect(store.length).toBe(1);
+    expect(store.get('missing')).toBeUndefined();
+  });
 });
