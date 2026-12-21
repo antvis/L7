@@ -1,4 +1,3 @@
-export type { AttributionEntry, AttributionOptions } from './attribution';
 export type {
   BuiltInControlButton,
   ControlButton,

@@ -17,7 +17,6 @@ import {
   type ScaleConfig,
   type ScaleUpdate,
 } from './component';
-import { Attribution, type AttributionOptions } from './component/attribution';
 import { Control } from './component/control';
 import { Marker } from './component/marker';
 import { Popup } from './component/popup';
@@ -51,6 +50,7 @@ import { placeSymbolLayers } from './layer/utils/symbol-layout';
 import { FrameScheduler, LayerManager, StandaloneNavigation } from './runtime';
 import type { FeatureId } from './source';
 import { assert, cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, parseCSSPadding, resolveContainer } from './utils';
+import { createAttribution, type AttributionOptions } from './utils/attribution';
 
 export interface MapViewState {
   readonly camera: Readonly<CameraState>;
@@ -114,7 +114,7 @@ export class Map {
   private readonly tooltipCallback?: MapOptions['tooltip'];
   private tooltip?: Popup;
   private readonly attributionOptions?: AttributionOptions;
-  private attribution?: Attribution;
+  private attributionCleanup?: () => void;
   private controlOverlay?: HTMLElement;
   private initialCamera!: CameraState;
   private provider: CameraProvider | null = null;
@@ -459,13 +459,9 @@ export class Map {
   private mountAttribution(): void {
     const options = this.attributionOptions;
     const entries = options?.entries;
-    if (!entries?.length || this.attribution) return;
+    if (!options || !entries?.length || this.attributionCleanup) return;
     this.controlOverlay ??= createControlOverlay(this.container);
-    this.attribution = new Attribution(this.controlOverlay, options);
-    // 底图适配器的默认条目未来在此拼在用户条目之前；按 id 去重，先到先得。
-    const byId = new globalThis.Map<string, NonNullable<AttributionOptions['entries']>[number]>();
-    for (const entry of entries) if (!byId.has(entry.id)) byId.set(entry.id, entry);
-    this.attribution.setEntries([...byId.values()]);
+    this.attributionCleanup = createAttribution(this.controlOverlay, options, entries);
   }
 
   private readonly onCameraChange = (): void => {
@@ -650,8 +646,8 @@ export class Map {
     this.components.clear();
     this.tooltip?.destroy();
     this.tooltip = undefined;
-    this.attribution?.destroy();
-    this.attribution = undefined;
+    this.attributionCleanup?.();
+    this.attributionCleanup = undefined;
     this.controlOverlay?.remove();
     this.controlOverlay = undefined;
     this.scheduler.destroy();

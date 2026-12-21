@@ -25,7 +25,7 @@ export type {
   CustomControlButton,
 } from './component';
 export type { MarkerAnchor, MarkerClickEvent, MarkerConfig, MarkerDragEndEvent, MarkerDragEvent, MarkerIcon, MarkerUpdate } from './component';
-export type { AttributionEntry, AttributionOptions } from './component';
+export type { AttributionEntry, AttributionOptions } from './utils/attribution';
 export type { PopupConfig, PopupUpdate } from './component';
 export type { ScaleConfig, ScaleUnit, ScaleUpdate } from './component';
 export type {
