@@ -21,6 +21,8 @@ await map.ready;
 
 Create `Map` after the container mounts. Reuse the instance when data changes and call `map.destroy()` on unmount. The app manages the lifetime of any external SDK map; destroy L7 first. Read `map.instance` after readiness to access that SDK map.
 
+Show credit lines on built-in views with `attribution: { entries: [{ label, url? }], position?, offsetX?, offsetY?, collapsible? }`. Entries render as given; the control collapses to an info icon unless `collapsible: false`. External basemap SDKs render their own attribution.
+
 ## Camera and export
 
 - Await `map.ready` before camera operations. For one point use `setCenter([lng, lat])` and `setZoom(zoom)`; for an extent use `fitBounds([[west, south], [east, north]], { padding: 24 })`. Cartesian bounds use XY pairs.
