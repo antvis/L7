@@ -33,19 +33,19 @@ type MvtSource = ReturnType<typeof resolveMvtSource>;
 export interface MvtOptions extends PickableLayerOptions {
   /** Pass the same options object to multiple layers to share loaded tiles. */
   data: MvtSourceOptions;
-  /** 只渲染指定 source-layer；默认渲染全部。 */
+  /** Renders only the given source-layer; renders all by default. */
   sourceLayer?: string | string[];
   /** Select features by their original source properties for this drawing layer. */
   filter?: MvtFilter;
-  /** 点要素样式，语义同 PointLayer；默认 radius 3、fill #1890ff。 */
+  /** Point feature styling, same semantics as PointLayer; defaults to radius 3 and fill #1890ff. */
   point?: Pick<PointOptions, 'radius' | 'fill' | 'stroke' | 'strokeWidth'>;
-  /** 线要素样式，语义同 LineLayer；默认 strokeWidth 1、stroke #1890ff。 */
+  /** Line feature styling, same semantics as LineLayer; defaults to strokeWidth 1 and stroke #1890ff. */
   line?: Pick<LineOptions, 'stroke' | 'strokeWidth'>;
-  /** 面要素样式，语义同 PolygonLayer；默认 fill #1890ff。 */
+  /** Polygon feature styling, same semantics as PolygonLayer; defaults to fill #1890ff. */
   polygon?: Pick<PolygonOptions, 'fill' | 'stroke' | 'strokeWidth'>;
 }
 
-/** MVT 矢量瓦片图层：解码后按点/线/面复用现有渲染实现。 */
+/** MVT vector tile layer: decodes tiles and reuses the existing point/line/polygon renderers. */
 export class MvtLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;
@@ -143,7 +143,7 @@ export class MvtLayer implements Layer {
   }
 
   private setStates(updates: ReadonlyMap<FeatureId, FeatureState | null>, highlight: boolean): void {
-    // 瓦片要素 ID 带 source-layer 前缀，数字行号只在子图层内部使用。
+    // Tile feature IDs carry a source-layer prefix; numeric row indexes stay internal to the sublayer.
     const states = highlight ? this.featureHighlights : this.featureStates;
     const changed = new Map<FeatureId, FeatureState | null>();
     for (const [id, state] of updates) {

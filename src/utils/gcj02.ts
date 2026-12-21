@@ -1,7 +1,7 @@
 const AXIS = 6378245;
 const ECCENTRICITY = 0.006693421622965943;
 
-/** GCJ-02 相对 WGS-84 的经纬度偏移（度），仅适用于中国境内。 */
+/** Longitude/latitude offset of GCJ-02 relative to WGS-84 (degrees), valid only within mainland China. */
 function gcj02Offset(longitude: number, latitude: number): [number, number] {
   const x = longitude - 105;
   const y = latitude - 35;
@@ -18,13 +18,13 @@ function gcj02Offset(longitude: number, latitude: number): [number, number] {
   return [lonOffset * k / Math.cos(rad), latOffset * k * m / (1 - ECCENTRICITY)];
 }
 
-/** WGS-84 → GCJ-02（高德/腾讯底图的坐标基准）。确定性正向偏移，仅适用于中国境内。 */
+/** WGS-84 → GCJ-02 (the datum of AMap/Tencent basemaps). Deterministic forward offset, valid only within mainland China. */
 export function wgs84ToGcj02(longitude: number, latitude: number): [number, number] {
   const [dLng, dLat] = gcj02Offset(longitude, latitude);
   return [longitude + dLng, latitude + dLat];
 }
 
-/** GCJ-02 → WGS-84 的近似反算，仅适用于中国境内。 */
+/** Approximate inverse of GCJ-02 → WGS-84, valid only within mainland China. */
 export function gcj02ToWgs84(longitude: number, latitude: number): [number, number] {
   const [dLng, dLat] = gcj02Offset(longitude, latitude);
   return [longitude - dLng, latitude - dLat];

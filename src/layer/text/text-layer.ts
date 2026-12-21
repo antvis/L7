@@ -27,18 +27,18 @@ import { pickSymbol, placeSymbols, wrapText, type CollisionSymbol, type ScreenPa
 import { projectLabelPath } from '../utils/path-label';
 import type { Point } from '../utils/geometry';
 
-// 每字符 6 顶点（2 三角形）的 UV 角序列
+// UV corner sequence: 6 vertices (2 triangles) per character
 const CHAR_UVS = new Float32Array([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1]);
 
-// SDF 图集基准字号（shader 中按要素尺寸缩放）
+// SDF atlas base font size (scaled per feature size in the shader)
 const ATLAS_FONT_SIZE = 24;
 const VERTEX = `#version 300 es
 #ifndef LINE_PLACEMENT
 in vec2 a_pos;
 #endif
-in vec4 a_rect;   // 相对锚点 [x, y, w, h]（atlas 字号系）
-in vec2 a_uv;     // 角点 0/1
-in vec4 a_tlbr;   // 图集 UV
+in vec4 a_rect;   // [x, y, w, h] relative to the anchor (atlas font size)
+in vec2 a_uv;     // corner 0/1
+in vec4 a_tlbr;   // atlas UV
 in vec3 a_transform;
 #ifdef LINE_PLACEMENT
 in vec3 a_path;
@@ -108,9 +108,9 @@ void main(void) {
   }
 #endif
   float d = texture(u_atlas, v_uv).r;
-  // tiny-sdf 编码中字形内值高，当前 cutoff 使边缘位于 0.75
+  // In tiny-sdf encoding, higher values are inside the glyph; the current cutoff puts the edge at 0.75
   float fill = smoothstep(0.65, 0.85, d);
-  // 描边环：边缘外一圈（≈2px @atlas 字号），u_outline.a = 0 时退化为纯字面
+  // Stroke ring: one band outside the edge (≈2px at atlas size); degenerates to the plain glyph when u_outline.a = 0
   float ring = smoothstep(0.45, 0.75, d);
   float hasOutline = step(0.001, u_outline.a);
   float alpha = mix(fill, max(fill, ring), hasOutline);
@@ -121,7 +121,7 @@ void main(void) {
 
 export interface TextBackgroundStyle {
   color: ColorValue;
-  /** 水平、垂直内边距，单位为 CSS 像素。默认 [6, 3]。 */
+  /** Horizontal and vertical padding in CSS pixels. Defaults to [6, 3]. */
   padding?: ScreenPair;
   borderRadius?: number;
   borderColor?: ColorValue;
@@ -129,40 +129,40 @@ export interface TextBackgroundStyle {
 }
 
 export interface TextOptions extends PickableLayerOptions {
-  /** 文本内容；支持按要素映射 */
+  /** Text content; per-feature mapping supported */
   text: AccessorValue<string>;
-  /** 字号（px），默认 14；支持按要素映射 */
+  /** Font size (px), defaults to 14; per-feature mapping supported */
   fontSize?: AccessorValue<number>;
-  /** 字体族，默认 sans-serif */
+  /** Font family, defaults to sans-serif */
   fontFamily?: string;
-  /** 字重，默认 normal */
+  /** Font weight, defaults to normal */
   fontWeight?: string;
-  /** 十六进制颜色或 RGBA 0-1 元组，默认 #333333；支持按要素映射 */
+  /** Hex color or RGBA 0-1 tuple, defaults to #333333; per-feature mapping supported */
   fill?: AccessorValue<ColorValue>;
-  /** 描边颜色（halo，深色描边保证文字在影像/热力背景上可读），默认无描边；v1 图层级常量 */
+  /** Stroke color (halo; a dark halo keeps text readable over imagery/heatmap backgrounds), defaults to none; v1 layer-level constant */
   haloColor?: ColorValue;
-  /** 点标注的背景，背景边界参与碰撞检测和拾取。 */
+  /** Background for point labels; the background bounds participate in collision detection and picking. */
   background?: TextBackgroundStyle;
-  /** 归一化锚点 [x, y]，从左上角 [0, 0] 到右下角 [1, 1]，默认居中。 */
+  /** Normalized anchor [x, y] from top-left [0, 0] to bottom-right [1, 1]; defaults to center. */
   anchor?: AccessorValue<ScreenPair>;
-  /** CSS 像素偏移 [x, y]，向右和向下为正。 */
+  /** CSS-pixel offset [x, y]; positive right and down. */
   offset?: AccessorValue<ScreenPair>;
-  /** CSS 像素最大行宽。默认只处理显式换行。 */
+  /** Maximum line width in CSS pixels. By default only explicit line breaks are applied. */
   wrapWidth?: number;
-  /** 多行基线间距相对字号的倍数。 */
+  /** Line height as a multiple of the font size. */
   lineHeight?: number;
-  /** point 使用点锚点；line 在 LineString / MultiLineString 上沿路径排布单行文字。 */
+  /** point uses the point anchor; line lays out a single line of text along LineString / MultiLineString paths. */
   placement?: 'point' | 'line';
-  /** 在图层内隐藏相互重叠的文字。默认关闭。 */
+  /** Hides overlapping text within the layer. Off by default. */
   collision?: boolean;
   collisionGroup?: string;
-  /** 默认锚点发生碰撞时按顺序尝试的其他锚点。 */
+  /** Alternative anchors tried in order when the default anchor collides. */
   anchorCandidates?: readonly ScreenPair[];
-  /** 避让优先级，较大的值优先。同优先级按数据顺序。 */
+  /** Collision priority; higher values win. Ties follow data order. */
   collisionPriority?: AccessorValue<number>;
 }
 
-/** 文字图层：tiny-sdf 生成 SDF 图集，逐字符屏幕空间 quad（deck.gl TextLayer 同款方案）。 */
+/** Text layer: tiny-sdf builds the SDF atlas, one screen-space quad per character (same approach as deck.gl TextLayer). */
 export class TextLayer implements Layer {
   readonly id: string;
   readonly data: DataTable;
@@ -200,7 +200,7 @@ export class TextLayer implements Layer {
   private visibility?: Float32Array;
   private visibilityBuffer?: Buffer;
   private bounds: (SymbolBounds | undefined)[] = [];
-  /** 描边色（halo），[0,0,0,0] 表示无描边 */
+  /** Stroke color (halo); [0,0,0,0] means no stroke */
   private readonly outline: [number, number, number, number];
   private readonly background?: {
     color: ReturnType<typeof parseColor>;
@@ -258,11 +258,11 @@ export class TextLayer implements Layer {
       this.background.color[3] *= resolveOpacity(options);
       this.background.borderColor[3] *= resolveOpacity(options);
     }
-    // 文本涉及的全部字符（图集按需生成）
+    // All characters used by the text (atlas generated on demand)
     this.charSet = [...new Set(this.texts.join('').replace(/[\r\n]/g, ''))];
   }
 
-  /** SDF 图集依赖 canvas 2D，故 build 为异步（Map 会 await）。 */
+  /** The SDF atlas depends on canvas 2D, so build is async (Map awaits it). */
   async build({ device }: LayerContext): Promise<void> {
     if (this.charSet.length === 0) return;
     this.resources.destroy();
@@ -282,7 +282,7 @@ export class TextLayer implements Layer {
       sampler: { magFilter: 'linear', minFilter: 'linear' },
     }));
 
-    // 逐字符布局：水平按推进量排布，垂直按字形边界对齐。
+    // Per-character layout: horizontal placement by advance, vertical alignment by glyph bounds.
     const pos: number[] = [];
     const rect: number[] = [];
     const tlbr: number[] = [];

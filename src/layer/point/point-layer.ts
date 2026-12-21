@@ -28,20 +28,20 @@ import { FeatureStyles } from '../utils/feature-styles';
 
 export interface PointOptions extends FeatureStyleOptions {
   shape?: 'circle' | 'square' | 'diamond';
-  /** 点半径（CSS px），默认 5；支持常量、accessor 或可序列化 ChannelSpec。 */
+  /** Point radius (CSS px), defaults to 5; accepts a constant, accessor or serializable ChannelSpec. */
   radius?: AccessorValue<number>;
-  /** #rgb/#rrggbb/#rrggbbaa 或 RGBA 0-1 元组；支持 accessor / ChannelSpec。 */
+  /** #rgb/#rrggbb/#rrggbbaa or RGBA 0-1 tuple; accessor / ChannelSpec supported. */
   fill?: AccessorValue<ColorValue>;
-  /** 描边宽度（CSS px），默认 0；以边界为中心线向内外各绘制一半（同 SVG/canvas），点外轮廓为 radius + strokeWidth/2。 */
+  /** Stroke width (CSS px), defaults to 0; centered on the boundary like SVG/canvas, so the outer outline is radius + strokeWidth/2. */
   strokeWidth?: AccessorValue<number>;
-  /** 描边颜色，默认黑色。 */
+  /** Stroke color, defaults to black. */
   stroke?: AccessorValue<ColorValue>;
   glow?: GlowStyle;
-  /** 循环扩张并淡出。duration 单位为毫秒，radiusScale 默认 2。 */
+  /** Expands and fades out in a loop. duration is in milliseconds; radiusScale defaults to 2. */
   pulse?: { duration: number; radiusScale?: number };
 }
 
-/** 点图层：GeoArrow Point → gl.POINTS，尺寸/颜色支持逐要素映射。 */
+/** Point layer: GeoArrow Point → gl.POINTS with per-feature size/color mapping. */
 export class PointLayer implements Layer {
   readonly id: string;
   readonly data: DataTable;
@@ -111,7 +111,7 @@ export class PointLayer implements Layer {
         ...(this.shape === 'diamond' && { POINT_DIAMOND: true }),
       },
       topology: 'point-list',
-      // v10 要求显式声明 buffer 内存布局，否则属性绑定静默失败（读到默认值 0）
+      // v10 requires an explicit buffer memory layout, otherwise attribute binding fails silently (reads default value 0)
       bufferLayout: [
         { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
         { name: 'a_size', stepMode: 'vertex', format: 'float32' },
@@ -142,7 +142,7 @@ export class PointLayer implements Layer {
   draw(renderPass: RenderPass, viewport: Viewport): void {
     const model = this.model;
     if (!model) return;
-    // luma v10 draw 时读取 props.uniforms，暂无公开 setter（待上游提供后替换）
+    // luma v10 reads props.uniforms at draw time; no public setter yet (to be replaced once upstream provides one)
     const uniforms = projectionUniforms(viewport as WebMercatorViewport);
     if (this.glow) Object.assign(uniforms, this.glow.uniforms);
     if (this.pulse) {

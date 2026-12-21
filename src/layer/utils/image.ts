@@ -1,4 +1,4 @@
-/** 加载图片为 HTMLImageElement（纹理上传用），crossOrigin 保障外域可上传。 */
+/** Loads an image as HTMLImageElement (for texture upload); crossOrigin keeps cross-origin images uploadable. */
 export function loadImage(url: string, signal?: AbortSignal): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();

@@ -20,7 +20,7 @@ export interface ModelSceneOptions {
   animation?: string;
 }
 
-/** 将 luma.gl glTF 场景放入地图的投影视口。 */
+/** Places a luma.gl glTF scene into the map's projection viewport. */
 export async function loadModelScene(
   device: Device,
   input: string | ModelData,
@@ -69,7 +69,7 @@ export async function loadModelScene(
   const project = (viewport: RenderViewport) => {
     const units = viewport.unitsPerMeter;
     const worldX = x - Math.round((x - viewport.centerWorld[0]) / 512) * 512;
-    // 光照计算使用以模型锚点为原点的米制坐标，避免墨卡托坐标舍入影响几何法线。
+    // Lighting uses meter coordinates centered on the model anchor, avoiding Mercator rounding that would distort geometry normals.
     const projection = new Matrix4(viewport.viewProjectionMatrix);
     if (viewport.projection === 'globe') {
       const [nx, ny, nz] = globePosition([longitude, latitude]);
@@ -97,7 +97,7 @@ export async function loadModelScene(
     draw(renderPass: RenderPass, viewport: RenderViewport) {
       if (animation) animator.setTime(performance.now() - start);
       const projection = project(viewport);
-      // 透视投影把相机原点映射到 clip-space 的 [0, 0, z, 0]。
+      // Perspective projection maps the camera origin to clip-space [0, 0, z, 0].
       const inverse = projection.clone().invert();
       const eye = viewport.projection
         ? inverse.transform([0, 0, -1, 1])

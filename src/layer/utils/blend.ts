@@ -1,16 +1,16 @@
 /**
- * 标准 over 混合参数（所有绘制到屏幕的 Model 统一使用）。
+ * Standard over-blending parameters (used uniformly by all Models drawn to the screen).
  *
- * luma v10 不显式传混合参数时 blend 关闭（replace 模式），源像素会连同
- * alpha 通道整体覆写目标——透明/半透明像素会把已绘制图层写穿，底图
- * 从画布透出（仅叠在不透明图层上时可见）。
+ * In luma v10, blend is off (replace mode) when no blending parameters are passed explicitly, so source pixels
+ * and the alpha channel overwrite the target entirely — transparent/semi-transparent pixels punch through already-drawn layers,
+ * letting the basemap show through (visible only when stacked over opaque layers).
  *
- * RGB 用 (SRC_ALPHA, 1-SRC_ALPHA) 标准 over 合成；
- * alpha 通道用 (ONE, 1-SRC_ALPHA) 保证目标不透明度单调不减——
- * 已不透明的区域保持不透明，后续图层只能增不透明度。
+ * RGB uses standard over compositing with (SRC_ALPHA, 1-SRC_ALPHA);
+ * the alpha channel uses (ONE, 1-SRC_ALPHA) so the target opacity is monotonically non-decreasing —
+ * already-opaque regions stay opaque, and later layers can only add opacity.
  *
- * 画布使用 premultipliedAlpha: true，混合后的 RGB 已乘过 alpha，
- * 可与底图或页面背景合成。累积型混合（如 heatmap splat 的 FBO 累积）需单独配置。
+ * The canvas uses premultipliedAlpha: true, so blended RGB is already alpha-multiplied
+ * and composites with the basemap or page background. Accumulative blending (e.g. heatmap splat FBO accumulation) needs its own configuration.
  */
 export const OVER_BLEND = {
   blend: true,

@@ -24,7 +24,7 @@ export interface BaiduInstance {
 }
 
 export class BaiduCameraProvider implements CameraProvider {
-  /** 百度影像按 BD-09 绘制，坐标 API 与其同基准。 */
+  /** Baidu imagery is drawn in BD-09; the coordinate API shares the same datum. */
   readonly datum = 'bd09' as const;
   private readonly listeners = new Set<(state: CameraState) => void>();
   private readonly events = ['update', 'moveend', 'zoomend'];

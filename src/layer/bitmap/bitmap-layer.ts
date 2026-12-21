@@ -16,13 +16,13 @@ import {
 import { ResourceTracker } from '../utils/resource-tracker';
 
 export interface BitmapOptions extends BaseLayerOptions {
-  /** 图片 URL（支持 data: URL） */
+  /** Image URL (data: URLs supported) */
   image: string;
-  /** [minX, minY, maxX, maxY] 或具名四角，坐标由当前视图解释。 */
+  /** [minX, minY, maxX, maxY] or named corners; coordinates are interpreted by the current view. */
   bounds: BitmapBounds;
 }
 
-/** 图片叠加图层：单张图片钉在四角坐标之间（deck.gl BitmapLayer 同款）。 */
+/** Image overlay layer: a single image pinned between corner coordinates (same as deck.gl BitmapLayer). */
 export class BitmapLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;
@@ -46,7 +46,7 @@ export class BitmapLayer implements Layer {
     this.coordinates = boundsToCoordinates(options.bounds);
   }
 
-  /** 图片纹理异步加载，故 build 为异步（Map 会 await）。 */
+  /** The image texture loads asynchronously, so build is async (Map awaits it). */
   async build({ device, viewport }: LayerContext, signal?: AbortSignal): Promise<void> {
     this.destroy();
     const image = await loadImage(this.url, signal);
@@ -68,7 +68,7 @@ export class BitmapLayer implements Layer {
     if (this.model) drawImageQuad(this.model, renderPass, viewport, this.opacity);
   }
 
-  /** 静态叠加图，无要素可拾取。 */
+  /** Static overlay image; no features to pick. */
   pick(): number | null {
     return null;
   }

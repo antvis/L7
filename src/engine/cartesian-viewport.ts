@@ -2,7 +2,7 @@ import { Matrix4 } from '@math.gl/core/matrix';
 import type { CameraState, RenderViewport } from './camera';
 import { projectToPixels, unprojectFromPixels } from '../utils/viewport';
 
-/** 局部平面坐标，X 向右，Y 向上，zoom 0 时一个单位为一个 CSS 像素。 */
+/** Local planar coordinates, X right and Y up; one unit equals one CSS pixel at zoom 0. */
 export class CartesianViewport implements RenderViewport {
   readonly projection = 'cartesian';
   readonly zoom: number;

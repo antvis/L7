@@ -4,7 +4,7 @@ import type { LinePosition } from '../../source/geojson';
 import type { Point } from './geometry';
 import { crossesWrapCut, projectLineDepth, projectLinePosition } from './line-stroke';
 
-/** 屏幕线段和 GPU 一样，在球面地平线处切断。 */
+/** Screen-space segments are cut at the globe horizon, same as the GPU. */
 export function hitsProjectedPath(path: LinePosition[], pixel: Point, toleranceSq: number, viewport: Viewport, scale = 1): boolean {
   if (path.length < 2) return false;
   let a = projectLinePosition(path[0], viewport, scale);

@@ -27,7 +27,7 @@ interface LayerManagerOptions {
   beforeDestroy?(layer: Layer): void;
 }
 
-/** 管理图层构建事务、顺序和资源所有权。 */
+/** Manages layer build transactions, ordering and resource ownership. */
 export class LayerManager {
   private readonly entries: LayerEntry[] = [];
   private buildController: AbortController | null = null;

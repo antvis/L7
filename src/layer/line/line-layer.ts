@@ -41,7 +41,7 @@ import { GLOW_FRAGMENT_GLSL, resolveGlow } from '../utils/glow';
 import type { ScreenPair } from '../utils/symbol-layout';
 import { ElevationScale, type ElevationScaleOptions } from '../utils/elevation-scale';
 
-// 每段 6 顶点（2 个三角形），角点编码 [端点 0/1, 侧向 ±1]
+// 6 vertices per segment (2 triangles); corners encode [endpoint 0/1, side ±1]
 const SEG_CORNERS = new Float32Array([0, -1, 1, -1, 0, 1, 1, -1, 1, 1, 0, 1]);
 
 const VERTEX = `#version 300 es
@@ -218,26 +218,26 @@ void main(void) {
 `;
 
 export interface LineOptions extends FeatureStyleOptions, ElevationScaleOptions {
-  /** 线宽（px），默认 1；支持按要素映射 */
+  /** Line width (px), defaults to 1; per-feature mapping supported */
   strokeWidth?: AccessorValue<number>;
-  /** 十六进制颜色或 RGBA 0-1 元组；支持按要素映射 */
+  /** Hex color or RGBA 0-1 tuple; per-feature mapping supported */
   stroke?: AccessorValue<ColorValue>;
-  /** 路径终点颜色，按累计 3D 长度从 stroke 渐变；每条子路径重新开始。 */
+  /** Path end color, gradient from stroke by cumulative 3D length; restarts for each subpath. */
   strokeEnd?: AccessorValue<ColorValue>;
   glow?: GlowStyle;
-  /** 虚线 [线段长度, 间隔长度]，单位为 CSS 像素。null 或省略表示实线。 */
+  /** Dash pattern [dash length, gap length] in CSS pixels. null or omitted means solid. */
   strokeDasharray?: AccessorValue<ScreenPair | null>;
-  /** 亮带沿每条路径循环移动。duration 为单次循环的毫秒数。 */
+  /** A light band travels along each path. duration is the milliseconds per cycle. */
   strokeAnimation?: { duration: number; delay?: number };
-  /** 路径端点样式，默认 butt。 */
+  /** Path cap style, defaults to butt. */
   strokeLinecap?: LineCap;
-  /** 路径折角样式，默认 miter。 */
+  /** Path join style, defaults to miter. */
   strokeLinejoin?: LineJoin;
-  /** 类式 API 的路径插值方式；配置式 API 使用独立的 type: 'arc'。 */
+  /** Path interpolation for the class-style API; the config-style API uses a separate type: 'arc'. */
   curve?: 'linear' | 'great-circle';
 }
 
-/** 在屏幕空间绘制带折点连接的 LineString / MultiLineString。 */
+/** Draws LineString / MultiLineString with proper joins in screen space. */
 export class LineLayer implements Layer {
   readonly id: string;
   readonly data: DataTable;
@@ -246,7 +246,7 @@ export class LineLayer implements Layer {
   readonly elevationScale: ElevationScale;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
-  /** 逐要素路径（经纬度），CPU 拾取复用 */
+  /** Per-feature paths (longitude/latitude), reused by CPU picking */
   private readonly sourcePaths: LinePosition[][][];
   private paths: LinePosition[][][];
   private readonly elevated: boolean;

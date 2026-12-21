@@ -95,12 +95,12 @@ export class GlobeSurface {
     this.model.draw(renderPass);
   }
 
-  /** 更新光照配置；传 null 关闭光照。 */
+  /** Updates the lighting config; pass null to disable lighting. */
   setLighting(lighting: GlobeLightingOptions | null): void {
     this.lighting = lighting;
   }
 
-  /** 昼夜明暗叠加：在图层之后绘制，仅作用于球面圆盘内部。 */
+  /** Day/night shading overlay: drawn after layers, applies only inside the globe disc. */
   drawLighting(renderPass: RenderPass, viewport: GlobeViewport): void {
     if (!this.lighting) return;
     const [x, y] = viewport.centerPixel;

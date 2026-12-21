@@ -5,8 +5,8 @@ const TILE_SIZE = 512;
 const MAX_LATITUDE = 85.05112878;
 
 /**
- * Web Mercator 视口：CameraState + 视口尺寸 → 经纬度/像素互转。
- * 内部复用 math.gl 与 mapbox 兼容的投影矩阵，统一 CPU / GPU 的 pitch 语义。
+ * Web Mercator viewport: CameraState + viewport size → longitude/latitude and pixel conversions.
+ * Internally reuses math.gl's mapbox-compatible projection matrices, unifying pitch semantics across CPU / GPU.
  */
 export class WebMercatorViewport {
   readonly width: number;
@@ -39,12 +39,12 @@ export class WebMercatorViewport {
     });
   }
 
-  /** 世界像素宽度（物理像素）：512 * 2^zoom × dpr，与物理画布对齐 */
+  /** World pixel width (physical pixels): 512 * 2^zoom × dpr, aligned with the physical canvas */
   get worldSize(): number {
     return TILE_SIZE * 2 ** this.camera.zoom * this.dpr;
   }
 
-  /** 相机中心的世界像素坐标 */
+  /** World pixel coordinates of the camera center */
   get centerPixels(): [number, number] {
     const [x, y] = this.viewport.center;
     return [x * 2 ** this.camera.zoom * this.dpr, (TILE_SIZE - y) * 2 ** this.camera.zoom * this.dpr];

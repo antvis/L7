@@ -13,7 +13,7 @@ export interface CogImageData {
 }
 
 export interface CogRasterData extends Omit<CogImageData, 'pixels'> {
-  /** 波段按行从北向南排列，每个波段有 width × height 个值。 */
+  /** Bands are laid out row by row from north to south; each band holds width × height values. */
   bands: readonly ArrayLike<number>[];
   noData?: number | null;
 }
@@ -60,7 +60,7 @@ async function openCog(url: string, maxSize: number, signal?: AbortSignal, block
   return { base, image, width, height, bounds: base.getBoundingBox() as CogImageData['bounds'] };
 }
 
-/** COG → 可直接上传 GPU 的 RGBA 影像。 */
+/** COG → RGBA imagery ready for GPU upload. */
 export async function loadCogImage(
   url: string,
   maxSize: number,
@@ -103,7 +103,7 @@ export async function loadCogRaster(
   return { bounds, width, height, bands, noData: image.getGDALNoData() ?? base.getGDALNoData() };
 }
 
-/** WGS84 COG 第一波段 → 规则 DEM 网格。 */
+/** First band of a WGS84 COG → regular DEM grid. */
 export async function loadCogTerrain(
   url: string,
   maxSize: number,

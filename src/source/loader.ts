@@ -1,6 +1,6 @@
 import type { DataTable } from './table';
 
-/** 数据加载器：纯函数，URL / bytes → GeoArrow 列存。 */
+/** Data loader: pure function, URL / bytes → GeoArrow columnar storage. */
 export type Loader<TOptions = unknown> = (
   input: string | Uint8Array,
   options?: TOptions,

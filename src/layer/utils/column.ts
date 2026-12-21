@@ -1,4 +1,4 @@
-/** 单个方柱的 12 个三角形：xy 为半径倍数，z 为高度倍数。 */
+/** 12 triangles of a single box column: xy as radius multiples, z as height multiples. */
 export function buildColumnVertices(): { corners: Float32Array; shades: Float32Array } {
   const faces: Array<{ shade: number; vertices: number[][] }> = [
     { shade: 1, vertices: [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, -1, 1], [1, 1, 1], [-1, 1, 1]] },
@@ -18,7 +18,7 @@ export function buildColumnVertices(): { corners: Float32Array; shades: Float32A
   return { corners: Float32Array.from(corners), shades: Float32Array.from(shades) };
 }
 
-/** 单个圆柱的顶面和侧面，xy 为半径倍数，z 为高度倍数。 */
+/** Top face and side wall of a single cylinder, xy as radius multiples, z as height multiples. */
 export function buildCylinderVertices(): ReturnType<typeof buildColumnVertices> {
   const sides = 16;
   const corners = new Float32Array(sides * 9 * 3);

@@ -3,10 +3,10 @@ import { assert } from '../../utils/assert';
 import { getLoaderRegistry } from '../../loader';
 import type { ColorValue } from './attributes';
 
-/** 单 buffer 点云数据：位置为锚点附近的东、北、上米制坐标。 */
+/** Single-buffer point cloud data: positions are east/north/up meter coordinates near the anchor. */
 export interface PointCloudData {
   positions: ArrayLike<number>;
-  /** 逐点 RGB 或 RGBA，通道范围 0-255。 */
+  /** Per-point RGB or RGBA, channel range 0-255. */
   colors?: ArrayLike<number>;
 }
 
@@ -118,7 +118,7 @@ type LoadPointCloud = (
   options: { core: { worker: boolean; fetch: { signal?: AbortSignal } } },
 ) => Promise<PointCloudMesh>;
 
-/** 浏览器中由 loaders.gl Worker 解析 PLY / LAS / LAZ。 */
+/** PLY / LAS / LAZ parsed by loaders.gl workers in the browser. */
 export async function loadPointCloud(
   url: string,
   signal?: AbortSignal,

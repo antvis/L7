@@ -5,7 +5,7 @@ interface IndexedValues {
   get(index: number): unknown;
 }
 
-/** Arrow List 或普通数组 → 有限数字数组。 */
+/** Arrow List or plain array → array of finite numbers. */
 export function toNumberArray(value: unknown): number[] {
   const values = Array.isArray(value)
     ? value

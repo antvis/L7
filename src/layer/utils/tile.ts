@@ -2,7 +2,7 @@ import { GlobeViewport, type RenderViewport } from '../../engine';
 import type { Point } from './geometry';
 import { buildImageQuad } from './quad';
 
-/** XYZ 瓦片。 */
+/** XYZ tile. */
 export interface Tile {
   z: number;
   x: number;
@@ -12,7 +12,7 @@ export interface Tile {
 const MERCATOR_MAX_LAT = 85.05112878;
 const XYZ_TILE_SIZE = 256;
 
-/** 瓦片四角经纬度：[左上, 右上, 右下, 左下]（与 buildImageQuad 约定一致）。 */
+/** Tile corner longitudes/latitudes: [top-left, top-right, bottom-right, bottom-left] (same convention as buildImageQuad). */
 export function tileCorners(z: number, x: number, y: number): [Point, Point, Point, Point] {
   const n = 2 ** z;
   const west = (x / n) * 360 - 180;
@@ -27,7 +27,7 @@ export function tileCorners(z: number, x: number, y: number): [Point, Point, Poi
   ];
 }
 
-/** 球面纹理按 Mercator 行采样，使瓦片内的 UV 与原图一致。 */
+/** Samples the sphere texture by Mercator row so UVs within the tile match the source image. */
 export function buildTileQuad(
   { z, x, y }: Tile, globe: boolean, sourceZoom = z,
 ): ReturnType<typeof buildImageQuad> {
@@ -51,7 +51,7 @@ export function ancestorTile(tile: Tile, z: number): Tile {
   return { z, x: Math.floor(tile.x / scale), y: Math.floor(tile.y / scale) };
 }
 
-/** 平面按视口外包盒选瓦片，球面按地平线和屏幕范围裁剪。 */
+/** Planar view selects tiles by the viewport bounding box; the globe clips by horizon and screen extent. */
 export function visibleTiles(viewport: RenderViewport, maxZoom = 22, worldCopies = false, maxTiles = Infinity, zoomOffset = 0): Tile[] {
   const z = Math.max(0, Math.min(maxZoom, Math.floor(viewport.zoom) + zoomOffset));
   if (viewport instanceof GlobeViewport) return visibleGlobeTiles(viewport, z);
@@ -106,7 +106,7 @@ export function visibleTiles(viewport: RenderViewport, maxZoom = 22, worldCopies
 
 export function visibleRasterTiles(viewport: RenderViewport, maxZoom: number): Tile[] {
   if (!(viewport instanceof GlobeViewport)) return visibleTiles(viewport, maxZoom, true);
-  // 球面相机缩放以视口尺寸为基准，按赤道周长匹配屏幕像素和瓦片像素。
+  // Globe camera zoom is based on the viewport size, matching screen pixels to tile pixels via the equatorial circumference.
   const worldPixels = 2 * Math.PI * viewport.radius;
   const z = Math.max(0, Math.min(Math.floor(maxZoom), Math.round(Math.log2(worldPixels / XYZ_TILE_SIZE))));
   const tiles = visibleGlobeTiles(viewport, z);
@@ -124,7 +124,7 @@ function visibleGlobeTiles(viewport: GlobeViewport, targetZoom: number): Tile[] 
     const [east, south] = southeast;
     const latitude = (north + south) / 2;
     const center: Point = [(west + east) / 2, latitude];
-    // 先沿中心纬线、再沿经线给出角距离上界，覆盖整个瓦片及其曲边。
+    // Bounds the angular distance first along the center parallel, then along meridians, covering the whole tile including its curved edges.
     const angle = (north - south + (east - west) * Math.cos(latitude * Math.PI / 180)) * Math.PI / 360;
     const chord = 2 * Math.sin(Math.min(Math.PI, angle) / 2) + 1e-12;
     if (viewport.projectDepth(center) > 1 + chord) return;
@@ -143,12 +143,12 @@ function visibleGlobeTiles(viewport: GlobeViewport, targetZoom: number): Tile[] 
   return tiles;
 }
 
-/** 瓦片行顶部纬度（Web Mercator 标准公式）。 */
+/** Top latitude of a tile row (standard Web Mercator formula). */
 export function tileLat(y: number, z: number): number {
   return (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / 2 ** z))) * 180) / Math.PI;
 }
 
-/** 纬度 → 瓦片行坐标（连续值）。 */
+/** Latitude → tile row coordinate (continuous). */
 function latToRow(lat: number, n: number): number {
   const latR = (lat * Math.PI) / 180;
   return ((1 - Math.asinh(Math.tan(latR)) / Math.PI) / 2) * n;
@@ -163,7 +163,7 @@ export function tileFromId(id: string): Tile {
   return { z, x, y };
 }
 
-/** 世界副本共享标准 XYZ 列对应的图片。 */
+/** World copies share the image of the corresponding standard XYZ column. */
 export function sourceTile(tile: Tile): Tile {
   return { ...tile, x: wrapColumn(tile.x, 2 ** tile.z) };
 }
