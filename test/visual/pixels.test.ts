@@ -98,6 +98,30 @@ describe.sequential('rendered pixels', () => {
     }
   });
 
+  test('fills a polar polygon once where the Mercator latitude limit flattens its edge', async () => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(page, { type: 'none', center: [0, -82], zoom: 0, backgroundColor: '#000000' });
+      const pixels = await map.evaluate(async (map) => {
+        await map.addLayer({
+          id: 'polar', type: 'polygon', fill: '#ff00ff', opacity: 0.5,
+          data: { type: 'FeatureCollection', features: [{ geometry: { type: 'Polygon', coordinates: [[
+            [-180, -90], [-180, -80], [-160, -75], [-30, -66], [30, -85], [180, -75], [180, -90], [-180, -90],
+          ]] } }] },
+        });
+        await map.exportImage();
+        return ([[-40, -80], [-40, -83], [30, -75]] as [number, number][]).map((point) => map.project(point)!);
+      });
+      const image = PNG.sync.read(await page.locator('canvas').screenshot());
+      const [interior, polar, exterior] = pixels.map(([x, y]) => image.data[(Math.round(y) * image.width + Math.round(x)) * 4]);
+      expect(interior).toBeCloseTo(128, -1);
+      expect(polar).toBe(interior);
+      expect(exterior).toBe(0);
+    } finally {
+      await page.close();
+    }
+  });
+
   test('draws label backgrounds and includes their padding in collision and picking', async () => {
     const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
     try {
@@ -1208,6 +1232,40 @@ describe.sequential('rendered pixels', () => {
         expect(isMagenta(image, chord)).toBe(projection === 'mercator');
         expect(chordHit).toBe(projection === 'mercator' ? 'parallel' : undefined);
       }
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test.each(['grid', 'hexagon'] as const)('keeps a Mercator %s cell intact across the longitude wrap', async (type) => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [5, 5], zoom: -0.5 });
+      await map.evaluate(async (map, type) => {
+        const options = {
+          id: 'cell', fill: '#ff00ff' as const, pickable: true,
+          data: { type: 'FeatureCollection' as const, features: [{
+            geometry: { type: 'Point' as const, coordinates: [-175, 5] as [number, number] },
+          }] },
+        };
+        await map.addLayer(type === 'grid' ? { ...options, type, cellSizeMeters: 1_000_000 }
+          : { ...options, type, radiusMeters: 500_000 });
+      }, type);
+      const inspect = async (longitudes: number[]) => {
+        const samples = await map.evaluate(async (map, longitudes) => {
+          await map.exportImage();
+          return longitudes.map((longitude) => {
+            const pixel = map.project([longitude, 5])!;
+            return { pixel, hit: map.pick(pixel)?.layer.id ?? null };
+          });
+        }, longitudes);
+        const image = PNG.sync.read(await probe.locator('canvas').screenshot());
+        return samples.map(({ pixel, hit }) => ({ drawn: isMagenta(image, pixel), hit }));
+      };
+      const nearEdge = type === 'grid' ? -176 : -174;
+      expect(await inspect([5, nearEdge])).toEqual([{ drawn: false, hit: null }, { drawn: true, hit: 'cell' }]);
+      await map.evaluate((map) => map.setCenter([-175, 5]));
+      expect(await inspect([-175])).toEqual([{ drawn: true, hit: 'cell' }]);
     } finally {
       await probe.close();
     }

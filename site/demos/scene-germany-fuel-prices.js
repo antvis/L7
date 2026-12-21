@@ -1,5 +1,4 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const [{ features }, prices] = await Promise.all([
   // German postal boundaries merged by two-digit postal prefix.
@@ -25,23 +24,21 @@ const formatPrice = new Intl.NumberFormat(zh ? 'zh-CN' : 'en-GB', {
 const container = document.getElementById('map');
 container.innerHTML = `
   <style>
-    .fuel-note, .fuel-legend { position: absolute; z-index: 3; top: 10px; pointer-events: none;
-      padding: 4px 6px; background: white; font: 12px system-ui; }
-    .fuel-note { left: 10px; max-width: calc(100% - 112px); }
-    .fuel-legend { right: 10px; text-align: center; }
-    .fuel-legend i { display: block; height: 4px; background: linear-gradient(90deg, ${colors.join(', ')}); }
+    .fuel-note { position: absolute; z-index: 3; top: 10px; left: 10px; pointer-events: none;
+      padding: 4px 6px; background: white; font: 12px system-ui; max-width: calc(100% - 20px); }
   </style>
-  <div class="fuel-note"><time></time> &middot; ${text.sample}<br>${text.units} <span></span></div>
-  <div class="fuel-legend"><i aria-hidden="true"></i>&minus;7&nbsp; 0&nbsp; +7</div>`;
+  <div class="fuel-note"><time></time> &middot; ${text.sample}<br>${text.units} <span></span></div>`;
 
 const map = new Map({
   container,
-  map: (container) => new MapLibreMap({
-    container, style: 'https://tiles.openfreemap.org/styles/positron',
-    bounds: [[5.85, 47.25], [15.08, 55.08]],
-    fitBoundsOptions: { padding: { top: 70, right: 18, bottom: 62, left: 18 } },
-    renderWorldCopies: false, maxPitch: 0, scrollZoom: false,
-  }),
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [10.465, 51.165],
+      viewMode: '2D',
+      scrollWheel: false,
+      zoom: 6,
+      mapStyle: 'amap://styles/whitesmoke',
+    }),
 });
 const dateLabel = container.querySelector('time');
 const readout = container.querySelector('.fuel-note span');

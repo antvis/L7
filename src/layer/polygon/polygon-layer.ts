@@ -31,13 +31,13 @@ import type { PolygonMesh } from '../utils/polygon';
 import { meshPickPoint, meshTriangleDepth, meshVertexClip } from '../utils/mesh-pick';
 
 const VERTEX = `#version 300 es
-in vec3 a_pos;
+in vec4 a_pos;
 in vec4 a_color;
 in float a_shade;
 out vec4 v_color;
 ${PROJECT_GLSL}
 void main(void) {
-  gl_Position = projectPosition(a_pos.xy, a_pos.z);
+  gl_Position = projectPosition(a_pos.xy, a_pos.z, a_pos.w);
   v_color = vec4(a_color.rgb * a_shade, a_color.a);
 }
 `;
@@ -98,7 +98,7 @@ export class PolygonLayer implements Layer {
   private readonly resources = new ResourceTracker();
   private device: Device | null = null;
   private invalidate?: () => void;
-  private globe = false;
+  private projection: Viewport['projection'];
   private mesh?: Pick<PolygonMesh, 'positions' | 'featureIndexes'>;
   private projectedMesh?: { viewport: Viewport; vertices: Float64Array };
   private model: Model | null = null;
@@ -149,20 +149,20 @@ export class PolygonLayer implements Layer {
           sampler: { addressModeU: 'repeat', addressModeV: 'repeat', magFilter: 'linear', minFilter: 'linear' },
         });
         this.patternSize ??= [image.width, image.height];
-        this.buildModel(device, viewport.projection === 'globe');
+        this.buildModel(device, viewport.projection);
         this.outline?.build(context);
       });
     }
-    this.buildModel(device, viewport.projection === 'globe');
+    this.buildModel(device, viewport.projection);
     this.outline?.build(context);
   }
 
-  private buildModel(device: Device, globe: boolean): void {
+  private buildModel(device: Device, projection: Viewport['projection']): void {
     this.resources.destroy();
     this.styles.detach();
     this.model = null;
-    this.globe = globe;
-    const mesh = buildPolygonMesh(this.polygons, this.elevations, this.extruded, globe);
+    this.projection = projection;
+    const mesh = buildPolygonMesh(this.polygons, this.elevations, this.extruded, projection);
     this.mesh = this.extruded ? { positions: mesh.positions, featureIndexes: mesh.featureIndexes } : undefined;
     this.projectedMesh = undefined;
     if (mesh.positions.length === 0) return;
@@ -177,11 +177,11 @@ export class PolygonLayer implements Layer {
       ...(this.pattern && { bindings: { u_pattern: this.pattern } }),
       topology: 'triangle-list',
       bufferLayout: [
-        { name: 'a_pos', stepMode: 'vertex', format: 'float32x3' },
+        { name: 'a_pos', stepMode: 'vertex', format: 'float32x4' },
         { name: 'a_color', stepMode: 'vertex', format: 'float32x4' },
         { name: 'a_shade', stepMode: 'vertex', format: 'float32' },
       ],
-      vertexCount: mesh.positions.length / 3,
+      vertexCount: mesh.featureIndexes.length,
       attributes: {
         a_pos: this.resources.add(device.createBuffer({ data: mesh.positions })),
         a_color: this.resources.add(this.styles.build(device, offsets)),
@@ -196,8 +196,7 @@ export class PolygonLayer implements Layer {
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
-    const globe = viewport.projection === 'globe';
-    if (this.device && globe !== this.globe) this.buildModel(this.device, globe);
+    if (this.device && viewport.projection !== this.projection) this.buildModel(this.device, viewport.projection);
     const model = this.model;
     if (!model) return;
     (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms = {
@@ -231,8 +230,9 @@ export class PolygonLayer implements Layer {
     if (this.projectedMesh?.viewport !== viewport) {
       const vertices = new Float64Array(featureIndexes.length * 4);
       for (let index = 0; index < featureIndexes.length; index++) {
-        const offset = index * 3;
-        vertices.set(meshVertexClip(viewport as RenderViewport, [positions[offset], positions[offset + 1]], positions[offset + 2]), index * 4);
+        const offset = index * 4;
+        vertices.set(meshVertexClip(viewport as RenderViewport,
+          [positions[offset], positions[offset + 1]], positions[offset + 2], 0, 0, positions[offset + 3]), offset);
       }
       this.projectedMesh = { viewport, vertices };
     }

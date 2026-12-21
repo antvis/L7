@@ -25,12 +25,12 @@ import {
 import { ResourceTracker } from './utils/resource-tracker';
 
 const VERTEX = `#version 300 es
-in vec2 a_pos;
+in vec3 a_pos;
 in vec4 a_color;
 out vec4 v_color;
 ${PROJECT_GLSL}
 void main(void) {
-  gl_Position = screenToNdc(projectToScreen(a_pos));
+  gl_Position = screenToNdc(projectToScreen(a_pos.xy, 0.0, a_pos.z));
   v_color = a_color;
 }
 `;
@@ -109,10 +109,10 @@ export class CellLayer implements Layer {
       fs: FRAGMENT,
       topology: 'triangle-list',
       bufferLayout: [
-        { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
+        { name: 'a_pos', stepMode: 'vertex', format: 'float32x3' },
         { name: 'a_color', stepMode: 'vertex', format: 'float32x4' },
       ],
-      vertexCount: positions.length / 2,
+      vertexCount: positions.length / 3,
       attributes: {
         a_pos: this.resources.add(device.createBuffer({ data: positions })),
         a_color: this.resources.add(device.createBuffer({ data: vertColors })),

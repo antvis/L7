@@ -1,20 +1,19 @@
 import { Map } from '@antv/l7';
 import '@antv/l7/loaders/point-cloud';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [6.85, 45.83],
-      zoom: 9.0,
+      zoom: 10,
+      viewMode: '3D',
       pitch: 51,
-      bearing: 12,
-      renderWorldCopies: false,
-      minZoom: 6,
+      rotation: 12,
       maxPitch: 51,
-      style: 'https://tiles.openfreemap.org/styles/liberty',
+      zooms: [7, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/normal',
     }),
 });
 

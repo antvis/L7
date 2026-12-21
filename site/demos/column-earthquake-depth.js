@@ -1,5 +1,4 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
 const data = await fetch('https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr').then((response) => response.json());
@@ -7,16 +6,16 @@ const data = await fetch('https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAA
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [-150.5, 62],
-      zoom: 4.8,
+      zoom: 5.8,
+      viewMode: '3D',
       pitch: 56,
-      bearing: -22,
-      renderWorldCopies: false,
-      minZoom: 4.6,
+      rotation: -22,
       maxPitch: 56,
-      style: 'https://tiles.openfreemap.org/styles/fiord',
+      zooms: [5.6, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 

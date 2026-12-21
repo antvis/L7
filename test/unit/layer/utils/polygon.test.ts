@@ -7,18 +7,19 @@ const square: [number, number][] = [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]];
 describe('buildPolygonMesh', () => {
   it('挤出多边形生成顶面与四面侧墙', () => {
     const mesh = buildPolygonMesh([[[square]]], [120], true);
-    expect(mesh.positions).toHaveLength(30 * 3);
+    expect(mesh.positions).toHaveLength(30 * 4);
     expect(mesh.shades).toHaveLength(30);
-    expect(Math.max(...mesh.positions.filter((_, index) => index % 3 === 2))).toBe(120);
+    expect(Math.max(...mesh.positions.filter((_, index) => index % 4 === 2))).toBe(120);
+    expect(mesh.positions.filter((_, index) => index % 4 === 3)).toEqual(new Float32Array(30).fill(5));
   });
 
   it('未闭合环正确挤出，负高程保持在地面', () => {
     const ring = square.slice(0, -1);
     const elevated = buildPolygonMesh([[[ring]]], [12], true);
     const belowGround = buildPolygonMesh([[[ring]]], [-1], true);
-    expect(elevated.positions).toHaveLength(30 * 3);
-    expect(belowGround.positions).toHaveLength(6 * 3);
-    expect(belowGround.positions.filter((_, index) => index % 3 === 2)).toEqual(new Float32Array(6));
+    expect(elevated.positions).toHaveLength(30 * 4);
+    expect(belowGround.positions).toHaveLength(6 * 4);
+    expect(belowGround.positions.filter((_, index) => index % 4 === 2)).toEqual(new Float32Array(6));
   });
 });
 
