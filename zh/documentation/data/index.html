@@ -199,11 +199,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'raster-tile-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'raster-tile'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.png'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="mvt"><a class="docs-heading-link" href="#mvt">MVT</a></h3><p><code>data</code> 为 XYZ PBF URL 模板。<code>sourceLayer</code> 选瓦片文件中的子图层。需要交互时，可使用图层的 <code>onClick</code>。</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="mvt"><a class="docs-heading-link" href="#mvt">MVT</a></h3><p><code>data.tiles</code> 为 XYZ PBF URL 模板。<code>sourceLayer</code> 选瓦片文件中的子图层。多个绘制层传入同一个 <code>data</code> 对象即可共享瓦片。需要交互时，可使用图层的 <code>onClick</code>。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'mvt-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E">, sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: { tiles: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E"> }, sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="cog"><a class="docs-heading-link" href="#cog">COG</a></h3><p><code>data</code> 可传 COG URL，或已解码的 RGBA 像素或多波段数据。栅格网格使用底图对应的经纬度坐标系。<code>maxSize</code> 限制 URL 解码后影像的长边，默认 2048 像素。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'cog-data'</span><span style="color:#24292E">,</span></span>
@@ -302,13 +302,13 @@ await map.addLayer({
 
 ### MVT
 
-`data` 为 XYZ PBF URL 模板。`sourceLayer` 选瓦片文件中的子图层。需要交互时，可使用图层的 `onClick`。
+`data.tiles` 为 XYZ PBF URL 模板。`sourceLayer` 选瓦片文件中的子图层。多个绘制层传入同一个 `data` 对象即可共享瓦片。需要交互时，可使用图层的 `onClick`。
 
 ```javascript
 await map.addLayer({
   id: &#39;mvt-data&#39;,
   type: &#39;mvt&#39;,
-  data: &#39;/tiles/{z}/{x}/{y}.pbf&#39;, sourceLayer: &#39;roads&#39;,
+  data: { tiles: &#39;/tiles/{z}/{x}/{y}.pbf&#39; }, sourceLayer: &#39;roads&#39;,
 });
 ```
 

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
-  <title>Select MVT source layers · L7 Examples</title>
-  <meta name="description" content="Select the waterway and water source layers to display rivers and lakes.">
+  <title>Share an MVT source · L7 Examples</title>
+  <meta name="description" content="Draw lakes, river casings, and river lines from one OpenFreeMap vector tile source.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/examples/mvt-source-layers/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/mvt-source-layers/">
@@ -16,22 +16,22 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:title" content="Select MVT source layers · L7 Examples">
-  <meta property="og:description" content="Select the waterway and water source layers to display rivers and lakes.">
+  <meta property="og:title" content="Share an MVT source · L7 Examples">
+  <meta property="og:description" content="Draw lakes, river casings, and river lines from one OpenFreeMap vector tile source.">
   <meta property="og:url" content="https://l7.antv.vision/examples/mvt-source-layers/">
   <meta property="og:image" content="https://l7.antv.vision/examples/mvt-source-layers.webp">
-  <meta property="og:image:alt" content="Select MVT source layers">
+  <meta property="og:image:alt" content="Share an MVT source">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Select MVT source layers · L7 Examples">
-  <meta name="twitter:description" content="Select the waterway and water source layers to display rivers and lakes.">
+  <meta name="twitter:title" content="Share an MVT source · L7 Examples">
+  <meta name="twitter:description" content="Draw lakes, river casings, and river lines from one OpenFreeMap vector tile source.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/mvt-source-layers.webp">
-  <meta name="twitter:image:alt" content="Select MVT source layers">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Select MVT source layers","item":"https://l7.antv.vision/examples/mvt-source-layers/"}]}</script>
+  <meta name="twitter:image:alt" content="Share an MVT source">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Share an MVT source","item":"https://l7.antv.vision/examples/mvt-source-layers/"}]}</script>
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
   <script type="module" crossorigin src="/assets/shell-DYMYeMqr.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DRsr_U7F.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-C_ucebLv.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -190,7 +190,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>Specialized formats</h2>
           <ul>
-            <li><a href="/examples/mvt-source-layers/" aria-current="page">Select MVT source layers</a></li><li><a href="/examples/mvt-point-features/">Points from vector tiles</a></li><li><a href="/examples/scene-china-aqi-glow/">China AQI heatmap</a></li><li><a href="/examples/model-binary-gltf/">Load a binary glTF model</a></li><li><a href="/examples/model-shanghai-lujiazui/">Lujiazui city model</a></li><li><a href="/examples/point-cloud-ply/">Load an elevation point cloud from PLY</a></li>
+            <li><a href="/examples/mvt-source-layers/" aria-current="page">Share an MVT source</a></li><li><a href="/examples/mvt-point-features/">Points from vector tiles</a></li><li><a href="/examples/scene-china-aqi-glow/">China AQI heatmap</a></li><li><a href="/examples/model-binary-gltf/">Load a binary glTF model</a></li><li><a href="/examples/model-shanghai-lujiazui/">Lujiazui city model</a></li><li><a href="/examples/point-cloud-ply/">Load an elevation point cloud from PLY</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Raster data</h2>
@@ -303,9 +303,9 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <div>
             <div class="example-title">
               <span class="example-category">Data</span>
-              <h1>Select MVT source layers</h1>
+              <h1>Share an MVT source</h1>
             </div>
-            <p class="example-description">Select the waterway and water source layers to display rivers and lakes.</p>
+            <p class="example-description">Draw lakes, river casings, and river lines from one OpenFreeMap vector tile source.</p>
             
           </div>
           <div class="example-heading-actions">
@@ -317,7 +317,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="Select MVT source layers" data-example-frame style="background-color: #101e30" data-attribution="&lt;a href=&quot;https://openfreemap.org/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;OpenFreeMap&lt;/a&gt; © &lt;a href=&quot;https://openmaptiles.org/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;OpenMapTiles&lt;/a&gt; · &lt;a href=&quot;https://www.openstreetmap.org/copyright&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;OpenStreetMap contributors&lt;/a&gt;" data-requires-amap tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="Share an MVT source" data-example-frame style="background-color: #101e30" data-attribution="&lt;a href=&quot;https://openfreemap.org/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;OpenFreeMap&lt;/a&gt; © &lt;a href=&quot;https://openmaptiles.org/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;OpenMapTiles&lt;/a&gt; · &lt;a href=&quot;https://www.openstreetmap.org/copyright&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;OpenStreetMap contributors&lt;/a&gt;" data-requires-amap tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">Loading the map…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -348,17 +348,27 @@ const map = new Map({
 });
 
 // OpenFreeMap MVT tiles built from OpenStreetMap data.
-const tiles = &#39;https://tiles.openfreemap.org/planet/latest/{z}/{x}/{y}.pbf&#39;;
+const data = {
+  tiles: &#39;https://tiles.openfreemap.org/planet/latest/{z}/{x}/{y}.pbf&#39;,
+  maxTileZoom: 14,
+};
 
 await map.addLayer({
-  id: &#39;mvt&#39;,
+  id: &#39;lakes&#39;,
   type: &#39;mvt&#39;,
-  data: tiles,
-  maxTileZoom: 14,
-  sourceLayer: [&#39;waterway&#39;, &#39;water&#39;],
-  filter: (properties, sourceLayer) =&gt; sourceLayer === &#39;waterway&#39; || properties.class === &#39;lake&#39;,
-  line: { strokeWidth: 1.8, stroke: &#39;#8ee1ff&#39; },
+  data,
+  sourceLayer: &#39;water&#39;,
+  filter: (properties) =&gt; properties.class === &#39;lake&#39;,
   polygon: { fill: &#39;#3e9fc6&#39; },
+});
+
+await map.addLayer({
+  id: &#39;river-casing&#39;, type: &#39;mvt&#39;, data, sourceLayer: &#39;waterway&#39;,
+  line: { strokeWidth: 4, stroke: &#39;#24576e&#39; },
+});
+await map.addLayer({
+  id: &#39;rivers&#39;, type: &#39;mvt&#39;, data, sourceLayer: &#39;waterway&#39;,
+  line: { strokeWidth: 1.8, stroke: &#39;#8ee1ff&#39; },
 });
 </code></pre>
             </div>

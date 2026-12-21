@@ -156,7 +156,7 @@ await map.setData('sample-places', '/example-data/cities.geojson');
 
 适用于 `point`、`polygon`、`line`、`arc` 和 `mvt`。普通图层依次使用 `featureId`、GeoJSON `feature.id` 或行号。点和面可覆盖 `fill`，已配置描边的点和面可覆盖 `stroke`，线和弧线可覆盖 `stroke`。每项更新替换该 ID 的覆盖值。传入 `null` 恢复默认样式，`visible: false` 会同时隐藏要素并跳过拾取。
 
-MVT 使用 [`promoteId`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#mvt) 指定的字段或瓦片要素 ID。用拾取结果的 `featureId` 更新状态，同一源图层中 ID 相同的片段共享状态，瓦片重载后会重新应用。覆盖值属于当前图层实例。
+用拾取结果的 `featureId` 更新 MVT 要素状态。原始 ID 只在当前瓦片和源图层内有效；用 [`data.promoteId`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#mvt) 指定稳定的业务 ID 后，同一源图层中该 ID 相同的片段才会跨瓦片共享状态。覆盖值属于当前图层实例，瓦片重载后会重新应用。
 
 下面添加一个点图层并覆盖第一个要素的填充色。`places` 没有显式要素 ID，所以使用行号 `0`。
 

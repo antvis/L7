@@ -89,7 +89,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">查阅点、线、面、标注、瓦片、地形等 L7 图层的 <code>map.addLayer</code> 数据输入、样式配置、默认值和示例。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#point">point</a><a href="#外发光" class="docs-toc-nested">外发光</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a></nav>
+        <nav aria-label="本页内容"><a href="#point">point</a><a href="#外发光" class="docs-toc-nested">外发光</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#共享瓦片源" class="docs-toc-nested">共享瓦片源</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a></nav>
       </details>
       <article class="docs-prose"><p>选型见<a href="/zh/documentation/layers/#%E9%80%89%E6%8B%A9%E5%9B%BE%E5%B1%82">图层总览</a>，案例沿用<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>map</code>。</p>
 <p><span id="accessorvalue"></span> 表格中标为 <code>AccessorValue&lt;T&gt;</code> 的字段可接受 <code>T</code> 类型的常量、常量通道 <code>{ value: T }</code>、<code>({ properties, index }) =&gt; value</code> 函数，或字段通道 <code>{ field, scale?, fallback? }</code>。通道不能同时包含 <code>value</code> 和 <code>field</code>。常量和字段通道的值符合 JSON 格式时可序列化。比例尺选型见<a href="/zh/documentation/layers/style/">数据驱动样式</a>。</p>
@@ -1725,7 +1725,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'mvt-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: { tiles: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E"> },</span></span>
 <span class="line"><span style="color:#24292E">  sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  line: { stroke: </span><span style="color:#032F62">'#45748b'</span><span style="color:#24292E"> },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><strong>配置</strong> · <code>MvtLayerConfig</code></p>
@@ -1752,9 +1752,15 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td><code>data</code></td>
+<td><code>MvtSourceOptions</code></td>
+<td>-</td>
+<td>必填。多个图层传入同一个配置对象即可共享瓦片。</td>
+</tr>
+<tr>
+<td><code>data.tiles</code></td>
 <td><code>string | TileLoader&lt;ArrayBuffer | Uint8Array&gt;</code></td>
 <td>-</td>
-<td>必填。XYZ PBF URL 模板。也可传入返回 <code>ArrayBuffer | Uint8Array | null</code> 的加载函数。</td>
+<td>XYZ PBF URL 模板或瓦片加载函数。</td>
 </tr>
 <tr>
 <td><code>sourceLayer</code></td>
@@ -1766,31 +1772,31 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>filter</code></td>
 <td><code>(properties: Readonly&lt;Record&lt;string, unknown&gt;&gt;, sourceLayer: string) =&gt; boolean</code></td>
 <td>全部要素</td>
-<td>解码几何前按原始属性和源图层筛选要素。仅用于运行时配置。</td>
+<td>按原始属性和源图层筛选本绘制层的要素，不改变共享数据。仅用于运行时配置。</td>
 </tr>
 <tr>
-<td><code>promoteId</code></td>
+<td><code>data.promoteId</code></td>
 <td><code>string | Record&lt;string, string&gt;</code></td>
-<td>瓦片要素 ID</td>
-<td>稳定 ID 属性字段，或从源图层名到字段名的映射。</td>
+<td>瓦片内要素 ID</td>
+<td>跨瓦片稳定 ID 的属性字段，也可按源图层指定。</td>
 </tr>
 <tr>
-<td><code>minTileZoom</code></td>
+<td><code>data.minTileZoom</code></td>
 <td><code>number</code></td>
 <td><code>0</code></td>
 <td>最低瓦片级别。</td>
 </tr>
 <tr>
-<td><code>maxTileZoom</code></td>
+<td><code>data.maxTileZoom</code></td>
 <td><code>number</code></td>
 <td><code>20</code></td>
 <td>最高瓦片级别。</td>
 </tr>
 <tr>
-<td><code>maxCacheSize</code></td>
+<td><code>data.maxCacheSize</code></td>
 <td><code>number</code></td>
 <td><code>64</code></td>
-<td>缓存瓦片数。</td>
+<td>数据源的瓦片缓存数。</td>
 </tr>
 <tr>
 <td><code>point</code></td>
@@ -1872,18 +1878,22 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </tbody></table>
 </div><p>例如，设置 <code>point: { radius: { field: &#39;radius&#39;, fallback: 3 } }</code> 可用瓦片要素属性设置点符号半径。</p>
-<p>用 <code>PickInfo.featureId</code> 更新 MVT 要素状态。ID 由源图层名和原始 ID 组成，缺少稳定 ID 的要素仍可拾取。</p>
-<p>通过 <code>map.addLayer()</code> 传入自定义瓦片加载函数时，L7 会提供标准 XYZ 坐标和 <code>AbortSignal</code>。将信号传给网络请求。返回 <code>null</code> 表示瓦片缺失，L7 会缓存该结果，栅格瓦片会尝试使用已加载的父瓦片。通过 JSON <code>LayerSpec</code> 配置图层时，<code>data</code> 使用 URL 模板。</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
-<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#D73A49">  async</span><span style="color:#6F42C1"> data</span><span style="color:#24292E">({ </span><span style="color:#E36209">z</span><span style="color:#24292E">, </span><span style="color:#E36209">x</span><span style="color:#24292E">, </span><span style="color:#E36209">y</span><span style="color:#24292E"> }, </span><span style="color:#E36209">signal</span><span style="color:#24292E">) {</span></span>
+<p>用 <code>PickInfo.featureId</code> 更新 MVT 要素状态，不要自行拼接 ID。原始 ID 只在当前瓦片内有效；只有显式通过 <code>promoteId</code> 指定的稳定 ID 才跨瓦片匹配。</p>
+<h3 id="共享瓦片源"><a class="docs-heading-link" href="#共享瓦片源">共享瓦片源</a></h3><p>将同一个 <code>data</code> 对象传给多个图层。比如画道路外框和内线时，两层共享请求和解码缓存，但各自设置 <code>sourceLayer</code>、<code>filter</code>、样式和层序。两个内容相同的独立配置对象不共享缓存。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#D73A49"> type</span><span style="color:#24292E"> { MvtSourceOptions } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> data</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> MvtSourceOptions</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">  async</span><span style="color:#6F42C1"> tiles</span><span style="color:#24292E">({ </span><span style="color:#E36209">z</span><span style="color:#24292E">, </span><span style="color:#E36209">x</span><span style="color:#24292E">, </span><span style="color:#E36209">y</span><span style="color:#24292E"> }, </span><span style="color:#E36209">signal</span><span style="color:#24292E">) {</span></span>
 <span class="line"><span style="color:#D73A49">    const</span><span style="color:#005CC5"> response</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#6F42C1"> fetch</span><span style="color:#24292E">(</span><span style="color:#032F62">`/tiles?z=${</span><span style="color:#24292E">z</span><span style="color:#032F62">}&#x26;x=${</span><span style="color:#24292E">x</span><span style="color:#032F62">}&#x26;y=${</span><span style="color:#24292E">y</span><span style="color:#032F62">}`</span><span style="color:#24292E">, { signal });</span></span>
 <span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (response.status </span><span style="color:#D73A49">===</span><span style="color:#005CC5"> 404</span><span style="color:#24292E">) </span><span style="color:#D73A49">return</span><span style="color:#005CC5"> null</span><span style="color:#24292E">;</span></span>
 <span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (</span><span style="color:#D73A49">!</span><span style="color:#24292E">response.ok) </span><span style="color:#D73A49">throw</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Error</span><span style="color:#24292E">(response.statusText);</span></span>
 <span class="line"><span style="color:#D73A49">    return</span><span style="color:#24292E"> response.</span><span style="color:#6F42C1">arrayBuffer</span><span style="color:#24292E">();</span></span>
 <span class="line"><span style="color:#24292E">  },</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><a href="/zh/examples/mvt-source-layers/">打开 MVT 矢量瓦片图层示例</a>。</p>
+<span class="line"><span style="color:#24292E">};</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'casing'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">, data, sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">, line: { stroke: </span><span style="color:#032F62">'#384046'</span><span style="color:#24292E">, strokeWidth: </span><span style="color:#005CC5">7</span><span style="color:#24292E"> } });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">, data, sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">, line: { stroke: </span><span style="color:#032F62">'#ffffff'</span><span style="color:#24292E">, strokeWidth: </span><span style="color:#005CC5">3</span><span style="color:#24292E"> } });</span></span></code></pre></div><p>加载函数接收标准 XYZ 坐标和 <code>AbortSignal</code>。返回 <code>null</code> 表示该瓦片缺失，L7 会缓存结果。序列化为 JSON <code>LayerSpec</code> 时，使用内联 <code>data</code> 配置和 <code>data.tiles</code> URL 模板。</p>
+<p><a href="/zh/examples/mvt-source-layers/">打开 MVT 矢量瓦片图层示例</a>。</p>
 <h2 id="cog"><a class="docs-heading-link" href="#cog"><code>cog</code></a></h2><p>绘制云优化 GeoTIFF 或内存栅格，支持波段运算与像元查询。</p>
 <p><strong>最简案例</strong></p>
 <p>把示例 TIFF 放到下面的地址。传入 URL 时需要注册可选 COG 加载器；传入内存数据时不需要。</p>
@@ -3378,7 +3388,7 @@ await map.addLayer({
 await map.addLayer({
   id: &#39;mvt-example&#39;,
   type: &#39;mvt&#39;,
-  data: &#39;/tiles/{z}/{x}/{y}.pbf&#39;,
+  data: { tiles: &#39;/tiles/{z}/{x}/{y}.pbf&#39; },
   sourceLayer: &#39;roads&#39;,
   line: { stroke: &#39;#45748b&#39; },
 });
@@ -3390,13 +3400,14 @@ await map.addLayer({
 | --- | --- | --- | --- |
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `&#39;mvt&#39;` | - | 必填。选择此图层类型。 |
-| `data` | `string \| TileLoader&lt;ArrayBuffer \| Uint8Array&gt;` | - | 必填。XYZ PBF URL 模板。也可传入返回 `ArrayBuffer \| Uint8Array \| null` 的加载函数。 |
+| `data` | `MvtSourceOptions` | - | 必填。多个图层传入同一个配置对象即可共享瓦片。 |
+| `data.tiles` | `string \| TileLoader&lt;ArrayBuffer \| Uint8Array&gt;` | - | XYZ PBF URL 模板或瓦片加载函数。 |
 | `sourceLayer` | `string \| string[]` | 全部源图层 | 要渲染的一个或多个源图层名称。 |
-| `filter` | `(properties: Readonly&lt;Record&lt;string, unknown&gt;&gt;, sourceLayer: string) =&gt; boolean` | 全部要素 | 解码几何前按原始属性和源图层筛选要素。仅用于运行时配置。 |
-| `promoteId` | `string \| Record&lt;string, string&gt;` | 瓦片要素 ID | 稳定 ID 属性字段，或从源图层名到字段名的映射。 |
-| `minTileZoom` | `number` | `0` | 最低瓦片级别。 |
-| `maxTileZoom` | `number` | `20` | 最高瓦片级别。 |
-| `maxCacheSize` | `number` | `64` | 缓存瓦片数。 |
+| `filter` | `(properties: Readonly&lt;Record&lt;string, unknown&gt;&gt;, sourceLayer: string) =&gt; boolean` | 全部要素 | 按原始属性和源图层筛选本绘制层的要素，不改变共享数据。仅用于运行时配置。 |
+| `data.promoteId` | `string \| Record&lt;string, string&gt;` | 瓦片内要素 ID | 跨瓦片稳定 ID 的属性字段，也可按源图层指定。 |
+| `data.minTileZoom` | `number` | `0` | 最低瓦片级别。 |
+| `data.maxTileZoom` | `number` | `20` | 最高瓦片级别。 |
+| `data.maxCacheSize` | `number` | `64` | 数据源的瓦片缓存数。 |
 | `point` | `{ radius?: AccessorValue&lt;number&gt;; fill?: AccessorValue&lt;ColorValue&gt;; stroke?: AccessorValue&lt;ColorValue&gt;; strokeWidth?: AccessorValue&lt;number&gt; }` | `radius: 3`、`fill: #1890ff` | 点要素样式，字段语义同 `point` 图层。`radius` 为 CSS 像素半径；配置 `strokeWidth` 后绘制描边，描边以边界为中心线。 |
 | `line` | `{ stroke?: AccessorValue&lt;ColorValue&gt;; strokeWidth?: AccessorValue&lt;number&gt; }` | `strokeWidth: 1`、`stroke: #1890ff` | 线要素样式，字段语义同 `line` 图层。`strokeWidth` 为 CSS 像素宽度。 |
 | `polygon` | `{ fill?: AccessorValue&lt;ColorValue&gt;; stroke?: AccessorValue&lt;ColorValue&gt;; strokeWidth?: AccessorValue&lt;number&gt; }` | `fill: #1890ff` | 面要素样式，字段语义同 `polygon` 图层。配置 `strokeWidth` 后绘制描边。 |
@@ -3413,22 +3424,29 @@ await map.addLayer({
 
 例如，设置 `point: { radius: { field: &#39;radius&#39;, fallback: 3 } }` 可用瓦片要素属性设置点符号半径。
 
-用 `PickInfo.featureId` 更新 MVT 要素状态。ID 由源图层名和原始 ID 组成，缺少稳定 ID 的要素仍可拾取。
+用 `PickInfo.featureId` 更新 MVT 要素状态，不要自行拼接 ID。原始 ID 只在当前瓦片内有效；只有显式通过 `promoteId` 指定的稳定 ID 才跨瓦片匹配。
 
-通过 `map.addLayer()` 传入自定义瓦片加载函数时，L7 会提供标准 XYZ 坐标和 `AbortSignal`。将信号传给网络请求。返回 `null` 表示瓦片缺失，L7 会缓存该结果，栅格瓦片会尝试使用已加载的父瓦片。通过 JSON `LayerSpec` 配置图层时，`data` 使用 URL 模板。
+### 共享瓦片源
+
+将同一个 `data` 对象传给多个图层。比如画道路外框和内线时，两层共享请求和解码缓存，但各自设置 `sourceLayer`、`filter`、样式和层序。两个内容相同的独立配置对象不共享缓存。
 
 ```typescript
-await map.addLayer({
-  id: &#39;roads&#39;,
-  type: &#39;mvt&#39;,
-  async data({ z, x, y }, signal) {
+import type { MvtSourceOptions } from &#39;@antv/l7&#39;;
+
+const data: MvtSourceOptions = {
+  async tiles({ z, x, y }, signal) {
     const response = await fetch(`/tiles?z=${z}&amp;x=${x}&amp;y=${y}`, { signal });
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(response.statusText);
     return response.arrayBuffer();
   },
-});
+};
+
+await map.addLayer({ id: &#39;casing&#39;, type: &#39;mvt&#39;, data, sourceLayer: &#39;roads&#39;, line: { stroke: &#39;#384046&#39;, strokeWidth: 7 } });
+await map.addLayer({ id: &#39;roads&#39;, type: &#39;mvt&#39;, data, sourceLayer: &#39;roads&#39;, line: { stroke: &#39;#ffffff&#39;, strokeWidth: 3 } });
 ```
+
+加载函数接收标准 XYZ 坐标和 `AbortSignal`。返回 `null` 表示该瓦片缺失，L7 会缓存结果。序列化为 JSON `LayerSpec` 时，使用内联 `data` 配置和 `data.tiles` URL 模板。
 
 [打开 MVT 矢量瓦片图层示例](/examples/mvt-source-layers/)。
 
@@ -3792,7 +3810,7 @@ await map.addLayer({
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#point">point</a><a href="#外发光" class="docs-toc-nested">外发光</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a>
+        <a href="#point">point</a><a href="#外发光" class="docs-toc-nested">外发光</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#共享瓦片源" class="docs-toc-nested">共享瓦片源</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>

@@ -89,7 +89,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">Look up <code>map.addLayer</code> inputs, style options, defaults, and examples for points, lines, polygons, labels, tiles, terrain, and other L7 layers.</p>
       <details class="docs-inline-toc">
         <summary>On this page</summary>
-        <nav aria-label="On this page"><a href="#point">point</a><a href="#outer-glow" class="docs-toc-nested">Outer glow</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a></nav>
+        <nav aria-label="On this page"><a href="#point">point</a><a href="#outer-glow" class="docs-toc-nested">Outer glow</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#share-a-tile-source" class="docs-toc-nested">Share a tile source</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a></nav>
       </details>
       <article class="docs-prose"><p>Use the <a href="/documentation/layers/#choose-a-layer">layer overview</a> to choose a layer. The examples use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>.</p>
 <p><span id="accessorvalue"></span> A field typed as <code>AccessorValue&lt;T&gt;</code> accepts a plain constant <code>T</code>, a constant channel <code>{ value: T }</code>, a function <code>({ properties, index }) =&gt; value</code>, or a field channel <code>{ field, scale?, fallback? }</code>. A channel cannot contain both <code>value</code> and <code>field</code>. Constants and field channels can be serialized when their values are valid JSON. See <a href="/documentation/layers/style/">data-driven styling</a> for scale choices.</p>
@@ -1725,7 +1725,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'mvt-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: { tiles: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E"> },</span></span>
 <span class="line"><span style="color:#24292E">  sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  line: { stroke: </span><span style="color:#032F62">'#45748b'</span><span style="color:#24292E"> },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><strong>Configuration</strong> · <code>MvtLayerConfig</code></p>
@@ -1752,9 +1752,15 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td><code>data</code></td>
+<td><code>MvtSourceOptions</code></td>
+<td>-</td>
+<td>Required. Pass the same options object to multiple layers to share tiles.</td>
+</tr>
+<tr>
+<td><code>data.tiles</code></td>
 <td><code>string | TileLoader&lt;ArrayBuffer | Uint8Array&gt;</code></td>
 <td>-</td>
-<td>Required. XYZ PBF URL template. Also accepts a loader returning <code>ArrayBuffer | Uint8Array | null</code>.</td>
+<td>XYZ PBF URL template or a tile loader.</td>
 </tr>
 <tr>
 <td><code>sourceLayer</code></td>
@@ -1766,31 +1772,31 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>filter</code></td>
 <td><code>(properties: Readonly&lt;Record&lt;string, unknown&gt;&gt;, sourceLayer: string) =&gt; boolean</code></td>
 <td>All features</td>
-<td>Keep features that match the predicate before decoding geometry. Available in the runtime config.</td>
+<td>Filter this drawing layer by original tile properties without changing shared data. Runtime only.</td>
 </tr>
 <tr>
-<td><code>promoteId</code></td>
+<td><code>data.promoteId</code></td>
 <td><code>string | Record&lt;string, string&gt;</code></td>
-<td>Tile feature ID</td>
-<td>Property name for stable IDs, or a map of source-layer names to properties.</td>
+<td>Tile-local feature ID</td>
+<td>Stable ID property across tiles, optionally specified per source layer.</td>
 </tr>
 <tr>
-<td><code>minTileZoom</code></td>
+<td><code>data.minTileZoom</code></td>
 <td><code>number</code></td>
 <td><code>0</code></td>
 <td>Minimum tile level.</td>
 </tr>
 <tr>
-<td><code>maxTileZoom</code></td>
+<td><code>data.maxTileZoom</code></td>
 <td><code>number</code></td>
 <td><code>20</code></td>
 <td>Maximum tile level.</td>
 </tr>
 <tr>
-<td><code>maxCacheSize</code></td>
+<td><code>data.maxCacheSize</code></td>
 <td><code>number</code></td>
 <td><code>64</code></td>
-<td>Tile cache size.</td>
+<td>Number of tile entries in the source cache.</td>
 </tr>
 <tr>
 <td><code>point</code></td>
@@ -1872,18 +1878,22 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </tbody></table>
 </div><p>For example, use <code>point: { radius: { field: &#39;radius&#39;, fallback: 3 } }</code> to size point symbols using a tile feature property.</p>
-<p>Use <code>PickInfo.featureId</code> to update MVT feature state. The ID combines the source layer name and the original ID. Features without a stable ID can still be picked.</p>
-<p>A custom tile loader passed to <code>map.addLayer()</code> receives canonical XYZ coordinates and an <code>AbortSignal</code>. Forward the signal to tile requests. Return <code>null</code> for a missing tile. L7 caches that result and uses loaded ancestor imagery for raster tiles when available. JSON <code>LayerSpec</code> uses URL templates for <code>data</code>.</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
-<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#D73A49">  async</span><span style="color:#6F42C1"> data</span><span style="color:#24292E">({ </span><span style="color:#E36209">z</span><span style="color:#24292E">, </span><span style="color:#E36209">x</span><span style="color:#24292E">, </span><span style="color:#E36209">y</span><span style="color:#24292E"> }, </span><span style="color:#E36209">signal</span><span style="color:#24292E">) {</span></span>
+<p>Use <code>PickInfo.featureId</code> to update MVT feature state rather than constructing an ID yourself. Raw IDs are scoped to one tile. Only a stable ID explicitly configured with <code>promoteId</code> matches across tiles.</p>
+<h3 id="share-a-tile-source"><a class="docs-heading-link" href="#share-a-tile-source">Share a tile source</a></h3><p>Pass the same <code>data</code> object to multiple layers. For example, a road casing and inner stroke share the request and decode cache while each layer keeps its own <code>sourceLayer</code>, <code>filter</code>, style, and draw order. Separate objects with identical options do not share a cache.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#D73A49"> type</span><span style="color:#24292E"> { MvtSourceOptions } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> data</span><span style="color:#D73A49">:</span><span style="color:#6F42C1"> MvtSourceOptions</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">  async</span><span style="color:#6F42C1"> tiles</span><span style="color:#24292E">({ </span><span style="color:#E36209">z</span><span style="color:#24292E">, </span><span style="color:#E36209">x</span><span style="color:#24292E">, </span><span style="color:#E36209">y</span><span style="color:#24292E"> }, </span><span style="color:#E36209">signal</span><span style="color:#24292E">) {</span></span>
 <span class="line"><span style="color:#D73A49">    const</span><span style="color:#005CC5"> response</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#6F42C1"> fetch</span><span style="color:#24292E">(</span><span style="color:#032F62">`/tiles?z=${</span><span style="color:#24292E">z</span><span style="color:#032F62">}&#x26;x=${</span><span style="color:#24292E">x</span><span style="color:#032F62">}&#x26;y=${</span><span style="color:#24292E">y</span><span style="color:#032F62">}`</span><span style="color:#24292E">, { signal });</span></span>
 <span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (response.status </span><span style="color:#D73A49">===</span><span style="color:#005CC5"> 404</span><span style="color:#24292E">) </span><span style="color:#D73A49">return</span><span style="color:#005CC5"> null</span><span style="color:#24292E">;</span></span>
 <span class="line"><span style="color:#D73A49">    if</span><span style="color:#24292E"> (</span><span style="color:#D73A49">!</span><span style="color:#24292E">response.ok) </span><span style="color:#D73A49">throw</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Error</span><span style="color:#24292E">(response.statusText);</span></span>
 <span class="line"><span style="color:#D73A49">    return</span><span style="color:#24292E"> response.</span><span style="color:#6F42C1">arrayBuffer</span><span style="color:#24292E">();</span></span>
 <span class="line"><span style="color:#24292E">  },</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><a href="/examples/mvt-source-layers/">Open the mvt layer example</a>.</p>
+<span class="line"><span style="color:#24292E">};</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'casing'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">, data, sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">, line: { stroke: </span><span style="color:#032F62">'#384046'</span><span style="color:#24292E">, strokeWidth: </span><span style="color:#005CC5">7</span><span style="color:#24292E"> } });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">, data, sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">, line: { stroke: </span><span style="color:#032F62">'#ffffff'</span><span style="color:#24292E">, strokeWidth: </span><span style="color:#005CC5">3</span><span style="color:#24292E"> } });</span></span></code></pre></div><p>A custom loader receives canonical XYZ coordinates and an <code>AbortSignal</code>. Return <code>null</code> for a missing tile; L7 caches that result. JSON <code>LayerSpec</code> accepts inline <code>data</code> options with a URL template in <code>data.tiles</code>.</p>
+<p><a href="/examples/mvt-source-layers/">Open the mvt layer example</a>.</p>
 <h2 id="cog"><a class="docs-heading-link" href="#cog"><code>cog</code></a></h2><p>Draw a Cloud Optimized GeoTIFF or in-memory raster, with optional band analysis and pixel queries.</p>
 <p><strong>Minimal example</strong></p>
 <p>Serve the example TIFF at the URL below. The optional COG loader is required for URL input, but not for in-memory data.</p>
@@ -3378,7 +3388,7 @@ Render and pick tiled vector points, lines, and polygons from a PBF source.
 await map.addLayer({
   id: &#39;mvt-example&#39;,
   type: &#39;mvt&#39;,
-  data: &#39;/tiles/{z}/{x}/{y}.pbf&#39;,
+  data: { tiles: &#39;/tiles/{z}/{x}/{y}.pbf&#39; },
   sourceLayer: &#39;roads&#39;,
   line: { stroke: &#39;#45748b&#39; },
 });
@@ -3390,13 +3400,14 @@ await map.addLayer({
 | --- | --- | --- | --- |
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `&#39;mvt&#39;` | - | Required. Selects the layer type. |
-| `data` | `string \| TileLoader&lt;ArrayBuffer \| Uint8Array&gt;` | - | Required. XYZ PBF URL template. Also accepts a loader returning `ArrayBuffer \| Uint8Array \| null`. |
+| `data` | `MvtSourceOptions` | - | Required. Pass the same options object to multiple layers to share tiles. |
+| `data.tiles` | `string \| TileLoader&lt;ArrayBuffer \| Uint8Array&gt;` | - | XYZ PBF URL template or a tile loader. |
 | `sourceLayer` | `string \| string[]` | All source layers | One or more source-layer names to render. |
-| `filter` | `(properties: Readonly&lt;Record&lt;string, unknown&gt;&gt;, sourceLayer: string) =&gt; boolean` | All features | Keep features that match the predicate before decoding geometry. Available in the runtime config. |
-| `promoteId` | `string \| Record&lt;string, string&gt;` | Tile feature ID | Property name for stable IDs, or a map of source-layer names to properties. |
-| `minTileZoom` | `number` | `0` | Minimum tile level. |
-| `maxTileZoom` | `number` | `20` | Maximum tile level. |
-| `maxCacheSize` | `number` | `64` | Tile cache size. |
+| `filter` | `(properties: Readonly&lt;Record&lt;string, unknown&gt;&gt;, sourceLayer: string) =&gt; boolean` | All features | Filter this drawing layer by original tile properties without changing shared data. Runtime only. |
+| `data.promoteId` | `string \| Record&lt;string, string&gt;` | Tile-local feature ID | Stable ID property across tiles, optionally specified per source layer. |
+| `data.minTileZoom` | `number` | `0` | Minimum tile level. |
+| `data.maxTileZoom` | `number` | `20` | Maximum tile level. |
+| `data.maxCacheSize` | `number` | `64` | Number of tile entries in the source cache. |
 | `point` | `{ radius?: AccessorValue&lt;number&gt;; fill?: AccessorValue&lt;ColorValue&gt;; stroke?: AccessorValue&lt;ColorValue&gt;; strokeWidth?: AccessorValue&lt;number&gt; }` | `radius: 3`, `fill: #1890ff` | Point feature styles with the same field semantics as the `point` layer. `radius` is in CSS pixels. Set `strokeWidth` to draw a boundary-centered stroke. |
 | `line` | `{ stroke?: AccessorValue&lt;ColorValue&gt;; strokeWidth?: AccessorValue&lt;number&gt; }` | `strokeWidth: 1`, `stroke: #1890ff` | Line feature styles with the same field semantics as the `line` layer. `strokeWidth` is in CSS pixels. |
 | `polygon` | `{ fill?: AccessorValue&lt;ColorValue&gt;; stroke?: AccessorValue&lt;ColorValue&gt;; strokeWidth?: AccessorValue&lt;number&gt; }` | `fill: #1890ff` | Polygon feature styles with the same field semantics as the `polygon` layer. Set `strokeWidth` to enable outlines. |
@@ -3413,22 +3424,29 @@ await map.addLayer({
 
 For example, use `point: { radius: { field: &#39;radius&#39;, fallback: 3 } }` to size point symbols using a tile feature property.
 
-Use `PickInfo.featureId` to update MVT feature state. The ID combines the source layer name and the original ID. Features without a stable ID can still be picked.
+Use `PickInfo.featureId` to update MVT feature state rather than constructing an ID yourself. Raw IDs are scoped to one tile. Only a stable ID explicitly configured with `promoteId` matches across tiles.
 
-A custom tile loader passed to `map.addLayer()` receives canonical XYZ coordinates and an `AbortSignal`. Forward the signal to tile requests. Return `null` for a missing tile. L7 caches that result and uses loaded ancestor imagery for raster tiles when available. JSON `LayerSpec` uses URL templates for `data`.
+### Share a tile source
+
+Pass the same `data` object to multiple layers. For example, a road casing and inner stroke share the request and decode cache while each layer keeps its own `sourceLayer`, `filter`, style, and draw order. Separate objects with identical options do not share a cache.
 
 ```typescript
-await map.addLayer({
-  id: &#39;roads&#39;,
-  type: &#39;mvt&#39;,
-  async data({ z, x, y }, signal) {
+import type { MvtSourceOptions } from &#39;@antv/l7&#39;;
+
+const data: MvtSourceOptions = {
+  async tiles({ z, x, y }, signal) {
     const response = await fetch(`/tiles?z=${z}&amp;x=${x}&amp;y=${y}`, { signal });
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(response.statusText);
     return response.arrayBuffer();
   },
-});
+};
+
+await map.addLayer({ id: &#39;casing&#39;, type: &#39;mvt&#39;, data, sourceLayer: &#39;roads&#39;, line: { stroke: &#39;#384046&#39;, strokeWidth: 7 } });
+await map.addLayer({ id: &#39;roads&#39;, type: &#39;mvt&#39;, data, sourceLayer: &#39;roads&#39;, line: { stroke: &#39;#ffffff&#39;, strokeWidth: 3 } });
 ```
+
+A custom loader receives canonical XYZ coordinates and an `AbortSignal`. Return `null` for a missing tile; L7 caches that result. JSON `LayerSpec` accepts inline `data` options with a URL template in `data.tiles`.
 
 [Open the mvt layer example](/examples/mvt-source-layers/).
 
@@ -3792,7 +3810,7 @@ The grid needs at least two distinct longitudes, two distinct latitudes, and one
     <aside class="docs-toc">
       <nav aria-label="On this page">
         <p><span aria-hidden="true">≡</span> On this page</p>
-        <a href="#point">point</a><a href="#outer-glow" class="docs-toc-nested">Outer glow</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a>
+        <a href="#point">point</a><a href="#outer-glow" class="docs-toc-nested">Outer glow</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#share-a-tile-source" class="docs-toc-nested">Share a tile source</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
     </aside>

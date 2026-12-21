@@ -591,7 +591,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'mvt-example',
   type: 'mvt',
-  data: '/tiles/{z}/{x}/{y}.pbf',
+  data: { tiles: '/tiles/{z}/{x}/{y}.pbf' },
   sourceLayer: 'roads',
   line: { stroke: '#45748b' },
 });
@@ -603,13 +603,14 @@ await map.addLayer({
 | --- | --- | --- | --- |
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `'mvt'` | - | 必填。选择此图层类型。 |
-| `data` | `string \| TileLoader<ArrayBuffer \| Uint8Array>` | - | 必填。XYZ PBF URL 模板。也可传入返回 `ArrayBuffer \| Uint8Array \| null` 的加载函数。 |
+| `data` | `MvtSourceOptions` | - | 必填。多个图层传入同一个配置对象即可共享瓦片。 |
+| `data.tiles` | `string \| TileLoader<ArrayBuffer \| Uint8Array>` | - | XYZ PBF URL 模板或瓦片加载函数。 |
 | `sourceLayer` | `string \| string[]` | 全部源图层 | 要渲染的一个或多个源图层名称。 |
-| `filter` | `(properties: Readonly<Record<string, unknown>>, sourceLayer: string) => boolean` | 全部要素 | 解码几何前按原始属性和源图层筛选要素。仅用于运行时配置。 |
-| `promoteId` | `string \| Record<string, string>` | 瓦片要素 ID | 稳定 ID 属性字段，或从源图层名到字段名的映射。 |
-| `minTileZoom` | `number` | `0` | 最低瓦片级别。 |
-| `maxTileZoom` | `number` | `20` | 最高瓦片级别。 |
-| `maxCacheSize` | `number` | `64` | 缓存瓦片数。 |
+| `filter` | `(properties: Readonly<Record<string, unknown>>, sourceLayer: string) => boolean` | 全部要素 | 按原始属性和源图层筛选本绘制层的要素，不改变共享数据。仅用于运行时配置。 |
+| `data.promoteId` | `string \| Record<string, string>` | 瓦片内要素 ID | 跨瓦片稳定 ID 的属性字段，也可按源图层指定。 |
+| `data.minTileZoom` | `number` | `0` | 最低瓦片级别。 |
+| `data.maxTileZoom` | `number` | `20` | 最高瓦片级别。 |
+| `data.maxCacheSize` | `number` | `64` | 数据源的瓦片缓存数。 |
 | `point` | `{ radius?: AccessorValue<number>; fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `radius: 3`、`fill: #1890ff` | 点要素样式，字段语义同 `point` 图层。`radius` 为 CSS 像素半径；配置 `strokeWidth` 后绘制描边，描边以边界为中心线。 |
 | `line` | `{ stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `strokeWidth: 1`、`stroke: #1890ff` | 线要素样式，字段语义同 `line` 图层。`strokeWidth` 为 CSS 像素宽度。 |
 | `polygon` | `{ fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `fill: #1890ff` | 面要素样式，字段语义同 `polygon` 图层。配置 `strokeWidth` 后绘制描边。 |
@@ -626,22 +627,29 @@ await map.addLayer({
 
 例如，设置 `point: { radius: { field: 'radius', fallback: 3 } }` 可用瓦片要素属性设置点符号半径。
 
-用 `PickInfo.featureId` 更新 MVT 要素状态。ID 由源图层名和原始 ID 组成，缺少稳定 ID 的要素仍可拾取。
+用 `PickInfo.featureId` 更新 MVT 要素状态，不要自行拼接 ID。原始 ID 只在当前瓦片内有效；只有显式通过 `promoteId` 指定的稳定 ID 才跨瓦片匹配。
 
-通过 `map.addLayer()` 传入自定义瓦片加载函数时，L7 会提供标准 XYZ 坐标和 `AbortSignal`。将信号传给网络请求。返回 `null` 表示瓦片缺失，L7 会缓存该结果，栅格瓦片会尝试使用已加载的父瓦片。通过 JSON `LayerSpec` 配置图层时，`data` 使用 URL 模板。
+### 共享瓦片源
+
+将同一个 `data` 对象传给多个图层。比如画道路外框和内线时，两层共享请求和解码缓存，但各自设置 `sourceLayer`、`filter`、样式和层序。两个内容相同的独立配置对象不共享缓存。
 
 ```typescript
-await map.addLayer({
-  id: 'roads',
-  type: 'mvt',
-  async data({ z, x, y }, signal) {
+import type { MvtSourceOptions } from '@antv/l7';
+
+const data: MvtSourceOptions = {
+  async tiles({ z, x, y }, signal) {
     const response = await fetch(`/tiles?z=${z}&x=${x}&y=${y}`, { signal });
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(response.statusText);
     return response.arrayBuffer();
   },
-});
+};
+
+await map.addLayer({ id: 'casing', type: 'mvt', data, sourceLayer: 'roads', line: { stroke: '#384046', strokeWidth: 7 } });
+await map.addLayer({ id: 'roads', type: 'mvt', data, sourceLayer: 'roads', line: { stroke: '#ffffff', strokeWidth: 3 } });
 ```
+
+加载函数接收标准 XYZ 坐标和 `AbortSignal`。返回 `null` 表示该瓦片缺失，L7 会缓存结果。序列化为 JSON `LayerSpec` 时，使用内联 `data` 配置和 `data.tiles` URL 模板。
 
 [打开 MVT 矢量瓦片图层示例](https://l7.antv.vision/zh/examples/mvt-source-layers/)。
 

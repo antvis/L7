@@ -199,11 +199,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'raster-tile-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'raster-tile'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.png'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="mvt"><a class="docs-heading-link" href="#mvt">MVT</a></h3><p><code>data</code> is an XYZ PBF URL template. <code>sourceLayer</code> selects a layer inside the tile. Use the layer’s <code>onClick</code> for interaction.</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="mvt"><a class="docs-heading-link" href="#mvt">MVT</a></h3><p><code>data.tiles</code> is an XYZ PBF URL template. <code>sourceLayer</code> selects a layer inside the tile. Pass the same <code>data</code> object to multiple drawing layers to share loaded tiles. Use the layer’s <code>onClick</code> for interaction.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'mvt-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E">, sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: { tiles: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E"> }, sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="cog"><a class="docs-heading-link" href="#cog">COG</a></h3><p><code>data</code> accepts a COG URL, decoded RGBA pixels, or decoded band data. Use the basemap’s longitude/latitude coordinate system for the raster grid. <code>maxSize</code> caps the long side of imagery decoded from a URL and defaults to 2048 pixels.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'cog-data'</span><span style="color:#24292E">,</span></span>
@@ -302,13 +302,13 @@ await map.addLayer({
 
 ### MVT
 
-`data` is an XYZ PBF URL template. `sourceLayer` selects a layer inside the tile. Use the layer’s `onClick` for interaction.
+`data.tiles` is an XYZ PBF URL template. `sourceLayer` selects a layer inside the tile. Pass the same `data` object to multiple drawing layers to share loaded tiles. Use the layer’s `onClick` for interaction.
 
 ```javascript
 await map.addLayer({
   id: &#39;mvt-data&#39;,
   type: &#39;mvt&#39;,
-  data: &#39;/tiles/{z}/{x}/{y}.pbf&#39;, sourceLayer: &#39;roads&#39;,
+  data: { tiles: &#39;/tiles/{z}/{x}/{y}.pbf&#39; }, sourceLayer: &#39;roads&#39;,
 });
 ```
 
