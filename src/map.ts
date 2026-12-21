@@ -461,7 +461,7 @@ export class Map {
     const entries = options?.entries;
     if (!options || !entries?.length || this.attributionCleanup) return;
     this.controlOverlay ??= createControlOverlay(this.container);
-    this.attributionCleanup = createAttribution(this.controlOverlay, options, entries);
+    this.attributionCleanup = createAttribution(this.controlOverlay, options);
   }
 
   private readonly onCameraChange = (): void => {

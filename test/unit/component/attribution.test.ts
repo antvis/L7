@@ -31,13 +31,12 @@ describe.sequential('Attribution', () => {
       }, l7);
       const host = probe.locator('.l7-attribution');
       expect(await host.count()).toBe(1);
-      expect(await host.getAttribute('data-collapsible')).toBe('true');
-      expect(await host.getAttribute('data-expanded')).toBe('false');
+      expect(await host.getAttribute('open')).toBe(null);
       expect(await host.locator('.l7-attribution-item').count()).toBe(2);
       expect(await host.locator('a[href="https://www.openstreetmap.org/copyright"]').textContent())
         .toBe('© OpenStreetMap contributors');
       await host.locator('.l7-attribution-toggle').click();
-      expect(await host.getAttribute('data-expanded')).toBe('true');
+      expect(await host.getAttribute('open')).toBe('');
     } finally {
       await probe.close();
     }

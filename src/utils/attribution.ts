@@ -19,30 +19,22 @@ export interface AttributionOptions {
 }
 
 /** Mount attribution entries on the control overlay; returns a cleanup or undefined when there is nothing to show. */
-export function createAttribution(
-  overlay: HTMLElement,
-  options: AttributionOptions,
-  entries: AttributionEntry[],
-): (() => void) | undefined {
-  if (!entries.length) return undefined;
+export function createAttribution(overlay: HTMLElement, options: AttributionOptions): (() => void) | undefined {
+  const entries = options.entries;
+  if (!entries?.length) return undefined;
 
-  const host = document.createElement('div');
+  const collapsible = options.collapsible ?? true;
+  const host = document.createElement('details');
   host.className = 'l7-attribution';
-  host.dataset.collapsible = String(options.collapsible ?? true);
-  if (host.dataset.collapsible === 'true') host.dataset.expanded = 'false';
+  if (!collapsible) host.open = true;
 
-  const toggle = document.createElement('button');
+  const toggle = document.createElement('summary');
   toggle.className = 'l7-attribution-toggle';
-  toggle.type = 'button';
   toggle.textContent = 'i';
   toggle.setAttribute('aria-label', 'Attribution');
-  toggle.addEventListener('click', () => {
-    host.dataset.expanded = host.dataset.expanded === 'true' ? 'false' : 'true';
-  });
+  if (!collapsible) toggle.style.display = 'none';
 
-  const panel = document.createElement('div');
-  panel.className = 'l7-attribution-panel';
-  panel.replaceChildren(...entries.map((entry) => {
+  host.replaceChildren(toggle, ...entries.map((entry) => {
     const item: HTMLAnchorElement | HTMLSpanElement = entry.url
       ? Object.assign(document.createElement('a'), { href: entry.url, target: '_blank', rel: 'noreferrer noopener' })
       : document.createElement('span');
@@ -57,7 +49,6 @@ export function createAttribution(
   host.style.top = `${y}%`;
   host.style.transform = `translate(${-x}%, ${-y}%) translate(${offsetX}px, ${offsetY}px)`;
 
-  host.append(toggle, panel);
   overlay.append(host);
   return () => host.remove();
 }
