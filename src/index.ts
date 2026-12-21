@@ -1,3 +1,8 @@
+// For internal use by L7, exposing luma.gl core API as __lumaCore
+// Warning: Not intended for public use
+import * as lumaCore from '@luma.gl/core/api';
+export { lumaCore as __lumaCore };
+
 export const version = '3.0.0-alpha.3';
 
 export { Map } from './map';

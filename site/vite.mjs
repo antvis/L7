@@ -14,12 +14,6 @@ import { generateSiteSeo } from './utils/seo.mjs';
 const root = fileURLToPath(new URL('.', import.meta.url));
 const localL7Source = fileURLToPath(new URL('../src/', import.meta.url));
 const l7Source = resolve(root, 'node_modules/@antv/l7/src');
-const l7Entries = {
-  '@antv/l7': resolve(localL7Source, 'index.ts'),
-  '@antv/l7/loaders/cog': resolve(localL7Source, 'loader/cog.ts'),
-  '@antv/l7/loaders/model': resolve(localL7Source, 'loader/model.ts'),
-  '@antv/l7/loaders/point-cloud': resolve(localL7Source, 'loader/point-cloud.ts'),
-};
 const host = '127.0.0.1';
 const { values: args } = parseArgs({ args: process.argv.slice(3), options: { port: { type: 'string' } } });
 const port = args.port === undefined ? undefined : Number(args.port);
@@ -71,22 +65,19 @@ const enginePlugin = {
   },
   async load(id) {
     if (id !== '\0' + engineId) return;
-    const sources = {};
-    for (const [name, entry] of Object.entries(l7Entries)) {
-      const { outputFiles } = await bundle({
-        entryPoints: [entry],
-        bundle: true,
-        minify: true,
-        write: false,
-        format: 'esm',
-        target: 'es2022',
-        nodePaths: [resolve(root, 'node_modules')],
-        loader: { '.wasm': 'dataurl' },
-        logLevel: 'error',
-      });
-      sources[name] = outputFiles[0].text;
-    }
-    return 'export const engineSources = ' + JSON.stringify(sources);
+    const { outputFiles } = await bundle({
+      entryPoints: [resolve(localL7Source, 'index.ts')],
+      inject: ['cog', 'model', 'point-cloud'].map((name) => resolve(localL7Source, `loader/${name}.ts`)),
+      bundle: true,
+      minify: true,
+      write: false,
+      format: 'esm',
+      target: 'es2022',
+      nodePaths: [resolve(root, 'node_modules')],
+      loader: { '.wasm': 'dataurl' },
+      logLevel: 'error',
+    });
+    return 'export const engineSource = ' + JSON.stringify(outputFiles[0].text);
   },
 };
 
