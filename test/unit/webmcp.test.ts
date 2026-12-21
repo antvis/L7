@@ -13,6 +13,15 @@ const roads: WebMCPLayer = {
   fields: [{ name: 'speed', type: 'number', unit: 'km/h' }, { name: 'class', type: 'string' }],
 };
 
+const stations: WebMCPLayer = {
+  id: 'stations', type: 'point', analysisData: {
+    type: 'FeatureCollection',
+    features: [[0, 0], [2, 2]].map((coordinates) => ({
+      type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates },
+    })),
+  },
+};
+
 function setup({ rejectDuplicate = false } = {}) {
   const tools = new Map<string, Tool>();
   const registerTool = vi.fn(async (tool: Tool, { signal }: { signal: AbortSignal }) => {
@@ -24,6 +33,7 @@ function setup({ rejectDuplicate = false } = {}) {
   const camera = { longitude: 1, latitude: 2, zoom: 3, pitch: 0, bearing: 0 };
   const layers = new Map<string, { visible: boolean }>([
     ['roads', { visible: true }],
+    ['stations', { visible: true }],
     ['areas', { visible: true }],
     ['private', { visible: true }],
   ]);
@@ -144,22 +154,17 @@ describe('WebMCP', () => {
     expect(map.updateLayer).not.toHaveBeenCalled();
   });
 
-  it('delegates only configured basemap and analysis operations and sets popup text', async () => {
+  it('delegates only configured basemap operations and sets popup text', async () => {
     const { l7, map, tools, invoke } = setup();
     const setPreset = vi.fn();
-    const runAnalysis = vi.fn(() => ({ summary: { count: 2 }, resultId: 'buffer-1' }));
     await registerWebMCP(l7, {
       layers: [roads, { id: 'areas', type: 'polygon' }],
-      basemap: { presets: ['light', 'dark'], setPreset }, popupId: 'result', runAnalysis,
+      basemap: { presets: ['light', 'dark'], setPreset }, popupId: 'result',
     });
     expect(tools.has('query_data')).toBe(false);
     await expect(invoke('set_basemap_preset', { preset: 'unknown' })).rejects.toThrow('Unknown basemap preset');
     await invoke('set_basemap_preset', { preset: 'light' });
     expect(setPreset).toHaveBeenCalledExactlyOnceWith('light');
-    const analysis = { operation: 'count_within', layerId: 'roads', areaLayerId: 'areas' };
-    expect(await invoke('run_spatial_analysis', analysis)).toEqual({ summary: { count: 2 }, resultId: 'buffer-1' });
-    expect(runAnalysis).toHaveBeenCalledWith(analysis);
-    await expect(invoke('run_spatial_analysis', { ...analysis, areaLayerId: 'private' })).rejects.toThrow('Unknown or unavailable');
     await invoke('show_popup', { coordinates: [1, 2], text: '<b>2</b>' });
     expect(map.updateComponent).toHaveBeenCalledWith('result', { visible: true, coordinates: [1, 2], content: '<b>2</b>' });
   });
@@ -220,19 +225,36 @@ describe('WebMCP', () => {
 
   it('runs buffer analysis with a positive distance and rejects invalid operations', async () => {
     const { l7, invoke } = setup();
-    const runAnalysis = vi.fn(() => ({ resultId: 'buffer-1' }));
-    await registerWebMCP(l7, { layers: [roads], runAnalysis });
-    await expect(invoke('run_spatial_analysis', { layerId: 'roads', operation: 'buffer', distanceMeters: 500 }))
-      .resolves.toEqual({ resultId: 'buffer-1' });
-    expect(runAnalysis).toHaveBeenLastCalledWith({ operation: 'buffer', layerId: 'roads', distanceMeters: 500 });
-    await expect(invoke('run_spatial_analysis', { layerId: 'roads', operation: 'buffer', distanceMeters: 0 }))
+    await registerWebMCP(l7, { layers: [stations] });
+    await expect(invoke('run_spatial_analysis', { layerId: 'stations', operation: 'buffer', distanceMeters: 500 }))
+      .resolves.toMatchObject({ summary: { count: 2 }, data: { features: [
+        { geometry: { type: 'Polygon' } }, { geometry: { type: 'Polygon' } },
+      ] } });
+    await expect(invoke('run_spatial_analysis', { layerId: 'stations', operation: 'buffer', distanceMeters: 0 }))
       .rejects.toThrow('Expected a positive buffer distance in meters');
-    await expect(invoke('run_spatial_analysis', { layerId: 'roads', operation: 'buffer', distanceMeters: -5 }))
+    await expect(invoke('run_spatial_analysis', { layerId: 'stations', operation: 'buffer', distanceMeters: -5 }))
       .rejects.toThrow('Expected a positive buffer distance in meters');
-    await expect(invoke('run_spatial_analysis', { layerId: 'roads', operation: 'buffer', distanceMeters: Number.NaN }))
+    await expect(invoke('run_spatial_analysis', { layerId: 'stations', operation: 'buffer', distanceMeters: Number.NaN }))
       .rejects.toThrow('Expected a positive buffer distance in meters');
-    await expect(invoke('run_spatial_analysis', { layerId: 'roads', operation: 'dissolve' }))
+    await expect(invoke('run_spatial_analysis', { layerId: 'stations', operation: 'dissolve' }))
       .rejects.toThrow('Unknown spatial analysis operation');
+  });
+
+  it('counts each point once across overlapping polygons and requires both inputs to be exposed', async () => {
+    const { l7, invoke, layers } = setup();
+    const polygon = {
+      type: 'Feature' as const, properties: {},
+      geometry: { type: 'Polygon' as const, coordinates: [[[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]]] },
+    };
+    await registerWebMCP(l7, { layers: [roads, stations, {
+      id: 'areas', type: 'polygon', analysisData: { type: 'FeatureCollection', features: [polygon, polygon] },
+    }] });
+    const input = { operation: 'count_within', layerId: 'stations', areaLayerId: 'areas' };
+    await expect(invoke('run_spatial_analysis', input)).resolves.toEqual({ summary: { count: 1 } });
+    await expect(invoke('run_spatial_analysis', { ...input, areaLayerId: 'private' })).rejects.toThrow('Unknown or unavailable');
+    await expect(invoke('run_spatial_analysis', { ...input, areaLayerId: 'roads' })).rejects.toThrow('Analysis data is unavailable');
+    layers.delete('stations');
+    await expect(invoke('run_spatial_analysis', input)).rejects.toThrow('Unknown or unavailable');
   });
 
   it('accepts literal style values and rejects out-of-range or malformed ones', async () => {
@@ -324,14 +346,14 @@ describe('WebMCP', () => {
       layers: [{ ...roads, query: () => { disposeSync(); return Promise.resolve([{ speed: 1 }]); } }],
     });
     await expect(syncAbort.invoke('query_data', { layerId: 'roads' })).rejects.toThrow();
+  });
 
-    const syncAnalysis = setup();
-    const disposeAnalysis = await registerWebMCP(syncAnalysis.l7, {
-      layers: [roads],
-      runAnalysis: () => { disposeAnalysis(); return { summary: { count: 1 } }; },
-    });
-    await expect(syncAnalysis.invoke('run_spatial_analysis', { operation: 'buffer', layerId: 'roads', distanceMeters: 100 }))
-      .rejects.toThrow();
+  it('rejects in-flight analysis results on dispose', async () => {
+    const { l7, invoke } = setup();
+    const dispose = await registerWebMCP(l7, { layers: [stations] });
+    const pending = invoke('run_spatial_analysis', { layerId: 'stations', operation: 'buffer', distanceMeters: 500 });
+    dispose();
+    await expect(pending).rejects.toThrow();
   });
 
   it('replaces prior registrations on the same modelContext and isolates separate documents', async () => {
@@ -398,8 +420,6 @@ describe('WebMCP', () => {
     const { l7, layers, components, invoke } = setup();
     let resolveQuery!: (rows: readonly Record<string, number>[]) => void;
     let resolveFilter!: () => void;
-    let resolveAnalysis!: (res: { summary: Record<string, number> }) => void;
-    const runAnalysis = vi.fn(() => new Promise<{ summary: Record<string, number> }>((resolve) => { resolveAnalysis = resolve; }));
 
     await registerWebMCP(l7, {
       layers: [
@@ -411,26 +431,20 @@ describe('WebMCP', () => {
         { id: 'areas', type: 'polygon' },
       ],
       popupId: 'result',
-      runAnalysis,
     });
 
     const pendingQuery = invoke('query_data', { layerId: 'roads' });
     const pendingFilter = invoke('set_layer_filter', { layerId: 'roads', filter: null });
-    const pendingAnalysis = invoke('run_spatial_analysis', { operation: 'count_within', layerId: 'roads', areaLayerId: 'areas' });
     layers.delete('roads');
     resolveQuery([{ speed: 60 }]);
     resolveFilter();
-    resolveAnalysis({ summary: { count: 1 } });
 
     await expect(pendingQuery).resolves.toEqual({ layerId: 'roads', rows: [{ speed: 60 }] });
     await expect(pendingFilter).resolves.toEqual({ layerId: 'roads', filter: null });
-    await expect(pendingAnalysis).resolves.toEqual({ summary: { count: 1 } });
 
     await expect(invoke('set_layer_visibility', { layerId: 'roads', visible: false })).rejects.toThrow('Unknown or unavailable');
     await expect(invoke('query_data', { layerId: 'roads' })).rejects.toThrow('Unknown or unavailable');
     await expect(invoke('set_layer_filter', { layerId: 'roads', filter: null })).rejects.toThrow('Unknown or unavailable');
-    await expect(invoke('run_spatial_analysis', { operation: 'count_within', layerId: 'roads', areaLayerId: 'areas' }))
-      .rejects.toThrow('Unknown or unavailable');
 
     components.delete('result');
     await expect(invoke('show_popup', { coordinates: [1, 2], text: 'hi' })).rejects.toThrow('popup is unavailable');
