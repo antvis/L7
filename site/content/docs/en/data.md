@@ -71,13 +71,13 @@ await map.addLayer({
 
 ### MVT
 
-`data` is an XYZ PBF URL template. `sourceLayer` selects a layer inside the tile. Use the layer’s `onClick` for interaction.
+`data.tiles` is an XYZ PBF URL template. `sourceLayer` selects a layer inside the tile. Pass the same `data` object to multiple drawing layers to share loaded tiles. Use the layer’s `onClick` for interaction.
 
 ```javascript
 await map.addLayer({
   id: 'mvt-data',
   type: 'mvt',
-  data: '/tiles/{z}/{x}/{y}.pbf', sourceLayer: 'roads',
+  data: { tiles: '/tiles/{z}/{x}/{y}.pbf' }, sourceLayer: 'roads',
 });
 ```
 

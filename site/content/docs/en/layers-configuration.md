@@ -591,7 +591,7 @@ Render and pick tiled vector points, lines, and polygons from a PBF source.
 await map.addLayer({
   id: 'mvt-example',
   type: 'mvt',
-  data: '/tiles/{z}/{x}/{y}.pbf',
+  data: { tiles: '/tiles/{z}/{x}/{y}.pbf' },
   sourceLayer: 'roads',
   line: { stroke: '#45748b' },
 });
@@ -603,13 +603,14 @@ await map.addLayer({
 | --- | --- | --- | --- |
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `'mvt'` | - | Required. Selects the layer type. |
-| `data` | `string \| TileLoader<ArrayBuffer \| Uint8Array>` | - | Required. XYZ PBF URL template. Also accepts a loader returning `ArrayBuffer \| Uint8Array \| null`. |
+| `data` | `MvtSourceOptions` | - | Required. Pass the same options object to multiple layers to share tiles. |
+| `data.tiles` | `string \| TileLoader<ArrayBuffer \| Uint8Array>` | - | XYZ PBF URL template or a tile loader. |
 | `sourceLayer` | `string \| string[]` | All source layers | One or more source-layer names to render. |
-| `filter` | `(properties: Readonly<Record<string, unknown>>, sourceLayer: string) => boolean` | All features | Keep features that match the predicate before decoding geometry. Available in the runtime config. |
-| `promoteId` | `string \| Record<string, string>` | Tile feature ID | Property name for stable IDs, or a map of source-layer names to properties. |
-| `minTileZoom` | `number` | `0` | Minimum tile level. |
-| `maxTileZoom` | `number` | `20` | Maximum tile level. |
-| `maxCacheSize` | `number` | `64` | Tile cache size. |
+| `filter` | `(properties: Readonly<Record<string, unknown>>, sourceLayer: string) => boolean` | All features | Filter this drawing layer by original tile properties without changing shared data. Runtime only. |
+| `data.promoteId` | `string \| Record<string, string>` | Tile-local feature ID | Stable ID property across tiles, optionally specified per source layer. |
+| `data.minTileZoom` | `number` | `0` | Minimum tile level. |
+| `data.maxTileZoom` | `number` | `20` | Maximum tile level. |
+| `data.maxCacheSize` | `number` | `64` | Number of tile entries in the source cache. |
 | `point` | `{ radius?: AccessorValue<number>; fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `radius: 3`, `fill: #1890ff` | Point feature styles with the same field semantics as the `point` layer. `radius` is in CSS pixels. Set `strokeWidth` to draw a boundary-centered stroke. |
 | `line` | `{ stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `strokeWidth: 1`, `stroke: #1890ff` | Line feature styles with the same field semantics as the `line` layer. `strokeWidth` is in CSS pixels. |
 | `polygon` | `{ fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `fill: #1890ff` | Polygon feature styles with the same field semantics as the `polygon` layer. Set `strokeWidth` to enable outlines. |
@@ -626,22 +627,29 @@ await map.addLayer({
 
 For example, use `point: { radius: { field: 'radius', fallback: 3 } }` to size point symbols using a tile feature property.
 
-Use `PickInfo.featureId` to update MVT feature state. The ID combines the source layer name and the original ID. Features without a stable ID can still be picked.
+Use `PickInfo.featureId` to update MVT feature state rather than constructing an ID yourself. Raw IDs are scoped to one tile. Only a stable ID explicitly configured with `promoteId` matches across tiles.
 
-A custom tile loader passed to `map.addLayer()` receives canonical XYZ coordinates and an `AbortSignal`. Forward the signal to tile requests. Return `null` for a missing tile. L7 caches that result and uses loaded ancestor imagery for raster tiles when available. JSON `LayerSpec` uses URL templates for `data`.
+### Share a tile source
+
+Pass the same `data` object to multiple layers. For example, a road casing and inner stroke share the request and decode cache while each layer keeps its own `sourceLayer`, `filter`, style, and draw order. Separate objects with identical options do not share a cache.
 
 ```typescript
-await map.addLayer({
-  id: 'roads',
-  type: 'mvt',
-  async data({ z, x, y }, signal) {
+import type { MvtSourceOptions } from '@antv/l7';
+
+const data: MvtSourceOptions = {
+  async tiles({ z, x, y }, signal) {
     const response = await fetch(`/tiles?z=${z}&x=${x}&y=${y}`, { signal });
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(response.statusText);
     return response.arrayBuffer();
   },
-});
+};
+
+await map.addLayer({ id: 'casing', type: 'mvt', data, sourceLayer: 'roads', line: { stroke: '#384046', strokeWidth: 7 } });
+await map.addLayer({ id: 'roads', type: 'mvt', data, sourceLayer: 'roads', line: { stroke: '#ffffff', strokeWidth: 3 } });
 ```
+
+A custom loader receives canonical XYZ coordinates and an `AbortSignal`. Return `null` for a missing tile; L7 caches that result. JSON `LayerSpec` accepts inline `data` options with a URL template in `data.tiles`.
 
 [Open the mvt layer example](/examples/mvt-source-layers/).
 

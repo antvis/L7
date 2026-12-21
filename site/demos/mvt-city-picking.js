@@ -21,8 +21,7 @@ const map = new Map({
 await map.addLayer({
   id: 'mvt',
   type: 'mvt',
-  data: tiles,
-  maxTileZoom: 14,
+  data: { tiles, maxTileZoom: 14 },
   sourceLayer: 'place',
   filter: (properties) => properties.class === 'city',
   point: { radius: 6, fill: '#f6c997', stroke: '#fffdf4', strokeWidth: 2 },

@@ -24,7 +24,7 @@ export type { IconMapping, IconOptions } from './icon';
 export type { TextOptions, TextBackgroundStyle } from './text';
 export type { MaskOptions } from './mask';
 export type { RasterTileOptions } from './raster-tile';
-export type { MvtOptions } from './mvt';
+export type { MvtOptions, MvtSourceOptions } from './mvt';
 export type { CogOptions, CogImageData, CogRasterData, CogPixel, RasterAnalysis } from './cog';
 export type { TripsOptions } from './trips';
 export type { ColumnOptions } from './column';

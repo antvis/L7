@@ -467,7 +467,7 @@ export class Map {
       ? provider.createViewport(width, height, this.dpr)
       : new WebMercatorViewport(provider.getCameraState(), width, height, this.dpr);
     this.viewport = viewport;
-    const layers = this.layerManager.visible(viewport.zoom);
+    const layers = this.layerManager.layersForRender(viewport.zoom);
     placeSymbolLayers(layers, viewport);
     for (const component of this.components.values()) {
       component.refresh(viewport);

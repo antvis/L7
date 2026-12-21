@@ -12,7 +12,7 @@
 | --- | --- |
 | One image | `bitmap` gets `image` and `[west, south, east, north]` bounds or named corners. |
 | XYZ raster tiles | `raster-tile` gets a `{z}/{x}/{y}` URL template. |
-| MVT vector tiles | `mvt` gets an XYZ PBF template and can use `sourceLayer` to select the layer inside the tile. |
+| MVT vector tiles | Set `data.tiles` to an XYZ PBF template. Pass the same `data` object to multiple layers to share loaded tiles. Use `sourceLayer` to select the layer inside the tile. |
 | COG or DEM | `cog` or `terrain` accepts a WGS84 COG URL or decoded raster or grid data as appropriate. `terrain-tile` takes Terrarium elevation PNG tiles. |
 | Mesh or point cloud | `model` accepts glTF or GLB; `point-cloud` accepts PLY, LAS, or LAZ. Put the local origin at `coordinates` and preserve relative paths for external glTF resources. |
 

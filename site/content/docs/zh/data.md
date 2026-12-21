@@ -71,13 +71,13 @@ await map.addLayer({
 
 ### MVT
 
-`data` 为 XYZ PBF URL 模板。`sourceLayer` 选瓦片文件中的子图层。需要交互时，可使用图层的 `onClick`。
+`data.tiles` 为 XYZ PBF URL 模板。`sourceLayer` 选瓦片文件中的子图层。多个绘制层传入同一个 `data` 对象即可共享瓦片。需要交互时，可使用图层的 `onClick`。
 
 ```javascript
 await map.addLayer({
   id: 'mvt-data',
   type: 'mvt',
-  data: '/tiles/{z}/{x}/{y}.pbf', sourceLayer: 'roads',
+  data: { tiles: '/tiles/{z}/{x}/{y}.pbf' }, sourceLayer: 'roads',
 });
 ```
 

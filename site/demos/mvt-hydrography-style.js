@@ -19,8 +19,7 @@ const map = new Map({
 await map.addLayer({
   id: 'mvt',
   type: 'mvt',
-  data: tiles,
-  maxTileZoom: 14,
+  data: { tiles, maxTileZoom: 14 },
   sourceLayer: ['waterway', 'water'],
   filter: (properties, sourceLayer) => sourceLayer === 'waterway' || properties.class === 'lake',
   line: { strokeWidth: 2.8, stroke: '#67d1e2' },

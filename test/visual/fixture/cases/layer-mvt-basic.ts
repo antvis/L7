@@ -10,9 +10,8 @@ export function createCase() {
       {
         id: 'mvt',
         type: 'mvt',
-        data: `${tile}#{z}/{x}/{y}`,
+        data: { tiles: `${tile}#{z}/{x}/{y}`, maxTileZoom: 0 },
         sourceLayer: ['cities', 'rivers', 'lakes'],
-        maxTileZoom: 0,
         pickable: true,
         point: { radius: 5, fill: '#bf4939' },
         line: { strokeWidth: 2, stroke: '#167b98' },

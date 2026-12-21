@@ -1,8 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { NullDevice } from '@luma.gl/core/test-utils';
-import { CartesianViewport } from '../../../src/engine';
+import { CartesianViewport, WebMercatorViewport } from '../../../src/engine';
 import type { Layer, LayerContext } from '../../../src/layer';
 import { LayerManager } from '../../../src/runtime';
+import type { TileLoader } from '../../../src/source';
+import { makeMvtTile } from '../fixtures/utils';
 
 const context = {
   device: {} as LayerContext['device'],
@@ -68,7 +70,7 @@ describe('LayerManager', () => {
   it('配置式图层只从配置读取显示参数', async () => {
     const manager = managerStub();
     const config = {
-      id: 'tiles', type: 'mvt', data: '/tiles/{z}/{x}/{y}.pbf',
+      id: 'tiles', type: 'mvt', data: { tiles: '/tiles/{z}/{x}/{y}.pbf' },
       zIndex: 2, minVisibleZoom: 4, maxVisibleZoom: 6,
     } as const;
     const custom = layerStub('custom');
@@ -82,6 +84,42 @@ describe('LayerManager', () => {
     expect(manager.visible(4)).toEqual([custom, tiles]);
     expect(manager.visible(6)).toEqual([custom, tiles]);
     expect(manager.visible(7)).toEqual([custom]);
+  });
+
+  it.each(['loaded', 'in-flight'])('keeps a %s MVT tile when updating a drawing layer', async (state) => {
+    const device = new NullDevice({});
+    const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
+    const invalidate = vi.fn();
+    const manager = new LayerManager({ ready: async () => {}, context: () => ({ device, viewport, invalidate }), invalidate });
+    let finish!: () => void;
+    const load = vi.fn<TileLoader<Uint8Array>>(() => new Promise((resolve) => {
+      finish = () => resolve(makeMvtTile());
+    }));
+    const pass = device.beginRenderPass({});
+    try {
+      const layer = await manager.add({ id: 'roads', type: 'mvt', data: { tiles: load }, pickable: true });
+      invalidate.mockClear();
+      layer.draw(pass, viewport);
+      if (state === 'loaded') {
+        finish();
+        await vi.waitFor(() => expect(invalidate).toHaveBeenCalledOnce());
+      }
+
+      const restyled = await manager.update('roads', { line: { stroke: '#eeeeee', strokeWidth: 4 } });
+      expect(load.mock.calls[0][1].aborted).toBe(false);
+      if (state === 'in-flight') {
+        invalidate.mockClear();
+        finish();
+        await vi.waitFor(() => expect(invalidate).toHaveBeenCalledOnce());
+      }
+      restyled.draw(pass, viewport);
+      expect(restyled.pick([225, 200], viewport)).not.toBeNull();
+      expect(load).toHaveBeenCalledOnce();
+    } finally {
+      pass.end();
+      manager.destroy();
+      device.destroy();
+    }
   });
 
   it('柱高更新从当前帧继续，拾取跟随过渡后的高度', async () => {
@@ -131,10 +169,10 @@ describe('LayerManager', () => {
   it('替换前的通知移除了图层时放弃更新', async () => {
     const beforeDestroy = vi.fn();
     const manager = managerStub(vi.fn(), beforeDestroy);
-    await manager.add({ id: 'tiles', type: 'mvt', data: '/tiles/{z}/{x}/{y}.pbf' });
+    await manager.add({ id: 'tiles', type: 'mvt', data: { tiles: '/tiles/{z}/{x}/{y}.pbf' } });
     beforeDestroy.mockImplementationOnce(() => { manager.remove('tiles'); });
 
-    await expect(manager.update('tiles', { data: '/new/{z}/{x}/{y}.pbf' }))
+    await expect(manager.update('tiles', { data: { tiles: '/new/{z}/{x}/{y}.pbf' } }))
       .rejects.toThrow('Layer removed before update completed');
     expect(manager.get('tiles')).toBeUndefined();
   });

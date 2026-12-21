@@ -16,15 +16,25 @@ const map = new Map({
 });
 
 // OpenFreeMap MVT tiles built from OpenStreetMap data.
-const tiles = 'https://tiles.openfreemap.org/planet/latest/{z}/{x}/{y}.pbf';
+const data = {
+  tiles: 'https://tiles.openfreemap.org/planet/latest/{z}/{x}/{y}.pbf',
+  maxTileZoom: 14,
+};
 
 await map.addLayer({
-  id: 'mvt',
+  id: 'lakes',
   type: 'mvt',
-  data: tiles,
-  maxTileZoom: 14,
-  sourceLayer: ['waterway', 'water'],
-  filter: (properties, sourceLayer) => sourceLayer === 'waterway' || properties.class === 'lake',
-  line: { strokeWidth: 1.8, stroke: '#8ee1ff' },
+  data,
+  sourceLayer: 'water',
+  filter: (properties) => properties.class === 'lake',
   polygon: { fill: '#3e9fc6' },
+});
+
+await map.addLayer({
+  id: 'river-casing', type: 'mvt', data, sourceLayer: 'waterway',
+  line: { strokeWidth: 4, stroke: '#24576e' },
+});
+await map.addLayer({
+  id: 'rivers', type: 'mvt', data, sourceLayer: 'waterway',
+  line: { strokeWidth: 1.8, stroke: '#8ee1ff' },
 });
