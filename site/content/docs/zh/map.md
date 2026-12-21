@@ -233,7 +233,7 @@ const json = JSON.stringify(spec);
 
 等待地图初始化后返回新组件。相同 ID 重复添加时 Promise 拒绝。
 
-`type` 支持 `control`、`marker`、`popup` 和 `scale`。
+`type` 支持 `control`、`marker`、`popup` 和 `scale`。TypeScript 根据 `config.type` 推断返回的组件类型。
 
 ```typescript
 const control = await map.addComponent({ id: 'navigation', type: 'control' });
