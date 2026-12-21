@@ -3,7 +3,7 @@ export const version = '3.0.0-alpha.3';
 export { Map } from './map';
 export { tdtStyle } from './basemap';
 export { tableFromGeoJSON } from './source';
-export { gcj02ToWgs84 } from './utils';
+export { gcj02ToWgs84, wgs84ToGcj02 } from './utils';
 
 export type { MapOptions, MapPointerEvent, MapViewState } from './map';
 
@@ -21,6 +21,7 @@ export type { ScaleConfig, ScaleUnit, ScaleUpdate } from './component';
 export type {
   MapInput,
   BasemapFactory,
+  Datum,
   NoneBasemap,
   CartesianBasemap,
   StandaloneBasemap,

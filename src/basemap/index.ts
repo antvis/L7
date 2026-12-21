@@ -1,4 +1,4 @@
-export type { CameraProvider } from './camera-provider';
+export type { CameraProvider, Datum } from './camera-provider';
 export type {
   MapInput, BasemapFactory, NoneBasemap, CartesianBasemap, StandaloneBasemap, GlobeAtmosphereOptions, GlobeLightingOptions, StandaloneInteractionOptions, BasemapInstance,
 } from './factory';

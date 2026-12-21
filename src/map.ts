@@ -60,6 +60,7 @@ export interface MapViewState {
 export interface MapPointerEvent {
   /** 相对地图容器左上角的 CSS 像素坐标。 */
   pixel: [number, number];
+  /** 与底图同坐标基准的地图坐标。 */
   coordinate: [number, number] | null;
   pickInfo: PickInfo | null;
   originalEvent: MouseEvent;
@@ -297,6 +298,7 @@ export class Map {
     if (viewport === this.viewport) this.onCameraChange();
   }
 
+  /** 地图中心，与底图同坐标基准：高德/腾讯=GCJ-02，百度=BD-09，其余=WGS-84。 */
   getCenter(): [number, number] {
     const { longitude, latitude } = this.getCamera();
     return [longitude, latitude];
@@ -342,7 +344,7 @@ export class Map {
   }
 
   /**
-   * 适配 southwest / northeast 范围，padding 使用 CSS 像素。
+   * 适配 southwest / northeast 范围，padding 使用 CSS 像素。bounds 与底图同坐标基准。
    * duration 为毫秒；大于 0 时平滑飞行到目标视野（复用 flyTo），缺省瞬时到达。
    * 瞬时适配返回 undefined；动画适配返回与 flyTo 一致的 Promise，被打断时 resolve false。
    */
@@ -357,7 +359,7 @@ export class Map {
     return undefined;
   }
 
-  /** 地图坐标 → 相对容器左上角的 CSS 像素。球面背面返回 null。 */
+  /** 地图坐标（与底图同基准）→ 相对容器左上角的 CSS 像素。球面背面返回 null。 */
   project(coordinates: [number, number]): [number, number] | null {
     const viewport = this.viewport;
     if (!viewport || (viewport.projectDepth?.(coordinates) ?? 0) > 1) return null;
@@ -365,7 +367,7 @@ export class Map {
     return [x / viewport.dpr, y / viewport.dpr];
   }
 
-  /** 相对容器左上角的 CSS 像素 → 地图坐标。球面外返回 null。 */
+  /** 相对容器左上角的 CSS 像素 → 地图坐标（与底图同基准）。球面外返回 null。 */
   unproject([x, y]: [number, number]): [number, number] | null {
     const viewport = this.viewport;
     if (!viewport) return null;

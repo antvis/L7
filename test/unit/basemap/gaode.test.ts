@@ -58,6 +58,7 @@ describe('GaodeCameraProvider', () => {
   it('相机映射：zoom 校准 -1（瓦片像素口径差），getRotation → bearing', () => {
     const fake = new FakeAMap();
     const provider = new GaodeCameraProvider(fake);
+    expect(provider.datum).toBe('gcj02');
     const state: CameraState = provider.getCameraState();
     expect(state.longitude).toBe(116.39);
     expect(state.latitude).toBe(39.9);

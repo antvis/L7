@@ -17,7 +17,7 @@ describe('index', () => {
   });
 
   it('exposes the map and public runtime helpers', () => {
-    expect(Object.keys(api).sort()).toEqual(['Map', 'gcj02ToWgs84', 'tableFromGeoJSON', 'tdtStyle', 'version']);
+    expect(Object.keys(api).sort()).toEqual(['Map', 'gcj02ToWgs84', 'tableFromGeoJSON', 'tdtStyle', 'version', 'wgs84ToGcj02']);
   });
 
   it('infers pixel queries from a COG layer config', () => {

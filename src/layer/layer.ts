@@ -29,7 +29,7 @@ export interface PickInfo {
   featureId?: FeatureId;
   /** 相对地图容器左上角的 CSS 像素坐标。 */
   pixel: [number, number];
-  /** 指针与地图平面或球面的交点，未相交时为 null。 */
+  /** 指针与地图平面或球面的交点（与底图同坐标基准），未相交时为 null。 */
   coordinate: [number, number] | null;
   /** 命中要素的非几何属性 */
   properties: Record<string, unknown> | null;
