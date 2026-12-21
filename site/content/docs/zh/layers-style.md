@@ -40,7 +40,7 @@ await map.addLayer({
 
 | 配置 | 类型 | 默认值 | 用法和说明 |
 | --- | --- | --- | --- |
-| `field` | `string` | - | 必填，属性路径。支持用点路径读取嵌套字段。 |
+| `field` | `string` | - | 必填，相对于 `feature.properties` 的路径，例如 `visits` 或 `stats.count`。 |
 | `scale.type` | `ScaleType` | `identity` | 选择映射方式。 |
 | `scale.domain` | `number[] \| (string \| number \| boolean)[]` | - | 根据比例尺类型设置输入范围、分段阈值或类别；`threshold` 必填。 |
 | `scale.range` | `T[]` | - | 通道输出值。`identity` 不接受此项，其他比例尺必填。 |

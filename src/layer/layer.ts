@@ -82,9 +82,6 @@ export interface MeshPick {
 
 export type FeatureHighlight = Pick<FeatureState, 'fill' | 'stroke'>;
 
-/** @deprecated 使用 BaseLayerOptions 或 PickableLayerOptions。 */
-export type CommonLayerOptions = PickableLayerOptions;
-
 /** 运行时图层接口：Map 负责在 draw/pick 之前完成 build。 */
 export interface Layer {
   /** 场景内稳定标识。 */

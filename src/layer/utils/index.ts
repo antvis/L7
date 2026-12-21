@@ -18,7 +18,6 @@ export type {
   ChannelSpec,
   AccessorValue,
   SerializableAccessorValue,
-  ValueOrAccessor,
 } from './attributes';
 export {
   resolveAccessor,

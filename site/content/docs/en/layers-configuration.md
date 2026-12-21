@@ -155,11 +155,11 @@ await map.addLayer({
 | `hover` | `FeatureHighlight` | - | Temporary highlight on hover. Supports `stroke`; requires picking. |
 | `selection` | `FeatureHighlight` | - | Click to select one feature. Uses the same channels as `hover` and takes precedence on a selected feature. |
 
-For example, use `arcHeightScale: { field: 'flowRatio', fallback: 0.5 }` to map route intensity to arc height.
+For example, use `arcHeight: { field: 'flowRatio', fallback: 0.5 }` to map route intensity to arc height.
 
 Tilt the camera in Mercator to see the height. On the globe, the arc rises radially from the surface.
 
-With equal endpoint elevations, `arcHeightScale: 1` lifts the midpoint by half the great-circle distance. Both height modes work in Mercator and standalone Globe.
+With equal endpoint elevations, `arcHeight: 1` lifts the midpoint by half the great-circle distance.
 
 [Open the arc layer example](/examples/arc-pacific/).
 

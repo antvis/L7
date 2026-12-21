@@ -49,7 +49,6 @@ export type {
   FeatureHighlight,
   FeatureStyleOptions,
   GlowStyle,
-  CommonLayerOptions,
   RGBA,
   HexColor,
   ColorValue,

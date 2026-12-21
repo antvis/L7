@@ -40,7 +40,7 @@ await map.addLayer({
 
 | Option | Type | Default | Usage and notes |
 | --- | --- | --- | --- |
-| `field` | `string` | - | Required property path. Dot paths select nested fields. |
+| `field` | `string` | - | Required path relative to `feature.properties`, such as `visits` or `stats.count`. |
 | `scale.type` | `ScaleType` | `identity` | Selects the mapping mode. |
 | `scale.domain` | `number[] \| (string \| number \| boolean)[]` | - | Input bounds, breakpoints, or categories depending on the scale; required for `threshold`. |
 | `scale.range` | `T[]` | - | Output values for the channel. Not supported by `identity`; required for other scale types. |

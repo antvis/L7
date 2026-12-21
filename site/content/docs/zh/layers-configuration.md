@@ -155,11 +155,11 @@ await map.addLayer({
 | `hover` | `FeatureHighlight` | - | 悬停时临时高亮。支持 `stroke`，需启用拾取。 |
 | `selection` | `FeatureHighlight` | - | 点击单选要素。支持与 `hover` 相同的颜色字段；已选要素优先应用选中样式。 |
 
-例如，设置 `arcHeightScale: { field: 'flowRatio', fallback: 0.5 }` 可按路线强度调整弧线高度。
+例如，设置 `arcHeight: { field: 'flowRatio', fallback: 0.5 }` 可按路线强度调整弧线高度。
 
 在 Mercator 中，可倾斜相机查看弧高。在 Globe 中，弧线沿径向抬高。
 
-两端等高时，`arcHeightScale: 1` 的中点抬升量为大圆距离的一半。两种弧高模式都支持 Mercator 和独立 Globe。
+两端等高时，`arcHeight: 1` 的中点抬升量为大圆距离的一半。
 
 [打开弧线图层示例](/examples/arc-pacific/)。
 
