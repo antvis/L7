@@ -345,10 +345,20 @@ export class Map {
     return this.globeLighting;
   }
 
-  /** 适配 southwest / northeast 范围，padding 使用 CSS 像素。 */
-  fitBounds(bounds: [[number, number], [number, number]], { padding = 0 } = {}): void {
+  /**
+   * 适配 southwest / northeast 范围，padding 使用 CSS 像素。
+   * duration 为毫秒；大于 0 时平滑飞行到目标视野（复用 flyTo），缺省瞬时到达。
+   * 瞬时适配返回 undefined；动画适配返回与 flyTo 一致的 Promise，被打断时 resolve false。
+   */
+  fitBounds(
+    bounds: [[number, number], [number, number]],
+    { padding = 0, duration = 0 } = {},
+  ): Promise<boolean> | undefined {
     assert(this.viewport, 'Viewport is not ready; await map.ready');
-    this.setCamera(cameraForBounds(bounds, this.viewport, padding));
+    const camera = cameraForBounds(bounds, this.viewport, padding);
+    if (duration > 0) return this.flyTo({ ...camera, duration });
+    this.setCamera(camera);
+    return undefined;
   }
 
   /** 地图坐标 → 相对容器左上角的 CSS 像素。球面背面返回 null。 */
