@@ -55,16 +55,17 @@ Use Point GeoJSON for `points`, line features with `properties.timestamps` for `
 import type { LayerConfig } from '@antv/l7';
 
 const analysisRecipes = {
-  heatmap: { id: 'density', type: 'heatmap', data: points, radiusPixels: 25 },
+  heatmap: { id: 'density', type: 'heatmap', data: points, radius: 25 },
   grid: { id: 'counts', type: 'grid', data: points, cellSizeMeters: 10000 },
-  hexagon: { id: 'hex-counts', type: 'hexagon', data: points, radiusMeters: 5000 },
-  cluster: { id: 'clusters', type: 'cluster', data: points, clusterRadiusPixels: 45 },
+  hexagon: { id: 'hex-counts', type: 'hexagon', data: points, radius: 5000 },
+  cluster: { id: 'clusters', type: 'cluster', data: points, radius: 6, clusterRadius: 45 },
   trips: { id: 'replay', type: 'trips', data: tracks, trailDuration: 30, speed: 2 },
   wind: { id: 'wind', type: 'wind', data: windGrid, particleCount: 600 },
 } satisfies Record<string, LayerConfig>;
 ```
 
 - Use heatmaps for continuous density, grid and hexagon for comparable cells, and cluster for point groups that split as users zoom in. Grid and hexagon `fill` can read `count` or `weightSum`; `weight` reads the source points. Cluster styles can read `isCluster` and `pointCount`.
+- Heatmap and point (including MVT and cluster points) use CSS pixels for `radius`. Hexagon `radius` uses projected Mercator meters. `clusterRadius` controls grouping on a 512-pixel tile grid, not drawn size.
 - Trips require one increasing timestamp per vertex. Normalize tracks to a shared origin. `trailDuration` uses the same units as the timestamps. Update `currentTime` to scrub and set it to `undefined` to resume playback.
 - Wind needs at least one complete grid cell and eastward `u` and northward `v` values in m/s. Scattered observations are not a wind grid.
 

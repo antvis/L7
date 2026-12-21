@@ -351,7 +351,7 @@ await map.addLayer({
   id: 'heatmap-example',
   type: 'heatmap',
   data: '/example-data/cities.geojson',
-  radiusPixels: 25,
+  radius: 25,
 });
 ```
 
@@ -362,7 +362,7 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `'heatmap'` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`Point`。 |
-| `radiusPixels` | `number` | `30` | 热力点半径，单位为 CSS 像素。 |
+| `radius` | `number` | `30` | 热力点扩散半径，单位为 CSS 像素。 |
 | `intensity` | `number` | `0.05` | 密度强度。密集区域颜色过早饱和时可调低。 |
 | `weight` | `AccessorValue<number>` | `1` | 点权重。 |
 | `colorRamp` | `ColorValue[]` | 透明 → 蓝 → 青 → 绿 → 黄 → 红 | 按密度从低到高传入至少两种颜色组成的数组。不支持插值函数或色带配置对象。 |
@@ -435,7 +435,7 @@ await map.addLayer({
   id: 'hexagon-example',
   type: 'hexagon',
   data: '/example-data/cities.geojson',
-  radiusMeters: 100000,
+  radius: 100000,
 });
 ```
 
@@ -446,7 +446,7 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `'hexagon'` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`Point`。 |
-| `radiusMeters` | `number` | `50000` | 墨卡托米制外接圆半径。分析城市数据时可从 `1000` 米试起。 |
+| `radius` | `number` | `50000` | 六边形外接圆半径，单位为墨卡托投影米，不是地面距离。 |
 | `weight` | `AccessorValue<number>` | `1` | 原始点权重。 |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 按单元格 `count`、`weightSum` 取色。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
@@ -473,7 +473,8 @@ await map.addLayer({
   id: 'cluster-example',
   type: 'cluster',
   data: '/example-data/cities.geojson',
-  clusterRadiusPixels: 50,
+  radius: 6,
+  clusterRadius: 50,
 });
 ```
 
@@ -484,10 +485,10 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `'cluster'` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`Point`。 |
-| `clusterRadiusPixels` | `number` | `40` | 基于 512 像素瓦片网格。 |
+| `radius` | `AccessorValue<number>` | `5` | 点的绘制半径，单位为 CSS 像素。可读取 `isCluster` 和 `pointCount`。 |
+| `clusterRadius` | `number` | `40` | 聚类距离，按 512 像素瓦片网格计。 |
 | `minPoints` | `number` | `2` | 构成一个簇的最少点数。 |
 | `maxClusterZoom` | `number` | `16` | 聚类的最高级别。继续放大时沿用该级别的聚类结果。 |
-| `radius` | `AccessorValue<number>` | `5` | 点半径，单位为 CSS 像素。可读取 `isCluster` 和 `pointCount`。 |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 填充颜色，可读取 `isCluster` 和 `pointCount`。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |

@@ -1243,7 +1243,7 @@ describe.sequential('rendered pixels', () => {
           }] },
         };
         await map.addLayer(type === 'grid' ? { ...options, type, cellSizeMeters: 1_000_000 }
-          : { ...options, type, radiusMeters: 500_000 });
+          : { ...options, type, radius: 500_000 });
       }, type);
       const inspect = async (longitudes: number[]) => {
         const samples = await map.evaluate(async (map, longitudes) => {
@@ -1320,7 +1320,7 @@ describe.sequential('rendered pixels', () => {
       const baseline = await capture();
       await map.evaluate(async (map) => {
         await map.addLayer({
-          id: 'limb-heat', type: 'heatmap', radiusPixels: 30, intensity: 1,
+          id: 'limb-heat', type: 'heatmap', radius: 30, intensity: 1,
           colorRamp: ['#ff00ff', '#ff00ff'],
           data: { type: 'FeatureCollection', features: [{
             geometry: { type: 'Point', coordinates: [80, 0] },

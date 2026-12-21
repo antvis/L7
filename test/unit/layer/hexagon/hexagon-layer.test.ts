@@ -27,7 +27,7 @@ describe('HexagonLayer', () => {
   });
 
   it('蜂窝内命中、蜂窝外未命中', () => {
-    const layer = new HexagonLayer(data, { radiusMeters: 50000 });
+    const layer = new HexagonLayer(data, { radius: 50000 });
     expect(layer.pick([100, 0], identityViewport)).toBe(0);
     expect(layer.pick([103, 0], identityViewport)).toBeNull();
   });

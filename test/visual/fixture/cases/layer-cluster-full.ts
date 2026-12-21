@@ -36,7 +36,7 @@ export function createCase(): VisualCase {
           ),
         },
         pickable: true,
-        clusterRadiusPixels: 24,
+        clusterRadius: 24,
         maxClusterZoom: 9,
         minPoints: 8,
         radius: {

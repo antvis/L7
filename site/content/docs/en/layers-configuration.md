@@ -351,7 +351,7 @@ await map.addLayer({
   id: 'heatmap-example',
   type: 'heatmap',
   data: '/example-data/cities.geojson',
-  radiusPixels: 25,
+  radius: 25,
 });
 ```
 
@@ -362,7 +362,7 @@ await map.addLayer({
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `'heatmap'` | - | Required. Selects the layer type. |
 | `data` | `DataInput` | - | Required. `Point`. |
-| `radiusPixels` | `number` | `30` | Heat point radius in CSS pixels. |
+| `radius` | `number` | `30` | Heat point spread radius in CSS pixels. |
 | `intensity` | `number` | `0.05` | Density multiplier. Lower it if dense areas reach the brightest color too quickly. |
 | `weight` | `AccessorValue<number>` | `1` | Point weight. |
 | `colorRamp` | `ColorValue[]` | Transparent → blue → cyan → green → yellow → red | Pass an array of at least two colors, ordered from low to high density. Interpolation functions and ramp objects are unsupported. |
@@ -435,7 +435,7 @@ await map.addLayer({
   id: 'hexagon-example',
   type: 'hexagon',
   data: '/example-data/cities.geojson',
-  radiusMeters: 100000,
+  radius: 100000,
 });
 ```
 
@@ -446,7 +446,7 @@ await map.addLayer({
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `'hexagon'` | - | Required. Selects the layer type. |
 | `data` | `DataInput` | - | Required. `Point`. |
-| `radiusMeters` | `number` | `50000` | Circumscribed radius in Mercator meters. Try `1000` for city-scale data. |
+| `radius` | `number` | `50000` | Hexagon circumradius in projected Mercator meters, not ground distance. |
 | `weight` | `AccessorValue<number>` | `1` | Input point weight. |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Colors cells by `count` or `weightSum`. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
@@ -473,7 +473,8 @@ await map.addLayer({
   id: 'cluster-example',
   type: 'cluster',
   data: '/example-data/cities.geojson',
-  clusterRadiusPixels: 50,
+  radius: 6,
+  clusterRadius: 50,
 });
 ```
 
@@ -484,10 +485,10 @@ await map.addLayer({
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `'cluster'` | - | Required. Selects the layer type. |
 | `data` | `DataInput` | - | Required. `Point`. |
-| `clusterRadiusPixels` | `number` | `40` | Radius on a 512-pixel tile grid. |
+| `radius` | `AccessorValue<number>` | `5` | Drawn point radius in CSS pixels. Can read `isCluster` or `pointCount`. |
+| `clusterRadius` | `number` | `40` | Clustering distance on a 512-pixel tile grid. |
 | `minPoints` | `number` | `2` | Minimum points per cluster. |
 | `maxClusterZoom` | `number` | `16` | Highest zoom for clustering. Zooming in further reuses the result from that level. |
-| `radius` | `AccessorValue<number>` | `5` | Radius in CSS pixels. Can read `isCluster` or `pointCount`. |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Fill color. Can read `isCluster` or `pointCount`. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
