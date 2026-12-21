@@ -593,7 +593,7 @@ await map.addLayer({
   type: 'mvt',
   data: '/tiles/{z}/{x}/{y}.pbf',
   sourceLayer: 'roads',
-  lineStroke: '#45748b',
+  line: { stroke: '#45748b' },
 });
 ```
 
@@ -610,12 +610,9 @@ await map.addLayer({
 | `minTileZoom` | `number` | `0` | 最低瓦片级别。 |
 | `maxTileZoom` | `number` | `20` | 最高瓦片级别。 |
 | `maxCacheSize` | `number` | `64` | 缓存瓦片数。 |
-| `pointRadius` | `AccessorValue<number>` | `3` | 点半径，单位为 CSS 像素。 |
-| `pointFill` | `AccessorValue<ColorValue>` | `#3873d9` | 点颜色。 |
-| `lineStrokeWidth` | `AccessorValue<number>` | `1` | 线宽，单位为 CSS 像素。 |
-| `lineStroke` | `AccessorValue<ColorValue>` | `#667788` | 线色。 |
-| `polygonFill` | `AccessorValue<ColorValue>` | `#6f8faf` | 面填充色。 |
-| `polygonStroke`、`polygonStrokeWidth` | `AccessorValue<ColorValue>`、`AccessorValue<number>` | `#000000`、`0` | 面描边颜色与 CSS 像素宽度。配置宽度后绘制描边。 |
+| `point` | `{ radius?: AccessorValue<number>; fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `radius: 3`、`fill: #3873d9` | 点要素样式，字段语义同 `point` 图层。`radius` 为 CSS 像素半径；配置 `strokeWidth` 后绘制描边，描边以边界为中心线。 |
+| `line` | `{ stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `strokeWidth: 1`、`stroke: #667788` | 线要素样式，字段语义同 `line` 图层。`strokeWidth` 为 CSS 像素宽度。 |
+| `polygon` | `{ fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `fill: #6f8faf` | 面要素样式，字段语义同 `polygon` 图层。配置 `strokeWidth` 后绘制描边。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -627,7 +624,7 @@ await map.addLayer({
 | `hover` | `FeatureHighlight` | - | 悬停时临时高亮。支持 `fill` / `stroke`，需启用拾取。 |
 | `selection` | `FeatureHighlight` | - | 点击单选要素。支持与 `hover` 相同的颜色字段；已选要素优先应用选中样式。 |
 
-例如，设置 `pointRadius: { field: 'radius', fallback: 3 }` 可用瓦片要素属性设置点符号半径。
+例如，设置 `point: { radius: { field: 'radius', fallback: 3 } }` 可用瓦片要素属性设置点符号半径。
 
 用 `PickInfo.featureId` 更新 MVT 要素状态。ID 由源图层名和原始 ID 组成，缺少稳定 ID 的要素仍可拾取。
 

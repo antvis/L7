@@ -20,7 +20,7 @@ describe('MvtLayer', () => {
     const load = vi.fn<(tile: { z: number; x: number; y: number }, signal: AbortSignal) => Promise<null>>()
       .mockResolvedValueOnce(null)
       .mockImplementation(() => new Promise(() => {}));
-    const layer = new MvtLayer({ data: load, pointRadius });
+    const layer = new MvtLayer({ data: load, point: { radius: pointRadius } });
     const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
     const invalidate = vi.fn();
     const context = { device: {} as LayerContext['device'], viewport, invalidate };
@@ -79,7 +79,7 @@ describe('MvtLayer', () => {
       sourceLayer: ['districts'],
       minTileZoom: 0,
       maxTileZoom: 1,
-      pointFill: dataDriven ? style : undefined,
+      point: dataDriven ? { fill: style } : undefined,
     });
     const draw = (view: WebMercatorViewport) => {
       const pass = device.beginRenderPass({});
@@ -137,7 +137,7 @@ describe('MvtLayer', () => {
   it('applies saved highlights when a tile arrives and clears them by promoted ID', async () => {
     const id = JSON.stringify(['districts', 'area-code']);
     const bytes = makeMvtTile({ includeCodes: true });
-    const layer = new MvtLayer({ data: async () => bytes, promoteId: 'code', polygonStrokeWidth: 2 });
+    const layer = new MvtLayer({ data: async () => bytes, promoteId: 'code', polygon: { strokeWidth: 2 } });
     const device = new NullDevice({});
     const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
     const invalidate = vi.fn();

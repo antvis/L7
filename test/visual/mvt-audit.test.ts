@@ -17,7 +17,7 @@ describe('MVT rendering', () => {
       await map.evaluate(async (map, lake) => {
         await map.addLayer({
           id: 'water', type: 'mvt', data: '/tiles/{z}/{x}/{y}.pbf', maxTileZoom: 0,
-          sourceLayer: 'lakes', polygonFill: '#ff00ff', pickable: true,
+          sourceLayer: 'lakes', polygon: { fill: '#ff00ff' }, pickable: true,
         });
         map.setCenter([...lake]);
       }, lake);

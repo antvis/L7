@@ -14,7 +14,7 @@
 | [`text`](/documentation/layers/configuration/#text) | `text`、`fontSize`、`fill` | 文字、字号和颜色 |
 | [`heatmap`](/documentation/layers/configuration/#heatmap) | `weight` | 点对热力密度的贡献 |
 | [`grid`](/documentation/layers/configuration/#grid), [`hexagon`](/documentation/layers/configuration/#hexagon) | `weight`、`fill` | 原始点权重与聚合单元填充 |
-| [`mvt`](/documentation/layers/configuration/#mvt) | `pointRadius`、`pointFill`、`lineStrokeWidth`、`lineStroke`、`polygonFill` | 按瓦片几何设置样式 |
+| [`mvt`](/documentation/layers/configuration/#mvt) | `point`、`line`、`polygon`（嵌套样式组内的 `radius`、`fill`、`stroke`、`strokeWidth`） | 按瓦片几何设置样式 |
 | [`trips`](/documentation/layers/configuration/#trips) | `timestamps`、`strokeWidth`、`stroke` | 轨迹时间、线宽和颜色 |
 | [`wind`](/documentation/layers/configuration/#wind) | `u`、`v`、`strokeWidth`、`stroke` | 风向分量、粒子宽度和颜色 |
 

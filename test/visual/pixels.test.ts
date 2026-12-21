@@ -887,8 +887,8 @@ describe.sequential('rendered pixels', () => {
             const response = await fetch(`/tiles/${z}/${x}/${y}.pbf`, { signal });
             return new Uint8Array(await response.arrayBuffer());
           },
-          sourceLayer: ['cities', 'rivers', 'lakes'], promoteId: 'name', pointRadius: 3,
-          lineStrokeWidth: 3, lineStroke: '#ff00ff', polygonFill: '#ffff00', pickable: true,
+          sourceLayer: ['cities', 'rivers', 'lakes'], promoteId: 'name', point: { radius: 3 },
+          line: { strokeWidth: 3, stroke: '#ff00ff' }, polygon: { fill: '#ffff00' }, pickable: true,
           hover: { fill: '#00ffff' },
           selection: { fill: '#ff8000' },
         });

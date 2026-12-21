@@ -14,7 +14,7 @@ Use constants for uniform styling, field mappings to map attributes through a sc
 | [`text`](/documentation/layers/configuration/#text) | `text`, `fontSize`, `fill` | Text, font size, and color |
 | [`heatmap`](/documentation/layers/configuration/#heatmap) | `weight` | Point contribution to density |
 | [`grid`](/documentation/layers/configuration/#grid), [`hexagon`](/documentation/layers/configuration/#hexagon) | `weight`, `fill` | Input point weights and cell fill |
-| [`mvt`](/documentation/layers/configuration/#mvt) | `pointRadius`, `pointFill`, `lineStrokeWidth`, `lineStroke`, `polygonFill` | Styles by tile geometry |
+| [`mvt`](/documentation/layers/configuration/#mvt) | `point`, `line`, `polygon` (nested groups with `radius`, `fill`, `stroke`, `strokeWidth`) | Styles by tile geometry |
 | [`trips`](/documentation/layers/configuration/#trips) | `timestamps`, `strokeWidth`, `stroke` | Path timestamps, width, and color |
 | [`wind`](/documentation/layers/configuration/#wind) | `u`, `v`, `strokeWidth`, `stroke` | Wind components, particle width, and color |
 

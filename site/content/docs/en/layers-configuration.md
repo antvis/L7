@@ -593,7 +593,7 @@ await map.addLayer({
   type: 'mvt',
   data: '/tiles/{z}/{x}/{y}.pbf',
   sourceLayer: 'roads',
-  lineStroke: '#45748b',
+  line: { stroke: '#45748b' },
 });
 ```
 
@@ -610,12 +610,9 @@ await map.addLayer({
 | `minTileZoom` | `number` | `0` | Minimum tile level. |
 | `maxTileZoom` | `number` | `20` | Maximum tile level. |
 | `maxCacheSize` | `number` | `64` | Tile cache size. |
-| `pointRadius` | `AccessorValue<number>` | `3` | Point radius in CSS pixels. |
-| `pointFill` | `AccessorValue<ColorValue>` | `#3873d9` | Point color. |
-| `lineStrokeWidth` | `AccessorValue<number>` | `1` | Line width in CSS pixels. |
-| `lineStroke` | `AccessorValue<ColorValue>` | `#667788` | Line color. |
-| `polygonFill` | `AccessorValue<ColorValue>` | `#6f8faf` | Polygon fill. |
-| `polygonStroke`, `polygonStrokeWidth` | `AccessorValue<ColorValue>`, `AccessorValue<number>` | `#000000`, `0` | Polygon outline color and width in CSS pixels. Set a width to enable outlines. |
+| `point` | `{ radius?: AccessorValue<number>; fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `radius: 3`, `fill: #3873d9` | Point feature styles with the same field semantics as the `point` layer. `radius` is in CSS pixels. Set `strokeWidth` to draw a boundary-centered stroke. |
+| `line` | `{ stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `strokeWidth: 1`, `stroke: #667788` | Line feature styles with the same field semantics as the `line` layer. `strokeWidth` is in CSS pixels. |
+| `polygon` | `{ fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `fill: #6f8faf` | Polygon feature styles with the same field semantics as the `polygon` layer. Set `strokeWidth` to enable outlines. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -627,7 +624,7 @@ await map.addLayer({
 | `hover` | `FeatureHighlight` | - | Temporary highlight on hover. Supports `fill` / `stroke`; requires picking. |
 | `selection` | `FeatureHighlight` | - | Click to select one feature. Uses the same channels as `hover` and takes precedence on a selected feature. |
 
-For example, use `pointRadius: { field: 'radius', fallback: 3 }` to size point symbols using a tile feature property.
+For example, use `point: { radius: { field: 'radius', fallback: 3 } }` to size point symbols using a tile feature property.
 
 Use `PickInfo.featureId` to update MVT feature state. The ID combines the source layer name and the original ID. Features without a stable ID can still be picked.
 

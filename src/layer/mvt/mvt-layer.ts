@@ -3,9 +3,9 @@ import type { RenderViewport, Viewport } from '../../engine';
 import { tableFromGeoJSON, TileSource, type DataTable, type FeatureId, type TileLoader } from '../../source';
 import { assert, getProperties } from '../../utils';
 import type { FeatureHighlight, FeatureState, Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
-import { LineLayer } from '../line';
-import { PointLayer } from '../point';
-import { PolygonLayer } from '../polygon';
+import { LineLayer, type LineOptions } from '../line';
+import { PointLayer, type PointOptions } from '../point';
+import { PolygonLayer, type PolygonOptions } from '../polygon';
 import {
   ancestorTile,
   decodeMvtTile,
@@ -15,8 +15,6 @@ import {
   tileFromId,
   tileId,
   visibleTiles,
-  type AccessorValue,
-  type ColorValue,
   type MvtFeatureGroups,
   type Tile,
 } from '../utils';
@@ -40,13 +38,12 @@ export interface MvtOptions extends PickableLayerOptions {
   minTileZoom?: number;
   maxTileZoom?: number;
   maxCacheSize?: number;
-  pointRadius?: AccessorValue<number>;
-  pointFill?: AccessorValue<ColorValue>;
-  lineStrokeWidth?: AccessorValue<number>;
-  lineStroke?: AccessorValue<ColorValue>;
-  polygonFill?: AccessorValue<ColorValue>;
-  polygonStroke?: AccessorValue<ColorValue>;
-  polygonStrokeWidth?: AccessorValue<number>;
+  /** 点要素样式，语义同 PointLayer；默认 radius 3、fill #1890ff。 */
+  point?: Pick<PointOptions, 'radius' | 'fill' | 'stroke' | 'strokeWidth'>;
+  /** 线要素样式，语义同 LineLayer；默认 strokeWidth 1、stroke #1890ff。 */
+  line?: Pick<LineOptions, 'stroke' | 'strokeWidth'>;
+  /** 面要素样式，语义同 PolygonLayer；默认 fill #1890ff。 */
+  polygon?: Pick<PolygonOptions, 'fill' | 'stroke' | 'strokeWidth'>;
 }
 
 /** MVT 矢量瓦片图层：解码后按点/线/面复用现有渲染实现。 */
@@ -86,8 +83,11 @@ export class MvtLayer implements Layer {
     this.minZoom = options.minTileZoom ?? 0;
     this.maxZoom = options.maxTileZoom ?? 20;
     this.options = options;
-    const styles = [options.pointRadius, options.pointFill, options.lineStrokeWidth, options.lineStroke,
-      options.polygonFill, options.polygonStroke, options.polygonStrokeWidth];
+    const { point, line, polygon } = options;
+    const styles = [
+      point?.radius, point?.fill, point?.stroke, point?.strokeWidth,
+      line?.stroke, line?.strokeWidth, polygon?.fill, polygon?.stroke, polygon?.strokeWidth,
+    ];
     this.batchStyles = styles.some((style) =>
       typeof style === 'function' || (typeof style === 'object' && 'field' in style),
     );
@@ -276,30 +276,30 @@ export class MvtLayer implements Layer {
 
   private buildChildren(context: LayerContext, groups: MvtFeatureGroups, id: string): ChildLayer[] {
     const children: ChildLayer[] = [];
-    const { opacity } = this.options;
+    const { opacity, point, line, polygon } = this.options;
     const options = { opacity, pickable: this.pickable };
     const { polygons, lines, points } = groups;
     if (polygons.length) {
       const data = tableFromGeoJSON({ type: 'FeatureCollection', features: polygons });
       const layer = new PolygonLayer(data, {
-        ...options, id: `${id}-polygons`, fill: this.options.polygonFill ?? '#6f8faf',
-        stroke: this.options.polygonStroke, strokeWidth: this.options.polygonStrokeWidth,
+        ...options, id: `${id}-polygons`, fill: polygon?.fill ?? '#1890ff',
+        stroke: polygon?.stroke, strokeWidth: polygon?.strokeWidth,
       });
       children.push({ layer, data, offset: 0, order: 0 });
     }
     if (lines.length) {
       const data = tableFromGeoJSON({ type: 'FeatureCollection', features: lines });
       const layer = new LineLayer(data, {
-        ...options, id: `${id}-lines`, strokeWidth: this.options.lineStrokeWidth ?? 1,
-        stroke: this.options.lineStroke ?? '#667788',
+        ...options, id: `${id}-lines`, strokeWidth: line?.strokeWidth ?? 1,
+        stroke: line?.stroke ?? '#1890ff',
       });
       children.push({ layer, data, offset: 0, order: 1 });
     }
     if (points.length) {
       const data = tableFromGeoJSON({ type: 'FeatureCollection', features: points });
       const layer = new PointLayer(data, {
-        ...options, id: `${id}-points`, radius: this.options.pointRadius ?? 3,
-        fill: this.options.pointFill ?? '#3873d9',
+        ...options, id: `${id}-points`, radius: point?.radius ?? 3,
+        fill: point?.fill ?? '#1890ff', stroke: point?.stroke, strokeWidth: point?.strokeWidth,
       });
       children.push({ layer, data, offset: 0, order: 2 });
     }
