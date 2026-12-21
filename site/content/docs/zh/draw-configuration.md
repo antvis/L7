@@ -68,6 +68,8 @@ const draw = await map.addComponent({ id: 'editor', type: 'draw' });
 | `mode` | `DrawGeometryMode` | 当前绘制模式 |
 | `phase` | `DrawValidationPhase` | 校验阶段：`'provisional' \| 'commit' \| 'finish'` |
 
+`provisional` 在拖拽移动的预览过程中触发，`commit` 在节点插点、删点或移动提交时触发，`finish` 在完成绘制时触发。
+
 ```typescript
 draw.setMode('polygon', {
   minPoints: 3,
@@ -245,7 +247,7 @@ const feature = draw.finishDrawing();
 | --- | --- |
 | `draw.on(event: DrawEventName, handler: DrawEventHandler): void` | 注册事件监听 |
 | `draw.off(event: DrawEventName, handler: DrawEventHandler): void` | 移除监听，需传入同一个函数引用 |
-| `draw.setHelper(content: string \| HTMLElement): void` | 覆盖当前提示内容 |
+| `draw.setHelper(content: string \| HTMLElement): void` | 覆盖当前提示内容，持续生效直到再次调用 |
 
 ## 事件
 
@@ -265,7 +267,7 @@ const feature = draw.finishDrawing();
 | --- | --- | --- |
 | `mode` | `DrawMode` | 事件触发时的模式 |
 | `data` | `FeatureCollection` | 当前公开数据 |
-| `action` | `string` | `change` 的具体动作，如 `create`、`set`、`undo` |
+| `action` | `string` | `change` 或 `update` 的具体动作，取值见下 |
 | `feature` | `Feature` | 相关要素；`selectionchange` 中为主选中项 |
 | `features` | `Feature[]` | 相关要素集合；`selectionchange` 中为全部选中项 |
 | `vertex` | `Position` | 相关节点坐标 |
@@ -273,7 +275,12 @@ const feature = draw.finishDrawing();
 | `error` | `Error` | 错误详情 |
 | `phase` | `DrawValidationPhase` | 校验阶段 |
 
-用户交互触发具体事件后还会触发 `change`。调用 `add`、`set`、`delete`、`deleteAll` 等数据 API 默认只触发 `change`，避免重复通知。
+`action` 的取值：
+
+- `change`：`create`、`add`、`set`、`delete`、`deleteAll`、`propertychange`、`undo`、`redo`、`move`、`changeCoordinates`、`addVertex`、`removeVertex`
+- `update`：`move`（移动提交）、`changeCoordinates`（节点编辑提交）
+
+完成有效图形时依次触发 `drawend` 和 `create`，放弃当前绘制时触发 `drawabort`；`vertexadd`、`vertexremove` 分别在中点插点和删除节点提交后触发。用户交互触发具体事件后还会触发 `change`。调用 `add`、`set`、`delete`、`deleteAll` 等数据 API 默认只触发 `change`，避免重复通知。
 
 ```typescript
 const onChange = ({ action, data }) => console.log(action, data);
@@ -289,7 +296,7 @@ draw.off('error', onError);
 
 ## 更新与销毁
 
-`map.updateComponent(id, patch)` 浅合并配置并返回同一实例的 Promise。更新嵌套配置时传入完整的新值，例如完整的 `snapping` 或 `styles` 对象。
+`map.updateComponent(id, patch)` 浅合并配置并返回同一实例的 Promise。更新嵌套配置时传入完整的新值，例如完整的 `snapping` 或 `styles` 对象。运行时更新 `data` 会替换全部数据，更新 `mode` 会切换模式。
 
 ```typescript
 await map.updateComponent('editor', {

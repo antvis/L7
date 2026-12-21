@@ -68,6 +68,8 @@ The second `validate` argument is a `DrawValidationContext`:
 | `mode` | `DrawGeometryMode` | Current drawing mode |
 | `phase` | `DrawValidationPhase` | Validation phase: `'provisional' \| 'commit' \| 'finish'` |
 
+`provisional` fires while a drag preview moves, `commit` when a vertex insertion, deletion, or move is committed, and `finish` when a feature is finished.
+
 ```typescript
 draw.setMode('polygon', {
   minPoints: 3,
@@ -245,7 +247,7 @@ History covers creation, editing, deletion, clearing, data replacement, and prop
 | --- | --- |
 | `draw.on(event: DrawEventName, handler: DrawEventHandler): void` | Registers an event listener |
 | `draw.off(event: DrawEventName, handler: DrawEventHandler): void` | Removes a listener; pass the same function reference |
-| `draw.setHelper(content: string \| HTMLElement): void` | Overrides the current helper content |
+| `draw.setHelper(content: string \| HTMLElement): void` | Overrides the current helper content until called again |
 
 ## Events
 
@@ -265,7 +267,7 @@ Every handler receives a `DrawEventPayload` with these fields:
 | --- | --- | --- |
 | `mode` | `DrawMode` | Mode when the event was emitted |
 | `data` | `FeatureCollection` | Current public data |
-| `action` | `string` | Specific `change` action, such as `create`, `set`, or `undo` |
+| `action` | `string` | Specific `change` or `update` action; see the values below |
 | `feature` | `Feature` | Related feature; the primary feature for `selectionchange` |
 | `features` | `Feature[]` | Related features; the full selection for `selectionchange` |
 | `vertex` | `Position` | Related vertex coordinates |
@@ -273,7 +275,12 @@ Every handler receives a `DrawEventPayload` with these fields:
 | `error` | `Error` | Error details |
 | `phase` | `DrawValidationPhase` | Validation phase |
 
-User interactions emit a specific event followed by `change`. Data APIs such as `add`, `set`, `delete`, and `deleteAll` emit only `change` by default to avoid duplicate notifications.
+`action` values:
+
+- `change`: `create`, `add`, `set`, `delete`, `deleteAll`, `propertychange`, `undo`, `redo`, `move`, `changeCoordinates`, `addVertex`, `removeVertex`
+- `update`: `move` (committed move), `changeCoordinates` (committed vertex edit)
+
+Finishing a valid feature emits `drawend` followed by `create`, and aborting emits `drawabort`; `vertexadd` and `vertexremove` fire after committed midpoint insertion and vertex deletion. User interactions emit a specific event followed by `change`. Data APIs such as `add`, `set`, `delete`, and `deleteAll` emit only `change` by default to avoid duplicate notifications.
 
 ```typescript
 const onChange = ({ action, data }) => console.log(action, data);
@@ -289,7 +296,7 @@ draw.off('error', onError);
 
 ## Update and destroy
 
-`map.updateComponent(id, patch)` shallowly merges configuration and returns a Promise for the same instance. Pass complete replacement values for nested configuration such as `snapping` or `styles`.
+`map.updateComponent(id, patch)` shallowly merges configuration and returns a Promise for the same instance. Pass complete replacement values for nested configuration such as `snapping` or `styles`. Updating `data` at runtime replaces all features, and updating `mode` switches the drawing mode.
 
 ```typescript
 await map.updateComponent('editor', {
