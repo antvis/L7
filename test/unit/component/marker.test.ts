@@ -1,7 +1,190 @@
-import { describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, test, vi } from 'vitest';
+import { Marker, type MarkerConfig } from '../../../src/component/marker';
+import type { Map } from '../../../src/map';
 import { setupBrowserTests } from '../../visual/utils';
 
-describe.sequential('Marker', () => {
+type Pixel = [number, number];
+
+class MarkerElement extends EventTarget {
+  readonly children: MarkerElement[] = [];
+  readonly style: Record<string, string> = {};
+  readonly dataset: Record<string, string> = {};
+  readonly classList = { add: vi.fn() };
+  readonly setAttribute = vi.fn();
+  readonly removeAttribute = vi.fn();
+  readonly toggleAttribute = vi.fn();
+  readonly remove = vi.fn();
+  readonly clientWidth = 400;
+  readonly clientHeight = 300;
+  hidden = false;
+  tabIndex = -1;
+  private readonly capturedPointers = new Set<number>();
+
+  append(...children: MarkerElement[]): void { this.children.push(...children); }
+  replaceChildren(...children: MarkerElement[]): void { this.children.splice(0, this.children.length, ...children); }
+  click(): void { this.dispatchEvent(Object.assign(new Event('click', { cancelable: true }), { detail: 0 })); }
+  getBoundingClientRect() { return { left: 20, top: 10, width: 400, height: 300 }; }
+  setPointerCapture(id: number): void { this.capturedPointers.add(id); }
+  hasPointerCapture(id: number): boolean { return this.capturedPointers.has(id); }
+  releasePointerCapture(id: number): void { this.capturedPointers.delete(id); }
+}
+
+describe('Marker unit', () => {
+  beforeEach(() => {
+    vi.stubGlobal('Element', MarkerElement);
+    vi.stubGlobal('document', { createElement: () => new MarkerElement(), createElementNS: () => new MarkerElement() });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  function setup(config: Omit<MarkerConfig, 'id' | 'type' | 'coordinates'> = {}) {
+    const overlay = new MarkerElement();
+    const resume = vi.fn();
+    const project = vi.fn<(point: Pixel) => Pixel | null>(([x, y]) => [200 + x, 150 - y]);
+    const unproject = vi.fn<(point: Pixel) => Pixel | null>(([x, y]) => [x - 200, 150 - y]);
+    const suspendGestures = vi.fn(() => resume);
+    const map = { project, unproject, suspendGestures } as unknown as Map;
+    const marker = new Marker(map, overlay as unknown as HTMLElement, {
+      id: 'marker', type: 'marker', coordinates: [0, 0], ...config,
+    });
+    const [host] = overlay.children;
+    const send = (type: string, props: object = {}) => {
+      const event = Object.assign(new Event(type, { cancelable: true }), {
+        pointerId: 1, isPrimary: true, clientX: 220, clientY: 145, button: 0, detail: 1,
+      }, props);
+      host.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    return { marker, host, project, unproject, suspendGestures, resume, send };
+  }
+
+  it('supports pin styling and keyboard activation without taking over custom DOM', () => {
+    const onClick = vi.fn();
+    const { marker, host, send } = setup({ onClick });
+    expect(host.style).toMatchObject({ left: '200px', top: '150px' });
+    expect(host.tabIndex).toBe(0);
+    expect(host.setAttribute).toHaveBeenCalledWith('role', 'button');
+    expect(send('keydown', { key: 'Tab' })).toBe(false);
+    expect(send('keydown', { key: 'Enter', repeat: true })).toBe(true);
+    expect(onClick).not.toHaveBeenCalled();
+    expect(send('keydown', { key: 'Enter' })).toBe(true);
+    expect(send('keydown', { key: ' ' })).toBe(true);
+    expect(onClick).toHaveBeenCalledTimes(2);
+
+    send('pointerdown');
+    expect(host.hasPointerCapture(1)).toBe(false);
+    marker.update({ size: 36 });
+    expect(host.children[0].setAttribute).toHaveBeenCalledWith('width', '36');
+    marker.update({ color: '#157a50' });
+    expect(host.children[0].children[0].setAttribute).toHaveBeenCalledWith('fill', '#157a50');
+    const previousPin = host.children[0];
+    marker.update({ icon: 'car' });
+    expect(host.children[0]).not.toBe(previousPin);
+
+    const element = new MarkerElement();
+    marker.update({ element: element as unknown as HTMLElement });
+    expect(host.children).toEqual([element]);
+    expect(host.removeAttribute).toHaveBeenCalledWith('role');
+    expect(send('keydown', { key: 'Enter' })).toBe(false);
+    expect(onClick).toHaveBeenCalledTimes(2);
+    marker.update({ element: undefined, onClick: undefined, visible: false });
+    expect(host.hidden).toBe(true);
+    expect(send('keydown', { key: ' ' })).toBe(false);
+  });
+
+  it('tracks only the primary drag and suppresses its pointer click, not keyboard activation', () => {
+    const onClick = vi.fn();
+    const onDragStart = vi.fn();
+    const onDrag = vi.fn();
+    const onDragEnd = vi.fn();
+    const { marker, host, unproject, suspendGestures, resume, send } = setup({
+      draggable: true, onClick, onDragStart, onDrag, onDragEnd,
+    });
+
+    send('pointerdown', { button: 2 });
+    send('pointerdown', { isPrimary: false });
+    expect(host.hasPointerCapture(1)).toBe(false);
+    send('pointerdown');
+    send('pointermove', { clientX: 221 });
+    send('pointerup');
+    expect(host.hasPointerCapture(1)).toBe(false);
+    expect(suspendGestures).not.toHaveBeenCalled();
+    expect(onDragEnd).not.toHaveBeenCalled();
+
+    send('pointerdown');
+    send('pointerdown', { pointerId: 2 });
+    send('pointermove', { pointerId: 2, clientX: 240 });
+    send('pointerup', { pointerId: 2 });
+    expect(host.hasPointerCapture(1)).toBe(true);
+    expect(host.hasPointerCapture(2)).toBe(false);
+    expect(onDragStart).not.toHaveBeenCalled();
+    expect(send('dragstart')).toBe(true);
+
+    send('pointermove', { clientX: 240 });
+    send('pointermove', { clientX: 240 });
+    unproject.mockReturnValueOnce(null);
+    send('pointermove', { clientX: 260 });
+    expect(suspendGestures).toHaveBeenCalledOnce();
+    expect(onDragStart).toHaveBeenCalledWith({ coordinates: [0, 0], originalEvent: expect.any(Event) });
+    expect(onDrag).toHaveBeenCalledExactlyOnceWith({ coordinates: [20, 0], originalEvent: expect.any(Event) });
+    expect(marker.options.coordinates).toEqual([20, 0]);
+    send('pointerup');
+    expect(onDragEnd).toHaveBeenCalledExactlyOnceWith({ coordinates: [20, 0], originalEvent: expect.any(Event), cancelled: false });
+    expect(resume).toHaveBeenCalledOnce();
+    expect(host.hasPointerCapture(1)).toBe(false);
+    expect(send('dragstart')).toBe(false);
+    expect(send('click')).toBe(true);
+    expect(onClick).not.toHaveBeenCalled();
+    expect(send('keydown', { key: 'Enter' })).toBe(true);
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('leaves unprojectable markers hidden and ignores a stale pointer press', () => {
+    const { marker, host, project, send } = setup({ draggable: true });
+    project.mockReturnValueOnce(null);
+    marker.refresh();
+    expect(host.hidden).toBe(true);
+    send('pointerdown');
+    expect(host.hasPointerCapture(1)).toBe(false);
+    marker.refresh();
+    expect(host.hidden).toBe(false);
+    project.mockReturnValueOnce(null);
+    send('pointerdown');
+    expect(host.hasPointerCapture(1)).toBe(false);
+  });
+
+  it('rolls back on lost capture and allows the next drag', () => {
+    const onDragEnd = vi.fn();
+    const { marker, host, resume, send } = setup({ draggable: true, onDragEnd });
+    send('pointerdown');
+    send('pointermove', { clientX: 240 });
+    host.releasePointerCapture(1);
+    send('lostpointercapture');
+    send('pointerup');
+    expect(marker.options.coordinates).toEqual([0, 0]);
+    expect(onDragEnd).toHaveBeenCalledExactlyOnceWith({ coordinates: [0, 0], originalEvent: expect.any(Event), cancelled: true });
+    expect(resume).toHaveBeenCalledOnce();
+
+    send('pointerdown');
+    send('pointermove', { clientY: 165 });
+    send('pointerup');
+    expect(marker.options.coordinates).toEqual([0, -20]);
+    expect(resume).toHaveBeenCalledTimes(2);
+  });
+
+  it('releases capture when destroyed from the drag-start callback', () => {
+    const onDrag = vi.fn();
+    const { marker, host, resume, send } = setup({ draggable: true, onDrag, onDragStart: () => marker.destroy() });
+    send('pointerdown');
+    send('pointermove', { clientX: 240 });
+    expect(host.remove).toHaveBeenCalledOnce();
+    expect(marker.options.coordinates).toEqual([0, 0]);
+    expect(host.hasPointerCapture(1)).toBe(false);
+    expect(resume).toHaveBeenCalledOnce();
+    expect(onDrag).not.toHaveBeenCalled();
+  });
+});
+
+describe.sequential('Marker in Chromium', () => {
   const runtime = setupBrowserTests();
 
   test('anchors, updates and removes a DOM marker in CSS pixels', async () => {
