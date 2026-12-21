@@ -36,7 +36,7 @@ export function createCase() {
         id: 'cluster',
         type: 'cluster',
         data: { type: 'FeatureCollection', features },
-        clusterRadiusPixels: 45,
+        clusterRadius: 45,
         radius: {
           field: 'pointCount',
           scale: { type: 'sqrt', domain: [1, 120], range: [8, 30], clamp: true },

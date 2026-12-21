@@ -7,33 +7,48 @@ import { cameraForBounds, centerForAnchor, flightCamera } from '../../../src/uti
 const camera = { longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 };
 
 describe('cameraForBounds', () => {
+  it.each([CartesianViewport, WebMercatorViewport])('centers bounds in the padded area for %p', (Projection) => {
+    const viewport = new Projection(camera, 800, 600, 2);
+    const bounds: [[number, number], [number, number]] = [[-10, -5], [10, 5]];
+    const fitted = cameraForBounds(bounds, viewport, [60, 20, 20, 100]);
+    const next = new Projection(fitted, 800, 600, 2);
+    const [left, bottom] = next.project(bounds[0]).map((pixel) => pixel / 2);
+    const [right, top] = next.project(bounds[1]).map((pixel) => pixel / 2);
+
+    expect(left).toBeCloseTo(100);
+    expect(right).toBeCloseTo(380);
+    expect((top + bottom) / 2).toBeCloseTo(170);
+  });
+
   it('fits planar bounds using CSS pixels and padding', () => {
     const viewport = new CartesianViewport(camera, 800, 600, 2);
-    const fitted = cameraForBounds([[-80, -40], [120, 60]], viewport, 40);
+    const fitted = cameraForBounds([[-80, -40], [120, 60]], viewport, [40, 40, 40, 40]);
 
     expect(fitted).toEqual({ ...camera, longitude: 20, latitude: 10, zoom: Math.log2(1.6) });
   });
 
   it('fits bounds across the antimeridian without zooming to the opposite hemisphere', () => {
     const viewport = new GlobeViewport(camera, 800, 600, 1);
-    const fitted = cameraForBounds([[170, -10], [-170, 10]], viewport, 20);
+    const fitted = cameraForBounds([[170, -10], [-170, 10]], viewport, [20, 20, 20, 20]);
 
-    expect(fitted).toEqual(cameraForBounds([[170, -10], [190, 10]], viewport, 20));
+    expect(fitted).toEqual(cameraForBounds([[170, -10], [190, 10]], viewport, [20, 20, 20, 20]));
     expect(fitted.longitude).toBe(180);
     expect(fitted.zoom).toBeGreaterThan(0);
   });
 
   it('fits the globe inside the available space around an offset center', () => {
     const viewport = new GlobeViewport({ ...camera, globeOffset: [0, -60] }, 800, 600, 2);
-    const fitted = cameraForBounds([[-180, -90], [180, 90]], viewport, 10);
+    const fitted = cameraForBounds([[-180, -90], [180, 90]], viewport, [10, 10, 10, 10]);
 
     expect(fitted).toMatchObject({ longitude: 0, latitude: 0 });
     expect(fitted.zoom).toBeCloseTo(Math.log2(160 / 270));
+    const asymmetric = cameraForBounds([[-180, -90], [180, 90]], viewport, [30, 20, 10, 40]);
+    expect(asymmetric.zoom).toBeCloseTo(Math.log2(120 / 270));
   });
 
   it('caps the zoom for a single point', () => {
     const viewport = new CartesianViewport(camera, 400, 300, 1);
-    expect(cameraForBounds([[3, 4], [3, 4]], viewport, 0)).toEqual({
+    expect(cameraForBounds([[3, 4], [3, 4]], viewport, [0, 0, 0, 0])).toEqual({
       ...camera, longitude: 3, latitude: 4, zoom: 24,
     });
   });

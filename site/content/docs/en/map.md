@@ -106,13 +106,15 @@ The snippets use `map` and `places` from the [quick start](/documentation/quicks
 
 ### `addLayer`
 
-`map.addLayer(config: LayerConfig, display?: LayerDisplayOptions): Promise<Layer>`
+`map.addLayer(config: LayerConfig): Promise<Layer>`
 
-Waits for map initialization and builds layers in call order. IDs must be unique. The optional display argument overrides matching config fields. The Promise rejects if the layer fails to build. The overloads for [`CogLayerConfig`](/documentation/layers/configuration/#querypixel) and [`TerrainTileLayerConfig`](/documentation/layers/configuration/#setelevationscale) expose their specialized methods on the returned layer.
+Waits for map initialization and builds layers in call order. IDs must be unique. Set display options directly on the config. The Promise rejects if the layer fails to build. The overloads for [`CogLayerConfig`](/documentation/layers/configuration/#querypixel) and [`TerrainTileLayerConfig`](/documentation/layers/configuration/#setelevationscale) expose their specialized methods on the returned layer.
 
 ```typescript
-await map.addLayer({ id: 'sample-places', type: 'point', data: places }, { zIndex: 10 });
+await map.addLayer({ id: 'sample-places', type: 'point', data: places, zIndex: 10 });
 ```
+
+For a custom `Layer` instance, use `map.addLayer(layer, display?)` to supply optional `LayerDisplayOptions`.
 
 ### `getLayer`
 
@@ -181,14 +183,13 @@ const removed = map.removeLayer('sample-places');
 
 `map.pick(pixel: [number, number]): PickInfo | null`
 
-Uses physical pixels relative to the top-left of the canvas. Searches the stack from top to bottom for the first visible, pickable hit allowed by the mask. `PickInfo` contains `layer`, `featureIndex`, `x`, `y`, CSS coordinates `pixel`, nullable map coordinates `coordinate`, and nullable `properties`. It also includes `featureId` when the layer supplies one. Returns `null` if nothing is hit.
+Uses CSS pixels relative to the top-left of the container, the same convention as `project` / `unproject`. Searches the stack from top to bottom for the first visible, pickable hit allowed by the mask. `PickInfo` contains `layer`, `featureIndex`, CSS coordinates `pixel`, nullable map coordinates `coordinate`, and nullable `properties`. It also includes `featureId` when the layer supplies one. Returns `null` if nothing is hit.
 
 ```typescript
 await map.addLayer({ id: 'pickable-places', type: 'point', data: places, pickable: true });
 const pixel = map.project([120.148, 30.249]);
 if (pixel) {
-  const dpr = window.devicePixelRatio || 1;
-  console.log(map.pick([pixel[0] * dpr, pixel[1] * dpr])?.properties);
+  console.log(map.pick(pixel)?.properties);
 }
 ```
 
@@ -228,11 +229,11 @@ The examples use `map` from the [quick start](/documentation/quickstart/). See [
 
 ### `addComponent`
 
-`map.addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale>`
+`map.addComponent(config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Marker | Popup | Scale>`
 
-Waits for initialization and returns `Promise<Control | Popup | Scale>`, narrowed by the config `type`. The Promise rejects for a duplicate ID.
+Waits for initialization and returns the new component. The Promise rejects for a duplicate ID.
 
-The supported `type` values are `control`, `popup`, and `scale`.
+The supported `type` values are `control`, `marker`, `popup`, and `scale`.
 
 ```typescript
 const control = await map.addComponent({ id: 'navigation', type: 'control' });
@@ -240,7 +241,7 @@ const control = await map.addComponent({ id: 'navigation', type: 'control' });
 
 ### `getComponent`
 
-`map.getComponent(id: string): Control | Popup | Scale | undefined`
+`map.getComponent(id: string): Control | Marker | Popup | Scale | undefined`
 
 Looks up an instance by ID. Returns `undefined` before it is added or after it is removed. Read its configuration through `options`.
 
@@ -250,7 +251,7 @@ console.log(map.getComponent('navigation')?.options);
 
 ### `updateComponent`
 
-`map.updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Popup | Scale>`
+`map.updateComponent(id: string, patch: ControlUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Marker | Popup | Scale>`
 
 Shallow-merges the patch and resolves to the same instance. Each update type allows changes to its config fields except `id` and `type`. Match the patch to the target component type. The Promise rejects if the ID is missing.
 
@@ -287,7 +288,7 @@ console.log(png.type); // image/png
 
 ## Camera and coordinates
 
-First await `map.ready`. `project` and `unproject` use CSS pixels. [Picking](#pick) uses physical pixels.
+First await `map.ready`. `project`, `unproject`, and [picking](#pick) all use CSS pixels.
 
 ### `setProjection`
 
@@ -480,13 +481,13 @@ map.setPitch(45);
 
 ### `fitBounds`
 
-`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number, duration?: number }): Promise<boolean> | undefined`
+`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number | number[], duration?: number }): Promise<boolean> | undefined`
 
-Pass `[[west, south], [east, north]]` or `[x, y]` pairs in a `cartesian` view. `padding` applies to each side in CSS pixels and defaults to 0. The method recalculates center and zoom and resets bearing and pitch to 0. Pass `duration` in milliseconds to fly smoothly to the fitted view instead of jumping; the returned promise resolves when the flight completes (or `false` if interrupted), and is `undefined` for an instant fit.
+Pass `[[west, south], [east, north]]` or `[x, y]` pairs in a `cartesian` view. `padding` follows CSS shorthand, in CSS pixels, and defaults to `0`. The method recalculates center and zoom and resets bearing and pitch to 0. Pass `duration` in milliseconds to fly smoothly to the fitted view instead of jumping; the returned promise resolves when the flight completes (or `false` if interrupted), and is `undefined` for an instant fit.
 
 ```typescript
 map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });
-await map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24, duration: 700 });
+await map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: [24, 48], duration: 700 });
 ```
 
 ### `project`

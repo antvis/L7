@@ -91,7 +91,7 @@ export interface WindOptions extends BaseLayerOptions {
   v?: AccessorValue<number>;
   /** 粒子宽度（CSS px），默认 2。 */
   strokeWidth?: AccessorValue<number>;
-  /** 粒子颜色，默认 #47a3ff。 */
+  /** 粒子颜色，默认 #1890ff。 */
   stroke?: AccessorValue<ColorValue>;
   /** 模拟时间倍率，默认 10000；不改变 u/v 的 m/s 单位。 */
   speedFactor?: number;
@@ -138,7 +138,7 @@ export class WindLayer implements Layer {
     const sourceSizes = resolveFloats(data, options.strokeWidth ?? 2);
     const sourceColors = resolveColors(
       data,
-      options.stroke ?? '#47a3ff',
+      options.stroke ?? '#1890ff',
       resolveOpacity(options),
     );
     this.field = data.length === 0 ? null : buildWindField(sourcePositions, u, v);

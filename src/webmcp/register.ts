@@ -50,7 +50,7 @@ export async function registerWebMCP(map: Map, options: WebMCPOptions = {}): Pro
   if (latestAttempts.get(context) !== attempt) return () => {};
   readView(map);
 
-  const { layers = [], basemap, popupId, runAnalysis } = options;
+  const { layers = [], basemap, popupId } = options;
   const getLayer = layerLookup(map, layers);
   const tools = [getView(map)];
   if (map.canSetCamera()) tools.push(setView(map));
@@ -59,7 +59,7 @@ export async function registerWebMCP(map: Map, options: WebMCPOptions = {}): Pro
   if (layers.some((layer) => layer.setFilter)) tools.push(setLayerFilter(getLayer));
   if (layers.some((layer) => layer.query)) tools.push(queryData(getLayer));
   if (basemap?.presets.length) tools.push(setBasemapPreset(basemap));
-  if (runAnalysis) tools.push(runSpatialAnalysis(getLayer, runAnalysis));
+  if (layers.some((layer) => layer.analysisData)) tools.push(runSpatialAnalysis(getLayer));
   if (popupId && map.getComponent(popupId)?.type === 'popup') tools.push(showPopup(map, popupId));
 
   const registration = new AbortController();

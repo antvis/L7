@@ -53,7 +53,7 @@ describe('time-based and 3D picking', () => {
       map.removeLayer('model');
       await map.addLayer({
         type: 'point-cloud', id: 'points', coordinates: [0, 0],
-        data: { positions: [30, 0, 0, 0, 0, 0] }, pointDiameter: 12, lod: true, pickable: true,
+        data: { positions: [30, 0, 0, 0, 0, 0] }, radius: 6, lod: true, pickable: true,
       });
       await map.exportImage();
       return {

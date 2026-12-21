@@ -45,7 +45,7 @@ export function createCase(): VisualCase {
             properties: { kind: i % 2 ? 'triangle' : 'station' },
           })),
         },
-        iconAtlasUrl: atlas.toDataURL(),
+        iconUrl: atlas.toDataURL(),
         iconKey: { field: 'kind' },
         iconMapping: {
           station: { x: 0, y: 0, width: 48, height: 48 },
@@ -60,7 +60,7 @@ export function createCase(): VisualCase {
         collision: true,
         collisionGroup: 'stations',
         collisionPriority: (_, i) => i,
-      } satisfies FullLayerConfig<'icon', 'iconUrl'>,
+      } satisfies FullLayerConfig<'icon'>,
     ],
   };
 }

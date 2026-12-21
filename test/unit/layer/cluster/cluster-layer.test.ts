@@ -36,6 +36,21 @@ describe('ClusterLayer（supercluster）', () => {
     expect(layer.pick([115, 0], identityViewport)).toBeNull();
   });
 
+  it('uses clusterRadius for grouping, independently of the drawn radius', () => {
+    const points = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [100, 120].map((longitude) => ({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [longitude, 0] },
+      })),
+    });
+    const merged = new ClusterLayer(points, { clusterRadius: 40, radius: 5 });
+    const separate = new ClusterLayer(points, { clusterRadius: 10, radius: 50 });
+    expect(merged.getFeatureProperties(0)).toMatchObject({ isCluster: true, pointCount: 2 });
+    expect(separate.getFeatureProperties(0)).toMatchObject({ isCluster: false });
+    expect(separate.getFeatureProperties(1)).toMatchObject({ isCluster: false });
+  });
+
   it('尺寸/颜色 accessor 收到簇属性', () => {
     const seen: unknown[] = [];
     const layer = new ClusterLayer(data, {

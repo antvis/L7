@@ -20,7 +20,7 @@ export function createCase() {
         type: 'point-cloud',
         coordinates: [0, 0],
         data: { positions, colors },
-        pointDiameter: 5,
+        radius: 2.5,
         lod: true,
       },
     ],

@@ -39,13 +39,14 @@ export class LayerManager {
     return this.queue;
   }
 
-  add(layerOrConfig: Layer | LayerConfig, display: LayerDisplayOptions = {}): Promise<Layer> {
+  add(layerOrConfig: Layer | LayerConfig, display?: LayerDisplayOptions): Promise<Layer> {
     return this.enqueue(async () => {
       await this.options.ready();
       assert(!this.destroyed, 'Cannot add a layer to a destroyed map');
       const id = layerOrConfig.id;
       assert(!this.get(id), `Duplicate layer.id: ${id}`);
       const custom = isLayer(layerOrConfig);
+      assert(custom || display === undefined, 'Set display options directly on the layer config');
       const layer = custom ? layerOrConfig : await createLayer(layerOrConfig);
       if (this.destroyed) {
         layer.destroy();
@@ -63,7 +64,7 @@ export class LayerManager {
       ) {
         console.warn(`[l7] ${config.type} layer "${layer.id}" requires a geographic view; Cartesian views are not supported`);
       }
-      const { zIndex, minVisibleZoom, maxVisibleZoom } = { ...config, ...display };
+      const { zIndex, minVisibleZoom, maxVisibleZoom } = config ?? display ?? {};
       this.entries.push({
         layer, config, display: { zIndex, minVisibleZoom, maxVisibleZoom },
         interaction: this.createInteraction(layer, config),

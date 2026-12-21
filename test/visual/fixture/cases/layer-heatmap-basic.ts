@@ -36,7 +36,7 @@ export function createCase() {
         id: 'heatmap',
         type: 'heatmap',
         data: { type: 'FeatureCollection', features },
-        radiusPixels: 32,
+        radius: 32,
         intensity: 0.025,
         weight: { field: 'weight', fallback: 1 },
       },

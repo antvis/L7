@@ -1,4 +1,7 @@
-/** 相机状态：overlay 模型的唯一真相源。 */
+/**
+ * 相机状态：overlay 模型的唯一真相源。
+ * 经纬度与底图同坐标基准：高德/腾讯=GCJ-02，百度=BD-09，其余=WGS-84。
+ */
 export interface CameraState {
   longitude: number;
   latitude: number;

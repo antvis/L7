@@ -28,7 +28,7 @@ export function createCase(): VisualCase {
         [-25, 52],
       ] as const) {
         const [x, y] = map.project([...position])!;
-        if (map.pick([x * devicePixelRatio, y * devicePixelRatio])?.featureId !== 'north') {
+        if (map.pick([x, y])?.featureId !== 'north') {
           throw new Error(
             'The URL did not render both parts of the MultiPoint with its feature id',
           );

@@ -28,6 +28,6 @@ Read only the chapters relevant to the task. Each chapter links to its source do
 | [Data](references/data.md) | GeoJSON, CSV, tiles, images, file formats, loader dependencies |
 | [Spatial analysis](references/analysis.md) | Operator selection, GeoJSON outputs, and displaying analysis results |
 | [Layers](references/layers.md) | All 22 built-in types, layer updates, data-driven styling |
-| [Components](references/components.md) | Controls, scale bars, popups |
+| [Components](references/components.md) | Controls, scale bars, popups, and draggable markers |
 | [Advanced usage](references/advanced.md) | Picking, tooltips, selection, serializable layers, and WebMCP |
 | [Migration and troubleshooting](references/troubleshooting.md) | Blank or misaligned maps, loading errors, and 2.x migration |

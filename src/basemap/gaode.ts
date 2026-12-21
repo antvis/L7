@@ -33,6 +33,8 @@ export interface GaodeInstance {
 
 /** 高德底图实例的 CameraProvider 实现。 */
 export class GaodeCameraProvider implements CameraProvider {
+  /** AMap 影像按 GCJ-02 绘制，坐标 API 与其同基准。 */
+  readonly datum = 'gcj02' as const;
   private readonly listeners = new Set<(state: CameraState) => void>();
   private readonly events = [
     'mapmove',

@@ -46,4 +46,16 @@ export const componentStyles = `
   background: transparent; color: #6b7280; font: 14px/1 system-ui, sans-serif; cursor: pointer; }
 .l7-popup-close:hover { background: #f1f5f9; }
 .l7-popup-close:focus-visible { outline: 2px solid #1764d5; }
+.l7-control-host, .l7-popup, .l7-scale { z-index: 1; }
+.l7-marker { position: absolute; width: max-content; pointer-events: auto;
+  transform: translate(var(--l7-anchor-x, -50%), var(--l7-anchor-y, -50%)); }
+.l7-marker[data-anchor$='left'] { --l7-anchor-x: 0%; }
+.l7-marker[data-anchor$='right'] { --l7-anchor-x: -100%; }
+.l7-marker[data-anchor^='top'] { --l7-anchor-y: 0%; }
+.l7-marker[data-anchor^='bottom'] { --l7-anchor-y: -100%; }
+.l7-marker[data-clickable] { cursor: pointer; }
+.l7-marker[data-draggable] { cursor: grab; touch-action: none; user-select: none; }
+.l7-marker[data-dragging] { cursor: grabbing; }
+.l7-marker:focus-visible { outline: 2px solid #1764d5; outline-offset: 2px; }
+.l7-marker-pin { display: block; pointer-events: none; }
 `;

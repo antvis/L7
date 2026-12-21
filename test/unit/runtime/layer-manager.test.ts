@@ -65,6 +65,25 @@ describe('LayerManager', () => {
     expect(manager.visible(4)).toEqual([layer]);
   });
 
+  it('配置式图层只从配置读取显示参数', async () => {
+    const manager = managerStub();
+    const config = {
+      id: 'tiles', type: 'mvt', data: '/tiles/{z}/{x}/{y}.pbf',
+      zIndex: 2, minVisibleZoom: 4, maxVisibleZoom: 6,
+    } as const;
+    const custom = layerStub('custom');
+    await expect(manager.add(config, { minVisibleZoom: 0 }))
+      .rejects.toThrow('Set display options directly on the layer config');
+
+    const tiles = await manager.add(config);
+    await manager.add(custom, { zIndex: 1 });
+
+    expect(manager.visible(3)).toEqual([custom]);
+    expect(manager.visible(4)).toEqual([custom, tiles]);
+    expect(manager.visible(6)).toEqual([custom, tiles]);
+    expect(manager.visible(7)).toEqual([custom]);
+  });
+
   it('柱高更新从当前帧继续，拾取跟随过渡后的高度', async () => {
     const device = new NullDevice({});
     const viewport = new CartesianViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 60 }, 400, 300, 1);

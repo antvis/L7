@@ -17,7 +17,7 @@ export function createCase(): VisualCase {
         minVisibleZoom: 6,
         maxVisibleZoom: 16,
         coordinates: [...camera.center, 80],
-        pointDiameter: 5,
+        radius: 2.5,
         lod: true,
         fill: '#ffd675',
         data: new URL('../alps-cloud.ply', import.meta.url).href,

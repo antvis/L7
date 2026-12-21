@@ -82,8 +82,15 @@ describe('data-driven scales', () => {
   it('uses the channel fallback for a missing nested field before the scale unknown', () => {
     const rows = [{ stats: { count: 0 } }, { stats: null }, null];
     expect(resolveValuesFrom((index) => rows[index], rows.length, {
-      field: 'properties.stats.count', fallback: 7, scale: { type: 'identity', unknown: -1 },
+      field: 'stats.count', fallback: 7, scale: { type: 'identity', unknown: -1 },
     })).toEqual([0, 7, 7]);
+  });
+
+  it('treats properties as an ordinary path segment', () => {
+    const rows = [{ count: 5, properties: { count: 9 } }, { count: 10 }];
+    expect(resolveValuesFrom((index) => rows[index], rows.length, {
+      field: 'properties.count', fallback: 0,
+    })).toEqual([9, 0]);
   });
 
   it('blocks inherited properties and __proto__ paths while allowing own constructor and prototype data fields', () => {
@@ -100,13 +107,10 @@ describe('data-driven scales', () => {
       'safe.toString',
       'safe.constructor',
       'safe.__proto__',
-      'properties.safe.__proto__',
     ]) {
       expect(resolveValuesFrom(() => inherited, 1, { field, fallback: -1 })).toEqual([-1]);
     }
-    for (const field of ['__proto__', 'properties.__proto__']) {
-      expect(resolveValuesFrom(() => ownKeys, 1, { field, fallback: -1 })).toEqual([-1]);
-    }
+    expect(resolveValuesFrom(() => ownKeys, 1, { field: '__proto__', fallback: -1 })).toEqual([-1]);
 
     expect(resolveValuesFrom(() => inherited, 1, { field: 'safe.value' })).toEqual([7]);
     expect(resolveValuesFrom(() => ownKeys, 1, { field: 'constructor' })).toEqual(['my-feature']);
@@ -163,9 +167,8 @@ describe('值映射（deck.gl accessor 模式）', () => {
     expect(resolveAccessor(data, { value: 7 })).toEqual([7, 7]);
   });
 
-  it('AI 字段通道读取 properties，支持显式 properties. 前缀', () => {
+  it('AI 字段通道直接读取要素属性', () => {
     expect(resolveAccessor<number>(data, { field: 'v' })).toEqual([5, 10]);
-    expect(resolveAccessor<number>(data, { field: 'properties.v' })).toEqual([5, 10]);
   });
 
   it('线性比例尺默认允许外推', () => {

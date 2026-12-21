@@ -166,36 +166,16 @@ function renderPage(locale, example, source) {
 </html>`;
 }
 
-function renderLegacy(locale) {
-  const galleryHref = exampleHref(locale);
-  const ids = exampleCatalog.map(({ id }) => id);
-  return `<!doctype html>
-<html lang="${languages[locale]}">
-<head>
-  <meta charset="UTF-8">
-  <meta name="robots" content="noindex">
-  <title>${navigation[locale].pages.examples} · L7</title>
-  <script>
-    const demo = new URLSearchParams(location.search).get('demo');
-    location.replace(${JSON.stringify(galleryHref)} + (${JSON.stringify(ids)}.includes(demo) ? demo + '/' : ''));
-  </script>
-</head>
-<body><a href="${galleryHref}">${exampleCopy[locale].back}</a></body>
-</html>`;
-}
-
 export function generateExamples(root) {
   const demos = resolve(root, 'demos');
   const pages = locales.flatMap((locale) => [
     { locale, path: exampleHref(locale) },
-    { locale, path: exampleHref(locale) + 'preview/', legacy: true },
     ...exampleCatalog.map((example) => ({ locale, path: exampleHref(locale, example), example })),
   ]);
   const routes = new Map(pages.map((page) => [page.path, page]));
   const entries = new Map(pages.map((page) => [resolve(root, '.' + page.path, 'index.html'), page]));
 
-  async function render({ locale, example, legacy }, watch) {
-    if (legacy) return renderLegacy(locale);
+  async function render({ locale, example }, watch) {
     if (!example) return renderPage(locale, null);
     const file = resolve(demos, example.id + '.' + (example.source ?? 'js'));
     watch?.(file);
@@ -217,7 +197,7 @@ export function generateExamples(root) {
 
   return {
     input: [...entries.keys()],
-    paths: pages.filter(({ legacy }) => !legacy).map(({ path }) => path),
+    paths: [...routes.keys()],
     plugin: {
       name: 'l7-examples',
       resolveId(id) {
