@@ -9,6 +9,16 @@ const map = new Map({
   }),
 });
 
+const boundary = {
+  type: 'Feature', id: 'boundary', properties: { name: '可绘制范围' },
+  geometry: { type: 'Polygon', coordinates: [[[120.128, 30.236], [120.168, 30.236], [120.168, 30.264], [120.128, 30.264], [120.128, 30.236]]] },
+};
+
+await map.addLayer({
+  id: 'boundary-layer', type: 'polygon', data: { type: 'FeatureCollection', features: [boundary] },
+  fill: () => '#1677ff14', stroke: () => '#1677ff', strokeWidth: 2, pickable: false, visible: true,
+}, { zIndex: 9_000 });
+
 const draw = await map.addComponent({
   id: 'programmatic-example',
   type: 'draw',
@@ -16,12 +26,11 @@ const draw = await map.addComponent({
   bbox: true,
   maxCount: 5,
   snapping: {
-    toCoordinate: true, toLine: true, toMidpoint: true,
-    toDegree: { degree: 45 }, showGuides: true, coordinateTolerance: 14, lineTolerance: 12,
+    toCoordinate: true, toLine: true, toMidpoint: true, showGuides: true,
+    coordinateTolerance: 14, lineTolerance: 12,
   },
-  constraints: { minLength: 300, maxRadius: 2000, allowSelfIntersection: false },
-  styles: { normalColor: '#1677ff', activeColor: '#d97706', lineWidth: 3 },
-  helper: { draw: '点击地图继续画线（已开启吸附、角度与几何约束），Esc 取消' },
+  constraints: { containWithin: boundary, allowSelfIntersection: false },
+  helper: { draw: '在蓝色范围内点击地图继续画线（已开启吸附），Esc 取消' },
 });
 
 const panel = document.createElement('div');
@@ -47,14 +56,13 @@ addLine.addEventListener('click', () => {
   draw.appendCoordinates([[120.14, 30.245], [120.148, 30.253], [120.157, 30.248]]);
   const feature = draw.finishDrawing();
   if (feature) draw.setFeatureProperty(feature.id, 'name', '示例线路');
-  render();
 });
 addCircle.addEventListener('click', () => {
   draw.setMode('circle', { steps: 12 });
   draw.appendCoordinates([[120.148, 30.249], [120.156, 30.249]]);
   draw.finishDrawing();
-  render();
 });
-undo.addEventListener('click', () => { draw.undo(); render(); });
-clear.addEventListener('click', () => { draw.deleteAll(); render(); });
-draw.on('error', ({ error }) => { output.textContent = error?.message ?? '绘制失败'; });
+undo.addEventListener('click', () => draw.undo());
+clear.addEventListener('click', () => draw.deleteAll());
+draw.on('change', render);
+draw.on('error', ({ error }) => { output.textContent = `✕ ${error?.message ?? '绘制失败'}`; });

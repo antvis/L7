@@ -270,6 +270,76 @@ describe.sequential('Draw', () => {
       await probe.close();
     }
   }, 30_000);
+
+  test('lets double-clicks contribute vertices until the draft is finishable', async () => {
+    const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 4 });
+      const draw = await map.evaluateHandle(async (map) => {
+        const draw = await map.addComponent({ id: 'dblclick-editor', type: 'draw', controls: false });
+        draw.setMode('line');
+        return draw;
+      });
+      const bounds = (await probe.locator('#map').boundingBox())!;
+      const click = async (position: Position, clickCount = 1): Promise<void> => {
+        const pixel = await map.evaluate((map, coordinates) => map.project(coordinates)!, position);
+        await probe.mouse.click(bounds.x + pixel[0], bounds.y + pixel[1], { clickCount });
+      };
+
+      await click([0, 0], 2);
+      expect(await draw.evaluate((draw) => draw.getAll().features.length)).toBe(0);
+      expect(await draw.evaluate((draw) => draw.getModeState())).toBe('drawing');
+
+      await click([2, 1], 2);
+      await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(1);
+      const feature = await draw.evaluate((draw) => draw.getAll().features[0]);
+      const coordinates = feature.geometry.type === 'LineString' ? feature.geometry.coordinates : [];
+      expect(coordinates).toHaveLength(2);
+      expect(new Set(coordinates.map((position) => position.join(','))).size).toBe(2);
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('rejects features outside the containWithin fence but accepts the ones inside', async () => {
+    const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [5, 5], zoom: 4 });
+      const draw = await map.evaluateHandle(async (map) => {
+        const draw = await map.addComponent({
+          id: 'fence-editor', type: 'draw', controls: false,
+          constraints: {
+            containWithin: { type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]] } },
+          },
+        });
+        draw.on('error', ({ error }) => { map.getContainer().dataset.fenceError = error?.message ?? ''; });
+        draw.setMode('line');
+        return draw;
+      });
+      const bounds = (await probe.locator('#map').boundingBox())!;
+      const click = async (position: Position, clickCount = 1): Promise<void> => {
+        const pixel = await map.evaluate((map, coordinates) => map.project(coordinates)!, position);
+        await probe.mouse.click(bounds.x + pixel[0], bounds.y + pixel[1], { clickCount });
+      };
+
+      await click([12, 5]);
+      await click([8, 5]);
+      await click([8, 5], 2);
+      expect(await draw.evaluate((draw) => draw.getAll().features.length)).toBe(0);
+      expect(await map.evaluate((map) => map.getContainer().dataset.fenceError)).toContain('范围');
+      await draw.evaluate((draw) => draw.abortDrawing());
+      await map.evaluate((map) => { delete map.getContainer().dataset.fenceError; });
+
+      await click([1, 5]);
+      await click([5, 5], 2);
+      await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(1);
+      expect(await map.evaluate((map) => map.getContainer().dataset.fenceError)).toBeUndefined();
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
 });
 
 describe.sequential('Draw advanced interactions', () => {

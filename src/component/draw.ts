@@ -640,6 +640,8 @@ export class Draw extends BaseComponent<DrawConfig> {
       this.draft = { mode, coordinates: [[...position]] };
       this.emit('drawstart');
     } else {
+      const last = this.draft.coordinates[this.draft.coordinates.length - 1];
+      if (samePosition(last, position)) return;
       this.draft.coordinates.push([...position]);
     }
     this.draft.pointer = undefined;
@@ -1304,7 +1306,8 @@ export class Draw extends BaseComponent<DrawConfig> {
     }
     if (this.isGeometryMode(this.mode)) {
       this.stop(event);
-      if (event.detail > 1) return;
+      // 仅过滤"可完成草稿"的多击余波；草稿不足时放行，让双击首击继续贡献节点。
+      if (event.detail > 1 && (!this.draft || this.draftCoordinates(this.draft).length >= this.minPoints(this.mode))) return;
       const position = this.snappedPosition(this.coordinates(event), this.pixel(event));
       if (!position || !this.canCreate()) {
         if (!this.canCreate()) this.reportError(new Error('[l7] 已达到最大绘制数量'));

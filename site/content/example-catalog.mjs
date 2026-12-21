@@ -1067,8 +1067,8 @@ export const additionalExamples = [
     id: 'draw-programmatic', category: 'component', size: [800, 480], background: '#e8f1f3',
     topic: { zh: '地图绘制', en: 'Map drawing' },
     copy: {
-      zh: ['编程式绘制与高级控制', '隐藏工具栏，通过 API 绘制并导出 GeoJSON；演示吸附、角度与几何约束、圆边数和图形数量上限。'],
-      en: ['Programmatic drawing and advanced control', 'Hide the toolbar, draw and export GeoJSON through the API, with snapping, angle and geometry constraints, circle steps, and feature limits.'],
+      zh: ['编程式绘制与高级控制', '隐藏工具栏，通过 API 绘制并导出 GeoJSON；演示吸附、可绘制范围围栏、圆边数和图形数量上限。'],
+      en: ['Programmatic drawing and advanced control', 'Hide the toolbar, draw and export GeoJSON through the API, with snapping, a drawable bounds fence, circle steps, and feature limits.'],
     },
   },
   {
