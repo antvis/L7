@@ -165,6 +165,15 @@ describe.sequential('Control', () => {
       expect(await probe.locator('#map').getAttribute('data-custom')).toBe('clicked');
       await group.getByRole('button', { name: 'custom fullscreen' }).click();
       expect(await probe.locator('#map').getAttribute('data-custom-fullscreen')).toBe('clicked');
+      const zoomIn = group.getByRole('button', { name: '放大地图' });
+      for (const writable of [true, false]) {
+        await map.evaluate((map, writable) => {
+          map.canSetCamera = () => writable;
+          map.getContainer().style.width = writable ? '430px' : '420px';
+        }, writable);
+        await expect.poll(() => zoomIn.isDisabled()).toBe(!writable);
+        expect(await group.getByRole('button', { name: 'custom', exact: true }).isEnabled()).toBe(true);
+      }
       await map.evaluate((map) => map.destroy());
     } finally {
       await probe.close();

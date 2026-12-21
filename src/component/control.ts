@@ -43,6 +43,7 @@ export class Control extends BaseComponent<ControlConfig> {
   private readonly toolbar = document.createElement('div');
   private readonly builtInButtons: Record<BuiltInControlButton, CustomControlButton & { iconClass?: string }>;
   private buttonEvents?: AbortController;
+  private cameraButtons: HTMLButtonElement[] = [];
 
   constructor(
     private readonly map: Map,
@@ -77,7 +78,13 @@ export class Control extends BaseComponent<ControlConfig> {
     overlay.append(this.host);
   }
 
-  refresh(): void {}
+  refresh(): void {
+    if (!this.cameraButtons.length) return;
+    const disabled = !this.map.canSetCamera();
+    for (const button of this.cameraButtons) {
+      if (button.disabled !== disabled) button.disabled = disabled;
+    }
+  }
 
   destroy(): void {
     this.buttonEvents?.abort();
@@ -104,6 +111,7 @@ export class Control extends BaseComponent<ControlConfig> {
       ? options
       : [options as ControlButtonGroup];
     const events = new AbortController();
+    this.cameraButtons = [];
     const elements = groups.filter((buttons) => buttons.length).map((buttons) => {
       const group = document.createElement('div');
       group.className = 'l7-control-group';
@@ -113,6 +121,7 @@ export class Control extends BaseComponent<ControlConfig> {
     this.buttonEvents?.abort();
     this.buttonEvents = events;
     this.toolbar.replaceChildren(...elements);
+    this.refresh();
   }
 
   private createButton(option: ControlButton, signal: AbortSignal): HTMLButtonElement {
@@ -132,7 +141,7 @@ export class Control extends BaseComponent<ControlConfig> {
     symbol.append(icon);
     button.append(symbol);
 
-    if (builtIn) button.disabled = !this.map.canSetCamera();
+    if (builtIn) this.cameraButtons.push(button);
     button.addEventListener('click', (event) => {
       definition.onClick({ map: this.map, event });
     }, { signal });
