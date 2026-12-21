@@ -183,16 +183,9 @@ export function generateQuantizeRamp(colorRamp: IColorRamp): ImageData | IImaged
   ctx.globalAlpha = 1.0;
   canvas.width = 256;
   canvas.height = 1;
-  const step = 256 / colorRamp.colors.length; // TODO 精度问题
-  // draw linear color
-  for (let i = 0; i < colorRamp.colors.length; i++) {
-    ctx.beginPath();
-    ctx.lineWidth = 2;
-
-    ctx.strokeStyle = colorRamp.colors[i];
-    ctx.moveTo(i * step, 0); // positioned at 50,25
-    ctx.lineTo((i + 1) * step, 0);
-    ctx.stroke();
+  const count = colorRamp.colors.length;
+  for (let i = 0; i < count; i++) {
+    fillRampSegment(ctx, colorRamp.colors[i], i / count, (i + 1) / count);
   }
 
   const data = ctx.getImageData(0, 0, 256, 1).data;
@@ -225,12 +218,12 @@ export function generateCustomRamp(
   }
 
   for (let i = 0; i < colorRamp.colors.length; i++) {
-    ctx.beginPath();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = colorRamp.colors[i];
-    ctx.moveTo(((colorRamp.positions[i] - domain[0]) / step) * 255, 0); // positioned at 50,25
-    ctx.lineTo(((colorRamp.positions[i + 1] - domain[0]) / step) * 255, 0);
-    ctx.stroke();
+    fillRampSegment(
+      ctx,
+      colorRamp.colors[i],
+      (colorRamp.positions[i] - domain[0]) / step,
+      (colorRamp.positions[i + 1] - domain[0]) / step,
+    );
   }
   const data = ctx.getImageData(0, 0, 256, 1).data;
   const imageData = toIEIMageData(ctx, data);
@@ -240,6 +233,20 @@ export function generateCustomRamp(
   ctx = null;
   return imageData;
 }
+
+// Fill one color of a ramp over the 256 pixels that [start, end] (fractions of the
+// ramp) covers. Whole pixels keep every pixel opaque: a stroke that ends at x = 255
+// leaves the last pixel (the domain max) transparent, and a stroke that ends between
+// two pixels blends two colors into a half-transparent one.
+function fillRampSegment(ctx: CanvasRenderingContext2D, color: string, start: number, end: number) {
+  const x0 = Math.round(Math.min(Math.max(start, 0), 1) * 256);
+  const x1 = Math.round(Math.min(Math.max(end, 0), 1) * 256);
+  if (x1 > x0) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x0, 0, x1 - x0, 1);
+  }
+}
+
 function toIEIMageData(ctx: Context, data: Uint8ClampedArray) {
   const imageData = ctx.createImageData(256, 1);
   for (let i = 0; i < imageData.data.length; i += 4) {
