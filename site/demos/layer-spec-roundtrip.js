@@ -20,13 +20,17 @@ const config = {
     field: 'kind',
     scale: {
       type: 'ordinal',
-      domain: ['Major airport', 'Regional airport'],
-      range: ['#ffbf69', '#63e7e2'],
+      domain: ['Major airport', 'Regional airport', 'Small airport', 'Seaplane base'],
+      range: ['#ffbf69', '#63e7e2', '#b9f18d', '#f4a3ff'],
     },
   },
   radius: {
     field: 'kind',
-    scale: { type: 'ordinal', domain: ['Major airport', 'Regional airport'], range: [7, 3] },
+    scale: {
+      type: 'ordinal',
+      domain: ['Major airport', 'Regional airport', 'Small airport', 'Seaplane base'],
+      range: [7, 4, 2.5, 2],
+    },
   },
 };
 const restored = JSON.parse(JSON.stringify(config));

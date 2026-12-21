@@ -24,14 +24,10 @@ const formatPrice = new Intl.NumberFormat(zh ? 'zh-CN' : 'en-GB', {
 const container = document.getElementById('map');
 container.innerHTML = `
   <style>
-    .fuel-note, .fuel-legend { position: absolute; z-index: 3; top: 10px; pointer-events: none;
-      padding: 4px 6px; background: white; font: 12px system-ui; }
-    .fuel-note { left: 10px; max-width: calc(100% - 112px); }
-    .fuel-legend { right: 10px; text-align: center; }
-    .fuel-legend i { display: block; height: 4px; background: linear-gradient(90deg, ${colors.join(', ')}); }
+    .fuel-note { position: absolute; z-index: 3; top: 10px; left: 10px; pointer-events: none;
+      padding: 4px 6px; background: white; font: 12px system-ui; max-width: calc(100% - 20px); }
   </style>
-  <div class="fuel-note"><time></time> &middot; ${text.sample}<br>${text.units} <span></span></div>
-  <div class="fuel-legend"><i aria-hidden="true"></i>&minus;7&nbsp; 0&nbsp; +7</div>`;
+  <div class="fuel-note"><time></time> &middot; ${text.sample}<br>${text.units} <span></span></div>`;
 
 const map = new Map({
   container,
@@ -40,7 +36,7 @@ const map = new Map({
       center: [10.465, 51.165],
       viewMode: '2D',
       scrollWheel: false,
-      showOversea: true,
+      zoom: 6,
       mapStyle: 'amap://styles/whitesmoke',
     }),
 });

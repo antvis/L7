@@ -7,7 +7,7 @@ const map = new Map({
   container: 'map',
   map: (container) =>
     new window.AMap.Map(container, {
-      center: [-122.46, 37.77],
+      center: [113.94237, 22.50897],
       zoom: 13.5,
       viewMode: '3D',
       pitch: 50,
@@ -24,7 +24,7 @@ await map.addLayer({
   type: 'model',
   // Khronos Avocado GLB sample with textures.
   data: 'https://mdn.alipayobjects.com/afts/file/8rplTLobEVoAAAAAQqAAAAgAetugAQFr',
-  coordinates: [-122.46, 37.77],
+  coordinates: [113.94237, 22.50897],
   scale: 45000,
 });
 

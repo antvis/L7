@@ -266,15 +266,6 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'geojson-multipolygon', category: 'data', size: [800, 480], background: '#102828',
-    requiresAMap: true,
-    topic: { zh: 'GeoJSON', en: 'GeoJSON' },
-    copy: {
-      zh: ['分离岛屿几何', '从国家数据中筛选出由多块陆地构成的 MultiPolygon。'],
-      en: ['Island multipolygons', 'Filter the countries to features made of multiple polygons.'],
-    },
-  },
-  {
     id: 'geojson-feature-filter', category: 'data', size: [800, 480], background: '#111728',
     requiresAMap: true,
     topic: { zh: 'GeoJSON', en: 'GeoJSON' },
@@ -841,8 +832,8 @@ export const additionalExamples = [
     requiresAMap: true,
     topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
-      zh: ['机场上的飞机模型', '按米制比例把波音 747 模型锚定到旧金山国际机场。'],
-      en: ['Aircraft model at an airport', 'Anchor a Boeing 747 model scaled in meters at San Francisco International Airport.'],
+      zh: ['机场上的飞机模型', '按米制比例把波音 747 模型锚定到上海浦东国际机场。'],
+      en: ['Aircraft model at an airport', 'Anchor a Boeing 747 model scaled in meters at Shanghai Pudong International Airport.'],
     },
   },
   {
