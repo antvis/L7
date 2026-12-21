@@ -174,7 +174,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td>Spatial analysis</td>
 <td><code>run_spatial_analysis</code></td>
-<td>The application implements buffers or counts within areas through <code>runAnalysis</code>, for example using <a href="/documentation/analysis/">L7 spatial analysis</a>.</td>
+<td>At least one layer explicitly provides GeoJSON <code>analysisData</code>. The tool calls <a href="/documentation/analysis/">L7 spatial analysis</a> without reading the map&#39;s layer data.</td>
 </tr>
 <tr>
 <td>Components</td>
@@ -182,7 +182,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>popupId</code> points to an existing <a href="/documentation/components/configuration/#popup">Popup</a>. The tool accepts plain text.</td>
 </tr>
 </tbody></table>
-</div></article>
+</div><p><code>analysisData</code> replaces the <code>runAnalysis</code> callback. <code>buffer</code> takes a distance in meters and returns <code>{ data, summary }</code>; <code>data</code> includes buffered geometries and the input feature properties. Only provide data the assistant may read. <code>count_within</code> requires <code>analysisData</code> on both the point and polygon layers and returns only <code>{ summary: { count } }</code>. Each point is counted once, even if it falls within multiple polygons.</p>
+</article>
       <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/advanced/layer-spec/"><span>Previous</span><strong>Serializable layer configurations</strong></a><a href="/documentation/migration/" class="docs-next"><span>Next</span><strong>Migrate from L7 2.x</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
       <textarea id="docs-markdown" hidden># WebMCP
@@ -265,8 +266,10 @@ The user does not pick a tool or enter JSON. The agent can call `list_layers`, `
 | Layers | `set_layer_filter` | The layer provides `setFilter`. `filter: null` clears only the WebMCP display filter. |
 | Data | `describe_data`, `query_data` | Describe application-supplied fields. A layer with `query` can return a limited set of authorized records without changing the map. |
 | Basemaps | `set_basemap_preset` | The application provides `basemap.presets` and `basemap.setPreset`. |
-| Spatial analysis | `run_spatial_analysis` | The application implements buffers or counts within areas through `runAnalysis`, for example using [L7 spatial analysis](/documentation/analysis/). |
-| Components | `show_popup` | `popupId` points to an existing [Popup](/documentation/components/configuration/#popup). The tool accepts plain text. |</textarea>
+| Spatial analysis | `run_spatial_analysis` | At least one layer explicitly provides GeoJSON `analysisData`. The tool calls [L7 spatial analysis](/documentation/analysis/) without reading the map&#39;s layer data. |
+| Components | `show_popup` | `popupId` points to an existing [Popup](/documentation/components/configuration/#popup). The tool accepts plain text. |
+
+`analysisData` replaces the `runAnalysis` callback. `buffer` takes a distance in meters and returns `{ data, summary }`; `data` includes buffered geometries and the input feature properties. Only provide data the assistant may read. `count_within` requires `analysisData` on both the point and polygon layers and returns only `{ summary: { count } }`. Each point is counted once, even if it falls within multiple polygons.</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="On this page">

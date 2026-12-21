@@ -31,7 +31,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
   <script type="module" crossorigin src="/assets/shell-DYMYeMqr.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DGaFTNen.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-DwPH9J1c.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -352,9 +352,8 @@ await map.addLayer({
   maxTileZoom: 14,
   sourceLayer: [&#39;waterway&#39;, &#39;water&#39;],
   filter: (properties, sourceLayer) =&gt; sourceLayer === &#39;waterway&#39; || properties.class === &#39;lake&#39;,
-  lineStrokeWidth: 1.8,
-  lineStroke: &#39;#8ee1ff&#39;,
-  polygonFill: &#39;#3e9fc6&#39;,
+  line: { strokeWidth: 1.8, stroke: &#39;#8ee1ff&#39; },
+  polygon: { fill: &#39;#3e9fc6&#39; },
 });
 </code></pre>
             </div>

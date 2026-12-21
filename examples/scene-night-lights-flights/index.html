@@ -31,7 +31,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
   <script type="module" crossorigin src="/assets/shell-DYMYeMqr.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DGaFTNen.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-DwPH9J1c.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -358,7 +358,7 @@ await map.addLayer({
 
 await map.addLayer({
   id: &#39;flight-paths&#39;, type: &#39;arc&#39;, data: arcs,
-  arcHeightScale: 0.15,
+  arcHeight: 0.15,
   stroke: ({ properties }) =&gt; properties.stroke.slice(0, 7),
   strokeWidth: ({ properties }) =&gt; properties.width * 1.65,
   glow: { radius: ({ properties }) =&gt; properties.width &gt;= 0.95 ? 4 : 0, opacity: 0.45 },

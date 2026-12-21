@@ -14,7 +14,7 @@
 | [`text`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#text) | `text`、`fontSize`、`fill` | 文字、字号和颜色 |
 | [`heatmap`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#heatmap) | `weight` | 点对热力密度的贡献 |
 | [`grid`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#grid), [`hexagon`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#hexagon) | `weight`、`fill` | 原始点权重与聚合单元填充 |
-| [`mvt`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#mvt) | `pointRadius`、`pointFill`、`lineStrokeWidth`、`lineStroke`、`polygonFill` | 按瓦片几何设置样式 |
+| [`mvt`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#mvt) | `point`、`line`、`polygon`（嵌套样式组内的 `radius`、`fill`、`stroke`、`strokeWidth`） | 按瓦片几何设置样式 |
 | [`trips`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#trips) | `timestamps`、`strokeWidth`、`stroke` | 轨迹时间、线宽和颜色 |
 | [`wind`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#wind) | `u`、`v`、`strokeWidth`、`stroke` | 风向分量、粒子宽度和颜色 |
 
@@ -40,7 +40,7 @@ await map.addLayer({
 
 | 配置 | 类型 | 默认值 | 用法和说明 |
 | --- | --- | --- | --- |
-| `field` | `string` | - | 必填，属性路径。支持用点路径读取嵌套字段。 |
+| `field` | `string` | - | 必填，相对于 `feature.properties` 的路径，例如 `visits` 或 `stats.count`。 |
 | `scale.type` | `ScaleType` | `identity` | 选择映射方式。 |
 | `scale.domain` | `number[] \| (string \| number \| boolean)[]` | - | 根据比例尺类型设置输入范围、分段阈值或类别；`threshold` 必填。 |
 | `scale.range` | `T[]` | - | 通道输出值。`identity` 不接受此项，其他比例尺必填。 |

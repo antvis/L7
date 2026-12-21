@@ -127,16 +127,15 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">    }).</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">(console.error);</span></span>
 <span class="line"><span style="color:#24292E">  },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>提供 <code>onClick</code> 或 <code>onHover</code> 时，支持拾取的图层默认启用拾取。<code>pickable: false</code> 可显式关闭。<code>onHover</code> 在进入新要素时拿到 <code>PickInfo</code>，离开原要素时收到 <code>null</code>，适合更新提示文字或表格选中项。</p>
-<h2 id="读取命中结果"><a class="docs-heading-link" href="#读取命中结果">读取命中结果</a></h2><p><code>PickInfo</code> 包含 <code>layer</code>、<code>featureIndex</code>、物理像素位置 <code>x</code> / <code>y</code>、CSS 像素 <code>pixel</code>、地图坐标 <code>coordinate</code>，以及可为空的 <code>properties</code>。球面外没有交点时，<code>coordinate</code> 为 <code>null</code>。对上例的点图层，可以用 <code>featureIndex</code> 找回原始点。聚类、网格、蜂窝和 MVT 的索引则对应各自的渲染数据，业务属性请从 <code>properties</code> 读取。</p>
+<h2 id="读取命中结果"><a class="docs-heading-link" href="#读取命中结果">读取命中结果</a></h2><p><code>PickInfo</code> 包含 <code>layer</code>、<code>featureIndex</code>、CSS 像素 <code>pixel</code>、地图坐标 <code>coordinate</code>，以及可为空的 <code>properties</code>。球面外没有交点时，<code>coordinate</code> 为 <code>null</code>。对上例的点图层，可以用 <code>featureIndex</code> 找回原始点。聚类、网格、蜂窝和 MVT 的索引则对应各自的渲染数据，业务属性请从 <code>properties</code> 读取。</p>
 <p>L7 按叠放顺序从顶层向下查找。<code>zIndex</code> 越大越先检查，同值时先检查后添加的图层。不可见、不可拾取或被遮罩裁掉的内容会跳过。点击空白处时，地图级 <code>onClick</code> 回调收到 <code>pickInfo: null</code>。需要自定义鼠标移动行为时，可提供 <code>onPointerMove</code>，即使指针仍在同一要素内也会收到更新。试试<a href="/zh/examples/pick-airport-click/">点击机场查看属性</a>。</p>
 <p>轨迹图层按最近一次绘制的尾迹拾取。对 <code>model</code> 启用拾取时，命中依据是模型网格的包围盒，返回 <code>featureIndex: 0</code>。对 <code>point-cloud</code> 启用拾取时，返回当前绘制的命中点在输入数据中的原始索引。</p>
-<h2 id="手动拾取"><a class="docs-heading-link" href="#手动拾取">手动拾取</a></h2><p>没有注册回调也可手动拾取。添加图层时设 <code>pickable: true</code>。由于 <code>map.project()</code> 返回 CSS 像素，传给 <code>map.pick()</code> 前要乘设备像素比。</p>
+<h2 id="手动拾取"><a class="docs-heading-link" href="#手动拾取">手动拾取</a></h2><p>没有注册回调也可手动拾取。添加图层时设 <code>pickable: true</code>。<code>map.pick</code> 接收与 <code>map.project()</code> 相同的容器 CSS 像素。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> pixel</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">project</span><span style="color:#24292E">([</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">]);</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">if</span><span style="color:#24292E"> (pixel) {</span></span>
-<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> dpr</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> window.devicePixelRatio </span><span style="color:#D73A49">||</span><span style="color:#005CC5"> 1</span><span style="color:#24292E">;</span></span>
-<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> info</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">pick</span><span style="color:#24292E">([pixel[</span><span style="color:#005CC5">0</span><span style="color:#24292E">] </span><span style="color:#D73A49">*</span><span style="color:#24292E"> dpr, pixel[</span><span style="color:#005CC5">1</span><span style="color:#24292E">] </span><span style="color:#D73A49">*</span><span style="color:#24292E"> dpr]);</span></span>
+<span class="line"><span style="color:#D73A49">  const</span><span style="color:#005CC5"> info</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">pick</span><span style="color:#24292E">(pixel);</span></span>
 <span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(info?.properties);</span></span>
 <span class="line"><span style="color:#24292E">}</span></span></code></pre></div><p>更多坐标约定见<a href="/zh/documentation/map/#project">相机与坐标转换</a>，弹窗更新见<a href="/zh/documentation/components/configuration/#popup">弹窗配置</a>。</p>
 </article>
@@ -200,7 +199,7 @@ await map.addLayer({
 
 ## 读取命中结果
 
-`PickInfo` 包含 `layer`、`featureIndex`、物理像素位置 `x` / `y`、CSS 像素 `pixel`、地图坐标 `coordinate`，以及可为空的 `properties`。球面外没有交点时，`coordinate` 为 `null`。对上例的点图层，可以用 `featureIndex` 找回原始点。聚类、网格、蜂窝和 MVT 的索引则对应各自的渲染数据，业务属性请从 `properties` 读取。
+`PickInfo` 包含 `layer`、`featureIndex`、CSS 像素 `pixel`、地图坐标 `coordinate`，以及可为空的 `properties`。球面外没有交点时，`coordinate` 为 `null`。对上例的点图层，可以用 `featureIndex` 找回原始点。聚类、网格、蜂窝和 MVT 的索引则对应各自的渲染数据，业务属性请从 `properties` 读取。
 
 L7 按叠放顺序从顶层向下查找。`zIndex` 越大越先检查，同值时先检查后添加的图层。不可见、不可拾取或被遮罩裁掉的内容会跳过。点击空白处时，地图级 `onClick` 回调收到 `pickInfo: null`。需要自定义鼠标移动行为时，可提供 `onPointerMove`，即使指针仍在同一要素内也会收到更新。试试[点击机场查看属性](/examples/pick-airport-click/)。
 
@@ -208,15 +207,14 @@ L7 按叠放顺序从顶层向下查找。`zIndex` 越大越先检查，同值�
 
 ## 手动拾取
 
-没有注册回调也可手动拾取。添加图层时设 `pickable: true`。由于 `map.project()` 返回 CSS 像素，传给 `map.pick()` 前要乘设备像素比。
+没有注册回调也可手动拾取。添加图层时设 `pickable: true`。`map.pick` 接收与 `map.project()` 相同的容器 CSS 像素。
 
 ```javascript
 await map.ready;
 const pixel = map.project([120.148, 30.249]);
 
 if (pixel) {
-  const dpr = window.devicePixelRatio || 1;
-  const info = map.pick([pixel[0] * dpr, pixel[1] * dpr]);
+  const info = map.pick(pixel);
   console.log(info?.properties);
 }
 ```

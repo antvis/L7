@@ -141,7 +141,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td><a href="/zh/documentation/layers/configuration/#mvt"><code>mvt</code></a></td>
-<td><code>pointRadius</code>、<code>pointFill</code>、<code>lineStrokeWidth</code>、<code>lineStroke</code>、<code>polygonFill</code></td>
+<td><code>point</code>、<code>line</code>、<code>polygon</code>（嵌套样式组内的 <code>radius</code>、<code>fill</code>、<code>stroke</code>、<code>strokeWidth</code>）</td>
 <td>按瓦片几何设置样式</td>
 </tr>
 <tr>
@@ -180,7 +180,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>field</code></td>
 <td><code>string</code></td>
 <td>-</td>
-<td>必填，属性路径。支持用点路径读取嵌套字段。</td>
+<td>必填，相对于 <code>feature.properties</code> 的路径，例如 <code>visits</code> 或 <code>stats.count</code>。</td>
 </tr>
 <tr>
 <td><code>scale.type</code></td>
@@ -293,7 +293,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 | [`text`](/documentation/layers/configuration/#text) | `text`、`fontSize`、`fill` | 文字、字号和颜色 |
 | [`heatmap`](/documentation/layers/configuration/#heatmap) | `weight` | 点对热力密度的贡献 |
 | [`grid`](/documentation/layers/configuration/#grid), [`hexagon`](/documentation/layers/configuration/#hexagon) | `weight`、`fill` | 原始点权重与聚合单元填充 |
-| [`mvt`](/documentation/layers/configuration/#mvt) | `pointRadius`、`pointFill`、`lineStrokeWidth`、`lineStroke`、`polygonFill` | 按瓦片几何设置样式 |
+| [`mvt`](/documentation/layers/configuration/#mvt) | `point`、`line`、`polygon`（嵌套样式组内的 `radius`、`fill`、`stroke`、`strokeWidth`） | 按瓦片几何设置样式 |
 | [`trips`](/documentation/layers/configuration/#trips) | `timestamps`、`strokeWidth`、`stroke` | 轨迹时间、线宽和颜色 |
 | [`wind`](/documentation/layers/configuration/#wind) | `u`、`v`、`strokeWidth`、`stroke` | 风向分量、粒子宽度和颜色 |
 
@@ -319,7 +319,7 @@ await map.addLayer({
 
 | 配置 | 类型 | 默认值 | 用法和说明 |
 | --- | --- | --- | --- |
-| `field` | `string` | - | 必填，属性路径。支持用点路径读取嵌套字段。 |
+| `field` | `string` | - | 必填，相对于 `feature.properties` 的路径，例如 `visits` 或 `stats.count`。 |
 | `scale.type` | `ScaleType` | `identity` | 选择映射方式。 |
 | `scale.domain` | `number[] \| (string \| number \| boolean)[]` | - | 根据比例尺类型设置输入范围、分段阈值或类别；`threshold` 必填。 |
 | `scale.range` | `T[]` | - | 通道输出值。`identity` 不接受此项，其他比例尺必填。 |

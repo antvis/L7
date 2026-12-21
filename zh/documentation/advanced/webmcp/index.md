@@ -78,5 +78,7 @@ const dispose = await registerWebMCP(map, {
 | 图层 | `set_layer_filter` | 图层提供 `setFilter`。`filter: null` 只清除 WebMCP 设置的显示筛选。 |
 | 数据 | `describe_data`、`query_data` | 前者返回应用提供的字段说明；后者需要图层提供 `query`，只返回少量授权记录，不改变画面。 |
 | 底图 | `set_basemap_preset` | 应用提供 `basemap.presets` 和 `basemap.setPreset`。 |
-| 空间分析 | `run_spatial_analysis` | 应用通过 `runAnalysis` 处理缓冲区或范围内计数，可接入 [L7 空间分析](https://l7.antv.vision/zh/documentation/analysis/index.md)。 |
+| 空间分析 | `run_spatial_analysis` | 至少一个图层显式提供 GeoJSON `analysisData`。工具直接调用 [L7 空间分析](https://l7.antv.vision/zh/documentation/analysis/index.md)，不读取地图中的图层数据。 |
 | 组件 | `show_popup` | `popupId` 指向已创建的 [Popup](https://l7.antv.vision/zh/documentation/components/configuration/index.md#popup)，只传纯文本。 |
+
+`analysisData` 取代原来的 `runAnalysis` 回调。`buffer` 使用米为单位，返回 `{ data, summary }`，其中 `data` 包含缓冲区几何及输入要素属性。只提供允许助手读取的数据。`count_within` 要求点图层和面图层均提供 `analysisData`，只返回 `{ summary: { count } }`；落在多个面内的同一个点只计一次。

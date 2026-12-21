@@ -141,7 +141,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td><a href="/documentation/layers/configuration/#mvt"><code>mvt</code></a></td>
-<td><code>pointRadius</code>, <code>pointFill</code>, <code>lineStrokeWidth</code>, <code>lineStroke</code>, <code>polygonFill</code></td>
+<td><code>point</code>, <code>line</code>, <code>polygon</code> (nested groups with <code>radius</code>, <code>fill</code>, <code>stroke</code>, <code>strokeWidth</code>)</td>
 <td>Styles by tile geometry</td>
 </tr>
 <tr>
@@ -180,7 +180,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>field</code></td>
 <td><code>string</code></td>
 <td>-</td>
-<td>Required property path. Dot paths select nested fields.</td>
+<td>Required path relative to <code>feature.properties</code>, such as <code>visits</code> or <code>stats.count</code>.</td>
 </tr>
 <tr>
 <td><code>scale.type</code></td>
@@ -293,7 +293,7 @@ Use constants for uniform styling, field mappings to map attributes through a sc
 | [`text`](/documentation/layers/configuration/#text) | `text`, `fontSize`, `fill` | Text, font size, and color |
 | [`heatmap`](/documentation/layers/configuration/#heatmap) | `weight` | Point contribution to density |
 | [`grid`](/documentation/layers/configuration/#grid), [`hexagon`](/documentation/layers/configuration/#hexagon) | `weight`, `fill` | Input point weights and cell fill |
-| [`mvt`](/documentation/layers/configuration/#mvt) | `pointRadius`, `pointFill`, `lineStrokeWidth`, `lineStroke`, `polygonFill` | Styles by tile geometry |
+| [`mvt`](/documentation/layers/configuration/#mvt) | `point`, `line`, `polygon` (nested groups with `radius`, `fill`, `stroke`, `strokeWidth`) | Styles by tile geometry |
 | [`trips`](/documentation/layers/configuration/#trips) | `timestamps`, `strokeWidth`, `stroke` | Path timestamps, width, and color |
 | [`wind`](/documentation/layers/configuration/#wind) | `u`, `v`, `strokeWidth`, `stroke` | Wind components, particle width, and color |
 
@@ -319,7 +319,7 @@ await map.addLayer({
 
 | Option | Type | Default | Usage and notes |
 | --- | --- | --- | --- |
-| `field` | `string` | - | Required property path. Dot paths select nested fields. |
+| `field` | `string` | - | Required path relative to `feature.properties`, such as `visits` or `stats.count`. |
 | `scale.type` | `ScaleType` | `identity` | Selects the mapping mode. |
 | `scale.domain` | `number[] \| (string \| number \| boolean)[]` | - | Input bounds, breakpoints, or categories depending on the scale; required for `threshold`. |
 | `scale.range` | `T[]` | - | Output values for the channel. Not supported by `identity`; required for other scale types. |

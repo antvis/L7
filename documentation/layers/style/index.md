@@ -14,7 +14,7 @@ Use constants for uniform styling, field mappings to map attributes through a sc
 | [`text`](https://l7.antv.vision/documentation/layers/configuration/index.md#text) | `text`, `fontSize`, `fill` | Text, font size, and color |
 | [`heatmap`](https://l7.antv.vision/documentation/layers/configuration/index.md#heatmap) | `weight` | Point contribution to density |
 | [`grid`](https://l7.antv.vision/documentation/layers/configuration/index.md#grid), [`hexagon`](https://l7.antv.vision/documentation/layers/configuration/index.md#hexagon) | `weight`, `fill` | Input point weights and cell fill |
-| [`mvt`](https://l7.antv.vision/documentation/layers/configuration/index.md#mvt) | `pointRadius`, `pointFill`, `lineStrokeWidth`, `lineStroke`, `polygonFill` | Styles by tile geometry |
+| [`mvt`](https://l7.antv.vision/documentation/layers/configuration/index.md#mvt) | `point`, `line`, `polygon` (nested groups with `radius`, `fill`, `stroke`, `strokeWidth`) | Styles by tile geometry |
 | [`trips`](https://l7.antv.vision/documentation/layers/configuration/index.md#trips) | `timestamps`, `strokeWidth`, `stroke` | Path timestamps, width, and color |
 | [`wind`](https://l7.antv.vision/documentation/layers/configuration/index.md#wind) | `u`, `v`, `strokeWidth`, `stroke` | Wind components, particle width, and color |
 
@@ -40,7 +40,7 @@ await map.addLayer({
 
 | Option | Type | Default | Usage and notes |
 | --- | --- | --- | --- |
-| `field` | `string` | - | Required property path. Dot paths select nested fields. |
+| `field` | `string` | - | Required path relative to `feature.properties`, such as `visits` or `stats.count`. |
 | `scale.type` | `ScaleType` | `identity` | Selects the mapping mode. |
 | `scale.domain` | `number[] \| (string \| number \| boolean)[]` | - | Input bounds, breakpoints, or categories depending on the scale; required for `threshold`. |
 | `scale.range` | `T[]` | - | Output values for the channel. Not supported by `identity`; required for other scale types. |

@@ -174,7 +174,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td>空间分析</td>
 <td><code>run_spatial_analysis</code></td>
-<td>应用通过 <code>runAnalysis</code> 处理缓冲区或范围内计数，可接入 <a href="/zh/documentation/analysis/">L7 空间分析</a>。</td>
+<td>至少一个图层显式提供 GeoJSON <code>analysisData</code>。工具直接调用 <a href="/zh/documentation/analysis/">L7 空间分析</a>，不读取地图中的图层数据。</td>
 </tr>
 <tr>
 <td>组件</td>
@@ -182,7 +182,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>popupId</code> 指向已创建的 <a href="/zh/documentation/components/configuration/#popup">Popup</a>，只传纯文本。</td>
 </tr>
 </tbody></table>
-</div></article>
+</div><p><code>analysisData</code> 取代原来的 <code>runAnalysis</code> 回调。<code>buffer</code> 使用米为单位，返回 <code>{ data, summary }</code>，其中 <code>data</code> 包含缓冲区几何及输入要素属性。只提供允许助手读取的数据。<code>count_within</code> 要求点图层和面图层均提供 <code>analysisData</code>，只返回 <code>{ summary: { count } }</code>；落在多个面内的同一个点只计一次。</p>
+</article>
       <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/advanced/layer-spec/"><span>上一页</span><strong>可序列化图层</strong></a><a href="/zh/documentation/migration/" class="docs-next"><span>下一页</span><strong>从 L7 2.x 迁移</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
       <textarea id="docs-markdown" hidden># WebMCP
@@ -265,8 +266,10 @@ const dispose = await registerWebMCP(map, {
 | 图层 | `set_layer_filter` | 图层提供 `setFilter`。`filter: null` 只清除 WebMCP 设置的显示筛选。 |
 | 数据 | `describe_data`、`query_data` | 前者返回应用提供的字段说明；后者需要图层提供 `query`，只返回少量授权记录，不改变画面。 |
 | 底图 | `set_basemap_preset` | 应用提供 `basemap.presets` 和 `basemap.setPreset`。 |
-| 空间分析 | `run_spatial_analysis` | 应用通过 `runAnalysis` 处理缓冲区或范围内计数，可接入 [L7 空间分析](/documentation/analysis/)。 |
-| 组件 | `show_popup` | `popupId` 指向已创建的 [Popup](/documentation/components/configuration/#popup)，只传纯文本。 |</textarea>
+| 空间分析 | `run_spatial_analysis` | 至少一个图层显式提供 GeoJSON `analysisData`。工具直接调用 [L7 空间分析](/documentation/analysis/)，不读取地图中的图层数据。 |
+| 组件 | `show_popup` | `popupId` 指向已创建的 [Popup](/documentation/components/configuration/#popup)，只传纯文本。 |
+
+`analysisData` 取代原来的 `runAnalysis` 回调。`buffer` 使用米为单位，返回 `{ data, summary }`，其中 `data` 包含缓冲区几何及输入要素属性。只提供允许助手读取的数据。`count_within` 要求点图层和面图层均提供 `analysisData`，只返回 `{ summary: { count } }`；落在多个面内的同一个点只计一次。</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="本页内容">

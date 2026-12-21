@@ -146,14 +146,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td><code>fill</code></td>
 <td><code>AccessorValue&lt;ColorValue&gt;</code></td>
-<td><code>#3873d9</code></td>
+<td><code>#1890ff</code></td>
 <td>填充色。</td>
 </tr>
 <tr>
 <td><code>strokeWidth</code></td>
 <td><code>AccessorValue&lt;number&gt;</code></td>
 <td><code>0</code></td>
-<td>向内绘制的描边宽度，单位为 CSS 像素。</td>
+<td>描边宽度，单位为 CSS 像素。以点的边界为中心线，向内外各绘制一半。</td>
 </tr>
 <tr>
 <td><code>stroke</code></td>
@@ -414,7 +414,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'arc-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'arc'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  arcHeightScale: </span><span style="color:#005CC5">0.5</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  arcHeight: </span><span style="color:#005CC5">0.5</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: { type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">, features: [{ geometry: { type: </span><span style="color:#032F62">'LineString'</span><span style="color:#24292E">, coordinates: [[</span><span style="color:#005CC5">120.15</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">], [</span><span style="color:#005CC5">139.69</span><span style="color:#24292E">, </span><span style="color:#005CC5">35.69</span><span style="color:#24292E">]] } }] },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><strong>配置</strong> · <code>ArcLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
@@ -446,15 +446,9 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td><code>arcHeight</code></td>
-<td><code>number</code></td>
-<td><code>0</code></td>
-<td>每对相邻坐标之间的弧线中点相对端点高度基线的抬升量，单位为米。</td>
-</tr>
-<tr>
-<td><code>arcHeightScale</code></td>
 <td><code>AccessorValue&lt;number&gt;</code></td>
-<td>-</td>
-<td>与 deck.gl <code>getHeight</code> 的大圆模式一致的相对弧高系数。支持非负数、字段或函数。设置后优先于 <code>arcHeight</code>，设为 0 时按两端高度线性过渡。</td>
+<td><code>0</code></td>
+<td>弧顶抬升倍率，抬升高度 = 大圆距离 × arcHeight（deck.gl <code>getHeight</code> 语义）。支持非负数、字段或函数；设为 0 时平直并按两端高度线性过渡。</td>
 </tr>
 <tr>
 <td><code>strokeWidth</code></td>
@@ -583,9 +577,9 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>点击单选要素。支持与 <code>hover</code> 相同的颜色字段；已选要素优先应用选中样式。</td>
 </tr>
 </tbody></table>
-</div><p>例如，设置 <code>arcHeightScale: { field: &#39;flowRatio&#39;, fallback: 0.5 }</code> 可按路线强度调整弧线高度。</p>
+</div><p>例如，设置 <code>arcHeight: { field: &#39;flowRatio&#39;, fallback: 0.5 }</code> 可按路线强度调整弧线高度。</p>
 <p>在 Mercator 中，可倾斜相机查看弧高。在 Globe 中，弧线沿径向抬高。</p>
-<p>两端等高时，<code>arcHeightScale: 1</code> 的中点抬升量为大圆距离的一半。两种弧高模式都支持 Mercator 和独立 Globe。</p>
+<p>两端等高时，<code>arcHeight: 1</code> 的中点抬升量为大圆距离的一半。</p>
 <p><a href="/zh/examples/arc-pacific/">打开弧线图层示例</a>。</p>
 <h2 id="polygon"><a class="docs-heading-link" href="#polygon"><code>polygon</code></a></h2><p>填充区域，并可添加描边、平铺图案或立体侧壁。</p>
 <p><strong>最简案例</strong></p>
@@ -761,19 +755,13 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>iconUrl</code></td>
 <td><code>string</code></td>
 <td>-</td>
-<td>单图标 URL，与 <code>iconAtlasUrl</code> 二选一。</td>
-</tr>
-<tr>
-<td><code>iconAtlasUrl</code></td>
-<td><code>string</code></td>
-<td>-</td>
-<td>雪碧图 URL，需配合非空 <code>iconMapping</code>。</td>
+<td>必填，单图标或雪碧图 URL。</td>
 </tr>
 <tr>
 <td><code>iconMapping</code></td>
 <td><code>Record&lt;string, IconMapping&gt;</code></td>
 <td>-</td>
-<td>每项含 <code>x</code>、<code>y</code>、<code>width</code>、<code>height</code>，可选 <code>anchorX</code>、<code>anchorY</code>，单位为像素。</td>
+<td>省略时使用整张图片。使用雪碧图时提供非空映射，每项含 <code>x</code>、<code>y</code>、<code>width</code>、<code>height</code>，可选 <code>anchorX</code>、<code>anchorY</code>，单位为像素。</td>
 </tr>
 <tr>
 <td><code>iconKey</code></td>
@@ -1148,7 +1136,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'heatmap-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'heatmap'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  radiusPixels: </span><span style="color:#005CC5">25</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  radius: </span><span style="color:#005CC5">25</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><strong>配置</strong> · <code>HeatmapLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -1178,10 +1166,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>必填。<code>Point</code>。</td>
 </tr>
 <tr>
-<td><code>radiusPixels</code></td>
+<td><code>radius</code></td>
 <td><code>number</code></td>
 <td><code>30</code></td>
-<td>热力点半径，单位为 CSS 像素。</td>
+<td>热力点扩散半径，单位为 CSS 像素。</td>
 </tr>
 <tr>
 <td><code>intensity</code></td>
@@ -1350,7 +1338,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'hexagon-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'hexagon'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  radiusMeters: </span><span style="color:#005CC5">100000</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  radius: </span><span style="color:#005CC5">100000</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><strong>配置</strong> · <code>HexagonLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -1380,10 +1368,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>必填。<code>Point</code>。</td>
 </tr>
 <tr>
-<td><code>radiusMeters</code></td>
+<td><code>radius</code></td>
 <td><code>number</code></td>
 <td><code>50000</code></td>
-<td>墨卡托米制外接圆半径。分析城市数据时可从 <code>1000</code> 米试起。</td>
+<td>六边形外接圆半径，单位为墨卡托投影米，不是地面距离。</td>
 </tr>
 <tr>
 <td><code>weight</code></td>
@@ -1454,7 +1442,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'cluster-example'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cluster'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  clusterRadiusPixels: </span><span style="color:#005CC5">50</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  radius: </span><span style="color:#005CC5">6</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  clusterRadius: </span><span style="color:#005CC5">50</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><strong>配置</strong> · <code>ClusterLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -1484,10 +1473,16 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>必填。<code>Point</code>。</td>
 </tr>
 <tr>
-<td><code>clusterRadiusPixels</code></td>
+<td><code>radius</code></td>
+<td><code>AccessorValue&lt;number&gt;</code></td>
+<td><code>5</code></td>
+<td>点的绘制半径，单位为 CSS 像素。可读取 <code>isCluster</code> 和 <code>pointCount</code>。</td>
+</tr>
+<tr>
+<td><code>clusterRadius</code></td>
 <td><code>number</code></td>
 <td><code>40</code></td>
-<td>基于 512 像素瓦片网格。</td>
+<td>聚类距离，按 512 像素瓦片网格计。</td>
 </tr>
 <tr>
 <td><code>minPoints</code></td>
@@ -1502,15 +1497,9 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>聚类的最高级别。继续放大时沿用该级别的聚类结果。</td>
 </tr>
 <tr>
-<td><code>radius</code></td>
-<td><code>AccessorValue&lt;number&gt;</code></td>
-<td><code>5</code></td>
-<td>点半径，单位为 CSS 像素。可读取 <code>isCluster</code> 和 <code>pointCount</code>。</td>
-</tr>
-<tr>
 <td><code>fill</code></td>
 <td><code>AccessorValue&lt;ColorValue&gt;</code></td>
-<td><code>#3873d9</code></td>
+<td><code>#1890ff</code></td>
 <td>填充颜色，可读取 <code>isCluster</code> 和 <code>pointCount</code>。</td>
 </tr>
 <tr>
@@ -1738,7 +1727,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'mvt'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/tiles/{z}/{x}/{y}.pbf'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  sourceLayer: </span><span style="color:#032F62">'roads'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  lineStroke: </span><span style="color:#032F62">'#45748b'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  line: { stroke: </span><span style="color:#032F62">'#45748b'</span><span style="color:#24292E"> },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><strong>配置</strong> · <code>MvtLayerConfig</code></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -1804,40 +1793,22 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>缓存瓦片数。</td>
 </tr>
 <tr>
-<td><code>pointRadius</code></td>
-<td><code>AccessorValue&lt;number&gt;</code></td>
-<td><code>3</code></td>
-<td>点半径，单位为 CSS 像素。</td>
+<td><code>point</code></td>
+<td><code>{ radius?: AccessorValue&lt;number&gt;; fill?: AccessorValue&lt;ColorValue&gt;; stroke?: AccessorValue&lt;ColorValue&gt;; strokeWidth?: AccessorValue&lt;number&gt; }</code></td>
+<td><code>radius: 3</code>、<code>fill: #1890ff</code></td>
+<td>点要素样式，字段语义同 <code>point</code> 图层。<code>radius</code> 为 CSS 像素半径；配置 <code>strokeWidth</code> 后绘制描边，描边以边界为中心线。</td>
 </tr>
 <tr>
-<td><code>pointFill</code></td>
-<td><code>AccessorValue&lt;ColorValue&gt;</code></td>
-<td><code>#3873d9</code></td>
-<td>点颜色。</td>
+<td><code>line</code></td>
+<td><code>{ stroke?: AccessorValue&lt;ColorValue&gt;; strokeWidth?: AccessorValue&lt;number&gt; }</code></td>
+<td><code>strokeWidth: 1</code>、<code>stroke: #1890ff</code></td>
+<td>线要素样式，字段语义同 <code>line</code> 图层。<code>strokeWidth</code> 为 CSS 像素宽度。</td>
 </tr>
 <tr>
-<td><code>lineStrokeWidth</code></td>
-<td><code>AccessorValue&lt;number&gt;</code></td>
-<td><code>1</code></td>
-<td>线宽，单位为 CSS 像素。</td>
-</tr>
-<tr>
-<td><code>lineStroke</code></td>
-<td><code>AccessorValue&lt;ColorValue&gt;</code></td>
-<td><code>#667788</code></td>
-<td>线色。</td>
-</tr>
-<tr>
-<td><code>polygonFill</code></td>
-<td><code>AccessorValue&lt;ColorValue&gt;</code></td>
-<td><code>#6f8faf</code></td>
-<td>面填充色。</td>
-</tr>
-<tr>
-<td><code>polygonStroke</code>、<code>polygonStrokeWidth</code></td>
-<td><code>AccessorValue&lt;ColorValue&gt;</code>、<code>AccessorValue&lt;number&gt;</code></td>
-<td><code>#000000</code>、<code>0</code></td>
-<td>面描边颜色与 CSS 像素宽度。配置宽度后绘制描边。</td>
+<td><code>polygon</code></td>
+<td><code>{ fill?: AccessorValue&lt;ColorValue&gt;; stroke?: AccessorValue&lt;ColorValue&gt;; strokeWidth?: AccessorValue&lt;number&gt; }</code></td>
+<td><code>fill: #1890ff</code></td>
+<td>面要素样式，字段语义同 <code>polygon</code> 图层。配置 <code>strokeWidth</code> 后绘制描边。</td>
 </tr>
 <tr>
 <td><code>visible</code></td>
@@ -1900,7 +1871,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>点击单选要素。支持与 <code>hover</code> 相同的颜色字段；已选要素优先应用选中样式。</td>
 </tr>
 </tbody></table>
-</div><p>例如，设置 <code>pointRadius: { field: &#39;radius&#39;, fallback: 3 }</code> 可用瓦片要素属性设置点符号半径。</p>
+</div><p>例如，设置 <code>point: { radius: { field: &#39;radius&#39;, fallback: 3 } }</code> 可用瓦片要素属性设置点符号半径。</p>
 <p>用 <code>PickInfo.featureId</code> 更新 MVT 要素状态。ID 由源图层名和原始 ID 组成，缺少稳定 ID 的要素仍可拾取。</p>
 <p>通过 <code>map.addLayer()</code> 传入自定义瓦片加载函数时，L7 会提供标准 XYZ 坐标和 <code>AbortSignal</code>。将信号传给网络请求。返回 <code>null</code> 表示瓦片缺失，L7 会缓存该结果，栅格瓦片会尝试使用已加载的父瓦片。通过 JSON <code>LayerSpec</code> 配置图层时，<code>data</code> 使用 URL 模板。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -2628,7 +2599,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td><code>stroke</code></td>
 <td><code>AccessorValue&lt;ColorValue&gt;</code></td>
-<td><code>#47a3ff</code></td>
+<td><code>#1890ff</code></td>
 <td>线色。</td>
 </tr>
 <tr>
@@ -2756,7 +2727,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <tr>
 <td><code>stroke</code></td>
 <td><code>AccessorValue&lt;ColorValue&gt;</code></td>
-<td><code>#47a3ff</code></td>
+<td><code>#1890ff</code></td>
 <td>粒子颜色。</td>
 </tr>
 <tr>
@@ -2850,8 +2821,8 @@ await map.addLayer({
 | `data` | `DataInput` | - | 必填。`Point` 的 `DataInput`。GeoJSON 点坐标可带第三项高度，地理视图中单位为米，省略时为 0。 |
 | `shape` | `&#39;circle&#39; \| &#39;square&#39; \| &#39;diamond&#39;` | `circle` | 标记的形状。 |
 | `radius` | `AccessorValue&lt;number&gt;` | `5` | 半径，CSS 像素。 |
-| `fill` | `AccessorValue&lt;ColorValue&gt;` | `#3873d9` | 填充色。 |
-| `strokeWidth` | `AccessorValue&lt;number&gt;` | `0` | 向内绘制的描边宽度，单位为 CSS 像素。 |
+| `fill` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | 填充色。 |
+| `strokeWidth` | `AccessorValue&lt;number&gt;` | `0` | 描边宽度，单位为 CSS 像素。以点的边界为中心线，向内外各绘制一半。 |
 | `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#000000` | 描边颜色。 |
 | `glow` | `GlowStyle` | 关闭 | 可选外发光，见[外发光](#外发光)。 |
 | `pulse` | `{ duration: number; radiusScale?: number }` | - | 可选 `{ duration: number, radiusScale?: number }`。每轮从 `radius` 扩张并淡出，`duration` 为周期毫秒数，最大半径为 `radius × radiusScale`（默认 2 倍）。 |
@@ -2936,7 +2907,7 @@ await map.addLayer({
 await map.addLayer({
   id: &#39;arc-example&#39;,
   type: &#39;arc&#39;,
-  arcHeightScale: 0.5,
+  arcHeight: 0.5,
   data: { type: &#39;FeatureCollection&#39;, features: [{ geometry: { type: &#39;LineString&#39;, coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
 });
 ```
@@ -2948,8 +2919,7 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `&#39;arc&#39;` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`LineString` 或 `MultiLineString`，相邻点通过大圆路径连接。坐标第三项是端点高度，单位为米，省略时为 0。 |
-| `arcHeight` | `number` | `0` | 每对相邻坐标之间的弧线中点相对端点高度基线的抬升量，单位为米。 |
-| `arcHeightScale` | `AccessorValue&lt;number&gt;` | - | 与 deck.gl `getHeight` 的大圆模式一致的相对弧高系数。支持非负数、字段或函数。设置后优先于 `arcHeight`，设为 0 时按两端高度线性过渡。 |
+| `arcHeight` | `AccessorValue&lt;number&gt;` | `0` | 弧顶抬升倍率，抬升高度 = 大圆距离 × arcHeight（deck.gl `getHeight` 语义）。支持非负数、字段或函数；设为 0 时平直并按两端高度线性过渡。 |
 | `strokeWidth` | `AccessorValue&lt;number&gt;` | `1` | 线宽，CSS 像素。 |
 | `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | 线色。 |
 | `strokeEnd` | `AccessorValue&lt;ColorValue&gt;` | - | 同 [`line`](#line)。 |
@@ -2972,11 +2942,11 @@ await map.addLayer({
 | `hover` | `FeatureHighlight` | - | 悬停时临时高亮。支持 `stroke`，需启用拾取。 |
 | `selection` | `FeatureHighlight` | - | 点击单选要素。支持与 `hover` 相同的颜色字段；已选要素优先应用选中样式。 |
 
-例如，设置 `arcHeightScale: { field: &#39;flowRatio&#39;, fallback: 0.5 }` 可按路线强度调整弧线高度。
+例如，设置 `arcHeight: { field: &#39;flowRatio&#39;, fallback: 0.5 }` 可按路线强度调整弧线高度。
 
 在 Mercator 中，可倾斜相机查看弧高。在 Globe 中，弧线沿径向抬高。
 
-两端等高时，`arcHeightScale: 1` 的中点抬升量为大圆距离的一半。两种弧高模式都支持 Mercator 和独立 Globe。
+两端等高时，`arcHeight: 1` 的中点抬升量为大圆距离的一半。
 
 [打开弧线图层示例](/examples/arc-pacific/)。
 
@@ -3047,9 +3017,8 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `&#39;icon&#39;` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`Point`。 |
-| `iconUrl` | `string` | - | 单图标 URL，与 `iconAtlasUrl` 二选一。 |
-| `iconAtlasUrl` | `string` | - | 雪碧图 URL，需配合非空 `iconMapping`。 |
-| `iconMapping` | `Record&lt;string, IconMapping&gt;` | - | 每项含 `x`、`y`、`width`、`height`，可选 `anchorX`、`anchorY`，单位为像素。 |
+| `iconUrl` | `string` | - | 必填，单图标或雪碧图 URL。 |
+| `iconMapping` | `Record&lt;string, IconMapping&gt;` | - | 省略时使用整张图片。使用雪碧图时提供非空映射，每项含 `x`、`y`、`width`、`height`，可选 `anchorX`、`anchorY`，单位为像素。 |
 | `iconKey` | `AccessorValue&lt;string&gt;` | 图集中的第一个映射键 | 选择映射键。 |
 | `height` | `AccessorValue&lt;number&gt;` | `16` | 图标显示高度，单位为 CSS 像素。 |
 | `tint` | `AccessorValue&lt;ColorValue&gt;` | `#ffffff` | 乘色。 |
@@ -3169,7 +3138,7 @@ await map.addLayer({
   id: &#39;heatmap-example&#39;,
   type: &#39;heatmap&#39;,
   data: &#39;/example-data/cities.geojson&#39;,
-  radiusPixels: 25,
+  radius: 25,
 });
 ```
 
@@ -3180,7 +3149,7 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `&#39;heatmap&#39;` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`Point`。 |
-| `radiusPixels` | `number` | `30` | 热力点半径，单位为 CSS 像素。 |
+| `radius` | `number` | `30` | 热力点扩散半径，单位为 CSS 像素。 |
 | `intensity` | `number` | `0.05` | 密度强度。密集区域颜色过早饱和时可调低。 |
 | `weight` | `AccessorValue&lt;number&gt;` | `1` | 点权重。 |
 | `colorRamp` | `ColorValue[]` | 透明 → 蓝 → 青 → 绿 → 黄 → 红 | 按密度从低到高传入至少两种颜色组成的数组。不支持插值函数或色带配置对象。 |
@@ -3253,7 +3222,7 @@ await map.addLayer({
   id: &#39;hexagon-example&#39;,
   type: &#39;hexagon&#39;,
   data: &#39;/example-data/cities.geojson&#39;,
-  radiusMeters: 100000,
+  radius: 100000,
 });
 ```
 
@@ -3264,7 +3233,7 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `&#39;hexagon&#39;` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`Point`。 |
-| `radiusMeters` | `number` | `50000` | 墨卡托米制外接圆半径。分析城市数据时可从 `1000` 米试起。 |
+| `radius` | `number` | `50000` | 六边形外接圆半径，单位为墨卡托投影米，不是地面距离。 |
 | `weight` | `AccessorValue&lt;number&gt;` | `1` | 原始点权重。 |
 | `fill` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | 按单元格 `count`、`weightSum` 取色。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
@@ -3291,7 +3260,8 @@ await map.addLayer({
   id: &#39;cluster-example&#39;,
   type: &#39;cluster&#39;,
   data: &#39;/example-data/cities.geojson&#39;,
-  clusterRadiusPixels: 50,
+  radius: 6,
+  clusterRadius: 50,
 });
 ```
 
@@ -3302,11 +3272,11 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `&#39;cluster&#39;` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`Point`。 |
-| `clusterRadiusPixels` | `number` | `40` | 基于 512 像素瓦片网格。 |
+| `radius` | `AccessorValue&lt;number&gt;` | `5` | 点的绘制半径，单位为 CSS 像素。可读取 `isCluster` 和 `pointCount`。 |
+| `clusterRadius` | `number` | `40` | 聚类距离，按 512 像素瓦片网格计。 |
 | `minPoints` | `number` | `2` | 构成一个簇的最少点数。 |
 | `maxClusterZoom` | `number` | `16` | 聚类的最高级别。继续放大时沿用该级别的聚类结果。 |
-| `radius` | `AccessorValue&lt;number&gt;` | `5` | 点半径，单位为 CSS 像素。可读取 `isCluster` 和 `pointCount`。 |
-| `fill` | `AccessorValue&lt;ColorValue&gt;` | `#3873d9` | 填充颜色，可读取 `isCluster` 和 `pointCount`。 |
+| `fill` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | 填充颜色，可读取 `isCluster` 和 `pointCount`。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -3410,7 +3380,7 @@ await map.addLayer({
   type: &#39;mvt&#39;,
   data: &#39;/tiles/{z}/{x}/{y}.pbf&#39;,
   sourceLayer: &#39;roads&#39;,
-  lineStroke: &#39;#45748b&#39;,
+  line: { stroke: &#39;#45748b&#39; },
 });
 ```
 
@@ -3427,12 +3397,9 @@ await map.addLayer({
 | `minTileZoom` | `number` | `0` | 最低瓦片级别。 |
 | `maxTileZoom` | `number` | `20` | 最高瓦片级别。 |
 | `maxCacheSize` | `number` | `64` | 缓存瓦片数。 |
-| `pointRadius` | `AccessorValue&lt;number&gt;` | `3` | 点半径，单位为 CSS 像素。 |
-| `pointFill` | `AccessorValue&lt;ColorValue&gt;` | `#3873d9` | 点颜色。 |
-| `lineStrokeWidth` | `AccessorValue&lt;number&gt;` | `1` | 线宽，单位为 CSS 像素。 |
-| `lineStroke` | `AccessorValue&lt;ColorValue&gt;` | `#667788` | 线色。 |
-| `polygonFill` | `AccessorValue&lt;ColorValue&gt;` | `#6f8faf` | 面填充色。 |
-| `polygonStroke`、`polygonStrokeWidth` | `AccessorValue&lt;ColorValue&gt;`、`AccessorValue&lt;number&gt;` | `#000000`、`0` | 面描边颜色与 CSS 像素宽度。配置宽度后绘制描边。 |
+| `point` | `{ radius?: AccessorValue&lt;number&gt;; fill?: AccessorValue&lt;ColorValue&gt;; stroke?: AccessorValue&lt;ColorValue&gt;; strokeWidth?: AccessorValue&lt;number&gt; }` | `radius: 3`、`fill: #1890ff` | 点要素样式，字段语义同 `point` 图层。`radius` 为 CSS 像素半径；配置 `strokeWidth` 后绘制描边，描边以边界为中心线。 |
+| `line` | `{ stroke?: AccessorValue&lt;ColorValue&gt;; strokeWidth?: AccessorValue&lt;number&gt; }` | `strokeWidth: 1`、`stroke: #1890ff` | 线要素样式，字段语义同 `line` 图层。`strokeWidth` 为 CSS 像素宽度。 |
+| `polygon` | `{ fill?: AccessorValue&lt;ColorValue&gt;; stroke?: AccessorValue&lt;ColorValue&gt;; strokeWidth?: AccessorValue&lt;number&gt; }` | `fill: #1890ff` | 面要素样式，字段语义同 `polygon` 图层。配置 `strokeWidth` 后绘制描边。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -3444,7 +3411,7 @@ await map.addLayer({
 | `hover` | `FeatureHighlight` | - | 悬停时临时高亮。支持 `fill` / `stroke`，需启用拾取。 |
 | `selection` | `FeatureHighlight` | - | 点击单选要素。支持与 `hover` 相同的颜色字段；已选要素优先应用选中样式。 |
 
-例如，设置 `pointRadius: { field: &#39;radius&#39;, fallback: 3 }` 可用瓦片要素属性设置点符号半径。
+例如，设置 `point: { radius: { field: &#39;radius&#39;, fallback: 3 } }` 可用瓦片要素属性设置点符号半径。
 
 用 `PickInfo.featureId` 更新 MVT 要素状态。ID 由源图层名和原始 ID 组成，缺少稳定 ID 的要素仍可拾取。
 
@@ -3764,7 +3731,7 @@ await map.addLayer({
 | `data` | `DataInput` | - | 必填。`LineString`。 |
 | `timestamps` | `AccessorValue&lt;number[]&gt;` | `properties.timestamps` | 递增的时间戳数组，每个坐标对应一个值。多条轨迹同步播放时，可减去同一个起始时间转成相对时间。 |
 | `strokeWidth` | `AccessorValue&lt;number&gt;` | `2` | 轨迹线宽，单位为 CSS 像素。 |
-| `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#47a3ff` | 线色。 |
+| `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | 线色。 |
 | `trailDuration` | `number` | 总时长的 20% | 尾迹长度，与时间戳同单位。 |
 | `speed` | `number` | `1` | 每秒推进的时间单位。 |
 | `currentTime` | `number` | 循环播放 | 固定在指定时间，省略时循环播放。 |
@@ -3806,7 +3773,7 @@ await map.addLayer({
 | `u` | `AccessorValue&lt;number&gt;` | `properties.u` | 东向风速，单位 m/s。 |
 | `v` | `AccessorValue&lt;number&gt;` | `properties.v` | 北向风速，单位 m/s。 |
 | `strokeWidth` | `AccessorValue&lt;number&gt;` | `2` | 粒子宽度，单位为 CSS 像素。 |
-| `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#47a3ff` | 粒子颜色。 |
+| `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | 粒子颜色。 |
 | `speedFactor` | `number` | `10000` | 模拟时间倍率，只改变粒子的运动速度，输入风速仍用 m/s。 |
 | `trailLengthPixels` | `number` | `12` | 粒子尾迹长度，单位为 CSS 像素。 |
 | `particleCount` | `number` | `1200` | 粒子数量。 |
