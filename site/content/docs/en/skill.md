@@ -1,6 +1,6 @@
 # Agent Skill
 
-The L7 Agent Skill helps create viewable maps from data or work on an existing L7 3.x app. It includes a standalone HTML starter and recipes for built-in layers.
+The L7 Agent Skill helps create viewable maps from data or work on an existing L7 3.x app. It includes a standalone HTML starter and recipes for built-in layers and the drawing component.
 
 ## Install the skill
 

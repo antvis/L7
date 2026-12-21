@@ -1,10 +1,11 @@
 # Components
 
-Use `await map.addComponent({ id, type, ...options })` with one of `control`, `popup`, or `scale`. Use `getComponent(id)` to look it up, `await map.updateComponent(id, patch)` to update the same instance, and `map.removeComponent(id)` to remove it.
+Use `await map.addComponent({ id, type, ...options })` with one of `control`, `draw`, `popup`, or `scale`. Use `getComponent(id)` to look it up, `await map.updateComponent(id, patch)` to update the same instance, and `map.removeComponent(id)` to remove it.
 
 - A `control` accepts a flat button array or nested groups, for example `buttons: ['zoom-in', 'zoom-out', 'reset-view']`. A custom button uses `{ id, label, icon, onClick }`.
 - A `scale` can use `unit: 'metric'` or `'imperial'`. In a `cartesian` view, set `metersPerUnit` on the view to show real distances.
 - A `popup` requires `coordinates` and `content`. A string is plain text; use an `HTMLElement` for DOM content. Closing a popup hides it; set `visible: true` to reopen it.
+- A `draw` turns the map into an interactive GeoJSON drawing and editing editor: modes `select`, `point`, `line`, `polygon`, `rectangle`, `circle`, and `static`; a built-in toolbar; distance and area measurements; undo and redo; snapping; and constraint validation. Each map allows one Draw instance, and `getAll()` returns the current GeoJSON.
 - Render a legend as application HTML, not an L7 component. Reuse the categories or breaks and colors from the layer's style mapping.
 
 ## Open a popup on click
@@ -28,4 +29,22 @@ await map.updateLayer('places', {
 });
 ```
 
-Sources: [Component configuration](https://l7.antv.vision/documentation/components/configuration/index.md), [Map API](https://l7.antv.vision/documentation/map/index.md#map-methods-for-components).
+## Add an interactive drawing editor
+
+Create a `draw` component with measurements enabled, then listen for data changes or drive a draft programmatically.
+
+```typescript
+const draw = await map.addComponent({
+  id: 'editor', type: 'draw',
+  distance: { enabled: true, showSegment: true, showTotal: true },
+  area: { enabled: true },
+});
+
+draw.on('change', ({ data }) => console.log(data.features.length, 'features'));
+
+draw.setMode('line');
+draw.appendCoordinates([[120.14, 30.25], [120.16, 30.26]]);
+draw.finishDrawing();
+```
+
+Sources: [Component configuration](https://l7.antv.vision/documentation/components/configuration/index.md), [Draw API](https://l7.antv.vision/documentation/draw/configuration/index.md), [Map API](https://l7.antv.vision/documentation/map/index.md#map-methods-for-components).

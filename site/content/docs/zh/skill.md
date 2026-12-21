@@ -1,6 +1,6 @@
 # Agent Skill
 
-L7 Agent Skill 可从数据生成可打开的地图，也能在现有 L7 3.x 应用中工作。随附独立 HTML 起点和内置图层配方。
+L7 Agent Skill 可从数据生成可打开的地图，也能在现有 L7 3.x 应用中工作。随附独立 HTML 起点、内置图层配方和地图绘制组件配方。
 
 ## 安装 Skill
 

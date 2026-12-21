@@ -2,8 +2,9 @@
 name: antv-l7
 description: >-
   Draw a viewable geographic map from data, or build and debug an AntV L7 3.x
-  map. Use when the task calls for L7 or an interactive geographic map and
-  the user has not chosen another engine.
+  map, including its drawing editor for interactive GeoJSON features. Use when
+  the task calls for L7 or an interactive geographic map and the user has not
+  chosen another engine.
 ---
 
 # AntV L7 3.x
@@ -25,6 +26,6 @@ Read only the chapters relevant to the task. Each chapter links to its source do
 | [Basemaps](references/basemaps.md) | Mercator, local XY, globe, or an external provider |
 | [Data](references/data.md) | GeoJSON, CSV, tiles, images, file formats, loader dependencies |
 | [Layers](references/layers.md) | All 22 built-in types, layer updates, data-driven styling |
-| [Components](references/components.md) | Controls, scale bars, popups |
+| [Components](references/components.md) | Controls, scale bars, popups, and the drawing editor |
 | [Advanced usage](references/advanced.md) | Picking, tooltips, selection, and serializable layers |
 | [Migration and troubleshooting](references/troubleshooting.md) | Blank or misaligned maps, loading errors, and 2.x migration |
