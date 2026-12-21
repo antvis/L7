@@ -21,13 +21,15 @@ const draw = await map.addComponent({
         geometry: { type: 'LineString', coordinates: [[120.143, 30.246], [120.15, 30.251], [120.157, 30.254]] } },
       { type: 'Feature', id: 'area', properties: { name: '示例区域' },
         geometry: { type: 'Polygon', coordinates: [[[120.143, 30.254], [120.149, 30.258], [120.155, 30.256], [120.153, 30.25], [120.146, 30.25], [120.143, 30.254]]] } },
-      { type: 'Feature', id: 'marker', properties: { name: '示例点' },
-        geometry: { type: 'Point', coordinates: [120.16, 30.248] } },
     ],
   },
   distance: { enabled: true, showSegment: true, showTotal: true },
   area: { enabled: true },
-  modeOptions: { rectangle: { interaction: 'click-move-or-drag' }, circle: { interaction: 'click-move-or-drag' } },
+  modeOptions: {
+    line: { maxPoints: 5 },
+    rectangle: { interaction: 'click-move-or-drag' },
+    circle: { interaction: 'click-move-or-drag' },
+  },
 });
 
 const status = document.createElement('pre');

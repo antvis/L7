@@ -1051,24 +1051,24 @@ export const additionalExamples = [
     topic: { zh: '地图绘制', en: 'Map drawing' },
     data: { sources: [['OpenFreeMap', 'https://openfreemap.org/']] },
     copy: {
-      zh: ['交互绘制与编辑', '绘制点、线、面、矩形和圆，编辑图形与节点，并查看距离、面积和 GeoJSON 状态。'],
-      en: ['Interactive drawing and editing', 'Draw points, lines, polygons, rectangles and circles, edit features and vertices, and inspect measurements and GeoJSON state.'],
+      zh: ['交互绘制与测量', '用工具栏绘制点、线、面、矩形和圆，支持点击或拖拽创建、节点上限与连续绘制，实时显示距离、面积和 GeoJSON 状态。'],
+      en: ['Interactive drawing and measurement', 'Draw points, lines, polygons, rectangles, and circles from the toolbar with click or drag creation, vertex limits, and continuous drawing, plus live distance, area, and GeoJSON state.'],
     },
   },
   {
     id: 'draw-editing', category: 'component', size: [800, 480], background: '#e8f1f3',
     topic: { zh: '地图绘制', en: 'Map drawing' },
     copy: {
-      zh: ['多种图形的编辑', '导入 MultiPoint、MultiLineString 和 MultiPolygon，拖拽图形和节点，Shift 多选、框选，并用撤销重做回退。'],
-      en: ['Editing all kinds of shapes', 'Import MultiPoint, MultiLineString, and MultiPolygon, drag features and vertices, multi-select or box-select with Shift, and undo or redo.'],
+      zh: ['编辑已有图形', '导入 MultiPoint、MultiLineString 和 MultiPolygon，拖拽图形与节点、中点插点、右键删点；Shift 多选与框选，撤销重做与快捷键。'],
+      en: ['Editing existing shapes', 'Import MultiPoint, MultiLineString, and MultiPolygon, drag features and vertices, insert or delete vertices, with Shift multi-select, box selection, undo, redo, and shortcuts.'],
     },
   },
   {
     id: 'draw-programmatic', category: 'component', size: [800, 480], background: '#e8f1f3',
     topic: { zh: '地图绘制', en: 'Map drawing' },
     copy: {
-      zh: ['编程式绘制与导出', '隐藏工具栏，通过 API 切换模式、追加节点、完成绘制、撤销并导出 GeoJSON。'],
-      en: ['Programmatic drawing and export', 'Hide the toolbar and use the API to switch modes, append coordinates, finish, undo, and export GeoJSON.'],
+      zh: ['编程式绘制与高级控制', '隐藏工具栏，通过 API 绘制并导出 GeoJSON；演示吸附、角度与几何约束、圆边数和图形数量上限。'],
+      en: ['Programmatic drawing and advanced control', 'Hide the toolbar, draw and export GeoJSON through the API, with snapping, angle and geometry constraints, circle steps, and feature limits.'],
     },
   },
   {

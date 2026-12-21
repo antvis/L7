@@ -9,19 +9,32 @@ const map = new Map({
   }),
 });
 
-const draw = await map.addComponent({ id: 'programmatic-example', type: 'draw', controls: false });
+const draw = await map.addComponent({
+  id: 'programmatic-example',
+  type: 'draw',
+  controls: false,
+  bbox: true,
+  maxCount: 5,
+  snapping: {
+    toCoordinate: true, toLine: true, toMidpoint: true,
+    toDegree: { degree: 45 }, showGuides: true, coordinateTolerance: 14, lineTolerance: 12,
+  },
+  constraints: { minLength: 300, maxRadius: 2000, allowSelfIntersection: false },
+  styles: { normalColor: '#1677ff', activeColor: '#d97706', lineWidth: 3 },
+  helper: { draw: '点击地图继续画线（已开启吸附、角度与几何约束），Esc 取消' },
+});
+
 const panel = document.createElement('div');
 panel.style.cssText = 'position:absolute;left:14px;top:14px;z-index:1002;padding:12px;background:#fff;border-radius:8px;font:12px system-ui;box-shadow:0 2px 12px #0002';
 const output = document.createElement('pre');
-output.textContent = '点击按钮用 API 切换模式、追加节点、完成绘制并导出 GeoJSON';
-output.style.cssText = 'margin:8px 0 0;white-space:pre-wrap;max-width:280px;font:11px/1.5 ui-monospace,monospace';
-const addLine = document.createElement('button');
-addLine.textContent = '绘制线路';
-const addCircle = document.createElement('button');
-addCircle.textContent = '绘制圆';
-const undo = document.createElement('button');
-undo.textContent = '撤销';
-panel.append(addLine, addCircle, undo, output);
+output.textContent = '点击按钮自动绘制，或在地图上手动绘制（Esc 取消）';
+output.style.cssText = 'margin:8px 0 0;white-space:pre-wrap;max-width:280px;max-height:160px;overflow:auto;font:11px/1.5 ui-monospace,monospace';
+const [addLine, addCircle, undo, clear] = ['自动画线', '自动画圆', '撤销', '清空'].map((text) => {
+  const button = document.createElement('button');
+  button.textContent = text;
+  return button;
+});
+panel.append(addLine, addCircle, undo, clear, output);
 map.getContainer().append(panel);
 panel.addEventListener('pointerdown', (event) => event.stopPropagation());
 
@@ -30,18 +43,18 @@ function render() {
 }
 
 addLine.addEventListener('click', () => {
-  draw.setMode('line');
+  draw.setMode('line', { continueDrawing: true });
   draw.appendCoordinates([[120.14, 30.245], [120.148, 30.253], [120.157, 30.248]]);
-  draw.finishDrawing();
+  const feature = draw.finishDrawing();
+  if (feature) draw.setFeatureProperty(feature.id, 'name', '示例线路');
   render();
 });
 addCircle.addEventListener('click', () => {
-  draw.setMode('circle');
+  draw.setMode('circle', { steps: 12 });
   draw.appendCoordinates([[120.148, 30.249], [120.156, 30.249]]);
   draw.finishDrawing();
   render();
 });
-undo.addEventListener('click', () => {
-  draw.undo();
-  render();
-});
+undo.addEventListener('click', () => { draw.undo(); render(); });
+clear.addEventListener('click', () => { draw.deleteAll(); render(); });
+draw.on('error', ({ error }) => { output.textContent = error?.message ?? '绘制失败'; });
