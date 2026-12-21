@@ -62,7 +62,8 @@ export function isGoogleInstance(value: unknown): value is GoogleInstance {
 
 /** 判断实例是否提供所需的相机与事件方法。 */
 export function isBasemapInstance(value: unknown): value is BasemapInstance {
-  return isMapLibreInstance(value) || isGaodeInstance(value) || isBaiduInstance(value) || isGoogleInstance(value);
+  return isTencentInstance(value) || isMapLibreInstance(value) || isGaodeInstance(value)
+    || isBaiduInstance(value) || isGoogleInstance(value);
 }
 
 export function getBasemapContainer(instance: BasemapInstance): HTMLElement {

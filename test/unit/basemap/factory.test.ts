@@ -7,6 +7,7 @@ import {
 } from '../../../src/basemap/factory';
 import { MapLibreCameraProvider } from '../../../src/basemap/maplibre';
 import { StandaloneCameraProvider } from '../../../src/basemap/standalone-provider';
+import { TencentCameraProvider } from '../../../src/basemap/tencent';
 import { GlobeViewport, WebMercatorViewport } from '../../../src/engine';
 import { maplibreLike } from '../fixtures/utils';
 import { getBasemapContainer } from '../../../src/utils/basemap';
@@ -41,6 +42,23 @@ describe('底图实例形状判别', () => {
     expect(isBasemapInstance(amapLike())).toBe(true);
     expect(isGaodeInstance(amapLike())).toBe(true);
     expect(isMapLibreInstance(amapLike())).toBe(false);
+  });
+
+  it('识别腾讯实例并使用腾讯相机适配器', async () => {
+    const tencent = {
+      ...amapLike(),
+      projectToContainer: () => null,
+      setCenter: vi.fn(),
+      setZoom: vi.fn(),
+      setRotation: vi.fn(),
+      setPitch: vi.fn(),
+    };
+
+    expect(isBasemapInstance(tencent)).toBe(true);
+    const { instance, provider } = await resolveBasemap({} as HTMLElement, tencent);
+    expect(instance).toBe(tencent);
+    expect(provider).toBeInstanceOf(TencentCameraProvider);
+    provider.destroy?.();
   });
 
   it('CameraProvider 形状不通过', () => {
