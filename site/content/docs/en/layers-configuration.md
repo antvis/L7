@@ -367,7 +367,7 @@ await map.addLayer({
 | `radiusPixels` | `number` | `30` | Heat point radius in CSS pixels. |
 | `intensity` | `number` | `0.05` | Density multiplier. Lower it if dense areas reach the brightest color too quickly. |
 | `weight` | `AccessorValue<number>` | `1` | Point weight. |
-| `colorRamp` | `ColorValue[]` | Transparent → blue → cyan → green → yellow → red | Color ramp from low to high. |
+| `colorRamp` | `ColorValue[]` | Transparent → blue → cyan → green → yellow → red | Pass an array of at least two colors, ordered from low to high density. Interpolation functions and ramp objects are unsupported. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |

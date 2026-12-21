@@ -25,6 +25,7 @@ export type {
   CartesianBasemap,
   StandaloneBasemap,
   GlobeAtmosphereOptions,
+  GlobeLightingOptions,
   StandaloneInteractionOptions,
   BasemapInstance,
   MapLibreInstance,

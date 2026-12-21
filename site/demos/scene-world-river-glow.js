@@ -1,5 +1,4 @@
 import { Map, tableFromGeoJSON } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Natural Earth river and lake centerlines with names and scale ranks.
 const { features: rivers } = await fetch('https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
@@ -11,15 +10,14 @@ const points = tableFromGeoJSON({ type: 'FeatureCollection', features });
 
 const map = new Map({
   container: 'map',
-  map: (container) => new MapLibreMap({
-    container,
-    bounds: [[-132, 20], [-58, 61]],
-    fitBoundsOptions: { padding: 16 },
-    renderWorldCopies: false,
-    minZoom: 1.8,
-    maxPitch: 0,
-    style: 'https://tiles.openfreemap.org/styles/fiord',
-  }),
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [-95, 40.5],
+      viewMode: '2D',
+      zooms: [2.8, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    }),
 });
 
 await map.addLayer({

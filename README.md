@@ -173,6 +173,8 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 - [Dongpo Journey Atlas](https://l7.antv.vision/maps/sushi/) — An interactive map of Su Shi's life and travels, with original texts of selected works.
 - [Ant Design Charts](https://github.com/ant-design/ant-design-charts) — A React chart library that uses L7 for maps.
 - [DataEase](https://github.com/dataease/dataease) — An open-source BI tool for data analysis and dashboard creation.
+- [L7 PowerGrid](https://william-xue.github.io/L7-PowerGrid/) — An interactive map of 10,000 simulated power grid sites and their connections in Guangdong.
+- [3D Moon Map](https://moon.hust.cc/) — An interactive 3D moon map built with the L7 3.0 globe, rendering NASA imagery and LOLA elevation data with Apollo and Luna landing sites.
 
 ## ⚖️ License
 

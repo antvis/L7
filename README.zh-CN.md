@@ -173,6 +173,7 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 - [东坡行旅图](https://l7.antv.vision/maps/sushi/) — 在交互地图上回顾苏轼的生平行迹，阅读代表作品原文。
 - [Ant Design Charts](https://github.com/ant-design/ant-design-charts) — React 图表库，使用 L7 实现地图可视化。
 - [DataEase](https://github.com/dataease/dataease) — 用于数据分析和制作仪表板的开源 BI 工具。
+- [L7 PowerGrid](https://william-xue.github.io/L7-PowerGrid/) — 广东模拟电网交互地图，展示 10,000 个厂站及其连接关系，支持拖动厂站。
 
 ## ⚖️ 开源协议
 

@@ -154,6 +154,15 @@ export const exampleCatalog = [
     },
   },
   {
+    id: 'scene-moon', category: 'scene', size: [800, 500], background: '#0b0b0d',
+    topic: { zh: '地球', en: 'Globe' },
+    attribution: 'Moon imagery: <a href="https://svs.gsfc.nasa.gov/4720/" target="_blank" rel="noopener">NASA LRO LROC WAC global mosaic</a> (public domain)',
+    copy: {
+      zh: ['月球', '用球面视图渲染月球：一张 NASA 全月影像铺在球面上，拖动即可环游月面。'],
+      en: ['The Moon', 'Render the Moon with the globe view: a NASA global mosaic draped on the sphere. Drag to explore the surface.'],
+    },
+  },
+  {
     id: 'hangzhou-terrain-route', category: 'scene', size: [800, 500], background: '#14251e',
     topic: { zh: '3D 场景', en: '3D scenes' },
     attribution: 'Mapzen Terrain Tiles · 星图地球 © <a href="https://www.geovisearth.com/" target="_blank" rel="noopener">Geovis</a>',
@@ -265,6 +274,7 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-nyc-taxi-glow', category: 'scene', size: [800, 500], background: '#0a1020',
+    requiresAMap: true,
     topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
     data: {
       sources: [
@@ -384,7 +394,7 @@ export const exampleCatalog = [
     topic: { zh: '视图与坐标', en: 'Views and coordinates' },
     data: {
       sources: [['Data notes', '/example-data/README.md']],
-      files: [['hysan-units.geojson', 'https://mdn.alipayobjects.com/afts/file/JF3zQ7M0dz0AAAAAR7AAAAgAetugAQFr'], ['hysan-amenities.geojson', 'https://mdn.alipayobjects.com/afts/file/wLJoS69AsVcAAAAAQmAAAAgAetugAQFr'], ['hysan-occupants.geojson', 'https://mdn.alipayobjects.com/afts/file/uD09SYPHBykAAAAAQKAAAAgAetugAQFr']],
+      files: [['hysan-units.geojson', '/example-data/hysan-units.geojson'], ['hysan-amenities.geojson', '/example-data/hysan-amenities.geojson'], ['hysan-occupants.geojson', '/example-data/hysan-occupants.geojson']],
     },
     copy: {
       zh: ['香港商场室内地图', '用香港地政总署三维室内图数据渲染希慎广场四个楼层，可切换楼层查看商铺与设施。'],

@@ -119,6 +119,23 @@ describe('独立无底图视图', () => {
     expect(viewport.centerPixel[0]).toBeCloseTo(460);
     expect(viewport.centerPixel[1]).toBeCloseTo(260);
   });
+
+  it('globe 配置透传光照，非球面视图忽略光照', async () => {
+    const lighting = { sun: [90, 0], ambient: 0.1, softness: 0.2 } as const;
+    const globe = await resolveBasemap({} as HTMLElement, { type: 'globe', lighting });
+    expect(globe.lighting).toEqual(lighting);
+    expect(globe.lighting).toBe(lighting);
+
+    const none = await resolveBasemap({} as HTMLElement, {
+      ...({ type: 'none', lighting } as never),
+    });
+    expect(none.lighting).toBeUndefined();
+
+    const cartesian = await resolveBasemap({} as HTMLElement, {
+      ...({ type: 'cartesian', lighting } as never),
+    });
+    expect(cartesian.lighting).toBeUndefined();
+  });
 });
 
 describe('统一相机', () => {

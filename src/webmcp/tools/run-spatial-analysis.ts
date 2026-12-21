@@ -9,7 +9,7 @@ export function runSpatialAnalysis(getLayer: LayerLookup, runAnalysis: NonNullab
       objectSchema({ ...layerIdSchema, operation: { const: 'buffer' }, distanceMeters: { ...number, exclusiveMinimum: 0 } }),
       objectSchema({ ...layerIdSchema, operation: { const: 'count_within' }, areaLayerId: text }),
     ],
-  }, (input) => {
+  }, async (input) => {
     const { id: layerId } = getLayer(input.layerId);
     if (input.operation === 'buffer') {
       const { distanceMeters } = input;

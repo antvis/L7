@@ -1,5 +1,4 @@
 import { Map, tdtStyle } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 // 生产环境请切换为自己的 Key。
 const token = 'b72aa81ac2b3cae941d1eb213499e15e';
@@ -12,12 +11,12 @@ const data = await fetch('https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAA
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [113, 30],
-      zoom: 2.65,
-      renderWorldCopies: false,
-      style: tdtStyle(token, 'image'),
+      zoom: 3.65,
+      viewMode: '2D',
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 

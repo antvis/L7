@@ -40,6 +40,7 @@ await map.ready;
 | `getCamera`、`setCamera`、`getCenter`、`setCenter`、`getZoom`、`setZoom`、`getBearing`、`setBearing`、`getPitch`、`setPitch`、`fitBounds`、`project`、`unproject` | [相机和坐标](#相机和坐标) |
 | `flyTo` | [相机飞行](#flyto) |
 | `getProjection`、`setProjection` | [投影切换](#setprojection) |
+| `setLighting`、`getLighting` | [光照](#setlighting) |
 | `subscribeView` | [订阅视口变化](#subscribeview) |
 | `suspendGestures` | [暂时暂停手势](#suspendgestures) |
 | `addLayer`、`getLayer`、`updateLayer`、`setData`、`setFeatureStates`、`removeLayer`、`pick` | [Map 上的图层方法](#map-上的图层方法) |
@@ -344,6 +345,28 @@ try {
 
 自定义 DOM 覆盖物可添加 `data-l7-no-gesture`，将覆盖物的输入与内置地图手势分开。
 
+### `setLighting`
+
+`map.setLighting(lighting: GlobeLightingOptions | null): void`
+
+更新内置 `globe` 视图的光照。`GlobeLightingOptions` 的 `sun` 为必填的太阳直射点 `[经度, 纬度]`，单位为度；`ambient` 控制夜半球最低亮度，默认 0.06；`softness` 控制晨昏线过渡宽度，默认 0.12。传入 `null` 关闭光照。光照只在内置 `globe` 视图渲染，其他视图忽略。配置方式见[底图配置](/documentation/basemaps-configuration/#地球光照)，效果参见[月球示例](/examples/scene-moon/)。
+
+```typescript
+await map.ready;
+map.setLighting({ sun: [90, 0] });
+```
+
+### `getLighting`
+
+`map.getLighting(): GlobeLightingOptions | null`
+
+读取当前光照配置，未设置时返回 `null`。
+
+```typescript
+await map.ready;
+console.log(map.getLighting()); // { sun: [90, 0] }
+```
+
 ### `getProjection`
 
 `map.getProjection(): 'mercator' | 'globe' | 'cartesian'`
@@ -457,12 +480,13 @@ map.setPitch(45);
 
 ### `fitBounds`
 
-`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number }): void`
+`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number, duration?: number }): Promise<boolean> | undefined`
 
-`bounds` 为 `[[西, 南], [东, 北]]`，`cartesian` 视图使用 `[x, y]`。`padding` 为各边 CSS 像素留白，默认 0。重新计算中心和缩放，并将旋转、俯仰设为 0。
+`bounds` 为 `[[西, 南], [东, 北]]`，`cartesian` 视图使用 `[x, y]`。`padding` 为各边 CSS 像素留白，默认 0。重新计算中心和缩放，并将旋转、俯仰设为 0。传入 `duration`（毫秒）时平滑飞行到目标视野而非瞬移；动画适配返回与 `flyTo` 一致的 Promise（被打断时 resolve `false`），瞬时适配返回 `undefined`。
 
 ```typescript
 map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });
+await map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24, duration: 700 });
 ```
 
 ### `project`

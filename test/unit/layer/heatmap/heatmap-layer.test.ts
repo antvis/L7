@@ -31,6 +31,18 @@ describe('HeatmapLayer', () => {
     expect(new HeatmapLayer(points, { visible: false }).visible).toBe(false);
   });
 
+  it.each([
+    { kind: '函数', colorRamp: (low: string, high: string) => [low, high] },
+    { kind: '对象', colorRamp: { colors: ['#000', '#fff'] } },
+  ])('colorRamp 为$kind时提示需要颜色数组', ({ colorRamp }) => {
+    // @ts-expect-error 模拟 JavaScript 调用方传入非数组色带
+    expect(() => new HeatmapLayer(points, { colorRamp })).toThrow(/heatmap\.colorRamp.*array/);
+  });
+
+  it('colorRamp 至少需要两种颜色', () => {
+    expect(() => new HeatmapLayer(points, { colorRamp: ['#000'] })).toThrow(/at least two colors/);
+  });
+
   it('复用同尺寸的密度缓冲，仅在视口尺寸变化后重建', () => {
     const device = new NullDevice({});
     const layer = new HeatmapLayer(points, { weight: { field: 'w' }, radiusPixels: 16, intensity: 0.1, colorRamp: ['#000000', '#ff0000'] });

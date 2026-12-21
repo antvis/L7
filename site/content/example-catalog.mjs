@@ -266,15 +266,6 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'geojson-multipolygon', category: 'data', size: [800, 480], background: '#102828',
-    requiresAMap: true,
-    topic: { zh: 'GeoJSON', en: 'GeoJSON' },
-    copy: {
-      zh: ['分离岛屿几何', '从国家数据中筛选出由多块陆地构成的 MultiPolygon。'],
-      en: ['Island multipolygons', 'Filter the countries to features made of multiple polygons.'],
-    },
-  },
-  {
     id: 'geojson-feature-filter', category: 'data', size: [800, 480], background: '#111728',
     requiresAMap: true,
     topic: { zh: 'GeoJSON', en: 'GeoJSON' },
@@ -510,6 +501,7 @@ export const additionalExamples = [
   },
   {
     id: 'model-shanghai-lujiazui', category: 'data', size: [800, 480], background: '#0d1522', requiresSameOrigin: true,
+    requiresAMap: true,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
       zh: ['陆家嘴城市模型', '将上海陆家嘴沙盒模型对齐到真实坐标，叠加在暗色底图上。'],
@@ -708,6 +700,7 @@ export const additionalExamples = [
   },
   {
     id: 'heatmap-grid-3d', category: 'layer', size: [800, 480], background: '#0a1020',
+    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     data: {
       sources: [
@@ -722,6 +715,7 @@ export const additionalExamples = [
   },
   {
     id: 'heatmap-hexagon', category: 'layer', size: [800, 480], background: '#0d1224',
+    requiresAMap: true,
     topic: { zh: '聚合', en: 'Aggregation' },
     data: {
       sources: [
@@ -838,8 +832,8 @@ export const additionalExamples = [
     requiresAMap: true,
     topic: { zh: '3D 场景', en: '3D scenes' },
     copy: {
-      zh: ['机场上的飞机模型', '按米制比例把波音 747 模型锚定到旧金山国际机场。'],
-      en: ['Aircraft model at an airport', 'Anchor a Boeing 747 model scaled in meters at San Francisco International Airport.'],
+      zh: ['机场上的飞机模型', '按米制比例把波音 747 模型锚定到上海浦东国际机场。'],
+      en: ['Aircraft model at an airport', 'Anchor a Boeing 747 model scaled in meters at Shanghai Pudong International Airport.'],
     },
   },
   {
@@ -919,6 +913,7 @@ export const additionalExamples = [
   },
   {
     id: 'trips-taxi-replay', category: 'layer', size: [780, 480], background: '#111728',
+    requiresAMap: true,
     topic: { zh: '动画', en: 'Animation' },
     copy: {
       zh: ['纽约出租车回放', '在 MapLibre 夜间底图上播放 10,000 条出租车轨迹，包含 996 条原始轨迹及同路线的错时回放。暖色和冷色尾迹区分运营方。'],

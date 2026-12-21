@@ -46,11 +46,5 @@ export function pointSearch(features: PointFeature[]) {
         return x >= west && x <= east && booleanPointInPolygon(point, polygon, { ignoreBoundary: !includeBoundary });
       });
     },
-    nearby(center: number[], radius: number): PointFeature[] {
-      // A conservative latitude band preserves geodesic hits at the poles and antimeridian.
-      const span = radius / 110000;
-      return candidates(center[1] - span, center[1] + span)
-        .filter((point) => metersBetween(center, point.geometry.coordinates) <= radius);
-    },
   };
 }

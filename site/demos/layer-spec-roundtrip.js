@@ -1,17 +1,15 @@
 import { Map } from '@antv/l7';
-import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new MapLibreMap({
-      container,
+    new window.AMap.Map(container, {
       center: [14, 48],
-      zoom: 3.05,
-      renderWorldCopies: false,
-      minZoom: 2,
-      maxPitch: 0,
-      style: 'https://tiles.openfreemap.org/styles/dark',
+      zoom: 4.05,
+      viewMode: '2D',
+      zooms: [3, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
     }),
 });
 
@@ -22,13 +20,17 @@ const config = {
     field: 'kind',
     scale: {
       type: 'ordinal',
-      domain: ['Major airport', 'Regional airport'],
-      range: ['#ffbf69', '#63e7e2'],
+      domain: ['Major airport', 'Regional airport', 'Small airport', 'Seaplane base'],
+      range: ['#ffbf69', '#63e7e2', '#b9f18d', '#f4a3ff'],
     },
   },
   radius: {
     field: 'kind',
-    scale: { type: 'ordinal', domain: ['Major airport', 'Regional airport'], range: [7, 3] },
+    scale: {
+      type: 'ordinal',
+      domain: ['Major airport', 'Regional airport', 'Small airport', 'Seaplane base'],
+      range: [7, 4, 2.5, 2],
+    },
   },
 };
 const restored = JSON.parse(JSON.stringify(config));
