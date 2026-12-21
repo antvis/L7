@@ -243,6 +243,33 @@ describe.sequential('Draw', () => {
       await probe.close();
     }
   }, 30_000);
+
+  test('wraps long helper text and keeps it inside the container near the edges', async () => {
+    const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 4 });
+      await map.evaluateHandle(async (map) => {
+        const draw = await map.addComponent({
+          id: 'edge-editor', type: 'draw',
+          helper: { drawContinue: '继续绘制提示文本需要足够长以便验证自动换行与边界回退' },
+        });
+        draw.setMode('line');
+        draw.appendCoordinates([[0, 0]]);
+        return draw;
+      });
+      const container = (await probe.locator('#map').boundingBox())!;
+      await probe.mouse.move(container.x + container.width - 3, container.y + container.height - 3);
+      const helper = (await probe.locator('.l7-draw-helper').boundingBox())!;
+      expect(helper.width).toBeLessThanOrEqual(242);
+      expect(helper.x).toBeGreaterThanOrEqual(container.x);
+      expect(helper.y).toBeGreaterThanOrEqual(container.y);
+      expect(helper.x + helper.width).toBeLessThanOrEqual(container.x + container.width);
+      expect(helper.y + helper.height).toBeLessThanOrEqual(container.y + container.height);
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
 });
 
 describe.sequential('Draw advanced interactions', () => {

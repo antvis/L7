@@ -928,9 +928,14 @@ export class Draw extends BaseComponent<DrawConfig> {
     if (typeof content === 'string') {
       if (this.helperElement.textContent !== content) this.helperElement.textContent = content;
     } else if (!this.helperElement.contains(content)) this.helperElement.replaceChildren(content);
-    this.helperElement.style.left = `${this.helperPixel[0]}px`;
-    this.helperElement.style.top = `${this.helperPixel[1]}px`;
     this.helperElement.hidden = false;
+    const container = this.map.getContainer();
+    // translate(12px, 12px) 再偏移一次，clamp 需同时预留 CSS 偏移与两侧边距。
+    const margin = 12;
+    const left = Math.min(this.helperPixel[0], Math.max(margin, container.clientWidth - this.helperElement.offsetWidth - margin * 2));
+    const top = Math.min(this.helperPixel[1], Math.max(margin, container.clientHeight - this.helperElement.offsetHeight - margin * 2));
+    this.helperElement.style.left = `${Math.max(margin, left)}px`;
+    this.helperElement.style.top = `${Math.max(margin, top)}px`;
   }
 
   private createButtons(): void {
