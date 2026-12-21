@@ -305,8 +305,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
     <summary>数据来源与下载</summary>
     <ul><li><a href="/example-data/README.md">Data notes</a></li></ul>
     
-    
-    <ul><li><a href="https://mdn.alipayobjects.com/afts/file/JF3zQ7M0dz0AAAAAR7AAAAgAetugAQFr" download><code>hysan-units.geojson</code></a></li><li><a href="https://mdn.alipayobjects.com/afts/file/wLJoS69AsVcAAAAAQmAAAAgAetugAQFr" download><code>hysan-amenities.geojson</code></a></li><li><a href="https://mdn.alipayobjects.com/afts/file/uD09SYPHBykAAAAAQKAAAAgAetugAQFr" download><code>hysan-occupants.geojson</code></a></li></ul>
+    <p>以 / 开头的本地文件需要按所示路径放入项目的 public 目录。</p>
+    <ul><li><a href="/example-data/hysan-units.geojson" download><code>hysan-units.geojson</code></a></li><li><a href="/example-data/hysan-amenities.geojson" download><code>hysan-amenities.geojson</code></a></li><li><a href="/example-data/hysan-occupants.geojson" download><code>hysan-occupants.geojson</code></a></li></ul>
   </details>
           </div>
           <div class="example-heading-actions">
@@ -335,14 +335,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
 
 const [units, amenities, occupants] = await Promise.all([
   // Indoor unit polygons by floor in Hysan Place, Hong Kong.
-  fetch(&#39;https://mdn.alipayobjects.com/afts/file/JF3zQ7M0dz0AAAAAR7AAAAgAetugAQFr&#39;).then((response) =&gt; response.json()),
+  fetch(&#39;/example-data/hysan-units.geojson&#39;).then((response) =&gt; response.json()),
   // Amenity locations by floor in Hysan Place, Hong Kong.
-  fetch(&#39;https://mdn.alipayobjects.com/afts/file/wLJoS69AsVcAAAAAQmAAAAgAetugAQFr&#39;).then((response) =&gt; response.json()),
+  fetch(&#39;/example-data/hysan-amenities.geojson&#39;).then((response) =&gt; response.json()),
   // Shop locations and labels by floor in Hysan Place, Hong Kong.
-  fetch(&#39;https://mdn.alipayobjects.com/afts/file/uD09SYPHBykAAAAAQKAAAAgAetugAQFr&#39;).then((response) =&gt; response.json()),
+  fetch(&#39;/example-data/hysan-occupants.geojson&#39;).then((response) =&gt; response.json()),
 ]);
 
-const levels = [&#39;G/F&#39;, &#39;1/F&#39;, &#39;4/F&#39;, &#39;6/F&#39;];
+const levels = [&#39;G/F&#39;, &#39;1/F&#39;, &#39;3/F&#39;, &#39;5/F&#39;];
 let currentLevel = &#39;1/F&#39;;
 
 const container = document.getElementById(&#39;map&#39;);
@@ -460,34 +460,23 @@ for (const feature of units.features) {
 }
 map.fitBounds(bounds, { padding: 36 });
 
-const bar = document.createElement(&#39;div&#39;);
-bar.style.cssText = &#39;position:absolute;top:12px;left:12px;z-index:10;display:flex;gap:6px;&#39;;
-container.append(bar);
-
-for (const level of levels) {
-  const button = document.createElement(&#39;button&#39;);
-  button.textContent = level;
-  button.dataset.level = level;
-  button.style.cssText = [
-    &#39;padding:5px 12px&#39;, &#39;border:1px solid #3d5a7a&#39;, &#39;border-radius:4px&#39;,
-    &#39;background:#1c2c3f&#39;, &#39;color:#cfdcea&#39;, &#39;font-size:12px&#39;, &#39;cursor:pointer&#39;,
-  ].join(&#39;;&#39;);
-  if (level === currentLevel) {
-    button.style.background = &#39;#3d6ea5&#39;;
-    button.style.color = &#39;#ffffff&#39;;
-  }
-  button.addEventListener(&#39;click&#39;, () =&gt; {
-    if (level === currentLevel) return;
-    currentLevel = level;
-    for (const other of bar.children) {
-      const active = other.dataset.level === currentLevel;
-      other.style.background = active ? &#39;#3d6ea5&#39; : &#39;#1c2c3f&#39;;
-      other.style.color = active ? &#39;#ffffff&#39; : &#39;#cfdcea&#39;;
-    }
-    updateLayers();
-  });
-  bar.append(button);
-}
+await map.addComponent({
+  id: &#39;levels&#39;,
+  type: &#39;control&#39;,
+  position: &#39;top-left&#39;,
+  offsetX: 14,
+  offsetY: 14,
+  buttons: levels.map((level) =&gt; ({
+    id: level,
+    label: `Switch to ${level}`,
+    icon: level,
+    onClick: () =&gt; {
+      if (level === currentLevel) return;
+      currentLevel = level;
+      void updateLayers();
+    },
+  })),
+});
 
 async function updateLayers() {
   await Promise.all([

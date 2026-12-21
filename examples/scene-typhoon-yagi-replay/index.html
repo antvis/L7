@@ -348,7 +348,7 @@ container.innerHTML = `&lt;div style=&quot;position:absolute;z-index:3;top:10px;
   &lt;time&gt;&lt;/time&gt; &amp;middot; ${label} &lt;b&gt;&lt;/b&gt;&lt;/div&gt;`;
 
 const basemap = new window.AMap.Map(container, {
-  center: [115, 17.5], zoom: 5, mapStyle: &#39;amap://styles/whitesmoke&#39;, viewMode: &#39;2D&#39;, scrollWheel: false,
+  center: [115, 17.5], zoom: 5, mapStyle: &#39;amap://styles/whitesmoke&#39;, viewMode: &#39;2D&#39;,
 });
 const map = new Map({ map: basemap });
 await map.ready;
