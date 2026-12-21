@@ -1375,7 +1375,6 @@ export class Draw extends BaseComponent<DrawConfig> {
       || !this.isGeometryMode(this.mode)) return;
     this.stop(event);
     if (this.draft && (this.mode === 'line' || this.mode === 'polygon')) {
-      this.draft.pointer = undefined;
       this.finishDrawing();
     }
   };

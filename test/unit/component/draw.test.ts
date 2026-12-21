@@ -340,6 +340,35 @@ describe.sequential('Draw', () => {
       await probe.close();
     }
   }, 30_000);
+
+  test('finishes a one-click draft with the double-clicked position as the last vertex', async () => {
+    const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 4 });
+      const draw = await map.evaluateHandle(async (map) => {
+        const draw = await map.addComponent({ id: 'dbl-finish-editor', type: 'draw', controls: false });
+        draw.setMode('line');
+        return draw;
+      });
+      const bounds = (await probe.locator('#map').boundingBox())!;
+      const click = async (position: Position, clickCount = 1): Promise<void> => {
+        const pixel = await map.evaluate((map, coordinates) => map.project(coordinates)!, position);
+        await probe.mouse.click(bounds.x + pixel[0], bounds.y + pixel[1], { clickCount });
+      };
+
+      await click([0, 0]);
+      await click([2, 1], 2);
+      await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(1);
+      const feature = await draw.evaluate((draw) => draw.getAll().features[0]);
+      const coordinates = feature.geometry.type === 'LineString' ? feature.geometry.coordinates : [];
+      expect(coordinates).toHaveLength(2);
+      expect(coordinates[1]?.[0]).toBeCloseTo(2, 1);
+      expect(coordinates[1]?.[1]).toBeCloseTo(1, 1);
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
 });
 
 describe.sequential('Draw advanced interactions', () => {
