@@ -37,7 +37,7 @@ describe.sequential('Popup', () => {
       expect(await content.textContent()).toBe('<b>text</b>');
       expect(await content.locator('b').count()).toBe(0);
       expect(await popup.evaluate((element) => [element.style.left, element.style.top])).toEqual(['200px', '140px']);
-      expect(await popups.nth(1).getByRole('button', { name: '关闭弹窗' }).count()).toBe(0);
+      expect(await popups.nth(1).getByRole('button', { name: 'Close popup' }).count()).toBe(0);
       await popups.nth(1).getByRole('button', { name: 'custom' }).click();
       expect(await container.getAttribute('data-custom')).toBe('true');
       expect(await container.getAttribute('data-clicked')).toBeNull();
@@ -49,12 +49,12 @@ describe.sequential('Popup', () => {
       });
       expect(await content.textContent()).toBe('updated');
       expect(await popup.evaluate((element) => [element.style.left, element.style.top])).toEqual(['215px', '140px']);
-      await popup.getByRole('button', { name: '关闭弹窗' }).click();
+      await popup.getByRole('button', { name: 'Close popup' }).click();
       expect(await popup.isHidden()).toBe(true);
       expect(await map.evaluate((map) => map.getComponent('popup')?.options.visible)).toBe(false);
       await map.evaluate(async (map) => { await map.updateComponent('popup', { visible: true, closeButton: false }); });
       expect(await popup.isVisible()).toBe(true);
-      expect(await popup.getByRole('button', { name: '关闭弹窗' }).count()).toBe(0);
+      expect(await popup.getByRole('button', { name: 'Close popup' }).count()).toBe(0);
       await container.evaluate((element) => { element.style.width = '500px'; });
       await probe.waitForFunction(() => document.querySelector<HTMLElement>('.l7-popup')?.style.left === '265px');
       expect(await map.evaluate((map) => map.removeComponent('popup'))).toBe(true);

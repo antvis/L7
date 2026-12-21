@@ -48,7 +48,7 @@ describe.sequential('Control', () => {
         return map;
       }, l7);
       const container = probe.locator('#map');
-      const group = probe.getByRole('group', { name: '地图控件' });
+      const group = probe.getByRole('group', { name: 'Map controls' });
       expect(await group.evaluate((toolbar) => toolbar.parentElement?.className)).toBe('l7-control-host');
       expect(await container.locator('.l7-control-host canvas').count()).toBe(0);
       expect(await group.locator('button').evaluateAll((buttons) => buttons.map((button) => button.dataset.action)))
@@ -62,7 +62,7 @@ describe.sequential('Control', () => {
       const iconBox = (await cityButton.locator('b').boundingBox())!;
       expect(iconBox.x).toBeGreaterThan(buttonBox.x);
       expect(iconBox.x + iconBox.width).toBeLessThan(buttonBox.x + buttonBox.width);
-      expect((await group.getByRole('button', { name: '放大地图' }).boundingBox())!.width).toBe(30);
+      expect((await group.getByRole('button', { name: 'Zoom in' }).boundingBox())!.width).toBe(30);
       const anchors = [
         ['top-left', 0, 0], ['top', 0.5, 0], ['top-right', 1, 0],
         ['bottom-left', 0, 1], ['bottom', 0.5, 1], ['bottom-right', 1, 1],
@@ -90,12 +90,12 @@ describe.sequential('Control', () => {
       await cityButton.click();
       expect(await map.evaluate((map) => map.getCenter())).toEqual([121.47, 31.23]);
       expect(await container.getAttribute('data-callback')).toBe('true:click:city:event,map');
-      await group.getByRole('button', { name: '放大地图' }).click();
+      await group.getByRole('button', { name: 'Zoom in' }).click();
       expect(await map.evaluate((map) => map.getZoom())).toBe(4);
-      await group.getByRole('button', { name: '缩小地图' }).click();
+      await group.getByRole('button', { name: 'Zoom out' }).click();
       expect(await map.evaluate((map) => map.getZoom())).toBe(3);
       await map.evaluate((map) => map.setCamera({ zoom: 5, bearing: 30, pitch: 20 }));
-      await group.getByRole('button', { name: '重置视角' }).click();
+      await group.getByRole('button', { name: 'Reset view' }).click();
       expect(await map.evaluate((map) => map.getCenter())).toEqual([3, 4]);
       expect(await map.evaluate((map) => map.getCamera()))
         .toEqual({ longitude: 3, latitude: 4, zoom: 3, bearing: 0, pitch: 0 });
@@ -111,7 +111,7 @@ describe.sequential('Control', () => {
       expect(await map.evaluate((map) => map.getZoom())).toBe(3);
       expect(await groups.count()).toBe(1);
       expect(await group.getByRole('button').count()).toBe(2);
-      await group.getByRole('button', { name: '放大地图' }).click();
+      await group.getByRole('button', { name: 'Zoom in' }).click();
       expect(await map.evaluate((map) => map.getZoom())).toBe(4);
       expect(await map.evaluate((map) => map.getComponent('tools')?.options.visible)).toBe(true);
       expect(await map.evaluate((map) => map.removeComponent('tools'))).toBe(true);
@@ -156,8 +156,8 @@ describe.sequential('Control', () => {
         });
         return map;
       }, l7);
-      const group = probe.getByRole('group', { name: '地图控件' });
-      for (const name of ['放大地图', '缩小地图', '重置视角']) {
+      const group = probe.getByRole('group', { name: 'Map controls' });
+      for (const name of ['Zoom in', 'Zoom out', 'Reset view']) {
         expect(await group.getByRole('button', { name }).isDisabled()).toBe(true);
       }
       expect(await group.getByRole('button', { name: 'custom', exact: true }).locator('.l7-control-reset-icon').count()).toBe(0);
@@ -165,7 +165,7 @@ describe.sequential('Control', () => {
       expect(await probe.locator('#map').getAttribute('data-custom')).toBe('clicked');
       await group.getByRole('button', { name: 'custom fullscreen' }).click();
       expect(await probe.locator('#map').getAttribute('data-custom-fullscreen')).toBe('clicked');
-      const zoomIn = group.getByRole('button', { name: '放大地图' });
+      const zoomIn = group.getByRole('button', { name: 'Zoom in' });
       for (const writable of [true, false]) {
         await map.evaluate((map, writable) => {
           map.canSetCamera = () => writable;
