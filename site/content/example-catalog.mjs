@@ -343,8 +343,8 @@ export const additionalExamples = [
     attribution: openFreeMapAttribution,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
-      zh: ['MVT 子图层', '从同一个矢量瓦片选取水道和水域子图层，展示河流和湖泊。'],
-      en: ['Select MVT source layers', 'Select the waterway and water source layers to display rivers and lakes.'],
+      zh: ['共享 MVT 数据源', '从同一个 OpenFreeMap 矢量瓦片源绘制湖泊、水道外框和水道内线。'],
+      en: ['Share an MVT source', 'Draw lakes, river casings, and river lines from one OpenFreeMap vector tile source.'],
     },
   },
   {

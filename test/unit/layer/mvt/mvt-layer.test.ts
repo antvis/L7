@@ -1,13 +1,14 @@
 import type { RenderPass } from '@luma.gl/core';
 import { Model } from '@luma.gl/engine';
 import { NullDevice } from '@luma.gl/core/test-utils';
+import { VectorTileFeature } from '@mapbox/vector-tile';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { WebMercatorViewport } from '../../../../src/engine';
 import type { FeatureHighlight, LayerContext } from '../../../../src/layer';
 import { MvtLayer } from '../../../../src/layer/mvt';
 import { PointLayer } from '../../../../src/layer/point';
 import { PolygonLayer } from '../../../../src/layer/polygon';
-import type { FeatureId } from '../../../../src/source';
+import type { FeatureId, TileLoader } from '../../../../src/source';
 import { makeMvtTile } from '../../fixtures/utils';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -20,7 +21,7 @@ describe('MvtLayer', () => {
     const load = vi.fn<(tile: { z: number; x: number; y: number }, signal: AbortSignal) => Promise<null>>()
       .mockResolvedValueOnce(null)
       .mockImplementation(() => new Promise(() => {}));
-    const layer = new MvtLayer({ data: load, point: { radius: pointRadius } });
+    const layer = new MvtLayer({ data: { tiles: load }, point: { radius: pointRadius } });
     const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
     const invalidate = vi.fn();
     const context = { device: {} as LayerContext['device'], viewport, invalidate };
@@ -47,7 +48,7 @@ describe('MvtLayer', () => {
   it('销毁后重建时重新请求相同瓦片', () => {
     const fetchTile = vi.fn<typeof fetch>(() => new Promise(() => {}));
     vi.stubGlobal('fetch', fetchTile);
-    const layer = new MvtLayer({ data: 'https://tiles/{z}/{x}/{y}.pbf' });
+    const layer = new MvtLayer({ data: { tiles: 'https://tiles/{z}/{x}/{y}.pbf' } });
     const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
     const context = { device: {} as LayerContext['device'], viewport, invalidate: vi.fn() };
     const renderPass = {} as RenderPass;
@@ -65,6 +66,76 @@ describe('MvtLayer', () => {
     layer.destroy();
   });
 
+  it('shares one request and decode across independently filtered and styled layers', async () => {
+    const bytes = makeMvtTile({ includeCodes: true });
+    const load = vi.fn(async () => bytes);
+    const data = { tiles: load };
+    const first = new MvtLayer({
+      id: 'casing', data, sourceLayer: 'districts', line: { strokeWidth: 7 },
+      filter: (properties) => properties.code === undefined,
+    });
+    const second = new MvtLayer({ id: 'inner', data, sourceLayer: 'districts', line: { strokeWidth: 3 } });
+    const device = new NullDevice({});
+    const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
+    const invalidations = [vi.fn(), vi.fn()];
+    const decode = vi.spyOn(VectorTileFeature.prototype, 'toGeoJSON');
+    const pass = device.beginRenderPass({});
+    try {
+      for (const [index, layer] of [first, second].entries()) {
+        layer.build({ device, viewport, invalidate: invalidations[index] });
+        layer.draw(pass, viewport);
+      }
+      await vi.waitFor(() => {
+        for (const invalidate of invalidations) expect(invalidate).toHaveBeenCalledOnce();
+      });
+      first.draw(pass, viewport);
+      expect(decode).toHaveBeenCalledTimes(2);
+      second.draw(pass, viewport);
+      expect(load).toHaveBeenCalledOnce();
+      expect(decode).toHaveBeenCalledTimes(3);
+      expect(first.pick([225, 200], viewport)).not.toBeNull();
+      expect(second.pick([225, 200], viewport)).not.toBeNull();
+      expect(first.pick([325, 325], viewport)).toBeNull();
+      expect(second.pick([325, 325], viewport)).not.toBeNull();
+
+      first.destroy();
+      second.draw(pass, viewport);
+      expect(second.pick([325, 325], viewport)).not.toBeNull();
+      expect(load).toHaveBeenCalledOnce();
+    } finally {
+      decode.mockRestore();
+      pass.end();
+      first.destroy();
+      second.destroy();
+      device.destroy();
+    }
+  });
+
+  it('does not abort an in-flight tile until all interested layers release it', () => {
+    const load = vi.fn<TileLoader<Uint8Array>>(() => new Promise(() => {}));
+    const data = { tiles: load };
+    const first = new MvtLayer({ data });
+    const second = new MvtLayer({ data });
+    const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
+    const context = { device: {} as LayerContext['device'], viewport, invalidate: vi.fn() };
+    try {
+      for (const layer of [first, second]) {
+        layer.build(context);
+        layer.draw({} as RenderPass, viewport);
+      }
+      expect(load).toHaveBeenCalledOnce();
+      const signal = load.mock.calls[0][1];
+      first.releaseVisibleTiles();
+      first.destroy();
+      expect(signal.aborted).toBe(false);
+      second.destroy();
+      expect(signal.aborted).toBe(true);
+    } finally {
+      first.destroy();
+      second.destroy();
+    }
+  });
+
   it.each([false, true])('loads, picks and destroys tile geometry with data-driven styling set to %s', async (dataDriven) => {
     const bytes = makeMvtTile();
     const fetchTile = vi.fn(async () => new Response(Uint8Array.from(bytes).buffer));
@@ -75,10 +146,8 @@ describe('MvtLayer', () => {
     const invalidate = vi.fn();
     const style = vi.fn(() => '#ff0000');
     const layer = new MvtLayer({
-      data: 'https://tiles/{z}/{x}/{y}.pbf',
+      data: { tiles: 'https://tiles/{z}/{x}/{y}.pbf', minTileZoom: 0, maxTileZoom: 1 },
       sourceLayer: ['districts'],
-      minTileZoom: 0,
-      maxTileZoom: 1,
       point: dataDriven ? { fill: style } : undefined,
     });
     const draw = (view: WebMercatorViewport) => {
@@ -98,7 +167,7 @@ describe('MvtLayer', () => {
       expect(indexes).toEqual([2, 1, 0]);
       expect(style).toHaveBeenCalledTimes(dataDriven ? 2 : 0);
       const pointId = layer.getFeatureId(indexes[0]!);
-      expect(pointId).toBe(JSON.stringify(['districts', 1]));
+      expect(pointId).toBe(JSON.stringify(['districts', 0, 0, 0, 1]));
       expect(layer.getFeatureId(layer.pick([150, 100], viewport)!)).toBe(pointId);
 
       expect(indexes.map((index) => layer.getFeatureProperties(index!))).toEqual(
@@ -117,9 +186,10 @@ describe('MvtLayer', () => {
       await vi.waitFor(() => expect(invalidate.mock.calls.length).toBeGreaterThanOrEqual(tileCount + 1));
       draw(zoomed);
       const zoomedPoint: [number, number] = [356, 356];
-      expect(layer.pick(zoomedPoint, zoomed)).toBeNull();
+      const zoomedIndex = layer.pick(zoomedPoint, zoomed);
+      expect(zoomedIndex).not.toBeNull();
+      expect(layer.getFeatureId(zoomedIndex!)).not.toBe(pointId);
       layer.setFeatureStates(new Map([[pointId!, null]]));
-      expect(layer.getFeatureId(layer.pick(zoomedPoint, zoomed)!)).toBe(pointId);
 
       layer.setFeatureStates(new Map([[pointId!, { visible: false }]]));
       draw(viewport);
@@ -137,7 +207,7 @@ describe('MvtLayer', () => {
   it('applies saved highlights when a tile arrives and clears them by promoted ID', async () => {
     const id = JSON.stringify(['districts', 'area-code']);
     const bytes = makeMvtTile({ includeCodes: true });
-    const layer = new MvtLayer({ data: async () => bytes, promoteId: 'code', polygon: { strokeWidth: 2 } });
+    const layer = new MvtLayer({ data: { tiles: async () => bytes, promoteId: 'code' }, polygon: { strokeWidth: 2 } });
     const device = new NullDevice({});
     const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
     const invalidate = vi.fn();
@@ -183,7 +253,7 @@ describe('MvtLayer', () => {
     const initial = new WebMercatorViewport({ ...camera, zoom: 0 }, 512, 512);
     const zoomed = new WebMercatorViewport({ ...camera, zoom: 1 }, 512, 512);
     const invalidate = vi.fn();
-    const layer = new MvtLayer({ data: 'https://tiles/{z}/{x}/{y}.pbf' });
+    const layer = new MvtLayer({ data: { tiles: 'https://tiles/{z}/{x}/{y}.pbf' } });
     const draw = (viewport: WebMercatorViewport) => {
       const pass = device.beginRenderPass({});
       layer.draw(pass, viewport);
@@ -222,7 +292,7 @@ describe('MvtLayer', () => {
     const childView = new WebMercatorViewport({ ...camera, zoom: 1 }, 512, 512);
     const parentView = new WebMercatorViewport({ ...camera, zoom: 0 }, 512, 512);
     const device = new NullDevice({});
-    const layer = new MvtLayer({ id: 'districts', data: 'https://tiles/{z}/{x}/{y}.pbf' });
+    const layer = new MvtLayer({ id: 'districts', data: { tiles: 'https://tiles/{z}/{x}/{y}.pbf' } });
     const invalidate = vi.fn();
     const drawModel = vi.spyOn(Model.prototype, 'draw');
     const pass = device.beginRenderPass({});
@@ -256,7 +326,7 @@ describe('MvtLayer', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const device = new NullDevice({});
     const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
-    const layer = new MvtLayer({ data: 'https://tiles/{z}/{x}/{y}.pbf' });
+    const layer = new MvtLayer({ data: { tiles: 'https://tiles/{z}/{x}/{y}.pbf' } });
     const pass = device.beginRenderPass({});
     try {
       layer.build({ device, viewport, invalidate: vi.fn() });
@@ -278,7 +348,7 @@ describe('MvtLayer', () => {
     const fetchTile = vi.fn();
     vi.stubGlobal('fetch', fetchTile);
     const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
-    const layer = new MvtLayer({ data: 'https://tiles/{z}/{x}/{y}.pbf' });
+    const layer = new MvtLayer({ data: { tiles: 'https://tiles/{z}/{x}/{y}.pbf' } });
     try {
       layer.draw({} as RenderPass, viewport);
       expect(fetchTile).not.toHaveBeenCalled();
@@ -304,7 +374,7 @@ describe('MvtLayer', () => {
     vi.stubGlobal('fetch', fetchTile);
     const device = new NullDevice({});
     const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 2, bearing: 0, pitch: 0 }, 512, 512);
-    const layer = new MvtLayer({ id: 'districts', data: 'https://tiles/{z}/{x}/{y}.pbf' });
+    const layer = new MvtLayer({ id: 'districts', data: { tiles: 'https://tiles/{z}/{x}/{y}.pbf' } });
     const invalidate = vi.fn();
     const drawModel = vi.spyOn(Model.prototype, 'draw');
     const pass = device.beginRenderPass({});
@@ -340,7 +410,7 @@ describe('MvtLayer', () => {
     const device = new NullDevice({});
     const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
     const invalidate = vi.fn();
-    const layer = new MvtLayer({ data: 'https://tiles/{z}/{x}/{y}.pbf', sourceLayer: 'districts' });
+    const layer = new MvtLayer({ data: { tiles: 'https://tiles/{z}/{x}/{y}.pbf' }, sourceLayer: 'districts' });
     const pointBuild = vi.spyOn(PointLayer.prototype, 'build').mockImplementationOnce(() => {
       throw new Error('point build failed');
     });

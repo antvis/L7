@@ -79,7 +79,7 @@ import type { LayerConfig } from '@antv/l7';
 const imageryRecipes = {
   bitmap: { id: 'overlay', type: 'bitmap', image: imageUrl, bounds: imageBounds },
   'raster-tile': { id: 'imagery', type: 'raster-tile', data: rasterTemplate },
-  mvt: { id: 'vectors', type: 'mvt', data: vectorTemplate, sourceLayer, line: { stroke: '#186ba8' } },
+  mvt: { id: 'vectors', type: 'mvt', data: { tiles: vectorTemplate }, sourceLayer, line: { stroke: '#186ba8' } },
   cog: { id: 'geotiff', type: 'cog', data: cogUrl },
   column: { id: 'columns', type: 'column', data: points, radius: 200, elevation: 1000 },
   terrain: { id: 'terrain', type: 'terrain', data: demUrl },

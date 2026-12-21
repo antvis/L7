@@ -10,6 +10,7 @@ import {
 import { assert, isLayer } from '../utils';
 import { LineLayer } from '../layer/line';
 import { ColumnLayer } from '../layer/column';
+import { MvtLayer } from '../layer/mvt';
 import { FeatureInteraction } from './feature-interaction';
 
 interface LayerEntry {
@@ -165,6 +166,15 @@ export class LayerManager {
         zoom <= (display.maxVisibleZoom ?? Infinity))
       .sort((a, b) => (a.display.zIndex ?? 0) - (b.display.zIndex ?? 0))
       .map(({ layer }) => layer);
+  }
+
+  layersForRender(zoom: number): Layer[] {
+    const layers = this.visible(zoom);
+    const visible = new Set(layers);
+    for (const { layer } of this.entries) {
+      if (layer instanceof MvtLayer && !visible.has(layer)) layer.releaseVisibleTiles();
+    }
+    return layers;
   }
 
   destroy(): void {

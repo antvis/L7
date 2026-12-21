@@ -64,8 +64,8 @@ export { buildPolygonMesh, containsProjectedPolygon } from './polygon';
 export type { TerrainMesh } from './terrain';
 export { buildTerrainMesh } from './terrain';
 export { toNumberArray } from './trips';
-export type { MvtFeatureGroups } from './mvt';
-export { decodeMvtTile } from './mvt';
+export type { DecodedMvtTile, MvtFeatureGroups, MvtFilter } from './mvt';
+export { decodeMvtTile, selectMvtFeatures } from './mvt';
 
 export type { ModelData, ModelPrimitiveData } from './model';
 

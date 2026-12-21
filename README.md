@@ -143,7 +143,7 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 | Data source | L7 `DataTable` (GeoArrow) | Use `tableFromGeoJSON` to convert GeoJSON to an Arrow-backed table and share it across layers. |
 | Data source | PNG, JPEG, and other images | Supply an image URL with geographic bounds or corner coordinates for `bitmap`, or use an image as a `terrain` texture. |
 | Data source | XYZ raster tiles | Supply a tile URL template with `{z}`, `{x}`, and `{y}` for `raster-tile`. |
-| Data source | MVT vector tiles (PBF) | Supply a tile URL template for `mvt`. Use `sourceLayer` to select layers within a tile. |
+| Data source | MVT vector tiles (PBF) | Supply a tile URL template as `data.tiles`. Pass the same `data` object to multiple layers to share loaded tiles. Use `sourceLayer` to select layers within a tile. |
 | Data source | COG imagery (WGS84) | Supply a Cloud Optimized GeoTIFF URL or decoded RGBA pixels for `cog`. |
 | Data source | DEM COG (WGS84) and elevation grids | Supply a DEM COG URL or a regular elevation grid for `terrain`. |
 | Data source | Terrarium elevation tiles (PNG) | Supply an XYZ URL template to `terrain-tile` as `data`. Optionally supply an imagery template on the same XYZ grid as `image`. |

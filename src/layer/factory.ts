@@ -16,7 +16,7 @@ import type { ScreenPair } from './utils/symbol-layout';
 import { MaskLayer, type MaskOptions } from './mask';
 import { RasterTileLayer, type RasterTileOptions } from './raster-tile';
 import { TerrainTileLayer, type TerrainTileOptions } from './terrain-tile';
-import { MvtLayer, type MvtOptions } from './mvt';
+import { MvtLayer, type MvtOptions, type MvtSourceOptions } from './mvt';
 import { CogLayer, type CogOptions } from './cog';
 import { TripsLayer, type TripsOptions } from './trips';
 import { ColumnLayer, type ColumnOptions } from './column';
@@ -372,7 +372,7 @@ export type MvtLayerSpec = Omit<
   SerializableInteraction<MvtLayerConfig>,
   'data' | 'filter' | 'point' | 'line' | 'polygon'
 > & {
-  data: string;
+  data: Omit<MvtSourceOptions, 'tiles'> & { tiles: string };
   point?: {
     radius?: SerializableAccessorValue<number>;
     fill?: SerializableAccessorValue<ColorValue>;

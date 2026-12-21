@@ -882,12 +882,16 @@ describe.sequential('rendered pixels', () => {
           },
         });
         await map.addLayer({
-          id: 'vector', type: 'mvt', maxTileZoom: 0,
-          data: mode === 'url' ? '/tiles/{z}/{x}/{y}.pbf' : async ({ z, x, y }, signal) => {
-            const response = await fetch(`/tiles/${z}/${x}/${y}.pbf`, { signal });
-            return new Uint8Array(await response.arrayBuffer());
+          id: 'vector', type: 'mvt',
+          data: {
+            maxTileZoom: 0,
+            promoteId: 'name',
+            tiles: mode === 'url' ? '/tiles/{z}/{x}/{y}.pbf' : async ({ z, x, y }, signal) => {
+              const response = await fetch(`/tiles/${z}/${x}/${y}.pbf`, { signal });
+              return new Uint8Array(await response.arrayBuffer());
+            },
           },
-          sourceLayer: ['cities', 'rivers', 'lakes'], promoteId: 'name', point: { radius: 3 },
+          sourceLayer: ['cities', 'rivers', 'lakes'], point: { radius: 3 },
           line: { strokeWidth: 3, stroke: '#ff00ff' }, polygon: { fill: '#ffff00' }, pickable: true,
           hover: { fill: '#00ffff' },
           selection: { fill: '#ff8000' },
@@ -1034,12 +1038,15 @@ describe.sequential('rendered pixels', () => {
         });
         let pending: AbortSignal | undefined;
         await map.addLayer({
-          id: 'pending', type: 'mvt', maxTileZoom: 0,
-          data: (_, signal) => {
-            pending = signal;
-            return new Promise((_, reject) => {
-              signal.addEventListener('abort', () => reject(signal.reason), { once: true });
-            });
+          id: 'pending', type: 'mvt',
+          data: {
+            maxTileZoom: 0,
+            tiles: (_, signal) => {
+              pending = signal;
+              return new Promise((_, reject) => {
+                signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+              });
+            },
           },
         });
         return { requests, get pending() { return pending; } };
