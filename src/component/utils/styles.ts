@@ -47,6 +47,18 @@ export const componentStyles = `
 .l7-popup-close:hover { background: #f1f5f9; }
 .l7-popup-close:focus-visible { outline: 2px solid #1764d5; }
 .l7-control-host, .l7-popup, .l7-scale { z-index: 1; }
+.l7-attribution { position: absolute; display: flex; align-items: center; gap: 6px; width: max-content;
+  max-width: 60%; padding: 4px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.8);
+  color: #333; font-size: 12px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.2); pointer-events: auto; }
+.l7-attribution:not([open]) { padding: 0; border-radius: 50%; gap: 0; }
+.l7-attribution-toggle { display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0;
+  background: none; cursor: pointer; }
+.l7-attribution[open] .l7-attribution-toggle { border-radius: 50%; background: rgba(0, 0, 0, 0.05); }
+.l7-attribution-toggle:focus-visible { outline: 2px solid #0096ff; outline-offset: 1px; }
+.l7-attribution-item { color: inherit; text-decoration: none; }
+a.l7-attribution-item:hover { color: #000; text-decoration: underline; }
+.l7-attribution-item + .l7-attribution-item::before { content: '|'; margin: 0 4px; color: rgba(0, 0, 0, 0.2); }
+.l7-attribution:not([open]) .l7-attribution-item { display: none; }
 .l7-marker { position: absolute; width: max-content; pointer-events: auto;
   transform: translate(var(--l7-anchor-x, -50%), var(--l7-anchor-y, -50%)); }
 .l7-marker[data-anchor$='left'] { --l7-anchor-x: 0%; }

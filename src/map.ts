@@ -50,6 +50,7 @@ import { placeSymbolLayers } from './layer/utils/symbol-layout';
 import { FrameScheduler, LayerManager, StandaloneNavigation } from './runtime';
 import type { FeatureId } from './source';
 import { assert, cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, parseCSSPadding, resolveContainer } from './utils';
+import { createAttribution, type AttributionOptions } from './utils/attribution';
 
 export interface MapViewState {
   readonly camera: Readonly<CameraState>;
@@ -93,6 +94,8 @@ export interface MapOptions {
   onClick?: (event: MapPointerEvent) => void;
   /** Called when the pointer moves within the map, including continuous movement within the same feature. */
   onPointerMove?: (event: MapPointerEvent) => void;
+  /** L7 为内置视图渲染的署名条目；外置底图 SDK 自带署名。 */
+  attribution?: AttributionOptions;
 }
 
 /**
@@ -110,6 +113,8 @@ export class Map {
   private readonly components = new globalThis.Map<string, Control | Marker | Popup | Scale>();
   private readonly tooltipCallback?: MapOptions['tooltip'];
   private tooltip?: Popup;
+  private readonly attributionOptions?: AttributionOptions;
+  private attributionCleanup?: () => void;
   private controlOverlay?: HTMLElement;
   private initialCamera!: CameraState;
   private provider: CameraProvider | null = null;
@@ -134,6 +139,7 @@ export class Map {
   constructor(options: MapOptions) {
     this.mapInput = options.map;
     this.tooltipCallback = options.tooltip;
+    this.attributionOptions = options.attribution;
 
     // Container resolution: instance passed directly → derived from it; other modes (factory / built-in view / Provider) → must be provided explicitly
     const basemap = options.map;
@@ -429,6 +435,7 @@ export class Map {
     this.globeAtmosphere = basemap.atmosphere;
     this.globeLighting = basemap.lighting ?? null;
     this.provider.onCameraChange(this.onCameraChange);
+    this.mountAttribution();
     this.scheduler.renderNow();
     if (basemap.provider instanceof StandaloneCameraProvider && basemap.navigation
         && basemap.navigation.interactive !== false) {
@@ -447,6 +454,14 @@ export class Map {
     };
     resolution.addEventListener('change', onResolutionChange, { once: true });
     this.detach.push(() => resolution.removeEventListener('change', onResolutionChange));
+  }
+
+  private mountAttribution(): void {
+    const options = this.attributionOptions;
+    const entries = options?.entries;
+    if (!options || !entries?.length || this.attributionCleanup) return;
+    this.controlOverlay ??= createControlOverlay(this.container);
+    this.attributionCleanup = createAttribution(this.controlOverlay, options);
   }
 
   private readonly onCameraChange = (): void => {
@@ -631,6 +646,8 @@ export class Map {
     this.components.clear();
     this.tooltip?.destroy();
     this.tooltip = undefined;
+    this.attributionCleanup?.();
+    this.attributionCleanup = undefined;
     this.controlOverlay?.remove();
     this.controlOverlay = undefined;
     this.scheduler.destroy();

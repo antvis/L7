@@ -130,6 +130,42 @@ describe('Map API', () => {
     expect(map.unproject([200, 150])).toBeNull();
   });
 
+  it('就绪后挂载 attribution，销毁时清理', async () => {
+    map = new L7Map({
+      container: container as unknown as HTMLElement,
+      map: { type: 'none', center: [0, 0], zoom: 2, interactive: false },
+      attribution: {
+        entries: [
+          { label: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright' },
+          { label: 'Imagery © NASA' },
+        ],
+      },
+    });
+    // 画布在构造时同步创建；此后创建的元素依次是控制层、样式表和 attribution 节点。
+    const created: TestElement[] = [];
+    vi.stubGlobal('document', {
+      createElement: () => {
+        const el = new TestElement();
+        created.push(el);
+        return el;
+      },
+    });
+    await map.ready;
+
+    const overlay = created.find((el) => el.className === 'l7-ui');
+    const host = created.find((el) => el.className === 'l7-attribution');
+    const toggle = created.find((el) => el.className === 'l7-attribution-toggle');
+    const items = created.filter((el) => el.className === 'l7-attribution-item');
+    expect(overlay).toBeDefined();
+    expect(container.children).toContain(overlay);
+    expect(items.find((el) => el.href === 'https://www.openstreetmap.org/copyright')).toBeDefined();
+    expect(host!.children).toEqual([toggle, ...items]);
+    expect(host!.style.left).toBe('100%');
+
+    map.destroy();
+    expect(host!.remove).toHaveBeenCalledOnce();
+  });
+
   it('容器有边框时按画布位置拾取要素', async () => {
     const map = createMap();
     const onClick = vi.fn();
