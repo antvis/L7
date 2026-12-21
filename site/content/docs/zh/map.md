@@ -106,13 +106,15 @@ map.destroy();
 
 ### `addLayer`
 
-`map.addLayer(config: LayerConfig, display?: LayerDisplayOptions): Promise<Layer>`
+`map.addLayer(config: LayerConfig): Promise<Layer>`
 
-等待地图初始化，按调用顺序构建图层。`id` 必须唯一。第二个参数的显示选项优先于配置中的同名字段。图层构建失败时 Promise 拒绝。[`CogLayerConfig`](/documentation/layers/configuration/#querypixel) 和 [`TerrainTileLayerConfig`](/documentation/layers/configuration/#setelevationscale) 的重载会在返回类型中提供各自的专属方法。
+等待地图初始化，按调用顺序构建图层。`id` 必须唯一，显示选项直接写在图层配置中。图层构建失败时 Promise 拒绝。[`CogLayerConfig`](/documentation/layers/configuration/#querypixel) 和 [`TerrainTileLayerConfig`](/documentation/layers/configuration/#setelevationscale) 的重载会在返回类型中提供各自的专属方法。
 
 ```typescript
-await map.addLayer({ id: 'sample-places', type: 'point', data: places }, { zIndex: 10 });
+await map.addLayer({ id: 'sample-places', type: 'point', data: places, zIndex: 10 });
 ```
+
+添加自定义 `Layer` 实例时，可以用 `map.addLayer(layer, display?)` 传入可选的 `LayerDisplayOptions`。
 
 ### `getLayer`
 

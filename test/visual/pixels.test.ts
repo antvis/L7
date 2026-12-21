@@ -412,7 +412,7 @@ describe.sequential('rendered pixels', () => {
         });
         const collection = (features: ReturnType<typeof point>[]) => ({ type: 'FeatureCollection' as const, features });
         const icon = {
-          type: 'icon' as const, iconAtlasUrl: iconAtlas, height: 20, pickable: true,
+          type: 'icon' as const, iconUrl: iconAtlas, height: 20, pickable: true,
           iconMapping: { pin: { x: 0, y: 0, width: 60, height: 20, anchorX: 0, anchorY: 10 } },
         };
         await map.addLayer({ ...icon, id: 'wide-icon', data: collection([point(80, 60)]) });

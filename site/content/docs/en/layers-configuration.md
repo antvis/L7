@@ -230,9 +230,8 @@ await map.addLayer({
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `'icon'` | - | Required. Selects the layer type. |
 | `data` | `DataInput` | - | Required. `Point`. |
-| `iconUrl` | `string` | - | Single-icon URL. Use either this or `iconAtlasUrl`. |
-| `iconAtlasUrl` | `string` | - | Sprite atlas URL. Requires a non-empty `iconMapping`. |
-| `iconMapping` | `Record<string, IconMapping>` | - | Each entry takes pixel values `x`, `y`, `width`, `height`, and optional `anchorX` and `anchorY`. |
+| `iconUrl` | `string` | - | Required URL of a single icon or sprite atlas. |
+| `iconMapping` | `Record<string, IconMapping>` | - | Omit to use the whole image as one icon. For an atlas, provide a non-empty mapping with pixel values `x`, `y`, `width`, `height`, and optional `anchorX` and `anchorY`. |
 | `iconKey` | `AccessorValue<string>` | First mapping key | Selects a mapping key. |
 | `height` | `AccessorValue<number>` | `16` | Icon height in CSS pixels. |
 | `tint` | `AccessorValue<ColorValue>` | `#ffffff` | Multiplicative tint. |

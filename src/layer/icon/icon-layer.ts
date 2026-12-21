@@ -74,11 +74,9 @@ void main(void) {
 `;
 
 export interface IconOptions extends PickableLayerOptions {
-  /** 单图标 URL（兼容入口）；与 iconAtlasUrl 二选一。 */
-  iconUrl?: string;
-  /** sprite atlas URL。 */
-  iconAtlasUrl?: string;
-  /** atlas 内图标像素区域与锚点。 */
+  /** 单图标或图集的 URL。 */
+  iconUrl: string;
+  /** 图集内图标的像素区域与锚点。省略时使用整张图片。 */
   iconMapping?: Record<string, IconMapping>;
   /** 每个要素使用的 iconMapping key。 */
   iconKey?: AccessorValue<string>;
@@ -105,7 +103,7 @@ export class IconLayer implements Layer {
   readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
-  private readonly atlas: string;
+  private readonly iconUrl: string;
   private readonly iconMapping?: Record<string, IconMapping>;
   private readonly iconNames: string[];
   private readonly positions: Float32Array;
@@ -124,13 +122,12 @@ export class IconLayer implements Layer {
   constructor(data: DataTable, options: IconOptions) {
     this.id = resolveLayerId(options, 'icon-layer');
     this.data = data;
-    const atlas = options.iconAtlasUrl ?? options.iconUrl;
-    assert(atlas, 'Icon layer requires iconUrl or iconAtlasUrl');
+    assert(options.iconUrl, 'Icon layer requires iconUrl');
     assert(
-      !options.iconAtlasUrl || (options.iconMapping && Object.keys(options.iconMapping).length > 0),
-      'iconAtlasUrl requires a non-empty iconMapping',
+      !options.iconMapping || Object.keys(options.iconMapping).length > 0,
+      'iconMapping must not be empty',
     );
-    this.atlas = atlas;
+    this.iconUrl = options.iconUrl;
     this.iconMapping = options.iconMapping;
     const defaultIcon = options.iconMapping ? Object.keys(options.iconMapping)[0] : '__single__';
     this.iconNames = resolveAccessor(data, options.iconKey ?? defaultIcon);
@@ -168,7 +165,7 @@ export class IconLayer implements Layer {
   async build({ device }: LayerContext, signal?: AbortSignal): Promise<void> {
     if (this.positions.length === 0) return;
     this.resources.destroy();
-    const img = await loadImage(this.atlas, signal);
+    const img = await loadImage(this.iconUrl, signal);
     const mapping = this.iconMapping ?? {
       __single__: { x: 0, y: 0, width: img.width, height: img.height },
     };

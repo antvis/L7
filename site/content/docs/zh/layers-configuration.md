@@ -230,9 +230,8 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `'icon'` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`Point`。 |
-| `iconUrl` | `string` | - | 单图标 URL，与 `iconAtlasUrl` 二选一。 |
-| `iconAtlasUrl` | `string` | - | 雪碧图 URL，需配合非空 `iconMapping`。 |
-| `iconMapping` | `Record<string, IconMapping>` | - | 每项含 `x`、`y`、`width`、`height`，可选 `anchorX`、`anchorY`，单位为像素。 |
+| `iconUrl` | `string` | - | 必填，单图标或雪碧图 URL。 |
+| `iconMapping` | `Record<string, IconMapping>` | - | 省略时使用整张图片。使用雪碧图时提供非空映射，每项含 `x`、`y`、`width`、`height`，可选 `anchorX`、`anchorY`，单位为像素。 |
 | `iconKey` | `AccessorValue<string>` | 图集中的第一个映射键 | 选择映射键。 |
 | `height` | `AccessorValue<number>` | `16` | 图标显示高度，单位为 CSS 像素。 |
 | `tint` | `AccessorValue<ColorValue>` | `#ffffff` | 乘色。 |

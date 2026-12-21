@@ -106,13 +106,15 @@ The snippets use `map` and `places` from the [quick start](/documentation/quicks
 
 ### `addLayer`
 
-`map.addLayer(config: LayerConfig, display?: LayerDisplayOptions): Promise<Layer>`
+`map.addLayer(config: LayerConfig): Promise<Layer>`
 
-Waits for map initialization and builds layers in call order. IDs must be unique. The optional display argument overrides matching config fields. The Promise rejects if the layer fails to build. The overloads for [`CogLayerConfig`](/documentation/layers/configuration/#querypixel) and [`TerrainTileLayerConfig`](/documentation/layers/configuration/#setelevationscale) expose their specialized methods on the returned layer.
+Waits for map initialization and builds layers in call order. IDs must be unique. Set display options directly on the config. The Promise rejects if the layer fails to build. The overloads for [`CogLayerConfig`](/documentation/layers/configuration/#querypixel) and [`TerrainTileLayerConfig`](/documentation/layers/configuration/#setelevationscale) expose their specialized methods on the returned layer.
 
 ```typescript
-await map.addLayer({ id: 'sample-places', type: 'point', data: places }, { zIndex: 10 });
+await map.addLayer({ id: 'sample-places', type: 'point', data: places, zIndex: 10 });
 ```
+
+For a custom `Layer` instance, use `map.addLayer(layer, display?)` to supply optional `LayerDisplayOptions`.
 
 ### `getLayer`
 
