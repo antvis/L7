@@ -120,7 +120,7 @@ Connect geographic waypoints along great circles, with optional height.
 await map.addLayer({
   id: 'arc-example',
   type: 'arc',
-  arcHeightScale: 0.5,
+  arcHeight: 0.5,
   data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
 });
 ```
@@ -132,8 +132,7 @@ await map.addLayer({
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `'arc'` | - | Required. Selects the layer type. |
 | `data` | `DataInput` | - | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. A third coordinate sets waypoint elevation in meters and defaults to 0. |
-| `arcHeight` | `number` | `0` | Midpoint lift above the linearly interpolated endpoint elevations, in meters. |
-| `arcHeightScale` | `AccessorValue<number>` | - | Relative height multiplier matching deck.gl `getHeight` in great-circle mode. Accepts a nonnegative number, field, or function. Takes precedence over `arcHeight`. Zero interpolates linearly between endpoint elevations. |
+| `arcHeight` | `AccessorValue<number>` | `0` | Arc lift multiplier: lift = great-circle distance × arcHeight (deck.gl `getHeight` semantics). Accepts a nonnegative number, field, or function. Zero draws a flat arc interpolating endpoint elevations linearly. |
 | `strokeWidth` | `AccessorValue<number>` | `1` | Line width in CSS pixels. |
 | `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | Line color. |
 | `strokeEnd` | `AccessorValue<ColorValue>` | - | Same as [`line`](#line). |

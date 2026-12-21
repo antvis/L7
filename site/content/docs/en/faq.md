@@ -32,7 +32,7 @@ console.log(response.status, response.headers.get('content-type'));
 
 ## Why are features offset from the basemap?
 
-Check that your source data and basemap use the same coordinate system. With AMap, verify whether your data is WGS84 or GCJ-02. If the offset only appears when interacting with the map, check whether you passed CSS pixels to `map.pick`, which expects physical pixels. See [picking](/documentation/advanced/picking/).
+Check that your source data and basemap use the same coordinate system. With AMap, verify whether your data is WGS84 or GCJ-02.
 
 ## Where can I report an issue?
 

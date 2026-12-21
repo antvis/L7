@@ -120,7 +120,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'arc-example',
   type: 'arc',
-  arcHeightScale: 0.5,
+  arcHeight: 0.5,
   data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
 });
 ```
@@ -132,8 +132,7 @@ await map.addLayer({
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `'arc'` | - | 必填。选择此图层类型。 |
 | `data` | `DataInput` | - | 必填。`LineString` 或 `MultiLineString`，相邻点通过大圆路径连接。坐标第三项是端点高度，单位为米，省略时为 0。 |
-| `arcHeight` | `number` | `0` | 每对相邻坐标之间的弧线中点相对端点高度基线的抬升量，单位为米。 |
-| `arcHeightScale` | `AccessorValue<number>` | - | 与 deck.gl `getHeight` 的大圆模式一致的相对弧高系数。支持非负数、字段或函数。设置后优先于 `arcHeight`，设为 0 时按两端高度线性过渡。 |
+| `arcHeight` | `AccessorValue<number>` | `0` | 弧顶抬升倍率，抬升高度 = 大圆距离 × arcHeight（deck.gl `getHeight` 语义）。支持非负数、字段或函数；设为 0 时平直并按两端高度线性过渡。 |
 | `strokeWidth` | `AccessorValue<number>` | `1` | 线宽，CSS 像素。 |
 | `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | 线色。 |
 | `strokeEnd` | `AccessorValue<ColorValue>` | - | 同 [`line`](#line)。 |
