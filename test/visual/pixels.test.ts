@@ -712,7 +712,7 @@ describe.sequential('rendered pixels', () => {
       const colorAt = (image: PNG, x: number, y: number) =>
         [...image.data.subarray((y * image.width + x) * 4, (y * image.width + x) * 4 + 4)];
       const hit = (x: number, y: number) => map.evaluate(
-        (map, pixel) => map.pick(pixel)?.layer.id ?? null, [x * dpr, y * dpr] as [number, number],
+        (map, pixel) => map.pick(pixel)?.layer.id ?? null, [x, y] as [number, number],
       );
 
       const original = await screenshot();
@@ -822,7 +822,7 @@ describe.sequential('rendered pixels', () => {
         await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
         const [x, y] = map.project(coordinates)!;
         const pick = (dx: number, dy: number) =>
-          map.pick([(x + dx) * devicePixelRatio, (y + dy) * devicePixelRatio])?.layer.id ?? null;
+          map.pick([x + dx, y + dy])?.layer.id ?? null;
         return { x, y, picks: [pick(8, 0), pick(-40, -14), pick(32, -8), pick(-14, -30)] };
       }, iconUrl);
       expect(result.picks).toEqual(['point', 'icon', 'text', null]);
@@ -842,7 +842,7 @@ describe.sequential('rendered pixels', () => {
       const updated = await map.evaluate(async (map, { x, y }) => {
         await map.updateLayer('icon', { offset: [-65, -35] });
         const pick = (dx: number) =>
-          map.pick([(x + dx) * devicePixelRatio, (y - 14) * devicePixelRatio])?.layer.id ?? null;
+          map.pick([x + dx, y - 14])?.layer.id ?? null;
         const results = [pick(-40), pick(-70)];
         map.destroy();
         return results;
@@ -1843,7 +1843,7 @@ describe.sequential('rendered pixels', () => {
         return {
           projection: map.getProjection(), zoom: map.getZoom(), points,
           roundTrip: map.unproject(points[2]),
-          hits: points.slice(2).map(([x, y]) => map.pick([x * devicePixelRatio, y * devicePixelRatio])?.layer.id),
+          hits: points.slice(2).map(([x, y]) => map.pick([x, y])?.layer.id),
         };
       });
       expect(initial.projection).toBe('cartesian');
@@ -1925,7 +1925,7 @@ describe.sequential('rendered pixels', () => {
         await frames();
         const canvas = container.querySelector('canvas')!;
         const afterResize = map.project(center)!;
-        const pick = map.pick([afterResize[0] * 2, afterResize[1] * 2])?.layer.id;
+        const pick = map.pick(afterResize)?.layer.id;
         const offGlobe = type === 'globe' ? map.unproject([0, 0]) : null;
         if (type === 'none' || type === 'default') {
           container.addEventListener('pointerup', () => {
@@ -1994,13 +1994,14 @@ describe.sequential('rendered pixels', () => {
         const empty = { ...data, features: [] };
         const [x, y] = map.project([0, 0])!;
         const pixel = [x * devicePixelRatio, y * devicePixelRatio] as [number, number];
+        const cssPixel = [x, y] as [number, number];
         const context = new OffscreenCanvas(1, 1).getContext('2d')!;
         const sample = async () => {
           const image = await createImageBitmap(await map.exportImage());
           context.clearRect(0, 0, 1, 1);
           context.drawImage(image, -pixel[0], -pixel[1]);
           image.close();
-          return [context.getImageData(0, 0, 1, 1).data[3] > 0, map.pick(pixel)?.layer.id ?? null];
+          return [context.getImageData(0, 0, 1, 1).data[3] > 0, map.pick(cssPixel)?.layer.id ?? null];
         };
 
         const config = { id: type, data: empty, pickable: true };

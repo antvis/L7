@@ -551,8 +551,15 @@ export class Map {
     return this.layerManager.remove(id);
   }
 
-  /** 以画布物理像素拾取。重叠三维网格按深度判断。 */
+  /** 以相对容器左上角的 CSS 像素拾取，与 project / MapPointerEvent.pixel 同口径。重叠三维网格按深度判断。 */
   pick(pixel: [number, number]): PickInfo | null {
+    const viewport = this.viewport;
+    if (!viewport) return null;
+    return this.pickDevice([pixel[0] * viewport.dpr, pixel[1] * viewport.dpr]);
+  }
+
+  /** @internal 以画布物理像素拾取（viewport.project 输出口径），供内部事件链路复用。 */
+  private pickDevice(pixel: [number, number]): PickInfo | null {
     if (!this.viewport) return null;
     const layers = this.layerManager.visible(this.viewport.zoom);
     const masks = layers.filter((layer) => layer.maskTargets && layer.containsMaskPoint);
@@ -586,8 +593,6 @@ export class Map {
       layer,
       featureIndex,
       ...(featureId !== undefined && { featureId }),
-      x: pixel[0],
-      y: pixel[1],
       pixel: [pixel[0] / this.viewport.dpr, pixel[1] / this.viewport.dpr],
       coordinate: this.coordinateAt(pixel),
       properties: layer.getFeatureProperties
@@ -654,7 +659,7 @@ export class Map {
       if (!this.lastPointer) return;
       const pixel = eventPixel(this.lastPointer, this.canvas);
       const [x, y] = pixel;
-      this.updateHover(x >= 0 && y >= 0 && x < this.canvas.width && y < this.canvas.height ? this.pick(pixel) : null);
+      this.updateHover(x >= 0 && y >= 0 && x < this.canvas.width && y < this.canvas.height ? this.pickDevice(pixel) : null);
     });
   }
 
@@ -714,14 +719,14 @@ export class Map {
       }
       this.lastPointer = e;
       const pixel = eventPixel(e, this.canvas);
-      const info = this.pick(pixel);
+      const info = this.pickDevice(pixel);
       this.updateHover(info);
       onPointerMove?.(pointerEvent(e, pixel, info));
     };
     const onClick = (e: MouseEvent): void => {
       if (isMapControlTarget(e.target, this.container)) return;
       const pixel = eventPixel(e, this.canvas);
-      const info = this.pick(pixel);
+      const info = this.pickDevice(pixel);
       this.layerManager.selectFeature(info);
       if (info) info.layer.onClick?.(info);
       onMapClick?.(pointerEvent(e, pixel, info));

@@ -111,7 +111,7 @@ describe('Map API', () => {
   it('初始化前排队添加图层，就绪后可替换数据并拾取，销毁后清理画布', async () => {
     const map = createMap();
     const pending = map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true });
-    expect(map.pick([400, 300])).toBeNull();
+    expect(map.pick([200, 150])).toBeNull();
     expect(map.project([0, 0])).toBeNull();
     expect(() => map.getCamera()).toThrow('[l7] Camera is not ready; await map.ready');
 
@@ -119,9 +119,9 @@ describe('Map API', () => {
     expect(canvas).toMatchObject({ width: 800, height: 600 });
     expect(map.project([0, 0])).toEqual([200, 150]);
     expect(map.unproject([200, 150])).toEqual([expect.closeTo(0), expect.closeTo(0)]);
-    expect(map.pick([400, 300])).toMatchObject({ featureId: 'main-road', properties: { name: 'Main Road' } });
+    expect(map.pick([200, 150])).toMatchObject({ featureId: 'main-road', properties: { name: 'Main Road' } });
     await map.setData('roads', { type: 'FeatureCollection', features: [] });
-    expect(map.pick([400, 300])).toBeNull();
+    expect(map.pick([200, 150])).toBeNull();
     expect(map.removeLayer('roads')).toBe(true);
 
     map.destroy();
@@ -138,10 +138,10 @@ describe('Map API', () => {
     // 容器左边框 12px、上边框 10px，画布中心仍在视口 (220, 160)。
     vi.spyOn(container, 'getBoundingClientRect').mockReturnValue({ left: 8, top: 0, width: 412, height: 310 });
     dispatchMouse('click', [212, 160]);
-    expect(onClick).toHaveBeenCalledWith(expect.objectContaining({ featureId: 'main-road', x: 400, y: 300 }));
+    expect(onClick).toHaveBeenCalledWith(expect.objectContaining({ featureId: 'main-road', pixel: [200, 150] }));
   });
 
-  it('使用物理像素拾取，隐藏悬停要素时发送一次离开事件', async () => {
+  it('使用容器 CSS 像素拾取，隐藏悬停要素时发送一次离开事件', async () => {
     const map = createMap();
     const onHover = vi.fn();
     const onClick = vi.fn();
@@ -153,7 +153,7 @@ describe('Map API', () => {
     moveOrClick('mousemove');
     moveOrClick('click');
     expect(onHover).toHaveBeenCalledOnce();
-    expect(onClick).toHaveBeenCalledWith(expect.objectContaining({ featureId: 'main-road', x: 400, y: 300 }));
+    expect(onClick).toHaveBeenCalledWith(expect.objectContaining({ featureId: 'main-road', pixel: [200, 150] }));
     map.setFeatureStates('roads', new Map([['main-road', { visible: false }]]));
     moveOrClick('mousemove');
     moveOrClick('click');
@@ -161,7 +161,7 @@ describe('Map API', () => {
     expect(onHover).toHaveBeenLastCalledWith(null);
     expect(onClick).toHaveBeenCalledOnce();
     map.setFeatureStates('roads', new Map([['main-road', null]]));
-    expect(map.pick([400, 300])?.featureId).toBe('main-road');
+    expect(map.pick([200, 150])?.featureId).toBe('main-road');
     expect(() => map.setFeatureStates('missing', new Map())).toThrow('Layer not found or does not support feature state: missing');
   });
 
@@ -210,7 +210,7 @@ describe('Map API', () => {
     expect(onClick).toHaveBeenLastCalledWith(expect.objectContaining({
       pixel: [201, 150],
       coordinate: map.unproject([201, 150]),
-      pickInfo: expect.objectContaining({ x: 402, y: 300, featureId: 'main-road', pixel: [201, 150] }),
+      pickInfo: expect.objectContaining({ featureId: 'main-road', pixel: [201, 150] }),
     }));
     dispatch('click', 20, 10);
     expect(onClick).toHaveBeenLastCalledWith(expect.objectContaining({
@@ -306,7 +306,7 @@ describe('Map API', () => {
     map.setFeatureStates('roads', new Map([['main-road', { visible: false }]]));
     expect(popup.hidden).toBe(true);
     const position = map.project([0, 0])!;
-    expect(map.pick([position[0] * 2, position[1] * 2])).toBeNull();
+    expect(map.pick(position)).toBeNull();
     map.setFeatureStates('roads', new Map([['main-road', null]]));
     mouse('mousemove', [0, 0]);
     expect(popup.hidden).toBe(false);
@@ -354,7 +354,7 @@ describe('Map API', () => {
 
     highlights.mockClear();
     await map.updateLayer('roads', { pickable: false });
-    expect(map.pick([400, 300])).toBeNull();
+    expect(map.pick([200, 150])).toBeNull();
     dispatchMouse('click');
     await map.updateLayer('roads', { pickable: true });
     expect(highlights).not.toHaveBeenCalled();
@@ -465,7 +465,7 @@ describe('Map API', () => {
 
     const pickAt = (coordinates: [number, number]) => {
       const [x, y] = map.project(coordinates)!;
-      return map.pick([x * 2, y * 2]);
+      return map.pick([x, y]);
     };
     map.setZoom(3);
     const inside = pickAt([0, 0]);
@@ -596,14 +596,14 @@ describe('Map API', () => {
       id: 'center', type: 'point', pickable: true,
       data: { type: 'FeatureCollection', features: [{ id: 'center', geometry: { type: 'Point', coordinates: [0, 0] } }] },
     });
-    expect(map.pick([400, 300])).toMatchObject({
+    expect(map.pick([200, 150])).toMatchObject({
       coordinate: [expect.closeTo(0), expect.closeTo(0)], pixel: [200, 150],
     });
     map.setFeatureStates('center', new Map([['center', { visible: false }]]));
     map.setProjection('mercator');
-    expect(map.pick([400, 300])).toBeNull();
+    expect(map.pick([200, 150])).toBeNull();
     map.setFeatureStates('center', new Map([['center', null]]));
-    expect(map.pick([400, 300])?.featureId).toBe('center');
+    expect(map.pick([200, 150])?.featureId).toBe('center');
     expect(map.getProjection()).toBe('mercator');
   });
 
@@ -749,7 +749,7 @@ describe('Map API', () => {
     expect(onHover).toHaveBeenLastCalledWith(expect.objectContaining({ featureId: 'main-road' }));
     map.setZoom(3);
     expect(onHover).toHaveBeenLastCalledWith(null);
-    expect(map.pick([400, 300])).toBeNull();
+    expect(map.pick([200, 150])).toBeNull();
     map.setZoom(2);
     move();
     container.dispatchEvent(new Event('mouseleave'));
