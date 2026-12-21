@@ -46,7 +46,7 @@ import type { TerrainTileLayer } from './layer/terrain-tile';
 import { placeSymbolLayers } from './layer/utils/symbol-layout';
 import { FrameScheduler, LayerManager, StandaloneNavigation } from './runtime';
 import type { FeatureId } from './source';
-import { assert, cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, resolveContainer } from './utils';
+import { assert, cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, parseCSSPadding, resolveContainer } from './utils';
 
 export interface MapViewState {
   readonly camera: Readonly<CameraState>;
@@ -351,16 +351,17 @@ export class Map {
   }
 
   /**
-   * 适配 southwest / northeast 范围，padding 使用 CSS 像素。bounds 与底图同坐标基准。
+   * 适配 southwest / northeast 范围。padding 遵循 CSS 简写规则，单位为 CSS 像素，默认 0。
+   * bounds 与底图同坐标基准；球面保留 globeOffset，按可用空间缩放。
    * duration 为毫秒；大于 0 时平滑飞行到目标视野（复用 flyTo），缺省瞬时到达。
    * 瞬时适配返回 undefined；动画适配返回与 flyTo 一致的 Promise，被打断时 resolve false。
    */
   fitBounds(
     bounds: [[number, number], [number, number]],
-    { padding = 0, duration = 0 } = {},
+    { padding, duration = 0 }: { padding?: number | number[]; duration?: number } = {},
   ): Promise<boolean> | undefined {
     assert(this.viewport, 'Viewport is not ready; await map.ready');
-    const camera = cameraForBounds(bounds, this.viewport, padding);
+    const camera = cameraForBounds(bounds, this.viewport, parseCSSPadding(padding));
     if (duration > 0) return this.flyTo({ ...camera, duration });
     this.setCamera(camera);
     return undefined;

@@ -35,7 +35,7 @@ function isGroundAnchor(viewport: RenderViewport, x: number, y: number): boolean
 export function cameraForBounds(
   [[west, south], [east, north]]: [[number, number], [number, number]],
   viewport: Viewport,
-  padding: number,
+  [top, right, bottom, left]: [number, number, number, number],
 ): CameraState {
   const width = viewport.width / viewport.dpr;
   const height = viewport.height / viewport.dpr;
@@ -43,14 +43,21 @@ export function cameraForBounds(
 
   if (!viewport.projection) {
     const result = new MathViewport({ width, height })
-      .fitBounds([[west, south], [east, north]], { padding });
+      .fitBounds([[west, south], [east, north]], { padding: { top, right, bottom, left } });
     return { longitude: result.longitude, latitude: result.latitude, zoom: result.zoom, bearing: 0, pitch: 0 };
   }
 
   const camera = { longitude: (west + east) / 2, latitude: (south + north) / 2, zoom: 0, bearing: 0, pitch: 0 };
+  let availableWidth = width - left - right;
+  let availableHeight = height - top - bottom;
   let spanX = east - west;
   let spanY = north - south;
   if (viewport.projection === 'globe') {
+    const [x, y] = viewport instanceof GlobeViewport
+      ? viewport.centerPixel.map((pixel) => pixel / viewport.dpr)
+      : [width / 2, height / 2];
+    availableWidth = 2 * Math.min(x - left, width - right - x);
+    availableHeight = 2 * Math.min(y - top, height - bottom - y);
     const globe = new GlobeViewport(camera, width, height, 1);
     if (east - west > 180 || north - south >= 180) {
       spanX = spanY = 2 * globe.radius;
@@ -65,13 +72,15 @@ export function cameraForBounds(
       }
     }
   }
-  const [centerX, centerY] = viewport instanceof GlobeViewport ? viewport.centerPixel : [viewport.width / 2, viewport.height / 2];
-  const availableWidth = 2 * Math.min(centerX, viewport.width - centerX) / viewport.dpr;
-  const availableHeight = 2 * Math.min(centerY, viewport.height - centerY) / viewport.dpr;
   camera.zoom = Math.min(24, Math.log2(Math.min(
-    Math.max(1, availableWidth - padding * 2) / spanX,
-    Math.max(1, availableHeight - padding * 2) / spanY,
+    Math.max(1, availableWidth) / spanX,
+    Math.max(1, availableHeight) / spanY,
   )));
+  if (viewport.projection === 'cartesian') {
+    const scale = 2 ** camera.zoom;
+    camera.longitude -= (left - right) / (2 * scale);
+    camera.latitude += (top - bottom) / (2 * scale);
+  }
   return camera;
 }
 

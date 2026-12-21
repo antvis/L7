@@ -479,13 +479,13 @@ map.setPitch(45);
 
 ### `fitBounds`
 
-`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number, duration?: number }): Promise<boolean> | undefined`
+`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number | number[], duration?: number }): Promise<boolean> | undefined`
 
-`bounds` 为 `[[西, 南], [东, 北]]`，`cartesian` 视图使用 `[x, y]`。`padding` 为各边 CSS 像素留白，默认 0。重新计算中心和缩放，并将旋转、俯仰设为 0。传入 `duration`（毫秒）时平滑飞行到目标视野而非瞬移；动画适配返回与 `flyTo` 一致的 Promise（被打断时 resolve `false`），瞬时适配返回 `undefined`。
+`bounds` 为 `[[西, 南], [东, 北]]`，`cartesian` 视图使用 `[x, y]`。`padding` 遵循 CSS 简写规则，单位为 CSS 像素，默认 `0`。重新计算中心和缩放，并将旋转、俯仰设为 0。传入 `duration`（毫秒）时平滑飞行到目标视野而非瞬移；动画适配返回与 `flyTo` 一致的 Promise（被打断时 resolve `false`），瞬时适配返回 `undefined`。
 
 ```typescript
 map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });
-await map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24, duration: 700 });
+await map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: [24, 48], duration: 700 });
 ```
 
 ### `project`

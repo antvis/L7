@@ -5,4 +5,5 @@ export { resolveContainer, eventPixel, isMapControlTarget } from './dom';
 export { getProperties } from './data';
 export { isLayer } from './layer';
 export { cameraForBounds } from './camera';
+export { parseCSSPadding } from './padding';
 export { getBasemapContainer } from './basemap';

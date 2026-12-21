@@ -109,6 +109,10 @@ describe('WebMCP', () => {
     expect(map.setCamera).toHaveBeenCalledWith({ longitude: 10, latitude: 20, zoom: 5 });
     await invoke('set_view', { bounds: [[10, 20], [12, 25]], padding: 8 });
     expect(map.fitBounds).toHaveBeenCalledWith([[10, 20], [12, 25]], { padding: 8 });
+    await invoke('set_view', { bounds: [[10, 20], [12, 25]], padding: [8, 16] });
+    expect(map.fitBounds).toHaveBeenCalledWith([[10, 20], [12, 25]], { padding: [8, 16] });
+    await invoke('set_view', { bounds: [[10, 20], [12, 25]], padding: [8] });
+    expect(map.fitBounds).toHaveBeenCalledWith([[10, 20], [12, 25]], { padding: [8] });
     await expect(invoke('set_view', { zoom: 'bad' })).rejects.toThrow('finite zoom');
   });
 
