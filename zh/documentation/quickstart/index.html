@@ -116,7 +116,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  data: places,</span></span>
 <span class="line"><span style="color:#24292E">  radius: </span><span style="color:#005CC5">10</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>用文件 URL 添加 <code>cog</code>、<code>terrain</code>、<code>model</code> 或 <code>point-cloud</code> 图层时，请<a href="/zh/documentation/data/#%E6%8C%89%E9%9C%80%E5%90%AF%E7%94%A8%E6%96%87%E4%BB%B6%E8%A7%A3%E6%9E%90%E5%99%A8">按需启用对应的解析器</a>。如果用 <code>&lt;script&gt;</code> 加载 <code>l7.min.js</code>，需要另加载相应的 UMD 解析器文件；传入已解码数据时不需要。</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>添加 <code>model</code> 图层前请<a href="/zh/documentation/data/#%E6%8C%89%E9%9C%80%E5%90%AF%E7%94%A8%E6%96%87%E4%BB%B6%E8%A7%A3%E6%9E%90%E5%99%A8">加载模型扩展</a>，内存网格也一样。<code>cog</code>、<code>terrain</code> 和 <code>point-cloud</code> 只在传入文件 URL 时需要解析器。如果用 <code>&lt;script&gt;</code> 加载 <code>l7.min.js</code>，请另加载相应的 UMD 文件。</p>
 </article>
       <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/"><span>上一页</span><strong>认识 L7</strong></a><a href="/zh/documentation/skill/" class="docs-next"><span>下一页</span><strong>Agent Skill</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
@@ -185,7 +185,7 @@ await map.addLayer({
 });
 ```
 
-用文件 URL 添加 `cog`、`terrain`、`model` 或 `point-cloud` 图层时，请[按需启用对应的解析器](/documentation/data/#按需启用文件解析器)。如果用 `&lt;script&gt;` 加载 `l7.min.js`，需要另加载相应的 UMD 解析器文件；传入已解码数据时不需要。</textarea>
+添加 `model` 图层前请[加载模型扩展](/documentation/data/#按需启用文件解析器)，内存网格也一样。`cog`、`terrain` 和 `point-cloud` 只在传入文件 URL 时需要解析器。如果用 `&lt;script&gt;` 加载 `l7.min.js`，请另加载相应的 UMD 文件。</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="本页内容">

@@ -295,7 +295,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tbody></table>
 </div><h3 id="addcomponent"><a class="docs-heading-link" href="#addcomponent"><code>addComponent</code></a></h3><p><code>map.addComponent(config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise&lt;Control | Marker | Popup | Scale&gt;</code></p>
 <p>等待地图初始化后返回新组件。相同 ID 重复添加时 Promise 拒绝。</p>
-<p><code>type</code> 支持 <code>control</code>、<code>marker</code>、<code>popup</code> 和 <code>scale</code>。</p>
+<p><code>type</code> 支持 <code>control</code>、<code>marker</code>、<code>popup</code> 和 <code>scale</code>。TypeScript 根据 <code>config.type</code> 推断返回的组件类型。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> control</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'control'</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="getcomponent"><a class="docs-heading-link" href="#getcomponent"><code>getComponent</code></a></h3><p><code>map.getComponent(id: string): Control | Marker | Popup | Scale | undefined</code></p>
 <p>按 ID 查找当前实例。未添加或已移除时返回 <code>undefined</code>。用 <code>options</code> 读取配置。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(map.</span><span style="color:#6F42C1">getComponent</span><span style="color:#24292E">(</span><span style="color:#032F62">'navigation'</span><span style="color:#24292E">)?.options);</span></span></code></pre></div><h3 id="updatecomponent"><a class="docs-heading-link" href="#updatecomponent"><code>updateComponent</code></a></h3><p><code>map.updateComponent(id: string, patch: ControlUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise&lt;Control | Marker | Popup | Scale&gt;</code></p>
@@ -603,7 +603,7 @@ const json = JSON.stringify(spec);
 
 等待地图初始化后返回新组件。相同 ID 重复添加时 Promise 拒绝。
 
-`type` 支持 `control`、`marker`、`popup` 和 `scale`。
+`type` 支持 `control`、`marker`、`popup` 和 `scale`。TypeScript 根据 `config.type` 推断返回的组件类型。
 
 ```typescript
 const control = await map.addComponent({ id: &#39;navigation&#39;, type: &#39;control&#39; });

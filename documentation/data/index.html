@@ -141,8 +141,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </tbody></table>
 </div><p>The snippets use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>. Get <code>/example-data/</code> assets from the <a href="/examples/">examples</a> and replace <code>/tiles/</code> with your tile service. Use <a href="/documentation/map/#fitbounds"><code>fitBounds</code></a> or <a href="/documentation/map/#setcenter"><code>setCenter</code></a> to view the loaded data.</p>
-<h3 id="optional-file-loaders"><a class="docs-heading-link" href="#optional-file-loaders">Optional file loaders</a></h3><p>L7 separates specialized file loaders such as <code>geotiff</code> and <code>@loaders.gl/*</code> from layer rendering. Neither the main <code>@antv/l7</code> entry nor the standalone UMD bundle (<code>l7.min.js</code>) includes these dependencies. This keeps applications that only draw GeoJSON or tiles from downloading parsers they do not use.</p>
-<p>The layers below need a loader <strong>only when <code>data</code> is a matching file URL</strong>. Decoded inputs do not need a loader. When using modules, install the listed dependencies and import the matching entry once before adding the layer. With UMD <code>&lt;script&gt;</code> tags, load <code>l7.min.js</code> first, then the loader file you need, and add the layer afterward. The UMD files are in <code>dist/</code> in the <code>@antv/l7</code> npm package; use files from the same version.</p>
+<h3 id="optional-file-loaders"><a class="docs-heading-link" href="#optional-file-loaders">Optional file loaders</a></h3><p>Neither the main <code>@antv/l7</code> entry nor the standalone UMD bundle (<code>l7.min.js</code>) includes specialized file loaders such as <code>geotiff</code> and <code>@loaders.gl/*</code>. The glTF rendering backend is also outside the main bundle.</p>
+<p>The <code>model</code> layer always requires its extension, including for in-memory meshes. The other layers below require a loader only for matching file URLs. When using modules, install the listed dependencies and import the matching entry once before adding the layer. With UMD <code>&lt;script&gt;</code> tags, load <code>l7.min.js</code> first, then the loader file you need, and add the layer afterward. The UMD files are in <code>dist/</code> in the <code>@antv/l7</code> npm package; use files from the same version.</p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
 <tr>
@@ -169,7 +169,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td><a href="/documentation/layers/configuration/#model"><code>model</code></a></td>
-<td>glTF / GLB URL</td>
+<td>glTF / GLB URL or in-memory mesh</td>
 <td><code>@loaders.gl/core</code>, <code>@loaders.gl/gltf</code></td>
 <td><code>import &#39;@antv/l7/loaders/model&#39;;</code></td>
 <td><code>l7-loaders-model.min.js</code></td>
@@ -250,15 +250,15 @@ The snippets use `map` from the [quick start](/documentation/quickstart/). Get `
 
 ### Optional file loaders
 
-L7 separates specialized file loaders such as `geotiff` and `@loaders.gl/*` from layer rendering. Neither the main `@antv/l7` entry nor the standalone UMD bundle (`l7.min.js`) includes these dependencies. This keeps applications that only draw GeoJSON or tiles from downloading parsers they do not use.
+Neither the main `@antv/l7` entry nor the standalone UMD bundle (`l7.min.js`) includes specialized file loaders such as `geotiff` and `@loaders.gl/*`. The glTF rendering backend is also outside the main bundle.
 
-The layers below need a loader **only when `data` is a matching file URL**. Decoded inputs do not need a loader. When using modules, install the listed dependencies and import the matching entry once before adding the layer. With UMD `&lt;script&gt;` tags, load `l7.min.js` first, then the loader file you need, and add the layer afterward. The UMD files are in `dist/` in the `@antv/l7` npm package; use files from the same version.
+The `model` layer always requires its extension, including for in-memory meshes. The other layers below require a loader only for matching file URLs. When using modules, install the listed dependencies and import the matching entry once before adding the layer. With UMD `&lt;script&gt;` tags, load `l7.min.js` first, then the loader file you need, and add the layer afterward. The UMD files are in `dist/` in the `@antv/l7` npm package; use files from the same version.
 
 | Layer `type` | `data` that requires a loader | Module dependencies | Module import | UMD loader file |
 | --- | --- | --- | --- | --- |
 | [`cog`](/documentation/layers/configuration/#cog) | COG imagery URL | `geotiff` | `import &#39;@antv/l7/loaders/cog&#39;;` | `l7-loaders-cog.min.js` |
 | [`terrain`](/documentation/layers/configuration/#terrain) | DEM COG URL | `geotiff` | `import &#39;@antv/l7/loaders/cog&#39;;` | `l7-loaders-cog.min.js` |
-| [`model`](/documentation/layers/configuration/#model) | glTF / GLB URL | `@loaders.gl/core`, `@loaders.gl/gltf` | `import &#39;@antv/l7/loaders/model&#39;;` | `l7-loaders-model.min.js` |
+| [`model`](/documentation/layers/configuration/#model) | glTF / GLB URL or in-memory mesh | `@loaders.gl/core`, `@loaders.gl/gltf` | `import &#39;@antv/l7/loaders/model&#39;;` | `l7-loaders-model.min.js` |
 | [`point-cloud`](/documentation/layers/configuration/#point-cloud) | PLY / LAS / LAZ URL | `@loaders.gl/core`, `@loaders.gl/las`, `@loaders.gl/ply` | `import &#39;@antv/l7/loaders/point-cloud&#39;;` | `l7-loaders-point-cloud.min.js` |
 
 ### GeoJSON

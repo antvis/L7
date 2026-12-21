@@ -2323,7 +2323,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <h3 id="queryelevation"><a class="docs-heading-link" href="#queryelevation"><code>queryElevation</code></a></h3><p><code>terrain.queryElevation(coordinates: [number, number]): number | null</code> takes <code>[longitude, latitude]</code> and returns the raw elevation in meters from the currently rendered mesh. It returns <code>null</code> when no rendered tile covers the position. It does not apply the multiplier or vertical reference or request tiles.</p>
 <h3 id="projectonterrain"><a class="docs-heading-link" href="#projectonterrain"><code>projectOnTerrain</code></a></h3><p><code>terrain.projectOnTerrain(coordinates: [number, number], offset?: number): [number, number] | null</code> projects an anchor on the rendered surface to CSS pixels relative to the map container. The optional height offset is in meters and defaults to <code>0</code>. It uses the displayed elevation scale and returns <code>null</code> when a rendered tile is not available.</p>
 <p><a href="/examples/hangzhou-terrain-route/">Open the terrain tile layer example</a>.</p>
-<h2 id="model"><a class="docs-heading-link" href="#model"><code>model</code></a></h2><p>Anchor a glTF, GLB, or in-memory 3D model at a map location.</p>
+<h2 id="model"><a class="docs-heading-link" href="#model"><code>model</code></a></h2><p>Anchor a glTF, GLB, or in-memory 3D model at a map location. Import <code>@antv/l7/loaders/model</code> before adding the layer, including for in-memory meshes.</p>
 <p><strong>Minimal example</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@antv/l7/loaders/model'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
@@ -3640,7 +3640,7 @@ map.setPitch(45);
 
 ## `model`
 
-Anchor a glTF, GLB, or in-memory 3D model at a map location.
+Anchor a glTF, GLB, or in-memory 3D model at a map location. Import `@antv/l7/loaders/model` before adding the layer, including for in-memory meshes.
 
 **Minimal example**
 

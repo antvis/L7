@@ -116,7 +116,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  data: places,</span></span>
 <span class="line"><span style="color:#24292E">  radius: </span><span style="color:#005CC5">10</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>To add a <code>cog</code>, <code>terrain</code>, <code>model</code>, or <code>point-cloud</code> layer from a file URL, <a href="/documentation/data/#optional-file-loaders">enable the matching loader</a>. If you load <code>l7.min.js</code> through a <code>&lt;script&gt;</code> tag, add the corresponding UMD loader file. Decoded inputs do not need a loader.</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><a href="/documentation/data/#optional-file-loaders">Load the model extension</a> before adding any <code>model</code> layer, including an in-memory mesh. <code>cog</code>, <code>terrain</code>, and <code>point-cloud</code> need their loaders only for file URLs. If you load <code>l7.min.js</code> through a <code>&lt;script&gt;</code> tag, add the corresponding UMD file.</p>
 </article>
       <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/"><span>Previous</span><strong>Introduction to L7</strong></a><a href="/documentation/skill/" class="docs-next"><span>Next</span><strong>Agent Skill</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
@@ -185,7 +185,7 @@ await map.addLayer({
 });
 ```
 
-To add a `cog`, `terrain`, `model`, or `point-cloud` layer from a file URL, [enable the matching loader](/documentation/data/#optional-file-loaders). If you load `l7.min.js` through a `&lt;script&gt;` tag, add the corresponding UMD loader file. Decoded inputs do not need a loader.</textarea>
+[Load the model extension](/documentation/data/#optional-file-loaders) before adding any `model` layer, including an in-memory mesh. `cog`, `terrain`, and `point-cloud` need their loaders only for file URLs. If you load `l7.min.js` through a `&lt;script&gt;` tag, add the corresponding UMD file.</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="On this page">

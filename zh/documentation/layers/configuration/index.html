@@ -2323,7 +2323,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <h3 id="queryelevation"><a class="docs-heading-link" href="#queryelevation"><code>queryElevation</code></a></h3><p><code>terrain.queryElevation(coordinates: [number, number]): number | null</code> 用 <code>[经度, 纬度]</code> 查询已绘制网格的原始高程（米）。它不应用高程倍率或垂直基准，也不会发起瓦片请求。对应地形尚未绘制时返回 <code>null</code>。</p>
 <h3 id="projectonterrain"><a class="docs-heading-link" href="#projectonterrain"><code>projectOnTerrain</code></a></h3><p><code>terrain.projectOnTerrain(coordinates: [number, number], offset?: number): [number, number] | null</code> 将渲染地表上的锚点投影成相对地图容器的 CSS 像素。可选高度偏移 <code>offset</code> 以米计，默认为 <code>0</code>。方法会计入渲染时的高程倍率，对应瓦片未绘制时返回 <code>null</code>。</p>
 <p><a href="/zh/examples/hangzhou-terrain-route/">打开地形瓦片图层示例</a>。</p>
-<h2 id="model"><a class="docs-heading-link" href="#model"><code>model</code></a></h2><p>将 glTF、GLB 或内存中的三维模型放置在地图位置上。</p>
+<h2 id="model"><a class="docs-heading-link" href="#model"><code>model</code></a></h2><p>将 glTF、GLB 或内存中的三维模型放置在地图位置上。添加图层前需导入 <code>@antv/l7/loaders/model</code>，内存网格也一样。</p>
 <p><strong>最简案例</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@antv/l7/loaders/model'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
@@ -3640,7 +3640,7 @@ map.setPitch(45);
 
 ## `model`
 
-将 glTF、GLB 或内存中的三维模型放置在地图位置上。
+将 glTF、GLB 或内存中的三维模型放置在地图位置上。添加图层前需导入 `@antv/l7/loaders/model`，内存网格也一样。
 
 **最简案例**
 
