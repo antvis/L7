@@ -14,7 +14,7 @@ import { GaodeCameraProvider, type GaodeInstance } from './gaode';
 import { BaiduCameraProvider, type BaiduInstance } from './baidu';
 import { TencentCameraProvider, type TencentInstance } from './tencent';
 import { GoogleCameraProvider, type GoogleInstance } from './google';
-import { StandaloneCameraProvider } from './standalone-provider';
+import { StandaloneCameraProvider, type CameraLimits } from './standalone-provider';
 
 export { isBasemapInstance, isGaodeInstance, isMapLibreInstance } from '../utils/basemap';
 
@@ -143,10 +143,11 @@ function wrapInstance(instance: BasemapInstance): ResolvedBasemap {
 export async function resolveBasemap(
   container: HTMLElement,
   map?: MapInput,
+  limits?: CameraLimits,
 ): Promise<ResolvedBasemap> {
   if (!map) {
     return {
-      provider: new StandaloneCameraProvider(DEFAULT_CAMERA, 'none'),
+      provider: new StandaloneCameraProvider(DEFAULT_CAMERA, 'none', undefined, undefined, limits),
       instance: null,
       ownsProvider: true,
       navigation: {},
@@ -172,7 +173,7 @@ export async function resolveBasemap(
         bearing: map.bearing ?? 0,
         pitch: map.pitch ?? 0,
         ...(map.type === 'globe' && map.globeOffset && { globeOffset: map.globeOffset }),
-      }, map.type, map.type === 'none' ? map.wrapLongitude : undefined, map.type === 'cartesian' ? map : undefined),
+      }, map.type, map.type === 'none' ? map.wrapLongitude : undefined, map.type === 'cartesian' ? map : undefined, limits),
       backgroundColor: map.type === 'none' ? map.backgroundColor : undefined,
       atmosphere: map.type === 'globe' && map.atmosphere ? (map.atmosphere === true ? {} : map.atmosphere) : undefined,
       lighting: map.type === 'globe' ? map.lighting : undefined,

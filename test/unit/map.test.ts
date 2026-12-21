@@ -625,6 +625,27 @@ describe('Map API', () => {
     expect(forward).toHaveBeenLastCalledWith(null);
   });
 
+  it.each([undefined, { type: 'globe' }, { type: 'cartesian' }] as const)(
+    'limits the built-in camera (%j)', async (input) => {
+      const current = map = new L7Map({
+        container: container as unknown as HTMLElement,
+        map: input,
+        minZoom: 4, maxZoom: 6, maxBounds: [[10, 20], [30, 40]],
+      });
+      await current.ready;
+      expect(current.getCenter()).toEqual([10, 20]);
+      expect(current.getZoom()).toBe(4);
+      current.setCamera({ longitude: 50, latitude: 60, zoom: 8 });
+      expect(current.getCenter()).toEqual([30, 40]);
+      expect(current.getZoom()).toBe(6);
+      if (input?.type !== 'cartesian') {
+        await current.flyTo({ longitude: 0, latitude: 60, zoom: 1, projection: 'globe', duration: 0 });
+        expect(current.getCenter()).toEqual([10, 40]);
+        expect(current.getZoom()).toBe(4);
+      }
+    },
+  );
+
   it('flies a ready map through a blended viewport to its target projection', async () => {
     const map = createMap();
     expect(() => map.flyTo({ zoom: 6 })).toThrow('flyTo requires a ready built-in geographic view');

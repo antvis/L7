@@ -78,6 +78,12 @@ export interface MapOptions {
    * 亦接受已挂载的实例、CameraProvider 或 none / cartesian / globe 内置视图。
    */
   map?: MapInput;
+  /** 内置视图的最小缩放级别。外置底图和自定义 Provider 自行配置。 */
+  minZoom?: number;
+  /** 内置视图的最大缩放级别。外置底图和自定义 Provider 自行配置。 */
+  maxZoom?: number;
+  /** 内置视图的相机中心范围，按 [最小坐标, 最大坐标] 排列，不跨日期变更线。 */
+  maxBounds?: [[number, number], [number, number]];
   /** 为鼠标命中的可拾取要素返回提示文本；返回空值时隐藏提示。 */
   tooltip?: (info: PickInfo) => string | null | undefined;
   /** 点击地图时调用，空白处的 pickInfo 为 null。 */
@@ -157,7 +163,8 @@ export class Map {
     this.attachEvents(options.onClick, options.onPointerMove);
     window.addEventListener('resize', this.scheduler.invalidate);
     this.detach.push(() => window.removeEventListener('resize', this.scheduler.invalidate));
-    const ready = this.init();
+    const { minZoom, maxZoom, maxBounds } = options;
+    const ready = this.init({ minZoom, maxZoom, maxBounds });
     // 无人 await ready 时不产生 unhandled rejection
     ready.catch((e) => console.error('[l7] Map init failed:', e));
     this.readyPromise = ready;
@@ -387,8 +394,8 @@ export class Map {
     ];
   }
 
-  private async init(): Promise<void> {
-    const basemap = await resolveBasemap(this.container, this.mapInput);
+  private async init(limits: Pick<MapOptions, 'minZoom' | 'maxZoom' | 'maxBounds'>): Promise<void> {
+    const basemap = await resolveBasemap(this.container, this.mapInput, limits);
     if (this.destroyed) {
       if (basemap.ownsProvider) basemap.provider.destroy?.();
       return;

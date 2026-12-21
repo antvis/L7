@@ -89,6 +89,7 @@ export function flightCamera(
   width: number,
   height: number,
   dpr: number,
+  wrapLongitude = true,
 ): { camera: CameraState; mercatorZoom: number; mercatorWeight: number } {
   const ease = (t: number) => t * t * (3 - 2 * t);
   const time = ease(progress);
@@ -107,7 +108,9 @@ export function flightCamera(
   const mercatorWeight = from === to ? Number(to === 'mercator') : ease(Math.max(0, Math.min(1, phase)));
   return {
     camera: {
-      longitude: start.longitude + shortestAngle(start.longitude, target.longitude) * time,
+      longitude: wrapLongitude
+        ? start.longitude + shortestAngle(start.longitude, target.longitude) * time
+        : mix(start.longitude, target.longitude),
       latitude,
       zoom: from === to ? mix(start.zoom, target.zoom) : mercatorZoom - scale(latitude),
       bearing: start.bearing + shortestAngle(start.bearing, target.bearing) * time,
