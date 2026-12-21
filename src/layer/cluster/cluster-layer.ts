@@ -40,7 +40,7 @@ export interface ClusterOptions extends PickableLayerOptions {
   minPoints?: number;
   /** 点半径（px），默认 5；簇要素收到 isCluster / pointCount，叶子收到原始属性 */
   radius?: AccessorValue<number>;
-  /** 十六进制颜色或 RGBA 0-1 元组，默认 #3873d9；同上按要素映射 */
+  /** 十六进制颜色或 RGBA 0-1 元组，默认 #1890ff；同上按要素映射 */
   fill?: AccessorValue<ColorValue>;
 }
 
@@ -78,7 +78,7 @@ export class ClusterLayer implements Layer {
     this.onClick = options.onClick;
     this.maxZoom = options.maxClusterZoom ?? 16;
     this.radiusOption = options.radius ?? 5;
-    this.colorOption = options.fill ?? '#3873d9';
+    this.colorOption = options.fill ?? '#1890ff';
     this.opacity = resolveOpacity(options);
 
     // DataTable → GeoJSON features 喂给 supercluster

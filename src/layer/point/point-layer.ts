@@ -77,7 +77,7 @@ export class PointLayer implements Layer {
     this.sizes = radii;
     const opacity = resolveOpacity(options);
     this.offsets = Uint32Array.from({ length: data.length + 1 }, (_, index) => index);
-    this.styles = new FeatureStyles(data, options.featureId, resolveColors(data, options.fill ?? '#3873d9', opacity), opacity);
+    this.styles = new FeatureStyles(data, options.featureId, resolveColors(data, options.fill ?? '#1890ff', opacity), opacity);
     this.glow = resolveGlow(data, options.glow);
     if (options.pulse && options.pulse.duration > 0) this.pulse = options.pulse;
     if (options.strokeWidth !== undefined) {
