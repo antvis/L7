@@ -174,10 +174,14 @@ describe('Map API', () => {
     await map.addLayer({ id: 'roads', type: 'line', data: roads });
     expect(warn).not.toHaveBeenCalled();
 
-    const layer = await map.addLayer({ id: 'tiles', type, data: '/tiles/{z}/{x}/{y}' });
+    const tiles = '/tiles/{z}/{x}/{y}';
+    const layer = await map.addLayer(type === 'mvt'
+      ? { id: 'tiles', type, data: { tiles } }
+      : { id: 'tiles', type, data: tiles });
     expect(map.getLayer('tiles')).toBe(layer);
     expect(warn).toHaveBeenCalledWith(`[l7] ${type} layer "tiles" requires a geographic view; Cartesian views are not supported`);
-    await map.updateLayer('tiles', { data: '/updated/{z}/{x}/{y}' });
+    const updated = '/updated/{z}/{x}/{y}';
+    await map.updateLayer('tiles', { data: type === 'mvt' ? { tiles: updated } : updated });
     expect(warn).toHaveBeenCalledOnce();
   });
 

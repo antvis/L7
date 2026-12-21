@@ -84,6 +84,7 @@ export type {
   MaskOptions,
   RasterTileOptions,
   MvtOptions,
+  MvtSourceOptions,
   CogOptions,
   CogImageData,
   CogRasterData,

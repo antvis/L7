@@ -156,7 +156,7 @@ Configure `hover` for temporary styling or `selection` for single selection in `
 
 Applies to `point`, `polygon`, `line`, `arc`, and `mvt`. Ordinary layers resolve IDs from `featureId`, the GeoJSON `feature.id`, or the row index, in that order. Points and polygons support `fill` overrides and `stroke` overrides when an outline is configured. Lines and arcs support `stroke`. Each entry replaces the override for its ID. Pass `null` to restore the base style. `visible: false` also excludes the feature from picking.
 
-MVT uses the field configured by [`promoteId`](/documentation/layers/configuration/#mvt) or the tile feature ID. Use the hit’s `featureId` to update state. Fragments with the same ID in a source layer share state, which is reapplied as tiles reload. Overrides belong to the current layer instance.
+Use the hit’s `featureId` to update MVT feature state. Raw IDs are scoped to one tile and source layer. To share state across tiles, set [`data.promoteId`](/documentation/layers/configuration/#mvt) to a stable ID field. Overrides belong to the current layer instance and are reapplied as tiles reload.
 
 Add a point layer and override the first feature's fill. The example uses row index `0` because `places` has no explicit feature IDs.
 
