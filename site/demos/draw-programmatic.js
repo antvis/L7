@@ -16,8 +16,18 @@ const boundary = {
 
 await map.addLayer({
   id: 'boundary-layer', type: 'polygon', data: { type: 'FeatureCollection', features: [boundary] },
-  fill: () => '#1677ff14', stroke: () => '#1677ff', strokeWidth: 2, pickable: false, visible: true,
+  fill: () => '#1677ff0a', stroke: () => '#1677ff', strokeWidth: 1.5, strokeDasharray: () => [6, 4],
+  pickable: false, visible: true,
 }, { zIndex: 9_000 });
+await map.addLayer({
+  id: 'boundary-label', type: 'text',
+  data: {
+    type: 'FeatureCollection',
+    features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [120.148, 30.2405] }, properties: { text: '可绘制范围（超出将被拒绝）' } }],
+  },
+  text: ({ properties }) => String(properties.text), fontSize: 12, fill: '#1677ff',
+  haloColor: '#ffffff', collision: false, pickable: false, visible: true,
+}, { zIndex: 9_001 });
 
 const draw = await map.addComponent({
   id: 'programmatic-example',
@@ -30,7 +40,7 @@ const draw = await map.addComponent({
     coordinateTolerance: 14, lineTolerance: 12,
   },
   constraints: { containWithin: boundary, allowSelfIntersection: false },
-  helper: { draw: '在蓝色范围内点击地图继续画线（已开启吸附），Esc 取消' },
+  helper: { draw: '在“可绘制范围”内继续画线（已开启吸附），Esc 取消' },
 });
 
 const panel = document.createElement('div');
