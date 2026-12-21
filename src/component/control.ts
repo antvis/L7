@@ -25,13 +25,13 @@ export interface ControlConfig {
   id: string;
   type: 'control';
   visible?: boolean;
-  /** 方位的第一段决定排列方向，上下横排，左右竖排。 */
+  /** The first segment of the position decides the layout direction: horizontal for top/bottom, vertical for left/right. */
   position?: ControlPosition;
-  /** 相对方位锚点的 CSS 像素偏移，向右为正。 */
+  /** Offset in CSS pixels relative to the position anchor, positive to the right. */
   offsetX?: number;
-  /** 相对方位锚点的 CSS 像素偏移，向下为正。 */
+  /** Offset in CSS pixels relative to the position anchor, positive downwards. */
   offsetY?: number;
-  /** 平铺一组按钮，或用子数组分组。默认一组放大和缩小按钮。 */
+  /** A flat list of buttons, or nested arrays for groups. Defaults to a zoom-in/zoom-out group. */
   buttons?: ControlButtonGroup | readonly ControlButtonGroup[];
 }
 
@@ -54,15 +54,15 @@ export class Control extends BaseComponent<ControlConfig> {
     super(config);
     this.builtInButtons = {
       'zoom-in': {
-        id: 'zoom-in', label: '放大地图', icon: '+',
+        id: 'zoom-in', label: 'Zoom in', icon: '+',
         onClick: ({ map }) => map.setZoom(map.getZoom() + 1),
       },
       'zoom-out': {
-        id: 'zoom-out', label: '缩小地图', icon: '−',
+        id: 'zoom-out', label: 'Zoom out', icon: '−',
         onClick: ({ map }) => map.setZoom(map.getZoom() - 1),
       },
       'reset-view': {
-        id: 'reset-view', label: '重置视角', icon: '', iconClass: 'l7-control-reset-icon',
+        id: 'reset-view', label: 'Reset view', icon: '', iconClass: 'l7-control-reset-icon',
         onClick: ({ map }) => map.setCamera(map.getCamera().globeOffset
           ? { globeOffset: [0, 0], ...initialCamera }
           : initialCamera),
@@ -71,7 +71,7 @@ export class Control extends BaseComponent<ControlConfig> {
     this.host.className = 'l7-control-host';
     this.toolbar.className = 'l7-control-toolbar';
     this.toolbar.setAttribute('role', 'group');
-    this.toolbar.setAttribute('aria-label', '地图控件');
+    this.toolbar.setAttribute('aria-label', 'Map controls');
     this.setButtons(config.buttons);
     this.place();
     this.host.append(this.toolbar);
