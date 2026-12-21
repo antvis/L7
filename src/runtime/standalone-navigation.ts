@@ -99,7 +99,7 @@ export class StandaloneNavigation {
   }
 
   private pixel(event: MouseEvent): Pixel {
-    return eventPixel(event, this.container, this.canvas);
+    return eventPixel(event, this.canvas);
   }
 
   private readonly onDown = (event: PointerEvent): void => {

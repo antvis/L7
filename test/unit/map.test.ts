@@ -130,6 +130,17 @@ describe('Map API', () => {
     expect(map.unproject([200, 150])).toBeNull();
   });
 
+  it('容器有边框时按画布位置拾取要素', async () => {
+    const map = createMap();
+    const onClick = vi.fn();
+    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true, onClick });
+
+    // 容器左边框 12px、上边框 10px，画布中心仍在视口 (220, 160)。
+    vi.spyOn(container, 'getBoundingClientRect').mockReturnValue({ left: 8, top: 0, width: 412, height: 310 });
+    dispatchMouse('click', [212, 160]);
+    expect(onClick).toHaveBeenCalledWith(expect.objectContaining({ featureId: 'main-road', x: 400, y: 300 }));
+  });
+
   it('使用物理像素拾取，隐藏悬停要素时发送一次离开事件', async () => {
     const map = createMap();
     const onHover = vi.fn();

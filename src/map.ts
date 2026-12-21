@@ -656,7 +656,7 @@ export class Map {
     queueMicrotask(() => {
       this.hoverRefreshQueued = false;
       if (!this.lastPointer) return;
-      const pixel = eventPixel(this.lastPointer, this.container, this.canvas);
+      const pixel = eventPixel(this.lastPointer, this.canvas);
       const [x, y] = pixel;
       this.updateHover(x >= 0 && y >= 0 && x < this.canvas.width && y < this.canvas.height ? this.pick(pixel) : null);
     });
@@ -717,14 +717,14 @@ export class Map {
         return;
       }
       this.lastPointer = e;
-      const pixel = eventPixel(e, this.container, this.canvas);
+      const pixel = eventPixel(e, this.canvas);
       const info = this.pick(pixel);
       this.updateHover(info);
       onPointerMove?.(pointerEvent(e, pixel, info));
     };
     const onClick = (e: MouseEvent): void => {
       if (isMapControlTarget(e.target, this.container)) return;
-      const pixel = eventPixel(e, this.container, this.canvas);
+      const pixel = eventPixel(e, this.canvas);
       const info = this.pick(pixel);
       this.layerManager.selectFeature(info);
       if (info) info.layer.onClick?.(info);
