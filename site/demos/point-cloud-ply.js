@@ -25,5 +25,5 @@ await map.addLayer({
   // Colored point cloud sampled from Alpine elevation and hillshade data.
   data: 'https://mdn.alipayobjects.com/afts/file/jdYHRrJadRIAAAAARTAAAAgAetugAQFr',
   coordinates: [6.85547, 45.82826],
-  pointDiameter: 3,
+  radius: 1.5,
 });
