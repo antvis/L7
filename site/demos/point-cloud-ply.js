@@ -1,27 +1,29 @@
 import { Map } from '@antv/l7';
 import '@antv/l7/loaders/point-cloud';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from deck.gl Point cloud: https://deck.gl/docs/api-reference/layers/point-cloud-layer
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new window.AMap.Map(container, {
+    new MapLibreMap({
+      container,
       center: [6.85, 45.83],
-      zoom: 9.7,
-      viewMode: '3D',
+      zoom: 8.7,
       pitch: 52,
-      rotation: -22,
+      bearing: -22,
+      renderWorldCopies: false,
+      minZoom: 6,
       maxPitch: 52,
-      zooms: [7, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/normal',
+      style: 'https://tiles.openfreemap.org/styles/liberty',
     }),
 });
 
 await map.addLayer({
   id: 'point-cloud',
   type: 'point-cloud',
+  // Colored point cloud sampled from Alpine elevation and hillshade data.
   data: 'https://mdn.alipayobjects.com/afts/file/jdYHRrJadRIAAAAARTAAAAgAetugAQFr',
   coordinates: [6.85547, 45.82826],
   pointDiameter: 3,

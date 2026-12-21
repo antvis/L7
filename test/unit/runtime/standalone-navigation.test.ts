@@ -46,8 +46,10 @@ describe('StandaloneNavigation', () => {
     const provider = new StandaloneCameraProvider(center, mode);
     const element = container as unknown as HTMLElement;
     const viewport = () => provider.createViewport(400 * dpr, 300 * dpr, dpr);
-    navigation = new StandaloneNavigation(element, { width: 400 * dpr, height: 300 * dpr } as HTMLCanvasElement,
-      provider, viewport, options);
+    const canvas = {
+      width: 400 * dpr, height: 300 * dpr, getBoundingClientRect: container.getBoundingClientRect,
+    } as HTMLCanvasElement;
+    navigation = new StandaloneNavigation(element, canvas, provider, viewport, options);
     const send = (type: string, props: object = {}) => {
       const event = Object.assign(new Event(type, { cancelable: true }), {
         pointerId: 1, pointerType: 'mouse', clientX: 200, clientY: 150, button: 0, detail: 1,

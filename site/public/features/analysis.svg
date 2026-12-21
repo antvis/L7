@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 220" fill="none">
+  <defs>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M18 0H0v18" stroke="#8da6b6" stroke-opacity=".17"/>
+    </pattern>
+    <g id="map">
+      <rect width="180" height="156" rx="7" fill="#202937" stroke="#6d8899" stroke-opacity=".48"/>
+      <rect width="180" height="156" rx="7" fill="url(#grid)"/>
+      <path d="M0 116c24-16 58-5 79-23 24-21 27-43 49-48 24-6 36 0 52-13" stroke="#42667c" stroke-width="11" stroke-opacity=".65"/>
+      <path d="M0 54l33 10 28-22 35 11L130 0M11 156l33-28 30 9 31-18 24 13 51-22M45 0l16 42-7 41 31 73M180 68l-32 12-19 52 10 24" stroke="#829eb1" stroke-opacity=".38"/>
+    </g>
+    <g id="points" fill="#f0dfb0">
+      <circle cx="44" cy="51" r="3.5"/>
+      <circle cx="97" cy="77" r="3.5"/>
+      <circle cx="142" cy="115" r="3.5"/>
+    </g>
+  </defs>
+  <use href="#map" x="15" y="32"/>
+  <use href="#map" x="245" y="32"/>
+  <use href="#points" x="15" y="32"/>
+  <g transform="translate(245 32)">
+    <g fill="#69d6b5" fill-opacity=".23" stroke="#89ddc3" stroke-width="1.5">
+      <circle cx="44" cy="51" r="25"/>
+      <circle cx="97" cy="77" r="25"/>
+      <circle cx="142" cy="115" r="25"/>
+    </g>
+    <use href="#points"/>
+  </g>
+  <path d="M205 110h30m-8-8 8 8-8 8" stroke="#9bdbc8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

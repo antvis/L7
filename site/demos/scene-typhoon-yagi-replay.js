@@ -1,6 +1,7 @@
 import { Map } from '@antv/l7';
 
 // Load the AMap JS API before running outside the gallery.
+// Typhoon Yagi track and interpolated playback frames aligned to AMap.
 const { track, frames } = await fetch('https://mdn.alipayobjects.com/afts/file/xH6GQoQyW-sAAAAAQeAAAAgAetugAQFr').then((response) => response.json());
 const last = frames.length - 1;
 const zh = document.documentElement.lang.startsWith('zh');
@@ -14,7 +15,7 @@ container.innerHTML = `<div style="position:absolute;z-index:3;top:10px;left:10p
   <time></time> &middot; ${label} <b></b></div>`;
 
 const basemap = new window.AMap.Map(container, {
-  center: [115, 17.5], zoom: 5, mapStyle: 'amap://styles/whitesmoke', viewMode: '2D', scrollWheel: false,
+  center: [115, 17.5], zoom: 5, mapStyle: 'amap://styles/whitesmoke', viewMode: '2D',
 });
 const map = new Map({ map: basemap });
 await map.ready;

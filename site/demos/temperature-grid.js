@@ -1,27 +1,56 @@
 import { Map } from '@antv/l7';
+import '@antv/l7/loaders/cog';
 
-// Real-time 2 m temperature on a global 2-degree grid from Open-Meteo
-// (current conditions). Each cell is a filled polygon colored by its
-// temperature, ramping from deep blue through green to dark red.
-
-const data = await fetch('https://mdn.alipayobjects.com/afts/file/U-JuSasVmSgAAAAAgCAAAAgAetugAQFr').then((response) => response.json());
-
+const locale = document.documentElement.lang || 'en';
+const format = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+let popup;
 const map = new Map({
   container: 'map',
-  map: { type: 'globe', center: [105, 25], zoom: 0 },
+  onClick: ({ coordinate }) => {
+    if (!popup) return;
+    const cell = coordinate && temperature.queryPixel(coordinate);
+    if (!cell) {
+      popup.update({ visible: false });
+      return;
+    }
+    popup.update({
+      coordinates: coordinate,
+      content: cell.value == null
+        ? (locale.startsWith('zh') ? '无气温数据' : 'No temperature data')
+        : `${format.format(cell.value)} °C`,
+      visible: true,
+    });
+  },
+  map: {
+    type: 'globe', center: [105, 25], zoom: -0.12,
+    atmosphere: { color: '#76b8ff', thickness: 0.08, opacity: 0.85 },
+  },
+});
+
+const temperature = await map.addLayer({
+  id: 'temperature-grid',
+  type: 'cog',
+  // NOAA GFS global 2 m temperature (0.25°, °C), 2026-12-16 12:00 UTC analysis.
+  data: 'https://mdn.alipayobjects.com/afts/file/WRSuTI-00I4AAAAAgCAAAAgAetugAQFr/original',
+  analysis: {
+    operation: 'band',
+    bands: [0],
+    domain: [-30, 40],
+    colorRamp: ['#172554', '#1d4ed8', '#22d3ee', '#a3e635', '#facc15', '#f97316', '#ef4444', '#fef3c7'],
+  },
+  opacity: 0.85,
 });
 
 await map.addLayer({
-  id: 'temperature-grid',
+  id: 'administrative-boundaries',
   type: 'polygon',
-  data,
-  fill: {
-    field: 'temp',
-    scale: {
-      type: 'threshold',
-      domain: [-10, 5, 15, 25, 32],
-      range: ['#08306b', '#2171b5', '#41ab5d', '#fec44f', '#f03b20', '#67000d'],
-    },
-  },
-  opacity: 0.85,
+  // Reuse the country and region boundaries from the Neon City Globe demo.
+  data: 'https://mdn.alipayobjects.com/afts/file/SNcxQr2D4FIAAAAAgDAAAAgAetugAQFr',
+  fill: '#00000000',
+  stroke: '#15243dcc',
+  strokeWidth: 0.8,
+});
+
+popup = await map.addComponent({
+  id: 'temperature-readout', type: 'popup', coordinates: [105, 25], offsetY: -12, visible: false,
 });

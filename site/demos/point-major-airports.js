@@ -1,24 +1,27 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // A selection of European airports. The snapshot groups Natural Earth scale ranks up to 4 as major.
 const codes = new Set((
   'LHR CDG FRA MAD ATH AMS ZRH MUC VIE CPH DUB LIS BRU FCO OSL HEL ARN WAW VNO RIX TLL BUD PRG ' +
   'EDI NCL LPL BRS BOD TLS OPO BIO ALC VLC CTA NAP VCE GVA LYS BRE NRK KRK LJU SJJ SKP BOJ'
 ).split(' '));
+// OurAirports point data with airport names, codes, and categories.
 const airports = await fetch('https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr').then((response) => response.json());
 const features = airports.features.filter(({ properties }) => codes.has(properties.code));
 
 const container = document.getElementById('map');
 const map = new Map({
   container,
-  map: (container) =>
-    new window.AMap.Map(container, {
-      center: [9.5, 48.5],
-      viewMode: '2D',
-      zooms: [3, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/dark',
-    }),
+  map: (container) => new MapLibreMap({
+    container,
+    bounds: [[-12, 36], [31, 61]],
+    renderWorldCopies: false,
+    attributionControl: { compact: false },
+    minZoom: 2,
+    maxPitch: 0,
+    style: 'https://tiles.openfreemap.org/styles/fiord',
+  }),
 });
 await map.ready;
 map.fitBounds([[-12, 36], [31, 61]], { padding: 24 });

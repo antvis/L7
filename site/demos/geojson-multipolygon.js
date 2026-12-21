@@ -1,18 +1,21 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new window.AMap.Map(container, {
+    new MapLibreMap({
+      container,
       center: [168, -41],
-      zoom: 5.6,
-      viewMode: '2D',
-      zooms: [4, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/whitesmoke',
+      zoom: 4.6,
+      renderWorldCopies: false,
+      minZoom: 3,
+      maxPitch: 0,
+      style: 'https://tiles.openfreemap.org/styles/positron',
     }),
 });
 
+// Natural Earth country boundaries and selected attributes.
 const data = await fetch('https://mdn.alipayobjects.com/afts/file/y0GdSrsXC9sAAAAAUAAAAAgAetugAQFr').then((response) => response.json());
 
 const islands = {

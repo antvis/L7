@@ -8,7 +8,6 @@ const map = new Map({
       container,
       center: [-73.98, 40.73],
       zoom: 10.8,
-      maxBounds: [[-82, 32], [-65, 49]],
       minZoom: 5,
       maxPitch: 0,
       renderWorldCopies: false,
@@ -17,6 +16,7 @@ const map = new Map({
         sources: {
           streets: {
             type: 'raster',
+            // Humanitarian OpenStreetMap raster tiles for the street basemap.
             tiles: ['https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png'],
             tileSize: 256,
             maxzoom: 19,

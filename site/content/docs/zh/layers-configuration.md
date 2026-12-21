@@ -367,7 +367,7 @@ await map.addLayer({
 | `radiusPixels` | `number` | `30` | 热力点半径，单位为 CSS 像素。 |
 | `intensity` | `number` | `0.05` | 密度强度。密集区域颜色过早饱和时可调低。 |
 | `weight` | `AccessorValue<number>` | `1` | 点权重。 |
-| `colorRamp` | `ColorValue[]` | 透明 → 蓝 → 青 → 绿 → 黄 → 红 | 由低到高的颜色数组。 |
+| `colorRamp` | `ColorValue[]` | 透明 → 蓝 → 青 → 绿 → 黄 → 红 | 按密度从低到高传入至少两种颜色组成的数组。不支持插值函数或色带配置对象。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -580,7 +580,7 @@ await map.addLayer({
 });
 ```
 
-[打开栅格瓦片图层示例](/examples/raster-tile-overzoom/)。
+如果 WMTS 瓦片矩阵集与 XYZ 的网格和层级编号一致，可在 URL 模板中设置 `TILEMATRIX={z}`、`TILECOL={x}` 和 `TILEROW={y}`。参见 [WMTS 栅格瓦片](/examples/raster-tile-wmts/)和[栅格瓦片超采样](/examples/raster-tile-overzoom/)。
 
 ## `mvt`
 
@@ -606,6 +606,7 @@ await map.addLayer({
 | `type` | `'mvt'` | - | 必填。选择此图层类型。 |
 | `data` | `string \| TileLoader<ArrayBuffer \| Uint8Array>` | - | 必填。XYZ PBF URL 模板。也可传入返回 `ArrayBuffer \| Uint8Array \| null` 的加载函数。 |
 | `sourceLayer` | `string \| string[]` | 全部源图层 | 要渲染的一个或多个源图层名称。 |
+| `filter` | `(properties: Readonly<Record<string, unknown>>, sourceLayer: string) => boolean` | 全部要素 | 解码几何前按原始属性和源图层筛选要素。仅用于运行时配置。 |
 | `promoteId` | `string \| Record<string, string>` | 瓦片要素 ID | 稳定 ID 属性字段，或从源图层名到字段名的映射。 |
 | `minTileZoom` | `number` | `0` | 最低瓦片级别。 |
 | `maxTileZoom` | `number` | `20` | 最高瓦片级别。 |
@@ -673,8 +674,9 @@ map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 | --- | --- | --- | --- |
 | `id` | `string` | - | 必填，同一地图内图层 ID 唯一。 |
 | `type` | `'cog'` | - | 必填。选择此图层类型。 |
-| `data` | `string \| CogImageData \| CogRasterData` | - | 必填。WGS84 COG URL、`CogImageData` 或 `CogRasterData`。内存格式都带 `bounds`、`width`、`height`，分别提供 RGBA 字节 `pixels` 或 `bands`。 |
+| `data` | `string \| CogImageData \| CogRasterData` | - | 必填。与底图坐标系一致的 COG URL、`CogImageData` 或 `CogRasterData`。内存格式都带 `bounds`、`width`、`height`，分别提供 RGBA 字节 `pixels` 或 `bands`。 |
 | `maxSize` | `number` | `2048` | 解码 COG URL 时对影像长边的限制，单位为像素。 |
+| `blockSize` | `number` | `65536` | COG URL 分段读取的缓存块大小，单位为字节。 |
 | `bounds` | `CogImageData['bounds']` | 数据原始范围 | 覆盖显示范围，顺序为 `[西, 南, 东, 北]`。 |
 | `analysis` | `RasterAnalysis` | 内存波段数据默认取首个波段 | 对 COG URL 或原始波段执行运算。RGBA 图像不支持波段运算。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |

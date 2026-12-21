@@ -85,6 +85,34 @@ describe('ClusterLayer（supercluster）', () => {
     }
   });
 
+  it('超过 maxClusterZoom 后展开重合的点，缩小时恢复聚合', () => {
+    const layer = new ClusterLayer(data, { maxClusterZoom: 1 });
+    const viewport = (zoom: number) =>
+      new WebMercatorViewport({ longitude: 100, latitude: 0, zoom, bearing: 0, pitch: 0 }, 400, 300);
+    const device = new NullDevice({});
+    const pass = device.beginRenderPass({});
+    try {
+      layer.build({ device, viewport: viewport(1), invalidate: vi.fn() });
+      layer.draw(pass, viewport(1.9));
+      expect(layer.getFeatureProperties(0)).toMatchObject({ isCluster: true, pointCount: 10 });
+
+      layer.draw(pass, viewport(2));
+      expect(layer.getFeatureProperties(0)).toEqual({ isCluster: false });
+      expect(layer.getFeatureProperties(9)).toEqual({ isCluster: false });
+
+      const createBuffer = vi.spyOn(device, 'createBuffer');
+      layer.draw(pass, viewport(3));
+      expect(createBuffer).not.toHaveBeenCalled();
+
+      layer.draw(pass, viewport(1));
+      expect(layer.getFeatureProperties(0)).toMatchObject({ isCluster: true, pointCount: 10 });
+    } finally {
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
   it('visible: false 不参与渲染', () => {
     expect(new ClusterLayer(data, { visible: false }).visible).toBe(false);
   });

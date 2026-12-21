@@ -2,18 +2,13 @@ import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: (container) =>
-    new window.AMap.Map(container, {
-      center: [122, 8], zoom: 2.6,
-      viewMode: '2D',
-      showOversea: true,
-      mapStyle: 'amap://styles/dark',
-    }),
+  map: { type: 'globe', center: [122, 8], zoom: 1.6 },
 });
 
 await map.addLayer({
   id: 'heatmap-basic',
   type: 'heatmap',
+  // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
   data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
   weight: { field: 'magnitude', scale: { type: 'linear', domain: [2.5, 7.4], range: [0.2, 1], clamp: true } },
   radiusPixels: 30,

@@ -1,0 +1,19 @@
+[
+  { "id": "s_zhanguo_a", "zh": "战国", "en": "Warring States", "year": -403 },
+  { "id": "s_qin", "zh": "秦", "en": "Qin", "year": -214 },
+  { "id": "s_xihan_b", "zh": "西汉", "en": "Western Han", "year": -100 },
+  { "id": "s_donghan", "zh": "东汉", "en": "Eastern Han", "year": 100 },
+  { "id": "s_sanguo", "zh": "三国", "en": "Three Kingdoms", "year": 250 },
+  { "id": "s_xijin_a", "zh": "西晋", "en": "Western Jin", "year": 300 },
+  { "id": "s_dongjin_c", "zh": "东晋", "en": "Eastern Jin", "year": 383 },
+  { "id": "s_nanbei_b", "zh": "南北朝", "en": "Northern and Southern", "year": 500 },
+  { "id": "s_sui", "zh": "隋", "en": "Sui", "year": 605 },
+  { "id": "s_tang_a5", "zh": "唐", "en": "Tang", "year": 741 },
+  { "id": "s_wudai_d", "zh": "五代十国", "en": "Five Dynasties", "year": 950 },
+  { "id": "s_beisong_b1", "zh": "北宋", "en": "Northern Song", "year": 1100 },
+  { "id": "s_nansong_a", "zh": "南宋", "en": "Southern Song", "year": 1200 },
+  { "id": "s_yuan", "zh": "元", "en": "Yuan", "year": 1300 },
+  { "id": "s_ming_b0", "zh": "明", "en": "Ming", "year": 1450 },
+  { "id": "s_qing_e", "zh": "清", "en": "Qing", "year": 1800 },
+  { "id": "s_roc", "zh": "民国", "en": "Republic of China", "year": 1936 }
+]

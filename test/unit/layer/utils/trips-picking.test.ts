@@ -39,6 +39,33 @@ describe('hitsTripTrail', () => {
     expect(hitsTripTrail([[209, 0], [211, 0]], times, viewport.project([30, 0]), viewport, 2, 5, 10, 3)).toBe(false);
   });
 
+  it('clips a pitched Mercator segment before projecting a point behind the camera', () => {
+    const viewport = new WebMercatorViewport({
+      longitude: 0, latitude: 0, zoom: 14, pitch: 55, bearing: 0,
+    }, 1000, 800);
+    const points: Point[] = [viewport.unproject([500, 650]), [0, -1]];
+    expect(hitsTripTrail(points, times, [500, 400], viewport, 2, 9.9, 10, 10)).toBe(false);
+    expect(hitsTripTrail(points, times, [500, 750], viewport, 2, 9.9, 10, 10)).toBe(true);
+  });
+
+  it('clips a pitched Mercator segment whose start is behind the camera', () => {
+    const viewport = new WebMercatorViewport({
+      longitude: 0, latitude: 0, zoom: 14, pitch: 55, bearing: 0,
+    }, 1000, 800);
+    const front = viewport.unproject([500, 650]);
+    const points: Point[] = [[0, -1], front];
+    expect(hitsTripTrail(points, times, [500, 750], viewport, 2, 10, 10, 10)).toBe(true);
+    expect(hitsTripTrail(points, times, [500, 400], viewport, 2, 10, 10, 10)).toBe(false);
+  });
+
+  it('ignores a pitched Mercator segment entirely behind the camera', () => {
+    const viewport = new WebMercatorViewport({
+      longitude: 0, latitude: 0, zoom: 14, pitch: 55, bearing: 0,
+    }, 1000, 800);
+    const points: Point[] = [[0, -1], [0, -2]];
+    expect(hitsTripTrail(points, times, [500, 750], viewport, 2, 10, 10, 10)).toBe(false);
+  });
+
   it('rejects a segment projected onto the back of the globe', () => {
     const viewport = new GlobeViewport({ longitude: 0, latitude: 0, zoom: 0, pitch: 0, bearing: 0 }, 512, 512, 1);
     const points: Point[] = [[155, 0], [175, 0]];

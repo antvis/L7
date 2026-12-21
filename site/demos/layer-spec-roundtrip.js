@@ -1,15 +1,17 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new window.AMap.Map(container, {
+    new MapLibreMap({
+      container,
       center: [14, 48],
-      zoom: 4.05,
-      viewMode: '2D',
-      zooms: [3, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/dark',
+      zoom: 3.05,
+      renderWorldCopies: false,
+      minZoom: 2,
+      maxPitch: 0,
+      style: 'https://tiles.openfreemap.org/styles/dark',
     }),
 });
 
@@ -31,4 +33,5 @@ const config = {
 };
 const restored = JSON.parse(JSON.stringify(config));
 
+// OurAirports point data with airport names, codes, and categories.
 await map.addLayer({ ...restored, data: 'https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr' });

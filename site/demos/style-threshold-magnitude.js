@@ -1,21 +1,24 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new window.AMap.Map(container, {
+    new MapLibreMap({
+      container,
       center: [-122, 39],
-      zoom: 5.1,
-      viewMode: '2D',
-      zooms: [4, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/dark',
+      zoom: 4.1,
+      renderWorldCopies: false,
+      minZoom: 3,
+      maxPitch: 0,
+      style: 'https://tiles.openfreemap.org/styles/dark',
     }),
 });
 
 await map.addLayer({
   id: 'point',
   type: 'point',
+  // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
   data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
   radius: 5,
   fill: {

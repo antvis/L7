@@ -1,15 +1,17 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new window.AMap.Map(container, {
+    new MapLibreMap({
+      container,
       center: [-39, 17],
-      zoom: 2,
-      viewMode: '2D',
-      zooms: [2.2, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/normal',
+      zoom: 0.8,
+      renderWorldCopies: false,
+      minZoom: 1.2,
+      maxPitch: 0,
+      style: 'https://tiles.openfreemap.org/styles/liberty',
     }),
 });
 
@@ -17,6 +19,7 @@ await map.addLayer({
   id: 'polygon',
   type: 'polygon',
   opacity: 0.76,
+  // Natural Earth country boundaries and selected attributes.
   data: 'https://mdn.alipayobjects.com/afts/file/y0GdSrsXC9sAAAAAUAAAAAgAetugAQFr',
   fill: {
     field: 'continent',

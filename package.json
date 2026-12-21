@@ -1,6 +1,6 @@
 {
   "name": "@antv/l7",
-  "version": "3.0.0-alpha.3",
+  "version": "3.0.0-alpha.4",
   "description": "A Large-scale WebGL/WebGPU-powered Geospatial Data Visualization Engine.",
   "type": "module",
   "sideEffects": [
@@ -46,6 +46,26 @@
       "require": {
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
+      }
+    },
+    "./analysis": {
+      "import": {
+        "types": "./dist/analysis/index.d.ts",
+        "default": "./dist/analysis/index.js"
+      },
+      "require": {
+        "types": "./dist/analysis/index.d.cts",
+        "default": "./dist/analysis/index.cjs"
+      }
+    },
+    "./webmcp": {
+      "import": {
+        "types": "./dist/webmcp/index.d.ts",
+        "default": "./dist/webmcp/index.js"
+      },
+      "require": {
+        "types": "./dist/webmcp/index.d.cts",
+        "default": "./dist/webmcp/index.cjs"
       }
     },
     "./loaders/point-cloud": {
@@ -94,7 +114,16 @@
     },
     {
       "path": "dist/l7.min.js",
-      "limit": "300 Kb",
+      "limit": "310 Kb",
+      "gzip": true
+    },
+    {
+      "path": "dist/l7-analysis.min.js",
+      "limit": "420 Kb"
+    },
+    {
+      "path": "dist/l7-analysis.min.js",
+      "limit": "110 Kb",
       "gzip": true
     }
   ],
@@ -105,9 +134,21 @@
     "@mapbox/vector-tile": "^3.0.0",
     "@math.gl/core": "^5.0.5",
     "@math.gl/geospatial": "^5.0.5",
+    "@turf/area": "^7.5.1",
+    "@turf/boolean-intersects": "^7.5.1",
+    "@turf/boolean-point-in-polygon": "^7.5.1",
+    "@turf/boolean-within": "^7.5.1",
+    "@turf/buffer": "^7.5.1",
+    "@turf/clusters-dbscan": "^7.5.1",
+    "@turf/distance": "^7.5.1",
+    "@turf/isolines": "^7.5.1",
+    "@turf/length": "^7.5.1",
+    "@turf/line-split": "^7.5.1",
+    "@types/geojson": "^7946.0.16",
     "apache-arrow": "^21.2.0",
     "earcut": "^3.2.4",
     "pbf": "^5.2.1",
+    "polyclip-ts": "^0.16.8",
     "supercluster": "^9.1.0"
   },
   "peerDependencies": {

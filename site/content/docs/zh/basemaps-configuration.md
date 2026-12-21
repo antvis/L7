@@ -49,7 +49,7 @@ import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: { type: 'cartesian', maxBounds: [[0, 0], [600, 400]], metersPerUnit: 0.02 },
+  map: { type: 'cartesian', metersPerUnit: 0.02 },
 });
 
 await map.ready;
@@ -96,13 +96,14 @@ const map = new Map({ container: 'map', map: { type: 'globe', center: [120.15, 3
 await map.ready;
 ```
 
-初始视图没有影像，可添加[栅格瓦片图层](/documentation/layers/configuration/#raster-tile)来显示地表。
+初始视图没有影像，可添加[栅格瓦片图层](/documentation/layers/configuration/#raster-tile)来显示地表。球面不限于地球：用[位图图层](/documentation/layers/configuration/#bitmap)铺一张全月球影像即可渲染月球，参见[月球示例](/examples/scene-moon/)。globe 视图支持 `lighting` 配置：传入太阳直射点经纬度即可渲染昼夜明暗与晨昏线，运行时可用 `map.setLighting()` 更新。
 
 **配置**
 
 | 配置 | 类型 | 默认值 | 用法和说明 |
 | --- | --- | --- | --- |
 | `type` | `'globe'` | - | 必填，选择球面视图。 |
+| `lighting` | `GlobeLightingOptions` | - | 球面光照，见[地球光照](#地球光照)。 |
 | `center` | `[number, number]` | `[0, 0]` | 初始 `[经度, 纬度]`，单位为度。 |
 | `zoom` | `number` | `0` | 初始球面缩放级别。 |
 | `bearing`、`pitch` | `number` | `0` | 初始方位角和倾角，单位为度。 |
@@ -131,6 +132,25 @@ const map = new Map({
 `thickness` 是光环宽度占屏幕上地球半径的比例，默认 0.04。`opacity` 是边缘透明度，默认 0.65。颜色默认 `#76b8ff`。光环随 Globe 向墨卡托投影过渡淡出。
 
 如需在布局中调整内置 `globe` 的屏幕位置，用 `map: { type: 'globe', globeOffset: [120, 0] }` 设置初始偏移，或用 `map.setCamera({ globeOffset: [0, 0] })` 回到画布中心。偏移以 CSS 像素计，向右、向下为正。
+
+### 地球光照
+
+内置 `globe` 支持按太阳直射点渲染昼夜明暗与晨昏线。在 `map` 配置中传入 `lighting`，或运行时用 [`map.setLighting`](/documentation/map/#setlighting) 更新：
+
+```javascript
+const map = new Map({
+  container: 'map',
+  map: { type: 'globe', lighting: { sun: [90, 0] } },
+});
+```
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `sun` | `[number, number]` | - | 必填，太阳直射点 `[经度, 纬度]`，单位为度。 |
+| `ambient` | `number` | `0.06` | 夜半球最低亮度，范围 0 到 1。 |
+| `softness` | `number` | `0.12` | 晨昏线过渡宽度，最小 0.01，越大晨昏线越柔和。 |
+
+用 `map.setLighting(null)` 关闭光照。光照只在内置 `globe` 视图渲染，其他视图忽略该配置。参见[月球示例](/examples/scene-moon/)。
 
 ## 桌面和移动端手势
 
@@ -267,14 +287,20 @@ await map.ready;
 
 **最简案例**
 
-先用自己的浏览器 Key 加载高德地图 JS API，使 `window.AMap` 可用。
+使用官方的 [`@amap/amap-jsapi-loader`](https://www.npmjs.com/package/@amap/amap-jsapi-loader) 包加载高德地图 JS API。
 
 ```javascript
 import { Map } from '@antv/l7';
+import AMapLoader from '@amap/amap-jsapi-loader';
+
+// 2021-12-02 之后申请的 Key 还需配置安全密钥，见高德官方文档。
+window._AMapSecurityConfig = { securityJsCode: '你的安全密钥' };
+
+const AMap = await AMapLoader.load({ key: '你的Key', version: '2.0' });
 
 const map = new Map({
   container: 'map',
-  map: (container) => new window.AMap.Map(container, {
+  map: (container) => new AMap.Map(container, {
     center: [120.148, 30.249], zoom: 12, viewMode: '3D',
   }),
 });
@@ -291,7 +317,7 @@ await map.ready;
 | `zoom` | `number` | - | SDK 的初始缩放级别。L7 缩放级别比 SDK 小 `1`。 |
 | `viewMode` | `'2D' \| '3D'` | - | 需要倾斜视角时使用 `3D`。 |
 
-SDK 按需加载时，在 `async` 工厂内等待 SDK，再返回地图实例。参见[高德地图示例](/examples/amap-basic/)。
+SDK 已通过其他方式加载时，直接使用 `window.AMap` 也可以。参见[高德地图示例](/examples/amap-basic/)。
 
 ## 百度地图
 
@@ -299,13 +325,16 @@ SDK 按需加载时，在 `async` 工厂内等待 SDK，再返回地图实例。
 
 **最简案例**
 
-先用自己的浏览器 Key 加载百度地图 WebGL SDK。
+使用官方的 [`@baidumap/jsapi-loader`](https://www.npmjs.com/package/@baidumap/jsapi-loader) 包加载百度地图 WebGL SDK。
 
 ```javascript
 import { Map } from '@antv/l7';
+import BMapLoader from '@baidumap/jsapi-loader';
+
+const BMapGL = await BMapLoader.load({ ak: '你的AK', version: 'gl' });
 
 const map = new Map({ container: 'map', map: (container) => {
-  const { Map: BaiduMap, Point } = window.BMapGL;
+  const { Map: BaiduMap, Point } = BMapGL;
   const basemap = new BaiduMap(container);
   basemap.centerAndZoom(new Point(116.397, 39.918), 12);
   return basemap;
@@ -322,7 +351,7 @@ await map.ready;
 | `center` | `BMapGL.Point` | - | 使用 `new BMapGL.Point(lng, lat)` 作为 `centerAndZoom` 的第一个参数。叠加数据使用 BD-09。 |
 | `zoom` | `number` | - | `centerAndZoom` 的第二个参数。L7 缩放级别比 SDK 小 `1.75`。 |
 
-[百度地图示例](/examples/baidu-basic/)。
+[百度地图示例](/examples/baidu-basic/)。SDK 已通过其他方式加载时，直接使用 `window.BMapGL` 也可以。
 
 ## 腾讯地图
 
@@ -359,12 +388,16 @@ await map.ready;
 
 **最简案例**
 
-先用自己的浏览器 Key 加载 Maps JavaScript API。
+使用官方的 [`@googlemaps/js-api-loader`](https://www.npmjs.com/package/@googlemaps/js-api-loader) 包加载 Maps JavaScript API。
 
 ```javascript
 import { Map } from '@antv/l7';
+import { setOptions, importLibrary } from '@googlemaps/js-api-loader';
 
-const map = new Map({ container: 'map', map: (container) => new window.google.maps.Map(container, {
+setOptions({ key: '你的Google Maps Key' });
+const { Map: GoogleMap } = await importLibrary('maps');
+
+const map = new Map({ container: 'map', map: (container) => new GoogleMap(container, {
   center: { lat: 37.8199, lng: -122.4783 },
   zoom: 14,
   mapTypeId: 'satellite',
@@ -382,4 +415,4 @@ await map.ready;
 | `zoom` | `number` | - | SDK 的初始缩放级别。L7 缩放级别比 SDK 小 `1`。 |
 | `mapTypeId` | `string` | SDK 默认 | 可选的 SDK 底图类型，示例使用 `satellite`。 |
 
-方位角和倾角支持取决于 SDK 渲染模式。参见 [Google 地图示例](/examples/google-maps-basic/)。
+方位角和倾角支持取决于 SDK 渲染模式。参见 [Google 地图示例](/examples/google-maps-basic/)。API 已通过其他方式加载时，直接使用 `window.google.maps` 也可以。

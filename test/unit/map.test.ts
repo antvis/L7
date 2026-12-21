@@ -1,7 +1,7 @@
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { afterEach, beforeEach, describe, expect, it, test, vi } from 'vitest';
 import type { CameraProvider, StandaloneBasemap } from '../../src/basemap';
-import { WebGLRenderer } from '../../src/engine';
+import { WebGLRenderer, GlobeSurface } from '../../src/engine';
 import { LineLayer } from '../../src/layer/line';
 import type { FeatureCollection } from '../../src/source';
 import { Map as L7Map, type MapOptions } from '../../src/map';
@@ -128,6 +128,17 @@ describe('Map API', () => {
     map.destroy();
     expect(canvas.remove).toHaveBeenCalledOnce();
     expect(map.unproject([200, 150])).toBeNull();
+  });
+
+  it('容器有边框时按画布位置拾取要素', async () => {
+    const map = createMap();
+    const onClick = vi.fn();
+    await map.addLayer({ id: 'roads', type: 'line', data: roads, pickable: true, onClick });
+
+    // 容器左边框 12px、上边框 10px，画布中心仍在视口 (220, 160)。
+    vi.spyOn(container, 'getBoundingClientRect').mockReturnValue({ left: 8, top: 0, width: 412, height: 310 });
+    dispatchMouse('click', [212, 160]);
+    expect(onClick).toHaveBeenCalledWith(expect.objectContaining({ featureId: 'main-road', x: 400, y: 300 }));
   });
 
   it('使用物理像素拾取，隐藏悬停要素时发送一次离开事件', async () => {
@@ -596,6 +607,24 @@ describe('Map API', () => {
     expect(map.getProjection()).toBe('mercator');
   });
 
+  it('球面光照配置初始化读取，setLighting 更新并转发到球面渲染器', async () => {
+    const initial = { sun: [90, 0], ambient: 0.06, softness: 0.12 } as const;
+    const map = createMap({ type: 'globe', center: [0, 0], lighting: initial });
+    await map.ready;
+    expect(map.getLighting()).toEqual(initial);
+    map.setZoom(0);
+
+    const forward = vi.spyOn(GlobeSurface.prototype, 'setLighting');
+    const updated = { sun: [-90, 45] };
+    map.setLighting(updated);
+    expect(map.getLighting()).toBe(updated);
+    expect(forward).toHaveBeenCalledWith(updated);
+
+    map.setLighting(null);
+    expect(map.getLighting()).toBeNull();
+    expect(forward).toHaveBeenLastCalledWith(null);
+  });
+
   it('flies a ready map through a blended viewport to its target projection', async () => {
     const map = createMap();
     expect(() => map.flyTo({ zoom: 6 })).toThrow('flyTo requires a ready built-in geographic view');
@@ -679,6 +708,36 @@ describe('Map API', () => {
     map.fitBounds([[110, 15], [130, 25]], { padding: 20 });
     expect(map.getCenter()[0]).toBeCloseTo(120);
     expect(provider.setCameraState).toHaveBeenCalledTimes(4);
+  });
+
+  it('fitBounds 带 duration 时平滑飞行到与瞬时适配相同的目标相机', async () => {
+    const map = createMap();
+    await map.ready;
+    // 先用瞬时适配记录目标相机
+    map.fitBounds([[110, 15], [130, 25]], { padding: 20 });
+    const target = { center: map.getCenter(), zoom: map.getZoom() };
+    // 移到别处，再带动画飞回
+    map.setCenter([30, 0]);
+    map.setZoom(6);
+    map.setBearing(30);
+
+    const frames = vi.fn<typeof requestAnimationFrame>().mockReturnValue(1);
+    vi.stubGlobal('requestAnimationFrame', frames);
+    const now = vi.spyOn(performance, 'now').mockReturnValue(100);
+    try {
+      const flight = map.fitBounds([[110, 15], [130, 25]], { padding: 20, duration: 64 });
+      expect(flight).toBeInstanceOf(Promise);
+      frames.mock.lastCall![0](132);
+      // 中途：相机在飞行中，尚未到达
+      expect(map.getZoom()).not.toBe(target.zoom);
+      frames.mock.lastCall![0](164);
+      await expect(flight).resolves.toBe(true);
+      expect(map.getCenter()).toEqual(target.center);
+      expect(map.getZoom()).toBe(target.zoom);
+      expect(map.getBearing()).toBe(0);
+    } finally {
+      now.mockRestore();
+    }
   });
 
   it('缩放越过图层范围时清除悬停，鼠标离开后重新进入可拾取', async () => {

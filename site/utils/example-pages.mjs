@@ -68,11 +68,13 @@ function gallery(locale) {
 
 function dataDownloads(locale, data) {
   const t = exampleCopy[locale];
+  const files = (data.files ?? []).map((file) => typeof file === 'string' ? [file, file] : file);
   return `<details class="example-data">
-    <summary>${data.files?.length ? t.data : t.sources}</summary>
+    <summary>${files.length ? t.data : t.sources}</summary>
     <ul>${data.sources.map(([name, url]) => `<li><a href="${escapeHtml(url)}">${escapeHtml(name)}</a></li>`).join('')}</ul>
-    ${data.files?.length ? `<p>${t.dataHelp}</p>
-    <ul>${data.files.map((path) => `<li><a href="${escapeHtml(path)}" download><code>${escapeHtml(path)}</code></a></li>`).join('')}</ul>` : ''}
+    ${data.note?.[locale] ? `<p>${escapeHtml(data.note[locale])}</p>` : ''}
+    ${files.some(([, url]) => url.startsWith('/') && !url.startsWith('//')) ? `<p>${t.dataHelp}</p>` : ''}
+    ${files.length ? `<ul>${files.map(([name, url]) => `<li><a href="${escapeHtml(url)}" download><code>${escapeHtml(name)}</code></a></li>`).join('')}</ul>` : ''}
   </details>`;
 }
 

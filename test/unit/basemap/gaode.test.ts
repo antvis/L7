@@ -3,6 +3,7 @@ import { GaodeCameraProvider, type GaodeInstance } from '../../../src/basemap/ga
 import { resolveBasemap } from '../../../src/basemap/factory';
 import type { CameraState } from '../../../src/engine/camera';
 import { WebMercatorViewport } from '../../../src/engine';
+import { projectionUniforms } from '../../../src/layer/utils/shader';
 
 /** 可触发事件的高德形状假实例 */
 class FakeAMap implements GaodeInstance {
@@ -120,6 +121,27 @@ describe('GaodeCameraProvider', () => {
     const expected = new WebMercatorViewport(provider.getCameraState(), 800, 600, 2);
 
     expect(viewport.viewProjectionMatrix).toEqual(expected.viewProjectionMatrix);
+  });
+
+  it('preserves subpixel camera movement at AMap zoom 20 after float32 upload', () => {
+    const fake = new FakeAMap();
+    fake.state = { lng: 121.4737, lat: 31.2304, zoom: 20, rotation: 0, pitch: 0 };
+    const provider = new GaodeCameraProvider(fake);
+    const point = Math.fround(121.47376);
+    const screenX = () => {
+      const viewport = provider.createViewport(1152, 864, 1);
+      const uniforms = projectionUniforms(viewport);
+      expect(uniforms.u_mercator_relative).toBe(true);
+      const matrix = new Float32Array(uniforms.u_mercator_relative_matrix as number[]);
+      const [origin] = uniforms.u_mercator_origin as number[];
+      const relativeX = Math.fround((point - origin) * (512 / 360));
+      const clipX = Math.fround(Math.fround(matrix[0] * relativeX) + matrix[12]);
+      return (clipX / matrix[15] + 1) * viewport.width / 2;
+    };
+    const before = screenX();
+    const move = 0.0000008;
+    fake.state.lng += move;
+    expect(before - screenX()).toBeCloseTo(move * 512 * 2 ** 19 / 360, 4);
   });
 
   it('屏幕坐标跨日期变更线时保留连续经度', () => {

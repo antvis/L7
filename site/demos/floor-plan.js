@@ -1,5 +1,6 @@
 import { Map } from '@antv/l7';
 
+// Exhibition floor plan in local meter coordinates with exhibit names.
 const floor = await fetch('https://mdn.alipayobjects.com/afts/file/Ww_LRqERahoAAAAAQGAAAAgAetugAQFr').then((response) => response.json());
 
 const container = document.getElementById('map');
@@ -9,7 +10,6 @@ const map = new Map({
   map: {
     type: 'cartesian',
     metersPerUnit: 1,
-    maxBounds: [[-122, -73], [122, 73]],
   },
 });
 await map.ready;

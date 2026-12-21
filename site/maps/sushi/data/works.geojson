@@ -1,0 +1,566 @@
+{
+  "type": "FeatureCollection",
+  "name": "苏轼作品编年地图资料",
+  "author": "苏轼",
+  "sources": {
+    "chronology": { "title": "平顶山学院伏牛山文化圈研究中心：《苏轼年谱简编》", "url": "https://fns.pdsu.edu.cn/info/1062/1655.htm" },
+    "ci-collection": { "title": "平顶山学院伏牛山文化圈研究中心：《苏轼词集》", "url": "https://fns.pdsu.edu.cn/info/1062/1658.htm" },
+    "dongpo-collection": { "title": "《东坡全集》原文索引", "url": "https://zh.wikisource.org/zh-hans/東坡全集" },
+    "zhengzhou-poem": { "title": "识典古籍《苏轼诗集》：郑州西门赠别诗", "url": "https://www.shidianguji.com/book/SBCK204/chapter/SBCK204_885" },
+    "hengqu-poem": { "title": "搜韵：《太白山下早行，至横渠镇，书崇寿院壁》原文、系年及地点", "url": "https://sou-yun.cn/Query.aspx?id=134275&type=poem1" },
+    "wanghu": { "title": "上海师范大学转载李贵：《唐音》之外又创《宋调》，宋诗体现出哪五大魅力？", "url": "https://www.shnu.edu.cn/_t12/3a/bc/c26244a801468/page.psp" },
+    "west-lake": { "title": "香港教育局：《饮湖上初晴后雨》选读", "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/resources/primary/lang/jilei_shi_pdf/jilei_shi_078.pdf" },
+    "mizhou": { "title": "山东宣传网：《苏轼与密州的时空回响》", "url": "https://www.sdxc.gov.cn/whql/whcc/202610/t20261010_18190229.htm" },
+    "mizhou-hunt": { "title": "《诗行记》：《江城子·密州出猎》编年及文献说明", "url": "https://shixingji.com/poets/su-shi/works/" },
+    "xuzhou-shitan": { "title": "《诗行记》：《浣溪沙·簌簌衣巾落枣花》及石潭谢雨组词小序说明", "url": "https://shixingji.com/poets/su-shi/works/huanxisha-zaohua/" },
+    "yellow-tower": { "title": "《东坡全集》卷十：《九日黄楼作》", "url": "https://www.shidianguji.com/book/HY0641/chapter/1kij2r42x6z3a" },
+    "huzhou-memorial": { "title": "《东坡全集》：《湖州谢上表》原文", "url": "https://zh.wikisource.org/zh-hans/湖州謝上表" },
+    "censorate-prison-poems": { "title": "《东坡全集》：《狱中寄子由二首》原文及小序", "url": "https://zh.wikisource.org/zh-hans/獄中寄子由二首" },
+    "censorate-release-poems": { "title": "《东坡全集》：《出狱次前韵二首》原文及别题", "url": "https://zh.wikisource.org/zh-hans/出獄次前韻二首" },
+    "censorate-case": { "title": "朱刚：《“乌台诗案”的审与判——从审刑院本〈乌台诗案〉说起》", "url": "https://ccj.pku.edu.cn/article/info?id=330720437" },
+    "censorate-case-dates": { "title": "朱刚：《“乌台诗案”的审与判》论文节选：湖州被逮与汴京入狱时间", "url": "https://www.rdfybk.com/qw/DownPdf?id=690395#page=1" },
+    "censorate-case-memorial": { "title": "《东华汉学》第40期：以《湖州谢上表》为引子的弹劾经过", "url": "https://rc019.ndhu.edu.tw/var/file/56/1056/img/2548/906306715.pdf#page=12" },
+    "huangzhou-arrival": { "title": "搜韵：《初到黄州》原文及系年", "url": "https://www.sou-yun.cn/Query.aspx?id=135204&type=poem" },
+    "shahu": { "title": "香港教育局：《苏轼作品选》第 20 页，《定风波》原文及题解", "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/chinese-culture/2025/2526_Classic_sayings_Brief_ul.pdf#page=20" },
+    "xishui": { "title": "古文岛：《浣溪沙·游蕲水清泉寺》原文及编年说明", "url": "https://www.gushiwen.cn/shiwenv.aspx?id=a9a16104dd1b" },
+    "xishui-edb": { "title": "香港教育局：《苏轼作品选》第 21 页，《浣溪沙》原文及题解", "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/chinese-culture/2025/2526_Classic_sayings_Brief_ul.pdf#page=21" },
+    "cold-food": { "title": "台北故宫博物院藏：《北宋苏东坡书黄州寒食诗》", "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/14714?dep=P" },
+    "huangzhou-red-cliff": { "title": "香港教育局：《苏轼的人生路》第 4 页，《念奴娇·赤壁怀古》系年异说", "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/resources/secondary-edu/lang/CDI020191559_notes.pdf#page=4" },
+    "red-cliff-text": { "title": "香港教育局：《苏轼作品选》第 22 页，《念奴娇·赤壁怀古》原文及题解", "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/chinese-culture/2025/2526_Classic_sayings_Brief_ul.pdf#page=22" },
+    "lushan": { "title": "《华南师范大学学报（社会科学版）》2025 年第 1 期：苏轼 1084 年庐山之游考证", "url": "https://journal-s.scnu.edu.cn/cn/article/pdf/preview/0eb070a9-b1ba-4a41-8383-702739d75511.pdf#page=1" },
+    "dengzhou": { "title": "《蓬莱县志》诗词篇：《登州海市并序》", "url": "https://shandong-chorography.org/database/c6a/section/1/article/707/" },
+    "bianjing-yingzhou-poem": { "title": "搜韵：《次韵黄鲁直寄题郭明父府推颍州西斋二首》其一，系年及写作地", "url": "https://www.sou-yun.cn/Query.aspx?id=135775&type=poem1" },
+    "yingzhou-snow-poem": { "title": "搜韵：《聚星堂雪，并引》原文、系年及地点", "url": "https://sou-yun.cn/Query.aspx?id=135963&type=poem1" },
+    "yingzhou-research": { "title": "许欣宇：《论苏轼“颍州诗”的创作及地方书写》，《金陵科技学院学报（社会科学版）》", "url": "https://xbbjb.jit.edu.cn/sk202103009.pdf#page=1" },
+    "huizhou": { "title": "同济大学关心下一代网：《苏轼诗歌的文化内涵与艺术趣味》", "url": "https://ggw.tongji.edu.cn/index.php?classid=1466&mod=news&newsid=20008&t=show" },
+    "huizhou-arrival-edition": { "title": "《苏诗补注》四库本卷三十八：《十月二日初到惠州》及到州日异文", "url": "https://zh.wikisource.org/zh-hans/蘇詩補註_(四庫全書本)/卷38" },
+    "chaoyun-poem": { "title": "《苏诗补注》四库本卷四十：《悼朝云》及诗前小序", "url": "https://zh.wikisource.org/zh-hans/蘇詩補註_(四庫全書本)/卷40" },
+    "danzhou-farming": { "title": "《海南日报》陈晨：《千秋功过“和陶诗”》", "url": "https://news.hndaily.cn/html/2025-02/08/content_58474_18241782.htm" },
+    "farming-text": { "title": "《苏东坡诗集注》卷三十一：《和劝农六首》", "url": "https://www.shidianguji.com/book/NGJ892411999032760164377/chapter/1lqtuq1h65aui" },
+    "danzhou-spring": { "title": "新华网未来讲堂：《减字木兰花·己卯儋耳春词》", "url": "https://app.xinhuanet.com/news/article.html?articleId=75f3d6f2-f8ec-4361-b6b2-bfc573716da2" },
+    "poems-vol1": { "title": "《苏诗补注》四库本卷一：郑州赠别诗", "url": "https://zh.wikisource.org/zh-hans/蘇詩補註_(四庫全書本)/卷01" },
+    "jinshan-temple-text": { "title": "《东坡全集》：《游金山寺》原文", "url": "https://zh.wikisource.org/zh-hans/遊金山寺_(蘇軾)" },
+    "wanghu-text": { "title": "浙江省文化广电和旅游厅：《六月二十七日望湖楼醉书》原文", "url": "https://ct.zj.gov.cn/art/2018/2/3/art_1653785_33939326.html" },
+    "mizhou-dream-text": { "title": "《东坡全集》：《江城子·乙卯正月二十日夜记梦》原文", "url": "https://zh.wikisource.org/zh-hans/江城子_(十年生死兩茫茫)" },
+    "mizhou-hunt-text": { "title": "香港教育局：《苏轼作品选》第 17 页，《江城子·密州出猎》原文", "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/chinese-culture/2025/2526_Classic_sayings_Brief_ul.pdf#page=17" },
+    "mid-autumn-text": { "title": "《白香词谱笺》：《水调歌头》原文及小序", "url": "https://zh.wikisource.org/zh-hans/水調歌頭_(蘇軾)" },
+    "xuzhou-shitan-text": { "title": "《东坡全集》：《浣溪沙·徐门石潭谢雨道上作五首》", "url": "https://zh.wikisource.org/zh-hans/浣溪沙_(徐門石潭謝雨道上作五首)" },
+    "yellow-tower-text": { "title": "《苏诗补注》四库本卷十七：《九日黄楼作》", "url": "https://zh.wikisource.org/zh-hans/蘇詩補註_(四庫全書本)/卷17" },
+    "yingzhou-study-text": { "title": "《苏诗补注》四库本卷三十一：颍州西斋二首", "url": "https://zh.wikisource.org/zh-hans/蘇詩補註_(四庫全書本)/卷31" },
+    "lushan-text": { "title": "香港教育局：《题西林壁》原文", "url": "https://cd1.edb.hkedcity.net/cd/chi/jilei_2010/pdf_k1/pri_031.pdf" },
+    "liu-jingwen-text": { "title": "《东坡全集》：《赠刘景文》原文", "url": "https://zh.wikisource.org/zh-hans/贈劉景文" },
+    "lychees-text": { "title": "《东坡全集》：《四月十一日初食荔支》原文", "url": "https://zh.wikisource.org/zh-hans/四月十一日初食荔支" },
+    "crossing-text": { "title": "《东坡全集》：《六月二十日夜渡海》原文", "url": "https://zh.wikisource.org/zh-hans/六月二十日夜渡海" },
+    "portrait-text": { "title": "《东坡全集》：《自题金山画像》原文", "url": "https://zh.wikisource.org/zh-hans/自題金山畫像" },
+    "crossing": { "title": "《诗行记》：《六月二十日夜渡海》及北归考证说明", "url": "https://shixingji.com/poets/su-shi/works/duhai/" },
+    "crossing-research": { "title": "四川文理学院中华传统文化学院：《苏轼是如何渡海的》", "url": "https://ctwh.sasu.edu.cn/info/1009/1935.htm" },
+    "jinshan-portrait": { "title": "《镇江日报》：《苏轼遇赦北还魂归江南》", "url": "https://www.jsw.com.cn/2017/1020/1419204.shtml" },
+    "geo-zhengzhou": { "title": "GeoNames：郑州城区", "url": "https://www.geonames.org/1784658/zhengzhou.html" },
+    "geo-hengqu": { "title": "Mapcarta：陕西眉县横渠镇（OpenStreetMap 节点 2999677474）", "url": "https://mapcarta.com/15962540" },
+    "geo-zhenjiang-huizhou": { "title": "GeoNames：中国城市列表（镇江与惠州）", "url": "https://www.geonames.org/search.html?country=CN&q=&startRow=100" },
+    "geo-hangzhou": { "title": "GeoNames：杭州城区", "url": "https://www.geonames.org/1808926" },
+    "geo-zhucheng": { "title": "GeoNames：诸城城区", "url": "https://www.geonames.org/1783988/zhucheng.html" },
+    "geo-xuzhou": { "title": "联合国地名专家组世界地名库：徐州", "url": "https://ungegn.un.org/dashboard/cities/details?id=2482" },
+    "geo-huzhou": { "title": "GeoNames：湖州城区（1806535）", "url": "https://www.geonames.org/1806535/huzhou.html" },
+    "geo-huanggang": { "title": "EGUsphere 预印本补充表 S2：黄冈城区参考坐标", "url": "https://egusphere.copernicus.org/preprints/2026/egusphere-2026-5488/egusphere-2026-5488-supplement.pdf#page=3" },
+    "geo-qingquan": { "title": "Wikidata：浠水县清泉镇（Q49279299）", "url": "https://www.wikidata.org/wiki/Q49279299" },
+    "geo-lushan": { "title": "Mapcarta：庐山山体（GeoNames 1801746）", "url": "https://mapcarta.com/Lushan" },
+    "geo-dengzhou": { "title": "Getty Thesaurus of Geographic Names：蓬莱（1070828）", "url": "https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=&nation=&place=&subjectid=1070828" },
+    "geo-kaifeng": { "title": "联合国地名专家组世界地名库：开封", "url": "https://ungegn.un.org/dashboard/cities/details?id=2163" },
+    "geo-fuyang": { "title": "联合国地名专家组世界地名库：阜阳", "url": "https://ungegn.un.org/dashboard/cities/details?id=2026" },
+    "geo-zhonghe": { "title": "GeoNames：海南儋州中和镇", "url": "https://www.geonames.org/advanced-search.html?q=Dan%2F&startRow=100" }
+  },
+  "features": [
+    {
+      "type": "Feature", "id": "1061-zhengzhou-farewell",
+      "geometry": { "type": "Point", "coordinates": [113.6486, 34.7578] },
+      "properties": {
+        "title": "辛丑十一月十九日既与子由别于郑州西门之外马上赋诗一篇寄之", "genre": "诗",
+        "excerpt": "不饮胡为醉兀兀，此心已逐归鞍发。",
+        "fullText": {
+          "paragraphs": ["不饮胡为醉兀兀，此心已逐归鞍发。\n归人犹自念庭闱，今我何以慰寂寞。\n登高回首坡陇隔，但见乌帽出复没。\n苦寒念尔衣裘薄，独骑瘦马踏残月。\n路人行歌居人乐，童仆怪我苦凄恻。\n亦知人生要有别，但恐岁月去飘忽。\n寒灯相对记畴昔，夜雨何时听萧瑟。\n君知此意不可忘，慎勿苦爱高官职。"],
+          "source": "poems-vol1"
+        },
+        "year": 1061, "lunarMonth": 11, "lunarDay": 19,
+        "historicalPlace": "郑州西门外", "modernPlace": "河南郑州城区", "locationPrecision": "city",
+        "sources": ["zhengzhou-poem", "chronology"], "coordinateSource": "geo-zhengzhou",
+        "note": "日期和地点见诗题。与《和子由渑池怀旧》是两篇作品，不能用这首的日期和地点替另一首落点。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1062-hengqu-chongshou-temple",
+      "geometry": { "type": "Point", "coordinates": [107.964, 34.1957] },
+      "properties": {
+        "title": "太白山下早行，至横渠镇，书崇寿院壁", "genre": "诗", "excerpt": "马上续残梦，不知朝日升。",
+        "fullText": {
+          "paragraphs": ["马上续残梦，不知朝日升。\n乱山横翠幛，落月淡孤灯。\n奔走烦邮吏，安闲愧老僧。\n再游应眷眷，聊亦记吾曾。"],
+          "source": "hengqu-poem"
+        },
+        "year": 1062, "lunarMonth": 3,
+        "historicalPlace": "凤翔府任内·横渠镇崇寿院", "modernPlace": "陕西宝鸡眉县横渠镇", "locationPrecision": "locality",
+        "sources": ["hengqu-poem", "dongpo-collection"], "coordinateSource": "geo-hengqu"
+      }
+    },
+    {
+      "type": "Feature", "id": "1071-jinshan-temple",
+      "geometry": { "type": "Point", "coordinates": [119.4551, 32.2109] },
+      "properties": {
+        "title": "游金山寺", "genre": "诗", "excerpt": "我家江水初发源，宦游直送江入海。",
+        "fullText": {
+          "paragraphs": ["我家江水初发源，宦游直送江入海。\n闻道潮头一丈高，天寒尚有沙痕在。\n中泠南畔石盘陀，古来出没随涛波。\n试登绝顶望乡国，江南江北青山多。\n羁愁畏晚寻归楫，山僧苦留看落日。\n微风万顷靴文细，断霞半空鱼尾赤。\n是时江月初生魄，二更月落天深黑。\n江心似有炬火明，飞焰照山栖鸟惊。\n怅然归卧心莫识，非鬼非人竟何物。\n江山如此不归山，江神见怪惊我顽。\n我谢江神岂得已，有田不归如江水。"],
+          "source": "jinshan-temple-text"
+        },
+        "year": 1071,
+        "historicalPlace": "润州金山寺", "modernPlace": "江苏镇江城区", "locationPrecision": "city",
+        "sources": ["chronology", "dongpo-collection"], "coordinateSource": "geo-zhenjiang-huizhou"
+      }
+    },
+    {
+      "type": "Feature", "id": "1072-wanghu-tower",
+      "geometry": { "type": "Point", "coordinates": [120.1614, 30.2937] },
+      "properties": {
+        "title": "六月二十七日望湖楼醉书五首·其一", "genre": "诗", "excerpt": "黑云翻墨未遮山，白雨跳珠乱入船。",
+        "fullText": {
+          "paragraphs": ["黑云翻墨未遮山，白雨跳珠乱入船。\n卷地风来忽吹散，望湖楼下水如天。"],
+          "source": "wanghu-text"
+        },
+        "year": 1072, "lunarMonth": 6, "lunarDay": 27,
+        "historicalPlace": "杭州望湖楼", "modernPlace": "浙江杭州城区", "locationPrecision": "city",
+        "sources": ["wanghu", "dongpo-collection"], "coordinateSource": "geo-hangzhou"
+      }
+    },
+    {
+      "type": "Feature", "id": "1073-west-lake",
+      "geometry": { "type": "Point", "coordinates": [120.1614, 30.2937] },
+      "properties": {
+        "title": "饮湖上初晴后雨二首·其二", "genre": "诗", "excerpt": "欲把西湖比西子，淡妆浓抹总相宜。",
+        "fullText": {
+          "paragraphs": ["水光潋滟晴方好，山色空蒙雨亦奇。\n欲把西湖比西子，淡妆浓抹总相宜。"],
+          "source": "west-lake"
+        },
+        "year": 1073,
+        "historicalPlace": "杭州西湖", "modernPlace": "浙江杭州城区", "locationPrecision": "city",
+        "sources": ["west-lake", "chronology"], "coordinateSource": "geo-hangzhou"
+      }
+    },
+    {
+      "type": "Feature", "id": "1075-mizhou-dream",
+      "geometry": { "type": "Point", "coordinates": [119.3975, 35.9947] },
+      "properties": {
+        "title": "江城子·乙卯正月二十日夜记梦", "genre": "词", "excerpt": "十年生死两茫茫，不思量，自难忘。",
+        "fullText": {
+          "paragraphs": [
+            "十年生死两茫茫。不思量，自难忘。千里孤坟，无处话凄凉。纵使相逢应不识，尘满面，鬓如霜。",
+            "夜来幽梦忽还乡。小轩窗，正梳妆。相顾无言，惟有泪千行。料得年年肠断处，明月夜，短松冈。"
+          ],
+          "source": "mizhou-dream-text"
+        },
+        "year": 1075, "lunarMonth": 1, "lunarDay": 20,
+        "historicalPlace": "密州", "modernPlace": "山东诸城城区", "locationPrecision": "city",
+        "sources": ["chronology", "ci-collection", "mizhou"], "coordinateSource": "geo-zhucheng",
+        "note": "写作时在密州，不以词中梦境或亡妻墓地落点。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1075-mizhou-hunt",
+      "geometry": { "type": "Point", "coordinates": [119.3975, 35.9947] },
+      "properties": {
+        "title": "江城子·密州出猎", "genre": "词", "excerpt": "会挽雕弓如满月，西北望，射天狼。",
+        "fullText": {
+          "paragraphs": [
+            "老夫聊发少年狂，左牵黄，右擎苍，锦帽貂裘，千骑卷平冈。为报倾城随太守，亲射虎，看孙郎。",
+            "酒酣胸胆尚开张，鬓微霜，又何妨！持节云中，何日遣冯唐？会挽雕弓如满月，西北望，射天狼。"
+          ],
+          "source": "mizhou-hunt-text"
+        },
+        "year": 1075, "dateNote": "通行编年系于当年冬季；没有采用具体日。",
+        "historicalPlace": "密州", "modernPlace": "山东诸城城区", "locationPrecision": "city",
+        "sources": ["mizhou-hunt", "ci-collection"], "coordinateSource": "geo-zhucheng"
+      }
+    },
+    {
+      "type": "Feature", "id": "1076-mizhou-mid-autumn",
+      "geometry": { "type": "Point", "coordinates": [119.3975, 35.9947] },
+      "properties": {
+        "title": "水调歌头·明月几时有", "genre": "词", "excerpt": "但愿人长久，千里共婵娟。",
+        "fullText": {
+          "preface": "丙辰中秋，欢饮达旦，大醉，作此篇，兼怀子由。",
+          "paragraphs": [
+            "明月几时有？把酒问青天。不知天上宫阙，今夕是何年？我欲乘风归去，又恐琼楼玉宇，高处不胜寒。起舞弄清影，何似在人间？",
+            "转朱阁，低绮户，照无眠。不应有恨，何事长向别时圆？人有悲欢离合，月有阴晴圆缺，此事古难全。但愿人长久，千里共婵娟。"
+          ],
+          "source": "mid-autumn-text"
+        },
+        "year": 1076, "lunarMonth": 8, "lunarDay": 15,
+        "historicalPlace": "密州", "modernPlace": "山东诸城城区", "locationPrecision": "city",
+        "sources": ["chronology", "ci-collection", "mizhou"], "coordinateSource": "geo-zhucheng"
+      }
+    },
+    {
+      "type": "Feature", "id": "1078-xuzhou-jujube-blossoms",
+      "geometry": { "type": "Point", "coordinates": [117.18, 34.27] },
+      "properties": {
+        "title": "浣溪沙·簌簌衣巾落枣花", "genre": "词", "excerpt": "簌簌衣巾落枣花，村南村北响缫车。",
+        "fullText": {
+          "preface": "徐门石潭谢雨道上作五首。潭在城东二十里，常与泗水增减清浊相应。",
+          "paragraphs": ["簌簌衣巾落枣花，村南村北响缫车，牛衣古柳卖黄瓜。", "酒困路长惟欲睡，日高人渴漫思茶，敲门试问野人家。"],
+          "source": "xuzhou-shitan-text"
+        },
+        "year": 1078,
+        "historicalPlace": "徐州石潭谢雨途中", "modernPlace": "江苏徐州城区", "locationPrecision": "city",
+        "sources": ["xuzhou-shitan", "ci-collection"], "coordinateSource": "geo-xuzhou",
+        "note": "组词小序给出石潭相对于徐州城的位置，不以城区参考点冒充石潭或当时的行路路线。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1078-xuzhou-yellow-tower",
+      "geometry": { "type": "Point", "coordinates": [117.18, 34.27] },
+      "properties": {
+        "title": "九日黄楼作", "genre": "诗", "excerpt": "去年重阳不可说，南城夜半千沤发。",
+        "fullText": {
+          "paragraphs": ["去年重阳不可说，南城夜半千沤发。\n水穿城下作雷鸣，泥满城头飞雨滑。\n黄花白酒无人问，日暮归来洗靴袜。\n岂知还复有今年，把盏对花容一呷。\n莫嫌酒薄红粉陋，终胜泥中事锹锸。\n黄楼新成壁未干，清河已落霜初杀。\n朝来白露如细雨，南山不见千寻刹。\n楼前便作海茫茫，楼下空闻橹鸦轧。\n薄寒中人老可畏，热酒浇肠气先压。\n烟消日出见渔村，远水鳞鳞山齾齾。\n诗人猛士杂龙虎，楚舞吴歌乱鹅鸭。\n一杯相属君勿辞，此境何殊泛清霅。"],
+          "source": "yellow-tower-text"
+        },
+        "year": 1078, "lunarMonth": 9, "lunarDay": 9,
+        "historicalPlace": "徐州黄楼", "modernPlace": "江苏徐州城区", "locationPrecision": "city",
+        "sources": ["chronology", "yellow-tower"], "coordinateSource": "geo-xuzhou"
+      }
+    },
+    {
+      "type": "Feature", "id": "1079-huzhou-memorial",
+      "geometry": { "type": "Point", "coordinates": [120.0933, 30.8703] },
+      "properties": {
+        "title": "湖州谢上表", "genre": "表", "excerpt": "知其愚不适时，难以追陪新进。",
+        "fullText": {
+          "paragraphs": [
+            "臣轼言：伏奉敕命，差知湖州军州事，已于今月二十日到任上讫者。风俗阜安，在东南号为无事；山水清远，本朝廷所以优贤。顾惟何人，亦与兹选。臣轼中谢。",
+            "伏念臣性资顽鄙，名迹堙微。议论阔疏，无术以自进；文学浅陋，于身而何荣。喜怒即发于中，休戚不择其地。易为众论之所攻，屡致朝廷于有意。繄天聪之至察，知臣愚之无他。始自江湖，擢于陇亩，付以民社，寄其安危。荷先帝之误恩，擢置三馆；蒙陛下之过听，付以两州。俯仰十年之闲，冒忝百为之首。非不欲弹冠结绶，有所建明；而才有限而志无穷，心欲前而力不逮。亦尝自知其如此，冀免于咎而已矣。岂谓朝廷尚复记录，猥以藩郡，付诸迂儒。考其山川形胜，揆其赋役多寡，盖不减于大邦，而无如于兹郡。",
+            "此盖伏遇皇帝陛下，天覆群生，海涵万族。用人不求其备，嘉善而矜不能。知其愚不适时，难以追陪新进；察其老不生事，或能牧养小民。而臣顽固无知，命分奇蹇，奉诏失职，其罪可量。安敢复以区区之心，屑屑之虑，自求卓异。顾惟民命之所系，岂独臣之身谋。庶几夙夜，思所以报。"
+          ],
+          "source": "huzhou-memorial"
+        },
+        "year": 1079, "dateNote": "到湖州任后，七月被逮之前；不定具体写作日。",
+        "historicalPlace": "湖州", "modernPlace": "浙江湖州城区", "locationPrecision": "city",
+        "sources": ["huzhou-memorial", "chronology", "censorate-case-memorial"], "coordinateSource": "geo-huzhou",
+        "note": "到任谢恩的表文；御史后来以其措辞为引，连同其他诗文弹劾。表中二十日指到任日，不等于写作或奏进日。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1079-bianjing-prison-1",
+      "geometry": { "type": "Point", "coordinates": [114.35, 34.8] },
+      "properties": {
+        "title": "狱中寄子由二首·其一", "genre": "诗", "excerpt": "是处青山可埋骨，他年夜雨独伤神。",
+        "fullText": {
+          "preface": "予以事系御史台狱，狱吏稍见侵，自度不能堪，死狱中，不得一别子由，故作二诗，授狱卒梁成，以遗子由。",
+          "paragraphs": ["圣主如天万物春，小臣愚暗自亡身。\n百年未满先偿债，十口无归更累人。\n是处青山可埋骨，他年夜雨独伤神。\n与君世世为兄弟，更结人间未了因。"],
+          "source": "censorate-prison-poems"
+        },
+        "year": 1079, "dateNote": "农历八月入狱后、十二月出狱前，写作日未定。",
+        "historicalPlace": "汴京御史台狱", "modernPlace": "河南开封城区", "locationPrecision": "city",
+        "sources": ["censorate-prison-poems", "censorate-case-dates", "chronology"], "coordinateSource": "geo-kaifeng",
+        "note": "小序记诗作于御史台狱中，托狱卒转交子由。坐标只代表汴京所在城区，不表示狱址或收信地点。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1079-bianjing-prison-2",
+      "geometry": { "type": "Point", "coordinates": [114.35, 34.8] },
+      "properties": {
+        "title": "狱中寄子由二首·其二", "genre": "诗", "excerpt": "柏台霜气夜凄凄，风动琅珰月向低。",
+        "fullText": {
+          "preface": "予以事系御史台狱，狱吏稍见侵，自度不能堪，死狱中，不得一别子由，故作二诗，授狱卒梁成，以遗子由。",
+          "paragraphs": ["柏台霜气夜凄凄，风动琅珰月向低。\n梦绕云山心似鹿，魂飞汤火命如鸡。\n额中犀角真吾子，身后牛衣愧老妻。\n百岁神游定何处？桐乡知葬浙江西。"],
+          "source": "censorate-prison-poems"
+        },
+        "year": 1079, "dateNote": "农历八月入狱后、十二月出狱前，写作日未定。",
+        "historicalPlace": "汴京御史台狱", "modernPlace": "河南开封城区", "locationPrecision": "city",
+        "sources": ["censorate-prison-poems", "censorate-case-dates", "chronology"], "coordinateSource": "geo-kaifeng",
+        "note": "与其一同组、同地，播放次序按组诗篇序，不表示分两次写作或移动。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1079-bianjing-after-prison",
+      "geometry": { "type": "Point", "coordinates": [114.35, 34.8] },
+      "properties": {
+        "title": "出狱次前韵二首·其二", "genre": "诗", "excerpt": "平生文字为吾累，此去声名不厌低。",
+        "fullText": {
+          "paragraphs": ["平生文字为吾累，此去声名不厌低。\n塞上纵归他日马，城东不斗少年鸡。\n休官彭泽贫无酒，隐几维摩病有妻。\n堪笑睢阳老从事，为余投檄到江西。"],
+          "source": "censorate-release-poems"
+        },
+        "year": 1079, "dateNote": "十二月出狱时段；别题中的十二月二十八日是责授日期，不直接用作写作日。",
+        "historicalPlace": "汴京", "modernPlace": "河南开封城区", "locationPrecision": "city",
+        "sources": ["censorate-release-poems", "censorate-case", "chronology"], "coordinateSource": "geo-kaifeng",
+        "note": "别题记责授黄州团练副使，此时尚未抵达黄州；《初到黄州》是下一站。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1080-huangzhou-arrival",
+      "geometry": { "type": "Point", "coordinates": [114.87, 30.45] },
+      "properties": {
+        "title": "初到黄州", "genre": "诗", "excerpt": "自笑平生为口忙，老来事业转荒唐。",
+        "fullText": {
+          "paragraphs": ["自笑平生为口忙，老来事业转荒唐。\n长江绕郭知鱼美，好竹连山觉笋香。\n逐客不妨员外置，诗人例作水曹郎。\n只惭无补丝毫事，尚费官家压酒囊。"],
+          "source": "huangzhou-arrival"
+        },
+        "year": 1080,
+        "historicalPlace": "黄州", "modernPlace": "湖北黄冈黄州城区", "locationPrecision": "city",
+        "sources": ["huangzhou-arrival", "chronology"], "coordinateSource": "geo-huanggang",
+        "note": "年谱所记到达黄州的月份是生平事件，不自动用作此诗的写成日期。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1082-shahu-rain",
+      "geometry": { "type": "Point", "coordinates": [114.87, 30.45] },
+      "properties": {
+        "title": "定风波·莫听穿林打叶声", "genre": "词", "excerpt": "一蓑烟雨任平生。",
+        "fullText": {
+          "preface": "三月七日，沙湖道中遇雨。雨具先去，同行皆狼狈，余独不觉。已而遂晴，故作此。",
+          "paragraphs": [
+            "莫听穿林打叶声，何妨吟啸且徐行。竹杖芒鞋轻胜马，谁怕！一蓑烟雨任平生。",
+            "料峭春风吹酒醒，微冷。山头斜照却相迎。回首向来萧瑟处，归去；也无风雨也无晴。"
+          ],
+          "source": "shahu"
+        },
+        "year": 1082, "lunarMonth": 3, "lunarDay": 7,
+        "historicalPlace": "黄州沙湖道中", "modernPlace": "湖北黄冈黄州城区（区域参照）", "locationPrecision": "city",
+        "sources": ["shahu", "ci-collection"], "coordinateSource": "geo-huanggang",
+        "note": "小序记三月七日沙湖道中遇雨；日期对应所叙事件。坐标不代表沙湖或遇雨位置。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1082-xishui-qingquan-temple",
+      "geometry": { "type": "Point", "coordinates": [115.25, 30.4333] },
+      "properties": {
+        "title": "浣溪沙·游蕲水清泉寺", "genre": "词", "excerpt": "谁道人生无再少？门前流水尚能西！",
+        "fullText": {
+          "preface": "游蕲水清泉寺，寺临兰溪，溪水西流。",
+          "paragraphs": [
+            "山下兰芽短浸溪，松间沙路净无泥，萧萧暮雨子规啼。",
+            "谁道人生无再少？门前流水尚能西，休将白发唱黄鸡。"
+          ],
+          "source": "xishui-edb"
+        },
+        "year": 1082, "lunarMonth": 3,
+        "historicalPlace": "蕲水清泉寺", "modernPlace": "湖北浠水清泉镇", "locationPrecision": "locality",
+        "sources": ["xishui", "xishui-edb", "ci-collection"], "coordinateSource": "geo-qingquan",
+        "note": "以所在县的现代清泉镇作区域参照，不标定宋代寺址。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1082-huangzhou-cold-food",
+      "geometry": { "type": "Point", "coordinates": [114.87, 30.45] },
+      "properties": {
+        "title": "寒食雨二首·其一", "genre": "诗", "excerpt": "自我来黄州，已过三寒食。",
+        "fullText": {
+          "paragraphs": [
+            "自我来黄州，已过三寒食。\n年年欲惜春，春去不容惜。\n今年又苦雨，两月秋萧瑟。\n卧闻海棠花，泥污燕支雪。\n暗中偷负去，夜半真有力。\n何殊病少年，病起头已白。"
+          ],
+          "source": "cold-food"
+        },
+        "year": 1082, "dateNote": "寒食时节；这里只记节令，不换算为公历或指定农历日。",
+        "historicalPlace": "黄州", "modernPlace": "湖北黄冈黄州城区", "locationPrecision": "city",
+        "sources": ["cold-food"], "coordinateSource": "geo-huanggang",
+        "note": "此处编年的是诗作，不单独给后来书成的《寒食帖》另定日期。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1082-huangzhou-red-cliff",
+      "geometry": { "type": "Point", "coordinates": [114.87, 30.45] },
+      "properties": {
+        "title": "念奴娇·赤壁怀古", "genre": "词", "excerpt": "大江东去，浪淘尽、千古风流人物。",
+        "fullText": {
+          "paragraphs": [
+            "大江东去，浪淘尽、千古风流人物。故垒西边，人道是、三国周郎赤壁。乱石穿空，惊涛拍岸，卷起千堆雪。江山如画，一时多少豪杰！",
+            "遥想公瑾当年，小乔初嫁了，雄姿英发。羽扇纶巾，谈笑间、樯橹灰飞烟灭。故国神游，多情应笑我，早生华发。人生如梦，一尊还酹江月。"
+          ],
+          "source": "red-cliff-text"
+        },
+        "year": 1082, "alternateYears": [1081], "dateNote": "采用年谱的 1082 年作播放位置；另有 1081 年说，不指定月份。",
+        "historicalPlace": "黄州赤壁（赤鼻矶一带）", "modernPlace": "湖北黄冈黄州城区", "locationPrecision": "city",
+        "sources": ["chronology", "huangzhou-red-cliff", "red-cliff-text", "ci-collection"], "coordinateSource": "geo-huanggang",
+        "mentionedPlaces": ["周郎赤壁（三国战事所指，此处不定位）"],
+        "note": "作者在黄州借赤壁怀古，不把黄州赤壁标为三国战场。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1084-lushan-xilin-temple",
+      "geometry": { "type": "Point", "coordinates": [116.0153, 29.5812] },
+      "properties": {
+        "title": "题西林壁", "genre": "诗", "excerpt": "不识庐山真面目，只缘身在此山中。",
+        "fullText": {
+          "paragraphs": ["横看成岭侧成峰，远近高低各不同。\n不识庐山真面目，只缘身在此山中。"],
+          "source": "lushan-text"
+        },
+        "year": 1084, "lunarMonth": 5,
+        "historicalPlace": "庐山西林寺", "modernPlace": "江西九江庐山山体参考点", "locationPrecision": "locality",
+        "sources": ["lushan", "chronology", "dongpo-collection"], "coordinateSource": "geo-lushan"
+      }
+    },
+    {
+      "type": "Feature", "id": "1085-dengzhou-mirage",
+      "geometry": { "type": "Point", "coordinates": [120.7591, 37.8082] },
+      "properties": {
+        "title": "登州海市", "genre": "诗", "excerpt": "东方云海空复空，群仙出没空明中。",
+        "fullText": {
+          "preface": "予闻登州海市旧矣。父老云：常见于春夏，今岁晚不复出矣。予到官五日而去，以不见为恨，祷于海神广德王之庙，明日见焉，乃作此诗。",
+          "paragraphs": ["东方云海空复空，群仙出没空明中。\n荡摇浮世生万象，岂有贝阙藏珠宫？\n心知所见皆幻影，敢以耳目烦神工。\n岁寒水冷天地闭，为我起蛰鞭鱼龙。\n重楼翠阜出霜晓，异事惊倒百岁翁。\n人间所得容力取，世外无物谁为雄？\n率然有请不我拒，信我人厄非天穷。\n潮阳太守南迁归，喜见石廪堆祝融。\n自言正直动山鬼，岂知造物哀龙钟。\n伸眉一笑岂易得，神之报汝亦已丰。\n斜阳万里孤鸟没，但见碧海磨青铜。\n新诗绮语亦安用？相与变灭随东风。"],
+          "source": "dengzhou"
+        },
+        "year": 1085,
+        "historicalPlace": "登州", "modernPlace": "山东烟台蓬莱城区", "locationPrecision": "city",
+        "sources": ["dengzhou", "chronology"], "coordinateSource": "geo-dengzhou",
+        "note": "诗序与到任时间互证；不以城区点标注所见海市的位置。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1089-bianjing-yingzhou-study",
+      "geometry": { "type": "Point", "coordinates": [114.35, 34.8] },
+      "properties": {
+        "title": "次韵黄鲁直寄题郭明父府推颍州西斋二首·其一", "genre": "诗",
+        "excerpt": "早晚西湖映华发，小舟翻动水中天。",
+        "fullText": {
+          "paragraphs": ["树头啄木常疑客，客去而瞋定不然。\n脱辖已应生井沫，解衣聊复起庖烟。\n平生诗酒真相污，此去文书恐独贤。\n早晚西湖映华发，小舟翻动水中天。"],
+          "source": "yingzhou-study-text"
+        },
+        "year": 1089, "lunarMonth": 4,
+        "historicalPlace": "汴京", "modernPlace": "河南开封城区", "locationPrecision": "city",
+        "sources": ["bianjing-yingzhou-poem", "chronology"], "coordinateSource": "geo-kaifeng",
+        "mentionedPlaces": ["颍州西斋", "颍州西湖"],
+        "note": "题中颍州是寄题对象所在之地，诗写于汴京；与 1091 年赴颍州后所写诗作区分。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1090-hangzhou-liu-jingwen",
+      "geometry": { "type": "Point", "coordinates": [120.1614, 30.2937] },
+      "properties": {
+        "title": "赠刘景文", "genre": "诗", "excerpt": "荷尽已无擎雨盖，菊残犹有傲霜枝。",
+        "fullText": {
+          "paragraphs": ["荷尽已无擎雨盖，菊残犹有傲霜枝。\n一年好景君须记，最是橙黄橘绿时。"],
+          "source": "liu-jingwen-text"
+        },
+        "year": 1090,
+        "historicalPlace": "杭州", "modernPlace": "浙江杭州城区", "locationPrecision": "city",
+        "sources": ["chronology", "dongpo-collection"], "coordinateSource": "geo-hangzhou",
+        "note": "与 1070 年代杭州作品不是同一次任职时期；播放时不按地点合并年份。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1091-yingzhou-snow",
+      "geometry": { "type": "Point", "coordinates": [115.8, 32.9] },
+      "properties": {
+        "title": "聚星堂雪", "genre": "诗", "excerpt": "窗前暗响鸣枯叶，龙公试手初行雪。",
+        "fullText": {
+          "preface": "元祐六年十一月一日，祷雨张龙公，得小雪，与客会饮聚星堂。忽忆欧阳文忠公作守时，雪中约客赋诗，禁体物语，于艰难中特出奇丽。尔来四十余年，莫有继者。仆以老门生继公后，虽不足追配先生，而宾客之美，殆不减当时，公之二子又适在郡，故辄举前令，各赋一篇。",
+          "paragraphs": ["窗前暗响鸣枯叶，龙公试手初行雪。\n映空先集疑有无，作态斜飞正愁绝。\n众宾起舞风竹乱，老守先醉霜松折。\n恨无翠袖点横斜，只有微灯照明灭。\n归来尚喜更鼓永，晨起不待铃索掣。\n未嫌长夜作衣棱，却怕初阳生眼缬。\n欲浮大白追余赏，幸有回飙惊落屑。\n模糊桧顶独多时，历乱瓦沟裁一瞥。\n汝南先贤有故事，醉翁诗话谁续说。\n当时号令君听取，白战不许持寸铁。"],
+          "source": "yingzhou-snow-poem"
+        },
+        "year": 1091, "lunarMonth": 11, "lunarDay": 1,
+        "historicalPlace": "颍州聚星堂", "modernPlace": "安徽阜阳城区", "locationPrecision": "city",
+        "sources": ["yingzhou-snow-poem", "yingzhou-research"], "coordinateSource": "geo-fuyang"
+      }
+    },
+    {
+      "type": "Feature", "id": "1094-huizhou-arrival",
+      "geometry": { "type": "Point", "coordinates": [114.4152, 23.1115] },
+      "properties": {
+        "title": "十月二日初到惠州", "genre": "诗", "excerpt": "仿佛曾游岂梦中，欣然鸡犬识新丰。",
+        "fullText": {
+          "paragraphs": ["仿佛曾游岂梦中，欣然鸡犬识新丰。\n吏民惊怪坐何事，父老相携迎此翁。\n苏武岂知还漠北，管宁自欲老辽东。\n岭南万户皆春色，会有幽人客寓公。"],
+          "source": "huizhou-arrival-edition"
+        },
+        "year": 1094, "lunarMonth": 10, "lunarDay": 2,
+        "historicalPlace": "惠州", "modernPlace": "广东惠州城区", "locationPrecision": "city",
+        "sources": ["huizhou", "huizhou-arrival-edition", "chronology"], "coordinateSource": "geo-zhenjiang-huizhou",
+        "note": "按诗题记录农历十月初二；旧年谱另记初三到州，故不把诗题日期当作无争议的到达证据。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1095-huizhou-first-lychees",
+      "geometry": { "type": "Point", "coordinates": [114.4152, 23.1115] },
+      "properties": {
+        "title": "四月十一日初食荔支", "genre": "诗", "excerpt": "海山仙人绛罗襦，红纱中单白玉肤。",
+        "fullText": {
+          "paragraphs": ["南村诸杨北村卢，白华青叶冬不枯。\n垂黄缀紫烟雨里，特与荔支为先驱。\n海山仙人绛罗襦，红纱中单白玉肤。\n不须更待妃子笑，风骨自是倾城姝。\n不知天公有意无，遣此尤物生海隅。\n云山得伴松桧老，霜雪自困楂梨粗。\n先生洗盏酌桂醑，冰盘荐此赪虬珠。\n似闻江鳐斫玉柱，更洗河豚烹腹腴。\n我生涉世本为口，一官久已轻莼鲈。\n人间何者非梦幻，南来万里真良图。"],
+          "source": "lychees-text"
+        },
+        "year": 1095, "lunarMonth": 4, "lunarDay": 11,
+        "historicalPlace": "惠州", "modernPlace": "广东惠州城区", "locationPrecision": "city",
+        "sources": ["huizhou", "dongpo-collection"], "coordinateSource": "geo-zhenjiang-huizhou"
+      }
+    },
+    {
+      "type": "Feature", "id": "1096-huizhou-mourning-chaoyun",
+      "geometry": { "type": "Point", "coordinates": [114.4152, 23.1115] },
+      "properties": {
+        "title": "悼朝云", "genre": "诗", "excerpt": "驻景恨无千岁药，赠行惟有小乘禅。",
+        "fullText": {
+          "preface": "绍圣元年十一月，戏作《朝云诗》。三年七月五日，朝云病亡于惠州，葬之栖禅寺松林中东南，直大圣塔。予既铭其墓，且和前诗以自解。朝云始不识字，晚忽学书，粗有楷法。盖尝从泗上比丘尼义冲学佛，亦略闻大义，且死，诵《金刚经》四句偈而绝。",
+          "paragraphs": ["苗而不秀岂其天，不使童乌与我玄。\n驻景恨无千岁药，赠行惟有小乘禅。\n伤心一念偿前债，弹指三生断后缘。\n归卧竹根无远近，夜灯勤礼塔中仙。"],
+          "source": "chaoyun-poem"
+        },
+        "year": 1096,
+        "historicalPlace": "惠州", "modernPlace": "广东惠州城区", "locationPrecision": "city",
+        "sources": ["chronology", "chaoyun-poem"], "coordinateSource": "geo-zhenjiang-huizhou",
+        "note": "朝云卒月不直接用作写诗月份，也不用墓地替代写作地点。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1097-danzhou-farming",
+      "geometry": { "type": "Point", "coordinates": [109.3449, 19.7428] },
+      "properties": {
+        "title": "和陶劝农六首·其一", "genre": "诗", "excerpt": "咨尔汉黎，均是一民。",
+        "fullText": {
+          "paragraphs": ["咨尔汉黎，均是一民。\n鄙夷不训，夫岂其真。\n怨忿劫质，寻戈相因。\n欺谩莫诉，曲自我人。"],
+          "source": "farming-text"
+        },
+        "year": 1097, "dateNote": "采用陈晨文章所系的秋冬，不细化为日。",
+        "historicalPlace": "昌化军（儋州）", "modernPlace": "海南儋州中和镇", "locationPrecision": "locality",
+        "sources": ["danzhou-farming", "farming-text", "chronology"], "coordinateSource": "geo-zhonghe"
+      }
+    },
+    {
+      "type": "Feature", "id": "1099-danzhou-start-of-spring",
+      "geometry": { "type": "Point", "coordinates": [109.3449, 19.7428] },
+      "properties": {
+        "title": "减字木兰花·己卯儋耳春词", "genre": "词", "excerpt": "春牛春杖，无限春风来海上。",
+        "fullText": {
+          "paragraphs": ["春牛春杖，无限春风来海上。便丐春工，染得桃红似肉红。", "春幡春胜，一阵春风吹酒醒。不似天涯，卷起杨花似雪花。"],
+          "source": "danzhou-spring"
+        },
+        "year": 1099, "dateNote": "立春作；不将节气直接转成农历月日。",
+        "historicalPlace": "儋耳（昌化军）", "modernPlace": "海南儋州中和镇", "locationPrecision": "locality",
+        "sources": ["danzhou-spring", "ci-collection"], "coordinateSource": "geo-zhonghe"
+      }
+    },
+    {
+      "type": "Feature", "id": "1100-northbound-sea-crossing",
+      "geometry": null,
+      "properties": {
+        "title": "六月二十日夜渡海", "genre": "诗", "excerpt": "九死南荒吾不恨，兹游奇绝冠平生。",
+        "fullText": {
+          "paragraphs": ["参横斗转欲三更，苦雨终风也解晴。\n云散月明谁点缀，天容海色本澄清。\n空余鲁叟乘桴意，粗识轩辕奏乐声。\n九死南荒吾不恨，兹游奇绝冠平生。"],
+          "source": "crossing-text"
+        },
+        "year": 1100, "lunarMonth": 6, "lunarDay": 20,
+        "historicalPlace": "自海南北渡海上", "modernPlace": "海南岛与雷州半岛之间海域", "locationPrecision": "unlocated",
+        "sources": ["crossing", "crossing-research"],
+        "note": "诗题所记为 1100 年北归渡海，不是 1097 年南迁。没有可确认的写作坐标，不造航线或海中点。"
+      }
+    },
+    {
+      "type": "Feature", "id": "1101-self-inscribed-portrait",
+      "geometry": null,
+      "properties": {
+        "title": "自题金山画像", "genre": "诗", "excerpt": "问汝平生功业，黄州惠州儋州。",
+        "fullText": {
+          "paragraphs": ["心似已灰之木，身如不系之舟。\n问汝平生功业，黄州惠州儋州。"],
+          "source": "portrait-text"
+        },
+        "year": 1101,
+        "historicalPlace": "真州或润州金山（异说）", "locationPrecision": "unlocated",
+        "sources": ["chronology", "jinshan-portrait"],
+        "mentionedPlaces": ["黄州", "惠州", "儋州"],
+        "note": "年谱简编系于真州，镇江地方文献报道系于润州金山。暂不选点，诗中三处是回顾之地。"
+      }
+    }
+  ]
+}

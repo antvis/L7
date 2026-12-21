@@ -22,13 +22,16 @@ const map = new Map({
 await map.addLayer({
   id: 'world-overview',
   type: 'raster-tile',
+  // Natural Earth land rendered as one zoom-0 Web Mercator tile.
   data: 'https://mdn.alipayobjects.com/afts/file/sp6ZTYa8ggMAAAAARXAAAAgAetugAQFr' + '#{z}/{x}/{y}',
   maxTileZoom: 0,
 });
 await map.addLayer({
   id: 'satellite-terrain',
   type: 'terrain-tile',
+  // Mapzen Terrarium RGB tiles that encode terrain elevation.
   data: 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png',
+  // Shipxy maritime chart raster tiles.
   image: 'https://gdtc.shipxy.com/tile.g?l=en&m=d&z={z}&x={x}&y={y}',
   depthWrite: false,
 });

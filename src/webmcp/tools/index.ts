@@ -1,0 +1,11 @@
+export { describeData } from './describe-data';
+export { getView } from './get-view';
+export { listLayers } from './list-layers';
+export { queryData } from './query-data';
+export { runSpatialAnalysis } from './run-spatial-analysis';
+export { setBasemapPreset } from './set-basemap-preset';
+export { setLayerFilter } from './set-layer-filter';
+export { setLayerStyle } from './set-layer-style';
+export { setLayerVisibility } from './set-layer-visibility';
+export { setView } from './set-view';
+export { showPopup } from './show-popup';

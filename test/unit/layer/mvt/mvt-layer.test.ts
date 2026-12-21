@@ -274,6 +274,66 @@ describe('MvtLayer', () => {
     }
   });
 
+  it('does nothing when drawn before build', () => {
+    const fetchTile = vi.fn();
+    vi.stubGlobal('fetch', fetchTile);
+    const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
+    const layer = new MvtLayer({ data: 'https://tiles/{z}/{x}/{y}.pbf' });
+    try {
+      layer.draw({} as RenderPass, viewport);
+      expect(fetchTile).not.toHaveBeenCalled();
+    } finally {
+      layer.destroy();
+    }
+  });
+
+  it('keeps children for tiles that remain visible while other tiles arrive', async () => {
+    const bytes = Uint8Array.from(makeMvtTile()).buffer;
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    let resolved = 0;
+    const fetchTile = vi.fn(async () => {
+      if (resolved === 0) {
+        resolved += 1;
+        return new Response(bytes);
+      }
+      await gate;
+      resolved += 1;
+      return new Response(bytes);
+    });
+    vi.stubGlobal('fetch', fetchTile);
+    const device = new NullDevice({});
+    const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 2, bearing: 0, pitch: 0 }, 512, 512);
+    const layer = new MvtLayer({ id: 'districts', data: 'https://tiles/{z}/{x}/{y}.pbf' });
+    const invalidate = vi.fn();
+    const drawModel = vi.spyOn(Model.prototype, 'draw');
+    const pass = device.beginRenderPass({});
+    const drawnTiles = () => {
+      drawModel.mockClear();
+      layer.draw(pass, viewport);
+      return [...new Set((drawModel.mock.contexts as Model[]).map(({ id }) => id.split('-').slice(0, 2).join('-')))];
+    };
+    try {
+      layer.build({ device, viewport, invalidate });
+      layer.draw(pass, viewport);
+      await vi.waitFor(() => expect(invalidate).toHaveBeenCalledOnce());
+      const first = drawnTiles();
+      expect(first).toHaveLength(1);
+      expect(fetchTile.mock.calls.length).toBeGreaterThan(1);
+
+      release();
+      await vi.waitFor(() => expect(invalidate).toHaveBeenCalledTimes(fetchTile.mock.calls.length));
+      const all = drawnTiles();
+      expect(all.length).toBeGreaterThan(first.length);
+      expect(all).toEqual(expect.arrayContaining(first));
+    } finally {
+      drawModel.mockRestore();
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
   it('releases tile geometry if building a subsequent child fails', async () => {
     const bytes = Uint8Array.from(makeMvtTile()).buffer;
     vi.stubGlobal('fetch', vi.fn(async () => new Response(bytes)));

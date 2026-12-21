@@ -1,21 +1,24 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new window.AMap.Map(container, {
+    new MapLibreMap({
+      container,
       center: [6, 24],
-      zoom: 2,
-      viewMode: '2D',
-      zooms: [2.5, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/dark',
+      zoom: 0.8,
+      renderWorldCopies: false,
+      minZoom: 1.5,
+      maxPitch: 0,
+      style: 'https://tiles.openfreemap.org/styles/dark',
     }),
 });
 
 await map.addLayer({
   id: 'point',
   type: 'point',
+  // GeoNames city locations with names, population counts, and capital flags.
   data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   radius: {
     field: 'population',

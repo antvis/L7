@@ -9,22 +9,22 @@ const map = new Map({
       center: [-94, 41],
       zoom: 4.4,
       viewMode: '2D',
-      zooms: [2.8, 20],
+      zooms: [4, 20],
       showOversea: true,
       mapStyle: 'amap://styles/dark',
     }),
 });
 
-// This small Natural Earth tileset contains the z=0 world tile.
-const tiles = 'https://mdn.alipayobjects.com/afts/file/Zpk6RIZofNgAAAAAREAAAAgAetugAQFr' + '#{z}/{x}/{y}';
+// OpenFreeMap MVT tiles built from OpenStreetMap data.
+const tiles = 'https://tiles.openfreemap.org/planet/latest/{z}/{x}/{y}.pbf';
 
 await map.addLayer({
   id: 'mvt',
   type: 'mvt',
   data: tiles,
-  maxTileZoom: 0,
-
-  sourceLayer: ['rivers', 'lakes'],
+  maxTileZoom: 14,
+  sourceLayer: ['waterway', 'water'],
+  filter: (properties, sourceLayer) => sourceLayer === 'waterway' || properties.class === 'lake',
   lineStrokeWidth: 1.8,
   lineStroke: '#8ee1ff',
   polygonFill: '#3e9fc6',

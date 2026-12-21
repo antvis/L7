@@ -1,23 +1,26 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from MapLibre GL JS Heatmap: https://maplibre.org/maplibre-gl-js/docs/examples/create-a-heatmap-layer/
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new window.AMap.Map(container, {
+    new MapLibreMap({
+      container,
       center: [-151, 62],
-      zoom: 4.75,
-      viewMode: '2D',
-      zooms: [4, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/dark',
+      zoom: 3.75,
+      renderWorldCopies: false,
+      minZoom: 3,
+      maxPitch: 0,
+      style: 'https://tiles.openfreemap.org/styles/fiord',
     }),
 });
 
 await map.addLayer({
   id: 'heatmap',
   type: 'heatmap',
+  // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
   data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
   radiusPixels: 24,
   intensity: 0.08,

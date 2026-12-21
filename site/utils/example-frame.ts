@@ -1,5 +1,5 @@
 const mapLibreModule = `
-  const assets = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/';
+  const assets = 'https://registry.npmmirror.com/maplibre-gl/5.6.1/files/dist/';
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.href = assets + 'maplibre-gl.css';

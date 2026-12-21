@@ -12,3 +12,7 @@
 Use `LayerSpec` for a JSON-safe layer, with constants or field mappings and serializable inputs such as inline GeoJSON or an asset URL. Use `LayerConfig` for function accessors, event callbacks, `DataTable`, and typed arrays. Validate outside JSON for `id`, `type`, and the required options, then call `map.addLayer(spec)`. Save the camera separately and reattach callbacks in the application.
 
 Sources: [Picking](https://l7.antv.vision/documentation/advanced/picking/index.md), [serializable layers](https://l7.antv.vision/documentation/advanced/layer-spec/index.md).
+
+## Expose map tools with WebMCP
+
+Use `registerWebMCP` from `@antv/l7/webmcp` after adding the layers. Expose only the layer IDs, fields, and edits the application intends to grant, and call the returned disposer before destroying the map. Registration does not provide an assistant. Verify the tools in a supported browser, then test natural language through an agent connected to that map tab. See the [WebMCP guide](https://l7.antv.vision/documentation/advanced/webmcp/index.md) for a runnable setup and test inputs.

@@ -13,6 +13,7 @@ const map = new Map({
         sources: {
           shipxy: {
             type: 'raster',
+            // Shipxy maritime chart raster tiles.
             tiles: ['https://gdtc.shipxy.com/tile.g?l=en&m=d&z={z}&x={x}&y={y}'],
             tileSize: 256,
             maxzoom: 19,
@@ -28,6 +29,7 @@ const map = new Map({
 await map.addLayer({
   id: 'cities',
   type: 'point',
+  // GeoNames city locations with names, population counts, and capital flags.
   data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   radius: 3,
   fill: '#87ebbb',

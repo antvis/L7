@@ -4,6 +4,7 @@ import { Lexer, Marked, Parser, Renderer, TextRenderer } from 'marked';
 import groups from '../content/chapters.json' with { type: 'json' };
 import { github } from '../content/navigation.mjs';
 import { documentationSeoDescriptions } from '../content/seo.mjs';
+import { architectureSvg } from './architecture.mjs';
 import { copyButton, createCodeHighlighter, renderCodeBlock } from './code-block.mjs';
 import { header } from './header.mjs';
 import { escapeHtml } from './html.mjs';
@@ -65,6 +66,11 @@ function renderPage(page, chapters, highlighter) {
       },
       code(token) {
         return renderCodeBlock(token, highlighter, t);
+      },
+      html({ text }) {
+        return text.trim() === '<!-- l7-architecture -->'
+          ? `<figure class="docs-architecture">${architectureSvg(page.locale)}</figure>`
+          : text;
       },
       blockquote({ tokens }) {
         return `<aside class="docs-callout"><span aria-hidden="true">i</span><div>${this.parser.parse(tokens)}</div></aside>`;

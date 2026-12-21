@@ -17,9 +17,11 @@ const map = new Map({
 await map.addLayer({
   id: 'satellite',
   type: 'raster-tile',
+  // Shipxy maritime chart raster tiles.
   data: 'https://gdtc.shipxy.com/tile.g?l=en&m=d&z={z}&x={x}&y={y}',
 });
 
+// U.S. state boundaries and population density from the Leaflet choropleth sample.
 const states = await fetch('https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr').then((response) => response.json());
 await map.addLayer({
   id: 'us-states',
@@ -46,19 +48,23 @@ await map.addLayer({
 await map.addLayer({
   id: 'lakes',
   type: 'polygon',
+  // Natural Earth shoreline polygons for the five North American Great Lakes.
   data: 'https://mdn.alipayobjects.com/afts/file/TdqSTKNXaZgAAAAARnAAAAgAetugAQFr',
   fill: '#52e5f7',
   opacity: 0.32,
 });
 
+// GeoNames city locations with names, population counts, and capital flags.
+const { features: cities } = await fetch('https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 await map.addLayer({
   id: 'cities',
-  type: 'mvt',
-  data: 'https://mdn.alipayobjects.com/afts/file/Zpk6RIZofNgAAAAAREAAAAgAetugAQFr' + '#{z}/{x}/{y}',
-  maxTileZoom: 0,
-  sourceLayer: 'cities',
-  pointRadius: 2,
-  pointFill: '#a8d9ed',
+  type: 'point',
+  data: {
+    type: 'FeatureCollection',
+    features: cities.filter(({ properties }) => properties.population >= 250_000),
+  },
+  radius: 2,
+  fill: '#a8d9ed',
 });
 
 await map.addLayer({

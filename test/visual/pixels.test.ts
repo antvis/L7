@@ -11,30 +11,50 @@ import { isMagenta, setupBrowserTests } from './utils';
 describe.sequential('rendered pixels', () => {
   const runtime = setupBrowserTests();
 
-  test('keeps Mercator multipolygon components and their holes together at the longitude wrap', async () => {
+  test('draws a global COG on both sides of the antimeridian', async () => {
     const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
     try {
-      const map = await runtime.openMap(page, { type: 'none', center: [0, 0], zoom: -0.5 });
-      const samples = await map.evaluate(async (map) => {
+      const map = await runtime.openMap(page, { type: 'none', center: [180, 0], zoom: 2 });
+      await map.evaluate(async (map) => {
         await map.addLayer({
-          id: 'land', type: 'polygon', fill: '#ff00ff', pickable: true,
-          data: { type: 'FeatureCollection', features: [{ geometry: { type: 'MultiPolygon', coordinates: [
-            [[[174, -8], [190, -8], [190, 8], [174, 8], [174, -8]],
-              [[177, -3], [183, -3], [183, 3], [177, 3], [177, -3]]],
-            [[[14, -3], [20, -3], [20, 3], [14, 3], [14, -3]]],
-          ] } }] },
-        });
-        await map.exportImage();
-        return ([[-175, 0], [-179, 0], [0, 5], [17, 0]] as [number, number][]).map((coordinate) => {
-          const pixel = map.project(coordinate)!;
-          return { pixel, hit: map.pick(pixel)?.layer.id ?? null };
+          id: 'world-image',
+          type: 'cog',
+          data: {
+            bounds: [-180, -90, 180, 90], width: 2, height: 1,
+            pixels: new Uint8Array([255, 0, 0, 255, 0, 255, 0, 255]),
+          },
         });
       });
       const image = PNG.sync.read(await page.locator('canvas').screenshot());
-      expect(samples.map(({ pixel, hit }) => ({ drawn: isMagenta(image, pixel), hit }))).toEqual([
-        { drawn: true, hit: 'land' }, { drawn: false, hit: null },
-        { drawn: false, hit: null }, { drawn: true, hit: 'land' },
-      ]);
+      const pixel = (x: number) => {
+        const start = (Math.floor(image.height / 2) * image.width + x) * 4;
+        return [...image.data.subarray(start, start + 4)];
+      };
+      expect(pixel(image.width / 2 - 50)).toEqual([0, 255, 0, 255]);
+      expect(pixel(image.width / 2 + 50)).toEqual([255, 0, 0, 255]);
+    } finally {
+      await page.close();
+    }
+  });
+
+  test('aligns the north and south rows of a geographic COG in Mercator', async () => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(page, { type: 'none', center: [110, 40], zoom: 2 });
+      const samples = await map.evaluate(async (map) => {
+        const pixels = new Uint8Array(4 * 64);
+        for (let row = 0; row < 64; row++) pixels.set(row < 32 ? [255, 0, 0, 255] : [0, 255, 0, 255], row * 4);
+        await map.addLayer({
+          id: 'latitude-grid', type: 'cog', data: { bounds: [100, 10, 120, 70], width: 1, height: 64, pixels },
+        });
+        return [44, 36].map((latitude) => map.project([110, latitude])!);
+      });
+      const image = PNG.sync.read(await page.locator('canvas').screenshot());
+      const pixels = samples.map(([x, y]) => {
+        const start = (Math.floor(y) * image.width + Math.floor(x)) * 4;
+        return [...image.data.subarray(start, start + 4)];
+      });
+      expect(pixels).toEqual([[255, 0, 0, 255], [0, 255, 0, 255]]);
     } finally {
       await page.close();
     }
@@ -1119,17 +1139,31 @@ describe.sequential('rendered pixels', () => {
       const step = await map.evaluateHandle((map) => {
         const request = window.requestAnimationFrame;
         const cancel = window.cancelAnimationFrame;
-        let next: FrameRequestCallback | undefined;
-        window.requestAnimationFrame = (callback) => { next = callback; return 1; };
-        window.cancelAnimationFrame = () => { next = undefined; };
+        let nextId = 0;
+        const pending = new Map<number, FrameRequestCallback>();
+        const flush = (timestamp: number) => {
+          for (const [id, callback] of [...pending.entries()]) {
+            if (!pending.delete(id)) continue;
+            callback(timestamp);
+          }
+        };
+        window.requestAnimationFrame = (callback) => {
+          const id = ++nextId;
+          pending.set(id, callback);
+          return id;
+        };
+        window.cancelAnimationFrame = (id) => { pending.delete(id); };
         const start = performance.now();
         const finished = map.flyTo({ projection: 'mercator', longitude: 6.1, zoom: 5, duration: 10_000 });
         return {
-          advance(progress: number) { next?.(start + 10_000 * progress); },
+          advance(progress: number) { flush(start + 10_000 * progress); },
           async finish() {
-            next?.(start + 10_001);
-            window.requestAnimationFrame = request;
-            window.cancelAnimationFrame = cancel;
+            try {
+              flush(performance.now() + 10_001);
+            } finally {
+              window.requestAnimationFrame = request;
+              window.cancelAnimationFrame = cancel;
+            }
             return finished;
           },
         };
@@ -1468,7 +1502,9 @@ describe.sequential('rendered pixels', () => {
 
       gate = new Promise<void>((resolve) => { releaseTiles = resolve; });
       await map.evaluate((map) => map.setZoom(3));
-      await expect.poll(centerColor).toEqual([18, 183, 18]);
+      // The prefetched coarse level is already loaded, so the zoom-out keeps
+      // closer cached terrain instead of falling back to the global overview.
+      await expect.poll(centerColor).toEqual([183, 82, 23]);
       await map.evaluate((map) => map.setZoom(12));
       await expect.poll(centerColor).toEqual([183, 82, 23]);
       releaseTiles();
@@ -1483,8 +1519,7 @@ describe.sequential('rendered pixels', () => {
     const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 500 }, deviceScaleFactor: 1 });
     try {
       const source = await readFile(new URL('../../site/demos/terrain-relief-texture.js', import.meta.url), 'utf8');
-      const modulePath = fileURLToPath(new URL('../../src/index.ts', import.meta.url));
-      const localImport = `import { Map } from ${JSON.stringify(`/@fs${encodeURI(modulePath)}`)};`;
+      const localImport = `import { Map } from ${JSON.stringify(runtime.moduleUrl)};`;
       const script = source.replace(/^import \{ Map \} from '[^']+';/m, localImport)
         .replace('const map = new Map', 'const map = window.terrainDemo = new Map');
       const demoUrl = `${runtime.baseUrl}/runtime-terrain-demo`;
@@ -1856,9 +1891,8 @@ describe.sequential('rendered pixels', () => {
         body: '<div id="map" style="width: 400px; height: 300px"></div>',
       }));
       await probe.goto(url);
-      const modulePath = fileURLToPath(new URL('../../src/index.ts', import.meta.url));
       const l7 = await probe.evaluateHandle<typeof import('../../src')>(
-        `import(${JSON.stringify(`/@fs${encodeURI(modulePath)}`)})`,
+        `import(${JSON.stringify(runtime.moduleUrl)})`,
       );
       const result = await probe.evaluate(async ({ type, l7 }) => {
         const { Map } = l7;

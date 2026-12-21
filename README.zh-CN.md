@@ -24,7 +24,8 @@ L7 中的 L 代表 Location，7 代表世界七大洲，寓意能为全球位置
 <p align="center">
   <a href="https://l7.antv.vision/zh/documentation/">文档</a> ·
   <a href="https://l7.antv.vision/zh/examples/">案例</a> ·
-  <a href="https://l7.antv.vision/zh/documentation/skill/">Agent Skill</a>
+  <a href="https://l7.antv.vision/zh/documentation/skill/">Agent Skill</a> ·
+  <a href="https://l7.antv.vision/zh/documentation/advanced/webmcp/">WebMCP</a>
 </p>
 
 ## ✨ 核心特性
@@ -49,9 +50,9 @@ L7 中的 L 代表 Location，7 代表世界七大洲，寓意能为全球位置
   </tr>
   <tr>
     <td width="33%" valign="top">
-      <h4>📊 点数据聚合</h4>
-      <p>点太密时，用热力图找热点，用方格或蜂窝比较各区域的点数。缩小地图时，也可以把相邻点合并成一簇。</p>
-      <a href="https://l7.antv.vision/zh/documentation/layers/">探索聚合图层 →</a>
+      <h4>📊 空间分析</h4>
+      <p>对 GeoJSON 做缓冲、裁剪、空间连接和区域统计，并将结果绘制到地图上。</p>
+      <a href="https://l7.antv.vision/zh/documentation/analysis/">查看空间分析 →</a>
     </td>
     <td width="33%" valign="top">
       <h4>⛰️ 地形与三维数据</h4>
@@ -168,8 +169,11 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 ## 🧩 谁在使用 L7？
 
 - [PrettyMaps](https://prettymaps.hust.cc/) — 在线地图制作工具。
+- [历代江山图](https://l7.antv.vision/maps/jiangshan/) — 从战国到民国的交互式历史疆域地图。
+- [东坡行旅图](https://l7.antv.vision/maps/sushi/) — 在交互地图上回顾苏轼的生平行迹，阅读代表作品原文。
 - [Ant Design Charts](https://github.com/ant-design/ant-design-charts) — React 图表库，使用 L7 实现地图可视化。
 - [DataEase](https://github.com/dataease/dataease) — 用于数据分析和制作仪表板的开源 BI 工具。
+- [L7 PowerGrid](https://william-xue.github.io/L7-PowerGrid/) — 广东模拟电网交互地图，展示 10,000 个厂站及其连接关系，支持拖动厂站。
 
 ## ⚖️ 开源协议
 

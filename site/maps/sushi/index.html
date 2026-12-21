@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f1">
+  <title>苏轼生平地图：东坡行旅图 · 诗词与行迹时间轴</title>
+  <meta name="description" content="按时间播放苏轼 1037–1101 年的生平行迹，从眉山到黄州、惠州、儋州，在山水地图上阅读《定风波》《念奴娇·赤壁怀古》等作品原文与出处。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://l7.antv.vision/maps/sushi/">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:url" content="https://l7.antv.vision/maps/sushi/">
+  <meta property="og:title" content="东坡行旅图 · 苏轼生平与诗词地图">
+  <meta property="og:description" content="跟着苏轼从眉山出发，逐年重走 1037–1101 年的行迹，在停驻处读诗词原文。">
+  <meta property="og:image" content="https://l7.antv.vision/atlas-data/sushi-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="东坡行旅图分享封面，配《溪山无尽图》局部">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="东坡行旅图 · 苏轼生平与诗词地图">
+  <meta name="twitter:description" content="跟着苏轼从眉山出发，逐年重走 1037–1101 年的行迹，在停驻处读诗词原文。">
+  <meta name="twitter:image" content="https://l7.antv.vision/atlas-data/sushi-preview.jpg">
+  <meta name="twitter:image:alt" content="东坡行旅图分享封面，配《溪山无尽图》局部">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "东坡行旅图",
+      "alternateName": "苏轼生平与诗词地图",
+      "url": "https://l7.antv.vision/maps/sushi/",
+      "description": "苏轼 1037–1101 年的交互生平地图，按年份播放行迹，收录代表作品的原文与出处。",
+      "applicationCategory": "EducationalApplication",
+      "inLanguage": "zh-CN",
+      "image": "https://l7.antv.vision/atlas-data/sushi-preview.jpg",
+      "isAccessibleForFree": true,
+      "about": { "@type": "Person", "name": "苏轼", "alternateName": "苏东坡" }
+    }
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./index.ts"></script>
+</head>
+<body>
+  <main class="atlas">
+    <header class="masthead">
+      <div class="identity">
+        <span class="seal" aria-hidden="true">蘇</span>
+        <div><p class="mast-meta">北宋人物舆图 <span aria-hidden="true">/</span> 1037–1101</p><h1>苏轼<span> · </span>东坡行旅图</h1></div>
+      </div>
+      <div class="mast-actions">
+        <button id="sources-open" type="button" title="史料与地图"><i data-lucide="book-open" aria-hidden="true"></i><span>史料与地图</span></button>
+        <a id="github-star" href="https://github.com/antvis/L7" target="_blank" rel="noopener" aria-label="在 GitHub 上为 L7 点 Star" title="在 GitHub 上为 L7 点 Star"><i data-lucide="star" aria-hidden="true"></i><span>Star</span></a>
+      </div>
+    </header>
+
+    <section class="map-panel" aria-labelledby="map-title">
+      <div id="map" role="region" aria-label="苏轼驻地和行旅地图"></div>
+      <div class="map-heading">
+        <span class="section-number" aria-hidden="true">图</span>
+        <div class="map-heading-text"><h2 id="map-title">山河行迹 <time id="map-year" datetime="1037">1037 年</time></h2><p id="map-location">眉山 · 今四川眉山</p><p id="map-quote" aria-hidden="true" hidden></p></div>
+        <div id="map-person-dock" class="map-person-dock" hidden></div>
+      </div>
+      <div class="north" aria-hidden="true"><span>北</span><i data-lucide="navigation" aria-hidden="true"></i></div>
+      <div id="map-pulse" class="map-pulse" hidden aria-hidden="true"></div>
+      <div id="map-person" class="map-person" hidden aria-hidden="true">
+        <svg viewBox="0 0 56 72" class="person-figure">
+          <g class="person-body" stroke-linejoin="round" stroke-linecap="round">
+            <path class="person-step step-back" d="M22 58l-2 10h-5" fill="none" stroke="#29382e" stroke-width="4" />
+            <path class="person-step step-front" d="M31 58l2 10h6" fill="none" stroke="#253027" stroke-width="4" />
+            <path d="M23 34c-7 4-11 14-14 26 8 4 25 4 36 0-3-9-7-19-12-25z" fill="#dce2ce" stroke="#354d3e" stroke-width="1.5" />
+            <path d="M23 35c-6 5-11 17-12 23 4 2 10 3 16 3l3-15 9 3c-2-6-4-10-7-14z" fill="#668476" />
+            <path d="M20 42l10 9 9-6m-24 9c7 2 17 1 24-1" fill="none" stroke="#3d584a" stroke-width="1.3" />
+            <path d="M21 35l9 9 5-8-3-3h-8z" fill="#f9f4df" stroke="#53685a" stroke-width="1" />
+            <path d="M20 21c0-5 5-8 13-6 6 2 7 7 7 11 0 2 3 4 1 5l-3 1c-2 5-11 6-15 2-3-3-4-8-3-13z" fill="#ecd0a7" stroke="#514438" stroke-width="1.15" />
+            <path d="M37 32c-3 1-6 3-11 0 0 4 3 6 3 9 5-1 9-4 9-8z" fill="#413c34" />
+            <path d="M33 26l3-1m-2 5 3 1" fill="none" stroke="#40372e" stroke-width="1.2" />
+            <path class="person-cap" d="M18 24l-2-7-3-10 5-4 13 2 6 2 3 8 2 8c-7-2-15-2-24 1z" fill="#303a31" stroke="#222e26" stroke-width="1.3" />
+            <path d="M13 7l10 3 7-3 7 0-3 5 4 8c-4-1-8-1-13-1l-2-9m-6 9c7-2 15-3 23-1" fill="none" stroke="#728274" stroke-width="1.1" />
+            <path d="M18 24c4-1 6-1 8-2l-1 6-4 2z" fill="#303a31" />
+          </g>
+        </svg>
+      </div>
+      <figure class="map-poem" id="map-poem" hidden aria-hidden="true">
+        <figcaption><span id="map-poem-place"></span><span id="map-poem-title"></span></figcaption>
+        <blockquote id="map-poem-text"></blockquote>
+      </figure>
+      <div class="map-tools" aria-label="地图控件" role="group">
+        <button id="zoom-in" type="button" title="放大" aria-label="放大" disabled><i data-lucide="plus" aria-hidden="true"></i></button>
+        <button id="zoom-out" type="button" title="缩小" aria-label="缩小" disabled><i data-lucide="minus" aria-hidden="true"></i></button>
+        <button id="overview" type="button" title="查看全图" aria-label="查看全图" disabled><i data-lucide="scan" aria-hidden="true"></i></button>
+        <button id="tilt" type="button" title="3D 斜视角" aria-label="3D 斜视角" aria-pressed="false" disabled><span>3D</span></button>
+      </div>
+      <ul class="map-key" aria-label="地图图例">
+        <li><i></i>当前地点</li><li><i></i>已到地点</li><li class="key-leg"><i></i>最近一程</li>
+        <li class="key-past"><i></i>已走路段</li><li class="key-future"><i></i>未走路段</li>
+      </ul>
+      <p id="map-status" class="map-status" role="status">正在加载山河地形…</p>
+      <span class="map-credit">江山时序 <span aria-hidden="true">·</span> Natural Earth</span>
+    </section>
+
+    <section class="timeline" aria-label="苏轼生平时间轴">
+      <div class="timeline-main">
+        <div class="transport" role="group" aria-label="时间轴播放">
+          <button id="restart" type="button" title="回到开卷" aria-label="回到开卷"><i data-lucide="rotate-ccw" aria-hidden="true"></i></button>
+          <button id="previous" type="button" title="上一条" aria-label="上一条"><i data-lucide="skip-back" aria-hidden="true"></i></button>
+          <button id="play" class="play" type="button" title="播放" aria-label="播放"><span class="play-icon"><i data-lucide="play" aria-hidden="true"></i></span><span class="pause-icon"><i data-lucide="pause" aria-hidden="true"></i></span></button>
+          <button id="next" type="button" title="下一条" aria-label="下一条"><i data-lucide="skip-forward" aria-hidden="true"></i></button>
+        </div>
+        <div class="scrubber">
+          <input id="year" type="range" min="1037" max="1101" value="1037" aria-label="生平年份">
+          <div class="ruler" aria-hidden="true"><span>1037</span><span>1056</span><span>1071</span><span>1085</span><span>1101</span></div>
+        </div>
+        <div class="rate" id="speed" role="group" aria-label="播放倍速">
+          <button type="button" value="1" aria-pressed="true">1×</button>
+          <button type="button" value="2" aria-pressed="false">2×</button>
+          <button type="button" value="4" aria-pressed="false">4×</button>
+        </div>
+      </div>
+      <nav id="chapters" class="chapters" aria-label="生平章节"></nav>
+    </section>
+
+    <aside class="story" aria-label="当前年份的生平与作品">
+      <figure class="scroll-art"><img src="./handscroll.jpg" alt="《溪山无尽图》长卷局部"><figcaption>溪山无尽图 <span aria-hidden="true">·</span> 手卷</figcaption></figure>
+      <div class="story-body">
+        <div id="story-live" aria-live="polite" aria-atomic="true">
+          <p class="story-meta"><span id="chapter-index">卷一</span><span id="chapter-range">1037–1055</span></p>
+          <div class="year-line"><time id="active-year" datetime="1037">1037</time><span>年</span></div>
+          <h2 id="chapter-title">眉山少年</h2>
+        </div>
+        <p id="chapter-intro" class="chapter-intro">在眉山长大，先从乡里师长读书，也受父母教导。故乡是他早年的主要生活地，不是逐年的行迹记录。</p>
+        <div id="works" class="works">
+          <h3>这一年的作品 <span id="works-count"></span></h3>
+          <div id="work-list" class="work-list" role="group" aria-label="选择作品"></div>
+          <div id="work-detail" class="work-detail" hidden>
+            <blockquote id="work-excerpt"></blockquote>
+            <div class="work-actions">
+              <p id="work-location"></p>
+              <button id="read-work" type="button" aria-haspopup="dialog" hidden><i data-lucide="book-open" aria-hidden="true"></i>读全文</button>
+            </div>
+            <p id="work-note" class="work-note" hidden></p>
+          </div>
+          <p id="no-works" class="empty" hidden>该年暂无收录作品。</p>
+        </div>
+        <details class="stage-details" id="stage-details">
+          <summary>当年行迹 <span id="stage-count"></span></summary>
+          <ul id="stage-list"></ul>
+        </details>
+        <details class="stage-details" id="journey-details" hidden>
+          <summary>途经线索</summary>
+          <p id="journey-text"></p>
+        </details>
+        <button class="year-sources" id="year-sources" type="button"><i data-lucide="external-link" aria-hidden="true"></i>当年出处</button>
+      </div>
+    </aside>
+  </main>
+
+  <dialog class="atlas-dialog" id="sources" aria-labelledby="sources-title">
+    <div class="dialog-heading"><h2 id="sources-title">史料与地图</h2><form method="dialog"><button type="submit" aria-label="关闭" title="关闭"><i data-lucide="x" aria-hidden="true"></i></button></form></div>
+    <div class="dialog-body">
+      <p id="sources-year"></p>
+      <ul id="source-list"></ul>
+      <h3>行迹与底图</h3>
+      <p>点位为现代参照，连线只表示站点的先后。人物移动是站点之间的示意，不还原古道、航线或行程用时。早年概况不能解释为逐年驻留。</p>
+      <ul id="map-sources"></ul>
+      <p>知乎行迹文章仅作补查线索；未采用其未经核实的里程和完整路径。</p>
+    </div>
+  </dialog>
+
+  <dialog class="atlas-dialog reading" id="reading" aria-labelledby="reading-title">
+    <div class="dialog-heading"><h2 id="reading-title"></h2><form method="dialog"><button type="submit" aria-label="关闭" title="关闭"><i data-lucide="x" aria-hidden="true"></i></button></form></div>
+    <div class="dialog-body">
+      <p id="reading-meta" class="reading-meta"></p>
+      <p id="reading-preface" class="reading-preface" hidden></p>
+      <blockquote id="reading-text" class="reading-text"></blockquote>
+      <a id="reading-source" class="reading-source" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </dialog>
+</body>
+</html>

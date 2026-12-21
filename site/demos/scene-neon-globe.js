@@ -1,8 +1,12 @@
 import { Map } from '@antv/l7';
 
+// Color-enhanced 2024 global VIIRS-like night lights image.
 const nightImage = 'https://mdn.alipayobjects.com/afts/img/m2iUSYbtpSsAAAAAgBAAAAgAetugAQFr/original';
+// Esri World Imagery reprojected to a global equirectangular image.
 const satelliteImage = 'https://mdn.alipayobjects.com/afts/img/YDJnQ5n-PSkAAAAAgDAAAAgAetugAQFr/original';
+// Country boundaries for the globe outline layer.
 const countryUrl = 'https://mdn.alipayobjects.com/afts/file/SNcxQr2D4FIAAAAAgDAAAAgAetugAQFr';
+// GeoNames city locations with names, population counts, and capital flags.
 const cities = await fetch('https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
 
 const starfield = document.createElement('canvas');

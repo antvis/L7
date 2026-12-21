@@ -1,24 +1,26 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new window.AMap.Map(container, {
+    new MapLibreMap({
+      container,
       center: [-122.65, 37.86],
-      zoom: 8.3,
-      viewMode: '3D',
+      zoom: 7.3,
       pitch: 48,
-      rotation: -28,
+      bearing: -28,
+      renderWorldCopies: false,
+      minZoom: 6,
       maxPitch: 48,
-      zooms: [7, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/whitesmoke',
+      style: 'https://tiles.openfreemap.org/styles/positron',
     }),
 });
 
 await map.addLayer({
   id: 'point',
   type: 'point',
+  // NGA World Port Index points with port names, ranks, and types.
   data: 'https://mdn.alipayobjects.com/afts/file/5HHhSb9glyoAAAAAZ0AAAAgAetugAQFr',
   radius: 6,
   fill: '#ffc785',

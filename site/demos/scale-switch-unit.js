@@ -1,21 +1,24 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new window.AMap.Map(container, {
+    new MapLibreMap({
+      container,
       center: [-85, 47],
-      zoom: 5,
-      viewMode: '2D',
-      zooms: [3.5, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/whitesmoke',
+      zoom: 4.0,
+      renderWorldCopies: false,
+      minZoom: 2.5,
+      maxPitch: 0,
+      style: 'https://tiles.openfreemap.org/styles/positron',
     }),
 });
 
 await map.addLayer({
   id: 'polygon',
   type: 'polygon',
+  // HydroLAKES polygons for the 3,000 largest lakes, with area in km².
   data: 'https://mdn.alipayobjects.com/afts/file/xIEoQJfoxOsAAAAAgNAAAAgAetugAQFr',
   fill: '#498dbb',
 });

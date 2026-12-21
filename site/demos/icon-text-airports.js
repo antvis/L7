@@ -1,5 +1,6 @@
 import { Map } from '@antv/l7';
 
+// OurAirports point data with airport names, codes, and categories.
 const airports = await fetch('https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr').then((response) => response.json());
 const data = {
   type: 'FeatureCollection',
@@ -9,16 +10,21 @@ const data = {
 };
 
 const container = document.querySelector('#map');
+container.style.background = '#e8f0f5';
 const map = new Map({
   container,
-  map: (container) =>
-    new window.AMap.Map(container, {
-      center: [8, 49], zoom: 5.5,
-      viewMode: '2D',
-      showOversea: true,
-      mapStyle: 'amap://styles/whitesmoke',
-    }),
+  map: { type: 'none', center: [8, 49], zoom: 4.5, wrapLongitude: false },
 });
+await map.addLayer({
+  id: 'land',
+  type: 'polygon',
+  // Natural Earth country boundaries and selected attributes.
+  data: 'https://mdn.alipayobjects.com/afts/file/y0GdSrsXC9sAAAAAUAAAAAgAetugAQFr',
+  fill: '#f8f9f4',
+  stroke: '#b8c9ce',
+  strokeWidth: 1,
+});
+
 const selection = document.createElement('output');
 selection.style.cssText = 'position:absolute;left:12px;bottom:12px;padding:7px 10px;background:white;color:#1a3d53;border-radius:4px;font:13px sans-serif;pointer-events:none';
 selection.hidden = true;
@@ -38,6 +44,7 @@ await map.addLayer({
   ...symbols,
   id: 'airport-icons',
   type: 'icon',
+  // PNG icon used to mark airport locations.
   iconUrl: 'https://mdn.alipayobjects.com/afts/file/851KRKe-GSkAAAAAGWAAAAgAetugAQFr',
   height: ({ properties }) => properties.kind === 'Major airport' ? 16 : 10,
   tint: '#1d5d79',

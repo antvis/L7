@@ -14,6 +14,7 @@ import { ancestorTile, sourceTile, tileFromId, tileId, visibleRasterTiles, visib
 
 const MAX_MODELS = 128;
 const UPLOADS_PER_FRAME = 3;
+const OVERVIEW_ZOOM_OFFSET = 6;
 
 export interface TerrainTileOptions extends BaseLayerOptions {
   /** Terrarium PNG XYZ URL template. */
@@ -46,6 +47,7 @@ export class TerrainTileLayer implements Layer {
   private readonly requests = new Set<string>();
   private tileKey = '';
   private displayed: Tile[] = [];
+  private underlays = new Set<string>();
   private elevationScale: number;
   private viewport: WebMercatorViewport | null = null;
   private referenceElevation = 0;
@@ -107,7 +109,7 @@ export class TerrainTileLayer implements Layer {
     }
     if (!globe && !mercator) return;
     for (const id of this.requests) {
-      if (!this.retries.has(id)) this.source.ensure(id);
+      if (!this.models.has(id) && !this.retries.has(id)) this.source.ensure(id);
     }
     for (const id of this.requests) {
       if (this.models.has(id) || !this.source.has(id)) continue;
@@ -115,7 +117,9 @@ export class TerrainTileLayer implements Layer {
       break;
     }
     if (this.selectionDirty) {
-      this.displayed = selectTerrainTiles(tiles, (id) => this.models.has(tileId(sourceTile(tileFromId(id)))));
+      const selection = selectTerrainTiles(tiles, (id) => this.models.has(tileId(sourceTile(tileFromId(id)))));
+      this.displayed = selection.tiles;
+      this.underlays = selection.underlays;
       this.selectionDirty = false;
       for (const tile of this.displayed) {
         const id = tileId(sourceTile(tile));
@@ -137,7 +141,7 @@ export class TerrainTileLayer implements Layer {
         referenceElevation, lighting, {
           origin: terrainTileOrigin(tile),
           matrix: projection && terrainTileMatrix(projection, tile),
-        });
+        }, this.underlays.has(tileId(tile)) ? false : undefined);
     }
     if (this.models.size > MAX_MODELS) {
       const drawn = new Set(this.displayed.map((tile) => tileId(sourceTile(tile))));
@@ -167,7 +171,8 @@ export class TerrainTileLayer implements Layer {
   }
 
   private elevationAtWorld(x: number, y: number, wrap = false): number | null {
-    for (const tile of this.displayed) {
+    for (let index = this.displayed.length - 1; index >= 0; index--) {
+      const tile = this.displayed[index];
       const n = 2 ** tile.z;
       const column = x * n / 512;
       const u = column - tile.x + (wrap ? Math.round((tile.x + 0.5 - column) / n) * n : 0);
@@ -191,6 +196,7 @@ export class TerrainTileLayer implements Layer {
     this.requests.clear();
     this.tileKey = '';
     this.displayed = [];
+    this.underlays.clear();
     this.selectionDirty = true;
     this.source.clear();
     for (const timer of this.retries.values()) clearTimeout(timer);
@@ -211,8 +217,12 @@ export class TerrainTileLayer implements Layer {
       const distance = ({ x, y }: Tile): number => (x + 0.5 - centerX) ** 2 + (y + 0.5 - centerY) ** 2;
       tiles.sort((a, b) => distance(a) - distance(b));
     }
-    // During a flight, retain loaded detail and request coarser tiles along the route.
-    const levels = isFlying ? [0, Math.max(0, zoom - 3)] : [0, Math.max(0, zoom - 3), Math.max(0, zoom - 1), zoom];
+    // Prefetch a coarse overview so zooming out can keep terrain on screen while
+    // the new detail level loads. During a flight, retain loaded detail and only
+    // request coarser tiles along the route.
+    const levels = isFlying
+      ? [0, Math.max(0, zoom - OVERVIEW_ZOOM_OFFSET), Math.max(0, zoom - 3)]
+      : [0, Math.max(0, zoom - OVERVIEW_ZOOM_OFFSET), Math.max(0, zoom - 3), Math.max(0, zoom - 1), zoom];
     for (const level of new Set(levels)) {
       for (const tile of tiles) {
         const candidate = ancestorTile(tile, level);

@@ -33,6 +33,8 @@ export interface MvtOptions extends PickableLayerOptions {
   data: string | TileLoader<ArrayBuffer | Uint8Array>;
   /** 只渲染指定 source-layer；默认渲染全部。 */
   sourceLayer?: string | string[];
+  /** Select features by their source properties before decoding geometry. */
+  filter?: (properties: Readonly<Record<string, unknown>>, sourceLayer: string) => boolean;
   /** 用属性字段作为稳定 ID，或按 source-layer 指定字段。默认使用瓦片要素 ID。 */
   promoteId?: string | Record<string, string>;
   minTileZoom?: number;
@@ -198,7 +200,13 @@ export class MvtLayer implements Layer {
     }
     signal.throwIfAborted();
     if (bytes === null) return { points: [], lines: [], polygons: [] };
-    return decodeMvtTile(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes), tile, this.sourceLayers, this.options.promoteId);
+    return decodeMvtTile(
+      bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes),
+      tile,
+      this.sourceLayers,
+      this.options.promoteId,
+      this.options.filter,
+    );
   }
 
   private selectTiles(tiles: Tile[]): Tile[] {

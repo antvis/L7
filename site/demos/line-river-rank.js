@@ -1,23 +1,26 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new window.AMap.Map(container, {
+    new MapLibreMap({
+      container,
       center: [-98, 39],
-      zoom: 3.85,
-      viewMode: '2D',
-      zooms: [2.8, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/dark',
+      zoom: 2.85,
+      renderWorldCopies: false,
+      minZoom: 1.8,
+      maxPitch: 0,
+      style: 'https://tiles.openfreemap.org/styles/dark',
     }),
 });
 
 await map.addLayer({
   id: 'line',
   type: 'line',
-  data: 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson',
-  strokeWidth: { field: 'scalerank', scale: { type: 'threshold', domain: [3, 6], range: [4, 2, 0.9] } },
+  // Natural Earth river and lake centerlines with names and scale ranks.
+  data: 'https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr',
+  strokeWidth: { field: 'rank', scale: { type: 'threshold', domain: [3, 6], range: [4, 2, 0.9] } },
   stroke: '#79d4ff',
   opacity: 0.86,
 });

@@ -1,20 +1,23 @@
 import { Map } from '@antv/l7';
+import { Map as MapLibreMap } from 'maplibre-gl';
 
 // Adapted from MapLibre GL JS Change layer color with buttons: https://maplibre.org/maplibre-gl-js/docs/examples/change-a-layers-color-with-buttons/
 
 const map = new Map({
   container: 'map',
   map: (container) =>
-    new window.AMap.Map(container, {
+    new MapLibreMap({
+      container,
       center: [14, 48],
-      zoom: 4.05,
-      viewMode: '2D',
-      zooms: [3, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/dark',
+      zoom: 3.05,
+      renderWorldCopies: false,
+      minZoom: 2,
+      maxPitch: 0,
+      style: 'https://tiles.openfreemap.org/styles/fiord',
     }),
 });
 
+// NGA World Port Index points with port names, ranks, and types.
 const data = await fetch('https://mdn.alipayobjects.com/afts/file/5HHhSb9glyoAAAAAZ0AAAAgAetugAQFr').then((response) => response.json());
 
 const nearby = {

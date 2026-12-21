@@ -367,7 +367,7 @@ await map.addLayer({
 | `radiusPixels` | `number` | `30` | Heat point radius in CSS pixels. |
 | `intensity` | `number` | `0.05` | Density multiplier. Lower it if dense areas reach the brightest color too quickly. |
 | `weight` | `AccessorValue<number>` | `1` | Point weight. |
-| `colorRamp` | `ColorValue[]` | Transparent → blue → cyan → green → yellow → red | Color ramp from low to high. |
+| `colorRamp` | `ColorValue[]` | Transparent → blue → cyan → green → yellow → red | Pass an array of at least two colors, ordered from low to high density. Interpolation functions and ramp objects are unsupported. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -580,7 +580,7 @@ await map.addLayer({
 });
 ```
 
-[Open the raster tile layer example](/examples/raster-tile-overzoom/).
+For a WMTS matrix set that uses the same grid and zoom levels as XYZ, set `TILEMATRIX={z}`, `TILECOL={x}`, and `TILEROW={y}` in the URL template. See [WMTS raster tiles](/examples/raster-tile-wmts/) and [raster tile overzoom](/examples/raster-tile-overzoom/).
 
 ## `mvt`
 
@@ -606,6 +606,7 @@ await map.addLayer({
 | `type` | `'mvt'` | - | Required. Selects the layer type. |
 | `data` | `string \| TileLoader<ArrayBuffer \| Uint8Array>` | - | Required. XYZ PBF URL template. Also accepts a loader returning `ArrayBuffer \| Uint8Array \| null`. |
 | `sourceLayer` | `string \| string[]` | All source layers | One or more source-layer names to render. |
+| `filter` | `(properties: Readonly<Record<string, unknown>>, sourceLayer: string) => boolean` | All features | Keep features that match the predicate before decoding geometry. Available in the runtime config. |
 | `promoteId` | `string \| Record<string, string>` | Tile feature ID | Property name for stable IDs, or a map of source-layer names to properties. |
 | `minTileZoom` | `number` | `0` | Minimum tile level. |
 | `maxTileZoom` | `number` | `20` | Maximum tile level. |
@@ -673,8 +674,9 @@ map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 | --- | --- | --- | --- |
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `'cog'` | - | Required. Selects the layer type. |
-| `data` | `string \| CogImageData \| CogRasterData` | - | Required. A WGS84 COG URL, `CogImageData`, or `CogRasterData`. Both in-memory formats include `bounds`, `width`, and `height`, plus RGBA byte `pixels` or `bands`, respectively. |
+| `data` | `string \| CogImageData \| CogRasterData` | - | Required. A COG URL in the basemap coordinate system, `CogImageData`, or `CogRasterData`. Both in-memory formats include `bounds`, `width`, and `height`, plus RGBA byte `pixels` or `bands`, respectively. |
 | `maxSize` | `number` | `2048` | Maximum decoded side length, in pixels, for COG URLs. |
+| `blockSize` | `number` | `65536` | Cache block size in bytes for range reads from COG URLs. |
 | `bounds` | `CogImageData['bounds']` | Data bounds | Overrides the display extent in `[west, south, east, north]` order. |
 | `analysis` | `RasterAnalysis` | First band for in-memory band data | Apply band operations to a COG URL or raw bands. RGBA images do not support band operations. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
