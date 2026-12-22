@@ -305,7 +305,9 @@ Use `@antv/l7/webmcp` to expose view, layer, and styling operations for the curr
 
 `map.exportImage(): Promise<Blob>`
 
-Returns a PNG at device-pixel resolution, composited from the basemap canvas and visible layers. Export works with built-in views and basemaps that expose a readable canvas, such as MapLibre GL, Mapbox GL, and AMap. Wait for the basemap and tiles to load. Mapbox GL requires `preserveDrawingBuffer`. DOM controls and popups stay on the page. See the [PNG export example](/examples/map-export-png/).
+Returns a PNG at device-pixel resolution, composited from the basemap canvas and visible layers. Export works with built-in views and basemaps that expose a readable canvas, such as MapLibre GL, Mapbox GL, and AMap. Wait for the basemap and tiles to load. Mapbox GL requires `preserveDrawingBuffer`. DOM controls and popups stay on the page.
+
+The result is a PNG `Blob`, not a Base64 string. To preview or download it, create a URL with `URL.createObjectURL(png)` and assign it to `img.src` or a download link's `href`. Call `URL.revokeObjectURL(url)` when you no longer need the URL. See the [PNG export example](/examples/map-export-png/).
 
 ```typescript
 const png = await map.exportImage();
