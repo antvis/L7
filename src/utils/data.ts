@@ -6,7 +6,7 @@ const propertiesCache = new WeakMap<
   Array<Record<string, unknown> | null>
 >();
 
-/** 提取要素的非几何属性。properties Struct 列展开平铺，其余列原样输出。 */
+/** Extracts a feature's non-geometric properties. The properties Struct column is flattened; other columns pass through as-is. */
 export function getProperties(
   data: DataTable,
   index: number,

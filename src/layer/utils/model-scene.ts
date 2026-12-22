@@ -1,6 +1,6 @@
 import type { Device, RenderPass } from '@luma.gl/core';
-import { ModelNode } from '@luma.gl/engine';
-import { createScenegraphsFromGLTF, postProcessGLTF, type GLTFWithBuffers } from '@luma.gl/engine/gltf';
+import type { ModelNode } from '@luma.gl/engine';
+import type { GLTFWithBuffers } from '@luma.gl/engine/gltf';
 import { Matrix4 } from '@math.gl/core/matrix';
 import { lngLatToWorld, MAX_LATITUDE } from '@math.gl/geospatial/web-mercator';
 import type { RenderViewport } from '../../engine';
@@ -20,28 +20,19 @@ export interface ModelSceneOptions {
   animation?: string;
 }
 
-type LoadModel = (
-  url: string,
-  loader: unknown,
-  options: { core: { fetch: { signal?: AbortSignal } } },
-) => Promise<GLTFWithBuffers>;
-
-/** 将 luma.gl glTF 场景放入地图的投影视口。 */
+/** Places a luma.gl glTF scene into the map's projection viewport. */
 export async function loadModelScene(
   device: Device,
   input: string | ModelData,
   options: ModelSceneOptions,
   signal?: AbortSignal,
 ) {
-  let source: GLTFWithBuffers;
-  if (typeof input === 'string') {
-    const dependencies = getLoaderRegistry().model;
-    assert(dependencies, 'Import "@antv/l7/loaders/model" before loading a model URL');
-    const load = dependencies.load as LoadModel;
-    source = await load(input, dependencies.GLTFLoader, { core: { fetch: { signal } } });
-  } else {
-    source = modelDataToGLTF(input);
-  }
+  const dependencies = getLoaderRegistry().model;
+  assert(dependencies, 'Import "@antv/l7/loaders/model" before adding a model layer');
+  const { load, GLTFLoader, createScenegraphsFromGLTF, postProcessGLTF } = dependencies;
+  const source = typeof input === 'string'
+    ? await load(input, GLTFLoader, { core: { fetch: { signal } } }) as GLTFWithBuffers
+    : modelDataToGLTF(input);
   signal?.throwIfAborted();
   const gltf = postProcessGLTF(source);
   const { animation } = options;
@@ -58,7 +49,7 @@ export async function loadModelScene(
   const transform = new Matrix4().rotateX(Math.PI / 2).rotateZ(rz).rotateY(ry).rotateX(rx).scale(options.scale);
   const materials = new Set<NonNullable<ModelNode['model']['material']>>();
   root.traverse((node) => {
-    if (!(node instanceof ModelNode)) return;
+    if (!(node instanceof dependencies.ModelNode)) return;
     if (node.model.material) materials.add(node.model.material);
     node.model.shaderInputs.setProps({
       lighting: {
@@ -78,7 +69,7 @@ export async function loadModelScene(
   const project = (viewport: RenderViewport) => {
     const units = viewport.unitsPerMeter;
     const worldX = x - Math.round((x - viewport.centerWorld[0]) / 512) * 512;
-    // 光照计算使用以模型锚点为原点的米制坐标，避免墨卡托坐标舍入影响几何法线。
+    // Lighting uses meter coordinates centered on the model anchor, avoiding Mercator rounding that would distort geometry normals.
     const projection = new Matrix4(viewport.viewProjectionMatrix);
     if (viewport.projection === 'globe') {
       const [nx, ny, nz] = globePosition([longitude, latitude]);
@@ -106,14 +97,14 @@ export async function loadModelScene(
     draw(renderPass: RenderPass, viewport: RenderViewport) {
       if (animation) animator.setTime(performance.now() - start);
       const projection = project(viewport);
-      // 透视投影把相机原点映射到 clip-space 的 [0, 0, z, 0]。
+      // Perspective projection maps the camera origin to clip-space [0, 0, z, 0].
       const inverse = projection.clone().invert();
       const eye = viewport.projection
         ? inverse.transform([0, 0, -1, 1])
         : inverse.transform([0, 0, 1, 0]);
       const camera = [eye[0] / eye[3], eye[1] / eye[3], eye[2] / eye[3]];
       root.traverse((node, { worldMatrix }) => {
-        if (!(node instanceof ModelNode)) return;
+        if (!(node instanceof dependencies.ModelNode)) return;
         const modelMatrix = worldMatrix.clone().multiplyRight(node.matrix);
         node.model.shaderInputs.setProps({
           pbrProjection: {
@@ -132,7 +123,7 @@ export async function loadModelScene(
       const y = 1 - pixel[1] / viewport.height * 2;
       let hit = false;
       root.traverse((node, { worldMatrix }) => {
-        if (hit || !(node instanceof ModelNode)) return;
+        if (hit || !(node instanceof dependencies.ModelNode)) return;
         const bounds = node.getBounds();
         if (!bounds) return;
         const inverse = projection.clone().multiplyRight(worldMatrix).multiplyRight(node.matrix).invert();

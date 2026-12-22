@@ -102,7 +102,7 @@ export function sampleWind(field: WindField, longitude: number, latitude: number
   return [interpolate(field.u), interpolate(field.v)];
 }
 
-/** 在当前位置的局部切平面中增加东西/南北米数。 */
+/** Adds east-west / north-south meters in the local tangent plane at the current position. */
 export function addMetersToLngLat(
   longitude: number,
   latitude: number,
@@ -113,7 +113,7 @@ export function addMetersToLngLat(
   return [position[0], position[1]];
 }
 
-/** 二阶 Runge-Kutta：在半步位置重新采样风速，再推进完整时间步。 */
+/** Second-order Runge-Kutta: resamples the wind at the midpoint, then advances the full time step. */
 export function advectWind(
   field: WindField,
   longitude: number,

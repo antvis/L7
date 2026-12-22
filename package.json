@@ -1,6 +1,6 @@
 {
   "name": "@antv/l7",
-  "version": "3.0.0-alpha.4",
+  "version": "3.0.0-rc.1",
   "description": "A Large-scale WebGL/WebGPU-powered Geospatial Data Visualization Engine.",
   "type": "module",
   "sideEffects": [
@@ -110,11 +110,11 @@
   "limit-size": [
     {
       "path": "dist/l7.min.js",
-      "limit": "1.1 Mb"
+      "limit": "810 Kb"
     },
     {
       "path": "dist/l7.min.js",
-      "limit": "320 Kb",
+      "limit": "245 Kb",
       "gzip": true
     },
     {
@@ -130,6 +130,7 @@
   "dependencies": {
     "@luma.gl/core": "^10.0.0",
     "@luma.gl/engine": "^10.0.0",
+    "@luma.gl/shaders": "^10.0.0",
     "@mapbox/tiny-sdf": "^2.3.0",
     "@mapbox/vector-tile": "^3.0.0",
     "@math.gl/core": "^5.0.5",

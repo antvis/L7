@@ -23,7 +23,7 @@ import { getProperties } from '../../utils';
 import { pickPoint } from '../point/pick';
 import { ResourceTracker } from '../utils/resource-tracker';
 
-// supercluster 簇/叶子特征的最小读取面
+// Minimal read surface of supercluster cluster/leaf features
 interface Feature {
   geometry: { coordinates: [number, number] };
   properties: Record<string, unknown> | null;
@@ -32,21 +32,21 @@ interface Feature {
 const WORLD_BBOX: [number, number, number, number] = [-180, -85, 180, 85];
 
 export interface ClusterOptions extends PickableLayerOptions {
-  /** 聚类半径（屏幕像素 @512 世界网格，supercluster 语义），默认 40 */
-  clusterRadiusPixels?: number;
-  /** 聚类的最大 zoom（超过则逐点渲染），默认 16 */
+  /** Cluster distance (512-pixel tile grid), defaults to 40; does not affect point draw size. */
+  clusterRadius?: number;
+  /** Maximum zoom for clustering (points render individually beyond it), defaults to 16 */
   maxClusterZoom?: number;
-  /** 形成聚类所需的最少点数，默认 2 */
+  /** Minimum number of points to form a cluster, defaults to 2 */
   minPoints?: number;
-  /** 点半径（px），默认 5；簇要素收到 isCluster / pointCount，叶子收到原始属性 */
+  /** Point draw radius (CSS px), defaults to 5; cluster features receive isCluster / pointCount, leaves receive original properties. */
   radius?: AccessorValue<number>;
-  /** 十六进制颜色或 RGBA 0-1 元组，默认 #3873d9；同上按要素映射 */
+  /** Hex color or RGBA 0-1 tuple, defaults to #1890ff; mapped per feature as above */
   fill?: AccessorValue<ColorValue>;
 }
 
 /**
- * 聚合点图层：supercluster 分层聚类，缩放时簇自动分裂/合并
- * （整数 zoom 变更时重聚 + 重建 GPU 缓冲）。
+ * Cluster point layer: supercluster hierarchical clustering; clusters split/merge automatically on zoom
+ * (re-clustering + GPU buffer rebuild on integer zoom changes).
  */
 export class ClusterLayer implements Layer {
   readonly id: string;
@@ -78,10 +78,10 @@ export class ClusterLayer implements Layer {
     this.onClick = options.onClick;
     this.maxZoom = options.maxClusterZoom ?? 16;
     this.radiusOption = options.radius ?? 5;
-    this.colorOption = options.fill ?? '#3873d9';
+    this.colorOption = options.fill ?? '#1890ff';
     this.opacity = resolveOpacity(options);
 
-    // DataTable → GeoJSON features 喂给 supercluster
+    // DataTable → GeoJSON features fed to supercluster
     const positions = extractPositions(data);
     const features: unknown[] = [];
     for (let i = 0; i < data.length; i++) {
@@ -92,13 +92,13 @@ export class ClusterLayer implements Layer {
       });
     }
     this.index = new Supercluster({
-      radius: options.clusterRadiusPixels ?? 40,
+      radius: options.clusterRadius ?? 40,
       maxZoom: this.maxZoom,
       minPoints: options.minPoints ?? 2,
     });
     this.index.load(features as never[]);
 
-    // 构造期先按 zoom 0 聚合（首帧 draw 会按实际 zoom 重聚）
+    // Aggregate at zoom 0 during construction (the first draw re-clusters at the actual zoom)
     this.applyClusters(0);
   }
 
@@ -110,7 +110,7 @@ export class ClusterLayer implements Layer {
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
     const vp = viewport as WebMercatorViewport;
-    // supercluster 在 maxZoom + 1 层存放原始点，更高层级复用这组数据。
+    // supercluster stores original points at the maxZoom + 1 level; higher levels reuse this data.
     const zoom = Math.max(0, Math.min(this.maxZoom + 1, Math.floor(vp.zoom)));
     if (zoom !== this.clusteredZoom) this.applyClusters(zoom);
     const model = this.model;
@@ -134,7 +134,7 @@ export class ClusterLayer implements Layer {
     this.device = null;
   }
 
-  /** 取指定 zoom 的簇并重建渲染数据。 */
+  /** Gets clusters at the given zoom and rebuilds render data. */
   private applyClusters(zoom: number): void {
     this.clusteredZoom = zoom;
     this.features = (this.index.getClusters(WORLD_BBOX, zoom) as unknown as Feature[]).map(
@@ -174,7 +174,7 @@ export class ClusterLayer implements Layer {
       this.colorOption,
       this.opacity,
     );
-    // 整数 zoom 变更 → GPU 缓冲重建
+    // Integer zoom change → GPU buffer rebuild
     this.modelResources.destroy();
     this.model = null;
     if (this.device) this.model = this.createModel(this.device);

@@ -1,6 +1,6 @@
 import TinySDF from '@mapbox/tiny-sdf';
 
-/** 字形图集单元（atlas 像素坐标 + 推进宽）。 */
+/** Glyph atlas cell (atlas pixel coordinates + advance width). */
 export interface GlyphCell {
   x: number;
   y: number;
@@ -12,7 +12,7 @@ export interface GlyphCell {
   advance: number;
 }
 
-/** 货架装箱：逐项左到右排满换行，返回 atlas 尺寸与各项位置。 */
+/** Shelf packing: fills rows left to right with wrapping; returns the atlas size and each item's position. */
 export function packShelf(
   items: { width: number; height: number }[],
   atlasWidth: number,
@@ -35,9 +35,9 @@ export function packShelf(
 }
 
 /**
- * 字形图集：字符集 → tiny-sdf SDF 字形单元 → 货架装箱 → 单张纹理。
- * 使用 @mapbox/tiny-sdf 提供的字形边界、轴承与推进量，保持基线对齐。
- * 仅浏览器可用（依赖 canvas 2D），在 Layer.build（异步）中调用。
+ * Glyph atlas: character set → tiny-sdf SDF glyph cells → shelf packing → a single texture.
+ * Uses glyph bounds, bearings and advances from @mapbox/tiny-sdf to keep the baseline aligned.
+ * Browser-only (depends on canvas 2D); invoked in Layer.build (async).
  */
 export function buildTextAtlas(
   chars: string[],
@@ -47,7 +47,7 @@ export function buildTextAtlas(
   cells: Map<string, GlyphCell>;
   width: number;
   height: number;
-  /** SDF 采样缓冲（字形在单元内的左/上留白），布局时用于对齐 */
+  /** SDF sampling buffer (left/top padding of the glyph within its cell), used for alignment during layout */
   buffer: number;
   texture: HTMLCanvasElement;
 } {
@@ -98,7 +98,7 @@ export function buildTextAtlas(
   return { cells, width: canvas.width, height: canvas.height, buffer, texture: canvas };
 }
 
-/** 文本在 atlas 字号系下的总推进宽。 */
+/** Total advance width of the text in the atlas font size. */
 export function totalAdvance(text: string, cells: Map<string, GlyphCell>): number {
   let width = 0;
   for (const ch of text) {
@@ -107,7 +107,7 @@ export function totalAdvance(text: string, cells: Map<string, GlyphCell>): numbe
   return width;
 }
 
-/** 将整行字形的可见包围盒对齐到垂直锚点，返回基线 y。 */
+/** Aligns the visible bounding box of a full line of glyphs to the vertical anchor; returns the baseline y. */
 export function centeredBaseline(text: string, cells: Map<string, GlyphCell>, anchor = 0.5): number {
   let top = 0;
   let bottom = 0;

@@ -5,69 +5,66 @@ import type { AccessorValue, ColorValue } from './utils/attributes';
 import type { CollisionSymbol } from './utils/symbol-layout';
 
 export interface GlowStyle<Radius = AccessorValue<number>> {
-  /** 外发光向外扩展的距离（CSS 像素）。0 关闭该要素的发光。 */
+  /** Distance the outer glow extends (CSS pixels). 0 disables the glow for that feature. */
   radius: Radius;
-  /** 默认使用点的填色或线的描边颜色。 */
+  /** Defaults to the point fill color or the line stroke color. */
   color?: ColorValue;
-  /** 发光起始透明度，范围 0–1，默认 0.5。 */
+  /** Glow starting opacity, range 0–1, defaults to 0.5. */
   opacity?: number;
 }
 
-/** 图层构建时可用的运行时能力。 */
+/** Runtime capabilities available while a layer builds. */
 export interface LayerContext {
   readonly device: Device;
   readonly viewport: Viewport;
-  /** 数据、动画或异步资源变化后请求下一帧。 */
+  /** Requests the next frame after data, animation or async resources change. */
   invalidate(): void;
 }
 
-/** 拾取信息。 */
+/** Pick information. */
 export interface PickInfo {
   layer: Layer;
   featureIndex: number;
-  /** 稳定要素标识（图层提供时）。 */
+  /** Stable feature identifier (when the layer provides one). */
   featureId?: FeatureId;
-  /** 画布物理像素坐标 */
-  x: number;
-  y: number;
-  /** 相对地图容器左上角的 CSS 像素坐标。 */
+  /** CSS-pixel coordinates relative to the map container's top-left corner. */
   pixel: [number, number];
-  /** 指针与地图平面或球面的交点，未相交时为 null。 */
+  /** Intersection of the pointer with the map plane or globe (same datum as the basemap); null when there is no intersection. */
   coordinate: [number, number] | null;
-  /** 命中要素的非几何属性 */
+  /** Non-geometric properties of the hit feature */
   properties: Record<string, unknown> | null;
 }
 
-/** 所有图层共享的基础配置。 */
+/** Base config shared by all layers. */
 export interface BaseLayerOptions {
-  /** 图层唯一标识。配置式 API 必填；类式 API 未提供时使用图层默认名。 */
+  /** Unique layer id. Required in the config-style API; the class-style API falls back to the layer's default name. */
   id?: string;
-  /** 图层透明度 0-1，默认 1 */
+  /** Layer opacity 0-1, defaults to 1 */
   opacity?: number;
-  /** 是否可见，默认 true（不可见图层不参与渲染与拾取） */
+  /** Whether the layer is visible, defaults to true (invisible layers are skipped in rendering and picking) */
   visible?: boolean;
 }
 
-/** 图层在地图中的叠放顺序和可见范围。 */
+/** Layer stacking order and visibility range on the map. */
 export interface LayerDisplayOptions {
-  /** 数值越大越靠上。默认 0，相同值按添加顺序绘制。 */
+  /** Higher values stack on top. Defaults to 0; ties draw in insertion order. */
   zIndex?: number;
-  /** 最低可见缩放级别（含）。 */
+  /** Minimum visible zoom level (inclusive). */
   minVisibleZoom?: number;
-  /** 最高可见缩放级别（含）。 */
+  /** Maximum visible zoom level (inclusive). */
   maxVisibleZoom?: number;
 }
 
-/** 支持要素拾取的图层配置（deck.gl pickable 语义）。 */
+/** Layer config with feature picking (deck.gl pickable semantics). */
 export interface PickableLayerOptions extends BaseLayerOptions {
-  /** 是否参与拾取，默认 false；提供事件回调时自动视为 true。 */
+  /** Whether the layer participates in picking, defaults to false; supplying an event callback implies true. */
   pickable?: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
 }
 
 export interface FeatureStyleOptions extends PickableLayerOptions {
-  /** 默认使用 GeoJSON feature.id，缺失时使用行号。相同 ID 的要素共享状态。 */
+  /** Defaults to GeoJSON feature.id, falling back to the row index. Features sharing an ID share state. */
   featureId?: AccessorValue<FeatureId>;
 }
 
@@ -79,57 +76,63 @@ export interface FeatureState {
 
 export interface MeshPick {
   featureIndex: number;
-  /** 归一化裁剪深度，越小越近。 */
+  /** Normalized clip depth; smaller is closer. */
   depth: number;
 }
 
 export type FeatureHighlight = Pick<FeatureState, 'fill' | 'stroke'>;
 
-/** @deprecated 使用 BaseLayerOptions 或 PickableLayerOptions。 */
-export type CommonLayerOptions = PickableLayerOptions;
-
-/** 运行时图层接口：Map 负责在 draw/pick 之前完成 build。 */
+/** Runtime layer interface: Map completes build before draw/pick. */
 export interface Layer {
-  /** 场景内稳定标识。 */
+  /** Stable identifier within the scene. */
   readonly id: string;
-  /** 要素数据；无要素概念的图层（如图片叠加）可缺省 */
+  /** Feature data; layers without a feature concept (e.g. image overlay) may omit it */
   readonly data?: DataTable;
-  /** 不可见时 Map 跳过渲染与拾取 */
+  /** When invisible, Map skips rendering and picking */
   readonly visible: boolean;
-  /** false 时 Map 跳过该图层的拾取。 */
+  /** When false, Map skips picking for this layer. */
   readonly pickable: boolean;
-  /** 图层事件回调（由 Map 在容器上代理后分发） */
+  /** Layer event callbacks (proxied by Map on the container, then dispatched) */
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
-  /** 异构资源（如图片纹理）的图层可为异步；Map 会 await。 */
+  /** Layers with async resources (e.g. image textures) may be async; Map awaits them. */
   build(context: LayerContext, signal?: AbortSignal): void | Promise<void>;
   draw(renderPass: RenderPass, viewport: Viewport): void;
-  /** MaskLayer 裁剪目标；普通图层不实现。 */
+  /** MaskLayer clip target; regular layers do not implement it. */
   readonly maskTargets?: readonly string[];
-  /** 目标图层保留遮罩内部或外部；普通图层不实现。 */
+  /** Whether the target layer keeps the mask's inside or outside; regular layers do not implement it. */
   readonly maskMode?: 'inside' | 'outside';
-  /** 向 stencil 写入当前遮罩；普通图层不实现。 */
+  /** Writes the current mask into the stencil; regular layers do not implement it. */
   drawMask?(renderPass: RenderPass, viewport: Viewport): void;
-  /** 判断屏幕点是否位于裁剪区域内；普通图层不实现。 */
+  /**
+   * @internal Engine-internal contract: pixel is in canvas physical pixels (the output unit of viewport.project).
+   * Whether a screen point lies inside the mask clip region; regular layers do not implement it.
+   */
   containsMaskPoint?(pixel: [number, number], viewport: Viewport): boolean;
-  /** 返回命中要素索引；未命中返回 null */
+  /**
+   * @internal Engine-internal contract: pixel is in canvas physical pixels (the output unit of viewport.project).
+   * For user-facing picking use Map.pick (CSS pixels). Returns the hit feature index, or null on miss.
+   */
   pick(pixel: [number, number], viewport: Viewport): number | null;
-  /** 未命中返回 null，无深度拾取时返回 undefined。 */
+  /**
+   * @internal Engine-internal contract: pixel is in canvas physical pixels (the output unit of viewport.project).
+   * Returns null on miss, or undefined when depth picking is unavailable.
+   */
   pickDepth?(pixel: [number, number], viewport: Viewport): MeshPick | null | undefined;
   readonly collisionGroup?: string;
   getCollisionSymbols?(viewport: Viewport): CollisionSymbol[];
   applyCollisionSymbols?(visible: ReadonlyMap<number, number>, viewport: Viewport): void;
   /**
-   * 拾取要素的属性（PickInfo.properties 的来源）。
-   * 聚合图层返回单元格统计；默认从 data 行取非几何属性。
+   * Properties of the picked feature (the source of PickInfo.properties).
+   * Aggregation layers return cell stats; by default non-geometric properties come from the data row.
    */
   getFeatureProperties?(index: number): Record<string, unknown> | null;
   getFeatureId?(index: number): FeatureId | undefined;
-  /** 判断是否存在显式 ID，供数据替换时恢复选中状态。 */
+  /** Whether an explicit ID exists, used to restore selection after data replacement. */
   hasStableFeatureId?(id: FeatureId): boolean;
-  /** 按 ID 替换状态；null 清除覆盖。 */
+  /** Replaces state by ID; null clears the override. */
   setFeatureStates?(updates: ReadonlyMap<FeatureId, FeatureState | null>): void;
-  /** 引擎生成的悬停或选中样式，独立于应用设置的要素状态。 */
+  /** Engine-generated hover or selection styling, independent of app-set feature state. */
   setFeatureHighlights?(updates: ReadonlyMap<FeatureId, FeatureHighlight | null>): void;
   destroy(): void;
 }

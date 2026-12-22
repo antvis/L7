@@ -4,7 +4,6 @@ import { PNG } from 'pngjs';
 import { describe, expect, test } from 'vitest';
 import type { Geometry, LayerSpec } from '../../src';
 import { GlobeViewport, WebMercatorViewport } from '../../src/engine';
-import { densifyArc } from '../../src/layer/utils/geodesic';
 import type { VisualCaseName } from './fixture/cases';
 import { isMagenta, setupBrowserTests } from './utils';
 
@@ -413,7 +412,7 @@ describe.sequential('rendered pixels', () => {
         });
         const collection = (features: ReturnType<typeof point>[]) => ({ type: 'FeatureCollection' as const, features });
         const icon = {
-          type: 'icon' as const, iconAtlasUrl: iconAtlas, height: 20, pickable: true,
+          type: 'icon' as const, iconUrl: iconAtlas, height: 20, pickable: true,
           iconMapping: { pin: { x: 0, y: 0, width: 60, height: 20, anchorX: 0, anchorY: 10 } },
         };
         await map.addLayer({ ...icon, id: 'wide-icon', data: collection([point(80, 60)]) });
@@ -712,7 +711,7 @@ describe.sequential('rendered pixels', () => {
       const colorAt = (image: PNG, x: number, y: number) =>
         [...image.data.subarray((y * image.width + x) * 4, (y * image.width + x) * 4 + 4)];
       const hit = (x: number, y: number) => map.evaluate(
-        (map, pixel) => map.pick(pixel)?.layer.id ?? null, [x * dpr, y * dpr] as [number, number],
+        (map, pixel) => map.pick(pixel)?.layer.id ?? null, [x, y] as [number, number],
       );
 
       const original = await screenshot();
@@ -741,7 +740,7 @@ describe.sequential('rendered pixels', () => {
   }, 30_000);
 
   test.each([
-    'layer-line-basic', 'layer-polygon-basic', 'layer-arc-basic', 'layer-heatmap-basic', 'layer-grid-basic',
+    'layer-line-basic', 'layer-polygon-basic', 'layer-s2-basic', 'layer-arc-basic', 'layer-heatmap-basic', 'layer-grid-basic',
     'layer-hexagon-basic', 'layer-cluster-basic', 'layer-bitmap-basic', 'layer-icon-basic', 'layer-text-basic',
     'layer-mask-basic', 'layer-mask-outside', 'layer-mask-spotlight', 'layer-cog-basic', 'layer-trips-basic',
   ] satisfies VisualCaseName[])(
@@ -800,7 +799,7 @@ describe.sequential('rendered pixels', () => {
           type: 'FeatureCollection' as const,
           features: [{
             geometry: { type: 'Point' as const, coordinates },
-            properties: { width: 4, rotation: 90 },
+            properties: { width: 10, rotation: 90 },
           }],
         };
         const layers: LayerSpec[] = [
@@ -822,10 +821,10 @@ describe.sequential('rendered pixels', () => {
         await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
         const [x, y] = map.project(coordinates)!;
         const pick = (dx: number, dy: number) =>
-          map.pick([(x + dx) * devicePixelRatio, (y + dy) * devicePixelRatio])?.layer.id ?? null;
-        return { x, y, picks: [pick(8, 0), pick(-40, -14), pick(32, -8), pick(-14, -30)] };
+          map.pick([x + dx, y + dy])?.layer.id ?? null;
+        return { x, y, picks: [pick(14, 0), pick(16, 0), pick(-40, -14), pick(32, -8), pick(-14, -30)] };
       }, iconUrl);
-      expect(result.picks).toEqual(['point', 'icon', 'text', null]);
+      expect(result.picks).toEqual(['point', null, 'icon', 'text', null]);
 
       const screenshot = PNG.sync.read(await probe.locator('canvas').screenshot({ scale: 'css' }));
       const rgb = (dx: number, dy: number) => {
@@ -833,7 +832,7 @@ describe.sequential('rendered pixels', () => {
         return Array.from(screenshot.data.subarray(offset, offset + 3));
       };
       expect(rgb(0, 0)).toEqual([255, 0, 0]);
-      expect(rgb(8, 0)).toEqual([0, 255, 0]);
+      expect(rgb(14, 0)).toEqual([0, 255, 0]);
       expect(rgb(-40, -14)).toEqual([0, 0, 255]);
       const textPixels = Array.from({ length: 20 }, (_, y) =>
         Array.from({ length: 20 }, (_, x) => rgb(x + 25, y - 15)),
@@ -842,7 +841,7 @@ describe.sequential('rendered pixels', () => {
       const updated = await map.evaluate(async (map, { x, y }) => {
         await map.updateLayer('icon', { offset: [-65, -35] });
         const pick = (dx: number) =>
-          map.pick([(x + dx) * devicePixelRatio, (y - 14) * devicePixelRatio])?.layer.id ?? null;
+          map.pick([x + dx, y - 14])?.layer.id ?? null;
         const results = [pick(-40), pick(-70)];
         map.destroy();
         return results;
@@ -883,13 +882,17 @@ describe.sequential('rendered pixels', () => {
           },
         });
         await map.addLayer({
-          id: 'vector', type: 'mvt', maxTileZoom: 0,
-          data: mode === 'url' ? '/tiles/{z}/{x}/{y}.pbf' : async ({ z, x, y }, signal) => {
-            const response = await fetch(`/tiles/${z}/${x}/${y}.pbf`, { signal });
-            return new Uint8Array(await response.arrayBuffer());
+          id: 'vector', type: 'mvt',
+          data: {
+            maxTileZoom: 0,
+            promoteId: 'name',
+            tiles: mode === 'url' ? '/tiles/{z}/{x}/{y}.pbf' : async ({ z, x, y }, signal) => {
+              const response = await fetch(`/tiles/${z}/${x}/${y}.pbf`, { signal });
+              return new Uint8Array(await response.arrayBuffer());
+            },
           },
-          sourceLayer: ['cities', 'rivers', 'lakes'], promoteId: 'name', pointRadius: 3,
-          lineStrokeWidth: 3, lineStroke: '#ff00ff', polygonFill: '#ffff00', pickable: true,
+          sourceLayer: ['cities', 'rivers', 'lakes'], point: { radius: 3 },
+          line: { strokeWidth: 3, stroke: '#ff00ff' }, polygon: { fill: '#ffff00' }, pickable: true,
           hover: { fill: '#00ffff' },
           selection: { fill: '#ff8000' },
         });
@@ -958,30 +961,25 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
-  test.each(['meters', 'relative'] as const)('draws and picks %s arcs in Globe and Mercator with the same layer', async (mode) => {
+  test('draws and picks relative arcs in Globe and Mercator with the same layer', async () => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
     try {
       const start: [number, number] = [-16, 27];
       const end: [number, number] = [16, 27];
       const radians = Math.PI / 180;
-      const relativeHeight = 6_370_972 * Math.asin(Math.cos(27 * radians) * Math.sin(16 * radians));
-      const arcHeight = mode === 'relative' ? relativeHeight : 1_500_000;
+      const raisedHeight = 6_370_972 * Math.asin(Math.cos(27 * radians) * Math.sin(16 * radians));
       const camera = { longitude: 0, latitude: 15, zoom: 0, bearing: 0, pitch: 20 };
       const map = await runtime.openMap(probe, { type: 'globe', center: [0, 15], zoom: 0, pitch: 20 });
-      const layer = await map.evaluateHandle(async (map, { start, end, arcHeight, mode }) => map.addLayer({
-        id: 'raised', type: 'arc', stroke: '#ff00ff', strokeWidth: 6, pickable: true,
-        ...(mode === 'relative' ? { arcHeightScale: 1 } : { arcHeight }),
+      const layer = await map.evaluateHandle(async (map, { start, end }) => map.addLayer({
+        id: 'raised', type: 'arc', stroke: '#ff00ff', strokeWidth: 6, pickable: true, arcHeight: 1,
         data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [start, end] } }] },
-      }), { start, end, arcHeight, mode });
-      const samples = densifyArc(start, end);
-      const midpoint: [number, number] = mode === 'relative'
-        ? [0, Math.atan(Math.tan(27 * radians) / Math.cos(16 * radians)) / radians]
-        : samples[(samples.length - 1) / 2];
+      }), { start, end });
+      const midpoint: [number, number] = [0, Math.atan(Math.tan(27 * radians) / Math.cos(16 * radians)) / radians];
 
       for (const projection of ['globe', 'mercator'] as const) {
         const viewport = projection === 'globe' ? new GlobeViewport(camera, 400, 300, 1)
           : new WebMercatorViewport(camera, 400, 300);
-        const raised = viewport.project(midpoint, arcHeight);
+        const raised = viewport.project(midpoint, raisedHeight);
         const ground = viewport.project(midpoint);
         const result = await map.evaluate((map, { projection, raised, ground, layer }) => {
           map.setProjection(projection);
@@ -1005,7 +1003,7 @@ describe.sequential('rendered pixels', () => {
       const map = await runtime.openMap(probe, { type: 'globe', center: [0, 0], zoom: 0 });
       await map.evaluate(async (map) => {
         await map.addLayer({
-          id: 'long-arc', type: 'arc', arcHeightScale: 1, stroke: '#ff00ff', strokeWidth: 6,
+          id: 'long-arc', type: 'arc', arcHeight: 1, stroke: '#ff00ff', strokeWidth: 6,
           data: { type: 'FeatureCollection', features: [
             { geometry: { type: 'LineString', coordinates: [[-80, 0], [80, 0]] } },
           ] },
@@ -1040,12 +1038,15 @@ describe.sequential('rendered pixels', () => {
         });
         let pending: AbortSignal | undefined;
         await map.addLayer({
-          id: 'pending', type: 'mvt', maxTileZoom: 0,
-          data: (_, signal) => {
-            pending = signal;
-            return new Promise((_, reject) => {
-              signal.addEventListener('abort', () => reject(signal.reason), { once: true });
-            });
+          id: 'pending', type: 'mvt',
+          data: {
+            maxTileZoom: 0,
+            tiles: (_, signal) => {
+              pending = signal;
+              return new Promise((_, reject) => {
+                signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+              });
+            },
           },
         });
         return { requests, get pending() { return pending; } };
@@ -1249,7 +1250,7 @@ describe.sequential('rendered pixels', () => {
           }] },
         };
         await map.addLayer(type === 'grid' ? { ...options, type, cellSizeMeters: 1_000_000 }
-          : { ...options, type, radiusMeters: 500_000 });
+          : { ...options, type, radius: 500_000 });
       }, type);
       const inspect = async (longitudes: number[]) => {
         const samples = await map.evaluate(async (map, longitudes) => {
@@ -1317,6 +1318,42 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
+  test('interpolates uneven heatmap stops and extends the endpoint colors', async () => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(page, { type: 'none', center: [0, 0], zoom: 2 });
+      const centers = await map.evaluate(async (map) => {
+        const longitudes = [-24, -8, 8, 24];
+        await map.addLayer({
+          id: 'heat-stops', type: 'heatmap', radius: 24, intensity: 1, weight: { field: 'weight' },
+          colorRamp: [
+            { position: 0.1, color: '#f00' },
+            { position: 0.25, color: '#0f0' },
+            { position: 0.65, color: '#00f' },
+          ],
+          data: { type: 'FeatureCollection', features: longitudes.map((x, i) => ({
+            geometry: { type: 'Point', coordinates: [x, 0] },
+            properties: { weight: [0.05, 0.25, 0.43, 1][i] },
+          })) },
+        });
+        return longitudes.map((x) => map.project([x, 0])!);
+      });
+      const image = PNG.sync.read(await page.locator('canvas').screenshot());
+      const [low, stop, blended, high] = centers.map(([x, y]) => {
+        const offset = (Math.floor(y) * image.width + Math.floor(x)) * 4;
+        return [...image.data.subarray(offset, offset + 3)];
+      });
+      expect(low).toEqual([255, 0, 0]);
+      expect(stop[1]).toBeGreaterThan(230);
+      expect(blended[0]).toBe(0);
+      expect(blended[1]).toBeGreaterThan(80);
+      expect(blended[2]).toBeGreaterThan(80);
+      expect(high).toEqual([0, 0, 255]);
+    } finally {
+      await page.close();
+    }
+  }, 30_000);
+
   test.each([[0, 0], [30, -18]] as const)('clips surface heat density on a globe offset by [%i, %i]', async (x, y) => {
     const probe = await runtime.browser.newPage();
     try {
@@ -1326,7 +1363,7 @@ describe.sequential('rendered pixels', () => {
       const baseline = await capture();
       await map.evaluate(async (map) => {
         await map.addLayer({
-          id: 'limb-heat', type: 'heatmap', radiusPixels: 30, intensity: 1,
+          id: 'limb-heat', type: 'heatmap', radius: 30, intensity: 1,
           colorRamp: ['#ff00ff', '#ff00ff'],
           data: { type: 'FeatureCollection', features: [{
             geometry: { type: 'Point', coordinates: [80, 0] },
@@ -1843,7 +1880,7 @@ describe.sequential('rendered pixels', () => {
         return {
           projection: map.getProjection(), zoom: map.getZoom(), points,
           roundTrip: map.unproject(points[2]),
-          hits: points.slice(2).map(([x, y]) => map.pick([x * devicePixelRatio, y * devicePixelRatio])?.layer.id),
+          hits: points.slice(2).map(([x, y]) => map.pick([x, y])?.layer.id),
         };
       });
       expect(initial.projection).toBe('cartesian');
@@ -1925,7 +1962,7 @@ describe.sequential('rendered pixels', () => {
         await frames();
         const canvas = container.querySelector('canvas')!;
         const afterResize = map.project(center)!;
-        const pick = map.pick([afterResize[0] * 2, afterResize[1] * 2])?.layer.id;
+        const pick = map.pick(afterResize)?.layer.id;
         const offGlobe = type === 'globe' ? map.unproject([0, 0]) : null;
         if (type === 'none' || type === 'default') {
           container.addEventListener('pointerup', () => {
@@ -1994,13 +2031,14 @@ describe.sequential('rendered pixels', () => {
         const empty = { ...data, features: [] };
         const [x, y] = map.project([0, 0])!;
         const pixel = [x * devicePixelRatio, y * devicePixelRatio] as [number, number];
+        const cssPixel = [x, y] as [number, number];
         const context = new OffscreenCanvas(1, 1).getContext('2d')!;
         const sample = async () => {
           const image = await createImageBitmap(await map.exportImage());
           context.clearRect(0, 0, 1, 1);
           context.drawImage(image, -pixel[0], -pixel[1]);
           image.close();
-          return [context.getImageData(0, 0, 1, 1).data[3] > 0, map.pick(pixel)?.layer.id ?? null];
+          return [context.getImageData(0, 0, 1, 1).data[3] > 0, map.pick(cssPixel)?.layer.id ?? null];
         };
 
         const config = { id: type, data: empty, pickable: true };

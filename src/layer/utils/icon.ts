@@ -14,7 +14,7 @@ export interface IconFrames {
   layouts: Float32Array;
 }
 
-/** 图标名称 → atlas UV 与宽高/锚点布局。 */
+/** Icon name → atlas UV and size/anchor layout. */
 export function buildIconFrames(
   names: string[],
   mapping: Record<string, IconMapping>,

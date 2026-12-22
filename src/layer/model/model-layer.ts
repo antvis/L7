@@ -7,21 +7,21 @@ import { resolveLayerId, resolveOpacity, resolvePickable, resolveVisible, type C
 import { loadModelScene, type ModelSceneOptions } from '../utils/model-scene';
 
 export interface ModelOptions extends PickableLayerOptions {
-  /** glTF/GLB URL，或直接三角网格。 */
+  /** glTF/GLB URL, or a raw triangle mesh. */
   data: string | ModelData;
-  /** 地理锚点 [longitude, latitude, altitudeMeters?]。 */
+  /** Geographic anchor [longitude, latitude, altitudeMeters?]. */
   coordinates: [number, number] | [number, number, number];
-  /** 每个模型单位对应的米数。 */
+  /** Meters per model unit. */
   scale?: number | [number, number, number];
-  /** glTF 本地 XYZ 轴旋转角度（度）。 */
+  /** Rotation angles around the glTF local XYZ axes (degrees). */
   rotation?: [number, number, number];
-  /** 基础材质色乘色，默认白色。 */
+  /** Base material tint color, defaults to white. */
   tint?: ColorValue;
-  /** 循环播放指定名称的 glTF 动画。 */
+  /** Loops the named glTF animation. */
   animation?: string;
 }
 
-/** 地图锚定的模型图层。 */
+/** Map-anchored model layer. */
 export class ModelLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;

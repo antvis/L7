@@ -4,6 +4,7 @@ import { PointLayer, type PointOptions } from './point';
 import { LineLayer, type LineOptions } from './line';
 import { ArcLayer, type ArcOptions } from './arc';
 import { PolygonLayer, type PolygonOptions } from './polygon';
+import { S2Layer, type S2Options } from './s2';
 import { HeatmapLayer, type HeatmapOptions } from './heatmap';
 import { WindLayer, type WindOptions } from './wind';
 import { GridLayer, type GridOptions } from './grid';
@@ -16,7 +17,7 @@ import type { ScreenPair } from './utils/symbol-layout';
 import { MaskLayer, type MaskOptions } from './mask';
 import { RasterTileLayer, type RasterTileOptions } from './raster-tile';
 import { TerrainTileLayer, type TerrainTileOptions } from './terrain-tile';
-import { MvtLayer, type MvtOptions } from './mvt';
+import { MvtLayer, type MvtOptions, type MvtSourceOptions } from './mvt';
 import { CogLayer, type CogOptions } from './cog';
 import { TripsLayer, type TripsOptions } from './trips';
 import { ColumnLayer, type ColumnOptions } from './column';
@@ -42,14 +43,14 @@ import {
 import type { ColorValue, SerializableAccessorValue } from './utils';
 
 interface IdentifiedLayerConfig extends LayerDisplayOptions {
-  /** 配置式 API 中必填，保证 AI、更新与事件绑定都有稳定引用。 */
+  /** Required in the config-style API so AI, updates and event binding all have a stable reference. */
   id: string;
 }
 
 interface HighlightedLayerConfig extends IdentifiedLayerConfig {
-  /** 临时覆盖悬停要素的颜色。图层须启用拾取。 */
+  /** Temporarily overrides the hovered feature's color. The layer must enable picking. */
   hover?: FeatureHighlight;
-  /** 启用点击单选并覆盖选中要素的颜色。图层须启用拾取。 */
+  /** Enables click single-select and overrides the selected feature's color. The layer must enable picking. */
   selection?: FeatureHighlight;
 }
 
@@ -63,7 +64,7 @@ export type LineLayerConfig = Omit<LineOptions, 'id' | 'curve'> & HighlightedLay
   data: DataInput;
 };
 
-/** 大圆弧线：复用 LineLayer 渲染内核，配置层不暴露 curve 开关。 */
+/** Great-circle arcs: reuses LineLayer's render kernel; the config layer does not expose a curve switch. */
 export type ArcLayerConfig = Omit<ArcOptions, 'id'> & HighlightedLayerConfig & {
   type: 'arc';
   data: DataInput;
@@ -72,6 +73,11 @@ export type ArcLayerConfig = Omit<ArcOptions, 'id'> & HighlightedLayerConfig & {
 export type PolygonLayerConfig = Omit<PolygonOptions, 'id'> & HighlightedLayerConfig & {
   type: 'polygon';
   data: DataInput;
+};
+
+export type S2LayerConfig = Omit<S2Options, 'id'> & HighlightedLayerConfig & {
+  type: 's2';
+  data: readonly Readonly<Record<string, unknown>>[];
 };
 
 export type HeatmapLayerConfig = Omit<HeatmapOptions, 'id'> & IdentifiedLayerConfig & {
@@ -156,12 +162,13 @@ export type PointCloudLayerConfig = Omit<PointCloudOptions, 'id'> & IdentifiedLa
   type: 'point-cloud';
 };
 
-/** UI、Schema 生成器与 AI 工具可直接消费的 canonical 类型清单。 */
+/** Canonical types consumable directly by UI, schema generators and AI tools. */
 export const LAYER_TYPES = Object.freeze([
   'point',
   'line',
   'arc',
   'polygon',
+  's2',
   'heatmap',
   'wind',
   'grid',
@@ -184,12 +191,13 @@ export const LAYER_TYPES = Object.freeze([
 
 export type LayerType = (typeof LAYER_TYPES)[number];
 
-/** AI / TypeScript 共享的 canonical 图层配置联合。 */
+/** Canonical layer config union shared by AI / TypeScript. */
 export type LayerConfig =
   | PointLayerConfig
   | LineLayerConfig
   | ArcLayerConfig
   | PolygonLayerConfig
+  | S2LayerConfig
   | HeatmapLayerConfig
   | WindLayerConfig
   | GridLayerConfig
@@ -232,7 +240,7 @@ export type SerializableFeatureCollection = Omit<FeatureCollection, 'features'> 
   features: SerializableFeature[];
 };
 
-/** JSON 可序列化的数据输入。DataTable / Uint8Array 仅属于运行时 LayerConfig。 */
+/** JSON-serializable data input. DataTable / Uint8Array belong only to the runtime LayerConfig. */
 export type SerializableDataInput = string | SerializableFeatureCollection;
 
 type SerializableInteraction<T> = Omit<T, 'onHover' | 'onClick'>;
@@ -266,10 +274,10 @@ export type LineLayerSpec = Omit<
 
 export type ArcLayerSpec = Omit<
   SerializableInteraction<ArcLayerConfig>,
-  'data' | 'strokeWidth' | 'stroke' | 'strokeEnd' | 'strokeDasharray' | 'featureId' | 'arcHeightScale' | 'glow'
+  'data' | 'strokeWidth' | 'stroke' | 'strokeEnd' | 'strokeDasharray' | 'featureId' | 'arcHeight' | 'glow'
 > & {
   data: SerializableDataInput;
-  arcHeightScale?: SerializableAccessorValue<number>;
+  arcHeight?: SerializableAccessorValue<number>;
   strokeWidth?: SerializableAccessorValue<number>;
   stroke?: SerializableAccessorValue<ColorValue>;
   strokeEnd?: SerializableAccessorValue<ColorValue>;
@@ -288,6 +296,12 @@ export type PolygonLayerSpec = Omit<
   stroke?: SerializableAccessorValue<ColorValue>;
   elevation?: SerializableAccessorValue<number>;
   featureId?: SerializableAccessorValue<FeatureId>;
+};
+
+export type S2LayerSpec = Omit<PolygonLayerSpec, 'type' | 'data'> & Pick<S2Options, 'idFormat'> & {
+  type: 's2';
+  field: string;
+  data: readonly Readonly<Record<string, JsonValue>>[];
 };
 
 export type HeatmapLayerSpec = Omit<HeatmapLayerConfig, 'data' | 'weight'> & {
@@ -370,24 +384,24 @@ export type RasterTileLayerSpec = Omit<RasterTileLayerConfig, 'data'> & { data: 
 
 export type MvtLayerSpec = Omit<
   SerializableInteraction<MvtLayerConfig>,
-  | 'data'
-  | 'filter'
-  | 'pointRadius'
-  | 'pointFill'
-  | 'lineStrokeWidth'
-  | 'lineStroke'
-  | 'polygonFill'
-  | 'polygonStroke'
-  | 'polygonStrokeWidth'
+  'data' | 'filter' | 'point' | 'line' | 'polygon'
 > & {
-  data: string;
-  pointRadius?: SerializableAccessorValue<number>;
-  pointFill?: SerializableAccessorValue<ColorValue>;
-  lineStrokeWidth?: SerializableAccessorValue<number>;
-  lineStroke?: SerializableAccessorValue<ColorValue>;
-  polygonFill?: SerializableAccessorValue<ColorValue>;
-  polygonStroke?: SerializableAccessorValue<ColorValue>;
-  polygonStrokeWidth?: SerializableAccessorValue<number>;
+  data: Omit<MvtSourceOptions, 'tiles'> & { tiles: string };
+  point?: {
+    radius?: SerializableAccessorValue<number>;
+    fill?: SerializableAccessorValue<ColorValue>;
+    stroke?: SerializableAccessorValue<ColorValue>;
+    strokeWidth?: SerializableAccessorValue<number>;
+  };
+  line?: {
+    stroke?: SerializableAccessorValue<ColorValue>;
+    strokeWidth?: SerializableAccessorValue<number>;
+  };
+  polygon?: {
+    fill?: SerializableAccessorValue<ColorValue>;
+    stroke?: SerializableAccessorValue<ColorValue>;
+    strokeWidth?: SerializableAccessorValue<number>;
+  };
 };
 
 export type CogLayerSpec = Omit<CogLayerConfig, 'data'> & { data: string };
@@ -440,12 +454,13 @@ export type PointCloudLayerSpec = Omit<PointCloudLayerConfig, 'data' | 'onClick'
   data: string | SerializablePointCloudData;
 };
 
-/** AI / MCP / JSON 持久化使用；不允许函数、DataTable 或 Uint8Array。 */
+/** For AI / MCP / JSON persistence; functions, DataTable and Uint8Array are not allowed. */
 export type LayerSpec =
   | PointLayerSpec
   | LineLayerSpec
   | ArcLayerSpec
   | PolygonLayerSpec
+  | S2LayerSpec
   | HeatmapLayerSpec
   | WindLayerSpec
   | GridLayerSpec
@@ -465,7 +480,7 @@ export type LayerSpec =
   | ModelLayerSpec
   | PointCloudLayerSpec;
 
-/** 配置 → 图层实例：只接受 canonical type，避免 AI 在别名之间摇摆。 */
+/** Config → layer instance: accepts only canonical types so AI does not waver between aliases. */
 export async function createLayer(config: LayerConfig): Promise<Layer> {
   assert(typeof config.id === 'string' && config.id.trim().length > 0, 'Layer config requires a non-empty id');
   switch (config.type) {
@@ -480,6 +495,9 @@ export async function createLayer(config: LayerConfig): Promise<Layer> {
     }
     case 'polygon': {
       return new PolygonLayer(await resolveData(config.data), config);
+    }
+    case 's2': {
+      return new S2Layer(config.data, config);
     }
     case 'heatmap': {
       return new HeatmapLayer(await resolveData(config.data), config);

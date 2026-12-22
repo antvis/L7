@@ -1,4 +1,4 @@
-/** 图层共享纯函数 API：值映射、共享投影、几何读取、单元格聚合。 */
+/** Shared pure-function layer APIs: value mapping, shared projection, geometry reading, cell aggregation. */
 
 export type {
   RGBA,
@@ -18,7 +18,6 @@ export type {
   ChannelSpec,
   AccessorValue,
   SerializableAccessorValue,
-  ValueOrAccessor,
 } from './attributes';
 export {
   resolveAccessor,
@@ -65,8 +64,8 @@ export { buildPolygonMesh, containsProjectedPolygon } from './polygon';
 export type { TerrainMesh } from './terrain';
 export { buildTerrainMesh } from './terrain';
 export { toNumberArray } from './trips';
-export type { MvtFeatureGroups } from './mvt';
-export { decodeMvtTile } from './mvt';
+export type { DecodedMvtTile, MvtFeatureGroups, MvtFilter } from './mvt';
+export { decodeMvtTile, selectMvtFeatures } from './mvt';
 
 export type { ModelData, ModelPrimitiveData } from './model';
 

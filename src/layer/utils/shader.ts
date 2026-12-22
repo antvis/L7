@@ -2,7 +2,7 @@ import { lngLatToWorld, worldToLngLat } from '@math.gl/geospatial/web-mercator';
 import { GlobeViewport, WebMercatorViewport, type RenderViewport, type Viewport } from '../../engine';
 
 /**
- * 共享投影 GLSL。顶点坐标由当前视口解释为经纬度或平面 XY。
+ * Shared projection GLSL. Vertex coordinates are interpreted by the current viewport as longitude/latitude or planar XY.
  * projectRelativeMercator evaluates the difference in atanh(sin(latitude))
  * relative to the origin. Its small-argument series preserves float precision.
  * mixProjection clips the globe's back hemisphere during the transition.
@@ -127,7 +127,7 @@ vec3 projectToScreen(vec2 pos) {
   return projectToScreen(pos, 0.0);
 }
 
-// screen.xy 是 y 向下的画布像素，screen.z 保留地球背面裁剪深度。
+// screen.xy holds canvas pixels with y downward; screen.z keeps the back-face clip depth of the globe.
 vec4 screenToNdc(vec3 screen) {
   return vec4(
     screen.x / u_viewport.x * 2.0 - 1.0,
@@ -152,7 +152,7 @@ function relativeMercatorUniforms(viewport: WebMercatorViewport): Record<string,
   };
 }
 
-/** 投影 uniforms（各图层 draw 时合并进 model uniforms）。 */
+/** Projection uniforms (merged into model uniforms by each layer at draw time). */
 export function projectionUniforms(
   viewport: Viewport,
 ): Record<string, unknown> {

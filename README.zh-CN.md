@@ -121,6 +121,7 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 | 图层 | 线（`line`） | 绘制道路、河流等路径。 |
 | 图层 | 大圆弧线（`arc`） | 沿大圆路径连接地点，可在 Mercator 和 Globe 上设置弧高。 |
 | 图层 | 面（`polygon`） | 为区域填色，或将建筑轮廓从 `Z=0` 挤出至 `elevation` 指定的高程（米）。 |
+| 图层 | S2 格网（`s2`） | 按预计算的 S2 Cell ID 在 Web 墨卡托或球面视图上绘制格子，支持着色和拾取。 |
 | 图层 | 图标（`icon`） | 使用单张图标或图标图集标记地点。 |
 | 图层 | 文字（`text`） | 在地图上标注地点名称、数值或其他属性。 |
 | 图层 | 遮罩（`mask`） | 裁剪目标图层，保留多边形内部或外部的内容。 |
@@ -143,7 +144,7 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 | 数据源 | L7 `DataTable`（GeoArrow） | 用 `tableFromGeoJSON` 将 GeoJSON 转成基于 Arrow 的列式表，供多个图层复用。 |
 | 数据源 | PNG、JPEG 等图片 | 用图片 URL 和地理范围或四角坐标配置 `bitmap`，也可用图片作为 `terrain` 的贴图。 |
 | 数据源 | XYZ 栅格瓦片 | 为 `raster-tile` 提供含 `{z}`、`{x}`、`{y}` 的瓦片 URL 模板。 |
-| 数据源 | MVT 矢量瓦片（PBF） | 为 `mvt` 提供瓦片 URL 模板，可用 `sourceLayer` 选择瓦片中的图层。 |
+| 数据源 | MVT 矢量瓦片（PBF） | 用 `data.tiles` 指定瓦片 URL 模板。多个绘制层传入同一个 `data` 对象即可共享瓦片。用 `sourceLayer` 选择瓦片中的图层。 |
 | 数据源 | COG 影像（WGS84） | 为 `cog` 提供云优化 GeoTIFF 的 URL 或解码后的 RGBA 像素数据。 |
 | 数据源 | DEM COG（WGS84）与高程网格 | 为 `terrain` 提供 DEM COG 的 URL 或规则高程网格。 |
 | 数据源 | Terrarium 高程瓦片（PNG） | 将 XYZ URL 模板作为 `terrain-tile` 的 `data`，可通过 `image` 配置同一 XYZ 网格的影像模板。 |

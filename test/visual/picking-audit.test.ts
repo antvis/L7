@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 import { describe, expect, test } from 'vitest';
 import { setupBrowserTests } from './utils';
@@ -37,6 +38,8 @@ describe('time-based and 3D picking', () => {
 
   test('picks projected model bounds and the original index of a drawn cloud point', async () => {
     const map = await runtime.openMap(runtime.page, { type: 'cartesian', metersPerUnit: 2 });
+    const modulePath = fileURLToPath(new URL('../../src/loader/model.ts', import.meta.url));
+    await runtime.page.addScriptTag({ type: 'module', url: `/@fs${encodeURI(modulePath)}` });
     const result = await map.evaluate(async (map) => {
       await map.addLayer({
         type: 'model', id: 'model', coordinates: [0, 0], pickable: true,
@@ -50,7 +53,7 @@ describe('time-based and 3D picking', () => {
       map.removeLayer('model');
       await map.addLayer({
         type: 'point-cloud', id: 'points', coordinates: [0, 0],
-        data: { positions: [30, 0, 0, 0, 0, 0] }, pointDiameter: 12, lod: true, pickable: true,
+        data: { positions: [30, 0, 0, 0, 0, 0] }, radius: 6, lod: true, pickable: true,
       });
       await map.exportImage();
       return {

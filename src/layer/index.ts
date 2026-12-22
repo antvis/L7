@@ -9,13 +9,13 @@ export type {
   FeatureHighlight,
   FeatureStyleOptions,
   GlowStyle,
-  CommonLayerOptions,
 } from './layer';
 export type { PointOptions } from './point';
 export type { LineOptions } from './line';
 export type { ArcOptions } from './arc';
 export type { PolygonOptions } from './polygon';
-export type { HeatmapOptions } from './heatmap';
+export type { S2Options } from './s2';
+export type { HeatmapOptions, HeatmapColorStop } from './heatmap';
 export type { WindOptions } from './wind';
 export type { GridOptions } from './grid';
 export type { HexagonOptions } from './hexagon';
@@ -25,7 +25,7 @@ export type { IconMapping, IconOptions } from './icon';
 export type { TextOptions, TextBackgroundStyle } from './text';
 export type { MaskOptions } from './mask';
 export type { RasterTileOptions } from './raster-tile';
-export type { MvtOptions } from './mvt';
+export type { MvtOptions, MvtSourceOptions } from './mvt';
 export type { CogOptions, CogImageData, CogRasterData, CogPixel, RasterAnalysis } from './cog';
 export type { TripsOptions } from './trips';
 export type { ColumnOptions } from './column';
@@ -47,6 +47,7 @@ export type {
   LineLayerConfig,
   ArcLayerConfig,
   PolygonLayerConfig,
+  S2LayerConfig,
   HeatmapLayerConfig,
   WindLayerConfig,
   GridLayerConfig,
@@ -69,6 +70,7 @@ export type {
   LineLayerSpec,
   ArcLayerSpec,
   PolygonLayerSpec,
+  S2LayerSpec,
   HeatmapLayerSpec,
   WindLayerSpec,
   GridLayerSpec,

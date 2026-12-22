@@ -41,9 +41,12 @@ describe('StandaloneNavigation', () => {
 
   const modes = ['none', 'cartesian', 'globe'] as const;
 
-  function setup(options: StandaloneInteractionOptions = {}, mode: StandaloneBasemap['type'] = 'none', dpr = 1) {
+  function setup(
+    options: StandaloneInteractionOptions = {}, mode: StandaloneBasemap['type'] = 'none', dpr = 1,
+    limits?: ConstructorParameters<typeof StandaloneCameraProvider>[4],
+  ) {
     const container = new MapContainer();
-    const provider = new StandaloneCameraProvider(center, mode);
+    const provider = new StandaloneCameraProvider(center, mode, undefined, undefined, limits);
     const element = container as unknown as HTMLElement;
     const viewport = () => provider.createViewport(400 * dpr, 300 * dpr, dpr);
     const canvas = {
@@ -60,6 +63,17 @@ describe('StandaloneNavigation', () => {
     const frame = () => requestFrame.mock.lastCall![0](0);
     return { container, provider, viewport, send, frame };
   }
+
+  it.each(modes)('clamps wheel zoom without panning at the limit on %s', (mode) => {
+    const { provider, send } = setup({}, mode, 1, { minZoom: 9, maxZoom: 11 });
+    send('wheel', { clientX: 230, deltaY: -2000 });
+    const camera = provider.getCameraState();
+    expect(camera.zoom).toBe(11);
+    send('wheel', { clientX: 230, deltaY: -2000 });
+    expect(provider.getCameraState()).toEqual(camera);
+    send('wheel', { clientX: 230, deltaY: 2000 });
+    expect(provider.getCameraState().zoom).toBe(9);
+  });
 
   it.each(modes)('batches mouse drags and suppresses the resulting click on %s', (mode) => {
     const { send, frame, provider, container } = setup({}, mode);

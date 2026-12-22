@@ -36,19 +36,19 @@ interface TilePlacement {
 type RasterTileImage = HTMLImageElement | ImageBitmap;
 
 export interface RasterTileOptions extends BaseLayerOptions {
-  /** XYZ 瓦片 URL 模板、模板数组或自定义图像加载函数。 */
+  /** XYZ tile URL template, an array of templates, or a custom image loader. */
   data: string | string[] | TileLoader<RasterTileImage>;
-  /** 瓦片源最小层级，默认 0 */
+  /** Minimum zoom of the tile source, defaults to 0 */
   minTileZoom?: number;
-  /** 瓦片源最大层级，默认 20 */
+  /** Maximum zoom of the tile source, defaults to 20 */
   maxTileZoom?: number;
-  /** 瓦片缓存上限（张），默认 128 */
+  /** Tile cache limit (number of tiles), defaults to 128 */
   maxCacheSize?: number;
 }
 
 /**
- * 栅格瓦片图层：按视口计算可见 XYZ 瓦片、按需异步加载（LRU 缓存）、
- * 每瓦片一个四角纹理 quad。
+ * Raster tile layer: computes visible XYZ tiles from the viewport, loads them async on demand (LRU cache),
+ * and draws one textured quad per tile.
  */
 export class RasterTileLayer implements Layer {
   readonly id: string;
@@ -59,7 +59,7 @@ export class RasterTileLayer implements Layer {
   private readonly maxZoom: number;
   private readonly opacity: number;
   private readonly source: TileSource<RasterTileImage | null>;
-  /** 失败瓦片的下次可重试时间戳（限流源 429 退避） */
+  /** Next retry timestamp for failed tiles (backoff for rate-limited sources returning 429) */
   private readonly retryAt = new Map<string, number>();
   private readonly retryTimers = new Map<string, ReturnType<typeof setTimeout>>();
   private readonly models = new Map<string, TileModel>();
@@ -138,7 +138,7 @@ export class RasterTileLayer implements Layer {
     }
   }
 
-  /** 栅格底图，无要素可拾取。 */
+  /** Raster basemap; no features to pick. */
   pick(): number | null {
     return null;
   }
@@ -193,7 +193,7 @@ export class RasterTileLayer implements Layer {
     }
   }
 
-  /** 每个位置只绘制一个纹理，缺失瓦片使用已加载祖先瓦片的对应区域。 */
+  /** Draws only one texture per location; missing tiles fall back to the corresponding region of a loaded ancestor tile. */
   private syncModels(device: Device, placements: TilePlacement[], globe: boolean): void {
     const wanted = new Set<string>();
     const usedTextures = new Set<string>();

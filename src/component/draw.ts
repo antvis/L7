@@ -214,21 +214,21 @@ export class Draw extends BaseComponent<DrawConfig> {
       fill: ({ properties }) => this.featureFill(properties),
       stroke: ({ properties }) => this.featureColor(properties),
       strokeWidth: () => this.config.styles?.lineWidth ?? 2,
-      pickable: false, visible: this.config.visible ?? true,
-    }, { zIndex: 10_000 });
+      pickable: false, visible: this.config.visible ?? true, zIndex: 10_000,
+    });
     await this.map.addLayer({
       id: this.layerId('line'), type: 'line', data: model.lines,
       stroke: ({ properties }) => this.featureColor(properties),
       strokeWidth: () => this.config.styles?.lineWidth ?? 2,
       strokeDasharray: ({ properties }) => properties._drawDraft ? [5, 4] : null,
-      strokeLinecap: 'round', pickable: false, visible: this.config.visible ?? true,
-    }, { zIndex: 10_001 });
+      strokeLinecap: 'round', pickable: false, visible: this.config.visible ?? true, zIndex: 10_001,
+    });
     await this.map.addLayer({
       id: this.layerId('point'), type: 'point', data: model.points,
       radius: () => this.config.styles?.pointRadius ?? 5,
       fill: ({ properties }) => this.featureColor(properties),
-      stroke: '#ffffff', strokeWidth: 2, pickable: false, visible: this.config.visible ?? true,
-    }, { zIndex: 10_002 });
+      stroke: '#ffffff', strokeWidth: 2, pickable: false, visible: this.config.visible ?? true, zIndex: 10_002,
+    });
     await this.map.addLayer({
       id: this.layerId('handles'), type: 'point', data: model.handles,
       radius: ({ properties }) => properties._drawHandle === 'midpoint'
@@ -240,16 +240,16 @@ export class Draw extends BaseComponent<DrawConfig> {
           ? (this.config.styles?.midpointColor ?? '#ffffff')
           : (this.config.styles?.vertexColor ?? '#f59e0b'),
       stroke: () => this.config.styles?.handleStrokeColor ?? '#d97706',
-      strokeWidth: 1.5, pickable: false, visible: this.config.visible ?? true,
-    }, { zIndex: 10_003 });
+      strokeWidth: 1.5, pickable: false, visible: this.config.visible ?? true, zIndex: 10_003,
+    });
     await this.map.addLayer({
       id: this.layerId('measurements'), type: 'text', data: model.measurements,
       text: ({ properties }) => String(properties.text ?? ''),
       fontSize: () => this.config.styles?.measurementFontSize ?? 12,
       fill: () => this.config.styles?.measurementColor ?? '#1f2937',
       haloColor: this.config.styles?.measurementHaloColor ?? '#ffffff', offset: [0, -10],
-      collision: false, pickable: false, visible: this.config.visible ?? true,
-    }, { zIndex: 10_004 });
+      collision: false, pickable: false, visible: this.config.visible ?? true, zIndex: 10_004,
+    });
     this.renderedData.set('polygon', model.polygons);
     this.renderedData.set('line', model.lines);
     this.renderedData.set('point', model.points);

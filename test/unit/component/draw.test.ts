@@ -5,6 +5,28 @@ import { setupBrowserTests } from '../../visual/utils';
 describe.sequential('Draw', () => {
   const runtime = setupBrowserTests();
 
+  test('ignores marker clicks while drawing on the same map', async () => {
+    const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
+    try {
+      const map = await runtime.openMap(probe, { type: 'none', center: [0, 0], zoom: 4 });
+      const draw = await map.evaluateHandle(async (map) => {
+        await map.addComponent({
+          id: 'marker', type: 'marker', coordinates: [0, 0],
+          onClick: () => { map.getContainer().dataset.markerClicked = 'true'; },
+        });
+        return map.addComponent({ id: 'editor', type: 'draw', mode: 'point', controls: false });
+      });
+      await probe.locator('.l7-marker').click();
+      expect(await probe.locator('#map').getAttribute('data-marker-clicked')).toBe('true');
+      expect(await draw.evaluate((draw) => draw.getAll().features)).toHaveLength(0);
+
+      await probe.locator('#map').click({ position: { x: 200, y: 200 } });
+      expect(await draw.evaluate((draw) => draw.getAll().features)).toHaveLength(1);
+    } finally {
+      await probe.close();
+    }
+  });
+
   test('draws and edits all geometry types', async () => {
     const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
     try {

@@ -1,4 +1,4 @@
-/** 按需调度渲染；空闲时不保留 requestAnimationFrame 循环。 */
+/** Schedules rendering on demand; keeps no requestAnimationFrame loop while idle. */
 export class FrameScheduler {
   private frameId = 0;
   private destroyed = false;

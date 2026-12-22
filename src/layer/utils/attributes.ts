@@ -6,13 +6,13 @@ export type RGBA = [number, number, number, number];
 export type HexColor = `#${string}`;
 export type ColorValue = HexColor | RGBA;
 
-/** accessor 收到的稳定数据视图。 */
+/** Stable data view passed to accessors. */
 export interface AccessorDatum<P = Record<string, unknown>> {
   properties: P;
   index: number;
 }
 
-/** deck.gl 风格运行时 accessor。 */
+/** deck.gl-style runtime accessor. */
 export type Accessor<T, P = Record<string, unknown>> = (
   datum: AccessorDatum<P>,
   index: number,
@@ -42,7 +42,7 @@ export interface ContinuousScaleSpec<T> extends ScaleBase<T> {
   type: 'linear' | 'log' | 'sqrt';
   domain?: [number, number];
   range: T[];
-  /** 是否截断到 domain，默认 false（允许外推）。 */
+  /** Whether to clamp to the domain, defaults to false (extrapolation allowed). */
   clamp?: boolean;
 }
 
@@ -67,7 +67,7 @@ export interface OrdinalScaleSpec<T> extends ScaleBase<T> {
   clamp?: never;
 }
 
-/** 可序列化比例尺；按 type 约束合法 domain/range 组合。 */
+/** Serializable scale; constrains valid domain/range combinations by type. */
 export type ScaleSpec<T> =
   | IdentityScaleSpec<T>
   | ContinuousScaleSpec<T>
@@ -75,13 +75,13 @@ export type ScaleSpec<T> =
   | ThresholdScaleSpec<T>
   | OrdinalScaleSpec<T>;
 
-/** 常量通道的规范化 JSON 形态。 */
+/** Normalized JSON form of a constant channel. */
 export interface ConstantChannel<T> {
   value: T;
   field?: never;
 }
 
-/** 字段通道的规范化 JSON 形态。field 默认从 feature.properties 读取，支持点路径。 */
+/** Normalized JSON form of a field channel. field is a dot path relative to feature.properties. */
 export interface FieldChannel<T> {
   field: string;
   value?: never;
@@ -92,18 +92,15 @@ export interface FieldChannel<T> {
 export type ChannelSpec<T> = ConstantChannel<T> | FieldChannel<T>;
 
 /**
- * deck.gl 风格运行时通道：常量 / accessor；同时接受 AI 友好的可序列化 ChannelSpec。
+ * deck.gl-style runtime channel: constant / accessor; also accepts the AI-friendly serializable ChannelSpec.
  */
 export type AccessorValue<T, P = Record<string, unknown>> =
   | T
   | Accessor<T, P>
   | ChannelSpec<T>;
 
-/** AI / JSON 场景允许的通道子集。 */
+/** Channel subset allowed in AI / JSON scenarios. */
 export type SerializableAccessorValue<T> = T | ChannelSpec<T>;
-
-/** @deprecated 使用 AccessorValue。 */
-export type ValueOrAccessor<T, P = Record<string, unknown>> = AccessorValue<T, P>;
 
 function isConstantChannel<T>(value: AccessorValue<T>): value is ConstantChannel<T> {
   return typeof value === 'object' && value !== null && !Array.isArray(value) && 'value' in value;
@@ -114,8 +111,7 @@ function isFieldChannel<T>(value: AccessorValue<T>): value is FieldChannel<T> {
 }
 
 function fieldPath(field: string): string[] {
-  const path = field.startsWith('properties.') ? field.slice('properties.'.length) : field;
-  const keys = path.split('.');
+  const keys = field.split('.');
   assert(keys.every(Boolean), 'channel.field must be a non-empty dot-separated path');
   return keys;
 }
@@ -266,7 +262,7 @@ function scaleValues<T>(raw: unknown[], channel: FieldChannel<T>): T[] {
   });
 }
 
-/** 任意属性源的统一通道求值。 */
+/** Unified channel evaluation over any property source. */
 export function resolveValuesFrom<T>(
   propertiesOf: (index: number) => Record<string, unknown> | null,
   length: number,
@@ -293,12 +289,12 @@ export function resolveValuesFrom<T>(
   return new Array<T>(length).fill(value as T);
 }
 
-/** DataTable 上的统一通道求值。 */
+/** Unified channel evaluation over a DataTable. */
 export function resolveAccessor<T>(data: DataTable, value: AccessorValue<T>): T[] {
   return resolveValuesFrom((index) => getProperties(data, index), data.length, value);
 }
 
-/** 颜色求值 → 逐要素 RGBA（0-1）展平数组，alpha 乘以 opacity。 */
+/** Color evaluation → per-feature flattened RGBA (0-1) array, alpha multiplied by opacity. */
 export function resolveColors(
   data: DataTable,
   value: AccessorValue<ColorValue>,
@@ -307,7 +303,7 @@ export function resolveColors(
   return resolveColorsFrom((index) => getProperties(data, index), data.length, value, opacity);
 }
 
-/** 颜色求值（任意属性源，如聚合单元格统计）→ 逐项 RGBA 展平数组。 */
+/** Color evaluation (any property source, e.g. aggregated cell stats) → per-item flattened RGBA array. */
 export function resolveColorsFrom(
   propertiesOf: (index: number) => Record<string, unknown> | null,
   length: number,
@@ -326,7 +322,7 @@ export function resolveColorsFrom(
   return out;
 }
 
-/** 数值求值 → 逐要素 Float32Array。 */
+/** Numeric evaluation → per-feature Float32Array. */
 export function resolveFloats(
   data: DataTable,
   value: AccessorValue<number>,
@@ -334,7 +330,7 @@ export function resolveFloats(
   return checkedFloat32(resolveAccessor(data, value));
 }
 
-/** 数值求值（任意属性源，如聚合单元格统计）→ 逐项 Float32Array。 */
+/** Numeric evaluation (any property source, e.g. aggregated cell stats) → per-item Float32Array. */
 export function resolveFloatsFrom(
   propertiesOf: (index: number) => Record<string, unknown> | null,
   length: number,

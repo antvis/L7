@@ -25,15 +25,15 @@ import {
 import { ResourceTracker } from '../utils/resource-tracker';
 
 export interface CogOptions extends BaseLayerOptions {
-  /** 当前地图坐标系中的 COG URL，或已解码的 RGBA 影像或多波段栅格。 */
+  /** COG URL in the current map coordinate system, or a decoded RGBA image / multi-band raster. */
   data: string | CogImageData | CogRasterData;
-  /** 长边最大解码尺寸，默认 2048。 */
+  /** Maximum decode size of the long edge, defaults to 2048. */
   maxSize?: number;
-  /** URL 分段读取的缓存块大小，单位为字节，默认 64 KiB。 */
+  /** Chunk size for ranged URL reads in bytes, defaults to 64 KiB. */
   blockSize?: number;
-  /** 影像在当前地图坐标系中的 [西, 南, 东, 北] 范围。 */
+  /** Image bounds as [west, south, east, north] in the current map coordinate system. */
   bounds?: CogImageData['bounds'];
-  /** 使用从 0 开始的波段索引进行运算。 */
+  /** Band indices used by the analysis, starting from 0. */
   analysis?: RasterAnalysis;
 }
 
@@ -41,13 +41,13 @@ export interface CogPixel {
   column: number;
   row: number;
   rgba: RGBA;
-  /** 分析所选的原始波段值，顺序与 analysis.bands 一致。 */
+  /** Raw band values selected by the analysis, ordered like analysis.bands. */
   bands?: number[];
-  /** 波段运算结果。无效像元为 null。 */
+  /** Band arithmetic result. Invalid pixels are null. */
   value?: number | null;
 }
 
-/** COG 影像图层：加载 overview 并按地理边界绘制。 */
+/** COG image layer: loads the overview and draws it by geographic bounds. */
 export class CogLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;
@@ -140,7 +140,7 @@ export class CogLayer implements Layer {
     return null;
   }
 
-  /** 按经纬度读取当前解码网格的最近像元。 */
+  /** Reads the nearest pixel of the decoded grid by longitude/latitude. */
   queryPixel([longitude, latitude]: [number, number]): CogPixel | null {
     if (!this.image) return null;
     const { bounds: [west, south, east, north], width, height, pixels } = this.image;

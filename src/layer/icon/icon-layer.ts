@@ -25,7 +25,7 @@ import {
 import { ResourceTracker } from '../utils/resource-tracker';
 import { pickSymbol, transformedBounds, type CollisionSymbol, type ScreenPair, type SymbolBounds } from '../utils/symbol-layout';
 
-// 每点 6 顶点（2 三角形）的 UV 角序列
+// UV corner sequence: 6 vertices per point (2 triangles)
 const ICON_UVS = new Float32Array([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1]);
 
 const VERTEX = `#version 300 es
@@ -74,30 +74,28 @@ void main(void) {
 `;
 
 export interface IconOptions extends PickableLayerOptions {
-  /** 单图标 URL（兼容入口）；与 iconAtlasUrl 二选一。 */
-  iconUrl?: string;
-  /** sprite atlas URL。 */
-  iconAtlasUrl?: string;
-  /** atlas 内图标像素区域与锚点。 */
+  /** URL of a single icon or an icon atlas. */
+  iconUrl: string;
+  /** Pixel regions and anchors of icons inside the atlas. Defaults to the whole image when omitted. */
   iconMapping?: Record<string, IconMapping>;
-  /** 每个要素使用的 iconMapping key。 */
+  /** iconMapping key used per feature. */
   iconKey?: AccessorValue<string>;
-  /** 图标高度（px），默认 16；宽度保持 sprite 比例。 */
+  /** Icon height (px), defaults to 16; width keeps the sprite aspect ratio. */
   height?: AccessorValue<number>;
-  /** 图标染色（乘法混合），默认白色不染；支持按要素映射 */
+  /** Icon tint (multiplicative blending); defaults to untinted white; per-feature mapping supported */
   tint?: AccessorValue<ColorValue>;
-  /** 归一化锚点 [x, y]，从左上角 [0, 0] 到右下角 [1, 1]，默认使用图集锚点。 */
+  /** Normalized anchor [x, y] from top-left [0, 0] to bottom-right [1, 1]; defaults to the atlas anchor. */
   anchor?: AccessorValue<ScreenPair>;
-  /** CSS 像素偏移 [x, y]，向右和向下为正。 */
+  /** CSS-pixel offset [x, y], positive right and down. */
   offset?: AccessorValue<ScreenPair>;
-  /** 围绕锚点顺时针旋转的角度，单位为度。 */
+  /** Rotation angle around the anchor in degrees, clockwise. */
   rotation?: AccessorValue<number>;
   collision?: boolean;
   collisionGroup?: string;
   collisionPriority?: AccessorValue<number>;
 }
 
-/** 图标点图层：Point → 屏幕空间纹理 quad，逐要素尺寸/染色。 */
+/** Icon point layer: Point → screen-space texture quads with per-feature size/tint. */
 export class IconLayer implements Layer {
   readonly id: string;
   readonly data: DataTable;
@@ -105,7 +103,7 @@ export class IconLayer implements Layer {
   readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
-  private readonly atlas: string;
+  private readonly iconUrl: string;
   private readonly iconMapping?: Record<string, IconMapping>;
   private readonly iconNames: string[];
   private readonly positions: Float32Array;
@@ -124,13 +122,12 @@ export class IconLayer implements Layer {
   constructor(data: DataTable, options: IconOptions) {
     this.id = resolveLayerId(options, 'icon-layer');
     this.data = data;
-    const atlas = options.iconAtlasUrl ?? options.iconUrl;
-    assert(atlas, 'Icon layer requires iconUrl or iconAtlasUrl');
+    assert(options.iconUrl, 'Icon layer requires iconUrl');
     assert(
-      !options.iconAtlasUrl || (options.iconMapping && Object.keys(options.iconMapping).length > 0),
-      'iconAtlasUrl requires a non-empty iconMapping',
+      !options.iconMapping || Object.keys(options.iconMapping).length > 0,
+      'iconMapping must not be empty',
     );
-    this.atlas = atlas;
+    this.iconUrl = options.iconUrl;
     this.iconMapping = options.iconMapping;
     const defaultIcon = options.iconMapping ? Object.keys(options.iconMapping)[0] : '__single__';
     this.iconNames = resolveAccessor(data, options.iconKey ?? defaultIcon);
@@ -164,11 +161,11 @@ export class IconLayer implements Layer {
     }
   }
 
-  /** 图标纹理异步加载，故 build 为异步（Map 会 await）。 */
+  /** The icon texture loads asynchronously, so build is async (Map awaits it). */
   async build({ device }: LayerContext, signal?: AbortSignal): Promise<void> {
     if (this.positions.length === 0) return;
     this.resources.destroy();
-    const img = await loadImage(this.atlas, signal);
+    const img = await loadImage(this.iconUrl, signal);
     const mapping = this.iconMapping ?? {
       __single__: { x: 0, y: 0, width: img.width, height: img.height },
     };

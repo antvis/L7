@@ -17,8 +17,8 @@ const boundary = {
 await map.addLayer({
   id: 'boundary-layer', type: 'polygon', data: { type: 'FeatureCollection', features: [boundary] },
   fill: () => '#1677ff0a', stroke: () => '#1677ff', strokeWidth: 1.5, strokeDasharray: () => [6, 4],
-  pickable: false, visible: true,
-}, { zIndex: 9_000 });
+  pickable: false, visible: true, zIndex: 9_000,
+});
 await map.addLayer({
   id: 'boundary-label', type: 'text',
   data: {
@@ -26,8 +26,8 @@ await map.addLayer({
     features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [120.148, 30.2405] }, properties: { text: '可绘制范围（超出将被拒绝）' } }],
   },
   text: ({ properties }) => String(properties.text), fontSize: 12, fill: '#1677ff',
-  haloColor: '#ffffff', collision: false, pickable: false, visible: true,
-}, { zIndex: 9_001 });
+  haloColor: '#ffffff', collision: false, pickable: false, visible: true, zIndex: 9_001,
+});
 
 const draw = await map.addComponent({
   id: 'programmatic-example',

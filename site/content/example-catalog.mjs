@@ -343,8 +343,8 @@ export const additionalExamples = [
     attribution: openFreeMapAttribution,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
-      zh: ['MVT 子图层', '从同一个矢量瓦片选取水道和水域子图层，展示河流和湖泊。'],
-      en: ['Select MVT source layers', 'Select the waterway and water source layers to display rivers and lakes.'],
+      zh: ['共享 MVT 数据源', '从同一个 OpenFreeMap 矢量瓦片源绘制湖泊、水道外框和水道内线。'],
+      en: ['Share an MVT source', 'Draw lakes, river casings, and river lines from one OpenFreeMap vector tile source.'],
     },
   },
   {
@@ -771,6 +771,38 @@ export const additionalExamples = [
     copy: {
       zh: ['机场点聚合', '缩放地图，观察邻近机场合并和拆分。'],
       en: ['Airport clusters', 'Zoom to see nearby airports merge into and split out of clusters.'],
+    },
+  },
+  {
+    id: 's2-san-francisco', category: 'layer', size: [800, 480], background: '#d8e9ed',
+    topic: { zh: 'S2 格网', en: 'S2 cells' },
+    attribution: 'deck.gl sample data · Natural Earth',
+    data: {
+      sources: [
+        ['deck.gl S2Layer', 'https://deck.gl/docs/api-reference/geo-layers/s2-layer'],
+        ['Natural Earth 1:10m land', 'https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/'],
+      ],
+      files: ['/example-data/sf-s2cells.json', '/example-data/sf-bay-land.geojson'],
+    },
+    copy: {
+      zh: ['旧金山 S2 格网挤出', '使用 deck.gl 的旧金山 S2 样本，以颜色和高度显示示例指标。数值仅供演示，不代表实际统计。'],
+      en: ['Extruded S2 cells in San Francisco', 'Use color and height to compare values in the deck.gl San Francisco S2 sample. Values are illustrative, not measured statistics.'],
+    },
+  },
+  {
+    id: 's2-earthquakes', category: 'layer', size: [800, 480], background: '#101b1b',
+    topic: { zh: 'S2 格网', en: 'S2 cells' },
+    attribution: 'USGS Earthquake Catalog · Natural Earth',
+    data: {
+      sources: [
+        ['USGS Earthquake Catalog', 'https://earthquake.usgs.gov/data/'],
+        ['Natural Earth 1:110m land', 'https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/'],
+      ],
+      files: ['/example-data/usgs-earthquakes-s2.json', '/world-land.geojson'],
+    },
+    copy: {
+      zh: ['球面 S2 地震格网', '在地球上查看预聚合到 S2 第 5 级格网的 USGS 地震记录。颜色表示格内地震次数，拾取可查看最大震级。'],
+      en: ['Earthquakes by S2 cell on the globe', 'Explore USGS earthquakes pre-aggregated into level-5 S2 cells. Color shows the event count; hover a cell for its maximum magnitude.'],
     },
   },
   {
@@ -1228,6 +1260,24 @@ export const additionalExamples = [
     copy: {
       zh: ['球面背后的弹窗', '旋转地球，观察地点转到球面背后时弹窗隐藏。'],
       en: ['Globe popup visibility', 'Rotate the globe to see a popup disappear as its landmark moves behind the globe.'],
+    },
+  },
+  {
+    id: 'marker-pickup', category: 'component', size: [800, 480], background: '#bcdbe8',
+    topic: { zh: '点位标记', en: 'Markers' },
+    data: { sources: [['Natural Earth', 'https://www.naturalearthdata.com/']], files: ['/world-land.geojson'] },
+    copy: {
+      zh: ['拖动上车点', '拖动绿色上车点，或点击其他图钉查看坐标。示例使用五种内置图标；点位为模拟数据，陆地边界来自 Natural Earth。'],
+      en: ['Draggable pickup point', 'Drag the green pickup pin or select another pin for its coordinates. Five built-in icons mark sample locations; land boundaries are from Natural Earth.'],
+    },
+  },
+  {
+    id: 'marker-globe', category: 'component', size: [800, 480], background: '#0b1524',
+    topic: { zh: '点位标记', en: 'Markers' },
+    data: { sources: [['Natural Earth', 'https://www.naturalearthdata.com/']], files: ['/world-land.geojson'] },
+    copy: {
+      zh: ['地球上的城市标记', '拖动自定义城市标签，或旋转地球查看背面隐藏效果。陆地边界来自 Natural Earth。'],
+      en: ['City markers on the globe', 'Drag custom city labels or rotate the globe to see them disappear behind it. Land boundaries are from Natural Earth.'],
     },
   },
   {

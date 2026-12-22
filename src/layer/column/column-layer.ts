@@ -49,16 +49,16 @@ void main(void) {
 `;
 
 export interface ColumnOptions extends PickableLayerOptions, ElevationScaleOptions {
-  /** 柱体形状，默认为方柱。 */
+  /** Column shape, defaults to a box. */
   shape?: 'square' | 'cylinder';
-  /** 柱顶高程（米），默认 100；底面固定在 Z=0。 */
+  /** Column top elevation (meters), defaults to 100; the base stays at Z=0. */
   elevation?: AccessorValue<number>;
-  /** 底面中心到边缘的距离（米），默认 50。 */
+  /** Distance from the base center to the edge (meters), defaults to 50. */
   radius?: AccessorValue<number>;
   fill?: AccessorValue<ColorValue>;
 }
 
-/** Point 数据的三维柱体，高度和半径均使用米。 */
+/** 3D columns for Point data; height and radius are both in meters. */
 export class ColumnLayer implements Layer {
   readonly id: string;
   readonly data: DataTable;

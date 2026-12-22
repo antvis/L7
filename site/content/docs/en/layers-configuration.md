@@ -34,8 +34,8 @@ await map.addLayer({
 | `data` | `DataInput` | - | Required. Point coordinates accept an optional third value for elevation, in meters in geographic views. Elevation defaults to `0`. |
 | `shape` | `'circle' \| 'square' \| 'diamond'` | `circle` | Marker shape. |
 | `radius` | `AccessorValue<number>` | `5` | Radius in CSS pixels. |
-| `fill` | `AccessorValue<ColorValue>` | `#3873d9` | Fill color. |
-| `strokeWidth` | `AccessorValue<number>` | `0` | Inset stroke width in CSS pixels. |
+| `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Fill color. |
+| `strokeWidth` | `AccessorValue<number>` | `0` | Stroke width in CSS pixels. Half is drawn inside the point boundary and half outside. |
 | `stroke` | `AccessorValue<ColorValue>` | `#000000` | Stroke color. |
 | `glow` | `GlowStyle` | Disabled | Optional outer glow. See [Outer glow](#outer-glow). |
 | `pulse` | `{ duration: number; radiusScale?: number }` | - | Optional `{ duration: number, radiusScale?: number }`. The point expands and fades each cycle. `duration` is the cycle length in milliseconds and the maximum radius is `radius × radiusScale` (defaults to twice the radius). |
@@ -120,7 +120,7 @@ Connect geographic waypoints along great circles, with optional height.
 await map.addLayer({
   id: 'arc-example',
   type: 'arc',
-  arcHeightScale: 0.5,
+  arcHeight: 0.5,
   data: { type: 'FeatureCollection', features: [{ geometry: { type: 'LineString', coordinates: [[120.15, 30.25], [139.69, 35.69]] } }] },
 });
 ```
@@ -132,8 +132,7 @@ await map.addLayer({
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `'arc'` | - | Required. Selects the layer type. |
 | `data` | `DataInput` | - | Required. `LineString` or `MultiLineString`. Consecutive points are joined along great circles. A third coordinate sets waypoint elevation in meters and defaults to 0. |
-| `arcHeight` | `number` | `0` | Midpoint lift above the linearly interpolated endpoint elevations, in meters. |
-| `arcHeightScale` | `AccessorValue<number>` | - | Relative height multiplier matching deck.gl `getHeight` in great-circle mode. Accepts a nonnegative number, field, or function. Takes precedence over `arcHeight`. Zero interpolates linearly between endpoint elevations. |
+| `arcHeight` | `AccessorValue<number>` | `0` | Arc lift multiplier: lift = great-circle distance × arcHeight (deck.gl `getHeight` semantics). Accepts a nonnegative number, field, or function. Zero draws a flat arc interpolating endpoint elevations linearly. |
 | `strokeWidth` | `AccessorValue<number>` | `1` | Line width in CSS pixels. |
 | `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | Line color. |
 | `strokeEnd` | `AccessorValue<ColorValue>` | - | Same as [`line`](#line). |
@@ -156,11 +155,11 @@ await map.addLayer({
 | `hover` | `FeatureHighlight` | - | Temporary highlight on hover. Supports `stroke`; requires picking. |
 | `selection` | `FeatureHighlight` | - | Click to select one feature. Uses the same channels as `hover` and takes precedence on a selected feature. |
 
-For example, use `arcHeightScale: { field: 'flowRatio', fallback: 0.5 }` to map route intensity to arc height.
+For example, use `arcHeight: { field: 'flowRatio', fallback: 0.5 }` to map route intensity to arc height.
 
 Tilt the camera in Mercator to see the height. On the globe, the arc rises radially from the surface.
 
-With equal endpoint elevations, `arcHeightScale: 1` lifts the midpoint by half the great-circle distance. Both height modes work in Mercator and standalone Globe.
+With equal endpoint elevations, `arcHeight: 1` lifts the midpoint by half the great-circle distance.
 
 [Open the arc layer example](/examples/arc-pacific/).
 
@@ -209,6 +208,27 @@ Picking uses the roofs and walls of extruded polygons. In Globe, edges crossing 
 
 [Open the polygon layer example](/examples/polygon-extruded-buildings/).
 
+## `s2`
+
+Draw precomputed S2 cells directly from tabular data. Each row supplies one cell ID; this layer does not aggregate points or compute a region covering.
+
+```typescript
+await map.addLayer({
+  id: 's2-coverage',
+  type: 's2',
+  data: [{ cell: '80858004', visits: 8 }, { cell: '8085800c', visits: 24 }],
+  field: 'cell',
+  fill: { field: 'visits', scale: { type: 'linear', range: ['#deebf7', '#08519c'] } },
+  pickable: true,
+});
+```
+
+`field` is a column name or a runtime callback `(row, index) => cellId`. JSON `S2LayerSpec` uses a column name. Strings are hexadecimal S2 tokens by default; set `idFormat: 'uint64'` for decimal strings. Runtime `bigint` and safe integer values are accepted in either mode. Use strings or `bigint` for IDs above `Number.MAX_SAFE_INTEGER`.
+
+Style and pick cells like a [`polygon`](#polygon) layer. Unless overridden with `featureId`, picked cells use the canonical S2 token as their feature ID.
+
+[Open the San Francisco S2 extrusion example](/examples/s2-san-francisco/) · [Open the earthquake globe example](/examples/s2-earthquakes/).
+
 ## `icon`
 
 Place image icons at points using one image or a sprite atlas.
@@ -231,12 +251,11 @@ await map.addLayer({
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `'icon'` | - | Required. Selects the layer type. |
 | `data` | `DataInput` | - | Required. `Point`. |
-| `iconUrl` | `string` | - | Single-icon URL. Use either this or `iconAtlasUrl`. |
-| `iconAtlasUrl` | `string` | - | Sprite atlas URL. Requires a non-empty `iconMapping`. |
-| `iconMapping` | `Record<string, IconMapping>` | - | Each entry takes pixel values `x`, `y`, `width`, `height`, and optional `anchorX` and `anchorY`. |
+| `iconUrl` | `string` | - | Required URL of a single icon or sprite atlas. |
+| `iconMapping` | `Record<string, IconMapping>` | - | Omit to use the whole image as one icon. For an atlas, provide a non-empty mapping with pixel values `x`, `y`, `width`, `height`, and optional `anchorX` and `anchorY`. |
 | `iconKey` | `AccessorValue<string>` | First mapping key | Selects a mapping key. |
-| `height` | `AccessorValue<number>` | `16` | Icon height in CSS pixels. |
-| `tint` | `AccessorValue<ColorValue>` | `#ffffff` | Multiplicative tint. |
+| `height` | `AccessorValue<number>` | `16` | Icon height in CSS pixels. Width scales to preserve the aspect ratio. |
+| `tint` | `AccessorValue<ColorValue>` | `#ffffff` | Multiplies the original image colors. White leaves them unchanged. |
 | `anchor` | `AccessorValue<[number, number]>` | Atlas anchor or image center | Normalized `[x, y]` anchor from `[0, 0]` at the top left to `[1, 1]` at the bottom right. |
 | `offset` | `AccessorValue<[number, number]>` | `[0, 0]` | `[x, y]` offset in CSS pixels. Positive values move right and down. |
 | `rotation` | `AccessorValue<number>` | `0` | Clockwise rotation in degrees about the anchor. |
@@ -353,7 +372,7 @@ await map.addLayer({
   id: 'heatmap-example',
   type: 'heatmap',
   data: '/example-data/cities.geojson',
-  radiusPixels: 25,
+  radius: 25,
 });
 ```
 
@@ -364,10 +383,10 @@ await map.addLayer({
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `'heatmap'` | - | Required. Selects the layer type. |
 | `data` | `DataInput` | - | Required. `Point`. |
-| `radiusPixels` | `number` | `30` | Heat point radius in CSS pixels. |
+| `radius` | `number` | `30` | Heat point spread radius in CSS pixels. |
 | `intensity` | `number` | `0.05` | Density multiplier. Lower it if dense areas reach the brightest color too quickly. |
 | `weight` | `AccessorValue<number>` | `1` | Point weight. |
-| `colorRamp` | `ColorValue[]` | Transparent → blue → cyan → green → yellow → red | Pass an array of at least two colors, ordered from low to high density. Interpolation functions and ramp objects are unsupported. |
+| `colorRamp` | `ColorValue[]` or `HeatmapColorStop[]` | Transparent → blue → cyan → green → yellow → red | Pass at least two evenly spaced colors or two `{ position, color }` stops. Do not mix the two forms. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -376,7 +395,19 @@ await map.addLayer({
 
 For example, use `weight: { field: 'visits', fallback: 1 }` to make popular locations contribute more to the heatmap.
 
-[Open the heatmap layer example](/examples/heatmap-quake-weight/).
+`position` is accumulated density multiplied by `intensity` and clamped to `0–1`, not raw density. Positions must increase strictly within `0–1`. Colors interpolate linearly between stops and stay at the nearest color outside the first and last stops. Zero density remains transparent.
+
+```typescript
+await map.updateLayer('heatmap-example', {
+  colorRamp: [
+    { position: 0, color: '#0b1e5400' },
+    { position: 0.3, color: '#2a9d8f' },
+    { position: 1, color: '#e76f51' },
+  ],
+});
+```
+
+[Open the color stop example](/examples/heatmap-basic/) · [Open the evenly spaced ramp example](/examples/heatmap-quake-weight/).
 
 ## `grid`
 
@@ -437,7 +468,7 @@ await map.addLayer({
   id: 'hexagon-example',
   type: 'hexagon',
   data: '/example-data/cities.geojson',
-  radiusMeters: 100000,
+  radius: 100000,
 });
 ```
 
@@ -448,7 +479,7 @@ await map.addLayer({
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `'hexagon'` | - | Required. Selects the layer type. |
 | `data` | `DataInput` | - | Required. `Point`. |
-| `radiusMeters` | `number` | `50000` | Circumscribed radius in Mercator meters. Try `1000` for city-scale data. |
+| `radius` | `number` | `50000` | Hexagon circumradius in projected Mercator meters, not ground distance. |
 | `weight` | `AccessorValue<number>` | `1` | Input point weight. |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Colors cells by `count` or `weightSum`. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
@@ -475,7 +506,8 @@ await map.addLayer({
   id: 'cluster-example',
   type: 'cluster',
   data: '/example-data/cities.geojson',
-  clusterRadiusPixels: 50,
+  radius: 6,
+  clusterRadius: 50,
 });
 ```
 
@@ -486,11 +518,11 @@ await map.addLayer({
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `'cluster'` | - | Required. Selects the layer type. |
 | `data` | `DataInput` | - | Required. `Point`. |
-| `clusterRadiusPixels` | `number` | `40` | Radius on a 512-pixel tile grid. |
+| `radius` | `AccessorValue<number>` | `5` | Drawn point radius in CSS pixels. Can read `isCluster` or `pointCount`. |
+| `clusterRadius` | `number` | `40` | Clustering distance on a 512-pixel tile grid. |
 | `minPoints` | `number` | `2` | Minimum points per cluster. |
 | `maxClusterZoom` | `number` | `16` | Highest zoom for clustering. Zooming in further reuses the result from that level. |
-| `radius` | `AccessorValue<number>` | `5` | Radius in CSS pixels. Can read `isCluster` or `pointCount`. |
-| `fill` | `AccessorValue<ColorValue>` | `#3873d9` | Fill color. Can read `isCluster` or `pointCount`. |
+| `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Fill color. Can read `isCluster` or `pointCount`. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -592,9 +624,9 @@ Render and pick tiled vector points, lines, and polygons from a PBF source.
 await map.addLayer({
   id: 'mvt-example',
   type: 'mvt',
-  data: '/tiles/{z}/{x}/{y}.pbf',
+  data: { tiles: '/tiles/{z}/{x}/{y}.pbf' },
   sourceLayer: 'roads',
-  lineStroke: '#45748b',
+  line: { stroke: '#45748b' },
 });
 ```
 
@@ -604,19 +636,17 @@ await map.addLayer({
 | --- | --- | --- | --- |
 | `id` | `string` | - | Required and unique among layers on the map. |
 | `type` | `'mvt'` | - | Required. Selects the layer type. |
-| `data` | `string \| TileLoader<ArrayBuffer \| Uint8Array>` | - | Required. XYZ PBF URL template. Also accepts a loader returning `ArrayBuffer \| Uint8Array \| null`. |
+| `data` | `MvtSourceOptions` | - | Required. Pass the same options object to multiple layers to share tiles. |
+| `data.tiles` | `string \| TileLoader<ArrayBuffer \| Uint8Array>` | - | XYZ PBF URL template or a tile loader. |
 | `sourceLayer` | `string \| string[]` | All source layers | One or more source-layer names to render. |
-| `filter` | `(properties: Readonly<Record<string, unknown>>, sourceLayer: string) => boolean` | All features | Keep features that match the predicate before decoding geometry. Available in the runtime config. |
-| `promoteId` | `string \| Record<string, string>` | Tile feature ID | Property name for stable IDs, or a map of source-layer names to properties. |
-| `minTileZoom` | `number` | `0` | Minimum tile level. |
-| `maxTileZoom` | `number` | `20` | Maximum tile level. |
-| `maxCacheSize` | `number` | `64` | Tile cache size. |
-| `pointRadius` | `AccessorValue<number>` | `3` | Point radius in CSS pixels. |
-| `pointFill` | `AccessorValue<ColorValue>` | `#3873d9` | Point color. |
-| `lineStrokeWidth` | `AccessorValue<number>` | `1` | Line width in CSS pixels. |
-| `lineStroke` | `AccessorValue<ColorValue>` | `#667788` | Line color. |
-| `polygonFill` | `AccessorValue<ColorValue>` | `#6f8faf` | Polygon fill. |
-| `polygonStroke`, `polygonStrokeWidth` | `AccessorValue<ColorValue>`, `AccessorValue<number>` | `#000000`, `0` | Polygon outline color and width in CSS pixels. Set a width to enable outlines. |
+| `filter` | `(properties: Readonly<Record<string, unknown>>, sourceLayer: string) => boolean` | All features | Filter this drawing layer by original tile properties without changing shared data. Runtime only. |
+| `data.promoteId` | `string \| Record<string, string>` | Tile-local feature ID | Stable ID property across tiles, optionally specified per source layer. |
+| `data.minTileZoom` | `number` | `0` | Minimum tile level. |
+| `data.maxTileZoom` | `number` | `20` | Maximum tile level. |
+| `data.maxCacheSize` | `number` | `64` | Number of tile entries in the source cache. |
+| `point` | `{ radius?: AccessorValue<number>; fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `radius: 3`, `fill: #1890ff` | Point feature styles with the same field semantics as the `point` layer. `radius` is in CSS pixels. Set `strokeWidth` to draw a boundary-centered stroke. |
+| `line` | `{ stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `strokeWidth: 1`, `stroke: #1890ff` | Line feature styles with the same field semantics as the `line` layer. `strokeWidth` is in CSS pixels. |
+| `polygon` | `{ fill?: AccessorValue<ColorValue>; stroke?: AccessorValue<ColorValue>; strokeWidth?: AccessorValue<number> }` | `fill: #1890ff` | Polygon feature styles with the same field semantics as the `polygon` layer. Set `strokeWidth` to enable outlines. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -628,24 +658,31 @@ await map.addLayer({
 | `hover` | `FeatureHighlight` | - | Temporary highlight on hover. Supports `fill` / `stroke`; requires picking. |
 | `selection` | `FeatureHighlight` | - | Click to select one feature. Uses the same channels as `hover` and takes precedence on a selected feature. |
 
-For example, use `pointRadius: { field: 'radius', fallback: 3 }` to size point symbols using a tile feature property.
+For example, use `point: { radius: { field: 'radius', fallback: 3 } }` to size point symbols using a tile feature property.
 
-Use `PickInfo.featureId` to update MVT feature state. The ID combines the source layer name and the original ID. Features without a stable ID can still be picked.
+Use `PickInfo.featureId` to update MVT feature state rather than constructing an ID yourself. Raw IDs are scoped to one tile. Only a stable ID explicitly configured with `promoteId` matches across tiles.
 
-A custom tile loader passed to `map.addLayer()` receives canonical XYZ coordinates and an `AbortSignal`. Forward the signal to tile requests. Return `null` for a missing tile. L7 caches that result and uses loaded ancestor imagery for raster tiles when available. JSON `LayerSpec` uses URL templates for `data`.
+### Share a tile source
+
+Pass the same `data` object to multiple layers. For example, a road casing and inner stroke share the request and decode cache while each layer keeps its own `sourceLayer`, `filter`, style, and draw order. Separate objects with identical options do not share a cache.
 
 ```typescript
-await map.addLayer({
-  id: 'roads',
-  type: 'mvt',
-  async data({ z, x, y }, signal) {
+import type { MvtSourceOptions } from '@antv/l7';
+
+const data: MvtSourceOptions = {
+  async tiles({ z, x, y }, signal) {
     const response = await fetch(`/tiles?z=${z}&x=${x}&y=${y}`, { signal });
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(response.statusText);
     return response.arrayBuffer();
   },
-});
+};
+
+await map.addLayer({ id: 'casing', type: 'mvt', data, sourceLayer: 'roads', line: { stroke: '#384046', strokeWidth: 7 } });
+await map.addLayer({ id: 'roads', type: 'mvt', data, sourceLayer: 'roads', line: { stroke: '#ffffff', strokeWidth: 3 } });
 ```
+
+A custom loader receives canonical XYZ coordinates and an `AbortSignal`. Return `null` for a missing tile; L7 caches that result. JSON `LayerSpec` accepts inline `data` options with a URL template in `data.tiles`.
 
 [Open the mvt layer example](/examples/mvt-source-layers/).
 
@@ -839,7 +876,7 @@ map.setPitch(45);
 
 ## `model`
 
-Anchor a glTF, GLB, or in-memory 3D model at a map location.
+Anchor a glTF, GLB, or in-memory 3D model at a map location. Import `@antv/l7/loaders/model` before adding the layer, including for in-memory meshes.
 
 **Minimal example**
 
@@ -902,7 +939,7 @@ await map.addLayer({
 | `type` | `'point-cloud'` | - | Required. Selects the layer type. |
 | `data` | `PointCloudData \| string` | - | Required. A PLY, LAS, or LAZ URL, or `PointCloudData`. In-memory `positions` are east, north, and up coordinates in meters. Optional `colors` are RGB or RGBA bytes per point. |
 | `coordinates` | `[number, number] \| [number, number, number]` | - | Required. Map position of the local origin as `[longitude, latitude, altitude?]`. For a file URL, the origin uses the bounding box center for XY and the lowest Z. L7 does not recalculate the origin for in-memory points. |
-| `pointDiameter` | `number` | `2` | Point diameter in CSS pixels. |
+| `radius` | `number` | `1` | Point radius in CSS pixels. The displayed diameter is twice the radius. |
 | `fill` | `ColorValue` | `#61dafb` | Fallback when per-point colors are absent. |
 | `lod` | `boolean` | `false` | Draws fewer points at a distance. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
@@ -948,8 +985,8 @@ await map.addLayer({
 | `data` | `DataInput` | - | Required. `LineString`. |
 | `timestamps` | `AccessorValue<number[]>` | `properties.timestamps` | Increasing timestamp values, one per coordinate. For synchronized playback, subtract the same start time from all timestamps. |
 | `strokeWidth` | `AccessorValue<number>` | `2` | Trail width in CSS pixels. |
-| `stroke` | `AccessorValue<ColorValue>` | `#47a3ff` | Line color. |
-| `trailDuration` | `number` | 20% of total duration | Trail duration in timestamp units. |
+| `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | Line color. |
+| `trailDuration` | `number` | 20% of total duration | Time covered by the trail, in the same units as `timestamps`. |
 | `speed` | `number` | `1` | Timestamp units advanced per second. |
 | `currentTime` | `number` | Loop playback | Freezes at the specified time. Omit to loop playback. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
@@ -990,7 +1027,7 @@ await map.addLayer({
 | `u` | `AccessorValue<number>` | `properties.u` | Eastward wind in m/s. |
 | `v` | `AccessorValue<number>` | `properties.v` | Northward wind in m/s. |
 | `strokeWidth` | `AccessorValue<number>` | `2` | Particle width in CSS pixels. |
-| `stroke` | `AccessorValue<ColorValue>` | `#47a3ff` | Particle color. |
+| `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | Particle color. |
 | `speedFactor` | `number` | `10000` | Simulation time multiplier. It changes how fast particles move; input wind speeds still use m/s. |
 | `trailLengthPixels` | `number` | `12` | Particle trail length in CSS pixels. |
 | `particleCount` | `number` | `1200` | Particle count. |

@@ -14,7 +14,7 @@ import { GaodeCameraProvider, type GaodeInstance } from './gaode';
 import { BaiduCameraProvider, type BaiduInstance } from './baidu';
 import { TencentCameraProvider, type TencentInstance } from './tencent';
 import { GoogleCameraProvider, type GoogleInstance } from './google';
-import { StandaloneCameraProvider } from './standalone-provider';
+import { StandaloneCameraProvider, type CameraLimits } from './standalone-provider';
 
 export { isBasemapInstance, isGaodeInstance, isMapLibreInstance } from '../utils/basemap';
 
@@ -27,94 +27,94 @@ const DEFAULT_CAMERA: CameraState = {
 };
 
 /**
- * 底图工厂：L7 把容器递给实例化过程（推荐形态）。
- * 允许返回 Promise 以覆盖高德等需异步加载 SDK 的场景。
+ * Basemap factory: L7 hands the container to the instantiation process (recommended form).
+ * Returning a Promise is allowed to cover SDKs that load asynchronously, such as AMap.
  */
 export type BasemapFactory = (
   container: HTMLElement,
 ) => BasemapInstance | Promise<BasemapInstance>;
 
-/** L7 独立视图手势选项。各项手势默认开启，协作手势默认关闭。 */
+/** Gesture options for L7 standalone views. Gestures default to on; cooperative gestures default to off. */
 export interface StandaloneInteractionOptions {
   interactive?: boolean;
-  /** 鼠标和触屏拖动平移。 */
+  /** Pan by mouse and touch drag. */
   dragPan?: boolean;
   dragRotate?: boolean;
   boxZoom?: boolean;
   keyboard?: boolean;
   scrollZoom?: boolean;
-  /** 鼠标双击和触屏双击缩放。 */
+  /** Zoom by mouse double-click and touch double-tap. */
   doubleClickZoom?: boolean;
   touchZoomRotate?: boolean;
-  /** 触屏双指倾斜。协作模式下需要三指。 */
+  /** Tilt with two-finger touch. Requires three fingers in cooperative mode. */
   touchPitch?: boolean;
   cooperativeGestures?: boolean;
 }
 
-/** 可拖动和缩放的无底图墨卡托视图。 */
+/** Draggable and zoomable basemap-free Mercator view. */
 export interface NoneBasemap extends StandaloneInteractionOptions {
   type: 'none';
   center?: [number, number];
   zoom?: number;
   bearing?: number;
   pitch?: number;
-  /** 画布背景色，会随 PNG 一同导出。默认透明。 */
+  /** Canvas background color, exported with PNG. Defaults to transparent. */
   backgroundColor?: ColorValue;
-  /** 默认投影到最近的世界副本。关闭后保留固定世界，几何应在日期变更线处拆分。 */
+  /** Projects to the nearest world copy by default. When disabled, the world stays fixed and geometry should be split at the antimeridian. */
   wrapLongitude?: boolean;
 }
 
 type LocalViewOptions = Omit<NoneBasemap, 'type' | 'wrapLongitude' | 'backgroundColor'>;
 
-/** 使用本地 [x, y] 坐标的正交视图。 */
+/** Orthographic view using local [x, y] coordinates. */
 export interface CartesianBasemap extends LocalViewOptions {
   type: 'cartesian';
-  /** 相机中心的允许范围，按 [minXY, maxXY] 排列。 */
+  /** Allowed range of the camera center, ordered as [minXY, maxXY]. */
   maxBounds?: [[number, number], [number, number]];
-  /** 一个世界单位对应的米数。省略时使用本地单位。 */
+  /** Meters per world unit. Defaults to local units when omitted. */
   metersPerUnit?: number;
 }
 
 export interface GlobeAtmosphereOptions {
-  /** 地球边缘辉光颜色。默认 #76b8ff。 */
+  /** Glow color at the globe edge. Defaults to #76b8ff. */
   color?: ColorValue;
-  /** 辉光宽度占屏幕上球体半径的比例。默认 0.04。 */
+  /** Glow width as a fraction of the on-screen globe radius. Defaults to 0.04. */
   thickness?: number;
-  /** 球体边缘处的辉光透明度。默认 0.65。 */
+  /** Glow opacity at the sphere edge. Defaults to 0.65. */
   opacity?: number;
 }
 
-/** 球面光照选项：太阳直射点驱动的昼夜明暗。 */
+/** Spherical lighting options: day/night shading driven by the sun's subsolar point. */
 export interface GlobeLightingOptions {
-  /** 太阳直射点 [经度, 纬度]。 */
+  /** Sun subsolar point [longitude, latitude]. */
   sun: [number, number];
-  /** 夜半球环境光强度 0–1。默认 0.06。 */
+  /** Ambient light intensity on the night side, 0–1. Defaults to 0.06. */
   ambient?: number;
-  /** 晨昏线过渡半宽（法线点积空间）。默认 0.12。 */
+  /** Half-width of the terminator transition (in normal dot-product space). Defaults to 0.12. */
   softness?: number;
 }
 
-/** L7 内置视图。 */
+/** L7 built-in views. */
 export type StandaloneBasemap = NoneBasemap | CartesianBasemap | (LocalViewOptions & {
   type: 'globe';
   globeOffset?: CameraState['globeOffset'];
   atmosphere?: boolean | GlobeAtmosphereOptions;
-  /** 球面光照：太阳直射点驱动的昼夜明暗。 */
+  /** Spherical lighting: day/night shading driven by the sun's subsolar point. */
   lighting?: GlobeLightingOptions;
 });
 
-/** 受支持的外置底图 SDK 实例。 */
+/** Supported external basemap SDK instances. */
 export type BasemapInstance = MapLibreInstance | GaodeInstance | BaiduInstance | TencentInstance | GoogleInstance;
 
-/** Map 的 map 字段输入。 */
+/** Input for the Map's map field. */
 export type MapInput = BasemapFactory | BasemapInstance | CameraProvider | StandaloneBasemap;
 
 export interface ResolvedBasemap {
   provider: CameraProvider;
   backgroundColor?: ColorValue;
-  /** 外置底图实例；无底图或自带 Provider 时为 null */
+  /** External basemap instance; null when there is no basemap or a custom Provider is supplied */
   instance: unknown;
-  /** provider 是否由 L7 创建（destroy 时一并销毁） */
+  /** Whether the provider was created by L7 (destroyed together on destroy) */
   ownsProvider: boolean;
   navigation?: StandaloneInteractionOptions;
   atmosphere?: GlobeAtmosphereOptions;
@@ -128,7 +128,7 @@ function isCameraProvider(value: unknown): value is CameraProvider {
   );
 }
 
-/** 包装底图实例：按形状分发给对应 Provider。 */
+/** Wraps a basemap instance: dispatches to the matching provider by shape. */
 function wrapInstance(instance: BasemapInstance): ResolvedBasemap {
   let provider: CameraProvider;
   if (isGoogleInstance(instance)) provider = new GoogleCameraProvider(instance);
@@ -139,14 +139,15 @@ function wrapInstance(instance: BasemapInstance): ResolvedBasemap {
   return { provider, instance, ownsProvider: true };
 }
 
-/** 底图解析：L7 不实例化底图 SDK——工厂由用户提供，实例归用户所有。 */
+/** Basemap resolution: L7 never instantiates basemap SDKs — the factory is user-supplied and the instance is owned by the user. */
 export async function resolveBasemap(
   container: HTMLElement,
   map?: MapInput,
+  limits?: CameraLimits,
 ): Promise<ResolvedBasemap> {
   if (!map) {
     return {
-      provider: new StandaloneCameraProvider(DEFAULT_CAMERA, 'none'),
+      provider: new StandaloneCameraProvider(DEFAULT_CAMERA, 'none', undefined, undefined, limits),
       instance: null,
       ownsProvider: true,
       navigation: {},
@@ -172,7 +173,7 @@ export async function resolveBasemap(
         bearing: map.bearing ?? 0,
         pitch: map.pitch ?? 0,
         ...(map.type === 'globe' && map.globeOffset && { globeOffset: map.globeOffset }),
-      }, map.type, map.type === 'none' ? map.wrapLongitude : undefined, map.type === 'cartesian' ? map : undefined),
+      }, map.type, map.type === 'none' ? map.wrapLongitude : undefined, map.type === 'cartesian' ? map : undefined, limits),
       backgroundColor: map.type === 'none' ? map.backgroundColor : undefined,
       atmosphere: map.type === 'globe' && map.atmosphere ? (map.atmosphere === true ? {} : map.atmosphere) : undefined,
       lighting: map.type === 'globe' ? map.lighting : undefined,

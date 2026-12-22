@@ -13,7 +13,7 @@ export interface ModelData {
   primitives: ModelPrimitiveData[];
 }
 
-/** 将内存三角网格转换为 luma.gl 可直接读取的 glTF 文档。 */
+/** Converts an in-memory triangle mesh into a glTF document that luma.gl can read directly. */
 export function modelDataToGLTF(data: ModelData): GLTFWithBuffers {
   const accessors: (GLTFAccessor & { value: Float32Array | Uint32Array })[] = [];
   const materials: GLTFMaterial[] = [];

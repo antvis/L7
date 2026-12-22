@@ -84,7 +84,7 @@ new ResizeObserver(refreshLakes).observe(container);
 container.addEventListener('dblclick', ({ clientX, clientY }) => {
   const { left, top } = container.getBoundingClientRect();
   const point = [clientX - left, clientY - top];
-  const hit = map.pick(point.map((value) => value * devicePixelRatio));
+  const hit = map.pick(point);
   if (!hit) return;
 
   const coordinates = map.unproject(point);

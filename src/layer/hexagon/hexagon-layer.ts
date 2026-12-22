@@ -3,14 +3,14 @@ import { CellLayer, type CellOptions } from '../cell-layer';
 import { hexKey, hexCenter, hexCorners } from './hex';
 
 export interface HexagonOptions extends CellOptions {
-  /** 六边形外接圆半径（墨卡托米），默认 50000 */
-  radiusMeters?: number;
+  /** Hexagon circumradius (Mercator projected meters), defaults to 50000. */
+  radius?: number;
 }
 
-/** 尖顶六边形聚合图层。 */
+/** Pointy-top hexagon aggregation layer. */
 export class HexagonLayer extends CellLayer {
   constructor(data: DataTable, options: HexagonOptions = {}) {
-    const radius = options.radiusMeters ?? 50000;
+    const radius = options.radius ?? 50000;
     super(data, options, 'hexagon-layer', {
       key: (x, y) => hexKey(x, y, radius),
       ring: (key) => {

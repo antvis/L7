@@ -9,7 +9,7 @@ interface PaintState {
   color?: ColorValue;
 }
 
-/** 更新顶点或实例的颜色通道，保留几何缓冲。每个要素占用连续的一段。 */
+/** Updates the color channel of vertices or instances while keeping geometry buffers. Each feature occupies a contiguous span. */
 export class FeatureStyles {
   private readonly ids?: readonly (FeatureId | undefined)[];
   private rows?: Map<FeatureId, number[]>;
@@ -89,7 +89,7 @@ export class FeatureStyles {
     const [r, g, b, a] = color === undefined
       ? this.baseColors.subarray(index * 4, index * 4 + 4)
       : parseColor(color);
-    // 负 alpha 保留给隐藏状态，片元着色器同时跳过颜色和深度写入。
+    // Negative alpha is reserved for the hidden state; the fragment shader skips both color and depth writes.
     const alpha = state?.visible === false ? -1 : color === undefined ? a : a * this.opacity;
     for (let offset = this.offsets[index] * 4; offset < this.offsets[index + 1] * 4; offset += 4) {
       this.colors[offset] = r;

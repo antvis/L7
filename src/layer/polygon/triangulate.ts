@@ -1,7 +1,7 @@
 import earcut from 'earcut';
 import type { Point } from '../utils';
 
-/** 单个多边形（含洞）→ 三角形顶点序列 [环点, 环点, 环点] × N。 */
+/** Single polygon (with holes) → triangle vertex sequence [ring point, ring point, ring point] × N. */
 export function triangulate(rings: Point[][], project?: (point: Point) => Point): Point[][] {
   const flat: number[] = [];
   const points: Point[] = [];

@@ -40,7 +40,7 @@ export interface GaodeProjectionInstance {
   containerToLngLat?(pixel: [number, number]): GaodeLngLat;
 }
 
-/** 使用高德 customCoords 相机参数的视口，避免 pitch 下复用 MapLibre 矩阵产生漂移。 */
+/** Viewport using AMap customCoords camera parameters, avoiding drift from reusing MapLibre matrices under pitch. */
 export class GaodeViewport extends WebMercatorViewport {
   private readonly map: GaodeProjectionInstance;
   private readonly customViewProjection: number[] | null;
@@ -78,7 +78,7 @@ export class GaodeViewport extends WebMercatorViewport {
     const longitude = lngLat.getLng?.() ?? lngLat.lng;
     const latitude = lngLat.getLat?.() ?? lngLat.lat;
     if (typeof longitude !== 'number' || typeof latitude !== 'number') return mercator;
-    // 高德返回标准经度，用连续墨卡托经度恢复所在的世界副本。
+    // AMap returns normalized longitudes; recover the world copy from the continuous Mercator longitude.
     const world = Math.round((mercator[0] - longitude) / 360);
     return [longitude + world * 360, latitude];
   }

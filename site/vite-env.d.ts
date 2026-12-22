@@ -1,5 +1,5 @@
 declare module 'virtual:l7-example-engine' {
-  export const engineSources: Record<string, string>;
+  export const engineSource: string;
 }
 
 declare module 'virtual:l7-home-quickstart' {

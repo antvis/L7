@@ -27,7 +27,7 @@ Read only the chapters relevant to the task. Each chapter links to its source do
 | [Basemaps](references/basemaps.md) | Mercator, local XY, globe, or an external provider |
 | [Data](references/data.md) | GeoJSON, CSV, tiles, images, file formats, loader dependencies |
 | [Spatial analysis](references/analysis.md) | Operator selection, GeoJSON outputs, and displaying analysis results |
-| [Layers](references/layers.md) | All 22 built-in types, layer updates, data-driven styling |
-| [Components](references/components.md) | Controls, scale bars, popups, and the drawing editor |
+| [Layers](references/layers.md) | Choose layer types, including S2 cells, update layers, and map data to styles |
+| [Components](references/components.md) | Controls, scale bars, popups, draggable markers, and the drawing editor |
 | [Advanced usage](references/advanced.md) | Picking, tooltips, selection, serializable layers, and WebMCP |
 | [Migration and troubleshooting](references/troubleshooting.md) | Blank or misaligned maps, loading errors, and 2.x migration |

@@ -1,6 +1,6 @@
 /**
- * 天地图瓦片（球面墨卡托 _w 系列、XYZ 标准网格、CGCS2000≈WGS84），
- * 可合法喂给 maplibre——"maplibre + 天地图" 纯开源国内合规栈。
+ * Tianditu tiles (spherical Mercator _w series, standard XYZ grid, CGCS2000≈WGS84),
+ * can be legally fed to maplibre — a fully open-source, China-compliant "maplibre + Tianditu" stack.
  */
 const SUBDOMAINS = ['t0', 't1', 't2', 't3', 't4', 't5', 't6', 't7'];
 
@@ -18,8 +18,8 @@ function tdtTiles(service: string, tk: string): string[] {
 }
 
 /**
- * 天地图 style preset：矢量 / 影像 / 地形底图 + 对应注记，作为 maplibre Map 的 style 参数。
- * tk 为天地图开发者密钥（https://console.tianditu.gov.cn）。
+ * Tianditu style presets: vector / imagery / terrain basemaps with matching annotations, used as the style parameter of a maplibre Map.
+ * tk is the Tianditu developer key (https://console.tianditu.gov.cn).
  */
 export function tdtStyle(
   tk: string,

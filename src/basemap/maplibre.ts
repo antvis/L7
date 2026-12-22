@@ -3,9 +3,9 @@ import { assert } from '../utils/assert';
 import type { CameraProvider } from './camera-provider';
 
 /**
- * 外置 maplibre 实例的结构类型（mapbox-gl 同族形状同样满足）。
- * 用鸭子类型而非 SDK 自己的类型声明，
- * 使 @antv/l7 的产物（含 d.ts）完全不依赖任何底图 SDK，保住 optional peer。
+ * Structural type of an external maplibre instance (mapbox-gl-shaped instances also satisfy it).
+ * Uses duck typing instead of the SDK's own type declarations,
+ * so @antv/l7's artifacts (including d.ts) never depend on any basemap SDK, keeping the peer dependency optional.
  */
 export interface MapLibreInstance {
   getCenter(): { lng: number; lat: number };
@@ -21,7 +21,7 @@ export interface MapLibreInstance {
   off(event: string, listener: () => void): unknown;
 }
 
-/** maplibre 形状底图实例的 CameraProvider 实现。 */
+/** CameraProvider implementation for maplibre-shaped basemap instances. */
 export class MapLibreCameraProvider implements CameraProvider {
   private readonly listeners = new Set<(state: CameraState) => void>();
   private readonly onMove = (): void => {
@@ -50,7 +50,7 @@ export class MapLibreCameraProvider implements CameraProvider {
   }
 
   createViewport(width: number, height: number, dpr: number): WebMercatorViewport {
-    // 与底图使用同一世界边界，避免逐顶点环绕把短边拉长。
+    // Share the basemap's world boundary to avoid per-vertex wrapping stretching the short edge.
     return new WebMercatorViewport(
       this.getCameraState(),
       width,
