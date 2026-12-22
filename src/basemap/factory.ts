@@ -1,4 +1,4 @@
-import type { CameraState } from '../engine';
+import type { CameraState, CartesianDepthBounds } from '../engine';
 import type { ColorValue } from '../layer/utils/attributes';
 import { assert } from '../utils/assert';
 import {
@@ -73,6 +73,8 @@ export interface CartesianBasemap extends LocalViewOptions {
   maxBounds?: [[number, number], [number, number]];
   /** Meters per world unit. Defaults to local units when omitted. */
   metersPerUnit?: number;
+  /** Scene bounds ordered as [minXYZ, maxXYZ]. X/Y use local units, Z uses meters. Fits the depth clip range to the bounds. */
+  depthBounds?: CartesianDepthBounds;
 }
 
 export interface GlobeAtmosphereOptions {
