@@ -1,6 +1,6 @@
 import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass, Texture } from '@luma.gl/core';
-import type { RenderViewport, Viewport } from '../../engine';
+import { WebMercatorViewport, type RenderViewport, type Viewport } from '../../engine';
 import { tableFromGeoJSON, type DataTable, type FeatureId } from '../../source';
 import type { FeatureHighlight, FeatureState, FeatureStyleOptions, Layer, LayerContext, MeshPick, PickInfo } from '../layer';
 import {
@@ -101,6 +101,7 @@ export class PolygonLayer implements Layer {
   private projection: Viewport['projection'];
   private mesh?: Pick<PolygonMesh, 'positions' | 'featureIndexes'>;
   private projectedMesh?: { viewport: Viewport; vertices: Float64Array };
+  private bboxes?: Float64Array;
   private model: Model | null = null;
 
   constructor(data: DataTable, options: PolygonOptions = {}) {
@@ -213,8 +214,31 @@ export class PolygonLayer implements Layer {
     if (hit !== undefined) return hit?.featureIndex ?? null;
     const outline = this.outline?.pick(pixel, viewport);
     if (outline != null) return outline;
+    if (this.polygons.length === 0) return null;
+    const [x, y] = viewport.unproject(pixel);
+    const finite = Number.isFinite(x) && Number.isFinite(y);
+    if (viewport.projection === 'globe' && !finite) return null;
+    let useBounds = finite;
+    if (useBounds && viewport.projection !== 'globe') {
+      const [px, py] = viewport.project([x, y]);
+      useBounds = Math.abs(px - pixel[0]) <= 1 && Math.abs(py - pixel[1]) <= 1;
+    }
+    const bounds = useBounds ? this.featureBounds() : undefined;
+    const wraps = viewport.projection === 'globe' || (viewport instanceof WebMercatorViewport && viewport.wrapLongitude);
     for (let f = this.polygons.length - 1; f >= 0; f--) {
       if (!this.styles.visibleAt(f)) continue;
+      if (bounds) {
+        const o = f * 4;
+        if (y + 1e-9 < bounds[o + 1] || y - 1e-9 > bounds[o + 3]) continue;
+        const minX = bounds[o];
+        const maxX = bounds[o + 2];
+        if (!wraps) {
+          if (x + 1e-9 < minX || x - 1e-9 > maxX) continue;
+        } else if (maxX - minX <= 180) {
+          const lng = x + 360 * Math.round(((minX + maxX) / 2 - x) / 360);
+          if (lng + 1e-9 < minX || lng - 1e-9 > maxX) continue;
+        }
+      }
       let inside = false;
       for (const rings of this.polygons[f]) {
         if (containsProjectedPolygon(rings, pixel, viewport)) inside = !inside;
@@ -222,6 +246,30 @@ export class PolygonLayer implements Layer {
       if (inside) return f;
     }
     return null;
+  }
+
+  private featureBounds(): Float64Array {
+    if (this.bboxes) return this.bboxes;
+    const bounds = new Float64Array(this.polygons.length * 4);
+    for (let f = 0; f < this.polygons.length; f++) {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const polygon of this.polygons[f]) {
+        for (const ring of polygon) {
+          for (const [x, y] of ring) {
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      const o = f * 4;
+      bounds[o] = minX;
+      bounds[o + 1] = minY;
+      bounds[o + 2] = maxX;
+      bounds[o + 3] = maxY;
+    }
+    return (this.bboxes = bounds);
   }
 
   pickDepth(pixel: Point, viewport: Viewport): MeshPick | null | undefined {
@@ -283,5 +331,6 @@ export class PolygonLayer implements Layer {
     this.model = null;
     this.mesh = undefined;
     this.projectedMesh = undefined;
+    this.bboxes = undefined;
   }
 }
