@@ -103,6 +103,7 @@ export const exampleCatalog = [
       sources: [
         ['OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright'],
         ['Postcode boundaries (2026.02)', 'https://github.com/yetzt/postleitzahlen/releases/tag/2026.02'],
+        ['GeoNames · Cities (CC BY 4.0)', 'https://www.geonames.org/'],
       ],
       files: [['germany-postal-regions.geojson', 'https://mdn.alipayobjects.com/afts/file/xDVQTLur70kAAAAAbBAAAAgAetugAQFr'], ['germany-fuel-prices.json', 'https://mdn.alipayobjects.com/afts/file/mhRTQp8g7asAAAAAQTAAAAgAetugAQFr']],
     },
@@ -143,14 +144,11 @@ export const exampleCatalog = [
   {
     id: 'globe-to-city', category: 'scene', size: [800, 488], background: '#101926',
     topic: { zh: '地球', en: 'Globe' },
-    attribution: 'Mapzen Terrain Tiles · © <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网 shipxy</a>',
-    data: { sources: [
-      ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
-      ['Shipxy chart tiles', 'https://www.shipxy.com/'],
-    ], files: [['world-tile.png', 'https://mdn.alipayobjects.com/afts/file/sp6ZTYa8ggMAAAAARXAAAAgAetugAQFr']] },
+    attribution: '© <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网 · Google 卫星影像</a>',
+    data: { sources: [['船讯网 · Google 卫星影像', 'https://www.shipxy.com/']] },
     copy: {
-      zh: ['从球面地图飞到霞慕尼', '在独立地球和城市地图之间往返，观察地形底图、贴地路线、空中弧线和区域叠加如何随投影平滑变化。'],
-      en: ['Fly from the globe to Chamonix', 'Fly between the globe and the city map with elevation tiles, ground and aerial routes, and a valley overlay.'],
+      zh: ['从球面地图飞到北京故宫', '点击「故宫」，从卫星地球飞到北京故宫，在平面视图中俯瞰宫城。'],
+      en: ['Fly from the globe to the Forbidden City', 'Select Palace to fly from the satellite globe to an overhead view of the Forbidden City in Beijing.'],
     },
   },
   {
@@ -163,16 +161,22 @@ export const exampleCatalog = [
     },
   },
   {
-    id: 'hangzhou-terrain-route', category: 'scene', size: [800, 500], background: '#14251e',
+    id: 'hangzhou-terrain-route', category: 'scene', size: [800, 500], background: '#08182a',
     topic: { zh: '3D 场景', en: '3D scenes' },
-    attribution: 'Mapzen Terrain Tiles · 星图地球 © <a href="https://www.geovisearth.com/" target="_blank" rel="noopener">Geovis</a>',
+    attribution: '© <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri World Imagery</a> · Copernicus DEM',
     data: { sources: [
-      ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
-      ['星图地球卫星影像', 'https://www.geovisearth.com/'],
-    ], files: [['hangzhou-terrain-route.geojson', 'https://mdn.alipayobjects.com/afts/file/evGdTqmehRcAAAAAQBAAAAgAetugAQFr']] },
+      ['Esri World Imagery', 'https://www.esri.com/'],
+      ['Copernicus DEM GLO-30', 'https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model'],
+      ['Pexels portrait', 'https://www.pexels.com/photo/6273841/'],
+    ], files: [
+      '/example-data/hangzhou-roadbook-satellite.webp',
+      '/example-data/hangzhou-roadbook-dem.json',
+      '/example-data/hangzhou-roadbook-track.geojson',
+      '/example-data/hangzhou-roadbook-avatar.webp',
+    ] },
     copy: {
-      zh: ['三堤十里琅珰九溪路 · 3D 路书', '在叠加卫星影像的三维地形上播放杭州步行轨迹。进度按 KML 路线的累计距离推进。'],
-      en: ['Three Causeways to Jiuxi', 'Replay the Hangzhou walking route on 3D terrain draped with satellite imagery. Playback follows cumulative distance along the KML route.'],
+      zh: ['西湖标毅线 · 3D 路书', '在西湖区域卫星影像和 DEM 构成的三维地形上，按累计距离回放从老和云起到吴山大观的步行轨迹。'],
+      en: ['West Lake Hiking Route · 3D Roadbook', 'Replay the hiking track from Laoheyunqi to Wushan View by distance on terrain built from a regional satellite image and elevation grid.'],
     },
   },
   {
@@ -225,13 +229,16 @@ export const exampleCatalog = [
   {
     id: 'population-bars-3d', category: 'scene', size: [800, 574], background: '#070a16',
     topic: { zh: '地球', en: 'Globe' },
-    attribution: 'Night lights: Harvard Dataverse · Population: GHSL GHS-POP (CC BY 4.0)',
+    attribution: 'Night lights: Harvard Dataverse · Population: GHSL GHS-POP (CC BY 4.0) · Boundaries: Natural Earth',
     data: {
       sources: [
+        naturalEarth,
         ['GHSL GHS-POP 2020', 'https://ghsl.jrc.ec.europa.eu/ghs_pop_2023_bu/'],
         ['Harvard Dataverse · Global NPP-VIIRS-like nighttime lights', 'https://doi.org/10.7910/DVN/YGIVCD'],
       ],
       files: [
+        '/world-land.geojson',
+        ['World boundaries', 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_110m_admin_0_boundary_lines_land.geojson'],
         ['population-bars.geojson', 'https://mdn.alipayobjects.com/afts/file/UIcBRZnuvTkAAAAAgDAAAAgAetugAQFr'],
         ['Night lights texture', 'https://mdn.alipayobjects.com/afts/img/m2iUSYbtpSsAAAAAgBAAAAgAetugAQFr/original'],
       ],
@@ -258,9 +265,9 @@ export const exampleCatalog = [
     },
   },
   {
-    id: 'scene-west-lake-watercolor', category: 'scene', size: [800, 500], background: '#f2f4eb',
+    id: 'scene-west-lake-watercolor', category: 'layer', size: [800, 500], background: '#f2f4eb',
     requiresAMap: true,
-    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
+    topic: { zh: '影像与瓦片', en: 'Imagery and tiles' },
     data: {
       sources: [
         ['West Lake watercolor illustration', 'https://mdn.alipayobjects.com/asap_serivce/uri/file/as/upload_image_837d3f7058c44f8d996efafcfaa00656.jpg'],
@@ -275,16 +282,17 @@ export const exampleCatalog = [
   {
     id: 'scene-nyc-taxi-glow', category: 'scene', size: [800, 500], background: '#0a1020',
     requiresAMap: true,
-    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
+    topic: { zh: '动态地图', en: 'Animated maps' },
     data: {
       sources: [
+        ['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary'],
         ['deck.gl Trips example data', 'https://github.com/visgl/deck.gl-data/tree/master/examples/trips'],
       ],
       files: ['https://cdn.jsdelivr.net/gh/visgl/deck.gl-data@f530d039269d28b5570113946f809e29d31a8242/examples/trips/trips-v7.json'],
     },
     copy: {
-      zh: ['纽约出租车轨迹光点图', '在 MapLibre 底图上用 10 万个光点勾勒行车网络，叠加 996 条原始出租车轨迹及同路线的错时回放，共 10,000 条。'],
-      en: ['New York taxi trails', 'Draw a network of 100,000 route points on a MapLibre basemap and animate 10,000 tracks using 996 original taxi trips and staggered replays of the same routes.'],
+      zh: ['纽约出租车轨迹光点图', '在 高德深色底图上用 10 万个光点勾勒行车网络，叠加 996 条原始出租车轨迹及同路线的错时回放，共 10,000 条。'],
+      en: ['New York taxi trails', 'Draw a network of 100,000 route points on an AMap dark basemap and animate 10,000 tracks using 996 original taxi trips and staggered replays of the same routes.'],
     },
   },
   {
@@ -307,45 +315,44 @@ export const exampleCatalog = [
     },
   },
   {
-    id: 'scene-world-river-glow', category: 'scene', size: [800, 500], background: '#071520',
-    requiresAMap: true,
-    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: { sources: [naturalEarth, openFreeMap], files: [['rivers.geojson', 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson']] },
+    id: 'scene-world-river-glow', category: 'layer', size: [800, 500], background: '#071520',
+    topic: { zh: '线与弧线', en: 'Lines and arcs' },
+    data: { sources: [naturalEarth], files: ['/world-land.geojson', ['rivers.geojson', 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson']] },
     copy: {
-      zh: ['北美河网光点图', '用河道采样点描绘北美主要河网，放大可沿光点查看河流走向。'],
-      en: ['Glowing rivers of North America', 'Trace North America’s major river networks with points sampled from river geometries. Zoom in to follow individual rivers.'],
+      zh: ['全球河网', '用 Natural Earth 河流中心线绘制全球河网，放大可查看各地河流的走向。'],
+      en: ['Global river networks', 'Explore global river networks drawn from Natural Earth centerlines. Zoom in to follow individual rivers.'],
     },
   },
   {
-    id: 'scene-china-migration-glow', category: 'scene', size: [800, 500], background: '#0c0b18',
-    requiresAMap: true,
-    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
+    id: 'scene-china-migration-glow', category: 'scene', size: [800, 500], background: '#030d20',
+    attribution: tiandituAttribution,
+    topic: { zh: '动态地图', en: 'Animated maps' },
     data: {
       sources: [
         ['Original CSV', 'https://gw.alipayobjects.com/os/rmsportal/UEXQMifxtkQlYfChpPwT.txt'],
-        ['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary'],
+        tiandituDistrictSource,
+        tiandituDistrictFiles.province,
       ],
       files: [['china-city-migration.csv', 'https://mdn.alipayobjects.com/afts/file/kZ6rRIMR3ZIAAAAAXMAAAAgAetugAQFr']],
     },
     copy: {
-      zh: ['城市迁徙弧线图', '用原版弧线地图的 6,780 条城市迁徙记录绘制紫色光弧，突出往来密集的城市。'],
-      en: ['City migration arcs', 'Draw 6,780 records from the original L7 arc map as glowing purple curves that highlight busy connections between cities.'],
+      zh: ['城市迁徙弧线图', '用原版弧线地图的 6,780 条记录绘制蓝色迁徙路线。线路越密集越亮，主要迁出路线用带拖尾的飞线表示。'],
+      en: ['City migration arcs', 'Explore 6,780 records from the original L7 arc map. Overlapping blue arcs brighten dense corridors, and moving trails trace major outbound routes.'],
     },
   },
   {
-    id: 'scene-world-population-bubbles', category: 'scene', size: [800, 500], background: '#0a1620',
-    requiresAMap: true,
-    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: { sources: [naturalEarth], files: [['cities.geojson', 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr'], '/world-land.geojson'] },
+    id: 'scene-world-population-bubbles', category: 'layer', size: [800, 500], background: '#0a1620',
+    topic: { zh: '散点', en: 'Points' },
+    data: { sources: [['GeoNames · Cities (CC BY 4.0)', 'https://www.geonames.org/'], naturalEarth], files: [['cities.geojson', 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr'], '/world-land.geojson'] },
     copy: {
-      zh: ['全球城市人口气泡图', '用气泡大小和颜色对比 Natural Earth 样本中的城市人口，点击气泡查看城市名称和人口。'],
-      en: ['World city population bubbles', 'Compare population across Natural Earth’s sample of cities by bubble size and color. Select a bubble for the city name and population.'],
+      zh: ['全球城市人口气泡图', '用气泡大小和颜色对比 GeoNames 样本中的城市人口。放大可显示更多城市和人口标注，点击气泡可查看完整人口数。'],
+      en: ['World city population bubbles', 'Compare city populations from GeoNames by bubble size and color. Zoom in to see more cities and labels, or select a bubble for the exact population.'],
     },
   },
   {
-    id: 'point-major-airports', category: 'scene', size: [800, 500], background: '#101e30',
+    id: 'point-major-airports', category: 'layer', size: [800, 500], background: '#101e30',
     requiresAMap: true,
-    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
+    topic: { zh: '散点', en: 'Points' },
     data: { sources: [naturalEarth, openFreeMap], files: [['airports.geojson', 'https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr']] },
     copy: {
       zh: ['欧洲机场分布', '按 Natural Earth 的制图等级标出欧洲代表性机场，点击查看名称和代码。'],
@@ -353,19 +360,9 @@ export const exampleCatalog = [
     },
   },
   {
-    id: 'line-rivers', category: 'scene', size: [800, 500], background: '#102828',
+    id: 'polygon-lakes', category: 'layer', size: [800, 500], background: '#e9f1ea',
     requiresAMap: true,
-    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
-    data: { sources: [naturalEarth, openFreeMap], files: [['rivers.geojson', 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson']] },
-    copy: {
-      zh: ['欧洲主要河流', '沿真实河道查看多瑙河、莱茵河等主要河流，点击线段查看河名。'],
-      en: ['Major rivers of Europe', 'Follow the Danube, Rhine and other rivers along mapped waterways. Select a line for its name.'],
-    },
-  },
-  {
-    id: 'polygon-lakes', category: 'scene', size: [800, 500], background: '#e9f1ea',
-    requiresAMap: true,
-    topic: { zh: '点、线、面地图', en: 'Point, line and area maps' },
+    topic: { zh: '面与掩膜', en: 'Polygons and masks' },
     data: {
       sources: [naturalEarth, openFreeMap],
       files: [['great-lakes.geojson', 'https://mdn.alipayobjects.com/afts/file/TdqSTKNXaZgAAAAARnAAAAgAetugAQFr']],

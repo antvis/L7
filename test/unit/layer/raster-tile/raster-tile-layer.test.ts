@@ -120,6 +120,35 @@ describe('RasterTileLayer', () => {
     }
   });
 
+  it('warms offscreen flight tiles without aborting their custom loader requests', async () => {
+    const load = vi.fn(async (_tile: { z: number }, _signal: AbortSignal) => null);
+    const layer = new RasterTileLayer({ data: load });
+    const device = new NullDevice({});
+    const camera = { longitude: 100, latitude: 30, zoom: 0, bearing: 0, pitch: 0 };
+    const world = new WebMercatorViewport(camera, 128, 128);
+    const route = new WebMercatorViewport({ ...camera, zoom: 5 }, 128, 128);
+    const destination = new WebMercatorViewport({ ...camera, zoom: 9 }, 128, 128);
+    const pass = device.beginRenderPass({});
+    try {
+      layer.build({ device, viewport: world, invalidate: vi.fn() });
+      layer.preload([world, route, destination]);
+      layer.draw(pass, world);
+      layer.draw(pass, world);
+      expect(load.mock.calls.map(([tile]) => tile.z)).toEqual(expect.arrayContaining([0, 4, 9]));
+      expect(load.mock.calls.every(([, signal]) => !signal.aborted)).toBe(true);
+      expect(load).toHaveBeenCalledTimes(8);
+
+      await setImmediate();
+      const requests = load.mock.calls.length;
+      layer.draw(pass, world);
+      expect(load.mock.calls.length).toBeGreaterThan(requests);
+    } finally {
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
   it('销毁时取消瓦片请求，重建后重新加载', async () => {
     vi.stubGlobal('Image', MockImage);
     const layer = new RasterTileLayer({ data: 'https://a/{z}/{x}/{y}' });

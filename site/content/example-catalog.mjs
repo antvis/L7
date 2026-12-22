@@ -570,7 +570,7 @@ export const additionalExamples = [
   {
     id: 'polygon-us-density', category: 'layer', size: [800, 480], background: '#272139',
     requiresAMap: true,
-    topic: { zh: '面与遮罩', en: 'Polygons and masks' },
+    topic: { zh: '面与掩膜', en: 'Polygons and masks' },
     copy: {
       zh: ['美国州人口密度', '使用自定义阈值区分美国各州的人口密度。'],
       en: ['US population density', 'Use custom breaks to map US state population-density classes.'],
@@ -579,7 +579,7 @@ export const additionalExamples = [
   {
     id: 'mask-california', category: 'layer', size: [800, 480], background: '#111728',
     requiresAMap: true,
-    topic: { zh: '面与遮罩', en: 'Polygons and masks' },
+    topic: { zh: '面与掩膜', en: 'Polygons and masks' },
     copy: {
       zh: ['州界内的地震', '用加州多边形裁剪散点，只绘制州界内的地震。'],
       en: ['Earthquakes within California', 'Clip earthquake markers to the California state polygon.'],
@@ -588,7 +588,7 @@ export const additionalExamples = [
   {
     id: 'mask-exclude-lakes', category: 'layer', size: [800, 480], background: '#102828',
     requiresAMap: true,
-    topic: { zh: '面与遮罩', en: 'Polygons and masks' },
+    topic: { zh: '面与掩膜', en: 'Polygons and masks' },
     copy: {
       zh: ['排除湖面上的点', '用湖泊面作为反向遮罩，从港口散点中排除湖面上的点。'],
       en: ['Exclude points over lakes', 'Use an inverse lake mask to clip ports that fall over water.'],
@@ -597,7 +597,7 @@ export const additionalExamples = [
   {
     id: 'mask-spotlight', category: 'layer', size: [800, 480], background: '#111728',
     requiresAMap: true,
-    topic: { zh: '面与遮罩', en: 'Polygons and masks' },
+    topic: { zh: '面与掩膜', en: 'Polygons and masks' },
     copy: {
       zh: ['地震分布聚光灯', '在加州以外覆盖半透明暗色，突出州内的点。'],
       en: ['Earthquake spotlight', 'Dim the area outside California to emphasize the points inside.'],
@@ -660,7 +660,7 @@ export const additionalExamples = [
   {
     id: 'heatmap-quake-frequency', category: 'layer', size: [800, 480], background: '#101e30',
     requiresAMap: true,
-    topic: { zh: '聚合', en: 'Aggregation' },
+    topic: { zh: '热力图', en: 'Heatmaps' },
     copy: {
       zh: ['阿拉斯加地震频率', '以简单计数绘制阿拉斯加地震热力图。'],
       en: ['Alaska earthquake density', 'Map the density of Alaska earthquakes by counting each event equally.'],
@@ -669,7 +669,7 @@ export const additionalExamples = [
   {
     id: 'heatmap-quake-weight', category: 'layer', size: [800, 480], background: '#181424',
     requiresAMap: true,
-    topic: { zh: '聚合', en: 'Aggregation' },
+    topic: { zh: '热力图', en: 'Heatmaps' },
     copy: {
       zh: ['震级加权的密度', '加权计算地震热力图，突出强震集中区。'],
       en: ['Magnitude-weighted earthquakes', 'Weight the earthquake heatmap by magnitude to emphasize strong-event concentrations.'],
@@ -677,7 +677,7 @@ export const additionalExamples = [
   },
   {
     id: 'heatmap-basic', category: 'layer', size: [800, 480], background: '#0a1226',
-    topic: { zh: '聚合', en: 'Aggregation' },
+    topic: { zh: '热力图', en: 'Heatmaps' },
     attribution: 'Earthquakes: USGS · Borders: Standard Map Service',
     data: {
       sources: [
@@ -697,7 +697,7 @@ export const additionalExamples = [
   {
     id: 'heatmap-grid-3d', category: 'layer', size: [800, 480], background: '#0a1020',
     requiresAMap: true,
-    topic: { zh: '聚合', en: 'Aggregation' },
+    topic: { zh: '热力图', en: 'Heatmaps' },
     data: {
       sources: [
         ['NYC taxi trip tracks', 'https://www1.nyc.gov/site/tlc/about/tlc-trip-record-data.page'],
@@ -712,7 +712,7 @@ export const additionalExamples = [
   {
     id: 'heatmap-hexagon', category: 'layer', size: [800, 480], background: '#0d1224',
     requiresAMap: true,
-    topic: { zh: '聚合', en: 'Aggregation' },
+    topic: { zh: '热力图', en: 'Heatmaps' },
     data: {
       sources: [
         ['USGS earthquake catalog', 'https://earthquake.usgs.gov/earthquakes/search/'],
@@ -727,7 +727,7 @@ export const additionalExamples = [
   {
     id: 'grid-ports', category: 'layer', size: [800, 480], background: '#102828',
     requiresAMap: true,
-    topic: { zh: '聚合', en: 'Aggregation' },
+    topic: { zh: '热力图', en: 'Heatmaps' },
     copy: {
       zh: ['沿海港口方格', '在等大小网格内用色阶展示港口计数。'],
       en: ['Coastal port grid', 'Use equal-size square cells and color them by port count.'],
@@ -736,7 +736,7 @@ export const additionalExamples = [
   {
     id: 'grid-city-population', category: 'layer', size: [800, 480], background: '#101e30',
     requiresAMap: true,
-    topic: { zh: '聚合', en: 'Aggregation' },
+    topic: { zh: '热力图', en: 'Heatmaps' },
     copy: {
       zh: ['方格汇总城市人口', '将城市人口作为权重，显示各方格的权重总和。'],
       en: ['City population by grid cell', 'Sum city populations within each grid cell and map the total.'],
@@ -745,7 +745,7 @@ export const additionalExamples = [
   {
     id: 'hexbin-earthquakes', category: 'layer', size: [800, 480], background: '#111728',
     requiresAMap: true,
-    topic: { zh: '聚合', en: 'Aggregation' },
+    topic: { zh: '热力图', en: 'Heatmaps' },
     copy: {
       zh: ['地震六边形聚合', '以六边形网格统计阿拉斯加地震的数量。'],
       en: ['Earthquake hexagons', 'Count Alaska earthquakes within hexagonal bins.'],
@@ -754,7 +754,7 @@ export const additionalExamples = [
   {
     id: 'hexbin-airports', category: 'layer', size: [800, 480], background: '#111728',
     requiresAMap: true,
-    topic: { zh: '聚合', en: 'Aggregation' },
+    topic: { zh: '热力图', en: 'Heatmaps' },
     copy: {
       zh: ['机场六边形密度', '对东亚机场进行六边形聚合，识别机场集中区。'],
       en: ['Airport hexagon density', 'Bin East Asian airports into hexagons and identify the densest areas.'],
@@ -763,7 +763,7 @@ export const additionalExamples = [
   {
     id: 'cluster-airports', category: 'layer', size: [800, 480], background: '#102828',
     requiresAMap: true,
-    topic: { zh: '聚合', en: 'Aggregation' },
+    topic: { zh: '热力图', en: 'Heatmaps' },
     copy: {
       zh: ['机场点聚合', '缩放地图，观察邻近机场合并和拆分。'],
       en: ['Airport clusters', 'Zoom to see nearby airports merge into and split out of clusters.'],
@@ -804,7 +804,7 @@ export const additionalExamples = [
   {
     id: 'cluster-quake-count', category: 'layer', size: [800, 480], background: '#101e30',
     requiresAMap: true,
-    topic: { zh: '聚合', en: 'Aggregation' },
+    topic: { zh: '热力图', en: 'Heatmaps' },
     copy: {
       zh: ['可点击的地震聚合', '点击聚合点查看该簇的地震数量。'],
       en: ['Clickable earthquake clusters', 'Click a cluster to read the number of earthquake events it contains.'],

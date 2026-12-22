@@ -1,13 +1,29 @@
 import { Map } from '@antv/l7';
 
 const zh = document.documentElement.lang.startsWith('zh');
-// Walking route in Hangzhou converted from the supplied KML track.
-const response = await fetch('https://mdn.alipayobjects.com/afts/file/evGdTqmehRcAAAAAQBAAAAgAetugAQFr');
-if (!response.ok) throw new Error('Could not load the route.');
-const { geometry, properties } = await response.json();
+const [{ geometry, properties }, dem] = await Promise.all([
+  fetch('/example-data/hangzhou-roadbook-track.geojson').then((response) => response.json()),
+  fetch('/example-data/hangzhou-roadbook-dem.json').then((response) => response.json()),
+]);
 const coordinates = geometry.coordinates;
+const elevationScale = 3;
+const landmarks = [
+  { name: '老和云起', en: 'Laoheyunqi', point: [120.114792, 30.273678] },
+  { name: '北高峰', en: 'North Peak', point: [120.091815, 30.248175] },
+  { name: '龙门山', en: 'Longmen Hill', point: [120.081497, 30.237022] },
+  { name: '天竺山', en: 'Tianzhu Hill', point: [120.087662, 30.221578] },
+  { name: '十里琅珰', en: 'Shili Langdang', point: [120.092011, 30.21935], left: true },
+  { name: '五云山', en: 'Wuyun Hill', point: [120.095169, 30.197762] },
+  { name: '贵人阁', en: 'Guiren Pavilion', point: [120.121117, 30.213372] },
+  { name: '凤凰山', en: 'Phoenix Hill', point: [120.153423, 30.224162] },
+  { name: '吴山大观', en: 'Wushan View', point: [120.160842, 30.239147], left: true },
+];
 const radians = Math.PI / 180;
 const interpolate = (a, b, t) => a.map((value, axis) => value + (b[axis] - value) * t);
+function mercatorPoint([lng, lat]) {
+  const y = Math.log(Math.tan(Math.PI / 4 + lat * radians / 2));
+  return [512 * (lng / 360 + 0.5), 512 * (y / (2 * Math.PI) + 0.5)];
+}
 const samples = [{ point: coordinates[0], distance: 0 }];
 let total = 0;
 for (let i = 1; i < coordinates.length; i++) {
@@ -29,43 +45,93 @@ const lat = coordinates.map((point) => point[1]);
 const bounds = [[Math.min(...lng), Math.min(...lat)], [Math.max(...lng), Math.max(...lat)]];
 const map = new Map({ container: 'map', map: { type: 'none', center: interpolate(...bounds, 0.5) } });
 await map.ready;
-const terrain = await map.addLayer({
+await map.addLayer({
   id: 'terrain',
-  type: 'terrain-tile',
-  // Mapzen Terrarium RGB tiles that encode terrain elevation.
-  data: 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png',
-  // Geovis satellite imagery tiles draped over the terrain.
-  image: 'https://tiles1.geovisearth.com/base/v1/img/{z}/{x}/{y}?format=webp&tmsIds=w&token=b2a0cfc132cd60b61391b9dd63c15711eadb9b38a9943e3f98160d5710aef788',
-  maxTileZoom: 15,
+  type: 'terrain',
+  data: dem,
+  elevationScale,
+  image: '/example-data/hangzhou-roadbook-satellite.webp',
 });
+
+const [west, south, east, north] = dem.bounds;
+function groundElevation([longitude, latitude]) {
+  const column = (longitude - west) / (east - west) * (dem.width - 1);
+  const row = (north - latitude) / (north - south) * (dem.height - 1);
+  const x = Math.min(Math.floor(column), dem.width - 2);
+  const y = Math.min(Math.floor(row), dem.height - 2);
+  const u = column - x;
+  const v = row - y;
+  const index = y * dem.width + x;
+  const topLeft = dem.elevations[index];
+  const topRight = dem.elevations[index + 1];
+  const bottomLeft = dem.elevations[index + dem.width];
+  const bottomRight = dem.elevations[index + dem.width + 1];
+  // Sample the same triangular faces used by the terrain mesh.
+  return u >= v
+    ? topLeft + (topRight - topLeft) * u + (bottomRight - topRight) * v
+    : topLeft + (bottomLeft - topLeft) * v + (bottomRight - bottomLeft) * u;
+}
+for (const location of [...samples, ...landmarks]) {
+  location.elevation = groundElevation(location.point);
+  location.world = mercatorPoint(location.point);
+}
+
+const profileWidth = 1000;
+const profileHeight = 54;
+const elevationCeiling = Math.ceil(Math.max(...samples.map(({ elevation }) => elevation)) / 100) * 100;
+const profileX = (distance) => distance / total * profileWidth;
+const profileY = (elevation) => profileHeight * (1 - elevation / elevationCeiling);
+const profileLine = samples.map(({ distance, elevation }, index) =>
+  `${index ? 'L' : 'M'}${profileX(distance).toFixed(1)},${profileY(elevation).toFixed(1)}`).join('');
 
 const container = map.getContainer();
 container.insertAdjacentHTML('beforeend', `
   <style>
     #route-overlay { position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; }
-    #route-overlay path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
-    .roadbook { color:#f3f0df; font:14px "Source Sans 3",sans-serif; background:#15241ff2; border:1px solid #82968179;
-      border-radius:10px; box-shadow:0 5px 24px #10181155; box-sizing:border-box; }
+    #route-overlay path { stroke-linecap:round; stroke-linejoin:round; }
+    .route-landmark text { font:600 12px "Source Sans 3",sans-serif; fill:#effaff; stroke:#06182d;
+      stroke-width:3px; stroke-linejoin:round; paint-order:stroke; }
+    .roadbook { color:#edf7ff; font:13px "Source Sans 3",sans-serif; background:#0d223cf5; border:1px solid #5e93c279;
+      border-radius:10px; box-shadow:0 5px 24px #04122655; box-sizing:border-box; }
     .roadbook button { color:inherit; font:inherit; cursor:pointer; padding:6px 10px; border-radius:5px;
-      border:1px solid #74897699; background:#34443a; white-space:nowrap; }
-    .roadbook button:hover { background:#4c604e; }
+      border:1px solid #5583af99; background:#193958; white-space:nowrap; }
+    .roadbook button:hover { background:#234c75; }
     .roadbook-view { position:absolute; z-index:4; right:12px; top:12px; padding:5px; display:flex; gap:4px; }
-    .roadbook-player { position:absolute; z-index:4; left:12px; bottom:25px; width:min(345px,calc(100% - 24px)); padding:12px; }
-    .roadbook-player strong { font-size:16px; }
-    .roadbook-player output { display:block; color:#dfebc6; margin:4px 0; font-variant-numeric:tabular-nums; }
-    .roadbook-player input[type=range] { width:100%; accent-color:#d8fb71; margin:4px 0 9px; cursor:pointer; }
-    .roadbook-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .roadbook-actions button:first-child { background:#d8fb71; color:#1b2a16; border-color:#d8fb71; min-width:68px; }
-    .roadbook-actions label { display:flex; align-items:center; gap:4px; cursor:pointer; accent-color:#d8fb71; }
-    @media (max-width:450px) { .roadbook-player { bottom:37px; } }
+    .roadbook-player { position:absolute; z-index:4; left:12px; top:12px; padding:8px 10px; }
+    .roadbook-player strong { display:block; margin-bottom:5px; font-size:15px; }
+    .roadbook-actions { display:flex; align-items:center; gap:8px; }
+    .roadbook-actions button { background:#69c8ff; color:#0a233b; border-color:#69c8ff; min-width:58px; }
+    .roadbook-actions label { display:flex; align-items:center; gap:4px; cursor:pointer; accent-color:#69c8ff; }
+    .roadbook-profile { position:absolute; z-index:4; left:12px; right:12px; bottom:24px; padding:6px 10px; }
+    .roadbook-profile header { display:flex; justify-content:space-between; gap:6px; margin-bottom:4px; }
+    .roadbook-profile output { color:#a7ddff; font-variant-numeric:tabular-nums; }
+    .roadbook-chart { display:grid; grid-template-columns:auto minmax(0,1fr); gap:7px; }
+    .roadbook-altitude, .roadbook-distance { display:flex; color:#b5ccdf; font-size:10px; line-height:1; }
+    .roadbook-altitude { flex-direction:column; justify-content:space-between; text-align:right; height:43px; }
+    .roadbook-plot { position:relative; }
+    .roadbook-plot svg { display:block; width:100%; height:43px; }
+    .roadbook-plot input { position:absolute; inset:0; width:100%; height:43px; margin:0; opacity:0; cursor:ew-resize; }
+    .roadbook-plot:focus-within { outline:1px solid #a7ddff; outline-offset:3px; }
+    .roadbook-distance { justify-content:space-between; margin-top:3px; }
   </style>
   <svg id="route-overlay" aria-hidden="true">
-    <path id="route-outline" stroke="#17231b" stroke-width="8"/>
-    <path id="route-full" stroke="#eef4dc" stroke-width="3.5"/>
-    <path id="route-played" stroke="#d8fb71" stroke-width="4.5"/>
-    <circle id="route-start" r="5.5" fill="#eef4dc" stroke="#18221c" stroke-width="2"/>
-    <circle id="route-end" r="6.5" fill="#18221c" stroke="#eef4dc" stroke-width="2"/>
-    <circle id="route-head" r="7" fill="#d8fb71" stroke="#18221c" stroke-width="2.5"/>
+    <path id="route-outline" fill="none" stroke="#071a36" stroke-width="6"/>
+    <path id="route-full" fill="none" stroke="#39aaff" stroke-width="3"/>
+    <path id="route-played" fill="none" stroke="#c2f4ff" stroke-width="4"/>
+    <circle id="route-start" r="4" fill="#e0f6ff" stroke="#071a36" stroke-width="2"/>
+    <circle id="route-end" r="4" fill="#071a36" stroke="#75d0ff" stroke-width="2"/>
+    ${landmarks.map(({ name, en, left }, index) => `
+      <g class="route-landmark" id="route-landmark-${index}">
+        <path d="M0 0V-16L${left ? -9 : 9} -13L0 -9" fill="#58bfff" stroke="#0a2440" stroke-width="1.4"/>
+        <text x="${left ? -12 : 12}" y="-9" text-anchor="${left ? 'end' : 'start'}">${zh ? name : en}</text>
+      </g>`).join('')}
+    <g id="route-head">
+      <defs><clipPath id="route-avatar-clip"><circle cy="-22" r="14"/></clipPath></defs>
+      <path d="M-5 -10H5L0 0Z" fill="#75d0ff" stroke="#071a36" stroke-width="1.5"/>
+      <circle cy="-22" r="15" fill="#254b6a" stroke="#071a36" stroke-width="4"/>
+      <image href="/example-data/hangzhou-roadbook-avatar.webp" x="-14" y="-36" width="28" height="28" clip-path="url(#route-avatar-clip)"/>
+      <circle cy="-22" r="14" fill="none" stroke="#75d0ff" stroke-width="2"/>
+    </g>
   </svg>
   <div class="roadbook roadbook-view" data-l7-no-gesture>
     <button id="route-rotate" aria-label="${zh ? '旋转视角' : 'Rotate view'}" type="button">↻</button>
@@ -74,25 +140,40 @@ container.insertAdjacentHTML('beforeend', `
   </div>
   <section class="roadbook roadbook-player" data-l7-no-gesture aria-label="${zh ? '路书播放' : 'Route playback'}">
     <strong id="route-name"></strong>
-    <output id="route-distance"></output>
-    <input id="route-progress" type="range" min="0" max="${total}" step="any" value="0"
-      aria-label="${zh ? '路书进度' : 'Route progress'}">
     <div class="roadbook-actions">
       <button id="route-play" type="button"></button>
       <label><input id="route-follow" type="checkbox"> ${zh ? '镜头跟随' : 'Follow'}</label>
     </div>
   </section>
+  <section class="roadbook roadbook-profile" data-l7-no-gesture aria-label="${zh ? '高程剖面' : 'Elevation profile'}">
+    <header><strong>${zh ? '高程剖面' : 'Elevation profile'}</strong><output id="route-distance" for="route-progress"></output></header>
+    <div class="roadbook-chart">
+      <div class="roadbook-altitude"><span>${elevationCeiling} m</span><span>0 m</span></div>
+      <div class="roadbook-plot">
+        <svg viewBox="0 -2 ${profileWidth} ${profileHeight + 4}" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0H${profileWidth} M0 ${profileHeight / 2}H${profileWidth} M0 ${profileHeight}H${profileWidth}" stroke="#699acd55" vector-effect="non-scaling-stroke"/>
+          <path d="${profileLine}V${profileHeight}H0Z" fill="#399dff45"/>
+          <path d="${profileLine}" fill="none" stroke="#76caff" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+          <path id="route-profile-cursor" stroke="#e1f7ff" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <input id="route-progress" type="range" min="0" max="${Math.ceil(total)}" step="1" value="0"
+          aria-label="${zh ? '路书进度' : 'Route progress'}">
+        <div class="roadbook-distance"><span>0 km</span><span>${(total / 1000).toFixed(2)} km</span></div>
+      </div>
+    </div>
+  </section>
 `);
 const element = (id) => document.getElementById('route-' + id);
-element('name').textContent = zh ? properties.name : 'Three Causeways to Jiuxi';
+element('name').textContent = zh ? properties.name : 'West Lake hiking route';
 const progress = element('progress');
 const follow = element('follow');
 const play = element('play');
 const pitch = element('pitch');
 const overview = () => {
   follow.checked = false;
-  terrain.setElevationScale(1);
-  map.fitBounds(bounds, { padding: Math.min(container.clientWidth * 0.28, container.clientHeight / 5, 100) });
+  const side = Math.min(container.clientWidth * 0.12, 64);
+  const bottom = Math.min(container.clientHeight * 0.33, 155);
+  map.fitBounds(bounds, { padding: [72, side, bottom, side] });
   map.setCamera({ bearing: -23, pitch: 47 });
   pitch.textContent = '2D';
 };
@@ -105,28 +186,45 @@ const fullPath = element('full');
 const playedPath = element('played');
 let routePath = '';
 let pathEnds = [];
+let projected = [];
 const formatPoint = ([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`;
-const setMarker = (id, [x, y]) => {
-  element(id).setAttribute('cx', x);
-  element(id).setAttribute('cy', y);
+const setMarker = (id, position) => {
+  const marker = element(id);
+  marker.setAttribute('visibility', position ? 'visible' : 'hidden');
+  if (position) marker.setAttribute('transform', `translate(${formatPoint(position)})`);
 };
-const project = (point, view) =>
-  terrain.projectOnTerrain(point, map.getPitch() === 0 ? 0 : 2)
-  ?? view.project(point).map((value) => value / view.dpr);
+function project(world, elevation, view) {
+  const [x, y] = world;
+  const z = (elevation * elevationScale + 2) * view.unitsPerMeter;
+  const matrix = view.viewProjectionMatrix;
+  const w = matrix[3] * x + matrix[7] * y + matrix[11] * z + matrix[15];
+  const clipZ = matrix[2] * x + matrix[6] * y + matrix[10] * z + matrix[14];
+  // Skip vertices behind the near plane before dividing by w. Otherwise the
+  // SVG connects points on opposite sides of the camera across the map.
+  if (w <= 0 || clipZ < -w) return null;
+  const clipX = matrix[0] * x + matrix[4] * y + matrix[8] * z + matrix[12];
+  const clipY = matrix[1] * x + matrix[5] * y + matrix[9] * z + matrix[13];
+  return [(1 + clipX / w) * view.width / (2 * view.dpr), (1 - clipY / w) * view.height / (2 * view.dpr)];
+}
 function updatePosition() {
   const end = Math.max(1, samples.findIndex((sample) => sample.distance >= distance));
   const a = samples[end - 1];
   const b = samples[end];
   const point = interpolate(a.point, b.point, (distance - a.distance) / (b.distance - a.distance));
+  const elevation = groundElevation(point);
   if (viewport) {
-    const head = project(point, viewport);
+    const head = project(mercatorPoint(point), elevation, viewport);
     setMarker('head', head);
-    playedPath.setAttribute('d', routePath.slice(0, pathEnds[end - 1]) + 'L' + formatPoint(head));
+    const tail = head && projected[end - 1] ? 'L' + formatPoint(head) : '';
+    playedPath.setAttribute('d', routePath.slice(0, pathEnds[end - 1]) + tail);
   }
   const km = `${(distance / 1000).toFixed(2)} / ${(total / 1000).toFixed(2)} km`;
-  element('distance').textContent = km;
-  progress.value = distance;
-  progress.setAttribute('aria-valuetext', km);
+  const status = `${km} · ${Math.round(elevation)} m`;
+  element('distance').textContent = status;
+  progress.value = Math.round(distance / total * Number(progress.max));
+  progress.setAttribute('aria-valuetext', status);
+  const x = profileX(distance);
+  element('profile-cursor').setAttribute('d', `M${x} 0V${profileHeight}`);
   return point;
 }
 function seek(next) {
@@ -154,7 +252,7 @@ play.addEventListener('click', () => {
   }
   updatePlayButton();
 });
-progress.addEventListener('input', () => seek(progress.valueAsNumber));
+progress.addEventListener('input', () => seek(progress.valueAsNumber / Number(progress.max) * total));
 follow.addEventListener('change', () => {
   if (!follow.checked) return;
   const [longitude, latitude] = updatePosition();
@@ -164,7 +262,6 @@ element('overview').addEventListener('click', overview);
 element('rotate').addEventListener('click', () => map.setBearing((map.getBearing() + 30) % 360));
 pitch.addEventListener('click', () => {
   const flat = map.getPitch() === 0;
-  terrain.setElevationScale(flat ? 1 : 0);
   map.setPitch(flat ? 47 : 0);
   pitch.textContent = flat ? '2D' : '3D';
 });
@@ -176,16 +273,19 @@ await map.addLayer({
   build() {},
   draw(_pass, view) {
     viewport = view;
-    const projected = samples.map(({ point }) => project(point, view));
+    projected = samples.map(({ world, elevation }) => project(world, elevation, view));
     routePath = '';
     pathEnds = projected.map((point, index) => {
-      routePath += (index === 0 ? 'M' : 'L') + formatPoint(point);
+      if (point) routePath += (projected[index - 1] ? 'L' : 'M') + formatPoint(point);
       return routePath.length;
     });
     element('outline').setAttribute('d', routePath);
     fullPath.setAttribute('d', routePath);
     setMarker('start', projected[0]);
     setMarker('end', projected.at(-1));
+    landmarks.forEach(({ world, elevation }, index) => {
+      setMarker('landmark-' + index, project(world, elevation, view));
+    });
     updatePosition();
   },
   pick: () => null,

@@ -45,6 +45,7 @@ import {
   type TerrainTileLayerConfig,
 } from './layer';
 import type { CogLayer } from './layer/cog';
+import { RasterTileLayer } from './layer/raster-tile';
 import type { TerrainTileLayer } from './layer/terrain-tile';
 import { placeSymbolLayers } from './layer/utils/symbol-layout';
 import { FrameScheduler, LayerManager, StandaloneNavigation } from './runtime';
@@ -288,6 +289,16 @@ export class Map {
       const { width, height, dpr } = this.viewport!;
       return [width, height, dpr];
     });
+  }
+
+  /** Starts loading raster imagery for a planned flight without changing the camera. */
+  preloadFlight(options: CameraFlightOptions): void {
+    assert(this.provider instanceof StandaloneCameraProvider && this.viewport, 'preloadFlight requires a ready built-in geographic view');
+    const { width, height, dpr, zoom } = this.viewport;
+    const layers = this.layerManager.visible(zoom).filter((layer) => layer instanceof RasterTileLayer);
+    if (layers.length === 0) return;
+    const views = this.provider.flightViewports(options, [width, height, dpr]);
+    for (const layer of layers) layer.preload(views);
   }
 
   /** Observe the current view and subsequent changes once the map is ready. */
