@@ -305,7 +305,9 @@ const removed = map.removeComponent('navigation');
 
 `map.exportImage(): Promise<Blob>`
 
-以设备像素分辨率导出 PNG，合成当前底图画布和可见图层。支持 L7 内置视图和能提供可读画布的底图，例如 MapLibre GL、Mapbox GL 和高德。导出前等待底图和瓦片加载，Mapbox GL 需启用 `preserveDrawingBuffer`。DOM 控件与弹窗留在页面上。参见 [PNG 导出示例](/examples/map-export-png/)。
+以设备像素分辨率导出 PNG，合成当前底图画布和可见图层。支持 L7 内置视图和能提供可读画布的底图，例如 MapLibre GL、Mapbox GL 和高德。导出前等待底图和瓦片加载，Mapbox GL 需启用 `preserveDrawingBuffer`。DOM 控件与弹窗留在页面上。
+
+返回值是 PNG `Blob`，不是 Base64 字符串。预览或下载时，用 `URL.createObjectURL(png)` 生成 URL，赋给 `img.src` 或下载链接的 `href`。不再需要该 URL 时，调用 `URL.revokeObjectURL(url)` 释放。参见 [PNG 导出示例](/examples/map-export-png/)。
 
 ```typescript
 const png = await map.exportImage();
