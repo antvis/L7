@@ -24,7 +24,7 @@ function createRenderer(options: Partial<DrawConfig> = {}, state: DrawRenderStat
     onError,
   );
   const layer = <T extends LayerConfig['type']>(id: string) => layers.get(`editor-${id}`) as Extract<LayerConfig, { type: T }>;
-  return { renderer, map, layer, onError };
+  return { renderer, map, layer, layers, onError };
 }
 
 function value<T>(accessor: AccessorValue<T> | undefined, properties: Record<string, unknown> = {}) {
@@ -128,5 +128,64 @@ describe('DrawRenderer', () => {
     await expect.poll(() => onError.mock.lastCall?.[0].message).toBe('Update failed');
     renderer.scheduleRender();
     await expect.poll(() => map.updateLayer.mock.lastCall?.[0]).toBe('editor-measurements');
+  });
+
+  it('skips unchanged data, missing layer hosts, and renders after destruction', async () => {
+    const { renderer, map, layers } = createRenderer();
+    await renderer.initialize();
+
+    renderer.scheduleRender();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(map.updateLayer).not.toHaveBeenCalled();
+
+    layers.delete('editor-polygon');
+    renderer.invalidateConfig();
+    renderer.scheduleRender();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(map.updateLayer).not.toHaveBeenCalled();
+
+    renderer.destroy();
+    renderer.scheduleRender();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(map.updateLayer).not.toHaveBeenCalled();
+  });
+
+  it('handles empty drafts and measures completed draft lines', async () => {
+    const empty = createRenderer({}, {
+      mode: 'line', features: [], selected: new Set(), draft: { mode: 'line', coordinates: [] },
+    });
+    await empty.renderer.initialize();
+    expect((empty.layer<'line'>('line').data as FeatureCollection).features).toEqual([]);
+
+    const measured = createRenderer({
+      measure: {
+        distance: {
+          showWhen: ['draft'], showSegment: false, showTotal: true,
+          format: (distance) => `${Math.round(distance)} m`,
+        },
+      },
+    }, {
+      mode: 'line', features: [], selected: new Set(),
+      draft: { mode: 'line', coordinates: [[0, 0], [1, 0]] },
+    });
+    await measured.renderer.initialize();
+    const labels = (measured.layer<'text'>('measurements').data as FeatureCollection).features;
+    expect(labels.map(({ properties }) => properties?.text)).toEqual(['Total: 111195 m']);
+  });
+
+  it('stops an in-flight render when destroyed', async () => {
+    const { renderer, map } = createRenderer();
+    await renderer.initialize();
+    renderer.invalidateConfig();
+    let finishUpdate!: () => void;
+    map.updateLayer.mockImplementationOnce(() => new Promise<void>((resolve) => { finishUpdate = resolve; }));
+
+    renderer.scheduleRender();
+    await expect.poll(() => map.updateLayer.mock.calls.length).toBe(1);
+    renderer.destroy();
+    finishUpdate();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(map.updateLayer).toHaveBeenCalledTimes(1);
   });
 });

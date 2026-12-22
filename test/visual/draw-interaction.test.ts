@@ -141,7 +141,8 @@ describe.sequential('Draw browser interactions', () => {
       await draw.evaluate((draw, id) => draw.selectFeature(id), lineId);
       const firstVertex = await draw.evaluate((draw, id) => {
         const feature = draw.get(id)!;
-        return feature.geometry.type === 'LineString' ? feature.geometry.coordinates[0] : null;
+        const coordinates = feature.geometry.type === 'LineString' ? feature.geometry.coordinates[0] : null;
+        return coordinates ? [coordinates[0], coordinates[1]] satisfies Position : null;
       }, lineId);
       await drag(firstVertex!, [20, 12]);
       await expect.poll(() => draw.evaluate((draw, id) => {
@@ -167,7 +168,8 @@ describe.sequential('Draw browser interactions', () => {
 
       const inserted = await draw.evaluate((draw, id) => {
         const feature = draw.get(id)!;
-        return feature.geometry.type === 'LineString' ? feature.geometry.coordinates[1] : null;
+        const coordinates = feature.geometry.type === 'LineString' ? feature.geometry.coordinates[1] : null;
+        return coordinates ? [coordinates[0], coordinates[1]] satisfies Position : null;
       }, lineId);
       const insertedPixel = await map.evaluate((map, coordinates) => map.project(coordinates)!, inserted!);
       await probe.mouse.click(bounds.x + insertedPixel[0], bounds.y + insertedPixel[1], { button: 'right' });
@@ -466,8 +468,10 @@ describe.sequential('Draw advanced interactions', () => {
         return log;
       });
 
-      if (trigger === 'deleteSelected' || trigger === 'deleteAll') {
-        await draw.evaluate((draw, trigger) => draw[trigger](), trigger);
+      if (trigger === 'deleteSelected') {
+        await draw.evaluate((draw) => draw.deleteSelected());
+      } else if (trigger === 'deleteAll') {
+        await draw.evaluate((draw) => draw.deleteAll());
       } else if (trigger === 'Delete') {
         await probe.locator('#map').focus();
         await probe.keyboard.press(trigger);

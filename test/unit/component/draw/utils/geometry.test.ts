@@ -14,7 +14,15 @@ import {
   removeVertex,
   type DrawHandle,
 } from '../../../../../src/component/draw/utils';
-import type { Feature } from '../../../../../src/source';
+import type { Feature, Geometry } from '../../../../../src/source';
+
+function geometryOf<T extends Geometry['type']>(
+  feature: Feature | undefined,
+  type: T,
+): Extract<Geometry, { type: T }> {
+  if (!feature || feature.geometry.type !== type) throw new Error(`Expected ${type} geometry`);
+  return feature.geometry as Extract<Geometry, { type: T }>;
+}
 
 describe('draw geometry', () => {
   it('creates closed rectangles and stepped circles', () => {
@@ -33,14 +41,15 @@ describe('draw geometry', () => {
     feature.id = 'polygon-1';
     const midpoint = getHandles(feature, true).find((handle) => handle.kind === 'midpoint')!;
     const inserted = insertMidpoint(feature, midpoint);
-    expect(inserted.geometry.coordinates[0]).toHaveLength(6);
+    expect(geometryOf(inserted, 'Polygon').coordinates[0]).toHaveLength(6);
 
     const moved = moveHandle(inserted, { ...midpoint, kind: 'vertex', index: 1 }, [1, -1]);
-    expect(moved.geometry.coordinates[0][1]).toEqual([1, -1]);
-    expect(moved.geometry.coordinates[0][0]).toEqual(moved.geometry.coordinates[0][5]);
+    const movedCoordinates = geometryOf(moved, 'Polygon').coordinates;
+    expect(movedCoordinates[0][1]).toEqual([1, -1]);
+    expect(movedCoordinates[0][0]).toEqual(movedCoordinates[0][5]);
 
     const removed = removeVertex(moved, { ...midpoint, kind: 'vertex', index: 1 })!;
-    expect(removed.geometry.coordinates[0]).toHaveLength(5);
+    expect(geometryOf(removed, 'Polygon').coordinates[0]).toHaveLength(5);
     expect(geometryBounds(removed)).toEqual([0, 0, 2, 2]);
   });
 
@@ -48,12 +57,12 @@ describe('draw geometry', () => {
     const feature = createFeature('rectangle', [[0, 0], [2, 1]]);
     feature.id = 'rectangle-1';
     const moved = moveFeature(feature, [1, 2]);
-    expect(moved.geometry.coordinates[0][0]).toEqual([1, 2]);
+    expect(geometryOf(moved, 'Polygon').coordinates[0][0]).toEqual([1, 2]);
 
     const handle: DrawHandle = { featureId: feature.id!, kind: 'vertex', index: 0, coordinates: [0, 0] };
     const resized = moveHandle(feature, handle, [-1, -2]);
-    expect(resized.geometry.coordinates[0][0]).toEqual([-1, -2]);
-    expect(resized.geometry.coordinates[0][2]).toEqual([2, 1]);
+    expect(geometryOf(resized, 'Polygon').coordinates[0][0]).toEqual([-1, -2]);
+    expect(geometryOf(resized, 'Polygon').coordinates[0][2]).toEqual([2, 1]);
   });
 
   it('keeps the opposite corner fixed while repeatedly dragging rectangle corner two', () => {
@@ -63,10 +72,11 @@ describe('draw geometry', () => {
 
     const first = moveHandle(feature, handle, [3, 4]);
     const second = moveHandle(first, handle, [4, 6]);
+    const coordinates = geometryOf(second, 'Polygon').coordinates;
 
-    expect(second.geometry.coordinates[0][0]).toEqual([0, 0]);
-    expect(second.geometry.coordinates[0][2]).toEqual([4, 6]);
-    expect(second.geometry.coordinates[0][0]).toEqual(second.geometry.coordinates[0][4]);
+    expect(coordinates[0][0]).toEqual([0, 0]);
+    expect(coordinates[0][2]).toEqual([4, 6]);
+    expect(coordinates[0][0]).toEqual(coordinates[0][4]);
   });
 
   it('moves a circle center and updates its radius', () => {
@@ -157,9 +167,9 @@ describe('Multi geometry editing', () => {
     expect(handles.map((handle) => handle.coordPath)).toEqual([[0], [1]]);
 
     const moved = moveHandle(multiPoint, handles[1], [20, 20]);
-    expect(moved.geometry.coordinates).toEqual([[0, 0], [20, 20]]);
+    expect(geometryOf(moved, 'MultiPoint').coordinates).toEqual([[0, 0], [20, 20]]);
     const oneLeft = removeVertex(moved, handles[0])!;
-    expect(oneLeft.geometry.coordinates).toEqual([[20, 20]]);
+    expect(geometryOf(oneLeft, 'MultiPoint').coordinates).toEqual([[20, 20]]);
     expect(removeVertex(oneLeft, handles[0])).toBeUndefined();
   });
 
@@ -167,14 +177,18 @@ describe('Multi geometry editing', () => {
     const handles = getHandles(multiLine, true);
     const vertex = handles.find((handle) => handle.kind === 'vertex' && handle.coordPath?.join(',') === '1,1')!;
     const moved = moveHandle(multiLine, vertex, [15, 15]);
-    expect(moved.geometry.coordinates[0]).toEqual([[0, 0], [1, 0], [2, 0]]);
-    expect(moved.geometry.coordinates[1][1]).toEqual([15, 15]);
+    const movedCoordinates = geometryOf(moved, 'MultiLineString').coordinates;
+    expect(movedCoordinates[0]).toEqual([[0, 0], [1, 0], [2, 0]]);
+    expect(movedCoordinates[1][1]).toEqual([15, 15]);
 
     const midpoint = handles.find((handle) => handle.kind === 'midpoint' && handle.coordPath?.join(',') === '1,0')!;
     const inserted = insertMidpoint(multiLine, midpoint);
-    expect(inserted.geometry.coordinates[1]).toHaveLength(4);
-    expect(inserted.geometry.coordinates[1][1]).toEqual([10.5, 10.5]);
-    expect(removeVertex(inserted, { ...midpoint, kind: 'vertex', index: 1, coordPath: [1, 1] })?.geometry.coordinates[1])
+    expect(geometryOf(inserted, 'MultiLineString').coordinates[1]).toHaveLength(4);
+    expect(geometryOf(inserted, 'MultiLineString').coordinates[1][1]).toEqual([10.5, 10.5]);
+    expect(geometryOf(
+      removeVertex(inserted, { ...midpoint, kind: 'vertex', index: 1, coordPath: [1, 1] }),
+      'MultiLineString',
+    ).coordinates[1])
       .toHaveLength(3);
   });
 
@@ -182,19 +196,24 @@ describe('Multi geometry editing', () => {
     const handles = getHandles(multiPolygon, true);
     const vertex = handles.find((handle) => handle.kind === 'vertex' && handle.coordPath?.join(',') === '1,0,1')!;
     const moved = moveHandle(multiPolygon, vertex, [14, 10]);
-    expect(moved.geometry.coordinates[0][0][1]).toEqual([2, 0]);
-    expect(moved.geometry.coordinates[1][0][1]).toEqual([14, 10]);
+    const movedCoordinates = geometryOf(moved, 'MultiPolygon').coordinates;
+    expect(movedCoordinates[0][0][1]).toEqual([2, 0]);
+    expect(movedCoordinates[1][0][1]).toEqual([14, 10]);
 
     const midpoint = handles.find((handle) => handle.kind === 'midpoint' && handle.coordPath?.join(',') === '1,0,0')!;
     const inserted = insertMidpoint(multiPolygon, midpoint);
-    expect(inserted.geometry.coordinates[1][0]).toHaveLength(6);
-    expect(inserted.geometry.coordinates[1][0][1]).toEqual([11, 10]);
-    expect(removeVertex(inserted, { ...midpoint, kind: 'vertex', index: 1, coordPath: [1, 0, 1] })?.geometry.coordinates[1][0])
+    expect(geometryOf(inserted, 'MultiPolygon').coordinates[1][0]).toHaveLength(6);
+    expect(geometryOf(inserted, 'MultiPolygon').coordinates[1][0][1]).toEqual([11, 10]);
+    expect(geometryOf(
+      removeVertex(inserted, { ...midpoint, kind: 'vertex', index: 1, coordPath: [1, 0, 1] }),
+      'MultiPolygon',
+    ).coordinates[1][0])
       .toHaveLength(5);
 
     const translated = moveFeature(multiPolygon, [1, 2]);
-    expect(translated.geometry.coordinates[0][0][0]).toEqual([1, 2]);
-    expect(translated.geometry.coordinates[1][0][0]).toEqual([11, 12]);
+    const translatedCoordinates = geometryOf(translated, 'MultiPolygon').coordinates;
+    expect(translatedCoordinates[0][0][0]).toEqual([1, 2]);
+    expect(translatedCoordinates[1][0][0]).toEqual([11, 12]);
     expect(geometryBounds(translated)).toEqual([1, 2, 13, 14]);
   });
 
@@ -277,8 +296,9 @@ describe('draw geometry anchors and deletion guards', () => {
     };
     const midpointHandle = getHandles(line, true).find((handle) => handle.kind === 'midpoint')!;
     expect(midpointHandle.coordinates).toEqual([2, 0]);
-    expect(insertMidpoint(line, midpointHandle).geometry.coordinates).toHaveLength(4);
-    expect(removeVertex(line, { ...midpointHandle, kind: 'vertex', index: 1 })?.geometry.coordinates).toHaveLength(2);
+    expect(geometryOf(insertMidpoint(line, midpointHandle), 'LineString').coordinates).toHaveLength(4);
+    expect(geometryOf(removeVertex(line, { ...midpointHandle, kind: 'vertex', index: 1 }), 'LineString').coordinates)
+      .toHaveLength(2);
 
     const shortLine: Feature = {
       type: 'Feature', id: 'short-plain-line',
@@ -286,7 +306,7 @@ describe('draw geometry anchors and deletion guards', () => {
     };
     expect(removeVertex(shortLine, getHandles(shortLine, false)[0])).toBeUndefined();
 
-    expect(moveFeature(line, [1, 2]).geometry.coordinates[0]).toEqual([1, 2]);
+    expect(geometryOf(moveFeature(line, [1, 2]), 'LineString').coordinates[0]).toEqual([1, 2]);
   });
 
   it('moves every MultiLineString part as one translation', () => {
@@ -315,14 +335,16 @@ describe('draw geometry anchors and deletion guards', () => {
       geometry: { type: 'Polygon', coordinates: createCircle([0, 0], [0, 1], 8) },
       properties: { drawType: 'circle' },
     };
-    expect(getHandles(circleNoCenter, false)[0].coordinates).toEqual(circleNoCenter.geometry.coordinates[0][0]);
+    expect(getHandles(circleNoCenter, false)[0].coordinates)
+      .toEqual(geometryOf(circleNoCenter, 'Polygon').coordinates[0][0]);
 
     const polygon = createFeature('polygon', [[0, 0], [2, 0], [2, 2], [0, 2]]);
     polygon.id = 'polygon-fallback';
     const noPath: DrawHandle = { featureId: polygon.id!, kind: 'vertex', index: 1, coordinates: [2, 0] };
-    expect(moveHandle(polygon, noPath, [3, 1]).geometry.coordinates[0][1]).toEqual([3, 1]);
-    expect(insertMidpoint(polygon, { ...noPath, kind: 'midpoint' }).geometry.coordinates[0]).toHaveLength(6);
-    expect(removeVertex(polygon, noPath)!.geometry.coordinates[0]).toHaveLength(4);
+    expect(geometryOf(moveHandle(polygon, noPath, [3, 1]), 'Polygon').coordinates[0][1]).toEqual([3, 1]);
+    expect(geometryOf(insertMidpoint(polygon, { ...noPath, kind: 'midpoint' }), 'Polygon').coordinates[0])
+      .toHaveLength(6);
+    expect(geometryOf(removeVertex(polygon, noPath), 'Polygon').coordinates[0]).toHaveLength(4);
     expect(removeVertex(createFeature('polygon', [[0, 0], [2, 0], [1, 2]]), noPath)).toBeUndefined();
   });
 
@@ -334,6 +356,6 @@ describe('draw geometry anchors and deletion guards', () => {
     };
     const rebuilt = moveFeature(unclosedCircle, [1, 0]);
     expect(rebuilt.properties?.center).toEqual([1, 0]);
-    expect(rebuilt.geometry.coordinates[0]).toHaveLength(9);
+    expect(geometryOf(rebuilt, 'Polygon').coordinates[0]).toHaveLength(9);
   });
 });

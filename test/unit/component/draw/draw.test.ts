@@ -559,4 +559,51 @@ describe('Draw', () => {
     draw.abortDrawing();
     expect(draw.getAll().features).toEqual([]);
   });
+
+  it('aborts active drawing when hidden and ignores controls while unavailable', () => {
+    const { draw, tap, button, overlay } = mount({ mode: 'line' });
+    const aborted = vi.fn();
+    draw.on('drawabort', aborted);
+    tap([1, 1]);
+    expect(draw.getModeState()).toBe('drawing');
+
+    draw.update({ visible: false });
+    expect(aborted).toHaveBeenCalledTimes(1);
+    expect(draw.getModeState()).toBe('ready');
+    expect(overlay.querySelector<HTMLElement>('.l7-draw-host')?.hidden).toBe(true);
+    button('Point').click();
+    expect(draw.getMode()).toBe('line');
+
+    draw.update({ visible: true, mode: 'static' });
+    button('Point').click();
+    expect(draw.getMode()).toBe('static');
+    expect(() => draw.refresh()).not.toThrow();
+  });
+
+  it('reports renderer failures through the public error event', async () => {
+    const { draw, host } = mount();
+    const error = vi.fn();
+    draw.on('error', error);
+    await draw.initialize();
+    host.updateLayer.mockRejectedValueOnce(new Error('Layer update failed'));
+
+    draw.update({ styles: { lineWidth: 3 } });
+
+    await expect.poll(() => error.mock.lastCall?.[0].error.message).toBe('Layer update failed');
+  });
+
+  it('snaps draft vertices to configured angles when no feature target is closer', () => {
+    const { draw, tap, emit } = mount({
+      mode: 'line',
+      snapping: { toCoordinate: false, toLine: false, toDegree: { degree: 90 } },
+    });
+    tap([1, 1]);
+    emit('pointermove', [3, 1.2]);
+    tap([3, 1.2]);
+    draw.finishDrawing();
+
+    const coordinates = draw.getPrimary()?.geometry.coordinates as Position[];
+    expect(coordinates[1][0]).toBeGreaterThan(3);
+    expect(coordinates[1][1]).toBeCloseTo(1);
+  });
 });

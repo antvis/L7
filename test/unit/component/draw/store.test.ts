@@ -76,7 +76,8 @@ describe('DrawStore', () => {
 
   it('rejects unsupported geometries and missing features', () => {
     const store = new DrawStore();
-    expect(() => store.add({ type: 'Feature', geometry: { type: 'GeometryCollection', geometries: [] } }))
+    const unsupported = { type: 'Feature', geometry: { type: 'GeometryCollection', geometries: [] } } as unknown as Feature;
+    expect(() => store.add(unsupported))
       .toThrow('Unsupported geometry: GeometryCollection');
     expect(() => store.update({ type: 'Feature', id: 'missing', geometry: { type: 'Point', coordinates: [0, 0] } }))
       .toThrow('Feature not found: missing');

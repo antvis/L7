@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { DrawEditor } from '../../../../src/component/draw/editor';
 import type { DrawConfig, DrawEventName } from '../../../../src/component/draw/types';
+import { getHandles } from '../../../../src/component/draw/utils';
 import type { Feature } from '../../../../src/source';
 
 function createEditor(config: Partial<DrawConfig> = {}): DrawEditor {
@@ -77,5 +78,101 @@ describe('DrawEditor', () => {
     expect(editor.canUndo()).toBe(false);
     expect(editor.redo()).toBe(true);
     expect(editor.getAll().features.map(({ geometry }) => geometry.coordinates)).toEqual([[1, 2], [2, 3]]);
+  });
+
+  it('keeps no-op commands and missing targets out of history', () => {
+    const editor = createEditor({ mode: 'line' });
+    expect(editor.finishDrawing()).toBeUndefined();
+    editor.removeLastPoint();
+    editor.previewDraft([1, 1]);
+    editor.delete('missing');
+    expect(editor.undo()).toBe(false);
+
+    editor.add({ id: 'point', geometry: { type: 'Point', coordinates: [0, 0] } });
+    editor.beginEdit(editor.get('point')!, [0, 0]);
+    editor.previewEdit([0, 0]);
+    editor.cancelEdit();
+    expect(editor.get('point')?.geometry.coordinates).toEqual([0, 0]);
+  });
+
+  it('appends multiple points while point mode is configured to continue', () => {
+    const editor = createEditor({ mode: 'point' });
+    editor.appendCoordinates([[0, 0], [1, 1], [2, 2]]);
+
+    expect(editor.getMode()).toBe('point');
+    expect(editor.getAll().features.map(({ geometry }) => geometry.coordinates))
+      .toEqual([[0, 0], [1, 1], [2, 2]]);
+  });
+
+  it('reports provisional, finish, and minimum-size validation failures', () => {
+    const provisional = createEditor({
+      mode: 'line',
+      modeOptions: { line: { validate: (_feature, { phase }) => phase !== 'provisional' } },
+    });
+    const provisionalError = vi.fn();
+    provisional.on('error', provisionalError);
+    provisional.addTapVertex('line', [0, 0]);
+    expect(provisional.currentDraft).toBeUndefined();
+    expect(provisionalError.mock.lastCall?.[0]).toMatchObject({ phase: 'provisional' });
+
+    const finish = createEditor({
+      mode: 'line',
+      modeOptions: { line: { validate: (_feature, { phase }) => phase !== 'finish' } },
+    });
+    const finishError = vi.fn();
+    finish.on('error', finishError);
+    finish.appendCoordinates([[0, 0], [1, 1]]);
+    expect(finish.finishDrawing()).toBeUndefined();
+    expect(finish.currentDraft).toBeDefined();
+    expect(finishError.mock.lastCall?.[0]).toMatchObject({ phase: 'finish' });
+
+    const rectangle = createEditor({ mode: 'rectangle' });
+    const sizeError = vi.fn();
+    rectangle.on('error', sizeError);
+    rectangle.startSampledDraft('rectangle', [2, 2], [3, 3]);
+    rectangle.previewDraft([2, 2], true);
+    expect(rectangle.finishDrawing()).toBeUndefined();
+    expect(sizeError.mock.lastCall?.[0].error.message).toBe('[l7] Shape size must be positive');
+  });
+
+  it('rejects invalid handle edits and protects minimum vertex counts', () => {
+    const route: Feature = {
+      id: 'route',
+      geometry: { type: 'LineString', coordinates: [[0, 0], [2, 0]] },
+    };
+    const editor = createEditor({
+      data: { type: 'FeatureCollection', features: [route] },
+      modeOptions: { line: { validate: (_feature, { phase }) => phase !== 'commit' } },
+    });
+    const errors = vi.fn();
+    editor.on('error', errors);
+    const handles = getHandles(route, true);
+    const midpoint = handles.find(({ kind }) => kind === 'midpoint')!;
+    expect(editor.beginHandleEdit(midpoint, midpoint.coordinates)).toBeUndefined();
+    expect(editor.get('route')?.geometry.coordinates).toEqual([[0, 0], [2, 0]]);
+
+    editor.removeVertexAt(handles[0]);
+    expect(errors.mock.lastCall?.[0].error.message).toBe('[l7] Minimum vertex count reached');
+    expect(editor.canUndo()).toBe(false);
+  });
+
+  it('does not mutate state after destruction', () => {
+    const render = vi.fn();
+    const editor = new DrawEditor(() => ({ id: 'editor', type: 'draw', mode: 'line' }), {
+      isDestroyed: () => true,
+      cancelGesture: vi.fn(),
+      clearDraftGesture: vi.fn(),
+      clearHover: vi.fn(),
+      clearSnapFeedback: vi.fn(),
+      updateCursor: vi.fn(),
+      updateInput: vi.fn(),
+      updateToolbar: vi.fn(),
+      render,
+    });
+
+    editor.setMode('polygon');
+    expect(editor.getMode()).toBe('line');
+    expect(editor.finishDrawing()).toBeUndefined();
+    expect(render).not.toHaveBeenCalled();
   });
 });

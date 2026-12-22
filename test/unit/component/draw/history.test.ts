@@ -49,4 +49,16 @@ describe('DrawHistory', () => {
     expect(history.undo(data(0))).toBeUndefined();
     expect(history.redo(data(0))).toBeUndefined();
   });
+
+  it('disables recording and clears redo when history is set to zero', () => {
+    const history = new DrawHistory();
+    history.record(data(0));
+    expect(history.undo(data(1))).toBeDefined();
+    expect(history.canRedo).toBe(true);
+
+    history.setMaxSize(0);
+    history.record(data(2));
+    expect(history.canUndo).toBe(false);
+    expect(history.canRedo).toBe(false);
+  });
 });
