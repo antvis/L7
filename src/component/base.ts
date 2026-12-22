@@ -16,6 +16,9 @@ export abstract class BaseComponent<Config extends { id: string; type: string }>
     return this.config;
   }
 
+  /** @internal Called by Map after construction. */
+  initialize(): void | Promise<void> {}
+
   update(patch: Partial<Omit<Config, 'id' | 'type'>>): void {
     const previous = this.config;
     this.config = { ...previous, ...patch, id: this.id, type: this.type };

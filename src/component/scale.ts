@@ -1,4 +1,5 @@
 import type { Viewport } from '../engine';
+import type { Map } from '../map';
 import { BaseComponent } from './base';
 import type { ControlPosition } from './control';
 import { measureScale, POSITION } from './utils';
@@ -24,21 +25,23 @@ export type ScaleUpdate = Partial<Omit<ScaleConfig, 'id' | 'type'>>;
 export class Scale extends BaseComponent<ScaleConfig> {
   private readonly label = document.createElement('span');
 
-  constructor(overlay: HTMLElement, config: ScaleConfig, private viewport: Viewport) {
+  constructor(private readonly map: Map, overlay: HTMLElement, config: ScaleConfig) {
     super(config);
     this.host.className = 'l7-scale';
     this.label.className = 'l7-scale-label';
     this.host.append(this.label);
     overlay.append(this.host);
-    this.refresh(viewport);
+  }
+
+  initialize(): void {
+    this.refresh(this.map.getViewport());
   }
 
   protected onUpdate(): void {
-    this.refresh(this.viewport);
+    this.refresh(this.map.getViewport());
   }
 
   refresh(viewport: Viewport): void {
-    this.viewport = viewport;
     const { visible = true, position = 'bottom-left', offsetX = 0, offsetY = 0, maxWidth = 100, unit = 'metric' } = this.config;
     const [side] = position.split('-');
     const vertical = side === 'left' || side === 'right';

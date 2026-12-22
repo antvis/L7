@@ -63,7 +63,7 @@ const map = new Map({
 | --- | --- |
 | `ready`、`instance`、`getContainer`、`destroy` | [实例生命周期](#实例生命周期) |
 | `exportImage` | [导出地图](#导出地图) |
-| `getCamera`、`setCamera`、`getCenter`、`setCenter`、`getZoom`、`setZoom`、`getBearing`、`setBearing`、`getPitch`、`setPitch`、`fitBounds`、`project`、`unproject` | [相机和坐标](#相机和坐标) |
+| `getCamera`、`setCamera`、`resetView`、`getViewport`、`getCenter`、`setCenter`、`getZoom`、`setZoom`、`getBearing`、`setBearing`、`getPitch`、`setPitch`、`fitBounds`、`project`、`unproject` | [相机和坐标](#相机和坐标) |
 | `flyTo` | [相机飞行](#flyto) |
 | `getProjection`、`setProjection` | [投影切换](#setprojection) |
 | `setLighting`、`getLighting` | [光照](#setlighting) |
@@ -248,18 +248,18 @@ const json = JSON.stringify(spec);
 
 | 方法 | 用途 |
 | --- | --- |
-| [`addComponent`](#addcomponent) | 添加控件、弹窗或比例尺 |
+| [`addComponent`](#addcomponent) | 添加控件、绘制编辑器、标记、弹窗或比例尺 |
 | [`getComponent`](#getcomponent) | 按 ID 查找组件 |
 | [`updateComponent`](#updatecomponent) | 更新组件配置 |
 | [`removeComponent`](#removecomponent) | 移除组件 |
 
 ### `addComponent`
 
-`map.addComponent(config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Marker | Popup | Scale>`
+`map.addComponent(config: ControlConfig | DrawConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Draw | Marker | Popup | Scale>`
 
 等待地图初始化后返回新组件。相同 ID 重复添加时 Promise 拒绝。
 
-`type` 支持 `control`、`marker`、`popup` 和 `scale`。TypeScript 根据 `config.type` 推断返回的组件类型。
+`type` 支持 `control`、`draw`、`marker`、`popup` 和 `scale`。TypeScript 根据 `config.type` 推断返回的组件类型。Draw 的完整用法和配置见[地图绘制](/documentation/component/draw/)。
 
 ```typescript
 const control = await map.addComponent({ id: 'navigation', type: 'control' });
@@ -267,7 +267,7 @@ const control = await map.addComponent({ id: 'navigation', type: 'control' });
 
 ### `getComponent`
 
-`map.getComponent(id: string): Control | Marker | Popup | Scale | undefined`
+`map.getComponent(id: string): Control | Draw | Marker | Popup | Scale | undefined`
 
 按 ID 查找当前实例。未添加或已移除时返回 `undefined`。用 `options` 读取配置。
 
@@ -277,7 +277,7 @@ console.log(map.getComponent('navigation')?.options);
 
 ### `updateComponent`
 
-`map.updateComponent(id: string, patch: ControlUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Marker | Popup | Scale>`
+`map.updateComponent(id: string, patch: ControlUpdate | DrawUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Draw | Marker | Popup | Scale>`
 
 浅合并补丁并返回同一实例的 Promise。各更新类型允许修改原配置中除 `id` 和 `type` 外的字段。按目标组件类型传入补丁。ID 不存在时 Promise 拒绝。
 
@@ -426,6 +426,40 @@ const camera = map.getCamera();
 ```typescript
 map.setCamera({ zoom: 13, pitch: 35 });
 ```
+
+### `resetView`
+
+`map.resetView(): void`
+
+恢复地图初始化时的相机，不切换当前投影。内置 `reset-view` 按钮使用此方法，要求相机提供者支持更新。如需切换到应用指定的相机状态，使用 [`setCamera`](#setcamera)。
+
+```typescript
+await map.addComponent({
+  id: 'home-button', type: 'control',
+  buttons: [{ id: 'home', label: '回到初始位置', icon: '首页', onClick: ({ map }) => map.resetView() }],
+});
+```
+
+### `getViewport`
+
+`map.getViewport(): Viewport`
+
+等待 `map.ready` 后读取当前视口。只需要投影名称时，使用 [`getProjection`](#getprojection)。视口的尺寸和投影方法使用设备像素，而 Map 上的 [`project`](#project) 和 [`unproject`](#unproject) 使用 CSS 像素。
+
+`getViewport()` 只读取当前状态；需要随视图变化更新时，使用 [`subscribeView`](#subscribeview)。例如，自定义平面比例尺可以在回调中读取 `metersPerUnit`，将 100 CSS 像素的线段换算为米：
+
+```typescript
+await map.ready;
+const unsubscribe = map.subscribeView(({ width, height }) => {
+  const { projection, metersPerUnit } = map.getViewport();
+  if (projection !== 'cartesian' || metersPerUnit === undefined) return;
+  const a = map.unproject([width / 2, height / 2]);
+  const b = map.unproject([width / 2 + 100, height / 2]);
+  if (a && b) console.log(Math.hypot(b[0] - a[0], b[1] - a[1]) * metersPerUnit);
+});
+```
+
+移除自定义覆盖物时，调用 `unsubscribe()` 取消订阅。
 
 ### `getCenter`
 

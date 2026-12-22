@@ -1,4 +1,4 @@
-import type { Page } from 'playwright';
+import type { JSHandle, Page } from 'playwright';
 import { afterAll, beforeAll } from 'vitest';
 import type { StandaloneBasemap } from '../../../src';
 import { startBrowser } from './browser';
@@ -20,7 +20,11 @@ export function setupBrowserTests() {
     await runtime?.close();
   });
 
-  async function openRuntimeMap(probe: Page, options?: StandaloneBasemap, tooltipField?: string) {
+  async function openRuntimeMap(
+    probe: Page,
+    options?: StandaloneBasemap,
+    tooltipField?: string,
+  ): Promise<JSHandle<import('../../../src').Map>> {
     const url = `${runtime.baseUrl}/runtime-test`;
     await probe.route(url, (route) => route.fulfill({
       contentType: 'text/html',
