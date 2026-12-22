@@ -121,6 +121,7 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 | Layer | Line (`line`) | Draw roads, rivers, and elevated paths, with optional end colors, outer glow, and height transitions. |
 | Layer | Arc (`arc`) | Connect locations along great-circle paths, with optional arc height in Mercator and Globe. |
 | Layer | Polygon (`polygon`) | Fill boundaries or extrude building footprints from `Z=0` to `elevation` (meters). |
+| Layer | S2 cells (`s2`) | Style and pick cells from precomputed S2 Cell IDs in Mercator or Globe. |
 | Layer | Icon (`icon`) | Mark locations with a single icon image or an icon atlas. |
 | Layer | Text (`text`) | Label locations with names, values, or other attributes, with optional point label backgrounds. |
 | Layer | Mask (`mask`) | Clip target layers to the inside or outside of a polygon. |

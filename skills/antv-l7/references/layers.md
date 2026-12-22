@@ -36,6 +36,7 @@ const vectorRecipes = {
   line: { id: 'routes', type: 'line', data: paths, stroke: '#165dff', strokeWidth: 3 },
   arc: { id: 'arcs', type: 'arc', data: paths, stroke: '#d97706', strokeWidth: 2 },
   polygon: { id: 'areas', type: 'polygon', data: areas, fill: '#228b70', stroke: '#124438', strokeWidth: 1 },
+  s2: { id: 'cells', type: 's2', data: [{ token: '80858004', color: '#1677ff' }], field: 'token', fill: { field: 'color' } },
   icon: { id: 'markers', type: 'icon', data: points, iconUrl: markerUrl, height: 24 },
   text: { id: 'labels', type: 'text', data: namedPoints, text: { field: 'name' }, fontSize: 14, offset: [0, -16] },
   mask: { id: 'clip', type: 'mask', data: areas, targetLayerIds: ['routes'], clipMode: 'inside' },
@@ -43,6 +44,7 @@ const vectorRecipes = {
 ```
 
 - Use `line` for known paths and `arc` for great-circle connections. Set `arcHeight` to lift the arc in proportion to the great-circle distance.
+- Use `s2` for rows with precomputed S2 Cell IDs, not to aggregate points or compute a region covering. `field` is a column name or a runtime `(row, index) => cellId` callback. Strings default to hex tokens; use `idFormat: 'uint64'` for decimal strings. For JSON use a column name, and keep large IDs as strings. Style and pick the rendered cells like `polygon`.
 - Use `iconUrl` for both single icons and sprite atlases. Omit `iconMapping` to use the entire image; for an atlas, provide a non-empty `iconMapping` and use `iconKey` to choose a sprite per feature.
 - Use `elevation: { field: 'heightMeters', fallback: 0 }` and a pitched camera for extruded polygons such as buildings. For flat polygons, `fillPatternUrl` adds a repeating pattern, with a white default `fill` instead of `#1890ff`.
 - A layer matched by several visible masks uses only the one with the lowest `zIndex`; ties go to the first added mask. The `mask` recipe needs the `routes` layer.

@@ -1,6 +1,6 @@
 # Example data
 
-The files below are snapshots for the L7 example gallery. Gallery snapshots are hosted on AFTS. The demo code contains the asset URLs, and the data panel lists the source and available downloads.
+The files below are snapshots for the L7 example gallery. The demo code contains the local paths or hosted asset URLs, and the data panel lists the source and available downloads.
 
 | Files | Source and modifications |
 | --- | --- |
@@ -14,6 +14,9 @@ The files below are snapshots for the L7 example gallery. Gallery snapshots are 
 | `great-lakes.geojson` | Five original polygons selected from [Natural Earth v5.1.2 1:10m lakes](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_10m_lakes.geojson). Retains the original coordinates and English names. |
 | `world.pbf`, `world-tile.png` | A z=0 vector tile with Natural Earth cities, rivers, and lakes, and a Web Mercator raster tile derived from Natural Earth land. |
 | `earthquakes.geojson` | [USGS Earthquake Catalog](https://earthquake.usgs.gov/data/), public domain. Live catalog snapshot: all M2.5+ events from the past 30 days, reduced to location, depth, magnitude, time, and place. |
+| `usgs-earthquakes-s2.json` | Pre-aggregated from the gallery's USGS snapshot ([download](https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr)), 2,334 events from November 14 to December 14, 2026 UTC. Each event was assigned to its level-5 S2 cell. Each row contains the decimal uint64 `cellId`, `count`, and `maxMagnitude`. |
+| `sf-s2cells.json` | [deck.gl San Francisco S2 sample](https://github.com/visgl/deck.gl-data/blob/0535921160bdcd57ef55c712669c5a4d5eedbb3c/website/sf.s2cells.json), unchanged. The 174 cells have illustrative values, not observations. See the [upstream MIT notice](deck-gl-s2-LICENSE.txt). |
+| `sf-bay-land.geojson` | [Natural Earth v5.1.2 1:10m land](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_10m_land.geojson), public domain, clipped around San Francisco Bay for the S2 example. |
 | `indoor-floor.geojson` | Derived from L7's `examples/data/indoor-3d-map.json`. Converts the geographic coordinates into local east/north meters and retains exhibit names. |
 | `hysan-units.geojson`, `hysan-amenities.geojson`, `hysan-occupants.geojson` | [Hong Kong Lands Department 3D Indoor Map](https://portal.csdi.gov.hk/geoportal/?datasetId=landsd_rcd_1671437329821_60808) via the CSDI portal (per-building GeoJSON download). Hysan Place (Causeway Bay) units, amenities, and named shop occupants for four levels (G/F, 1/F, 3/F, 5/F); floor labels use the official level short names and coordinates are WGS84 rounded to 6 decimal places. |
 | `us-states.geojson` | State boundaries and a population density snapshot from [Leaflet's choropleth tutorial](https://leafletjs.com/examples/choropleth/), with polygon geometry normalized to MultiPolygon. The administrative map uses the boundaries, joined by FIPS code to [US Census regions](https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf). See the [upstream Leaflet notice](https://github.com/antvis/L7/blob/1b691ac10143c258efcf36320a3337c4d573a591/site/public/example-data/leaflet-LICENSE.txt). |
