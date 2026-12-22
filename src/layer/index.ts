@@ -14,7 +14,7 @@ export type { PointOptions } from './point';
 export type { LineOptions } from './line';
 export type { ArcOptions } from './arc';
 export type { PolygonOptions } from './polygon';
-export type { HeatmapOptions } from './heatmap';
+export type { HeatmapOptions, HeatmapColorStop } from './heatmap';
 export type { WindOptions } from './wind';
 export type { GridOptions } from './grid';
 export type { HexagonOptions } from './hexagon';

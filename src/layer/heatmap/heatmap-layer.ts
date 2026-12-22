@@ -13,7 +13,7 @@ import {
   resolveOpacity,
   resolveVisible,
 } from '../utils';
-import { DEFAULT_RAMP, buildColorizeFragment } from './ramp';
+import { DEFAULT_RAMP, buildColorizeFragment, type HeatmapColorStop } from './ramp';
 import { ResourceTracker } from '../utils/resource-tracker';
 
 // Density accumulation: Gaussian splats add up into the R channel of an offscreen fbo
@@ -60,8 +60,8 @@ export interface HeatmapOptions extends BaseLayerOptions {
   intensity?: number;
   /** Per-feature heat weight, defaults to 1 */
   weight?: AccessorValue<number>;
-  /** Color ramp (low→high color sequence); defaults to a deck.gl-style transparent fade into blue→cyan→green→yellow→red */
-  colorRamp?: ColorValue[];
+  /** Evenly spaced colors or stops with strictly increasing positions in [0, 1]. */
+  colorRamp?: ColorValue[] | HeatmapColorStop[];
 }
 
 /**

@@ -1318,6 +1318,42 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
+  test('interpolates uneven heatmap stops and extends the endpoint colors', async () => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(page, { type: 'none', center: [0, 0], zoom: 2 });
+      const centers = await map.evaluate(async (map) => {
+        const longitudes = [-24, -8, 8, 24];
+        await map.addLayer({
+          id: 'heat-stops', type: 'heatmap', radius: 24, intensity: 1, weight: { field: 'weight' },
+          colorRamp: [
+            { position: 0.1, color: '#f00' },
+            { position: 0.25, color: '#0f0' },
+            { position: 0.65, color: '#00f' },
+          ],
+          data: { type: 'FeatureCollection', features: longitudes.map((x, i) => ({
+            geometry: { type: 'Point', coordinates: [x, 0] },
+            properties: { weight: [0.05, 0.25, 0.43, 1][i] },
+          })) },
+        });
+        return longitudes.map((x) => map.project([x, 0])!);
+      });
+      const image = PNG.sync.read(await page.locator('canvas').screenshot());
+      const [low, stop, blended, high] = centers.map(([x, y]) => {
+        const offset = (Math.floor(y) * image.width + Math.floor(x)) * 4;
+        return [...image.data.subarray(offset, offset + 3)];
+      });
+      expect(low).toEqual([255, 0, 0]);
+      expect(stop[1]).toBeGreaterThan(230);
+      expect(blended[0]).toBe(0);
+      expect(blended[1]).toBeGreaterThan(80);
+      expect(blended[2]).toBeGreaterThan(80);
+      expect(high).toEqual([0, 0, 255]);
+    } finally {
+      await page.close();
+    }
+  }, 30_000);
+
   test.each([[0, 0], [30, -18]] as const)('clips surface heat density on a globe offset by [%i, %i]', async (x, y) => {
     const probe = await runtime.browser.newPage();
     try {

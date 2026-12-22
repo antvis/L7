@@ -13,5 +13,12 @@ await map.addLayer({
   weight: { field: 'magnitude', scale: { type: 'linear', domain: [2.5, 7.4], range: [0.2, 1], clamp: true } },
   radius: 30,
   intensity: 0.12,
-  colorRamp: ['#0b1e5400', '#1d4e89', '#2a9d8f', '#e9c46a', '#f4a261', '#e76f51'],
+  colorRamp: [
+    { position: 0, color: '#0b1e5400' },
+    { position: 0.12, color: '#1d4e89' },
+    { position: 0.3, color: '#2a9d8f' },
+    { position: 0.55, color: '#e9c46a' },
+    { position: 0.8, color: '#f4a261' },
+    { position: 1, color: '#e76f51' },
+  ],
 });
