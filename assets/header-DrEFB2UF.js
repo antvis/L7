@@ -1,10 +1,10 @@
-const c=["documentation","skill","examples","blog"],v="https://github.com/antvis/L7",h={zh:{pages:{home:"首页",documentation:"文档",skill:"Skill",examples:"示例",blog:"博客"},skip:"跳转到主要内容",mainNav:"主导航",menu:"导航菜单"},en:{pages:{home:"Home",documentation:"Documentation",skill:"Skill",examples:"Examples",blog:"Blog"},skip:"Skip to main content",mainNav:"Main navigation",menu:"Navigation menu"}};function s(a,e="home"){const n=a==="zh"?"/zh/":"/";return e==="skill"?n+"documentation/skill/":e==="home"?n:n+e+"/"}function g(a){return`<a class="brand" href="${s(a)}" aria-label="L7 · ${h[a].pages.home}">
+const c=["documentation","api","skill","examples","blog"],v="https://github.com/antvis/L7",h={zh:{pages:{home:"首页",documentation:"文档",api:"API",skill:"Skill",examples:"示例",blog:"博客"},skip:"跳转到主要内容",mainNav:"主导航",menu:"导航菜单"},en:{pages:{home:"Home",documentation:"Documentation",api:"API",skill:"Skill",examples:"Examples",blog:"Blog"},skip:"Skip to main content",mainNav:"Main navigation",menu:"Navigation menu"}};function s(a,e="home"){const n=a==="zh"?"/zh/":"/";return e==="skill"?n+"documentation/skill/":e==="api"?n+"documentation/advanced/api/":e==="home"?n:n+e+"/"}function p(a){return`<a class="brand" href="${s(a)}" aria-label="L7 · ${h[a].pages.home}">
     <img src="/antv.svg" width="38" height="34" alt="" />
     <span>L7</span>
-  </a>`}function p(a,e,{subpath:n="",mainId:d="main"}={}){const i=h[a],r=a==="zh"?"en":"zh",o=r==="en"?"Switch to English":"切换到中文",m=s(a,e)+n,u=c.find(t=>s(a,t)===m)??e,l=c.map(t=>`<a href="${s(a,t)}"${t===u?' aria-current="page"':""}>${i.pages[t]}</a>`).join("");return`<a class="skip-link" href="#${d}">${i.skip}</a>
+  </a>`}function g(a,e,{subpath:n="",mainId:d="main"}={}){const i=h[a],r=a==="zh"?"en":"zh",o=r==="en"?"Switch to English":"切换到中文",u=s(a,e)+n,m=c.find(t=>s(a,t)===u)??e,l=c.map(t=>`<a href="${s(a,t)}"${t===m?' aria-current="page"':""}>${i.pages[t]}</a>`).join("");return`<a class="skip-link" href="#${d}">${i.skip}</a>
     <header class="site-header">
       <div class="header-inner">
-        ${g(a)}
+        ${p(a)}
         <nav class="desktop-nav" aria-label="${i.mainNav}">${l}</nav>
         <div class="header-actions">
           <a class="header-icon" href="${s(r,e)}${n}" lang="${r==="zh"?"zh-CN":"en"}" hreflang="${r}" aria-label="${o}" title="${o}">
@@ -26,4 +26,4 @@ const c=["documentation","skill","examples","blog"],v="https://github.com/antvis
           <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
         </div>
       </div>
-    </header>`}function f(){const a=document.querySelector(".site-header .mobile-nav");a instanceof HTMLDetailsElement&&(a.addEventListener("click",e=>{e.target instanceof Element&&e.target.closest("a")&&(a.open=!1)}),a.addEventListener("keydown",e=>{e.key==="Escape"&&a.open&&(a.open=!1,a.querySelector("summary")?.focus())}))}export{p as a,g as b,v as g,s as h,f as i,h as n};
+    </header>`}function f(){const a=document.querySelector(".site-header .mobile-nav");a instanceof HTMLDetailsElement&&(a.addEventListener("click",e=>{e.target instanceof Element&&e.target.closest("a")&&(a.open=!1)}),a.addEventListener("keydown",e=>{e.key==="Escape"&&a.open&&(a.open=!1,a.querySelector("summary")?.focus())}))}export{g as a,p as b,v as g,s as h,f as i,h as n};
