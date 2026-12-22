@@ -9,6 +9,7 @@ import { github, navigation, pages } from '../content/navigation.mjs';
 export function href(locale, page = 'home') {
   const root = locale === 'zh' ? '/zh/' : '/';
   if (page === 'skill') return root + 'documentation/skill/';
+  if (page === 'api') return root + 'documentation/advanced/api/';
   return page === 'home' ? root : root + page + '/';
 }
 

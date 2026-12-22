@@ -19,7 +19,7 @@ For measurements, spatial queries, or data transformations, read [Spatial analys
 
 ## Bundled references
 
-Read only the chapters relevant to the task. Each chapter links to its source documentation for detailed defaults and provider-specific options. In the L7 checkout use `site/content/docs/{en,zh}/`; otherwise consult the [bilingual Markdown index](https://l7.antv.vision/llms.txt) only when the bundled material is insufficient.
+Read only the chapters relevant to the task. Each chapter links to its source documentation for detailed defaults and provider-specific options. In the L7 checkout use `site/content/docs/{en,zh}/`; otherwise consult the [bilingual Markdown index](https://l7.antv.vision/llms.txt) only when the bundled material is insufficient. For quick lookup, the site's API reference (Map, layer, and component configuration tables) starts at [l7.antv.vision/documentation/advanced/api](https://l7.antv.vision/documentation/advanced/api/).
 
 | Chapter | Use it for |
 | --- | --- |
