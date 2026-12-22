@@ -11,6 +11,7 @@ export type { MarkerAnchor, MarkerClickEvent, MarkerConfig, MarkerDragEndEvent, 
 export type { PopupConfig, PopupUpdate } from './popup';
 export type { ScaleConfig, ScaleUnit, ScaleUpdate } from './scale';
 export type {
+  DrawAction,
   DrawAreaOptions,
   DrawConfig,
   DrawConstraintOptions,

@@ -96,7 +96,7 @@ export class Draw extends BaseComponent<DrawConfig> {
     this.editor.removeLastPoint();
   }
 
-  appendCoordinates(coordinates: Position[]): void {
+  appendCoordinates(coordinates: readonly Position[]): void {
     this.editor.appendCoordinates(coordinates);
   }
 

@@ -2,6 +2,7 @@ import type { Feature, FeatureCollection, FeatureId, Position } from '../../sour
 import { DrawHistory } from './history';
 import { DrawStore } from './store';
 import type {
+  DrawAction,
   DrawConfig,
   DrawDraft,
   DrawEventHandler,
@@ -31,6 +32,8 @@ import {
   validateFeatureConstraints,
   type DrawHandle,
 } from './utils';
+
+type DrawEventDetails = Partial<Omit<DrawEventPayload, 'mode' | 'data'>>;
 
 interface EditTransaction {
   featureId: FeatureId;
@@ -209,7 +212,7 @@ export class DrawEditor {
     this.effects.render();
   }
 
-  appendCoordinates(coordinates: Position[]): void {
+  appendCoordinates(coordinates: readonly Position[]): void {
     if (!isGeometryMode(this.mode)) return;
     for (const position of coordinates) {
       if (this.mode === 'point') {
@@ -470,11 +473,11 @@ export class DrawEditor {
     } else this.emit('error', { error, feature, phase });
   }
 
-  private emitChange(action: string, feature?: Feature): void {
+  private emitChange(action: DrawAction, feature?: Feature): void {
     this.emit('change', { action, feature });
   }
 
-  emit(event: DrawEventName, payload: Partial<DrawEventPayload> = {}): void {
+  emit(event: DrawEventName, payload: DrawEventDetails = {}): void {
     const full: DrawEventPayload = { mode: this.mode, data: this.getAll(), ...payload };
     for (const handler of this.listeners.get(event) ?? []) handler(full);
   }

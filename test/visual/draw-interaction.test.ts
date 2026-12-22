@@ -87,7 +87,7 @@ describe.sequential('Draw browser interactions', () => {
         await probe.mouse.up();
       };
 
-      await draw.evaluate((draw) => draw.setMode('point', { repeat: false }));
+      await draw.evaluate((draw) => draw.setMode('point', { continueDrawing: false }));
       await click([0, 0]);
       await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(1);
       expect(await draw.evaluate((draw) => draw.getMode())).toBe('edit');
@@ -770,7 +770,7 @@ describe.sequential('Draw advanced interactions', () => {
         .not.toEqual(beforeDrag);
       await expect.poll(() => map.evaluate((map) => map.getContainer().style.touchAction)).toBe(initialTouchAction);
 
-      await draw.evaluate((draw) => draw.setMode('point', { repeat: false }));
+      await draw.evaluate((draw) => draw.setMode('point', { continueDrawing: false }));
       expect(await map.evaluate((map) => map.getContainer().style.touchAction)).toBe('none');
       await tap([1, 1]);
       await expect.poll(() => draw.evaluate((draw) => draw.getAll().features.length)).toBe(2);

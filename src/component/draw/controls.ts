@@ -21,7 +21,7 @@ const CONTROL_LABELS: Record<DrawControlButton, string> = {
   clear: 'Clear',
 };
 
-const MODE_BUTTONS = new Set<DrawControlButton>(['edit', 'select', 'point', 'line', 'polygon', 'rectangle', 'circle']);
+const MODE_BUTTONS = new Set<string>(['edit', 'select', 'point', 'line', 'polygon', 'rectangle', 'circle']);
 
 export interface DrawControlState {
   readonly mode: DrawMode;
@@ -148,7 +148,8 @@ export class DrawControls {
     const { buttons, visible, activeIconColor, iconColor } = this.config;
     this.host.hidden = visible === false || buttons?.length === 0 || state.mode === 'static';
     for (const button of this.toolbar.querySelectorAll<HTMLButtonElement>('button')) {
-      const action = button.dataset.action as DrawControlButton;
+      const action = button.dataset.action;
+      if (!action) continue;
       const active = MODE_BUTTONS.has(action) && action === state.mode;
       if (MODE_BUTTONS.has(action)) button.setAttribute('aria-pressed', String(active));
       button.style.color = (active ? activeIconColor : iconColor) ?? '';

@@ -1,5 +1,6 @@
 export { Draw } from './draw';
 export type {
+  DrawAction,
   DrawAreaOptions,
   DrawConfig,
   DrawConstraintOptions,

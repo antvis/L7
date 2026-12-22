@@ -484,7 +484,10 @@ export class DrawInteraction {
     this.editor.removeVertexAt(handle);
   };
 
-  private captureEdit(pointerId: number, payload: Partial<DrawEventPayload>): void {
+  private captureEdit(
+    pointerId: number,
+    payload: Pick<DrawEventPayload, 'feature' | 'features'>,
+  ): void {
     this.editPointerId = pointerId;
     this.map.getContainer().setPointerCapture(pointerId);
     this.setCursor('move');

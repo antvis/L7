@@ -201,10 +201,24 @@ export type DrawEventName =
   | 'vertexremove'
   | 'error';
 
+export type DrawAction =
+  | 'create'
+  | 'add'
+  | 'set'
+  | 'delete'
+  | 'clear'
+  | 'propertychange'
+  | 'undo'
+  | 'redo'
+  | 'move'
+  | 'changeCoordinates'
+  | 'addVertex'
+  | 'removeVertex';
+
 export interface DrawEventPayload {
   mode: DrawMode;
   data: FeatureCollection;
-  action?: string;
+  action?: DrawAction;
   feature?: Feature;
   features?: Feature[];
   vertex?: Position;

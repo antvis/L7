@@ -29,6 +29,7 @@ export type { AttributionEntry, AttributionOptions } from './utils/attribution';
 export type { PopupConfig, PopupUpdate } from './component';
 export type { ScaleConfig, ScaleUnit, ScaleUpdate } from './component';
 export type {
+  DrawAction,
   DrawAreaOptions,
   DrawConfig,
   DrawConstraintOptions,
