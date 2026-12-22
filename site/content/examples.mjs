@@ -281,18 +281,23 @@ export const exampleCatalog = [
   },
   {
     id: 'scene-nyc-taxi-glow', category: 'scene', size: [800, 500], background: '#0a1020',
-    requiresAMap: true,
     topic: { zh: '动态地图', en: 'Animated maps' },
+    attribution: 'State boundaries: Leaflet · Borough boundaries: NYC Department of City Planning',
     data: {
       sources: [
-        ['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary'],
+        ['U.S. state boundaries · Leaflet', 'https://leafletjs.com/examples/choropleth/'],
+        ['NYC borough boundaries · Department of City Planning', 'https://www.arcgis.com/home/item.html?id=b453651e5be94d7f954cbf1642bdf6ef'],
         ['deck.gl Trips example data', 'https://github.com/visgl/deck.gl-data/tree/master/examples/trips'],
       ],
-      files: ['https://cdn.jsdelivr.net/gh/visgl/deck.gl-data@f530d039269d28b5570113946f809e29d31a8242/examples/trips/trips-v7.json'],
+      files: [
+        ['us-states.geojson', 'https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr'],
+        '/example-data/nyc-borough-boundaries.geojson',
+        'https://cdn.jsdelivr.net/gh/visgl/deck.gl-data@f530d039269d28b5570113946f809e29d31a8242/examples/trips/trips-v7.json',
+      ],
     },
     copy: {
-      zh: ['纽约出租车轨迹光点图', '在 高德深色底图上用 10 万个光点勾勒行车网络，叠加 996 条原始出租车轨迹及同路线的错时回放，共 10,000 条。'],
-      en: ['New York taxi trails', 'Draw a network of 100,000 route points on an AMap dark basemap and animate 10,000 tracks using 996 original taxi trips and staggered replays of the same routes.'],
+      zh: ['纽约出租车轨迹光点图', '在美国州界和纽约五区边界上，用 10 万个光点勾勒行车网络，叠加 996 条原始出租车轨迹及同路线的错时回放，共 10,000 条。'],
+      en: ['New York taxi trails', 'Draw 100,000 route points over U.S. state and New York City borough boundaries. Animate 10,000 tracks using 996 original trips and staggered replays of the same routes.'],
     },
   },
   {
