@@ -57,6 +57,7 @@ describe('StandaloneCameraProvider', () => {
 
     expect(() => provider.setProjection('globe')).toThrow('Cartesian views cannot switch to a geographic projection');
     expect(() => provider.flyTo({ zoom: 1 }, () => [800, 480, 1])).toThrow('flyTo requires a built-in geographic view');
+    expect(() => provider.flightViewports({ zoom: 1 }, [800, 480, 1])).toThrow('flightViewports requires a built-in geographic view');
     expect(provider.createViewport(800, 480, 1)).toBeInstanceOf(CartesianViewport);
     expect(provider.getCameraState()).toEqual(camera);
     expect(onChange).not.toHaveBeenCalled();
@@ -74,6 +75,27 @@ describe('StandaloneCameraProvider flight', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.useRealTimers();
+  });
+
+  it('samples the Mercator route and the destination of an instant projection change', () => {
+    const camera = { longitude: 0, latitude: 0, zoom: 2, bearing: 0, pitch: 0 };
+    const provider = new StandaloneCameraProvider(camera, 'none');
+    const size = [800, 480, 1] as const;
+    const onChange = vi.fn();
+    provider.onCameraChange(onChange);
+
+    const route = provider.flightViewports({ longitude: 90, zoom: 6 }, size);
+    expect(route.length).toBeGreaterThan(2);
+    expect(route.every((view) => view instanceof WebMercatorViewport)).toBe(true);
+    expect(route[0].zoom).toBe(camera.zoom);
+    expect(route.at(-1)?.zoom).toBe(6);
+
+    const destination = provider.flightViewports({ projection: 'globe', zoom: 1, duration: 0 }, size);
+    expect(destination).toHaveLength(1);
+    expect(destination[0]).toBeInstanceOf(GlobeViewport);
+    expect(destination[0].zoom).toBe(1);
+    expect(provider.getCameraState()).toEqual(camera);
+    expect(onChange).not.toHaveBeenCalled();
   });
 
   it('advances a globe-to-Mercator flight and publishes its final camera', async () => {
