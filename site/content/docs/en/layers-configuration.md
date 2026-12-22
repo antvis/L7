@@ -208,6 +208,27 @@ Picking uses the roofs and walls of extruded polygons. In Globe, edges crossing 
 
 [Open the polygon layer example](/examples/polygon-extruded-buildings/).
 
+## `s2`
+
+Draw precomputed S2 cells directly from tabular data. Each row supplies one cell ID; this layer does not aggregate points or compute a region covering.
+
+```typescript
+await map.addLayer({
+  id: 's2-coverage',
+  type: 's2',
+  data: [{ cell: '80858004', visits: 8 }, { cell: '8085800c', visits: 24 }],
+  field: 'cell',
+  fill: { field: 'visits', scale: { type: 'linear', range: ['#deebf7', '#08519c'] } },
+  pickable: true,
+});
+```
+
+`field` is a column name or a runtime callback `(row, index) => cellId`. JSON `S2LayerSpec` uses a column name. Strings are hexadecimal S2 tokens by default; set `idFormat: 'uint64'` for decimal strings. Runtime `bigint` and safe integer values are accepted in either mode. Use strings or `bigint` for IDs above `Number.MAX_SAFE_INTEGER`.
+
+Style and pick cells like a [`polygon`](#polygon) layer. Unless overridden with `featureId`, picked cells use the canonical S2 token as their feature ID.
+
+[Open the San Francisco S2 extrusion example](/examples/s2-san-francisco/) · [Open the earthquake globe example](/examples/s2-earthquakes/).
+
 ## `icon`
 
 Place image icons at points using one image or a sprite atlas.

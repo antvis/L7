@@ -208,6 +208,27 @@ await map.addLayer({
 
 [打开面图层示例](/examples/polygon-extruded-buildings/)。
 
+## `s2`
+
+直接渲染表格中已算好的 S2 格子。每行对应一个 Cell ID；图层不做点聚合，也不计算区域覆盖。
+
+```typescript
+await map.addLayer({
+  id: 's2-coverage',
+  type: 's2',
+  data: [{ cell: '80858004', visits: 8 }, { cell: '8085800c', visits: 24 }],
+  field: 'cell',
+  fill: { field: 'visits', scale: { type: 'linear', range: ['#deebf7', '#08519c'] } },
+  pickable: true,
+});
+```
+
+`field` 可以是列名，或运行时回调 `(row, index) => cellId`。JSON `S2LayerSpec` 只接受列名。字符串默认按十六进制 S2 token 读取；十进制字符串需设置 `idFormat: 'uint64'`。运行时也支持 `bigint` 和安全整数，不受 `idFormat` 影响。超过 `Number.MAX_SAFE_INTEGER` 的 ID 请用字符串或 `bigint`。
+
+样式和拾取沿用 [`polygon`](#polygon) 图层。未配置 `featureId` 时，拾取结果使用规范化的 S2 token 作为要素 ID。
+
+[打开旧金山 S2 格网挤出示例](/examples/s2-san-francisco/) · [打开球面地震格网示例](/examples/s2-earthquakes/)。
+
 ## `icon`
 
 用单张图片或图集在点位放置图标。

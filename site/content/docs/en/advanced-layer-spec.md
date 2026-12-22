@@ -43,5 +43,6 @@ await map.addLayer(spec);
 | Write a configuration to JSON | Use `LayerSpec` with constants or `{ field, scale, fallback }` and GeoJSON provided as a URL or inline JSON. |
 | Use functions, callbacks, or in-memory input | Use `LayerConfig` for options such as `onClick`, style functions, `DataTable`, `Uint8Array`, and decoded imagery. |
 | Save a configuration and handle events | Save a `LayerSpec` and supply [picking callbacks](/documentation/advanced/picking/) in your app after reading it. |
+| Save an S2 layer | Use [`S2LayerSpec`](/documentation/layers/configuration/#s2) with inline rows, a column name for `field`, and string IDs for 64-bit values. |
 
 A `LayerSpec` stores one layer. An application can store its [`CameraState`](/documentation/map/) separately and restore the map and layers in sequence.

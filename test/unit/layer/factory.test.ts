@@ -9,6 +9,7 @@ import { PointCloudLayer } from '../../../src/layer/point-cloud';
 
 import { LineLayer } from '../../../src/layer/line';
 import { PolygonLayer } from '../../../src/layer/polygon';
+import { S2Layer } from '../../../src/layer/s2';
 import { GridLayer } from '../../../src/layer/grid';
 import { HexagonLayer } from '../../../src/layer/hexagon';
 import { ClusterLayer } from '../../../src/layer/cluster';
@@ -68,6 +69,7 @@ describe('canonical LayerConfig factory', () => {
       'line',
       'arc',
       'polygon',
+      's2',
       'heatmap',
       'wind',
       'grid',
@@ -110,6 +112,7 @@ describe('canonical LayerConfig factory', () => {
   it.each([
     [{ type: 'line', data: lines }, LineLayer],
     [{ type: 'polygon', data: polygons }, PolygonLayer],
+    [{ type: 's2', field: 'token', data: [{ token: '80858004' }] }, S2Layer],
     [{ type: 'grid', data: points }, GridLayer],
     [{ type: 'hexagon', data: points }, HexagonLayer],
     [{ type: 'cluster', data: points }, ClusterLayer],

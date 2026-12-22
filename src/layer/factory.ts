@@ -4,6 +4,7 @@ import { PointLayer, type PointOptions } from './point';
 import { LineLayer, type LineOptions } from './line';
 import { ArcLayer, type ArcOptions } from './arc';
 import { PolygonLayer, type PolygonOptions } from './polygon';
+import { S2Layer, type S2Options } from './s2';
 import { HeatmapLayer, type HeatmapOptions } from './heatmap';
 import { WindLayer, type WindOptions } from './wind';
 import { GridLayer, type GridOptions } from './grid';
@@ -72,6 +73,11 @@ export type ArcLayerConfig = Omit<ArcOptions, 'id'> & HighlightedLayerConfig & {
 export type PolygonLayerConfig = Omit<PolygonOptions, 'id'> & HighlightedLayerConfig & {
   type: 'polygon';
   data: DataInput;
+};
+
+export type S2LayerConfig = Omit<S2Options, 'id'> & HighlightedLayerConfig & {
+  type: 's2';
+  data: readonly Readonly<Record<string, unknown>>[];
 };
 
 export type HeatmapLayerConfig = Omit<HeatmapOptions, 'id'> & IdentifiedLayerConfig & {
@@ -162,6 +168,7 @@ export const LAYER_TYPES = Object.freeze([
   'line',
   'arc',
   'polygon',
+  's2',
   'heatmap',
   'wind',
   'grid',
@@ -190,6 +197,7 @@ export type LayerConfig =
   | LineLayerConfig
   | ArcLayerConfig
   | PolygonLayerConfig
+  | S2LayerConfig
   | HeatmapLayerConfig
   | WindLayerConfig
   | GridLayerConfig
@@ -288,6 +296,12 @@ export type PolygonLayerSpec = Omit<
   stroke?: SerializableAccessorValue<ColorValue>;
   elevation?: SerializableAccessorValue<number>;
   featureId?: SerializableAccessorValue<FeatureId>;
+};
+
+export type S2LayerSpec = Omit<PolygonLayerSpec, 'type' | 'data'> & Pick<S2Options, 'idFormat'> & {
+  type: 's2';
+  field: string;
+  data: readonly Readonly<Record<string, JsonValue>>[];
 };
 
 export type HeatmapLayerSpec = Omit<HeatmapLayerConfig, 'data' | 'weight'> & {
@@ -446,6 +460,7 @@ export type LayerSpec =
   | LineLayerSpec
   | ArcLayerSpec
   | PolygonLayerSpec
+  | S2LayerSpec
   | HeatmapLayerSpec
   | WindLayerSpec
   | GridLayerSpec
@@ -480,6 +495,9 @@ export async function createLayer(config: LayerConfig): Promise<Layer> {
     }
     case 'polygon': {
       return new PolygonLayer(await resolveData(config.data), config);
+    }
+    case 's2': {
+      return new S2Layer(config.data, config);
     }
     case 'heatmap': {
       return new HeatmapLayer(await resolveData(config.data), config);

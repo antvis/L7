@@ -14,6 +14,7 @@ export type { PointOptions } from './point';
 export type { LineOptions } from './line';
 export type { ArcOptions } from './arc';
 export type { PolygonOptions } from './polygon';
+export type { S2Options } from './s2';
 export type { HeatmapOptions, HeatmapColorStop } from './heatmap';
 export type { WindOptions } from './wind';
 export type { GridOptions } from './grid';
@@ -46,6 +47,7 @@ export type {
   LineLayerConfig,
   ArcLayerConfig,
   PolygonLayerConfig,
+  S2LayerConfig,
   HeatmapLayerConfig,
   WindLayerConfig,
   GridLayerConfig,
@@ -68,6 +70,7 @@ export type {
   LineLayerSpec,
   ArcLayerSpec,
   PolygonLayerSpec,
+  S2LayerSpec,
   HeatmapLayerSpec,
   WindLayerSpec,
   GridLayerSpec,
