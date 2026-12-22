@@ -64,3 +64,13 @@ await map.addLayer({
 ```
 
 [Load the model extension](/documentation/data/#optional-file-loaders) before adding any `model` layer, including an in-memory mesh. `cog`, `terrain`, and `point-cloud` need their loaders only for file URLs. If you load `l7.min.js` through a `<script>` tag, add the corresponding UMD file.
+
+## Without a bundler
+
+Without an npm toolchain (e.g. demos or classrooms), load the UMD build with a `<script>` tag and replace `import { Map } from '@antv/l7'` above with `const { Map } = L7`:
+
+```html
+<script src="https://unpkg.com/@antv/l7@3.0.0-rc.1/dist/l7.min.js"></script>
+```
+
+jsdelivr works too: `https://cdn.jsdelivr.net/npm/@antv/l7@3.0.0-rc.1/dist/l7.min.js`. Use the latest 3.x version from npm. File parsers such as `model` need their corresponding `l7-loaders-*.min.js`.
