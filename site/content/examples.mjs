@@ -141,7 +141,7 @@ export const exampleCatalog = [
     },
   },
   {
-    id: 'globe-to-city', category: 'scene', size: [800, 500], background: '#101926',
+    id: 'globe-to-city', category: 'scene', size: [800, 488], background: '#101926',
     topic: { zh: '地球', en: 'Globe' },
     attribution: 'Mapzen Terrain Tiles · © <a href="https://www.shipxy.com/" target="_blank" rel="noopener">船讯网 shipxy</a>',
     data: { sources: [
@@ -223,7 +223,7 @@ export const exampleCatalog = [
     },
   },
   {
-    id: 'population-bars-3d', category: 'scene', size: [920, 570], background: '#070a16',
+    id: 'population-bars-3d', category: 'scene', size: [800, 574], background: '#070a16',
     topic: { zh: '地球', en: 'Globe' },
     attribution: 'Night lights: Harvard Dataverse · Population: GHSL GHS-POP (CC BY 4.0)',
     data: {

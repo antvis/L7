@@ -13,6 +13,7 @@ const map = new Map({
   map: (container) =>
     new window.AMap.Map(container, {
       center: [-95, 40.5],
+      zoom: 4.6,
       viewMode: '2D',
       zooms: [2.8, 20],
       showOversea: true,

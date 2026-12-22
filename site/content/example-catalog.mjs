@@ -382,7 +382,7 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'temperature-grid', category: 'data', size: [800, 480], background: '#0b1220',
+    id: 'temperature-grid', category: 'data', size: [800, 575], background: '#0b1220',
     topic: { zh: '栅格数据', en: 'Raster data' },
     attribution: 'Temperature: NOAA GFS · Borders: Standard Map Service',
     data: {
@@ -1202,7 +1202,7 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'marker-pickup', category: 'component', size: [800, 480], background: '#bcdbe8',
+    id: 'marker-pickup', category: 'component', size: [800, 481], background: '#bcdbe8',
     topic: { zh: '点位标记', en: 'Markers' },
     data: { sources: [['Natural Earth', 'https://www.naturalearthdata.com/']], files: ['/world-land.geojson'] },
     copy: {
@@ -1211,7 +1211,7 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'marker-globe', category: 'component', size: [800, 480], background: '#0b1524',
+    id: 'marker-globe', category: 'component', size: [800, 481], background: '#0b1524',
     topic: { zh: '点位标记', en: 'Markers' },
     data: { sources: [['Natural Earth', 'https://www.naturalearthdata.com/']], files: ['/world-land.geojson'] },
     copy: {
