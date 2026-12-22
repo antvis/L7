@@ -37,6 +37,8 @@ SOFTWARE.
   --color-zinc-700: #3f3f46;
   --color-green: #059669;
   line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
 .docs-site[lang='zh-CN'] {
@@ -330,6 +332,8 @@ SOFTWARE.
 .docs-table {
   overflow-x: auto;
   margin: 22px 0;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 .docs-table table {
   width: 100%;
