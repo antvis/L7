@@ -1,4 +1,4 @@
-import { GlobeViewport, CartesianViewport, WebMercatorViewport, type CameraFlightOptions, type CameraState, type GeographicProjection } from '../engine';
+import { GlobeViewport, CartesianViewport, WebMercatorViewport, type CameraFlightOptions, type CameraState, type CartesianDepthBounds, type GeographicProjection } from '../engine';
 import { flightCamera } from '../utils/camera';
 import { assert } from '../utils/assert';
 import type { CameraProvider } from './camera-provider';
@@ -13,6 +13,7 @@ export interface CameraLimits {
 export class StandaloneCameraProvider implements CameraProvider {
   private readonly listeners = new Set<(state: CameraState) => void>();
 
+  private depthBounds?: CartesianDepthBounds;
   private flightFrame = 0;
   private finishFlight?: (completed: boolean) => void;
   private morph?: { mercatorZoom: number; mercatorWeight: number };
@@ -21,7 +22,7 @@ export class StandaloneCameraProvider implements CameraProvider {
     private state: CameraState,
     private mode: StandaloneBasemap['type'],
     private readonly wrapLongitude = true,
-    private readonly cartesian?: Pick<CartesianBasemap, 'metersPerUnit' | 'maxBounds' | 'depthBounds'>,
+    private readonly cartesian?: Pick<CartesianBasemap, 'metersPerUnit' | 'maxBounds'>,
     private readonly limits: CameraLimits = {},
   ) {
     const metersPerUnit = cartesian?.metersPerUnit;
@@ -30,16 +31,16 @@ export class StandaloneCameraProvider implements CameraProvider {
       metersPerUnit === undefined || (metersPerUnit > 0 && Number.isFinite(metersPerUnit) && Number.isFinite(1 / metersPerUnit)),
       'metersPerUnit and its reciprocal must be positive and finite',
     );
-    const depthBounds = cartesian?.depthBounds;
-    if (depthBounds) {
-      const [min, max] = depthBounds;
-      assert(
-        min.length === 3 && max.length === 3
-          && min.every((value, axis) => Number.isFinite(value) && Number.isFinite(max[axis]) && value <= max[axis]),
-        'depthBounds must contain ordered, finite XYZ bounds',
-      );
-    }
     this.setCameraState(state);
+  }
+
+  setDepthBounds([min, max]: CartesianDepthBounds): void {
+    assert(
+      min?.length === 3 && max?.length === 3
+        && [0, 1, 2].every((axis) => Number.isFinite(min[axis]) && Number.isFinite(max[axis]) && min[axis] <= max[axis]),
+      'Clipping bounds must contain ordered, finite XYZ coordinates',
+    );
+    this.depthBounds = [[...min], [...max]];
   }
 
   getCameraState(): CameraState {
@@ -143,7 +144,7 @@ export class StandaloneCameraProvider implements CameraProvider {
   createViewport(width: number, height: number, dpr: number, camera = this.state) {
     switch (this.mode) {
       case 'cartesian':
-        return new CartesianViewport(camera, width, height, dpr, this.cartesian?.metersPerUnit, this.cartesian?.depthBounds);
+        return new CartesianViewport(camera, width, height, dpr, this.cartesian?.metersPerUnit, this.depthBounds);
       case 'globe': {
         const morph = this.morph;
         const mercator = morph && new WebMercatorViewport(

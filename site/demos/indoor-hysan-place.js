@@ -53,10 +53,10 @@ const map = new Map({
   map: {
     type: 'cartesian',
     metersPerUnit: 1,
-    depthBounds: [[...bounds[0], 0], [...bounds[1], unitHeight]],
   },
 });
 await map.ready;
+map.resetCameraClippingRange([[...bounds[0], 0], [...bounds[1], unitHeight]]);
 
 await map.addComponent({
   id: 'details',

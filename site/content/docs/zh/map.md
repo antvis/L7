@@ -63,7 +63,7 @@ const map = new Map({
 | --- | --- |
 | `ready`、`instance`、`getContainer`、`destroy` | [实例生命周期](#实例生命周期) |
 | `exportImage` | [导出地图](#导出地图) |
-| `getCamera`、`setCamera`、`getCenter`、`setCenter`、`getZoom`、`setZoom`、`getBearing`、`setBearing`、`getPitch`、`setPitch`、`fitBounds`、`project`、`unproject` | [相机和坐标](#相机和坐标) |
+| `getCamera`、`setCamera`、`getCenter`、`setCenter`、`getZoom`、`setZoom`、`getBearing`、`setBearing`、`getPitch`、`setPitch`、`fitBounds`、`resetCameraClippingRange`、`project`、`unproject` | [相机和坐标](#相机和坐标) |
 | `flyTo` | [相机飞行](#flyto) |
 | `getProjection`、`setProjection` | [投影切换](#setprojection) |
 | `setLighting`、`getLighting` | [光照](#setlighting) |
@@ -516,6 +516,16 @@ map.setPitch(45);
 ```typescript
 map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });
 await map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: [24, 48], duration: 700 });
+```
+
+### `resetCameraClippingRange`
+
+`map.resetCameraClippingRange(bounds: [[minX, minY, minZ], [maxX, maxY, maxZ]]): void`
+
+根据场景包围盒调整内置平面视图的近、远裁剪面。X、Y 使用局部坐标单位，Z 使用米。请在 `map.ready` 后调用，并让包围盒覆盖需要显示的全部几何。相机旋转或俯仰时，视图会重新计算裁剪面。取景请使用 `fitBounds`。
+
+```javascript
+map.resetCameraClippingRange([[0, 0, 0], [60, 40, 3]]);
 ```
 
 ### `project`

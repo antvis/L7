@@ -10,7 +10,6 @@ describe('time-based and 3D picking', () => {
     const edge = 20 / metersPerUnit;
     const map = await runtime.openMap(runtime.page, {
       type: 'cartesian', metersPerUnit, zoom: Math.log2(4 * metersPerUnit), pitch: 45, bearing: 20,
-      depthBounds: [[-edge, -edge, 0], [edge, edge, 3.01]],
     });
     const results = await map.evaluate(async (map, edge) => {
       const ring = [[-edge, -edge], [edge, -edge], [edge, edge], [-edge, edge], [-edge, -edge]];
@@ -23,20 +22,24 @@ describe('time-based and 3D picking', () => {
           { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { height: 3, color: '#ff0000' } },
         ] },
       });
-      const results = [];
-      for (const bearing of [20, 60]) {
-        map.setCamera({ bearing, longitude: edge / 4, latitude: -edge / 4 });
+      const cameraBefore = map.getCamera();
+      map.resetCameraClippingRange([[-edge, -edge, 0], [edge, edge, 3.01]]);
+      const cameraAfter = map.getCamera();
+      const samples = [];
+      for (const bearing of [cameraAfter.bearing, 60]) {
+        if (bearing !== cameraAfter.bearing) map.setCamera({ bearing, longitude: edge / 4, latitude: -edge / 4 });
         const image = await map.exportImage();
         const pixel = map.project([0, 0])!;
-        results.push({
+        samples.push({
           pixel,
           height: map.pick(pixel)?.properties?.height,
           bytes: [...new Uint8Array(await image.arrayBuffer())],
         });
       }
-      return results;
+      return { cameraBefore, cameraAfter, samples };
     }, edge);
-    for (const { pixel: [x, y], height, bytes } of results) {
+    expect(results.cameraAfter).toEqual(results.cameraBefore);
+    for (const { pixel: [x, y], height, bytes } of results.samples) {
       const png = PNG.sync.read(Buffer.from(bytes));
       const offset = (Math.round(y) * png.width + Math.round(x)) * 4;
       expect([...png.data.subarray(offset, offset + 4)]).toEqual([0, 255, 0, 255]);

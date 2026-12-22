@@ -63,7 +63,7 @@ const map = new Map({
 | --- | --- |
 | `ready`, `instance`, `getContainer`, `destroy` | [Instance lifecycle](#instance-lifecycle) |
 | `exportImage` | [Export a map](#export-a-map) |
-| `getCamera`, `setCamera`, `getCenter`, `setCenter`, `getZoom`, `setZoom`, `getBearing`, `setBearing`, `getPitch`, `setPitch`, `fitBounds`, `project`, `unproject` | [Camera and coordinates](#camera-and-coordinates) |
+| `getCamera`, `setCamera`, `getCenter`, `setCenter`, `getZoom`, `setZoom`, `getBearing`, `setBearing`, `getPitch`, `setPitch`, `fitBounds`, `resetCameraClippingRange`, `project`, `unproject` | [Camera and coordinates](#camera-and-coordinates) |
 | `flyTo` | [Camera flight](#flyto) |
 | `getProjection`, `setProjection` | [Projection switching](#setprojection) |
 | `setLighting`, `getLighting` | [Lighting](#setlighting) |
@@ -516,6 +516,16 @@ Pass `[[west, south], [east, north]]` or `[x, y]` pairs in a `cartesian` view. `
 ```typescript
 map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });
 await map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: [24, 48], duration: 700 });
+```
+
+### `resetCameraClippingRange`
+
+`map.resetCameraClippingRange(bounds: [[minX, minY, minZ], [maxX, maxY, maxZ]]): void`
+
+Fits the near and far clipping planes of a built-in Cartesian view to the supplied scene box. X and Y use local coordinates and Z uses meters. Call after `map.ready` and pass a box that covers all geometry you want to keep visible. The view recomputes the clipping planes as the camera rotates or tilts. Use `fitBounds` to frame the scene.
+
+```javascript
+map.resetCameraClippingRange([[0, 0, 0], [60, 40, 3]]);
 ```
 
 ### `project`

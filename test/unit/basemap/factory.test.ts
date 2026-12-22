@@ -110,8 +110,9 @@ describe('独立无底图视图', () => {
   it('fits Cartesian clipping to the scene at nonzero pitch and bearing', async () => {
     const { provider } = await resolveBasemap({} as HTMLElement, {
       type: 'cartesian', center: [150, -220], pitch: 65, bearing: 30, metersPerUnit: 0.01,
-      depthBounds: [[0, 0, -2], [80, 120, 3]],
     });
+    expect(provider).toBeInstanceOf(StandaloneCameraProvider);
+    (provider as StandaloneCameraProvider).setDepthBounds([[0, 0, -2], [80, 120, 3]]);
     const viewport = provider.createViewport!(400, 300, 1) as CartesianViewport;
     const depths = [0, 80].flatMap((x) => [0, 120].flatMap((y) => [-200, 300].map((z) =>
       viewport.viewProjectionMatrix.transformAsPoint([x, y, z])[2],
@@ -127,9 +128,9 @@ describe('独立无底图视图', () => {
   });
 
   it('rejects unordered Cartesian depth bounds', async () => {
-    await expect(resolveBasemap({} as HTMLElement, {
-      type: 'cartesian', depthBounds: [[0, 0, 3], [1, 1, 2]],
-    })).rejects.toThrow('depthBounds');
+    const { provider } = await resolveBasemap({} as HTMLElement, { type: 'cartesian' });
+    expect(() => (provider as StandaloneCameraProvider).setDepthBounds([[0, 0, 3], [1, 1, 2]]))
+      .toThrow('Clipping bounds');
   });
 
   it('globe 仅创建 L7 相机，默认缩放级别为 0', async () => {

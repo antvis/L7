@@ -67,7 +67,6 @@ map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
 | `zoom` | `number` | `0` | 在 `zoom: 0` 时，一个坐标单位对应一个 CSS 像素。每增加一级，比例翻倍；负值适合查看更大范围。 |
 | `bearing`、`pitch` | `number` | `0` | 相机的方位角和倾角，单位为度。 |
 | `metersPerUnit` | `number` | - | 一个局部坐标单位代表的米数，必须是正有限数。例如 `0.02` 表示每单位 2 厘米。设置后可显示物理[比例尺](/documentation/components/configuration/#scale)，并将以米为单位的高度换算成局部单位。 |
-| `depthBounds` | `[[number, number, number], [number, number, number]]` | - | 场景三维边界 `[minXYZ, maxXYZ]`。X、Y 使用局部坐标单位，Z 使用米。相机俯仰或旋转时，视图会按该边界调整深度裁剪面。边界应覆盖需要显示的全部几何。 |
 | `maxBounds` | `[[number, number], [number, number]]` | 不限制 | 用 `[[minX, minY], [maxX, maxY]]` 限制相机中心移动范围，不裁剪图层，也不会自动调整取景。 |
 | `interactive` | `boolean` | `true` | 设为 `false` 禁用全部内置手势，不影响相机方法。 |
 | `dragPan` | `boolean` | `true` | 鼠标左键或单指拖动平移。 |
@@ -77,6 +76,8 @@ map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
 | `touchZoomRotate` | `boolean` | `true` | 双指捏合缩放、双指旋转。 |
 | `touchPitch` | `boolean` | `true` | 双指同时上下滑动以倾斜。 |
 | `cooperativeGestures` | `boolean` | `false` | 设为 `true` 后，普通滚轮和单指手势用于滚动页面；Ctrl/Cmd 加滚轮缩放地图，双指拖动平移地图。 |
+
+地图就绪后，可以调用 [`map.resetCameraClippingRange(bounds)`](/documentation/map/#resetcameraclippingrange)，让深度裁剪范围贴合小型三维场景。
 
 ### 放置与取景
 
