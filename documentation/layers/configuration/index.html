@@ -89,7 +89,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">Look up <code>map.addLayer</code> inputs, style options, defaults, and examples for points, lines, polygons, labels, tiles, terrain, and other L7 layers.</p>
       <details class="docs-inline-toc">
         <summary>On this page</summary>
-        <nav aria-label="On this page"><a href="#point">point</a><a href="#outer-glow" class="docs-toc-nested">Outer glow</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#share-a-tile-source" class="docs-toc-nested">Share a tile source</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a></nav>
+        <nav aria-label="On this page"><a href="#point">point</a><a href="#outer-glow" class="docs-toc-nested">Outer glow</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#s2">s2</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#share-a-tile-source" class="docs-toc-nested">Share a tile source</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a></nav>
       </details>
       <article class="docs-prose"><p>Use the <a href="/documentation/layers/#choose-a-layer">layer overview</a> to choose a layer. The examples use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>.</p>
 <p><span id="accessorvalue"></span> A field typed as <code>AccessorValue&lt;T&gt;</code> accepts a plain constant <code>T</code>, a constant channel <code>{ value: T }</code>, a function <code>({ properties, index }) =&gt; value</code>, or a field channel <code>{ field, scale?, fallback? }</code>. A channel cannot contain both <code>value</code> and <code>field</code>. Constants and field channels can be serialized when their values are valid JSON. See <a href="/documentation/layers/style/">data-driven styling</a> for scale choices.</p>
@@ -716,6 +716,17 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </div><p>For example, use <code>elevation: { field: &#39;heightMeters&#39;, fallback: 0 }</code> to set top elevation in meters in an extruded view.</p>
 <p>Picking uses the roofs and walls of extruded polygons. In Globe, edges crossing the antimeridian follow the shorter longitude span, and holes are unwrapped together with the outer ring.</p>
 <p><a href="/examples/polygon-extruded-buildings/">Open the polygon layer example</a>.</p>
+<h2 id="s2"><a class="docs-heading-link" href="#s2"><code>s2</code></a></h2><p>Draw precomputed S2 cells directly from tabular data. Each row supplies one cell ID; this layer does not aggregate points or compute a region covering.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'s2-coverage'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'s2'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: [{ cell: </span><span style="color:#032F62">'80858004'</span><span style="color:#24292E">, visits: </span><span style="color:#005CC5">8</span><span style="color:#24292E"> }, { cell: </span><span style="color:#032F62">'8085800c'</span><span style="color:#24292E">, visits: </span><span style="color:#005CC5">24</span><span style="color:#24292E"> }],</span></span>
+<span class="line"><span style="color:#24292E">  field: </span><span style="color:#032F62">'cell'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  fill: { field: </span><span style="color:#032F62">'visits'</span><span style="color:#24292E">, scale: { type: </span><span style="color:#032F62">'linear'</span><span style="color:#24292E">, range: [</span><span style="color:#032F62">'#deebf7'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#08519c'</span><span style="color:#24292E">] } },</span></span>
+<span class="line"><span style="color:#24292E">  pickable: </span><span style="color:#005CC5">true</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>field</code> is a column name or a runtime callback <code>(row, index) =&gt; cellId</code>. JSON <code>S2LayerSpec</code> uses a column name. Strings are hexadecimal S2 tokens by default; set <code>idFormat: &#39;uint64&#39;</code> for decimal strings. Runtime <code>bigint</code> and safe integer values are accepted in either mode. Use strings or <code>bigint</code> for IDs above <code>Number.MAX_SAFE_INTEGER</code>.</p>
+<p>Style and pick cells like a <a href="#polygon"><code>polygon</code></a> layer. Unless overridden with <code>featureId</code>, picked cells use the canonical S2 token as their feature ID.</p>
+<p><a href="/examples/s2-san-francisco/">Open the San Francisco S2 extrusion example</a> · <a href="/examples/s2-earthquakes/">Open the earthquake globe example</a>.</p>
 <h2 id="icon"><a class="docs-heading-link" href="#icon"><code>icon</code></a></h2><p>Place image icons at points using one image or a sprite atlas.</p>
 <p><strong>Minimal example</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -3012,6 +3023,27 @@ Picking uses the roofs and walls of extruded polygons. In Globe, edges crossing 
 
 [Open the polygon layer example](/examples/polygon-extruded-buildings/).
 
+## `s2`
+
+Draw precomputed S2 cells directly from tabular data. Each row supplies one cell ID; this layer does not aggregate points or compute a region covering.
+
+```typescript
+await map.addLayer({
+  id: &#39;s2-coverage&#39;,
+  type: &#39;s2&#39;,
+  data: [{ cell: &#39;80858004&#39;, visits: 8 }, { cell: &#39;8085800c&#39;, visits: 24 }],
+  field: &#39;cell&#39;,
+  fill: { field: &#39;visits&#39;, scale: { type: &#39;linear&#39;, range: [&#39;#deebf7&#39;, &#39;#08519c&#39;] } },
+  pickable: true,
+});
+```
+
+`field` is a column name or a runtime callback `(row, index) =&gt; cellId`. JSON `S2LayerSpec` uses a column name. Strings are hexadecimal S2 tokens by default; set `idFormat: &#39;uint64&#39;` for decimal strings. Runtime `bigint` and safe integer values are accepted in either mode. Use strings or `bigint` for IDs above `Number.MAX_SAFE_INTEGER`.
+
+Style and pick cells like a [`polygon`](#polygon) layer. Unless overridden with `featureId`, picked cells use the canonical S2 token as their feature ID.
+
+[Open the San Francisco S2 extrusion example](/examples/s2-san-francisco/) · [Open the earthquake globe example](/examples/s2-earthquakes/).
+
 ## `icon`
 
 Place image icons at points using one image or a sprite atlas.
@@ -3829,7 +3861,7 @@ The grid needs at least two distinct longitudes, two distinct latitudes, and one
     <aside class="docs-toc">
       <nav aria-label="On this page">
         <p><span aria-hidden="true">≡</span> On this page</p>
-        <a href="#point">point</a><a href="#outer-glow" class="docs-toc-nested">Outer glow</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#share-a-tile-source" class="docs-toc-nested">Share a tile source</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a>
+        <a href="#point">point</a><a href="#outer-glow" class="docs-toc-nested">Outer glow</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#s2">s2</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#share-a-tile-source" class="docs-toc-nested">Share a tile source</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
     </aside>

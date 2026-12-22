@@ -146,6 +146,8 @@
   <url><loc>https://l7.antv.vision/examples/raster-temperature/</loc></url>
   <url><loc>https://l7.antv.vision/examples/raster-tile-overzoom/</loc></url>
   <url><loc>https://l7.antv.vision/examples/raster-tile-wmts/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/s2-earthquakes/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/s2-san-francisco/</loc></url>
   <url><loc>https://l7.antv.vision/examples/scale-dual-units/</loc></url>
   <url><loc>https://l7.antv.vision/examples/scale-metric/</loc></url>
   <url><loc>https://l7.antv.vision/examples/scale-switch-unit/</loc></url>
@@ -338,6 +340,8 @@
   <url><loc>https://l7.antv.vision/zh/examples/raster-temperature/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/raster-tile-overzoom/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/raster-tile-wmts/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/s2-earthquakes/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/s2-san-francisco/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/scale-dual-units/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/scale-metric/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/scale-switch-unit/</loc></url>

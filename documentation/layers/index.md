@@ -10,6 +10,7 @@ Compare the 22 built-in L7 layer types, from points and heatmaps to vector tiles
 | [`line`](https://l7.antv.vision/documentation/layers/configuration/index.md#line) | Solid or dashed paths | Roads, rivers, or routes along known waypoints |
 | [`arc`](https://l7.antv.vision/documentation/layers/configuration/index.md#arc) | Great-circle arcs with optional height | Flights or flows between distant places |
 | [`polygon`](https://l7.antv.vision/documentation/layers/configuration/index.md#polygon) | Filled or extruded areas | Administrative boundaries, land use, or building footprints |
+| [`s2`](https://l7.antv.vision/documentation/layers/configuration/index.md#s2) | Cells from precomputed S2 IDs | Style spatial indexes for service regions or geofences |
 | [`icon`](https://l7.antv.vision/documentation/layers/configuration/index.md#icon) | Image symbols at points | Differentiate categories such as amenities or transit stops |
 | [`text`](https://l7.antv.vision/documentation/layers/configuration/index.md#text) | Labels on points or paths | Label places or roads and avoid overlapping text |
 | [`mask`](https://l7.antv.vision/documentation/layers/configuration/index.md#mask) | Clipped layers or a shaded outside region | Isolate a study area or highlight a selected region |

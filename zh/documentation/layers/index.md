@@ -10,6 +10,7 @@
 | [`line`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#line) | 实线或虚线路径 | 绘制道路、河流或沿已知坐标经过的路线 |
 | [`arc`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#arc) | 可带高度的大圆弧线 | 展示跨洲航线和远距离流向 |
 | [`polygon`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#polygon) | 填充区域或拉伸后的立体区域 | 展示行政区、土地利用或建筑轮廓 |
+| [`s2`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#s2) | 按预计算的 S2 Cell ID 绘制格子 | 配送区、地理围栏等区域着色 |
 | [`icon`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#icon) | 放在点位上的图片符号 | 区分设施、交通站点等类别 |
 | [`text`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#text) | 点位或路径上的文字 | 标注地名、道路名，并减少文字重叠 |
 | [`mask`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#mask) | 区域裁剪或外部遮盖 | 限定分析范围或突出选中的区域 |

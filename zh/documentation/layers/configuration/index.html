@@ -89,7 +89,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">查阅点、线、面、标注、瓦片、地形等 L7 图层的 <code>map.addLayer</code> 数据输入、样式配置、默认值和示例。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
-        <nav aria-label="本页内容"><a href="#point">point</a><a href="#外发光" class="docs-toc-nested">外发光</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#共享瓦片源" class="docs-toc-nested">共享瓦片源</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a></nav>
+        <nav aria-label="本页内容"><a href="#point">point</a><a href="#外发光" class="docs-toc-nested">外发光</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#s2">s2</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#共享瓦片源" class="docs-toc-nested">共享瓦片源</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a></nav>
       </details>
       <article class="docs-prose"><p>选型见<a href="/zh/documentation/layers/#%E9%80%89%E6%8B%A9%E5%9B%BE%E5%B1%82">图层总览</a>，案例沿用<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>map</code>。</p>
 <p><span id="accessorvalue"></span> 表格中标为 <code>AccessorValue&lt;T&gt;</code> 的字段可接受 <code>T</code> 类型的常量、常量通道 <code>{ value: T }</code>、<code>({ properties, index }) =&gt; value</code> 函数，或字段通道 <code>{ field, scale?, fallback? }</code>。通道不能同时包含 <code>value</code> 和 <code>field</code>。常量和字段通道的值符合 JSON 格式时可序列化。比例尺选型见<a href="/zh/documentation/layers/style/">数据驱动样式</a>。</p>
@@ -716,6 +716,17 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </div><p>例如，设置 <code>elevation: { field: &#39;heightMeters&#39;, fallback: 0 }</code> 可在立体视图中以米设置顶面高程。</p>
 <p>挤出面的拾取覆盖顶面和侧墙。Globe 中跨日期变更线的面沿短经度方向连接，孔洞与外环一起展开。</p>
 <p><a href="/zh/examples/polygon-extruded-buildings/">打开面图层示例</a>。</p>
+<h2 id="s2"><a class="docs-heading-link" href="#s2"><code>s2</code></a></h2><p>直接渲染表格中已算好的 S2 格子。每行对应一个 Cell ID；图层不做点聚合，也不计算区域覆盖。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'s2-coverage'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'s2'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: [{ cell: </span><span style="color:#032F62">'80858004'</span><span style="color:#24292E">, visits: </span><span style="color:#005CC5">8</span><span style="color:#24292E"> }, { cell: </span><span style="color:#032F62">'8085800c'</span><span style="color:#24292E">, visits: </span><span style="color:#005CC5">24</span><span style="color:#24292E"> }],</span></span>
+<span class="line"><span style="color:#24292E">  field: </span><span style="color:#032F62">'cell'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  fill: { field: </span><span style="color:#032F62">'visits'</span><span style="color:#24292E">, scale: { type: </span><span style="color:#032F62">'linear'</span><span style="color:#24292E">, range: [</span><span style="color:#032F62">'#deebf7'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#08519c'</span><span style="color:#24292E">] } },</span></span>
+<span class="line"><span style="color:#24292E">  pickable: </span><span style="color:#005CC5">true</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>field</code> 可以是列名，或运行时回调 <code>(row, index) =&gt; cellId</code>。JSON <code>S2LayerSpec</code> 只接受列名。字符串默认按十六进制 S2 token 读取；十进制字符串需设置 <code>idFormat: &#39;uint64&#39;</code>。运行时也支持 <code>bigint</code> 和安全整数，不受 <code>idFormat</code> 影响。超过 <code>Number.MAX_SAFE_INTEGER</code> 的 ID 请用字符串或 <code>bigint</code>。</p>
+<p>样式和拾取沿用 <a href="#polygon"><code>polygon</code></a> 图层。未配置 <code>featureId</code> 时，拾取结果使用规范化的 S2 token 作为要素 ID。</p>
+<p><a href="/zh/examples/s2-san-francisco/">打开旧金山 S2 格网挤出示例</a> · <a href="/zh/examples/s2-earthquakes/">打开球面地震格网示例</a>。</p>
 <h2 id="icon"><a class="docs-heading-link" href="#icon"><code>icon</code></a></h2><p>用单张图片或图集在点位放置图标。</p>
 <p><strong>最简案例</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -3012,6 +3023,27 @@ await map.addLayer({
 
 [打开面图层示例](/examples/polygon-extruded-buildings/)。
 
+## `s2`
+
+直接渲染表格中已算好的 S2 格子。每行对应一个 Cell ID；图层不做点聚合，也不计算区域覆盖。
+
+```typescript
+await map.addLayer({
+  id: &#39;s2-coverage&#39;,
+  type: &#39;s2&#39;,
+  data: [{ cell: &#39;80858004&#39;, visits: 8 }, { cell: &#39;8085800c&#39;, visits: 24 }],
+  field: &#39;cell&#39;,
+  fill: { field: &#39;visits&#39;, scale: { type: &#39;linear&#39;, range: [&#39;#deebf7&#39;, &#39;#08519c&#39;] } },
+  pickable: true,
+});
+```
+
+`field` 可以是列名，或运行时回调 `(row, index) =&gt; cellId`。JSON `S2LayerSpec` 只接受列名。字符串默认按十六进制 S2 token 读取；十进制字符串需设置 `idFormat: &#39;uint64&#39;`。运行时也支持 `bigint` 和安全整数，不受 `idFormat` 影响。超过 `Number.MAX_SAFE_INTEGER` 的 ID 请用字符串或 `bigint`。
+
+样式和拾取沿用 [`polygon`](#polygon) 图层。未配置 `featureId` 时，拾取结果使用规范化的 S2 token 作为要素 ID。
+
+[打开旧金山 S2 格网挤出示例](/examples/s2-san-francisco/) · [打开球面地震格网示例](/examples/s2-earthquakes/)。
+
 ## `icon`
 
 用单张图片或图集在点位放置图标。
@@ -3829,7 +3861,7 @@ await map.addLayer({
     <aside class="docs-toc">
       <nav aria-label="本页内容">
         <p><span aria-hidden="true">≡</span> 本页内容</p>
-        <a href="#point">point</a><a href="#外发光" class="docs-toc-nested">外发光</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#共享瓦片源" class="docs-toc-nested">共享瓦片源</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a>
+        <a href="#point">point</a><a href="#外发光" class="docs-toc-nested">外发光</a><a href="#line">line</a><a href="#arc">arc</a><a href="#polygon">polygon</a><a href="#s2">s2</a><a href="#icon">icon</a><a href="#text">text</a><a href="#mask">mask</a><a href="#heatmap">heatmap</a><a href="#grid">grid</a><a href="#hexagon">hexagon</a><a href="#cluster">cluster</a><a href="#bitmap">bitmap</a><a href="#raster-tile">raster-tile</a><a href="#mvt">mvt</a><a href="#共享瓦片源" class="docs-toc-nested">共享瓦片源</a><a href="#cog">cog</a><a href="#querypixel" class="docs-toc-nested">queryPixel</a><a href="#column">column</a><a href="#terrain">terrain</a><a href="#terrain-tile">terrain-tile</a><a href="#setelevationscale" class="docs-toc-nested">setElevationScale</a><a href="#queryelevation" class="docs-toc-nested">queryElevation</a><a href="#projectonterrain" class="docs-toc-nested">projectOnTerrain</a><a href="#model">model</a><a href="#point-cloud">point-cloud</a><a href="#trips">trips</a><a href="#wind">wind</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
     </aside>

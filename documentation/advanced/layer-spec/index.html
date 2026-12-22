@@ -132,6 +132,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Save a configuration and handle events</td>
 <td>Save a <code>LayerSpec</code> and supply <a href="/documentation/advanced/picking/">picking callbacks</a> in your app after reading it.</td>
 </tr>
+<tr>
+<td>Save an S2 layer</td>
+<td>Use <a href="/documentation/layers/configuration/#s2"><code>S2LayerSpec</code></a> with inline rows, a column name for <code>field</code>, and string IDs for 64-bit values.</td>
+</tr>
 </tbody></table>
 </div><p>A <code>LayerSpec</code> stores one layer. An application can store its <a href="/documentation/map/"><code>CameraState</code></a> separately and restore the map and layers in sequence.</p>
 </article>
@@ -182,6 +186,7 @@ await map.addLayer(spec);
 | Write a configuration to JSON | Use `LayerSpec` with constants or `{ field, scale, fallback }` and GeoJSON provided as a URL or inline JSON. |
 | Use functions, callbacks, or in-memory input | Use `LayerConfig` for options such as `onClick`, style functions, `DataTable`, `Uint8Array`, and decoded imagery. |
 | Save a configuration and handle events | Save a `LayerSpec` and supply [picking callbacks](/documentation/advanced/picking/) in your app after reading it. |
+| Save an S2 layer | Use [`S2LayerSpec`](/documentation/layers/configuration/#s2) with inline rows, a column name for `field`, and string IDs for 64-bit values. |
 
 A `LayerSpec` stores one layer. An application can store its [`CameraState`](/documentation/map/) separately and restore the map and layers in sequence.</textarea>
     </main>
