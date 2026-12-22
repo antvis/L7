@@ -61,4 +61,4 @@ await map.addComponent({
 
 Drag updates `coordinates` automatically in standalone views, including Globe. Use `onDragEnd` for committing changes; a cancelled drag restores the starting coordinate. To show details, update a separate Popup from `onClick` rather than trying to bind one to the marker.
 
-Sources: [Component configuration](https://l7.antv.vision/documentation/components/configuration/index.md), [Map drawing](https://l7.antv.vision/documentation/draw/index.md), [Map API](https://l7.antv.vision/documentation/map/index.md#map-methods-for-components).
+Sources: [Component configuration](https://l7.antv.vision/documentation/components/configuration/index.md), [Map drawing](https://l7.antv.vision/documentation/component/draw/index.md), [Map API](https://l7.antv.vision/documentation/map/index.md#map-methods-for-components).

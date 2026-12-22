@@ -259,7 +259,7 @@ The examples use `map` from the [quick start](/documentation/quickstart/). See [
 
 Waits for initialization and returns the new component. The Promise rejects for a duplicate ID.
 
-The supported `type` values are `control`, `draw`, `marker`, `popup`, and `scale`. TypeScript infers the returned component type from `config.type`. See [component configuration](/documentation/components/configuration/) for controls, markers, popups, and scales, or [Map drawing](/documentation/draw/) for Draw usage and configuration.
+The supported `type` values are `control`, `draw`, `marker`, `popup`, and `scale`. TypeScript infers the returned component type from `config.type`. See [Map drawing](/documentation/component/draw/) for the full Draw guide and configuration reference.
 
 ```typescript
 const control = await map.addComponent({ id: 'navigation', type: 'control' });

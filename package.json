@@ -188,6 +188,7 @@
     "@vitest/coverage-v8": "^4.1.12",
     "eslint": "^10.16.0",
     "geotiff": "^3.0.5",
+    "happy-dom": "^21.0.4",
     "limit-size": "^0.1.4",
     "maplibre-gl": "^6.20.0",
     "playwright": "^1.65.2",

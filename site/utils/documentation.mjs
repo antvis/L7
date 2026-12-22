@@ -204,8 +204,6 @@ export function generateDocumentation(root) {
   });
   const entries = new Map(pages.map((page) => [page.entry, page]));
   const routes = new Map(pages.map((page) => [page.href, page]));
-  const drawAliases = new Map(pages.filter(({ route }) => route === '/documentation/draw/')
-    .map(({ href, locale }) => [`${href}configuration/`, { href, locale }]));
   const buildChapters = new Map();
   let highlighter;
 
@@ -247,18 +245,6 @@ export function generateDocumentation(root) {
             this.emitFile({ type: 'asset', fileName: page.href.slice(1) + 'index.md', source: markdownForIndex(page) });
           }
         }
-        for (const [alias, { href, locale }] of drawAliases) {
-          const title = locale === 'zh' ? '地图绘制' : 'Map drawing';
-          const target = `${href}#drawconfig`;
-          this.emitFile({
-            type: 'asset', fileName: alias.slice(1) + 'index.html',
-            source: `<!doctype html><html lang="${localeCopy[locale].lang}"><head><meta charset="utf-8"><title>${title}</title><link rel="canonical" href="${siteUrl}${href}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><a href="${target}">${title}</a></body></html>`,
-          });
-          this.emitFile({
-            type: 'asset', fileName: alias.slice(1) + 'index.md',
-            source: `# ${title}\n\n[${title}](${siteUrl}${href}index.md)\n`,
-          });
-        }
         this.emitFile({ type: 'asset', fileName: 'llms.txt', source: renderIndex(chaptersByLocale) });
       },
       configureServer(server) {
@@ -272,11 +258,6 @@ export function generateDocumentation(root) {
           if (req.method !== 'GET' && req.method !== 'HEAD') return next();
           const path = new URL(req.url, 'http://localhost').pathname;
           const route = path.replace(/(?:\/index\.(?:html|md)|\/?$)/, '/');
-          const alias = drawAliases.get(route);
-          if (alias) {
-            res.writeHead(308, { Location: alias.href + (path.endsWith('/index.md') ? 'index.md' : '#drawconfig') });
-            return res.end();
-          }
           const page = routes.get(route);
           if (!page && path !== '/llms.txt') return next();
           try {

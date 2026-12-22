@@ -259,7 +259,7 @@ const json = JSON.stringify(spec);
 
 等待地图初始化后返回新组件。相同 ID 重复添加时 Promise 拒绝。
 
-`type` 支持 `control`、`draw`、`marker`、`popup` 和 `scale`。TypeScript 根据 `config.type` 推断返回的组件类型。控件、标记、弹窗和比例尺见[组件配置](/documentation/components/configuration/)，Draw 的用法和配置见[地图绘制](/documentation/draw/)。
+`type` 支持 `control`、`draw`、`marker`、`popup` 和 `scale`。TypeScript 根据 `config.type` 推断返回的组件类型。Draw 的完整用法和配置见[地图绘制](/documentation/component/draw/)。
 
 ```typescript
 const control = await map.addComponent({ id: 'navigation', type: 'control' });
