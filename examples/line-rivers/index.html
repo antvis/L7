@@ -31,7 +31,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
   <script type="module" crossorigin src="/assets/shell-DYMYeMqr.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-Da3ba_VD.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-OvlhqMFH.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -121,11 +121,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <h2>Tianditu</h2>
           <ul>
             <li><a href="/examples/tianditu-vector/">Tianditu vector basemap</a></li><li><a href="/examples/tianditu-terrain/">Tianditu terrain basemap</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
-          <h2>Shipxy</h2>
-          <ul>
-            <li><a href="/examples/shipxy-image/">Shipxy chart basemap</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Baidu Maps</h2>
@@ -316,7 +311,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
     <ul><li><a href="https://www.naturalearthdata.com/downloads/">Natural Earth</a></li><li><a href="https://openfreemap.org/">OpenFreeMap</a></li></ul>
     
     
-    <ul><li><a href="https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr" download><code>rivers.geojson</code></a></li></ul>
+    <ul><li><a href="https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson" download><code>rivers.geojson</code></a></li></ul>
   </details>
           </div>
           <div class="example-heading-actions">
@@ -344,27 +339,9 @@ gtag('config', 'G-VNKSY21YXT');</script>
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
 
 // Natural Earth river and lake centerlines with names and scale ranks.
-const rivers = await fetch(&#39;https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr&#39;).then((response) =&gt; response.json());
+const rivers = await fetch(&#39;https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson&#39;).then((response) =&gt; response.json());
 const names = [&#39;Danube&#39;, &#39;Rhine&#39;, &#39;Rhône&#39;, &#39;Seine&#39;, &#39;Loire&#39;, &#39;Elbe&#39;, &#39;Vistula&#39;, &#39;Po&#39;, &#39;Ebro&#39;, &#39;Tajo&#39;];
-// Split the long jumps between disconnected paths in this dataset.
-const features = rivers.features.filter(({ properties }) =&gt; names.includes(properties.name)).map((feature) =&gt; {
-  const paths = [];
-  for (const coordinates of feature.geometry.coordinates) {
-    let start = 0;
-    for (let index = 1; index &lt; coordinates.length; index++) {
-      const [lng, lat] = coordinates[index];
-      const [previousLng, previousLat] = coordinates[index - 1];
-      if (Math.hypot(lng - previousLng, lat - previousLat) &lt;= 1) continue;
-      paths.push(coordinates.slice(start, index));
-      start = index;
-    }
-    paths.push(coordinates.slice(start));
-  }
-  return {
-    ...feature,
-    geometry: { ...feature.geometry, coordinates: paths.filter((path) =&gt; path.length &gt;= 2) },
-  };
-});
+const features = rivers.features.filter(({ properties }) =&gt; names.includes(properties.name));
 const data = { type: &#39;FeatureCollection&#39;, features };
 
 const container = document.getElementById(&#39;map&#39;);

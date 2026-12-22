@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>Grid 3D heatmap · L7 Examples</title>
-  <meta name="description" content="Bin NYC taxi tracks into square cells where color and column height both follow the count.">
+  <meta name="description" content="Bin NYC taxi tracks into square cells where color and column height both follow the count. Click a column to see its trip count.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/examples/heatmap-grid-3d/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/heatmap-grid-3d/">
@@ -17,13 +17,13 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Grid 3D heatmap · L7 Examples">
-  <meta property="og:description" content="Bin NYC taxi tracks into square cells where color and column height both follow the count.">
+  <meta property="og:description" content="Bin NYC taxi tracks into square cells where color and column height both follow the count. Click a column to see its trip count.">
   <meta property="og:url" content="https://l7.antv.vision/examples/heatmap-grid-3d/">
   <meta property="og:image" content="https://l7.antv.vision/examples/heatmap-grid-3d.webp">
   <meta property="og:image:alt" content="Grid 3D heatmap">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Grid 3D heatmap · L7 Examples">
-  <meta name="twitter:description" content="Bin NYC taxi tracks into square cells where color and column height both follow the count.">
+  <meta name="twitter:description" content="Bin NYC taxi tracks into square cells where color and column height both follow the count. Click a column to see its trip count.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/heatmap-grid-3d.webp">
   <meta name="twitter:image:alt" content="Grid 3D heatmap">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Grid 3D heatmap","item":"https://l7.antv.vision/examples/heatmap-grid-3d/"}]}</script>
@@ -31,7 +31,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
   <script type="module" crossorigin src="/assets/shell-DYMYeMqr.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-Da3ba_VD.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-OvlhqMFH.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -121,11 +121,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <h2>Tianditu</h2>
           <ul>
             <li><a href="/examples/tianditu-vector/">Tianditu vector basemap</a></li><li><a href="/examples/tianditu-terrain/">Tianditu terrain basemap</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
-          <h2>Shipxy</h2>
-          <ul>
-            <li><a href="/examples/shipxy-image/">Shipxy chart basemap</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Baidu Maps</h2>
@@ -310,7 +305,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
               <span class="example-category">Layers</span>
               <h1>Grid 3D heatmap</h1>
             </div>
-            <p class="example-description">Bin NYC taxi tracks into square cells where color and column height both follow the count.</p>
+            <p class="example-description">Bin NYC taxi tracks into square cells where color and column height both follow the count. Click a column to see its trip count.</p>
             <details class="example-data">
     <summary>Data sources and downloads</summary>
     <ul><li><a href="https://www1.nyc.gov/site/tlc/about/tlc-trip-record-data.page">NYC taxi trip tracks</a></li></ul>
@@ -392,6 +387,20 @@ const map = new Map({
     }),
 });
 
+const locale = document.documentElement.lang || &#39;en&#39;;
+const formatCount = (count) =&gt; locale.startsWith(&#39;zh&#39;)
+  ? `${count} 条轨迹`
+  : `${count} trip${count === 1 ? &#39;&#39; : &#39;s&#39;}`;
+
+await map.addComponent({
+  id: &#39;cell-details&#39;,
+  type: &#39;popup&#39;,
+  coordinates: [0, 0],
+  content: &#39;&#39;,
+  visible: false,
+  offsetY: -10,
+});
+
 await map.addLayer({
   id: &#39;heatmap-grid-3d&#39;,
   type: &#39;column&#39;,
@@ -403,6 +412,14 @@ await map.addLayer({
     scale: { type: &#39;linear&#39;, range: [&#39;#2b5f8e&#39;, &#39;#3fae9c&#39;, &#39;#e9d06a&#39;, &#39;#f2836b&#39;] },
   },
   opacity: 0.92,
+  onClick: ({ coordinate, properties }) =&gt; {
+    if (!coordinate) return;
+    void map.updateComponent(&#39;cell-details&#39;, {
+      coordinates: coordinate,
+      content: formatCount(properties.count),
+      visible: true,
+    });
+  },
 });
 </code></pre>
             </div>

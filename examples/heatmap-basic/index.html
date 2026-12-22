@@ -31,7 +31,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
   <script type="module" crossorigin src="/assets/shell-DYMYeMqr.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-Da3ba_VD.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-OvlhqMFH.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -121,11 +121,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <h2>Tianditu</h2>
           <ul>
             <li><a href="/examples/tianditu-vector/">Tianditu vector basemap</a></li><li><a href="/examples/tianditu-terrain/">Tianditu terrain basemap</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
-          <h2>Shipxy</h2>
-          <ul>
-            <li><a href="/examples/shipxy-image/">Shipxy chart basemap</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Baidu Maps</h2>
@@ -313,10 +308,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <p class="example-description">A smooth gradient heatmap weighted by magnitude, draped on the globe to reveal seismic belts.</p>
             <details class="example-data">
     <summary>Data sources and downloads</summary>
-    <ul><li><a href="https://earthquake.usgs.gov/earthquakes/search/">USGS earthquake catalog</a></li></ul>
+    <ul><li><a href="https://earthquake.usgs.gov/earthquakes/search/">USGS earthquake catalog</a></li><li><a href="https://bzdt.ch.mnr.gov.cn/">Standard Map Service</a></li></ul>
     
     
-    <ul><li><a href="https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr" download><code>earthquakes.geojson</code></a></li></ul>
+    <ul><li><a href="https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr" download><code>earthquakes.geojson</code></a></li><li><a href="https://mdn.alipayobjects.com/afts/file/SNcxQr2D4FIAAAAAgDAAAAgAetugAQFr" download><code>World administrative boundaries</code></a></li></ul>
   </details>
           </div>
           <div class="example-heading-actions">
@@ -328,7 +323,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="Global earthquake heatmap" data-example-frame style="background-color: #0a1226" tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="Global earthquake heatmap" data-example-frame style="background-color: #0a1226" data-attribution="Earthquakes: USGS · Borders: Standard Map Service" tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">Loading the map…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -345,7 +340,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 
 const map = new Map({
   container: &#39;map&#39;,
-  map: { type: &#39;globe&#39;, center: [122, 8], zoom: 1.6 },
+  map: {
+    type: &#39;globe&#39;, center: [122, 8], zoom: 1.6,
+    atmosphere: { color: &#39;#76b8ff&#39;, thickness: 0.08, opacity: 0.85 },
+  },
 });
 
 await map.addLayer({
@@ -364,6 +362,16 @@ await map.addLayer({
     { position: 0.8, color: &#39;#f4a261&#39; },
     { position: 1, color: &#39;#e76f51&#39; },
   ],
+});
+
+await map.addLayer({
+  id: &#39;administrative-boundaries&#39;,
+  type: &#39;polygon&#39;,
+  // World country and region boundaries.
+  data: &#39;https://mdn.alipayobjects.com/afts/file/SNcxQr2D4FIAAAAAgDAAAAgAetugAQFr&#39;,
+  fill: &#39;#00000000&#39;,
+  stroke: &#39;#15243dcc&#39;,
+  strokeWidth: 0.8,
 });
 </code></pre>
             </div>

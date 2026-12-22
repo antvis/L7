@@ -31,7 +31,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
   <script type="module" crossorigin src="/assets/shell-DYMYeMqr.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-Da3ba_VD.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-OvlhqMFH.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -121,11 +121,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <h2>Tianditu</h2>
           <ul>
             <li><a href="/examples/tianditu-vector/">Tianditu vector basemap</a></li><li><a href="/examples/tianditu-terrain/">Tianditu terrain basemap</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
-          <h2>Shipxy</h2>
-          <ul>
-            <li><a href="/examples/shipxy-image/">Shipxy chart basemap</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Baidu Maps</h2>
@@ -364,6 +359,7 @@ const features = states.features.filter(({ id }) =&gt; byFips[id]).map((state) =
 const container = document.getElementById(&#39;map&#39;);
 const map = new Map({
   container,
+  tooltip: ({ layer, properties }) =&gt; layer.id === &#39;states&#39; &amp;&amp; properties ? `${properties.name} · ${properties.region}` : null,
   map: (container) =&gt;
     new window.AMap.Map(container, {
       center: [-95.5, 37],
@@ -385,10 +381,6 @@ await map.addLayer({
   pickable: true,
   stroke: &#39;#567482&#39;,
   strokeWidth: 0.9,
-});
-
-map.addFeatureInteraction(&#39;states&#39;, {
-  tooltip: ({ properties }) =&gt; `${properties.name} · ${properties.region}`,
   hover: { fill: &#39;#f6d5a5&#39;, stroke: &#39;#ad6d35&#39; },
   selection: { fill: &#39;#ffb347&#39;, stroke: &#39;#994a12&#39; },
 });

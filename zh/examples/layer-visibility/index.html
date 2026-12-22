@@ -31,7 +31,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
   <script type="module" crossorigin src="/assets/shell-DYMYeMqr.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-Da3ba_VD.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-OvlhqMFH.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -121,11 +121,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <h2>天地图</h2>
           <ul>
             <li><a href="/zh/examples/tianditu-vector/">天地图矢量底图</a></li><li><a href="/zh/examples/tianditu-terrain/">天地图地形底图</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
-          <h2>船讯网</h2>
-          <ul>
-            <li><a href="/zh/examples/shipxy-image/">船讯网海图底图</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>百度地图</h2>
@@ -356,7 +351,7 @@ await map.addLayer({
   id: &#39;rivers&#39;,
   type: &#39;line&#39;,
   // Natural Earth river and lake centerlines with names and scale ranks.
-  data: &#39;https://mdn.alipayobjects.com/afts/file/MdqkT4x4lgsAAAAAgFAAAAgAetugAQFr&#39;,
+  data: &#39;https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson&#39;,
   stroke: &#39;#237eac&#39;,
   strokeWidth: 2.4,
 });
