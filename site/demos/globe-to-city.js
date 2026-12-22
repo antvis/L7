@@ -47,7 +47,7 @@ await map.addLayer({
     return createImageBitmap(overview ?? await loadOverview(signal));
   },
 });
-map.preloadFlight(flight);
+void map.flyTo({ ...flight, preloadOnly: true });
 
 await map.addComponent({
   id: 'flight',
@@ -70,7 +70,6 @@ await map.addComponent({
             if (!centered) return;
           }
         }
-        map.preloadFlight(flight);
         return map.flyTo(flight);
       },
     },
@@ -78,11 +77,7 @@ await map.addComponent({
       id: 'earth',
       label: zh ? '返回地球' : 'Return to globe',
       icon: zh ? '地球' : 'Globe',
-      onClick: () => {
-        const flightHome = { ...globe, duration };
-        map.preloadFlight(flightHome);
-        return map.flyTo(flightHome);
-      },
+      onClick: () => map.flyTo({ ...globe, duration }),
     },
   ],
 });

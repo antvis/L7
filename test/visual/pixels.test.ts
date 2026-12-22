@@ -1074,11 +1074,10 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
-  test('preloads raster tiles for a globe flight without moving the camera', async () => {
+  test('flyTo preloads raster tiles while the camera stays on the globe', async () => {
     const map = await runtime.openMap(runtime.page, { type: 'globe', center: [0, 0], zoom: 0 });
     const flight = { projection: 'mercator', longitude: 120, latitude: 30, zoom: 6, duration: 250 } as const;
     const requests = await map.evaluateHandle(async (map, flight) => {
-      map.preloadFlight(flight);
       const requests: number[] = [];
       await map.addLayer({
         id: 'satellite', type: 'raster-tile', minTileZoom: 1, maxTileZoom: 6,
@@ -1087,7 +1086,7 @@ describe.sequential('rendered pixels', () => {
           return null;
         },
       });
-      map.preloadFlight(flight);
+      await map.flyTo({ ...flight, preloadOnly: true });
       return requests;
     }, flight);
     await expect.poll(() => requests.evaluate((zooms) => zooms.includes(6))).toBe(true);

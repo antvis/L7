@@ -282,23 +282,20 @@ export class Map {
     this.provider.setProjection(projection);
   }
 
-  /** Flies to a target camera in the built-in longitude/latitude view, optionally switching projection smoothly at the same time. Returns false when interrupted. */
+  /** Flies to a target camera in the built-in geographic view, or queues raster imagery only when preloadOnly is set. */
   flyTo(options: CameraFlightOptions): Promise<boolean> {
-    assert(this.provider instanceof StandaloneCameraProvider, 'flyTo requires a ready built-in geographic view');
-    return this.provider.flyTo(options, () => {
-      const { width, height, dpr } = this.viewport!;
-      return [width, height, dpr];
-    });
-  }
-
-  /** Starts loading raster imagery for a planned flight without changing the camera. */
-  preloadFlight(options: CameraFlightOptions): void {
-    assert(this.provider instanceof StandaloneCameraProvider && this.viewport, 'preloadFlight requires a ready built-in geographic view');
-    const { width, height, dpr, zoom } = this.viewport;
-    const layers = this.layerManager.visible(zoom).filter((layer) => layer instanceof RasterTileLayer);
-    if (layers.length === 0) return;
-    const views = this.provider.flightViewports(options, [width, height, dpr]);
-    for (const layer of layers) layer.preload(views);
+    assert(this.provider instanceof StandaloneCameraProvider && this.viewport, 'flyTo requires a ready built-in geographic view');
+    const layers = this.layerManager.visible(this.viewport.zoom).filter((layer) => layer instanceof RasterTileLayer);
+    return this.provider.flyTo(
+      options,
+      () => {
+        const { width, height, dpr } = this.viewport!;
+        return [width, height, dpr];
+      },
+      layers.length ? (views) => {
+        for (const layer of layers) layer.preload(views);
+      } : undefined,
+    );
   }
 
   /** Observe the current view and subsequent changes once the map is ready. */

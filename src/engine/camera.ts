@@ -17,6 +17,8 @@ export type GeographicProjection = 'mercator' | 'globe';
 
 /** Camera flight target. zoom uses the target projection's zoom level. */
 export interface CameraFlightOptions extends Partial<CameraState> {
+  /** Queue raster tiles along the flight path while leaving the camera unchanged. */
+  preloadOnly?: boolean;
   projection?: GeographicProjection;
   /** Milliseconds, defaults to 1800. Set to 0 to arrive immediately. */
   duration?: number;

@@ -149,6 +149,48 @@ describe('RasterTileLayer', () => {
     }
   });
 
+  it('retries a failed destination tile after the backoff while keeping the current view', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const failure = new Error('Temporary tile error');
+    let failed = false;
+    const load = vi.fn(async ({ z }: { z: number }) => {
+      if (z === 6 && !failed) {
+        failed = true;
+        throw failure;
+      }
+      return null;
+    });
+    const layer = new RasterTileLayer({ data: load });
+    const camera = { longitude: 100, latitude: 30, zoom: 0, bearing: 0, pitch: 0 };
+    const world = new WebMercatorViewport(camera, 128, 128);
+    const destination = new WebMercatorViewport({ ...camera, zoom: 6 }, 128, 128);
+    const invalidate = vi.fn();
+    const pass = {} as RenderPass;
+    try {
+      layer.build({ device: {} as Device, viewport: world, invalidate });
+      layer.preload([destination]);
+      layer.draw(pass, world);
+      await setImmediate();
+      expect(warn).toHaveBeenCalledWith('[l7] Raster tile load failed:', expect.stringMatching(/^6\//), failure);
+      const [tile] = load.mock.calls.find(([tile]) => tile.z === 6)!;
+      const attempts = () => load.mock.calls.filter(([requested]) =>
+        JSON.stringify(requested) === JSON.stringify(tile)).length;
+      layer.draw(pass, world);
+      expect(attempts()).toBe(1);
+
+      invalidate.mockClear();
+      vi.advanceTimersByTime(5000);
+      expect(invalidate).toHaveBeenCalledOnce();
+      layer.draw(pass, world);
+      expect(attempts()).toBe(2);
+    } finally {
+      layer.destroy();
+      warn.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+
   it('销毁时取消瓦片请求，重建后重新加载', async () => {
     vi.stubGlobal('Image', MockImage);
     const layer = new RasterTileLayer({ data: 'https://a/{z}/{x}/{y}' });
