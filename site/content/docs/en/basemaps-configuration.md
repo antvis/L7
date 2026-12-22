@@ -67,6 +67,7 @@ Pass these options in the `map` field of `new Map({ container, map: { ... } })`.
 | `zoom` | `number` | `0` | At zero, one local unit is one CSS pixel. Each additional step doubles the scale. Use negative zooms to frame larger plans. |
 | `bearing`, `pitch` | `number` | `0` | Camera bearing and pitch in degrees. |
 | `metersPerUnit` | `number` | - | Meters per local unit; must be finite and positive. For example, `0.02` means 2 cm per unit. Enables the physical [scale bar](/documentation/components/configuration/#scale) and converts meter-based layer heights to local units. |
+| `depthBounds` | `[[number, number, number], [number, number, number]]` | - | Ordered scene bounds `[minXYZ, maxXYZ]`. X and Y use local units. Z uses meters. The view fits its depth clipping planes to these bounds as the camera tilts or rotates. Include all geometry that needs to remain visible. |
 | `maxBounds` | `[[number, number], [number, number]]` | Unrestricted | Limits the camera center to `[[minX, minY], [maxX, maxY]]`. Does not clip layers or frame the view. |
 | `interactive` | `boolean` | `true` | Disable all built-in gestures when `false`; camera methods still work. |
 | `dragPan` | `boolean` | `true` | Drag with the primary mouse button or one finger to pan. |
