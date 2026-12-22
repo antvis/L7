@@ -59,7 +59,7 @@ describe('DrawRenderer', () => {
   it('renders distinguishable draft, selected, hover, and snap styles', async () => {
     const selected: Feature = { id: 'area', geometry: { type: 'Polygon', coordinates: [[[0, 0], [2, 0], [2, 2], [0, 0]]] } };
     const { renderer, layer } = createRenderer({ snapping: { showGuides: true } }, {
-      mode: 'select', primary: selected, selected: new Set(['area']), snapGuide: [3, 3],
+      mode: 'edit', primary: selected, selected: new Set(['area']), snapGuide: [3, 3],
       features: [selected, { id: 'point', geometry: { type: 'Point', coordinates: [4, 3] } }], hoveredId: 'point',
     });
     await renderer.initialize();
@@ -99,16 +99,24 @@ describe('DrawRenderer', () => {
   it('labels segments, totals, and polygon area without labeling hidden measurement states', async () => {
     const route: Feature = { id: 'route', geometry: { type: 'LineString', coordinates: [[0, 0], [1, 0], [1, 1]] } };
     const area: Feature = { id: 'area', geometry: { type: 'MultiPolygon', coordinates: [[[[2, 0], [3, 0], [3, 1], [2, 0]]]] } };
-    const { renderer, layer } = createRenderer({
-      distance: { enabled: true, showTotal: true }, area: { enabled: true, showWhen: ['active'] },
+    const options: Partial<DrawConfig> = {
+      measure: { distance: { showTotal: true }, area: { showWhen: ['selected'] } },
       styles: { measurementFontSize: 14, measurementColor: '#246801' },
-    }, { mode: 'select', features: [route, area, { ...area, id: 'inactive' }], selected: new Set(['area']) });
+    };
+    const { renderer, layer, map } = createRenderer(options, {
+      mode: 'select', features: [route, area, { ...area, id: 'inactive' }], selected: new Set(['area']),
+    });
     await renderer.initialize();
     const measurements = layer<'text'>('measurements');
     expect((measurements.data as FeatureCollection).features.map(({ properties }) => value(measurements.text, properties!)))
       .toEqual(['111.20 km', '111.20 km', 'Total: 222.39 km', '6181.86 km²']);
     expect(value(measurements.fontSize)).toBe(14);
     expect(value(measurements.fill)).toBe('#246801');
+
+    options.measure = { distance: false, area: { showWhen: ['selected'] } };
+    renderer.scheduleRender();
+    await expect.poll(() => map.updateLayer.mock.lastCall?.[1].data.features.map(({ properties }) => properties?.text))
+      .toEqual(['6181.86 km²']);
   });
 
   it('reports a failed layer update and can render again', async () => {

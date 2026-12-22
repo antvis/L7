@@ -325,12 +325,7 @@ export function validateFeatureConstraints(feature: Feature, options?: DrawConst
     if (options.minRadius !== undefined && radius < options.minRadius) return `Minimum radius: ${options.minRadius} m`;
     if (options.maxRadius !== undefined && radius > options.maxRadius) return `Maximum radius: ${options.maxRadius} m`;
   }
-  if (options.containWithin && !containedBy(feature, options.containWithin)) return 'Outside drawing area';
-  if (options.preventIntersectionWith) {
-    const others = Array.isArray(options.preventIntersectionWith)
-      ? options.preventIntersectionWith
-      : options.preventIntersectionWith.features;
-    if (others.some((other) => intersectsFeature(feature, other))) return 'Intersects a restricted feature';
-  }
+  if (options.containWithin && !containedBy(feature, { geometry: options.containWithin })) return 'Outside drawing area';
+  if (options.preventIntersectionWith?.features.some((other) => intersectsFeature(feature, other))) return 'Intersects a restricted feature';
   return undefined;
 }

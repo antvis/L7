@@ -19,17 +19,19 @@ const draw = await map.addComponent({
   offsetY: 14,
   data,
   styles: { normalColor: '#be185d', normalFill: '#fb71858c', lineWidth: 3, pointRadius: 4 },
-  distance: { enabled: true, showSegment: true, showTotal: true, showWhen: ['active'] },
-  area: { enabled: true, showWhen: ['active'] },
-  helper: {
+  measure: {
+    distance: { showSegment: true, showTotal: true, showWhen: ['selected', 'draft'] },
+    area: { showWhen: ['selected', 'draft'] },
+  },
+  hints: {
     draw: 'Click to start.',
     drawContinue: 'Click to add a vertex.',
     drawFinish: 'Double-click or Enter to finish. Esc to cancel.',
   },
   modeOptions: {
     line: { maxPoints: 5 },
-    rectangle: { interaction: 'click-move-or-drag' },
-    circle: { interaction: 'click-move-or-drag' },
+    rectangle: { interaction: 'click-or-drag' },
+    circle: { interaction: 'click-or-drag' },
   },
 });
 

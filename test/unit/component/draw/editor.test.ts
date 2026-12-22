@@ -12,7 +12,7 @@ function createEditor(config: Partial<DrawConfig> = {}): DrawEditor {
     clearHover: noOp,
     clearSnapFeedback: noOp,
     updateCursor: noOp,
-    updateTouchAction: noOp,
+    updateInput: noOp,
     updateToolbar: noOp,
     render: noOp,
   });
@@ -42,7 +42,7 @@ describe('DrawEditor', () => {
       expect(data.features).toEqual([]);
       expect(features).toEqual([feature]);
     });
-    editor.removeFeatures('selected', true);
+    editor.delete([feature.id!]);
     expect(events).toEqual(['selectionchange', 'delete', 'change:delete']);
     expect(editor.undo()).toBe(true);
     expect(editor.getAll().features).toEqual([feature]);

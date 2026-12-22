@@ -1,506 +1,590 @@
 # 地图绘制
 
-`draw` 组件用于在地图上创建和编辑点、线、面、矩形与圆，提供绘制工具栏、测量标注和 GeoJSON 导入导出。相关类型均可从 `@antv/l7` 导入。
+Draw 用于在地图上绘制、编辑和测量图形，并以 GeoJSON 读写数据。以下示例沿用[快速开始](/documentation/quickstart/)中的 `map`。
 
 ## 快速开始
 
-沿用[快速开始](/documentation/quickstart/)中的 `map`。`addComponent()` 完成后即可使用默认工具栏。选择「绘制点」，再点击地图放置一个点。
+```javascript
+const draw = await map.addComponent({
+  id: 'editor',
+  type: 'draw',
+});
 
-```typescript
-const draw = await map.addComponent({ id: 'editor', type: 'draw' });
-draw.on('change', ({ data }) => console.log(data));
+draw.on('change', ({ data }) => {
+  console.log(data);
+});
 ```
 
-> 每张地图同时只允许一个 Draw 实例。添加新实例前，先用 `map.removeComponent(draw.id)` 移除原实例。
+## 配置
 
-Draw 的内部图层 ID 由组件 ID 加 `-polygon`、`-line`、`-point`、`-handles`、`-measurements` 后缀组成。添加业务图层时，请避开这些 ID。
+### DrawConfig
 
-[绘制与测量](/examples/draw-basic/) · [编辑已有图形](/examples/draw-editing/) · [编程式绘制与导出](/examples/draw-programmatic/)
+传给 `map.addComponent()`。每张地图只能添加一个 Draw 实例。
 
-## 绘制与编辑
+| 配置 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | 必填 | 组件 ID。 |
+| `type` | `'draw'` | 必填 | 固定为 `'draw'`。 |
+| `data` | `FeatureCollection` | 空集合 | 初始 GeoJSON 数据。 |
+| [`mode`](#mode) | `DrawMode` | `'edit'` | 初始工具：`'edit'`、`'select'`、`'point'`、`'line'`、`'polygon'`、`'rectangle'`、`'circle'`、`'static'`。 |
+| `visible` | `boolean` | `true` | 设为 `false` 隐藏图形和工具栏，并暂停 Draw 输入；不清空数据。 |
+| [`buttons`](#工具栏) | `readonly DrawControlItem[]` | 默认按钮 | 工具栏按钮及顺序；空数组 `[]` 隐藏工具栏。 |
+| `position` | `ControlPosition` | `'top-left'` | `'top-left'`、`'top'`、`'top-right'`、`'bottom-left'`、`'bottom'`、`'bottom-right'`、`'left-top'`、`'left'`、`'left-bottom'`、`'right-top'`、`'right'`、`'right-bottom'`。 |
+| `offsetX` | `number` | `0` | 水平偏移，单位为 CSS 像素，向右为正。 |
+| `offsetY` | `number` | `0` | 垂直偏移，单位为 CSS 像素，向下为正。 |
+| `iconColor` | `string` | `'#344252'` | 普通图标颜色。 |
+| `activeIconColor` | `string` | `'#1764d5'` | 当前工具的图标颜色。 |
+| [`keyboard`](#keyboard) | `boolean` | `true` | 是否启用 Draw 快捷键。 |
+| `autoSelect` | `boolean` | `true` | 绘制完成并回到 `edit` 或 `select` 时，选中新图形。 |
+| `maxCount` | `number` | 不限 | 绘制可创建的图形数量上限。已有要素计入，但不限制导入。设为 `1` 可限制为单图形。 |
+| [`modeOptions`](#modeoptions) | `DrawModes` | 各工具的默认设置 | 分别配置 `point`、`line`、`polygon`、`rectangle`、`circle`。 |
+| [`constraints`](#constraints) | `DrawConstraintOptions` | 无限制 | 长度、面积、半径、边界与相交限制。 |
+| [`measure`](#measure) | `DrawMeasureOptions` | 关闭 | 线长和面积标注。 |
+| [`history`](#history) | `number` | `100` | 可保留的历史快照数；`0` 关闭撤销和重做。 |
+| [`snapping`](#snapping) | `false \| DrawSnappingOptions` | 关闭 | 顶点、边、中点和角度吸附。 |
+| [`hints`](#hints) | `false \| DrawHintOptions` | 内置提示 | 绘制提示文案；`false` 隐藏。 |
+| [`styles`](#styles) | `DrawStyleOptions` | 内置样式 | 图形、手柄、标签和吸附参考线的样式。 |
 
-通过工具栏或 `draw.setMode()` 切换模式。用 `select` 回到编辑状态，用 `static` 只展示数据。
+用 [`draw.update()`](#update) 更新配置。更新为**浅合并**：传入的子对象会整体替换，例如更新 `snapping` 时，需要一并传入要保留的吸附设置。
 
-| 模式 | 用途 |
+### `mode`
+
+`mode` 决定当前用户操作是选择、绘制，还是仅查看。运行时通过 [`draw.setMode()`](#setmode) 切换工具。
+
+| 值 | 行为 |
 | --- | --- |
-| `select` | 选择、移动和编辑已有图形，默认模式 |
-| `point` | 单击添加点，默认连续绘制 |
-| `line` | 添加折线节点，双击、点击首节点或按 Enter 完成 |
-| `polygon` | 添加多边形节点，双击、点击首节点或按 Enter 完成 |
-| `rectangle` | 通过两个角点创建矩形 |
-| `circle` | 通过圆心和半径创建圆 |
-| `static` | 只展示数据，不允许选择或编辑 |
+| `'edit'` | 选择、移动、编辑和删除图形，允许清空、撤销和重做。默认模式。 |
+| `'select'` | 只选择图形，支持多选和框选；不会显示编辑手柄或允许修改已有图形。 |
+| `'point'` | 点击放置一个点，默认可连续放置。 |
+| `'line'` | 添加节点绘制折线。 |
+| `'polygon'` | 添加顶点绘制多边形。 |
+| `'rectangle'` | 用两个对角点定义矩形。 |
+| `'circle'` | 用圆心和圆周上一点定义圆。 |
+| `'static'` | 只展示图形，不显示工具栏、不接管地图输入。仍可用数据 API。 |
 
-### 鼠标与键盘
+`edit` 和 `select` 之间切换时保留选中项。完成非连续绘制后，回到最近使用的 `edit` 或 `select`；如果未使用过这两个工具，回到 `edit`。从 `select` 进入绘制时，删除、清空、撤销和重做仍不可通过内置按钮或快捷键使用。数据和历史 API 不受模式限制。
 
-| 操作 | 方式 |
+```javascript
+draw.update({ mode: 'static' });
+```
+
+### 工具栏
+
+默认按钮依次为 `edit`、`select`、`point`、`line`、`polygon`、`rectangle`、`circle`、`undo`、`redo`、`delete`、`clear`。用顶层 `buttons` 自定义按钮和顺序。自定义按钮复用 [Control 按钮格式](/documentation/components/configuration/#control) `{ id, label, icon, onClick }`，其回调可以调用 Draw 公开 API。
+
+```javascript
+draw.update({
+  buttons: ['edit', 'polygon', 'undo'],
+  position: 'top-right',
+  offsetX: -12,
+  offsetY: 12,
+});
+```
+
+### `keyboard`
+
+`keyboard` 只控制 Draw 的快捷键，不禁用鼠标、触屏、Shift 框选或底图快捷键。使用快捷键前，先让地图获得焦点。
+
+| 操作 | 鼠标或键盘 |
 | --- | --- |
-| 添加点或节点 | 单击地图 |
-| 预览图形 | 移动鼠标 |
-| 完成线或面 | 双击、点击首节点或按 Enter |
-| 取消当前绘制 | Escape 或 `abortDrawing()` |
-| 删除最后一个临时节点 | `removeLastPoint()` |
-| 选择图形 | 在 `select` 模式单击图形 |
-| 多选或取消单个选中 | Shift + 单击图形 |
-| 框选并追加选中 | Shift + 在空白处拖拽 |
-| 批量移动 | 拖拽任意已选中图形 |
-| 移动图形或节点 | 选中后拖拽；节点编辑只作用于主选中项 |
-| 插入节点 | 拖拽边的中点 |
-| 删除节点 | 右键节点，保留最小有效节点数 |
-| 删除选中图形 | Delete、Backspace、工具栏或 `deleteSelected()` |
-| 撤销/重做 | Ctrl/Cmd + Z、Ctrl/Cmd + Shift + Z |
+| 添加点或节点 | 单击地图；移动鼠标预览草稿。 |
+| 完成线或面 | 节点足够后，双击、点击首节点或按 Enter。 |
+| 取消绘制或清除选中 | Escape；有草稿时先取消草稿。 |
+| 选择图形 | 在 `edit` 或 `select` 模式下单击图形；单击空白处清除选中。 |
+| 切换单个选中项 | Shift + 单击图形。 |
+| 框选并追加选中 | Shift + 从空白处拖出选框。 |
+| 移动图形或顶点 | 拖动选中图形或主选中项的顶点。 |
+| 插入或删除顶点 | 拖动边的中点插入；右键顶点删除。 |
+| 删除选中图形 | Delete 或 Backspace。 |
+| 撤销、重做 | Ctrl/Cmd + Z、Ctrl/Cmd + Shift + Z。 |
 
-快捷键在地图容器获得焦点后生效。点击地图或绘制工具即可聚焦；`keyboard: false` 可关闭全部快捷键。
+```javascript
+draw.update({ keyboard: false });
+```
+
+### `modeOptions`
+
+`modeOptions` 是一个对象，以绘制工具名为键，值是该工具的配置对象。只写需要自定义的工具，其余沿用默认配置。`edit`、`select` 和 `static` 不是绘制工具，不放进 `modeOptions`。
+
+```javascript
+draw.update({
+  modeOptions: {
+    point: { continueDrawing: false },
+    line: {
+      interaction: 'drag',
+      dragSample: { distance: 16, interval: 50 },
+    },
+    polygon: { minPoints: 4, maxPoints: 12 },
+    rectangle: { interaction: 'click-or-drag' },
+    circle: { steps: 48 },
+  },
+});
+```
+
+| 字段 | 类型 | 适用工具 | 默认值与说明 |
+| --- | --- | --- | --- |
+| `continueDrawing` | `boolean` | 所有绘制工具 | 点为 `true`，其他为 `false`。完成后是否保留当前工具；达到 `maxCount` 时退出。 |
+| `interaction` | `DrawGesture` | 线、面、矩形、圆 | 默认 `'click'`；可选 `'drag'`（拖绘）或 `'click-or-drag'`（两者皆可）。 |
+| `minPoints` | `number` | 线、面 | 最少节点数，线默认 `2`，面默认 `3`。 |
+| `maxPoints` | `number` | 线、面 | 最多节点数，默认不限。达到上限时尝试完成。 |
+| `dragSample.distance` | `number` | 拖绘线、面 | 采样点的最小间距，默认 `12` CSS 像素。 |
+| `dragSample.interval` | `number` | 拖绘线、面 | 采样的最小时间间隔，默认 `40` 毫秒。 |
+| `steps` | `number` | 圆 | `64`；输出多边形的边数，最少 3。 |
+| `validate` | `(feature: Feature, context: DrawValidationContext) => DrawValidationResult` | 所有绘制工具 | 默认无。`(feature, { mode, phase })` 返回布尔值或 `{ valid, reason }`。 |
+
+`phase` 为 `provisional`（添加临时节点）、`finish`（完成绘制）或 `commit`（提交编辑）。矩形和圆各使用两个位置，不配置节点数。要临时覆盖工具设置，使用 `setMode(mode, options)`。
+
+### `constraints`
+
+绘制和编辑时校验几何；`data`、`add()` 和 `set()` 导入的要素不经过这些交互约束。
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `allowSelfIntersection` | `boolean` | `true` | 是否允许线或面自相交。 |
+| `minLength` | `number` | 不限 | 线的最小总长，单位为米。 |
+| `maxLength` | `number` | 不限 | 线的最大总长，单位为米。 |
+| `minArea` | `number` | 不限 | 面的最小总面积，单位为平方米，扣除孔洞。 |
+| `maxArea` | `number` | 不限 | 面的最大总面积，单位为平方米，扣除孔洞。 |
+| `minRadius` | `number` | 不限 | 圆的最小半径，单位为米。 |
+| `maxRadius` | `number` | 不限 | 圆的最大半径，单位为米。 |
+| `containWithin` | `Extract<Geometry, { type: 'Polygon' \| 'MultiPolygon' }>` | 无 | `Polygon` 或 `MultiPolygon` 几何。可以接触边界，但不能越界或进入孔洞。 |
+| `preventIntersectionWith` | `FeatureCollection` | 无 | 不得与此 `FeatureCollection` 内的要素相交，包括接触和包含。 |
+
+```javascript
+draw.update({ constraints: { allowSelfIntersection: false, minArea: 1000 } });
+```
+
+### `measure`
+
+传入对象（包括 `{}`）开启对应标注，传 `false` 或省略则关闭。
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `distance` | `false \| DrawDistanceOptions` | 关闭 | 线长标注。 |
+| `area` | `false \| DrawAreaOptions` | 关闭 | 多边形、矩形和圆的面积标注。 |
+
+```javascript
+draw.update({
+  measure: {
+    distance: { showSegment: false, showTotal: true },
+    area: { showWhen: ['selected'] },
+  },
+});
+```
+
+`update()` 替换整个 `measure`。只关闭线长并继续显示面积时，传入 `measure: { distance: false, area: {} }`。
+
+#### `measure.distance`
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `showSegment` | `boolean` | `true` | 显示各段长度。 |
+| `showTotal` | `boolean` | `false` | 显示总长。 |
+| `showWhen` | `readonly DrawMeasureState[]` | `['unselected', 'selected', 'draft']` | 显示线长的状态。 |
+| `format` | `(meters: number) => string` | 公制格式 | 自定义线长文本。 |
+
+#### `measure.area`
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `showWhen` | `readonly DrawMeasureState[]` | `['unselected', 'selected', 'draft']` | 显示面积的状态。 |
+| `format` | `(squareMeters: number) => string` | 公制格式 | 自定义面积文本。 |
+
+### `history`
+
+保留的历史快照数，默认 `100`。设为 `0` 会清空记录并关闭撤销和重做。
+
+```javascript
+draw.update({ history: 30 });
+```
+
+### `snapping`
+
+`snapping: {}` 开启顶点和边吸附，`snapping: false` 关闭。吸附距离与选择图形的命中容差独立。
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `toCoordinate` | `boolean` | `true` | 吸附顶点。 |
+| `toLine` | `boolean` | `true` | 吸附边。 |
+| `toMidpoint` | `boolean` | `false` | 吸附边中点，不依赖 `toLine`。 |
+| `coordinateTolerance` | `number` | `12` | 顶点和中点吸附距离，单位为 CSS 像素。 |
+| `lineTolerance` | `number` | `10` | 边吸附距离，单位为 CSS 像素。 |
+| `toDegree` | `{ degree: number; backTracking?: boolean }` | 关闭 | 传对象开启角度吸附。 |
+| `toDegree.degree` | `number` | 开启时必填 | 屏幕角度步长，单位为度。 |
+| `toDegree.backTracking` | `boolean` | `false` | 是否允许反向吸附。 |
+| `showGuides` | `boolean` | `false` | 显示吸附点和参考线。 |
+| `data` | `FeatureCollection \| ((position: Position) => FeatureCollection)` | Draw 当前要素 | 外部目标集合或返回集合的函数。 |
+| `filter` | `(feature: Feature) => boolean` | 不做额外过滤 | 返回 `true` 则保留候选要素。 |
+| `toCustom` | `(position: Position) => Position \| null` | 无 | 自定义结果优先；返回 `null` 回退到内置吸附。 |
+
+```javascript
+draw.update({ snapping: { toLine: false, toMidpoint: true, showGuides: true } });
+```
+
+### `hints`
+
+`hints: false` 隐藏所有提示。传对象可替换默认文案。
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `draw` | `string` | `Click to start.` | 开始绘制前。 |
+| `drawContinue` | `string` | `Click to add a vertex.` | 继续添加节点时。 |
+| `drawFinish` | `string` | `Double-click or Enter to finish. Esc to cancel.` | 草稿可完成时。 |
+| `edit` | `string` | 无 | 选中可编辑图形时。 |
+
+```javascript
+draw.update({ hints: { draw: '单击开始', drawFinish: '双击完成' } });
+```
+
+### `styles`
+
+`Color` 字段用于点填充、线颜色和面描边。图形的 `Fill` 字段只用于面填充。尺寸以 CSS 像素计。
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `normalColor` | `ColorValue` | `'#1677ff'` | 未选中图形的颜色。 |
+| `normalFill` | `ColorValue` | `'#1677ff44'` | 未选中面的填充颜色。 |
+| `activeColor` | `ColorValue` | `'#d97706'` | 选中图形的颜色。 |
+| `activeFill` | `ColorValue` | `'#f59e0b55'` | 选中面的填充颜色。 |
+| `hoverColor` | `ColorValue` | `normalColor` | 悬停图形的颜色。 |
+| `hoverFill` | `ColorValue` | `normalFill` | 悬停面的填充颜色。 |
+| `draftColor` | `ColorValue` | `activeColor` | 草稿图形的颜色。 |
+| `draftFill` | `ColorValue` | `activeFill` | 草稿面的填充颜色。 |
+| `lineWidth` | `number` | `2` | 线与面的描边宽度。 |
+| `pointRadius` | `number` | `5` | 点半径。 |
+| `vertexColor` | `ColorValue` | `'#f59e0b'` | 编辑手柄的填充颜色。 |
+| `handleStrokeColor` | `ColorValue` | `'#d97706'` | 编辑手柄的描边颜色。 |
+| `handleRadius` | `number` | `5` | 编辑手柄的半径。 |
+| `midpointColor` | `ColorValue` | `'#ffffff'` | 边中点手柄的颜色。 |
+| `midpointRadius` | `number` | `4` | 边中点手柄的半径。 |
+| `measurementColor` | `ColorValue` | `'#1f2937'` | 测量文字的颜色。 |
+| `measurementHaloColor` | `ColorValue` | `'#ffffff'` | 测量文字的光晕颜色。 |
+| `measurementFontSize` | `number` | `12` | 测量文字的字号。 |
+| `snapColor` | `ColorValue` | `'#06b6d4'` | 吸附点和参考线。 |
+
+```javascript
+draw.update({ styles: { activeColor: '#dc2626', activeFill: '#dc262633', lineWidth: 3 } });
+```
+
+## API
+
+`draw.id`、`draw.type`、`draw.options` 是只读属性。用 `getMode()` 读取当前工具；`options.mode` 是配置值，不随工具栏切换自动变化。以下示例用 `'lake'`、`'park'` 指代已存在的要素 ID。
+
+| 方法 | 用途 |
+| --- | --- |
+| [`update()`](#update)、[`destroy()`](#destroy) | 更新配置或销毁组件。 |
+| [`setMode()`](#setmode)、[`getMode()`](#getmode)、[`getModeState()`](#getmodestate) | 切换工具、读取当前工具或草稿状态。 |
+| [`appendCoordinates()`](#appendcoordinates)、[`removeLastPoint()`](#removelastpoint)、[`finishDrawing()`](#finishdrawing)、[`abortDrawing()`](#abortdrawing) | 操作当前绘制草稿。 |
+| [`add()`](#add)、[`get()`](#get)、[`getAll()`](#getall)、[`set()`](#set) | 增加、读取、导出或替换数据。 |
+| [`delete()`](#delete)、[`deleteSelected()`](#deleteselected)、[`deleteAll()`](#deleteall)、[`setFeatureProperty()`](#setfeatureproperty) | 删除图形或更新业务属性。 |
+| [`selectFeature()`](#selectfeature)、[`selectFeatures()`](#selectfeatures)、[`clearSelection()`](#clearselection) | 更新选中集合。 |
+| [`getPrimary()`](#getprimary)、[`getSelectedIds()`](#getselectedids)、[`getSelectedFeatures()`](#getselectedfeatures) | 读取选中项。 |
+| [`canUndo()`](#canundo)、[`canRedo()`](#canredo)、[`undo()`](#undo)、[`redo()`](#redo) | 查询或操作历史。 |
+| [`on()`](#on)、[`off()`](#off)、[`setHint()`](#sethint) | 订阅事件或覆盖提示。 |
+
+### `update()`
+
+同步浅合并配置，不可更改 `id` 或 `type`。
+
+```javascript
+draw.update({ visible: false });
+```
+
+### `destroy()`
+
+释放 Draw 资源。通过 `map.addComponent()` 创建时，推荐用 `map.removeComponent(draw.id)`，同时从地图注销组件。
+
+```javascript
+draw.destroy();
+```
+
+### `setMode()`
+
+设置当前工具，取消未完成的绘制。可选的第二个参数覆盖该次绘制会话的 `modeOptions` 设置。
+
+```javascript
+draw.setMode('polygon', { maxPoints: 6 });
+```
+
+### `getMode()`
+
+返回当前工具，例如 `'select'` 或 `'polygon'`。
+
+```javascript
+const mode = draw.getMode();
+```
+
+### `getModeState()`
+
+有未提交草稿时返回 `'drawing'`，否则返回 `'ready'`。
+
+```javascript
+const drawing = draw.getModeState() === 'drawing';
+```
+
+### `appendCoordinates()`
+
+向当前绘制工具追加 `[经度, 纬度]` 坐标。点立即提交；其他工具可用 `finishDrawing()` 提交。
+
+```javascript
+draw.setMode('line');
+draw.appendCoordinates([[120.14, 30.25], [120.16, 30.26]]);
+```
+
+### `removeLastPoint()`
+
+移除草稿的最后一个节点，不修改已提交的图形。
+
+```javascript
+draw.removeLastPoint();
+```
+
+### `finishDrawing()`
+
+校验并提交当前草稿，返回新要素。无草稿或校验失败时返回 `undefined`。
+
+```javascript
+const feature = draw.finishDrawing();
+```
+
+### `abortDrawing()`
+
+放弃当前草稿，保留已提交的数据。
+
+```javascript
+draw.abortDrawing();
+```
+
+### `add()`
+
+添加 GeoJSON `Feature` 或 `FeatureCollection`，返回新增要素的 ID 数组。
+
+```javascript
+const [id] = draw.add({
+  type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [120.14, 30.25] },
+});
+```
+
+### `get()`
+
+按 ID 读取要素副本；找不到时返回 `undefined`。
+
+```javascript
+const feature = draw.get('lake');
+```
+
+### `getAll()`
+
+返回当前已提交数据的 `FeatureCollection` 副本。仅当本次传入 `bbox: true` 时，为导出的各要素计算包围盒。
+
+```javascript
+const data = draw.getAll({ bbox: true });
+```
+
+### `set()`
+
+用传入的 `FeatureCollection` 替换全部数据。
+
+```javascript
+draw.set({ type: 'FeatureCollection', features: [] });
+```
+
+### `delete()`
+
+按一个 ID 或 ID 数组删除要素。
+
+```javascript
+draw.delete('lake');
+```
+
+### `deleteSelected()`
+
+删除所有选中的要素。
+
+```javascript
+draw.deleteSelected();
+```
+
+### `deleteAll()`
+
+清空已提交的要素和选中项。
+
+```javascript
+draw.deleteAll();
+```
+
+### `setFeatureProperty()`
+
+更新一个要素的业务属性，不替换其他属性。
+
+```javascript
+draw.setFeatureProperty('lake', 'name', '西湖');
+```
+
+### `selectFeature()`
+
+将选中集合替换为指定要素，不切换工具。在 `static` 模式下无效。
+
+```javascript
+draw.selectFeature('lake');
+```
+
+### `selectFeatures()`
+
+替换选中集合，最后一个有效 ID 为主选中项。在 `static` 模式下无效。
+
+```javascript
+draw.selectFeatures(['lake', 'park']);
+```
+
+### `clearSelection()`
+
+取消所有选中项，不删除要素。
+
+```javascript
+draw.clearSelection();
+```
+
+### `getPrimary()`
+
+返回主选中要素；没有选中项时返回 `undefined`。
+
+```javascript
+const primary = draw.getPrimary();
+```
+
+### `getSelectedIds()`
+
+返回所有选中要素的 ID。
+
+```javascript
+const ids = draw.getSelectedIds();
+```
+
+### `getSelectedFeatures()`
+
+返回所有选中要素的副本。
+
+```javascript
+const selected = draw.getSelectedFeatures();
+```
+
+### `canUndo()`
+
+返回当前是否可以撤销。
+
+```javascript
+const canUndo = draw.canUndo();
+```
+
+### `canRedo()`
+
+返回当前是否可以重做。
+
+```javascript
+const canRedo = draw.canRedo();
+```
+
+### `undo()`
+
+恢复上一份历史快照；成功返回 `true`。
+
+```javascript
+draw.undo();
+```
+
+### `redo()`
+
+恢复上一次撤销的改动；成功返回 `true`。
+
+```javascript
+draw.redo();
+```
+
+### `on()`
+
+监听 Draw 事件。需要保存数据或同步业务状态时，优先监听 `change`。
+
+```javascript
+draw.on('change', ({ action, data }) => console.log(action, data));
+```
+
+#### 事件
+
+| 类别 | 事件 | 何时使用 |
+| --- | --- | --- |
+| 数据 | `change` | 已提交数据发生变化；读取 `data` 或按 `action` 区分操作。 |
+| 数据 | `create`、`update`、`delete`、`clear` | 监听绘制完成、交互编辑、删除或清空。`delete` 和 `clear` 的 `features` 包含被移除的要素。 |
+| 绘制 | `drawstart`、`drawend`、`drawabort` | 监听草稿开始、正常提交或取消。`drawend` 提供新要素。 |
+| 选中 | `select`、`deselect`、`selectionchange` | 监听单个要素的选中或取消，或读取完整选中集合。 |
+| 编辑 | `dragstart`、`dragging`、`dragend`、`vertexadd`、`vertexremove` | 监听拖动或顶点增删。 |
+| 吸附 | `snap`、`unsnap` | 读取吸附或脱离时的 `position`。 |
+| 模式 | `modechange` | 工具切换时读取 `mode`。 |
+| 生命周期 | `ready`、`destroy` | Draw 准备就绪或销毁。 |
+| 错误 | `error` | 读取错误；几何校验失败时还可读取校验 `phase`。 |
+
+回调总是包含 `mode`（事件触发时的模式）和 `data`（已提交的 `FeatureCollection`）。按事件提供的字段还有 `action`、`feature`、`features`、`vertex`、`position`、`error`、`phase`。`selectionchange` 的 `feature` 是主选中项，`features` 是全部选中项。
+
+完成绘制时依次触发 `drawend`、`create` 和 `change`。无论通过工具栏、快捷键还是直接调用 API，删除时先触发 `delete` 再触发 `change`；清空时先触发 `clear` 再触发 `change`。若选中集合变化，会先触发 `selectionchange`。`add()`、`set()` 导入数据不触发 `create`。
+
+- `change.action`：`create`、`add`、`set`、`delete`、`clear`、`propertychange`、`undo`、`redo`、`move`、`changeCoordinates`、`addVertex`、`removeVertex`。
+- `update.action`：`move`、`changeCoordinates`。
+
+### `off()`
+
+移除监听器，传入注册时的同一个函数引用。
+
+```javascript
+const log = ({ data }) => console.log(data);
+draw.on('change', log);
+draw.off('change', log);
+```
+
+### `setHint()`
+
+用字符串或 DOM 元素覆盖当前提示文案，不开启被 `hints: false` 关闭的提示。
+
+```javascript
+draw.setHint('单击添加顶点');
+```
+
+## 常用场景
 
 ### 编辑与多选
 
-矩形支持角点调整，圆支持圆心和半径调整。通过 `edit` 可分别关闭整体拖拽、节点拖拽、中点插点和节点删除。交互示例见[多种图形的编辑](/examples/draw-editing/)。
+在 `edit` 和 `select` 中，Shift + 单击增减选中项；在空白处 Shift + 拖动将框内图形加到选中集合。在 `edit` 中拖动选中图形可移动整组；只有主选中项显示顶点手柄。若应用只允许选择而不允许编辑，将初始模式设为 `select`，且不要在工具栏中提供 `edit` 按钮。
 
-多选后，`getSelected()` 仍返回主选中项，`getSelectedIds()` 和 `getSelectedFeatures()` 返回全部选中项。也可用 `selectFeatures(ids)` 替换选中集，最后一个有效 ID 会成为主选中项。
+```javascript
+draw.setMode('edit');
+draw.selectFeatures(['lake', 'park']); // park 是主选中项
+```
 
-批量移动只记录一次历史；任一图形校验失败，整批移动都会回滚。Delete 和 `deleteSelected()` 删除全部选中项。设置 `boxSelect: false` 可关闭框选。
+### 触屏
 
-### 触屏交互
+单指轻触添加节点或选中图形，拖动手柄编辑。线和面节点足够后，可轻触首节点或再次轻触末节点完成。无需额外配置。
 
-触屏默认开启，支持单指点击、双击完成、图形和节点拖拽。`touchBuffer` 默认 25 CSS 像素；第二指不会接管当前绘制或编辑。
+### 编程绘制
 
-运行时设置 `touchEnabled: false` 可禁用触屏交互。组件销毁时会恢复地图原有的 `touch-action`。
+隐藏内置工具栏后，仍可从自己的按钮调用绘制 API。与 `add()` 导入不同，`finishDrawing()` 会运行绘制校验。
 
-### 编程式绘制
-
-应用自己提供控制界面时，可用 `controls: false` 隐藏默认工具栏。追加点坐标时会立即提交；线和面可调用 `finishDrawing()` 完成。
-
-```typescript
-await map.updateComponent('editor', { controls: false });
+```javascript
+draw.update({ buttons: [] });
 draw.setMode('line');
 draw.appendCoordinates([[120.14, 30.25], [120.16, 30.26]]);
 const feature = draw.finishDrawing();
 ```
 
-## GeoJSON 数据
+### 导入与导出 GeoJSON
 
-通过 `data` 传入 `FeatureCollection` 导入已有图形。下面替换当前数据，并在导出时包含包围盒。
+支持 `Point`、`MultiPoint`、`LineString`、`MultiLineString`、`Polygon` 和 `MultiPolygon`。矩形和圆导出为 `Polygon`，由 `properties.drawType` 区分；圆保留 `properties.center` 和 `properties.radius`（米）。草稿、参考线和选中状态不导出。
 
-```typescript
-await map.updateComponent('editor', {
-  data: {
-    type: 'FeatureCollection',
-    features: [{
-      type: 'Feature', id: 'lake', properties: { name: '西湖' },
-      geometry: { type: 'Point', coordinates: [120.148, 30.249] },
-    }],
-  },
-  bbox: true,
-});
-
-draw.selectFeature('lake');
-draw.setFeatureProperty('lake', 'name', '保护区');
-const saved = draw.getAll();
-```
-
-支持 `Point`、`MultiPoint`、`LineString`、`MultiLineString`、`Polygon` 和 `MultiPolygon`。多部件图形可以按部件或环编辑，并保留原几何类型。矩形和圆以 `Polygon` 导出，由 `properties.drawType` 区分；圆额外保留 `properties.center` 和 `properties.radius`（米）。导出不包含临时节点、参考线或选中状态。
-
-## 配置
-
-下面各例独立配置快速开始中的 `editor`。`map.updateComponent()` 浅合并配置；更新 `snapping` 或 `styles` 这类嵌套配置时，需要传入所有想保留的值。
-
-### DrawConfig
-
-| 字段 | 类型与默认值 | 说明 |
-| --- | --- | --- |
-| `id`、`type` | `string`、`'draw'` | 必填组件标识与类型 |
-| `data` | `FeatureCollection` | 初始数据，见 [GeoJSON 数据](#geojson-数据) |
-| `mode` | `DrawMode`，默认 `'select'` | 初始模式 |
-| `controls` | `DrawControlItem[] \| false` | 按钮及顺序；`false` 隐藏工具栏 |
-| `visible` | `boolean`，默认 `true` | 同时控制工具栏与绘制图层 |
-| `position`、`offsetX`、`offsetY` | 同 [Control](/documentation/components/configuration/#control) | 工具栏位置与 CSS 像素偏移，默认为 `'top-left'`、`0`、`0` |
-| `editable` | `boolean`，默认 `true` | 设为 `false` 时只允许选择，不允许编辑 |
-| `autoActive` | `boolean`，默认 `true` | 完成后自动选中新图形 |
-| `multiple` | `boolean`，默认 `true` | `false` 时，已有一个图形后不可继续绘制；不限制数据 API 导入 |
-| `maxCount` | `number` | 可通过绘制创建的最大图形数量；不限制数据 API 导入 |
-| `pointerTolerance` | `number`，默认 `10` | 鼠标节点和图形命中容差，CSS 像素 |
-| `touchEnabled` | `boolean`，默认 `true` | 是否响应触屏绘制与编辑，可运行时更新 |
-| `touchBuffer` | `number`，默认 `25` | 触屏命中容差，CSS 像素 |
-| `boxSelect` | `boolean`，默认 `true` | 是否允许 Shift + 空白拖拽框选 |
-| `modeOptions` | `Partial<Record<DrawGeometryMode, DrawModeOptions>>` | 各绘制模式的长期配置 |
-| `edit` | `DrawEditOptions` | 整体拖拽、节点拖拽、中点与删除开关 |
-| `distance`、`area` | `DrawDistanceOptions`、`DrawAreaOptions` | 测量显示与格式化 |
-| `constraints` | `DrawConstraintOptions` | 自相交、长度、面积、半径、包含与禁止相交约束 |
-| `snapping` | `false \| DrawSnappingOptions` | 吸附，默认关闭 |
-| `history` | `false \| DrawHistoryOptions` | 历史记录，默认开启，最多 100 条 |
-| `keyboard` | `boolean`，默认 `true` | 快捷键开关 |
-| `helper` | `boolean \| DrawHelperOptions` | 绘制提示，默认开启 |
-| `styles` | `DrawStyleOptions` | 图形、节点、参考线与测量样式 |
-| `iconColor`、`activeIconColor` | `string` | SVG 图标普通色与激活色 |
-| `bbox` | `boolean`，默认 `false` | 导出时写入要素包围盒 |
-
-### 工具栏与输入
-
-默认工具栏依次包含 `select`、`point`、`line`、`polygon`、`rectangle`、`circle`、`undo`、`redo`、`delete`、`clear`。自定义按钮沿用 [Control 按钮格式](/documentation/components/configuration/#control)。
-
-```typescript
-await map.updateComponent('editor', {
-  controls: ['select', 'polygon', 'undo', 'delete', {
-    id: 'export', label: '输出 GeoJSON', icon: 'JSON',
-    onClick: () => console.log(draw.getAll()),
+```javascript
+draw.set({
+  type: 'FeatureCollection',
+  features: [{
+    type: 'Feature', id: 'lake', properties: { name: '西湖' },
+    geometry: { type: 'Point', coordinates: [120.148, 30.249] },
   }],
-  visible: true, position: 'top-right', offsetX: -12, offsetY: 12,
-  mode: 'polygon', autoActive: true, multiple: true, maxCount: 5,
-  keyboard: true, pointerTolerance: 10, touchEnabled: true, touchBuffer: 25,
 });
-```
-
-### DrawModeOptions
-
-通过 `modeOptions` 设置长期配置，或在 `setMode(mode, options)` 中设置本次模式的临时配置。同名字段以 `setMode` 的临时配置为准。
-
-| 字段 | 类型与默认值 | 说明 |
-| --- | --- | --- |
-| `minPoints`、`maxPoints` | `number` | 最少和最多节点数；点、线、面、矩形/圆的默认最少节点数分别为 1、2、3、2 |
-| `continueDrawing` | `boolean` | 完成后是否保持当前绘制模式；点默认 `true`，其余默认 `false` |
-| `interaction` | `DrawInteraction`，默认 `'click-move'` | 可选 `'click-move'`、`'click-drag'`、`'click-move-or-drag'` |
-| `steps` | `number`，默认 `64` | 圆的边数，最小为 3 |
-| `dragSample` | `{ distance?: number; interval?: number }` | 拖拽采样距离与间隔，默认分别为 12 CSS 像素、40 毫秒 |
-| `validate` | `(feature, { mode, phase }) => DrawValidationResult` | 自定义几何校验 |
-
-`DrawValidationResult` 为 `boolean | { valid: boolean; reason?: string }`。无效编辑不提交，并触发 `error`。
-
-`validate` 的第二个参数为 `DrawValidationContext`：
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| `mode` | `DrawGeometryMode` | 当前绘制模式 |
-| `phase` | `DrawValidationPhase` | 校验阶段：`'provisional' \| 'commit' \| 'finish'` |
-
-`provisional` 在拖拽预览和绘制节点实时校验中触发，`commit` 在节点插点、删点或移动提交时触发，`finish` 在完成绘制时触发。
-
-```typescript
-await map.updateComponent('editor', {
-  modeOptions: {
-    line: { interaction: 'click-move-or-drag', dragSample: { distance: 16, interval: 50 } },
-    polygon: { minPoints: 3, maxPoints: 20, continueDrawing: false },
-    circle: { interaction: 'click-drag', steps: 48 },
-  },
-});
-
-draw.setMode('polygon', {
-  maxPoints: 8,
-  validate(feature, { phase }) {
-    return phase === 'finish' && feature.geometry.type === 'Polygon' && feature.geometry.coordinates[0].length < 5
-      ? { valid: false, reason: '请至少绘制四个节点' }
-      : true;
-  },
-});
-```
-
-### DrawEditOptions
-
-以下开关默认均为 `true`，`editable: false` 会禁用整组编辑能力。
-
-| 字段 | 说明 |
-| --- | --- |
-| `draggable` | 是否允许整体拖拽图形 |
-| `coordinates.draggable` | 是否允许拖拽节点 |
-| `coordinates.midpoints` | 是否显示中点并允许拖拽插点 |
-| `coordinates.deletable` | 是否允许右键删除节点 |
-
-```typescript
-await map.updateComponent('editor', {
-  editable: true,
-  boxSelect: false,
-  edit: { draggable: false, coordinates: { draggable: true, midpoints: true, deletable: false } },
-});
-```
-
-### 测量选项
-
-`DrawDistanceOptions` 用于线和 MultiLineString，`DrawAreaOptions` 用于面和 MultiPolygon。测量功能默认关闭，需设置 `enabled: true`。
-
-| 字段 | 适用配置 | 类型与默认值 | 说明 |
-| --- | --- | --- | --- |
-| `enabled` | `distance`、`area` | `boolean`，默认 `false` | 是否显示测量结果 |
-| `showSegment` | `distance` | `boolean`，默认 `true` | 是否显示分段长度 |
-| `showTotal` | `distance` | `boolean`，默认 `false` | 是否显示总长度 |
-| `showWhen` | `distance`、`area` | `DrawVisibility[]`，默认 `['normal', 'active']` | 在普通或选中状态显示 |
-| `format` | `distance` | `(meters: number) => string` | 自定义长度格式 |
-| `format` | `area` | `(squareMeters: number) => string` | 自定义面积格式 |
-
-```typescript
-await map.updateComponent('editor', {
-  distance: {
-    enabled: true, showSegment: true, showTotal: true, showWhen: ['normal', 'active'],
-    format: (meters) => `${Math.round(meters)} 米`,
-  },
-  area: {
-    enabled: true, showWhen: ['active'],
-    format: (squareMeters) => `${(squareMeters / 10_000).toFixed(2)} 公顷`,
-  },
-});
-```
-
-### DrawConstraintOptions
-
-| 字段 | 类型与默认值 | 说明 |
-| --- | --- | --- |
-| `allowSelfIntersection` | `boolean`，默认 `true` | 设为 `false` 时禁止线/面自相交 |
-| `minLength`、`maxLength` | `number` | 线或 MultiLineString 的总长度限制，单位米 |
-| `minArea`、`maxArea` | `number` | 面或 MultiPolygon 的总面积限制，单位平方米，外环减孔 |
-| `minRadius`、`maxRadius` | `number` | 圆半径限制，单位米 |
-| `containWithin` | `Feature` | 要求坐标和线段位于指定 Polygon/MultiPolygon 内，且不进入孔 |
-| `preventIntersectionWith` | `FeatureCollection \| Feature[]` | 禁止与指定图形相交，包含边界接触和完全包含 |
-
-内置约束先于自定义 `validate` 执行，并应用于创建预览、绘制节点、编辑提交和最终完成阶段；失败时触发包含原因的 `error`，无效几何不会提交。`containWithin` 允许接触边界，但不允许越界或进入孔。批量移动中任一图形校验失败，整批移动都会回滚。
-
-```typescript
-await map.updateComponent('editor', {
-  constraints: {
-    allowSelfIntersection: false,
-    minLength: 100, maxLength: 5_000,
-    minArea: 1_000, maxArea: 1_000_000,
-    minRadius: 50, maxRadius: 500,
-    containWithin: {
-      type: 'Feature', properties: {},
-      geometry: { type: 'Polygon', coordinates: [[
-        [120.128, 30.236], [120.168, 30.236], [120.168, 30.264],
-        [120.128, 30.264], [120.128, 30.236],
-      ]] },
-    },
-    preventIntersectionWith: [{
-      type: 'Feature', properties: {},
-      geometry: { type: 'LineString', coordinates: [[120.14, 30.247], [120.15, 30.247]] },
-    }],
-  },
-});
-```
-
-### DrawSnappingOptions
-
-| 字段 | 类型与默认值 | 说明 |
-| --- | --- | --- |
-| `toCoordinate` | `boolean`，默认 `true` | 吸附节点 |
-| `toLine` | `boolean`，默认 `true` | 吸附边 |
-| `toMidpoint` | `boolean`，默认 `false` | 吸附边中点，可独立开启 |
-| `toDegree` | `{ degree: number; backTracking?: boolean }` | 按角度间隔吸附新增节点；`backTracking` 默认 `false` |
-| `toCustom` | `(position) => Position \| null` | 自定义吸附，返回 `null` 时继续内置吸附 |
-| `showGuides` | `boolean`，默认 `false` | 显示吸附参考点和参考线 |
-| `coordinateTolerance`、`lineTolerance` | `number` | 节点/边容差，默认分别为 `12`、`10` CSS 像素 |
-| `filter` | `(feature: Feature) => boolean` | 过滤可参与吸附的图形 |
-| `data` | `'draw' \| FeatureCollection \| Feature[] \| function` | 吸附数据，默认 `'draw'`；函数接收当前位置并返回数据 |
-
-先执行自定义吸附。节点优先于边，中点可独立开启；没有其他吸附命中时才尝试角度吸附。`styles.snapColor` 控制参考样式，`snap` 和 `unsnap` 通知状态变化。
-
-```typescript
-await map.updateComponent('editor', {
-  snapping: {
-    data: 'draw',
-    toCoordinate: true, toLine: true, toMidpoint: true,
-    toDegree: { degree: 45, backTracking: false },
-    toCustom: ([x, y]) => Math.hypot(x - 120.148, y - 30.249) < 0.0001 ? [120.148, 30.249] : null,
-    showGuides: true, coordinateTolerance: 12, lineTolerance: 10,
-    filter: (feature) => feature.properties?.snapIgnore !== true,
-  },
-});
-```
-
-### DrawHistoryOptions
-
-通过 `history.maxSize` 调整默认的 100 条历史记录。设为 `history: false` 可关闭记录及撤销、重做。
-
-```typescript
-await map.updateComponent('editor', { history: { maxSize: 30 } });
-if (draw.canUndo()) draw.undo();
-if (draw.canRedo()) draw.redo();
-```
-
-### DrawHelperOptions
-
-`helper: false` 关闭提示；传入对象可替换默认文案。
-
-| 字段 | 说明 |
-| --- | --- |
-| `draw` | 开始绘制前 |
-| `drawContinue` | 继续添加节点时 |
-| `drawFinish` | 可以完成绘制时 |
-| `edit` | 选中可编辑图形时 |
-
-```typescript
-await map.updateComponent('editor', {
-  helper: {
-    draw: '单击开始', drawContinue: '继续添加节点',
-    drawFinish: '双击或按 Enter 完成', edit: '拖动节点以编辑',
-  },
-});
-
-draw.setHelper('请绘制研究区域的边界');
-```
-
-### DrawStyleOptions
-
-颜色使用 `ColorValue`，即十六进制字符串或 0 到 1 的 RGBA 元组。未设置回退色时，预览使用选中色，悬停使用普通色。
-
-| 字段 | 默认值 | 说明 |
-| --- | --- | --- |
-| `normalColor` | `'#1677ff'` | 普通图形描边和点颜色 |
-| `activeColor` | `'#d97706'` | 选中图形描边和点颜色 |
-| `hoverColor` | `normalColor` | 悬停图形描边和点颜色 |
-| `draftColor` | `activeColor` | 预览图形描边和点颜色 |
-| `normalFill` | `'#1677ff44'` | 普通面填充 |
-| `activeFill` | `'#f59e0b55'` | 选中面填充 |
-| `hoverFill` | `normalFill` | 悬停面填充 |
-| `draftFill` | `activeFill` | 预览面填充 |
-| `lineWidth` | `2` | 线宽，CSS 像素 |
-| `pointRadius` | `5` | 点半径，CSS 像素 |
-| `vertexColor` | `'#f59e0b'` | 节点颜色 |
-| `midpointColor` | `'#ffffff'` | 中点颜色 |
-| `handleStrokeColor` | `'#d97706'` | 节点和中点描边 |
-| `handleRadius`、`midpointRadius` | `5`、`4` | 节点和中点半径，CSS 像素 |
-| `measurementColor` | `'#1f2937'` | 测量文字颜色 |
-| `measurementHaloColor` | `'#ffffff'` | 测量文字光晕颜色 |
-| `measurementFontSize` | `12` | 测量文字字号 |
-| `snapColor` | `'#06b6d4'` | 吸附参考点和参考线颜色 |
-
-未设置 `iconColor` 和 `activeIconColor` 时，内置 SVG 图标使用工具栏的文字色和激活色。
-
-```typescript
-await map.updateComponent('editor', {
-  iconColor: '#64748b', activeIconColor: '#ea580c',
-  styles: {
-    normalColor: '#1677ff', hoverColor: '#0284c7', activeColor: '#ea580c', draftColor: '#0891b2',
-    normalFill: '#1677ff44', hoverFill: '#0284c744', activeFill: '#ea580c55', draftFill: '#0891b233',
-    lineWidth: 3, pointRadius: 6,
-    vertexColor: '#f59e0b', midpointColor: '#ffffff', handleStrokeColor: '#b45309',
-    handleRadius: 6, midpointRadius: 4,
-    measurementColor: '#111827', measurementHaloColor: '#ffffff', measurementFontSize: 13,
-    snapColor: '#06b6d4',
-  },
-});
-```
-
-## 方法
-
-### 生命周期
-
-Draw 继承 `BaseComponent`，除自身方法外还提供以下公开成员：
-
-| 成员 | 说明 |
-| --- | --- |
-| `draw.id: string` | 只读组件 ID |
-| `draw.type: 'draw'` | 只读组件类型 |
-| `draw.options: Readonly<DrawConfig>` | 当前完整配置 |
-| `draw.update(patch: DrawUpdate): void` | 同步浅合并配置；业务代码通常使用 `map.updateComponent()` |
-| `draw.destroy(): void` | 销毁实例；业务代码通常使用 `map.removeComponent()`，同时从 Map 注销 |
-
-`DrawUpdate` 为 `Partial<Omit<DrawConfig, 'id' | 'type'>>`。`map.updateComponent()` 返回解析为同一实例的 Promise。更新 `data` 会替换全部图形，更新 `mode` 会切换绘制模式。
-
-```typescript
-await map.updateComponent('editor', { visible: false });
-map.removeComponent('editor');
-```
-
-`addComponent()` 会等待绘制图层初始化完成。移除组件会清理图层、工具栏、提示和监听器，并恢复地图焦点状态。
-
-### 模式与当前绘制
-
-| 方法签名 | 说明 |
-| --- | --- |
-| `draw.setMode(mode: DrawMode, options?: DrawModeOptions): void` | 切换模式；临时配置只作用于本次模式，切换前放弃未完成图形 |
-| `draw.getMode(): DrawMode` | 返回当前模式 |
-| `draw.getModeState(): DrawModeState` | 返回 `'ready' \| 'drawing'` |
-| `draw.finishDrawing(): Feature \| undefined` | 完成有效图形；无草稿或校验失败时返回 `undefined` |
-| `draw.abortDrawing(): void` | 放弃未完成图形 |
-| `draw.removeLastPoint(): void` | 删除最后一个临时节点 |
-| `draw.appendCoordinates(coordinates: Position[]): void` | 以程序方式追加节点；点立即提交，其余类型可再调用 `finishDrawing()` |
-
-### 数据
-
-`FeatureId` 为要素的 `id`。Draw 保留已有 ID，为没有 ID 的新要素分配递增的 `draw-N` ID。同一要素集合内的重复 ID 会抛出错误。读取方法返回副本，修改返回值不会直接改变组件数据。
-
-| 方法签名 | 说明 |
-| --- | --- |
-| `draw.add(input: Feature \| FeatureCollection): FeatureId[]` | 添加数据并返回新增要素 ID |
-| `draw.get(id: FeatureId): Feature \| undefined` | 按 ID 返回要素副本 |
-| `draw.getAll(): FeatureCollection` | 返回完整数据副本 |
-| `draw.set(data: FeatureCollection): void` | 覆盖全部数据 |
-| `draw.delete(ids: FeatureId \| readonly FeatureId[]): void` | 删除指定要素 |
-| `draw.deleteAll(): void` | 清空数据 |
-| `draw.deleteSelected(): void` | 删除全部选中要素 |
-| `draw.setFeatureProperty(id: FeatureId, property: string, value: unknown): void` | 更新一个业务属性 |
-
-### 选择
-
-| 方法签名 | 说明 |
-| --- | --- |
-| `draw.selectFeature(id: FeatureId): void` | 替换为单个选中项并进入可编辑状态 |
-| `draw.selectFeatures(ids: readonly FeatureId[]): void` | 替换选中集，最后一个有效 ID 为主选中项 |
-| `draw.deselectFeature(): void` | 取消全部选择 |
-| `draw.getSelected(): Feature \| undefined` | 返回主选中项 |
-| `draw.getSelectedIds(): FeatureId[]` | 返回全部选中 ID |
-| `draw.getSelectedFeatures(): Feature[]` | 返回全部选中项 |
-
-节点编辑只作用于主选中项，整体拖拽和删除作用于全部选中项。
-
-### 历史
-
-| 方法签名 | 说明 |
-| --- | --- |
-| `draw.canUndo(): boolean` | 是否可撤销 |
-| `draw.canRedo(): boolean` | 是否可重做 |
-| `draw.undo(): boolean` | 撤销并返回是否恢复成功 |
-| `draw.redo(): boolean` | 重做并返回是否恢复成功 |
-
-历史记录覆盖创建、编辑、删除、清空、数据覆盖和属性更新。`history: false` 时，上述方法始终返回 `false`。
-
-### 事件与提示
-
-| 方法签名 | 说明 |
-| --- | --- |
-| `draw.on(event: DrawEventName, handler: DrawEventHandler): void` | 注册事件监听 |
-| `draw.off(event: DrawEventName, handler: DrawEventHandler): void` | 移除监听，需传入同一个函数引用 |
-| `draw.setHelper(content: string \| HTMLElement): void` | 覆盖当前提示内容，持续生效直到再次调用 |
-
-## 事件
-
-| 分类 | 事件 |
-| --- | --- |
-| 生命周期 | `ready`、`destroy`、`modechange` |
-| 绘制 | `drawstart`、`drawend`、`drawabort` |
-| 数据 | `create`、`update`、`delete`、`clear`、`change` |
-| 选择 | `select`、`deselect`、`selectionchange` |
-| 吸附 | `snap`、`unsnap` |
-| 编辑 | `dragstart`、`dragging`、`dragend`、`vertexadd`、`vertexremove` |
-| 错误 | `error` |
-
-所有回调接收 `DrawEventPayload`，包含以下字段：
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| `mode` | `DrawMode` | 事件触发时的模式 |
-| `data` | `FeatureCollection` | 当前公开数据 |
-| `action` | `string` | `change` 或 `update` 的具体动作，取值见下 |
-| `feature` | `Feature` | 相关要素；`selectionchange` 中为主选中项 |
-| `features` | `Feature[]` | 相关要素集合；`selectionchange` 中为全部选中项 |
-| `vertex` | `Position` | 相关节点坐标 |
-| `position` | `Position` | 当前指针或吸附位置 |
-| `error` | `Error` | 错误详情 |
-| `phase` | `DrawValidationPhase` | 校验阶段 |
-
-`action` 的取值：
-
-- `change`：`create`、`add`、`set`、`delete`、`deleteAll`、`propertychange`、`undo`、`redo`、`move`、`changeCoordinates`、`addVertex`、`removeVertex`
-- `update`：`move`（移动提交）、`changeCoordinates`（节点编辑提交）
-
-完成有效图形时依次触发 `drawend` 和 `create`，放弃当前绘制时触发 `drawabort`；`vertexadd`、`vertexremove` 分别在中点插点和删除节点提交后触发。用户交互触发具体事件后还会触发 `change`。调用 `add`、`set`、`delete`、`deleteAll` 等数据 API 默认只触发 `change`，避免重复通知。
-
-```typescript
-import type { DrawEventHandler } from '@antv/l7';
-
-const onChange: DrawEventHandler = ({ action, data }) => console.log(action, data);
-const onError: DrawEventHandler = ({ error, feature, phase }) => console.error(error, feature, phase);
-
-draw.on('change', onChange);
-draw.on('error', onError);
-
-// 不再使用时移除监听。
-draw.off('change', onChange);
-draw.off('error', onError);
+const saved = draw.getAll();
 ```

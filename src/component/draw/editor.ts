@@ -22,6 +22,7 @@ import {
   getDraftCoordinates,
   insertMidpoint,
   isGeometryMode,
+  isSelectionMode,
   moveFeature,
   moveHandle,
   removeVertex,
@@ -51,7 +52,7 @@ interface DrawEditorEffects {
   clearHover(): void;
   clearSnapFeedback(): void;
   updateCursor(): void;
-  updateTouchAction(): void;
+  updateInput(): void;
   updateToolbar(): void;
   render(): void;
 }
@@ -61,6 +62,7 @@ export class DrawEditor {
   private readonly history: DrawHistory;
   private readonly listeners = new globalThis.Map<DrawEventName, Set<DrawEventHandler>>();
   private mode: DrawMode;
+  private selectionMode: 'edit' | 'select';
   private sessionModeOptions: DrawModeOptions = {};
   private selectedId?: FeatureId;
   private readonly selectedIds = new Set<FeatureId>();
@@ -68,10 +70,11 @@ export class DrawEditor {
   private activeEdit?: EditTransaction;
 
   constructor(private readonly readConfig: () => DrawConfig, private readonly effects: DrawEditorEffects) {
-    const { data, history, mode = 'select' } = this.config;
+    const { data, history, mode = 'edit' } = this.config;
     this.store = new DrawStore(data);
-    this.history = new DrawHistory(history === false ? 100 : history?.maxSize);
+    this.history = new DrawHistory(history);
     this.mode = mode;
+    this.selectionMode = mode === 'select' ? 'select' : 'edit';
   }
 
   private get config(): DrawConfig {
@@ -99,10 +102,7 @@ export class DrawEditor {
   }
 
   updateHistoryOptions(previous: DrawConfig['history']): void {
-    const history = this.config.history;
-    if (history === false) return;
-    const previousMaxSize = previous === false ? undefined : previous?.maxSize;
-    if (previousMaxSize !== history?.maxSize) this.history.setMaxSize(history?.maxSize);
+    if (previous !== this.config.history) this.history.setMaxSize(this.config.history);
   }
 
   clearListeners(): void {
@@ -111,6 +111,10 @@ export class DrawEditor {
 
   getMode(): DrawMode {
     return this.mode;
+  }
+
+  get canMutateFromUI(): boolean {
+    return this.selectionMode === 'edit' && this.mode !== 'static';
   }
 
   getModeState(): DrawModeState {
@@ -123,12 +127,13 @@ export class DrawEditor {
     this.effects.cancelGesture();
     this.effects.clearHover();
     this.effects.clearSnapFeedback();
-    if (mode !== 'select') this.deselectFeature();
+    if (isSelectionMode(mode)) this.selectionMode = mode;
+    else this.clearSelection();
     this.mode = mode;
     this.sessionModeOptions = options;
     this.emit('modechange');
     this.effects.updateCursor();
-    this.effects.updateTouchAction();
+    this.effects.updateInput();
     this.effects.updateToolbar();
     this.effects.render();
   }
@@ -137,6 +142,11 @@ export class DrawEditor {
     const draft = this.draft;
     if (!draft || this.effects.isDestroyed()) return undefined;
     const coordinates = getDraftCoordinates(draft);
+    const max = this.maxPoints(draft.mode);
+    if (coordinates.length > max) {
+      this.reportError(new Error(`[l7] Maximum vertices for ${draft.mode}: ${max}`), undefined, 'finish', draft.mode);
+      return undefined;
+    }
     const required = this.minPoints(draft.mode);
     if (coordinates.length < required) {
       this.reportError(new Error(`[l7] Minimum vertices for ${draft.mode}: ${required}`), undefined, 'finish', draft.mode);
@@ -167,14 +177,14 @@ export class DrawEditor {
     this.emit('create', { feature: created });
     this.emitChange('create', created);
 
-    const continueDrawing = options.continueDrawing ?? draft.mode === 'point';
-    if (continueDrawing && this.canCreate()) {
-      this.deselectFeature();
+    if ((options.continueDrawing ?? draft.mode === 'point') && this.canCreate()) {
+      this.clearSelection();
     } else {
-      this.mode = 'select';
+      this.mode = this.selectionMode;
       this.sessionModeOptions = {};
+      this.effects.updateInput();
       this.emit('modechange');
-      if (this.config.autoActive ?? true) this.selectFeature(id);
+      if (this.config.autoSelect ?? true) this.selectFeature(id);
     }
     this.effects.updateCursor();
     this.effects.updateToolbar();
@@ -207,6 +217,7 @@ export class DrawEditor {
         if (this.mode !== 'point') break;
         continue;
       }
+      if ((this.draft?.coordinates.length ?? 0) >= this.maxPoints(this.mode)) break;
       this.startDraft(this.mode, position);
       const options = this.modeOptions(this.mode);
       if (options.maxPoints !== undefined && this.draft!.coordinates.length >= options.maxPoints) {
@@ -229,13 +240,12 @@ export class DrawEditor {
   }
 
   get(id: FeatureId): Feature | undefined {
-    const feature = this.store.get(id);
-    return feature ? this.withBBox(feature) : undefined;
+    return this.store.get(id);
   }
 
-  getAll(): FeatureCollection {
+  getAll(bbox = false): FeatureCollection {
     const data = this.store.getAll();
-    data.features = data.features.map((feature) => this.withBBox(feature));
+    if (bbox) data.features = data.features.map((feature) => ({ ...feature, bbox: geometryBounds(feature) }));
     return data;
   }
 
@@ -251,42 +261,30 @@ export class DrawEditor {
   }
 
   delete(ids: FeatureId | readonly FeatureId[]): void {
-    const targets = new Set(Array.isArray(ids) ? ids : [ids]);
-    if (!this.store.getFeatures().some((feature) => targets.has(feature.id!))) return;
-    this.effects.cancelGesture();
-    const snapshot = this.store.getAll();
-    this.store.delete(ids);
-    this.recordHistory(snapshot);
-    this.reconcileSelection();
-    this.emitChange('delete');
-    this.effects.updateToolbar();
-    this.effects.render();
+    this.commitRemoval(new Set<FeatureId>(Array.isArray(ids) ? ids : [ids]));
   }
 
   deleteAll(): void {
-    this.removeFeatures('all');
+    this.commitRemoval();
   }
 
-  deleteSelected(): void {
-    this.removeFeatures('selected');
-  }
-
-  removeFeatures(scope: 'all' | 'selected', interactive = false): void {
-    const selected = scope === 'selected';
-    if (selected ? !this.selectedIds.size : !this.store.length) return;
+  private commitRemoval(targets?: ReadonlySet<FeatureId>): void {
+    if (!this.store.getFeatures().some(({ id }) => !targets || targets.has(id!))) return;
     this.effects.cancelGesture();
     const snapshot = this.store.getAll();
-    const features = interactive ? (selected ? this.getSelectedFeatures() : snapshot.features) : undefined;
-    if (selected) this.store.delete(this.getSelectedIds());
-    else this.store.deleteAll();
+    let features = snapshot.features;
+    if (targets) {
+      const deleted = new globalThis.Map(this.store.delete([...targets]).map((feature) => [feature.id, feature]));
+      features = Array.from(targets, (id) => deleted.get(id)).filter((feature) => feature !== undefined);
+    } else this.store.deleteAll();
 
     // History and deselection update the toolbar at different event boundaries.
-    const needsToolbarUpdate = this.config.history === false && !this.selectedIds.size;
+    const needsToolbarUpdate = this.config.history === 0 && !this.selectedIds.size;
     this.recordHistory(snapshot);
-    this.deselectFeature();
-    const event = selected ? 'delete' : 'clear';
-    if (interactive) this.emit(event, { features });
-    this.emitChange(interactive || selected ? event : 'deleteAll');
+    this.reconcileSelection();
+    const event = targets ? 'delete' : 'clear';
+    this.emit(event, { features });
+    this.emitChange(event);
     if (needsToolbarUpdate) this.effects.updateToolbar();
     this.effects.render();
   }
@@ -301,27 +299,27 @@ export class DrawEditor {
   }
 
   canUndo(): boolean {
-    return this.config.history !== false && this.history.canUndo;
+    return this.history.canUndo;
   }
 
   canRedo(): boolean {
-    return this.config.history !== false && this.history.canRedo;
+    return this.history.canRedo;
   }
 
   undo(): boolean {
-    if (this.config.history === false) return false;
+    if (this.config.history === 0) return false;
     this.effects.cancelGesture();
     return this.restoreHistory(this.history.undo(this.store.getAll()), 'undo');
   }
 
   redo(): boolean {
-    if (this.config.history === false) return false;
+    if (this.config.history === 0) return false;
     this.effects.cancelGesture();
     return this.restoreHistory(this.history.redo(this.store.getAll()), 'redo');
   }
 
   private restoreHistory(data: FeatureCollection | undefined, action: 'undo' | 'redo'): boolean {
-    if (!data || this.config.history === false) return false;
+    if (!data) return false;
     this.abortDrawing();
     this.effects.cancelGesture();
     this.store.set(data);
@@ -333,7 +331,7 @@ export class DrawEditor {
   }
 
   private recordHistory(snapshot: FeatureCollection = this.store.getAll()): void {
-    if (this.config.history === false) return;
+    if (this.config.history === 0) return;
     this.history.record(snapshot);
     this.effects.updateToolbar();
   }
@@ -348,11 +346,11 @@ export class DrawEditor {
     this.setSelection(ids, ids[ids.length - 1]);
   }
 
-  deselectFeature(): void {
+  clearSelection(): void {
     this.setSelection([]);
   }
 
-  getSelected(): Feature | undefined {
+  getPrimary(): Feature | undefined {
     return this.selectedId !== undefined ? this.get(this.selectedId) : undefined;
   }
 
@@ -386,7 +384,7 @@ export class DrawEditor {
       }
     }
     const selected = this.getSelectedFeatures();
-    this.emit('selectionchange', { feature: this.getSelected(), features: selected });
+    this.emit('selectionchange', { feature: this.getPrimary(), features: selected });
     this.effects.updateToolbar();
     this.effects.render();
   }
@@ -409,12 +407,18 @@ export class DrawEditor {
   }
 
   modeOptions(mode: DrawGeometryMode): DrawModeOptions {
-    return { ...this.config.modeOptions?.[mode], ...this.sessionModeOptions };
+    return { ...this.config.modeOptions?.[mode], ...(mode === this.mode ? this.sessionModeOptions : undefined) };
   }
 
   minPoints(mode: DrawGeometryMode): number {
     const defaults = mode === 'line' ? 2 : mode === 'polygon' ? 3 : mode === 'point' ? 1 : 2;
-    return this.modeOptions(mode).minPoints ?? defaults;
+    return Math.max(defaults, this.modeOptions(mode).minPoints ?? defaults);
+  }
+
+  private maxPoints(mode: DrawGeometryMode): number {
+    if (mode === 'point') return 1;
+    if (mode === 'circle' || mode === 'rectangle') return 2;
+    return this.modeOptions(mode).maxPoints ?? Infinity;
   }
 
   private validateDraftNode(mode: DrawGeometryMode, coordinates: Position[]): boolean {
@@ -428,7 +432,6 @@ export class DrawEditor {
   }
 
   canCreate(): boolean {
-    if (this.config.multiple === false && this.store.length >= 1) return false;
     return this.config.maxCount === undefined || this.store.length < this.config.maxCount;
   }
 
@@ -476,11 +479,6 @@ export class DrawEditor {
     for (const handler of this.listeners.get(event) ?? []) handler(full);
   }
 
-  private withBBox(feature: Feature): Feature {
-    if (!this.config.bbox) return feature;
-    return { ...feature, bbox: geometryBounds(feature) } as Feature;
-  }
-
   placePoint(position: Position): void {
     this.draft = { mode: 'point', coordinates: [[...position]] };
     this.emit('drawstart');
@@ -488,14 +486,11 @@ export class DrawEditor {
   }
 
   addTapVertex(mode: DrawGeometryMode, position: Position): void {
+    const max = this.maxPoints(mode);
+    if ((this.draft?.coordinates.length ?? 0) >= max) return;
     if (!this.validateDraftNode(mode, this.draft ? [...this.draft.coordinates, position] : [position])) return;
     this.startDraft(mode, position);
-    if ((mode === 'rectangle' || mode === 'circle') && this.draft!.coordinates.length === 2) {
-      this.finishDrawing();
-      return;
-    }
-    const maxPoints = this.modeOptions(mode).maxPoints;
-    if (maxPoints !== undefined && this.draft!.coordinates.length >= maxPoints) this.finishDrawing();
+    if (this.draft!.coordinates.length >= max) this.finishDrawing();
   }
 
   startSampledDraft(mode: DrawGeometryMode, start: Position, position: Position): void {
@@ -505,8 +500,9 @@ export class DrawEditor {
 
   previewDraft(position: Position | undefined, append = false): void {
     if (!this.draft) return;
-    if (append && position) this.draft.coordinates.push([...position]);
-    this.draft.pointer = position;
+    const max = this.maxPoints(this.draft.mode);
+    if (append && position && this.draft.coordinates.length < max) this.draft.coordinates.push([...position]);
+    this.draft.pointer = this.draft.coordinates.length < max ? position : undefined;
   }
 
   beginHandleEdit(handle: DrawHandle, position: Position): Pick<DrawEventPayload, 'feature' | 'features'> | undefined {

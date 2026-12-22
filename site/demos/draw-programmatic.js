@@ -35,15 +35,14 @@ const draw = await map.addComponent({
   type: 'draw',
   data,
   styles: { normalColor: '#be185d', normalFill: '#fb71858c', lineWidth: 3, pointRadius: 4 },
-  controls: false,
-  bbox: true,
+  buttons: [],
   maxCount: 5,
   snapping: {
     toCoordinate: true, toLine: true, toMidpoint: true, showGuides: true,
     coordinateTolerance: 14, lineTolerance: 12,
   },
-  constraints: { containWithin: boundary, allowSelfIntersection: false },
-  helper: {
+  constraints: { containWithin: boundary.geometry, allowSelfIntersection: false },
+  hints: {
     draw: 'Click inside the area.',
     drawContinue: 'Click to add a vertex.',
     drawFinish: 'Double-click or Enter to finish. Esc to cancel.',
@@ -65,7 +64,7 @@ map.getContainer().append(panel);
 panel.addEventListener('pointerdown', (event) => event.stopPropagation());
 
 function render() {
-  output.textContent = JSON.stringify(draw.getAll(), null, 2);
+  output.textContent = JSON.stringify(draw.getAll({ bbox: true }), null, 2);
 }
 
 addLine.addEventListener('click', () => {

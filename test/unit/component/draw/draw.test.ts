@@ -100,14 +100,14 @@ describe('Draw', () => {
     expect(container.style.touchAction).toBe('none');
 
     const custom = vi.fn();
-    draw.update({ controls: ['select', { id: 'export', label: 'Export', icon: 'E', onClick: custom }], keyboard: false });
+    draw.update({ buttons: ['select', { id: 'export', label: 'Export', icon: 'E', onClick: custom }], keyboard: false });
     expect(container.tabIndex).toBe(4);
     expect(key('Escape')).toBe(false);
     button('Export').click();
     expect(custom).toHaveBeenCalledWith({ map, event: expect.any(MouseEvent) });
     button('Select').click();
     expect(draw.getMode()).toBe('select');
-    draw.update({ keyboard: true, controls: false, visible: false });
+    draw.update({ keyboard: true, buttons: [] });
     expect(container.tabIndex).toBe(0);
     expect(overlay.querySelector<HTMLElement>('.l7-draw-host')?.hidden).toBe(true);
 
@@ -136,10 +136,10 @@ describe('Draw', () => {
     tap([4, 2]);
     const hint = document.createElement('strong');
     hint.textContent = 'Finish';
-    draw.setHelper(hint);
+    draw.setHint(hint);
     expect(helper.firstChild).toBe(hint);
     expect(key('Enter')).toBe(true);
-    expect(draw.getSelected()?.geometry.coordinates).toEqual([[2, 2], [4, 2]]);
+    expect(draw.getPrimary()?.geometry.coordinates).toEqual([[2, 2], [4, 2]]);
     expect(draw.getModeState()).toBe('ready');
     draw.setMode('line');
     tap([3, 3]);
@@ -151,18 +151,56 @@ describe('Draw', () => {
     expect(events).toEqual(['drawstart', 'drawend', 'create', 'drawstart', 'drawstart', 'drawabort']);
   });
 
+  it('routes built-in and custom removal buttons through the public Draw API', () => {
+    const { draw, button, key } = mount({ data: data(point('a', [1, 2]), point('b', [3, 4])) });
+    const deleteSelected = vi.spyOn(draw, 'deleteSelected');
+    const deleteAll = vi.spyOn(draw, 'deleteAll');
+    const events: unknown[] = [];
+    for (const name of ['delete', 'clear', 'change'] as const) {
+      draw.on(name, ({ action, features }) => events.push([name, action, features?.map(({ id }) => id)]));
+    }
+
+    draw.selectFeature('a');
+    button('Delete').click();
+    expect(deleteSelected).toHaveBeenCalledTimes(1);
+    expect(draw.getAll().features.map(({ id }) => id)).toEqual(['b']);
+    expect(events.splice(0)).toEqual([['delete', undefined, ['a']], ['change', 'delete', undefined]]);
+
+    draw.selectFeature('b');
+    expect(key('Delete')).toBe(true);
+    expect(deleteSelected).toHaveBeenCalledTimes(2);
+    expect(draw.getAll().features).toHaveLength(0);
+    expect(events.splice(0)).toEqual([['delete', undefined, ['b']], ['change', 'delete', undefined]]);
+
+    expect(draw.undo()).toBe(true);
+    events.length = 0;
+    button('Clear').click();
+    expect(deleteAll).toHaveBeenCalledTimes(1);
+    expect(events.splice(0)).toEqual([['clear', undefined, ['b']], ['change', 'clear', undefined]]);
+
+    expect(draw.undo()).toBe(true);
+    events.length = 0;
+    draw.update({ buttons: [{ id: 'custom-clear', label: 'Clear all', icon: 'C', onClick: () => draw.deleteAll() }] });
+    button('Clear all').click();
+    expect(deleteAll).toHaveBeenCalledTimes(2);
+    expect(draw.getAll().features).toHaveLength(0);
+    expect(events).toEqual([['clear', undefined, ['b']], ['change', 'clear', undefined]]);
+  });
+
   it('updates data, bounds, and selection through the public API with undo', () => {
-    const { draw } = mount({ bbox: true });
+    const { draw } = mount();
     const changes: string[] = [];
     draw.on('change', ({ action }) => { changes.push(action!); });
     expect(draw.add(line('route', [[1, 2], [5, 4]]))).toEqual(['route']);
     draw.setFeatureProperty('route', 'name', 'Walk');
-    expect(draw.get('route')).toMatchObject({ bbox: [1, 2, 5, 4], properties: { name: 'Walk' } });
+    expect(draw.get('route')).toMatchObject({ properties: { name: 'Walk' } });
+    expect(draw.getAll({ bbox: true }).features[0]).toMatchObject({ bbox: [1, 2, 5, 4] });
+    expect(draw.getAll().features[0]).not.toHaveProperty('bbox');
     draw.selectFeature('route');
     draw.set(data(point('stop', [2, 3])));
-    expect(draw.getSelected()).toBeUndefined();
+    expect(draw.getPrimary()).toBeUndefined();
     draw.selectFeatures(['stop']);
-    draw.deselectFeature();
+    draw.clearSelection();
     expect(draw.getSelectedIds()).toEqual([]);
     draw.delete(['missing', 'stop']);
     expect(draw.getAll().features).toEqual([]);
@@ -177,7 +215,7 @@ describe('Draw', () => {
     const { draw, rendered } = mount({ data: data({ ...point('stop', [2, 3]), id: 0 }) });
     await draw.initialize();
     draw.selectFeature(0);
-    expect(draw.getSelected()?.id).toBe(0);
+    expect(draw.getPrimary()?.id).toBe(0);
     await expect.poll(() => rendered('handles')).toMatchObject([
       { geometry: { type: 'Point', coordinates: [2, 3] }, properties: { _drawHandle: 'vertex' } },
     ]);
@@ -192,34 +230,110 @@ describe('Draw', () => {
 
   it('can update the editor mid-gesture without leaving an edit or box selection active', async () => {
     const route = line('a', [[2, 2], [4, 2]]);
-    const { draw, emit, key, button, captured, overlay } = mount({ data: data(route), helper: { edit: 'Drag to move.' } });
+    const { draw, emit, key, button, captured, overlay } = mount({ data: data(route), hints: { edit: 'Drag to move.' } });
     await draw.initialize();
     draw.selectFeature('a');
     emit('pointermove', [2, 2]);
     expect(overlay.querySelector('.l7-draw-helper')?.textContent).toBe('Drag to move.');
     emit('pointerdown', [2, 2]);
     emit('pointermove', [2, 4]);
-    draw.update({ editable: false });
+    draw.update({ mode: 'select' });
     expect(captured.size).toBe(0);
     expect(draw.get('a')?.geometry.coordinates).toEqual(route.geometry.coordinates);
 
     emit('pointerdown', [0, 0], { shiftKey: true });
-    draw.update({ boxSelect: false, history: false });
+    draw.update({ history: 0 });
+    expect(key('Escape')).toBe(true);
     expect(captured.size).toBe(0);
+    expect(draw.getSelectedIds()).toEqual(['a']);
     expect(key('Escape')).toBe(true);
     expect(draw.getSelectedIds()).toEqual([]);
     expect(draw.undo()).toBe(false);
     expect(draw.redo()).toBe(false);
     expect(key('z', { ctrlKey: true })).toBe(false);
-    button('Clear').click();
     expect(button('Clear').disabled).toBe(true);
+    expect(draw.get('a')).toBeDefined();
+    button('Edit').click();
+    button('Clear').click();
     expect(draw.getAll().features).toEqual([]);
-    draw.update({ mode: 'static', data: data(route), history: { maxSize: 1 } });
+    draw.update({ mode: 'static', data: data(route), history: 1 });
     draw.selectFeatures(['a']);
     draw.selectFeature('a');
     draw.appendCoordinates([[0, 0]]);
     expect(draw.getMode()).toBe('static');
     expect(draw.getSelectedIds()).toEqual([]);
+  });
+
+  it('returns to select after drawing without enabling editing controls', async () => {
+    const route = line('route', [[2, 2], [4, 2], [6, 2]]);
+    const { draw, tap, drag, emit, key, button, rendered, overlay, container } = mount({
+      data: data(route), mode: 'select', hints: { edit: 'Drag to move.' }, modeOptions: { point: { continueDrawing: false } },
+    });
+    await draw.initialize();
+    draw.add(point('a', [1, 4]));
+    draw.add(point('b', [3, 4]));
+    expect(draw.undo()).toBe(true);
+
+    tap([4, 2]);
+    expect(draw.getSelectedIds()).toEqual(['route']);
+    drag([4, 2], [4, 3]);
+    expect(draw.get('route')?.geometry.coordinates).toEqual(route.geometry.coordinates);
+    expect(container.classList.contains('l7-draw-cursor-grab')).toBe(false);
+    expect(rendered('handles')).toEqual([]);
+    expect(overlay.querySelector<HTMLElement>('.l7-draw-helper')?.hidden).toBe(true);
+    expect(emit('contextmenu', [4, 2])).toBe(false);
+
+    expect(draw.canUndo()).toBe(true);
+    expect(draw.canRedo()).toBe(true);
+    for (const label of ['Delete', 'Clear', 'Undo', 'Redo']) {
+      expect(button(label).disabled).toBe(true);
+      button(label).dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    }
+    expect(key('Delete')).toBe(false);
+    expect(key('Backspace')).toBe(false);
+    expect(key('z', { ctrlKey: true })).toBe(false);
+    expect(key('z', { metaKey: true, shiftKey: true })).toBe(false);
+    expect(draw.getAll().features.map((feature) => feature.id)).toEqual(['route', 'a']);
+
+    button('Point').click();
+    expect(button('Undo').disabled).toBe(true);
+    expect(key('z', { ctrlKey: true })).toBe(false);
+    tap([5, 4]);
+    expect(draw.getAll().features).toHaveLength(3);
+    expect(draw.getMode()).toBe('select');
+    expect(button('Delete').disabled).toBe(true);
+    draw.delete('route');
+    expect(draw.get('route')).toBeUndefined();
+    expect(draw.undo()).toBe(true);
+    expect(draw.get('route')).toBeDefined();
+    expect(draw.redo()).toBe(true);
+
+    const selected = draw.getSelectedIds();
+    button('Edit').click();
+    expect(draw.getSelectedIds()).toEqual(selected);
+    expect(button('Undo').disabled).toBe(false);
+    expect(button('Clear').disabled).toBe(false);
+    expect(button('Edit').getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('supports box selection and drag drawing from select mode', () => {
+    const { draw, emit, captured } = mount({
+      data: data(point('a', [2, 2])), mode: 'select', modeOptions: { rectangle: { interaction: 'drag' } },
+    });
+    emit('pointerdown', [0, 0], { shiftKey: true });
+    expect(captured.has(1)).toBe(true);
+    emit('pointermove', [3, 3]);
+    emit('pointerup', [3, 3]);
+    expect(draw.getSelectedIds()).toEqual(['a']);
+
+    draw.setMode('rectangle');
+    emit('pointerdown', [4, 4]);
+    emit('pointermove', [5, 5]);
+    expect(captured.has(1)).toBe(true);
+    emit('pointerup', [5, 5]);
+    expect(draw.getMode()).toBe('select');
+    expect(draw.getPrimary()?.properties?.drawType).toBe('rectangle');
+    expect(captured.size).toBe(0);
   });
 
   it('reports invalid drafts and respects limits when adding coordinates', () => {
@@ -233,11 +347,11 @@ describe('Draw', () => {
     expect(draw.getModeState()).toBe('drawing');
     draw.setMode('line', { maxPoints: 2 });
     draw.appendCoordinates([[1, 1], [3, 2], [5, 3]]);
-    expect(draw.getSelected()?.geometry.coordinates).toEqual([[1, 1], [3, 2]]);
+    expect(draw.getPrimary()?.geometry.coordinates).toEqual([[1, 1], [3, 2]]);
 
     draw.setMode('point');
     draw.appendCoordinates([[2, 4], [3, 5]]);
-    expect(draw.getSelected()?.geometry.coordinates).toEqual([2, 4]);
+    expect(draw.getPrimary()?.geometry.coordinates).toEqual([2, 4]);
     draw.setMode('polygon');
     draw.appendCoordinates([[1, 1], [3, 1], [3, 3]]);
     expect(draw.finishDrawing()).toBeUndefined();
@@ -256,7 +370,7 @@ describe('Draw', () => {
     tap([1, 9]);
     emit('pointermove', [1, 1]);
     tap([1, 1]);
-    expect(draw.getSelected()?.geometry.coordinates).toEqual([[[1, 1], [9, 1], [9, 9], [1, 9], [1, 1]]]);
+    expect(draw.getPrimary()?.geometry.coordinates).toEqual([[[1, 1], [9, 1], [9, 9], [1, 9], [1, 1]]]);
 
     const geometry = {
       type: 'Polygon' as const,
@@ -283,13 +397,13 @@ describe('Draw', () => {
     tap([1, 1]);
     expect(draw.getAll().features).toHaveLength(1);
 
-    draw.setMode('rectangle', { interaction: 'click-move-or-drag' });
+    draw.setMode('rectangle', { interaction: 'click-or-drag' });
     tap([2, 2]);
     tap([4, 4]);
-    expect(draw.getSelected()?.properties?.drawType).toBe('rectangle');
+    expect(draw.getPrimary()?.properties?.drawType).toBe('rectangle');
     expect(captured.size).toBe(0);
 
-    draw.setMode('line', { interaction: 'click-drag', dragSample: { interval: 0, distance: 10 } });
+    draw.setMode('line', { interaction: 'drag', dragSample: { interval: 0, distance: 10 } });
     tap([4, 1]);
     expect(draw.getModeState()).toBe('ready');
     emit('pointerdown', [4, 1]);
@@ -298,7 +412,7 @@ describe('Draw', () => {
     emit('pointermove', [5, 1]);
     emit('pointermove', [6, 2]);
     emit('pointerup', [6, 2]);
-    expect(draw.getSelected()?.geometry.coordinates).toEqual([[4, 1], [6, 2]]);
+    expect(draw.getPrimary()?.geometry.coordinates).toEqual([[4, 1], [6, 2]]);
     expect(captured.size).toBe(0);
 
     draw.setMode('point');
@@ -306,9 +420,9 @@ describe('Draw', () => {
     expect(errors.mock.lastCall?.[0].error.message).toBe('[l7] Drawing limit reached');
     draw.off('error', errors);
     draw.deleteAll();
-    draw.setMode('circle', { interaction: 'click-move-or-drag', steps: 6 });
+    draw.setMode('circle', { interaction: 'click-or-drag', steps: 6 });
     drag([3, 3], [4, 3]);
-    expect(draw.getSelected()?.geometry.coordinates[0]).toHaveLength(7);
+    expect(draw.getPrimary()?.geometry.coordinates[0]).toHaveLength(7);
   });
 
   it('edits vertices as individual transactions and rolls back cancelled edits', () => {
@@ -340,12 +454,12 @@ describe('Draw', () => {
     expect(draw.get('route')?.geometry.coordinates).toEqual(feature.geometry.coordinates);
     expect(captured.size).toBe(0);
 
-    draw.update({ edit: { coordinates: { midpoints: false, draggable: false, deletable: false } } });
-    expect(emit('contextmenu', [1, 2])).toBe(false);
+    expect(emit('contextmenu', [3, 2])).toBe(true);
+    expect(draw.get('route')?.geometry.coordinates).toEqual([[1, 2], [5, 2]]);
   });
 
   it('keeps a circle preview while dragging and cancels both the preview and draft with Esc', async () => {
-    const { draw, emit, key, rendered } = mount({ modeOptions: { circle: { interaction: 'click-drag', steps: 6 } } });
+    const { draw, emit, key, rendered } = mount({ modeOptions: { circle: { interaction: 'drag', steps: 6 } } });
     await draw.initialize();
     draw.setMode('circle');
     emit('pointerdown', [3, 3]);
@@ -360,7 +474,6 @@ describe('Draw', () => {
   it('box-selects, moves, deletes, and restores a group atomically', async () => {
     const { draw, drag, tap, emit, key, rendered, button, container } = mount({
       data: data(point('a', [2, 2]), line('b', [[3, 4], [5, 4]]), point('c', [8, 8])),
-      edit: { coordinates: { midpoints: false } },
     });
     await draw.initialize();
     emit('pointerdown', [0, 0], { shiftKey: true });
@@ -394,8 +507,8 @@ describe('Draw', () => {
     expect(draw.getAll().features).toEqual([]);
   });
 
-  it('does not let a second touch take over or continue after touch is disabled', () => {
-    const { draw, tap, emit, container, captured } = mount({ mode: 'line' });
+  it('keeps touch drawing and editing independent of keyboard shortcuts', () => {
+    const { draw, tap, emit, key, container, captured } = mount({ mode: 'line', keyboard: false });
     const touch = { pointerType: 'touch' };
     emit('pointerdown', [2, 2], touch);
     for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) {
@@ -404,17 +517,17 @@ describe('Draw', () => {
     emit('pointerup', [2, 2], touch);
     tap([4, 2], touch);
     tap([4, 2], touch);
-    expect(draw.getSelected()?.geometry.coordinates).toEqual([[2, 2], [4, 2]]);
+    expect(draw.getPrimary()?.geometry.coordinates).toEqual([[2, 2], [4, 2]]);
     tap([6, 6], touch);
-    expect(draw.getSelected()).toBeUndefined();
+    expect(draw.getPrimary()).toBeUndefined();
 
     emit('pointerdown', [3, 2], touch);
     expect(captured.has(1)).toBe(true);
     emit('pointermove', [3, 3], touch);
-    draw.update({ touchEnabled: false });
+    expect(key('Escape')).toBe(false);
+    emit('pointercancel', [3, 3], touch);
     expect(captured.size).toBe(0);
     expect(container.style.touchAction).toBe('pan-y');
-    tap([3, 3], touch);
     expect(draw.getAll().features[0].geometry.coordinates).toEqual([[2, 2], [4, 2]]);
   });
 

@@ -3,11 +3,12 @@ import { POSITION } from '../utils';
 import type { DrawConfig, DrawControlButton, DrawControlItem, DrawGeometryMode, DrawMode } from './types';
 import { createDrawIcon, drawStyles, isGeometryMode } from './utils';
 
-const DEFAULT_CONTROLS: readonly DrawControlButton[] = [
-  'select', 'point', 'line', 'polygon', 'rectangle', 'circle', 'undo', 'redo', 'delete', 'clear',
+const DEFAULT_BUTTONS: readonly DrawControlButton[] = [
+  'edit', 'select', 'point', 'line', 'polygon', 'rectangle', 'circle', 'undo', 'redo', 'delete', 'clear',
 ];
 
 const CONTROL_LABELS: Record<DrawControlButton, string> = {
+  edit: 'Edit',
   select: 'Select',
   point: 'Point',
   line: 'Line',
@@ -20,13 +21,14 @@ const CONTROL_LABELS: Record<DrawControlButton, string> = {
   clear: 'Clear',
 };
 
-const MODE_BUTTONS = new Set<DrawControlButton>(['select', 'point', 'line', 'polygon', 'rectangle', 'circle']);
+const MODE_BUTTONS = new Set<DrawControlButton>(['edit', 'select', 'point', 'line', 'polygon', 'rectangle', 'circle']);
 
 export interface DrawControlState {
   readonly mode: DrawMode;
   readonly hasSelection: boolean;
   readonly hasFeatures: boolean;
   readonly draftCount: number;
+  readonly canMutate: boolean;
   readonly canUndo: boolean;
   readonly canRedo: boolean;
 }
@@ -64,7 +66,7 @@ export class DrawControls {
     return this.readConfig();
   }
 
-  setHelper(content: string | HTMLElement, pixel?: Position): void {
+  setHint(content: string | HTMLElement, pixel?: Position): void {
     this.helperOverride = content;
     this.updateHelper(pixel);
   }
@@ -79,9 +81,9 @@ export class DrawControls {
 
   updateHelper(pixel?: Position): void {
     const state = this.readState();
-    const options = typeof this.config.helper === 'object' ? this.config.helper : {};
-    const editing = state.mode === 'select' && state.hasSelection && options.edit;
-    if (this.config.helper === false || this.config.visible === false || !pixel
+    const options = this.config.hints || {};
+    const editing = state.mode === 'edit' && state.hasSelection && options.edit;
+    if (this.config.hints === false || this.config.visible === false || !pixel
       || (!isGeometryMode(state.mode) && !editing)) {
       this.helperElement.hidden = true;
       return;
@@ -117,10 +119,10 @@ export class DrawControls {
     const { mode } = this.readState();
     this.buttonEvents?.abort();
     this.buttonEvents = new AbortController();
-    const controls = this.config.controls === false ? [] : (this.config.controls ?? DEFAULT_CONTROLS);
+    const { buttons = DEFAULT_BUTTONS } = this.config;
     const group = document.createElement('div');
     group.className = 'l7-control-group';
-    for (const control of controls) {
+    for (const control of buttons) {
       const builtIn = typeof control === 'string';
       const id = builtIn ? control : control.id;
       const label = builtIn ? CONTROL_LABELS[control] : control.label;
@@ -132,7 +134,9 @@ export class DrawControls {
       button.setAttribute('aria-label', label);
       button.append(builtIn ? createDrawIcon(control) : control.icon);
       if (builtIn && MODE_BUTTONS.has(control)) button.setAttribute('aria-pressed', String(control === mode));
-      button.addEventListener('click', (event) => this.onButton(control, event), { signal: this.buttonEvents.signal });
+      button.addEventListener('click', (event) => {
+        if (!button.disabled) this.onButton(control, event);
+      }, { signal: this.buttonEvents.signal });
       group.append(button);
     }
     this.toolbar.replaceChildren(group);
@@ -141,27 +145,26 @@ export class DrawControls {
 
   updateToolbar(): void {
     const state = this.readState();
+    const { buttons, visible, activeIconColor, iconColor } = this.config;
+    this.host.hidden = visible === false || buttons?.length === 0 || state.mode === 'static';
     for (const button of this.toolbar.querySelectorAll<HTMLButtonElement>('button')) {
       const action = button.dataset.action as DrawControlButton;
       const active = MODE_BUTTONS.has(action) && action === state.mode;
       if (MODE_BUTTONS.has(action)) button.setAttribute('aria-pressed', String(active));
-      button.style.color = active
-        ? (this.config.activeIconColor ?? '')
-        : (this.config.iconColor ?? '');
-      if (action === 'undo') button.disabled = !state.canUndo;
-      if (action === 'redo') button.disabled = !state.canRedo;
-      if (action === 'delete') button.disabled = !state.hasSelection;
-      if (action === 'clear') button.disabled = !state.hasFeatures;
+      button.style.color = (active ? activeIconColor : iconColor) ?? '';
+      if (action === 'undo') button.disabled = !state.canMutate || !state.canUndo;
+      if (action === 'redo') button.disabled = !state.canMutate || !state.canRedo;
+      if (action === 'delete') button.disabled = !state.canMutate || !state.hasSelection;
+      if (action === 'clear') button.disabled = !state.canMutate || !state.hasFeatures;
     }
   }
 
   place(): void {
-    const { position = 'top-left', offsetX = 0, offsetY = 0, visible = true } = this.config;
+    const { position = 'top-left', offsetX = 0, offsetY = 0 } = this.config;
     const [x, y] = POSITION[position];
     this.host.dataset.direction = position.startsWith('left') || position.startsWith('right') ? 'vertical' : 'horizontal';
     this.host.style.left = `${x}%`;
     this.host.style.top = `${y}%`;
     this.host.style.transform = `translate(${-x}%, ${-y}%) translate(${offsetX}px, ${offsetY}px)`;
-    this.host.hidden = !visible || this.config.controls === false;
   }
 }

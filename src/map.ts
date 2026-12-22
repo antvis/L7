@@ -265,10 +265,10 @@ export class Map {
 
   async updateComponent(id: string, patch: ControlUpdate | DrawUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise<Component> {
     await this.readyPromise;
-    const component = this.getComponent(id);
+    const component = this.components.get(id);
     assert(component, `Component not found: ${id}`);
     component.update(patch);
-    return component;
+    return component as Component;
   }
 
   removeComponent(id: string): boolean {

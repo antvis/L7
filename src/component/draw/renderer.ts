@@ -1,7 +1,7 @@
 import type { ColorValue, LayerConfig } from '../../layer';
 import type { Map } from '../../map';
 import type { Feature, FeatureCollection, FeatureId, Position } from '../../source';
-import type { DrawConfig, DrawDraft, DrawMode } from './types';
+import type { DrawConfig, DrawDraft, DrawMeasureState, DrawMode } from './types';
 import {
   collection,
   createCircle,
@@ -254,8 +254,8 @@ export class DrawRenderer {
         });
       }
     }
-    if (selected && state.mode === 'select' && (this.config.editable ?? true)) {
-      for (const handle of getHandles(selected, this.config.edit?.coordinates?.midpoints ?? true)) {
+    if (selected && state.mode === 'edit') {
+      for (const handle of getHandles(selected, true)) {
         handles.push({
           type: 'Feature', id: `${String(handle.featureId)}-${handle.kind}-${handle.coordPath?.join('-') ?? handle.index}`,
           geometry: { type: 'Point', coordinates: handle.coordinates },
@@ -295,13 +295,14 @@ export class DrawRenderer {
   }
 
   private measurementFeatures(state: DrawRenderState, draft?: Feature): FeatureCollection {
+    const { distance: options, area } = this.config.measure ?? {};
     const features: Feature[] = [];
-    const append = (feature: Feature, active: boolean): void => {
-      const options = this.config.distance;
+    if (!options && !area) return collection(features);
+    const append = (feature: Feature, measureState: DrawMeasureState): void => {
       const line = feature.geometry.type === 'LineString' || feature.geometry.type === 'MultiLineString';
       const polygon = feature.geometry.type === 'Polygon' || feature.geometry.type === 'MultiPolygon';
-      if (line && options?.enabled) {
-        if (!(options.showWhen ?? ['normal', 'active']).includes(active ? 'active' : 'normal')) return;
+      if (line && options) {
+        if (options.showWhen && !options.showWhen.includes(measureState)) return;
         const format = options.format ?? formatDistance;
         let total = 0;
         for (const coordinates of geometryPaths(feature)) {
@@ -323,20 +324,22 @@ export class DrawRenderer {
             properties: { text: `Total: ${format(total)}` },
           });
         }
-      } else if (polygon && (this.config.area?.enabled ?? false)) {
-        if (!(this.config.area?.showWhen ?? ['normal', 'active']).includes(active ? 'active' : 'normal')) return;
-        const format = this.config.area?.format ?? formatArea;
-        const area = feature.geometry.type === 'MultiPolygon'
+      } else if (polygon && area) {
+        if (area.showWhen && !area.showWhen.includes(measureState)) return;
+        const format = area.format ?? formatArea;
+        const squareMeters = feature.geometry.type === 'MultiPolygon'
           ? feature.geometry.coordinates.reduce((sum, coordinates) => sum + polygonArea(coordinates), 0)
           : feature.geometry.type === 'Polygon' ? polygonArea(feature.geometry.coordinates) : 0;
         features.push({
           type: 'Feature', geometry: { type: 'Point', coordinates: featureAnchor(feature) },
-          properties: { text: format(area) },
+          properties: { text: format(squareMeters) },
         });
       }
     };
-    for (const feature of state.features) append(feature, feature.id !== undefined && state.selected.has(feature.id));
-    if (draft) append(draft, true);
+    for (const feature of state.features) {
+      append(feature, feature.id !== undefined && state.selected.has(feature.id) ? 'selected' : 'unselected');
+    }
+    if (draft) append(draft, 'draft');
     return collection(features);
   }
 }

@@ -1,8 +1,9 @@
 import type { ColorValue } from '../../layer';
-import type { Feature, FeatureCollection, Position } from '../../source';
+import type { Feature, FeatureCollection, Geometry, Position } from '../../source';
 import type { ControlPosition, CustomControlButton } from '../control';
 
 export type DrawMode =
+  | 'edit'
   | 'select'
   | 'point'
   | 'line'
@@ -11,7 +12,7 @@ export type DrawMode =
   | 'circle'
   | 'static';
 
-export type DrawGeometryMode = Exclude<DrawMode, 'select' | 'static'>;
+export type DrawGeometryMode = Exclude<DrawMode, 'edit' | 'select' | 'static'>;
 export interface DrawDraft {
   readonly mode: DrawGeometryMode;
   readonly coordinates: readonly Position[];
@@ -19,9 +20,9 @@ export interface DrawDraft {
 }
 
 export type DrawModeState = 'ready' | 'drawing';
-export type DrawInteraction = 'click-move' | 'click-drag' | 'click-move-or-drag';
+export type DrawGesture = 'click' | 'drag' | 'click-or-drag';
 export type DrawValidationPhase = 'provisional' | 'commit' | 'finish';
-export type DrawVisibility = 'normal' | 'active';
+export type DrawMeasureState = 'unselected' | 'selected' | 'draft';
 
 export interface DrawValidationContext {
   mode: DrawGeometryMode;
@@ -37,8 +38,8 @@ export interface DrawModeOptions {
   minPoints?: number;
   maxPoints?: number;
   continueDrawing?: boolean;
-  interaction?: DrawInteraction;
-  /** Circle or regular polygon sides. Default: 64; minimum: 3. */
+  interaction?: DrawGesture;
+  /** Circle sides. Default: 64; minimum: 3. */
   steps?: number;
   /** Sampling for drag-drawn lines and polygons. */
   dragSample?: {
@@ -53,6 +54,17 @@ export interface DrawModeOptions {
   ) => DrawValidationResult;
 }
 
+type DrawPathOptions = Omit<DrawModeOptions, 'steps'>;
+type DrawShapeOptions = Pick<DrawModeOptions, 'continueDrawing' | 'interaction' | 'validate'>;
+
+export interface DrawModes {
+  point?: Pick<DrawModeOptions, 'continueDrawing' | 'validate'>;
+  line?: DrawPathOptions;
+  polygon?: DrawPathOptions;
+  rectangle?: DrawShapeOptions;
+  circle?: DrawShapeOptions & Pick<DrawModeOptions, 'steps'>;
+}
+
 export interface DrawConstraintOptions {
   /** Allow lines and polygons to intersect themselves. Default: true. */
   allowSelfIntersection?: boolean;
@@ -63,52 +75,31 @@ export interface DrawConstraintOptions {
   minRadius?: number;
   maxRadius?: number;
   /** Features that drawings must not intersect. */
-  preventIntersectionWith?: FeatureCollection | Feature[];
+  preventIntersectionWith?: FeatureCollection;
   /** Drawing bounds as a Polygon or MultiPolygon, excluding holes. */
-  containWithin?: Feature;
-}
-
-export interface DrawEditOptions {
-  draggable?: boolean;
-  coordinates?: {
-    draggable?: boolean;
-    midpoints?: boolean;
-    deletable?: boolean;
-  };
+  containWithin?: Extract<Geometry, { type: 'Polygon' | 'MultiPolygon' }>;
 }
 
 export interface DrawDistanceOptions {
-  enabled?: boolean;
   showSegment?: boolean;
   showTotal?: boolean;
-  showWhen?: readonly DrawVisibility[];
+  showWhen?: readonly DrawMeasureState[];
   format?: (meters: number) => string;
 }
 
 export interface DrawAreaOptions {
-  enabled?: boolean;
-  showWhen?: readonly DrawVisibility[];
+  showWhen?: readonly DrawMeasureState[];
   format?: (squareMeters: number) => string;
 }
 
-export type DrawControlButton =
-  | 'select'
-  | 'point'
-  | 'line'
-  | 'polygon'
-  | 'rectangle'
-  | 'circle'
-  | 'undo'
-  | 'redo'
-  | 'delete'
-  | 'clear';
+export interface DrawMeasureOptions {
+  distance?: false | DrawDistanceOptions;
+  area?: false | DrawAreaOptions;
+}
+
+export type DrawControlButton = Exclude<DrawMode, 'static'> | 'undo' | 'redo' | 'delete' | 'clear';
 
 export type DrawControlItem = DrawControlButton | CustomControlButton;
-
-export interface DrawHistoryOptions {
-  /** Maximum history snapshots. Default: 100. */
-  maxSize?: number;
-}
 
 export interface DrawSnappingOptions {
   toCoordinate?: boolean;
@@ -120,14 +111,16 @@ export interface DrawSnappingOptions {
   };
   toCustom?: (position: Position) => Position | null;
   showGuides?: boolean;
+  /** Vertex and midpoint snap distance in CSS pixels. Default: 12. */
   coordinateTolerance?: number;
+  /** Edge snap distance in CSS pixels. Default: 10. */
   lineTolerance?: number;
   filter?: (feature: Feature) => boolean;
   /** Optional external or dynamic snap targets. Defaults to drawn features. */
-  data?: 'draw' | FeatureCollection | Feature[] | ((position: Position) => FeatureCollection | Feature[]);
+  data?: FeatureCollection | ((position: Position) => FeatureCollection);
 }
 
-export interface DrawHelperOptions {
+export interface DrawHintOptions {
   draw?: string;
   drawContinue?: string;
   drawFinish?: string;
@@ -146,9 +139,9 @@ export interface DrawStyleOptions {
   lineWidth?: number;
   pointRadius?: number;
   vertexColor?: ColorValue;
-  midpointColor?: ColorValue;
   handleStrokeColor?: ColorValue;
   handleRadius?: number;
+  midpointColor?: ColorValue;
   midpointRadius?: number;
   measurementColor?: ColorValue;
   measurementHaloColor?: ColorValue;
@@ -161,37 +154,25 @@ export interface DrawConfig {
   type: 'draw';
   data?: FeatureCollection;
   mode?: DrawMode;
-  controls?: readonly DrawControlItem[] | false;
   visible?: boolean;
+  buttons?: readonly DrawControlItem[];
   position?: ControlPosition;
   offsetX?: number;
   offsetY?: number;
-  editable?: boolean;
-  autoActive?: boolean;
-  multiple?: boolean;
-  maxCount?: number;
-  pointerTolerance?: number;
-  /** Enable touch drawing and editing. Default: true. */
-  touchEnabled?: boolean;
-  /** Touch hit tolerance in CSS pixels. Default: 25. */
-  touchBuffer?: number;
-  /** Enable box selection by Shift-dragging empty space. Default: true. */
-  boxSelect?: boolean;
-  constraints?: DrawConstraintOptions;
-  modeOptions?: Partial<Record<DrawGeometryMode, DrawModeOptions>>;
-  edit?: DrawEditOptions;
-  distance?: DrawDistanceOptions;
-  area?: DrawAreaOptions;
-  /** Icon color. Defaults to the control text color. */
   iconColor?: string;
-  /** Active mode icon color. Defaults to the active control color. */
   activeIconColor?: string;
-  history?: false | DrawHistoryOptions;
+  /** Enable Draw keyboard shortcuts. Default: true. */
   keyboard?: boolean;
+  autoSelect?: boolean;
+  maxCount?: number;
+  constraints?: DrawConstraintOptions;
+  modeOptions?: DrawModes;
+  measure?: DrawMeasureOptions;
+  /** Maximum history snapshots. Default: 100; zero disables history. */
+  history?: number;
   snapping?: false | DrawSnappingOptions;
-  helper?: boolean | DrawHelperOptions;
+  hints?: false | DrawHintOptions;
   styles?: DrawStyleOptions;
-  bbox?: boolean;
 }
 
 export type DrawUpdate = Partial<Omit<DrawConfig, 'id' | 'type'>>;

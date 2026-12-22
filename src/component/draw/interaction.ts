@@ -9,11 +9,15 @@ import {
   getHandles,
   hitFeature,
   isGeometryMode,
+  isSelectionMode,
   pixelDistance,
   samePosition,
   snapAngleToDegree,
   type DrawHandle,
 } from './utils';
+
+const POINTER_TOLERANCE = 10;
+const TOUCH_TOLERANCE = 25;
 
 interface BoxSelect {
   pointerId: number;
@@ -54,11 +58,11 @@ export class DrawInteraction {
     private readonly isDestroyed: () => boolean,
     private readonly render: () => void,
     private readonly updateHelper: (pixel?: Position) => void,
+    private readonly deleteSelected: () => void,
   ) {
     const container = map.getContainer();
     this.previousTabIndex = container.getAttribute('tabindex');
     this.previousTouchAction = container.style.touchAction;
-    if (this.config.keyboard !== false) container.tabIndex = 0;
   }
 
   private get config(): DrawConfig {
@@ -69,8 +73,12 @@ export class DrawInteraction {
     return this.editor.getMode();
   }
 
+  private get enabled(): boolean {
+    return !this.isDestroyed() && this.config.visible !== false && this.mode !== 'static';
+  }
+
   private get tolerance(): number {
-    return this.pointerType === 'touch' ? (this.config.touchBuffer ?? 25) : (this.config.pointerTolerance ?? 10);
+    return this.pointerType === 'touch' ? TOUCH_TOLERANCE : POINTER_TOLERANCE;
   }
 
   get helperPixel(): Position | undefined {
@@ -81,23 +89,14 @@ export class DrawInteraction {
     return { hoveredId: this.hoveredId, snapGuide: this.snapGuide, box: this.boxSelect };
   }
 
-  updateKeyboard(previous: DrawConfig): void {
-    if (this.config.keyboard === previous.keyboard) return;
-    if (this.config.keyboard === false) this.restoreTabIndex();
-    else this.map.getContainer().tabIndex = 0;
-  }
-
-  updateGestures(previous: DrawConfig): void {
-    if (this.config.touchEnabled === false && previous.touchEnabled !== false && this.activeTouchId !== undefined) {
-      const pointerId = this.activeTouchId;
-      this.cancel();
-      this.release(pointerId);
-      this.activeTouchId = undefined;
-    }
-    if (this.config.boxSelect === false && this.boxSelect) this.cancel();
+  updateInput(): void {
+    if (this.enabled && this.config.keyboard !== false) this.map.getContainer().tabIndex = 0;
+    else this.restoreTabIndex();
+    this.updateTouchAction();
   }
 
   clearDraftGesture(): void {
+    if (this.pointerDraft) this.release(this.pointerDraft.pointerId);
     this.pointerDraft = undefined;
   }
 
@@ -136,7 +135,7 @@ export class DrawInteraction {
   }
 
   private ignored(event: Event): boolean {
-    return this.isDestroyed() || isMapControlTarget(event.target, this.map.getContainer());
+    return !this.enabled || isMapControlTarget(event.target, this.map.getContainer());
   }
 
   private stop(event: Event): void {
@@ -175,14 +174,10 @@ export class DrawInteraction {
     if (!position || !options) return position;
     const custom = options.toCustom?.(position);
     if (custom) return this.applySnapFeedback(custom, position);
-    const source = options.data ?? 'draw';
+    const source = typeof options.data === 'function' ? options.data(position) : options.data;
     const excluded = new Set(excludeIds);
-    const input = source === 'draw'
-      ? this.editor.features
-      : typeof source === 'function' ? source(position) : source;
-    const inputFeatures = 'features' in input ? input.features : input;
-    const features = inputFeatures.filter((feature) => !excluded.has(feature.id!)
-      && (options.filter?.(feature) ?? feature.properties?.snapIgnore !== true));
+    const features = (source?.features ?? this.editor.features).filter((feature) =>
+      !excluded.has(feature.id!) && (options.filter?.(feature) ?? true));
     let snapped = findSnapPosition(position, pixel, {
       features,
       project: this.project,
@@ -229,7 +224,6 @@ export class DrawInteraction {
     if (this.ignored(event) || event.button !== 0) return;
     this.pointerType = event.pointerType || 'mouse';
     if (this.pointerType === 'touch') {
-      if (this.config.touchEnabled === false) return;
       if (this.ignoreSecondaryTouch(event)) return;
       this.activeTouchId = event.pointerId;
       this.activeTouchPixel = this.pixel(event);
@@ -241,8 +235,8 @@ export class DrawInteraction {
     if (!position) return;
     if (isGeometryMode(this.mode)) {
       this.stop(event);
-      const interaction = this.editor.modeOptions(this.mode).interaction ?? 'click-move';
-      if (interaction !== 'click-move') {
+      const gesture = this.editor.modeOptions(this.mode).interaction ?? 'click';
+      if (this.mode !== 'point' && gesture !== 'click') {
         this.pointerDraft = {
           pointerId: event.pointerId, start: this.snappedPosition(position, this.pixel(event))!, startPixel: this.pixel(event),
           dragging: false, lastTime: 0,
@@ -251,9 +245,9 @@ export class DrawInteraction {
       }
       return;
     }
-    if (this.mode !== 'select') return;
+    if (!isSelectionMode(this.mode)) return;
     const pixel = this.pixel(event);
-    const handle = this.hitHandle(pixel);
+    const handle = event.shiftKey ? undefined : this.hitHandle(pixel);
     if (handle) {
       this.stop(event);
       this.suppressClick = true;
@@ -274,10 +268,10 @@ export class DrawInteraction {
         if (!ids.has(id)) return;
       } else if (!this.editor.selection.has(id)) this.editor.selectFeature(id);
       else if (this.editor.primaryId !== id) this.editor.setSelection([...this.editor.selection], id);
-      if ((this.config.editable ?? true) && (this.config.edit?.draggable ?? true)) {
+      if (this.mode === 'edit') {
         this.captureEdit(event.pointerId, this.editor.beginEdit(feature, position));
       }
-    } else if (event.shiftKey && (this.config.boxSelect ?? true)) {
+    } else if (event.shiftKey) {
       this.stop(event);
       this.suppressClick = true;
       this.boxSelect = { pointerId: event.pointerId, startPixel: pixel, currentPixel: pixel };
@@ -288,7 +282,7 @@ export class DrawInteraction {
   };
 
   private readonly onPointerMove = (event: PointerEvent): void => {
-    if (this.ignored(event) || (event.pointerType === 'touch' && this.config.touchEnabled === false)) return;
+    if (this.ignored(event)) return;
     if (this.ignoreSecondaryTouch(event)) return;
     this.pointerPixel = this.pixel(event);
     this.updateHelper(this.pointerPixel);
@@ -322,7 +316,7 @@ export class DrawInteraction {
       }
       return;
     }
-    if (this.mode === 'select') {
+    if (isSelectionMode(this.mode)) {
       const handle = this.hitHandle(this.pixel(event));
       const hovered = handle ? undefined : this.hitFeature(this.pixel(event));
       const hoveredId = hovered?.id;
@@ -330,12 +324,13 @@ export class DrawInteraction {
         this.hoveredId = hoveredId;
         this.render();
       }
-      this.setCursor(handle ? 'move' : hovered ? 'grab' : undefined);
+      const canDrag = hovered && this.mode === 'edit';
+      this.setCursor(handle ? 'move' : canDrag ? 'grab' : undefined);
     }
   };
 
   private readonly onPointerUp = (event: PointerEvent): void => {
-    if (this.ignoreSecondaryTouch(event) || this.hasOtherPointer(event.pointerId)) return;
+    if (!this.enabled || this.ignoreSecondaryTouch(event) || this.hasOtherPointer(event.pointerId)) return;
     this.endTouch(event.pointerId);
     if (this.boxSelect) {
       if (this.boxSelect.pointerId !== event.pointerId) return;
@@ -357,31 +352,30 @@ export class DrawInteraction {
         this.suppressClick = true;
         this.editor.finishDrawing();
       }
-      this.pointerDraft = undefined;
-      this.release(event.pointerId);
+      this.clearDraftGesture();
       return;
     }
-    if (this.pointerType === 'touch' && event.pointerType === 'touch' && this.config.touchEnabled !== false) {
+    if (this.pointerType === 'touch' && event.pointerType === 'touch') {
       const downPixel = this.activeTouchPixel;
       const upPixel = this.pixel(event);
-      if (downPixel && upPixel && pixelDistance(downPixel, upPixel) <= (this.config.touchBuffer ?? 25)) {
+      if (downPixel && pixelDistance(downPixel, upPixel) <= TOUCH_TOLERANCE) {
         if (isGeometryMode(this.mode)
-          && (this.editor.modeOptions(this.mode).interaction ?? 'click-move') === 'click-move') {
+          && (this.editor.modeOptions(this.mode).interaction ?? 'click') === 'click') {
           const position = this.snappedPosition(this.coordinates(event), upPixel);
           if (position) {
             this.suppressClick = true;
             this.handleGeometryTap(event, position, upPixel);
           }
-        } else if (this.mode === 'select' && !this.hitFeature(upPixel)) {
+        } else if (isSelectionMode(this.mode) && !this.hitFeature(upPixel)) {
           this.suppressClick = true;
-          this.editor.deselectFeature();
+          this.editor.clearSelection();
         }
       }
     }
   };
 
   private readonly onPointerCancel = (event: PointerEvent): void => {
-    if (this.ignoreSecondaryTouch(event) || this.hasOtherPointer(event.pointerId)) return;
+    if (!this.enabled || this.ignoreSecondaryTouch(event) || this.hasOtherPointer(event.pointerId)) return;
     this.endTouch(event.pointerId);
     if (this.editPointerId !== undefined || this.boxSelect || this.pointerDraft) {
       this.stop(event);
@@ -391,7 +385,7 @@ export class DrawInteraction {
   };
 
   private readonly onClick = (event: MouseEvent): void => {
-    if (this.ignored(event) || (this.pointerType === 'touch' && this.config.touchEnabled === false)) return;
+    if (this.ignored(event)) return;
     if (this.suppressClick) {
       this.stop(event);
       this.suppressClick = false;
@@ -404,11 +398,11 @@ export class DrawInteraction {
         if (!this.editor.canCreate()) this.editor.reportError(new Error('[l7] Drawing limit reached'));
         return;
       }
-      if ((this.editor.modeOptions(this.mode).interaction ?? 'click-move') === 'click-drag') return;
+      if (this.editor.modeOptions(this.mode).interaction === 'drag') return;
       this.handleGeometryTap(event, position, this.pixel(event));
       return;
     }
-    if (this.mode === 'select' && !this.hitFeature(this.pixel(event))) this.editor.deselectFeature();
+    if (isSelectionMode(this.mode) && !this.hitFeature(this.pixel(event))) this.editor.clearSelection();
   };
 
   // Touch can complete a tap without relying on a compatibility click.
@@ -446,9 +440,10 @@ export class DrawInteraction {
   }
 
   private readonly onKeyDown = (event: KeyboardEvent): void => {
-    if (this.isDestroyed() || this.config.keyboard === false || this.ignored(event)) return;
+    if (this.config.keyboard === false || this.ignored(event)) return;
     const key = event.key.toLowerCase();
-    if ((event.ctrlKey || event.metaKey) && key === 'z') {
+    const canMutate = this.editor.canMutateFromUI;
+    if (canMutate && (event.ctrlKey || event.metaKey) && key === 'z') {
       const restored = event.shiftKey ? this.editor.redo() : this.editor.undo();
       if (restored) this.stop(event);
       return;
@@ -458,20 +453,19 @@ export class DrawInteraction {
         this.cancel();
         if (this.editor.currentDraft) this.editor.abortDrawing();
       } else if (this.editor.currentDraft) this.editor.abortDrawing();
-      else this.editor.deselectFeature();
+      else this.editor.clearSelection();
       this.stop(event);
     } else if (key === 'enter' && this.editor.currentDraft) {
       this.editor.finishDrawing();
       this.stop(event);
-    } else if ((key === 'delete' || key === 'backspace') && this.editor.selection.size) {
-      this.editor.removeFeatures('selected', true);
+    } else if (canMutate && (key === 'delete' || key === 'backspace') && this.editor.selection.size) {
+      this.deleteSelected();
       this.stop(event);
     }
   };
 
   private readonly onDoubleClick = (event: MouseEvent): void => {
-    if (this.ignored(event) || (this.pointerType === 'touch' && this.config.touchEnabled === false)
-      || !isGeometryMode(this.mode)) return;
+    if (this.ignored(event) || !isGeometryMode(this.mode)) return;
     this.stop(event);
     if (this.editor.currentDraft && (this.mode === 'line' || this.mode === 'polygon')) {
       this.editor.finishDrawing();
@@ -484,10 +478,8 @@ export class DrawInteraction {
       this.stop(event);
       return;
     }
-    if (this.mode !== 'select' || !(this.config.editable ?? true)
-      || !(this.config.edit?.coordinates?.deletable ?? true)) return;
-    const handle = this.hitHandle(this.pixel(event));
-    if (!handle || handle.kind !== 'vertex') return;
+    const handle = this.hitHandle(this.pixel(event), 'delete');
+    if (!handle) return;
     this.stop(event);
     this.editor.removeVertexAt(handle);
   };
@@ -511,6 +503,8 @@ export class DrawInteraction {
     if (this.boxSelect) this.release(this.boxSelect.pointerId);
     this.boxSelect = undefined;
     this.clearDraftGesture();
+    if (this.activeTouchId !== undefined) this.endTouch(this.activeTouchId);
+    this.activeTouchPixel = undefined;
     this.clearSnapFeedback();
     this.updateCursor();
   }
@@ -538,9 +532,10 @@ export class DrawInteraction {
   private movePointerDraft(position: Position, time: number): void {
     const pointer = this.pointerDraft!;
     const mode = this.mode as DrawGeometryMode;
+    const path = mode === 'line' || mode === 'polygon';
     const sample = this.editor.modeOptions(mode).dragSample;
     if (!pointer.dragging && pixelDistance(pointer.startPixel, this.project(position) ?? pointer.startPixel) < 3) return;
-    if (pointer.dragging && time - pointer.lastTime < (sample?.interval ?? 40)) return;
+    if (path && pointer.dragging && time - pointer.lastTime < (sample?.interval ?? 40)) return;
     if (!pointer.dragging) {
       pointer.dragging = true;
       this.editor.startSampledDraft(mode, pointer.start, position);
@@ -548,7 +543,7 @@ export class DrawInteraction {
       const previous = this.editor.currentDraft.coordinates[this.editor.currentDraft.coordinates.length - 1];
       const previousPixel = this.project(previous);
       const currentPixel = this.project(position);
-      const append = (mode === 'line' || mode === 'polygon') && !!previousPixel && !!currentPixel
+      const append = path && !!previousPixel && !!currentPixel
         && pixelDistance(previousPixel, currentPixel) >= (sample?.distance ?? 12);
       this.editor.previewDraft(position, append);
     }
@@ -556,43 +551,35 @@ export class DrawInteraction {
     this.render();
   }
 
-  private hitHandle(pixel: Position): DrawHandle | undefined {
-    if (this.editor.primaryId === undefined || !(this.config.editable ?? true)) return undefined;
+  private hitHandle(pixel: Position, action: 'drag' | 'delete' = 'drag'): DrawHandle | undefined {
+    if (this.mode !== 'edit') return undefined;
     const feature = this.editor.primaryFeature;
     if (!feature) return undefined;
     const tolerance = this.tolerance;
-    return getHandles(feature, this.config.edit?.coordinates?.midpoints ?? true)
-      .filter((handle) => {
-        if (handle.kind === 'midpoint') return this.config.edit?.coordinates?.midpoints ?? true;
-        if (handle.kind === 'center' || feature.geometry.type === 'Point' || feature.geometry.type === 'MultiPoint') {
-          return this.config.edit?.draggable ?? true;
-        }
-        return this.config.edit?.coordinates?.draggable ?? true;
-      })
-      .find((handle) => {
-        const projected = this.project(handle.coordinates);
-        return projected && pixelDistance(pixel, projected) <= tolerance;
-      });
+    return getHandles(feature, action === 'drag').find((handle) => {
+      if (action === 'delete' && handle.kind !== 'vertex') return false;
+      const projected = this.project(handle.coordinates);
+      return projected && pixelDistance(pixel, projected) <= tolerance;
+    });
   }
 
   private hitFeature(pixel: Position): Feature | undefined {
     return hitFeature(this.editor.features, pixel, this.tolerance, this.project);
   }
 
-  updateTouchAction(): void {
+  private updateTouchAction(): void {
     const container = this.map.getContainer();
-    container.style.touchAction = this.config.touchEnabled !== false
-      && (isGeometryMode(this.mode) || this.activeTouchId !== undefined)
+    container.style.touchAction = this.enabled && (isGeometryMode(this.mode) || this.activeTouchId !== undefined)
       ? 'none'
       : this.previousTouchAction;
   }
 
   focusContainer(): void {
-    if (this.config.keyboard !== false) this.map.getContainer().focus({ preventScroll: true });
+    if (this.enabled && this.config.keyboard !== false) this.map.getContainer().focus({ preventScroll: true });
   }
 
   updateCursor(): void {
-    this.setCursor(isGeometryMode(this.mode) ? 'crosshair' : undefined);
+    this.setCursor(this.enabled && isGeometryMode(this.mode) ? 'crosshair' : undefined);
   }
 
   private setCursor(cursor?: 'crosshair' | 'move' | 'grab'): void {

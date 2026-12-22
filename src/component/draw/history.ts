@@ -8,8 +8,9 @@ export class DrawHistory {
 
   setMaxSize(maxSize = 100): void {
     this.maxSize = maxSize;
-    const excess = this.past.length - Math.max(1, maxSize);
+    const excess = this.past.length - maxSize;
     if (excess > 0) this.past.splice(0, excess);
+    if (maxSize === 0) this.future.length = 0;
   }
 
   get canUndo(): boolean {
@@ -21,8 +22,9 @@ export class DrawHistory {
   }
 
   record(data: FeatureCollection): void {
+    if (this.maxSize === 0) return;
     this.past.push(structuredClone(data));
-    if (this.past.length > Math.max(1, this.maxSize)) this.past.shift();
+    if (this.past.length > this.maxSize) this.past.shift();
     this.future.length = 0;
   }
 

@@ -20,3 +20,7 @@ export function getDraftCoordinates(draft: DrawDraft): Position[] {
 export function isGeometryMode(mode: DrawMode): mode is DrawGeometryMode {
   return ['point', 'line', 'polygon', 'rectangle', 'circle'].includes(mode);
 }
+
+export function isSelectionMode(mode: DrawMode): mode is 'edit' | 'select' {
+  return mode === 'edit' || mode === 'select';
+}

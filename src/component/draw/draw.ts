@@ -5,7 +5,7 @@ import { DrawControls } from './controls';
 import { DrawEditor } from './editor';
 import { DrawInteraction } from './interaction';
 import { DrawRenderer } from './renderer';
-import type { DrawConfig, DrawControlItem, DrawEventHandler, DrawEventName, DrawMode, DrawModeOptions, DrawModeState } from './types';
+import type { DrawConfig, DrawControlItem, DrawEventHandler, DrawEventName, DrawMode, DrawModes, DrawModeOptions, DrawModeState, DrawUpdate } from './types';
 
 const ACTIVE_DRAW = new WeakMap<Map, Draw>();
 
@@ -30,7 +30,7 @@ export class Draw extends BaseComponent<DrawConfig> {
       clearHover: () => this.interaction.clearHover(),
       clearSnapFeedback: () => this.interaction.clearSnapFeedback(),
       updateCursor: () => this.interaction.updateCursor(),
-      updateTouchAction: () => this.interaction.updateTouchAction(),
+      updateInput: () => this.interaction.updateInput(),
       updateToolbar: () => this.controls.updateToolbar(),
       render: () => this.requestRender(),
     });
@@ -38,7 +38,7 @@ export class Draw extends BaseComponent<DrawConfig> {
     const editor = this.editor;
     this.interaction = new DrawInteraction(
       map, editor, readConfig, () => this.destroyed,
-      () => this.requestRender(), (pixel) => this.controls.updateHelper(pixel),
+      () => this.requestRender(), (pixel) => this.controls.updateHelper(pixel), () => this.deleteSelected(),
     );
     this.renderer = new DrawRenderer(map, readConfig, () => {
       const draft = editor.currentDraft;
@@ -53,11 +53,13 @@ export class Draw extends BaseComponent<DrawConfig> {
       hasSelection: editor.selection.size > 0,
       hasFeatures: editor.features.length > 0,
       draftCount: editor.currentDraft?.coordinates.length ?? 0,
+      canMutate: editor.canMutateFromUI,
       canUndo: editor.canUndo(),
       canRedo: editor.canRedo(),
     }), (mode) => editor.minPoints(mode), (control, event) => this.runControl(control, event));
     this.interaction.attachEvents();
     this.interaction.updateCursor();
+    this.interaction.updateInput();
   }
 
   async initialize(): Promise<void> {
@@ -76,6 +78,8 @@ export class Draw extends BaseComponent<DrawConfig> {
     return this.editor.getModeState();
   }
 
+  setMode(mode: DrawMode): void;
+  setMode<M extends keyof DrawModes>(mode: M, options: NonNullable<DrawModes[M]>): void;
   setMode(mode: DrawMode, options: DrawModeOptions = {}): void {
     this.editor.setMode(mode, options);
   }
@@ -104,8 +108,8 @@ export class Draw extends BaseComponent<DrawConfig> {
     return this.editor.get(id);
   }
 
-  getAll(): FeatureCollection {
-    return this.editor.getAll();
+  getAll({ bbox = false }: { bbox?: boolean } = {}): FeatureCollection {
+    return this.editor.getAll(bbox);
   }
 
   set(data: FeatureCollection): void {
@@ -121,7 +125,7 @@ export class Draw extends BaseComponent<DrawConfig> {
   }
 
   deleteSelected(): void {
-    this.editor.deleteSelected();
+    this.delete(this.getSelectedIds());
   }
 
   setFeatureProperty(id: FeatureId, property: string, value: unknown): void {
@@ -152,12 +156,12 @@ export class Draw extends BaseComponent<DrawConfig> {
     this.editor.selectFeatures(ids);
   }
 
-  deselectFeature(): void {
-    this.editor.deselectFeature();
+  clearSelection(): void {
+    this.editor.clearSelection();
   }
 
-  getSelected(): Feature | undefined {
-    return this.editor.getSelected();
+  getPrimary(): Feature | undefined {
+    return this.editor.getPrimary();
   }
 
   getSelectedIds(): FeatureId[] {
@@ -176,8 +180,8 @@ export class Draw extends BaseComponent<DrawConfig> {
     this.editor.off(event, handler);
   }
 
-  setHelper(content: string | HTMLElement): void {
-    this.controls.setHelper(content, this.interaction.helperPixel);
+  setHint(content: string | HTMLElement): void {
+    this.controls.setHint(content, this.interaction.helperPixel);
   }
 
   destroy(): void {
@@ -195,19 +199,25 @@ export class Draw extends BaseComponent<DrawConfig> {
     super.destroy();
   }
 
+  update(patch: DrawUpdate): void {
+    super.update(patch);
+    if (patch.mode !== undefined && patch.mode !== this.getMode()) this.setMode(patch.mode);
+  }
+
   protected onUpdate(previous: DrawConfig): void {
     this.renderer.invalidateConfig();
-    if (this.config.snapping === false && previous.snapping !== false) this.interaction.clearSnapFeedback();
-    if (this.config.editable === false && previous.editable !== false) this.interaction.cancel();
-    this.interaction.updateKeyboard(previous);
+    if (!this.config.snapping && previous.snapping) this.interaction.clearSnapFeedback();
+    if (this.config.visible === false && previous.visible !== false) {
+      this.interaction.cancel();
+      this.interaction.clearHover();
+      this.editor.abortDrawing();
+    }
     this.editor.updateHistoryOptions(previous.history);
     if (this.config.data !== previous.data && this.config.data) this.set(this.config.data);
-    if (this.config.mode !== previous.mode && this.config.mode) this.setMode(this.config.mode);
-    if (this.config.controls !== previous.controls) this.controls.createButtons();
-    this.interaction.updateGestures(previous);
+    if (this.config.buttons !== previous.buttons) this.controls.createButtons();
     this.controls.place();
     this.interaction.updateCursor();
-    this.interaction.updateTouchAction();
+    this.interaction.updateInput();
     this.controls.updateToolbar();
     this.requestRender();
   }
@@ -219,14 +229,15 @@ export class Draw extends BaseComponent<DrawConfig> {
   }
 
   private runControl(control: DrawControlItem, event: MouseEvent): void {
+    if (this.config.visible === false || this.getMode() === 'static') return;
     if (typeof control !== 'string') {
       control.onClick({ map: this.map, event });
       return;
     }
     if (control === 'undo') this.undo();
     else if (control === 'redo') this.redo();
-    else if (control === 'delete') this.editor.removeFeatures('selected', true);
-    else if (control === 'clear') this.editor.removeFeatures('all', true);
+    else if (control === 'delete') this.deleteSelected();
+    else if (control === 'clear') this.deleteAll();
     else this.setMode(control);
     this.interaction.focusContainer();
   }

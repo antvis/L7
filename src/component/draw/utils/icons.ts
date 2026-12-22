@@ -3,6 +3,7 @@ import type { DrawControlButton } from '../types';
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const ICON_CONTENT: Record<DrawControlButton, string> = {
+  edit: '<path d="m4 20 4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"/><path d="m14 7 3 3"/>',
   select: '<path d="m4 3 7.5 17 2.4-6.6L20 11 4 3Z"/><path d="m14 14 5 5"/>',
   point: '<path d="M19 10c0 4.8-7 11-7 11S5 14.8 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2" fill="currentColor" stroke="none"/>',
   line: '<path d="M5 18 19 5"/><circle cx="5" cy="18" r="2" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="2" fill="currentColor" stroke="none"/>',

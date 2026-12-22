@@ -15,8 +15,8 @@ const data = await fetch('/example-data/draw-heart-arrow.geojson').then((respons
 const draw = await map.addComponent({
   id: 'editing-example',
   type: 'draw',
-  mode: 'select',
-  controls: ['select', 'undo', 'redo', 'delete', 'clear', {
+  mode: 'edit',
+  buttons: ['edit', 'select', 'undo', 'redo', 'delete', 'clear', {
     id: 'export', label: 'Export GeoJSON', icon: '⇩',
     onClick: () => { output.textContent = JSON.stringify(draw.getAll(), null, 2); },
   }],
@@ -24,10 +24,8 @@ const draw = await map.addComponent({
   offsetY: 14,
   iconColor: '#64748b',
   activeIconColor: '#ff5500',
-  edit: { draggable: true, coordinates: { draggable: true, midpoints: true, deletable: true } },
-  boxSelect: true,
-  history: { maxSize: 50 },
-  helper: { edit: 'Drag to move. Click a midpoint to add a vertex. Right-click a vertex to delete.' },
+  history: 50,
+  hints: { edit: 'Drag to move. Drag a midpoint to insert a vertex. Right-click a vertex to delete.' },
   data,
   styles: { normalColor: '#be185d', normalFill: '#fb71858c', lineWidth: 3, pointRadius: 4 },
 });

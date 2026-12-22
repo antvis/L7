@@ -9,8 +9,10 @@ export function createCase(): VisualCase {
     async afterAdd(map) {
       const draw = await map.addComponent({
         id: 'editor', type: 'draw', offsetX: 16, offsetY: 16,
-        distance: { enabled: true, showSegment: false, showTotal: true },
-        area: { enabled: true },
+        measure: {
+          distance: { showSegment: false, showTotal: true },
+          area: {},
+        },
         data: {
           type: 'FeatureCollection',
           features: [

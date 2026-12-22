@@ -1,4 +1,4 @@
-export { collection, getDraftCoordinates, isGeometryMode, sameCollection } from './data';
+export { collection, getDraftCoordinates, isGeometryMode, isSelectionMode, sameCollection } from './data';
 export {
   closeRing,
   createCircle,
