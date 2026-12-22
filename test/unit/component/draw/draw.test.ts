@@ -1,9 +1,35 @@
 import { describe, expect, test } from 'vitest';
-import type { Position } from '../../../src';
-import { setupBrowserTests } from '../../visual/utils';
+import type { Position } from '../../../../src';
+import { setupBrowserTests } from '../../../visual/utils';
 
 describe.sequential('Draw', () => {
   const runtime = setupBrowserTests();
+
+  test('cleans up a failed initialization without removing existing layers', async () => {
+    const probe = await runtime.browser.newPage();
+    try {
+      const map = await runtime.openMap(probe, { type: 'none' });
+      const existing = await map.evaluateHandle((map) => map.addLayer({
+        id: 'editor-line', type: 'line', data: { type: 'FeatureCollection', features: [] },
+      }));
+      await expect(map.evaluate((map) => map.addComponent({ id: 'editor', type: 'draw' })))
+        .rejects.toThrow('Duplicate layer.id: editor-line');
+
+      expect(await map.evaluate((map, layer) => ({
+        keptExisting: map.getLayer('editor-line') === layer,
+        partialLayers: Boolean(map.getLayer('editor-polygon')),
+        component: Boolean(map.getComponent('editor')),
+      }), existing)).toEqual({ keptExisting: true, partialLayers: false, component: false });
+      expect(await probe.locator('.l7-draw-host').count()).toBe(0);
+
+      expect(await map.evaluate(async (map) => {
+        map.removeLayer('editor-line');
+        return (await map.addComponent({ id: 'editor', type: 'draw' })).type;
+      })).toBe('draw');
+    } finally {
+      await probe.close();
+    }
+  });
 
   test('ignores marker clicks while drawing on the same map', async () => {
     const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
@@ -16,6 +42,7 @@ describe.sequential('Draw', () => {
         });
         return map.addComponent({ id: 'editor', type: 'draw', mode: 'point', controls: false });
       });
+      expect(await map.evaluate((map) => Boolean(map.getLayer('editor-measurements')))).toBe(true);
       await probe.locator('.l7-marker').click();
       expect(await probe.locator('#map').getAttribute('data-marker-clicked')).toBe('true');
       expect(await draw.evaluate((draw) => draw.getAll().features)).toHaveLength(0);

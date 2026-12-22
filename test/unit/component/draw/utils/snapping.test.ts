@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { findSnapPosition, snapAngleToDegree } from '../../../../src/draw/utils';
-import type { Feature, Position } from '../../../../src/source';
+import { findSnapPosition, snapAngleToDegree } from '../../../../../src/component/draw/utils';
+import type { Feature, Position } from '../../../../../src/source';
 
 const line: Feature = {
   type: 'Feature', id: 'line-1',

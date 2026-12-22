@@ -1,5 +1,4 @@
-export { DrawHistory } from './history';
-export { DrawStore } from './store';
+export { Draw } from './draw';
 export type {
   DrawAreaOptions,
   DrawConfig,

@@ -1,4 +1,4 @@
-import type { Feature, FeatureCollection, FeatureId } from '../source';
+import type { Feature, FeatureCollection, FeatureId } from '../../source';
 
 let nextDrawId = 1;
 

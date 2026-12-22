@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DrawHistory } from '../../../src/draw/history';
-import type { FeatureCollection } from '../../../src/source';
+import { DrawHistory } from '../../../../src/component/draw/history';
+import type { FeatureCollection } from '../../../../src/source';
 
 function data(count: number): FeatureCollection {
   return {

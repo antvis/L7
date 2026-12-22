@@ -35,4 +35,4 @@ export type {
   DrawValidationPhase,
   DrawValidationResult,
   DrawVisibility,
-} from '../draw/types';
+} from './draw';

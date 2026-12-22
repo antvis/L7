@@ -63,7 +63,7 @@ const map = new Map({
 | --- | --- |
 | `ready`, `instance`, `getContainer`, `destroy` | [Instance lifecycle](#instance-lifecycle) |
 | `exportImage` | [Export a map](#export-a-map) |
-| `getCamera`, `setCamera`, `getCenter`, `setCenter`, `getZoom`, `setZoom`, `getBearing`, `setBearing`, `getPitch`, `setPitch`, `fitBounds`, `project`, `unproject` | [Camera and coordinates](#camera-and-coordinates) |
+| `getCamera`, `setCamera`, `resetView`, `getViewport`, `getCenter`, `setCenter`, `getZoom`, `setZoom`, `getBearing`, `setBearing`, `getPitch`, `setPitch`, `fitBounds`, `project`, `unproject` | [Camera and coordinates](#camera-and-coordinates) |
 | `flyTo` | [Camera flight](#flyto) |
 | `getProjection`, `setProjection` | [Projection switching](#setprojection) |
 | `setLighting`, `getLighting` | [Lighting](#setlighting) |
@@ -259,7 +259,7 @@ The examples use `map` from the [quick start](/documentation/quickstart/). See [
 
 Waits for initialization and returns the new component. The Promise rejects for a duplicate ID.
 
-The supported `type` values are `control`, `draw`, `marker`, `popup`, and `scale`. TypeScript infers the returned component type from `config.type`. See [component configuration](/documentation/components/configuration/) for controls, markers, popups, and scales, or [Map drawing](/documentation/draw/) and the [Draw API](/documentation/draw/configuration/) for drawing.
+The supported `type` values are `control`, `draw`, `marker`, `popup`, and `scale`. TypeScript infers the returned component type from `config.type`. See [component configuration](/documentation/components/configuration/) for controls, markers, popups, and scales, or [Map drawing](/documentation/draw/) for Draw usage and configuration.
 
 ```typescript
 const control = await map.addComponent({ id: 'navigation', type: 'control' });
@@ -426,6 +426,40 @@ Updates the supplied fields. Use it to change several camera values together. Cu
 ```typescript
 map.setCamera({ zoom: 13, pitch: 35 });
 ```
+
+### `resetView`
+
+`map.resetView(): void`
+
+Restores the camera saved when the map initialized without changing the projection. It backs the built-in `reset-view` button and requires a camera provider that supports updates. To move to an application-defined camera instead, use [`setCamera`](#setcamera).
+
+```typescript
+await map.addComponent({
+  id: 'home-button', type: 'control',
+  buttons: [{ id: 'home', label: 'Return to start', icon: 'Home', onClick: ({ map }) => map.resetView() }],
+});
+```
+
+### `getViewport`
+
+`map.getViewport(): Viewport`
+
+Returns the current viewport after `map.ready`. Use [`getProjection`](#getprojection) if you only need the projection name. The viewport size and projection methods use device pixels; [`project`](#project) and [`unproject`](#unproject) on Map use CSS pixels.
+
+Unlike `getViewport()`, [`subscribeView`](#subscribeview) notifies you when the view changes. Read the current viewport in that callback when implementing a custom overlay. For example, a Cartesian scale can use `metersPerUnit` to convert a 100 CSS-pixel segment to meters:
+
+```typescript
+await map.ready;
+const unsubscribe = map.subscribeView(({ width, height }) => {
+  const { projection, metersPerUnit } = map.getViewport();
+  if (projection !== 'cartesian' || metersPerUnit === undefined) return;
+  const a = map.unproject([width / 2, height / 2]);
+  const b = map.unproject([width / 2 + 100, height / 2]);
+  if (a && b) console.log(Math.hypot(b[0] - a[0], b[1] - a[1]) * metersPerUnit);
+});
+```
+
+Call `unsubscribe()` when removing the custom overlay.
 
 ### `getCenter`
 

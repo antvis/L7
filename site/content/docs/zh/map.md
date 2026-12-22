@@ -63,7 +63,7 @@ const map = new Map({
 | --- | --- |
 | `ready`、`instance`、`getContainer`、`destroy` | [实例生命周期](#实例生命周期) |
 | `exportImage` | [导出地图](#导出地图) |
-| `getCamera`、`setCamera`、`getCenter`、`setCenter`、`getZoom`、`setZoom`、`getBearing`、`setBearing`、`getPitch`、`setPitch`、`fitBounds`、`project`、`unproject` | [相机和坐标](#相机和坐标) |
+| `getCamera`、`setCamera`、`resetView`、`getViewport`、`getCenter`、`setCenter`、`getZoom`、`setZoom`、`getBearing`、`setBearing`、`getPitch`、`setPitch`、`fitBounds`、`project`、`unproject` | [相机和坐标](#相机和坐标) |
 | `flyTo` | [相机飞行](#flyto) |
 | `getProjection`、`setProjection` | [投影切换](#setprojection) |
 | `setLighting`、`getLighting` | [光照](#setlighting) |
@@ -259,7 +259,7 @@ const json = JSON.stringify(spec);
 
 等待地图初始化后返回新组件。相同 ID 重复添加时 Promise 拒绝。
 
-`type` 支持 `control`、`draw`、`marker`、`popup` 和 `scale`。TypeScript 根据 `config.type` 推断返回的组件类型。控件、标记、弹窗和比例尺见[组件配置](/documentation/components/configuration/)，地图绘制见[地图绘制](/documentation/draw/)和 [Draw API](/documentation/draw/configuration/)。
+`type` 支持 `control`、`draw`、`marker`、`popup` 和 `scale`。TypeScript 根据 `config.type` 推断返回的组件类型。控件、标记、弹窗和比例尺见[组件配置](/documentation/components/configuration/)，Draw 的用法和配置见[地图绘制](/documentation/draw/)。
 
 ```typescript
 const control = await map.addComponent({ id: 'navigation', type: 'control' });
@@ -426,6 +426,40 @@ const camera = map.getCamera();
 ```typescript
 map.setCamera({ zoom: 13, pitch: 35 });
 ```
+
+### `resetView`
+
+`map.resetView(): void`
+
+恢复地图初始化时的相机，不切换当前投影。内置 `reset-view` 按钮使用此方法，要求相机提供者支持更新。如需切换到应用指定的相机状态，使用 [`setCamera`](#setcamera)。
+
+```typescript
+await map.addComponent({
+  id: 'home-button', type: 'control',
+  buttons: [{ id: 'home', label: '回到初始位置', icon: '首页', onClick: ({ map }) => map.resetView() }],
+});
+```
+
+### `getViewport`
+
+`map.getViewport(): Viewport`
+
+等待 `map.ready` 后读取当前视口。只需要投影名称时，使用 [`getProjection`](#getprojection)。视口的尺寸和投影方法使用设备像素，而 Map 上的 [`project`](#project) 和 [`unproject`](#unproject) 使用 CSS 像素。
+
+`getViewport()` 只读取当前状态；需要随视图变化更新时，使用 [`subscribeView`](#subscribeview)。例如，自定义平面比例尺可以在回调中读取 `metersPerUnit`，将 100 CSS 像素的线段换算为米：
+
+```typescript
+await map.ready;
+const unsubscribe = map.subscribeView(({ width, height }) => {
+  const { projection, metersPerUnit } = map.getViewport();
+  if (projection !== 'cartesian' || metersPerUnit === undefined) return;
+  const a = map.unproject([width / 2, height / 2]);
+  const b = map.unproject([width / 2 + 100, height / 2]);
+  if (a && b) console.log(Math.hypot(b[0] - a[0], b[1] - a[1]) * metersPerUnit);
+});
+```
+
+移除自定义覆盖物时，调用 `unsubscribe()` 取消订阅。
 
 ### `getCenter`
 

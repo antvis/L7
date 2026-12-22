@@ -1,4 +1,4 @@
-import type { Feature, FeatureId, Geometry, Position, SpatialPosition } from '../../source';
+import type { Feature, FeatureId, Geometry, Position, SpatialPosition } from '../../../source';
 import type { DrawGeometryMode } from '../types';
 import { lineDistance } from './measurement';
 
@@ -32,6 +32,39 @@ export interface DrawHandle {
 
 export function samePosition(a: Position, b: Position): boolean {
   return a[0] === b[0] && a[1] === b[1];
+}
+
+export function pixelDistance(start: Position, end: Position): number {
+  return Math.hypot(start[0] - end[0], start[1] - end[1]);
+}
+
+export function segmentDistance(point: Position, start: Position, end: Position): number {
+  const dx = end[0] - start[0];
+  const dy = end[1] - start[1];
+  if (dx === 0 && dy === 0) return pixelDistance(point, start);
+  const t = Math.max(0, Math.min(1, ((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / (dx * dx + dy * dy)));
+  return pixelDistance(point, [start[0] + t * dx, start[1] + t * dy]);
+}
+
+export function insidePolygon(point: Position, ring: Position[]): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const a = ring[i];
+    const b = ring[j];
+    if ((a[1] > point[1]) !== (b[1] > point[1])
+      && point[0] < (b[0] - a[0]) * (point[1] - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside;
+  }
+  return inside;
+}
+
+export function sameGeometry(a: Feature, b: Feature): boolean {
+  if (a.geometry.type !== b.geometry.type) return false;
+  const aPaths = geometryPaths(a);
+  const bPaths = geometryPaths(b);
+  return aPaths.length === bPaths.length && aPaths.every((path, index) =>
+    path.length === bPaths[index].length
+    && path.every((position, positionIndex) => samePosition(position, bPaths[index][positionIndex])),
+  );
 }
 
 export function closeRing(coordinates: Position[]): Position[] {

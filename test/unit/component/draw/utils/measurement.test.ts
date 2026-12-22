@@ -4,8 +4,8 @@ import {
   formatDistance,
   lineDistance,
   polygonArea,
-} from '../../../../src/draw/utils/measurement';
-import type { Position } from '../../../../src/source';
+} from '../../../../../src/component/draw/utils/measurement';
+import type { Position } from '../../../../../src/source';
 
 const EARTH_RADIUS_METERS = 6_371_008.8;
 const DEGREE_IN_RADIANS = Math.PI / 180;

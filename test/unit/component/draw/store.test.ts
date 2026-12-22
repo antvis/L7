@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DrawStore } from '../../../src/draw/store';
-import type { Feature } from '../../../src/source';
+import { DrawStore } from '../../../../src/component/draw/store';
+import type { Feature } from '../../../../src/source';
 
 const point: Feature = {
   type: 'Feature',

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createFeature, hasSelfIntersection, validateFeatureConstraints } from '../../../../src/draw/utils';
-import type { Feature } from '../../../../src/source';
+import { createFeature, hasSelfIntersection, validateFeatureConstraints } from '../../../../../src/component/draw/utils';
+import type { Feature } from '../../../../../src/source';
 
 function feature(geometry: Feature['geometry']): Feature {
   return { type: 'Feature', geometry };

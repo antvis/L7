@@ -19,6 +19,7 @@ import {
   type ScaleConfig,
   type ScaleUpdate,
 } from './component';
+import type { BaseComponent } from './component/base';
 import { Control } from './component/control';
 import { Draw } from './component/draw';
 import { Marker } from './component/marker';
@@ -34,6 +35,7 @@ import {
   type CameraState,
   type GeographicProjection,
   type RenderViewport,
+  type Viewport,
 } from './engine';
 import {
   type CogLayerConfig,
@@ -54,6 +56,14 @@ import { FrameScheduler, LayerManager, StandaloneNavigation } from './runtime';
 import type { FeatureId } from './source';
 import { assert, cameraForBounds, eventPixel, getBasemapContainer, getProperties, isMapControlTarget, parseCSSPadding, resolveContainer } from './utils';
 import { createAttribution, type AttributionOptions } from './utils/attribution';
+
+type Component = Control | Draw | Marker | Popup | Scale;
+type ComponentConfig = ControlConfig | DrawConfig | MarkerConfig | PopupConfig | ScaleConfig;
+// The registry retains each config type; Map only uses the common component lifecycle.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type ComponentHandle = BaseComponent<any>;
+
+const ComponentMap = { control: Control, draw: Draw, marker: Marker, popup: Popup, scale: Scale };
 
 export interface MapViewState {
   readonly camera: Readonly<CameraState>;
@@ -113,7 +123,7 @@ export class Map {
   private readonly mapInput: MapInput | undefined;
   private readonly scheduler: FrameScheduler;
   private readonly layerManager: LayerManager;
-  private readonly components = new globalThis.Map<string, Control | Draw | Marker | Popup | Scale>();
+  private readonly components = new globalThis.Map<string, ComponentHandle>();
   private readonly tooltipCallback?: MapOptions['tooltip'];
   private tooltip?: Popup;
   private readonly attributionOptions?: AttributionOptions;
@@ -228,39 +238,34 @@ export class Map {
   addComponent(config: MarkerConfig): Promise<Marker>;
   addComponent(config: PopupConfig): Promise<Popup>;
   addComponent(config: ScaleConfig): Promise<Scale>;
-  addComponent(config: ControlConfig | DrawConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Draw | Marker | Popup | Scale>;
-  async addComponent(config: ControlConfig | DrawConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Draw | Marker | Popup | Scale> {
+  addComponent(config: ComponentConfig): Promise<Component>;
+  async addComponent(config: ComponentConfig): Promise<ComponentHandle> {
     await this.readyPromise;
     assert(!this.destroyed, 'Cannot add a component to a destroyed map');
     const { type } = config;
-    assert(type === 'control' || type === 'draw' || type === 'marker' || type === 'popup' || type === 'scale', `Unsupported component type: ${type}`);
+    assert(Object.keys(ComponentMap).includes(type), `Unsupported component type: ${type}`);
     assert(!this.components.has(config.id), `Duplicate component.id: ${config.id}`);
     this.controlOverlay ??= createControlOverlay(this.container);
-    let component: Control | Draw | Marker | Popup | Scale;
-    if (config.type === 'control') component = new Control(this, this.controlOverlay, config, this.initialCamera);
-    else if (config.type === 'draw') {
-      const draw = new Draw(this, this.controlOverlay, config);
-      component = draw;
-      try {
-        await draw.initialize();
-      } catch (error) {
-        draw.destroy();
-        throw error;
-      }
-    } else if (config.type === 'marker') component = new Marker(this, this.controlOverlay, config);
-    else if (config.type === 'popup') component = new Popup(this, this.controlOverlay, config);
-    else component = new Scale(this.controlOverlay, config, this.viewport!);
+    // TypeScript cannot correlate a union of constructors with the config's discriminator.
+    const component: ComponentHandle = new ComponentMap[type](this, this.controlOverlay, config as never);
+    try {
+      const initialized = component.initialize();
+      if (initialized) await initialized;
+    } catch (error) {
+      component.destroy();
+      throw error;
+    }
     this.components.set(component.id, component);
     return component;
   }
 
-  getComponent(id: string): Control | Draw | Marker | Popup | Scale | undefined {
-    return this.components.get(id);
+  getComponent(id: string): Component | undefined {
+    return this.components.get(id) as Component | undefined;
   }
 
-  async updateComponent(id: string, patch: ControlUpdate | DrawUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Draw | Marker | Popup | Scale> {
+  async updateComponent(id: string, patch: ControlUpdate | DrawUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise<Component> {
     await this.readyPromise;
-    const component = this.components.get(id);
+    const component = this.getComponent(id);
     assert(component, `Component not found: ${id}`);
     component.update(patch);
     return component;
@@ -280,9 +285,21 @@ export class Map {
     return this.provider.getCameraState();
   }
 
-  getProjection(): GeographicProjection | 'cartesian' {
+  /** Restores the initial camera without switching the current projection. */
+  resetView(): void {
+    this.setCamera(this.getCamera().globeOffset
+      ? { globeOffset: [0, 0], ...this.initialCamera }
+      : this.initialCamera);
+  }
+
+  /** Returns the current viewport. Its projection methods use device pixels. */
+  getViewport(): Viewport {
     assert(this.viewport, 'Viewport is not ready; await map.ready');
-    return this.viewport.projection ?? 'mercator';
+    return this.viewport;
+  }
+
+  getProjection(): GeographicProjection | 'cartesian' {
+    return this.getViewport().projection ?? 'mercator';
   }
 
   /** Switches the projection of the built-in longitude/latitude view, keeping camera parameters and added layers. */

@@ -1,4 +1,4 @@
-import type { FeatureCollection } from '../source';
+import type { FeatureCollection } from '../../source';
 
 export class DrawHistory {
   private readonly past: FeatureCollection[] = [];

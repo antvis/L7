@@ -13,8 +13,8 @@ import {
   moveHandle,
   removeVertex,
   type DrawHandle,
-} from '../../../../src/draw/utils';
-import type { Feature } from '../../../../src/source';
+} from '../../../../../src/component/draw/utils';
+import type { Feature } from '../../../../../src/source';
 
 describe('draw geometry', () => {
   it('creates closed rectangles and stepped circles', () => {

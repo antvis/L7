@@ -1,7 +1,11 @@
-import type { Map } from '../map';
-import type { ColorValue } from '../layer';
-import { DrawHistory } from '../draw/history';
-import { DrawStore } from '../draw/store';
+import type { ColorValue, LayerConfig } from '../../layer';
+import type { Map } from '../../map';
+import type { Feature, FeatureCollection, FeatureId, Position } from '../../source';
+import { isMapControlTarget } from '../../utils';
+import { BaseComponent } from '../base';
+import { POSITION } from '../utils';
+import { DrawHistory } from './history';
+import { DrawStore } from './store';
 import type {
   DrawConfig,
   DrawControlButton,
@@ -14,10 +18,13 @@ import type {
   DrawModeState,
   DrawValidationPhase,
   DrawValidationResult,
-} from '../draw/types';
+} from './types';
 import {
+  collection,
   createCircle,
+  createDrawIcon,
   createFeature,
+  drawStyles,
   featureAnchor,
   featureMode,
   findSnapPosition,
@@ -26,22 +33,23 @@ import {
   geometryBounds,
   geometryPaths,
   getHandles,
+  insidePolygon,
   insertMidpoint,
   lineDistance,
   midpoint,
   moveFeature,
   moveHandle,
+  pixelDistance,
   polygonArea,
   removeVertex,
+  sameCollection,
+  sameGeometry,
   samePosition,
+  segmentDistance,
   snapAngleToDegree,
   validateFeatureConstraints,
   type DrawHandle,
-} from '../draw/utils';
-import type { Feature, FeatureCollection, FeatureId, Position } from '../source';
-import { isMapControlTarget } from '../utils';
-import { BaseComponent } from './base';
-import { createDrawIcon, POSITION } from './utils';
+} from './utils';
 
 interface Draft {
   mode: DrawGeometryMode;
@@ -97,48 +105,6 @@ const CONTROL_LABELS: Record<DrawControlButton, string> = {
 const MODE_BUTTONS = new Set<DrawControlButton>(['select', 'point', 'line', 'polygon', 'rectangle', 'circle']);
 const ACTIVE_DRAW = new WeakMap<Map, Draw>();
 
-function collection(features: Feature[] = []): FeatureCollection {
-  return { type: 'FeatureCollection', features };
-}
-
-function pixelDistance(start: Position, end: Position): number {
-  return Math.hypot(start[0] - end[0], start[1] - end[1]);
-}
-
-function sameGeometry(a: Feature, b: Feature): boolean {
-  if (a.geometry.type !== b.geometry.type) return false;
-  const aPaths = geometryPaths(a);
-  const bPaths = geometryPaths(b);
-  return aPaths.length === bPaths.length && aPaths.every((path, index) =>
-    path.length === bPaths[index].length
-    && path.every((position, positionIndex) => samePosition(position, bPaths[index][positionIndex])),
-  );
-}
-
-function sameCollection(a: FeatureCollection, b: FeatureCollection): boolean {
-  return a.features.length === b.features.length
-    && a.features.every((feature, index) => feature === b.features[index]);
-}
-
-function segmentDistance(point: Position, start: Position, end: Position): number {
-  const dx = end[0] - start[0];
-  const dy = end[1] - start[1];
-  if (dx === 0 && dy === 0) return pixelDistance(point, start);
-  const t = Math.max(0, Math.min(1, ((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) / (dx * dx + dy * dy)));
-  return pixelDistance(point, [start[0] + t * dx, start[1] + t * dy]);
-}
-
-function insidePolygon(point: Position, ring: Position[]): boolean {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const a = ring[i];
-    const b = ring[j];
-    if ((a[1] > point[1]) !== (b[1] > point[1])
-      && point[0] < (b[0] - a[0]) * (point[1] - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside;
-  }
-  return inside;
-}
-
 export class Draw extends BaseComponent<DrawConfig> {
   private readonly store: DrawStore;
   private readonly history: DrawHistory;
@@ -170,6 +136,7 @@ export class Draw extends BaseComponent<DrawConfig> {
   private layersReady = false;
   private renderDirty = false;
   private renderPromise?: Promise<void>;
+  private readonly layerIds = new Set<string>();
   private readonly renderedData = new globalThis.Map<string, FeatureCollection>();
   private readonly featureRenderCache = new WeakMap<Feature, {
     active: boolean;
@@ -199,7 +166,9 @@ export class Draw extends BaseComponent<DrawConfig> {
     this.toolbar.setAttribute('aria-label', '地图绘制控件');
     this.helperElement.className = 'l7-draw-helper';
     this.helperElement.hidden = true;
-    this.host.append(this.toolbar);
+    const style = document.createElement('style');
+    style.textContent = drawStyles;
+    this.host.append(style, this.toolbar);
     this.overlay.append(this.host, this.helperElement);
     this.createButtons();
     this.place();
@@ -209,27 +178,27 @@ export class Draw extends BaseComponent<DrawConfig> {
 
   async initialize(): Promise<void> {
     const model = this.renderModel();
-    await this.map.addLayer({
+    await this.addLayer({
       id: this.layerId('polygon'), type: 'polygon', data: model.polygons,
       fill: ({ properties }) => this.featureFill(properties),
       stroke: ({ properties }) => this.featureColor(properties),
       strokeWidth: () => this.config.styles?.lineWidth ?? 2,
       pickable: false, visible: this.config.visible ?? true, zIndex: 10_000,
     });
-    await this.map.addLayer({
+    await this.addLayer({
       id: this.layerId('line'), type: 'line', data: model.lines,
       stroke: ({ properties }) => this.featureColor(properties),
       strokeWidth: () => this.config.styles?.lineWidth ?? 2,
       strokeDasharray: ({ properties }) => properties._drawDraft ? [5, 4] : null,
       strokeLinecap: 'round', pickable: false, visible: this.config.visible ?? true, zIndex: 10_001,
     });
-    await this.map.addLayer({
+    await this.addLayer({
       id: this.layerId('point'), type: 'point', data: model.points,
       radius: () => this.config.styles?.pointRadius ?? 5,
       fill: ({ properties }) => this.featureColor(properties),
       stroke: '#ffffff', strokeWidth: 2, pickable: false, visible: this.config.visible ?? true, zIndex: 10_002,
     });
-    await this.map.addLayer({
+    await this.addLayer({
       id: this.layerId('handles'), type: 'point', data: model.handles,
       radius: ({ properties }) => properties._drawHandle === 'midpoint'
         ? (this.config.styles?.midpointRadius ?? 4)
@@ -242,7 +211,7 @@ export class Draw extends BaseComponent<DrawConfig> {
       stroke: () => this.config.styles?.handleStrokeColor ?? '#d97706',
       strokeWidth: 1.5, pickable: false, visible: this.config.visible ?? true, zIndex: 10_003,
     });
-    await this.map.addLayer({
+    await this.addLayer({
       id: this.layerId('measurements'), type: 'text', data: model.measurements,
       text: ({ properties }) => String(properties.text ?? ''),
       fontSize: () => this.config.styles?.measurementFontSize ?? 12,
@@ -573,7 +542,8 @@ export class Draw extends BaseComponent<DrawConfig> {
     this.setCursor();
     this.events.abort();
     this.buttonEvents?.abort();
-    for (const suffix of ['measurements', 'handles', 'point', 'line', 'polygon']) this.map.removeLayer(this.layerId(suffix));
+    for (const id of this.layerIds) this.map.removeLayer(id);
+    this.layerIds.clear();
     this.emit('destroy');
     this.listeners.clear();
     if (this.previousTabIndex === null) this.map.getContainer().removeAttribute('tabindex');
@@ -617,6 +587,11 @@ export class Draw extends BaseComponent<DrawConfig> {
 
   private layerId(suffix: string): string {
     return `${this.id}-${suffix}`;
+  }
+
+  private async addLayer(config: LayerConfig): Promise<void> {
+    await this.map.addLayer(config);
+    this.layerIds.add(config.id);
   }
 
   private isGeometryMode(mode: DrawMode): mode is DrawGeometryMode {

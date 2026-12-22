@@ -1,6 +1,6 @@
-import type { ControlPosition, CustomControlButton } from '../component/control';
-import type { ColorValue } from '../layer';
-import type { Feature, FeatureCollection, Position } from '../source';
+import type { ColorValue } from '../../layer';
+import type { Feature, FeatureCollection, Position } from '../../source';
+import type { ControlPosition, CustomControlButton } from '../control';
 
 export type DrawMode =
   | 'select'

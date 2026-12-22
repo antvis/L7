@@ -1,4 +1,4 @@
-import type { Feature, Position } from '../../source';
+import type { Feature, Position } from '../../../source';
 import type { DrawConstraintOptions } from '../types';
 import { geometryPaths } from './geometry';
 import { lineDistance, polygonArea } from './measurement';

@@ -1,4 +1,4 @@
-import type { DrawControlButton } from '../../draw/types';
+import type { DrawControlButton } from '../types';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 

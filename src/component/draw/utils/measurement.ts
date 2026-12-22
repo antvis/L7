@@ -1,4 +1,4 @@
-import type { Position } from '../../source';
+import type { Position } from '../../../source';
 
 const EARTH_RADIUS_METERS = 6_371_008.8;
 const SQUARE_METERS_PER_SQUARE_KILOMETER = 1_000_000;

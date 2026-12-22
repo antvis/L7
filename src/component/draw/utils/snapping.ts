@@ -1,4 +1,4 @@
-import type { Feature, FeatureId, Position } from '../../source';
+import type { Feature, FeatureId, Position } from '../../../source';
 import { toPosition } from './geometry';
 
 export interface SnapProjection {
