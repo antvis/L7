@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { S2LayerSpec } from '../../../src';
 import { createLayer } from '../../../src/layer';
+import { S2Layer } from '../../../src/layer/s2';
 import { readPolygons } from '../../../src/layer/utils';
 import { parseS2Id, s2CellRing } from '../../../src/layer/utils/s2';
 import { getProperties } from '../../../src/utils';
@@ -20,6 +21,40 @@ describe('S2 cells', () => {
   it.each(['0', '2', 'd', 'not-a-token'])('rejects invalid token %s', (token) => {
     // Face 0's root is 1. Token 2 has an odd level marker; d has an invalid face.
     expect(parseS2Id(token, 'token')).toBeUndefined();
+  });
+
+  it.each(['80858004f', '1.5', '18446744073709551616'])('rejects invalid uint64 string %s', (value) => {
+    expect(parseS2Id(value, 'uint64')).toBeUndefined();
+  });
+
+  it.each([
+    ['1', -45, -1], ['3', 45, -1], ['5', 45, 1],
+    ['7', 135, 1], ['9', -135, 1], ['b', -135, -1],
+  ] as const)('projects the first corner of cube face %s', (token, longitude, sign) => {
+    const ring = s2CellRing(parseS2Id(token, 'token')!);
+    expect(ring[0][0]).toBe(longitude);
+    expect(ring[0][1]).toBeCloseTo(sign * 35.26438968, 8);
+    expect(ring.at(-1)).toEqual(ring[0]);
+  });
+
+  it.each([['5', 90], ['b', -90]] as const)('closes polar root cell %s around its pole', (token, latitude) => {
+    const ring = s2CellRing(parseS2Id(token, 'token')!);
+    const [end, start] = ring.slice(-3, -1);
+    expect([end[1], start[1]]).toEqual([latitude, latitude]);
+    expect(Math.abs(end[0] - start[0])).toBe(360);
+    expect(ring.at(-1)).toEqual(ring[0]);
+  });
+
+  it.each([['44', 90], ['a4', -90]] as const)('keeps the incident meridians of pole-touching cell %s', (token, latitude) => {
+    const ring = s2CellRing(parseS2Id(token, 'token')!);
+    const poles = ring.filter((point) => point[1] === latitude);
+    expect(poles).toHaveLength(2);
+    expect(Math.abs(poles[0][0] - poles[1][0])).toBe(90);
+  });
+
+  it('keeps the center of a non-polar cube face at the equator', () => {
+    const ring = s2CellRing(parseS2Id('04', 'token')!);
+    expect(ring.filter(([longitude, latitude]) => longitude === 0 && latitude === 0)).toHaveLength(1);
   });
 
   it('matches reference S2 vertices down to a leaf cell', () => {
@@ -46,6 +81,13 @@ describe('S2 cells', () => {
 });
 
 describe('S2 layer configuration', () => {
+  it('uses the default layer ID and preserves an unsigned cell ID for picking', () => {
+    const layer = new S2Layer([{ cell: 9260948963425517569n }], { field: 'cell' });
+    expect(layer.id).toBe('s2-layer');
+    expect(layer.getFeatureId(0)).toBe('8085800400000001');
+    expect(getProperties(layer.data, 0)?.cell).toBe('9260948963425517569');
+  });
+
   it('resolves a callback against the original rows and keeps styling properties', async () => {
     const config = {
       id: 's2', type: 's2', field: 'cell', data: [{ cell: '80858004', value: 42 }],

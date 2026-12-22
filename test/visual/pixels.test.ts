@@ -740,7 +740,7 @@ describe.sequential('rendered pixels', () => {
   }, 30_000);
 
   test.each([
-    'layer-line-basic', 'layer-polygon-basic', 'layer-arc-basic', 'layer-heatmap-basic', 'layer-grid-basic',
+    'layer-line-basic', 'layer-polygon-basic', 'layer-s2-basic', 'layer-arc-basic', 'layer-heatmap-basic', 'layer-grid-basic',
     'layer-hexagon-basic', 'layer-cluster-basic', 'layer-bitmap-basic', 'layer-icon-basic', 'layer-text-basic',
     'layer-mask-basic', 'layer-mask-outside', 'layer-mask-spotlight', 'layer-cog-basic', 'layer-trips-basic',
   ] satisfies VisualCaseName[])(
