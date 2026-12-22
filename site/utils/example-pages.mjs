@@ -212,6 +212,7 @@ function renderPage(locale, example, source) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <link rel="alternate" type="text/markdown" href="${siteUrl}${exampleHref(locale, example)}index.md">
   ${seo}
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/examples.css">
