@@ -24,7 +24,7 @@ const draw = await map.addComponent({
   helper: {
     draw: 'Click to start.',
     drawContinue: 'Click to add a vertex.',
-    drawFinish: 'Double-click or press Enter to finish. Esc cancels.',
+    drawFinish: 'Double-click or Enter to finish. Esc to cancel.',
   },
   modeOptions: {
     line: { maxPoints: 5 },

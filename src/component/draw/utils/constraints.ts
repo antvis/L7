@@ -303,34 +303,34 @@ function containedBy(feature: Feature, container: Feature): boolean {
   return true;
 }
 
-/** 返回第一条内置约束错误；undefined 表示通过。 */
+/** Returns the first constraint violation, or undefined if valid. */
 export function validateFeatureConstraints(feature: Feature, options?: DrawConstraintOptions): string | undefined {
   if (!options) return undefined;
-  if (options.allowSelfIntersection === false && hasSelfIntersection(feature)) return '图形不能自相交';
+  if (options.allowSelfIntersection === false && hasSelfIntersection(feature)) return 'Shape intersects itself';
 
   if (feature.geometry.type === 'LineString' || feature.geometry.type === 'MultiLineString') {
     const length = geometryPaths(feature).reduce((sum, path) => sum + lineDistance(path).total, 0);
-    if (options.minLength !== undefined && length < options.minLength) return `长度不能小于 ${options.minLength} 米`;
-    if (options.maxLength !== undefined && length > options.maxLength) return `长度不能大于 ${options.maxLength} 米`;
+    if (options.minLength !== undefined && length < options.minLength) return `Minimum length: ${options.minLength} m`;
+    if (options.maxLength !== undefined && length > options.maxLength) return `Maximum length: ${options.maxLength} m`;
   }
   if (feature.geometry.type === 'Polygon' || feature.geometry.type === 'MultiPolygon') {
     const area = feature.geometry.type === 'Polygon'
       ? polygonArea(feature.geometry.coordinates)
       : feature.geometry.coordinates.reduce((sum, polygon) => sum + polygonArea(polygon), 0);
-    if (options.minArea !== undefined && area < options.minArea) return `面积不能小于 ${options.minArea} 平方米`;
-    if (options.maxArea !== undefined && area > options.maxArea) return `面积不能大于 ${options.maxArea} 平方米`;
+    if (options.minArea !== undefined && area < options.minArea) return `Minimum area: ${options.minArea} m²`;
+    if (options.maxArea !== undefined && area > options.maxArea) return `Maximum area: ${options.maxArea} m²`;
   }
   if (feature.properties?.drawType === 'circle') {
     const radius = typeof feature.properties.radius === 'number' ? feature.properties.radius : 0;
-    if (options.minRadius !== undefined && radius < options.minRadius) return `半径不能小于 ${options.minRadius} 米`;
-    if (options.maxRadius !== undefined && radius > options.maxRadius) return `半径不能大于 ${options.maxRadius} 米`;
+    if (options.minRadius !== undefined && radius < options.minRadius) return `Minimum radius: ${options.minRadius} m`;
+    if (options.maxRadius !== undefined && radius > options.maxRadius) return `Maximum radius: ${options.maxRadius} m`;
   }
-  if (options.containWithin && !containedBy(feature, options.containWithin)) return '图形必须位于指定范围内';
+  if (options.containWithin && !containedBy(feature, options.containWithin)) return 'Outside drawing area';
   if (options.preventIntersectionWith) {
     const others = Array.isArray(options.preventIntersectionWith)
       ? options.preventIntersectionWith
       : options.preventIntersectionWith.features;
-    if (others.some((other) => intersectsFeature(feature, other))) return '图形不能与指定图形相交';
+    if (others.some((other) => intersectsFeature(feature, other))) return 'Intersects a restricted feature';
   }
   return undefined;
 }

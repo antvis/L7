@@ -1,4 +1,4 @@
-export { collection, sameCollection } from './data';
+export { collection, getDraftCoordinates, isGeometryMode, sameCollection } from './data';
 export {
   closeRing,
   createCircle,
@@ -26,3 +26,4 @@ export { findSnapPosition, snapAngleToDegree, type SnapContext } from './snappin
 export { hasSelfIntersection, validateFeatureConstraints } from './constraints';
 export { createDrawIcon } from './icons';
 export { drawStyles } from './styles';
+export { featureIntersectsBox, hitFeature } from './hit-testing';

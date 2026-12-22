@@ -12,6 +12,12 @@ export type DrawMode =
   | 'static';
 
 export type DrawGeometryMode = Exclude<DrawMode, 'select' | 'static'>;
+export interface DrawDraft {
+  readonly mode: DrawGeometryMode;
+  readonly coordinates: readonly Position[];
+  readonly pointer?: Position;
+}
+
 export type DrawModeState = 'ready' | 'drawing';
 export type DrawInteraction = 'click-move' | 'click-drag' | 'click-move-or-drag';
 export type DrawValidationPhase = 'provisional' | 'commit' | 'finish';
@@ -32,13 +38,13 @@ export interface DrawModeOptions {
   maxPoints?: number;
   continueDrawing?: boolean;
   interaction?: DrawInteraction;
-  /** 圆或正多边形的边数，默认 64，最小为 3。 */
+  /** Circle or regular polygon sides. Default: 64; minimum: 3. */
   steps?: number;
-  /** 拖拽创建线/面时的采样规则。 */
+  /** Sampling for drag-drawn lines and polygons. */
   dragSample?: {
-    /** 两次采样的最小 CSS 像素距离，默认 12。 */
+    /** Minimum sample spacing in CSS pixels. Default: 12. */
     distance?: number;
-    /** 两次采样的最小毫秒间隔，默认 40。 */
+    /** Minimum time between samples in milliseconds. Default: 40. */
     interval?: number;
   };
   validate?: (
@@ -48,7 +54,7 @@ export interface DrawModeOptions {
 }
 
 export interface DrawConstraintOptions {
-  /** 是否允许线/面自相交，默认 true。 */
+  /** Allow lines and polygons to intersect themselves. Default: true. */
   allowSelfIntersection?: boolean;
   minLength?: number;
   maxLength?: number;
@@ -56,9 +62,9 @@ export interface DrawConstraintOptions {
   maxArea?: number;
   minRadius?: number;
   maxRadius?: number;
-  /** 禁止与指定图形相交。 */
+  /** Features that drawings must not intersect. */
   preventIntersectionWith?: FeatureCollection | Feature[];
-  /** 要求全部坐标位于指定 Polygon/MultiPolygon 内且不进入孔。 */
+  /** Drawing bounds as a Polygon or MultiPolygon, excluding holes. */
   containWithin?: Feature;
 }
 
@@ -100,7 +106,7 @@ export type DrawControlButton =
 export type DrawControlItem = DrawControlButton | CustomControlButton;
 
 export interface DrawHistoryOptions {
-  /** 最多保存的历史快照数，默认 100。 */
+  /** Maximum history snapshots. Default: 100. */
   maxSize?: number;
 }
 
@@ -117,7 +123,7 @@ export interface DrawSnappingOptions {
   coordinateTolerance?: number;
   lineTolerance?: number;
   filter?: (feature: Feature) => boolean;
-  /** 默认只吸附当前绘制数据，也可提供外部或动态数据。 */
+  /** Optional external or dynamic snap targets. Defaults to drawn features. */
   data?: 'draw' | FeatureCollection | Feature[] | ((position: Position) => FeatureCollection | Feature[]);
 }
 
@@ -165,20 +171,20 @@ export interface DrawConfig {
   multiple?: boolean;
   maxCount?: number;
   pointerTolerance?: number;
-  /** 是否响应触屏绘制与编辑，默认 true。 */
+  /** Enable touch drawing and editing. Default: true. */
   touchEnabled?: boolean;
-  /** 触屏命中容差，CSS 像素，默认 25。 */
+  /** Touch hit tolerance in CSS pixels. Default: 25. */
   touchBuffer?: number;
-  /** 是否允许 Shift + 空白拖拽框选，默认 true。 */
+  /** Enable box selection by Shift-dragging empty space. Default: true. */
   boxSelect?: boolean;
   constraints?: DrawConstraintOptions;
   modeOptions?: Partial<Record<DrawGeometryMode, DrawModeOptions>>;
   edit?: DrawEditOptions;
   distance?: DrawDistanceOptions;
   area?: DrawAreaOptions;
-  /** 普通状态图标颜色，默认继承控件文字颜色。 */
+  /** Icon color. Defaults to the control text color. */
   iconColor?: string;
-  /** 当前绘制模式的图标颜色，默认使用控件激活色。 */
+  /** Active mode icon color. Defaults to the active control color. */
   activeIconColor?: string;
   history?: false | DrawHistoryOptions;
   keyboard?: boolean;

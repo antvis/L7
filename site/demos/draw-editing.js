@@ -27,7 +27,7 @@ const draw = await map.addComponent({
   edit: { draggable: true, coordinates: { draggable: true, midpoints: true, deletable: true } },
   boxSelect: true,
   history: { maxSize: 50 },
-  helper: { edit: 'Drag to move. Click a midpoint to add a vertex; right-click to delete it. Shift selects multiple features. Ctrl+Z undoes.' },
+  helper: { edit: 'Drag to move. Click a midpoint to add a vertex. Right-click a vertex to delete.' },
   data,
   styles: { normalColor: '#be185d', normalFill: '#fb71858c', lineWidth: 3, pointRadius: 4 },
 });

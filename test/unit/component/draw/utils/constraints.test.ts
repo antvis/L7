@@ -25,7 +25,7 @@ describe('draw constraints', () => {
     expect(hasSelfIntersection(crossingLine)).toBe(true);
     expect(hasSelfIntersection(crossingPolygon)).toBe(true);
     expect(hasSelfIntersection(rectangle)).toBe(false);
-    expect(validateFeatureConstraints(crossingLine, { allowSelfIntersection: false })).toBe('图形不能自相交');
+    expect(validateFeatureConstraints(crossingLine, { allowSelfIntersection: false })).toBe('Shape intersects itself');
   });
 
   it('checks intersections across parts and rings while allowing shared endpoints', () => {
@@ -71,7 +71,7 @@ describe('draw constraints', () => {
       ],
     });
     expect(hasSelfIntersection(containedParts)).toBe(true);
-    expect(validateFeatureConstraints(containedParts, { allowSelfIntersection: false })).toBe('图形不能自相交');
+    expect(validateFeatureConstraints(containedParts, { allowSelfIntersection: false })).toBe('Shape intersects itself');
     expect(hasSelfIntersection(touchingParts)).toBe(false);
   });
 
@@ -80,14 +80,14 @@ describe('draw constraints', () => {
     const polygon = createFeature('rectangle', [[0, 0], [1, 1]]);
     const circle = createFeature('circle', [[0, 0], [0, 1]]);
     expect(validateFeatureConstraints(line, { minLength: 1, maxLength: 1_000_000 })).toBeUndefined();
-    expect(validateFeatureConstraints(line, { minLength: 1_000_000 })).toContain('长度不能小于');
-    expect(validateFeatureConstraints(line, { maxLength: 1 })).toContain('长度不能大于');
+    expect(validateFeatureConstraints(line, { minLength: 1_000_000 })).toContain('Minimum length:');
+    expect(validateFeatureConstraints(line, { maxLength: 1 })).toContain('Maximum length:');
     expect(validateFeatureConstraints(polygon, { minArea: 1 })).toBeUndefined();
-    expect(validateFeatureConstraints(polygon, { minArea: 1e12 })).toContain('面积不能小于');
-    expect(validateFeatureConstraints(polygon, { maxArea: 1 })).toContain('面积不能大于');
+    expect(validateFeatureConstraints(polygon, { minArea: 1e12 })).toContain('Minimum area:');
+    expect(validateFeatureConstraints(polygon, { maxArea: 1 })).toContain('Maximum area:');
     expect(validateFeatureConstraints(circle, { minRadius: 1, maxRadius: 1_000_000 })).toBeUndefined();
-    expect(validateFeatureConstraints(circle, { minRadius: 1_000_000 })).toContain('半径不能小于');
-    expect(validateFeatureConstraints(circle, { maxRadius: 1 })).toContain('半径不能大于');
+    expect(validateFeatureConstraints(circle, { minRadius: 1_000_000 })).toContain('Minimum radius:');
+    expect(validateFeatureConstraints(circle, { maxRadius: 1 })).toContain('Maximum radius:');
   });
 
   it('requires all coordinates and segments to stay inside the container and outside holes', () => {
@@ -96,9 +96,9 @@ describe('draw constraints', () => {
     const outside = feature({ type: 'Point', coordinates: [12, 2] });
     const crossingHole = feature({ type: 'LineString', coordinates: [[2, 5], [8, 5]] });
     expect(validateFeatureConstraints(inside, { containWithin: boundary })).toBeUndefined();
-    expect(validateFeatureConstraints(inHole, { containWithin: boundary })).toBe('图形必须位于指定范围内');
-    expect(validateFeatureConstraints(outside, { containWithin: boundary })).toBe('图形必须位于指定范围内');
-    expect(validateFeatureConstraints(crossingHole, { containWithin: boundary })).toBe('图形必须位于指定范围内');
+    expect(validateFeatureConstraints(inHole, { containWithin: boundary })).toBe('Outside drawing area');
+    expect(validateFeatureConstraints(outside, { containWithin: boundary })).toBe('Outside drawing area');
+    expect(validateFeatureConstraints(crossingHole, { containWithin: boundary })).toBe('Outside drawing area');
   });
 
   it('allows boundary contact but rejects segments passing through holes at vertices', () => {
@@ -111,7 +111,7 @@ describe('draw constraints', () => {
     for (const valid of [outerBoundary, holeBoundary, outerBoundaryPoint, holeBoundaryPoint, tangentToHole]) {
       expect(validateFeatureConstraints(valid, { containWithin: boundary })).toBeUndefined();
     }
-    expect(validateFeatureConstraints(throughHoleVertices, { containWithin: boundary })).toBe('图形必须位于指定范围内');
+    expect(validateFeatureConstraints(throughHoleVertices, { containWithin: boundary })).toBe('Outside drawing area');
   });
 
   it('prevents polygon interiors from covering container holes', () => {
@@ -126,14 +126,14 @@ describe('draw constraints', () => {
         [[4, 4], [6, 4], [6, 6], [4, 6], [4, 4]],
       ],
     });
-    expect(validateFeatureConstraints(coveringHole, { containWithin: boundary })).toBe('图形必须位于指定范围内');
+    expect(validateFeatureConstraints(coveringHole, { containWithin: boundary })).toBe('Outside drawing area');
     expect(validateFeatureConstraints(excludingHole, { containWithin: boundary })).toBeUndefined();
   });
 
   it('rejects intersections with configured features', () => {
     const crossing = feature({ type: 'LineString', coordinates: [[-1, 2], [2, 2]] });
     const disjoint = feature({ type: 'LineString', coordinates: [[-2, -2], [-1, -1]] });
-    expect(validateFeatureConstraints(crossing, { preventIntersectionWith: [boundary] })).toBe('图形不能与指定图形相交');
+    expect(validateFeatureConstraints(crossing, { preventIntersectionWith: [boundary] })).toBe('Intersects a restricted feature');
     expect(validateFeatureConstraints(disjoint, {
       preventIntersectionWith: { type: 'FeatureCollection', features: [boundary] },
     })).toBeUndefined();
@@ -157,13 +157,13 @@ describe('draw constraints', () => {
       coordinates: [[[10, 2], [12, 2], [12, 4], [10, 4], [10, 2]]],
     });
     const lineInHole = feature({ type: 'LineString', coordinates: [[4.5, 4.5], [5.5, 5.5]] });
-    expect(validateFeatureConstraints(large, { preventIntersectionWith: [small] })).toBe('图形不能与指定图形相交');
-    expect(validateFeatureConstraints(small, { preventIntersectionWith: [large] })).toBe('图形不能与指定图形相交');
-    expect(validateFeatureConstraints(pointOnLine, { preventIntersectionWith: [line] })).toBe('图形不能与指定图形相交');
-    expect(validateFeatureConstraints(line, { preventIntersectionWith: [pointOnLine] })).toBe('图形不能与指定图形相交');
-    expect(validateFeatureConstraints(samePoint, { preventIntersectionWith: [line] })).toBe('图形不能与指定图形相交');
-    expect(validateFeatureConstraints(points, { preventIntersectionWith: [line] })).toBe('图形不能与指定图形相交');
-    expect(validateFeatureConstraints(large, { preventIntersectionWith: [touchingPolygon] })).toBe('图形不能与指定图形相交');
+    expect(validateFeatureConstraints(large, { preventIntersectionWith: [small] })).toBe('Intersects a restricted feature');
+    expect(validateFeatureConstraints(small, { preventIntersectionWith: [large] })).toBe('Intersects a restricted feature');
+    expect(validateFeatureConstraints(pointOnLine, { preventIntersectionWith: [line] })).toBe('Intersects a restricted feature');
+    expect(validateFeatureConstraints(line, { preventIntersectionWith: [pointOnLine] })).toBe('Intersects a restricted feature');
+    expect(validateFeatureConstraints(samePoint, { preventIntersectionWith: [line] })).toBe('Intersects a restricted feature');
+    expect(validateFeatureConstraints(points, { preventIntersectionWith: [line] })).toBe('Intersects a restricted feature');
+    expect(validateFeatureConstraints(large, { preventIntersectionWith: [touchingPolygon] })).toBe('Intersects a restricted feature');
     expect(validateFeatureConstraints(lineInHole, { preventIntersectionWith: [boundary] })).toBeUndefined();
   });
 
@@ -174,9 +174,9 @@ describe('draw constraints', () => {
     });
     const inside = feature({ type: 'Point', coordinates: [1, 1] });
     expect(validateFeatureConstraints(multiPolygon, { minArea: 1 })).toBeUndefined();
-    expect(validateFeatureConstraints(multiPolygon, { maxArea: 1 })).toContain('面积不能大于');
+    expect(validateFeatureConstraints(multiPolygon, { maxArea: 1 })).toContain('Maximum area:');
     expect(validateFeatureConstraints(inside, { containWithin: multiPolygon })).toBeUndefined();
-    expect(validateFeatureConstraints(inside, { preventIntersectionWith: [multiPolygon] })).toBe('图形不能与指定图形相交');
+    expect(validateFeatureConstraints(inside, { preventIntersectionWith: [multiPolygon] })).toBe('Intersects a restricted feature');
   });
 
   it('closes unclosed polygon rings when checking self-intersections', () => {
@@ -216,9 +216,9 @@ describe('draw constraints', () => {
       type: 'Polygon',
       coordinates: [[[16, 9], [24, 9], [24, 13], [16, 13], [16, 9]]],
     });
-    expect(validateFeatureConstraints(crossingHole, { containWithin: container })).toBe('图形必须位于指定范围内');
+    expect(validateFeatureConstraints(crossingHole, { containWithin: container })).toBe('Outside drawing area');
     expect(validateFeatureConstraints(feature({ type: 'Point', coordinates: [12, 14] }), { containWithin: container }))
-      .toBe('图形必须位于指定范围内');
+      .toBe('Outside drawing area');
   });
 
   it('allows boundary contact on containers with unclosed rings', () => {
@@ -226,7 +226,7 @@ describe('draw constraints', () => {
     expect(validateFeatureConstraints(feature({ type: 'Point', coordinates: [0, 5] }), { containWithin: unclosed }))
       .toBeUndefined();
     expect(validateFeatureConstraints(feature({ type: 'Point', coordinates: [12, 5] }), { containWithin: unclosed }))
-      .toBe('图形必须位于指定范围内');
+      .toBe('Outside drawing area');
   });
 
   it('tolerates zero-length segments and detects foldback overlap', () => {
@@ -246,7 +246,7 @@ describe('draw constraints', () => {
   it('treats circle features without a numeric radius as radius zero and skips empty rings', () => {
     const circle = feature({ type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] });
     circle.properties = { drawType: 'circle' };
-    expect(validateFeatureConstraints(circle, { minRadius: 1 })).toBe('半径不能小于 1 米');
+    expect(validateFeatureConstraints(circle, { minRadius: 1 })).toBe('Minimum radius: 1 m');
 
     const empty = feature({ type: 'Polygon', coordinates: [[]] });
     expect(validateFeatureConstraints(empty, { preventIntersectionWith: [boundary] })).toBeUndefined();

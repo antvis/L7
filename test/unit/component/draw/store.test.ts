@@ -30,7 +30,7 @@ describe('DrawStore', () => {
     const [id] = store.add({ geometry: { type: 'Point', coordinates: [0, 0] } });
     expect(id).toMatch(/^draw-/);
     expect(() => store.add(point)).not.toThrow();
-    expect(() => store.add(point)).toThrow(/ID 重复/);
+    expect(() => store.add(point)).toThrow('Duplicate feature ID: point-1');
     expect(() => store.add({
       geometry: { type: 'MultiPoint', coordinates: [[0, 0]] },
     })).not.toThrow();
@@ -77,10 +77,10 @@ describe('DrawStore', () => {
   it('rejects unsupported geometries and missing features', () => {
     const store = new DrawStore();
     expect(() => store.add({ type: 'Feature', geometry: { type: 'GeometryCollection', geometries: [] } }))
-      .toThrow(/暂不支持编辑/);
+      .toThrow('Unsupported geometry: GeometryCollection');
     expect(() => store.update({ type: 'Feature', id: 'missing', geometry: { type: 'Point', coordinates: [0, 0] } }))
-      .toThrow(/不存在/);
-    expect(() => store.setProperty('missing', 'name', 'value')).toThrow(/不存在/);
+      .toThrow('Feature not found: missing');
+    expect(() => store.setProperty('missing', 'name', 'value')).toThrow('Feature not found: missing');
   });
 
   it('seeds the store from constructor data and returns undefined for missing ids', () => {

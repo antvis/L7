@@ -12,7 +12,7 @@ function isFeatureCollection(value: Feature | FeatureCollection): value is Featu
 
 function validateFeature(feature: Feature): void {
   if (!['Point', 'MultiPoint', 'LineString', 'MultiLineString', 'Polygon', 'MultiPolygon'].includes(feature.geometry.type)) {
-    throw new Error(`[l7] Draw 暂不支持编辑 ${feature.geometry.type}`);
+    throw new Error(`[l7] Unsupported geometry: ${feature.geometry.type}`);
   }
 }
 
@@ -31,7 +31,7 @@ export class DrawStore {
       feature.type = 'Feature';
       feature.properties ??= {};
       feature.id ??= this.createId(ids);
-      if (ids.has(feature.id)) throw new Error(`[l7] Draw Feature ID 重复：${String(feature.id)}`);
+      if (ids.has(feature.id)) throw new Error(`[l7] Duplicate feature ID: ${String(feature.id)}`);
       ids.add(feature.id);
     }
     this.features.push(...additions);
@@ -56,7 +56,7 @@ export class DrawStore {
   update(feature: Feature): void {
     validateFeature(feature);
     const index = this.features.findIndex((item) => item.id === feature.id);
-    if (index < 0) throw new Error(`[l7] Draw Feature 不存在：${String(feature.id)}`);
+    if (index < 0) throw new Error(`[l7] Feature not found: ${String(feature.id)}`);
     this.features[index] = clone(feature);
   }
 
@@ -73,7 +73,7 @@ export class DrawStore {
 
   setProperty(id: FeatureId, property: string, value: unknown): Feature {
     const index = this.features.findIndex((item) => item.id === id);
-    if (index < 0) throw new Error(`[l7] Draw Feature 不存在：${String(id)}`);
+    if (index < 0) throw new Error(`[l7] Feature not found: ${String(id)}`);
     const next = clone(this.features[index]);
     next.properties ??= {};
     next.properties[property] = clone(value);
@@ -81,7 +81,7 @@ export class DrawStore {
     return clone(next);
   }
 
-  /** 组件内部只读访问，调用方不得修改返回的 Feature。 */
+  /** Internal read-only access. Do not mutate the returned features. */
   getFeatures(): readonly Feature[] {
     return this.features;
   }

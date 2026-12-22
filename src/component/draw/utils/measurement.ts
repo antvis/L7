@@ -44,7 +44,7 @@ function ringArea(ring: Position[]): number {
   return Math.abs((sphericalExcess * EARTH_RADIUS_METERS ** 2) / 2);
 }
 
-/** 返回折线各相邻点之间的球面距离及总距离，单位为米。 */
+/** Returns geodesic segment lengths and their total in meters. */
 export function lineDistance(coordinates: Position[]): { segments: number[]; total: number } {
   if (coordinates.length < 2) return { segments: [], total: 0 };
 
@@ -59,7 +59,7 @@ export function lineDistance(coordinates: Position[]): { segments: number[]; tot
   return { segments, total };
 }
 
-/** 返回多边形球面面积，首个环为外环，其余环作为孔扣除，单位为平方米。 */
+/** Returns spherical polygon area in square meters, excluding holes. */
 export function polygonArea(coordinates: Position[][]): number {
   if (coordinates.length === 0) return 0;
 

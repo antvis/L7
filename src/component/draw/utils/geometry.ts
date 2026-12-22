@@ -23,9 +23,9 @@ function moveXY(position: SpatialPosition, delta: Position): SpatialPosition {
 export interface DrawHandle {
   featureId: FeatureId;
   kind: 'vertex' | 'midpoint' | 'center' | 'radius';
-  /** 单图形节点序号，保留给现有交互；Multi 同时使用 coordPath。 */
+  /** Vertex index. Multi-geometries also use coordPath. */
   index: number;
-  /** GeoJSON 坐标路径：[part?]、[ring?]、vertex。 */
+  /** GeoJSON coordinate path: optional part, optional ring, then vertex. */
   coordPath?: number[];
   coordinates: Position;
 }
@@ -103,7 +103,7 @@ function createCircleWithRadius(center: Position, radius: number, steps: number)
   return [closeRing(ring)];
 }
 
-/** 按球面目的地公式生成圆或正多边形，edge 决定半径。 */
+/** Uses a geodesic radius from the center to edge. */
 export function createCircle(center: Position, edge: Position, steps = 64): Position[][] {
   return createCircleWithRadius(center, lineDistance([center, edge]).total, steps);
 }
@@ -135,7 +135,7 @@ export function createFeature(
   return { type: 'Feature', geometry, properties: nextProperties };
 }
 
-/** 将单几何与 Multi 几何统一为点或线/环路径，供命中、测量和编辑使用。 */
+/** Splits single and multi-geometries into shared point, line, or ring paths. */
 export function geometryPaths(feature: Feature): Position[][] {
   const { geometry } = feature;
   if (geometry.type === 'Point') return [[toPosition(geometry.coordinates)]];

@@ -68,7 +68,7 @@ function visitCoordinates(feature: Feature, visit: (coordinates: Position[], clo
   else geometry.coordinates.forEach((polygon) => polygon.forEach((ring) => visit(ring, true)));
 }
 
-/** 节点优先于边；返回的坐标始终是地理坐标，容差使用 CSS 像素。 */
+/** Vertices take precedence over edges. Returns a geographic position; tolerances use CSS pixels. */
 export function findSnapPosition(position: Position, pixel: Position, context: SnapContext): Position {
   let coordinate: SnapCandidate | undefined;
   let segment: SnapCandidate | undefined;
@@ -128,7 +128,7 @@ function snapAngleInSpace(
   return [anchor[0] + Math.cos(angle) * length, anchor[1] + Math.sin(angle) * length];
 }
 
-/** 按角度间隔吸附，保持到锚点的距离；previousAnchor 用于限制回退。 */
+/** Snap to an angle without changing distance. previousAnchor restricts backtracking. */
 export function snapAngleToDegree(
   position: Position,
   anchor: Position,

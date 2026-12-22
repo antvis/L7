@@ -71,7 +71,9 @@ describe.sequential('Draw', () => {
       });
       const container = probe.locator('#map');
       const bounds = (await container.boundingBox())!;
-      expect(await probe.getByRole('group', { name: '地图绘制控件' }).locator('button').count()).toBe(10);
+      const tools = probe.getByRole('group', { name: 'Drawing tools' });
+      const labels = await tools.getByRole('button').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
+      expect(labels).toEqual(['Select', 'Point', 'Line', 'Polygon', 'Rectangle', 'Circle', 'Undo', 'Redo', 'Delete', 'Clear']);
 
       const click = async (position: Position, clickCount = 1): Promise<void> => {
         const pixel = await map.evaluate((map, coordinates) => map.project(coordinates)!, position);
@@ -300,7 +302,7 @@ describe.sequential('Draw', () => {
       await map.evaluateHandle(async (map) => {
         const draw = await map.addComponent({
           id: 'edge-editor', type: 'draw',
-          helper: { drawContinue: '继续绘制提示文本需要足够长以便验证自动换行与边界回退' },
+          helper: { drawContinue: 'Click to add another vertex. This long helper wraps and stays inside the map near the edge.' },
         });
         draw.setMode('line');
         draw.appendCoordinates([[0, 0]]);
@@ -375,13 +377,13 @@ describe.sequential('Draw', () => {
       await click([12, 5]);
       expect(await draw.evaluate((draw) => draw.getAll().features.length)).toBe(0);
       expect(await draw.evaluate((draw) => draw.getModeState())).toBe('ready');
-      expect(await map.evaluate((map) => map.getContainer().dataset.fenceError)).toContain('范围');
+      expect(await map.evaluate((map) => map.getContainer().dataset.fenceError)).toBe('Outside drawing area');
 
       await click([8, 5]);
       expect(await draw.evaluate((draw) => draw.getModeState())).toBe('drawing');
       await click([12, 5]);
       expect(await draw.evaluate((draw) => draw.getModeState())).toBe('drawing');
-      expect(await map.evaluate((map) => map.getContainer().dataset.fenceError)).toContain('范围');
+      expect(await map.evaluate((map) => map.getContainer().dataset.fenceError)).toBe('Outside drawing area');
 
       await click([6, 5]);
       await click([6, 5], 2);
@@ -425,6 +427,76 @@ describe.sequential('Draw', () => {
 describe.sequential('Draw advanced interactions', () => {
   const runtime = setupBrowserTests();
 
+  test.each([
+    { trigger: 'deleteSelected', action: 'delete', event: undefined, all: false, selected: true, history: true },
+    { trigger: 'deleteAll', action: 'deleteAll', event: undefined, all: true, selected: true, history: true },
+    { trigger: 'Delete', action: 'delete', event: 'delete', all: false, selected: true, history: true },
+    { trigger: 'delete', action: 'delete', event: 'delete', all: false, selected: true, history: true },
+    { trigger: 'clear', action: 'clear', event: 'clear', all: true, selected: true, history: true },
+    { trigger: 'clear', action: 'clear', event: 'clear', all: true, selected: false, history: false },
+  ])('preserves $trigger events and toolbar state (history: $history)', async ({ trigger, action, event, all, selected, history }) => {
+    const probe = await runtime.browser.newPage();
+    try {
+      const map = await runtime.openMap(probe, { type: 'none' });
+      const draw = await map.evaluateHandle(async (map, history) => map.addComponent({
+        id: 'delete-editor', type: 'draw', bbox: true, history: history ? {} : false,
+        data: {
+          type: 'FeatureCollection',
+          features: [
+            { type: 'Feature', id: 'first', geometry: { type: 'Point', coordinates: [0, 0] } },
+            { type: 'Feature', id: 'second', geometry: { type: 'Point', coordinates: [1, 1] } },
+            { type: 'Feature', id: 'third', geometry: { type: 'Point', coordinates: [2, 2] } },
+          ],
+        },
+      }), history);
+      if (selected) await draw.evaluate((draw) => draw.selectFeatures(['second', 'first']));
+      const events = await draw.evaluateHandle((draw) => {
+        const log: unknown[] = [];
+        const disabled = (action: string) => document.querySelector<HTMLButtonElement>(`.l7-draw-button[data-action="${action}"]`)!.disabled;
+        for (const event of ['deselect', 'selectionchange', 'delete', 'clear', 'change'] as const) {
+          draw.on(event, ({ action, data, features }) => log.push({
+            event, action, data: data.features.map(({ id }) => id),
+            features: features?.map(({ id, bbox }) => ({ id, bbox })),
+            undoDisabled: disabled('undo'), deleteDisabled: disabled('delete'), clearDisabled: disabled('clear'),
+          }));
+        }
+        return log;
+      });
+
+      if (trigger === 'deleteSelected' || trigger === 'deleteAll') {
+        await draw.evaluate((draw, trigger) => draw[trigger](), trigger);
+      } else if (trigger === 'Delete') {
+        await probe.locator('#map').focus();
+        await probe.keyboard.press(trigger);
+      } else {
+        await probe.locator(`.l7-draw-button[data-action="${trigger}"]`).click();
+      }
+
+      const data = all ? [] : ['third'];
+      const toolbarAtChange = { undoDisabled: !history, deleteDisabled: true, clearDisabled: all && history };
+      const expected = [];
+      if (selected) expected.push({ event: 'selectionchange', action: undefined, data, features: [], ...toolbarAtChange, deleteDisabled: false });
+      if (event) {
+        const features = all
+          ? ['first', 'second', 'third'].map((id) => ({ id, bbox: undefined }))
+          : [{ id: 'second', bbox: [1, 1, 1, 1] }, { id: 'first', bbox: [0, 0, 0, 0] }];
+        expected.push({ event, action: undefined, data, features, ...toolbarAtChange });
+      }
+      expected.push({ event: 'change', action, data, features: undefined, ...toolbarAtChange });
+      expect(await events.jsonValue()).toEqual(expected);
+      expect(await draw.evaluate((draw) => draw.getSelectedIds())).toEqual([]);
+      expect(await probe.locator('.l7-draw-button[data-action="delete"]').isDisabled()).toBe(true);
+      expect(await probe.locator('.l7-draw-button[data-action="clear"]').isDisabled()).toBe(all);
+      expect(await draw.evaluate((draw) => draw.undo())).toBe(history);
+      if (history) {
+        expect(await draw.evaluate((draw) => draw.getAll().features.map(({ id }) => id))).toEqual(['first', 'second', 'third']);
+        expect(await draw.evaluate((draw) => draw.canUndo())).toBe(false);
+      }
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
   test('supports history, keyboard shortcuts and custom controls', async () => {
     const probe = await runtime.browser.newPage({ viewport: { width: 800, height: 600 } });
     try {
@@ -432,7 +504,7 @@ describe.sequential('Draw advanced interactions', () => {
       const draw = await map.evaluateHandle(async (map) => map.addComponent({
         id: 'history-editor', type: 'draw',
         controls: ['point', 'undo', 'redo', {
-          id: 'export', label: '导出数据', icon: 'E',
+          id: 'export', label: 'Export', icon: 'E',
           onClick: ({ map }) => { map.getContainer().dataset.exported = 'true'; },
         }],
       }));
@@ -456,7 +528,7 @@ describe.sequential('Draw advanced interactions', () => {
       await draw.evaluate((draw) => draw.undo());
       expect(await draw.evaluate((draw) => draw.getAll().features.map((feature) => feature.id).sort())).toEqual(['p1', 'p2']);
 
-      await probe.getByRole('button', { name: '导出数据' }).click();
+      await probe.getByRole('button', { name: 'Export' }).click();
       expect(await probe.locator('#map').getAttribute('data-exported')).toBe('true');
       await map.evaluate((map) => map.destroy());
     } finally {
@@ -477,7 +549,7 @@ describe.sequential('Draw advanced interactions', () => {
           }],
         },
         snapping: { toCoordinate: true, toLine: true, coordinateTolerance: 12, lineTolerance: 12 },
-        helper: { draw: '开始绘制', drawContinue: '继续绘制', drawFinish: '完成绘制' },
+        helper: { draw: 'Start drawing', drawContinue: 'Add a vertex', drawFinish: 'Finish drawing' },
       }));
       const bounds = (await probe.locator('#map').boundingBox())!;
       const click = async (position: [number, number], clickCount = 1): Promise<void> => {
@@ -504,9 +576,9 @@ describe.sequential('Draw advanced interactions', () => {
       await draw.evaluate((draw) => draw.setMode('point'));
       const pixel = await map.evaluate((map) => map.project([2, 2])!);
       await probe.mouse.move(bounds.x + pixel[0], bounds.y + pixel[1]);
-      expect(await probe.locator('.l7-draw-helper').textContent()).toBe('开始绘制');
-      await draw.evaluate((draw) => draw.setHelper('自定义提示'));
-      expect(await probe.locator('.l7-draw-helper').textContent()).toBe('自定义提示');
+      expect(await probe.locator('.l7-draw-helper').textContent()).toBe('Start drawing');
+      await draw.evaluate((draw) => draw.setHelper('Custom hint'));
+      expect(await probe.locator('.l7-draw-helper').textContent()).toBe('Custom hint');
       await map.evaluate(async (map) => {
         await map.updateComponent('snap-editor', {
           helper: false,
@@ -742,7 +814,7 @@ describe.sequential('Draw advanced interactions', () => {
       await draw.evaluate((draw) => draw.setMode('line'));
       await tap([0, 0]);
       await tap([2, 0]);
-      // 两次 tap 之间不要插入 evaluate 往返，确保在双击窗口内完成收尾。
+      // Keep both taps within the double-tap window by avoiding evaluate calls between them.
       const finish = await pixel([2, 2]);
       await probe.touchscreen.tap(bounds.x + finish[0], bounds.y + finish[1]);
       await probe.touchscreen.tap(bounds.x + finish[0], bounds.y + finish[1]);
@@ -810,7 +882,7 @@ describe.sequential('Draw advanced interactions', () => {
           return (error as Error).message;
         }
       });
-      expect(duplicate).toContain('ID 重复');
+      expect(duplicate).toContain('Duplicate feature ID: p1');
       await draw.evaluate((draw) => draw.undo());
       expect(await draw.evaluate((draw) => draw.getAll().features.map((feature) => feature.id))).toEqual([0]);
       await draw.evaluate((draw) => draw.redo());
@@ -829,7 +901,7 @@ describe.sequential('Draw advanced interactions', () => {
       });
       expect(propertyResult).toEqual({ count: 2 });
       await expect(map.evaluate(async (map) => map.addComponent({ id: 'second-draw', type: 'draw' })))
-        .rejects.toThrow('每个 Map 只能添加一个 Draw 组件');
+        .rejects.toThrow('Only one Draw per map');
       await map.evaluate((map) => map.destroy());
     } finally {
       await probe.close();

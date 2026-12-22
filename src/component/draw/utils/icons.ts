@@ -15,7 +15,7 @@ const ICON_CONTENT: Record<DrawControlButton, string> = {
   clear: '<path d="m6 6 12 12M18 6 6 18"/>',
 };
 
-/** 内置图标只包含静态 SVG 内容，颜色由按钮的 currentColor 决定。 */
+/** Built-in SVG icons inherit the button's currentColor. */
 export function createDrawIcon(name: DrawControlButton): SVGSVGElement {
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');

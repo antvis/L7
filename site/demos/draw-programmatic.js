@@ -23,7 +23,7 @@ await map.addLayer({
   id: 'boundary-label', type: 'text',
   data: {
     type: 'FeatureCollection',
-    features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [120.148, 30.2405] }, properties: { text: 'Draw inside this area' } }],
+    features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [120.148, 30.2405] }, properties: { text: 'Drawing area' } }],
   },
   text: ({ properties }) => String(properties.text), fontSize: 12, fill: '#1677ff',
   haloColor: '#ffffff', collision: false, pickable: false, visible: true, zIndex: 9_001,
@@ -44,16 +44,16 @@ const draw = await map.addComponent({
   },
   constraints: { containWithin: boundary, allowSelfIntersection: false },
   helper: {
-    draw: 'Click inside the area to start.',
-    drawContinue: 'Click to add a vertex. Snapping is on.',
-    drawFinish: 'Double-click or press Enter to finish. Esc cancels.',
+    draw: 'Click inside the area.',
+    drawContinue: 'Click to add a vertex.',
+    drawFinish: 'Double-click or Enter to finish. Esc to cancel.',
   },
 });
 
 const panel = document.createElement('div');
 panel.style.cssText = 'position:absolute;left:14px;top:14px;z-index:1002;max-width:calc(100% - 28px);box-sizing:border-box;padding:12px;background:#fff;border-radius:8px;font:12px system-ui;box-shadow:0 2px 12px #0002';
 const output = document.createElement('pre');
-output.textContent = 'Add a shape or draw on the map. Esc cancels.';
+output.textContent = 'Add a shape or draw on the map.';
 output.style.cssText = 'margin:8px 0 0;white-space:pre-wrap;max-width:280px;max-height:160px;overflow:auto;font:11px/1.5 ui-monospace,monospace';
 const [addLine, addCircle, undo, clear] = ['Add line', 'Add circle', 'Undo', 'Clear'].map((text) => {
   const button = document.createElement('button');
