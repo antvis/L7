@@ -1,6 +1,6 @@
 # Component configuration
 
-Configure controls, popups, markers, and scale bars in L7 with `map.addComponent`.
+Configure controls, popups, markers, scale bars, and drawing in L7 with `map.addComponent`.
 
 The examples use `map` from the [quick start](https://l7.antv.vision/documentation/quickstart/index.md). See the [component overview](https://l7.antv.vision/documentation/components/index.md) to choose a component.
 
@@ -136,3 +136,15 @@ await map.addComponent({ id: 'distance', type: 'scale', unit: 'metric' });
 The scale bar updates with the camera. In a [Cartesian view](https://l7.antv.vision/documentation/basemaps/configuration/index.md#cartesian-view), set `metersPerUnit` to show it.
 
 [Open the example](https://l7.antv.vision/examples/scale-metric/).
+
+## `draw`
+
+Draw and edit points, lines, polygons, rectangles, and circles on the map, and import or export GeoJSON.
+
+**Minimal example**
+
+```typescript
+await map.addComponent({ id: 'editor', type: 'draw' });
+```
+
+See [DrawConfig](https://l7.antv.vision/documentation/component/draw/index.md#drawconfig) for toolbar, editing, measurement, and snapping options.

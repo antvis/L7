@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>地图绘制 · L7 3.0 文档</title>
+  <meta name="description" content="Draw 用于在地图上绘制、编辑和测量图形，并以 GeoJSON 读写数据。以下示例沿用快速开始中的 map。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/component/draw/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/component/draw/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/component/draw/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/component/draw/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="地图绘制 · L7 3.0 文档">
+  <meta property="og:description" content="Draw 用于在地图上绘制、编辑和测量图形，并以 GeoJSON 读写数据。以下示例沿用快速开始中的 map。">
+  <meta property="og:url" content="https://l7.antv.vision/zh/documentation/component/draw/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="地图绘制 · L7 3.0 文档">
+  <meta name="twitter:description" content="Draw 用于在地图上绘制、编辑和测量图形，并以 GeoJSON 读写数据。以下示例沿用快速开始中的 map。">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"地图绘制","item":"https://l7.antv.vision/zh/documentation/component/draw/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/component/draw/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a><a href="/zh/documentation/component/draw/" aria-current="page">地图绘制</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a><a href="/zh/documentation/component/draw/" aria-current="page">地图绘制</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">组件</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/component-draw.md">编辑此页 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>地图绘制</h1>
+      <p class="docs-description">Draw 用于在地图上绘制、编辑和测量图形，并以 GeoJSON 读写数据。以下示例沿用<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>map</code>。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#快速开始">快速开始</a><a href="#配置">配置</a><a href="#drawconfig" class="docs-toc-nested">DrawConfig</a><a href="#mode" class="docs-toc-nested">mode</a><a href="#工具栏" class="docs-toc-nested">工具栏</a><a href="#keyboard" class="docs-toc-nested">keyboard</a><a href="#modeoptions" class="docs-toc-nested">modeOptions</a><a href="#constraints" class="docs-toc-nested">constraints</a><a href="#measure" class="docs-toc-nested">measure</a><a href="#measure-distance">measure.distance</a><a href="#measure-area">measure.area</a><a href="#history" class="docs-toc-nested">history</a><a href="#snapping" class="docs-toc-nested">snapping</a><a href="#hints" class="docs-toc-nested">hints</a><a href="#styles" class="docs-toc-nested">styles</a><a href="#api">API</a><a href="#update" class="docs-toc-nested">update()</a><a href="#destroy" class="docs-toc-nested">destroy()</a><a href="#setmode" class="docs-toc-nested">setMode()</a><a href="#getmode" class="docs-toc-nested">getMode()</a><a href="#getmodestate" class="docs-toc-nested">getModeState()</a><a href="#appendcoordinates" class="docs-toc-nested">appendCoordinates()</a><a href="#removelastpoint" class="docs-toc-nested">removeLastPoint()</a><a href="#finishdrawing" class="docs-toc-nested">finishDrawing()</a><a href="#abortdrawing" class="docs-toc-nested">abortDrawing()</a><a href="#add" class="docs-toc-nested">add()</a><a href="#get" class="docs-toc-nested">get()</a><a href="#getall" class="docs-toc-nested">getAll()</a><a href="#set" class="docs-toc-nested">set()</a><a href="#delete" class="docs-toc-nested">delete()</a><a href="#deleteselected" class="docs-toc-nested">deleteSelected()</a><a href="#deleteall" class="docs-toc-nested">deleteAll()</a><a href="#setfeatureproperty" class="docs-toc-nested">setFeatureProperty()</a><a href="#selectfeature" class="docs-toc-nested">selectFeature()</a><a href="#selectfeatures" class="docs-toc-nested">selectFeatures()</a><a href="#clearselection" class="docs-toc-nested">clearSelection()</a><a href="#getprimary" class="docs-toc-nested">getPrimary()</a><a href="#getselectedids" class="docs-toc-nested">getSelectedIds()</a><a href="#getselectedfeatures" class="docs-toc-nested">getSelectedFeatures()</a><a href="#canundo" class="docs-toc-nested">canUndo()</a><a href="#canredo" class="docs-toc-nested">canRedo()</a><a href="#undo" class="docs-toc-nested">undo()</a><a href="#redo" class="docs-toc-nested">redo()</a><a href="#on" class="docs-toc-nested">on()</a><a href="#事件">事件</a><a href="#off" class="docs-toc-nested">off()</a><a href="#sethint" class="docs-toc-nested">setHint()</a><a href="#常用场景">常用场景</a><a href="#编辑与多选" class="docs-toc-nested">编辑与多选</a><a href="#触屏" class="docs-toc-nested">触屏</a><a href="#编程绘制" class="docs-toc-nested">编程绘制</a><a href="#导入与导出-geojson" class="docs-toc-nested">导入与导出 GeoJSON</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="快速开始"><a class="docs-heading-link" href="#快速开始">快速开始</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> draw</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'editor'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'draw'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">on</span><span style="color:#24292E">(</span><span style="color:#032F62">'change'</span><span style="color:#24292E">, ({ </span><span style="color:#E36209">data</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(data);</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="配置"><a class="docs-heading-link" href="#配置">配置</a></h2><h3 id="drawconfig"><a class="docs-heading-link" href="#drawconfig">DrawConfig</a></h3><p>传给 <code>map.addComponent()</code>。每张地图只能添加一个 Draw 实例。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>必填</td>
+<td>组件 ID。</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>&#39;draw&#39;</code></td>
+<td>必填</td>
+<td>固定为 <code>&#39;draw&#39;</code>。</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>FeatureCollection</code></td>
+<td>空集合</td>
+<td>初始 GeoJSON 数据。</td>
+</tr>
+<tr>
+<td><a href="#mode"><code>mode</code></a></td>
+<td><code>DrawMode</code></td>
+<td><code>&#39;edit&#39;</code></td>
+<td>初始工具：<code>&#39;edit&#39;</code>、<code>&#39;select&#39;</code>、<code>&#39;point&#39;</code>、<code>&#39;line&#39;</code>、<code>&#39;polygon&#39;</code>、<code>&#39;rectangle&#39;</code>、<code>&#39;circle&#39;</code>、<code>&#39;static&#39;</code>。</td>
+</tr>
+<tr>
+<td><code>visible</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>设为 <code>false</code> 隐藏图形和工具栏，并暂停 Draw 输入；不清空数据。</td>
+</tr>
+<tr>
+<td><a href="#%E5%B7%A5%E5%85%B7%E6%A0%8F"><code>buttons</code></a></td>
+<td><code>readonly DrawControlItem[]</code></td>
+<td>默认按钮</td>
+<td>工具栏按钮及顺序；空数组 <code>[]</code> 隐藏工具栏。</td>
+</tr>
+<tr>
+<td><code>position</code></td>
+<td><code>ControlPosition</code></td>
+<td><code>&#39;top-left&#39;</code></td>
+<td><code>&#39;top-left&#39;</code>、<code>&#39;top&#39;</code>、<code>&#39;top-right&#39;</code>、<code>&#39;bottom-left&#39;</code>、<code>&#39;bottom&#39;</code>、<code>&#39;bottom-right&#39;</code>、<code>&#39;left-top&#39;</code>、<code>&#39;left&#39;</code>、<code>&#39;left-bottom&#39;</code>、<code>&#39;right-top&#39;</code>、<code>&#39;right&#39;</code>、<code>&#39;right-bottom&#39;</code>。</td>
+</tr>
+<tr>
+<td><code>offsetX</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>水平偏移，单位为 CSS 像素，向右为正。</td>
+</tr>
+<tr>
+<td><code>offsetY</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>垂直偏移，单位为 CSS 像素，向下为正。</td>
+</tr>
+<tr>
+<td><code>iconColor</code></td>
+<td><code>string</code></td>
+<td><code>&#39;#344252&#39;</code></td>
+<td>普通图标颜色。</td>
+</tr>
+<tr>
+<td><code>activeIconColor</code></td>
+<td><code>string</code></td>
+<td><code>&#39;#1764d5&#39;</code></td>
+<td>当前工具的图标颜色。</td>
+</tr>
+<tr>
+<td><a href="#keyboard"><code>keyboard</code></a></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>是否启用 Draw 快捷键。</td>
+</tr>
+<tr>
+<td><code>autoSelect</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>绘制完成并回到 <code>edit</code> 或 <code>select</code> 时，选中新图形。</td>
+</tr>
+<tr>
+<td><code>maxCount</code></td>
+<td><code>number</code></td>
+<td>不限</td>
+<td>绘制可创建的图形数量上限。已有要素计入，但不限制导入。设为 <code>1</code> 可限制为单图形。</td>
+</tr>
+<tr>
+<td><a href="#modeoptions"><code>modeOptions</code></a></td>
+<td><code>DrawModes</code></td>
+<td>各工具的默认设置</td>
+<td>分别配置 <code>point</code>、<code>line</code>、<code>polygon</code>、<code>rectangle</code>、<code>circle</code>。</td>
+</tr>
+<tr>
+<td><a href="#constraints"><code>constraints</code></a></td>
+<td><code>DrawConstraintOptions</code></td>
+<td>无限制</td>
+<td>长度、面积、半径、边界与相交限制。</td>
+</tr>
+<tr>
+<td><a href="#measure"><code>measure</code></a></td>
+<td><code>DrawMeasureOptions</code></td>
+<td>关闭</td>
+<td>线长和面积标注。</td>
+</tr>
+<tr>
+<td><a href="#history"><code>history</code></a></td>
+<td><code>number</code></td>
+<td><code>100</code></td>
+<td>可保留的历史快照数；<code>0</code> 关闭撤销和重做。</td>
+</tr>
+<tr>
+<td><a href="#snapping"><code>snapping</code></a></td>
+<td><code>false | DrawSnappingOptions</code></td>
+<td>关闭</td>
+<td>顶点、边、中点和角度吸附。</td>
+</tr>
+<tr>
+<td><a href="#hints"><code>hints</code></a></td>
+<td><code>false | DrawHintOptions</code></td>
+<td>内置提示</td>
+<td>绘制提示文案；<code>false</code> 隐藏。</td>
+</tr>
+<tr>
+<td><a href="#styles"><code>styles</code></a></td>
+<td><code>DrawStyleOptions</code></td>
+<td>内置样式</td>
+<td>图形、手柄、标签和吸附参考线的样式。</td>
+</tr>
+</tbody></table>
+</div><p>用 <a href="#update"><code>draw.update()</code></a> 更新配置。更新为<strong>浅合并</strong>：传入的子对象会整体替换，例如更新 <code>snapping</code> 时，需要一并传入要保留的吸附设置。</p>
+<h3 id="mode"><a class="docs-heading-link" href="#mode"><code>mode</code></a></h3><p><code>mode</code> 决定当前用户操作是选择、绘制，还是仅查看。运行时通过 <a href="#setmode"><code>draw.setMode()</code></a> 切换工具。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&#39;edit&#39;</code></td>
+<td>选择、移动、编辑和删除图形，允许清空、撤销和重做。默认模式。</td>
+</tr>
+<tr>
+<td><code>&#39;select&#39;</code></td>
+<td>只选择图形，支持多选和框选；不会显示编辑手柄或允许修改已有图形。</td>
+</tr>
+<tr>
+<td><code>&#39;point&#39;</code></td>
+<td>点击放置一个点，默认可连续放置。</td>
+</tr>
+<tr>
+<td><code>&#39;line&#39;</code></td>
+<td>添加节点绘制折线。</td>
+</tr>
+<tr>
+<td><code>&#39;polygon&#39;</code></td>
+<td>添加顶点绘制多边形。</td>
+</tr>
+<tr>
+<td><code>&#39;rectangle&#39;</code></td>
+<td>用两个对角点定义矩形。</td>
+</tr>
+<tr>
+<td><code>&#39;circle&#39;</code></td>
+<td>用圆心和圆周上一点定义圆。</td>
+</tr>
+<tr>
+<td><code>&#39;static&#39;</code></td>
+<td>只展示图形，不显示工具栏、不接管地图输入。仍可用数据 API。</td>
+</tr>
+</tbody></table>
+</div><p><code>edit</code> 和 <code>select</code> 之间切换时保留选中项。完成非连续绘制后，回到最近使用的 <code>edit</code> 或 <code>select</code>；如果未使用过这两个工具，回到 <code>edit</code>。从 <code>select</code> 进入绘制时，删除、清空、撤销和重做仍不可通过内置按钮或快捷键使用。数据和历史 API 不受模式限制。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ mode: </span><span style="color:#032F62">'static'</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="工具栏"><a class="docs-heading-link" href="#工具栏">工具栏</a></h3><p>默认按钮依次为 <code>edit</code>、<code>select</code>、<code>point</code>、<code>line</code>、<code>polygon</code>、<code>rectangle</code>、<code>circle</code>、<code>undo</code>、<code>redo</code>、<code>delete</code>、<code>clear</code>。用顶层 <code>buttons</code> 自定义按钮和顺序。自定义按钮复用 <a href="/zh/documentation/components/configuration/#control">Control 按钮格式</a> <code>{ id, label, icon, onClick }</code>，其回调可以调用 Draw 公开 API。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  buttons: [</span><span style="color:#032F62">'edit'</span><span style="color:#24292E">, </span><span style="color:#032F62">'polygon'</span><span style="color:#24292E">, </span><span style="color:#032F62">'undo'</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">  position: </span><span style="color:#032F62">'top-right'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  offsetX: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  offsetY: </span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="keyboard"><a class="docs-heading-link" href="#keyboard"><code>keyboard</code></a></h3><p><code>keyboard</code> 只控制 Draw 的快捷键，不禁用鼠标、触屏、Shift 框选或底图快捷键。使用快捷键前，先让地图获得焦点。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>鼠标或键盘</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>添加点或节点</td>
+<td>单击地图；移动鼠标预览草稿。</td>
+</tr>
+<tr>
+<td>完成线或面</td>
+<td>节点足够后，双击、点击首节点或按 Enter。</td>
+</tr>
+<tr>
+<td>取消绘制或清除选中</td>
+<td>Escape；有草稿时先取消草稿。</td>
+</tr>
+<tr>
+<td>选择图形</td>
+<td>在 <code>edit</code> 或 <code>select</code> 模式下单击图形；单击空白处清除选中。</td>
+</tr>
+<tr>
+<td>切换单个选中项</td>
+<td>Shift + 单击图形。</td>
+</tr>
+<tr>
+<td>框选并追加选中</td>
+<td>Shift + 从空白处拖出选框。</td>
+</tr>
+<tr>
+<td>移动图形或顶点</td>
+<td>拖动选中图形或主选中项的顶点。</td>
+</tr>
+<tr>
+<td>插入或删除顶点</td>
+<td>拖动边的中点插入；右键顶点删除。</td>
+</tr>
+<tr>
+<td>删除选中图形</td>
+<td>Delete 或 Backspace。</td>
+</tr>
+<tr>
+<td>撤销、重做</td>
+<td>Ctrl/Cmd + Z、Ctrl/Cmd + Shift + Z。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ keyboard: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="modeoptions"><a class="docs-heading-link" href="#modeoptions"><code>modeOptions</code></a></h3><p><code>modeOptions</code> 是一个对象，以绘制工具名为键，值是该工具的配置对象。只写需要自定义的工具，其余沿用默认配置。<code>edit</code>、<code>select</code> 和 <code>static</code> 不是绘制工具，不放进 <code>modeOptions</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  modeOptions: {</span></span>
+<span class="line"><span style="color:#24292E">    point: { continueDrawing: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    line: {</span></span>
+<span class="line"><span style="color:#24292E">      interaction: </span><span style="color:#032F62">'drag'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      dragSample: { distance: </span><span style="color:#005CC5">16</span><span style="color:#24292E">, interval: </span><span style="color:#005CC5">50</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    },</span></span>
+<span class="line"><span style="color:#24292E">    polygon: { minPoints: </span><span style="color:#005CC5">4</span><span style="color:#24292E">, maxPoints: </span><span style="color:#005CC5">12</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    rectangle: { interaction: </span><span style="color:#032F62">'click-or-drag'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    circle: { steps: </span><span style="color:#005CC5">48</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>适用工具</th>
+<th>默认值与说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>continueDrawing</code></td>
+<td><code>boolean</code></td>
+<td>所有绘制工具</td>
+<td>点为 <code>true</code>，其他为 <code>false</code>。完成后是否保留当前工具；达到 <code>maxCount</code> 时退出。</td>
+</tr>
+<tr>
+<td><code>interaction</code></td>
+<td><code>DrawGesture</code></td>
+<td>线、面、矩形、圆</td>
+<td>默认 <code>&#39;click&#39;</code>；可选 <code>&#39;drag&#39;</code>（拖绘）或 <code>&#39;click-or-drag&#39;</code>（两者皆可）。</td>
+</tr>
+<tr>
+<td><code>minPoints</code></td>
+<td><code>number</code></td>
+<td>线、面</td>
+<td>最少节点数，线默认 <code>2</code>，面默认 <code>3</code>。</td>
+</tr>
+<tr>
+<td><code>maxPoints</code></td>
+<td><code>number</code></td>
+<td>线、面</td>
+<td>最多节点数，默认不限。达到上限时尝试完成。</td>
+</tr>
+<tr>
+<td><code>dragSample.distance</code></td>
+<td><code>number</code></td>
+<td>拖绘线、面</td>
+<td>采样点的最小间距，默认 <code>12</code> CSS 像素。</td>
+</tr>
+<tr>
+<td><code>dragSample.interval</code></td>
+<td><code>number</code></td>
+<td>拖绘线、面</td>
+<td>采样的最小时间间隔，默认 <code>40</code> 毫秒。</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td><code>number</code></td>
+<td>圆</td>
+<td><code>64</code>；输出多边形的边数，最少 3。</td>
+</tr>
+<tr>
+<td><code>validate</code></td>
+<td><code>(feature: Feature, context: DrawValidationContext) =&gt; DrawValidationResult</code></td>
+<td>所有绘制工具</td>
+<td>默认无。<code>(feature, { mode, phase })</code> 返回布尔值或 <code>{ valid, reason }</code>。</td>
+</tr>
+</tbody></table>
+</div><p><code>phase</code> 为 <code>provisional</code>（添加临时节点）、<code>finish</code>（完成绘制）或 <code>commit</code>（提交编辑）。矩形和圆各使用两个位置，不配置节点数。要临时覆盖工具设置，使用 <code>setMode(mode, options)</code>。</p>
+<h3 id="constraints"><a class="docs-heading-link" href="#constraints"><code>constraints</code></a></h3><p>绘制和编辑时校验几何；<code>data</code>、<code>add()</code> 和 <code>set()</code> 导入的要素不经过这些交互约束。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>allowSelfIntersection</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>是否允许线或面自相交。</td>
+</tr>
+<tr>
+<td><code>minLength</code></td>
+<td><code>number</code></td>
+<td>不限</td>
+<td>线的最小总长，单位为米。</td>
+</tr>
+<tr>
+<td><code>maxLength</code></td>
+<td><code>number</code></td>
+<td>不限</td>
+<td>线的最大总长，单位为米。</td>
+</tr>
+<tr>
+<td><code>minArea</code></td>
+<td><code>number</code></td>
+<td>不限</td>
+<td>面的最小总面积，单位为平方米，扣除孔洞。</td>
+</tr>
+<tr>
+<td><code>maxArea</code></td>
+<td><code>number</code></td>
+<td>不限</td>
+<td>面的最大总面积，单位为平方米，扣除孔洞。</td>
+</tr>
+<tr>
+<td><code>minRadius</code></td>
+<td><code>number</code></td>
+<td>不限</td>
+<td>圆的最小半径，单位为米。</td>
+</tr>
+<tr>
+<td><code>maxRadius</code></td>
+<td><code>number</code></td>
+<td>不限</td>
+<td>圆的最大半径，单位为米。</td>
+</tr>
+<tr>
+<td><code>containWithin</code></td>
+<td><code>Extract&lt;Geometry, { type: &#39;Polygon&#39; | &#39;MultiPolygon&#39; }&gt;</code></td>
+<td>无</td>
+<td><code>Polygon</code> 或 <code>MultiPolygon</code> 几何。可以接触边界，但不能越界或进入孔洞。</td>
+</tr>
+<tr>
+<td><code>preventIntersectionWith</code></td>
+<td><code>FeatureCollection</code></td>
+<td>无</td>
+<td>不得与此 <code>FeatureCollection</code> 内的要素相交，包括接触和包含。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ constraints: { allowSelfIntersection: </span><span style="color:#005CC5">false</span><span style="color:#24292E">, minArea: </span><span style="color:#005CC5">1000</span><span style="color:#24292E"> } });</span></span></code></pre></div><h3 id="measure"><a class="docs-heading-link" href="#measure"><code>measure</code></a></h3><p>传入对象（包括 <code>{}</code>）开启对应标注，传 <code>false</code> 或省略则关闭。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>distance</code></td>
+<td><code>false | DrawDistanceOptions</code></td>
+<td>关闭</td>
+<td>线长标注。</td>
+</tr>
+<tr>
+<td><code>area</code></td>
+<td><code>false | DrawAreaOptions</code></td>
+<td>关闭</td>
+<td>多边形、矩形和圆的面积标注。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  measure: {</span></span>
+<span class="line"><span style="color:#24292E">    distance: { showSegment: </span><span style="color:#005CC5">false</span><span style="color:#24292E">, showTotal: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    area: { showWhen: [</span><span style="color:#032F62">'selected'</span><span style="color:#24292E">] },</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>update()</code> 替换整个 <code>measure</code>。只关闭线长并继续显示面积时，传入 <code>measure: { distance: false, area: {} }</code>。</p>
+<h4 id="measure-distance"><a class="docs-heading-link" href="#measure-distance"><code>measure.distance</code></a></h4><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>showSegment</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>显示各段长度。</td>
+</tr>
+<tr>
+<td><code>showTotal</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>显示总长。</td>
+</tr>
+<tr>
+<td><code>showWhen</code></td>
+<td><code>readonly DrawMeasureState[]</code></td>
+<td><code>[&#39;unselected&#39;, &#39;selected&#39;, &#39;draft&#39;]</code></td>
+<td>显示线长的状态。</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>(meters: number) =&gt; string</code></td>
+<td>公制格式</td>
+<td>自定义线长文本。</td>
+</tr>
+</tbody></table>
+</div><h4 id="measure-area"><a class="docs-heading-link" href="#measure-area"><code>measure.area</code></a></h4><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>showWhen</code></td>
+<td><code>readonly DrawMeasureState[]</code></td>
+<td><code>[&#39;unselected&#39;, &#39;selected&#39;, &#39;draft&#39;]</code></td>
+<td>显示面积的状态。</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>(squareMeters: number) =&gt; string</code></td>
+<td>公制格式</td>
+<td>自定义面积文本。</td>
+</tr>
+</tbody></table>
+</div><h3 id="history"><a class="docs-heading-link" href="#history"><code>history</code></a></h3><p>保留的历史快照数，默认 <code>100</code>。设为 <code>0</code> 会清空记录并关闭撤销和重做。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ history: </span><span style="color:#005CC5">30</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="snapping"><a class="docs-heading-link" href="#snapping"><code>snapping</code></a></h3><p><code>snapping: {}</code> 开启顶点和边吸附，<code>snapping: false</code> 关闭。吸附距离与选择图形的命中容差独立。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>toCoordinate</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>吸附顶点。</td>
+</tr>
+<tr>
+<td><code>toLine</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>吸附边。</td>
+</tr>
+<tr>
+<td><code>toMidpoint</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>吸附边中点，不依赖 <code>toLine</code>。</td>
+</tr>
+<tr>
+<td><code>coordinateTolerance</code></td>
+<td><code>number</code></td>
+<td><code>12</code></td>
+<td>顶点和中点吸附距离，单位为 CSS 像素。</td>
+</tr>
+<tr>
+<td><code>lineTolerance</code></td>
+<td><code>number</code></td>
+<td><code>10</code></td>
+<td>边吸附距离，单位为 CSS 像素。</td>
+</tr>
+<tr>
+<td><code>toDegree</code></td>
+<td><code>{ degree: number; backTracking?: boolean }</code></td>
+<td>关闭</td>
+<td>传对象开启角度吸附。</td>
+</tr>
+<tr>
+<td><code>toDegree.degree</code></td>
+<td><code>number</code></td>
+<td>开启时必填</td>
+<td>屏幕角度步长，单位为度。</td>
+</tr>
+<tr>
+<td><code>toDegree.backTracking</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>是否允许反向吸附。</td>
+</tr>
+<tr>
+<td><code>showGuides</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>显示吸附点和参考线。</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>FeatureCollection | ((position: Position) =&gt; FeatureCollection)</code></td>
+<td>Draw 当前要素</td>
+<td>外部目标集合或返回集合的函数。</td>
+</tr>
+<tr>
+<td><code>filter</code></td>
+<td><code>(feature: Feature) =&gt; boolean</code></td>
+<td>不做额外过滤</td>
+<td>返回 <code>true</code> 则保留候选要素。</td>
+</tr>
+<tr>
+<td><code>toCustom</code></td>
+<td><code>(position: Position) =&gt; Position | null</code></td>
+<td>无</td>
+<td>自定义结果优先；返回 <code>null</code> 回退到内置吸附。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ snapping: { toLine: </span><span style="color:#005CC5">false</span><span style="color:#24292E">, toMidpoint: </span><span style="color:#005CC5">true</span><span style="color:#24292E">, showGuides: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> } });</span></span></code></pre></div><h3 id="hints"><a class="docs-heading-link" href="#hints"><code>hints</code></a></h3><p><code>hints: false</code> 隐藏所有提示。传对象可替换默认文案。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>draw</code></td>
+<td><code>string</code></td>
+<td><code>Click to start.</code></td>
+<td>开始绘制前。</td>
+</tr>
+<tr>
+<td><code>drawContinue</code></td>
+<td><code>string</code></td>
+<td><code>Click to add a vertex.</code></td>
+<td>继续添加节点时。</td>
+</tr>
+<tr>
+<td><code>drawFinish</code></td>
+<td><code>string</code></td>
+<td><code>Double-click or Enter to finish. Esc to cancel.</code></td>
+<td>草稿可完成时。</td>
+</tr>
+<tr>
+<td><code>edit</code></td>
+<td><code>string</code></td>
+<td>无</td>
+<td>选中可编辑图形时。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ hints: { draw: </span><span style="color:#032F62">'单击开始'</span><span style="color:#24292E">, drawFinish: </span><span style="color:#032F62">'双击完成'</span><span style="color:#24292E"> } });</span></span></code></pre></div><h3 id="styles"><a class="docs-heading-link" href="#styles"><code>styles</code></a></h3><p><code>Color</code> 字段用于点填充、线颜色和面描边。图形的 <code>Fill</code> 字段只用于面填充。尺寸以 CSS 像素计。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>normalColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#1677ff&#39;</code></td>
+<td>未选中图形的颜色。</td>
+</tr>
+<tr>
+<td><code>normalFill</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#1677ff44&#39;</code></td>
+<td>未选中面的填充颜色。</td>
+</tr>
+<tr>
+<td><code>activeColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#d97706&#39;</code></td>
+<td>选中图形的颜色。</td>
+</tr>
+<tr>
+<td><code>activeFill</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#f59e0b55&#39;</code></td>
+<td>选中面的填充颜色。</td>
+</tr>
+<tr>
+<td><code>hoverColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>normalColor</code></td>
+<td>悬停图形的颜色。</td>
+</tr>
+<tr>
+<td><code>hoverFill</code></td>
+<td><code>ColorValue</code></td>
+<td><code>normalFill</code></td>
+<td>悬停面的填充颜色。</td>
+</tr>
+<tr>
+<td><code>draftColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>activeColor</code></td>
+<td>草稿图形的颜色。</td>
+</tr>
+<tr>
+<td><code>draftFill</code></td>
+<td><code>ColorValue</code></td>
+<td><code>activeFill</code></td>
+<td>草稿面的填充颜色。</td>
+</tr>
+<tr>
+<td><code>lineWidth</code></td>
+<td><code>number</code></td>
+<td><code>2</code></td>
+<td>线与面的描边宽度。</td>
+</tr>
+<tr>
+<td><code>pointRadius</code></td>
+<td><code>number</code></td>
+<td><code>5</code></td>
+<td>点半径。</td>
+</tr>
+<tr>
+<td><code>vertexColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#f59e0b&#39;</code></td>
+<td>编辑手柄的填充颜色。</td>
+</tr>
+<tr>
+<td><code>handleStrokeColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#d97706&#39;</code></td>
+<td>编辑手柄的描边颜色。</td>
+</tr>
+<tr>
+<td><code>handleRadius</code></td>
+<td><code>number</code></td>
+<td><code>5</code></td>
+<td>编辑手柄的半径。</td>
+</tr>
+<tr>
+<td><code>midpointColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#ffffff&#39;</code></td>
+<td>边中点手柄的颜色。</td>
+</tr>
+<tr>
+<td><code>midpointRadius</code></td>
+<td><code>number</code></td>
+<td><code>4</code></td>
+<td>边中点手柄的半径。</td>
+</tr>
+<tr>
+<td><code>measurementColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#1f2937&#39;</code></td>
+<td>测量文字的颜色。</td>
+</tr>
+<tr>
+<td><code>measurementHaloColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#ffffff&#39;</code></td>
+<td>测量文字的光晕颜色。</td>
+</tr>
+<tr>
+<td><code>measurementFontSize</code></td>
+<td><code>number</code></td>
+<td><code>12</code></td>
+<td>测量文字的字号。</td>
+</tr>
+<tr>
+<td><code>snapColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#06b6d4&#39;</code></td>
+<td>吸附点和参考线。</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ styles: { activeColor: </span><span style="color:#032F62">'#dc2626'</span><span style="color:#24292E">, activeFill: </span><span style="color:#032F62">'#dc262633'</span><span style="color:#24292E">, lineWidth: </span><span style="color:#005CC5">3</span><span style="color:#24292E"> } });</span></span></code></pre></div><h2 id="api"><a class="docs-heading-link" href="#api">API</a></h2><p><code>draw.id</code>、<code>draw.type</code>、<code>draw.options</code> 是只读属性。用 <code>getMode()</code> 读取当前工具；<code>options.mode</code> 是配置值，不随工具栏切换自动变化。以下示例用 <code>&#39;lake&#39;</code>、<code>&#39;park&#39;</code> 指代已存在的要素 ID。</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#update"><code>update()</code></a>、<a href="#destroy"><code>destroy()</code></a></td>
+<td>更新配置或销毁组件。</td>
+</tr>
+<tr>
+<td><a href="#setmode"><code>setMode()</code></a>、<a href="#getmode"><code>getMode()</code></a>、<a href="#getmodestate"><code>getModeState()</code></a></td>
+<td>切换工具、读取当前工具或草稿状态。</td>
+</tr>
+<tr>
+<td><a href="#appendcoordinates"><code>appendCoordinates()</code></a>、<a href="#removelastpoint"><code>removeLastPoint()</code></a>、<a href="#finishdrawing"><code>finishDrawing()</code></a>、<a href="#abortdrawing"><code>abortDrawing()</code></a></td>
+<td>操作当前绘制草稿。</td>
+</tr>
+<tr>
+<td><a href="#add"><code>add()</code></a>、<a href="#get"><code>get()</code></a>、<a href="#getall"><code>getAll()</code></a>、<a href="#set"><code>set()</code></a></td>
+<td>增加、读取、导出或替换数据。</td>
+</tr>
+<tr>
+<td><a href="#delete"><code>delete()</code></a>、<a href="#deleteselected"><code>deleteSelected()</code></a>、<a href="#deleteall"><code>deleteAll()</code></a>、<a href="#setfeatureproperty"><code>setFeatureProperty()</code></a></td>
+<td>删除图形或更新业务属性。</td>
+</tr>
+<tr>
+<td><a href="#selectfeature"><code>selectFeature()</code></a>、<a href="#selectfeatures"><code>selectFeatures()</code></a>、<a href="#clearselection"><code>clearSelection()</code></a></td>
+<td>更新选中集合。</td>
+</tr>
+<tr>
+<td><a href="#getprimary"><code>getPrimary()</code></a>、<a href="#getselectedids"><code>getSelectedIds()</code></a>、<a href="#getselectedfeatures"><code>getSelectedFeatures()</code></a></td>
+<td>读取选中项。</td>
+</tr>
+<tr>
+<td><a href="#canundo"><code>canUndo()</code></a>、<a href="#canredo"><code>canRedo()</code></a>、<a href="#undo"><code>undo()</code></a>、<a href="#redo"><code>redo()</code></a></td>
+<td>查询或操作历史。</td>
+</tr>
+<tr>
+<td><a href="#on"><code>on()</code></a>、<a href="#off"><code>off()</code></a>、<a href="#sethint"><code>setHint()</code></a></td>
+<td>订阅事件或覆盖提示。</td>
+</tr>
+</tbody></table>
+</div><h3 id="update"><a class="docs-heading-link" href="#update"><code>update()</code></a></h3><p>同步浅合并配置，不可更改 <code>id</code> 或 <code>type</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ visible: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="destroy"><a class="docs-heading-link" href="#destroy"><code>destroy()</code></a></h3><p>释放 Draw 资源。通过 <code>map.addComponent()</code> 创建时，推荐用 <code>map.removeComponent(draw.id)</code>，同时从地图注销组件。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">destroy</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setmode"><a class="docs-heading-link" href="#setmode"><code>setMode()</code></a></h3><p>设置当前工具，取消未完成的绘制。可选的第二个参数覆盖该次绘制会话的 <code>modeOptions</code> 设置。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">setMode</span><span style="color:#24292E">(</span><span style="color:#032F62">'polygon'</span><span style="color:#24292E">, { maxPoints: </span><span style="color:#005CC5">6</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="getmode"><a class="docs-heading-link" href="#getmode"><code>getMode()</code></a></h3><p>返回当前工具，例如 <code>&#39;select&#39;</code> 或 <code>&#39;polygon&#39;</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> mode</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">getMode</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="getmodestate"><a class="docs-heading-link" href="#getmodestate"><code>getModeState()</code></a></h3><p>有未提交草稿时返回 <code>&#39;drawing&#39;</code>，否则返回 <code>&#39;ready&#39;</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> drawing</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">getModeState</span><span style="color:#24292E">() </span><span style="color:#D73A49">===</span><span style="color:#032F62"> 'drawing'</span><span style="color:#24292E">;</span></span></code></pre></div><h3 id="appendcoordinates"><a class="docs-heading-link" href="#appendcoordinates"><code>appendCoordinates()</code></a></h3><p>向当前绘制工具追加 <code>[经度, 纬度]</code> 坐标。点立即提交；其他工具可用 <code>finishDrawing()</code> 提交。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">setMode</span><span style="color:#24292E">(</span><span style="color:#032F62">'line'</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">appendCoordinates</span><span style="color:#24292E">([[</span><span style="color:#005CC5">120.14</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">], [</span><span style="color:#005CC5">120.16</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.26</span><span style="color:#24292E">]]);</span></span></code></pre></div><h3 id="removelastpoint"><a class="docs-heading-link" href="#removelastpoint"><code>removeLastPoint()</code></a></h3><p>移除草稿的最后一个节点，不修改已提交的图形。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">removeLastPoint</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="finishdrawing"><a class="docs-heading-link" href="#finishdrawing"><code>finishDrawing()</code></a></h3><p>校验并提交当前草稿，返回新要素。无草稿或校验失败时返回 <code>undefined</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> feature</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">finishDrawing</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="abortdrawing"><a class="docs-heading-link" href="#abortdrawing"><code>abortDrawing()</code></a></h3><p>放弃当前草稿，保留已提交的数据。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">abortDrawing</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="add"><a class="docs-heading-link" href="#add"><code>add()</code></a></h3><p>添加 GeoJSON <code>Feature</code> 或 <code>FeatureCollection</code>，返回新增要素的 ID 数组。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#24292E"> [</span><span style="color:#005CC5">id</span><span style="color:#24292E">] </span><span style="color:#D73A49">=</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">, properties: {}, geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#005CC5">120.14</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">] },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="get"><a class="docs-heading-link" href="#get"><code>get()</code></a></h3><p>按 ID 读取要素副本；找不到时返回 <code>undefined</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> feature</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">(</span><span style="color:#032F62">'lake'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="getall"><a class="docs-heading-link" href="#getall"><code>getAll()</code></a></h3><p>返回当前已提交数据的 <code>FeatureCollection</code> 副本。仅当本次传入 <code>bbox: true</code> 时，为导出的各要素计算包围盒。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> data</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">getAll</span><span style="color:#24292E">({ bbox: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="set"><a class="docs-heading-link" href="#set"><code>set()</code></a></h3><p>用传入的 <code>FeatureCollection</code> 替换全部数据。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">set</span><span style="color:#24292E">({ type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">, features: [] });</span></span></code></pre></div><h3 id="delete"><a class="docs-heading-link" href="#delete"><code>delete()</code></a></h3><p>按一个 ID 或 ID 数组删除要素。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">delete</span><span style="color:#24292E">(</span><span style="color:#032F62">'lake'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="deleteselected"><a class="docs-heading-link" href="#deleteselected"><code>deleteSelected()</code></a></h3><p>删除所有选中的要素。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">deleteSelected</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="deleteall"><a class="docs-heading-link" href="#deleteall"><code>deleteAll()</code></a></h3><p>清空已提交的要素和选中项。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">deleteAll</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setfeatureproperty"><a class="docs-heading-link" href="#setfeatureproperty"><code>setFeatureProperty()</code></a></h3><p>更新一个要素的业务属性，不替换其他属性。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">setFeatureProperty</span><span style="color:#24292E">(</span><span style="color:#032F62">'lake'</span><span style="color:#24292E">, </span><span style="color:#032F62">'name'</span><span style="color:#24292E">, </span><span style="color:#032F62">'西湖'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="selectfeature"><a class="docs-heading-link" href="#selectfeature"><code>selectFeature()</code></a></h3><p>将选中集合替换为指定要素，不切换工具。在 <code>static</code> 模式下无效。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">selectFeature</span><span style="color:#24292E">(</span><span style="color:#032F62">'lake'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="selectfeatures"><a class="docs-heading-link" href="#selectfeatures"><code>selectFeatures()</code></a></h3><p>替换选中集合，最后一个有效 ID 为主选中项。在 <code>static</code> 模式下无效。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">selectFeatures</span><span style="color:#24292E">([</span><span style="color:#032F62">'lake'</span><span style="color:#24292E">, </span><span style="color:#032F62">'park'</span><span style="color:#24292E">]);</span></span></code></pre></div><h3 id="clearselection"><a class="docs-heading-link" href="#clearselection"><code>clearSelection()</code></a></h3><p>取消所有选中项，不删除要素。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">clearSelection</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="getprimary"><a class="docs-heading-link" href="#getprimary"><code>getPrimary()</code></a></h3><p>返回主选中要素；没有选中项时返回 <code>undefined</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> primary</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">getPrimary</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="getselectedids"><a class="docs-heading-link" href="#getselectedids"><code>getSelectedIds()</code></a></h3><p>返回所有选中要素的 ID。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> ids</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">getSelectedIds</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="getselectedfeatures"><a class="docs-heading-link" href="#getselectedfeatures"><code>getSelectedFeatures()</code></a></h3><p>返回所有选中要素的副本。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> selected</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">getSelectedFeatures</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="canundo"><a class="docs-heading-link" href="#canundo"><code>canUndo()</code></a></h3><p>返回当前是否可以撤销。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> canUndo</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">canUndo</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="canredo"><a class="docs-heading-link" href="#canredo"><code>canRedo()</code></a></h3><p>返回当前是否可以重做。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> canRedo</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">canRedo</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="undo"><a class="docs-heading-link" href="#undo"><code>undo()</code></a></h3><p>恢复上一份历史快照；成功返回 <code>true</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">undo</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="redo"><a class="docs-heading-link" href="#redo"><code>redo()</code></a></h3><p>恢复上一次撤销的改动；成功返回 <code>true</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">redo</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="on"><a class="docs-heading-link" href="#on"><code>on()</code></a></h3><p>监听 Draw 事件。需要保存数据或同步业务状态时，优先监听 <code>change</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">on</span><span style="color:#24292E">(</span><span style="color:#032F62">'change'</span><span style="color:#24292E">, ({ </span><span style="color:#E36209">action</span><span style="color:#24292E">, </span><span style="color:#E36209">data</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(action, data));</span></span></code></pre></div><h4 id="事件"><a class="docs-heading-link" href="#事件">事件</a></h4><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>事件</th>
+<th>何时使用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数据</td>
+<td><code>change</code></td>
+<td>已提交数据发生变化；读取 <code>data</code> 或按 <code>action</code> 区分操作。</td>
+</tr>
+<tr>
+<td>数据</td>
+<td><code>create</code>、<code>update</code>、<code>delete</code>、<code>clear</code></td>
+<td>监听绘制完成、交互编辑、删除或清空。<code>delete</code> 和 <code>clear</code> 的 <code>features</code> 包含被移除的要素。</td>
+</tr>
+<tr>
+<td>绘制</td>
+<td><code>drawstart</code>、<code>drawend</code>、<code>drawabort</code></td>
+<td>监听草稿开始、正常提交或取消。<code>drawend</code> 提供新要素。</td>
+</tr>
+<tr>
+<td>选中</td>
+<td><code>select</code>、<code>deselect</code>、<code>selectionchange</code></td>
+<td>监听单个要素的选中或取消，或读取完整选中集合。</td>
+</tr>
+<tr>
+<td>编辑</td>
+<td><code>dragstart</code>、<code>dragging</code>、<code>dragend</code>、<code>vertexadd</code>、<code>vertexremove</code></td>
+<td>监听拖动或顶点增删。</td>
+</tr>
+<tr>
+<td>吸附</td>
+<td><code>snap</code>、<code>unsnap</code></td>
+<td>读取吸附或脱离时的 <code>position</code>。</td>
+</tr>
+<tr>
+<td>模式</td>
+<td><code>modechange</code></td>
+<td>工具切换时读取 <code>mode</code>。</td>
+</tr>
+<tr>
+<td>生命周期</td>
+<td><code>ready</code>、<code>destroy</code></td>
+<td>Draw 准备就绪或销毁。</td>
+</tr>
+<tr>
+<td>错误</td>
+<td><code>error</code></td>
+<td>读取错误；几何校验失败时还可读取校验 <code>phase</code>。</td>
+</tr>
+</tbody></table>
+</div><p>回调总是包含 <code>mode</code>（事件触发时的模式）和 <code>data</code>（已提交的 <code>FeatureCollection</code>）。按事件提供的字段还有 <code>action</code>、<code>feature</code>、<code>features</code>、<code>vertex</code>、<code>position</code>、<code>error</code>、<code>phase</code>。<code>selectionchange</code> 的 <code>feature</code> 是主选中项，<code>features</code> 是全部选中项。</p>
+<p>完成绘制时依次触发 <code>drawend</code>、<code>create</code> 和 <code>change</code>。无论通过工具栏、快捷键还是直接调用 API，删除时先触发 <code>delete</code> 再触发 <code>change</code>；清空时先触发 <code>clear</code> 再触发 <code>change</code>。若选中集合变化，会先触发 <code>selectionchange</code>。<code>add()</code>、<code>set()</code> 导入数据不触发 <code>create</code>。</p>
+<ul>
+<li><code>change.action</code>：<code>create</code>、<code>add</code>、<code>set</code>、<code>delete</code>、<code>clear</code>、<code>propertychange</code>、<code>undo</code>、<code>redo</code>、<code>move</code>、<code>changeCoordinates</code>、<code>addVertex</code>、<code>removeVertex</code>。</li>
+<li><code>update.action</code>：<code>move</code>、<code>changeCoordinates</code>。</li>
+</ul>
+<h3 id="off"><a class="docs-heading-link" href="#off"><code>off()</code></a></h3><p>移除监听器，传入注册时的同一个函数引用。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#6F42C1"> log</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> ({ </span><span style="color:#E36209">data</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(data);</span></span>
+<span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">on</span><span style="color:#24292E">(</span><span style="color:#032F62">'change'</span><span style="color:#24292E">, log);</span></span>
+<span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">off</span><span style="color:#24292E">(</span><span style="color:#032F62">'change'</span><span style="color:#24292E">, log);</span></span></code></pre></div><h3 id="sethint"><a class="docs-heading-link" href="#sethint"><code>setHint()</code></a></h3><p>用字符串或 DOM 元素覆盖当前提示文案，不开启被 <code>hints: false</code> 关闭的提示。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">setHint</span><span style="color:#24292E">(</span><span style="color:#032F62">'单击添加顶点'</span><span style="color:#24292E">);</span></span></code></pre></div><h2 id="常用场景"><a class="docs-heading-link" href="#常用场景">常用场景</a></h2><h3 id="编辑与多选"><a class="docs-heading-link" href="#编辑与多选">编辑与多选</a></h3><p>在 <code>edit</code> 和 <code>select</code> 中，Shift + 单击增减选中项；在空白处 Shift + 拖动将框内图形加到选中集合。在 <code>edit</code> 中拖动选中图形可移动整组；只有主选中项显示顶点手柄。若应用只允许选择而不允许编辑，将初始模式设为 <code>select</code>，且不要在工具栏中提供 <code>edit</code> 按钮。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">setMode</span><span style="color:#24292E">(</span><span style="color:#032F62">'edit'</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">selectFeatures</span><span style="color:#24292E">([</span><span style="color:#032F62">'lake'</span><span style="color:#24292E">, </span><span style="color:#032F62">'park'</span><span style="color:#24292E">]); </span><span style="color:#6A737D">// park 是主选中项</span></span></code></pre></div><h3 id="触屏"><a class="docs-heading-link" href="#触屏">触屏</a></h3><p>单指轻触添加节点或选中图形，拖动手柄编辑。线和面节点足够后，可轻触首节点或再次轻触末节点完成。无需额外配置。</p>
+<h3 id="编程绘制"><a class="docs-heading-link" href="#编程绘制">编程绘制</a></h3><p>隐藏内置工具栏后，仍可从自己的按钮调用绘制 API。与 <code>add()</code> 导入不同，<code>finishDrawing()</code> 会运行绘制校验。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ buttons: [] });</span></span>
+<span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">setMode</span><span style="color:#24292E">(</span><span style="color:#032F62">'line'</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">appendCoordinates</span><span style="color:#24292E">([[</span><span style="color:#005CC5">120.14</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">], [</span><span style="color:#005CC5">120.16</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.26</span><span style="color:#24292E">]]);</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> feature</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">finishDrawing</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="导入与导出-geojson"><a class="docs-heading-link" href="#导入与导出-geojson">导入与导出 GeoJSON</a></h3><p>支持 <code>Point</code>、<code>MultiPoint</code>、<code>LineString</code>、<code>MultiLineString</code>、<code>Polygon</code> 和 <code>MultiPolygon</code>。矩形和圆导出为 <code>Polygon</code>，由 <code>properties.drawType</code> 区分；圆保留 <code>properties.center</code> 和 <code>properties.radius</code>（米）。草稿、参考线和选中状态不导出。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">set</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  features: [{</span></span>
+<span class="line"><span style="color:#24292E">    type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">, id: </span><span style="color:#032F62">'lake'</span><span style="color:#24292E">, properties: { name: </span><span style="color:#032F62">'西湖'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">] },</span></span>
+<span class="line"><span style="color:#24292E">  }],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> saved</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">getAll</span><span style="color:#24292E">();</span></span></code></pre></div></article>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/components/configuration/"><span>上一页</span><strong>组件配置</strong></a><a href="/zh/documentation/advanced/picking/" class="docs-next"><span>下一页</span><strong>拾取与图层交互</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 地图绘制
+
+Draw 用于在地图上绘制、编辑和测量图形，并以 GeoJSON 读写数据。以下示例沿用[快速开始](/documentation/quickstart/)中的 `map`。
+
+## 快速开始
+
+```javascript
+const draw = await map.addComponent({
+  id: &#39;editor&#39;,
+  type: &#39;draw&#39;,
+});
+
+draw.on(&#39;change&#39;, ({ data }) =&gt; {
+  console.log(data);
+});
+```
+
+## 配置
+
+### DrawConfig
+
+传给 `map.addComponent()`。每张地图只能添加一个 Draw 实例。
+
+| 配置 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `id` | `string` | 必填 | 组件 ID。 |
+| `type` | `&#39;draw&#39;` | 必填 | 固定为 `&#39;draw&#39;`。 |
+| `data` | `FeatureCollection` | 空集合 | 初始 GeoJSON 数据。 |
+| [`mode`](#mode) | `DrawMode` | `&#39;edit&#39;` | 初始工具：`&#39;edit&#39;`、`&#39;select&#39;`、`&#39;point&#39;`、`&#39;line&#39;`、`&#39;polygon&#39;`、`&#39;rectangle&#39;`、`&#39;circle&#39;`、`&#39;static&#39;`。 |
+| `visible` | `boolean` | `true` | 设为 `false` 隐藏图形和工具栏，并暂停 Draw 输入；不清空数据。 |
+| [`buttons`](#工具栏) | `readonly DrawControlItem[]` | 默认按钮 | 工具栏按钮及顺序；空数组 `[]` 隐藏工具栏。 |
+| `position` | `ControlPosition` | `&#39;top-left&#39;` | `&#39;top-left&#39;`、`&#39;top&#39;`、`&#39;top-right&#39;`、`&#39;bottom-left&#39;`、`&#39;bottom&#39;`、`&#39;bottom-right&#39;`、`&#39;left-top&#39;`、`&#39;left&#39;`、`&#39;left-bottom&#39;`、`&#39;right-top&#39;`、`&#39;right&#39;`、`&#39;right-bottom&#39;`。 |
+| `offsetX` | `number` | `0` | 水平偏移，单位为 CSS 像素，向右为正。 |
+| `offsetY` | `number` | `0` | 垂直偏移，单位为 CSS 像素，向下为正。 |
+| `iconColor` | `string` | `&#39;#344252&#39;` | 普通图标颜色。 |
+| `activeIconColor` | `string` | `&#39;#1764d5&#39;` | 当前工具的图标颜色。 |
+| [`keyboard`](#keyboard) | `boolean` | `true` | 是否启用 Draw 快捷键。 |
+| `autoSelect` | `boolean` | `true` | 绘制完成并回到 `edit` 或 `select` 时，选中新图形。 |
+| `maxCount` | `number` | 不限 | 绘制可创建的图形数量上限。已有要素计入，但不限制导入。设为 `1` 可限制为单图形。 |
+| [`modeOptions`](#modeoptions) | `DrawModes` | 各工具的默认设置 | 分别配置 `point`、`line`、`polygon`、`rectangle`、`circle`。 |
+| [`constraints`](#constraints) | `DrawConstraintOptions` | 无限制 | 长度、面积、半径、边界与相交限制。 |
+| [`measure`](#measure) | `DrawMeasureOptions` | 关闭 | 线长和面积标注。 |
+| [`history`](#history) | `number` | `100` | 可保留的历史快照数；`0` 关闭撤销和重做。 |
+| [`snapping`](#snapping) | `false \| DrawSnappingOptions` | 关闭 | 顶点、边、中点和角度吸附。 |
+| [`hints`](#hints) | `false \| DrawHintOptions` | 内置提示 | 绘制提示文案；`false` 隐藏。 |
+| [`styles`](#styles) | `DrawStyleOptions` | 内置样式 | 图形、手柄、标签和吸附参考线的样式。 |
+
+用 [`draw.update()`](#update) 更新配置。更新为**浅合并**：传入的子对象会整体替换，例如更新 `snapping` 时，需要一并传入要保留的吸附设置。
+
+### `mode`
+
+`mode` 决定当前用户操作是选择、绘制，还是仅查看。运行时通过 [`draw.setMode()`](#setmode) 切换工具。
+
+| 值 | 行为 |
+| --- | --- |
+| `&#39;edit&#39;` | 选择、移动、编辑和删除图形，允许清空、撤销和重做。默认模式。 |
+| `&#39;select&#39;` | 只选择图形，支持多选和框选；不会显示编辑手柄或允许修改已有图形。 |
+| `&#39;point&#39;` | 点击放置一个点，默认可连续放置。 |
+| `&#39;line&#39;` | 添加节点绘制折线。 |
+| `&#39;polygon&#39;` | 添加顶点绘制多边形。 |
+| `&#39;rectangle&#39;` | 用两个对角点定义矩形。 |
+| `&#39;circle&#39;` | 用圆心和圆周上一点定义圆。 |
+| `&#39;static&#39;` | 只展示图形，不显示工具栏、不接管地图输入。仍可用数据 API。 |
+
+`edit` 和 `select` 之间切换时保留选中项。完成非连续绘制后，回到最近使用的 `edit` 或 `select`；如果未使用过这两个工具，回到 `edit`。从 `select` 进入绘制时，删除、清空、撤销和重做仍不可通过内置按钮或快捷键使用。数据和历史 API 不受模式限制。
+
+```javascript
+draw.update({ mode: &#39;static&#39; });
+```
+
+### 工具栏
+
+默认按钮依次为 `edit`、`select`、`point`、`line`、`polygon`、`rectangle`、`circle`、`undo`、`redo`、`delete`、`clear`。用顶层 `buttons` 自定义按钮和顺序。自定义按钮复用 [Control 按钮格式](/documentation/components/configuration/#control) `{ id, label, icon, onClick }`，其回调可以调用 Draw 公开 API。
+
+```javascript
+draw.update({
+  buttons: [&#39;edit&#39;, &#39;polygon&#39;, &#39;undo&#39;],
+  position: &#39;top-right&#39;,
+  offsetX: -12,
+  offsetY: 12,
+});
+```
+
+### `keyboard`
+
+`keyboard` 只控制 Draw 的快捷键，不禁用鼠标、触屏、Shift 框选或底图快捷键。使用快捷键前，先让地图获得焦点。
+
+| 操作 | 鼠标或键盘 |
+| --- | --- |
+| 添加点或节点 | 单击地图；移动鼠标预览草稿。 |
+| 完成线或面 | 节点足够后，双击、点击首节点或按 Enter。 |
+| 取消绘制或清除选中 | Escape；有草稿时先取消草稿。 |
+| 选择图形 | 在 `edit` 或 `select` 模式下单击图形；单击空白处清除选中。 |
+| 切换单个选中项 | Shift + 单击图形。 |
+| 框选并追加选中 | Shift + 从空白处拖出选框。 |
+| 移动图形或顶点 | 拖动选中图形或主选中项的顶点。 |
+| 插入或删除顶点 | 拖动边的中点插入；右键顶点删除。 |
+| 删除选中图形 | Delete 或 Backspace。 |
+| 撤销、重做 | Ctrl/Cmd + Z、Ctrl/Cmd + Shift + Z。 |
+
+```javascript
+draw.update({ keyboard: false });
+```
+
+### `modeOptions`
+
+`modeOptions` 是一个对象，以绘制工具名为键，值是该工具的配置对象。只写需要自定义的工具，其余沿用默认配置。`edit`、`select` 和 `static` 不是绘制工具，不放进 `modeOptions`。
+
+```javascript
+draw.update({
+  modeOptions: {
+    point: { continueDrawing: false },
+    line: {
+      interaction: &#39;drag&#39;,
+      dragSample: { distance: 16, interval: 50 },
+    },
+    polygon: { minPoints: 4, maxPoints: 12 },
+    rectangle: { interaction: &#39;click-or-drag&#39; },
+    circle: { steps: 48 },
+  },
+});
+```
+
+| 字段 | 类型 | 适用工具 | 默认值与说明 |
+| --- | --- | --- | --- |
+| `continueDrawing` | `boolean` | 所有绘制工具 | 点为 `true`，其他为 `false`。完成后是否保留当前工具；达到 `maxCount` 时退出。 |
+| `interaction` | `DrawGesture` | 线、面、矩形、圆 | 默认 `&#39;click&#39;`；可选 `&#39;drag&#39;`（拖绘）或 `&#39;click-or-drag&#39;`（两者皆可）。 |
+| `minPoints` | `number` | 线、面 | 最少节点数，线默认 `2`，面默认 `3`。 |
+| `maxPoints` | `number` | 线、面 | 最多节点数，默认不限。达到上限时尝试完成。 |
+| `dragSample.distance` | `number` | 拖绘线、面 | 采样点的最小间距，默认 `12` CSS 像素。 |
+| `dragSample.interval` | `number` | 拖绘线、面 | 采样的最小时间间隔，默认 `40` 毫秒。 |
+| `steps` | `number` | 圆 | `64`；输出多边形的边数，最少 3。 |
+| `validate` | `(feature: Feature, context: DrawValidationContext) =&gt; DrawValidationResult` | 所有绘制工具 | 默认无。`(feature, { mode, phase })` 返回布尔值或 `{ valid, reason }`。 |
+
+`phase` 为 `provisional`（添加临时节点）、`finish`（完成绘制）或 `commit`（提交编辑）。矩形和圆各使用两个位置，不配置节点数。要临时覆盖工具设置，使用 `setMode(mode, options)`。
+
+### `constraints`
+
+绘制和编辑时校验几何；`data`、`add()` 和 `set()` 导入的要素不经过这些交互约束。
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `allowSelfIntersection` | `boolean` | `true` | 是否允许线或面自相交。 |
+| `minLength` | `number` | 不限 | 线的最小总长，单位为米。 |
+| `maxLength` | `number` | 不限 | 线的最大总长，单位为米。 |
+| `minArea` | `number` | 不限 | 面的最小总面积，单位为平方米，扣除孔洞。 |
+| `maxArea` | `number` | 不限 | 面的最大总面积，单位为平方米，扣除孔洞。 |
+| `minRadius` | `number` | 不限 | 圆的最小半径，单位为米。 |
+| `maxRadius` | `number` | 不限 | 圆的最大半径，单位为米。 |
+| `containWithin` | `Extract&lt;Geometry, { type: &#39;Polygon&#39; \| &#39;MultiPolygon&#39; }&gt;` | 无 | `Polygon` 或 `MultiPolygon` 几何。可以接触边界，但不能越界或进入孔洞。 |
+| `preventIntersectionWith` | `FeatureCollection` | 无 | 不得与此 `FeatureCollection` 内的要素相交，包括接触和包含。 |
+
+```javascript
+draw.update({ constraints: { allowSelfIntersection: false, minArea: 1000 } });
+```
+
+### `measure`
+
+传入对象（包括 `{}`）开启对应标注，传 `false` 或省略则关闭。
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `distance` | `false \| DrawDistanceOptions` | 关闭 | 线长标注。 |
+| `area` | `false \| DrawAreaOptions` | 关闭 | 多边形、矩形和圆的面积标注。 |
+
+```javascript
+draw.update({
+  measure: {
+    distance: { showSegment: false, showTotal: true },
+    area: { showWhen: [&#39;selected&#39;] },
+  },
+});
+```
+
+`update()` 替换整个 `measure`。只关闭线长并继续显示面积时，传入 `measure: { distance: false, area: {} }`。
+
+#### `measure.distance`
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `showSegment` | `boolean` | `true` | 显示各段长度。 |
+| `showTotal` | `boolean` | `false` | 显示总长。 |
+| `showWhen` | `readonly DrawMeasureState[]` | `[&#39;unselected&#39;, &#39;selected&#39;, &#39;draft&#39;]` | 显示线长的状态。 |
+| `format` | `(meters: number) =&gt; string` | 公制格式 | 自定义线长文本。 |
+
+#### `measure.area`
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `showWhen` | `readonly DrawMeasureState[]` | `[&#39;unselected&#39;, &#39;selected&#39;, &#39;draft&#39;]` | 显示面积的状态。 |
+| `format` | `(squareMeters: number) =&gt; string` | 公制格式 | 自定义面积文本。 |
+
+### `history`
+
+保留的历史快照数，默认 `100`。设为 `0` 会清空记录并关闭撤销和重做。
+
+```javascript
+draw.update({ history: 30 });
+```
+
+### `snapping`
+
+`snapping: {}` 开启顶点和边吸附，`snapping: false` 关闭。吸附距离与选择图形的命中容差独立。
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `toCoordinate` | `boolean` | `true` | 吸附顶点。 |
+| `toLine` | `boolean` | `true` | 吸附边。 |
+| `toMidpoint` | `boolean` | `false` | 吸附边中点，不依赖 `toLine`。 |
+| `coordinateTolerance` | `number` | `12` | 顶点和中点吸附距离，单位为 CSS 像素。 |
+| `lineTolerance` | `number` | `10` | 边吸附距离，单位为 CSS 像素。 |
+| `toDegree` | `{ degree: number; backTracking?: boolean }` | 关闭 | 传对象开启角度吸附。 |
+| `toDegree.degree` | `number` | 开启时必填 | 屏幕角度步长，单位为度。 |
+| `toDegree.backTracking` | `boolean` | `false` | 是否允许反向吸附。 |
+| `showGuides` | `boolean` | `false` | 显示吸附点和参考线。 |
+| `data` | `FeatureCollection \| ((position: Position) =&gt; FeatureCollection)` | Draw 当前要素 | 外部目标集合或返回集合的函数。 |
+| `filter` | `(feature: Feature) =&gt; boolean` | 不做额外过滤 | 返回 `true` 则保留候选要素。 |
+| `toCustom` | `(position: Position) =&gt; Position \| null` | 无 | 自定义结果优先；返回 `null` 回退到内置吸附。 |
+
+```javascript
+draw.update({ snapping: { toLine: false, toMidpoint: true, showGuides: true } });
+```
+
+### `hints`
+
+`hints: false` 隐藏所有提示。传对象可替换默认文案。
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `draw` | `string` | `Click to start.` | 开始绘制前。 |
+| `drawContinue` | `string` | `Click to add a vertex.` | 继续添加节点时。 |
+| `drawFinish` | `string` | `Double-click or Enter to finish. Esc to cancel.` | 草稿可完成时。 |
+| `edit` | `string` | 无 | 选中可编辑图形时。 |
+
+```javascript
+draw.update({ hints: { draw: &#39;单击开始&#39;, drawFinish: &#39;双击完成&#39; } });
+```
+
+### `styles`
+
+`Color` 字段用于点填充、线颜色和面描边。图形的 `Fill` 字段只用于面填充。尺寸以 CSS 像素计。
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `normalColor` | `ColorValue` | `&#39;#1677ff&#39;` | 未选中图形的颜色。 |
+| `normalFill` | `ColorValue` | `&#39;#1677ff44&#39;` | 未选中面的填充颜色。 |
+| `activeColor` | `ColorValue` | `&#39;#d97706&#39;` | 选中图形的颜色。 |
+| `activeFill` | `ColorValue` | `&#39;#f59e0b55&#39;` | 选中面的填充颜色。 |
+| `hoverColor` | `ColorValue` | `normalColor` | 悬停图形的颜色。 |
+| `hoverFill` | `ColorValue` | `normalFill` | 悬停面的填充颜色。 |
+| `draftColor` | `ColorValue` | `activeColor` | 草稿图形的颜色。 |
+| `draftFill` | `ColorValue` | `activeFill` | 草稿面的填充颜色。 |
+| `lineWidth` | `number` | `2` | 线与面的描边宽度。 |
+| `pointRadius` | `number` | `5` | 点半径。 |
+| `vertexColor` | `ColorValue` | `&#39;#f59e0b&#39;` | 编辑手柄的填充颜色。 |
+| `handleStrokeColor` | `ColorValue` | `&#39;#d97706&#39;` | 编辑手柄的描边颜色。 |
+| `handleRadius` | `number` | `5` | 编辑手柄的半径。 |
+| `midpointColor` | `ColorValue` | `&#39;#ffffff&#39;` | 边中点手柄的颜色。 |
+| `midpointRadius` | `number` | `4` | 边中点手柄的半径。 |
+| `measurementColor` | `ColorValue` | `&#39;#1f2937&#39;` | 测量文字的颜色。 |
+| `measurementHaloColor` | `ColorValue` | `&#39;#ffffff&#39;` | 测量文字的光晕颜色。 |
+| `measurementFontSize` | `number` | `12` | 测量文字的字号。 |
+| `snapColor` | `ColorValue` | `&#39;#06b6d4&#39;` | 吸附点和参考线。 |
+
+```javascript
+draw.update({ styles: { activeColor: &#39;#dc2626&#39;, activeFill: &#39;#dc262633&#39;, lineWidth: 3 } });
+```
+
+## API
+
+`draw.id`、`draw.type`、`draw.options` 是只读属性。用 `getMode()` 读取当前工具；`options.mode` 是配置值，不随工具栏切换自动变化。以下示例用 `&#39;lake&#39;`、`&#39;park&#39;` 指代已存在的要素 ID。
+
+| 方法 | 用途 |
+| --- | --- |
+| [`update()`](#update)、[`destroy()`](#destroy) | 更新配置或销毁组件。 |
+| [`setMode()`](#setmode)、[`getMode()`](#getmode)、[`getModeState()`](#getmodestate) | 切换工具、读取当前工具或草稿状态。 |
+| [`appendCoordinates()`](#appendcoordinates)、[`removeLastPoint()`](#removelastpoint)、[`finishDrawing()`](#finishdrawing)、[`abortDrawing()`](#abortdrawing) | 操作当前绘制草稿。 |
+| [`add()`](#add)、[`get()`](#get)、[`getAll()`](#getall)、[`set()`](#set) | 增加、读取、导出或替换数据。 |
+| [`delete()`](#delete)、[`deleteSelected()`](#deleteselected)、[`deleteAll()`](#deleteall)、[`setFeatureProperty()`](#setfeatureproperty) | 删除图形或更新业务属性。 |
+| [`selectFeature()`](#selectfeature)、[`selectFeatures()`](#selectfeatures)、[`clearSelection()`](#clearselection) | 更新选中集合。 |
+| [`getPrimary()`](#getprimary)、[`getSelectedIds()`](#getselectedids)、[`getSelectedFeatures()`](#getselectedfeatures) | 读取选中项。 |
+| [`canUndo()`](#canundo)、[`canRedo()`](#canredo)、[`undo()`](#undo)、[`redo()`](#redo) | 查询或操作历史。 |
+| [`on()`](#on)、[`off()`](#off)、[`setHint()`](#sethint) | 订阅事件或覆盖提示。 |
+
+### `update()`
+
+同步浅合并配置，不可更改 `id` 或 `type`。
+
+```javascript
+draw.update({ visible: false });
+```
+
+### `destroy()`
+
+释放 Draw 资源。通过 `map.addComponent()` 创建时，推荐用 `map.removeComponent(draw.id)`，同时从地图注销组件。
+
+```javascript
+draw.destroy();
+```
+
+### `setMode()`
+
+设置当前工具，取消未完成的绘制。可选的第二个参数覆盖该次绘制会话的 `modeOptions` 设置。
+
+```javascript
+draw.setMode(&#39;polygon&#39;, { maxPoints: 6 });
+```
+
+### `getMode()`
+
+返回当前工具，例如 `&#39;select&#39;` 或 `&#39;polygon&#39;`。
+
+```javascript
+const mode = draw.getMode();
+```
+
+### `getModeState()`
+
+有未提交草稿时返回 `&#39;drawing&#39;`，否则返回 `&#39;ready&#39;`。
+
+```javascript
+const drawing = draw.getModeState() === &#39;drawing&#39;;
+```
+
+### `appendCoordinates()`
+
+向当前绘制工具追加 `[经度, 纬度]` 坐标。点立即提交；其他工具可用 `finishDrawing()` 提交。
+
+```javascript
+draw.setMode(&#39;line&#39;);
+draw.appendCoordinates([[120.14, 30.25], [120.16, 30.26]]);
+```
+
+### `removeLastPoint()`
+
+移除草稿的最后一个节点，不修改已提交的图形。
+
+```javascript
+draw.removeLastPoint();
+```
+
+### `finishDrawing()`
+
+校验并提交当前草稿，返回新要素。无草稿或校验失败时返回 `undefined`。
+
+```javascript
+const feature = draw.finishDrawing();
+```
+
+### `abortDrawing()`
+
+放弃当前草稿，保留已提交的数据。
+
+```javascript
+draw.abortDrawing();
+```
+
+### `add()`
+
+添加 GeoJSON `Feature` 或 `FeatureCollection`，返回新增要素的 ID 数组。
+
+```javascript
+const [id] = draw.add({
+  type: &#39;Feature&#39;, properties: {}, geometry: { type: &#39;Point&#39;, coordinates: [120.14, 30.25] },
+});
+```
+
+### `get()`
+
+按 ID 读取要素副本；找不到时返回 `undefined`。
+
+```javascript
+const feature = draw.get(&#39;lake&#39;);
+```
+
+### `getAll()`
+
+返回当前已提交数据的 `FeatureCollection` 副本。仅当本次传入 `bbox: true` 时，为导出的各要素计算包围盒。
+
+```javascript
+const data = draw.getAll({ bbox: true });
+```
+
+### `set()`
+
+用传入的 `FeatureCollection` 替换全部数据。
+
+```javascript
+draw.set({ type: &#39;FeatureCollection&#39;, features: [] });
+```
+
+### `delete()`
+
+按一个 ID 或 ID 数组删除要素。
+
+```javascript
+draw.delete(&#39;lake&#39;);
+```
+
+### `deleteSelected()`
+
+删除所有选中的要素。
+
+```javascript
+draw.deleteSelected();
+```
+
+### `deleteAll()`
+
+清空已提交的要素和选中项。
+
+```javascript
+draw.deleteAll();
+```
+
+### `setFeatureProperty()`
+
+更新一个要素的业务属性，不替换其他属性。
+
+```javascript
+draw.setFeatureProperty(&#39;lake&#39;, &#39;name&#39;, &#39;西湖&#39;);
+```
+
+### `selectFeature()`
+
+将选中集合替换为指定要素，不切换工具。在 `static` 模式下无效。
+
+```javascript
+draw.selectFeature(&#39;lake&#39;);
+```
+
+### `selectFeatures()`
+
+替换选中集合，最后一个有效 ID 为主选中项。在 `static` 模式下无效。
+
+```javascript
+draw.selectFeatures([&#39;lake&#39;, &#39;park&#39;]);
+```
+
+### `clearSelection()`
+
+取消所有选中项，不删除要素。
+
+```javascript
+draw.clearSelection();
+```
+
+### `getPrimary()`
+
+返回主选中要素；没有选中项时返回 `undefined`。
+
+```javascript
+const primary = draw.getPrimary();
+```
+
+### `getSelectedIds()`
+
+返回所有选中要素的 ID。
+
+```javascript
+const ids = draw.getSelectedIds();
+```
+
+### `getSelectedFeatures()`
+
+返回所有选中要素的副本。
+
+```javascript
+const selected = draw.getSelectedFeatures();
+```
+
+### `canUndo()`
+
+返回当前是否可以撤销。
+
+```javascript
+const canUndo = draw.canUndo();
+```
+
+### `canRedo()`
+
+返回当前是否可以重做。
+
+```javascript
+const canRedo = draw.canRedo();
+```
+
+### `undo()`
+
+恢复上一份历史快照；成功返回 `true`。
+
+```javascript
+draw.undo();
+```
+
+### `redo()`
+
+恢复上一次撤销的改动；成功返回 `true`。
+
+```javascript
+draw.redo();
+```
+
+### `on()`
+
+监听 Draw 事件。需要保存数据或同步业务状态时，优先监听 `change`。
+
+```javascript
+draw.on(&#39;change&#39;, ({ action, data }) =&gt; console.log(action, data));
+```
+
+#### 事件
+
+| 类别 | 事件 | 何时使用 |
+| --- | --- | --- |
+| 数据 | `change` | 已提交数据发生变化；读取 `data` 或按 `action` 区分操作。 |
+| 数据 | `create`、`update`、`delete`、`clear` | 监听绘制完成、交互编辑、删除或清空。`delete` 和 `clear` 的 `features` 包含被移除的要素。 |
+| 绘制 | `drawstart`、`drawend`、`drawabort` | 监听草稿开始、正常提交或取消。`drawend` 提供新要素。 |
+| 选中 | `select`、`deselect`、`selectionchange` | 监听单个要素的选中或取消，或读取完整选中集合。 |
+| 编辑 | `dragstart`、`dragging`、`dragend`、`vertexadd`、`vertexremove` | 监听拖动或顶点增删。 |
+| 吸附 | `snap`、`unsnap` | 读取吸附或脱离时的 `position`。 |
+| 模式 | `modechange` | 工具切换时读取 `mode`。 |
+| 生命周期 | `ready`、`destroy` | Draw 准备就绪或销毁。 |
+| 错误 | `error` | 读取错误；几何校验失败时还可读取校验 `phase`。 |
+
+回调总是包含 `mode`（事件触发时的模式）和 `data`（已提交的 `FeatureCollection`）。按事件提供的字段还有 `action`、`feature`、`features`、`vertex`、`position`、`error`、`phase`。`selectionchange` 的 `feature` 是主选中项，`features` 是全部选中项。
+
+完成绘制时依次触发 `drawend`、`create` 和 `change`。无论通过工具栏、快捷键还是直接调用 API，删除时先触发 `delete` 再触发 `change`；清空时先触发 `clear` 再触发 `change`。若选中集合变化，会先触发 `selectionchange`。`add()`、`set()` 导入数据不触发 `create`。
+
+- `change.action`：`create`、`add`、`set`、`delete`、`clear`、`propertychange`、`undo`、`redo`、`move`、`changeCoordinates`、`addVertex`、`removeVertex`。
+- `update.action`：`move`、`changeCoordinates`。
+
+### `off()`
+
+移除监听器，传入注册时的同一个函数引用。
+
+```javascript
+const log = ({ data }) =&gt; console.log(data);
+draw.on(&#39;change&#39;, log);
+draw.off(&#39;change&#39;, log);
+```
+
+### `setHint()`
+
+用字符串或 DOM 元素覆盖当前提示文案，不开启被 `hints: false` 关闭的提示。
+
+```javascript
+draw.setHint(&#39;单击添加顶点&#39;);
+```
+
+## 常用场景
+
+### 编辑与多选
+
+在 `edit` 和 `select` 中，Shift + 单击增减选中项；在空白处 Shift + 拖动将框内图形加到选中集合。在 `edit` 中拖动选中图形可移动整组；只有主选中项显示顶点手柄。若应用只允许选择而不允许编辑，将初始模式设为 `select`，且不要在工具栏中提供 `edit` 按钮。
+
+```javascript
+draw.setMode(&#39;edit&#39;);
+draw.selectFeatures([&#39;lake&#39;, &#39;park&#39;]); // park 是主选中项
+```
+
+### 触屏
+
+单指轻触添加节点或选中图形，拖动手柄编辑。线和面节点足够后，可轻触首节点或再次轻触末节点完成。无需额外配置。
+
+### 编程绘制
+
+隐藏内置工具栏后，仍可从自己的按钮调用绘制 API。与 `add()` 导入不同，`finishDrawing()` 会运行绘制校验。
+
+```javascript
+draw.update({ buttons: [] });
+draw.setMode(&#39;line&#39;);
+draw.appendCoordinates([[120.14, 30.25], [120.16, 30.26]]);
+const feature = draw.finishDrawing();
+```
+
+### 导入与导出 GeoJSON
+
+支持 `Point`、`MultiPoint`、`LineString`、`MultiLineString`、`Polygon` 和 `MultiPolygon`。矩形和圆导出为 `Polygon`，由 `properties.drawType` 区分；圆保留 `properties.center` 和 `properties.radius`（米）。草稿、参考线和选中状态不导出。
+
+```javascript
+draw.set({
+  type: &#39;FeatureCollection&#39;,
+  features: [{
+    type: &#39;Feature&#39;, id: &#39;lake&#39;, properties: { name: &#39;西湖&#39; },
+    geometry: { type: &#39;Point&#39;, coordinates: [120.148, 30.249] },
+  }],
+});
+const saved = draw.getAll();
+```</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#快速开始">快速开始</a><a href="#配置">配置</a><a href="#drawconfig" class="docs-toc-nested">DrawConfig</a><a href="#mode" class="docs-toc-nested">mode</a><a href="#工具栏" class="docs-toc-nested">工具栏</a><a href="#keyboard" class="docs-toc-nested">keyboard</a><a href="#modeoptions" class="docs-toc-nested">modeOptions</a><a href="#constraints" class="docs-toc-nested">constraints</a><a href="#measure" class="docs-toc-nested">measure</a><a href="#measure-distance">measure.distance</a><a href="#measure-area">measure.area</a><a href="#history" class="docs-toc-nested">history</a><a href="#snapping" class="docs-toc-nested">snapping</a><a href="#hints" class="docs-toc-nested">hints</a><a href="#styles" class="docs-toc-nested">styles</a><a href="#api">API</a><a href="#update" class="docs-toc-nested">update()</a><a href="#destroy" class="docs-toc-nested">destroy()</a><a href="#setmode" class="docs-toc-nested">setMode()</a><a href="#getmode" class="docs-toc-nested">getMode()</a><a href="#getmodestate" class="docs-toc-nested">getModeState()</a><a href="#appendcoordinates" class="docs-toc-nested">appendCoordinates()</a><a href="#removelastpoint" class="docs-toc-nested">removeLastPoint()</a><a href="#finishdrawing" class="docs-toc-nested">finishDrawing()</a><a href="#abortdrawing" class="docs-toc-nested">abortDrawing()</a><a href="#add" class="docs-toc-nested">add()</a><a href="#get" class="docs-toc-nested">get()</a><a href="#getall" class="docs-toc-nested">getAll()</a><a href="#set" class="docs-toc-nested">set()</a><a href="#delete" class="docs-toc-nested">delete()</a><a href="#deleteselected" class="docs-toc-nested">deleteSelected()</a><a href="#deleteall" class="docs-toc-nested">deleteAll()</a><a href="#setfeatureproperty" class="docs-toc-nested">setFeatureProperty()</a><a href="#selectfeature" class="docs-toc-nested">selectFeature()</a><a href="#selectfeatures" class="docs-toc-nested">selectFeatures()</a><a href="#clearselection" class="docs-toc-nested">clearSelection()</a><a href="#getprimary" class="docs-toc-nested">getPrimary()</a><a href="#getselectedids" class="docs-toc-nested">getSelectedIds()</a><a href="#getselectedfeatures" class="docs-toc-nested">getSelectedFeatures()</a><a href="#canundo" class="docs-toc-nested">canUndo()</a><a href="#canredo" class="docs-toc-nested">canRedo()</a><a href="#undo" class="docs-toc-nested">undo()</a><a href="#redo" class="docs-toc-nested">redo()</a><a href="#on" class="docs-toc-nested">on()</a><a href="#事件">事件</a><a href="#off" class="docs-toc-nested">off()</a><a href="#sethint" class="docs-toc-nested">setHint()</a><a href="#常用场景">常用场景</a><a href="#编辑与多选" class="docs-toc-nested">编辑与多选</a><a href="#触屏" class="docs-toc-nested">触屏</a><a href="#编程绘制" class="docs-toc-nested">编程绘制</a><a href="#导入与导出-geojson" class="docs-toc-nested">导入与导出 GeoJSON</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

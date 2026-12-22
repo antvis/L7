@@ -1,6 +1,6 @@
 # 组件配置
 
-用 L7 的 `map.addComponent` 配置地图控件、弹窗、点位标记和比例尺。
+用 L7 的 `map.addComponent` 配置地图控件、弹窗、点位标记、比例尺和绘制组件。
 
 案例沿用[快速开始](https://l7.antv.vision/zh/documentation/quickstart/index.md)中的 `map`。按用途查找组件见[组件总览](https://l7.antv.vision/zh/documentation/components/index.md)。
 
@@ -136,3 +136,15 @@ await map.addComponent({ id: 'distance', type: 'scale', unit: 'metric' });
 比例尺随相机更新。[平面视图](https://l7.antv.vision/zh/documentation/basemaps/configuration/index.md#%E5%B9%B3%E9%9D%A2%E8%A7%86%E5%9B%BE)需要配置 `metersPerUnit` 才显示比例尺。
 
 [打开示例](https://l7.antv.vision/zh/examples/scale-metric/)。
+
+## `draw`
+
+在地图上绘制和编辑点、线、面、矩形与圆，并导入或导出 GeoJSON。
+
+**最简案例**
+
+```typescript
+await map.addComponent({ id: 'editor', type: 'draw' });
+```
+
+工具栏、编辑、测量和吸附等选项见 [DrawConfig 配置](https://l7.antv.vision/zh/documentation/component/draw/index.md#drawconfig)。

@@ -1,6 +1,6 @@
 # 组件总览
 
-组件是在地图上方展示界面的 DOM 元素，不像图层那样渲染数据，也不会出现在导出的 PNG 中。
+组件为地图提供控件、信息和编辑工具。控件、弹窗、点位标记和比例尺是 DOM 覆盖层，不会出现在导出的 PNG 中。绘制组件通过图层渲染几何图形。
 
 ## 选择组件
 
@@ -10,6 +10,7 @@
 | [`popup`](https://l7.antv.vision/zh/documentation/components/configuration/index.md#popup) | 锚定到地图坐标的文本或 DOM 内容 | 展示地标信息或被点击要素的详情 |
 | [`marker`](https://l7.antv.vision/zh/documentation/components/configuration/index.md#marker) | 锚定在地图坐标上的图钉或自定义 DOM | 标记或拖动少量关键点；批量点用点图层或图标图层 |
 | [`scale`](https://l7.antv.vision/zh/documentation/components/configuration/index.md#scale) | 屏幕长度代表的实际距离 | 帮助读者判断地图上的距离 |
+| [`draw`](https://l7.antv.vision/zh/documentation/components/configuration/index.md#draw) | 绘制工具栏和可编辑图形 | 在地图上创建、编辑或测量几何图形 |
 
 ## 使用组件
 

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>Component configuration · L7 3.0 Docs</title>
-  <meta name="description" content="Configure controls, popups, markers, and scale bars in L7 with map.addComponent.">
+  <meta name="description" content="Configure controls, popups, markers, scale bars, and drawing in L7 with map.addComponent.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/documentation/components/configuration/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/components/configuration/">
@@ -17,13 +17,13 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Component configuration · L7 3.0 Docs">
-  <meta property="og:description" content="Configure controls, popups, markers, and scale bars in L7 with map.addComponent.">
+  <meta property="og:description" content="Configure controls, popups, markers, scale bars, and drawing in L7 with map.addComponent.">
   <meta property="og:url" content="https://l7.antv.vision/documentation/components/configuration/">
   <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
   <meta property="og:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Component configuration · L7 3.0 Docs">
-  <meta name="twitter:description" content="Configure controls, popups, markers, and scale bars in L7 with map.addComponent.">
+  <meta name="twitter:description" content="Configure controls, popups, markers, scale bars, and drawing in L7 with map.addComponent.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
   <meta name="twitter:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"Component configuration","item":"https://l7.antv.vision/documentation/components/configuration/"}]}</script>
@@ -69,12 +69,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
     </header>
   <details class="docs-mobile-nav">
     <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
-    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/" aria-current="page">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/" aria-current="page">Component configuration</a><a href="/documentation/component/draw/">Draw</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
   </details>
   <div class="docs-layout">
     <aside class="docs-sidebar">
       <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
-      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/" aria-current="page">Component configuration</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/" aria-current="page">Component configuration</a><a href="/documentation/component/draw/">Draw</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
       <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
     </aside>
     <main class="docs-main" id="docs-content">
@@ -86,10 +86,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
       </div>
       <h1>Component configuration</h1>
-      <p class="docs-description">Configure controls, popups, markers, and scale bars in L7 with <code>map.addComponent</code>.</p>
+      <p class="docs-description">Configure controls, popups, markers, scale bars, and drawing in L7 with <code>map.addComponent</code>.</p>
       <details class="docs-inline-toc">
         <summary>On this page</summary>
-        <nav aria-label="On this page"><a href="#control">control</a><a href="#popup">popup</a><a href="#marker">marker</a><a href="#scale">scale</a></nav>
+        <nav aria-label="On this page"><a href="#control">control</a><a href="#popup">popup</a><a href="#marker">marker</a><a href="#scale">scale</a><a href="#draw">draw</a></nav>
       </details>
       <article class="docs-prose"><p>The examples use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>. See the <a href="/documentation/components/">component overview</a> to choose a component.</p>
 <h2 id="control"><a class="docs-heading-link" href="#control"><code>control</code></a></h2><p>Place zoom, reset, and custom buttons above the map.</p>
@@ -395,12 +395,15 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tbody></table>
 </div><p>The scale bar updates with the camera. In a <a href="/documentation/basemaps/configuration/#cartesian-view">Cartesian view</a>, set <code>metersPerUnit</code> to show it.</p>
 <p><a href="/examples/scale-metric/">Open the example</a>.</p>
+<h2 id="draw"><a class="docs-heading-link" href="#draw"><code>draw</code></a></h2><p>Draw and edit points, lines, polygons, rectangles, and circles on the map, and import or export GeoJSON.</p>
+<p><strong>Minimal example</strong></p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({ id: </span><span style="color:#032F62">'editor'</span><span style="color:#24292E">, type: </span><span style="color:#032F62">'draw'</span><span style="color:#24292E"> });</span></span></code></pre></div><p>See <a href="/documentation/component/draw/#drawconfig">DrawConfig</a> for toolbar, editing, measurement, and snapping options.</p>
 </article>
-      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/components/"><span>Previous</span><strong>Component overview</strong></a><a href="/documentation/advanced/picking/" class="docs-next"><span>Next</span><strong>Picking and layer interaction</strong></a></nav>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/components/"><span>Previous</span><strong>Component overview</strong></a><a href="/documentation/component/draw/" class="docs-next"><span>Next</span><strong>Draw</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
       <textarea id="docs-markdown" hidden># Component configuration
 
-Configure controls, popups, markers, and scale bars in L7 with `map.addComponent`.
+Configure controls, popups, markers, scale bars, and drawing in L7 with `map.addComponent`.
 
 The examples use `map` from the [quick start](/documentation/quickstart/). See the [component overview](/documentation/components/) to choose a component.
 
@@ -535,12 +538,24 @@ await map.addComponent({ id: &#39;distance&#39;, type: &#39;scale&#39;, unit: &#
 
 The scale bar updates with the camera. In a [Cartesian view](/documentation/basemaps/configuration/#cartesian-view), set `metersPerUnit` to show it.
 
-[Open the example](/examples/scale-metric/).</textarea>
+[Open the example](/examples/scale-metric/).
+
+## `draw`
+
+Draw and edit points, lines, polygons, rectangles, and circles on the map, and import or export GeoJSON.
+
+**Minimal example**
+
+```typescript
+await map.addComponent({ id: &#39;editor&#39;, type: &#39;draw&#39; });
+```
+
+See [DrawConfig](/documentation/component/draw/#drawconfig) for toolbar, editing, measurement, and snapping options.</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="On this page">
         <p><span aria-hidden="true">≡</span> On this page</p>
-        <a href="#control">control</a><a href="#popup">popup</a><a href="#marker">marker</a><a href="#scale">scale</a>
+        <a href="#control">control</a><a href="#popup">popup</a><a href="#marker">marker</a><a href="#scale">scale</a><a href="#draw">draw</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
     </aside>

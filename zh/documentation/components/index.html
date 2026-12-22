@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <title>组件总览 · L7 3.0 文档</title>
-  <meta name="description" content="组件是在地图上方展示界面的 DOM 元素，不像图层那样渲染数据，也不会出现在导出的 PNG 中。">
+  <meta name="description" content="组件为地图提供控件、信息和编辑工具。控件、弹窗、点位标记和比例尺是 DOM 覆盖层，不会出现在导出的 PNG 中。绘制组件通过图层渲染几何图形。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/components/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/components/">
@@ -17,13 +17,13 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="组件总览 · L7 3.0 文档">
-  <meta property="og:description" content="组件是在地图上方展示界面的 DOM 元素，不像图层那样渲染数据，也不会出现在导出的 PNG 中。">
+  <meta property="og:description" content="组件为地图提供控件、信息和编辑工具。控件、弹窗、点位标记和比例尺是 DOM 覆盖层，不会出现在导出的 PNG 中。绘制组件通过图层渲染几何图形。">
   <meta property="og:url" content="https://l7.antv.vision/zh/documentation/components/">
   <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
   <meta property="og:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="组件总览 · L7 3.0 文档">
-  <meta name="twitter:description" content="组件是在地图上方展示界面的 DOM 元素，不像图层那样渲染数据，也不会出现在导出的 PNG 中。">
+  <meta name="twitter:description" content="组件为地图提供控件、信息和编辑工具。控件、弹窗、点位标记和比例尺是 DOM 覆盖层，不会出现在导出的 PNG 中。绘制组件通过图层渲染几何图形。">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
   <meta name="twitter:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"组件总览","item":"https://l7.antv.vision/zh/documentation/components/"}]}</script>
@@ -69,12 +69,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
     </header>
   <details class="docs-mobile-nav">
     <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
-    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/" aria-current="page">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/" aria-current="page">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a><a href="/zh/documentation/component/draw/">地图绘制</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
   </details>
   <div class="docs-layout">
     <aside class="docs-sidebar">
       <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
-      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/" aria-current="page">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/" aria-current="page">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a><a href="/zh/documentation/component/draw/">地图绘制</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
       <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
     </aside>
     <main class="docs-main" id="docs-content">
@@ -86,7 +86,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
       </div>
       <h1>组件总览</h1>
-      <p class="docs-description">组件是在地图上方展示界面的 DOM 元素，不像图层那样渲染数据，也不会出现在导出的 PNG 中。</p>
+      <p class="docs-description">组件为地图提供控件、信息和编辑工具。控件、弹窗、点位标记和比例尺是 DOM 覆盖层，不会出现在导出的 PNG 中。绘制组件通过图层渲染几何图形。</p>
       <details class="docs-inline-toc">
         <summary>本页内容</summary>
         <nav aria-label="本页内容"><a href="#选择组件">选择组件</a><a href="#使用组件">使用组件</a></nav>
@@ -119,6 +119,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>屏幕长度代表的实际距离</td>
 <td>帮助读者判断地图上的距离</td>
 </tr>
+<tr>
+<td><a href="/zh/documentation/components/configuration/#draw"><code>draw</code></a></td>
+<td>绘制工具栏和可编辑图形</td>
+<td>在地图上创建、编辑或测量几何图形</td>
+</tr>
 </tbody></table>
 </div><h2 id="使用组件"><a class="docs-heading-link" href="#使用组件">使用组件</a></h2><p>沿用<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>map</code>。在右上角放两组按钮：一组缩放，一组复位。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
@@ -134,7 +139,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
       <textarea id="docs-markdown" hidden># 组件总览
 
-组件是在地图上方展示界面的 DOM 元素，不像图层那样渲染数据，也不会出现在导出的 PNG 中。
+组件为地图提供控件、信息和编辑工具。控件、弹窗、点位标记和比例尺是 DOM 覆盖层，不会出现在导出的 PNG 中。绘制组件通过图层渲染几何图形。
 
 ## 选择组件
 
@@ -144,6 +149,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 | [`popup`](/documentation/components/configuration/#popup) | 锚定到地图坐标的文本或 DOM 内容 | 展示地标信息或被点击要素的详情 |
 | [`marker`](/documentation/components/configuration/#marker) | 锚定在地图坐标上的图钉或自定义 DOM | 标记或拖动少量关键点；批量点用点图层或图标图层 |
 | [`scale`](/documentation/components/configuration/#scale) | 屏幕长度代表的实际距离 | 帮助读者判断地图上的距离 |
+| [`draw`](/documentation/components/configuration/#draw) | 绘制工具栏和可编辑图形 | 在地图上创建、编辑或测量几何图形 |
 
 ## 使用组件
 

@@ -13,6 +13,7 @@
   <url><loc>https://l7.antv.vision/documentation/analysis/operators/</loc></url>
   <url><loc>https://l7.antv.vision/documentation/basemaps/</loc></url>
   <url><loc>https://l7.antv.vision/documentation/basemaps/configuration/</loc></url>
+  <url><loc>https://l7.antv.vision/documentation/component/draw/</loc></url>
   <url><loc>https://l7.antv.vision/documentation/components/</loc></url>
   <url><loc>https://l7.antv.vision/documentation/components/configuration/</loc></url>
   <url><loc>https://l7.antv.vision/documentation/data/</loc></url>
@@ -67,6 +68,9 @@
   <url><loc>https://l7.antv.vision/examples/dem-geotiff/</loc></url>
   <url><loc>https://l7.antv.vision/examples/dem-grid/</loc></url>
   <url><loc>https://l7.antv.vision/examples/density/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/draw-basic/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/draw-editing/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/draw-programmatic/</loc></url>
   <url><loc>https://l7.antv.vision/examples/floor-plan/</loc></url>
   <url><loc>https://l7.antv.vision/examples/geoarrow/</loc></url>
   <url><loc>https://l7.antv.vision/examples/geojson-bounds/</loc></url>
@@ -206,6 +210,7 @@
   <url><loc>https://l7.antv.vision/zh/documentation/analysis/operators/</loc></url>
   <url><loc>https://l7.antv.vision/zh/documentation/basemaps/</loc></url>
   <url><loc>https://l7.antv.vision/zh/documentation/basemaps/configuration/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/documentation/component/draw/</loc></url>
   <url><loc>https://l7.antv.vision/zh/documentation/components/</loc></url>
   <url><loc>https://l7.antv.vision/zh/documentation/components/configuration/</loc></url>
   <url><loc>https://l7.antv.vision/zh/documentation/data/</loc></url>
@@ -260,6 +265,9 @@
   <url><loc>https://l7.antv.vision/zh/examples/dem-geotiff/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/dem-grid/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/density/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/draw-basic/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/draw-editing/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/draw-programmatic/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/floor-plan/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/geoarrow/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/geojson-bounds/</loc></url>

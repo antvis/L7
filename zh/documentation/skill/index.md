@@ -1,6 +1,6 @@
 # Agent Skill
 
-L7 Agent Skill 可以生成交互式地图、修改现有 L7 3.x 应用，也可以在不创建地图的情况下[分析 GeoJSON](https://l7.antv.vision/zh/documentation/analysis/index.md)。
+L7 Agent Skill 可以生成交互式地图、修改现有 L7 3.x 应用、绘制和编辑 GeoJSON 图形，也可以在不创建地图的情况下[分析 GeoJSON](https://l7.antv.vision/zh/documentation/analysis/index.md)。
 
 ## 安装 Skill
 

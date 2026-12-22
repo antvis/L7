@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <title>Draw · L7 3.0 Docs</title>
+  <meta name="description" content="Draw creates, edits, and measures shapes on a map and reads and writes GeoJSON. The examples use the map from the quickstart.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/component/draw/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/component/draw/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/component/draw/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/component/draw/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Draw · L7 3.0 Docs">
+  <meta property="og:description" content="Draw creates, edits, and measures shapes on a map and reads and writes GeoJSON. The examples use the map from the quickstart.">
+  <meta property="og:url" content="https://l7.antv.vision/documentation/component/draw/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Draw · L7 3.0 Docs">
+  <meta name="twitter:description" content="Draw creates, edits, and measures shapes on a map and reads and writes GeoJSON. The examples use the map from the quickstart.">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"Draw","item":"https://l7.antv.vision/documentation/component/draw/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-svkL5e4m.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CA3eRK0B.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-dJFkBwvV.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/component/draw/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a><a href="/documentation/component/draw/" aria-current="page">Draw</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a><a href="/documentation/component/draw/" aria-current="page">Draw</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Components</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/component-draw.md">Edit page <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>Draw</h1>
+      <p class="docs-description">Draw creates, edits, and measures shapes on a map and reads and writes GeoJSON. The examples use the <code>map</code> from the <a href="/documentation/quickstart/">quickstart</a>.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#quick-start">Quick start</a><a href="#configuration">Configuration</a><a href="#drawconfig" class="docs-toc-nested">DrawConfig</a><a href="#mode" class="docs-toc-nested">mode</a><a href="#toolbar" class="docs-toc-nested">Toolbar</a><a href="#keyboard" class="docs-toc-nested">keyboard</a><a href="#modeoptions" class="docs-toc-nested">modeOptions</a><a href="#constraints" class="docs-toc-nested">constraints</a><a href="#measure" class="docs-toc-nested">measure</a><a href="#measure-distance">measure.distance</a><a href="#measure-area">measure.area</a><a href="#history" class="docs-toc-nested">history</a><a href="#snapping" class="docs-toc-nested">snapping</a><a href="#hints" class="docs-toc-nested">hints</a><a href="#styles" class="docs-toc-nested">styles</a><a href="#api">API</a><a href="#update" class="docs-toc-nested">update()</a><a href="#destroy" class="docs-toc-nested">destroy()</a><a href="#setmode" class="docs-toc-nested">setMode()</a><a href="#getmode" class="docs-toc-nested">getMode()</a><a href="#getmodestate" class="docs-toc-nested">getModeState()</a><a href="#appendcoordinates" class="docs-toc-nested">appendCoordinates()</a><a href="#removelastpoint" class="docs-toc-nested">removeLastPoint()</a><a href="#finishdrawing" class="docs-toc-nested">finishDrawing()</a><a href="#abortdrawing" class="docs-toc-nested">abortDrawing()</a><a href="#add" class="docs-toc-nested">add()</a><a href="#get" class="docs-toc-nested">get()</a><a href="#getall" class="docs-toc-nested">getAll()</a><a href="#set" class="docs-toc-nested">set()</a><a href="#delete" class="docs-toc-nested">delete()</a><a href="#deleteselected" class="docs-toc-nested">deleteSelected()</a><a href="#deleteall" class="docs-toc-nested">deleteAll()</a><a href="#setfeatureproperty" class="docs-toc-nested">setFeatureProperty()</a><a href="#selectfeature" class="docs-toc-nested">selectFeature()</a><a href="#selectfeatures" class="docs-toc-nested">selectFeatures()</a><a href="#clearselection" class="docs-toc-nested">clearSelection()</a><a href="#getprimary" class="docs-toc-nested">getPrimary()</a><a href="#getselectedids" class="docs-toc-nested">getSelectedIds()</a><a href="#getselectedfeatures" class="docs-toc-nested">getSelectedFeatures()</a><a href="#canundo" class="docs-toc-nested">canUndo()</a><a href="#canredo" class="docs-toc-nested">canRedo()</a><a href="#undo" class="docs-toc-nested">undo()</a><a href="#redo" class="docs-toc-nested">redo()</a><a href="#on" class="docs-toc-nested">on()</a><a href="#events">Events</a><a href="#off" class="docs-toc-nested">off()</a><a href="#sethint" class="docs-toc-nested">setHint()</a><a href="#common-workflows">Common workflows</a><a href="#editing-and-multi-selection" class="docs-toc-nested">Editing and multi-selection</a><a href="#touch" class="docs-toc-nested">Touch</a><a href="#programmatic-drawing" class="docs-toc-nested">Programmatic drawing</a><a href="#importing-and-exporting-geojson" class="docs-toc-nested">Importing and exporting GeoJSON</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="quick-start"><a class="docs-heading-link" href="#quick-start">Quick start</a></h2><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> draw</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addComponent</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'editor'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'draw'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">on</span><span style="color:#24292E">(</span><span style="color:#032F62">'change'</span><span style="color:#24292E">, ({ </span><span style="color:#E36209">data</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">  console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(data);</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="configuration"><a class="docs-heading-link" href="#configuration">Configuration</a></h2><h3 id="drawconfig"><a class="docs-heading-link" href="#drawconfig">DrawConfig</a></h3><p>Pass this configuration to <code>map.addComponent()</code>. Each map can have one Draw instance.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td>Required</td>
+<td>Component ID.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>&#39;draw&#39;</code></td>
+<td>Required</td>
+<td>Must be <code>&#39;draw&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>FeatureCollection</code></td>
+<td>Empty collection</td>
+<td>Initial GeoJSON data.</td>
+</tr>
+<tr>
+<td><a href="#mode"><code>mode</code></a></td>
+<td><code>DrawMode</code></td>
+<td><code>&#39;edit&#39;</code></td>
+<td>Initial tool: <code>&#39;edit&#39;</code>, <code>&#39;select&#39;</code>, <code>&#39;point&#39;</code>, <code>&#39;line&#39;</code>, <code>&#39;polygon&#39;</code>, <code>&#39;rectangle&#39;</code>, <code>&#39;circle&#39;</code>, or <code>&#39;static&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>visible</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Set to <code>false</code> to hide shapes and the toolbar and suspend Draw input without clearing data.</td>
+</tr>
+<tr>
+<td><a href="#toolbar"><code>buttons</code></a></td>
+<td><code>readonly DrawControlItem[]</code></td>
+<td>Built-in buttons</td>
+<td>Toolbar buttons and their order. An empty array <code>[]</code> hides the toolbar.</td>
+</tr>
+<tr>
+<td><code>position</code></td>
+<td><code>ControlPosition</code></td>
+<td><code>&#39;top-left&#39;</code></td>
+<td><code>&#39;top-left&#39;</code>, <code>&#39;top&#39;</code>, <code>&#39;top-right&#39;</code>, <code>&#39;bottom-left&#39;</code>, <code>&#39;bottom&#39;</code>, <code>&#39;bottom-right&#39;</code>, <code>&#39;left-top&#39;</code>, <code>&#39;left&#39;</code>, <code>&#39;left-bottom&#39;</code>, <code>&#39;right-top&#39;</code>, <code>&#39;right&#39;</code>, <code>&#39;right-bottom&#39;</code>.</td>
+</tr>
+<tr>
+<td><code>offsetX</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>Horizontal offset in CSS pixels, positive to the right.</td>
+</tr>
+<tr>
+<td><code>offsetY</code></td>
+<td><code>number</code></td>
+<td><code>0</code></td>
+<td>Vertical offset in CSS pixels, positive downward.</td>
+</tr>
+<tr>
+<td><code>iconColor</code></td>
+<td><code>string</code></td>
+<td><code>&#39;#344252&#39;</code></td>
+<td>Default icon color.</td>
+</tr>
+<tr>
+<td><code>activeIconColor</code></td>
+<td><code>string</code></td>
+<td><code>&#39;#1764d5&#39;</code></td>
+<td>Active tool icon color.</td>
+</tr>
+<tr>
+<td><a href="#keyboard"><code>keyboard</code></a></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Enable Draw keyboard shortcuts.</td>
+</tr>
+<tr>
+<td><code>autoSelect</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Select the new feature when drawing finishes and returns to <code>edit</code> or <code>select</code>.</td>
+</tr>
+<tr>
+<td><code>maxCount</code></td>
+<td><code>number</code></td>
+<td>Unlimited</td>
+<td>Total feature limit for drawing. Existing features count toward it, but imports are not limited. Use <code>1</code> to limit drawing to one feature.</td>
+</tr>
+<tr>
+<td><a href="#modeoptions"><code>modeOptions</code></a></td>
+<td><code>DrawModes</code></td>
+<td>Tool defaults</td>
+<td>Options for <code>point</code>, <code>line</code>, <code>polygon</code>, <code>rectangle</code>, and <code>circle</code>.</td>
+</tr>
+<tr>
+<td><a href="#constraints"><code>constraints</code></a></td>
+<td><code>DrawConstraintOptions</code></td>
+<td>None</td>
+<td>Length, area, radius, containment, and intersection rules.</td>
+</tr>
+<tr>
+<td><a href="#measure"><code>measure</code></a></td>
+<td><code>DrawMeasureOptions</code></td>
+<td>Off</td>
+<td>Line length and area labels.</td>
+</tr>
+<tr>
+<td><a href="#history"><code>history</code></a></td>
+<td><code>number</code></td>
+<td><code>100</code></td>
+<td>Number of history snapshots. <code>0</code> disables undo and redo.</td>
+</tr>
+<tr>
+<td><a href="#snapping"><code>snapping</code></a></td>
+<td><code>false | DrawSnappingOptions</code></td>
+<td>Off</td>
+<td>Vertex, edge, midpoint, and angle snapping.</td>
+</tr>
+<tr>
+<td><a href="#hints"><code>hints</code></a></td>
+<td><code>false | DrawHintOptions</code></td>
+<td>Built-in hints</td>
+<td>Drawing hint text. <code>false</code> hides hints.</td>
+</tr>
+<tr>
+<td><a href="#styles"><code>styles</code></a></td>
+<td><code>DrawStyleOptions</code></td>
+<td>Built-in styles</td>
+<td>Shape, handle, label, and snap guide styles.</td>
+</tr>
+</tbody></table>
+</div><p><a href="#update"><code>draw.update()</code></a> performs a <strong>shallow merge</strong>. A supplied nested object replaces the whole group. For example, include any snapping settings you want to keep when updating <code>snapping</code>.</p>
+<h3 id="mode"><a class="docs-heading-link" href="#mode"><code>mode</code></a></h3><p><code>mode</code> determines whether user input selects, draws, or leaves shapes untouched. Call <a href="#setmode"><code>draw.setMode()</code></a> to switch tools at runtime.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&#39;edit&#39;</code></td>
+<td>Select, move, edit, or delete shapes. Clear, undo, and redo are enabled. This is the default mode.</td>
+</tr>
+<tr>
+<td><code>&#39;select&#39;</code></td>
+<td>Select shapes, including multiple shapes or a box selection. No editing handles or changes to existing shapes.</td>
+</tr>
+<tr>
+<td><code>&#39;point&#39;</code></td>
+<td>Click to place a point. Stays in point mode by default.</td>
+</tr>
+<tr>
+<td><code>&#39;line&#39;</code></td>
+<td>Add vertices to draw a line.</td>
+</tr>
+<tr>
+<td><code>&#39;polygon&#39;</code></td>
+<td>Add vertices to draw a polygon.</td>
+</tr>
+<tr>
+<td><code>&#39;rectangle&#39;</code></td>
+<td>Define a rectangle with two opposite corners.</td>
+</tr>
+<tr>
+<td><code>&#39;circle&#39;</code></td>
+<td>Define a circle with its center and a point on its edge.</td>
+</tr>
+<tr>
+<td><code>&#39;static&#39;</code></td>
+<td>Display shapes without a toolbar or Draw input. Data APIs remain available.</td>
+</tr>
+</tbody></table>
+</div><p>Switching between <code>edit</code> and <code>select</code> preserves the selection. Finishing a non-repeating drawing returns to the most recently used <code>edit</code> or <code>select</code> tool, or to <code>edit</code> if neither has been used. When drawing from <code>select</code>, the built-in buttons and shortcuts for delete, clear, undo, and redo remain disabled. Data and history API calls are unaffected.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ mode: </span><span style="color:#032F62">'static'</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="toolbar"><a class="docs-heading-link" href="#toolbar">Toolbar</a></h3><p>The default buttons are <code>edit</code>, <code>select</code>, <code>point</code>, <code>line</code>, <code>polygon</code>, <code>rectangle</code>, <code>circle</code>, <code>undo</code>, <code>redo</code>, <code>delete</code>, and <code>clear</code>, in that order. Use the top-level <code>buttons</code> option to choose and order buttons. Custom buttons use the <a href="/documentation/components/configuration/#control">Control button format</a> <code>{ id, label, icon, onClick }</code> and can call the public Draw API.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  buttons: [</span><span style="color:#032F62">'edit'</span><span style="color:#24292E">, </span><span style="color:#032F62">'polygon'</span><span style="color:#24292E">, </span><span style="color:#032F62">'undo'</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">  position: </span><span style="color:#032F62">'top-right'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  offsetX: </span><span style="color:#D73A49">-</span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  offsetY: </span><span style="color:#005CC5">12</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="keyboard"><a class="docs-heading-link" href="#keyboard"><code>keyboard</code></a></h3><p><code>keyboard</code> controls Draw shortcuts only. It does not disable mouse or touch interaction, Shift-drag box selection, or basemap shortcuts. Focus the map before using a shortcut.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Mouse or keyboard</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Add a point or vertex</td>
+<td>Click the map. Move the pointer to preview the draft.</td>
+</tr>
+<tr>
+<td>Finish a line or polygon</td>
+<td>After adding enough vertices, double-click, click the first vertex, or press Enter.</td>
+</tr>
+<tr>
+<td>Cancel drawing or clear selection</td>
+<td>Escape cancels an active draft first.</td>
+</tr>
+<tr>
+<td>Select a shape</td>
+<td>In <code>edit</code> or <code>select</code> mode, click a shape. Click empty space to clear selection.</td>
+</tr>
+<tr>
+<td>Toggle a shape in the selection</td>
+<td>Shift-click a shape.</td>
+</tr>
+<tr>
+<td>Add shapes in a box</td>
+<td>Shift-drag from empty space.</td>
+</tr>
+<tr>
+<td>Move shapes or vertices</td>
+<td>Drag a selected shape or a vertex of the primary selection.</td>
+</tr>
+<tr>
+<td>Insert or remove a vertex</td>
+<td>Drag a midpoint to insert. Right-click a vertex to remove it.</td>
+</tr>
+<tr>
+<td>Delete selected shapes</td>
+<td>Delete or Backspace.</td>
+</tr>
+<tr>
+<td>Undo or redo</td>
+<td>Ctrl/Cmd + Z or Ctrl/Cmd + Shift + Z.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ keyboard: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="modeoptions"><a class="docs-heading-link" href="#modeoptions"><code>modeOptions</code></a></h3><p><code>modeOptions</code> is an object keyed by drawing tool name. Each value is that tool&#39;s options object. Omit tools you want to leave at their defaults. <code>edit</code>, <code>select</code>, and <code>static</code> are not drawing tools and are not keys in <code>modeOptions</code>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  modeOptions: {</span></span>
+<span class="line"><span style="color:#24292E">    point: { continueDrawing: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    line: {</span></span>
+<span class="line"><span style="color:#24292E">      interaction: </span><span style="color:#032F62">'drag'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">      dragSample: { distance: </span><span style="color:#005CC5">16</span><span style="color:#24292E">, interval: </span><span style="color:#005CC5">50</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    },</span></span>
+<span class="line"><span style="color:#24292E">    polygon: { minPoints: </span><span style="color:#005CC5">4</span><span style="color:#24292E">, maxPoints: </span><span style="color:#005CC5">12</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    rectangle: { interaction: </span><span style="color:#032F62">'click-or-drag'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    circle: { steps: </span><span style="color:#005CC5">48</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Tools</th>
+<th>Default and behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>continueDrawing</code></td>
+<td><code>boolean</code></td>
+<td>All drawing tools</td>
+<td><code>true</code> for points, <code>false</code> otherwise. Keep the tool active after finishing unless <code>maxCount</code> is reached.</td>
+</tr>
+<tr>
+<td><code>interaction</code></td>
+<td><code>DrawGesture</code></td>
+<td>Line, polygon, rectangle, circle</td>
+<td><code>&#39;click&#39;</code> by default. Use <code>&#39;drag&#39;</code> or <code>&#39;click-or-drag&#39;</code> to enable drag drawing.</td>
+</tr>
+<tr>
+<td><code>minPoints</code></td>
+<td><code>number</code></td>
+<td>Line, polygon</td>
+<td>Minimum vertex count. Defaults to <code>2</code> for lines and <code>3</code> for polygons.</td>
+</tr>
+<tr>
+<td><code>maxPoints</code></td>
+<td><code>number</code></td>
+<td>Line, polygon</td>
+<td>Maximum vertex count. Unlimited by default. Draw attempts to finish at the limit.</td>
+</tr>
+<tr>
+<td><code>dragSample.distance</code></td>
+<td><code>number</code></td>
+<td>Drag-drawn lines and polygons</td>
+<td>Minimum sample spacing. Defaults to <code>12</code> CSS pixels.</td>
+</tr>
+<tr>
+<td><code>dragSample.interval</code></td>
+<td><code>number</code></td>
+<td>Drag-drawn lines and polygons</td>
+<td>Minimum time between samples. Defaults to <code>40</code> milliseconds.</td>
+</tr>
+<tr>
+<td><code>steps</code></td>
+<td><code>number</code></td>
+<td>Circle</td>
+<td><code>64</code> sides in the output polygon, with a minimum of 3.</td>
+</tr>
+<tr>
+<td><code>validate</code></td>
+<td><code>(feature: Feature, context: DrawValidationContext) =&gt; DrawValidationResult</code></td>
+<td>All drawing tools</td>
+<td>Optional <code>(feature, { mode, phase })</code> callback. Return a boolean or <code>{ valid, reason }</code>.</td>
+</tr>
+</tbody></table>
+</div><p>The validation phase is <code>provisional</code> for draft vertices, <code>finish</code> for completing a drawing, and <code>commit</code> for edits. A rectangle or circle uses two positions and does not take vertex limits. Use <code>setMode(mode, options)</code> for a one-session override.</p>
+<h3 id="constraints"><a class="docs-heading-link" href="#constraints"><code>constraints</code></a></h3><p>Constraints apply to drawing and editing. They do not filter imports through <code>data</code>, <code>add()</code>, or <code>set()</code>.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>allowSelfIntersection</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Allow lines or polygons to intersect themselves.</td>
+</tr>
+<tr>
+<td><code>minLength</code></td>
+<td><code>number</code></td>
+<td>Unlimited</td>
+<td>Minimum total line length in meters.</td>
+</tr>
+<tr>
+<td><code>maxLength</code></td>
+<td><code>number</code></td>
+<td>Unlimited</td>
+<td>Maximum total line length in meters.</td>
+</tr>
+<tr>
+<td><code>minArea</code></td>
+<td><code>number</code></td>
+<td>Unlimited</td>
+<td>Minimum total polygon area in square meters, excluding holes.</td>
+</tr>
+<tr>
+<td><code>maxArea</code></td>
+<td><code>number</code></td>
+<td>Unlimited</td>
+<td>Maximum total polygon area in square meters, excluding holes.</td>
+</tr>
+<tr>
+<td><code>minRadius</code></td>
+<td><code>number</code></td>
+<td>Unlimited</td>
+<td>Minimum circle radius in meters.</td>
+</tr>
+<tr>
+<td><code>maxRadius</code></td>
+<td><code>number</code></td>
+<td>Unlimited</td>
+<td>Maximum circle radius in meters.</td>
+</tr>
+<tr>
+<td><code>containWithin</code></td>
+<td><code>Extract&lt;Geometry, { type: &#39;Polygon&#39; | &#39;MultiPolygon&#39; }&gt;</code></td>
+<td>None</td>
+<td>A <code>Polygon</code> or <code>MultiPolygon</code> geometry. Shapes may touch its boundary but cannot leave it or enter its holes.</td>
+</tr>
+<tr>
+<td><code>preventIntersectionWith</code></td>
+<td><code>FeatureCollection</code></td>
+<td>None</td>
+<td>A <code>FeatureCollection</code> that shapes cannot intersect, touch, or contain.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ constraints: { allowSelfIntersection: </span><span style="color:#005CC5">false</span><span style="color:#24292E">, minArea: </span><span style="color:#005CC5">1000</span><span style="color:#24292E"> } });</span></span></code></pre></div><h3 id="measure"><a class="docs-heading-link" href="#measure"><code>measure</code></a></h3><p>Pass an object (even <code>{}</code>) to enable a measurement. Set it to <code>false</code> or omit it to disable it.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>distance</code></td>
+<td><code>false | DrawDistanceOptions</code></td>
+<td>Off</td>
+<td>Line length labels.</td>
+</tr>
+<tr>
+<td><code>area</code></td>
+<td><code>false | DrawAreaOptions</code></td>
+<td>Off</td>
+<td>Area labels for polygons, rectangles, and circles.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  measure: {</span></span>
+<span class="line"><span style="color:#24292E">    distance: { showSegment: </span><span style="color:#005CC5">false</span><span style="color:#24292E">, showTotal: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    area: { showWhen: [</span><span style="color:#032F62">'selected'</span><span style="color:#24292E">] },</span></span>
+<span class="line"><span style="color:#24292E">  },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><code>update()</code> replaces the entire <code>measure</code> object. To turn off distance labels and keep area labels, pass <code>measure: { distance: false, area: {} }</code>.</p>
+<h4 id="measure-distance"><a class="docs-heading-link" href="#measure-distance"><code>measure.distance</code></a></h4><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>showSegment</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Label each segment.</td>
+</tr>
+<tr>
+<td><code>showTotal</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Label the total length.</td>
+</tr>
+<tr>
+<td><code>showWhen</code></td>
+<td><code>readonly DrawMeasureState[]</code></td>
+<td><code>[&#39;unselected&#39;, &#39;selected&#39;, &#39;draft&#39;]</code></td>
+<td>States that show length labels.</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>(meters: number) =&gt; string</code></td>
+<td>Metric format</td>
+<td>Format length labels.</td>
+</tr>
+</tbody></table>
+</div><h4 id="measure-area"><a class="docs-heading-link" href="#measure-area"><code>measure.area</code></a></h4><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>showWhen</code></td>
+<td><code>readonly DrawMeasureState[]</code></td>
+<td><code>[&#39;unselected&#39;, &#39;selected&#39;, &#39;draft&#39;]</code></td>
+<td>States that show area labels.</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>(squareMeters: number) =&gt; string</code></td>
+<td>Metric format</td>
+<td>Format area labels.</td>
+</tr>
+</tbody></table>
+</div><h3 id="history"><a class="docs-heading-link" href="#history"><code>history</code></a></h3><p>The default limit is 100 history snapshots. Set <code>history: 0</code> to clear the history and disable undo and redo.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ history: </span><span style="color:#005CC5">30</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="snapping"><a class="docs-heading-link" href="#snapping"><code>snapping</code></a></h3><p><code>snapping: {}</code> enables vertex and edge snapping. <code>snapping: false</code> disables it. Snap distances are independent of the selection hit tolerance.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>toCoordinate</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Snap to vertices.</td>
+</tr>
+<tr>
+<td><code>toLine</code></td>
+<td><code>boolean</code></td>
+<td><code>true</code></td>
+<td>Snap to edges.</td>
+</tr>
+<tr>
+<td><code>toMidpoint</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Snap to edge midpoints independently of <code>toLine</code>.</td>
+</tr>
+<tr>
+<td><code>coordinateTolerance</code></td>
+<td><code>number</code></td>
+<td><code>12</code></td>
+<td>Vertex and midpoint snap distance, in CSS pixels.</td>
+</tr>
+<tr>
+<td><code>lineTolerance</code></td>
+<td><code>number</code></td>
+<td><code>10</code></td>
+<td>Edge snap distance, in CSS pixels.</td>
+</tr>
+<tr>
+<td><code>toDegree</code></td>
+<td><code>{ degree: number; backTracking?: boolean }</code></td>
+<td>Off</td>
+<td>Pass an object to enable angle snapping.</td>
+</tr>
+<tr>
+<td><code>toDegree.degree</code></td>
+<td><code>number</code></td>
+<td>Required when enabled</td>
+<td>Screen angle increment in degrees.</td>
+</tr>
+<tr>
+<td><code>toDegree.backTracking</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Allow snapping back along the previous segment.</td>
+</tr>
+<tr>
+<td><code>showGuides</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td>Show the snap point and guide line.</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>FeatureCollection | ((position: Position) =&gt; FeatureCollection)</code></td>
+<td>Draw features</td>
+<td>An external target collection or a function returning one.</td>
+</tr>
+<tr>
+<td><code>filter</code></td>
+<td><code>(feature: Feature) =&gt; boolean</code></td>
+<td>No user filter</td>
+<td>Return <code>true</code> to keep a candidate feature.</td>
+</tr>
+<tr>
+<td><code>toCustom</code></td>
+<td><code>(position: Position) =&gt; Position | null</code></td>
+<td>None</td>
+<td>A custom result takes precedence. Return <code>null</code> to fall back to built-in snapping.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ snapping: { toLine: </span><span style="color:#005CC5">false</span><span style="color:#24292E">, toMidpoint: </span><span style="color:#005CC5">true</span><span style="color:#24292E">, showGuides: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> } });</span></span></code></pre></div><h3 id="hints"><a class="docs-heading-link" href="#hints"><code>hints</code></a></h3><p>Use <code>hints: false</code> to hide all hints. Pass an object to override the default text.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>draw</code></td>
+<td><code>string</code></td>
+<td><code>Click to start.</code></td>
+<td>Before drawing starts.</td>
+</tr>
+<tr>
+<td><code>drawContinue</code></td>
+<td><code>string</code></td>
+<td><code>Click to add a vertex.</code></td>
+<td>While adding vertices.</td>
+</tr>
+<tr>
+<td><code>drawFinish</code></td>
+<td><code>string</code></td>
+<td><code>Double-click or Enter to finish. Esc to cancel.</code></td>
+<td>When the draft can be finished.</td>
+</tr>
+<tr>
+<td><code>edit</code></td>
+<td><code>string</code></td>
+<td>None</td>
+<td>When an editable shape is selected.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ hints: { draw: </span><span style="color:#032F62">'Click to start.'</span><span style="color:#24292E">, drawFinish: </span><span style="color:#032F62">'Double-click to finish.'</span><span style="color:#24292E"> } });</span></span></code></pre></div><h3 id="styles"><a class="docs-heading-link" href="#styles"><code>styles</code></a></h3><p>Shape <code>Color</code> fields control point fill, line color, or polygon outline. Shape <code>Fill</code> fields control polygon interiors. Sizes are in CSS pixels.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>normalColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#1677ff&#39;</code></td>
+<td>Color of unselected shapes.</td>
+</tr>
+<tr>
+<td><code>normalFill</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#1677ff44&#39;</code></td>
+<td>Fill of unselected polygons.</td>
+</tr>
+<tr>
+<td><code>activeColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#d97706&#39;</code></td>
+<td>Color of selected shapes.</td>
+</tr>
+<tr>
+<td><code>activeFill</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#f59e0b55&#39;</code></td>
+<td>Fill of selected polygons.</td>
+</tr>
+<tr>
+<td><code>hoverColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>normalColor</code></td>
+<td>Color of hovered shapes.</td>
+</tr>
+<tr>
+<td><code>hoverFill</code></td>
+<td><code>ColorValue</code></td>
+<td><code>normalFill</code></td>
+<td>Fill of hovered polygons.</td>
+</tr>
+<tr>
+<td><code>draftColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>activeColor</code></td>
+<td>Color of draft shapes.</td>
+</tr>
+<tr>
+<td><code>draftFill</code></td>
+<td><code>ColorValue</code></td>
+<td><code>activeFill</code></td>
+<td>Fill of draft polygons.</td>
+</tr>
+<tr>
+<td><code>lineWidth</code></td>
+<td><code>number</code></td>
+<td><code>2</code></td>
+<td>Line or polygon outline width.</td>
+</tr>
+<tr>
+<td><code>pointRadius</code></td>
+<td><code>number</code></td>
+<td><code>5</code></td>
+<td>Point radius.</td>
+</tr>
+<tr>
+<td><code>vertexColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#f59e0b&#39;</code></td>
+<td>Fill of editing handles.</td>
+</tr>
+<tr>
+<td><code>handleStrokeColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#d97706&#39;</code></td>
+<td>Outline color of editing handles.</td>
+</tr>
+<tr>
+<td><code>handleRadius</code></td>
+<td><code>number</code></td>
+<td><code>5</code></td>
+<td>Radius of editing handles.</td>
+</tr>
+<tr>
+<td><code>midpointColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#ffffff&#39;</code></td>
+<td>Color of edge midpoint handles.</td>
+</tr>
+<tr>
+<td><code>midpointRadius</code></td>
+<td><code>number</code></td>
+<td><code>4</code></td>
+<td>Radius of edge midpoint handles.</td>
+</tr>
+<tr>
+<td><code>measurementColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#1f2937&#39;</code></td>
+<td>Measurement text color.</td>
+</tr>
+<tr>
+<td><code>measurementHaloColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#ffffff&#39;</code></td>
+<td>Measurement text halo color.</td>
+</tr>
+<tr>
+<td><code>measurementFontSize</code></td>
+<td><code>number</code></td>
+<td><code>12</code></td>
+<td>Measurement text size.</td>
+</tr>
+<tr>
+<td><code>snapColor</code></td>
+<td><code>ColorValue</code></td>
+<td><code>&#39;#06b6d4&#39;</code></td>
+<td>Snap point and guide line.</td>
+</tr>
+</tbody></table>
+</div><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ styles: { activeColor: </span><span style="color:#032F62">'#dc2626'</span><span style="color:#24292E">, activeFill: </span><span style="color:#032F62">'#dc262633'</span><span style="color:#24292E">, lineWidth: </span><span style="color:#005CC5">3</span><span style="color:#24292E"> } });</span></span></code></pre></div><h2 id="api"><a class="docs-heading-link" href="#api">API</a></h2><p><code>draw.id</code>, <code>draw.type</code>, and <code>draw.options</code> are read-only. Use <code>getMode()</code> for the active tool; <code>options.mode</code> is the configured value and does not follow toolbar changes. Examples with <code>&#39;lake&#39;</code> and <code>&#39;park&#39;</code> assume those feature IDs already exist.</p>
+<div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#update"><code>update()</code></a>, <a href="#destroy"><code>destroy()</code></a></td>
+<td>Update the configuration or destroy the component.</td>
+</tr>
+<tr>
+<td><a href="#setmode"><code>setMode()</code></a>, <a href="#getmode"><code>getMode()</code></a>, <a href="#getmodestate"><code>getModeState()</code></a></td>
+<td>Switch tools or read the current tool or draft state.</td>
+</tr>
+<tr>
+<td><a href="#appendcoordinates"><code>appendCoordinates()</code></a>, <a href="#removelastpoint"><code>removeLastPoint()</code></a>, <a href="#finishdrawing"><code>finishDrawing()</code></a>, <a href="#abortdrawing"><code>abortDrawing()</code></a></td>
+<td>Work with the active draft.</td>
+</tr>
+<tr>
+<td><a href="#add"><code>add()</code></a>, <a href="#get"><code>get()</code></a>, <a href="#getall"><code>getAll()</code></a>, <a href="#set"><code>set()</code></a></td>
+<td>Add, read, export, or replace data.</td>
+</tr>
+<tr>
+<td><a href="#delete"><code>delete()</code></a>, <a href="#deleteselected"><code>deleteSelected()</code></a>, <a href="#deleteall"><code>deleteAll()</code></a>, <a href="#setfeatureproperty"><code>setFeatureProperty()</code></a></td>
+<td>Remove features or update a property.</td>
+</tr>
+<tr>
+<td><a href="#selectfeature"><code>selectFeature()</code></a>, <a href="#selectfeatures"><code>selectFeatures()</code></a>, <a href="#clearselection"><code>clearSelection()</code></a></td>
+<td>Change the selection.</td>
+</tr>
+<tr>
+<td><a href="#getprimary"><code>getPrimary()</code></a>, <a href="#getselectedids"><code>getSelectedIds()</code></a>, <a href="#getselectedfeatures"><code>getSelectedFeatures()</code></a></td>
+<td>Read the selection.</td>
+</tr>
+<tr>
+<td><a href="#canundo"><code>canUndo()</code></a>, <a href="#canredo"><code>canRedo()</code></a>, <a href="#undo"><code>undo()</code></a>, <a href="#redo"><code>redo()</code></a></td>
+<td>Check or use history.</td>
+</tr>
+<tr>
+<td><a href="#on"><code>on()</code></a>, <a href="#off"><code>off()</code></a>, <a href="#sethint"><code>setHint()</code></a></td>
+<td>Manage listeners or override hints.</td>
+</tr>
+</tbody></table>
+</div><h3 id="update"><a class="docs-heading-link" href="#update"><code>update()</code></a></h3><p>Shallow-merge configuration synchronously. <code>id</code> and <code>type</code> cannot change.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ visible: </span><span style="color:#005CC5">false</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="destroy"><a class="docs-heading-link" href="#destroy"><code>destroy()</code></a></h3><p>Release Draw resources. For an instance created with <code>map.addComponent()</code>, prefer <code>map.removeComponent(draw.id)</code> to unregister it from the map as well.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">destroy</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setmode"><a class="docs-heading-link" href="#setmode"><code>setMode()</code></a></h3><p>Set the active tool and cancel any unfinished drawing. An optional second argument overrides <code>modeOptions</code> for the current drawing session.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">setMode</span><span style="color:#24292E">(</span><span style="color:#032F62">'polygon'</span><span style="color:#24292E">, { maxPoints: </span><span style="color:#005CC5">6</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="getmode"><a class="docs-heading-link" href="#getmode"><code>getMode()</code></a></h3><p>Return the active tool, such as <code>&#39;select&#39;</code> or <code>&#39;polygon&#39;</code>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> mode</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">getMode</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="getmodestate"><a class="docs-heading-link" href="#getmodestate"><code>getModeState()</code></a></h3><p>Return <code>&#39;drawing&#39;</code> while a draft exists, or <code>&#39;ready&#39;</code> otherwise.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> drawing</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">getModeState</span><span style="color:#24292E">() </span><span style="color:#D73A49">===</span><span style="color:#032F62"> 'drawing'</span><span style="color:#24292E">;</span></span></code></pre></div><h3 id="appendcoordinates"><a class="docs-heading-link" href="#appendcoordinates"><code>appendCoordinates()</code></a></h3><p>Append <code>[longitude, latitude]</code> positions to the active drawing tool. Points commit immediately; use <code>finishDrawing()</code> to submit other shapes.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">setMode</span><span style="color:#24292E">(</span><span style="color:#032F62">'line'</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">appendCoordinates</span><span style="color:#24292E">([[</span><span style="color:#005CC5">120.14</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">], [</span><span style="color:#005CC5">120.16</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.26</span><span style="color:#24292E">]]);</span></span></code></pre></div><h3 id="removelastpoint"><a class="docs-heading-link" href="#removelastpoint"><code>removeLastPoint()</code></a></h3><p>Remove the last vertex from the draft without changing committed features.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">removeLastPoint</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="finishdrawing"><a class="docs-heading-link" href="#finishdrawing"><code>finishDrawing()</code></a></h3><p>Validate and commit the draft, returning the new feature. Return <code>undefined</code> if no draft exists or validation fails.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> feature</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">finishDrawing</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="abortdrawing"><a class="docs-heading-link" href="#abortdrawing"><code>abortDrawing()</code></a></h3><p>Discard the current draft without changing committed data.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">abortDrawing</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="add"><a class="docs-heading-link" href="#add"><code>add()</code></a></h3><p>Add a GeoJSON <code>Feature</code> or <code>FeatureCollection</code> and return the new feature IDs.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#24292E"> [</span><span style="color:#005CC5">id</span><span style="color:#24292E">] </span><span style="color:#D73A49">=</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">, properties: {}, geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#005CC5">120.14</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">] },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="get"><a class="docs-heading-link" href="#get"><code>get()</code></a></h3><p>Read a copy of a feature by ID, or return <code>undefined</code> if not found.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> feature</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">(</span><span style="color:#032F62">'lake'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="getall"><a class="docs-heading-link" href="#getall"><code>getAll()</code></a></h3><p>Return a copy of committed data as a <code>FeatureCollection</code>. Pass <code>bbox: true</code> to calculate each feature&#39;s bounding box for this export only.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> data</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">getAll</span><span style="color:#24292E">({ bbox: </span><span style="color:#005CC5">true</span><span style="color:#24292E"> });</span></span></code></pre></div><h3 id="set"><a class="docs-heading-link" href="#set"><code>set()</code></a></h3><p>Replace all features with the supplied <code>FeatureCollection</code>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">set</span><span style="color:#24292E">({ type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">, features: [] });</span></span></code></pre></div><h3 id="delete"><a class="docs-heading-link" href="#delete"><code>delete()</code></a></h3><p>Delete features by one ID or an array of IDs.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">delete</span><span style="color:#24292E">(</span><span style="color:#032F62">'lake'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="deleteselected"><a class="docs-heading-link" href="#deleteselected"><code>deleteSelected()</code></a></h3><p>Delete all selected features.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">deleteSelected</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="deleteall"><a class="docs-heading-link" href="#deleteall"><code>deleteAll()</code></a></h3><p>Clear committed features and the selection.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">deleteAll</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="setfeatureproperty"><a class="docs-heading-link" href="#setfeatureproperty"><code>setFeatureProperty()</code></a></h3><p>Set one property without replacing the feature&#39;s other properties.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">setFeatureProperty</span><span style="color:#24292E">(</span><span style="color:#032F62">'lake'</span><span style="color:#24292E">, </span><span style="color:#032F62">'name'</span><span style="color:#24292E">, </span><span style="color:#032F62">'West Lake'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="selectfeature"><a class="docs-heading-link" href="#selectfeature"><code>selectFeature()</code></a></h3><p>Replace the selection with one feature without switching tools. Has no effect in <code>static</code> mode.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">selectFeature</span><span style="color:#24292E">(</span><span style="color:#032F62">'lake'</span><span style="color:#24292E">);</span></span></code></pre></div><h3 id="selectfeatures"><a class="docs-heading-link" href="#selectfeatures"><code>selectFeatures()</code></a></h3><p>Replace the selection. The last valid ID becomes the primary selection. Has no effect in <code>static</code> mode.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">selectFeatures</span><span style="color:#24292E">([</span><span style="color:#032F62">'lake'</span><span style="color:#24292E">, </span><span style="color:#032F62">'park'</span><span style="color:#24292E">]);</span></span></code></pre></div><h3 id="clearselection"><a class="docs-heading-link" href="#clearselection"><code>clearSelection()</code></a></h3><p>Clear the selection without deleting features.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">clearSelection</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="getprimary"><a class="docs-heading-link" href="#getprimary"><code>getPrimary()</code></a></h3><p>Return the primary selected feature, or <code>undefined</code> if nothing is selected.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> primary</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">getPrimary</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="getselectedids"><a class="docs-heading-link" href="#getselectedids"><code>getSelectedIds()</code></a></h3><p>Return the IDs of all selected features.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> ids</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">getSelectedIds</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="getselectedfeatures"><a class="docs-heading-link" href="#getselectedfeatures"><code>getSelectedFeatures()</code></a></h3><p>Return copies of all selected features.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> selected</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">getSelectedFeatures</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="canundo"><a class="docs-heading-link" href="#canundo"><code>canUndo()</code></a></h3><p>Return whether an undo is available.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> canUndo</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">canUndo</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="canredo"><a class="docs-heading-link" href="#canredo"><code>canRedo()</code></a></h3><p>Return whether a redo is available.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> canRedo</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">canRedo</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="undo"><a class="docs-heading-link" href="#undo"><code>undo()</code></a></h3><p>Restore the previous history snapshot. Return <code>true</code> on success.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">undo</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="redo"><a class="docs-heading-link" href="#redo"><code>redo()</code></a></h3><p>Restore the last undone change. Return <code>true</code> on success.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">redo</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="on"><a class="docs-heading-link" href="#on"><code>on()</code></a></h3><p>Listen for a Draw event. Use <code>change</code> to save data or keep application state in sync.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">on</span><span style="color:#24292E">(</span><span style="color:#032F62">'change'</span><span style="color:#24292E">, ({ </span><span style="color:#E36209">action</span><span style="color:#24292E">, </span><span style="color:#E36209">data</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(action, data));</span></span></code></pre></div><h4 id="events"><a class="docs-heading-link" href="#events">Events</a></h4><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Events</th>
+<th>When to use them</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Data</td>
+<td><code>change</code></td>
+<td>Committed data changed. Read <code>data</code>, or distinguish operations by <code>action</code>.</td>
+</tr>
+<tr>
+<td>Data</td>
+<td><code>create</code>, <code>update</code>, <code>delete</code>, <code>clear</code></td>
+<td>Listen for completed drawings, interactive edits, deletion, and clearing. For <code>delete</code> and <code>clear</code>, <code>features</code> contains the removed features.</td>
+</tr>
+<tr>
+<td>Drawing</td>
+<td><code>drawstart</code>, <code>drawend</code>, <code>drawabort</code></td>
+<td>Track when a draft starts, commits, or is canceled. <code>drawend</code> includes the new feature.</td>
+</tr>
+<tr>
+<td>Selection</td>
+<td><code>select</code>, <code>deselect</code>, <code>selectionchange</code></td>
+<td>Track individual selection changes or read the full selection.</td>
+</tr>
+<tr>
+<td>Editing</td>
+<td><code>dragstart</code>, <code>dragging</code>, <code>dragend</code>, <code>vertexadd</code>, <code>vertexremove</code></td>
+<td>Track dragging or vertex insertion and removal.</td>
+</tr>
+<tr>
+<td>Snapping</td>
+<td><code>snap</code>, <code>unsnap</code></td>
+<td>Read the <code>position</code> when snapping starts or ends.</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td><code>modechange</code></td>
+<td>Read <code>mode</code> when the tool changes.</td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td><code>ready</code>, <code>destroy</code></td>
+<td>Track when Draw is ready or destroyed.</td>
+</tr>
+<tr>
+<td>Errors</td>
+<td><code>error</code></td>
+<td>Read the error and, for a geometry validation error, the validation <code>phase</code>.</td>
+</tr>
+</tbody></table>
+</div><p>Each event includes <code>mode</code> (the tool at dispatch) and <code>data</code> (the committed <code>FeatureCollection</code>). Depending on the event, it may also include <code>action</code>, <code>feature</code>, <code>features</code>, <code>vertex</code>, <code>position</code>, <code>error</code>, and <code>phase</code>. For <code>selectionchange</code>, <code>feature</code> is the primary selection and <code>features</code> is the entire selection.</p>
+<p>Completing a drawing emits <code>drawend</code>, <code>create</code>, then <code>change</code>. Whether triggered through the toolbar, a shortcut, or the API, deletion emits <code>delete</code> then <code>change</code>, and clearing emits <code>clear</code> then <code>change</code>. If the selection changes, <code>selectionchange</code> comes first. Importing with <code>add()</code> or <code>set()</code> does not emit <code>create</code>.</p>
+<ul>
+<li><code>change.action</code>: <code>create</code>, <code>add</code>, <code>set</code>, <code>delete</code>, <code>clear</code>, <code>propertychange</code>, <code>undo</code>, <code>redo</code>, <code>move</code>, <code>changeCoordinates</code>, <code>addVertex</code>, <code>removeVertex</code>.</li>
+<li><code>update.action</code>: <code>move</code>, <code>changeCoordinates</code>.</li>
+</ul>
+<h3 id="off"><a class="docs-heading-link" href="#off"><code>off()</code></a></h3><p>Remove an event listener using the same function reference passed to <code>on()</code>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#6F42C1"> log</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> ({ </span><span style="color:#E36209">data</span><span style="color:#24292E"> }) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(data);</span></span>
+<span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">on</span><span style="color:#24292E">(</span><span style="color:#032F62">'change'</span><span style="color:#24292E">, log);</span></span>
+<span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">off</span><span style="color:#24292E">(</span><span style="color:#032F62">'change'</span><span style="color:#24292E">, log);</span></span></code></pre></div><h3 id="sethint"><a class="docs-heading-link" href="#sethint"><code>setHint()</code></a></h3><p>Override the hint with text or an HTML element. This does not enable hints disabled by <code>hints: false</code>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">setHint</span><span style="color:#24292E">(</span><span style="color:#032F62">'Click to add a vertex.'</span><span style="color:#24292E">);</span></span></code></pre></div><h2 id="common-workflows"><a class="docs-heading-link" href="#common-workflows">Common workflows</a></h2><h3 id="editing-and-multi-selection"><a class="docs-heading-link" href="#editing-and-multi-selection">Editing and multi-selection</a></h3><p>In <code>edit</code> or <code>select</code>, Shift-click to toggle individual shapes, or Shift-drag from empty space to add shapes in a box. In <code>edit</code>, drag a selected shape to move the group. Only the primary selection shows vertex handles. For a selection-only UI, start in <code>select</code> and omit the <code>edit</code> button from the toolbar.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">setMode</span><span style="color:#24292E">(</span><span style="color:#032F62">'edit'</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">selectFeatures</span><span style="color:#24292E">([</span><span style="color:#032F62">'lake'</span><span style="color:#24292E">, </span><span style="color:#032F62">'park'</span><span style="color:#24292E">]); </span><span style="color:#6A737D">// park is the primary selection</span></span></code></pre></div><h3 id="touch"><a class="docs-heading-link" href="#touch">Touch</a></h3><p>Tap with one finger to add vertices or select a shape. Drag a handle to edit. When a line or polygon has enough vertices, tap the first vertex or tap the last vertex again to finish. No extra configuration is required.</p>
+<h3 id="programmatic-drawing"><a class="docs-heading-link" href="#programmatic-drawing">Programmatic drawing</a></h3><p>Hide the built-in toolbar and call the drawing API from your own controls. Unlike importing with <code>add()</code>, <code>finishDrawing()</code> runs drawing validation.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">update</span><span style="color:#24292E">({ buttons: [] });</span></span>
+<span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">setMode</span><span style="color:#24292E">(</span><span style="color:#032F62">'line'</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">appendCoordinates</span><span style="color:#24292E">([[</span><span style="color:#005CC5">120.14</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">], [</span><span style="color:#005CC5">120.16</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.26</span><span style="color:#24292E">]]);</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> feature</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">finishDrawing</span><span style="color:#24292E">();</span></span></code></pre></div><h3 id="importing-and-exporting-geojson"><a class="docs-heading-link" href="#importing-and-exporting-geojson">Importing and exporting GeoJSON</a></h3><p>Draw supports <code>Point</code>, <code>MultiPoint</code>, <code>LineString</code>, <code>MultiLineString</code>, <code>Polygon</code>, and <code>MultiPolygon</code>. Rectangles and circles export as <code>Polygon</code> features and keep <code>properties.drawType</code>. Circles also keep <code>properties.center</code> and <code>properties.radius</code> in meters. Drafts, guides, and selection state are not exported.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">draw.</span><span style="color:#6F42C1">set</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'FeatureCollection'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  features: [{</span></span>
+<span class="line"><span style="color:#24292E">    type: </span><span style="color:#032F62">'Feature'</span><span style="color:#24292E">, id: </span><span style="color:#032F62">'lake'</span><span style="color:#24292E">, properties: { name: </span><span style="color:#032F62">'West Lake'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    geometry: { type: </span><span style="color:#032F62">'Point'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">] },</span></span>
+<span class="line"><span style="color:#24292E">  }],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> saved</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> draw.</span><span style="color:#6F42C1">getAll</span><span style="color:#24292E">();</span></span></code></pre></div></article>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/components/configuration/"><span>Previous</span><strong>Component configuration</strong></a><a href="/documentation/advanced/picking/" class="docs-next"><span>Next</span><strong>Picking and layer interaction</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Draw
+
+Draw creates, edits, and measures shapes on a map and reads and writes GeoJSON. The examples use the `map` from the [quickstart](/documentation/quickstart/).
+
+## Quick start
+
+```javascript
+const draw = await map.addComponent({
+  id: &#39;editor&#39;,
+  type: &#39;draw&#39;,
+});
+
+draw.on(&#39;change&#39;, ({ data }) =&gt; {
+  console.log(data);
+});
+```
+
+## Configuration
+
+### DrawConfig
+
+Pass this configuration to `map.addComponent()`. Each map can have one Draw instance.
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | Required | Component ID. |
+| `type` | `&#39;draw&#39;` | Required | Must be `&#39;draw&#39;`. |
+| `data` | `FeatureCollection` | Empty collection | Initial GeoJSON data. |
+| [`mode`](#mode) | `DrawMode` | `&#39;edit&#39;` | Initial tool: `&#39;edit&#39;`, `&#39;select&#39;`, `&#39;point&#39;`, `&#39;line&#39;`, `&#39;polygon&#39;`, `&#39;rectangle&#39;`, `&#39;circle&#39;`, or `&#39;static&#39;`. |
+| `visible` | `boolean` | `true` | Set to `false` to hide shapes and the toolbar and suspend Draw input without clearing data. |
+| [`buttons`](#toolbar) | `readonly DrawControlItem[]` | Built-in buttons | Toolbar buttons and their order. An empty array `[]` hides the toolbar. |
+| `position` | `ControlPosition` | `&#39;top-left&#39;` | `&#39;top-left&#39;`, `&#39;top&#39;`, `&#39;top-right&#39;`, `&#39;bottom-left&#39;`, `&#39;bottom&#39;`, `&#39;bottom-right&#39;`, `&#39;left-top&#39;`, `&#39;left&#39;`, `&#39;left-bottom&#39;`, `&#39;right-top&#39;`, `&#39;right&#39;`, `&#39;right-bottom&#39;`. |
+| `offsetX` | `number` | `0` | Horizontal offset in CSS pixels, positive to the right. |
+| `offsetY` | `number` | `0` | Vertical offset in CSS pixels, positive downward. |
+| `iconColor` | `string` | `&#39;#344252&#39;` | Default icon color. |
+| `activeIconColor` | `string` | `&#39;#1764d5&#39;` | Active tool icon color. |
+| [`keyboard`](#keyboard) | `boolean` | `true` | Enable Draw keyboard shortcuts. |
+| `autoSelect` | `boolean` | `true` | Select the new feature when drawing finishes and returns to `edit` or `select`. |
+| `maxCount` | `number` | Unlimited | Total feature limit for drawing. Existing features count toward it, but imports are not limited. Use `1` to limit drawing to one feature. |
+| [`modeOptions`](#modeoptions) | `DrawModes` | Tool defaults | Options for `point`, `line`, `polygon`, `rectangle`, and `circle`. |
+| [`constraints`](#constraints) | `DrawConstraintOptions` | None | Length, area, radius, containment, and intersection rules. |
+| [`measure`](#measure) | `DrawMeasureOptions` | Off | Line length and area labels. |
+| [`history`](#history) | `number` | `100` | Number of history snapshots. `0` disables undo and redo. |
+| [`snapping`](#snapping) | `false \| DrawSnappingOptions` | Off | Vertex, edge, midpoint, and angle snapping. |
+| [`hints`](#hints) | `false \| DrawHintOptions` | Built-in hints | Drawing hint text. `false` hides hints. |
+| [`styles`](#styles) | `DrawStyleOptions` | Built-in styles | Shape, handle, label, and snap guide styles. |
+
+[`draw.update()`](#update) performs a **shallow merge**. A supplied nested object replaces the whole group. For example, include any snapping settings you want to keep when updating `snapping`.
+
+### `mode`
+
+`mode` determines whether user input selects, draws, or leaves shapes untouched. Call [`draw.setMode()`](#setmode) to switch tools at runtime.
+
+| Value | Behavior |
+| --- | --- |
+| `&#39;edit&#39;` | Select, move, edit, or delete shapes. Clear, undo, and redo are enabled. This is the default mode. |
+| `&#39;select&#39;` | Select shapes, including multiple shapes or a box selection. No editing handles or changes to existing shapes. |
+| `&#39;point&#39;` | Click to place a point. Stays in point mode by default. |
+| `&#39;line&#39;` | Add vertices to draw a line. |
+| `&#39;polygon&#39;` | Add vertices to draw a polygon. |
+| `&#39;rectangle&#39;` | Define a rectangle with two opposite corners. |
+| `&#39;circle&#39;` | Define a circle with its center and a point on its edge. |
+| `&#39;static&#39;` | Display shapes without a toolbar or Draw input. Data APIs remain available. |
+
+Switching between `edit` and `select` preserves the selection. Finishing a non-repeating drawing returns to the most recently used `edit` or `select` tool, or to `edit` if neither has been used. When drawing from `select`, the built-in buttons and shortcuts for delete, clear, undo, and redo remain disabled. Data and history API calls are unaffected.
+
+```javascript
+draw.update({ mode: &#39;static&#39; });
+```
+
+### Toolbar
+
+The default buttons are `edit`, `select`, `point`, `line`, `polygon`, `rectangle`, `circle`, `undo`, `redo`, `delete`, and `clear`, in that order. Use the top-level `buttons` option to choose and order buttons. Custom buttons use the [Control button format](/documentation/components/configuration/#control) `{ id, label, icon, onClick }` and can call the public Draw API.
+
+```javascript
+draw.update({
+  buttons: [&#39;edit&#39;, &#39;polygon&#39;, &#39;undo&#39;],
+  position: &#39;top-right&#39;,
+  offsetX: -12,
+  offsetY: 12,
+});
+```
+
+### `keyboard`
+
+`keyboard` controls Draw shortcuts only. It does not disable mouse or touch interaction, Shift-drag box selection, or basemap shortcuts. Focus the map before using a shortcut.
+
+| Action | Mouse or keyboard |
+| --- | --- |
+| Add a point or vertex | Click the map. Move the pointer to preview the draft. |
+| Finish a line or polygon | After adding enough vertices, double-click, click the first vertex, or press Enter. |
+| Cancel drawing or clear selection | Escape cancels an active draft first. |
+| Select a shape | In `edit` or `select` mode, click a shape. Click empty space to clear selection. |
+| Toggle a shape in the selection | Shift-click a shape. |
+| Add shapes in a box | Shift-drag from empty space. |
+| Move shapes or vertices | Drag a selected shape or a vertex of the primary selection. |
+| Insert or remove a vertex | Drag a midpoint to insert. Right-click a vertex to remove it. |
+| Delete selected shapes | Delete or Backspace. |
+| Undo or redo | Ctrl/Cmd + Z or Ctrl/Cmd + Shift + Z. |
+
+```javascript
+draw.update({ keyboard: false });
+```
+
+### `modeOptions`
+
+`modeOptions` is an object keyed by drawing tool name. Each value is that tool&#39;s options object. Omit tools you want to leave at their defaults. `edit`, `select`, and `static` are not drawing tools and are not keys in `modeOptions`.
+
+```javascript
+draw.update({
+  modeOptions: {
+    point: { continueDrawing: false },
+    line: {
+      interaction: &#39;drag&#39;,
+      dragSample: { distance: 16, interval: 50 },
+    },
+    polygon: { minPoints: 4, maxPoints: 12 },
+    rectangle: { interaction: &#39;click-or-drag&#39; },
+    circle: { steps: 48 },
+  },
+});
+```
+
+| Field | Type | Tools | Default and behavior |
+| --- | --- | --- | --- |
+| `continueDrawing` | `boolean` | All drawing tools | `true` for points, `false` otherwise. Keep the tool active after finishing unless `maxCount` is reached. |
+| `interaction` | `DrawGesture` | Line, polygon, rectangle, circle | `&#39;click&#39;` by default. Use `&#39;drag&#39;` or `&#39;click-or-drag&#39;` to enable drag drawing. |
+| `minPoints` | `number` | Line, polygon | Minimum vertex count. Defaults to `2` for lines and `3` for polygons. |
+| `maxPoints` | `number` | Line, polygon | Maximum vertex count. Unlimited by default. Draw attempts to finish at the limit. |
+| `dragSample.distance` | `number` | Drag-drawn lines and polygons | Minimum sample spacing. Defaults to `12` CSS pixels. |
+| `dragSample.interval` | `number` | Drag-drawn lines and polygons | Minimum time between samples. Defaults to `40` milliseconds. |
+| `steps` | `number` | Circle | `64` sides in the output polygon, with a minimum of 3. |
+| `validate` | `(feature: Feature, context: DrawValidationContext) =&gt; DrawValidationResult` | All drawing tools | Optional `(feature, { mode, phase })` callback. Return a boolean or `{ valid, reason }`. |
+
+The validation phase is `provisional` for draft vertices, `finish` for completing a drawing, and `commit` for edits. A rectangle or circle uses two positions and does not take vertex limits. Use `setMode(mode, options)` for a one-session override.
+
+### `constraints`
+
+Constraints apply to drawing and editing. They do not filter imports through `data`, `add()`, or `set()`.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `allowSelfIntersection` | `boolean` | `true` | Allow lines or polygons to intersect themselves. |
+| `minLength` | `number` | Unlimited | Minimum total line length in meters. |
+| `maxLength` | `number` | Unlimited | Maximum total line length in meters. |
+| `minArea` | `number` | Unlimited | Minimum total polygon area in square meters, excluding holes. |
+| `maxArea` | `number` | Unlimited | Maximum total polygon area in square meters, excluding holes. |
+| `minRadius` | `number` | Unlimited | Minimum circle radius in meters. |
+| `maxRadius` | `number` | Unlimited | Maximum circle radius in meters. |
+| `containWithin` | `Extract&lt;Geometry, { type: &#39;Polygon&#39; \| &#39;MultiPolygon&#39; }&gt;` | None | A `Polygon` or `MultiPolygon` geometry. Shapes may touch its boundary but cannot leave it or enter its holes. |
+| `preventIntersectionWith` | `FeatureCollection` | None | A `FeatureCollection` that shapes cannot intersect, touch, or contain. |
+
+```javascript
+draw.update({ constraints: { allowSelfIntersection: false, minArea: 1000 } });
+```
+
+### `measure`
+
+Pass an object (even `{}`) to enable a measurement. Set it to `false` or omit it to disable it.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `distance` | `false \| DrawDistanceOptions` | Off | Line length labels. |
+| `area` | `false \| DrawAreaOptions` | Off | Area labels for polygons, rectangles, and circles. |
+
+```javascript
+draw.update({
+  measure: {
+    distance: { showSegment: false, showTotal: true },
+    area: { showWhen: [&#39;selected&#39;] },
+  },
+});
+```
+
+`update()` replaces the entire `measure` object. To turn off distance labels and keep area labels, pass `measure: { distance: false, area: {} }`.
+
+#### `measure.distance`
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `showSegment` | `boolean` | `true` | Label each segment. |
+| `showTotal` | `boolean` | `false` | Label the total length. |
+| `showWhen` | `readonly DrawMeasureState[]` | `[&#39;unselected&#39;, &#39;selected&#39;, &#39;draft&#39;]` | States that show length labels. |
+| `format` | `(meters: number) =&gt; string` | Metric format | Format length labels. |
+
+#### `measure.area`
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `showWhen` | `readonly DrawMeasureState[]` | `[&#39;unselected&#39;, &#39;selected&#39;, &#39;draft&#39;]` | States that show area labels. |
+| `format` | `(squareMeters: number) =&gt; string` | Metric format | Format area labels. |
+
+### `history`
+
+The default limit is 100 history snapshots. Set `history: 0` to clear the history and disable undo and redo.
+
+```javascript
+draw.update({ history: 30 });
+```
+
+### `snapping`
+
+`snapping: {}` enables vertex and edge snapping. `snapping: false` disables it. Snap distances are independent of the selection hit tolerance.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `toCoordinate` | `boolean` | `true` | Snap to vertices. |
+| `toLine` | `boolean` | `true` | Snap to edges. |
+| `toMidpoint` | `boolean` | `false` | Snap to edge midpoints independently of `toLine`. |
+| `coordinateTolerance` | `number` | `12` | Vertex and midpoint snap distance, in CSS pixels. |
+| `lineTolerance` | `number` | `10` | Edge snap distance, in CSS pixels. |
+| `toDegree` | `{ degree: number; backTracking?: boolean }` | Off | Pass an object to enable angle snapping. |
+| `toDegree.degree` | `number` | Required when enabled | Screen angle increment in degrees. |
+| `toDegree.backTracking` | `boolean` | `false` | Allow snapping back along the previous segment. |
+| `showGuides` | `boolean` | `false` | Show the snap point and guide line. |
+| `data` | `FeatureCollection \| ((position: Position) =&gt; FeatureCollection)` | Draw features | An external target collection or a function returning one. |
+| `filter` | `(feature: Feature) =&gt; boolean` | No user filter | Return `true` to keep a candidate feature. |
+| `toCustom` | `(position: Position) =&gt; Position \| null` | None | A custom result takes precedence. Return `null` to fall back to built-in snapping. |
+
+```javascript
+draw.update({ snapping: { toLine: false, toMidpoint: true, showGuides: true } });
+```
+
+### `hints`
+
+Use `hints: false` to hide all hints. Pass an object to override the default text.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `draw` | `string` | `Click to start.` | Before drawing starts. |
+| `drawContinue` | `string` | `Click to add a vertex.` | While adding vertices. |
+| `drawFinish` | `string` | `Double-click or Enter to finish. Esc to cancel.` | When the draft can be finished. |
+| `edit` | `string` | None | When an editable shape is selected. |
+
+```javascript
+draw.update({ hints: { draw: &#39;Click to start.&#39;, drawFinish: &#39;Double-click to finish.&#39; } });
+```
+
+### `styles`
+
+Shape `Color` fields control point fill, line color, or polygon outline. Shape `Fill` fields control polygon interiors. Sizes are in CSS pixels.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `normalColor` | `ColorValue` | `&#39;#1677ff&#39;` | Color of unselected shapes. |
+| `normalFill` | `ColorValue` | `&#39;#1677ff44&#39;` | Fill of unselected polygons. |
+| `activeColor` | `ColorValue` | `&#39;#d97706&#39;` | Color of selected shapes. |
+| `activeFill` | `ColorValue` | `&#39;#f59e0b55&#39;` | Fill of selected polygons. |
+| `hoverColor` | `ColorValue` | `normalColor` | Color of hovered shapes. |
+| `hoverFill` | `ColorValue` | `normalFill` | Fill of hovered polygons. |
+| `draftColor` | `ColorValue` | `activeColor` | Color of draft shapes. |
+| `draftFill` | `ColorValue` | `activeFill` | Fill of draft polygons. |
+| `lineWidth` | `number` | `2` | Line or polygon outline width. |
+| `pointRadius` | `number` | `5` | Point radius. |
+| `vertexColor` | `ColorValue` | `&#39;#f59e0b&#39;` | Fill of editing handles. |
+| `handleStrokeColor` | `ColorValue` | `&#39;#d97706&#39;` | Outline color of editing handles. |
+| `handleRadius` | `number` | `5` | Radius of editing handles. |
+| `midpointColor` | `ColorValue` | `&#39;#ffffff&#39;` | Color of edge midpoint handles. |
+| `midpointRadius` | `number` | `4` | Radius of edge midpoint handles. |
+| `measurementColor` | `ColorValue` | `&#39;#1f2937&#39;` | Measurement text color. |
+| `measurementHaloColor` | `ColorValue` | `&#39;#ffffff&#39;` | Measurement text halo color. |
+| `measurementFontSize` | `number` | `12` | Measurement text size. |
+| `snapColor` | `ColorValue` | `&#39;#06b6d4&#39;` | Snap point and guide line. |
+
+```javascript
+draw.update({ styles: { activeColor: &#39;#dc2626&#39;, activeFill: &#39;#dc262633&#39;, lineWidth: 3 } });
+```
+
+## API
+
+`draw.id`, `draw.type`, and `draw.options` are read-only. Use `getMode()` for the active tool; `options.mode` is the configured value and does not follow toolbar changes. Examples with `&#39;lake&#39;` and `&#39;park&#39;` assume those feature IDs already exist.
+
+| Method | Purpose |
+| --- | --- |
+| [`update()`](#update), [`destroy()`](#destroy) | Update the configuration or destroy the component. |
+| [`setMode()`](#setmode), [`getMode()`](#getmode), [`getModeState()`](#getmodestate) | Switch tools or read the current tool or draft state. |
+| [`appendCoordinates()`](#appendcoordinates), [`removeLastPoint()`](#removelastpoint), [`finishDrawing()`](#finishdrawing), [`abortDrawing()`](#abortdrawing) | Work with the active draft. |
+| [`add()`](#add), [`get()`](#get), [`getAll()`](#getall), [`set()`](#set) | Add, read, export, or replace data. |
+| [`delete()`](#delete), [`deleteSelected()`](#deleteselected), [`deleteAll()`](#deleteall), [`setFeatureProperty()`](#setfeatureproperty) | Remove features or update a property. |
+| [`selectFeature()`](#selectfeature), [`selectFeatures()`](#selectfeatures), [`clearSelection()`](#clearselection) | Change the selection. |
+| [`getPrimary()`](#getprimary), [`getSelectedIds()`](#getselectedids), [`getSelectedFeatures()`](#getselectedfeatures) | Read the selection. |
+| [`canUndo()`](#canundo), [`canRedo()`](#canredo), [`undo()`](#undo), [`redo()`](#redo) | Check or use history. |
+| [`on()`](#on), [`off()`](#off), [`setHint()`](#sethint) | Manage listeners or override hints. |
+
+### `update()`
+
+Shallow-merge configuration synchronously. `id` and `type` cannot change.
+
+```javascript
+draw.update({ visible: false });
+```
+
+### `destroy()`
+
+Release Draw resources. For an instance created with `map.addComponent()`, prefer `map.removeComponent(draw.id)` to unregister it from the map as well.
+
+```javascript
+draw.destroy();
+```
+
+### `setMode()`
+
+Set the active tool and cancel any unfinished drawing. An optional second argument overrides `modeOptions` for the current drawing session.
+
+```javascript
+draw.setMode(&#39;polygon&#39;, { maxPoints: 6 });
+```
+
+### `getMode()`
+
+Return the active tool, such as `&#39;select&#39;` or `&#39;polygon&#39;`.
+
+```javascript
+const mode = draw.getMode();
+```
+
+### `getModeState()`
+
+Return `&#39;drawing&#39;` while a draft exists, or `&#39;ready&#39;` otherwise.
+
+```javascript
+const drawing = draw.getModeState() === &#39;drawing&#39;;
+```
+
+### `appendCoordinates()`
+
+Append `[longitude, latitude]` positions to the active drawing tool. Points commit immediately; use `finishDrawing()` to submit other shapes.
+
+```javascript
+draw.setMode(&#39;line&#39;);
+draw.appendCoordinates([[120.14, 30.25], [120.16, 30.26]]);
+```
+
+### `removeLastPoint()`
+
+Remove the last vertex from the draft without changing committed features.
+
+```javascript
+draw.removeLastPoint();
+```
+
+### `finishDrawing()`
+
+Validate and commit the draft, returning the new feature. Return `undefined` if no draft exists or validation fails.
+
+```javascript
+const feature = draw.finishDrawing();
+```
+
+### `abortDrawing()`
+
+Discard the current draft without changing committed data.
+
+```javascript
+draw.abortDrawing();
+```
+
+### `add()`
+
+Add a GeoJSON `Feature` or `FeatureCollection` and return the new feature IDs.
+
+```javascript
+const [id] = draw.add({
+  type: &#39;Feature&#39;, properties: {}, geometry: { type: &#39;Point&#39;, coordinates: [120.14, 30.25] },
+});
+```
+
+### `get()`
+
+Read a copy of a feature by ID, or return `undefined` if not found.
+
+```javascript
+const feature = draw.get(&#39;lake&#39;);
+```
+
+### `getAll()`
+
+Return a copy of committed data as a `FeatureCollection`. Pass `bbox: true` to calculate each feature&#39;s bounding box for this export only.
+
+```javascript
+const data = draw.getAll({ bbox: true });
+```
+
+### `set()`
+
+Replace all features with the supplied `FeatureCollection`.
+
+```javascript
+draw.set({ type: &#39;FeatureCollection&#39;, features: [] });
+```
+
+### `delete()`
+
+Delete features by one ID or an array of IDs.
+
+```javascript
+draw.delete(&#39;lake&#39;);
+```
+
+### `deleteSelected()`
+
+Delete all selected features.
+
+```javascript
+draw.deleteSelected();
+```
+
+### `deleteAll()`
+
+Clear committed features and the selection.
+
+```javascript
+draw.deleteAll();
+```
+
+### `setFeatureProperty()`
+
+Set one property without replacing the feature&#39;s other properties.
+
+```javascript
+draw.setFeatureProperty(&#39;lake&#39;, &#39;name&#39;, &#39;West Lake&#39;);
+```
+
+### `selectFeature()`
+
+Replace the selection with one feature without switching tools. Has no effect in `static` mode.
+
+```javascript
+draw.selectFeature(&#39;lake&#39;);
+```
+
+### `selectFeatures()`
+
+Replace the selection. The last valid ID becomes the primary selection. Has no effect in `static` mode.
+
+```javascript
+draw.selectFeatures([&#39;lake&#39;, &#39;park&#39;]);
+```
+
+### `clearSelection()`
+
+Clear the selection without deleting features.
+
+```javascript
+draw.clearSelection();
+```
+
+### `getPrimary()`
+
+Return the primary selected feature, or `undefined` if nothing is selected.
+
+```javascript
+const primary = draw.getPrimary();
+```
+
+### `getSelectedIds()`
+
+Return the IDs of all selected features.
+
+```javascript
+const ids = draw.getSelectedIds();
+```
+
+### `getSelectedFeatures()`
+
+Return copies of all selected features.
+
+```javascript
+const selected = draw.getSelectedFeatures();
+```
+
+### `canUndo()`
+
+Return whether an undo is available.
+
+```javascript
+const canUndo = draw.canUndo();
+```
+
+### `canRedo()`
+
+Return whether a redo is available.
+
+```javascript
+const canRedo = draw.canRedo();
+```
+
+### `undo()`
+
+Restore the previous history snapshot. Return `true` on success.
+
+```javascript
+draw.undo();
+```
+
+### `redo()`
+
+Restore the last undone change. Return `true` on success.
+
+```javascript
+draw.redo();
+```
+
+### `on()`
+
+Listen for a Draw event. Use `change` to save data or keep application state in sync.
+
+```javascript
+draw.on(&#39;change&#39;, ({ action, data }) =&gt; console.log(action, data));
+```
+
+#### Events
+
+| Group | Events | When to use them |
+| --- | --- | --- |
+| Data | `change` | Committed data changed. Read `data`, or distinguish operations by `action`. |
+| Data | `create`, `update`, `delete`, `clear` | Listen for completed drawings, interactive edits, deletion, and clearing. For `delete` and `clear`, `features` contains the removed features. |
+| Drawing | `drawstart`, `drawend`, `drawabort` | Track when a draft starts, commits, or is canceled. `drawend` includes the new feature. |
+| Selection | `select`, `deselect`, `selectionchange` | Track individual selection changes or read the full selection. |
+| Editing | `dragstart`, `dragging`, `dragend`, `vertexadd`, `vertexremove` | Track dragging or vertex insertion and removal. |
+| Snapping | `snap`, `unsnap` | Read the `position` when snapping starts or ends. |
+| Mode | `modechange` | Read `mode` when the tool changes. |
+| Lifecycle | `ready`, `destroy` | Track when Draw is ready or destroyed. |
+| Errors | `error` | Read the error and, for a geometry validation error, the validation `phase`. |
+
+Each event includes `mode` (the tool at dispatch) and `data` (the committed `FeatureCollection`). Depending on the event, it may also include `action`, `feature`, `features`, `vertex`, `position`, `error`, and `phase`. For `selectionchange`, `feature` is the primary selection and `features` is the entire selection.
+
+Completing a drawing emits `drawend`, `create`, then `change`. Whether triggered through the toolbar, a shortcut, or the API, deletion emits `delete` then `change`, and clearing emits `clear` then `change`. If the selection changes, `selectionchange` comes first. Importing with `add()` or `set()` does not emit `create`.
+
+- `change.action`: `create`, `add`, `set`, `delete`, `clear`, `propertychange`, `undo`, `redo`, `move`, `changeCoordinates`, `addVertex`, `removeVertex`.
+- `update.action`: `move`, `changeCoordinates`.
+
+### `off()`
+
+Remove an event listener using the same function reference passed to `on()`.
+
+```javascript
+const log = ({ data }) =&gt; console.log(data);
+draw.on(&#39;change&#39;, log);
+draw.off(&#39;change&#39;, log);
+```
+
+### `setHint()`
+
+Override the hint with text or an HTML element. This does not enable hints disabled by `hints: false`.
+
+```javascript
+draw.setHint(&#39;Click to add a vertex.&#39;);
+```
+
+## Common workflows
+
+### Editing and multi-selection
+
+In `edit` or `select`, Shift-click to toggle individual shapes, or Shift-drag from empty space to add shapes in a box. In `edit`, drag a selected shape to move the group. Only the primary selection shows vertex handles. For a selection-only UI, start in `select` and omit the `edit` button from the toolbar.
+
+```javascript
+draw.setMode(&#39;edit&#39;);
+draw.selectFeatures([&#39;lake&#39;, &#39;park&#39;]); // park is the primary selection
+```
+
+### Touch
+
+Tap with one finger to add vertices or select a shape. Drag a handle to edit. When a line or polygon has enough vertices, tap the first vertex or tap the last vertex again to finish. No extra configuration is required.
+
+### Programmatic drawing
+
+Hide the built-in toolbar and call the drawing API from your own controls. Unlike importing with `add()`, `finishDrawing()` runs drawing validation.
+
+```javascript
+draw.update({ buttons: [] });
+draw.setMode(&#39;line&#39;);
+draw.appendCoordinates([[120.14, 30.25], [120.16, 30.26]]);
+const feature = draw.finishDrawing();
+```
+
+### Importing and exporting GeoJSON
+
+Draw supports `Point`, `MultiPoint`, `LineString`, `MultiLineString`, `Polygon`, and `MultiPolygon`. Rectangles and circles export as `Polygon` features and keep `properties.drawType`. Circles also keep `properties.center` and `properties.radius` in meters. Drafts, guides, and selection state are not exported.
+
+```javascript
+draw.set({
+  type: &#39;FeatureCollection&#39;,
+  features: [{
+    type: &#39;Feature&#39;, id: &#39;lake&#39;, properties: { name: &#39;West Lake&#39; },
+    geometry: { type: &#39;Point&#39;, coordinates: [120.148, 30.249] },
+  }],
+});
+const saved = draw.getAll();
+```</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#quick-start">Quick start</a><a href="#configuration">Configuration</a><a href="#drawconfig" class="docs-toc-nested">DrawConfig</a><a href="#mode" class="docs-toc-nested">mode</a><a href="#toolbar" class="docs-toc-nested">Toolbar</a><a href="#keyboard" class="docs-toc-nested">keyboard</a><a href="#modeoptions" class="docs-toc-nested">modeOptions</a><a href="#constraints" class="docs-toc-nested">constraints</a><a href="#measure" class="docs-toc-nested">measure</a><a href="#measure-distance">measure.distance</a><a href="#measure-area">measure.area</a><a href="#history" class="docs-toc-nested">history</a><a href="#snapping" class="docs-toc-nested">snapping</a><a href="#hints" class="docs-toc-nested">hints</a><a href="#styles" class="docs-toc-nested">styles</a><a href="#api">API</a><a href="#update" class="docs-toc-nested">update()</a><a href="#destroy" class="docs-toc-nested">destroy()</a><a href="#setmode" class="docs-toc-nested">setMode()</a><a href="#getmode" class="docs-toc-nested">getMode()</a><a href="#getmodestate" class="docs-toc-nested">getModeState()</a><a href="#appendcoordinates" class="docs-toc-nested">appendCoordinates()</a><a href="#removelastpoint" class="docs-toc-nested">removeLastPoint()</a><a href="#finishdrawing" class="docs-toc-nested">finishDrawing()</a><a href="#abortdrawing" class="docs-toc-nested">abortDrawing()</a><a href="#add" class="docs-toc-nested">add()</a><a href="#get" class="docs-toc-nested">get()</a><a href="#getall" class="docs-toc-nested">getAll()</a><a href="#set" class="docs-toc-nested">set()</a><a href="#delete" class="docs-toc-nested">delete()</a><a href="#deleteselected" class="docs-toc-nested">deleteSelected()</a><a href="#deleteall" class="docs-toc-nested">deleteAll()</a><a href="#setfeatureproperty" class="docs-toc-nested">setFeatureProperty()</a><a href="#selectfeature" class="docs-toc-nested">selectFeature()</a><a href="#selectfeatures" class="docs-toc-nested">selectFeatures()</a><a href="#clearselection" class="docs-toc-nested">clearSelection()</a><a href="#getprimary" class="docs-toc-nested">getPrimary()</a><a href="#getselectedids" class="docs-toc-nested">getSelectedIds()</a><a href="#getselectedfeatures" class="docs-toc-nested">getSelectedFeatures()</a><a href="#canundo" class="docs-toc-nested">canUndo()</a><a href="#canredo" class="docs-toc-nested">canRedo()</a><a href="#undo" class="docs-toc-nested">undo()</a><a href="#redo" class="docs-toc-nested">redo()</a><a href="#on" class="docs-toc-nested">on()</a><a href="#events">Events</a><a href="#off" class="docs-toc-nested">off()</a><a href="#sethint" class="docs-toc-nested">setHint()</a><a href="#common-workflows">Common workflows</a><a href="#editing-and-multi-selection" class="docs-toc-nested">Editing and multi-selection</a><a href="#touch" class="docs-toc-nested">Touch</a><a href="#programmatic-drawing" class="docs-toc-nested">Programmatic drawing</a><a href="#importing-and-exporting-geojson" class="docs-toc-nested">Importing and exporting GeoJSON</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

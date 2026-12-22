@@ -63,7 +63,7 @@ const map = new Map({
 | --- | --- |
 | `ready`, `instance`, `getContainer`, `destroy` | [Instance lifecycle](#instance-lifecycle) |
 | `exportImage` | [Export a map](#export-a-map) |
-| `getCamera`, `setCamera`, `getCenter`, `setCenter`, `getZoom`, `setZoom`, `getBearing`, `setBearing`, `getPitch`, `setPitch`, `fitBounds`, `project`, `unproject` | [Camera and coordinates](#camera-and-coordinates) |
+| `getCamera`, `setCamera`, `resetView`, `getViewport`, `getCenter`, `setCenter`, `getZoom`, `setZoom`, `getBearing`, `setBearing`, `getPitch`, `setPitch`, `fitBounds`, `project`, `unproject` | [Camera and coordinates](#camera-and-coordinates) |
 | `flyTo` | [Camera flight](#flyto) |
 | `getProjection`, `setProjection` | [Projection switching](#setprojection) |
 | `setLighting`, `getLighting` | [Lighting](#setlighting) |
@@ -248,18 +248,18 @@ The examples use `map` from the [quick start](https://l7.antv.vision/documentati
 
 | Method | Purpose |
 | --- | --- |
-| [`addComponent`](#addcomponent) | Adds a control, popup, or scale |
+| [`addComponent`](#addcomponent) | Adds a control, drawing editor, marker, popup, or scale |
 | [`getComponent`](#getcomponent) | Looks up a component by ID |
 | [`updateComponent`](#updatecomponent) | Updates component configuration |
 | [`removeComponent`](#removecomponent) | Removes a component |
 
 ### `addComponent`
 
-`map.addComponent(config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Marker | Popup | Scale>`
+`map.addComponent(config: ControlConfig | DrawConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Draw | Marker | Popup | Scale>`
 
 Waits for initialization and returns the new component. The Promise rejects for a duplicate ID.
 
-The supported `type` values are `control`, `marker`, `popup`, and `scale`. TypeScript infers the returned component type from `config.type`.
+The supported `type` values are `control`, `draw`, `marker`, `popup`, and `scale`. TypeScript infers the returned component type from `config.type`. See [Map drawing](https://l7.antv.vision/documentation/component/draw/index.md) for the full Draw guide and configuration reference.
 
 ```typescript
 const control = await map.addComponent({ id: 'navigation', type: 'control' });
@@ -267,7 +267,7 @@ const control = await map.addComponent({ id: 'navigation', type: 'control' });
 
 ### `getComponent`
 
-`map.getComponent(id: string): Control | Marker | Popup | Scale | undefined`
+`map.getComponent(id: string): Control | Draw | Marker | Popup | Scale | undefined`
 
 Looks up an instance by ID. Returns `undefined` before it is added or after it is removed. Read its configuration through `options`.
 
@@ -277,7 +277,7 @@ console.log(map.getComponent('navigation')?.options);
 
 ### `updateComponent`
 
-`map.updateComponent(id: string, patch: ControlUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Marker | Popup | Scale>`
+`map.updateComponent(id: string, patch: ControlUpdate | DrawUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Draw | Marker | Popup | Scale>`
 
 Shallow-merges the patch and resolves to the same instance. Each update type allows changes to its config fields except `id` and `type`. Match the patch to the target component type. The Promise rejects if the ID is missing.
 
@@ -426,6 +426,40 @@ Updates the supplied fields. Use it to change several camera values together. Cu
 ```typescript
 map.setCamera({ zoom: 13, pitch: 35 });
 ```
+
+### `resetView`
+
+`map.resetView(): void`
+
+Restores the camera saved when the map initialized without changing the projection. It backs the built-in `reset-view` button and requires a camera provider that supports updates. To move to an application-defined camera instead, use [`setCamera`](#setcamera).
+
+```typescript
+await map.addComponent({
+  id: 'home-button', type: 'control',
+  buttons: [{ id: 'home', label: 'Return to start', icon: 'Home', onClick: ({ map }) => map.resetView() }],
+});
+```
+
+### `getViewport`
+
+`map.getViewport(): Viewport`
+
+Returns the current viewport after `map.ready`. Use [`getProjection`](#getprojection) if you only need the projection name. The viewport size and projection methods use device pixels; [`project`](#project) and [`unproject`](#unproject) on Map use CSS pixels.
+
+Unlike `getViewport()`, [`subscribeView`](#subscribeview) notifies you when the view changes. Read the current viewport in that callback when implementing a custom overlay. For example, a Cartesian scale can use `metersPerUnit` to convert a 100 CSS-pixel segment to meters:
+
+```typescript
+await map.ready;
+const unsubscribe = map.subscribeView(({ width, height }) => {
+  const { projection, metersPerUnit } = map.getViewport();
+  if (projection !== 'cartesian' || metersPerUnit === undefined) return;
+  const a = map.unproject([width / 2, height / 2]);
+  const b = map.unproject([width / 2 + 100, height / 2]);
+  if (a && b) console.log(Math.hypot(b[0] - a[0], b[1] - a[1]) * metersPerUnit);
+});
+```
+
+Call `unsubscribe()` when removing the custom overlay.
 
 ### `getCenter`
 

@@ -1,6 +1,6 @@
 # Agent Skill
 
-The L7 Agent Skill helps build interactive maps, work on existing L7 3.x apps, and [analyze GeoJSON with or without a map](https://l7.antv.vision/documentation/analysis/index.md).
+The L7 Agent Skill helps build interactive maps, work on existing L7 3.x apps, draw and edit GeoJSON features, and [analyze GeoJSON with or without a map](https://l7.antv.vision/documentation/analysis/index.md).
 
 ## Install the skill
 
