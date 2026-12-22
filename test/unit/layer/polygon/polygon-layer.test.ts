@@ -3,6 +3,7 @@ import { NullDevice } from '@luma.gl/core/test-utils';
 import { PolygonLayer } from '../../../../src/layer/polygon/polygon-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
 import { CartesianViewport, GlobeViewport, WebMercatorViewport } from '../../../../src/engine';
+import { GaodeViewport } from '../../../../src/basemap/gaode-viewport';
 import type { Viewport } from '../../../../src/engine/camera';
 
 vi.mock('../../../../src/layer/utils', async (importOriginal) => ({
@@ -174,5 +175,19 @@ describe('PolygonLayer', () => {
 
     const nonInvertible: Viewport = { ...identityViewport, unproject: () => [NaN, NaN] };
     expect(new PolygonLayer(data).pick([5, 5], nonInvertible)).toBe(0);
+
+    const nonlinear: Viewport = {
+      ...identityViewport,
+      project: ([x, y]) => [x, y + x * x / 2],
+      unproject: ([x, y]) => [x, y - x * x / 2],
+    };
+    expect(new PolygonLayer(data).pick([5, 30], nonlinear)).toBe(0);
+
+    const gaode = new GaodeViewport(
+      { containerToLngLat: () => ({ lng: 0, lat: 0 }) },
+      { longitude: 120.1, latitude: 30.1, zoom: 11, bearing: 0, pitch: 0 },
+      800, 600, 1,
+    );
+    expect(layer.pick(gaode.project([120.02, 30.02]), gaode)).toBe(0);
   });
 });

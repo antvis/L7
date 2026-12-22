@@ -1,6 +1,12 @@
 import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass, Texture } from '@luma.gl/core';
-import { WebMercatorViewport, type RenderViewport, type Viewport } from '../../engine';
+import {
+  CartesianViewport,
+  GlobeViewport,
+  WebMercatorViewport,
+  type RenderViewport,
+  type Viewport,
+} from '../../engine';
 import { tableFromGeoJSON, type DataTable, type FeatureId } from '../../source';
 import type { FeatureHighlight, FeatureState, FeatureStyleOptions, Layer, LayerContext, MeshPick, PickInfo } from '../layer';
 import {
@@ -215,13 +221,23 @@ export class PolygonLayer implements Layer {
     const outline = this.outline?.pick(pixel, viewport);
     if (outline != null) return outline;
     if (this.polygons.length === 0) return null;
-    const [x, y] = viewport.unproject(pixel);
-    const finite = Number.isFinite(x) && Number.isFinite(y);
-    if (viewport.projection === 'globe' && !finite) return null;
-    let useBounds = finite;
-    if (useBounds && viewport.projection !== 'globe') {
-      const [px, py] = viewport.project([x, y]);
-      useBounds = Math.abs(px - pixel[0]) <= 1 && Math.abs(py - pixel[1]) <= 1;
+    const prototype = Object.getPrototypeOf(viewport);
+    const builtin =
+      prototype === WebMercatorViewport.prototype ||
+      prototype === CartesianViewport.prototype ||
+      prototype === GlobeViewport.prototype;
+    let x = 0;
+    let y = 0;
+    let useBounds = false;
+    if (builtin) {
+      [x, y] = viewport.unproject(pixel);
+      const finite = Number.isFinite(x) && Number.isFinite(y);
+      if (viewport.projection === 'globe' && !finite) return null;
+      useBounds = finite;
+      if (useBounds && viewport.projection !== 'globe') {
+        const [px, py] = viewport.project([x, y]);
+        useBounds = Math.abs(px - pixel[0]) <= 1 && Math.abs(py - pixel[1]) <= 1;
+      }
     }
     const bounds = useBounds ? this.featureBounds() : undefined;
     const wraps = viewport.projection === 'globe' || (viewport instanceof WebMercatorViewport && viewport.wrapLongitude);
