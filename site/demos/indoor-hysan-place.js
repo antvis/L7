@@ -17,24 +17,33 @@ let currentLevel = '1/F';
 // Keep GPU coordinates close to zero at indoor zoom levels.
 const [originLng, originLat] = [114.183, 22.28];
 const metersPerDegree = 111319.49;
-// The Cartesian depth range is expressed in world units. Millimeters give indoor surfaces more depth precision.
-const metersPerUnit = 0.001;
-const unitsPerDegreeLat = metersPerDegree / metersPerUnit;
-const unitsPerDegreeLng = unitsPerDegreeLat * Math.cos(originLat * Math.PI / 180);
+const metersPerDegreeLng = metersPerDegree * Math.cos(originLat * Math.PI / 180);
 
-function toLocalPosition([lng, lat, ...rest]) {
-  return [(lng - originLng) * unitsPerDegreeLng, (lat - originLat) * unitsPerDegreeLat, ...rest];
+function toLocalMeters([lng, lat, ...rest]) {
+  return [(lng - originLng) * metersPerDegreeLng, (lat - originLat) * metersPerDegree, ...rest];
 }
 
 for (const { geometry } of units.features) {
-  geometry.coordinates = geometry.coordinates.map((ring) => ring.map(toLocalPosition));
+  geometry.coordinates = geometry.coordinates.map((ring) => ring.map(toLocalMeters));
 }
 for (const { geometry } of amenities.features) {
-  const [x, y] = toLocalPosition(geometry.coordinates);
+  const [x, y] = toLocalMeters(geometry.coordinates);
   geometry.coordinates = [x, y, unitHeight];
 }
 for (const { geometry } of occupants.features) {
-  if (geometry) geometry.coordinates = toLocalPosition(geometry.coordinates);
+  if (geometry) geometry.coordinates = toLocalMeters(geometry.coordinates);
+}
+
+const bounds = [[Infinity, Infinity], [-Infinity, -Infinity]];
+for (const { geometry } of units.features) {
+  for (const ring of geometry.coordinates) {
+    for (const [x, y] of ring) {
+      bounds[0][0] = Math.min(bounds[0][0], x);
+      bounds[0][1] = Math.min(bounds[0][1], y);
+      bounds[1][0] = Math.max(bounds[1][0], x);
+      bounds[1][1] = Math.max(bounds[1][1], y);
+    }
+  }
 }
 
 const container = document.getElementById('map');
@@ -43,7 +52,8 @@ const map = new Map({
   container,
   map: {
     type: 'cartesian',
-    metersPerUnit,
+    metersPerUnit: 1,
+    depthBounds: [[...bounds[0], 0], [...bounds[1], unitHeight]],
   },
 });
 await map.ready;
@@ -104,8 +114,8 @@ await map.addLayer({
       (item) => item.properties.level === currentLevel
         && item.properties.name
         && item.geometry
-        && Math.abs(item.geometry.coordinates[0] - coordinates[0]) < 0.0004 * unitsPerDegreeLng
-        && Math.abs(item.geometry.coordinates[1] - coordinates[1]) < 0.0004 * unitsPerDegreeLat,
+        && Math.abs(item.geometry.coordinates[0] - coordinates[0]) < 0.0004 * metersPerDegreeLng
+        && Math.abs(item.geometry.coordinates[1] - coordinates[1]) < 0.0004 * metersPerDegree,
     );
     const content = shop ? `${shop.properties.name} · ${shop.properties.nameZh ?? ''}` : properties.category;
     void map.updateComponent('details', { coordinates, content, visible: true });
@@ -136,17 +146,6 @@ await map.addLayer({
   fontSize: 11,
 });
 
-const bounds = [[Infinity, Infinity], [-Infinity, -Infinity]];
-for (const feature of units.features) {
-  for (const ring of feature.geometry.coordinates) {
-    for (const [x, y] of ring) {
-      bounds[0][0] = Math.min(bounds[0][0], x);
-      bounds[0][1] = Math.min(bounds[0][1], y);
-      bounds[1][0] = Math.max(bounds[1][0], x);
-      bounds[1][1] = Math.max(bounds[1][1], y);
-    }
-  }
-}
 map.fitBounds(bounds, { padding: 36 });
 map.setPitch(45);
 
