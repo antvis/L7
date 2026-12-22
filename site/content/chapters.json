@@ -6,6 +6,6 @@
   { "zh": "空间分析", "en": "Spatial analysis", "routes": ["/documentation/analysis/", "/documentation/analysis/operators/"] },
   { "zh": "图层", "en": "Layers", "routes": ["/documentation/layers/", "/documentation/layers/configuration/", "/documentation/layers/style/"] },
   { "zh": "组件", "en": "Components", "routes": ["/documentation/components/", "/documentation/components/configuration/", "/documentation/component/draw/"] },
-  { "zh": "进阶使用", "en": "Advanced usage", "routes": ["/documentation/advanced/picking/", "/documentation/advanced/layer-spec/", "/documentation/advanced/webmcp/"] },
+  { "zh": "进阶使用", "en": "Advanced usage", "routes": ["/documentation/advanced/api/", "/documentation/advanced/picking/", "/documentation/advanced/layer-spec/", "/documentation/advanced/webmcp/"] },
   { "zh": "迁移与排障", "en": "Migration and troubleshooting", "routes": ["/documentation/migration/", "/documentation/faq/"] }
 ]
