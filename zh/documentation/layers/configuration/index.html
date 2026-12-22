@@ -1185,9 +1185,9 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td><code>colorRamp</code></td>
-<td><code>ColorValue[]</code></td>
+<td><code>ColorValue[]</code> 或 <code>HeatmapColorStop[]</code></td>
 <td>透明 → 蓝 → 青 → 绿 → 黄 → 红</td>
-<td>按密度从低到高传入至少两种颜色组成的数组。不支持插值函数或色带配置对象。</td>
+<td>至少传入两种等距颜色，或至少两个 <code>{ position, color }</code> 停靠点。两种写法不能混用。</td>
 </tr>
 <tr>
 <td><code>visible</code></td>
@@ -1221,7 +1221,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </tbody></table>
 </div><p>例如，设置 <code>weight: { field: &#39;visits&#39;, fallback: 1 }</code> 可让访问量高的位置对热度贡献更多。</p>
-<p><a href="/zh/examples/heatmap-quake-weight/">打开热力图层示例</a>。</p>
+<p><code>position</code> 表示累积密度乘以 <code>intensity</code> 后限制在 <code>0–1</code> 的位置，不是原始密度。停靠点须在 <code>0–1</code> 内严格递增，点之间线性插值，首尾之外沿用最近的颜色。零密度仍透明。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'heatmap-example'</span><span style="color:#24292E">, {</span></span>
+<span class="line"><span style="color:#24292E">  colorRamp: [</span></span>
+<span class="line"><span style="color:#24292E">    { position: </span><span style="color:#005CC5">0</span><span style="color:#24292E">, color: </span><span style="color:#032F62">'#0b1e5400'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    { position: </span><span style="color:#005CC5">0.3</span><span style="color:#24292E">, color: </span><span style="color:#032F62">'#2a9d8f'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    { position: </span><span style="color:#005CC5">1</span><span style="color:#24292E">, color: </span><span style="color:#032F62">'#e76f51'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  ],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><a href="/zh/examples/heatmap-basic/">打开停靠点示例</a> · <a href="/zh/examples/heatmap-quake-weight/">打开等距色带示例</a>。</p>
 <h2 id="grid"><a class="docs-heading-link" href="#grid"><code>grid</code></a></h2><p>将点归入方形网格，按数量或权重着色。</p>
 <p><strong>最简案例</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -3162,7 +3169,7 @@ await map.addLayer({
 | `radius` | `number` | `30` | 热力点扩散半径，单位为 CSS 像素。 |
 | `intensity` | `number` | `0.05` | 密度强度。密集区域颜色过早饱和时可调低。 |
 | `weight` | `AccessorValue&lt;number&gt;` | `1` | 点权重。 |
-| `colorRamp` | `ColorValue[]` | 透明 → 蓝 → 青 → 绿 → 黄 → 红 | 按密度从低到高传入至少两种颜色组成的数组。不支持插值函数或色带配置对象。 |
+| `colorRamp` | `ColorValue[]` 或 `HeatmapColorStop[]` | 透明 → 蓝 → 青 → 绿 → 黄 → 红 | 至少传入两种等距颜色，或至少两个 `{ position, color }` 停靠点。两种写法不能混用。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -3171,7 +3178,19 @@ await map.addLayer({
 
 例如，设置 `weight: { field: &#39;visits&#39;, fallback: 1 }` 可让访问量高的位置对热度贡献更多。
 
-[打开热力图层示例](/examples/heatmap-quake-weight/)。
+`position` 表示累积密度乘以 `intensity` 后限制在 `0–1` 的位置，不是原始密度。停靠点须在 `0–1` 内严格递增，点之间线性插值，首尾之外沿用最近的颜色。零密度仍透明。
+
+```typescript
+await map.updateLayer(&#39;heatmap-example&#39;, {
+  colorRamp: [
+    { position: 0, color: &#39;#0b1e5400&#39; },
+    { position: 0.3, color: &#39;#2a9d8f&#39; },
+    { position: 1, color: &#39;#e76f51&#39; },
+  ],
+});
+```
+
+[打开停靠点示例](/examples/heatmap-basic/) · [打开等距色带示例](/examples/heatmap-quake-weight/)。
 
 ## `grid`
 

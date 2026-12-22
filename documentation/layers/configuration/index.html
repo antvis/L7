@@ -1185,9 +1185,9 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 <tr>
 <td><code>colorRamp</code></td>
-<td><code>ColorValue[]</code></td>
+<td><code>ColorValue[]</code> or <code>HeatmapColorStop[]</code></td>
 <td>Transparent → blue → cyan → green → yellow → red</td>
-<td>Pass an array of at least two colors, ordered from low to high density. Interpolation functions and ramp objects are unsupported.</td>
+<td>Pass at least two evenly spaced colors or two <code>{ position, color }</code> stops. Do not mix the two forms.</td>
 </tr>
 <tr>
 <td><code>visible</code></td>
@@ -1221,7 +1221,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </tbody></table>
 </div><p>For example, use <code>weight: { field: &#39;visits&#39;, fallback: 1 }</code> to make popular locations contribute more to the heatmap.</p>
-<p><a href="/examples/heatmap-quake-weight/">Open the heatmap layer example</a>.</p>
+<p><code>position</code> is accumulated density multiplied by <code>intensity</code> and clamped to <code>0–1</code>, not raw density. Positions must increase strictly within <code>0–1</code>. Colors interpolate linearly between stops and stay at the nearest color outside the first and last stops. Zero density remains transparent.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'heatmap-example'</span><span style="color:#24292E">, {</span></span>
+<span class="line"><span style="color:#24292E">  colorRamp: [</span></span>
+<span class="line"><span style="color:#24292E">    { position: </span><span style="color:#005CC5">0</span><span style="color:#24292E">, color: </span><span style="color:#032F62">'#0b1e5400'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    { position: </span><span style="color:#005CC5">0.3</span><span style="color:#24292E">, color: </span><span style="color:#032F62">'#2a9d8f'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">    { position: </span><span style="color:#005CC5">1</span><span style="color:#24292E">, color: </span><span style="color:#032F62">'#e76f51'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">  ],</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><a href="/examples/heatmap-basic/">Open the color stop example</a> · <a href="/examples/heatmap-quake-weight/">Open the evenly spaced ramp example</a>.</p>
 <h2 id="grid"><a class="docs-heading-link" href="#grid"><code>grid</code></a></h2><p>Aggregate points into square cells and color them by count or weight.</p>
 <p><strong>Minimal example</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -3162,7 +3169,7 @@ await map.addLayer({
 | `radius` | `number` | `30` | Heat point spread radius in CSS pixels. |
 | `intensity` | `number` | `0.05` | Density multiplier. Lower it if dense areas reach the brightest color too quickly. |
 | `weight` | `AccessorValue&lt;number&gt;` | `1` | Point weight. |
-| `colorRamp` | `ColorValue[]` | Transparent → blue → cyan → green → yellow → red | Pass an array of at least two colors, ordered from low to high density. Interpolation functions and ramp objects are unsupported. |
+| `colorRamp` | `ColorValue[]` or `HeatmapColorStop[]` | Transparent → blue → cyan → green → yellow → red | Pass at least two evenly spaced colors or two `{ position, color }` stops. Do not mix the two forms. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -3171,7 +3178,19 @@ await map.addLayer({
 
 For example, use `weight: { field: &#39;visits&#39;, fallback: 1 }` to make popular locations contribute more to the heatmap.
 
-[Open the heatmap layer example](/examples/heatmap-quake-weight/).
+`position` is accumulated density multiplied by `intensity` and clamped to `0–1`, not raw density. Positions must increase strictly within `0–1`. Colors interpolate linearly between stops and stay at the nearest color outside the first and last stops. Zero density remains transparent.
+
+```typescript
+await map.updateLayer(&#39;heatmap-example&#39;, {
+  colorRamp: [
+    { position: 0, color: &#39;#0b1e5400&#39; },
+    { position: 0.3, color: &#39;#2a9d8f&#39; },
+    { position: 1, color: &#39;#e76f51&#39; },
+  ],
+});
+```
+
+[Open the color stop example](/examples/heatmap-basic/) · [Open the evenly spaced ramp example](/examples/heatmap-quake-weight/).
 
 ## `grid`
 
