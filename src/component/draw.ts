@@ -160,6 +160,7 @@ export class Draw extends BaseComponent<DrawConfig> {
   private selectedId?: FeatureId;
   private readonly selectedIds = new Set<FeatureId>();
   private draft?: Draft;
+  private activeTouchPixel?: Position;
   private lastPointAt?: { position: Position; time: number };
   private activeDrag?: ActiveDrag;
   private boxSelect?: BoxSelect;
@@ -1136,6 +1137,7 @@ export class Draw extends BaseComponent<DrawConfig> {
         return;
       }
       this.activeTouchId = event.pointerId;
+      this.activeTouchPixel = this.pixel(event);
       this.updateTouchAction();
     }
     this.suppressClick = false;
@@ -1287,6 +1289,24 @@ export class Draw extends BaseComponent<DrawConfig> {
       }
       this.pointerDraft = undefined;
       if (this.map.getContainer().hasPointerCapture(event.pointerId)) this.map.getContainer().releasePointerCapture(event.pointerId);
+      return;
+    }
+    if (this.pointerType === 'touch' && event.pointerType === 'touch' && this.config.touchEnabled !== false) {
+      const downPixel = this.activeTouchPixel;
+      const upPixel = this.pixel(event);
+      if (downPixel && upPixel && pixelDistance(downPixel, upPixel) <= (this.config.touchBuffer ?? 25)) {
+        if (this.isGeometryMode(this.mode)
+          && (this.modeOptions(this.mode).interaction ?? 'click-move') === 'click-move') {
+          const position = this.snappedPosition(this.coordinates(event), upPixel);
+          if (position) {
+            this.suppressClick = true;
+            this.handleGeometryTap(event, position, upPixel);
+          }
+        } else if (this.mode === 'select' && !this.hitFeature(upPixel)) {
+          this.suppressClick = true;
+          this.deselectFeature();
+        }
+      }
     }
   };
 
@@ -1322,43 +1342,57 @@ export class Draw extends BaseComponent<DrawConfig> {
         if (!this.canCreate()) this.reportError(new Error('[l7] 已达到最大绘制数量'));
         return;
       }
-      const interaction = this.modeOptions(this.mode).interaction ?? 'click-move';
-      if (interaction === 'click-drag') return;
-      if (this.mode === 'point') {
-        // 双击尾击与连续快速点击同一位置时去重，避免堆叠重复点。
-        const last = this.lastPointAt;
-        if (last && samePosition(last.position, position) && event.timeStamp - last.time < 500) return;
-        this.lastPointAt = { position: [...position] as Position, time: event.timeStamp };
-        this.draft = { mode: 'point', coordinates: [position] };
-        this.emit('drawstart');
-        this.finishDrawing();
-        return;
-      }
-      if (this.draft && (this.mode === 'line' || this.mode === 'polygon')) {
-        const first = this.draft.coordinates[0];
-        const firstPixel = this.map.project(first);
-        const tolerance = this.pointerType === 'touch'
-          ? (this.config.touchBuffer ?? 25)
-          : (this.config.pointerTolerance ?? 10);
-        if (firstPixel && pixelDistance(this.pixel(event), firstPixel) <= tolerance
-          && this.draft.coordinates.length >= this.minPoints(this.mode)) {
-          this.draft.pointer = undefined;
-          this.finishDrawing();
-          return;
-        }
-      }
-      if (!this.validateDraftNode(this.mode, this.draft ? [...this.draft.coordinates, position] : [position])) return;
-      this.startDraft(this.mode, position);
-      if ((this.mode === 'rectangle' || this.mode === 'circle') && this.draft!.coordinates.length === 2) {
-        this.finishDrawing();
-        return;
-      }
-      const maxPoints = this.modeOptions(this.mode).maxPoints;
-      if (maxPoints !== undefined && this.draft!.coordinates.length >= maxPoints) this.finishDrawing();
+      if ((this.modeOptions(this.mode).interaction ?? 'click-move') === 'click-drag') return;
+      this.handleGeometryTap(event, position, this.pixel(event));
       return;
     }
     if (this.mode === 'select' && !this.hitFeature(this.pixel(event))) this.deselectFeature();
   };
+
+  /** 单击/触屏 tap 的统一绘制入口；触屏在 pointerup 直接调用，不依赖兼容 click。 */
+  private handleGeometryTap(event: MouseEvent | PointerEvent, position: Position, pixel: Position): void {
+    if (!this.isGeometryMode(this.mode)) return;
+    if (this.mode === 'point') {
+      // 双击尾击与连续快速点击同一位置时去重，避免堆叠重复点。
+      const last = this.lastPointAt;
+      if (last && samePosition(last.position, position) && event.timeStamp - last.time < 500) return;
+      this.lastPointAt = { position: [...position] as Position, time: event.timeStamp };
+      this.draft = { mode: 'point', coordinates: [position] };
+      this.emit('drawstart');
+      this.finishDrawing();
+      return;
+    }
+    if (this.draft && (this.mode === 'line' || this.mode === 'polygon')) {
+      const first = this.draft.coordinates[0];
+      const firstPixel = this.map.project(first);
+      const tolerance = this.pointerType === 'touch'
+        ? (this.config.touchBuffer ?? 25)
+        : (this.config.pointerTolerance ?? 10);
+      if (this.pointerType === 'touch') {
+        // 触屏连续两次 tap 同一位置：直接以现有节点完成，不依赖 dblclick 兼容事件。
+        const lastPixel = this.map.project(this.draft.coordinates[this.draft.coordinates.length - 1]);
+        if (lastPixel && pixelDistance(pixel, lastPixel) <= tolerance
+          && this.draft.coordinates.length >= this.minPoints(this.mode)) {
+          this.finishDrawing();
+          return;
+        }
+      }
+      if (firstPixel && pixelDistance(pixel, firstPixel) <= tolerance
+        && this.draft.coordinates.length >= this.minPoints(this.mode)) {
+        this.draft.pointer = undefined;
+        this.finishDrawing();
+        return;
+      }
+    }
+    if (!this.validateDraftNode(this.mode, this.draft ? [...this.draft.coordinates, position] : [position])) return;
+    this.startDraft(this.mode, position);
+    if ((this.mode === 'rectangle' || this.mode === 'circle') && this.draft!.coordinates.length === 2) {
+      this.finishDrawing();
+      return;
+    }
+    const maxPoints = this.modeOptions(this.mode).maxPoints;
+    if (maxPoints !== undefined && this.draft!.coordinates.length >= maxPoints) this.finishDrawing();
+  }
 
   private readonly onKeyDown = (event: KeyboardEvent): void => {
     if (this.destroyed || this.config.keyboard === false || this.ignored(event)) return;
