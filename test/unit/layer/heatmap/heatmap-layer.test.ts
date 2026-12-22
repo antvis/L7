@@ -45,7 +45,7 @@ describe('HeatmapLayer', () => {
 
   it('复用同尺寸的密度缓冲，仅在视口尺寸变化后重建', () => {
     const device = new NullDevice({});
-    const layer = new HeatmapLayer(points, { weight: { field: 'w' }, radiusPixels: 16, intensity: 0.1, colorRamp: ['#000000', '#ff0000'] });
+    const layer = new HeatmapLayer(points, { weight: { field: 'w' }, radius: 16, intensity: 0.1, colorRamp: ['#000000', '#ff0000'] });
     const createFramebuffer = vi.spyOn(device, 'createFramebuffer');
     const pass = device.beginRenderPass({});
     try {

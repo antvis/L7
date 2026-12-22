@@ -1,4 +1,4 @@
-/** 点到线段的距离平方（屏幕空间）。 */
+/** Squared distance from a point to a segment (screen space). */
 export function distToSegmentSq(
   p: [number, number],
   a: [number, number],

@@ -9,71 +9,70 @@ export interface MvtFeatureGroups {
   polygons: Feature[];
 }
 
-interface GeoJsonGeometry {
-  type: string;
-  coordinates: unknown;
+interface MvtFeature {
+  getFeature(): Feature;
+  properties: Readonly<Record<string, unknown>>;
 }
 
-/** MVT PBF → 按几何类型分组的 GeoJSON，便于复用现有 Layer。 */
+export type DecodedMvtTile = ReadonlyMap<string, () => readonly MvtFeature[]>;
+
+export type MvtFilter = (properties: Readonly<Record<string, unknown>>, sourceLayer: string) => boolean;
+
+/** Decode the tile independently of any drawing layer's filters. */
 export function decodeMvtTile(
   bytes: Uint8Array,
-  tileId: Tile,
-  sourceLayers?: readonly string[],
+  { z, x, y }: Tile,
   promoteId?: string | Record<string, string>,
-  filter?: (properties: Readonly<Record<string, unknown>>, sourceLayer: string) => boolean,
-): MvtFeatureGroups {
+): DecodedMvtTile {
   const tile = new VectorTile(new PbfReader(bytes));
-  const groups: MvtFeatureGroups = { points: [], lines: [], polygons: [] };
-  const names = sourceLayers ?? Object.keys(tile.layers);
-  for (const name of names) {
-    const layer = tile.layers[name];
-    if (!layer) continue;
-    for (let index = 0; index < layer.length; index++) {
-      const rawFeature = layer.feature(index);
-      if (filter && !filter(rawFeature.properties, name)) continue;
-      const value = rawFeature.toGeoJSON(tileId.x, tileId.y, tileId.z) as {
-        id?: string | number;
-        geometry: GeoJsonGeometry;
-        properties?: Record<string, unknown>;
-      };
-      const properties = {
-        ...(value.properties ?? {}),
-        sourceLayer: name,
-        ...(value.id === undefined ? {} : { id: value.id }),
-      };
-      const field = typeof promoteId === 'string' ? promoteId : promoteId?.[name];
-      const id = field === undefined ? value.id : value.properties?.[field];
-      const feature = {
-        ...(typeof id === 'string' || typeof id === 'number' ? { id: JSON.stringify([name, id]) } : {}),
+  const layers = new Map<string, () => readonly MvtFeature[]>();
+  for (const [name, layer] of Object.entries(tile.layers)) {
+    const field = typeof promoteId === 'string' ? promoteId : promoteId?.[name];
+    let features: MvtFeature[] | undefined;
+    layers.set(name, () => features ??= Array.from({ length: layer.length }, (_, index) => {
+      const raw = layer.feature(index);
+      const properties = raw.properties;
+      let feature: Feature | undefined;
+      return {
         properties,
+        getFeature: () => {
+          if (feature) return feature;
+          const id = field === undefined ? raw.id : properties[field];
+          feature = {
+            ...(typeof id === 'string' || typeof id === 'number'
+              ? { id: JSON.stringify(field === undefined ? [name, z, x, y, id] : [name, id]) }
+              : {}),
+            geometry: raw.toGeoJSON(x, y, z).geometry as Feature['geometry'],
+            properties: { ...properties, sourceLayer: name, ...(raw.id === undefined ? {} : { id: raw.id }) },
+          };
+          return feature;
+        },
       };
-      const geometry = value.geometry;
-      if (geometry.type === 'Point') {
-        groups.points.push({ ...feature, geometry: geometry as Feature['geometry'] });
-      } else if (geometry.type === 'MultiPoint') {
-        for (const coordinates of geometry.coordinates as [number, number][]) {
-          groups.points.push({ ...feature, geometry: { type: 'Point', coordinates } });
-        }
-      } else if (geometry.type === 'LineString') {
-        groups.lines.push({
-          geometry: {
-            type: 'MultiLineString',
-            coordinates: [geometry.coordinates as [number, number][]],
-          },
-          ...feature,
-        });
-      } else if (geometry.type === 'MultiLineString') {
-        groups.lines.push({ ...feature, geometry: geometry as Feature['geometry'] });
-      } else if (geometry.type === 'Polygon') {
-        groups.polygons.push({
-          geometry: {
-            type: 'MultiPolygon',
-            coordinates: [geometry.coordinates as [number, number][][]],
-          },
-          ...feature,
-        });
-      } else if (geometry.type === 'MultiPolygon') {
-        groups.polygons.push({ ...feature, geometry: geometry as Feature['geometry'] });
+    }));
+  }
+  return layers;
+}
+
+/** Select the features needed by one drawing layer without changing the cached tile. */
+export function selectMvtFeatures(tile: DecodedMvtTile, names?: readonly string[], filter?: MvtFilter): MvtFeatureGroups {
+  const groups: MvtFeatureGroups = { points: [], lines: [], polygons: [] };
+  for (const name of names ?? tile.keys()) {
+    for (const { getFeature, properties } of tile.get(name)?.() ?? []) {
+      if (filter && !filter(properties, name)) continue;
+      const feature = getFeature();
+      switch (feature.geometry.type) {
+        case 'Point':
+        case 'MultiPoint':
+          groups.points.push(feature);
+          break;
+        case 'LineString':
+        case 'MultiLineString':
+          groups.lines.push(feature);
+          break;
+        case 'Polygon':
+        case 'MultiPolygon':
+          groups.polygons.push(feature);
+          break;
       }
     }
   }

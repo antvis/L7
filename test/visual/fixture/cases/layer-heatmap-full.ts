@@ -27,7 +27,7 @@ export function createCase(): VisualCase {
             };
           }),
         },
-        radiusPixels: 50,
+        radius: 50,
         intensity: 0.019,
         weight: { field: 'density' },
         colorRamp: ['#11455d00', '#275ea5', '#32af98', '#ffd675', '#c2336c'],

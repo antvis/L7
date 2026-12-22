@@ -3,7 +3,7 @@ import type { DataTable } from '../../source';
 import type { LinePosition } from '../../source/geojson';
 import { assert } from '../../utils/assert';
 
-/** arrow 行视图的最小读取面 */
+/** Minimal read surface over an Arrow row view */
 type Row = { readonly length: number; get(i: number): unknown };
 export type Point = [number, number];
 
@@ -22,7 +22,7 @@ function readLinePosition(p: unknown): LinePosition | null {
   return typeof z === 'number' ? [x, y, z] : [x, y];
 }
 
-/** List<FixedSizeList> 行 → 坐标路径 */
+/** List<FixedSizeList> row → coordinate path */
 function readPathRow<T>(row: Row, read: (point: unknown) => T | null): T[] {
   const out: T[] = [];
   for (let j = 0; j < row.length; j++) {
@@ -32,7 +32,7 @@ function readPathRow<T>(row: Row, read: (point: unknown) => T | null): T[] {
   return out;
 }
 
-/** List<List<FS2>> 行 → 路径列表（多路径 / 多环通用） */
+/** List<List<FS2>> row → list of paths (shared by multi-path / multi-ring) */
 function readPathsRow<T>(row: Row, read: (point: unknown) => T | null): T[][] {
   const out: T[][] = [];
   for (let r = 0; r < row.length; r++) {
@@ -43,7 +43,7 @@ function readPathsRow<T>(row: Row, read: (point: unknown) => T | null): T[][] {
   return out;
 }
 
-/** 读取每要素的路径列表：LineString → 单路径；MultiLineString → 多路径。 */
+/** Reads the path list per feature: LineString → single path; MultiLineString → multiple paths. */
 export function readPaths(data: DataTable): Point[][][] {
   return readPathFeatures(data, readPoint);
 }
@@ -67,7 +67,7 @@ function readPathFeatures<T>(data: DataTable, read: (point: unknown) => T | null
   return out;
 }
 
-/** List<List<List<FS2>>> 行 → 多边形列表（MultiPolygon 行） */
+/** List<List<List<FS2>>> row → list of polygons (MultiPolygon row) */
 function readPolygonsRow(row: Row): Point[][][] {
   const out: Point[][][] = [];
   for (let p = 0; p < row.length; p++) {
@@ -78,7 +78,7 @@ function readPolygonsRow(row: Row): Point[][][] {
   return out;
 }
 
-/** 读取每要素的多边形列表：Polygon → 单多边形；MultiPolygon → 多多边形。 */
+/** Reads the polygon list per feature: Polygon → single polygon; MultiPolygon → multiple polygons. */
 export function readPolygons(data: DataTable): Point[][][][] {
   if (data.length === 0) return [];
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
@@ -95,7 +95,7 @@ export function readPolygons(data: DataTable): Point[][][][] {
   return out;
 }
 
-/** 从 GeoArrow Point 列提取平面坐标（仅支持 Point）。 */
+/** Extracts planar coordinates from a GeoArrow Point column (Point only). */
 export function extractPositions(data: DataTable): Float32Array {
   if (data.length === 0) return new Float32Array(0);
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');

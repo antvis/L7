@@ -1,9 +1,17 @@
-export const version = '3.0.0-alpha.3';
+import * as lumaCore from '@luma.gl/core/api';
+import * as lumaGlsl from '@luma.gl/shaders/glsl';
+import * as lumaWgsl from '@luma.gl/shaders/wgsl';
+
+// Internal namespaces shared with the standalone Model loader.
+// Warning: Not intended for public use
+export { lumaCore as __lumaCore, lumaGlsl as __lumaGlsl, lumaWgsl as __lumaWgsl };
+
+export const version = '3.0.0-rc.1';
 
 export { Map } from './map';
 export { tdtStyle } from './basemap';
 export { tableFromGeoJSON } from './source';
-export { gcj02ToWgs84 } from './utils';
+export { gcj02ToWgs84, wgs84ToGcj02 } from './utils';
 
 export type { MapOptions, MapPointerEvent, MapViewState } from './map';
 
@@ -16,11 +24,14 @@ export type {
   ControlUpdate,
   CustomControlButton,
 } from './component';
+export type { MarkerAnchor, MarkerClickEvent, MarkerConfig, MarkerDragEndEvent, MarkerDragEvent, MarkerIcon, MarkerUpdate } from './component';
+export type { AttributionEntry, AttributionOptions } from './utils/attribution';
 export type { PopupConfig, PopupUpdate } from './component';
 export type { ScaleConfig, ScaleUnit, ScaleUpdate } from './component';
 export type {
   MapInput,
   BasemapFactory,
+  Datum,
   NoneBasemap,
   CartesianBasemap,
   StandaloneBasemap,
@@ -48,7 +59,6 @@ export type {
   FeatureHighlight,
   FeatureStyleOptions,
   GlowStyle,
-  CommonLayerOptions,
   RGBA,
   HexColor,
   ColorValue,
@@ -83,6 +93,7 @@ export type {
   MaskOptions,
   RasterTileOptions,
   MvtOptions,
+  MvtSourceOptions,
   CogOptions,
   CogImageData,
   CogRasterData,

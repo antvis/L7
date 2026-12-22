@@ -334,8 +334,8 @@ export const additionalExamples = [
     attribution: openFreeMapAttribution,
     topic: { zh: '专用数据格式', en: 'Specialized formats' },
     copy: {
-      zh: ['MVT 子图层', '从同一个矢量瓦片选取水道和水域子图层，展示河流和湖泊。'],
-      en: ['Select MVT source layers', 'Select the waterway and water source layers to display rivers and lakes.'],
+      zh: ['共享 MVT 数据源', '从同一个 OpenFreeMap 矢量瓦片源绘制湖泊、水道外框和水道内线。'],
+      en: ['Share an MVT source', 'Draw lakes, river casings, and river lines from one OpenFreeMap vector tile source.'],
     },
   },
   {
@@ -1199,6 +1199,24 @@ export const additionalExamples = [
     copy: {
       zh: ['球面背后的弹窗', '旋转地球，观察地点转到球面背后时弹窗隐藏。'],
       en: ['Globe popup visibility', 'Rotate the globe to see a popup disappear as its landmark moves behind the globe.'],
+    },
+  },
+  {
+    id: 'marker-pickup', category: 'component', size: [800, 480], background: '#bcdbe8',
+    topic: { zh: '点位标记', en: 'Markers' },
+    data: { sources: [['Natural Earth', 'https://www.naturalearthdata.com/']], files: ['/world-land.geojson'] },
+    copy: {
+      zh: ['拖动上车点', '拖动绿色上车点，或点击其他图钉查看坐标。示例使用五种内置图标；点位为模拟数据，陆地边界来自 Natural Earth。'],
+      en: ['Draggable pickup point', 'Drag the green pickup pin or select another pin for its coordinates. Five built-in icons mark sample locations; land boundaries are from Natural Earth.'],
+    },
+  },
+  {
+    id: 'marker-globe', category: 'component', size: [800, 480], background: '#0b1524',
+    topic: { zh: '点位标记', en: 'Markers' },
+    data: { sources: [['Natural Earth', 'https://www.naturalearthdata.com/']], files: ['/world-land.geojson'] },
+    copy: {
+      zh: ['地球上的城市标记', '拖动自定义城市标签，或旋转地球查看背面隐藏效果。陆地边界来自 Natural Earth。'],
+      en: ['City markers on the globe', 'Drag custom city labels or rotate the globe to see them disappear behind it. Land boundaries are from Natural Earth.'],
     },
   },
   {

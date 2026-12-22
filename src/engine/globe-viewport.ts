@@ -5,7 +5,7 @@ import type { WebMercatorViewport } from './web-mercator';
 
 export const GLOBE_RADIUS_FACTOR = 0.45;
 
-/** 正交地球视口。用远裁剪面截掉地球背面。 */
+/** Orthographic globe viewport. The far clip plane cuts away the globe's far side. */
 export class GlobeViewport implements RenderViewport {
   readonly projection = 'globe';
   readonly zoom: number;
@@ -56,7 +56,7 @@ export class GlobeViewport implements RenderViewport {
     this.centerWorld = globePosition([camera.longitude, camera.latitude]);
   }
 
-  /** 世界单位方向向量变换到视空间（仅旋转，用于光照等屏幕空间效果）。 */
+  /** Transforms world-unit direction vectors into view space (rotation only, for screen-space effects such as lighting). */
   worldDirectionToView(direction: readonly [number, number, number]): [number, number, number] {
     const m = this.viewRotation;
     const [x, y, z] = direction;

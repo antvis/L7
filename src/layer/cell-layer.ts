@@ -45,9 +45,9 @@ void main(void) {
 `;
 
 export interface CellOptions extends PickableLayerOptions {
-  /** 十六进制颜色或 RGBA 0-1 元组；函数收到聚合统计（count / weightSum） */
+  /** Hex color or RGBA 0-1 tuple; the function receives aggregate stats (count / weightSum) */
   fill?: AccessorValue<ColorValue>;
-  /** 聚合权重，默认 1 */
+  /** Aggregate weight, defaults to 1 */
   weight?: AccessorValue<number>;
 }
 
@@ -56,7 +56,7 @@ interface CellLayout {
   ring(key: string): Point[];
 }
 
-/** 方格和蜂窝共用聚合、绘制与拾取，仅由布局决定单元格形状。 */
+/** Grid and hexagon share aggregation, drawing and picking; only the layout decides the cell shape. */
 export class CellLayer implements Layer {
   readonly id: string;
   readonly data: DataTable;

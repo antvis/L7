@@ -53,17 +53,17 @@ void main(void) {
 `;
 
 export interface MaskOptions extends BaseLayerOptions {
-  /** 暗幕颜色（含透明度），默认 #00000080 */
+  /** Dimming color (with alpha), defaults to #00000080 */
   overlayColor?: ColorValue;
-  /** 开启裁剪时指定目标图层 id；不配置时保持暗幕聚光模式。 */
+  /** Target layer id when clipping is enabled; without it the layer stays in spotlight dimming mode. */
   targetLayerIds?: string[];
-  /** 保留目标图层在多边形内部或外部的部分，默认 inside。 */
+  /** Keeps the target layer's inside or outside of the polygon, defaults to inside. */
   clipMode?: 'inside' | 'outside';
 }
 
 /**
- * 聚光遮罩图层：首个要素多边形外铺暗幕，多边形内透出（聚光高亮）。
- * 暗幕压暗其下所有内容，放在图层栈前部可保持 L7 图层明亮。
+ * Spotlight mask layer: dims everything outside the first feature's polygon while the inside stays visible (spotlight highlight).
+ * The dimming darkens everything beneath it; placing it early in the layer stack keeps L7 layers bright.
  */
 export class MaskLayer implements Layer {
   readonly id: string;
@@ -113,7 +113,7 @@ export class MaskLayer implements Layer {
   private buildModels(device: Device, projection: Viewport['projection']): void {
     this.resources.destroy();
     this.projection = projection;
-    // 聚光沿用首个多边形外环，裁剪保留首要素的所有面和洞。
+    // Spotlight reuses the first polygon's outer ring; clipping keeps all faces and holes of the first feature.
     const shape = this.maskTargets ? this.polygons : [[this.polygons[0][0]]];
     const { positions } = buildPolygonMesh([shape], [0], false, projection);
     this.maskModel = this.resources.add(new Model(device, {
@@ -131,7 +131,7 @@ export class MaskLayer implements Layer {
         depthWriteEnabled: false,
         depthCompare: 'always',
         stencilReadMask: 0xff,
-        // 聚光只翻转第二位，把第一位留给目标图层裁剪。
+        // Spotlight flips only the second bit, reserving the first for target-layer clipping.
         stencilWriteMask: this.maskTargets ? 0x01 : 0x02,
         stencilCompare: 'always',
         stencilPassOperation: this.maskTargets ? 'replace' : 'invert',
@@ -168,7 +168,7 @@ export class MaskLayer implements Layer {
     return this.polygons.some((rings) => containsProjectedPolygon(rings, pixel, viewport));
   }
 
-  /** 遮罩为全屏暗幕，无要素可拾取。 */
+  /** The mask is a fullscreen dimming layer; no features to pick. */
   pick(): number | null {
     return null;
   }

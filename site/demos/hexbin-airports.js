@@ -20,7 +20,7 @@ await map.addLayer({
   type: 'hexagon',
   // OurAirports point data with airport names, codes, and categories.
   data: 'https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr',
-  radiusMeters: 92_000,
+  radius: 92_000,
   fill: {
     field: 'count',
     scale: {

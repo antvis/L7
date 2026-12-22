@@ -1,6 +1,6 @@
 import { assert } from './assert';
 
-/** 解析容器：id 字符串或选择器 / DOM 元素 → HTMLElement，找不到抛错。 */
+/** Resolves a container: id string or selector / DOM element → HTMLElement; throws when not found. */
 export function resolveContainer(
   container: string | HTMLElement | undefined,
 ): HTMLElement {
@@ -13,7 +13,7 @@ export function resolveContainer(
   return el;
 }
 
-/** 事件坐标：CSS 像素 → 画布物理像素。 */
+/** Event coordinates: CSS pixels → canvas physical pixels. */
 export function eventPixel(
   e: MouseEvent,
   canvas: HTMLCanvasElement,

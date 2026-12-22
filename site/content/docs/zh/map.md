@@ -19,6 +19,7 @@ await map.ready;
 | --- | --- | --- | --- |
 | `container` | `string \| HTMLElement` | - | 容器 ID 或 DOM 元素。除直接传入底图 SDK 实例外，此字段必填。 |
 | `map` | `MapInput` | `{ type: 'none' }` | [选择内置视图，或接入外部底图或相机](#map-的传入方式)。 |
+| `attribution` | `AttributionOptions` | - | 在内置视图角落展示版权信息。见[版权信息](#版权信息)。 |
 | `tooltip` | `(info: PickInfo) => string \| null \| undefined` | - | 为悬停命中的要素返回纯文本提示。返回 `null`、`undefined` 或空字符串时隐藏。不自动启用图层拾取。 |
 | `onClick` | `(event: MapPointerEvent) => void` | - | 地图点击，包括空白处。 |
 | `onPointerMove` | `(event: MapPointerEvent) => void` | - | 鼠标在地图内连续移动，包括同一要素内。 |
@@ -30,6 +31,31 @@ await map.ready;
 ### 指针事件
 
 `MapPointerEvent.pixel` 是相对容器左上角的 CSS 像素；`coordinate` 是对应的地图坐标，没有交点时为 `null`。未命中可拾取要素时，`pickInfo` 为 `null`。`originalEvent` 是浏览器的 `MouseEvent`。图层上的独立回调见[拾取与图层交互](/documentation/advanced/picking/)。
+
+## 版权信息
+
+`attribution` 在内置视图（`none`、`cartesian`、`globe`）的角落展示版权信息，收起为信息图标，点击展开。接入外部底图 SDK 时由 SDK 自行渲染版权信息，此配置不生效。
+
+```typescript
+const map = new Map({
+  container: 'map',
+  attribution: {
+    entries: [
+      { label: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright' },
+      { label: 'Imagery © NASA' },
+    ],
+  },
+});
+```
+
+| 配置 | 类型 | 默认值 | 用法和说明 |
+| --- | --- | --- | --- |
+| `entries` | `AttributionEntry[]` | - | 要展示的条目，按传入原样渲染，去重由调用方负责。为空或省略时不渲染。 |
+| `position` | `ControlPosition` | `bottom-right` | 停靠位置：`top-left`、`top`、`top-right`、`bottom-left`、`bottom`、`bottom-right`、`left-top`、`left`、`left-bottom`、`right-top`、`right`、`right-bottom`。以 `left` 或 `right` 开头为纵向，其余为横向。 |
+| `offsetX`, `offsetY` | `number` | `0` | 相对停靠角的像素偏移。 |
+| `collapsible` | `boolean` | `true` | 收起为信息图标；`false` 时面板始终展开。 |
+
+`AttributionEntry` 为 `{ label: string; url?: string }`，带 `url` 的条目在新标签页打开。公开展示前，请核对底图服务的授权和署名要求，见[底图](/documentation/basemaps/#接入或复用-sdk-底图)。
 
 ## API 速查
 
@@ -106,13 +132,15 @@ map.destroy();
 
 ### `addLayer`
 
-`map.addLayer(config: LayerConfig, display?: LayerDisplayOptions): Promise<Layer>`
+`map.addLayer(config: LayerConfig): Promise<Layer>`
 
-等待地图初始化，按调用顺序构建图层。`id` 必须唯一。第二个参数的显示选项优先于配置中的同名字段。图层构建失败时 Promise 拒绝。[`CogLayerConfig`](/documentation/layers/configuration/#querypixel) 和 [`TerrainTileLayerConfig`](/documentation/layers/configuration/#setelevationscale) 的重载会在返回类型中提供各自的专属方法。
+等待地图初始化，按调用顺序构建图层。`id` 必须唯一，显示选项直接写在图层配置中。图层构建失败时 Promise 拒绝。[`CogLayerConfig`](/documentation/layers/configuration/#querypixel) 和 [`TerrainTileLayerConfig`](/documentation/layers/configuration/#setelevationscale) 的重载会在返回类型中提供各自的专属方法。
 
 ```typescript
-await map.addLayer({ id: 'sample-places', type: 'point', data: places }, { zIndex: 10 });
+await map.addLayer({ id: 'sample-places', type: 'point', data: places, zIndex: 10 });
 ```
+
+添加自定义 `Layer` 实例时，可以用 `map.addLayer(layer, display?)` 传入可选的 `LayerDisplayOptions`。
 
 ### `getLayer`
 
@@ -154,7 +182,7 @@ await map.setData('sample-places', '/example-data/cities.geojson');
 
 适用于 `point`、`polygon`、`line`、`arc` 和 `mvt`。普通图层依次使用 `featureId`、GeoJSON `feature.id` 或行号。点和面可覆盖 `fill`，已配置描边的点和面可覆盖 `stroke`，线和弧线可覆盖 `stroke`。每项更新替换该 ID 的覆盖值。传入 `null` 恢复默认样式，`visible: false` 会同时隐藏要素并跳过拾取。
 
-MVT 使用 [`promoteId`](/documentation/layers/configuration/#mvt) 指定的字段或瓦片要素 ID。用拾取结果的 `featureId` 更新状态，同一源图层中 ID 相同的片段共享状态，瓦片重载后会重新应用。覆盖值属于当前图层实例。
+用拾取结果的 `featureId` 更新 MVT 要素状态。原始 ID 只在当前瓦片和源图层内有效；用 [`data.promoteId`](/documentation/layers/configuration/#mvt) 指定稳定的业务 ID 后，同一源图层中该 ID 相同的片段才会跨瓦片共享状态。覆盖值属于当前图层实例，瓦片重载后会重新应用。
 
 下面添加一个点图层并覆盖第一个要素的填充色。`places` 没有显式要素 ID，所以使用行号 `0`。
 
@@ -181,14 +209,13 @@ const removed = map.removeLayer('sample-places');
 
 `map.pick(pixel: [number, number]): PickInfo | null`
 
-使用相对于画布左上角的物理像素，从叠放顶层向下找首个可见、可拾取且位于遮罩范围内的命中。`PickInfo` 包含 `layer`、`featureIndex`、`x`、`y`、CSS 像素 `pixel`、可为空的地图坐标 `coordinate` 和 `properties`。图层提供要素标识时还返回 `featureId`。无命中时返回 `null`。
+使用相对于容器左上角的 CSS 像素（与 `project` / `unproject` 同口径），从叠放顶层向下找首个可见、可拾取且位于遮罩范围内的命中。`PickInfo` 包含 `layer`、`featureIndex`、CSS 像素 `pixel`、可为空的地图坐标 `coordinate` 和 `properties`。图层提供要素标识时还返回 `featureId`。无命中时返回 `null`。
 
 ```typescript
 await map.addLayer({ id: 'pickable-places', type: 'point', data: places, pickable: true });
 const pixel = map.project([120.148, 30.249]);
 if (pixel) {
-  const dpr = window.devicePixelRatio || 1;
-  console.log(map.pick([pixel[0] * dpr, pixel[1] * dpr])?.properties);
+  console.log(map.pick(pixel)?.properties);
 }
 ```
 
@@ -228,11 +255,11 @@ const json = JSON.stringify(spec);
 
 ### `addComponent`
 
-`map.addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale>`
+`map.addComponent(config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Marker | Popup | Scale>`
 
-等待地图初始化，返回 `Promise<Control | Popup | Scale>`，具体返回类型由配置的 `type` 决定。相同 ID 重复添加时 Promise 拒绝。
+等待地图初始化后返回新组件。相同 ID 重复添加时 Promise 拒绝。
 
-`type` 支持 `control`、`popup` 和 `scale`。
+`type` 支持 `control`、`marker`、`popup` 和 `scale`。TypeScript 根据 `config.type` 推断返回的组件类型。
 
 ```typescript
 const control = await map.addComponent({ id: 'navigation', type: 'control' });
@@ -240,7 +267,7 @@ const control = await map.addComponent({ id: 'navigation', type: 'control' });
 
 ### `getComponent`
 
-`map.getComponent(id: string): Control | Popup | Scale | undefined`
+`map.getComponent(id: string): Control | Marker | Popup | Scale | undefined`
 
 按 ID 查找当前实例。未添加或已移除时返回 `undefined`。用 `options` 读取配置。
 
@@ -250,7 +277,7 @@ console.log(map.getComponent('navigation')?.options);
 
 ### `updateComponent`
 
-`map.updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Popup | Scale>`
+`map.updateComponent(id: string, patch: ControlUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Marker | Popup | Scale>`
 
 浅合并补丁并返回同一实例的 Promise。各更新类型允许修改原配置中除 `id` 和 `type` 外的字段。按目标组件类型传入补丁。ID 不存在时 Promise 拒绝。
 
@@ -278,7 +305,9 @@ const removed = map.removeComponent('navigation');
 
 `map.exportImage(): Promise<Blob>`
 
-以设备像素分辨率导出 PNG，合成当前底图画布和可见图层。支持 L7 内置视图和能提供可读画布的底图，例如 MapLibre GL、Mapbox GL 和高德。导出前等待底图和瓦片加载，Mapbox GL 需启用 `preserveDrawingBuffer`。DOM 控件与弹窗留在页面上。参见 [PNG 导出示例](/examples/map-export-png/)。
+以设备像素分辨率导出 PNG，合成当前底图画布和可见图层。支持 L7 内置视图和能提供可读画布的底图，例如 MapLibre GL、Mapbox GL 和高德。导出前等待底图和瓦片加载，Mapbox GL 需启用 `preserveDrawingBuffer`。DOM 控件与弹窗留在页面上。
+
+返回值是 PNG `Blob`，不是 Base64 字符串。预览或下载时，用 `URL.createObjectURL(png)` 生成 URL，赋给 `img.src` 或下载链接的 `href`。不再需要该 URL 时，调用 `URL.revokeObjectURL(url)` 释放。参见 [PNG 导出示例](/examples/map-export-png/)。
 
 ```typescript
 const png = await map.exportImage();
@@ -287,7 +316,7 @@ console.log(png.type); // image/png
 
 ## 相机和坐标
 
-先执行 `await map.ready`。`project` 和 `unproject` 使用 CSS 像素，[拾取](#pick)使用物理像素。
+先执行 `await map.ready`。`project`、`unproject` 和[拾取](#pick)都使用 CSS 像素。
 
 ### `setProjection`
 
@@ -480,13 +509,13 @@ map.setPitch(45);
 
 ### `fitBounds`
 
-`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number, duration?: number }): Promise<boolean> | undefined`
+`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number | number[], duration?: number }): Promise<boolean> | undefined`
 
-`bounds` 为 `[[西, 南], [东, 北]]`，`cartesian` 视图使用 `[x, y]`。`padding` 为各边 CSS 像素留白，默认 0。重新计算中心和缩放，并将旋转、俯仰设为 0。传入 `duration`（毫秒）时平滑飞行到目标视野而非瞬移；动画适配返回与 `flyTo` 一致的 Promise（被打断时 resolve `false`），瞬时适配返回 `undefined`。
+`bounds` 为 `[[西, 南], [东, 北]]`，`cartesian` 视图使用 `[x, y]`。`padding` 遵循 CSS 简写规则，单位为 CSS 像素，默认 `0`。重新计算中心和缩放，并将旋转、俯仰设为 0。传入 `duration`（毫秒）时平滑飞行到目标视野而非瞬移；动画适配返回与 `flyTo` 一致的 Promise（被打断时 resolve `false`），瞬时适配返回 `undefined`。
 
 ```typescript
 map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });
-await map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24, duration: 700 });
+await map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: [24, 48], duration: 700 });
 ```
 
 ### `project`

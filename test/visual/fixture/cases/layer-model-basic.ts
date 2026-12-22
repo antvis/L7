@@ -1,4 +1,5 @@
 import type { ModelPrimitiveData } from '../../../../src';
+import '../../../../src/loader/model';
 import type { VisualCase } from '../types';
 
 function box(width: number, depth: number, bottom: number, top: number): number[] {

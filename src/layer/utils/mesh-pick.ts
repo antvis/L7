@@ -24,7 +24,7 @@ function mercatorClip(
   return toClip(viewport.viewProjectionMatrix, x - wraps * 512 + east * scale, y + north * scale, elevation * scale);
 }
 
-/** 与 projectPosition / projectOffset 共享同一视口、局部米制偏移和混合投影。 */
+/** Shares the same viewport, local meter offsets and hybrid projection as projectPosition / projectOffset. */
 export function meshVertexClip(
   viewport: RenderViewport, position: Point, elevation: number, east = 0, north = 0, wrapAnchor?: number,
 ): ClipPosition {
@@ -66,7 +66,7 @@ export function meshPickPoint(pixel: Point, viewport: Viewport): Point {
   return [2 * pixel[0] / viewport.width - 1, 1 - 2 * pixel[1] / viewport.height];
 }
 
-/** 在齐次裁剪空间求像素与三角形的交点，应用与 GPU 相同的近、远裁剪。 */
+/** Intersects a pixel with a triangle in homogeneous clip space, applying the same near/far clipping as the GPU. */
 export function meshTriangleDepth(vertices: Float64Array, offset: number, [x, y]: Point): number {
   const aw = vertices[offset + 3];
   const bw = vertices[offset + 7];

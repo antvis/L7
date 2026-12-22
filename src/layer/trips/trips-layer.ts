@@ -192,19 +192,19 @@ void main(void) {
 `;
 
 export interface TripsOptions extends PickableLayerOptions {
-  /** 每个 LineString 路径点对应的时间数组，默认读取 timestamps 字段。 */
+  /** Time array matching each LineString path point; defaults to the timestamps field. */
   timestamps?: AccessorValue<number[]>;
   strokeWidth?: AccessorValue<number>;
   stroke?: AccessorValue<ColorValue>;
-  /** 尾迹覆盖的时间长度，默认为整段时间的 20%。 */
+  /** Time span covered by the trail, defaults to 20% of the full time range. */
   trailDuration?: number;
-  /** 每秒推进的时间单位，默认 1。 */
+  /** Time units advanced per second, defaults to 1. */
   speed?: number;
-  /** 固定时间；不传时自动循环。 */
+  /** Fixed time; loops automatically when omitted. */
   currentTime?: number;
 }
 
-/** 轨迹动画图层：LineString + 逐点时间，显示渐隐尾迹。 */
+/** Trips animation layer: LineString + per-point time, with a fading trail. */
 export class TripsLayer implements Layer {
   readonly id: string;
   readonly data: DataTable;
@@ -241,7 +241,7 @@ export class TripsLayer implements Layer {
     this.sourcePaths = readPaths(data);
     this.paths = this.sourcePaths;
     this.widths = resolveFloats(data, options.strokeWidth ?? 2);
-    this.featureColors = resolveColors(data, options.stroke ?? '#47a3ff', resolveOpacity(options));
+    this.featureColors = resolveColors(data, options.stroke ?? '#1890ff', resolveOpacity(options));
     this.timestamps = resolveAccessor(
       data,
       options.timestamps ?? { field: 'timestamps', fallback: [] },
@@ -267,7 +267,7 @@ export class TripsLayer implements Layer {
     this.manualTime = options.currentTime;
   }
 
-  /** 设置固定时间；传 undefined 恢复自动循环。 */
+  /** Sets a fixed time; pass undefined to resume auto looping. */
   setTime(time?: number): void {
     this.manualTime = time;
     this.invalidate();

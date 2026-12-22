@@ -19,7 +19,7 @@ await map.addLayer({
   // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
   data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
   weight: ({ properties }) => Math.max(0, properties.magnitude),
-  radiusPixels: 28,
+  radius: 28,
   intensity: 0.042,
   colorRamp: ['#28163800', '#704083', '#d3678e', '#ffb57d', '#fff0ab'],
 });

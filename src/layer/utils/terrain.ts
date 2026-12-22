@@ -5,7 +5,7 @@ export interface TerrainMesh {
   uvs: Float32Array;
 }
 
-/** 规则 DEM 网格 → 展开的三角形顶点与贴地纹理 UV。 */
+/** Regular DEM grid → expanded triangle vertices and draped texture UVs. */
 export function buildTerrainMesh(data: TerrainData): TerrainMesh {
   const [west, south, east, north] = data.bounds;
   const positions = new Float32Array((data.width - 1) * (data.height - 1) * 6 * 3);

@@ -19,6 +19,7 @@ await map.ready;
 | --- | --- | --- | --- |
 | `container` | `string \| HTMLElement` | - | Container ID or DOM element. Required unless you pass an existing basemap SDK instance. |
 | `map` | `MapInput` | `{ type: 'none' }` | [Choose a built-in view or connect an external map or camera](#map-inputs). |
+| `attribution` | `AttributionOptions` | - | Shows attribution entries in a corner of built-in views. See [Attribution](#attribution). |
 | `tooltip` | `(info: PickInfo) => string \| null \| undefined` | - | Returns plain text for a hovered hit. Return `null`, `undefined`, or an empty string to hide it. Does not enable picking on layers. |
 | `onClick` | `(event: MapPointerEvent) => void` | - | Map clicks, including empty space. |
 | `onPointerMove` | `(event: MapPointerEvent) => void` | - | Mouse movement on the map, including within a single feature. |
@@ -30,6 +31,31 @@ await map.ready;
 ### Pointer events
 
 `MapPointerEvent.pixel` is the position in CSS pixels from the top left of the container. `coordinate` is the corresponding map position, or `null` if there is no intersection. `pickInfo` is `null` when no pickable feature is hit. `originalEvent` is the browser `MouseEvent`. For callbacks on an individual layer, see [picking](/documentation/advanced/picking/).
+
+## Attribution
+
+`attribution` renders credit lines in a corner of built-in views (`none`, `cartesian`, `globe`). The control collapses to an info icon and expands on click. External basemap SDKs render their own attribution; this option does not apply to them.
+
+```typescript
+const map = new Map({
+  container: 'map',
+  attribution: {
+    entries: [
+      { label: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright' },
+      { label: 'Imagery © NASA' },
+    ],
+  },
+});
+```
+
+| Option | Type | Default | Usage and notes |
+| --- | --- | --- | --- |
+| `entries` | `AttributionEntry[]` | - | Entries to display, rendered as given; deduplicate before passing. Nothing renders when empty or omitted. |
+| `position` | `ControlPosition` | `bottom-right` | Dock at `top-left`, `top`, `top-right`, `bottom-left`, `bottom`, `bottom-right`, `left-top`, `left`, `left-bottom`, `right-top`, `right`, `right-bottom`. Positions starting with `left` or `right` are vertical; the others are horizontal. |
+| `offsetX`, `offsetY` | `number` | `0` | Pixel offset from the docked corner. |
+| `collapsible` | `boolean` | `true` | Collapse to an info icon; `false` keeps the panel always expanded. |
+
+`AttributionEntry` is `{ label: string; url?: string }`. Entries with a `url` open in a new tab. Before public display, check basemap service terms and attribution requirements — see [Basemaps](/documentation/basemaps/#connect-or-reuse-an-sdk-map).
 
 ## API overview
 
@@ -106,13 +132,15 @@ The snippets use `map` and `places` from the [quick start](/documentation/quicks
 
 ### `addLayer`
 
-`map.addLayer(config: LayerConfig, display?: LayerDisplayOptions): Promise<Layer>`
+`map.addLayer(config: LayerConfig): Promise<Layer>`
 
-Waits for map initialization and builds layers in call order. IDs must be unique. The optional display argument overrides matching config fields. The Promise rejects if the layer fails to build. The overloads for [`CogLayerConfig`](/documentation/layers/configuration/#querypixel) and [`TerrainTileLayerConfig`](/documentation/layers/configuration/#setelevationscale) expose their specialized methods on the returned layer.
+Waits for map initialization and builds layers in call order. IDs must be unique. Set display options directly on the config. The Promise rejects if the layer fails to build. The overloads for [`CogLayerConfig`](/documentation/layers/configuration/#querypixel) and [`TerrainTileLayerConfig`](/documentation/layers/configuration/#setelevationscale) expose their specialized methods on the returned layer.
 
 ```typescript
-await map.addLayer({ id: 'sample-places', type: 'point', data: places }, { zIndex: 10 });
+await map.addLayer({ id: 'sample-places', type: 'point', data: places, zIndex: 10 });
 ```
+
+For a custom `Layer` instance, use `map.addLayer(layer, display?)` to supply optional `LayerDisplayOptions`.
 
 ### `getLayer`
 
@@ -154,7 +182,7 @@ Configure `hover` for temporary styling or `selection` for single selection in `
 
 Applies to `point`, `polygon`, `line`, `arc`, and `mvt`. Ordinary layers resolve IDs from `featureId`, the GeoJSON `feature.id`, or the row index, in that order. Points and polygons support `fill` overrides and `stroke` overrides when an outline is configured. Lines and arcs support `stroke`. Each entry replaces the override for its ID. Pass `null` to restore the base style. `visible: false` also excludes the feature from picking.
 
-MVT uses the field configured by [`promoteId`](/documentation/layers/configuration/#mvt) or the tile feature ID. Use the hit’s `featureId` to update state. Fragments with the same ID in a source layer share state, which is reapplied as tiles reload. Overrides belong to the current layer instance.
+Use the hit’s `featureId` to update MVT feature state. Raw IDs are scoped to one tile and source layer. To share state across tiles, set [`data.promoteId`](/documentation/layers/configuration/#mvt) to a stable ID field. Overrides belong to the current layer instance and are reapplied as tiles reload.
 
 Add a point layer and override the first feature's fill. The example uses row index `0` because `places` has no explicit feature IDs.
 
@@ -181,14 +209,13 @@ const removed = map.removeLayer('sample-places');
 
 `map.pick(pixel: [number, number]): PickInfo | null`
 
-Uses physical pixels relative to the top-left of the canvas. Searches the stack from top to bottom for the first visible, pickable hit allowed by the mask. `PickInfo` contains `layer`, `featureIndex`, `x`, `y`, CSS coordinates `pixel`, nullable map coordinates `coordinate`, and nullable `properties`. It also includes `featureId` when the layer supplies one. Returns `null` if nothing is hit.
+Uses CSS pixels relative to the top-left of the container, the same convention as `project` / `unproject`. Searches the stack from top to bottom for the first visible, pickable hit allowed by the mask. `PickInfo` contains `layer`, `featureIndex`, CSS coordinates `pixel`, nullable map coordinates `coordinate`, and nullable `properties`. It also includes `featureId` when the layer supplies one. Returns `null` if nothing is hit.
 
 ```typescript
 await map.addLayer({ id: 'pickable-places', type: 'point', data: places, pickable: true });
 const pixel = map.project([120.148, 30.249]);
 if (pixel) {
-  const dpr = window.devicePixelRatio || 1;
-  console.log(map.pick([pixel[0] * dpr, pixel[1] * dpr])?.properties);
+  console.log(map.pick(pixel)?.properties);
 }
 ```
 
@@ -228,11 +255,11 @@ The examples use `map` from the [quick start](/documentation/quickstart/). See [
 
 ### `addComponent`
 
-`map.addComponent(config: ControlConfig | PopupConfig | ScaleConfig): Promise<Control | Popup | Scale>`
+`map.addComponent(config: ControlConfig | MarkerConfig | PopupConfig | ScaleConfig): Promise<Control | Marker | Popup | Scale>`
 
-Waits for initialization and returns `Promise<Control | Popup | Scale>`, narrowed by the config `type`. The Promise rejects for a duplicate ID.
+Waits for initialization and returns the new component. The Promise rejects for a duplicate ID.
 
-The supported `type` values are `control`, `popup`, and `scale`.
+The supported `type` values are `control`, `marker`, `popup`, and `scale`. TypeScript infers the returned component type from `config.type`.
 
 ```typescript
 const control = await map.addComponent({ id: 'navigation', type: 'control' });
@@ -240,7 +267,7 @@ const control = await map.addComponent({ id: 'navigation', type: 'control' });
 
 ### `getComponent`
 
-`map.getComponent(id: string): Control | Popup | Scale | undefined`
+`map.getComponent(id: string): Control | Marker | Popup | Scale | undefined`
 
 Looks up an instance by ID. Returns `undefined` before it is added or after it is removed. Read its configuration through `options`.
 
@@ -250,7 +277,7 @@ console.log(map.getComponent('navigation')?.options);
 
 ### `updateComponent`
 
-`map.updateComponent(id: string, patch: ControlUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Popup | Scale>`
+`map.updateComponent(id: string, patch: ControlUpdate | MarkerUpdate | PopupUpdate | ScaleUpdate): Promise<Control | Marker | Popup | Scale>`
 
 Shallow-merges the patch and resolves to the same instance. Each update type allows changes to its config fields except `id` and `type`. Match the patch to the target component type. The Promise rejects if the ID is missing.
 
@@ -278,7 +305,9 @@ Use `@antv/l7/webmcp` to expose view, layer, and styling operations for the curr
 
 `map.exportImage(): Promise<Blob>`
 
-Returns a PNG at device-pixel resolution, composited from the basemap canvas and visible layers. Export works with built-in views and basemaps that expose a readable canvas, such as MapLibre GL, Mapbox GL, and AMap. Wait for the basemap and tiles to load. Mapbox GL requires `preserveDrawingBuffer`. DOM controls and popups stay on the page. See the [PNG export example](/examples/map-export-png/).
+Returns a PNG at device-pixel resolution, composited from the basemap canvas and visible layers. Export works with built-in views and basemaps that expose a readable canvas, such as MapLibre GL, Mapbox GL, and AMap. Wait for the basemap and tiles to load. Mapbox GL requires `preserveDrawingBuffer`. DOM controls and popups stay on the page.
+
+The result is a PNG `Blob`, not a Base64 string. To preview or download it, create a URL with `URL.createObjectURL(png)` and assign it to `img.src` or a download link's `href`. Call `URL.revokeObjectURL(url)` when you no longer need the URL. See the [PNG export example](/examples/map-export-png/).
 
 ```typescript
 const png = await map.exportImage();
@@ -287,7 +316,7 @@ console.log(png.type); // image/png
 
 ## Camera and coordinates
 
-First await `map.ready`. `project` and `unproject` use CSS pixels. [Picking](#pick) uses physical pixels.
+First await `map.ready`. `project`, `unproject`, and [picking](#pick) all use CSS pixels.
 
 ### `setProjection`
 
@@ -480,13 +509,13 @@ map.setPitch(45);
 
 ### `fitBounds`
 
-`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number, duration?: number }): Promise<boolean> | undefined`
+`map.fitBounds(bounds: [[number, number], [number, number]], options?: { padding?: number | number[], duration?: number }): Promise<boolean> | undefined`
 
-Pass `[[west, south], [east, north]]` or `[x, y]` pairs in a `cartesian` view. `padding` applies to each side in CSS pixels and defaults to 0. The method recalculates center and zoom and resets bearing and pitch to 0. Pass `duration` in milliseconds to fly smoothly to the fitted view instead of jumping; the returned promise resolves when the flight completes (or `false` if interrupted), and is `undefined` for an instant fit.
+Pass `[[west, south], [east, north]]` or `[x, y]` pairs in a `cartesian` view. `padding` follows CSS shorthand, in CSS pixels, and defaults to `0`. The method recalculates center and zoom and resets bearing and pitch to 0. Pass `duration` in milliseconds to fly smoothly to the fitted view instead of jumping; the returned promise resolves when the flight completes (or `false` if interrupted), and is `undefined` for an instant fit.
 
 ```typescript
 map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24 });
-await map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: 24, duration: 700 });
+await map.fitBounds([[120.10, 30.20], [120.22, 30.30]], { padding: [24, 48], duration: 700 });
 ```
 
 ### `project`

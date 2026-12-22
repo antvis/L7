@@ -10,6 +10,7 @@ import {
 import { assert, isLayer } from '../utils';
 import { LineLayer } from '../layer/line';
 import { ColumnLayer } from '../layer/column';
+import { MvtLayer } from '../layer/mvt';
 import { FeatureInteraction } from './feature-interaction';
 
 interface LayerEntry {
@@ -26,7 +27,7 @@ interface LayerManagerOptions {
   beforeDestroy?(layer: Layer): void;
 }
 
-/** 管理图层构建事务、顺序和资源所有权。 */
+/** Manages layer build transactions, ordering and resource ownership. */
 export class LayerManager {
   private readonly entries: LayerEntry[] = [];
   private buildController: AbortController | null = null;
@@ -39,13 +40,14 @@ export class LayerManager {
     return this.queue;
   }
 
-  add(layerOrConfig: Layer | LayerConfig, display: LayerDisplayOptions = {}): Promise<Layer> {
+  add(layerOrConfig: Layer | LayerConfig, display?: LayerDisplayOptions): Promise<Layer> {
     return this.enqueue(async () => {
       await this.options.ready();
       assert(!this.destroyed, 'Cannot add a layer to a destroyed map');
       const id = layerOrConfig.id;
       assert(!this.get(id), `Duplicate layer.id: ${id}`);
       const custom = isLayer(layerOrConfig);
+      assert(custom || display === undefined, 'Set display options directly on the layer config');
       const layer = custom ? layerOrConfig : await createLayer(layerOrConfig);
       if (this.destroyed) {
         layer.destroy();
@@ -63,7 +65,7 @@ export class LayerManager {
       ) {
         console.warn(`[l7] ${config.type} layer "${layer.id}" requires a geographic view; Cartesian views are not supported`);
       }
-      const { zIndex, minVisibleZoom, maxVisibleZoom } = { ...config, ...display };
+      const { zIndex, minVisibleZoom, maxVisibleZoom } = config ?? display ?? {};
       this.entries.push({
         layer, config, display: { zIndex, minVisibleZoom, maxVisibleZoom },
         interaction: this.createInteraction(layer, config),
@@ -137,6 +139,9 @@ export class LayerManager {
           (previous instanceof LineLayer || previous instanceof ColumnLayer)) {
         layer.elevationScale.inherit(previous.elevationScale);
       }
+      if (layer instanceof MvtLayer && previous instanceof MvtLayer) {
+        layer.inheritVisibleTiles(previous);
+      }
       entry.layer = layer;
       entry.config = config;
       entry.display = { zIndex, minVisibleZoom, maxVisibleZoom };
@@ -164,6 +169,15 @@ export class LayerManager {
         zoom <= (display.maxVisibleZoom ?? Infinity))
       .sort((a, b) => (a.display.zIndex ?? 0) - (b.display.zIndex ?? 0))
       .map(({ layer }) => layer);
+  }
+
+  layersForRender(zoom: number): Layer[] {
+    const layers = this.visible(zoom);
+    const visible = new Set(layers);
+    for (const { layer } of this.entries) {
+      if (layer instanceof MvtLayer && !visible.has(layer)) layer.releaseVisibleTiles();
+    }
+    return layers;
   }
 
   destroy(): void {

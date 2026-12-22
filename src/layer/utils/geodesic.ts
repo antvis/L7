@@ -8,7 +8,7 @@ const DECK_EARTH_RADIUS = 6_370_972;
 const DECK_ARC_VERTICES = 50;
 const RADIANS_PER_DEGREE = Math.PI / 180;
 
-/** WGS84 最短测地线插值，步数约为每 2° 一段并限制在 4-64。 */
+/** WGS84 shortest-geodesic interpolation; roughly one segment per 2°, clamped to 4-64. */
 export function densifyArc(a: Point, b: Point, minSteps = 4): Point[] {
   const path = new GeodesicPath(a, b);
   if (path.length < 7 && minSteps === 4) return [a, b];
@@ -20,7 +20,7 @@ export function densifyArc(a: Point, b: Point, minSteps = 4): Point[] {
   });
 }
 
-/** 路径逐段测地线加密，端点不重复。 */
+/** Densifies a path segment by segment along geodesics; endpoints are not duplicated. */
 export function densifyPath(path: Point[]): Point[] {
   if (path.length < 2) return path;
   const out: Point[] = [];
@@ -93,7 +93,7 @@ export function scaleArcPath(path: LinePosition[], scale: number): LinePosition[
   return positions;
 }
 
-/** 经纬度线性插值，写入每段的起点与中间点，末点由调用方补齐。 */
+/** Linear longitude/latitude interpolation; writes the start and middle points of each segment, the caller appends the last point. */
 export function sampleGlobeSegment(a: Point, b: Point, write: (point: Point, t: number) => void): void {
   const dx = globeLongitudeDelta(b[0] - a[0]);
   const dy = b[1] - a[1];
@@ -105,7 +105,7 @@ export function sampleGlobeSegment(a: Point, b: Point, write: (point: Point, t: 
   }
 }
 
-/** 经度沿较短方向连续；保留显式跨整圈的边。 */
+/** Longitude continues along the shorter direction; edges explicitly crossing the full circle are preserved. */
 export function globeLongitudeDelta(delta: number): number {
   return Math.abs(delta) > 180 && Math.abs(delta) < 360
     ? delta - 360 * Math.sign(delta)

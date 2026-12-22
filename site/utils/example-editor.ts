@@ -103,7 +103,7 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
   });
 
   try {
-    const { engineSources } = await import('virtual:l7-example-engine');
+    const { engineSource } = await import('virtual:l7-example-engine');
     runButton.disabled = reset.disabled = false;
     let run = 0;
     let runnerOrigin: string | undefined;
@@ -124,7 +124,7 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
       try {
         const assets = await loadExampleAssets(source);
         if (request !== run) return;
-        const html = createExampleDocument(source, engineSources, request, { ...preview, assets, locale });
+        const html = createExampleDocument(source, engineSource, request, { ...preview, assets, locale });
         if (preview.requiresAMap && source !== original) {
           const url = await getAMapRunnerUrl(location.origin);
           if (request !== run) return;

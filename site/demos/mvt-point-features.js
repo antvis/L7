@@ -19,10 +19,8 @@ const tiles = 'https://tiles.openfreemap.org/planet/latest/{z}/{x}/{y}.pbf';
 await map.addLayer({
   id: 'mvt',
   type: 'mvt',
-  data: tiles,
-  maxTileZoom: 14,
+  data: { tiles, maxTileZoom: 14 },
   sourceLayer: 'place',
   filter: (properties) => properties.class === 'city',
-  pointRadius: 4,
-  pointFill: '#e2a5ee',
+  point: { radius: 4, fill: '#e2a5ee' },
 });

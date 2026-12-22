@@ -56,7 +56,7 @@ function polygonWrapAnchor(rings: Point[][]): number {
   return anchor;
 }
 
-/** 展开跨日期变更线的环，并让内外环使用同一经度区间。 */
+/** Unwraps rings crossing the antimeridian and keeps inner and outer rings in the same longitude interval. */
 function unwrapGlobePolygon(rings: Point[][]): { rings: Point[][]; longitude: number } {
   const cached = globePolygons.get(rings);
   if (cached) return cached;
@@ -68,7 +68,7 @@ function unwrapGlobePolygon(rings: Point[][]): { rings: Point[][]; longitude: nu
   return polygon;
 }
 
-/** 足够细的三角形可以沿球面弯曲而不跨过地平线。 */
+/** Triangles fine enough can bend along the sphere without crossing the horizon. */
 export function subdivideGlobeTriangle(a: Point, b: Point, c: Point, write: (point: Point) => void): void {
   const ab = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const bc = Math.hypot(c[0] - b[0], c[1] - b[1]);
@@ -86,7 +86,7 @@ export function subdivideGlobeTriangle(a: Point, b: Point, c: Point, write: (poi
   subdivideGlobeTriangle(middle, b, c, write);
 }
 
-/** Polygon / MultiPolygon → 可选挤出的顶面与侧墙三角形。 */
+/** Polygon / MultiPolygon → top-face and side-wall triangles with optional extrusion. */
 export function buildPolygonMesh(
   polygons: Point[][][][],
   elevations: ArrayLike<number>,
@@ -175,7 +175,7 @@ export function containsRing(ring: Point[], pixel: Point, project?: (point: Poin
   return inside;
 }
 
-/** 在屏幕空间对所有环应用偶奇规则，内环自然成为洞。 */
+/** Applies the even-odd rule to all rings in screen space; inner rings naturally become holes. */
 export function containsProjectedPolygon(rings: Point[][], pixel: Point, viewport: Viewport): boolean {
   if (viewport.projection === 'globe') {
     const [longitude, latitude] = viewport.unproject(pixel);

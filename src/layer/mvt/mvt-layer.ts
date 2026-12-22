@@ -1,23 +1,23 @@
 import type { RenderPass } from '@luma.gl/core';
 import type { RenderViewport, Viewport } from '../../engine';
-import { tableFromGeoJSON, TileSource, type DataTable, type FeatureId, type TileLoader } from '../../source';
-import { assert, getProperties } from '../../utils';
+import { tableFromGeoJSON, type DataTable, type FeatureId } from '../../source';
+import { getProperties } from '../../utils';
 import type { FeatureHighlight, FeatureState, Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
-import { LineLayer } from '../line';
-import { PointLayer } from '../point';
-import { PolygonLayer } from '../polygon';
+import { LineLayer, type LineOptions } from '../line';
+import { PointLayer, type PointOptions } from '../point';
+import { PolygonLayer, type PolygonOptions } from '../polygon';
+import { resolveMvtSource, type MvtSourceOptions } from './mvt-source';
 import {
   ancestorTile,
-  decodeMvtTile,
   resolveLayerId,
   resolvePickable,
   resolveVisible,
-  tileFromId,
+  selectMvtFeatures,
   tileId,
   visibleTiles,
-  type AccessorValue,
-  type ColorValue,
+  type DecodedMvtTile,
   type MvtFeatureGroups,
+  type MvtFilter,
   type Tile,
 } from '../utils';
 
@@ -28,40 +28,35 @@ interface ChildLayer {
   order: number;
 }
 
+type MvtSource = ReturnType<typeof resolveMvtSource>;
+
 export interface MvtOptions extends PickableLayerOptions {
-  /** XYZ MVT PBF URL template or a loader returning PBF bytes. */
-  data: string | TileLoader<ArrayBuffer | Uint8Array>;
-  /** 只渲染指定 source-layer；默认渲染全部。 */
+  /** Pass the same options object to multiple layers to share loaded tiles. */
+  data: MvtSourceOptions;
+  /** Renders only the given source-layer; renders all by default. */
   sourceLayer?: string | string[];
-  /** Select features by their source properties before decoding geometry. */
-  filter?: (properties: Readonly<Record<string, unknown>>, sourceLayer: string) => boolean;
-  /** 用属性字段作为稳定 ID，或按 source-layer 指定字段。默认使用瓦片要素 ID。 */
-  promoteId?: string | Record<string, string>;
-  minTileZoom?: number;
-  maxTileZoom?: number;
-  maxCacheSize?: number;
-  pointRadius?: AccessorValue<number>;
-  pointFill?: AccessorValue<ColorValue>;
-  lineStrokeWidth?: AccessorValue<number>;
-  lineStroke?: AccessorValue<ColorValue>;
-  polygonFill?: AccessorValue<ColorValue>;
-  polygonStroke?: AccessorValue<ColorValue>;
-  polygonStrokeWidth?: AccessorValue<number>;
+  /** Select features by their original source properties for this drawing layer. */
+  filter?: MvtFilter;
+  /** Point feature styling, same semantics as PointLayer; defaults to radius 3 and fill #1890ff. */
+  point?: Pick<PointOptions, 'radius' | 'fill' | 'stroke' | 'strokeWidth'>;
+  /** Line feature styling, same semantics as LineLayer; defaults to strokeWidth 1 and stroke #1890ff. */
+  line?: Pick<LineOptions, 'stroke' | 'strokeWidth'>;
+  /** Polygon feature styling, same semantics as PolygonLayer; defaults to fill #1890ff. */
+  polygon?: Pick<PolygonOptions, 'fill' | 'stroke' | 'strokeWidth'>;
 }
 
-/** MVT 矢量瓦片图层：解码后按点/线/面复用现有渲染实现。 */
+/** MVT vector tile layer: decodes tiles and reuses the existing point/line/polygon renderers. */
 export class MvtLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;
   readonly pickable: boolean;
   onHover?: (info: PickInfo | null) => void;
   onClick?: (info: PickInfo) => void;
-  private readonly tileData: MvtOptions['data'];
   private readonly sourceLayers?: string[];
-  private readonly minZoom: number;
-  private readonly maxZoom: number;
   private readonly options: MvtOptions;
-  private readonly source: TileSource<MvtFeatureGroups>;
+  private readonly source: MvtSource;
+  private subscription?: ReturnType<MvtSource['subscribe']>;
+  private readonly selections = new WeakMap<DecodedMvtTile, MvtFeatureGroups>();
   private children: ChildLayer[] = [];
   private readonly tileChildren = new Map<string, ChildLayer[]>();
   private displayed: Tile[] = [];
@@ -77,42 +72,36 @@ export class MvtLayer implements Layer {
     this.pickable = resolvePickable(options);
     this.onHover = options.onHover;
     this.onClick = options.onClick;
-    this.tileData = options.data;
     this.sourceLayers = options.sourceLayer
       ? Array.isArray(options.sourceLayer)
         ? options.sourceLayer
         : [options.sourceLayer]
       : undefined;
-    this.minZoom = options.minTileZoom ?? 0;
-    this.maxZoom = options.maxTileZoom ?? 20;
     this.options = options;
-    const styles = [options.pointRadius, options.pointFill, options.lineStrokeWidth, options.lineStroke,
-      options.polygonFill, options.polygonStroke, options.polygonStrokeWidth];
+    const { point, line, polygon } = options;
+    const styles = [
+      point?.radius, point?.fill, point?.stroke, point?.strokeWidth,
+      line?.stroke, line?.strokeWidth, polygon?.fill, polygon?.stroke, polygon?.strokeWidth,
+    ];
     this.batchStyles = styles.some((style) =>
       typeof style === 'function' || (typeof style === 'object' && 'field' in style),
     );
-    this.source = new TileSource({
-      maxCacheSize: options.maxCacheSize ?? 64,
-      cancelInvisibleRequests: true,
-      load: (id, signal) => this.loadTile(id, signal),
-      invalidate: () => this.context?.invalidate(),
-      onError: (id, error) => console.warn('[l7] MVT tile load failed:', id, error),
-    });
+    this.source = resolveMvtSource(options.data);
   }
 
   build(context: LayerContext): void {
     this.context = context;
+    this.subscription ??= this.source.subscribe(() => this.context?.invalidate());
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
     const context = this.context;
     if (!context) return;
     const vp = viewport as RenderViewport;
-    const tiles = Math.max(0, vp.zoom) < this.minZoom ? [] : visibleTiles(vp, this.maxZoom);
-    const requested = tiles.map(tileId);
+    const { minTileZoom, maxTileZoom } = this.source;
+    const tiles = Math.max(0, vp.zoom) < minTileZoom ? [] : visibleTiles(vp, maxTileZoom);
     const displayed = this.selectTiles(tiles);
-    this.source.setVisible([...requested, ...displayed.map(tileId)]);
-    for (const id of requested) this.source.ensure(id);
+    this.subscription?.request(tiles.map(tileId), displayed.map(tileId));
     const key = displayed.map(tileId).join('|');
     if (key !== this.lastKey) {
       this.syncChildren({ ...context, viewport }, displayed);
@@ -154,7 +143,7 @@ export class MvtLayer implements Layer {
   }
 
   private setStates(updates: ReadonlyMap<FeatureId, FeatureState | null>, highlight: boolean): void {
-    // 瓦片要素 ID 带 source-layer 前缀，数字行号只在子图层内部使用。
+    // Tile feature IDs carry a source-layer prefix; numeric row indexes stay internal to the sublayer.
     const states = highlight ? this.featureHighlights : this.featureStates;
     const changed = new Map<FeatureId, FeatureState | null>();
     for (const [id, state] of updates) {
@@ -175,43 +164,38 @@ export class MvtLayer implements Layer {
   }
 
   destroy(): void {
-    this.source.clear();
+    this.subscription?.release();
+    this.subscription = undefined;
     this.featureStates.clear();
     this.featureHighlights.clear();
+    this.clearChildren();
+    this.context = null;
+  }
+
+  /** @internal Keep pending requests alive until the replacement layer's first draw. */
+  inheritVisibleTiles(previous: MvtLayer): void {
+    if (this.source !== previous.source || !this.visible) return;
+    const visible = previous.subscription?.visible;
+    if (visible?.length) this.subscription?.request([], visible);
+  }
+
+  /** @internal Hidden layers must not keep shared tiles pinned. */
+  releaseVisibleTiles(): void {
+    this.subscription?.request([], []);
+    this.clearChildren();
+  }
+
+  private clearChildren(): void {
     for (const child of this.children) child.layer.destroy();
     this.children = [];
     this.tileChildren.clear();
     this.displayed = [];
     this.lastKey = '';
-    this.context = null;
-  }
-
-  private async loadTile(id: string, signal: AbortSignal): Promise<MvtFeatureGroups> {
-    const tile = tileFromId(id);
-    const data = this.tileData;
-    let bytes: ArrayBuffer | Uint8Array | null;
-    if (typeof data === 'function') {
-      bytes = await data(tile, signal);
-    } else {
-      const url = data.replace('{z}', String(tile.z)).replace('{x}', String(tile.x)).replace('{y}', String(tile.y));
-      const response = await fetch(url, { signal });
-      assert(response.ok, `HTTP ${response.status} ${response.statusText}`);
-      bytes = await response.arrayBuffer();
-    }
-    signal.throwIfAborted();
-    if (bytes === null) return { points: [], lines: [], polygons: [] };
-    return decodeMvtTile(
-      bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes),
-      tile,
-      this.sourceLayers,
-      this.options.promoteId,
-      this.options.filter,
-    );
   }
 
   private selectTiles(tiles: Tile[]): Tile[] {
     const selected = new Map<string, Tile>();
-    const minZoom = Math.max(0, Math.floor(this.minZoom));
+    const minZoom = Math.max(0, Math.floor(this.source.minTileZoom));
     for (const target of tiles) {
       let tile = target;
       while (tile.z > minZoom && !this.source.has(tileId(tile))) {
@@ -243,7 +227,7 @@ export class MvtLayer implements Layer {
       // Keep one dataset for feature indexes and automatic scale domains.
       const groups: MvtFeatureGroups = { points: [], lines: [], polygons: [] };
       for (const tile of tiles) {
-        const value = this.source.get(tileId(tile))!;
+        const value = this.featuresForTile(tileId(tile));
         groups.points.push(...value.points);
         groups.lines.push(...value.lines);
         groups.polygons.push(...value.polygons);
@@ -261,7 +245,7 @@ export class MvtLayer implements Layer {
         const id = tileId(tile);
         let children = this.tileChildren.get(id);
         if (!children) {
-          children = this.buildChildren(context, this.source.get(id)!, `${this.id}-${id}`);
+          children = this.buildChildren(context, this.featuresForTile(id), `${this.id}-${id}`);
           this.tileChildren.set(id, children);
         }
         return children;
@@ -274,32 +258,47 @@ export class MvtLayer implements Layer {
     }
   }
 
+  private featuresForTile(id: string): MvtFeatureGroups {
+    const tile = this.source.get(id)!;
+    let groups = this.selections.get(tile);
+    if (!groups) {
+      try {
+        groups = selectMvtFeatures(tile, this.sourceLayers, this.options.filter);
+      } catch (error) {
+        console.warn('[l7] MVT tile feature selection failed:', this.id, id, error);
+        groups = { points: [], lines: [], polygons: [] };
+      }
+      this.selections.set(tile, groups);
+    }
+    return groups;
+  }
+
   private buildChildren(context: LayerContext, groups: MvtFeatureGroups, id: string): ChildLayer[] {
     const children: ChildLayer[] = [];
-    const { opacity } = this.options;
+    const { opacity, point, line, polygon } = this.options;
     const options = { opacity, pickable: this.pickable };
     const { polygons, lines, points } = groups;
     if (polygons.length) {
       const data = tableFromGeoJSON({ type: 'FeatureCollection', features: polygons });
       const layer = new PolygonLayer(data, {
-        ...options, id: `${id}-polygons`, fill: this.options.polygonFill ?? '#6f8faf',
-        stroke: this.options.polygonStroke, strokeWidth: this.options.polygonStrokeWidth,
+        ...options, id: `${id}-polygons`, fill: polygon?.fill ?? '#1890ff',
+        stroke: polygon?.stroke, strokeWidth: polygon?.strokeWidth,
       });
       children.push({ layer, data, offset: 0, order: 0 });
     }
     if (lines.length) {
       const data = tableFromGeoJSON({ type: 'FeatureCollection', features: lines });
       const layer = new LineLayer(data, {
-        ...options, id: `${id}-lines`, strokeWidth: this.options.lineStrokeWidth ?? 1,
-        stroke: this.options.lineStroke ?? '#667788',
+        ...options, id: `${id}-lines`, strokeWidth: line?.strokeWidth ?? 1,
+        stroke: line?.stroke ?? '#1890ff',
       });
       children.push({ layer, data, offset: 0, order: 1 });
     }
     if (points.length) {
       const data = tableFromGeoJSON({ type: 'FeatureCollection', features: points });
       const layer = new PointLayer(data, {
-        ...options, id: `${id}-points`, radius: this.options.pointRadius ?? 3,
-        fill: this.options.pointFill ?? '#3873d9',
+        ...options, id: `${id}-points`, radius: point?.radius ?? 3,
+        fill: point?.fill ?? '#1890ff', stroke: point?.stroke, strokeWidth: point?.strokeWidth,
       });
       children.push({ layer, data, offset: 0, order: 2 });
     }

@@ -9,13 +9,13 @@ export interface ScaleConfig {
   id: string;
   type: 'scale';
   visible?: boolean;
-  /** 方位的第一段决定排列方向，上下横排，左右竖排。 */
+  /** The first segment of the position decides the layout direction: horizontal for top/bottom, vertical for left/right. */
   position?: ControlPosition;
   offsetX?: number;
   offsetY?: number;
-  /** 比例尺最大长度（CSS 像素），横排时为宽度，竖排时为高度，默认 100。 */
+  /** Maximum scale bar length in CSS pixels: width when horizontal, height when vertical. Defaults to 100. */
   maxWidth?: number;
-  /** 默认公制；平面视图的坐标单位按米计算。 */
+  /** Defaults to metric; planar views compute coordinates in meters. */
   unit?: ScaleUnit;
 }
 

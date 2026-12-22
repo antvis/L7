@@ -31,7 +31,7 @@ export function createCase(): VisualCase {
             };
           }),
         },
-        radiusMeters: 130_000,
+        radius: 130_000,
         pickable: true,
         weight: { field: 'weight' },
         fill: {

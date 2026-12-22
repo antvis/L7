@@ -32,7 +32,7 @@ console.log(response.status, response.headers.get('content-type'));
 
 ## 叠加在底图上的位置偏了怎么办
 
-核对图层数据与底图的坐标基准。尤其是高德底图，先确认源数据是 WGS84 还是 GCJ-02。如果只在鼠标交互时发现偏差，检查是否把 CSS 像素直接传给了使用物理像素的 `map.pick`，见[拾取](/documentation/advanced/picking/)。
+核对图层数据与底图的坐标基准。尤其是高德底图，先确认源数据是 WGS84 还是 GCJ-02。
 
 ## 在哪里反馈问题
 

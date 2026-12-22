@@ -24,6 +24,8 @@ export interface BaiduInstance {
 }
 
 export class BaiduCameraProvider implements CameraProvider {
+  /** Baidu imagery is drawn in BD-09; the coordinate API shares the same datum. */
+  readonly datum = 'bd09' as const;
   private readonly listeners = new Set<(state: CameraState) => void>();
   private readonly events = ['update', 'moveend', 'zoomend'];
   private readonly onChange = (): void => {

@@ -19,18 +19,18 @@ import { createTerrainModel, drawTerrainModel, type TerrainImageData } from '../
 export type { TerrainImageData } from '../utils/terrain-model';
 
 export interface TerrainOptions extends BaseLayerOptions {
-  /** WGS84 DEM COG URL，或规则高程网格。 */
+  /** WGS84 DEM COG URL, or a regular elevation grid. */
   data: string | TerrainData;
-  /** 高程倍率，默认 1。 */
+  /** Elevation exaggeration, defaults to 1. */
   elevationScale?: number;
-  /** 长边最大采样数，默认 128。 */
+  /** Maximum sample count along the long edge, defaults to 128. */
   maxSize?: number;
-  /** 贴地影像 URL/data URL，或已解码 RGBA 像素。 */
+  /** Draped imagery URL / data URL, or decoded RGBA pixels. */
   image?: string | TerrainImageData;
   fill?: ColorValue;
 }
 
-/** 规则 DEM 地形图层：坡面阴影与可选影像贴地。 */
+/** Regular DEM terrain layer: hillshading with optional draped imagery. */
 export class TerrainLayer implements Layer {
   readonly id: string;
   readonly visible: boolean;

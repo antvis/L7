@@ -2,7 +2,7 @@ import { NullDevice } from '@luma.gl/core/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import { GlobeViewport } from '../../../../src/engine';
 import type { Viewport } from '../../../../src/engine/camera';
-import { elevateArcPath } from '../../../../src/layer/utils/geodesic';
+import { scaleArcPath } from '../../../../src/layer/utils/geodesic';
 import { ArcLayer } from '../../../../src/layer/arc/arc-layer';
 import { readLinePaths } from '../../../../src/layer/utils/geometry';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
@@ -37,7 +37,7 @@ describe('ArcLayer', () => {
     expect(layer.id).toBe('arc-layer');
   });
 
-  it('keeps mixed 2D and 3D GeoJSON waypoints and resolves arcHeightScale per feature', () => {
+  it('keeps mixed 2D and 3D GeoJSON waypoints and resolves arcHeight per feature', () => {
     const points: [[number, number], [number, number, number]] = [[0, 0], [0.1, 0, 100]];
     const routes = tableFromGeoJSON({
       type: 'FeatureCollection',
@@ -50,7 +50,7 @@ describe('ArcLayer', () => {
       [[[0, 0, 0], [0.1, 0, 100]]],
       [[[0, 0, 0], [0.1, 0, 100]]],
     ]);
-    const layer = new ArcLayer(routes, { arcHeightScale: { field: 'scale' } });
+    const layer = new ArcLayer(routes, { arcHeight: { field: 'scale' } });
     const viewport = {
       ...identityViewport,
       project: ([longitude]: [number, number], z = 0): [number, number] => [longitude * 1000, z / 100],
@@ -69,9 +69,10 @@ describe('ArcLayer', () => {
   it('uploads sampled endpoint and neighboring elevations to the arc model', () => {
     const device = new NullDevice({});
     const viewport = new GlobeViewport({ longitude: 50, latitude: 10, zoom: 1, bearing: 0, pitch: 0 }, 400, 300, 1);
-    const layer = new ArcLayer(data, { arcHeight: 2000, strokeLinejoin: 'bevel' });
+    const layer = new ArcLayer(data, { arcHeight: 0.25, strokeLinejoin: 'bevel' });
     const createBuffer = vi.spyOn(device, 'createBuffer');
-    const positions = elevateArcPath([[10, 10], [90, 10]], 2000);
+    // 0.25 可被 float32 精确表示：实现侧经 resolveFloats 量化后与这里的期望计算完全一致。
+    const positions = scaleArcPath([[10, 10], [90, 10]], 0.25);
     const heights = positions.map((point) => point[2] ?? 0);
     const expected = Float32Array.from(heights.slice(0, -1).flatMap((height, i) =>
       [height, heights[i + 1], heights[i - 1] ?? height, heights[i + 2] ?? heights[i + 1]],

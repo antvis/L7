@@ -17,7 +17,7 @@ export interface TileSourceOptions<T> {
   onError?(id: string, error: unknown): void;
 }
 
-/** 共享瓦片请求、取消和 LRU 缓存生命周期。 */
+/** Shares tile request, cancellation and LRU cache lifecycles. */
 export class TileSource<T> {
   private readonly cache = new Map<string, T>();
   private readonly inflight = new Map<string, AbortController>();
