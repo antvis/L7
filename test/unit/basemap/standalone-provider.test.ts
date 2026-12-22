@@ -114,11 +114,16 @@ describe('StandaloneCameraProvider flight', () => {
     const camera = { longitude: 0, latitude: 0, zoom: 2, bearing: 0, pitch: 0 };
     const provider = new StandaloneCameraProvider(camera, 'globe', false);
     const onChange = vi.fn();
+    const prepare = vi.fn<(views: readonly RenderViewport[]) => void>();
     provider.onCameraChange(onChange);
     try {
       const flight = provider.flyTo({
         longitude: 190, latitude: 90, zoom: 8, pitch: 90, projection: 'mercator', duration: 64,
-      }, () => [800, 480, 1]);
+      }, () => [800, 480, 1], prepare);
+      const [route] = prepare.mock.calls[0];
+      expect(route[0]).toBeInstanceOf(GlobeViewport);
+      expect(route.some((view) => view instanceof GlobeViewport && view.mercator)).toBe(true);
+      expect(route.at(-1)).toBeInstanceOf(WebMercatorViewport);
       vi.advanceTimersByTime(16);
       expect(provider.createViewport(800, 480, 1)).toBeInstanceOf(GlobeViewport);
       expect(onChange).toHaveBeenCalledOnce();
