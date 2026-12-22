@@ -8,7 +8,7 @@ const map = new Map({
   map: (container) =>
     new window.AMap.Map(container, {
       center: [19, 43],
-      zoom: 4.4,
+      zoom: 5.4,
       viewMode: '2D',
       zooms: [4, 20],
       showOversea: true,
