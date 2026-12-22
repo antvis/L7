@@ -38,6 +38,8 @@ SOFTWARE.
   --color-green: #059669;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 .docs-site[lang='zh-CN'] {
   --font-body: system-ui, sans-serif;
@@ -330,6 +332,8 @@ SOFTWARE.
 .docs-table {
   overflow-x: auto;
   margin: 22px 0;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 .docs-table table {
   width: 100%;
