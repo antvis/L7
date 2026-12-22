@@ -27,4 +27,4 @@ Use $antv-l7 to count the stalls in night-markets.geojson within each district i
 
 The skill helps a coding agent build the application. To let an AI assistant operate a map that is already running, see the [WebMCP guide](https://l7.antv.vision/documentation/advanced/webmcp/index.md).
 
-See also: [Skill source](https://github.com/antvis/L7/tree/v3/skills/antv-l7), [quick start](https://l7.antv.vision/documentation/quickstart/index.md), [live examples](https://l7.antv.vision/examples/), and [llms.txt](/llms.txt).
+See also: [Skill source](https://github.com/antvis/L7/tree/v3/skills/antv-l7), [quick start](https://l7.antv.vision/documentation/quickstart/index.md), [live examples](https://l7.antv.vision/examples/index.md), and [llms.txt](/llms.txt).

@@ -15,7 +15,7 @@
 | [glTF / GLB](#gltf-glb) | 三维模型 | [`model`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#model) |
 | [PLY / LAS / LAZ](#ply-las-laz) | 点云 | [`point-cloud`](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#point-cloud) |
 
-代码中的 `map` 来自[快速开始](https://l7.antv.vision/zh/documentation/quickstart/index.md)。`/example-data/` 文件可从[示例站](https://l7.antv.vision/zh/examples/)获取，`/tiles/` 模板换成实际服务。加载后可用 [`fitBounds`](https://l7.antv.vision/zh/documentation/map/index.md#fitbounds) 或 [`setCenter`](https://l7.antv.vision/zh/documentation/map/index.md#setcenter) 对准数据。
+代码中的 `map` 来自[快速开始](https://l7.antv.vision/zh/documentation/quickstart/index.md)。`/example-data/` 文件可从[示例站](https://l7.antv.vision/zh/examples/index.md)获取，`/tiles/` 模板换成实际服务。加载后可用 [`fitBounds`](https://l7.antv.vision/zh/documentation/map/index.md#fitbounds) 或 [`setCenter`](https://l7.antv.vision/zh/documentation/map/index.md#setcenter) 对准数据。
 
 ### 按需启用文件解析器
 

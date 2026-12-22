@@ -98,4 +98,4 @@ const filtered = { ...points, features: points.features.filter(f => f.properties
 await map.setData('places', filtered);
 ```
 
-更多输入见[数据格式](https://l7.antv.vision/zh/documentation/data/index.md)，完整转换流程见 [GeoJSON 转 GeoArrow 示例](https://l7.antv.vision/zh/examples/geoarrow/)。
+更多输入见[数据格式](https://l7.antv.vision/zh/documentation/data/index.md)，完整转换流程见 [GeoJSON 转 GeoArrow 示例](https://l7.antv.vision/zh/examples/geoarrow/index.md)。

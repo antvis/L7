@@ -27,4 +27,4 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 
 Skill 帮编程智能体搭建应用。要让 AI 助手操作已经打开的地图，参见 [WebMCP 指南](https://l7.antv.vision/zh/documentation/advanced/webmcp/index.md)。
 
-相关链接：[Skill 源码](https://github.com/antvis/L7/tree/v3/skills/antv-l7)、[快速开始](https://l7.antv.vision/zh/documentation/quickstart/index.md)、[在线示例](https://l7.antv.vision/zh/examples/)和 [llms.txt](/llms.txt)。
+相关链接：[Skill 源码](https://github.com/antvis/L7/tree/v3/skills/antv-l7)、[快速开始](https://l7.antv.vision/zh/documentation/quickstart/index.md)、[在线示例](https://l7.antv.vision/zh/examples/index.md)和 [llms.txt](/llms.txt)。

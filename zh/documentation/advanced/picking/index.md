@@ -58,7 +58,7 @@ await map.addLayer({
 
 `PickInfo` 包含 `layer`、`featureIndex`、CSS 像素 `pixel`、地图坐标 `coordinate`，以及可为空的 `properties`。球面外没有交点时，`coordinate` 为 `null`。对上例的点图层，可以用 `featureIndex` 找回原始点。聚类、网格、蜂窝和 MVT 的索引则对应各自的渲染数据，业务属性请从 `properties` 读取。
 
-L7 按叠放顺序从顶层向下查找。`zIndex` 越大越先检查，同值时先检查后添加的图层。不可见、不可拾取或被遮罩裁掉的内容会跳过。点击空白处时，地图级 `onClick` 回调收到 `pickInfo: null`。需要自定义鼠标移动行为时，可提供 `onPointerMove`，即使指针仍在同一要素内也会收到更新。试试[点击机场查看属性](https://l7.antv.vision/zh/examples/pick-airport-click/)。
+L7 按叠放顺序从顶层向下查找。`zIndex` 越大越先检查，同值时先检查后添加的图层。不可见、不可拾取或被遮罩裁掉的内容会跳过。点击空白处时，地图级 `onClick` 回调收到 `pickInfo: null`。需要自定义鼠标移动行为时，可提供 `onPointerMove`，即使指针仍在同一要素内也会收到更新。试试[点击机场查看属性](https://l7.antv.vision/zh/examples/pick-airport-click/index.md)。
 
 轨迹图层按最近一次绘制的尾迹拾取。对 `model` 启用拾取时，命中依据是模型网格的包围盒，返回 `featureIndex: 0`。对 `point-cloud` 启用拾取时，返回当前绘制的命中点在输入数据中的原始索引。
 

@@ -15,7 +15,7 @@ Choose an L7 layer for GeoJSON, raster or vector tiles, GeoTIFF, elevation grids
 | [glTF / GLB](#gltf-glb) | 3D model | [`model`](https://l7.antv.vision/documentation/layers/configuration/index.md#model) |
 | [PLY / LAS / LAZ](#ply-las-laz) | Point cloud | [`point-cloud`](https://l7.antv.vision/documentation/layers/configuration/index.md#point-cloud) |
 
-The snippets use `map` from the [quick start](https://l7.antv.vision/documentation/quickstart/index.md). Get `/example-data/` assets from the [examples](https://l7.antv.vision/examples/) and replace `/tiles/` with your tile service. Use [`fitBounds`](https://l7.antv.vision/documentation/map/index.md#fitbounds) or [`setCenter`](https://l7.antv.vision/documentation/map/index.md#setcenter) to view the loaded data.
+The snippets use `map` from the [quick start](https://l7.antv.vision/documentation/quickstart/index.md). Get `/example-data/` assets from the [examples](https://l7.antv.vision/examples/index.md) and replace `/tiles/` with your tile service. Use [`fitBounds`](https://l7.antv.vision/documentation/map/index.md#fitbounds) or [`setCenter`](https://l7.antv.vision/documentation/map/index.md#setcenter) to view the loaded data.
 
 ### Optional file loaders
 

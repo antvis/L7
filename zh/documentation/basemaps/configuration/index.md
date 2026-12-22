@@ -36,7 +36,7 @@ await map.ready;
 | `touchPitch` | `boolean` | `true` | 双指同时上下滑动以倾斜。 |
 | `cooperativeGestures` | `boolean` | `false` | 设为 `true` 后，普通滚轮和单指手势用于滚动页面；Ctrl/Cmd 加滚轮缩放地图，双指拖动平移地图。 |
 
-[无底图示例](https://l7.antv.vision/zh/examples/basemap-none/)。
+[无底图示例](https://l7.antv.vision/zh/examples/basemap-none/index.md)。
 
 ## 平面视图
 
@@ -81,7 +81,7 @@ map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
 
 [GeoJSON](https://l7.antv.vision/zh/documentation/data/geojson/index.md) 使用局部 `[x, y]`。放置室内图图片时，把世界范围 `bounds: [minX, minY, maxX, maxY]` 传给 [位图图层](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#bitmap)，再用 [`map.fitBounds`](https://l7.antv.vision/zh/documentation/map/index.md#fitbounds) 将视角对准同一范围。图片像素尺寸不必等于世界范围；左上原点的图片标注 `[u, v]` 可按 `[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]` 转成局部坐标。
 
-迁移 L7 2.x 的 SIMPLE 数据时可直接沿用原始 XY 坐标。常规地理 XYZ、MVT、DEM 瓦片需要地理视图。参见[室内图示例](https://l7.antv.vision/zh/examples/floor-plan/)。
+迁移 L7 2.x 的 SIMPLE 数据时可直接沿用原始 XY 坐标。常规地理 XYZ、MVT、DEM 瓦片需要地理视图。参见[室内图示例](https://l7.antv.vision/zh/examples/floor-plan/index.md)。
 
 ## 地球视图
 
@@ -96,7 +96,7 @@ const map = new Map({ container: 'map', map: { type: 'globe', center: [120.15, 3
 await map.ready;
 ```
 
-初始视图没有影像，可添加[栅格瓦片图层](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#raster-tile)来显示地表。球面不限于地球：用[位图图层](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#bitmap)铺一张全月球影像即可渲染月球，参见[月球示例](https://l7.antv.vision/zh/examples/scene-moon/)。globe 视图支持 `lighting` 配置：传入太阳直射点经纬度即可渲染昼夜明暗与晨昏线，运行时可用 `map.setLighting()` 更新。
+初始视图没有影像，可添加[栅格瓦片图层](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#raster-tile)来显示地表。球面不限于地球：用[位图图层](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#bitmap)铺一张全月球影像即可渲染月球，参见[月球示例](https://l7.antv.vision/zh/examples/scene-moon/index.md)。globe 视图支持 `lighting` 配置：传入太阳直射点经纬度即可渲染昼夜明暗与晨昏线，运行时可用 `map.setLighting()` 更新。
 
 **配置**
 
@@ -116,7 +116,7 @@ await map.ready;
 | `touchPitch` | `boolean` | `true` | 双指同时上下滑动以倾斜。 |
 | `cooperativeGestures` | `boolean` | `false` | 设为 `true` 后，普通滚轮和单指手势用于滚动页面；Ctrl/Cmd 加滚轮缩放地图，双指拖动平移地图。 |
 
-用 [`map.setProjection`](https://l7.antv.vision/zh/documentation/map/index.md#setprojection) 切换到墨卡托投影，已有图层会保留。需要动画时用 [`map.flyTo`](https://l7.antv.vision/zh/documentation/map/index.md#flyto)。对球体背面的点调用 [`map.project`](https://l7.antv.vision/zh/documentation/map/index.md#project) 会返回 `null`。参见[交互地球示例](https://l7.antv.vision/zh/examples/globe/)。
+用 [`map.setProjection`](https://l7.antv.vision/zh/documentation/map/index.md#setprojection) 切换到墨卡托投影，已有图层会保留。需要动画时用 [`map.flyTo`](https://l7.antv.vision/zh/documentation/map/index.md#flyto)。对球体背面的点调用 [`map.project`](https://l7.antv.vision/zh/documentation/map/index.md#project) 会返回 `null`。参见[交互地球示例](https://l7.antv.vision/zh/examples/globe/index.md)。
 
 ### 地球大气光环
 
@@ -150,7 +150,7 @@ const map = new Map({
 | `ambient` | `number` | `0.06` | 夜半球最低亮度，范围 0 到 1。 |
 | `softness` | `number` | `0.12` | 晨昏线过渡宽度，最小 0.01，越大晨昏线越柔和。 |
 
-用 `map.setLighting(null)` 关闭光照。光照只在内置 `globe` 视图渲染，其他视图忽略该配置。参见[月球示例](https://l7.antv.vision/zh/examples/scene-moon/)。
+用 `map.setLighting(null)` 关闭光照。光照只在内置 `globe` 视图渲染，其他视图忽略该配置。参见[月球示例](https://l7.antv.vision/zh/examples/scene-moon/index.md)。
 
 ## 桌面和移动端手势
 
@@ -205,7 +205,7 @@ await map.ready;
 | `center` | `[number, number]` | SDK 默认 | 可选，初始 `[经度, 纬度]`，单位为度。 |
 | `zoom` | `number` | SDK 默认 | 可选，SDK 的初始缩放级别；L7 使用相同的缩放级别。 |
 
-XYZ 瓦片作为背景时使用 SDK 的栅格数据源；作为业务数据管理时使用 L7 的[栅格瓦片图层](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#raster-tile)。参见 [MapLibre 示例](https://l7.antv.vision/zh/examples/maplibre-basic/)。
+XYZ 瓦片作为背景时使用 SDK 的栅格数据源；作为业务数据管理时使用 L7 的[栅格瓦片图层](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#raster-tile)。参见 [MapLibre 示例](https://l7.antv.vision/zh/examples/maplibre-basic/index.md)。
 
 ## Mapbox GL JS
 
@@ -242,7 +242,7 @@ await map.ready;
 | `zoom` | `number` | SDK 默认 | 可选，SDK 的初始缩放级别；L7 使用相同的缩放级别。 |
 | `preserveDrawingBuffer` | `boolean` | SDK 默认 | 如需 [`map.exportImage()`](https://l7.antv.vision/zh/documentation/map/index.md#exportimage)，在 SDK 选项中设为 `true`。 |
 
-[Mapbox 街道底图示例](https://l7.antv.vision/zh/examples/mapbox-streets/)。
+[Mapbox 街道底图示例](https://l7.antv.vision/zh/examples/mapbox-streets/index.md)。
 
 ## 天地图
 
@@ -279,7 +279,7 @@ await map.ready;
 | `center` | `[number, number]` | SDK 默认 | 可选，初始 `[经度, 纬度]`，单位为度。 |
 | `zoom` | `number` | SDK 默认 | 可选，MapLibre 的初始缩放级别；L7 使用同一级别。 |
 
-参见[天地图示例](https://l7.antv.vision/zh/examples/tianditu-vector/)。
+参见[天地图示例](https://l7.antv.vision/zh/examples/tianditu-vector/index.md)。
 
 ## 高德地图
 
@@ -317,7 +317,7 @@ await map.ready;
 | `zoom` | `number` | - | SDK 的初始缩放级别。L7 缩放级别比 SDK 小 `1`。 |
 | `viewMode` | `'2D' \| '3D'` | - | 需要倾斜视角时使用 `3D`。 |
 
-SDK 已通过其他方式加载时，直接使用 `window.AMap` 也可以。参见[高德地图示例](https://l7.antv.vision/zh/examples/amap-basic/)。
+SDK 已通过其他方式加载时，直接使用 `window.AMap` 也可以。参见[高德地图示例](https://l7.antv.vision/zh/examples/amap-basic/index.md)。
 
 ## 百度地图
 
@@ -351,7 +351,7 @@ await map.ready;
 | `center` | `BMapGL.Point` | - | 使用 `new BMapGL.Point(lng, lat)` 作为 `centerAndZoom` 的第一个参数。叠加数据使用 BD-09。 |
 | `zoom` | `number` | - | `centerAndZoom` 的第二个参数。L7 缩放级别比 SDK 小 `1.75`。 |
 
-[百度地图示例](https://l7.antv.vision/zh/examples/baidu-basic/)。SDK 已通过其他方式加载时，直接使用 `window.BMapGL` 也可以。
+[百度地图示例](https://l7.antv.vision/zh/examples/baidu-basic/index.md)。SDK 已通过其他方式加载时，直接使用 `window.BMapGL` 也可以。
 
 ## 腾讯地图
 
@@ -380,7 +380,7 @@ await map.ready;
 | `center` | `TMap.LatLng` | - | 初始 `LatLng(lat, lng)`。L7 叠加数据始终按 `[经度, 纬度]` 传入 GCJ-02 坐标。 |
 | `zoom` | `number` | - | SDK 的初始缩放级别。L7 缩放级别比 SDK 小 `1`。 |
 
-[腾讯地图示例](https://l7.antv.vision/zh/examples/tencent-basic/)。
+[腾讯地图示例](https://l7.antv.vision/zh/examples/tencent-basic/index.md)。
 
 ## Google 地图
 
@@ -415,4 +415,4 @@ await map.ready;
 | `zoom` | `number` | - | SDK 的初始缩放级别。L7 缩放级别比 SDK 小 `1`。 |
 | `mapTypeId` | `string` | SDK 默认 | 可选的 SDK 底图类型，示例使用 `satellite`。 |
 
-方位角和倾角支持取决于 SDK 渲染模式。参见 [Google 地图示例](https://l7.antv.vision/zh/examples/google-maps-basic/)。API 已通过其他方式加载时，直接使用 `window.google.maps` 也可以。
+方位角和倾角支持取决于 SDK 渲染模式。参见 [Google 地图示例](https://l7.antv.vision/zh/examples/google-maps-basic/index.md)。API 已通过其他方式加载时，直接使用 `window.google.maps` 也可以。

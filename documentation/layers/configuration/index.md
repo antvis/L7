@@ -53,7 +53,7 @@ await map.addLayer({
 
 For example, use `radius: { field: 'size', fallback: 5 }` to set point radius in CSS pixels.
 
-[Open the point layer example](https://l7.antv.vision/examples/point-major-airports/).
+[Open the point layer example](https://l7.antv.vision/examples/point-major-airports/index.md).
 
 ### Outer glow
 
@@ -108,7 +108,7 @@ For example, use `strokeWidth: { field: 'width', fallback: 1 }` to set path widt
 
 The dash pattern continues across bends and restarts at the start of each path in a `MultiLineString`. Caps apply to path endpoints. Picking a dashed line hits only the drawn parts.
 
-[Open the line layer example](https://l7.antv.vision/examples/line-beijing-subway-dash/).
+[Open the line layer example](https://l7.antv.vision/examples/line-beijing-subway-dash/index.md).
 
 ## `arc`
 
@@ -161,7 +161,7 @@ Tilt the camera in Mercator to see the height. On the globe, the arc rises radia
 
 With equal endpoint elevations, `arcHeight: 1` lifts the midpoint by half the great-circle distance.
 
-[Open the arc layer example](https://l7.antv.vision/examples/arc-pacific/).
+[Open the arc layer example](https://l7.antv.vision/examples/arc-pacific/index.md).
 
 ## `polygon`
 
@@ -206,7 +206,7 @@ For example, use `elevation: { field: 'heightMeters', fallback: 0 }` to set top 
 
 Picking uses the roofs and walls of extruded polygons. In Globe, edges crossing the antimeridian follow the shorter longitude span, and holes are unwrapped together with the outer ring.
 
-[Open the polygon layer example](https://l7.antv.vision/examples/polygon-extruded-buildings/).
+[Open the polygon layer example](https://l7.antv.vision/examples/polygon-extruded-buildings/index.md).
 
 ## `s2`
 
@@ -227,7 +227,7 @@ await map.addLayer({
 
 Style and pick cells like a [`polygon`](#polygon) layer. Unless overridden with `featureId`, picked cells use the canonical S2 token as their feature ID.
 
-[Open the San Francisco S2 extrusion example](https://l7.antv.vision/examples/s2-san-francisco/) · [Open the earthquake globe example](https://l7.antv.vision/examples/s2-earthquakes/).
+[Open the San Francisco S2 extrusion example](https://l7.antv.vision/examples/s2-san-francisco/index.md) · [Open the earthquake globe example](https://l7.antv.vision/examples/s2-earthquakes/index.md).
 
 ## `icon`
 
@@ -273,7 +273,7 @@ await map.addLayer({
 
 For example, use `height: { field: 'size', fallback: 16 }` to set icon height in CSS pixels.
 
-[Open the icon layer example](https://l7.antv.vision/examples/icon-airport-atlas/).
+[Open the icon layer example](https://l7.antv.vision/examples/icon-airport-atlas/index.md).
 
 ## `text`
 
@@ -323,11 +323,11 @@ await map.addLayer({
 
 For example, use `text: { field: 'name', fallback: '' }` to label each feature with its name.
 
-Symbols in the same collision group with the same GeoJSON feature ID and point coordinates are placed as a unit. The pair uses the highest priority among its symbols. See [Airport icons and codes](https://l7.antv.vision/examples/icon-text-airports/).
+Symbols in the same collision group with the same GeoJSON feature ID and point coordinates are placed as a unit. The pair uses the highest priority among its symbols. See [Airport icons and codes](https://l7.antv.vision/examples/icon-text-airports/index.md).
 
 Line placement centers one line of text along the path. The vertical anchor sets its baseline relative to the path. Offsets follow the local path direction.
 
-[Open the text layer example](https://l7.antv.vision/examples/text-capital-labels/).
+[Open the text layer example](https://l7.antv.vision/examples/text-capital-labels/index.md).
 
 ## `mask`
 
@@ -359,7 +359,7 @@ await map.addLayer({
 | `minVisibleZoom` | `number` | No lower limit | Inclusive minimum visible zoom. |
 | `maxVisibleZoom` | `number` | No upper limit | Inclusive maximum visible zoom. |
 
-[Open the mask layer example](https://l7.antv.vision/examples/mask-spotlight/).
+[Open the mask layer example](https://l7.antv.vision/examples/mask-spotlight/index.md).
 
 ## `heatmap`
 
@@ -407,7 +407,7 @@ await map.updateLayer('heatmap-example', {
 });
 ```
 
-[Open the color stop example](https://l7.antv.vision/examples/heatmap-basic/) · [Open the evenly spaced ramp example](https://l7.antv.vision/examples/heatmap-quake-weight/).
+[Open the color stop example](https://l7.antv.vision/examples/heatmap-basic/index.md) · [Open the evenly spaced ramp example](https://l7.antv.vision/examples/heatmap-quake-weight/index.md).
 
 ## `grid`
 
@@ -455,7 +455,7 @@ await map.updateLayer('grid-example', {
 });
 ```
 
-[Open the grid layer example](https://l7.antv.vision/examples/grid-ports/).
+[Open the grid layer example](https://l7.antv.vision/examples/grid-ports/index.md).
 
 ## `hexagon`
 
@@ -493,7 +493,7 @@ await map.addLayer({
 
 For example, use `weight: { field: 'visits', fallback: 1 }` to use visit counts when aggregating input points.
 
-[Open the hexagon layer example](https://l7.antv.vision/examples/hexbin-earthquakes/).
+[Open the hexagon layer example](https://l7.antv.vision/examples/hexbin-earthquakes/index.md).
 
 ## `cluster`
 
@@ -534,7 +534,7 @@ await map.addLayer({
 
 Clusters have `isCluster: true` and a `pointCount`. Unclustered points retain their original properties. For example, use `radius: { field: 'pointCount', fallback: 5 }` to size a cluster by its point count.
 
-[Open the cluster layer example](https://l7.antv.vision/examples/cluster-airports/).
+[Open the cluster layer example](https://l7.antv.vision/examples/cluster-airports/index.md).
 
 ## `bitmap`
 
@@ -565,7 +565,7 @@ await map.addLayer({
 | `minVisibleZoom` | `number` | No lower limit | Inclusive minimum visible zoom. |
 | `maxVisibleZoom` | `number` | No upper limit | Inclusive maximum visible zoom. |
 
-[Open the bitmap layer example](https://l7.antv.vision/examples/bitmap-georeference/).
+[Open the bitmap layer example](https://l7.antv.vision/examples/bitmap-georeference/index.md).
 
 ## `raster-tile`
 
@@ -612,7 +612,7 @@ await map.addLayer({
 });
 ```
 
-For a WMTS matrix set that uses the same grid and zoom levels as XYZ, set `TILEMATRIX={z}`, `TILECOL={x}`, and `TILEROW={y}` in the URL template. See [WMTS raster tiles](https://l7.antv.vision/examples/raster-tile-wmts/) and [raster tile overzoom](https://l7.antv.vision/examples/raster-tile-overzoom/).
+For a WMTS matrix set that uses the same grid and zoom levels as XYZ, set `TILEMATRIX={z}`, `TILECOL={x}`, and `TILEROW={y}` in the URL template. See [WMTS raster tiles](https://l7.antv.vision/examples/raster-tile-wmts/index.md) and [raster tile overzoom](https://l7.antv.vision/examples/raster-tile-overzoom/index.md).
 
 ## `mvt`
 
@@ -684,7 +684,7 @@ await map.addLayer({ id: 'roads', type: 'mvt', data, sourceLayer: 'roads', line:
 
 A custom loader receives canonical XYZ coordinates and an `AbortSignal`. Return `null` for a missing tile; L7 caches that result. JSON `LayerSpec` accepts inline `data` options with a URL template in `data.tiles`.
 
-[Open the mvt layer example](https://l7.antv.vision/examples/mvt-source-layers/).
+[Open the mvt layer example](https://l7.antv.vision/examples/mvt-source-layers/index.md).
 
 ## `cog`
 
@@ -740,7 +740,7 @@ const raster = await map.addLayer({
 console.log(raster.queryPixel([130.565, 47.004])?.value);
 ```
 
-[Open the cog layer example](https://l7.antv.vision/examples/raster-ndvi/).
+[Open the cog layer example](https://l7.antv.vision/examples/raster-ndvi/index.md).
 
 ## `column`
 
@@ -783,7 +783,7 @@ await map.addLayer({
 
 For example, use `elevation: { field: 'heightMeters', fallback: 100 }` to set column height in meters.
 
-[Open the column layer example](https://l7.antv.vision/examples/column-earthquake-depth/).
+[Open the column layer example](https://l7.antv.vision/examples/column-earthquake-depth/index.md).
 
 ## `terrain`
 
@@ -822,7 +822,7 @@ map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 | `minVisibleZoom` | `number` | No lower limit | Inclusive minimum visible zoom. |
 | `maxVisibleZoom` | `number` | No upper limit | Inclusive maximum visible zoom. |
 
-[Open the terrain layer example](https://l7.antv.vision/examples/terrain-relief-texture/).
+[Open the terrain layer example](https://l7.antv.vision/examples/terrain-relief-texture/index.md).
 
 ## `terrain-tile`
 
@@ -872,7 +872,7 @@ map.setPitch(45);
 
 `terrain.projectOnTerrain(coordinates: [number, number], offset?: number): [number, number] | null` projects an anchor on the rendered surface to CSS pixels relative to the map container. The optional height offset is in meters and defaults to `0`. It uses the displayed elevation scale and returns `null` when a rendered tile is not available.
 
-[Open the terrain tile layer example](https://l7.antv.vision/examples/hangzhou-terrain-route/).
+[Open the terrain tile layer example](https://l7.antv.vision/examples/hangzhou-terrain-route/index.md).
 
 ## `model`
 
@@ -912,7 +912,7 @@ await map.addLayer({
 | `onClick` | `(info: PickInfo) => void` | - | Invoked when a feature is clicked. |
 | `onHover` | `(info: PickInfo \| null) => void` | - | Receives the hit, or `null` when the pointer leaves. |
 
-[Open the model layer example](https://l7.antv.vision/examples/model-animated-ant/).
+[Open the model layer example](https://l7.antv.vision/examples/model-animated-ant/index.md).
 
 ## `point-cloud`
 
@@ -951,7 +951,7 @@ await map.addLayer({
 | `onClick` | `(info: PickInfo) => void` | - | Invoked when a feature is clicked. |
 | `onHover` | `(info: PickInfo \| null) => void` | - | Receives the hit, or `null` when the pointer leaves. |
 
-[Open the point cloud layer example](https://l7.antv.vision/examples/point-cloud-ply/).
+[Open the point cloud layer example](https://l7.antv.vision/examples/point-cloud-ply/index.md).
 
 ## `trips`
 
@@ -1000,7 +1000,7 @@ await map.addLayer({
 
 The example advances 2 seconds per second and keeps an 8-second trail. Jump to a timestamp with `await map.updateLayer('trips-example', { currentTime: 10 })`. Clear it with `{ currentTime: undefined }` to resume looping. Use a [line layer](#line) for the full route without animation.
 
-[Open the trips layer example](https://l7.antv.vision/examples/trips-scrubber/).
+[Open the trips layer example](https://l7.antv.vision/examples/trips-scrubber/index.md).
 
 ## `wind`
 
@@ -1041,4 +1041,4 @@ For example, use `u: { field: 'eastward', fallback: 0 }` to read eastward wind s
 
 The grid needs at least two distinct longitudes, two distinct latitudes, and one cell with samples at all four corners. Start with fewer particles on lower-powered devices.
 
-[Open the wind layer example](https://l7.antv.vision/examples/wind-pacific/).
+[Open the wind layer example](https://l7.antv.vision/examples/wind-pacific/index.md).

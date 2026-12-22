@@ -98,4 +98,4 @@ const filtered = { ...points, features: points.features.filter(f => f.properties
 await map.setData('places', filtered);
 ```
 
-See [data formats](https://l7.antv.vision/documentation/data/index.md) for additional inputs or the [GeoJSON to GeoArrow example](https://l7.antv.vision/examples/geoarrow/) for the full conversion flow.
+See [data formats](https://l7.antv.vision/documentation/data/index.md) for additional inputs or the [GeoJSON to GeoArrow example](https://l7.antv.vision/examples/geoarrow/index.md) for the full conversion flow.

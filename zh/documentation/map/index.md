@@ -307,7 +307,7 @@ const removed = map.removeComponent('navigation');
 
 以设备像素分辨率导出 PNG，合成当前底图画布和可见图层。支持 L7 内置视图和能提供可读画布的底图，例如 MapLibre GL、Mapbox GL 和高德。导出前等待底图和瓦片加载，Mapbox GL 需启用 `preserveDrawingBuffer`。DOM 控件与弹窗留在页面上。
 
-返回值是 PNG `Blob`，不是 Base64 字符串。预览或下载时，用 `URL.createObjectURL(png)` 生成 URL，赋给 `img.src` 或下载链接的 `href`。不再需要该 URL 时，调用 `URL.revokeObjectURL(url)` 释放。参见 [PNG 导出示例](https://l7.antv.vision/zh/examples/map-export-png/)。
+返回值是 PNG `Blob`，不是 Base64 字符串。预览或下载时，用 `URL.createObjectURL(png)` 生成 URL，赋给 `img.src` 或下载链接的 `href`。不再需要该 URL 时，调用 `URL.revokeObjectURL(url)` 释放。参见 [PNG 导出示例](https://l7.antv.vision/zh/examples/map-export-png/index.md)。
 
 ```typescript
 const png = await map.exportImage();
@@ -378,7 +378,7 @@ try {
 
 `map.setLighting(lighting: GlobeLightingOptions | null): void`
 
-更新内置 `globe` 视图的光照。`GlobeLightingOptions` 的 `sun` 为必填的太阳直射点 `[经度, 纬度]`，单位为度；`ambient` 控制夜半球最低亮度，默认 0.06；`softness` 控制晨昏线过渡宽度，默认 0.12。传入 `null` 关闭光照。光照只在内置 `globe` 视图渲染，其他视图忽略。配置方式见[底图配置](https://l7.antv.vision/zh/documentation/basemaps-configuration/index.md#%E5%9C%B0%E7%90%83%E5%85%89%E7%85%A7)，效果参见[月球示例](https://l7.antv.vision/zh/examples/scene-moon/)。
+更新内置 `globe` 视图的光照。`GlobeLightingOptions` 的 `sun` 为必填的太阳直射点 `[经度, 纬度]`，单位为度；`ambient` 控制夜半球最低亮度，默认 0.06；`softness` 控制晨昏线过渡宽度，默认 0.12。传入 `null` 关闭光照。光照只在内置 `globe` 视图渲染，其他视图忽略。配置方式见[底图配置](https://l7.antv.vision/zh/documentation/basemaps-configuration/index.md#%E5%9C%B0%E7%90%83%E5%85%89%E7%85%A7)，效果参见[月球示例](https://l7.antv.vision/zh/examples/scene-moon/index.md)。
 
 ```typescript
 await map.ready;
@@ -400,7 +400,7 @@ console.log(map.getLighting()); // { sun: [90, 0] }
 
 `map.getProjection(): 'mercator' | 'globe' | 'cartesian'`
 
-读取 L7 图层当前使用的投影。见[球面和平面切换示例](https://l7.antv.vision/zh/examples/camera-globe-cities/)。
+读取 L7 图层当前使用的投影。见[球面和平面切换示例](https://l7.antv.vision/zh/examples/camera-globe-cities/index.md)。
 
 ```typescript
 await map.ready;

@@ -36,7 +36,7 @@ await map.addComponent({
 });
 ```
 
-[Open the example](https://l7.antv.vision/examples/control-reset/).
+[Open the example](https://l7.antv.vision/examples/control-reset/index.md).
 
 ## `popup`
 
@@ -69,7 +69,7 @@ await map.addComponent({
 
 The popup follows its map `coordinates`. The close button hides it and keeps its ID and configuration. Show it again with `await map.updateComponent('place-popup', { visible: true })`. Strings display as plain text. Pass an `HTMLElement` for images, links, or buttons. See [picking](https://l7.antv.vision/documentation/advanced/picking/index.md) to open a popup on layer clicks.
 
-[Open the example](https://l7.antv.vision/examples/popup-landmark/).
+[Open the example](https://l7.antv.vision/examples/popup-landmark/index.md).
 
 ## `marker`
 
@@ -108,7 +108,7 @@ await map.addComponent({
 
 Callbacks receive `coordinates` and `originalEvent`. The component updates its coordinates while dragging. Releasing outside the globe keeps the last valid coordinate. If the browser cancels the gesture, the marker returns to its starting coordinate and `onDragEnd` reports `cancelled: true`. Use `map.updateComponent` to move the marker in code or `onClick` to update a separate Popup. Markers are DOM overlays and are not included in `map.exportImage()`.
 
-[Draggable pickup point](https://l7.antv.vision/examples/marker-pickup/) · [Globe markers](https://l7.antv.vision/examples/marker-globe/)
+[Draggable pickup point](https://l7.antv.vision/examples/marker-pickup/index.md) · [Globe markers](https://l7.antv.vision/examples/marker-globe/index.md)
 
 ## `scale`
 
@@ -135,7 +135,7 @@ await map.addComponent({ id: 'distance', type: 'scale', unit: 'metric' });
 
 The scale bar updates with the camera. In a [Cartesian view](https://l7.antv.vision/documentation/basemaps/configuration/index.md#cartesian-view), set `metersPerUnit` to show it.
 
-[Open the example](https://l7.antv.vision/examples/scale-metric/).
+[Open the example](https://l7.antv.vision/examples/scale-metric/index.md).
 
 ## `draw`
 

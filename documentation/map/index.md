@@ -307,7 +307,7 @@ Use `@antv/l7/webmcp` to expose view, layer, and styling operations for the curr
 
 Returns a PNG at device-pixel resolution, composited from the basemap canvas and visible layers. Export works with built-in views and basemaps that expose a readable canvas, such as MapLibre GL, Mapbox GL, and AMap. Wait for the basemap and tiles to load. Mapbox GL requires `preserveDrawingBuffer`. DOM controls and popups stay on the page.
 
-The result is a PNG `Blob`, not a Base64 string. To preview or download it, create a URL with `URL.createObjectURL(png)` and assign it to `img.src` or a download link's `href`. Call `URL.revokeObjectURL(url)` when you no longer need the URL. See the [PNG export example](https://l7.antv.vision/examples/map-export-png/).
+The result is a PNG `Blob`, not a Base64 string. To preview or download it, create a URL with `URL.createObjectURL(png)` and assign it to `img.src` or a download link's `href`. Call `URL.revokeObjectURL(url)` when you no longer need the URL. See the [PNG export example](https://l7.antv.vision/examples/map-export-png/index.md).
 
 ```typescript
 const png = await map.exportImage();
@@ -378,7 +378,7 @@ For custom DOM overlays, add `data-l7-no-gesture` to keep input separate from bu
 
 `map.setLighting(lighting: GlobeLightingOptions | null): void`
 
-Updates the lighting of the built-in `globe` view. In `GlobeLightingOptions`, `sun` is the required sub-solar point as `[longitude, latitude]` in degrees; `ambient` sets the minimum brightness of the night side and defaults to 0.06; `softness` sets the width of the terminator transition and defaults to 0.12. Pass `null` to turn lighting off. Lighting renders only in the built-in `globe` view; other views ignore it. For the configuration form, see [basemap configuration](https://l7.antv.vision/documentation/basemaps-configuration/index.md#globe-lighting); for the effect, see the [Moon example](https://l7.antv.vision/examples/scene-moon/).
+Updates the lighting of the built-in `globe` view. In `GlobeLightingOptions`, `sun` is the required sub-solar point as `[longitude, latitude]` in degrees; `ambient` sets the minimum brightness of the night side and defaults to 0.06; `softness` sets the width of the terminator transition and defaults to 0.12. Pass `null` to turn lighting off. Lighting renders only in the built-in `globe` view; other views ignore it. For the configuration form, see [basemap configuration](https://l7.antv.vision/documentation/basemaps-configuration/index.md#globe-lighting); for the effect, see the [Moon example](https://l7.antv.vision/examples/scene-moon/index.md).
 
 ```typescript
 await map.ready;
@@ -400,7 +400,7 @@ console.log(map.getLighting()); // { sun: [90, 0] }
 
 `map.getProjection(): 'mercator' | 'globe' | 'cartesian'`
 
-Returns the projection L7 layers use. See the [globe and Mercator example](https://l7.antv.vision/examples/camera-globe-cities/).
+Returns the projection L7 layers use. See the [globe and Mercator example](https://l7.antv.vision/examples/camera-globe-cities/index.md).
 
 ```typescript
 await map.ready;

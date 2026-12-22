@@ -36,7 +36,7 @@ await map.addComponent({
 });
 ```
 
-[打开示例](https://l7.antv.vision/zh/examples/control-reset/)。
+[打开示例](https://l7.antv.vision/zh/examples/control-reset/index.md)。
 
 ## `popup`
 
@@ -69,7 +69,7 @@ await map.addComponent({
 
 弹窗跟随 `coordinates` 对应的地图位置。关闭按钮会隐藏弹窗，保留它的 ID 和配置。之后可用 `await map.updateComponent('place-popup', { visible: true })` 重新打开。字符串按纯文本显示。需要图片、链接或按钮时，传入组装好的 `HTMLElement`。点击图层后打开弹窗的例子见[拾取](https://l7.antv.vision/zh/documentation/advanced/picking/index.md)。
 
-[打开示例](https://l7.antv.vision/zh/examples/popup-landmark/)。
+[打开示例](https://l7.antv.vision/zh/examples/popup-landmark/index.md)。
 
 ## `marker`
 
@@ -108,7 +108,7 @@ await map.addComponent({
 
 回调提供 `coordinates` 和 `originalEvent`。坐标随拖拽自动更新。拖出球面松手时保留最后一个有效坐标；浏览器取消手势时恢复起点，`onDragEnd` 返回 `cancelled: true`。可用 `map.updateComponent` 主动移动标记，或在 `onClick` 中更新独立的 Popup。Marker 是 DOM 叠加层，不包含在 `map.exportImage()` 中。
 
-[拖动上车点](https://l7.antv.vision/zh/examples/marker-pickup/) · [地球上的城市标记](https://l7.antv.vision/zh/examples/marker-globe/)
+[拖动上车点](https://l7.antv.vision/zh/examples/marker-pickup/index.md) · [地球上的城市标记](https://l7.antv.vision/zh/examples/marker-globe/index.md)
 
 ## `scale`
 
@@ -135,7 +135,7 @@ await map.addComponent({ id: 'distance', type: 'scale', unit: 'metric' });
 
 比例尺随相机更新。[平面视图](https://l7.antv.vision/zh/documentation/basemaps/configuration/index.md#%E5%B9%B3%E9%9D%A2%E8%A7%86%E5%9B%BE)需要配置 `metersPerUnit` 才显示比例尺。
 
-[打开示例](https://l7.antv.vision/zh/examples/scale-metric/)。
+[打开示例](https://l7.antv.vision/zh/examples/scale-metric/index.md)。
 
 ## `draw`
 

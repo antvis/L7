@@ -1,0 +1,38 @@
+# 地震震级散点
+
+用散点面积表达美国西海岸的地震震级。
+
+分类: 图层
+在线运行: https://l7.antv.vision/zh/examples/point-quake-magnitude/
+
+```js
+import { Map } from '@antv/l7';
+
+// Adapted from MapLibre GL JS Data-driven circles: https://maplibre.org/maplibre-gl-js/docs/examples/data-driven-circle-colors/
+
+const map = new Map({
+  container: 'map',
+  map: (container) =>
+    new window.AMap.Map(container, {
+      center: [-122, 39],
+      zoom: 5.1,
+      viewMode: '2D',
+      zooms: [4, 20],
+      showOversea: true,
+      mapStyle: 'amap://styles/dark',
+    }),
+});
+
+await map.addLayer({
+  id: 'point',
+  type: 'point',
+  // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
+  data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
+  radius: {
+    field: 'magnitude',
+    scale: { type: 'sqrt', domain: [0, 7], range: [1.8, 14], clamp: true },
+  },
+  fill: '#f7aa70',
+  opacity: 0.72,
+});
+```

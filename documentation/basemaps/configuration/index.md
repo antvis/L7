@@ -36,7 +36,7 @@ await map.ready;
 | `touchPitch` | `boolean` | `true` | Drag both fingers vertically together to tilt. |
 | `cooperativeGestures` | `boolean` | `false` | Set `true` to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan. |
 
-[No-basemap example](https://l7.antv.vision/examples/basemap-none/).
+[No-basemap example](https://l7.antv.vision/examples/basemap-none/index.md).
 
 ## Cartesian view
 
@@ -81,7 +81,7 @@ Pass these options in the `map` field of `new Map({ container, map: { ... } })`.
 
 Use local `[x, y]` coordinates in [GeoJSON](https://l7.antv.vision/documentation/data/geojson/index.md). Place a floor plan in a [bitmap layer](https://l7.antv.vision/documentation/layers/configuration/index.md#bitmap) with `bounds: [minX, minY, maxX, maxY]`, then use [`map.fitBounds`](https://l7.antv.vision/documentation/map/index.md#fitbounds) to frame the same extent. Image size and world bounds are independent. Map top-left-origin image annotations `[u, v]` to `[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]`.
 
-You can reuse the original XY coordinates when migrating L7 2.x SIMPLE data. Geographic XYZ, MVT and DEM tiles require a geographic view. See the [floor plan example](https://l7.antv.vision/examples/floor-plan/).
+You can reuse the original XY coordinates when migrating L7 2.x SIMPLE data. Geographic XYZ, MVT and DEM tiles require a geographic view. See the [floor plan example](https://l7.antv.vision/examples/floor-plan/index.md).
 
 ## Globe view
 
@@ -96,7 +96,7 @@ const map = new Map({ container: 'map', map: { type: 'globe', center: [120.15, 3
 await map.ready;
 ```
 
-The view starts without imagery; add a [raster tile layer](https://l7.antv.vision/documentation/layers/configuration/index.md#raster-tile) to see the surface. The globe is not limited to Earth: drape a full Moon mosaic with a [bitmap layer](https://l7.antv.vision/documentation/layers/configuration/index.md#bitmap) to render the Moon; see the [Moon example](https://l7.antv.vision/examples/scene-moon/). The globe view supports a `lighting` option: pass the sub-solar point as [longitude, latitude] to render day/night shading with a soft terminator, updatable at runtime via `map.setLighting()`.
+The view starts without imagery; add a [raster tile layer](https://l7.antv.vision/documentation/layers/configuration/index.md#raster-tile) to see the surface. The globe is not limited to Earth: drape a full Moon mosaic with a [bitmap layer](https://l7.antv.vision/documentation/layers/configuration/index.md#bitmap) to render the Moon; see the [Moon example](https://l7.antv.vision/examples/scene-moon/index.md). The globe view supports a `lighting` option: pass the sub-solar point as [longitude, latitude] to render day/night shading with a soft terminator, updatable at runtime via `map.setLighting()`.
 
 **Configuration**
 
@@ -116,7 +116,7 @@ The view starts without imagery; add a [raster tile layer](https://l7.antv.visio
 | `touchPitch` | `boolean` | `true` | Drag both fingers vertically together to tilt. |
 | `cooperativeGestures` | `boolean` | `false` | Set `true` to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan. |
 
-Use [`map.setProjection`](https://l7.antv.vision/documentation/map/index.md#setprojection) to switch to Mercator without removing layers, or [`map.flyTo`](https://l7.antv.vision/documentation/map/index.md#flyto) to animate the change. [`map.project`](https://l7.antv.vision/documentation/map/index.md#project) returns `null` for points on the far side. See the [interactive globe example](https://l7.antv.vision/examples/globe/).
+Use [`map.setProjection`](https://l7.antv.vision/documentation/map/index.md#setprojection) to switch to Mercator without removing layers, or [`map.flyTo`](https://l7.antv.vision/documentation/map/index.md#flyto) to animate the change. [`map.project`](https://l7.antv.vision/documentation/map/index.md#project) returns `null` for points on the far side. See the [interactive globe example](https://l7.antv.vision/examples/globe/index.md).
 
 ### Globe atmosphere
 
@@ -150,7 +150,7 @@ const map = new Map({
 | `ambient` | `number` | `0.06` | Minimum brightness of the night side, from 0 to 1. |
 | `softness` | `number` | `0.12` | Width of the terminator transition, at least 0.01. Larger values soften the terminator. |
 
-Call `map.setLighting(null)` to turn lighting off. Lighting renders only in the built-in `globe` view; other views ignore it. See the [Moon example](https://l7.antv.vision/examples/scene-moon/).
+Call `map.setLighting(null)` to turn lighting off. Lighting renders only in the built-in `globe` view; other views ignore it. See the [Moon example](https://l7.antv.vision/examples/scene-moon/index.md).
 
 ## Desktop and mobile gestures
 
@@ -205,7 +205,7 @@ await map.ready;
 | `center` | `[number, number]` | SDK default | Optional initial `[longitude, latitude]` in degrees. |
 | `zoom` | `number` | SDK default | Optional initial SDK zoom. L7 uses the same zoom scale. |
 
-Use an SDK raster source for background XYZ tiles, or a [raster tile layer](https://l7.antv.vision/documentation/layers/configuration/index.md#raster-tile) to manage them as L7 data. See the [MapLibre example](https://l7.antv.vision/examples/maplibre-basic/).
+Use an SDK raster source for background XYZ tiles, or a [raster tile layer](https://l7.antv.vision/documentation/layers/configuration/index.md#raster-tile) to manage them as L7 data. See the [MapLibre example](https://l7.antv.vision/examples/maplibre-basic/index.md).
 
 ## Mapbox GL JS
 
@@ -242,7 +242,7 @@ await map.ready;
 | `zoom` | `number` | SDK default | Optional initial SDK zoom. L7 uses the same zoom scale. |
 | `preserveDrawingBuffer` | `boolean` | SDK default | Set `true` in the SDK to enable [`map.exportImage()`](https://l7.antv.vision/documentation/map/index.md#exportimage). |
 
-[Mapbox streets example](https://l7.antv.vision/examples/mapbox-streets/).
+[Mapbox streets example](https://l7.antv.vision/examples/mapbox-streets/index.md).
 
 ## Tianditu
 
@@ -279,7 +279,7 @@ Pass `tk` and `type` to `tdtStyle()` and the remaining options to MapLibre GL.
 | `center` | `[number, number]` | SDK default | Optional initial `[longitude, latitude]` in degrees. |
 | `zoom` | `number` | SDK default | Optional initial MapLibre zoom. L7 uses the same scale. |
 
-See the [Tianditu example](https://l7.antv.vision/examples/tianditu-vector/).
+See the [Tianditu example](https://l7.antv.vision/examples/tianditu-vector/index.md).
 
 ## AMap
 
@@ -317,7 +317,7 @@ await map.ready;
 | `zoom` | `number` | - | Initial SDK zoom. L7 zoom is SDK zoom minus `1`. |
 | `viewMode` | `'2D' \| '3D'` | - | Use `3D` for tilted views. |
 
-If the SDK is already loaded by other means, `window.AMap` works the same way. See the [AMap example](https://l7.antv.vision/examples/amap-basic/).
+If the SDK is already loaded by other means, `window.AMap` works the same way. See the [AMap example](https://l7.antv.vision/examples/amap-basic/index.md).
 
 ## Baidu Maps
 
@@ -351,7 +351,7 @@ await map.ready;
 | `center` | `BMapGL.Point` | - | Pass `new BMapGL.Point(lng, lat)` to `centerAndZoom`. Overlay data uses BD-09. |
 | `zoom` | `number` | - | Second argument to `centerAndZoom`. L7 zoom is SDK zoom minus `1.75`. |
 
-[Baidu Maps example](https://l7.antv.vision/examples/baidu-basic/). If the SDK is already loaded by other means, `window.BMapGL` works the same way.
+[Baidu Maps example](https://l7.antv.vision/examples/baidu-basic/index.md). If the SDK is already loaded by other means, `window.BMapGL` works the same way.
 
 ## Tencent Maps
 
@@ -380,7 +380,7 @@ await map.ready;
 | `center` | `TMap.LatLng` | - | Initial `LatLng(lat, lng)`. L7 overlays still take `[longitude, latitude]`, in GCJ-02. |
 | `zoom` | `number` | - | Initial SDK zoom. L7 zoom is SDK zoom minus `1`. |
 
-[Tencent Maps example](https://l7.antv.vision/examples/tencent-basic/).
+[Tencent Maps example](https://l7.antv.vision/examples/tencent-basic/index.md).
 
 ## Google Maps
 
@@ -415,4 +415,4 @@ await map.ready;
 | `zoom` | `number` | - | Initial SDK zoom. L7 zoom is SDK zoom minus `1`. |
 | `mapTypeId` | `string` | SDK default | Optional SDK basemap type. The example uses `satellite`. |
 
-Bearing and pitch depend on the SDK rendering mode. See the [Google Maps example](https://l7.antv.vision/examples/google-maps-basic/). If the API is already loaded by other means, `window.google.maps` works the same way.
+Bearing and pitch depend on the SDK rendering mode. See the [Google Maps example](https://l7.antv.vision/examples/google-maps-basic/index.md). If the API is already loaded by other means, `window.google.maps` works the same way.

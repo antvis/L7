@@ -53,7 +53,7 @@ await map.addLayer({
 
 例如，设置 `radius: { field: 'size', fallback: 5 }` 可按 CSS 像素设置点的半径。
 
-[打开点图层示例](https://l7.antv.vision/zh/examples/point-major-airports/)。
+[打开点图层示例](https://l7.antv.vision/zh/examples/point-major-airports/index.md)。
 
 ### 外发光
 
@@ -108,7 +108,7 @@ await map.addLayer({
 
 虚线在同一路径的折点处延续，`MultiLineString` 中的每条路径独立起算。端帽应用于路径端点。拾取虚线时，仅绘制的线段可以命中。
 
-[打开线图层示例](https://l7.antv.vision/zh/examples/line-beijing-subway-dash/)。
+[打开线图层示例](https://l7.antv.vision/zh/examples/line-beijing-subway-dash/index.md)。
 
 ## `arc`
 
@@ -161,7 +161,7 @@ await map.addLayer({
 
 两端等高时，`arcHeight: 1` 的中点抬升量为大圆距离的一半。
 
-[打开弧线图层示例](https://l7.antv.vision/zh/examples/arc-pacific/)。
+[打开弧线图层示例](https://l7.antv.vision/zh/examples/arc-pacific/index.md)。
 
 ## `polygon`
 
@@ -206,7 +206,7 @@ await map.addLayer({
 
 挤出面的拾取覆盖顶面和侧墙。Globe 中跨日期变更线的面沿短经度方向连接，孔洞与外环一起展开。
 
-[打开面图层示例](https://l7.antv.vision/zh/examples/polygon-extruded-buildings/)。
+[打开面图层示例](https://l7.antv.vision/zh/examples/polygon-extruded-buildings/index.md)。
 
 ## `s2`
 
@@ -227,7 +227,7 @@ await map.addLayer({
 
 样式和拾取沿用 [`polygon`](#polygon) 图层。未配置 `featureId` 时，拾取结果使用规范化的 S2 token 作为要素 ID。
 
-[打开旧金山 S2 格网挤出示例](https://l7.antv.vision/zh/examples/s2-san-francisco/) · [打开球面地震格网示例](https://l7.antv.vision/zh/examples/s2-earthquakes/)。
+[打开旧金山 S2 格网挤出示例](https://l7.antv.vision/zh/examples/s2-san-francisco/index.md) · [打开球面地震格网示例](https://l7.antv.vision/zh/examples/s2-earthquakes/index.md)。
 
 ## `icon`
 
@@ -273,7 +273,7 @@ await map.addLayer({
 
 例如，设置 `height: { field: 'size', fallback: 16 }` 可按 CSS 像素设置图标高度。
 
-[打开图标图层示例](https://l7.antv.vision/zh/examples/icon-airport-atlas/)。
+[打开图标图层示例](https://l7.antv.vision/zh/examples/icon-airport-atlas/index.md)。
 
 ## `text`
 
@@ -323,11 +323,11 @@ await map.addLayer({
 
 例如，设置 `text: { field: 'name', fallback: '' }` 可用要素名称作为标注文字。
 
-同一避让组内具有相同 GeoJSON 要素 ID 和点坐标的符号会一起参与放置，使用组内这些符号的最高优先级。参见[机场图标与代码](https://l7.antv.vision/zh/examples/icon-text-airports/)。
+同一避让组内具有相同 GeoJSON 要素 ID 和点坐标的符号会一起参与放置，使用组内这些符号的最高优先级。参见[机场图标与代码](https://l7.antv.vision/zh/examples/icon-text-airports/index.md)。
 
 沿线模式将文字作为单行放在路径中央。锚点的纵向值决定基线与路径的对齐方式，偏移按路径的局部方向计算。
 
-[打开文字图层示例](https://l7.antv.vision/zh/examples/text-capital-labels/)。
+[打开文字图层示例](https://l7.antv.vision/zh/examples/text-capital-labels/index.md)。
 
 ## `mask`
 
@@ -359,7 +359,7 @@ await map.addLayer({
 | `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
 | `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
 
-[打开遮罩图层示例](https://l7.antv.vision/zh/examples/mask-spotlight/)。
+[打开遮罩图层示例](https://l7.antv.vision/zh/examples/mask-spotlight/index.md)。
 
 ## `heatmap`
 
@@ -407,7 +407,7 @@ await map.updateLayer('heatmap-example', {
 });
 ```
 
-[打开停靠点示例](https://l7.antv.vision/zh/examples/heatmap-basic/) · [打开等距色带示例](https://l7.antv.vision/zh/examples/heatmap-quake-weight/)。
+[打开停靠点示例](https://l7.antv.vision/zh/examples/heatmap-basic/index.md) · [打开等距色带示例](https://l7.antv.vision/zh/examples/heatmap-quake-weight/index.md)。
 
 ## `grid`
 
@@ -455,7 +455,7 @@ await map.updateLayer('grid-example', {
 });
 ```
 
-[打开方格聚合图层示例](https://l7.antv.vision/zh/examples/grid-ports/)。
+[打开方格聚合图层示例](https://l7.antv.vision/zh/examples/grid-ports/index.md)。
 
 ## `hexagon`
 
@@ -493,7 +493,7 @@ await map.addLayer({
 
 例如，设置 `weight: { field: 'visits', fallback: 1 }` 可在聚合输入点时计入访问次数。
 
-[打开六边形聚合图层示例](https://l7.antv.vision/zh/examples/hexbin-earthquakes/)。
+[打开六边形聚合图层示例](https://l7.antv.vision/zh/examples/hexbin-earthquakes/index.md)。
 
 ## `cluster`
 
@@ -534,7 +534,7 @@ await map.addLayer({
 
 簇的 `isCluster` 为 `true`，`pointCount` 是簇内原始点的数量；未聚合的点保留原始属性。例如，用 `radius: { field: 'pointCount', fallback: 5 }` 按点数调整簇的半径。
 
-[打开点聚合图层示例](https://l7.antv.vision/zh/examples/cluster-airports/)。
+[打开点聚合图层示例](https://l7.antv.vision/zh/examples/cluster-airports/index.md)。
 
 ## `bitmap`
 
@@ -565,7 +565,7 @@ await map.addLayer({
 | `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
 | `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
 
-[打开位图图层示例](https://l7.antv.vision/zh/examples/bitmap-georeference/)。
+[打开位图图层示例](https://l7.antv.vision/zh/examples/bitmap-georeference/index.md)。
 
 ## `raster-tile`
 
@@ -612,7 +612,7 @@ await map.addLayer({
 });
 ```
 
-如果 WMTS 瓦片矩阵集与 XYZ 的网格和层级编号一致，可在 URL 模板中设置 `TILEMATRIX={z}`、`TILECOL={x}` 和 `TILEROW={y}`。参见 [WMTS 栅格瓦片](https://l7.antv.vision/zh/examples/raster-tile-wmts/)和[栅格瓦片超采样](https://l7.antv.vision/zh/examples/raster-tile-overzoom/)。
+如果 WMTS 瓦片矩阵集与 XYZ 的网格和层级编号一致，可在 URL 模板中设置 `TILEMATRIX={z}`、`TILECOL={x}` 和 `TILEROW={y}`。参见 [WMTS 栅格瓦片](https://l7.antv.vision/zh/examples/raster-tile-wmts/index.md)和[栅格瓦片超采样](https://l7.antv.vision/zh/examples/raster-tile-overzoom/index.md)。
 
 ## `mvt`
 
@@ -684,7 +684,7 @@ await map.addLayer({ id: 'roads', type: 'mvt', data, sourceLayer: 'roads', line:
 
 加载函数接收标准 XYZ 坐标和 `AbortSignal`。返回 `null` 表示该瓦片缺失，L7 会缓存结果。序列化为 JSON `LayerSpec` 时，使用内联 `data` 配置和 `data.tiles` URL 模板。
 
-[打开 MVT 矢量瓦片图层示例](https://l7.antv.vision/zh/examples/mvt-source-layers/)。
+[打开 MVT 矢量瓦片图层示例](https://l7.antv.vision/zh/examples/mvt-source-layers/index.md)。
 
 ## `cog`
 
@@ -740,7 +740,7 @@ const raster = await map.addLayer({
 console.log(raster.queryPixel([130.565, 47.004])?.value);
 ```
 
-[打开 COG 图层示例](https://l7.antv.vision/zh/examples/raster-ndvi/)。
+[打开 COG 图层示例](https://l7.antv.vision/zh/examples/raster-ndvi/index.md)。
 
 ## `column`
 
@@ -783,7 +783,7 @@ await map.addLayer({
 
 例如，设置 `elevation: { field: 'heightMeters', fallback: 100 }` 可按米设置柱体高程。
 
-[打开柱体图层示例](https://l7.antv.vision/zh/examples/column-earthquake-depth/)。
+[打开柱体图层示例](https://l7.antv.vision/zh/examples/column-earthquake-depth/index.md)。
 
 ## `terrain`
 
@@ -822,7 +822,7 @@ map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 | `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
 | `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
 
-[打开地形图层示例](https://l7.antv.vision/zh/examples/terrain-relief-texture/)。
+[打开地形图层示例](https://l7.antv.vision/zh/examples/terrain-relief-texture/index.md)。
 
 ## `terrain-tile`
 
@@ -872,7 +872,7 @@ map.setPitch(45);
 
 `terrain.projectOnTerrain(coordinates: [number, number], offset?: number): [number, number] | null` 将渲染地表上的锚点投影成相对地图容器的 CSS 像素。可选高度偏移 `offset` 以米计，默认为 `0`。方法会计入渲染时的高程倍率，对应瓦片未绘制时返回 `null`。
 
-[打开地形瓦片图层示例](https://l7.antv.vision/zh/examples/hangzhou-terrain-route/)。
+[打开地形瓦片图层示例](https://l7.antv.vision/zh/examples/hangzhou-terrain-route/index.md)。
 
 ## `model`
 
@@ -912,7 +912,7 @@ await map.addLayer({
 | `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
 | `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
 
-[打开模型图层示例](https://l7.antv.vision/zh/examples/model-animated-ant/)。
+[打开模型图层示例](https://l7.antv.vision/zh/examples/model-animated-ant/index.md)。
 
 ## `point-cloud`
 
@@ -951,7 +951,7 @@ await map.addLayer({
 | `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
 | `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
 
-[打开点云图层示例](https://l7.antv.vision/zh/examples/point-cloud-ply/)。
+[打开点云图层示例](https://l7.antv.vision/zh/examples/point-cloud-ply/index.md)。
 
 ## `trips`
 
@@ -1000,7 +1000,7 @@ await map.addLayer({
 
 案例以秒为单位，每秒推进 2 秒，保留 8 秒尾迹。用 `await map.updateLayer('trips-example', { currentTime: 10 })` 跳到指定时刻，传入 `{ currentTime: undefined }` 恢复循环。只想显示完整静态路线时，用[线图层](#line)。
 
-[打开轨迹图层示例](https://l7.antv.vision/zh/examples/trips-scrubber/)。
+[打开轨迹图层示例](https://l7.antv.vision/zh/examples/trips-scrubber/index.md)。
 
 ## `wind`
 
@@ -1041,4 +1041,4 @@ await map.addLayer({
 
 风场至少需要两条不同经度、两条不同纬度，以及一个四角都有样本的网格单元。设备性能有限时，可先用较少粒子。
 
-[打开风场图层示例](https://l7.antv.vision/zh/examples/wind-pacific/)。
+[打开风场图层示例](https://l7.antv.vision/zh/examples/wind-pacific/index.md)。

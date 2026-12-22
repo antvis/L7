@@ -33,7 +33,7 @@ Use this index for L7 3.0, not the separate 2.x reference. Each entry links to t
 - [WebMCP](https://l7.antv.vision/zh/documentation/advanced/webmcp/index.md): WebMCP 让支持它的 AI 操作用户当前打开的地图。比如用户说「把道路按平均车速分三档着色」，AI 会查找图层、读取字段说明，再调用样式工具。变化直接显示在原来的地图上。 主题：接入地图、在 Chrome 中验证、让 AI 操作当前地图、工具与授权。
 - [从 L7 2.x 迁移](https://l7.antv.vision/zh/documentation/migration/index.md): 3.0 使用 Map 管理视角、图层和组件。建议先用一份小数据迁移点或面图层，跑通渲染和交互，再逐一接回其他能力。 主题：常见写法对照、上线前核对。
 - [常见问题](https://l7.antv.vision/zh/documentation/faq/index.md): 遇到地图空白、位置偏移或数据加载失败时，可以从容器、数据和当前视角依次排查。 主题：地图为什么没有显示、图层添加成功，为什么看不到数据、远程文件或瓦片加载失败怎么办、叠加在底图上的位置偏了怎么办、在哪里反馈问题。
-- [在线示例](https://l7.antv.vision/zh/examples/): 可运行的地图和可编辑的示例代码。
+- [在线示例](https://l7.antv.vision/zh/examples/index.md): 可运行的地图和可编辑的示例代码。
 
 ## English
 
@@ -62,4 +62,4 @@ Use this index for L7 3.0, not the separate 2.x reference. Each entry links to t
 - [WebMCP](https://l7.antv.vision/documentation/advanced/webmcp/index.md): WebMCP lets a compatible AI agent operate the map the user already has open. Say, “Color the roads in three speed bands,” and the agent can find the layer, read its field metadata, and apply a style to that same map. Topics: Connect a map, Test in Chrome, Let an agent use the map, Tools and permissions.
 - [Migrate from L7 2.x](https://l7.antv.vision/documentation/migration/index.md): L7 3.0 uses Map to manage the camera, layers, and components. Start by migrating a point or polygon layer with a small dataset. Confirm rendering and interaction before moving the rest of the map. Topics: Common changes, Verify before rolling out.
 - [Troubleshooting](https://l7.antv.vision/documentation/faq/index.md): If the map is blank, data appears in the wrong place, or a request fails, check the container, the dataset, and the current view. Topics: Why is the map blank?, Why is my layer invisible after adding it?, Why is a remote file or tile failing to load?, Why are features offset from the basemap?, Where can I report an issue?.
-- [Live examples](https://l7.antv.vision/examples/): Runnable maps and editable source code.
+- [Live examples](https://l7.antv.vision/examples/index.md): Runnable maps and editable source code.

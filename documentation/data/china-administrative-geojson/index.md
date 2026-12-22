@@ -6,7 +6,7 @@ Province-level boundaries can provide geographic context for a nationwide themat
 
 The Ministry of Natural Resources' [Standard Map Service](https://bzdt.ch.mnr.gov.cn/) provides standard maps for checking territorial coverage and map representation. A standard map is not an administrative boundary GeoJSON dataset, and its map review number does not automatically apply to a map you convert, redraw, or overlay with thematic data.
 
-For interactive boundary polygons, obtain data from a source that documents its provenance, version, coordinate reference system, and permitted uses. A free download does not imply permission to redistribute. The [China administrative divisions demo](https://l7.antv.vision/examples/scene-administrative-divisions/) loads Tianditu GeoJSON from an external URL. L7 does not review maps published by applications. If you only need geographic context, you can also use a [Tianditu or AMap basemap](https://l7.antv.vision/documentation/basemaps/index.md) under its service terms and retain the required attribution and map review number.
+For interactive boundary polygons, obtain data from a source that documents its provenance, version, coordinate reference system, and permitted uses. A free download does not imply permission to redistribute. The [China administrative divisions demo](https://l7.antv.vision/examples/scene-administrative-divisions/index.md) loads Tianditu GeoJSON from an external URL. L7 does not review maps published by applications. If you only need geographic context, you can also use a [Tianditu or AMap basemap](https://l7.antv.vision/documentation/basemaps/index.md) under its service terms and retain the required attribution and map review number.
 
 ## Checks before public display
 
