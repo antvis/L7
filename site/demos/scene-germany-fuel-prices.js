@@ -10,28 +10,22 @@ const dates = Object.keys(prices).sort();
 const colors = ['#327449', '#a7cb7b', '#f4ecb7', '#f49b55', '#c63b24'];
 // Major German cities from the GeoNames snapshot used by the examples.
 const cities = [
-  ['Berlin', '柏林', [13.4105, 52.5244]],
-  ['Hamburg', '汉堡', [9.993, 53.5507]],
-  ['Munich', '慕尼黑', [11.5755, 48.1374]],
-  ['Cologne', '科隆', [6.95, 50.9333]],
-  ['Frankfurt', '法兰克福', [8.6842, 50.1155]],
-  ['Stuttgart', '斯图加特', [9.177, 48.7823]],
-  ['Dresden', '德累斯顿', [13.7383, 51.0509]],
-  ['Bremen', '不来梅', [8.8072, 53.0758]],
-  ['Hanover', '汉诺威', [9.7332, 52.3705]],
-  ['Nuremberg', '纽伦堡', [11.0775, 49.4542]],
-  ['Leipzig', '莱比锡', [12.3713, 51.3396]],
+  ['Berlin', [13.4105, 52.5244]],
+  ['Hamburg', [9.993, 53.5507]],
+  ['Munich', [11.5755, 48.1374]],
+  ['Cologne', [6.95, 50.9333]],
+  ['Frankfurt', [8.6842, 50.1155]],
+  ['Stuttgart', [9.177, 48.7823]],
+  ['Dresden', [13.7383, 51.0509]],
+  ['Bremen', [8.8072, 53.0758]],
+  ['Hanover', [9.7332, 52.3705]],
+  ['Nuremberg', [11.0775, 49.4542]],
+  ['Leipzig', [12.3713, 51.3396]],
 ];
-const zh = document.documentElement.lang.startsWith('zh');
-const text = zh ? {
-  units: '相对当日全国均值 · 欧分 / 升', sample: '模拟数据', area: '邮编区', priceUnit: '欧分 / 升',
-} : {
-  units: 'From the daily national average · euro cents / litre', sample: 'Simulated data', area: 'Postal area', priceUnit: 'euro cents / litre',
-};
-const dateFormat = new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-GB', {
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
   dateStyle: 'medium', timeZone: 'UTC',
 });
-const formatPrice = new Intl.NumberFormat(zh ? 'zh-CN' : 'en-GB', {
+const formatPrice = new Intl.NumberFormat('en-GB', {
   minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: 'exceptZero',
 });
 
@@ -41,7 +35,7 @@ container.innerHTML = `
     .fuel-note { position: absolute; z-index: 3; top: 10px; left: 10px; pointer-events: none;
       padding: 4px 6px; background: white; font: 12px system-ui; max-width: calc(100% - 20px); }
   </style>
-  <div class="fuel-note"><time></time> &middot; ${text.sample}<br>${text.units}</div>`;
+  <div class="fuel-note"><time></time> &middot; Simulated data<br>From the daily national average · euro cents / litre</div>`;
 
 const dateLabel = container.querySelector('time');
 const readout = document.createElement('span');
@@ -85,7 +79,7 @@ function updateReadout() {
   dateLabel.dateTime = date;
   dateLabel.textContent = dateFormat.format(new Date(date));
   if (selectedArea != null) {
-    readout.textContent = `${text.area} ${selectedArea} · ${formatPrice.format(prices[date][selectedArea])} ${text.priceUnit}`;
+    readout.textContent = `Postal area ${selectedArea} · ${formatPrice.format(prices[date][selectedArea])} euro cents / litre`;
   }
 }
 
@@ -103,8 +97,8 @@ await map.addLayer({
   id: 'city-labels', type: 'text',
   data: {
     type: 'FeatureCollection',
-    features: cities.map(([name, nameZh, coordinates]) => ({
-      type: 'Feature', properties: { name: zh ? nameZh : name }, geometry: { type: 'Point', coordinates },
+    features: cities.map(([name, coordinates]) => ({
+      type: 'Feature', properties: { name }, geometry: { type: 'Point', coordinates },
     })),
   },
   text: { field: 'name' }, fontSize: 12, fontWeight: '600',

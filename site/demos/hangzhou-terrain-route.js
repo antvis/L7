@@ -1,22 +1,21 @@
 import { Map } from '@antv/l7';
 
-const zh = document.documentElement.lang.startsWith('zh');
-const [{ geometry, properties }, dem] = await Promise.all([
+const [{ geometry }, dem] = await Promise.all([
   fetch('/example-data/hangzhou-roadbook-track.geojson').then((response) => response.json()),
   fetch('/example-data/hangzhou-roadbook-dem.json').then((response) => response.json()),
 ]);
 const coordinates = geometry.coordinates;
 const elevationScale = 3;
 const landmarks = [
-  { name: '老和云起', en: 'Laoheyunqi', point: [120.114792, 30.273678] },
-  { name: '北高峰', en: 'North Peak', point: [120.091815, 30.248175] },
-  { name: '龙门山', en: 'Longmen Hill', point: [120.081497, 30.237022] },
-  { name: '天竺山', en: 'Tianzhu Hill', point: [120.087662, 30.221578] },
-  { name: '十里琅珰', en: 'Shili Langdang', point: [120.092011, 30.21935], left: true },
-  { name: '五云山', en: 'Wuyun Hill', point: [120.095169, 30.197762] },
-  { name: '贵人阁', en: 'Guiren Pavilion', point: [120.121117, 30.213372] },
-  { name: '凤凰山', en: 'Phoenix Hill', point: [120.153423, 30.224162] },
-  { name: '吴山大观', en: 'Wushan View', point: [120.160842, 30.239147], left: true },
+  { name: 'Laoheyunqi', point: [120.114792, 30.273678] },
+  { name: 'North Peak', point: [120.091815, 30.248175] },
+  { name: 'Longmen Hill', point: [120.081497, 30.237022] },
+  { name: 'Tianzhu Hill', point: [120.087662, 30.221578] },
+  { name: 'Shili Langdang', point: [120.092011, 30.21935], left: true },
+  { name: 'Wuyun Hill', point: [120.095169, 30.197762] },
+  { name: 'Guiren Pavilion', point: [120.121117, 30.213372] },
+  { name: 'Phoenix Hill', point: [120.153423, 30.224162] },
+  { name: 'Wushan View', point: [120.160842, 30.239147], left: true },
 ];
 const radians = Math.PI / 180;
 const interpolate = (a, b, t) => a.map((value, axis) => value + (b[axis] - value) * t);
@@ -120,10 +119,10 @@ container.insertAdjacentHTML('beforeend', `
     <path id="route-played" fill="none" stroke="#c2f4ff" stroke-width="4"/>
     <circle id="route-start" r="4" fill="#e0f6ff" stroke="#071a36" stroke-width="2"/>
     <circle id="route-end" r="4" fill="#071a36" stroke="#75d0ff" stroke-width="2"/>
-    ${landmarks.map(({ name, en, left }, index) => `
+    ${landmarks.map(({ name, left }, index) => `
       <g class="route-landmark" id="route-landmark-${index}">
         <path d="M0 0V-16L${left ? -9 : 9} -13L0 -9" fill="#58bfff" stroke="#0a2440" stroke-width="1.4"/>
-        <text x="${left ? -12 : 12}" y="-9" text-anchor="${left ? 'end' : 'start'}">${zh ? name : en}</text>
+        <text x="${left ? -12 : 12}" y="-9" text-anchor="${left ? 'end' : 'start'}">${name}</text>
       </g>`).join('')}
     <g id="route-head">
       <defs><clipPath id="route-avatar-clip"><circle cy="-22" r="14"/></clipPath></defs>
@@ -134,19 +133,19 @@ container.insertAdjacentHTML('beforeend', `
     </g>
   </svg>
   <div class="roadbook roadbook-view" data-l7-no-gesture>
-    <button id="route-rotate" aria-label="${zh ? '旋转视角' : 'Rotate view'}" type="button">↻</button>
+    <button id="route-rotate" aria-label="Rotate view" type="button">↻</button>
     <button id="route-pitch" type="button">2D</button>
-    <button id="route-overview" type="button">${zh ? '全程' : 'Overview'}</button>
+    <button id="route-overview" type="button">Overview</button>
   </div>
-  <section class="roadbook roadbook-player" data-l7-no-gesture aria-label="${zh ? '路书播放' : 'Route playback'}">
+  <section class="roadbook roadbook-player" data-l7-no-gesture aria-label="Route playback">
     <strong id="route-name"></strong>
     <div class="roadbook-actions">
       <button id="route-play" type="button"></button>
-      <label><input id="route-follow" type="checkbox"> ${zh ? '镜头跟随' : 'Follow'}</label>
+      <label><input id="route-follow" type="checkbox"> Follow</label>
     </div>
   </section>
-  <section class="roadbook roadbook-profile" data-l7-no-gesture aria-label="${zh ? '高程剖面' : 'Elevation profile'}">
-    <header><strong>${zh ? '高程剖面' : 'Elevation profile'}</strong><output id="route-distance" for="route-progress"></output></header>
+  <section class="roadbook roadbook-profile" data-l7-no-gesture aria-label="Elevation profile">
+    <header><strong>Elevation profile</strong><output id="route-distance" for="route-progress"></output></header>
     <div class="roadbook-chart">
       <div class="roadbook-altitude"><span>${elevationCeiling} m</span><span>0 m</span></div>
       <div class="roadbook-plot">
@@ -157,14 +156,14 @@ container.insertAdjacentHTML('beforeend', `
           <path id="route-profile-cursor" stroke="#e1f7ff" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
         </svg>
         <input id="route-progress" type="range" min="0" max="${Math.ceil(total)}" step="1" value="0"
-          aria-label="${zh ? '路书进度' : 'Route progress'}">
+          aria-label="Route progress">
         <div class="roadbook-distance"><span>0 km</span><span>${(total / 1000).toFixed(2)} km</span></div>
       </div>
     </div>
   </section>
 `);
 const element = (id) => document.getElementById('route-' + id);
-element('name').textContent = zh ? properties.name : 'West Lake hiking route';
+element('name').textContent = 'West Lake hiking route';
 const progress = element('progress');
 const follow = element('follow');
 const play = element('play');
@@ -233,7 +232,7 @@ function seek(next) {
   if (follow.checked) map.setCenter(point);
 }
 function updatePlayButton() {
-  play.textContent = frame ? (zh ? '暂停' : 'Pause') : (zh ? '播放' : 'Play');
+  play.textContent = frame ? 'Pause' : 'Play';
 }
 play.addEventListener('click', () => {
   if (frame) {

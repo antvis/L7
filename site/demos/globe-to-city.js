@@ -3,7 +3,6 @@ import { Map } from '@antv/l7';
 const palace = { projection: 'mercator', longitude: 116.3971, latitude: 39.918, zoom: 15, bearing: 0, pitch: 0 };
 // Center the overview on the destination so the descent follows a single imagery corridor.
 const globe = { ...palace, projection: 'globe', zoom: 0 };
-const zh = document.documentElement.lang.startsWith('zh');
 const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 4000;
 const flight = { ...palace, duration };
 
@@ -58,8 +57,8 @@ await map.addComponent({
   buttons: [
     {
       id: 'palace',
-      label: zh ? '飞到北京故宫' : 'Fly to the Forbidden City',
-      icon: zh ? '故宫' : 'Palace',
+      label: 'Fly to the Forbidden City',
+      icon: 'Palace',
       onClick: async () => {
         if (map.getProjection() === 'globe') {
           const { longitude, latitude } = map.getCamera();
@@ -75,8 +74,8 @@ await map.addComponent({
     },
     {
       id: 'earth',
-      label: zh ? '返回地球' : 'Return to globe',
-      icon: zh ? '地球' : 'Globe',
+      label: 'Return to globe',
+      icon: 'Globe',
       onClick: () => map.flyTo({ ...globe, duration }),
     },
   ],

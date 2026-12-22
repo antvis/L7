@@ -24,9 +24,8 @@ await map.addComponent({
 });
 
 const domain = [250_000, 36_000_000];
-const locale = document.documentElement.lang;
-const populationFormat = new Intl.NumberFormat(locale);
-const compactPopulation = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 });
+const populationFormat = new Intl.NumberFormat('en');
+const compactPopulation = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
 
 // Add progressively smaller cities as the map gains room for them. Tiers do not duplicate cities.
 const pointTiers = [[undefined, 3_000_000], [3.5, 1_000_000], [5.5, 250_000]];
