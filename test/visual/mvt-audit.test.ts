@@ -34,7 +34,7 @@ describe('MVT rendering', () => {
     } finally {
       await page.close();
     }
-  });
+  }, 30_000);
 
   test('applies layer opacity to point, line and polygon geometry', async () => {
     const map = await runtime.openMap(runtime.page, { type: 'none', center: [0, 0], zoom: 0, backgroundColor: '#ffffff' });

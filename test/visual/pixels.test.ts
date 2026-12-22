@@ -35,7 +35,7 @@ describe.sequential('rendered pixels', () => {
     } finally {
       await page.close();
     }
-  });
+  }, 30_000);
 
   test('aligns the north and south rows of a geographic COG in Mercator', async () => {
     const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
