@@ -65,6 +65,7 @@ const analysisRecipes = {
 ```
 
 - Use heatmaps for continuous density, grid and hexagon for comparable cells, and cluster for point groups that split as users zoom in. Grid and hexagon `fill` can read `count` or `weightSum`; `weight` reads the source points. Cluster styles can read `isCluster` and `pointCount`.
+- For heatmap `colorRamp`, pass at least two evenly spaced colors or `{ position, color }` stops. Positions must increase strictly within `[0, 1]`; they represent density after applying `intensity`, not raw density. Outside the stops, the nearest color applies.
 - Heatmap and point (including MVT and cluster points) use CSS pixels for `radius`. Hexagon `radius` uses projected Mercator meters. `clusterRadius` controls grouping on a 512-pixel tile grid, not drawn size.
 - Trips require one increasing timestamp per vertex. Normalize tracks to a shared origin. `trailDuration` uses the same units as the timestamps. Update `currentTime` to scrub and set it to `undefined` to resume playback.
 - Wind needs at least one complete grid cell and eastward `u` and northward `v` values in m/s. Scattered observations are not a wind grid.

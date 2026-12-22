@@ -365,7 +365,7 @@ await map.addLayer({
 | `radius` | `number` | `30` | 热力点扩散半径，单位为 CSS 像素。 |
 | `intensity` | `number` | `0.05` | 密度强度。密集区域颜色过早饱和时可调低。 |
 | `weight` | `AccessorValue<number>` | `1` | 点权重。 |
-| `colorRamp` | `ColorValue[]` | 透明 → 蓝 → 青 → 绿 → 黄 → 红 | 按密度从低到高传入至少两种颜色组成的数组。不支持插值函数或色带配置对象。 |
+| `colorRamp` | `ColorValue[]` 或 `HeatmapColorStop[]` | 透明 → 蓝 → 青 → 绿 → 黄 → 红 | 至少传入两种等距颜色，或至少两个 `{ position, color }` 停靠点。两种写法不能混用。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -374,7 +374,19 @@ await map.addLayer({
 
 例如，设置 `weight: { field: 'visits', fallback: 1 }` 可让访问量高的位置对热度贡献更多。
 
-[打开热力图层示例](/examples/heatmap-quake-weight/)。
+`position` 表示累积密度乘以 `intensity` 后限制在 `0–1` 的位置，不是原始密度。停靠点须在 `0–1` 内严格递增，点之间线性插值，首尾之外沿用最近的颜色。零密度仍透明。
+
+```typescript
+await map.updateLayer('heatmap-example', {
+  colorRamp: [
+    { position: 0, color: '#0b1e5400' },
+    { position: 0.3, color: '#2a9d8f' },
+    { position: 1, color: '#e76f51' },
+  ],
+});
+```
+
+[打开停靠点示例](/examples/heatmap-basic/) · [打开等距色带示例](/examples/heatmap-quake-weight/)。
 
 ## `grid`
 

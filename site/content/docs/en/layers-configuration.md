@@ -365,7 +365,7 @@ await map.addLayer({
 | `radius` | `number` | `30` | Heat point spread radius in CSS pixels. |
 | `intensity` | `number` | `0.05` | Density multiplier. Lower it if dense areas reach the brightest color too quickly. |
 | `weight` | `AccessorValue<number>` | `1` | Point weight. |
-| `colorRamp` | `ColorValue[]` | Transparent → blue → cyan → green → yellow → red | Pass an array of at least two colors, ordered from low to high density. Interpolation functions and ramp objects are unsupported. |
+| `colorRamp` | `ColorValue[]` or `HeatmapColorStop[]` | Transparent → blue → cyan → green → yellow → red | Pass at least two evenly spaced colors or two `{ position, color }` stops. Do not mix the two forms. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -374,7 +374,19 @@ await map.addLayer({
 
 For example, use `weight: { field: 'visits', fallback: 1 }` to make popular locations contribute more to the heatmap.
 
-[Open the heatmap layer example](/examples/heatmap-quake-weight/).
+`position` is accumulated density multiplied by `intensity` and clamped to `0–1`, not raw density. Positions must increase strictly within `0–1`. Colors interpolate linearly between stops and stay at the nearest color outside the first and last stops. Zero density remains transparent.
+
+```typescript
+await map.updateLayer('heatmap-example', {
+  colorRamp: [
+    { position: 0, color: '#0b1e5400' },
+    { position: 0.3, color: '#2a9d8f' },
+    { position: 1, color: '#e76f51' },
+  ],
+});
+```
+
+[Open the color stop example](/examples/heatmap-basic/) · [Open the evenly spaced ramp example](/examples/heatmap-quake-weight/).
 
 ## `grid`
 

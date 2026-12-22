@@ -81,6 +81,7 @@ export type {
   ArcOptions,
   PolygonOptions,
   HeatmapOptions,
+  HeatmapColorStop,
   WindOptions,
   GridOptions,
   HexagonOptions,
