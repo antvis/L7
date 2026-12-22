@@ -111,6 +111,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>await map.addLayer({ id, type: &#39;point&#39;, data, radius, fill })</code>. See the <a href="/documentation/layers/">layer catalog</a> for other geometries and styles.</td>
 </tr>
 <tr>
+<td>Point clustering with <code>source(data, { cluster: true })</code> and <code>point_count</code></td>
+<td>Use a <a href="/documentation/layers/configuration/#cluster"><code>type: &#39;cluster&#39;</code> layer</a>, not <code>type: &#39;point&#39;</code> with <code>cluster: true</code>. Map <code>radius</code> or <code>fill</code> to <code>pointCount</code>. Unclustered points do not have this generated field, so specify a <code>fallback</code>, for example <code>radius: { field: &#39;pointCount&#39;, fallback: 5 }</code>.</td>
+</tr>
+<tr>
 <td><code>source(data, { parser: ... })</code></td>
 <td>Prepare inputs as described in <a href="/documentation/data/geojson/">the data guide</a>. Convert CSV and JSON rows to GeoJSON first.</td>
 </tr>
@@ -155,6 +159,7 @@ L7 3.0 uses `Map` to manage the camera, layers, and components. Start by migrati
 | `new Scene({ id, map })` | `new Map({ container, map })`. See the [quick start](/documentation/quickstart/). |
 | `scene.on(&#39;loaded&#39;, callback)` | Await `map.ready` for camera operations. `map.addLayer` and `map.addComponent` already await initialization. |
 | `new PointLayer().source(...).shape(...).size(...).color(...)` | `await map.addLayer({ id, type: &#39;point&#39;, data, radius, fill })`. See the [layer catalog](/documentation/layers/) for other geometries and styles. |
+| Point clustering with `source(data, { cluster: true })` and `point_count` | Use a [`type: &#39;cluster&#39;` layer](/documentation/layers/configuration/#cluster), not `type: &#39;point&#39;` with `cluster: true`. Map `radius` or `fill` to `pointCount`. Unclustered points do not have this generated field, so specify a `fallback`, for example `radius: { field: &#39;pointCount&#39;, fallback: 5 }`. |
 | `source(data, { parser: ... })` | Prepare inputs as described in [the data guide](/documentation/data/geojson/). Convert CSV and JSON rows to GeoJSON first. |
 | `layer.setData(...)`, `layer.hide()`, `layer.show()` | For configuration-based layers, use `map.setData(id, data)` or `map.updateLayer(id, { visible })`. |
 | `layer.on(&#39;click&#39;, handler)` | Use `onClick` and `onHover` for [picking](/documentation/advanced/picking/). |

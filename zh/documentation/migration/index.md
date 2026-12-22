@@ -9,6 +9,7 @@
 | `new Scene({ id, map })` | `new Map({ container, map })`，参见[快速开始](https://l7.antv.vision/zh/documentation/quickstart/index.md)。 |
 | `scene.on('loaded', callback)` | 等待 `map.ready` 再操作相机。`map.addLayer` 和 `map.addComponent` 会等待地图初始化。 |
 | `new PointLayer().source(...).shape(...).size(...).color(...)` | `await map.addLayer({ id, type: 'point', data, radius, fill })`。不同几何和样式看[图层总览](https://l7.antv.vision/zh/documentation/layers/index.md)。 |
+| 用 `source(data, { cluster: true })` 开启点聚合，按 `point_count` 映射样式 | 使用 [`type: 'cluster'` 图层](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#cluster)，不能在 `type: 'point'` 上通过 `cluster: true` 开启聚合。用 `pointCount` 映射 `radius` 或 `fill`；未聚合的单点不会生成该字段，需要设置 `fallback`，例如 `radius: { field: 'pointCount', fallback: 5 }`。 |
 | `source(data, { parser: ... })` | 按[数据指南](https://l7.antv.vision/zh/documentation/data/geojson/index.md)先准备输入。CSV 和普通 JSON 行可先转换为 GeoJSON。 |
 | `layer.setData(...)`、`layer.hide()`、`layer.show()` | 配置式图层通过 ID 调用 `map.setData(id, data)` 或 `map.updateLayer(id, { visible })`。 |
 | `layer.on('click', handler)` | 用 `onClick` 和 `onHover` 配置[拾取交互](https://l7.antv.vision/zh/documentation/advanced/picking/index.md)。 |

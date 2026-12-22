@@ -111,6 +111,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>await map.addLayer({ id, type: &#39;point&#39;, data, radius, fill })</code>。不同几何和样式看<a href="/zh/documentation/layers/">图层总览</a>。</td>
 </tr>
 <tr>
+<td>用 <code>source(data, { cluster: true })</code> 开启点聚合，按 <code>point_count</code> 映射样式</td>
+<td>使用 <a href="/zh/documentation/layers/configuration/#cluster"><code>type: &#39;cluster&#39;</code> 图层</a>，不能在 <code>type: &#39;point&#39;</code> 上通过 <code>cluster: true</code> 开启聚合。用 <code>pointCount</code> 映射 <code>radius</code> 或 <code>fill</code>；未聚合的单点不会生成该字段，需要设置 <code>fallback</code>，例如 <code>radius: { field: &#39;pointCount&#39;, fallback: 5 }</code>。</td>
+</tr>
+<tr>
 <td><code>source(data, { parser: ... })</code></td>
 <td>按<a href="/zh/documentation/data/geojson/">数据指南</a>先准备输入。CSV 和普通 JSON 行可先转换为 GeoJSON。</td>
 </tr>
@@ -155,6 +159,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 | `new Scene({ id, map })` | `new Map({ container, map })`，参见[快速开始](/documentation/quickstart/)。 |
 | `scene.on(&#39;loaded&#39;, callback)` | 等待 `map.ready` 再操作相机。`map.addLayer` 和 `map.addComponent` 会等待地图初始化。 |
 | `new PointLayer().source(...).shape(...).size(...).color(...)` | `await map.addLayer({ id, type: &#39;point&#39;, data, radius, fill })`。不同几何和样式看[图层总览](/documentation/layers/)。 |
+| 用 `source(data, { cluster: true })` 开启点聚合，按 `point_count` 映射样式 | 使用 [`type: &#39;cluster&#39;` 图层](/documentation/layers/configuration/#cluster)，不能在 `type: &#39;point&#39;` 上通过 `cluster: true` 开启聚合。用 `pointCount` 映射 `radius` 或 `fill`；未聚合的单点不会生成该字段，需要设置 `fallback`，例如 `radius: { field: &#39;pointCount&#39;, fallback: 5 }`。 |
 | `source(data, { parser: ... })` | 按[数据指南](/documentation/data/geojson/)先准备输入。CSV 和普通 JSON 行可先转换为 GeoJSON。 |
 | `layer.setData(...)`、`layer.hide()`、`layer.show()` | 配置式图层通过 ID 调用 `map.setData(id, data)` 或 `map.updateLayer(id, { visible })`。 |
 | `layer.on(&#39;click&#39;, handler)` | 用 `onClick` 和 `onHover` 配置[拾取交互](/documentation/advanced/picking/)。 |

@@ -9,6 +9,7 @@ L7 3.0 uses `Map` to manage the camera, layers, and components. Start by migrati
 | `new Scene({ id, map })` | `new Map({ container, map })`. See the [quick start](https://l7.antv.vision/documentation/quickstart/index.md). |
 | `scene.on('loaded', callback)` | Await `map.ready` for camera operations. `map.addLayer` and `map.addComponent` already await initialization. |
 | `new PointLayer().source(...).shape(...).size(...).color(...)` | `await map.addLayer({ id, type: 'point', data, radius, fill })`. See the [layer catalog](https://l7.antv.vision/documentation/layers/index.md) for other geometries and styles. |
+| Point clustering with `source(data, { cluster: true })` and `point_count` | Use a [`type: 'cluster'` layer](https://l7.antv.vision/documentation/layers/configuration/index.md#cluster), not `type: 'point'` with `cluster: true`. Map `radius` or `fill` to `pointCount`. Unclustered points do not have this generated field, so specify a `fallback`, for example `radius: { field: 'pointCount', fallback: 5 }`. |
 | `source(data, { parser: ... })` | Prepare inputs as described in [the data guide](https://l7.antv.vision/documentation/data/geojson/index.md). Convert CSV and JSON rows to GeoJSON first. |
 | `layer.setData(...)`, `layer.hide()`, `layer.show()` | For configuration-based layers, use `map.setData(id, data)` or `map.updateLayer(id, { visible })`. |
 | `layer.on('click', handler)` | Use `onClick` and `onHover` for [picking](https://l7.antv.vision/documentation/advanced/picking/index.md). |
