@@ -49,9 +49,9 @@ export class TileSource<T> {
     return value;
   }
 
-  ensure(id: string): void {
+  ensure(id: string, maxConcurrentRequests = this.options.maxConcurrentRequests ?? Infinity): void {
     if (this.cache.has(id) || this.inflight.has(id)) return;
-    if (this.inflight.size >= (this.options.maxConcurrentRequests ?? Infinity)) return;
+    if (this.inflight.size >= maxConcurrentRequests) return;
     const controller = new AbortController();
     this.inflight.set(id, controller);
     this.options.load(id, controller.signal)

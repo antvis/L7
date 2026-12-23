@@ -51,6 +51,7 @@ import {
   type TerrainTileLayerConfig,
 } from './layer';
 import type { CogLayer } from './layer/cog';
+import { RasterTileLayer } from './layer/raster-tile';
 import type { TerrainTileLayer } from './layer/terrain-tile';
 import { placeSymbolLayers } from './layer/utils/symbol-layout';
 import { FrameScheduler, LayerManager, StandaloneNavigation } from './runtime';
@@ -310,13 +311,20 @@ export class Map {
     this.provider.setProjection(projection);
   }
 
-  /** Flies to a target camera in the built-in longitude/latitude view, optionally switching projection smoothly at the same time. Returns false when interrupted. */
+  /** Flies to a target camera in the built-in geographic view, or queues raster imagery only when preloadOnly is set. */
   flyTo(options: CameraFlightOptions): Promise<boolean> {
-    assert(this.provider instanceof StandaloneCameraProvider, 'flyTo requires a ready built-in geographic view');
-    return this.provider.flyTo(options, () => {
-      const { width, height, dpr } = this.viewport!;
-      return [width, height, dpr];
-    });
+    assert(this.provider instanceof StandaloneCameraProvider && this.viewport, 'flyTo requires a ready built-in geographic view');
+    const layers = this.layerManager.visible(this.viewport.zoom).filter((layer) => layer instanceof RasterTileLayer);
+    return this.provider.flyTo(
+      options,
+      () => {
+        const { width, height, dpr } = this.viewport!;
+        return [width, height, dpr];
+      },
+      layers.length ? (views) => {
+        for (const layer of layers) layer.preload(views);
+      } : undefined,
+    );
   }
 
   /** Observe the current view and subsequent changes once the map is ready. */

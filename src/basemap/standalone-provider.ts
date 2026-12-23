@@ -1,4 +1,4 @@
-import { GlobeViewport, CartesianViewport, WebMercatorViewport, type CameraFlightOptions, type CameraState, type CartesianDepthBounds, type GeographicProjection } from '../engine';
+import { GlobeViewport, CartesianViewport, WebMercatorViewport, type CameraFlightOptions, type CameraState, type CartesianDepthBounds, type GeographicProjection, type RenderViewport } from '../engine';
 import { flightCamera } from '../utils/camera';
 import { assert } from '../utils/assert';
 import type { CameraProvider } from './camera-provider';
@@ -69,15 +69,36 @@ export class StandaloneCameraProvider implements CameraProvider {
   }
 
   flyTo(
-    { projection, duration = 1800, ...patch }: CameraFlightOptions,
+    { projection, duration = 1800, preloadOnly = false, ...patch }: CameraFlightOptions,
     getSize: () => readonly [number, number, number],
+    prepare?: (viewports: readonly RenderViewport[]) => void,
   ): Promise<boolean> {
     assert(this.mode !== 'cartesian', 'flyTo requires a built-in geographic view');
-    this.stopFlight();
+    if (!preloadOnly) this.stopFlight();
     const from = this.mode === 'globe' ? 'globe' : 'mercator';
     const to = projection ?? from;
     const start = this.state;
     const target = this.constrainCamera({ ...start, ...patch }, to === 'globe' ? 'globe' : 'none');
+    const planar = from === 'mercator' && to === 'mercator';
+    const sample = (progress: number, size: ReturnType<typeof getSize>) =>
+      flightCamera(start, target, from, to, progress, ...size, !this.limits.maxBounds);
+    if (prepare && (duration > 0 || preloadOnly)) {
+      const size = getSize();
+      const steps = duration > 0 ? Math.min(32, Math.max(12, Math.ceil(Math.abs(target.zoom - start.zoom) * 2))) : 0;
+      const views = Array.from({ length: steps }, (_, index) => {
+        const { camera, mercatorZoom, mercatorWeight } = sample(index / steps, size);
+        if (planar) return new WebMercatorViewport(camera, ...size, this.wrapLongitude);
+        const mercator = mercatorWeight > 0
+          ? new WebMercatorViewport({ ...camera, zoom: mercatorZoom }, ...size, this.wrapLongitude)
+          : undefined;
+        return new GlobeViewport(camera, ...size, mercator, mercatorWeight, true);
+      });
+      views.push(to === 'globe'
+        ? new GlobeViewport(target, ...size)
+        : new WebMercatorViewport(target, ...size, this.wrapLongitude));
+      prepare(views);
+    }
+    if (preloadOnly) return Promise.resolve(true);
     const startTime = performance.now();
     return new Promise((resolve) => {
       this.finishFlight = resolve;
@@ -89,10 +110,8 @@ export class StandaloneCameraProvider implements CameraProvider {
           this.updateCamera(target);
           return;
         }
-        const { camera, mercatorZoom, mercatorWeight } = flightCamera(
-          start, target, from, to, progress, ...getSize(), !this.limits.maxBounds,
-        );
-        this.mode = from === to && to === 'mercator' ? 'none' : 'globe';
+        const { camera, mercatorZoom, mercatorWeight } = sample(progress, getSize());
+        this.mode = planar ? 'none' : 'globe';
         this.morph = mercatorWeight > 0 && this.mode === 'globe' ? { mercatorZoom, mercatorWeight } : undefined;
         this.flightFrame = requestAnimationFrame(frame);
         this.updateCamera(camera);

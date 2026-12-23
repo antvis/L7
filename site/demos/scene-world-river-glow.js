@@ -1,40 +1,23 @@
-import { Map, tableFromGeoJSON } from '@antv/l7';
-
-// Natural Earth river and lake centerlines with names and scale ranks.
-const { features: rivers } = await fetch('https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson').then((response) => response.json());
-const features = rivers.flatMap(({ geometry }) => geometry.coordinates.flat().map((coordinates) => ({
-  type: 'Feature',
-  geometry: { type: 'Point', coordinates },
-})));
-const points = tableFromGeoJSON({ type: 'FeatureCollection', features });
+import { Map } from '@antv/l7';
 
 const map = new Map({
   container: 'map',
-  map: (container) =>
-    new window.AMap.Map(container, {
-      center: [-95, 40.5],
-      zoom: 4.6,
-      viewMode: '2D',
-      zooms: [2.8, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/dark',
-    }),
+  map: { type: 'none', wrapLongitude: false, backgroundColor: '#071520' },
+});
+await map.ready;
+map.fitBounds([[-179.9, -59], [179.9, 84]], { padding: 24 });
+
+await map.addLayer({
+  id: 'world-land', type: 'polygon', data: '/world-land.geojson',
+  fill: '#112634', stroke: '#325165', strokeWidth: 0.7,
 });
 
 await map.addLayer({
-  id: 'river-halo',
-  type: 'point',
-  data: points,
-  radius: 2.2,
-  fill: '#1fb6d0',
-  opacity: 0.07,
-});
-
-await map.addLayer({
-  id: 'river-points',
-  type: 'point',
-  data: points,
-  radius: 0.68,
-  fill: '#87fae7',
-  opacity: 0.39,
+  id: 'river-network', type: 'line',
+  // Natural Earth includes both LineString and MultiLineString river centerlines.
+  data: 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson',
+  stroke: '#82f3e6', opacity: 0.74,
+  strokeWidth: ({ properties }) => properties.scalerank <= 3 ? 1.15 : 0.65,
+  glow: { color: '#159dbb', radius: 1.5, opacity: 0.45 },
+  strokeLinecap: 'round', strokeLinejoin: 'round',
 });

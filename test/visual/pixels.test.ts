@@ -1074,6 +1074,31 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
+  test('flyTo preloads raster tiles while the camera stays on the globe', async () => {
+    const map = await runtime.openMap(runtime.page, { type: 'globe', center: [0, 0], zoom: 0 });
+    const flight = { projection: 'mercator', longitude: 120, latitude: 30, zoom: 6, duration: 250 } as const;
+    const requests = await map.evaluateHandle(async (map, flight) => {
+      const requests: number[] = [];
+      await map.addLayer({
+        id: 'satellite', type: 'raster-tile', minTileZoom: 1, maxTileZoom: 6,
+        data: async ({ z }) => {
+          requests.push(z);
+          return null;
+        },
+      });
+      await map.flyTo({ ...flight, preloadOnly: true });
+      return requests;
+    }, flight);
+    await expect.poll(() => requests.evaluate((zooms) => zooms.includes(6))).toBe(true);
+    expect(await map.evaluate((map) => [map.getProjection(), map.getCenter(), map.getZoom()])).toEqual(['globe', [0, 0], 0]);
+    expect(await map.evaluate((map, flight) => map.flyTo(flight), flight)).toBe(true);
+    expect(await map.evaluate((map) => [map.getProjection(), map.getCenter(), map.getZoom()])).toEqual(['mercator', [120, 30], 6]);
+    await map.evaluate(async (map) => {
+      await map.exportImage();
+      map.destroy();
+    });
+  }, 30_000);
+
   test('flies from satellite globe terrain to Mercator with point, line and polygon overlays', async () => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
     try {

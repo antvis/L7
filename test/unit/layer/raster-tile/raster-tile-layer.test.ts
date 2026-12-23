@@ -2,7 +2,7 @@ import { setImmediate } from 'node:timers/promises';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import type { Device, RenderPass } from '@luma.gl/core';
 import { afterEach, describe, it, expect, vi } from 'vitest';
-import { WebMercatorViewport } from '../../../../src/engine';
+import { GlobeViewport, WebMercatorViewport } from '../../../../src/engine';
 import { RasterTileLayer } from '../../../../src/layer/raster-tile/raster-tile-layer';
 import { MockImage } from '../../fixtures';
 
@@ -76,6 +76,9 @@ describe('RasterTileLayer', () => {
       expect(createTexture).toHaveBeenCalledTimes(2);
       expect(parentTexture.destroyed).toBe(false);
       const childTexture = createTexture.mock.results[1].value;
+      const away = new WebMercatorViewport({ ...camera, longitude: -90, latitude: -40, zoom: 3 }, 128, 128);
+      layer.draw(pass, away);
+      expect(childTexture.destroyed).toBe(true);
       layer.destroy();
       expect(parentTexture.destroyed).toBe(true);
       expect(childTexture.destroyed).toBe(true);
@@ -117,6 +120,111 @@ describe('RasterTileLayer', () => {
       pass.end();
       layer.destroy();
       device.destroy();
+    }
+  });
+
+  it('warms offscreen flight tiles without aborting their custom loader requests', async () => {
+    const load = vi.fn(async (_tile: { z: number }, _signal: AbortSignal) => null);
+    const layer = new RasterTileLayer({ data: load });
+    const device = new NullDevice({});
+    const camera = { longitude: 100, latitude: 30, zoom: 0, bearing: 0, pitch: 0 };
+    const world = new WebMercatorViewport(camera, 128, 128);
+    const route = new WebMercatorViewport({ ...camera, zoom: 5 }, 128, 128);
+    const destination = new WebMercatorViewport({ ...camera, zoom: 9 }, 128, 128);
+    const pass = device.beginRenderPass({});
+    try {
+      layer.build({ device, viewport: world, invalidate: vi.fn() });
+      layer.preload([world, route, destination]);
+      layer.draw(pass, world);
+      layer.draw(pass, world);
+      expect(load.mock.calls.map(([tile]) => tile.z)).toEqual(expect.arrayContaining([0, 4, 9]));
+      expect(load.mock.calls.every(([, signal]) => !signal.aborted)).toBe(true);
+      expect(load).toHaveBeenCalledTimes(8);
+
+      await setImmediate();
+      const requests = load.mock.calls.length;
+      layer.draw(pass, world);
+      expect(load.mock.calls.length).toBeGreaterThan(requests);
+    } finally {
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
+  it('skips low zooms and resumes full-resolution requests after a prepared globe flight', async () => {
+    const load = vi.fn(async (_tile: { z: number }) => null);
+    const layer = new RasterTileLayer({ data: load, minTileZoom: 2 });
+    const camera = { longitude: 100, latitude: 30, zoom: 0, bearing: 0, pitch: 0 };
+    const world = new GlobeViewport(camera, 128, 128);
+    const routeCamera = { ...camera, zoom: 6 };
+    const flying = new GlobeViewport(routeCamera, 128, 128, 1, undefined, 0, true);
+    const settled = new GlobeViewport(routeCamera, 128, 128);
+    const destination = new WebMercatorViewport({ ...camera, zoom: 9 }, 128, 128);
+    const pass = {} as RenderPass;
+    try {
+      layer.build({ device: {} as Device, viewport: world, invalidate: vi.fn() });
+      layer.preload([world, flying, destination]);
+      layer.draw(pass, world);
+      await setImmediate();
+      const preparedZooms = load.mock.calls.map(([tile]) => tile.z);
+      expect(preparedZooms).toContain(9);
+      const corridorZoom = Math.min(...preparedZooms);
+      expect(corridorZoom).toBeGreaterThanOrEqual(2);
+      expect(corridorZoom).toBeLessThan(9);
+
+      layer.draw(pass, flying);
+      await setImmediate();
+      expect(load.mock.calls.map(([tile]) => tile.z)).not.toContain(corridorZoom + 1);
+
+      layer.draw(pass, settled);
+      expect(load.mock.calls.map(([tile]) => tile.z)).toContain(corridorZoom + 1);
+    } finally {
+      layer.destroy();
+    }
+  });
+
+  it('retries a failed destination tile after the backoff while keeping the current view', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const failure = new Error('Temporary tile error');
+    let failed = false;
+    const load = vi.fn(async ({ z }: { z: number }) => {
+      if (z === 6 && !failed) {
+        failed = true;
+        throw failure;
+      }
+      return null;
+    });
+    const layer = new RasterTileLayer({ data: load });
+    const camera = { longitude: 100, latitude: 30, zoom: 0, bearing: 0, pitch: 0 };
+    const world = new WebMercatorViewport(camera, 128, 128);
+    const destination = new WebMercatorViewport({ ...camera, zoom: 6 }, 128, 128);
+    const invalidate = vi.fn();
+    const pass = {} as RenderPass;
+    try {
+      layer.build({ device: {} as Device, viewport: world, invalidate });
+      layer.preload([destination]);
+      layer.draw(pass, world);
+      await setImmediate();
+      expect(warn).toHaveBeenCalledWith('[l7] Raster tile load failed:', expect.stringMatching(/^6\//), failure);
+      const [tile] = load.mock.calls.find(([tile]) => tile.z === 6)!;
+      const attempts = () => load.mock.calls.filter(([requested]) =>
+        JSON.stringify(requested) === JSON.stringify(tile)).length;
+      layer.draw(pass, world);
+      expect(attempts()).toBe(1);
+      layer.draw(pass, destination);
+      expect(attempts()).toBe(1);
+
+      invalidate.mockClear();
+      vi.advanceTimersByTime(5000);
+      expect(invalidate).toHaveBeenCalledOnce();
+      layer.draw(pass, world);
+      expect(attempts()).toBe(2);
+    } finally {
+      layer.destroy();
+      warn.mockRestore();
+      vi.useRealTimers();
     }
   });
 

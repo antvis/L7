@@ -1,6 +1,6 @@
 import type { Model } from '@luma.gl/engine';
 import type { Device, RenderPass, Texture } from '@luma.gl/core';
-import type { RenderViewport, Viewport } from '../../engine';
+import { GlobeViewport, type RenderViewport, type Viewport } from '../../engine';
 import { TileSource, type TileLoader } from '../../source';
 import { assert } from '../../utils/assert';
 import type { BaseLayerOptions, Layer, LayerContext } from '../layer';
@@ -22,6 +22,7 @@ import {
   type Tile,
 } from '../utils';
 import { ResourceTracker } from '../utils/resource-tracker';
+import { tileLat } from '../utils/tile';
 
 interface TileModel {
   model: Model;
@@ -58,7 +59,10 @@ export class RasterTileLayer implements Layer {
   private readonly minZoom: number;
   private readonly maxZoom: number;
   private readonly opacity: number;
+  private readonly cacheSize: number;
   private readonly source: TileSource<RasterTileImage | null>;
+  private preloadIds: string[] = [];
+  private preparedFlight?: 'waiting' | 'playing';
   /** Next retry timestamp for failed tiles (backoff for rate-limited sources returning 429) */
   private readonly retryAt = new Map<string, number>();
   private readonly retryTimers = new Map<string, ReturnType<typeof setTimeout>>();
@@ -85,8 +89,9 @@ export class RasterTileLayer implements Layer {
     this.maxZoom = options.maxTileZoom ?? 20;
     assert(!(this.maxZoom < this.minZoom), 'maxTileZoom must not be less than minTileZoom');
     this.opacity = resolveOpacity(options);
+    this.cacheSize = options.maxCacheSize ?? 128;
     this.source = new TileSource({
-      maxCacheSize: options.maxCacheSize ?? 128,
+      maxCacheSize: this.cacheSize,
       cancelInvisibleRequests: typeof this.tileData === 'function',
       load: (id, signal) => this.loadTile(id, signal),
       invalidate: () => this.invalidate(),
@@ -97,6 +102,45 @@ export class RasterTileLayer implements Layer {
   build({ device, invalidate }: LayerContext): void {
     this.device = device;
     this.invalidate = invalidate;
+  }
+
+  /** Warm destination tiles at full resolution and the flight corridor one level lower. */
+  preload(viewports: readonly RenderViewport[]): void {
+    this.preparedFlight = viewports.some((view) => view instanceof GlobeViewport && view.isFlying) ? 'waiting' : undefined;
+    const destination = new Set<string>();
+    const corridor = new Map<number, Set<string>>();
+    viewports.forEach((view, index) => {
+      if (Math.max(0, view.zoom) < this.minZoom) return;
+      const isDestination = index === viewports.length - 1;
+      const tiles = visibleRasterTiles(view, this.maxZoom).map((tile) => {
+        const [x, y] = view.project([(tile.x + 0.5) * 360 / 2 ** tile.z - 180, tileLat(tile.y + 0.5, tile.z)]);
+        const distance = (x - view.width / 2) ** 2 + (y - view.height / 2) ** 2;
+        return { tile, distance };
+      }).sort((a, b) => a.distance - b.distance);
+      for (const { tile } of tiles) {
+        if (isDestination) {
+          destination.add(tileId(sourceTile(tile)));
+        } else {
+          const z = Math.max(Math.min(Math.floor(this.minZoom), tile.z), tile.z - 1);
+          const ids = corridor.get(z) ?? new Set<string>();
+          ids.add(tileId(sourceTile(ancestorTile(tile, z))));
+          corridor.set(z, ids);
+        }
+      }
+    });
+    // Spread the first requests across the corridor and the landing view.
+    const route = [...corridor.values()].map((ids) => [...ids]);
+    const landing = [...destination];
+    const ids = new Set<string>();
+    const groups = [landing, ...route];
+    const limit = Math.max(...groups.map((group) => group.length));
+    for (let index = 0; index < limit; index++) {
+      for (const group of groups) {
+        if (group[index]) ids.add(group[index]);
+      }
+    }
+    this.preloadIds = [...ids].filter((id) => !this.source.has(id)).slice(0, Math.floor(this.cacheSize / 2));
+    this.invalidate();
   }
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
@@ -122,11 +166,22 @@ export class RasterTileLayer implements Layer {
         visible.add(preview);
       }
     }
-    this.source.setVisible(visible);
-    for (const tile of sources) requested.add(tileId(tile));
+    this.preloadIds = this.preloadIds.filter((id) => !this.source.has(id));
+    this.source.setVisible(new Set([...visible, ...this.preloadIds]));
+    // During a prepared globe flight the corridor tiles cover transient views. Loading every
+    // visible tile at full resolution would compete with the prepared route on each frame.
+    if (this.preparedFlight && vp instanceof GlobeViewport && vp.isFlying) {
+      this.preparedFlight = 'playing';
+    } else {
+      if (this.preparedFlight === 'playing') this.preparedFlight = undefined;
+      for (const tile of sources) requested.add(tileId(tile));
+    }
     const now = Date.now();
     for (const id of requested) {
       if (now >= (this.retryAt.get(id) ?? 0)) this.source.ensure(id);
+    }
+    for (const id of this.preloadIds) {
+      if (now >= (this.retryAt.get(id) ?? 0)) this.source.ensure(id, 8);
     }
     const key = `${globe}:` + placements.map(({ tile, source }) => `${tileId(tile)}:${tileId(source)}`).join('|');
     if (key !== this.lastKey) {
@@ -152,6 +207,8 @@ export class RasterTileLayer implements Layer {
     for (const texture of this.textures.values()) texture.destroy();
     this.textures.clear();
     this.retryAt.clear();
+    this.preloadIds = [];
+    this.preparedFlight = undefined;
     this.lastKey = '';
     this.device = null;
     this.invalidate = () => {};
