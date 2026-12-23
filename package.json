@@ -1,6 +1,6 @@
 {
   "name": "@antv/l7",
-  "version": "3.0.0-rc.1",
+  "version": "3.0.0",
   "description": "A Large-scale WebGL/WebGPU-powered Geospatial Data Visualization Engine.",
   "type": "module",
   "sideEffects": [
@@ -21,10 +21,15 @@
     "url": "https://github.com/antvis/L7/issues"
   },
   "keywords": [
+    "antv",
+    "l7",
     "geospatial",
     "visualization",
     "map",
-    "webgl"
+    "webgl",
+    "webgpu",
+    "gis",
+    "agent"
   ],
   "publishConfig": {
     "access": "public"

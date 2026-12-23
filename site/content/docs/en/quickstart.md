@@ -70,7 +70,7 @@ await map.addLayer({
 Without an npm toolchain (e.g. demos or classrooms), load the UMD build with a `<script>` tag and replace `import { Map } from '@antv/l7'` above with `const { Map } = L7`:
 
 ```html
-<script src="https://unpkg.com/@antv/l7@3.0.0-rc.1/dist/l7.min.js"></script>
+<script src="https://unpkg.com/@antv/l7@latest/dist/l7.min.js"></script>
 ```
 
-jsdelivr works too: `https://cdn.jsdelivr.net/npm/@antv/l7@3.0.0-rc.1/dist/l7.min.js`. Use the latest 3.x version from npm. File parsers such as `model` need their corresponding `l7-loaders-*.min.js`.
+jsDelivr works too: `https://cdn.jsdelivr.net/npm/@antv/l7@latest/dist/l7.min.js`. Both URLs follow the npm `latest` tag. File parsers such as `model` need their corresponding `l7-loaders-*.min.js`.

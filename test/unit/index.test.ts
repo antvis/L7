@@ -1,10 +1,12 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect, expectTypeOf } from 'vitest';
 import * as api from '../../src/index';
 import type { CogPixel, ControlConfig, DrawConfig, Map, MarkerConfig, PopupConfig, ScaleConfig } from '../../src/index';
 
 describe('index', () => {
   it('exposes the package version', () => {
-    expect(api.version).toBe('3.0.0-rc.1');
+    const { version } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+    expect(api.version).toBe(version);
   });
 
   it('infers component types from the map API', () => {
