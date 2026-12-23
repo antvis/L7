@@ -1,5 +1,5 @@
 import type { AnalysisOptions } from '../types';
-import { matches, readPair, result } from '../utils';
+import { createMatcher, readPair, result } from '../utils';
 
 /**
  * Keep every source feature and attach properties from its first target match.
@@ -13,9 +13,9 @@ import { matches, readPair, result } from '../utils';
  */
 export async function spatialJoin(options: AnalysisOptions<'spatial-join'>) {
   const [source, target] = await readPair(options.source, options.target);
-  const predicate = options.predicate ?? 'intersects';
+  const matches = await createMatcher(source, target, options.predicate ?? 'intersects');
   const features = source.map((feature) => {
-    const index = target.findIndex((other) => matches(feature, other, predicate));
+    const index = target.findIndex((other) => matches(feature, other));
 
     return {
       ...feature,
