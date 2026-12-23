@@ -3,12 +3,94 @@ import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 import { describe, expect, test } from 'vitest';
 import type { Geometry, LayerSpec } from '../../src';
-import { GlobeViewport, WebMercatorViewport } from '../../src/engine';
+import { CartesianViewport, GlobeViewport, WebMercatorViewport } from '../../src/engine';
 import type { VisualCaseName } from './fixture/cases';
 import { isMagenta, setupBrowserTests } from './utils';
 
 describe.sequential('rendered pixels', () => {
   const runtime = setupBrowserTests();
+
+  test('rebuilds cluster strokes when points expand and includes the stroke in picking', async () => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(page, { type: 'none', center: [0, 0], zoom: 0 });
+      await map.evaluate(async (map) => {
+        await map.addLayer({
+          id: 'clusters', type: 'cluster', maxClusterZoom: 1, pickable: true, radius: 10, fill: '#0000ff',
+          stroke: ({ properties }) => properties.isCluster ? '#ff0000' : '#00ff00',
+          strokeWidth: { field: 'pointCount', scale: { type: 'threshold', domain: [2], range: [4, 10] }, fallback: 2 },
+          data: {
+            type: 'FeatureCollection',
+            features: [-0.1, 0.1].map((longitude) => ({
+              geometry: { type: 'Point' as const, coordinates: [longitude, 0] as [number, number] },
+            })),
+          },
+        });
+      });
+      const capture = async () => PNG.sync.read(await page.locator('canvas').screenshot());
+      const colorAt = (image: PNG, x: number, y: number) => {
+        const offset = (y * image.width + x) * 4;
+        return [...image.data.subarray(offset, offset + 3)];
+      };
+      const clustered = await capture();
+      expect(colorAt(clustered, 200, 150)).toEqual([0, 0, 255]);
+      expect(colorAt(clustered, 213, 150)).toEqual([255, 0, 0]);
+      expect(await map.evaluate((map) => map.pick([213, 150])?.properties?.pointCount)).toBe(2);
+
+      await map.evaluate(async (map) => {
+        map.setZoom(2);
+        await map.exportImage();
+      });
+      const expanded = await capture();
+      expect(colorAt(expanded, 210, 150)).toEqual([0, 255, 0]);
+      expect(await map.evaluate((map) => map.pick([210, 150])?.properties?.isCluster)).toBe(false);
+    } finally {
+      await page.close();
+    }
+  }, 30_000);
+
+  test.each([1, 2])('draws depth-tested column edges in CSS pixels at DPR %i', async (dpr) => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: dpr });
+    try {
+      const map = await runtime.openMap(page, { type: 'cartesian', center: [0, 0], zoom: 0, pitch: 45 });
+      await map.evaluate(async (map) => {
+        for (const shape of ['square', 'cylinder'] as const) {
+          await map.addLayer({
+            id: shape, type: 'column', shape, radius: 30, elevation: 48, elevationScale: 1.5,
+            fill: '#0000ff', stroke: { field: 'edge' }, strokeWidth: { field: 'width' },
+            data: {
+              type: 'FeatureCollection',
+              features: [{
+                geometry: { type: 'Point', coordinates: [shape === 'square' ? -70 : 70, 0] },
+                properties: { edge: '#ff0000', width: 6 },
+              }],
+            },
+          });
+        }
+      });
+      const image = PNG.sync.read(await page.locator('canvas').screenshot());
+      const viewport = new CartesianViewport(
+        { longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 45 }, image.width, image.height, dpr,
+      );
+      const colorAt = ([x, y]: number[], dx = 0) => {
+        const offset = (Math.floor(y) * image.width + Math.floor(x + dx * dpr)) * 4;
+        return [...image.data.subarray(offset, offset + 3)];
+      };
+      const vertical = viewport.project([-40, -30], 36);
+      expect(colorAt(vertical)).toEqual([255, 0, 0]);
+      const [nearRed, nearGreen] = colorAt(vertical, 2);
+      const [farRed, farGreen] = colorAt(vertical, 4);
+      expect(nearRed - nearGreen).toBeGreaterThan(220);
+      expect(farRed - farGreen).toBeLessThan(30);
+      expect(colorAt(viewport.project([-70, 0], 72))).toEqual([0, 0, 255]);
+      expect(colorAt(viewport.project([70, 30], 72))).toEqual([255, 0, 0]);
+      expect(colorAt(viewport.project([70, 0], 72))).toEqual([0, 0, 255]);
+      // The far base rim falls behind the column's front wall at this pitch.
+      expect(colorAt(viewport.project([-70, 30], 0))[0]).toBe(0);
+    } finally {
+      await page.close();
+    }
+  }, 30_000);
 
   test('draws a global COG on both sides of the antimeridian', async () => {
     const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });

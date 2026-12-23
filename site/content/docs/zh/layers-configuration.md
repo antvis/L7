@@ -527,6 +527,8 @@ await map.addLayer({
 | `minPoints` | `number` | `2` | 构成一个簇的最少点数。 |
 | `maxClusterZoom` | `number` | `16` | 聚类的最高级别。继续放大时沿用该级别的聚类结果。 |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 填充颜色，可读取 `isCluster` 和 `pointCount`。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | 聚合簇和未聚合点的描边颜色，读取与 `fill` 相同的属性。 |
+| `strokeWidth` | `AccessorValue<number>` | `0` | 描边宽度，单位为 CSS 像素。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -778,6 +780,8 @@ await map.addLayer({
 | `transitions.elevationScale` | `{ duration: number; from?: number }` | - | 可选 `{ duration: number, from?: number }`。设置 `from` 时，首次绘制从该倍率过渡到 `elevationScale`。通过 `map.updateLayer` 修改倍率时，从当前画面中的倍率继续过渡。周期以毫秒计。 |
 | `radius` | `AccessorValue<number>` | `50` | 方形底面从中心到边的距离，或圆形底面的半径，单位为米。 |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 填充色。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | 可见边线的颜色。方柱绘制顶部、底部和竖边，圆柱绘制顶部和底部的圆周。 |
+| `strokeWidth` | `AccessorValue<number>` | `0` | 边线宽度，单位为 CSS 像素。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |

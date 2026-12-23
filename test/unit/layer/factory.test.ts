@@ -1,5 +1,7 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
-import type { GridLayerSpec, HexagonLayerSpec, PolygonLayerSpec } from '../../../src';
+import type {
+  ClusterLayerSpec, ColumnLayerSpec, GridLayerSpec, HexagonLayerSpec, PolygonLayerSpec,
+} from '../../../src';
 import { createLayer, LAYER_TYPES, type LayerConfig } from '../../../src/layer/factory';
 import { ArcLayer } from '../../../src/layer/arc';
 import { WindLayer } from '../../../src/layer/wind';
@@ -54,9 +56,11 @@ const lines = {
 };
 
 describe('canonical LayerConfig factory', () => {
-  it('matches polygon outline types in serializable grid and hexagon specs', () => {
+  it('matches polygon outline types in serializable cluster, column, grid and hexagon specs', () => {
     type OutlineOptions = 'stroke' | 'strokeWidth';
     type PolygonOutline = Pick<PolygonLayerSpec, OutlineOptions>;
+    expectTypeOf<Pick<ClusterLayerSpec, OutlineOptions>>().toEqualTypeOf<PolygonOutline>();
+    expectTypeOf<Pick<ColumnLayerSpec, OutlineOptions>>().toEqualTypeOf<PolygonOutline>();
     expectTypeOf<Pick<GridLayerSpec, OutlineOptions>>().toEqualTypeOf<PolygonOutline>();
     expectTypeOf<Pick<HexagonLayerSpec, OutlineOptions>>().toEqualTypeOf<PolygonOutline>();
   });

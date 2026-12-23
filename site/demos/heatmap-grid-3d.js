@@ -82,5 +82,7 @@ await map.addLayer({
     scale: { type: 'linear', range: ['#2b5f8e', '#3fae9c', '#e9d06a', '#f2836b'] },
   },
   opacity: 0.92,
+  stroke: '#c5ded396',
+  strokeWidth: 0.9,
   pickable: true,
 });

@@ -42,6 +42,10 @@ export interface ClusterOptions extends PickableLayerOptions {
   radius?: AccessorValue<number>;
   /** Hex color or RGBA 0-1 tuple, defaults to #1890ff; mapped per feature as above */
   fill?: AccessorValue<ColorValue>;
+  /** Outline color, defaults to black; uses the same properties as fill. */
+  stroke?: AccessorValue<ColorValue>;
+  /** Outline width in CSS pixels, defaults to 0. */
+  strokeWidth?: AccessorValue<number>;
 }
 
 /**
@@ -60,6 +64,8 @@ export class ClusterLayer implements Layer {
   private readonly radiusOption: AccessorValue<number>;
   private readonly colorOption: AccessorValue<ColorValue>;
   private readonly opacity: number;
+  private readonly strokeOption?: { color: AccessorValue<ColorValue>; width: AccessorValue<number> };
+  private stroke?: { colors: Float32Array; widths: Float32Array };
   private features: Feature[] = [];
   private positions: Float32Array = new Float32Array(0);
   private sizes: Float32Array = new Float32Array(0);
@@ -80,6 +86,9 @@ export class ClusterLayer implements Layer {
     this.radiusOption = options.radius ?? 5;
     this.colorOption = options.fill ?? '#1890ff';
     this.opacity = resolveOpacity(options);
+    if (options.strokeWidth !== undefined && options.strokeWidth !== 0) {
+      this.strokeOption = { color: options.stroke ?? '#000000', width: options.strokeWidth };
+    }
 
     // DataTable → GeoJSON features fed to supercluster
     const positions = extractPositions(data);
@@ -121,7 +130,9 @@ export class ClusterLayer implements Layer {
   }
 
   pick(pixel: [number, number], viewport: Viewport): number | null {
-    return pickPoint(this.positions, pixel, viewport, this.sizes);
+    return pickPoint(
+      this.positions, pixel, viewport, this.sizes, 'circle', undefined, 'nearest', undefined, 1, this.stroke?.widths,
+    );
   }
 
   getFeatureProperties(index: number): Record<string, unknown> | null {
@@ -163,17 +174,19 @@ export class ClusterLayer implements Layer {
       this.positions[i * 2] = lng;
       this.positions[i * 2 + 1] = lat;
     }
-    const radii = resolveFloatsFrom((i) => this.features[i].properties, n, this.radiusOption);
+    const properties = (index: number) => this.features[index].properties;
+    const radii = resolveFloatsFrom(properties, n, this.radiusOption);
     for (let index = 0; index < radii.length; index++) {
       radii[index] = radii[index] * 2;
     }
     this.sizes = radii;
-    this.colors = resolveColorsFrom(
-      (i) => this.features[i].properties,
-      n,
-      this.colorOption,
-      this.opacity,
-    );
+    this.colors = resolveColorsFrom(properties, n, this.colorOption, this.opacity);
+    if (this.strokeOption) {
+      this.stroke = {
+        widths: resolveFloatsFrom(properties, n, this.strokeOption.width),
+        colors: resolveColorsFrom(properties, n, this.strokeOption.color, this.opacity),
+      };
+    }
     // Integer zoom change → GPU buffer rebuild
     this.modelResources.destroy();
     this.model = null;
@@ -182,21 +195,31 @@ export class ClusterLayer implements Layer {
 
   private createModel(device: Device): Model | null {
     if (this.positions.length === 0) return null;
+    const { stroke } = this;
     return this.modelResources.add(new Model(device, {
       id: this.id,
       vs: SPRITE_VERTEX,
       fs: SPRITE_FRAGMENT,
+      defines: stroke ? { POINT_STROKE: true } : undefined,
       topology: 'point-list',
       bufferLayout: [
         { name: 'a_pos', stepMode: 'vertex', format: 'float32x2' },
         { name: 'a_size', stepMode: 'vertex', format: 'float32' },
         { name: 'a_color', stepMode: 'vertex', format: 'float32x4' },
+        ...(stroke ? [
+          { name: 'a_stroke_width', format: 'float32' },
+          { name: 'a_stroke_color', format: 'float32x4' },
+        ] as const : []),
       ],
       vertexCount: this.positions.length / 2,
       attributes: {
         a_pos: this.modelResources.add(device.createBuffer({ data: this.positions })),
         a_size: this.modelResources.add(device.createBuffer({ data: this.sizes })),
         a_color: this.modelResources.add(device.createBuffer({ data: this.colors })),
+        ...(stroke && {
+          a_stroke_width: this.modelResources.add(device.createBuffer({ data: stroke.widths })),
+          a_stroke_color: this.modelResources.add(device.createBuffer({ data: stroke.colors })),
+        }),
       },
       parameters: OVER_BLEND,
     }));

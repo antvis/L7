@@ -32,6 +32,8 @@ export function createCase(): VisualCase {
           field: 'group',
           scale: { type: 'ordinal', domain: [0, 1, 2], range: ['#d8844e', '#29998e', '#6161a5'] },
         },
+        stroke: '#eeeeff',
+        strokeWidth: 1.5,
       } satisfies FullLayerConfig<'column', 'elevationScale' | 'transitions'>,
     ],
   };

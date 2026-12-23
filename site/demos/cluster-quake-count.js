@@ -23,6 +23,8 @@ await map.addLayer({
   clusterRadius: 34,
   radius: ({ properties }) => (properties.isCluster ? 6 + Math.sqrt(properties.pointCount) : 3),
   fill: ({ properties }) => (properties.isCluster ? '#85e6bd' : '#ffcf7d'),
+  stroke: '#203440',
+  strokeWidth: ({ properties }) => (properties.isCluster ? 1.7 : 1),
 
   onClick: ({ x, y, properties }) => {
     const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);

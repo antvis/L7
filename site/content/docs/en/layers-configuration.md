@@ -527,6 +527,8 @@ await map.addLayer({
 | `minPoints` | `number` | `2` | Minimum points per cluster. |
 | `maxClusterZoom` | `number` | `16` | Highest zoom for clustering. Zooming in further reuses the result from that level. |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Fill color. Can read `isCluster` or `pointCount`. |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | Outline color for clusters and unclustered points. Uses the same properties as `fill`. |
+| `strokeWidth` | `AccessorValue<number>` | `0` | Outline width in CSS pixels. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -778,6 +780,8 @@ await map.addLayer({
 | `transitions.elevationScale` | `{ duration: number; from?: number }` | - | Optional `{ duration: number, from?: number }`. Set `from` to animate from that multiplier on first draw. Updates via `map.updateLayer` transition from the last drawn multiplier. Duration is in milliseconds. |
 | `radius` | `AccessorValue<number>` | `50` | Distance from the center of a square base to an edge, or radius of a circular base, in meters. |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Fill color. |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | Color of the visible edges. Square columns draw rim and corner edges; cylinders draw the top and base rims. |
+| `strokeWidth` | `AccessorValue<number>` | `0` | Edge width in CSS pixels. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |

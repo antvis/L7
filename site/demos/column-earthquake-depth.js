@@ -29,4 +29,6 @@ await map.addLayer({
   elevation: ({ properties }) => Math.max(0, properties.depth) * 1400,
   radius: 1800,
   fill: { field: 'magnitude', scale: { type: 'linear', range: ['#5e87d7', '#ef8a80'] } },
+  stroke: '#e8ecf7ad',
+  strokeWidth: 1,
 });
