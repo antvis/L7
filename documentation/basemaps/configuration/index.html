@@ -300,7 +300,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Set <code>true</code> to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan.</td>
 </tr>
 </tbody></table>
-</div><h3 id="place-and-frame-a-floor-plan"><a class="docs-heading-link" href="#place-and-frame-a-floor-plan">Place and frame a floor plan</a></h3><p>Use local <code>[x, y]</code> coordinates in <a href="/documentation/data/geojson/">GeoJSON</a>. Place a floor plan in a <a href="/documentation/layers/configuration/#bitmap">bitmap layer</a> with <code>bounds: [minX, minY, maxX, maxY]</code>, then use <a href="/documentation/map/#fitbounds"><code>map.fitBounds</code></a> to frame the same extent. Image size and world bounds are independent. Map top-left-origin image annotations <code>[u, v]</code> to <code>[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]</code>.</p>
+</div><p>After the map is ready, use <a href="/documentation/map/#resetcameraclippingrange"><code>map.resetCameraClippingRange(bounds)</code></a> to fit the depth range to a small 3D scene.</p>
+<h3 id="place-and-frame-a-floor-plan"><a class="docs-heading-link" href="#place-and-frame-a-floor-plan">Place and frame a floor plan</a></h3><p>Use local <code>[x, y]</code> coordinates in <a href="/documentation/data/geojson/">GeoJSON</a>. Place a floor plan in a <a href="/documentation/layers/configuration/#bitmap">bitmap layer</a> with <code>bounds: [minX, minY, maxX, maxY]</code>, then use <a href="/documentation/map/#fitbounds"><code>map.fitBounds</code></a> to frame the same extent. Image size and world bounds are independent. Map top-left-origin image annotations <code>[u, v]</code> to <code>[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]</code>.</p>
 <p>You can reuse the original XY coordinates when migrating L7 2.x SIMPLE data. Geographic XYZ, MVT and DEM tiles require a geographic view. See the <a href="/examples/floor-plan/">floor plan example</a>.</p>
 <h2 id="globe-view"><a class="docs-heading-link" href="#globe-view">Globe view</a></h2><p>Project longitude and latitude onto a sphere. Use this view for intercontinental routes, global point distributions, or terrain seen from orbit, especially when the data crosses the antimeridian.</p>
 <p><strong>Minimal example</strong></p>
@@ -955,6 +956,8 @@ Pass these options in the `map` field of `new Map({ container, map: { ... } })`.
 | `touchZoomRotate` | `boolean` | `true` | Pinch or twist with two fingers to zoom or rotate. |
 | `touchPitch` | `boolean` | `true` | Drag both fingers vertically together to tilt. |
 | `cooperativeGestures` | `boolean` | `false` | Set `true` to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan. |
+
+After the map is ready, use [`map.resetCameraClippingRange(bounds)`](/documentation/map/#resetcameraclippingrange) to fit the depth range to a small 3D scene.
 
 ### Place and frame a floor plan
 

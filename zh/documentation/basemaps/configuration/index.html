@@ -300,7 +300,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>设为 <code>true</code> 后，普通滚轮和单指手势用于滚动页面；Ctrl/Cmd 加滚轮缩放地图，双指拖动平移地图。</td>
 </tr>
 </tbody></table>
-</div><h3 id="放置与取景"><a class="docs-heading-link" href="#放置与取景">放置与取景</a></h3><p><a href="/zh/documentation/data/geojson/">GeoJSON</a> 使用局部 <code>[x, y]</code>。放置室内图图片时，把世界范围 <code>bounds: [minX, minY, maxX, maxY]</code> 传给 <a href="/zh/documentation/layers/configuration/#bitmap">位图图层</a>，再用 <a href="/zh/documentation/map/#fitbounds"><code>map.fitBounds</code></a> 将视角对准同一范围。图片像素尺寸不必等于世界范围；左上原点的图片标注 <code>[u, v]</code> 可按 <code>[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]</code> 转成局部坐标。</p>
+</div><p>地图就绪后，可以调用 <a href="/zh/documentation/map/#resetcameraclippingrange"><code>map.resetCameraClippingRange(bounds)</code></a>，让深度裁剪范围贴合小型三维场景。</p>
+<h3 id="放置与取景"><a class="docs-heading-link" href="#放置与取景">放置与取景</a></h3><p><a href="/zh/documentation/data/geojson/">GeoJSON</a> 使用局部 <code>[x, y]</code>。放置室内图图片时，把世界范围 <code>bounds: [minX, minY, maxX, maxY]</code> 传给 <a href="/zh/documentation/layers/configuration/#bitmap">位图图层</a>，再用 <a href="/zh/documentation/map/#fitbounds"><code>map.fitBounds</code></a> 将视角对准同一范围。图片像素尺寸不必等于世界范围；左上原点的图片标注 <code>[u, v]</code> 可按 <code>[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]</code> 转成局部坐标。</p>
 <p>迁移 L7 2.x 的 SIMPLE 数据时可直接沿用原始 XY 坐标。常规地理 XYZ、MVT、DEM 瓦片需要地理视图。参见<a href="/zh/examples/floor-plan/">室内图示例</a>。</p>
 <h2 id="地球视图"><a class="docs-heading-link" href="#地球视图">地球视图</a></h2><p>将经纬度投影到球面。适合展示跨洲航线、全球点位分布，或从地球尺度观察地形，尤其是数据横跨日期变更线时。</p>
 <p><strong>最简案例</strong></p>
@@ -955,6 +956,8 @@ map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
 | `touchZoomRotate` | `boolean` | `true` | 双指捏合缩放、双指旋转。 |
 | `touchPitch` | `boolean` | `true` | 双指同时上下滑动以倾斜。 |
 | `cooperativeGestures` | `boolean` | `false` | 设为 `true` 后，普通滚轮和单指手势用于滚动页面；Ctrl/Cmd 加滚轮缩放地图，双指拖动平移地图。 |
+
+地图就绪后，可以调用 [`map.resetCameraClippingRange(bounds)`](/documentation/map/#resetcameraclippingrange)，让深度裁剪范围贴合小型三维场景。
 
 ### 放置与取景
 
