@@ -335,6 +335,8 @@ map.setProjection('globe');
 
 在 L7 内置经纬度视图中按帧更新相机。`CameraFlightOptions` 接受任意 `CameraState` 字段以及可选的 `projection`、`duration`。指定 `projection` 可在球面与墨卡托之间平滑过渡，`zoom` 使用目标投影的级别。飞行结束返回 `true`，被新飞行、直接设置相机、手势或销毁打断时返回 `false`。`duration` 默认 1800 毫秒，设为 0 可立即到达。
 
+设置 `preloadOnly: true` 会提前请求可见 L7 栅格瓦片图层的沿途和落点影像，当前相机继续保持原有状态。搭配 `duration: 0` 时只预加载落点。返回 `true` 表示已安排请求，瓦片随后异步加载。
+
 ```typescript
 await map.ready;
 await map.flyTo({ projection: 'mercator', longitude: 6.8694, latitude: 45.9237, zoom: 12 });

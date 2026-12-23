@@ -335,6 +335,8 @@ map.setProjection('globe');
 
 Animates the camera in L7’s built-in geographic views. `CameraFlightOptions` accepts any `CameraState` field plus optional `projection` and `duration`. Set `projection` to transition between Globe and Mercator; `zoom` uses the destination projection’s scale. The promise resolves to `true` on arrival or `false` if a new flight, camera update, gesture, or disposal interrupts it. The default duration is 1800 ms. Use 0 to move immediately.
 
+Set `preloadOnly: true` to queue imagery for visible L7 raster tile layers along the route and at the destination while leaving the camera unchanged. Combine it with `duration: 0` to queue destination tiles only. The promise resolves to `true` once the requests are scheduled. Tile loading continues asynchronously.
+
 ```typescript
 await map.ready;
 await map.flyTo({ projection: 'mercator', longitude: 6.8694, latitude: 45.9237, zoom: 12 });

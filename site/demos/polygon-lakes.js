@@ -34,6 +34,8 @@ await map.addLayer({
   data: lakes,
   fill: '#287b9e',
   opacity: 0.76,
+  stroke: '#175678',
+  strokeWidth: 1,
   onClick: ({ properties }) => {
     void map.updateComponent('lake-details', {
       coordinates: labels[properties.name], content: `Lake ${properties.name}`, visible: true,
