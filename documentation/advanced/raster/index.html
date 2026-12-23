@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <link rel="alternate" type="text/markdown" href="https://l7.antv.vision/documentation/advanced/raster/index.md">
+  <title>Raster and imagery · L7 3.0 Docs</title>
+  <meta name="description" content="L7 loads satellite imagery, DEM elevation and raster tiles directly on the map, with band math and pixel queries. This page helps you pick the right layer for your data; full options live in Layer configuration.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/documentation/advanced/raster/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/advanced/raster/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/advanced/raster/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/advanced/raster/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Raster and imagery · L7 3.0 Docs">
+  <meta property="og:description" content="L7 loads satellite imagery, DEM elevation and raster tiles directly on the map, with band math and pixel queries. This page helps you pick the right layer for your data; full options live in Layer configuration.">
+  <meta property="og:url" content="https://l7.antv.vision/documentation/advanced/raster/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Raster and imagery · L7 3.0 Docs">
+  <meta name="twitter:description" content="L7 loads satellite imagery, DEM elevation and raster tiles directly on the map, with band math and pixel queries. This page helps you pick the right layer for your data; full options live in Layer configuration.">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="Nighttime Earth and flight routes rendered with AntV L7">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://l7.antv.vision/documentation/"},{"@type":"ListItem","position":3,"name":"Raster and imagery","item":"https://l7.antv.vision/documentation/advanced/raster/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CFH-YEn4.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-D3zh1zba.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/advanced/api/">API</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/documentation/advanced/raster/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/" aria-current="page">Documentation</a><a href="/documentation/advanced/api/">API</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> Browse documentation <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a><a href="/documentation/component/draw/">Draw</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/api/">API reference</a><a href="/documentation/advanced/raster/" aria-current="page">Raster and imagery</a><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> Docs</a>
+      <nav aria-label="Documentation chapters"><div class="docs-nav-group"><p>Getting started</p><a href="/documentation/">Introduction to L7</a><a href="/documentation/quickstart/">Quick start</a><a href="/documentation/skill/">Agent Skill</a><a href="/documentation/frameworks/">Using L7 with React and Vue</a></div><div class="docs-nav-group"><p>Map</p><a href="/documentation/map/">Map</a></div><div class="docs-nav-group"><p>Basemaps</p><a href="/documentation/basemaps/">Basemap overview</a><a href="/documentation/basemaps/configuration/">Basemap configuration</a></div><div class="docs-nav-group"><p>Data</p><a href="/documentation/data/">Data formats</a><a href="/documentation/data/geojson/">GeoJSON and tabular data</a><a href="/documentation/data/china-administrative-geojson/">China administrative boundary GeoJSON</a><a href="/documentation/data/china-city-coordinates/">China city coordinates (sample data)</a></div><div class="docs-nav-group"><p>Spatial analysis</p><a href="/documentation/analysis/">Spatial analysis</a><a href="/documentation/analysis/operators/">Spatial analysis operator API</a></div><div class="docs-nav-group"><p>Layers</p><a href="/documentation/layers/">Layer overview</a><a href="/documentation/layers/configuration/">Layer configuration</a><a href="/documentation/layers/style/">Data-driven styling</a></div><div class="docs-nav-group"><p>Components</p><a href="/documentation/components/">Component overview</a><a href="/documentation/components/configuration/">Component configuration</a><a href="/documentation/component/draw/">Draw</a></div><div class="docs-nav-group"><p>Advanced usage</p><a href="/documentation/advanced/api/">API reference</a><a href="/documentation/advanced/raster/" aria-current="page">Raster and imagery</a><a href="/documentation/advanced/picking/">Picking and layer interaction</a><a href="/documentation/advanced/layer-spec/">Serializable layer configurations</a><a href="/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>Migration and troubleshooting</p><a href="/documentation/migration/">Migrate from L7 2.x</a><a href="/documentation/faq/">Troubleshooting</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">Advanced usage</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy page</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/en/advanced-raster.md">Edit page <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>Raster and imagery</h1>
+      <p class="docs-description">L7 loads satellite imagery, DEM elevation and raster tiles directly on the map, with band math and pixel queries. This page helps you pick the right layer for your data; full options live in <a href="/documentation/layers/configuration/">Layer configuration</a>.</p>
+      <details class="docs-inline-toc">
+        <summary>On this page</summary>
+        <nav aria-label="On this page"><a href="#pick-a-layer-by-data">Pick a layer by data</a><a href="#single-file-imagery-cog">Single-file imagery: COG</a><a href="#band-math-and-pixel-queries">Band math and pixel queries</a><a href="#raster-tiles-streaming-large-areas">Raster tiles: streaming large areas</a><a href="#limits">Limits</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="pick-a-layer-by-data"><a class="docs-heading-link" href="#pick-a-layer-by-data">Pick a layer by data</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Layer</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>COG / GeoTIFF file</td>
+<td><code>cog</code></td>
+<td>Static imagery for small to mid areas, band math</td>
+</tr>
+<tr>
+<td>XYZ / WMTS raster tiles</td>
+<td><code>raster-tile</code></td>
+<td>Large-area imagery basemaps, streaming</td>
+</tr>
+<tr>
+<td>DEM elevation file</td>
+<td><code>terrain</code></td>
+<td>3D terrain from a single elevation grid</td>
+</tr>
+<tr>
+<td>Terrain tile service</td>
+<td><code>terrain-tile</code></td>
+<td>Large-area 3D terrain</td>
+</tr>
+</tbody></table>
+</div><h2 id="single-file-imagery-cog"><a class="docs-heading-link" href="#single-file-imagery-cog">Single-file imagery: COG</a></h2><p>Register the optional COG loader, then pass a URL:</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@antv/l7/loaders/cog'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'imagery'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cog'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-relief.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">fitBounds</span><span style="color:#24292E">([[</span><span style="color:#005CC5">6.68</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.58</span><span style="color:#24292E">], [</span><span style="color:#005CC5">7.04</span><span style="color:#24292E">, </span><span style="color:#005CC5">46.08</span><span style="color:#24292E">]], { padding: </span><span style="color:#005CC5">20</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="band-math-and-pixel-queries"><a class="docs-heading-link" href="#band-math-and-pixel-queries">Band math and pixel queries</a></h2><p><code>analysis</code> supports single-band selection plus two-band <code>add</code>, <code>subtract</code>, <code>multiply</code>, <code>divide</code> and <code>normalizedDifference</code>; <code>domain</code> controls the color mapping. <code>queryPixel</code> reads a pixel by map coordinates:</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> raster</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'ndvi'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cog'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/landsat-8-vegetation.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  analysis: { operation: </span><span style="color:#032F62">'normalizedDifference'</span><span style="color:#24292E">, bands: [</span><span style="color:#005CC5">2</span><span style="color:#24292E">, </span><span style="color:#005CC5">1</span><span style="color:#24292E">] },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(raster.</span><span style="color:#6F42C1">queryPixel</span><span style="color:#24292E">([</span><span style="color:#005CC5">130.565</span><span style="color:#24292E">, </span><span style="color:#005CC5">47.004</span><span style="color:#24292E">])?.value);</span></span></code></pre></div><h2 id="raster-tiles-streaming-large-areas"><a class="docs-heading-link" href="#raster-tiles-streaming-large-areas">Raster tiles: streaming large areas</a></h2><p>Point image services or your own tiles at an XYZ template. When a WMTS tile matrix matches the XYZ grid, map <code>TILEMATRIX={z}</code>, <code>TILECOL={x}</code> and <code>TILEROW={y}</code> in the template:</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'tiles'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'raster-tile'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'https://example.com/tiles/{z}/{x}/{y}.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="limits"><a class="docs-heading-link" href="#limits">Limits</a></h2><ul>
+<li><strong>Coordinates</strong>: data extent must match the basemap (Web Mercator or WGS84); L7 does not reproject.</li>
+<li><strong>Decode limit</strong>: COG decoding caps the long edge at 2048 pixels by default (<code>maxSize</code>); preprocess very large imagery into COG or tiles on the server.</li>
+<li><strong>Band math</strong>: non-RGBA data only; RGBA imagery renders directly.</li>
+</ul>
+<p>See also <a href="/examples/cog-file/">Read a WGS84 COG</a>, <a href="/examples/raster-ndvi/">Landsat vegetation index</a> and <a href="/examples/raster-tile-wmts/">WMTS raster tiles</a>.</p>
+</article>
+      <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/advanced/api/"><span>Previous</span><strong>API reference</strong></a><a href="/documentation/advanced/picking/" class="docs-next"><span>Next</span><strong>Picking and layer interaction</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># Raster and imagery
+
+L7 loads satellite imagery, DEM elevation and raster tiles directly on the map, with band math and pixel queries. This page helps you pick the right layer for your data; full options live in [Layer configuration](/documentation/layers/configuration/).
+
+## Pick a layer by data
+
+| Data | Layer | Typical use |
+| --- | --- | --- |
+| COG / GeoTIFF file | `cog` | Static imagery for small to mid areas, band math |
+| XYZ / WMTS raster tiles | `raster-tile` | Large-area imagery basemaps, streaming |
+| DEM elevation file | `terrain` | 3D terrain from a single elevation grid |
+| Terrain tile service | `terrain-tile` | Large-area 3D terrain |
+
+## Single-file imagery: COG
+
+Register the optional COG loader, then pass a URL:
+
+```typescript
+import &#39;@antv/l7/loaders/cog&#39;;
+
+await map.addLayer({
+  id: &#39;imagery&#39;,
+  type: &#39;cog&#39;,
+  data: &#39;/example-data/alps-relief.tif&#39;,
+});
+map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
+```
+
+## Band math and pixel queries
+
+`analysis` supports single-band selection plus two-band `add`, `subtract`, `multiply`, `divide` and `normalizedDifference`; `domain` controls the color mapping. `queryPixel` reads a pixel by map coordinates:
+
+```typescript
+const raster = await map.addLayer({
+  id: &#39;ndvi&#39;,
+  type: &#39;cog&#39;,
+  data: &#39;/example-data/landsat-8-vegetation.tif&#39;,
+  analysis: { operation: &#39;normalizedDifference&#39;, bands: [2, 1] },
+});
+console.log(raster.queryPixel([130.565, 47.004])?.value);
+```
+
+## Raster tiles: streaming large areas
+
+Point image services or your own tiles at an XYZ template. When a WMTS tile matrix matches the XYZ grid, map `TILEMATRIX={z}`, `TILECOL={x}` and `TILEROW={y}` in the template:
+
+```typescript
+await map.addLayer({
+  id: &#39;tiles&#39;,
+  type: &#39;raster-tile&#39;,
+  data: &#39;https://example.com/tiles/{z}/{x}/{y}.png&#39;,
+});
+```
+
+## Limits
+
+- **Coordinates**: data extent must match the basemap (Web Mercator or WGS84); L7 does not reproject.
+- **Decode limit**: COG decoding caps the long edge at 2048 pixels by default (`maxSize`); preprocess very large imagery into COG or tiles on the server.
+- **Band math**: non-RGBA data only; RGBA imagery renders directly.
+
+See also [Read a WGS84 COG](/examples/cog-file/), [Landsat vegetation index](/examples/raster-ndvi/) and [WMTS raster tiles](/examples/raster-tile-wmts/).</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="On this page">
+        <p><span aria-hidden="true">≡</span> On this page</p>
+        <a href="#pick-a-layer-by-data">Pick a layer by data</a><a href="#single-file-imagery-cog">Single-file imagery: COG</a><a href="#band-math-and-pixel-queries">Band math and pixel queries</a><a href="#raster-tiles-streaming-large-areas">Raster tiles: streaming large areas</a><a href="#limits">Limits</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN" class="docs-site inner-site">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <link rel="alternate" type="text/markdown" href="https://l7.antv.vision/zh/documentation/advanced/raster/index.md">
+  <title>栅格与影像 · L7 3.0 文档</title>
+  <meta name="description" content="L7 可以在地图上直接加载卫星影像、DEM 高程和栅格瓦片，支持波段运算与像元查询。本页讲清「什么数据选什么图层」，完整配置见图层配置。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/zh/documentation/advanced/raster/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/documentation/advanced/raster/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/documentation/advanced/raster/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/documentation/advanced/raster/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="栅格与影像 · L7 3.0 文档">
+  <meta property="og:description" content="L7 可以在地图上直接加载卫星影像、DEM 高程和栅格瓦片，支持波段运算与像元查询。本页讲清「什么数据选什么图层」，完整配置见图层配置。">
+  <meta property="og:url" content="https://l7.antv.vision/zh/documentation/advanced/raster/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta property="og:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="栅格与影像 · L7 3.0 文档">
+  <meta name="twitter:description" content="L7 可以在地图上直接加载卫星影像、DEM 高程和栅格瓦片，支持波段运算与像元查询。本页讲清「什么数据选什么图层」，完整配置见图层配置。">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-night-lights-flights.webp">
+  <meta name="twitter:image:alt" content="使用 AntV L7 渲染的夜光地球与航线">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://l7.antv.vision/zh/documentation/"},{"@type":"ListItem","position":3,"name":"栅格与影像","item":"https://l7.antv.vision/zh/documentation/advanced/raster/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
+  <script type="module" crossorigin src="/assets/docs-CFH-YEn4.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/docs-D3zh1zba.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#docs-content">跳转到主要内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/zh/" aria-label="L7 · 首页">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/advanced/api/">API</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/documentation/advanced/raster/" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="导航菜单"><span aria-hidden="true"></span></summary>
+            <nav aria-label="主导航"><a href="/zh/documentation/" aria-current="page">文档</a><a href="/zh/documentation/advanced/api/">API</a><a href="/zh/documentation/skill/">Skill</a><a href="/zh/examples/">示例</a><a href="/zh/blog/">博客</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <details class="docs-mobile-nav">
+    <summary><span aria-hidden="true">☰</span> 浏览文档 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a><a href="/zh/documentation/component/draw/">地图绘制</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/api/">API 手册</a><a href="/zh/documentation/advanced/raster/" aria-current="page">栅格与影像</a><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+  </details>
+  <div class="docs-layout">
+    <aside class="docs-sidebar">
+      <a class="docs-sidebar-label" href="/zh/documentation/"><span class="docs-book-icon" aria-hidden="true">▤</span> 文档</a>
+      <nav aria-label="文档章节"><div class="docs-nav-group"><p>开始使用</p><a href="/zh/documentation/">认识 L7</a><a href="/zh/documentation/quickstart/">快速开始</a><a href="/zh/documentation/skill/">Agent Skill</a><a href="/zh/documentation/frameworks/">在 React 和 Vue 中使用</a></div><div class="docs-nav-group"><p>Map</p><a href="/zh/documentation/map/">地图 Map</a></div><div class="docs-nav-group"><p>底图</p><a href="/zh/documentation/basemaps/">底图总览</a><a href="/zh/documentation/basemaps/configuration/">底图配置</a></div><div class="docs-nav-group"><p>数据</p><a href="/zh/documentation/data/">数据格式</a><a href="/zh/documentation/data/geojson/">GeoJSON 与表格数据</a><a href="/zh/documentation/data/china-administrative-geojson/">中国行政区划 GeoJSON</a><a href="/zh/documentation/data/china-city-coordinates/">中国城市经纬度（示例数据）</a></div><div class="docs-nav-group"><p>空间分析</p><a href="/zh/documentation/analysis/">空间分析</a><a href="/zh/documentation/analysis/operators/">空间分析算子 API</a></div><div class="docs-nav-group"><p>图层</p><a href="/zh/documentation/layers/">图层总览</a><a href="/zh/documentation/layers/configuration/">图层配置</a><a href="/zh/documentation/layers/style/">数据驱动样式</a></div><div class="docs-nav-group"><p>组件</p><a href="/zh/documentation/components/">组件总览</a><a href="/zh/documentation/components/configuration/">组件配置</a><a href="/zh/documentation/component/draw/">地图绘制</a></div><div class="docs-nav-group"><p>进阶使用</p><a href="/zh/documentation/advanced/api/">API 手册</a><a href="/zh/documentation/advanced/raster/" aria-current="page">栅格与影像</a><a href="/zh/documentation/advanced/picking/">拾取与图层交互</a><a href="/zh/documentation/advanced/layer-spec/">可序列化图层</a><a href="/zh/documentation/advanced/webmcp/">WebMCP</a></div><div class="docs-nav-group"><p>迁移与排障</p><a href="/zh/documentation/migration/">从 L7 2.x 迁移</a><a href="/zh/documentation/faq/">常见问题</a></div></nav>
+      <div class="docs-sidebar-footer" lang="en"><span class="docs-status-dot"></span> Bring Geospatial Data to Life</div>
+    </aside>
+    <main class="docs-main" id="docs-content">
+      <div class="docs-page-toolbar">
+        <div class="docs-eyebrow">进阶使用</div>
+        <div class="docs-page-actions">
+          <button class="docs-copy" type="button" data-copy="page" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制页面</span></button>
+          <a class="docs-edit-page" href="https://github.com/antvis/L7/edit/v3/site/content/docs/zh/advanced-raster.md">编辑此页 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <h1>栅格与影像</h1>
+      <p class="docs-description">L7 可以在地图上直接加载卫星影像、DEM 高程和栅格瓦片，支持波段运算与像元查询。本页讲清「什么数据选什么图层」，完整配置见<a href="/zh/documentation/layers/configuration/">图层配置</a>。</p>
+      <details class="docs-inline-toc">
+        <summary>本页内容</summary>
+        <nav aria-label="本页内容"><a href="#按数据选图层">按数据选图层</a><a href="#单文件影像-cog">单文件影像：COG</a><a href="#波段运算与像元查询">波段运算与像元查询</a><a href="#栅格瓦片-大范围流式加载">栅格瓦片：大范围流式加载</a><a href="#能力边界">能力边界</a></nav>
+      </details>
+      <article class="docs-prose"><h2 id="按数据选图层"><a class="docs-heading-link" href="#按数据选图层">按数据选图层</a></h2><div class="docs-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>图层</th>
+<th>典型场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>COG / GeoTIFF 单文件</td>
+<td><code>cog</code></td>
+<td>小到中等区域的静态影像、波段运算</td>
+</tr>
+<tr>
+<td>XYZ / WMTS 栅格瓦片</td>
+<td><code>raster-tile</code></td>
+<td>大范围影像底图、流式加载</td>
+</tr>
+<tr>
+<td>DEM 高程文件</td>
+<td><code>terrain</code></td>
+<td>单个高程网格生成三维地形</td>
+</tr>
+<tr>
+<td>地形瓦片服务</td>
+<td><code>terrain-tile</code></td>
+<td>大范围三维地形</td>
+</tr>
+</tbody></table>
+</div><h2 id="单文件影像-cog"><a class="docs-heading-link" href="#单文件影像-cog">单文件影像：COG</a></h2><p>注册可选 COG 加载器后直接传 URL：</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@antv/l7/loaders/cog'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'imagery'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cog'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-relief.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">fitBounds</span><span style="color:#24292E">([[</span><span style="color:#005CC5">6.68</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.58</span><span style="color:#24292E">], [</span><span style="color:#005CC5">7.04</span><span style="color:#24292E">, </span><span style="color:#005CC5">46.08</span><span style="color:#24292E">]], { padding: </span><span style="color:#005CC5">20</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="波段运算与像元查询"><a class="docs-heading-link" href="#波段运算与像元查询">波段运算与像元查询</a></h2><p><code>analysis</code> 支持单波段取值和 <code>add</code>、<code>subtract</code>、<code>multiply</code>、<code>divide</code>、<code>normalizedDifference</code> 双波段运算，<code>domain</code> 控制色彩映射；<code>queryPixel</code> 用地图坐标读取像元值：</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> raster</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'ndvi'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cog'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/landsat-8-vegetation.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  analysis: { operation: </span><span style="color:#032F62">'normalizedDifference'</span><span style="color:#24292E">, bands: [</span><span style="color:#005CC5">2</span><span style="color:#24292E">, </span><span style="color:#005CC5">1</span><span style="color:#24292E">] },</span></span>
+<span class="line"><span style="color:#24292E">});</span></span>
+<span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(raster.</span><span style="color:#6F42C1">queryPixel</span><span style="color:#24292E">([</span><span style="color:#005CC5">130.565</span><span style="color:#24292E">, </span><span style="color:#005CC5">47.004</span><span style="color:#24292E">])?.value);</span></span></code></pre></div><h2 id="栅格瓦片-大范围流式加载"><a class="docs-heading-link" href="#栅格瓦片-大范围流式加载">栅格瓦片：大范围流式加载</a></h2><p>影像服务或自建瓦片用 XYZ 模板接入；WMTS 瓦片矩阵与 XYZ 网格一致时，可在模板中映射 <code>TILEMATRIX={z}</code>、<code>TILECOL={x}</code>、<code>TILEROW={y}</code>：</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'tiles'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'raster-tile'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'https://example.com/tiles/{z}/{x}/{y}.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="能力边界"><a class="docs-heading-link" href="#能力边界">能力边界</a></h2><ul>
+<li><strong>坐标系</strong>：数据范围需与底图一致（Web Mercator 或 WGS84），L7 不做重投影；</li>
+<li><strong>解码上限</strong>：COG 默认限制影像长边 2048 像素（<code>maxSize</code> 可调），超大影像请在服务端预处理为 COG 或切瓦片；</li>
+<li><strong>波段运算</strong>：仅支持非 RGBA 数据，RGBA 影像直接渲染。</li>
+</ul>
+<p>更多示例见<a href="/zh/examples/cog-file/">读取 WGS84 COG</a>、<a href="/zh/examples/raster-ndvi/">Landsat 植被指数</a>、<a href="/zh/examples/raster-tile-wmts/">WMTS 栅格瓦片</a>。</p>
+</article>
+      <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/advanced/api/"><span>上一页</span><strong>API 手册</strong></a><a href="/zh/documentation/advanced/picking/" class="docs-next"><span>下一页</span><strong>拾取与图层交互</strong></a></nav>
+      <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
+      <textarea id="docs-markdown" hidden># 栅格与影像
+
+L7 可以在地图上直接加载卫星影像、DEM 高程和栅格瓦片，支持波段运算与像元查询。本页讲清「什么数据选什么图层」，完整配置见[图层配置](/documentation/layers/configuration/)。
+
+## 按数据选图层
+
+| 数据 | 图层 | 典型场景 |
+| --- | --- | --- |
+| COG / GeoTIFF 单文件 | `cog` | 小到中等区域的静态影像、波段运算 |
+| XYZ / WMTS 栅格瓦片 | `raster-tile` | 大范围影像底图、流式加载 |
+| DEM 高程文件 | `terrain` | 单个高程网格生成三维地形 |
+| 地形瓦片服务 | `terrain-tile` | 大范围三维地形 |
+
+## 单文件影像：COG
+
+注册可选 COG 加载器后直接传 URL：
+
+```typescript
+import &#39;@antv/l7/loaders/cog&#39;;
+
+await map.addLayer({
+  id: &#39;imagery&#39;,
+  type: &#39;cog&#39;,
+  data: &#39;/example-data/alps-relief.tif&#39;,
+});
+map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
+```
+
+## 波段运算与像元查询
+
+`analysis` 支持单波段取值和 `add`、`subtract`、`multiply`、`divide`、`normalizedDifference` 双波段运算，`domain` 控制色彩映射；`queryPixel` 用地图坐标读取像元值：
+
+```typescript
+const raster = await map.addLayer({
+  id: &#39;ndvi&#39;,
+  type: &#39;cog&#39;,
+  data: &#39;/example-data/landsat-8-vegetation.tif&#39;,
+  analysis: { operation: &#39;normalizedDifference&#39;, bands: [2, 1] },
+});
+console.log(raster.queryPixel([130.565, 47.004])?.value);
+```
+
+## 栅格瓦片：大范围流式加载
+
+影像服务或自建瓦片用 XYZ 模板接入；WMTS 瓦片矩阵与 XYZ 网格一致时，可在模板中映射 `TILEMATRIX={z}`、`TILECOL={x}`、`TILEROW={y}`：
+
+```typescript
+await map.addLayer({
+  id: &#39;tiles&#39;,
+  type: &#39;raster-tile&#39;,
+  data: &#39;https://example.com/tiles/{z}/{x}/{y}.png&#39;,
+});
+```
+
+## 能力边界
+
+- **坐标系**：数据范围需与底图一致（Web Mercator 或 WGS84），L7 不做重投影；
+- **解码上限**：COG 默认限制影像长边 2048 像素（`maxSize` 可调），超大影像请在服务端预处理为 COG 或切瓦片；
+- **波段运算**：仅支持非 RGBA 数据，RGBA 影像直接渲染。
+
+更多示例见[读取 WGS84 COG](/examples/cog-file/)、[Landsat 植被指数](/examples/raster-ndvi/)、[WMTS 栅格瓦片](/examples/raster-tile-wmts/)。</textarea>
+    </main>
+    <aside class="docs-toc">
+      <nav aria-label="本页内容">
+        <p><span aria-hidden="true">≡</span> 本页内容</p>
+        <a href="#按数据选图层">按数据选图层</a><a href="#单文件影像-cog">单文件影像：COG</a><a href="#波段运算与像元查询">波段运算与像元查询</a><a href="#栅格瓦片-大范围流式加载">栅格瓦片：大范围流式加载</a><a href="#能力边界">能力边界</a>
+      </nav>
+      <a class="docs-help-link" href="https://github.com/antvis/L7/issues">有问题？ <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</body>
+</html>
