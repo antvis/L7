@@ -13,6 +13,12 @@ const map = new Map({
       showOversea: true,
       mapStyle: 'amap://styles/dark',
     }),
+  tooltip: ({ properties }) => {
+    if (!properties) return null;
+    return properties.isCluster
+      ? `${properties.pointCount} airports`
+      : `${properties.name} · ${properties.code}`;
+  },
 });
 
 const cluster = await map.addLayer({
@@ -21,6 +27,7 @@ const cluster = await map.addLayer({
   // OurAirports point data with airport names, codes, and categories.
   data: 'https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr',
   clusterRadius: 34,
+  pickable: true,
   radius: ({ properties }) => (properties.isCluster ? Math.min(30, 10 + Math.sqrt(properties.pointCount)) : 3.4),
   fill: ({ properties }) => (properties.isCluster ? '#85e6bd' : '#ffcf7d'),
   stroke: ({ properties }) => (properties.isCluster ? '#e4fff2' : '#32291d'),

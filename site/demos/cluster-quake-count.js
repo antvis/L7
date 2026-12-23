@@ -2,6 +2,10 @@ import { Map } from '@antv/l7';
 
 // Adapted from MapLibre GL JS Clusters: https://maplibre.org/maplibre-gl-js/docs/examples/create-and-style-clusters/
 
+function describeQuake({ isCluster, pointCount, place, magnitude }) {
+  return isCluster ? `${pointCount} earthquakes` : `${place} · M${magnitude}`;
+}
+
 const map = new Map({
   container: 'map',
   map: (container) =>
@@ -13,6 +17,7 @@ const map = new Map({
       showOversea: true,
       mapStyle: 'amap://styles/dark',
     }),
+  tooltip: ({ properties }) => properties ? describeQuake(properties) : null,
 });
 
 const cluster = await map.addLayer({
@@ -26,13 +31,13 @@ const cluster = await map.addLayer({
   stroke: ({ properties }) => (properties.isCluster ? '#e4fff2' : '#32291d'),
   strokeWidth: ({ properties }) => (properties.isCluster ? 1.5 : 1),
 
-  onClick: ({ x, y, properties }) => {
-    const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);
-    if (!coordinates) return;
-    const content = properties.isCluster
-      ? `${properties.pointCount} earthquakes`
-      : `Magnitude ${properties.magnitude}`;
-    void map.updateComponent('count', { coordinates, content, visible: true });
+  onClick: ({ coordinate, properties }) => {
+    if (!coordinate || !properties) return;
+    void map.updateComponent('count', {
+      coordinates: coordinate,
+      content: describeQuake(properties),
+      visible: true,
+    });
   },
 });
 
@@ -42,6 +47,7 @@ await map.addComponent({
   coordinates: [-152, 62],
   content: '',
   visible: false,
+  offsetY: -48,
 });
 
 let labelZoom = Math.floor(map.getZoom());
