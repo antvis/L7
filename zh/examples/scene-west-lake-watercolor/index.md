@@ -2,7 +2,7 @@
 
 将西湖手绘水彩叠加在高德街道底图上，悬停查看按高德坐标标注的西湖十景与保俶塔。插画为近似配准，湖岸与道路不完全重合。
 
-分类: 场景地图
+分类: 图层
 在线运行: https://l7.antv.vision/zh/examples/scene-west-lake-watercolor/
 
 ```js

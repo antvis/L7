@@ -2,7 +2,7 @@
 
 按 Natural Earth 的制图等级标出欧洲代表性机场，点击查看名称和代码。
 
-分类: 场景地图
+分类: 图层
 在线运行: https://l7.antv.vision/zh/examples/point-major-airports/
 
 ```js

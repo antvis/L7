@@ -44,6 +44,17 @@ await map.addLayer({
 });
 
 await map.addLayer({
+  id: 'world-coastline', type: 'polygon', data: '/world-land.geojson',
+  fill: '#00000000', stroke: '#7ca8d2', strokeWidth: 0.7, opacity: 0.5,
+});
+
+await map.addLayer({
+  id: 'world-boundaries', type: 'line',
+  data: 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_110m_admin_0_boundary_lines_land.geojson',
+  stroke: '#9bc7ed', strokeWidth: 0.8, opacity: 0.7,
+});
+
+await map.addLayer({
   id: 'population-bars',
   type: 'column',
   data: { type: 'FeatureCollection', features: cells },

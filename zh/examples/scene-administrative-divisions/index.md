@@ -37,6 +37,7 @@ const map = new Map({
       center: [104, 30], zoom: 4,
       viewMode: '2D',
       mapStyle: 'amap://styles/whitesmoke',
+      showLabel: false,
     }),
 });
 await map.ready;

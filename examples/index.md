@@ -1,6 +1,6 @@
 # L7 Live Examples
 
-165 runnable map examples, each with complete copyable source code.
+164 runnable map examples, each with complete copyable source code.
 
 ## Map scenes
 
@@ -12,23 +12,17 @@
 - [Germany fuel price replay](https://l7.antv.vision/examples/scene-germany-fuel-prices/index.md): Replay simulated daily fuel price differences by two-digit postal area. Select an area to compare its price with the national average.
 - [Typhoon Yagi track replay](https://l7.antv.vision/examples/scene-typhoon-yagi-replay/index.md): Replay Typhoon Yagi in 2024 to see the storm center and maximum sustained wind along its historical track.
 - [Mont Blanc in 3D with Geovis satellite imagery](https://l7.antv.vision/examples/terrain-relief-texture/index.md): Elevation from Mapzen terrain tiles draped with Geovis satellite imagery; switch between 2D and 3D at the current view to explore Mont Blanc’s glaciers, ridges, and valleys.
-- [Fly from the globe to Chamonix](https://l7.antv.vision/examples/globe-to-city/index.md): Fly between the globe and the city map with elevation tiles, ground and aerial routes, and a valley overlay.
+- [Fly from the globe to the Forbidden City](https://l7.antv.vision/examples/globe-to-city/index.md): Select Palace to fly from the satellite globe to an overhead view of the Forbidden City in Beijing.
 - [The Moon](https://l7.antv.vision/examples/scene-moon/index.md): Render the Moon with the globe view: a NASA global mosaic draped on the sphere. Drag to explore the surface.
-- [Three Causeways to Jiuxi](https://l7.antv.vision/examples/hangzhou-terrain-route/index.md): Replay the Hangzhou walking route on 3D terrain draped with satellite imagery. Playback follows cumulative distance along the KML route.
+- [West Lake Hiking Route · 3D Roadbook](https://l7.antv.vision/examples/hangzhou-terrain-route/index.md): Replay the hiking track from Laoheyunqi to Wushan View by distance on terrain built from a regional satellite image and elevation grid.
 - [Nighttime Earth and 3D flight routes](https://l7.antv.vision/examples/scene-night-lights-flights/index.md): Explore 30 major cities, 24 aviation hubs, and 600 flight routes over 2024 nighttime lights. Drag to rotate the globe. Highlights travel along the arcs, and longer routes arch higher above the surface.
 - [Neon city globe](https://l7.antv.vision/examples/scene-neon-globe/index.md): City population drives the height of glowing radial lines. Hover to highlight borders and click a city label to select it.
 - [Satellite imagery and city populations](https://l7.antv.vision/examples/scene-night-lights-population/index.md): Compare the 600 most populous cities in the GeoNames data over global satellite imagery. Cylinder height uses a square-root population scale. Click a cylinder to see the population.
 - [Nighttime Earth and population cylinders](https://l7.antv.vision/examples/population-bars-3d/index.md): Spaced cylinders prioritize the most populated grid cells. Height encodes the resident population of each displayed cell.
 - [Load a 3D model](https://l7.antv.vision/examples/model-animated-ant/index.md): Place the ant GLB at A Space in Hangzhou and use the buttons to switch between dance and idle animations.
-- [An illustrated guide to Hangzhou’s West Lake](https://l7.antv.vision/examples/scene-west-lake-watercolor/index.md): Hover over the Ten Scenes of West Lake and Baochu Pagoda at their AMap locations. The watercolor illustration is aligned approximately to the street map.
-- [New York taxi trails](https://l7.antv.vision/examples/scene-nyc-taxi-glow/index.md): Draw a network of 100,000 route points on a MapLibre basemap and animate 10,000 tracks using 996 original taxi trips and staggered replays of the same routes.
+- [New York taxi trails](https://l7.antv.vision/examples/scene-nyc-taxi-glow/index.md): Draw 100,000 route points over U.S. state and New York City borough boundaries. Animate 10,000 tracks using 996 original trips and staggered replays of the same routes.
 - [NYC taxi trails and 3D buildings](https://l7.antv.vision/examples/scene-nyc-taxi-buildings/index.md): Load 3D building tiles across New York and the New Jersey waterfront and animate 10,000 taxi tracks through the streets using 996 original trips and staggered replays.
-- [Glowing rivers of North America](https://l7.antv.vision/examples/scene-world-river-glow/index.md): Trace North America’s major river networks with points sampled from river geometries. Zoom in to follow individual rivers.
-- [City migration arcs](https://l7.antv.vision/examples/scene-china-migration-glow/index.md): Draw 6,780 records from the original L7 arc map as glowing purple curves that highlight busy connections between cities.
-- [World city population bubbles](https://l7.antv.vision/examples/scene-world-population-bubbles/index.md): Compare population across Natural Earth’s sample of cities by bubble size and color. Select a bubble for the city name and population.
-- [European airports](https://l7.antv.vision/examples/point-major-airports/index.md): Compare selected airports by Natural Earth map scale rank. Select a marker for its name and code.
-- [Major rivers of Europe](https://l7.antv.vision/examples/line-rivers/index.md): Follow the Danube, Rhine and other rivers along mapped waterways. Select a line for its name.
-- [North American Great Lakes](https://l7.antv.vision/examples/polygon-lakes/index.md): Compare the five lakes by their mapped shorelines. Select a lake for its name.
+- [City migration arcs](https://l7.antv.vision/examples/scene-china-migration-glow/index.md): Explore 6,780 records from the original L7 arc map. Overlapping blue arcs brighten dense corridors, and moving trails trace major outbound routes.
 
 ## Basemaps
 
@@ -92,6 +86,11 @@
 
 ## Layers
 
+- [An illustrated guide to Hangzhou’s West Lake](https://l7.antv.vision/examples/scene-west-lake-watercolor/index.md): Hover over the Ten Scenes of West Lake and Baochu Pagoda at their AMap locations. The watercolor illustration is aligned approximately to the street map.
+- [Global river networks](https://l7.antv.vision/examples/scene-world-river-glow/index.md): Explore global river networks drawn from Natural Earth centerlines. Zoom in to follow individual rivers.
+- [World city population bubbles](https://l7.antv.vision/examples/scene-world-population-bubbles/index.md): Compare city populations from GeoNames by bubble size and color. Zoom in to see more cities and labels, or select a bubble for the exact population.
+- [European airports](https://l7.antv.vision/examples/point-major-airports/index.md): Compare selected airports by Natural Earth map scale rank. Select a marker for its name and code.
+- [North American Great Lakes](https://l7.antv.vision/examples/polygon-lakes/index.md): Compare the five lakes by their mapped shorelines. Select a lake for its name.
 - [European ports](https://l7.antv.vision/examples/point-coastal-ports/index.md): Plot Natural Earth port locations along Europe’s coastline.
 - [Earthquake magnitude](https://l7.antv.vision/examples/point-quake-magnitude/index.md): Scale circle area by earthquake magnitude along the US West Coast.
 - [North American river hierarchy](https://l7.antv.vision/examples/line-river-rank/index.md): Drive line widths from Natural Earth ranks to separate larger rivers from smaller tributaries.

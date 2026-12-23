@@ -2,7 +2,7 @@
 
 Hover over the Ten Scenes of West Lake and Baochu Pagoda at their AMap locations. The watercolor illustration is aligned approximately to the street map.
 
-Category: Map scenes
+Category: Layers
 Run online: https://l7.antv.vision/examples/scene-west-lake-watercolor/
 
 ```js

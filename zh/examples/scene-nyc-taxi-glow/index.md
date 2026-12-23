@@ -1,6 +1,6 @@
 # 纽约出租车轨迹光点图
 
-在 MapLibre 底图上用 10 万个光点勾勒行车网络，叠加 996 条原始出租车轨迹及同路线的错时回放，共 10,000 条。
+在美国州界和纽约五区边界上，用 10 万个光点勾勒行车网络，叠加 996 条原始出租车轨迹及同路线的错时回放，共 10,000 条。
 
 分类: 场景地图
 在线运行: https://l7.antv.vision/zh/examples/scene-nyc-taxi-glow/
@@ -41,14 +41,26 @@ const points = tableFromGeoJSON({ type: 'FeatureCollection', features });
 
 const map = new Map({
   container: 'map',
-  map: (container) =>
-    new window.AMap.Map(container, {
-      center: [-73.95, 40.7515],
-      viewMode: '2D',
-      zooms: [6, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/dark',
-    }),
+  map: { type: 'none', center: [-73.97, 40.738], zoom: 11, backgroundColor: '#0a1020' },
+});
+
+await map.addLayer({
+  id: 'us-states',
+  type: 'polygon',
+  data: 'https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr',
+  fill: '#111d30',
+  stroke: '#344961',
+  strokeWidth: 1,
+});
+
+await map.addLayer({
+  id: 'nyc-boroughs',
+  type: 'polygon',
+  data: '/example-data/nyc-borough-boundaries.geojson',
+  minZoom: 9,
+  fill: '#1c2c45',
+  stroke: '#526a87',
+  strokeWidth: 1,
 });
 
 await map.addLayer({

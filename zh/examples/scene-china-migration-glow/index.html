@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <link rel="alternate" type="text/markdown" href="https://l7.antv.vision/zh/examples/scene-china-migration-glow/index.md">
   <title>城市迁徙弧线图 · L7 示例</title>
-  <meta name="description" content="用原版弧线地图的 6,780 条城市迁徙记录绘制紫色光弧，突出往来密集的城市。">
+  <meta name="description" content="用原版弧线地图的 6,780 条记录绘制蓝色迁徙路线。线路越密集越亮，主要迁出路线用带拖尾的飞线表示。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/zh/examples/scene-china-migration-glow/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/scene-china-migration-glow/">
@@ -18,13 +18,13 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="城市迁徙弧线图 · L7 示例">
-  <meta property="og:description" content="用原版弧线地图的 6,780 条城市迁徙记录绘制紫色光弧，突出往来密集的城市。">
+  <meta property="og:description" content="用原版弧线地图的 6,780 条记录绘制蓝色迁徙路线。线路越密集越亮，主要迁出路线用带拖尾的飞线表示。">
   <meta property="og:url" content="https://l7.antv.vision/zh/examples/scene-china-migration-glow/">
   <meta property="og:image" content="https://l7.antv.vision/examples/scene-china-migration-glow.webp">
   <meta property="og:image:alt" content="城市迁徙弧线图">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="城市迁徙弧线图 · L7 示例">
-  <meta name="twitter:description" content="用原版弧线地图的 6,780 条城市迁徙记录绘制紫色光弧，突出往来密集的城市。">
+  <meta name="twitter:description" content="用原版弧线地图的 6,780 条记录绘制蓝色迁徙路线。线路越密集越亮，主要迁出路线用带拖尾的飞线表示。">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-china-migration-glow.webp">
   <meta name="twitter:image:alt" content="城市迁徙弧线图">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"示例","item":"https://l7.antv.vision/zh/examples/"},{"@type":"ListItem","position":3,"name":"城市迁徙弧线图","item":"https://l7.antv.vision/zh/examples/scene-china-migration-glow/"}]}</script>
@@ -32,7 +32,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
   <script type="module" crossorigin src="/assets/shell-Bw_qvg4K.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DJivk0n-.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-XpiAZgb3.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -91,22 +91,17 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>动态地图</h2>
           <ul>
-            <li><a href="/zh/examples/scene-germany-fuel-prices/">德国油价区域差异回放</a></li><li><a href="/zh/examples/scene-typhoon-yagi-replay/">台风摩羯路径回放</a></li>
+            <li><a href="/zh/examples/scene-germany-fuel-prices/">德国油价区域差异回放</a></li><li><a href="/zh/examples/scene-typhoon-yagi-replay/">台风摩羯路径回放</a></li><li><a href="/zh/examples/scene-nyc-taxi-glow/">纽约出租车轨迹光点图</a></li><li><a href="/zh/examples/scene-china-migration-glow/" aria-current="page">城市迁徙弧线图</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>3D 场景</h2>
           <ul>
-            <li><a href="/zh/examples/terrain-relief-texture/">勃朗峰三维地形与卫星影像</a></li><li><a href="/zh/examples/hangzhou-terrain-route/">三堤十里琅珰九溪路 · 3D 路书</a></li><li><a href="/zh/examples/model-animated-ant/">加载 3D 模型</a></li><li><a href="/zh/examples/scene-nyc-taxi-buildings/">纽约出租车与 3D 楼群</a></li>
+            <li><a href="/zh/examples/terrain-relief-texture/">勃朗峰三维地形与卫星影像</a></li><li><a href="/zh/examples/hangzhou-terrain-route/">西湖标毅线 · 3D 路书</a></li><li><a href="/zh/examples/model-animated-ant/">加载 3D 模型</a></li><li><a href="/zh/examples/scene-nyc-taxi-buildings/">纽约出租车与 3D 楼群</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>地球</h2>
           <ul>
-            <li><a href="/zh/examples/globe-to-city/">从球面地图飞到霞慕尼</a></li><li><a href="/zh/examples/scene-moon/">月球</a></li><li><a href="/zh/examples/scene-night-lights-flights/">全球夜光与 3D 航线</a></li><li><a href="/zh/examples/scene-neon-globe/">霓虹城市地球</a></li><li><a href="/zh/examples/scene-night-lights-population/">全球卫星影像与城市人口</a></li><li><a href="/zh/examples/population-bars-3d/">夜光地球与人口圆柱</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
-          <h2>点、线、面地图</h2>
-          <ul>
-            <li><a href="/zh/examples/scene-west-lake-watercolor/">杭州西湖浏览图</a></li><li><a href="/zh/examples/scene-nyc-taxi-glow/">纽约出租车轨迹光点图</a></li><li><a href="/zh/examples/scene-world-river-glow/">北美河网光点图</a></li><li><a href="/zh/examples/scene-china-migration-glow/" aria-current="page">城市迁徙弧线图</a></li><li><a href="/zh/examples/scene-world-population-bubbles/">全球城市人口气泡图</a></li><li><a href="/zh/examples/point-major-airports/">欧洲机场分布</a></li><li><a href="/zh/examples/line-rivers/">欧洲主要河流</a></li><li><a href="/zh/examples/polygon-lakes/">北美五大湖</a></li>
+            <li><a href="/zh/examples/globe-to-city/">从球面地图飞到北京故宫</a></li><li><a href="/zh/examples/scene-moon/">月球</a></li><li><a href="/zh/examples/scene-night-lights-flights/">全球夜光与 3D 航线</a></li><li><a href="/zh/examples/scene-neon-globe/">霓虹城市地球</a></li><li><a href="/zh/examples/scene-night-lights-population/">全球卫星影像与城市人口</a></li><li><a href="/zh/examples/population-bars-3d/">夜光地球与人口圆柱</a></li>
           </ul>
         </div>
       </div>
@@ -199,19 +194,24 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <summary>图层</summary>
       <div class="example-sidebar-children">
         <div class="example-sidebar-topic">
-          <h2>散点</h2>
+          <h2>影像与瓦片</h2>
           <ul>
-            <li><a href="/zh/examples/point-coastal-ports/">欧洲港口散点</a></li><li><a href="/zh/examples/point-quake-magnitude/">地震震级散点</a></li><li><a href="/zh/examples/layer-class-point/">GeoArrow 散点图</a></li>
+            <li><a href="/zh/examples/scene-west-lake-watercolor/">杭州西湖浏览图</a></li><li><a href="/zh/examples/bitmap-opacity/">调整影像透明度</a></li><li><a href="/zh/examples/raster-tile-overzoom/">栅格瓦片超采样</a></li><li><a href="/zh/examples/raster-tile-wmts/">WMTS 栅格瓦片</a></li><li><a href="/zh/examples/mvt-hydrography-style/">矢量瓦片水系样式</a></li><li><a href="/zh/examples/mvt-city-picking/">拾取矢量瓦片城市</a></li><li><a href="/zh/examples/cog-overlay/">COG 山体阴影叠加</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>线与弧线</h2>
           <ul>
-            <li><a href="/zh/examples/line-river-rank/">北美河流等级</a></li><li><a href="/zh/examples/line-beijing-subway-dash/">北京地铁虚线</a></li><li><a href="/zh/examples/arc-pacific/">跨太平洋大圆弧</a></li><li><a href="/zh/examples/arc-atlantic/">跨大西洋机场连线</a></li>
+            <li><a href="/zh/examples/scene-world-river-glow/">全球河网</a></li><li><a href="/zh/examples/line-river-rank/">北美河流等级</a></li><li><a href="/zh/examples/line-beijing-subway-dash/">北京地铁虚线</a></li><li><a href="/zh/examples/arc-pacific/">跨太平洋大圆弧</a></li><li><a href="/zh/examples/arc-atlantic/">跨大西洋机场连线</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>面与遮罩</h2>
+          <h2>散点</h2>
           <ul>
-            <li><a href="/zh/examples/polygon-us-density/">美国州人口密度</a></li><li><a href="/zh/examples/mask-california/">州界内的地震</a></li><li><a href="/zh/examples/mask-exclude-lakes/">排除湖面上的点</a></li><li><a href="/zh/examples/mask-spotlight/">地震分布聚光灯</a></li>
+            <li><a href="/zh/examples/scene-world-population-bubbles/">全球城市人口气泡图</a></li><li><a href="/zh/examples/point-major-airports/">欧洲机场分布</a></li><li><a href="/zh/examples/point-coastal-ports/">欧洲港口散点</a></li><li><a href="/zh/examples/point-quake-magnitude/">地震震级散点</a></li><li><a href="/zh/examples/layer-class-point/">GeoArrow 散点图</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>面与掩膜</h2>
+          <ul>
+            <li><a href="/zh/examples/polygon-lakes/">北美五大湖</a></li><li><a href="/zh/examples/polygon-us-density/">美国州人口密度</a></li><li><a href="/zh/examples/mask-california/">州界内的地震</a></li><li><a href="/zh/examples/mask-exclude-lakes/">排除湖面上的点</a></li><li><a href="/zh/examples/mask-spotlight/">地震分布聚光灯</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>图标与文字</h2>
@@ -219,7 +219,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/zh/examples/icon-airport-symbols/">机场剪影图标</a></li><li><a href="/zh/examples/icon-airport-atlas/">机场图标图集</a></li><li><a href="/zh/examples/icon-text-airports/">机场图标与代码</a></li><li><a href="/zh/examples/text-capital-labels/">欧洲首都标注</a></li><li><a href="/zh/examples/text-population-labels/">按人口调整字号</a></li><li><a href="/zh/examples/text-airport-codes/">机场三字代码</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>聚合</h2>
+          <h2>热力图</h2>
           <ul>
             <li><a href="/zh/examples/heatmap-quake-frequency/">阿拉斯加地震频率</a></li><li><a href="/zh/examples/heatmap-quake-weight/">震级加权的密度</a></li><li><a href="/zh/examples/heatmap-basic/">全球地震热力图</a></li><li><a href="/zh/examples/heatmap-grid-3d/">网格 3D 热力图</a></li><li><a href="/zh/examples/heatmap-hexagon/">蜂窝 3D 热力图</a></li><li><a href="/zh/examples/grid-ports/">沿海港口方格</a></li><li><a href="/zh/examples/grid-city-population/">方格汇总城市人口</a></li><li><a href="/zh/examples/hexbin-earthquakes/">地震六边形聚合</a></li><li><a href="/zh/examples/hexbin-airports/">机场六边形密度</a></li><li><a href="/zh/examples/cluster-airports/">机场点聚合</a></li><li><a href="/zh/examples/cluster-quake-count/">可点击的地震聚合</a></li>
           </ul>
@@ -232,11 +232,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <h2>3D 场景</h2>
           <ul>
             <li><a href="/zh/examples/column-building-heights/">纽约建筑高度柱图</a></li><li><a href="/zh/examples/column-earthquake-depth/">阿拉斯加地震深度柱</a></li><li><a href="/zh/examples/polygon-extruded-buildings/">曼哈顿建筑挤出</a></li><li><a href="/zh/examples/polygon-extrusion-toggle/">建筑平面与立体切换</a></li><li><a href="/zh/examples/terrain-elevation-scale/">地形高程倍率</a></li><li><a href="/zh/examples/model-airport-aircraft/">机场上的飞机模型</a></li><li><a href="/zh/examples/model-rotation/">调整三维模型方位</a></li><li><a href="/zh/examples/point-cloud-lod/">按距离调节点云细节</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
-          <h2>影像与瓦片</h2>
-          <ul>
-            <li><a href="/zh/examples/bitmap-opacity/">调整影像透明度</a></li><li><a href="/zh/examples/raster-tile-overzoom/">栅格瓦片超采样</a></li><li><a href="/zh/examples/raster-tile-wmts/">WMTS 栅格瓦片</a></li><li><a href="/zh/examples/mvt-hydrography-style/">矢量瓦片水系样式</a></li><li><a href="/zh/examples/mvt-city-picking/">拾取矢量瓦片城市</a></li><li><a href="/zh/examples/cog-overlay/">COG 山体阴影叠加</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>动画</h2>
@@ -311,10 +306,10 @@ gtag('config', 'G-VNKSY21YXT');</script>
               <span class="example-category">场景地图</span>
               <h1>城市迁徙弧线图</h1>
             </div>
-            <p class="example-description">用原版弧线地图的 6,780 条城市迁徙记录绘制紫色光弧，突出往来密集的城市。</p>
+            <p class="example-description">用原版弧线地图的 6,780 条记录绘制蓝色迁徙路线。线路越密集越亮，主要迁出路线用带拖尾的飞线表示。</p>
             <details class="example-data">
     <summary>数据来源与下载</summary>
-    <ul><li><a href="https://gw.alipayobjects.com/os/rmsportal/UEXQMifxtkQlYfChpPwT.txt">Original CSV</a></li><li><a href="https://lbs.amap.com/api/javascript-api-v2/summary">AMap JS API</a></li></ul>
+    <ul><li><a href="https://gw.alipayobjects.com/os/rmsportal/UEXQMifxtkQlYfChpPwT.txt">Original CSV</a></li><li><a href="https://cloudcenter.tianditu.gov.cn/administrativeDivision/">天地图 · Tianditu</a></li><li><a href="https://jsdelivr.topthink.com/npm/@lzxue/l7-tianditu-data@0.2.0/provinces.json">Province GeoJSON</a></li></ul>
     
     
     <ul><li><a href="https://mdn.alipayobjects.com/afts/file/kZ6rRIMR3ZIAAAAAXMAAAAgAetugAQFr" download><code>china-city-migration.csv</code></a></li></ul>
@@ -329,7 +324,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="城市迁徙弧线图" data-example-frame style="background-color: #0c0b18" data-requires-amap tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="城市迁徙弧线图" data-example-frame style="background-color: #030d20" data-attribution="© &lt;a href=&quot;https://www.tianditu.gov.cn/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;天地图&lt;/a&gt;" tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">正在加载地图…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -344,19 +339,31 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map, tableFromGeoJSON } from &#39;@antv/l7&#39;;
 
-// L7 sample CSV of movement between Chinese cities.
-const csv = await fetch(&#39;https://mdn.alipayobjects.com/afts/file/kZ6rRIMR3ZIAAAAAXMAAAAgAetugAQFr&#39;).then((response) =&gt; response.text());
+const [csv, provinces] = await Promise.all([
+  // L7 sample CSV of movement between Chinese cities.
+  fetch(&#39;https://mdn.alipayobjects.com/afts/file/kZ6rRIMR3ZIAAAAAXMAAAAgAetugAQFr&#39;).then((response) =&gt; response.text()),
+  fetch(&#39;https://jsdelivr.topthink.com/npm/@lzxue/l7-tianditu-data@0.2.0/provinces.json&#39;).then((response) =&gt; response.json()),
+]);
 const radians = Math.PI / 180;
 const bend = Math.tan(0.314);
-const segments = 30;
+const hubs = new globalThis.Map();
 const features = csv.trim().split(/\r?\n/).slice(1).map((row) =&gt; {
-  const [lng1, lat1, lng2, lat2] = row.split(&#39;,&#39;).slice(4).map(Number);
+  const [from, to, value, type, ...endpoints] = row.split(&#39;,&#39;);
+  const [lng1, lat1, lng2, lat2] = endpoints.map(Number);
+  const weight = Number(value);
+  for (const [name, coordinates] of [[from, [lng1, lat1]], [to, [lng2, lat2]]]) {
+    const hub = hubs.get(name) ?? { name, coordinates, weight: 0 };
+    hub.weight += weight;
+    hubs.set(name, hub);
+  }
   const y1 = Math.asinh(Math.tan(lat1 * radians)) / radians;
   const y2 = Math.asinh(Math.tan(lat2 * radians)) / radians;
   const dx = lng2 - lng1;
   const dy = y2 - y1;
+  const length = Math.hypot(dx, dy);
+  const segments = Math.min(30, Math.max(4, Math.ceil(length)));
 
-  // Sample the L7 2.x quadratic arc in Web Mercator. Reversing a route flips the bend.
+  // Sample the L7 2.x quadratic arc in Web Mercator, using fewer segments on short routes.
   const coordinates = Array.from({ length: segments + 1 }, (_, index) =&gt; {
     const t = index / segments;
     const offset = t * (1 - t) * bend;
@@ -364,39 +371,91 @@ const features = csv.trim().split(/\r?\n/).slice(1).map((row) =&gt; {
     const y = y1 + dy * t + dx * offset;
     return [x, Math.atan(Math.sinh(y * radians)) / radians];
   });
-  return { type: &#39;Feature&#39;, geometry: { type: &#39;LineString&#39;, coordinates } };
+  return { type: &#39;Feature&#39;, properties: { weight, type, length }, geometry: { type: &#39;LineString&#39;, coordinates } };
 });
 const routes = tableFromGeoJSON({ type: &#39;FeatureCollection&#39;, features });
+const keyCities = {
+  type: &#39;FeatureCollection&#39;,
+  features: [...hubs.values()].sort((a, b) =&gt; b.weight - a.weight).slice(0, 20).map(({ name, coordinates, weight }) =&gt; ({
+    type: &#39;Feature&#39;, properties: { name, weight }, geometry: { type: &#39;Point&#39;, coordinates },
+  })),
+};
 
-// Load the AMap JS API with your own key and security configuration when running this example standalone.
 const map = new Map({
   container: &#39;map&#39;,
-  map: (container) =&gt; new window.AMap.Map(container, {
-    center: [107.7779, 35.4433],
-    zoom: 4,
-    viewMode: &#39;2D&#39;,
-    mapStyle: &#39;amap://styles/dark&#39;,
-  }),
+  map: { type: &#39;none&#39;, wrapLongitude: false, backgroundColor: &#39;#030d20&#39; },
 });
 await map.ready;
-map.fitBounds([[77, 18], [132, 53]], { padding: 35 });
+map.fitBounds([[73, 3], [135, 54]], { padding: 30 });
 
 await map.addLayer({
-  id: &#39;migration-halo&#39;,
-  type: &#39;line&#39;,
-  data: routes,
-  strokeWidth: 3,
-  stroke: &#39;#792be4&#39;,
-  opacity: 0.036,
+  id: &#39;migration-basemap&#39;, type: &#39;polygon&#39;,
+  data: { ...provinces, features: provinces.features.filter(({ geometry }) =&gt; geometry.type === &#39;MultiPolygon&#39;) },
+  fill: &#39;#0a2042&#39;, stroke: &#39;#1a4780&#39;, strokeWidth: 0.8,
 });
 
 await map.addLayer({
-  id: &#39;migration-arcs&#39;,
-  type: &#39;line&#39;,
-  data: routes,
-  strokeWidth: 0.8,
-  stroke: &#39;#d791ff&#39;,
-  opacity: 0.18,
+  id: &#39;migration-boundaries&#39;, type: &#39;line&#39;,
+  data: { ...provinces, features: provinces.features.filter(({ geometry }) =&gt; geometry.type === &#39;MultiLineString&#39;) },
+  stroke: &#39;#639cda&#39;, strokeWidth: 1.25,
+});
+
+// Translucent routes brighten with each overlapping stroke.
+await map.addLayer({
+  id: &#39;migration-arcs&#39;, type: &#39;line&#39;, data: routes,
+  strokeWidth: 0.85, stroke: &#39;#329bff&#39;, opacity: 0.14,
+  glow: { radius: 1.3, color: &#39;#1c61f5&#39;, opacity: 0.35 },
+});
+
+if (!matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches) {
+  const cycle = 6;
+  const outbound = features.filter(({ properties }) =&gt; properties.type === &#39;move_out&#39; &amp;&amp; properties.length &gt;= 4)
+    .sort((a, b) =&gt; b.properties.weight - a.properties.weight).slice(0, 120);
+  const movingRoutes = outbound.flatMap(({ geometry }, index) =&gt; {
+    const start = index / outbound.length * cycle;
+    const duration = 1.8 + (index % 5) * 0.27;
+    // Include the previous cycle so an in-flight trail can cross the playback boundary.
+    return [start - cycle, start].map((phase) =&gt; ({
+      type: &#39;Feature&#39;, geometry,
+      properties: { timestamps: geometry.coordinates.map((_, vertex) =&gt; phase + duration * vertex / (geometry.coordinates.length - 1)) },
+    }));
+  });
+  const data = tableFromGeoJSON({ type: &#39;FeatureCollection&#39;, features: movingRoutes });
+  const trails = await map.addLayer({
+    id: &#39;migration-trails&#39;, type: &#39;trips&#39;, data, currentTime: 0,
+    stroke: &#39;#34d6ff&#39;, strokeWidth: 3.2, opacity: 0.9, trailDuration: 0.68,
+  });
+  const heads = await map.addLayer({
+    id: &#39;migration-heads&#39;, type: &#39;trips&#39;, data, currentTime: 0,
+    stroke: &#39;#eafcff&#39;, strokeWidth: 2.8, trailDuration: 0.12,
+  });
+  const startedAt = performance.now();
+  let previousFrame = -1;
+  function animate(now) {
+    const frame = Math.floor((now - startedAt) * 0.03);
+    if (frame !== previousFrame) {
+      const time = ((now - startedAt) / 1000) % cycle;
+      trails.setTime(time);
+      heads.setTime(time);
+      previousFrame = frame;
+    }
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+}
+
+await map.addLayer({
+  id: &#39;migration-hubs&#39;, type: &#39;point&#39;, data: keyCities,
+  radius: 3, fill: &#39;#d7faff&#39;, stroke: &#39;#4acbff&#39;, strokeWidth: 1,
+  glow: { radius: 5, color: &#39;#159dff&#39;, opacity: 0.65 },
+});
+
+await map.addLayer({
+  id: &#39;migration-city-labels&#39;, type: &#39;text&#39;, data: keyCities,
+  text: { field: &#39;name&#39; },
+  fill: &#39;#e5f8ff&#39;, haloColor: &#39;#041027&#39;, fontSize: 12, fontWeight: &#39;600&#39;,
+  anchor: [0.5, 1], offset: [0, -6],
+  collision: true, collisionPriority: { field: &#39;weight&#39; },
 });
 </code></pre>
             </div>

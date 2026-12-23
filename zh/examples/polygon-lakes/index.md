@@ -2,7 +2,7 @@
 
 用多边形描绘五大湖的水面范围和岸线，点击湖面查看名称。
 
-分类: 场景地图
+分类: 图层
 在线运行: https://l7.antv.vision/zh/examples/polygon-lakes/
 
 ```js
@@ -42,6 +42,8 @@ await map.addLayer({
   data: lakes,
   fill: '#287b9e',
   opacity: 0.76,
+  stroke: '#175678',
+  strokeWidth: 1,
   onClick: ({ properties }) => {
     void map.updateComponent('lake-details', {
       coordinates: labels[properties.name], content: `Lake ${properties.name}`, visible: true,

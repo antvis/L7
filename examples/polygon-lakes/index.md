@@ -2,7 +2,7 @@
 
 Compare the five lakes by their mapped shorelines. Select a lake for its name.
 
-Category: Map scenes
+Category: Layers
 Run online: https://l7.antv.vision/examples/polygon-lakes/
 
 ```js
@@ -42,6 +42,8 @@ await map.addLayer({
   data: lakes,
   fill: '#287b9e',
   opacity: 0.76,
+  stroke: '#175678',
+  strokeWidth: 1,
   onClick: ({ properties }) => {
     void map.updateComponent('lake-details', {
       coordinates: labels[properties.name], content: `Lake ${properties.name}`, visible: true,

@@ -1,6 +1,6 @@
-# Fly from the globe to Chamonix
+# Fly from the globe to the Forbidden City
 
-Fly between the globe and the city map with elevation tiles, ground and aerial routes, and a valley overlay.
+Select Palace to fly from the satellite globe to an overhead view of the Forbidden City in Beijing.
 
 Category: Map scenes
 Run online: https://l7.antv.vision/examples/globe-to-city/
@@ -8,60 +8,54 @@ Run online: https://l7.antv.vision/examples/globe-to-city/
 ```js
 import { Map } from '@antv/l7';
 
-const city = [6.8694, 45.9237];
-const globe = { projection: 'globe', longitude: 12, latitude: 42, zoom: 0 };
-const valley = [
-  [6.843, 45.909], [6.853, 45.902], [6.884, 45.923],
-  [6.884, 45.934], [6.872, 45.928], [6.843, 45.909],
-];
-const route = [
-  [6.839, 45.905], [6.849, 45.911], [6.858, 45.915],
-  [6.862, 45.922], city, [6.883, 45.934], [6.899, 45.947],
-];
-const data = (type, coordinates) => ({
-  type: 'FeatureCollection',
-  features: [{ type: 'Feature', geometry: { type, coordinates } }],
-});
+const palace = { projection: 'mercator', longitude: 116.3971, latitude: 39.918, zoom: 15, bearing: 0, pitch: 0 };
+// Center the overview on the destination so the descent follows a single imagery corridor.
+const globe = { ...palace, projection: 'globe', zoom: 0 };
+const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 4000;
+const flight = { ...palace, duration };
+
+async function loadSatelliteTile({ z, x, y }, signal) {
+  const response = await fetch(`https://g1.shipxy.com/tile.g?l=en&m=s&z=${z}&x=${x}&y=${y}`, { signal });
+  if (!response.ok) throw new Error(`Shipxy satellite tile ${z}/${x}/${y}: HTTP ${response.status}`);
+  return createImageBitmap(await response.blob());
+}
+
+async function loadOverview(signal) {
+  // Shipxy starts at zoom 1. Compose a same-source fallback for the whole globe.
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 512;
+  const context = canvas.getContext('2d');
+  await Promise.all([0, 1, 2, 3].map(async (index) => {
+    const x = index % 2;
+    const y = Math.floor(index / 2);
+    const image = await loadSatelliteTile({ z: 1, x, y }, signal);
+    try {
+      context.drawImage(image, x * 256, y * 256, 256, 256);
+    } finally {
+      image.close();
+    }
+  }));
+  return canvas;
+}
+
+const overview = await loadOverview(AbortSignal.timeout(5000)).catch(() => null);
 const map = new Map({
   container: 'map',
   map: { type: 'globe', center: [globe.longitude, globe.latitude], zoom: globe.zoom },
 });
 
 await map.addLayer({
-  id: 'world-overview',
+  id: 'shipxy-satellite',
   type: 'raster-tile',
-  // Natural Earth land rendered as one zoom-0 Web Mercator tile.
-  data: 'https://mdn.alipayobjects.com/afts/file/sp6ZTYa8ggMAAAAARXAAAAgAetugAQFr' + '#{z}/{x}/{y}',
-  maxTileZoom: 0,
+  maxTileZoom: 18,
+  maxCacheSize: 256,
+  data: async (tile, signal) => {
+    if (tile.z > 0) return loadSatelliteTile(tile, signal);
+    return createImageBitmap(overview ?? await loadOverview(signal));
+  },
 });
-await map.addLayer({
-  id: 'satellite-terrain',
-  type: 'terrain-tile',
-  // Mapzen Terrarium RGB tiles that encode terrain elevation.
-  data: 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png',
-  // Shipxy maritime chart raster tiles.
-  image: 'https://gdtc.shipxy.com/tile.g?l=en&m=d&z={z}&x={x}&y={y}',
-  depthWrite: false,
-});
-await map.addLayer({
-  id: 'valley', type: 'polygon', data: data('Polygon', [valley]),
-  fill: '#7bf0d0', stroke: '#a5fff1', strokeWidth: 1, opacity: 0.38,
-});
-await map.addLayer({
-  id: 'valley-route', type: 'line', data: data('LineString', route),
-  stroke: '#ffdb82', strokeWidth: 3, lineCap: 'round', lineJoin: 'round',
-});
-await map.addLayer({
-  id: 'aerial-route', type: 'arc', data: data('LineString', [route[0], route.at(-1)]),
-  arcHeight: 0.5, stroke: '#d1a5ff', strokeWidth: 3,
-});
-await map.addLayer({
-  id: 'chamonix', type: 'point', data: data('Point', city),
-  radius: 7, fill: '#fff2c8', strokeWidth: 2, stroke: '#563719',
-});
+void map.flyTo({ ...flight, preloadOnly: true });
 
-const zh = document.documentElement.lang.startsWith('zh');
-const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2600;
 await map.addComponent({
   id: 'flight',
   type: 'control',
@@ -70,16 +64,27 @@ await map.addComponent({
   offsetY: 12,
   buttons: [
     {
-      id: 'city',
-      label: zh ? '飞到霞慕尼' : 'Fly to Chamonix',
-      icon: zh ? '城市' : 'City',
-      onClick: () => map.flyTo({ projection: 'mercator', longitude: city[0], latitude: city[1], zoom: 12.2, pitch: 40, duration }),
+      id: 'palace',
+      label: 'Fly to the Forbidden City',
+      icon: 'Palace',
+      onClick: async () => {
+        if (map.getProjection() === 'globe') {
+          const { longitude, latitude } = map.getCamera();
+          if (Math.hypot(longitude - palace.longitude, latitude - palace.latitude) > 0.01) {
+            const centered = await map.flyTo({
+              longitude: palace.longitude, latitude: palace.latitude, duration: Math.min(800, duration),
+            });
+            if (!centered) return;
+          }
+        }
+        return map.flyTo(flight);
+      },
     },
     {
       id: 'earth',
-      label: zh ? '返回地球' : 'Return to globe',
-      icon: zh ? '地球' : 'Globe',
-      onClick: () => map.flyTo({ ...globe, bearing: 0, pitch: 0, duration }),
+      label: 'Return to globe',
+      icon: 'Globe',
+      onClick: () => map.flyTo({ ...globe, duration }),
     },
   ],
 });

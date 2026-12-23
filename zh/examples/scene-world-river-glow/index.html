@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <link rel="alternate" type="text/markdown" href="https://l7.antv.vision/zh/examples/scene-world-river-glow/index.md">
-  <title>北美河网光点图 · L7 示例</title>
-  <meta name="description" content="用河道采样点描绘北美主要河网，放大可沿光点查看河流走向。">
+  <title>全球河网 · L7 示例</title>
+  <meta name="description" content="用 Natural Earth 河流中心线绘制全球河网，放大可查看各地河流的走向。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/zh/examples/scene-world-river-glow/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/scene-world-river-glow/">
@@ -17,22 +17,22 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="北美河网光点图 · L7 示例">
-  <meta property="og:description" content="用河道采样点描绘北美主要河网，放大可沿光点查看河流走向。">
+  <meta property="og:title" content="全球河网 · L7 示例">
+  <meta property="og:description" content="用 Natural Earth 河流中心线绘制全球河网，放大可查看各地河流的走向。">
   <meta property="og:url" content="https://l7.antv.vision/zh/examples/scene-world-river-glow/">
   <meta property="og:image" content="https://l7.antv.vision/examples/scene-world-river-glow.webp">
-  <meta property="og:image:alt" content="北美河网光点图">
+  <meta property="og:image:alt" content="全球河网">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="北美河网光点图 · L7 示例">
-  <meta name="twitter:description" content="用河道采样点描绘北美主要河网，放大可沿光点查看河流走向。">
+  <meta name="twitter:title" content="全球河网 · L7 示例">
+  <meta name="twitter:description" content="用 Natural Earth 河流中心线绘制全球河网，放大可查看各地河流的走向。">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-world-river-glow.webp">
-  <meta name="twitter:image:alt" content="北美河网光点图">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"示例","item":"https://l7.antv.vision/zh/examples/"},{"@type":"ListItem","position":3,"name":"北美河网光点图","item":"https://l7.antv.vision/zh/examples/scene-world-river-glow/"}]}</script>
+  <meta name="twitter:image:alt" content="全球河网">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"示例","item":"https://l7.antv.vision/zh/examples/"},{"@type":"ListItem","position":3,"name":"全球河网","item":"https://l7.antv.vision/zh/examples/scene-world-river-glow/"}]}</script>
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
   <script type="module" crossorigin src="/assets/shell-Bw_qvg4K.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-DJivk0n-.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-XpiAZgb3.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -80,7 +80,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </button>
       </div>
       <nav id="example-navigation" aria-label="切换示例">
-        <details class="example-sidebar-group" open>
+        <details class="example-sidebar-group">
       <summary>场景地图</summary>
       <div class="example-sidebar-children">
         <div class="example-sidebar-topic">
@@ -91,22 +91,17 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>动态地图</h2>
           <ul>
-            <li><a href="/zh/examples/scene-germany-fuel-prices/">德国油价区域差异回放</a></li><li><a href="/zh/examples/scene-typhoon-yagi-replay/">台风摩羯路径回放</a></li>
+            <li><a href="/zh/examples/scene-germany-fuel-prices/">德国油价区域差异回放</a></li><li><a href="/zh/examples/scene-typhoon-yagi-replay/">台风摩羯路径回放</a></li><li><a href="/zh/examples/scene-nyc-taxi-glow/">纽约出租车轨迹光点图</a></li><li><a href="/zh/examples/scene-china-migration-glow/">城市迁徙弧线图</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>3D 场景</h2>
           <ul>
-            <li><a href="/zh/examples/terrain-relief-texture/">勃朗峰三维地形与卫星影像</a></li><li><a href="/zh/examples/hangzhou-terrain-route/">三堤十里琅珰九溪路 · 3D 路书</a></li><li><a href="/zh/examples/model-animated-ant/">加载 3D 模型</a></li><li><a href="/zh/examples/scene-nyc-taxi-buildings/">纽约出租车与 3D 楼群</a></li>
+            <li><a href="/zh/examples/terrain-relief-texture/">勃朗峰三维地形与卫星影像</a></li><li><a href="/zh/examples/hangzhou-terrain-route/">西湖标毅线 · 3D 路书</a></li><li><a href="/zh/examples/model-animated-ant/">加载 3D 模型</a></li><li><a href="/zh/examples/scene-nyc-taxi-buildings/">纽约出租车与 3D 楼群</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>地球</h2>
           <ul>
-            <li><a href="/zh/examples/globe-to-city/">从球面地图飞到霞慕尼</a></li><li><a href="/zh/examples/scene-moon/">月球</a></li><li><a href="/zh/examples/scene-night-lights-flights/">全球夜光与 3D 航线</a></li><li><a href="/zh/examples/scene-neon-globe/">霓虹城市地球</a></li><li><a href="/zh/examples/scene-night-lights-population/">全球卫星影像与城市人口</a></li><li><a href="/zh/examples/population-bars-3d/">夜光地球与人口圆柱</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
-          <h2>点、线、面地图</h2>
-          <ul>
-            <li><a href="/zh/examples/scene-west-lake-watercolor/">杭州西湖浏览图</a></li><li><a href="/zh/examples/scene-nyc-taxi-glow/">纽约出租车轨迹光点图</a></li><li><a href="/zh/examples/scene-world-river-glow/" aria-current="page">北美河网光点图</a></li><li><a href="/zh/examples/scene-china-migration-glow/">城市迁徙弧线图</a></li><li><a href="/zh/examples/scene-world-population-bubbles/">全球城市人口气泡图</a></li><li><a href="/zh/examples/point-major-airports/">欧洲机场分布</a></li><li><a href="/zh/examples/line-rivers/">欧洲主要河流</a></li><li><a href="/zh/examples/polygon-lakes/">北美五大湖</a></li>
+            <li><a href="/zh/examples/globe-to-city/">从球面地图飞到北京故宫</a></li><li><a href="/zh/examples/scene-moon/">月球</a></li><li><a href="/zh/examples/scene-night-lights-flights/">全球夜光与 3D 航线</a></li><li><a href="/zh/examples/scene-neon-globe/">霓虹城市地球</a></li><li><a href="/zh/examples/scene-night-lights-population/">全球卫星影像与城市人口</a></li><li><a href="/zh/examples/population-bars-3d/">夜光地球与人口圆柱</a></li>
           </ul>
         </div>
       </div>
@@ -195,23 +190,28 @@ gtag('config', 'G-VNKSY21YXT');</script>
           </ul>
         </div>
       </div>
-    </details><details class="example-sidebar-group">
+    </details><details class="example-sidebar-group" open>
       <summary>图层</summary>
       <div class="example-sidebar-children">
         <div class="example-sidebar-topic">
-          <h2>散点</h2>
+          <h2>影像与瓦片</h2>
           <ul>
-            <li><a href="/zh/examples/point-coastal-ports/">欧洲港口散点</a></li><li><a href="/zh/examples/point-quake-magnitude/">地震震级散点</a></li><li><a href="/zh/examples/layer-class-point/">GeoArrow 散点图</a></li>
+            <li><a href="/zh/examples/scene-west-lake-watercolor/">杭州西湖浏览图</a></li><li><a href="/zh/examples/bitmap-opacity/">调整影像透明度</a></li><li><a href="/zh/examples/raster-tile-overzoom/">栅格瓦片超采样</a></li><li><a href="/zh/examples/raster-tile-wmts/">WMTS 栅格瓦片</a></li><li><a href="/zh/examples/mvt-hydrography-style/">矢量瓦片水系样式</a></li><li><a href="/zh/examples/mvt-city-picking/">拾取矢量瓦片城市</a></li><li><a href="/zh/examples/cog-overlay/">COG 山体阴影叠加</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>线与弧线</h2>
           <ul>
-            <li><a href="/zh/examples/line-river-rank/">北美河流等级</a></li><li><a href="/zh/examples/line-beijing-subway-dash/">北京地铁虚线</a></li><li><a href="/zh/examples/arc-pacific/">跨太平洋大圆弧</a></li><li><a href="/zh/examples/arc-atlantic/">跨大西洋机场连线</a></li>
+            <li><a href="/zh/examples/scene-world-river-glow/" aria-current="page">全球河网</a></li><li><a href="/zh/examples/line-river-rank/">北美河流等级</a></li><li><a href="/zh/examples/line-beijing-subway-dash/">北京地铁虚线</a></li><li><a href="/zh/examples/arc-pacific/">跨太平洋大圆弧</a></li><li><a href="/zh/examples/arc-atlantic/">跨大西洋机场连线</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>面与遮罩</h2>
+          <h2>散点</h2>
           <ul>
-            <li><a href="/zh/examples/polygon-us-density/">美国州人口密度</a></li><li><a href="/zh/examples/mask-california/">州界内的地震</a></li><li><a href="/zh/examples/mask-exclude-lakes/">排除湖面上的点</a></li><li><a href="/zh/examples/mask-spotlight/">地震分布聚光灯</a></li>
+            <li><a href="/zh/examples/scene-world-population-bubbles/">全球城市人口气泡图</a></li><li><a href="/zh/examples/point-major-airports/">欧洲机场分布</a></li><li><a href="/zh/examples/point-coastal-ports/">欧洲港口散点</a></li><li><a href="/zh/examples/point-quake-magnitude/">地震震级散点</a></li><li><a href="/zh/examples/layer-class-point/">GeoArrow 散点图</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>面与掩膜</h2>
+          <ul>
+            <li><a href="/zh/examples/polygon-lakes/">北美五大湖</a></li><li><a href="/zh/examples/polygon-us-density/">美国州人口密度</a></li><li><a href="/zh/examples/mask-california/">州界内的地震</a></li><li><a href="/zh/examples/mask-exclude-lakes/">排除湖面上的点</a></li><li><a href="/zh/examples/mask-spotlight/">地震分布聚光灯</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>图标与文字</h2>
@@ -219,7 +219,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/zh/examples/icon-airport-symbols/">机场剪影图标</a></li><li><a href="/zh/examples/icon-airport-atlas/">机场图标图集</a></li><li><a href="/zh/examples/icon-text-airports/">机场图标与代码</a></li><li><a href="/zh/examples/text-capital-labels/">欧洲首都标注</a></li><li><a href="/zh/examples/text-population-labels/">按人口调整字号</a></li><li><a href="/zh/examples/text-airport-codes/">机场三字代码</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>聚合</h2>
+          <h2>热力图</h2>
           <ul>
             <li><a href="/zh/examples/heatmap-quake-frequency/">阿拉斯加地震频率</a></li><li><a href="/zh/examples/heatmap-quake-weight/">震级加权的密度</a></li><li><a href="/zh/examples/heatmap-basic/">全球地震热力图</a></li><li><a href="/zh/examples/heatmap-grid-3d/">网格 3D 热力图</a></li><li><a href="/zh/examples/heatmap-hexagon/">蜂窝 3D 热力图</a></li><li><a href="/zh/examples/grid-ports/">沿海港口方格</a></li><li><a href="/zh/examples/grid-city-population/">方格汇总城市人口</a></li><li><a href="/zh/examples/hexbin-earthquakes/">地震六边形聚合</a></li><li><a href="/zh/examples/hexbin-airports/">机场六边形密度</a></li><li><a href="/zh/examples/cluster-airports/">机场点聚合</a></li><li><a href="/zh/examples/cluster-quake-count/">可点击的地震聚合</a></li>
           </ul>
@@ -232,11 +232,6 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <h2>3D 场景</h2>
           <ul>
             <li><a href="/zh/examples/column-building-heights/">纽约建筑高度柱图</a></li><li><a href="/zh/examples/column-earthquake-depth/">阿拉斯加地震深度柱</a></li><li><a href="/zh/examples/polygon-extruded-buildings/">曼哈顿建筑挤出</a></li><li><a href="/zh/examples/polygon-extrusion-toggle/">建筑平面与立体切换</a></li><li><a href="/zh/examples/terrain-elevation-scale/">地形高程倍率</a></li><li><a href="/zh/examples/model-airport-aircraft/">机场上的飞机模型</a></li><li><a href="/zh/examples/model-rotation/">调整三维模型方位</a></li><li><a href="/zh/examples/point-cloud-lod/">按距离调节点云细节</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
-          <h2>影像与瓦片</h2>
-          <ul>
-            <li><a href="/zh/examples/bitmap-opacity/">调整影像透明度</a></li><li><a href="/zh/examples/raster-tile-overzoom/">栅格瓦片超采样</a></li><li><a href="/zh/examples/raster-tile-wmts/">WMTS 栅格瓦片</a></li><li><a href="/zh/examples/mvt-hydrography-style/">矢量瓦片水系样式</a></li><li><a href="/zh/examples/mvt-city-picking/">拾取矢量瓦片城市</a></li><li><a href="/zh/examples/cog-overlay/">COG 山体阴影叠加</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>动画</h2>
@@ -308,16 +303,16 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <div class="example-heading">
           <div>
             <div class="example-title">
-              <span class="example-category">场景地图</span>
-              <h1>北美河网光点图</h1>
+              <span class="example-category">图层</span>
+              <h1>全球河网</h1>
             </div>
-            <p class="example-description">用河道采样点描绘北美主要河网，放大可沿光点查看河流走向。</p>
+            <p class="example-description">用 Natural Earth 河流中心线绘制全球河网，放大可查看各地河流的走向。</p>
             <details class="example-data">
     <summary>数据来源与下载</summary>
-    <ul><li><a href="https://www.naturalearthdata.com/downloads/">Natural Earth</a></li><li><a href="https://openfreemap.org/">OpenFreeMap</a></li></ul>
+    <ul><li><a href="https://www.naturalearthdata.com/downloads/">Natural Earth</a></li></ul>
     
-    
-    <ul><li><a href="https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson" download><code>rivers.geojson</code></a></li></ul>
+    <p>以 / 开头的本地文件需要按所示路径放入项目的 public 目录。</p>
+    <ul><li><a href="/world-land.geojson" download><code>/world-land.geojson</code></a></li><li><a href="https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson" download><code>rivers.geojson</code></a></li></ul>
   </details>
           </div>
           <div class="example-heading-actions">
@@ -329,7 +324,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="北美河网光点图" data-example-frame style="background-color: #071520" data-requires-amap tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="全球河网" data-example-frame style="background-color: #071520" tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">正在加载地图…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -342,45 +337,28 @@ gtag('config', 'G-VNKSY21YXT');</script>
               </div>
             </div>
             <div class="example-editor-code" id="example-source">
-              <pre><code data-example-source>import { Map, tableFromGeoJSON } from &#39;@antv/l7&#39;;
-
-// Natural Earth river and lake centerlines with names and scale ranks.
-const { features: rivers } = await fetch(&#39;https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson&#39;).then((response) =&gt; response.json());
-const features = rivers.flatMap(({ geometry }) =&gt; geometry.coordinates.flat().map((coordinates) =&gt; ({
-  type: &#39;Feature&#39;,
-  geometry: { type: &#39;Point&#39;, coordinates },
-})));
-const points = tableFromGeoJSON({ type: &#39;FeatureCollection&#39;, features });
+              <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
 
 const map = new Map({
   container: &#39;map&#39;,
-  map: (container) =&gt;
-    new window.AMap.Map(container, {
-      center: [-95, 40.5],
-      zoom: 4.6,
-      viewMode: &#39;2D&#39;,
-      zooms: [2.8, 20],
-      showOversea: true,
-      mapStyle: &#39;amap://styles/dark&#39;,
-    }),
+  map: { type: &#39;none&#39;, wrapLongitude: false, backgroundColor: &#39;#071520&#39; },
+});
+await map.ready;
+map.fitBounds([[-179.9, -59], [179.9, 84]], { padding: 24 });
+
+await map.addLayer({
+  id: &#39;world-land&#39;, type: &#39;polygon&#39;, data: &#39;/world-land.geojson&#39;,
+  fill: &#39;#112634&#39;, stroke: &#39;#325165&#39;, strokeWidth: 0.7,
 });
 
 await map.addLayer({
-  id: &#39;river-halo&#39;,
-  type: &#39;point&#39;,
-  data: points,
-  radius: 2.2,
-  fill: &#39;#1fb6d0&#39;,
-  opacity: 0.07,
-});
-
-await map.addLayer({
-  id: &#39;river-points&#39;,
-  type: &#39;point&#39;,
-  data: points,
-  radius: 0.68,
-  fill: &#39;#87fae7&#39;,
-  opacity: 0.39,
+  id: &#39;river-network&#39;, type: &#39;line&#39;,
+  // Natural Earth includes both LineString and MultiLineString river centerlines.
+  data: &#39;https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson&#39;,
+  stroke: &#39;#82f3e6&#39;, opacity: 0.74,
+  strokeWidth: ({ properties }) =&gt; properties.scalerank &lt;= 3 ? 1.15 : 0.65,
+  glow: { color: &#39;#159dbb&#39;, radius: 1.5, opacity: 0.45 },
+  strokeLinecap: &#39;round&#39;, strokeLinejoin: &#39;round&#39;,
 });
 </code></pre>
             </div>

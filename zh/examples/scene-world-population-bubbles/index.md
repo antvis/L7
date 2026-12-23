@@ -1,8 +1,8 @@
 # 全球城市人口气泡图
 
-用气泡大小和颜色对比 Natural Earth 样本中的城市人口，点击气泡查看城市名称和人口。
+用气泡大小和颜色对比 GeoNames 样本中的城市人口。放大可显示更多城市和人口标注，点击气泡可查看完整人口数。
 
-分类: 场景地图
+分类: 图层
 在线运行: https://l7.antv.vision/zh/examples/scene-world-population-bubbles/
 
 ```js
@@ -10,9 +10,6 @@ import { Map } from '@antv/l7';
 
 // GeoNames city locations with names, population counts, and capital flags.
 const { features } = await fetch('https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr').then((response) => response.json());
-const cities = features
-  .filter(({ properties }) => properties.population >= 250_000)
-  .sort((a, b) => b.properties.population - a.properties.population);
 
 const container = document.getElementById('map');
 container.style.background = '#0a1620';
@@ -26,6 +23,8 @@ await map.addLayer({
   // Natural Earth generalized land polygons for the global basemap.
   data: '/world-land.geojson',
   fill: '#1b3340',
+  stroke: '#385565',
+  strokeWidth: 0.8,
 });
 
 await map.addComponent({
@@ -33,26 +32,50 @@ await map.addComponent({
 });
 
 const domain = [250_000, 36_000_000];
-const populationFormat = new Intl.NumberFormat();
-await map.addLayer({
-  id: 'city-population',
-  type: 'point',
-  data: { type: 'FeatureCollection', features: cities },
-  radius: {
-    field: 'population',
-    scale: { type: 'sqrt', domain, range: [2.6, 17], clamp: true },
-  },
-  fill: {
-    field: 'population',
-    scale: { type: 'sqrt', domain, range: ['#34b6b7', '#74dfad', '#cef8d6'], clamp: true },
-  },
-  opacity: 0.68,
-  onClick: ({ featureIndex, properties }) => {
-    void map.updateComponent('city-details', {
-      coordinates: cities[featureIndex].geometry.coordinates,
-      content: `${properties.name} · ${populationFormat.format(properties.population)}`,
-      visible: true,
-    });
-  },
-});
+const populationFormat = new Intl.NumberFormat('en');
+const compactPopulation = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
+
+// Add progressively smaller cities as the map gains room for them. Tiers do not duplicate cities.
+const pointTiers = [[undefined, 3_000_000], [3.5, 1_000_000], [5.5, 250_000]];
+const labelTiers = [[undefined, 8_000_000], [3.5, 2_000_000], [5.5, 750_000], [7.5, 250_000]];
+function citiesInTier(tiers, index) {
+  const [, minimum] = tiers[index];
+  const maximum = tiers[index - 1]?.[1] ?? Infinity;
+  return features.filter(({ properties: { population } }) => population >= minimum && population < maximum);
+}
+
+for (const [index, [minVisibleZoom]] of pointTiers.entries()) {
+  const cities = citiesInTier(pointTiers, index);
+  await map.addLayer({
+    id: `city-population-${index}`, type: 'point', minVisibleZoom,
+    data: { type: 'FeatureCollection', features: cities },
+    radius: {
+      field: 'population',
+      scale: { type: 'sqrt', domain, range: [2.6, 17], clamp: true },
+    },
+    fill: {
+      field: 'population',
+      scale: { type: 'sqrt', domain, range: ['#34b6b7', '#74dfad', '#cef8d6'], clamp: true },
+    },
+    opacity: 0.68,
+    onClick: ({ featureIndex, properties }) => {
+      void map.updateComponent('city-details', {
+        coordinates: cities[featureIndex].geometry.coordinates,
+        content: `${properties.name} · ${populationFormat.format(properties.population)}`,
+        visible: true,
+      });
+    },
+  });
+}
+
+for (const [index, [minVisibleZoom]] of labelTiers.entries()) {
+  await map.addLayer({
+    id: `city-labels-${index}`, type: 'text', minVisibleZoom,
+    data: { type: 'FeatureCollection', features: citiesInTier(labelTiers, index) },
+    text: ({ properties }) => `${properties.name} · ${compactPopulation.format(properties.population)}`,
+    fontSize: 11, fontWeight: '600', fill: '#e0fbf4', haloColor: '#0a1620',
+    anchor: [0.5, 1], offset: [0, index === 0 ? -17 : -9],
+    collisionGroup: 'population-labels', collisionPriority: { field: 'population' },
+  });
+}
 ```

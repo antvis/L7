@@ -2,7 +2,7 @@
 
 Compare selected airports by Natural Earth map scale rank. Select a marker for its name and code.
 
-Category: Map scenes
+Category: Layers
 Run online: https://l7.antv.vision/examples/point-major-airports/
 
 ```js

@@ -1,6 +1,6 @@
 # L7 在线示例
 
-共 165 个可运行的地图示例，每个示例附完整可复制的源码。
+共 164 个可运行的地图示例，每个示例附完整可复制的源码。
 
 ## 场景地图
 
@@ -12,23 +12,17 @@
 - [德国油价区域差异回放](https://l7.antv.vision/zh/examples/scene-germany-fuel-prices/index.md): 播放各两位邮编区的每日油价差异，点击分区查看当天相对全国均值的价差。油价为模拟数据。
 - [台风摩羯路径回放](https://l7.antv.vision/zh/examples/scene-typhoon-yagi-replay/index.md): 沿历史最佳路径回放 2024 年台风摩羯，查看台风中心的位置和最大持续风速。
 - [勃朗峰三维地形与卫星影像](https://l7.antv.vision/zh/examples/terrain-relief-texture/index.md): 高程用 Mapzen 地形瓦片，影像用星图地球卫星瓦片，在当前视角切换二维与三维，观察勃朗峰的冰川、山脊和山谷。
-- [从球面地图飞到霞慕尼](https://l7.antv.vision/zh/examples/globe-to-city/index.md): 在独立地球和城市地图之间往返，观察地形底图、贴地路线、空中弧线和区域叠加如何随投影平滑变化。
+- [从球面地图飞到北京故宫](https://l7.antv.vision/zh/examples/globe-to-city/index.md): 点击「故宫」，从卫星地球飞到北京故宫，在平面视图中俯瞰宫城。
 - [月球](https://l7.antv.vision/zh/examples/scene-moon/index.md): 用球面视图渲染月球：一张 NASA 全月影像铺在球面上，拖动即可环游月面。
-- [三堤十里琅珰九溪路 · 3D 路书](https://l7.antv.vision/zh/examples/hangzhou-terrain-route/index.md): 在叠加卫星影像的三维地形上播放杭州步行轨迹。进度按 KML 路线的累计距离推进。
+- [西湖标毅线 · 3D 路书](https://l7.antv.vision/zh/examples/hangzhou-terrain-route/index.md): 在西湖区域卫星影像和 DEM 构成的三维地形上，按累计距离回放从老和云起到吴山大观的步行轨迹。
 - [全球夜光与 3D 航线](https://l7.antv.vision/zh/examples/scene-night-lights-flights/index.md): 在 2024 年夜光地球上查看 30 个重点城市、24 个航空枢纽和 600 条航线。拖动地球浏览航线，光带沿弧线移动，弧线抬升幅度随航程增加。
 - [霓虹城市地球](https://l7.antv.vision/zh/examples/scene-neon-globe/index.md): 用城市人口驱动沿地表向外伸出的渐变光柱。移动鼠标高亮国界，点击城市标注查看选中样式。
 - [全球卫星影像与城市人口](https://l7.antv.vision/zh/examples/scene-night-lights-population/index.md): 在 全球卫星影像上比较 GeoNames 数据中人口最多的 600 个城市。圆柱高度按人口平方根缩放，点击查看人数。
 - [夜光地球与人口圆柱](https://l7.antv.vision/zh/examples/population-bars-3d/index.md): 在夜光地球上优先展示人口较多的格点，相邻圆柱留出间距，柱高表示格点人口。
 - [加载 3D 模型](https://l7.antv.vision/zh/examples/model-animated-ant/index.md): 在杭州 A Space 加载蚂蚁 GLB 模型，点击按钮切换跳舞和待机动作。
-- [杭州西湖浏览图](https://l7.antv.vision/zh/examples/scene-west-lake-watercolor/index.md): 将西湖手绘水彩叠加在高德街道底图上，悬停查看按高德坐标标注的西湖十景与保俶塔。插画为近似配准，湖岸与道路不完全重合。
-- [纽约出租车轨迹光点图](https://l7.antv.vision/zh/examples/scene-nyc-taxi-glow/index.md): 在 MapLibre 底图上用 10 万个光点勾勒行车网络，叠加 996 条原始出租车轨迹及同路线的错时回放，共 10,000 条。
+- [纽约出租车轨迹光点图](https://l7.antv.vision/zh/examples/scene-nyc-taxi-glow/index.md): 在美国州界和纽约五区边界上，用 10 万个光点勾勒行车网络，叠加 996 条原始出租车轨迹及同路线的错时回放，共 10,000 条。
 - [纽约出租车与 3D 楼群](https://l7.antv.vision/zh/examples/scene-nyc-taxi-buildings/index.md): 随地图加载纽约和新泽西两岸的 3D 楼宇，在城市路网上播放 10,000 条出租车轨迹，包含 996 条原始轨迹和同路线的错时回放。
-- [北美河网光点图](https://l7.antv.vision/zh/examples/scene-world-river-glow/index.md): 用河道采样点描绘北美主要河网，放大可沿光点查看河流走向。
-- [城市迁徙弧线图](https://l7.antv.vision/zh/examples/scene-china-migration-glow/index.md): 用原版弧线地图的 6,780 条城市迁徙记录绘制紫色光弧，突出往来密集的城市。
-- [全球城市人口气泡图](https://l7.antv.vision/zh/examples/scene-world-population-bubbles/index.md): 用气泡大小和颜色对比 Natural Earth 样本中的城市人口，点击气泡查看城市名称和人口。
-- [欧洲机场分布](https://l7.antv.vision/zh/examples/point-major-airports/index.md): 按 Natural Earth 的制图等级标出欧洲代表性机场，点击查看名称和代码。
-- [欧洲主要河流](https://l7.antv.vision/zh/examples/line-rivers/index.md): 沿真实河道查看多瑙河、莱茵河等主要河流，点击线段查看河名。
-- [北美五大湖](https://l7.antv.vision/zh/examples/polygon-lakes/index.md): 用多边形描绘五大湖的水面范围和岸线，点击湖面查看名称。
+- [城市迁徙弧线图](https://l7.antv.vision/zh/examples/scene-china-migration-glow/index.md): 用原版弧线地图的 6,780 条记录绘制蓝色迁徙路线。线路越密集越亮，主要迁出路线用带拖尾的飞线表示。
 
 ## 底图
 
@@ -92,6 +86,11 @@
 
 ## 图层
 
+- [杭州西湖浏览图](https://l7.antv.vision/zh/examples/scene-west-lake-watercolor/index.md): 将西湖手绘水彩叠加在高德街道底图上，悬停查看按高德坐标标注的西湖十景与保俶塔。插画为近似配准，湖岸与道路不完全重合。
+- [全球河网](https://l7.antv.vision/zh/examples/scene-world-river-glow/index.md): 用 Natural Earth 河流中心线绘制全球河网，放大可查看各地河流的走向。
+- [全球城市人口气泡图](https://l7.antv.vision/zh/examples/scene-world-population-bubbles/index.md): 用气泡大小和颜色对比 GeoNames 样本中的城市人口。放大可显示更多城市和人口标注，点击气泡可查看完整人口数。
+- [欧洲机场分布](https://l7.antv.vision/zh/examples/point-major-airports/index.md): 按 Natural Earth 的制图等级标出欧洲代表性机场，点击查看名称和代码。
+- [北美五大湖](https://l7.antv.vision/zh/examples/polygon-lakes/index.md): 用多边形描绘五大湖的水面范围和岸线，点击湖面查看名称。
 - [欧洲港口散点](https://l7.antv.vision/zh/examples/point-coastal-ports/index.md): 在海岸线上展示 Natural Earth 港口位置。
 - [地震震级散点](https://l7.antv.vision/zh/examples/point-quake-magnitude/index.md): 用散点面积表达美国西海岸的地震震级。
 - [北美河流等级](https://l7.antv.vision/zh/examples/line-river-rank/index.md): 用河流等级驱动线宽，区分干流和支流。
