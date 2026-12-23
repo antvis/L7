@@ -47,6 +47,7 @@ export function createCase(): VisualCase {
         pickable: true,
         featureId: (_, i) => `line-${i}`,
         stroke: (_, i) => routeColors[i],
+        strokeEnd: '#f8e5a8',
         data: {
           type: 'FeatureCollection',
           features: paths.map((coordinates, i) => ({
@@ -55,9 +56,12 @@ export function createCase(): VisualCase {
           })),
         },
         strokeWidth: { field: 'width', scale: { type: 'linear', domain: [1, 4], range: [6, 16] } },
+        glow: { radius: 3, color: '#d6f3ee', opacity: 0.3 },
         strokeDasharray: (_, i) => (i % 2 ? [19, 9] : null),
         strokeLinecap: 'round',
         strokeLinejoin: 'round',
+        hover: { stroke: '#ffffff' },
+        selection: { stroke: '#f6cb63' },
       } satisfies FullLayerConfig<'line', 'strokeAnimation' | 'elevationScale' | 'transitions'>,
     ],
   };

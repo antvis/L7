@@ -16,6 +16,7 @@ export function createCase(): VisualCase {
         zIndex: 5,
         minVisibleZoom: 6,
         maxVisibleZoom: 16,
+        pickable: true,
         coordinates: [...camera.center, 80],
         radius: 2.5,
         lod: true,

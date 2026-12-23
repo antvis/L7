@@ -4,11 +4,13 @@ import { resolveBasemap } from '../../../src/basemap/factory';
 import type { CameraState } from '../../../src/engine/camera';
 import { WebMercatorViewport } from '../../../src/engine';
 import { projectionUniforms } from '../../../src/layer/utils/shader';
+import type { GaodeCustomCoords } from '../../../src/basemap/gaode-viewport';
 
 /** 可触发事件的高德形状假实例 */
 class FakeAMap implements GaodeInstance {
   private readonly listeners = new Map<string, Array<() => void>>();
   state = { lng: 116.39, lat: 39.9, zoom: 11, rotation: 30, pitch: 0 };
+  customCoords?: GaodeCustomCoords;
 
   getCenter() {
     return { lng: this.state.lng, lat: this.state.lat };
@@ -160,7 +162,7 @@ describe('GaodeCameraProvider', () => {
     let customCenter: number[] | null = null;
     fake.customCoords = {
       lngLatsToCoords: (values) => values.map(([lng, lat]) => [lng * 1000, lat * 1000]),
-      setCenter: (center) => {
+      setCenter: (center: number[]) => {
         customCenter = center;
       },
       getCameraParams: () => ({

@@ -35,6 +35,13 @@ export function createCase(): VisualCase {
         fontWeight: 'bold',
         fill: '#194c62',
         haloColor: '#fbf0ce',
+        background: {
+          color: '#f9edcfdd',
+          padding: [6, 3],
+          borderRadius: 4,
+          borderColor: '#194c62',
+          borderWidth: 1,
+        },
         anchor: [0.25, 0.7],
         offset: [12, -5],
         wrapWidth: 100,

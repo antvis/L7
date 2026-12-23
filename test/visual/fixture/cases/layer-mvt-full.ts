@@ -98,10 +98,13 @@ export function createCase(): VisualCase {
         maxVisibleZoom: 9,
         data: { tiles: data, minTileZoom: 0, maxTileZoom: 0, maxCacheSize: 6 },
         sourceLayer: 'districts',
+        filter: () => true,
         pickable: true,
         point: { radius: 11, fill: '#d94861' },
         line: { strokeWidth: 5, stroke: '#28417e' },
         polygon: { fill: '#24a993' },
+        hover: { fill: '#ffe08a', stroke: '#ffffff' },
+        selection: { fill: '#f08aa7', stroke: '#28365f' },
       } satisfies FullLayerConfig<'mvt'>,
     ],
     async afterAdd(map) {

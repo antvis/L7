@@ -25,6 +25,7 @@ export function createCase(): VisualCase {
         content: 'Central station',
         visible: true,
         closeButton: false,
+        interactive: false,
         offsetX: 16,
         offsetY: -18,
       } satisfies Required<PopupConfig>);

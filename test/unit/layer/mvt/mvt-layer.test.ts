@@ -5,6 +5,7 @@ import { VectorTileFeature } from '@mapbox/vector-tile';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { WebMercatorViewport } from '../../../../src/engine';
 import type { FeatureHighlight, LayerContext } from '../../../../src/layer';
+import type { ColorValue } from '../../../../src/layer';
 import { MvtLayer } from '../../../../src/layer/mvt';
 import { PointLayer } from '../../../../src/layer/point';
 import { PolygonLayer } from '../../../../src/layer/polygon';
@@ -183,7 +184,7 @@ describe('MvtLayer', () => {
     const camera = { longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 };
     const viewport = new WebMercatorViewport(camera, 512, 512);
     const invalidate = vi.fn();
-    const style = vi.fn(() => '#ff0000');
+    const style = vi.fn((): ColorValue => '#ff0000');
     const layer = new MvtLayer({
       data: { tiles: 'https://tiles/{z}/{x}/{y}.pbf', minTileZoom: 0, maxTileZoom: 1 },
       sourceLayer: ['districts'],

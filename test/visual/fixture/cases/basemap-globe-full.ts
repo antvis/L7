@@ -9,13 +9,18 @@ export function createCase(): VisualCase {
     bearing: -26,
     pitch: 21,
     interactive: true,
+    boxZoom: true,
     dragPan: true,
     dragRotate: false,
     scrollZoom: true,
     doubleClickZoom: false,
     touchZoomRotate: true,
     touchPitch: false,
+    keyboard: true,
     cooperativeGestures: true,
+    globeOffset: [0, 0],
+    atmosphere: true,
+    lighting: { sun: [-35, 18], ambient: 0.08, softness: 0.14 },
   } satisfies Required<Extract<StandaloneBasemap, { type: 'globe' }>>;
   const ring: [number, number][] = [
     [-154, 5],

@@ -30,12 +30,12 @@ describe('COG loader', () => {
     expect(fromUrl).toHaveBeenLastCalledWith('demo.tif', { blockSize: 64 * 1024 }, undefined);
     expect(result.bounds).toEqual([100, 20, 104, 22]);
     expect(result.width).toBe(2);
-    expect([...result.pixels]).toEqual([255, 0, 0, 255, 0, 255, 0, 255]);
+    expect(Array.from(result.pixels)).toEqual([255, 0, 0, 255, 0, 255, 0, 255]);
   });
 
   it('读取第一波段并将 nodata 转为 0', async () => {
     const result = await loadCogTerrain('dem.tif', 2);
-    expect([...result.elevations]).toEqual([10, 0]);
+    expect(Array.from(result.elevations)).toEqual([10, 0]);
   });
 
   it('按指定顺序读取原始波段并显示归一化差值，保留 nodata 透明度', async () => {

@@ -5,7 +5,7 @@ export function createCase() {
 
   return {
     camera,
-    map: { ...camera, type: 'globe', backgroundColor: '#152622', interactive: false },
+    map: { ...camera, type: 'globe', interactive: false },
     layers: [{
       id: 's2',
       type: 's2',

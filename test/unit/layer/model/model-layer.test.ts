@@ -92,7 +92,7 @@ describe('ModelLayer', () => {
     });
     const draw = vi.spyOn(ModelNode.prototype, 'draw').mockImplementation(function (this: ModelNode) {
       expect(this.model.indexBuffer?.byteLength).toBe(3 * Uint32Array.BYTES_PER_ELEMENT);
-      expect(this.model.material?.shaderInputs.getUniformValues().pbrMaterial.baseColorFactor)
+      expect(this.model.material?.shaderInputs.getUniformValues()?.pbrMaterial?.baseColorFactor)
         .toEqual([1, 0, 0, 0.5]);
       return true;
     });
@@ -113,14 +113,16 @@ describe('ModelLayer', () => {
     const device = new NullDevice({});
     const layer = new ModelLayer({ data: triangleGltfUrl(), coordinates: [0, 0] });
     const draw = vi.spyOn(ModelNode.prototype, 'draw').mockImplementation(function (this: ModelNode) {
-      const { modelViewProjectionMatrix, modelMatrix } = this.model.shaderInputs.getUniformValues().pbrProjection;
+      const projection = this.model.shaderInputs.getUniformValues()?.pbrProjection;
+      if (!projection) throw new Error('Expected pbrProjection uniforms');
+      const { modelViewProjectionMatrix, modelMatrix } = projection;
       const expectedOrigin = new Matrix4(viewport.viewProjectionMatrix)
         .transform([256 + 2 * viewport.unitsPerMeter, 256, 0, 1]);
       expect((modelMatrix as number[])[12]).toBe(2);
       expect(Array.from(modelViewProjectionMatrix as number[]).slice(12)).toEqual(
         Array.from(expectedOrigin, (component) => expect.closeTo(component, 10)),
       );
-      expect(this.model.material?.shaderInputs.getUniformValues().pbrMaterial.baseColorFactor)
+      expect(this.model.material?.shaderInputs.getUniformValues()?.pbrMaterial?.baseColorFactor)
         .toEqual([1, 0.5, 0.2, 1]);
       return true;
     });
@@ -172,7 +174,7 @@ describe('ModelLayer', () => {
     });
     try {
       await layer.build({ device, viewport: view, invalidate: vi.fn() });
-      expect(layer.pick(view.project(coordinates), view)).toBe(0);
+      expect(layer.pick(view.project([coordinates[0], coordinates[1]], coordinates[2]), view)).toBe(0);
       expect(layer.pick(view.project([36, 25]), view)).toBeNull();
     } finally {
       layer.destroy();
@@ -205,8 +207,13 @@ describe('ModelLayer', () => {
     const clock = vi.spyOn(performance, 'now').mockReturnValue(1000);
     const jointX: number[] = [];
     const draw = vi.spyOn(ModelNode.prototype, 'draw').mockImplementation(function (this: ModelNode) {
-      const { jointMatrix } = this.model.shaderInputs.getUniformValues().skin;
-      jointX.push((jointMatrix as Float32Array)[12]);
+      const skin = this.model.shaderInputs.getUniformValues()?.skin;
+      if (!skin) throw new Error('Expected skin uniforms');
+      const { jointMatrix } = skin;
+      if (!Array.isArray(jointMatrix) || typeof jointMatrix[12] !== 'number') {
+        throw new Error('Expected joint matrix');
+      }
+      jointX.push(jointMatrix[12]);
       return true;
     });
     const invalidate = vi.fn();

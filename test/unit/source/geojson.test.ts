@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { geojsonLoader, tableFromGeoJSON, type FeatureCollection } from '../../../src/source/geojson';
 import { readPaths, readPolygons } from '../../../src/layer/utils/geometry';
 
-const collection = {
+const collection: FeatureCollection = {
   type: 'FeatureCollection',
   features: [
     { type: 'Feature', geometry: { type: 'Point', coordinates: [121.47, 31.23] } },
@@ -73,8 +73,10 @@ describe('geojsonLoader', () => {
     expect(data.geometryColumn).toBe('geometry');
 
     const geometry = data.arrow.getChild('geometry');
+    if (!geometry) throw new Error('Expected geometry column');
     expect(geometry.length).toBe(2);
     const coords = geometry.getChildAt(0);
+    if (!coords) throw new Error('Expected coordinate values');
     expect(coords.get(0)).toBe(121.47);
     expect(coords.get(1)).toBe(31.23);
     expect(coords.get(2)).toBe(116.4);
@@ -101,9 +103,10 @@ describe('geojsonLoader', () => {
   });
 
   it('拒绝当前未支持的 GeoJSON 几何', () => {
-    expect(() => tableFromGeoJSON({ type: 'FeatureCollection', features: [
+    const unsupported = { type: 'FeatureCollection', features: [
       { geometry: { type: 'GeometryCollection', geometries: [] } },
-    ] })).toThrow(/GeometryCollection/);
+    ] } as unknown as FeatureCollection;
+    expect(() => tableFromGeoJSON(unsupported)).toThrow(/GeometryCollection/);
   });
 });
 

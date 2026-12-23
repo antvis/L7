@@ -55,6 +55,7 @@ export function createCase(): VisualCase {
         maxTileZoom: 3,
         centerOnTerrain: true,
         elevationScale: 34,
+        depthWrite: true,
         fill: '#5c9084',
       } satisfies FullLayerConfig<'terrain-tile'>);
       for (let frame = 0; frame < 120; frame++) {

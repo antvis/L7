@@ -50,6 +50,15 @@ const multiLineString = tableFromGeoJSON({
   ],
 });
 
+function bufferData(options: unknown): ArrayBuffer | ArrayBufferView | undefined {
+  if (options instanceof ArrayBuffer || ArrayBuffer.isView(options)) return options;
+  if (typeof options === 'object' && options !== null && 'data' in options) {
+    const data = (options as { data?: unknown }).data;
+    if (data instanceof ArrayBuffer || ArrayBuffer.isView(data)) return data;
+  }
+  return undefined;
+}
+
 describe('LineLayer', () => {
   it('resamples a straight line when switching to globe and restores its flat geometry', () => {
     const device = new NullDevice({});
@@ -62,7 +71,7 @@ describe('LineLayer', () => {
     try {
       layer.build({ device, viewport: flat, invalidate: vi.fn() });
       const lengths = () => buffers.mock.calls.map(([options]) =>
-        typeof options === 'number' ? options : options.data?.byteLength);
+        typeof options === 'number' ? options : bufferData(options)?.byteLength);
       const flatLengths = lengths();
       expect(layer.pick(flat.project([50, 10]), flat)).toBe(0);
 
@@ -111,7 +120,7 @@ describe('LineLayer', () => {
     const buffers = vi.spyOn(device, 'createBuffer');
     try {
       layer.build({ device, viewport, invalidate: vi.fn() });
-      const attributes = buffers.mock.calls.map(([args]) => typeof args === 'number' ? null : args.data);
+      const attributes = buffers.mock.calls.map(([args]) => bufferData(args) ?? null);
       expect(attributes).toContainEqual(new Float32Array([0, 0.25, 0.25, 1, 0, 1]));
 
       const start = attributes.findIndex((attribute) => attribute instanceof Float32Array &&

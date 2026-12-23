@@ -17,6 +17,7 @@ export function createCase(): VisualCase {
         minVisibleZoom: 6,
         maxVisibleZoom: 17,
         maxSize: 180,
+        blockSize: 256 * 1024,
         bounds: [130.4036, 46.9081, 130.7415, 47.1045],
         data: new URL(
           '../landsat-8-vegetation.tif',

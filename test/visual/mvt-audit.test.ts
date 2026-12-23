@@ -39,9 +39,12 @@ describe('MVT rendering', () => {
   test('applies layer opacity to point, line and polygon geometry', async () => {
     const map = await runtime.openMap(runtime.page, { type: 'none', center: [0, 0], zoom: 0, backgroundColor: '#ffffff' });
     const [layer] = createCase().layers;
+    if (layer.type !== 'mvt') throw new Error('Expected MVT fixture');
+    const serializableLayer = { ...layer };
+    delete serializableLayer.filter;
     const capture = async (opacity: number) => {
       const bytes = await map.evaluate(async (map, { layer, opacity }) => {
-        await map.addLayer({ ...layer, opacity });
+        await map.addLayer({ ...layer, opacity, filter: () => true });
         const center = map.project([0, 0])!;
         for (let frame = 0; frame < 120 && !map.pick(center); frame++) {
           await new Promise(requestAnimationFrame);
@@ -50,7 +53,7 @@ describe('MVT rendering', () => {
         const image = await map.exportImage();
         map.removeLayer(layer.id);
         return [...new Uint8Array(await image.arrayBuffer())];
-      }, { layer, opacity });
+      }, { layer: serializableLayer, opacity });
       return PNG.sync.read(Buffer.from(bytes)).data;
     };
     expect((await capture(1)).some((channel) => channel !== 255)).toBe(true);

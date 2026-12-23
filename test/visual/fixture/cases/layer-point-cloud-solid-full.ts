@@ -26,6 +26,7 @@ export function createCase(): VisualCase {
         zIndex: 4,
         minVisibleZoom: -1,
         maxVisibleZoom: 7,
+        pickable: true,
         coordinates: [0, 0, 15],
         data: { positions },
         fill: '#316687',
