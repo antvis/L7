@@ -4,7 +4,9 @@ import './styles.css';
 
 const locale: Locale = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
 const site = document.querySelector('#site')!;
-site.innerHTML = header(locale, 'home') + home(locale) + footer(locale, 'home');
+if (!site.hasChildNodes()) {
+  site.innerHTML = header(locale, 'home') + home(locale) + footer(locale, 'home');
+}
 
 const heroMap = document.querySelector<HTMLElement>('[data-hero-map]');
 if (heroMap) {

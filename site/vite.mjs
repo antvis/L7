@@ -83,6 +83,14 @@ const enginePlugin = {
 
 const quickstartId = 'virtual:l7-home-quickstart';
 const quickstartPath = resolve(root, 'content/home-quickstart.ts');
+const renderQuickstart = async () => {
+  const code = await readFile(quickstartPath, 'utf8');
+  return codeToHtml(code.trimEnd(), {
+    lang: 'typescript',
+    theme: 'github-dark',
+    transformers: [{ pre(node) { delete node.properties.style; } }],
+  });
+};
 const quickstartPlugin = {
   name: 'l7-home-quickstart',
   resolveId(id) {
@@ -91,20 +99,56 @@ const quickstartPlugin = {
   async load(id) {
     if (id !== '\0' + quickstartId) return;
     this.addWatchFile(quickstartPath);
-    const code = await readFile(quickstartPath, 'utf8');
-    const html = await codeToHtml(code.trimEnd(), {
-      lang: 'typescript',
-      theme: 'github-dark',
-      transformers: [{ pre(node) { delete node.properties.style; } }],
-    });
-    return 'export const quickstartHtml = ' + JSON.stringify(html);
+    return 'export const quickstartHtml = ' + JSON.stringify(await renderQuickstart());
+  },
+};
+
+async function bundleHome() {
+  const quickstartHtml = await renderQuickstart();
+  const { outputFiles } = await bundle({
+    entryPoints: [resolve(root, 'utils/home-ssr.ts')],
+    bundle: true,
+    format: 'esm',
+    target: 'es2022',
+    write: false,
+    plugins: [
+      {
+        name: 'l7-home-ssr-quickstart',
+        setup(build) {
+          build.onResolve({ filter: /^virtual:l7-home-quickstart$/ }, () => ({ path: quickstartId, namespace: 'l7-quickstart' }));
+          build.onLoad({ filter: /.*/, namespace: 'l7-quickstart' }, () => ({
+            contents: 'export const quickstartHtml = ' + JSON.stringify(quickstartHtml),
+            loader: 'js',
+          }));
+        },
+      },
+    ],
+    logLevel: 'error',
+  });
+  return import(
+    'data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64')
+  );
+}
+
+const homePages = new Map([
+  [resolve(root, 'index.html'), 'en'],
+  [resolve(root, 'zh/index.html'), 'zh'],
+]);
+let builtHome;
+const homeSsrPlugin = {
+  name: 'l7-home-ssr',
+  async transformIndexHtml(html, { filename, server }) {
+    const locale = homePages.get(resolve(filename));
+    if (!locale) return html;
+    const { renderHome } = await (server ? bundleHome() : (builtHome ??= bundleHome()));
+    return html.replace('<div id="site"></div>', () => `<div id="site">${renderHome(locale)}</div>`);
   },
 };
 
 const config = {
   root,
   appType: 'mpa',
-  plugins: [docs.plugin, examples.plugin, blog.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin, localExampleRunner(root, host)],
+  plugins: [docs.plugin, examples.plugin, blog.plugin, seo.plugin, analyticsPlugin, enginePlugin, quickstartPlugin, homeSsrPlugin, localExampleRunner(root, host)],
   server: { host, port },
   preview: { host, port },
   resolve: { alias: {
