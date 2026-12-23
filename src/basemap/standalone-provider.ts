@@ -1,4 +1,4 @@
-import { GlobeViewport, CartesianViewport, WebMercatorViewport, type CameraFlightOptions, type CameraState, type GeographicProjection, type RenderViewport } from '../engine';
+import { GlobeViewport, CartesianViewport, WebMercatorViewport, type CameraFlightOptions, type CameraState, type CartesianDepthBounds, type GeographicProjection, type RenderViewport } from '../engine';
 import { flightCamera } from '../utils/camera';
 import { assert } from '../utils/assert';
 import type { CameraProvider } from './camera-provider';
@@ -13,6 +13,7 @@ export interface CameraLimits {
 export class StandaloneCameraProvider implements CameraProvider {
   private readonly listeners = new Set<(state: CameraState) => void>();
 
+  private depthBounds?: CartesianDepthBounds;
   private flightFrame = 0;
   private finishFlight?: (completed: boolean) => void;
   private morph?: { mercatorZoom: number; mercatorWeight: number };
@@ -31,6 +32,15 @@ export class StandaloneCameraProvider implements CameraProvider {
       'metersPerUnit and its reciprocal must be positive and finite',
     );
     this.setCameraState(state);
+  }
+
+  setDepthBounds([min, max]: CartesianDepthBounds): void {
+    assert(
+      min?.length === 3 && max?.length === 3
+        && [0, 1, 2].every((axis) => Number.isFinite(min[axis]) && Number.isFinite(max[axis]) && min[axis] <= max[axis]),
+      'Clipping bounds must contain ordered, finite XYZ coordinates',
+    );
+    this.depthBounds = [[...min], [...max]];
   }
 
   getCameraState(): CameraState {
@@ -153,7 +163,7 @@ export class StandaloneCameraProvider implements CameraProvider {
   createViewport(width: number, height: number, dpr: number, camera = this.state) {
     switch (this.mode) {
       case 'cartesian':
-        return new CartesianViewport(camera, width, height, dpr, this.cartesian?.metersPerUnit);
+        return new CartesianViewport(camera, width, height, dpr, this.cartesian?.metersPerUnit, this.depthBounds);
       case 'globe': {
         const morph = this.morph;
         const mercator = morph && new WebMercatorViewport(

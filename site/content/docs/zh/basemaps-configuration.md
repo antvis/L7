@@ -77,6 +77,8 @@ map.fitBounds([[0, 0], [600, 400]], { padding: 24 });
 | `touchPitch` | `boolean` | `true` | 双指同时上下滑动以倾斜。 |
 | `cooperativeGestures` | `boolean` | `false` | 设为 `true` 后，普通滚轮和单指手势用于滚动页面；Ctrl/Cmd 加滚轮缩放地图，双指拖动平移地图。 |
 
+地图就绪后，可以调用 [`map.resetCameraClippingRange(bounds)`](/documentation/map/#resetcameraclippingrange)，让深度裁剪范围贴合小型三维场景。
+
 ### 放置与取景
 
 [GeoJSON](/documentation/data/geojson/) 使用局部 `[x, y]`。放置室内图图片时，把世界范围 `bounds: [minX, minY, maxX, maxY]` 传给 [位图图层](/documentation/layers/configuration/#bitmap)，再用 [`map.fitBounds`](/documentation/map/#fitbounds) 将视角对准同一范围。图片像素尺寸不必等于世界范围；左上原点的图片标注 `[u, v]` 可按 `[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]` 转成局部坐标。

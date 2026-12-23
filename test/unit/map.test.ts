@@ -775,6 +775,32 @@ describe('Map API', () => {
     expect(provider.setCameraState).toHaveBeenCalledTimes(4);
   });
 
+  it('refreshes the Cartesian viewport when the clipping range changes', async () => {
+    const map = createMap({ type: 'cartesian', center: [0, 0], pitch: 30, interactive: false });
+    expect(() => map.resetCameraClippingRange([[-20, -30, 0], [20, 30, 3]]))
+      .toThrow('Viewport is not ready; await map.ready');
+    await map.ready;
+
+    const listener = vi.fn();
+    map.subscribeView(listener);
+    const center = map.project([0, 0]);
+    map.resetCameraClippingRange([[-20, -30, 0], [20, 30, 3]]);
+    expect(listener).toHaveBeenCalledTimes(2);
+    expect(map.project([0, 0])).toEqual(center);
+
+    expect(() => map.resetCameraClippingRange([[-20, -30, 3], [20, 30, 0]]))
+      .toThrow('Clipping bounds must contain ordered, finite XYZ coordinates');
+    expect(listener).toHaveBeenCalledTimes(2);
+  });
+
+  it('rejects resetting the clipping range in a geographic view', async () => {
+    const map = createMap();
+    await map.ready;
+
+    expect(() => map.resetCameraClippingRange([[-20, -30, 0], [20, 30, 3]]))
+      .toThrow('resetCameraClippingRange requires a built-in Cartesian view');
+  });
+
   it('fitBounds 带 duration 时平滑飞行到与瞬时适配相同的目标相机', async () => {
     const map = createMap();
     await map.ready;

@@ -33,6 +33,7 @@ import {
   WebMercatorViewport,
   type CameraFlightOptions,
   type CameraState,
+  type CartesianDepthBounds,
   type GeographicProjection,
   type RenderViewport,
   type Viewport,
@@ -417,6 +418,15 @@ export class Map {
     if (duration > 0) return this.flyTo({ ...camera, duration });
     this.setCamera(camera);
     return undefined;
+  }
+
+  /** Fits the Cartesian camera's depth clipping planes to a scene box. X/Y use local units and Z uses meters. */
+  resetCameraClippingRange(bounds: CartesianDepthBounds): void {
+    assert(this.viewport, 'Viewport is not ready; await map.ready');
+    assert(this.viewport.projection === 'cartesian' && this.provider instanceof StandaloneCameraProvider,
+      'resetCameraClippingRange requires a built-in Cartesian view');
+    this.provider.setDepthBounds(bounds);
+    this.onCameraChange();
   }
 
   /** Map coordinates (same datum as the basemap) → CSS pixels relative to the container's top-left corner. Returns null on the far side of the globe. */

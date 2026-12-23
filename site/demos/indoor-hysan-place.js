@@ -10,7 +10,41 @@ const [units, amenities, occupants] = await Promise.all([
 ]);
 
 const levels = ['G/F', '1/F', '3/F', '5/F'];
+// The source records floor elevations, so use a uniform display height for the units.
+const unitHeight = 3;
 let currentLevel = '1/F';
+
+// Keep GPU coordinates close to zero at indoor zoom levels.
+const [originLng, originLat] = [114.183, 22.28];
+const metersPerDegree = 111319.49;
+const metersPerDegreeLng = metersPerDegree * Math.cos(originLat * Math.PI / 180);
+
+function toLocalMeters([lng, lat, ...rest]) {
+  return [(lng - originLng) * metersPerDegreeLng, (lat - originLat) * metersPerDegree, ...rest];
+}
+
+for (const { geometry } of units.features) {
+  geometry.coordinates = geometry.coordinates.map((ring) => ring.map(toLocalMeters));
+}
+for (const { geometry } of amenities.features) {
+  const [x, y] = toLocalMeters(geometry.coordinates);
+  geometry.coordinates = [x, y, unitHeight];
+}
+for (const { geometry } of occupants.features) {
+  if (geometry) geometry.coordinates = toLocalMeters(geometry.coordinates);
+}
+
+const bounds = [[Infinity, Infinity], [-Infinity, -Infinity]];
+for (const { geometry } of units.features) {
+  for (const ring of geometry.coordinates) {
+    for (const [x, y] of ring) {
+      bounds[0][0] = Math.min(bounds[0][0], x);
+      bounds[0][1] = Math.min(bounds[0][1], y);
+      bounds[1][0] = Math.max(bounds[1][0], x);
+      bounds[1][1] = Math.max(bounds[1][1], y);
+    }
+  }
+}
 
 const container = document.getElementById('map');
 container.style.background = 'radial-gradient(ellipse at center, #243247, #141928)';
@@ -22,6 +56,7 @@ const map = new Map({
   },
 });
 await map.ready;
+map.resetCameraClippingRange([[...bounds[0], 0], [...bounds[1], unitHeight]]);
 
 await map.addComponent({
   id: 'details',
@@ -71,19 +106,16 @@ await map.addLayer({
       unknown: '#33506e',
     },
   },
-  opacity: 0.92,
-  strokeColor: '#1c2c3f',
-  strokeWidth: 0.6,
+  elevation: unitHeight,
   pickable: true,
-  onClick: ({ x, y, properties }) => {
-    const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);
+  onClick: ({ coordinate: coordinates, properties }) => {
     if (!coordinates) return;
     const shop = occupants.features.find(
       (item) => item.properties.level === currentLevel
         && item.properties.name
         && item.geometry
-        && Math.abs(item.geometry.coordinates[0] - coordinates[0]) < 0.0004
-        && Math.abs(item.geometry.coordinates[1] - coordinates[1]) < 0.0004,
+        && Math.abs(item.geometry.coordinates[0] - coordinates[0]) < 0.0004 * metersPerDegreeLng
+        && Math.abs(item.geometry.coordinates[1] - coordinates[1]) < 0.0004 * metersPerDegree,
     );
     const content = shop ? `${shop.properties.name} · ${shop.properties.nameZh ?? ''}` : properties.category;
     void map.updateComponent('details', { coordinates, content, visible: true });
@@ -114,18 +146,8 @@ await map.addLayer({
   fontSize: 11,
 });
 
-const bounds = [[Infinity, Infinity], [-Infinity, -Infinity]];
-for (const feature of units.features) {
-  for (const ring of feature.geometry.coordinates) {
-    for (const [lng, lat] of ring) {
-      bounds[0][0] = Math.min(bounds[0][0], lng);
-      bounds[0][1] = Math.min(bounds[0][1], lat);
-      bounds[1][0] = Math.max(bounds[1][0], lng);
-      bounds[1][1] = Math.max(bounds[1][1], lat);
-    }
-  }
-}
 map.fitBounds(bounds, { padding: 36 });
+map.setPitch(45);
 
 await map.addComponent({
   id: 'levels',

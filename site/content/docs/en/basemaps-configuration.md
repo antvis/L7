@@ -77,6 +77,8 @@ Pass these options in the `map` field of `new Map({ container, map: { ... } })`.
 | `touchPitch` | `boolean` | `true` | Drag both fingers vertically together to tilt. |
 | `cooperativeGestures` | `boolean` | `false` | Set `true` to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan. |
 
+After the map is ready, use [`map.resetCameraClippingRange(bounds)`](/documentation/map/#resetcameraclippingrange) to fit the depth range to a small 3D scene.
+
 ### Place and frame a floor plan
 
 Use local `[x, y]` coordinates in [GeoJSON](/documentation/data/geojson/). Place a floor plan in a [bitmap layer](/documentation/layers/configuration/#bitmap) with `bounds: [minX, minY, maxX, maxY]`, then use [`map.fitBounds`](/documentation/map/#fitbounds) to frame the same extent. Image size and world bounds are independent. Map top-left-origin image annotations `[u, v]` to `[minX + u / width * (maxX - minX), maxY - v / height * (maxY - minY)]`.

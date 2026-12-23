@@ -6,6 +6,47 @@ import { setupBrowserTests } from './utils';
 describe('time-based and 3D picking', () => {
   const runtime = setupBrowserTests();
 
+  test.each([1, 0.001])('draws and picks close Cartesian surfaces at %s meters per unit', async (metersPerUnit) => {
+    const edge = 20 / metersPerUnit;
+    const map = await runtime.openMap(runtime.page, {
+      type: 'cartesian', metersPerUnit, zoom: Math.log2(4 * metersPerUnit), pitch: 45, bearing: 20,
+    });
+    const results = await map.evaluate(async (map, edge) => {
+      const ring = [[-edge, -edge], [edge, -edge], [edge, edge], [-edge, edge], [-edge, -edge]];
+      await map.addLayer({
+        type: 'polygon', id: 'surfaces', pickable: true,
+        elevation: { field: 'height' },
+        fill: { field: 'color' },
+        data: { type: 'FeatureCollection', features: [
+          { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { height: 3.01, color: '#00ff00' } },
+          { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { height: 3, color: '#ff0000' } },
+        ] },
+      });
+      const cameraBefore = map.getCamera();
+      map.resetCameraClippingRange([[-edge, -edge, 0], [edge, edge, 3.01]]);
+      const cameraAfter = map.getCamera();
+      const samples = [];
+      for (const bearing of [cameraAfter.bearing, 60]) {
+        if (bearing !== cameraAfter.bearing) map.setCamera({ bearing, longitude: edge / 4, latitude: -edge / 4 });
+        const image = await map.exportImage();
+        const pixel = map.project([0, 0])!;
+        samples.push({
+          pixel,
+          height: map.pick(pixel)?.properties?.height,
+          bytes: [...new Uint8Array(await image.arrayBuffer())],
+        });
+      }
+      return { cameraBefore, cameraAfter, samples };
+    }, edge);
+    expect(results.cameraAfter).toEqual(results.cameraBefore);
+    for (const { pixel: [x, y], height, bytes } of results.samples) {
+      const png = PNG.sync.read(Buffer.from(bytes));
+      const offset = (Math.round(y) * png.width + Math.round(x)) * 4;
+      expect([...png.data.subarray(offset, offset + 4)]).toEqual([0, 255, 0, 255]);
+      expect(height).toBe(3.01);
+    }
+  }, 30_000);
+
   test('only picks the visible trajectory tail', async () => {
     const map = await runtime.openMap(runtime.page, { type: 'none', center: [0, 0], zoom: 0, backgroundColor: '#ffffff' });
     const result = await map.evaluate(async (map) => {
