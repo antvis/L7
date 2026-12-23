@@ -1,4 +1,4 @@
-import { type Locale } from './content';
+import { type Locale } from '../content';
 import { header } from './header.mjs';
 import { footer } from './shell';
 import { home } from './home';

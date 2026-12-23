@@ -103,7 +103,7 @@ const quickstartPlugin = {
   },
 };
 
-const homeSsrPlugin = await (async () => {
+async function bundleHome() {
   const quickstartHtml = await renderQuickstart();
   const { outputFiles } = await bundle({
     entryPoints: [resolve(root, 'utils/home-ssr.ts')],
@@ -125,22 +125,25 @@ const homeSsrPlugin = await (async () => {
     ],
     logLevel: 'error',
   });
-  const { renderHome } = await import(
+  return import(
     'data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64')
   );
-  const homePages = new Map([
-    [resolve(root, 'index.html'), 'en'],
-    [resolve(root, 'zh/index.html'), 'zh'],
-  ]);
-  return {
-    name: 'l7-home-ssr',
-    transformIndexHtml(html, { filename }) {
-      const locale = homePages.get(resolve(filename));
-      if (!locale) return html;
-      return html.replace('<div id="site"></div>', () => `<div id="site">${renderHome(locale)}</div>`);
-    },
-  };
-})();
+}
+
+const homePages = new Map([
+  [resolve(root, 'index.html'), 'en'],
+  [resolve(root, 'zh/index.html'), 'zh'],
+]);
+let builtHome;
+const homeSsrPlugin = {
+  name: 'l7-home-ssr',
+  async transformIndexHtml(html, { filename, server }) {
+    const locale = homePages.get(resolve(filename));
+    if (!locale) return html;
+    const { renderHome } = await (server ? bundleHome() : (builtHome ??= bundleHome()));
+    return html.replace('<div id="site"></div>', () => `<div id="site">${renderHome(locale)}</div>`);
+  },
+};
 
 const config = {
   root,
