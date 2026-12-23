@@ -37,6 +37,8 @@ export function createCase(): VisualCase {
           field: 'weightSum',
           scale: { type: 'threshold', domain: [8, 28], range: ['#98c9cd', '#348897', '#be4b5c'] },
         },
+        stroke: '#23434d',
+        strokeWidth: 1,
       } satisfies FullLayerConfig<'grid'>,
     ],
   };

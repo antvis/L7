@@ -206,7 +206,7 @@ await map.addLayer({
 
 挤出面的拾取覆盖顶面和侧墙。Globe 中跨日期变更线的面沿短经度方向连接，孔洞与外环一起展开。
 
-[打开面图层示例](/examples/polygon-extruded-buildings/)。
+[打开面图层示例](/examples/polygon-extrusion-toggle/)。
 
 ## `s2`
 
@@ -327,7 +327,7 @@ await map.addLayer({
 
 沿线模式将文字作为单行放在路径中央。锚点的纵向值决定基线与路径的对齐方式，偏移按路径的局部方向计算。
 
-[打开文字图层示例](/examples/text-capital-labels/)。
+[打开点标注示例](/examples/text-capital-labels/) · [打开沿线标注示例](/examples/text-river-labels/)。
 
 ## `mask`
 
@@ -359,7 +359,7 @@ await map.addLayer({
 | `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
 | `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
 
-[打开遮罩图层示例](/examples/mask-spotlight/)。
+[打开遮罩图层示例](/examples/mask-california/)。
 
 ## `heatmap`
 
@@ -407,7 +407,7 @@ await map.updateLayer('heatmap-example', {
 });
 ```
 
-[打开停靠点示例](/examples/heatmap-basic/) · [打开等距色带示例](/examples/heatmap-quake-weight/)。
+[打开色带色标示例](/examples/heatmap-basic/) · [打开等距色带示例](/examples/heatmap-quake-frequency/)。
 
 ## `grid`
 
@@ -434,6 +434,8 @@ await map.addLayer({
 | `cellSizeMeters` | `number` | `50000` | 墨卡托米制边长。分析城市数据时可从 `1000` 米试起。 |
 | `weight` | `AccessorValue<number>` | `1` | 原始点权重。 |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 按单元格 `count`、`weightSum` 取色。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | 单元格描边颜色。 |
+| `strokeWidth` | `AccessorValue<number>` | `0` | 单元格描边宽度，单位为 CSS 像素。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -482,6 +484,8 @@ await map.addLayer({
 | `radius` | `number` | `50000` | 六边形外接圆半径，单位为墨卡托投影米，不是地面距离。 |
 | `weight` | `AccessorValue<number>` | `1` | 原始点权重。 |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 按单元格 `count`、`weightSum` 取色。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | 单元格描边颜色。 |
+| `strokeWidth` | `AccessorValue<number>` | `0` | 单元格描边宽度，单位为 CSS 像素。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -824,7 +828,7 @@ map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 | `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
 | `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
 
-[打开地形图层示例](/examples/terrain-relief-texture/)。
+[打开地形图层示例](/examples/terrain-elevation-scale/)。
 
 ## `terrain-tile`
 
@@ -874,7 +878,7 @@ map.setPitch(45);
 
 `terrain.projectOnTerrain(coordinates: [number, number], offset?: number): [number, number] | null` 将渲染地表上的锚点投影成相对地图容器的 CSS 像素。可选高度偏移 `offset` 以米计，默认为 `0`。方法会计入渲染时的高程倍率，对应瓦片未绘制时返回 `null`。
 
-[打开地形瓦片图层示例](/examples/hangzhou-terrain-route/)。
+[打开地形瓦片图层示例](/examples/terrain-relief-texture/)。
 
 ## `model`
 

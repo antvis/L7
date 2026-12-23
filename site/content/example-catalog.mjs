@@ -587,30 +587,20 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'mask-california', category: 'layer', size: [800, 480], background: '#111728',
-    requiresAMap: true,
+    id: 'mask-california', category: 'layer', size: [800, 480], background: '#13283a',
+    aliases: ['mask-exclude-lakes', 'mask-spotlight'],
     topic: { zh: '面与掩膜', en: 'Polygons and masks' },
-    copy: {
-      zh: ['州界内的地震', '用加州多边形裁剪散点，只绘制州界内的地震。'],
-      en: ['Earthquakes within California', 'Clip earthquake markers to the California state polygon.'],
+    attribution: 'NASA EOSDIS GIBS · Leaflet',
+    data: {
+      sources: [
+        ['NASA GIBS Blue Marble', 'https://www.earthdata.nasa.gov/data/projects/gibs'],
+        ['Leaflet choropleth tutorial', 'https://leafletjs.com/examples/choropleth/'],
+      ],
+      files: [['us-states.geojson', 'https://mdn.alipayobjects.com/afts/file/8R98T7u2TpoAAAAARXAAAAgAetugAQFr']],
     },
-  },
-  {
-    id: 'mask-exclude-lakes', category: 'layer', size: [800, 480], background: '#102828',
-    requiresAMap: true,
-    topic: { zh: '面与掩膜', en: 'Polygons and masks' },
     copy: {
-      zh: ['排除湖面上的点', '用湖泊面作为反向遮罩，从港口散点中排除湖面上的点。'],
-      en: ['Exclude points over lakes', 'Use an inverse lake mask to clip ports that fall over water.'],
-    },
-  },
-  {
-    id: 'mask-spotlight', category: 'layer', size: [800, 480], background: '#111728',
-    requiresAMap: true,
-    topic: { zh: '面与掩膜', en: 'Polygons and masks' },
-    copy: {
-      zh: ['地震分布聚光灯', '在加州以外覆盖半透明暗色，突出州内的点。'],
-      en: ['Earthquake spotlight', 'Dim the area outside California to emphasize the points inside.'],
+      zh: ['按加州州界裁剪卫星影像', '用加州州界作为掩膜，只显示州内的卫星影像。关闭裁剪可查看完整影像。'],
+      en: ['Clip satellite imagery to California', 'Use the state boundary to mask satellite imagery. Turn clipping off to see the full image.'],
     },
   },
   {
@@ -659,6 +649,19 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'text-river-labels', category: 'layer', size: [800, 480], background: '#122c3c',
+    topic: { zh: '图标与文字', en: 'Icons and text' },
+    attribution: 'Natural Earth',
+    data: {
+      sources: [['Natural Earth', 'https://www.naturalearthdata.com/downloads/']],
+      files: ['/example-data/mississippi-river-network.geojson', '/world-land.geojson'],
+    },
+    copy: {
+      zh: ['沿河流标注名称', '在密西西比河及其支流上沿河道排布名称。缩放地图可观察短河段和重叠标签自动隐藏。'],
+      en: ['Label rivers along their paths', 'Place names along the Mississippi and its tributaries. Zoom to see labels on short segments or overlapping paths drop out.'],
+    },
+  },
+  {
     id: 'text-airport-codes', category: 'layer', size: [800, 480], background: '#e9f2f2',
     requiresAMap: true,
     topic: { zh: '图标与文字', en: 'Icons and text' },
@@ -668,21 +671,20 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'heatmap-quake-frequency', category: 'layer', size: [800, 480], background: '#101e30',
-    requiresAMap: true,
+    id: 'heatmap-quake-frequency', category: 'layer', size: [800, 480], background: '#0c1e32',
+    aliases: ['heatmap-quake-weight'],
     topic: { zh: '热力图', en: 'Heatmaps' },
-    copy: {
-      zh: ['阿拉斯加地震频率', '以简单计数绘制阿拉斯加地震热力图。'],
-      en: ['Alaska earthquake density', 'Map the density of Alaska earthquakes by counting each event equally.'],
+    attribution: 'USGS · Natural Earth',
+    data: {
+      sources: [
+        ['USGS earthquake catalog', 'https://earthquake.usgs.gov/earthquakes/search/'],
+        ['Natural Earth', 'https://www.naturalearthdata.com/downloads/'],
+      ],
+      files: [['earthquakes.geojson', 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr'], '/world-land.geojson'],
     },
-  },
-  {
-    id: 'heatmap-quake-weight', category: 'layer', size: [800, 480], background: '#181424',
-    requiresAMap: true,
-    topic: { zh: '热力图', en: 'Heatmaps' },
     copy: {
-      zh: ['震级加权的密度', '加权计算地震热力图，突出强震集中区。'],
-      en: ['Magnitude-weighted earthquakes', 'Weight the earthquake heatmap by magnitude to emphasize strong-event concentrations.'],
+      zh: ['阿拉斯加地震热力对比', '用同一色带比较事件计数与震级加权。计数时每次地震权重为 1，加权时为震级除以 3。'],
+      en: ['Compare Alaska earthquake heatmaps', 'Compare event counts and magnitude weighting with the same color ramp. Counting gives each event a weight of 1. Magnitude weighting divides magnitude by 3.'],
     },
   },
   {
@@ -707,7 +709,7 @@ export const additionalExamples = [
   {
     id: 'heatmap-grid-3d', category: 'layer', size: [800, 480], background: '#0a1020',
     requiresAMap: true,
-    topic: { zh: '热力图', en: 'Heatmaps' },
+    topic: { zh: '3D 场景', en: '3D scenes' },
     data: {
       sources: [
         ['NYC taxi trip tracks', 'https://www1.nyc.gov/site/tlc/about/tlc-trip-record-data.page'],
@@ -715,65 +717,49 @@ export const additionalExamples = [
       files: [['nyc-trips.geojson', 'https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr']],
     },
     copy: {
-      zh: ['网格 3D 热力图', '把纽约出租车轨迹聚合到方格中，颜色和柱高都随数量变化。点击柱体查看该网格的轨迹数。'],
-      en: ['Grid 3D heatmap', 'Bin NYC taxi tracks into square cells where color and column height both follow the count. Click a column to see its trip count.'],
-    },
-  },
-  {
-    id: 'heatmap-hexagon', category: 'layer', size: [800, 480], background: '#0d1224',
-    requiresAMap: true,
-    topic: { zh: '热力图', en: 'Heatmaps' },
-    data: {
-      sources: [
-        ['USGS earthquake catalog', 'https://earthquake.usgs.gov/earthquakes/search/'],
-      ],
-      files: [['earthquakes.geojson', 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr']],
-    },
-    copy: {
-      zh: ['蜂窝 3D 热力图', '全球地震按六边形聚合，颜色与高度同时表达各格的事件数量。'],
-      en: ['Hexagon 3D heatmap', 'Aggregate global earthquakes into hexagons where color and height both encode event counts.'],
+      zh: ['纽约出租车轨迹计数柱', '把纽约出租车轨迹聚合到方格中，颜色和柱高都随数量变化。点击柱体查看该网格的轨迹数。'],
+      en: ['NYC taxi trip-count columns', 'Bin NYC taxi tracks into square cells where color and column height both follow the count. Click a column to see its trip count.'],
     },
   },
   {
     id: 'grid-ports', category: 'layer', size: [800, 480], background: '#102828',
     requiresAMap: true,
-    topic: { zh: '热力图', en: 'Heatmaps' },
+    topic: { zh: '空间聚合', en: 'Spatial aggregation' },
     copy: {
-      zh: ['沿海港口方格', '在等大小网格内用色阶展示港口计数。'],
-      en: ['Coastal port grid', 'Use equal-size square cells and color them by port count.'],
+      zh: ['沿海港口方格', '用色阶展示每格的港口数。点击方格查看具体数量。'],
+      en: ['Coastal port grid', 'Color square cells by port count. Click a cell to see its count.'],
     },
   },
   {
     id: 'grid-city-population', category: 'layer', size: [800, 480], background: '#101e30',
     requiresAMap: true,
-    topic: { zh: '热力图', en: 'Heatmaps' },
+    topic: { zh: '空间聚合', en: 'Spatial aggregation' },
     copy: {
-      zh: ['方格汇总城市人口', '将城市人口作为权重，显示各方格的权重总和。'],
-      en: ['City population by grid cell', 'Sum city populations within each grid cell and map the total.'],
+      zh: ['方格汇总城市人口', '按方格汇总城市人口。点击方格查看该格的城市人口合计。'],
+      en: ['City population by grid cell', 'Sum city populations within each grid cell. Click a cell to see its total.'],
     },
   },
   {
-    id: 'hexbin-earthquakes', category: 'layer', size: [800, 480], background: '#111728',
-    requiresAMap: true,
-    topic: { zh: '热力图', en: 'Heatmaps' },
-    copy: {
-      zh: ['地震六边形聚合', '以六边形网格统计阿拉斯加地震的数量。'],
-      en: ['Earthquake hexagons', 'Count Alaska earthquakes within hexagonal bins.'],
+    id: 'hexbin-earthquakes', category: 'layer', size: [800, 480], background: '#0c1e32',
+    aliases: ['heatmap-hexagon', 'hexbin-airports'],
+    topic: { zh: '空间聚合', en: 'Spatial aggregation' },
+    attribution: 'USGS · Natural Earth',
+    data: {
+      sources: [
+        ['USGS earthquake catalog', 'https://earthquake.usgs.gov/earthquakes/search/'],
+        ['Natural Earth', 'https://www.naturalearthdata.com/downloads/'],
+      ],
+      files: [['earthquakes.geojson', 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr'], '/world-land.geojson'],
     },
-  },
-  {
-    id: 'hexbin-airports', category: 'layer', size: [800, 480], background: '#111728',
-    requiresAMap: true,
-    topic: { zh: '热力图', en: 'Heatmaps' },
     copy: {
-      zh: ['机场六边形密度', '对东亚机场进行六边形聚合，识别机场集中区。'],
-      en: ['Airport hexagon density', 'Bin East Asian airports into hexagons and identify the densest areas.'],
+      zh: ['地震六边形聚合', '切换阿拉斯加和西太平洋两个区域，以不同大小的六边形网格汇总事件，使用同一色阶读出每格数量。'],
+      en: ['Earthquakes by hexagon', 'Switch between Alaska and the western Pacific to compare two grid sizes. Both views use the same color scale for earthquake counts.'],
     },
   },
   {
     id: 'cluster-airports', category: 'layer', size: [800, 480], background: '#102828',
     requiresAMap: true,
-    topic: { zh: '热力图', en: 'Heatmaps' },
+    topic: { zh: '空间聚合', en: 'Spatial aggregation' },
     copy: {
       zh: ['机场点聚合', '缩放地图，观察邻近机场合并和拆分。'],
       en: ['Airport clusters', 'Zoom to see nearby airports merge into and split out of clusters.'],
@@ -814,7 +800,7 @@ export const additionalExamples = [
   {
     id: 'cluster-quake-count', category: 'layer', size: [800, 480], background: '#101e30',
     requiresAMap: true,
-    topic: { zh: '热力图', en: 'Heatmaps' },
+    topic: { zh: '空间聚合', en: 'Spatial aggregation' },
     copy: {
       zh: ['可点击的地震聚合', '点击聚合点查看该簇的地震数量。'],
       en: ['Clickable earthquake clusters', 'Click a cluster to read the number of earthquake events it contains.'],
@@ -839,27 +825,23 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'polygon-extruded-buildings', category: 'layer', size: [800, 480], background: '#15263b',
-    requiresAMap: true,
-    topic: { zh: '3D 场景', en: '3D scenes' },
-    copy: {
-      zh: ['曼哈顿建筑挤出', '按真实楼高将建筑轮廓挤出。'],
-      en: ['Extruded Manhattan buildings', 'Extrude building footprints by their recorded heights.'],
-    },
-  },
-  {
     id: 'polygon-extrusion-toggle', category: 'layer', size: [800, 480], background: '#221b29',
-    requiresAMap: true,
+    aliases: ['polygon-extruded-buildings'],
     topic: { zh: '3D 场景', en: '3D scenes' },
+    attribution: 'Overture Maps Foundation · NYC Department of City Planning',
+    data: {
+      sources: [['Overture Maps Foundation', 'https://overturemaps.org/'], ['NYC borough boundaries', 'https://www.arcgis.com/home/item.html?id=b453651e5be94d7f954cbf1642bdf6ef']],
+      files: [['Manhattan building footprints and heights', 'https://mdn.alipayobjects.com/afts/file/1cEsQbgo4WIAAAAAgDAAAAgAetugAQFr'], '/example-data/nyc-borough-boundaries.geojson'],
+    },
     copy: {
-      zh: ['建筑平面与立体切换', '使用同一套建筑轮廓，在平面填色和高度挤出间切换。'],
-      en: ['Flat and extruded footprints', 'Switch the same building footprints between flat fills and height extrusion.'],
+      zh: ['曼哈顿建筑平面与挤出', '切换平面轮廓与按楼高挤出的建筑，两个视图用同一色阶表示真实楼高。'],
+      en: ['Manhattan footprints and extrusions', 'Switch between flat footprints and extruded buildings. Both views use the same color scale for recorded heights.'],
     },
   },
   {
     id: 'terrain-elevation-scale', category: 'layer', size: [800, 480], background: '#152a34',
     requiresAMap: true,
-    topic: { zh: '3D 场景', en: '3D scenes' },
+    topic: { zh: '地形', en: 'Terrain' },
     copy: {
       zh: ['地形高程倍率', '在自然高程和夸张高程间切换，观察山脊形态。'],
       en: ['Terrain elevation scale', 'Switch between natural and exaggerated elevation to study ridgelines.'],
@@ -954,35 +936,36 @@ export const additionalExamples = [
     requiresAMap: true,
     topic: { zh: '动画', en: 'Animation' },
     copy: {
-      zh: ['纽约出租车回放', '在 MapLibre 夜间底图上播放 10,000 条出租车轨迹，包含 996 条原始轨迹及同路线的错时回放。暖色和冷色尾迹区分运营方。'],
-      en: ['NYC taxi playback', 'Replay 10,000 taxi tracks on a dark MapLibre basemap using 996 original trips and staggered replays of the same routes. Warm and cool trails distinguish vendors.'],
+      zh: ['纽约出租车回放', '在高德深色底图上播放 10,000 条出租车轨迹，包含 996 条原始轨迹及同路线的错时回放。暖色和冷色尾迹区分运营方。'],
+      en: ['NYC taxi playback', 'Replay 10,000 taxi tracks on a dark AMap basemap using 996 original trips and staggered replays of the same routes. Warm and cool trails distinguish vendors.'],
     },
   },
   {
     id: 'trips-scrubber', category: 'layer', size: [800, 480], background: '#1c1b2a',
-    requiresAMap: true,
+    aliases: ['layer-class-trips'],
     topic: { zh: '动画', en: 'Animation' },
+    attribution: 'NYC Department of City Planning · deck.gl sample trips',
+    data: {
+      sources: [['deck.gl sample trips', 'https://github.com/visgl/deck.gl-data/tree/master/examples/trips'], ['NYC borough boundaries', 'https://www.arcgis.com/home/item.html?id=b453651e5be94d7f954cbf1642bdf6ef']],
+      files: [['Sampled NYC routes', 'https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr'], '/example-data/nyc-borough-boundaries.geojson'],
+    },
     copy: {
-      zh: ['轨迹时间节点', '用地图按钮切换时间，在同一段数据上比较不同轨迹片段。'],
-      en: ['Scrub taxi timestamps', 'Change playback time with map buttons to inspect different segments from the same data.'],
+      zh: ['出租车轨迹时间节点与播放', '切换到第 9 或第 20 分钟冻结轨迹，也可以循环播放同一组 GeoArrow 轨迹。'],
+      en: ['Scrub and replay taxi tracks', 'Freeze the tracks at 9 or 20 minutes, or loop through the same GeoArrow trajectories.'],
     },
   },
   {
-    id: 'wind-atlantic', category: 'layer', size: [800, 480], background: '#0d2a3a',
-    requiresAMap: true,
+    id: 'wind-pacific', category: 'layer', size: [800, 480], background: '#0a1d30',
+    aliases: ['wind-atlantic'],
     topic: { zh: '动画', en: 'Animation' },
-    copy: {
-      zh: ['大西洋风场', '实时风速驱动海面粒子，覆盖整个大西洋盆地。'],
-      en: ['Atlantic wind', 'Advect particles over the Atlantic basin with real-time wind components.'],
+    attribution: 'Open-Meteo · Natural Earth',
+    data: {
+      sources: [['Open-Meteo', 'https://open-meteo.com/'], ['Natural Earth', 'https://www.naturalearthdata.com/downloads/']],
+      files: [['Eastern Pacific wind snapshot', 'https://mdn.alipayobjects.com/afts/file/1g7TTJPf7ZcAAAAAgBAAAAgAetugAQFr'], '/world-land.geojson'],
     },
-  },
-  {
-    id: 'wind-pacific', category: 'layer', size: [800, 480], background: '#172538',
-    requiresAMap: true,
-    topic: { zh: '动画', en: 'Animation' },
     copy: {
-      zh: ['太平洋风速色阶', '实时风速改变粒子颜色和宽度，覆盖整个太平洋盆地。'],
-      en: ['Pacific wind speeds', 'Vary particle color and width with real-time wind speeds across the Pacific basin.'],
+      zh: ['东太平洋风速色阶', '用东太平洋风场快照驱动粒子，按地面以上 10 米风速调整颜色和宽度。'],
+      en: ['Eastern Pacific wind speeds', 'Animate a wind snapshot over the eastern Pacific and vary particle color and width by wind speed at 10 m.'],
     },
   },
   {
@@ -1076,12 +1059,19 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'layer-visibility', category: 'layer', size: [800, 480], background: '#102828',
-    requiresAMap: true,
+    id: 'layer-visibility', category: 'layer', size: [800, 480], background: '#e0edf2',
     topic: { zh: '拾取与更新', en: 'Picking and updates' },
+    attribution: 'Natural Earth',
+    data: {
+      sources: [
+        ['Natural Earth', 'https://www.naturalearthdata.com/downloads/'],
+        ['Leaflet · Layers Control', 'https://leafletjs.com/examples/layers-control/'],
+      ],
+      files: ['/example-data/great-lakes-hydrography.geojson', '/world-land.geojson'],
+    },
     copy: {
-      zh: ['切换地理图层显隐', '分别开关河流和湖泊图层，保持其他图层可见。'],
-      en: ['Toggle geographic overlays', 'Toggle the river and lake layers independently.'],
+      zh: ['切换五大湖水系图层显隐', '分别开关五大湖及周边河流，对比湖面与河网。'],
+      en: ['Toggle Great Lakes overlays', 'Toggle lakes and rivers independently to compare the Great Lakes with the surrounding river network.'],
     },
   },
   {
@@ -1120,21 +1110,16 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'layer-class-point', category: 'layer', size: [800, 480], background: '#111728',
-    requiresAMap: true,
+    id: 'layer-class-point', category: 'layer', size: [800, 480], background: '#0c2334',
     topic: { zh: '散点', en: 'Points' },
-    copy: {
-      zh: ['GeoArrow 散点图', '将 GeoArrow 表传入点图层配置，按城市属性设置点大小。'],
-      en: ['GeoArrow scatterplot', 'Pass a GeoArrow table to a point layer and size points by city properties.'],
+    attribution: 'GeoNames · Natural Earth',
+    data: {
+      sources: [['GeoNames', 'https://www.geonames.org/'], ['Natural Earth', 'https://www.naturalearthdata.com/downloads/']],
+      files: [['City locations and populations', 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr'], '/world-land.geojson'],
     },
-  },
-  {
-    id: 'layer-class-trips', category: 'layer', size: [800, 480], background: '#111728',
-    requiresAMap: true,
-    topic: { zh: '动画', en: 'Animation' },
     copy: {
-      zh: ['暂停与恢复轨迹回放', '用 updateLayer 在固定时刻与循环播放之间切换。'],
-      en: ['Pause and resume trip playback', 'Use updateLayer to switch between a fixed timestamp and looping playback.'],
+      zh: ['GeoArrow 城市人口图', '从 GeoArrow 表绘制欧洲及周边的首都与百万人口城市，用点大小表示人口，悬停查看城市信息。'],
+      en: ['City populations with GeoArrow', 'Plot capitals and cities of at least one million around Europe from a GeoArrow table. Size the circles by population and hover for city details.'],
     },
   },
   {

@@ -52,6 +52,8 @@ map.fitBounds(
 await map.addLayer({
   id: 'locations',
   type: 'point',
+  stroke: '#302419',
+  strokeWidth: 1,
   data,
   radius: {
     field: 'value',

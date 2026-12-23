@@ -6,6 +6,7 @@ import { additionalExamples } from './example-catalog.mjs';
 export const exampleCategories = /** @type {const} */ (['scene', 'basemap', 'data', 'layer', 'component']);
 /** @typedef {{
  *   id: string,
+ *   aliases?: string[],
  *   category: (typeof exampleCategories)[number],
  *   size: [number, number],
  *   background: string,
@@ -130,16 +131,16 @@ export const exampleCatalog = [
     },
   },
   {
-    id: 'terrain-relief-texture', category: 'scene', size: [800, 500], background: '#14252d',
-    topic: { zh: '3D 场景', en: '3D scenes' },
+    id: 'terrain-relief-texture', category: 'layer', size: [800, 500], background: '#14252d',
+    topic: { zh: '地形', en: 'Terrain' },
     attribution: 'Mapzen Terrain Tiles · 星图地球 © <a href="https://www.geovisearth.com/" target="_blank" rel="noopener">Geovis</a>',
     data: { sources: [
       ['Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
       ['星图地球卫星影像', 'https://www.geovisearth.com/'],
     ] },
     copy: {
-      zh: ['勃朗峰三维地形与卫星影像', '高程用 Mapzen 地形瓦片，影像用星图地球卫星瓦片，在当前视角切换二维与三维，观察勃朗峰的冰川、山脊和山谷。'],
-      en: ['Mont Blanc in 3D with Geovis satellite imagery', 'Elevation from Mapzen terrain tiles draped with Geovis satellite imagery; switch between 2D and 3D at the current view to explore Mont Blanc’s glaciers, ridges, and valleys.'],
+      zh: ['勃朗峰三维地形与卫星影像', '高程用 Mapzen 地形瓦片，影像用星图地球卫星瓦片，在当前视角切换二维与三维，观察勃朗峰的冰川、山脊和山谷。在 2D 视图点击地图可查询高程。'],
+      en: ['Mont Blanc in 3D with Geovis satellite imagery', 'Elevation from Mapzen terrain tiles draped with Geovis satellite imagery; switch between 2D and 3D at the current view to explore Mont Blanc’s glaciers, ridges, and valleys. Click the map in 2D view to sample elevation.'],
     },
   },
   {
@@ -415,6 +416,7 @@ export const exampleCatalog = [
     id: 'arcs', category: 'layer', size: [800, 520],
     background: '#101422',
     requiresAMap: true,
+    topic: { zh: '线与弧线', en: 'Lines and arcs' },
     copy: {
       zh: ['大圆航线', '以不同颜色绘制上海与各地城市之间的测地线。'],
       en: ['Great-circle routes', 'Draw color-coded geodesic routes from Shanghai to cities around the world.'],
@@ -434,6 +436,7 @@ export const exampleCatalog = [
     id: 'density', category: 'layer', size: [800, 476],
     background: '#101c21',
     requiresAMap: true,
+    topic: { zh: '热力图', en: 'Heatmaps' },
     copy: {
       zh: ['城市人口热力图', '以人口为权重，展示 Natural Earth 城市的分布。'],
       en: ['City population heatmap', 'Map Natural Earth cities with a population-weighted heatmap.'],

@@ -22,5 +22,5 @@ await map.addLayer({
   data: { tiles, maxTileZoom: 14 },
   sourceLayer: 'place',
   filter: (properties) => properties.class === 'city',
-  point: { radius: 4, fill: '#e2a5ee' },
+  point: { radius: 4, fill: '#e2a5ee', stroke: '#291f37', strokeWidth: 1 },
 });

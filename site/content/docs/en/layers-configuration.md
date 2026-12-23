@@ -206,7 +206,7 @@ For example, use `elevation: { field: 'heightMeters', fallback: 0 }` to set top 
 
 Picking uses the roofs and walls of extruded polygons. In Globe, edges crossing the antimeridian follow the shorter longitude span, and holes are unwrapped together with the outer ring.
 
-[Open the polygon layer example](/examples/polygon-extruded-buildings/).
+[Open the polygon layer example](/examples/polygon-extrusion-toggle/).
 
 ## `s2`
 
@@ -327,7 +327,7 @@ Symbols in the same collision group with the same GeoJSON feature ID and point c
 
 Line placement centers one line of text along the path. The vertical anchor sets its baseline relative to the path. Offsets follow the local path direction.
 
-[Open the text layer example](/examples/text-capital-labels/).
+[Open the point label example](/examples/text-capital-labels/) · [Open the line label example](/examples/text-river-labels/).
 
 ## `mask`
 
@@ -359,7 +359,7 @@ await map.addLayer({
 | `minVisibleZoom` | `number` | No lower limit | Inclusive minimum visible zoom. |
 | `maxVisibleZoom` | `number` | No upper limit | Inclusive maximum visible zoom. |
 
-[Open the mask layer example](/examples/mask-spotlight/).
+[Open the mask layer example](/examples/mask-california/).
 
 ## `heatmap`
 
@@ -407,7 +407,7 @@ await map.updateLayer('heatmap-example', {
 });
 ```
 
-[Open the color stop example](/examples/heatmap-basic/) · [Open the evenly spaced ramp example](/examples/heatmap-quake-weight/).
+[Open the color stop example](/examples/heatmap-basic/) · [Open the evenly spaced ramp example](/examples/heatmap-quake-frequency/).
 
 ## `grid`
 
@@ -434,6 +434,8 @@ await map.addLayer({
 | `cellSizeMeters` | `number` | `50000` | Cell side in Mercator meters. Try `1000` for city-scale data. |
 | `weight` | `AccessorValue<number>` | `1` | Input point weight. |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Colors cells by `count` or `weightSum`. |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | Cell outline color. |
+| `strokeWidth` | `AccessorValue<number>` | `0` | Cell outline width in CSS pixels. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -482,6 +484,8 @@ await map.addLayer({
 | `radius` | `number` | `50000` | Hexagon circumradius in projected Mercator meters, not ground distance. |
 | `weight` | `AccessorValue<number>` | `1` | Input point weight. |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Colors cells by `count` or `weightSum`. |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | Cell outline color. |
+| `strokeWidth` | `AccessorValue<number>` | `0` | Cell outline width in CSS pixels. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -824,7 +828,7 @@ map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 | `minVisibleZoom` | `number` | No lower limit | Inclusive minimum visible zoom. |
 | `maxVisibleZoom` | `number` | No upper limit | Inclusive maximum visible zoom. |
 
-[Open the terrain layer example](/examples/terrain-relief-texture/).
+[Open the terrain layer example](/examples/terrain-elevation-scale/).
 
 ## `terrain-tile`
 
@@ -874,7 +878,7 @@ map.setPitch(45);
 
 `terrain.projectOnTerrain(coordinates: [number, number], offset?: number): [number, number] | null` projects an anchor on the rendered surface to CSS pixels relative to the map container. The optional height offset is in meters and defaults to `0`. It uses the displayed elevation scale and returns `null` when a rendered tile is not available.
 
-[Open the terrain tile layer example](/examples/hangzhou-terrain-route/).
+[Open the terrain tile layer example](/examples/terrain-relief-texture/).
 
 ## `model`
 

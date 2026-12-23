@@ -16,6 +16,8 @@ const map = new Map({
 await map.addLayer({
   id: 'point',
   type: 'point',
+  stroke: '#192735',
+  strokeWidth: 1,
   // GeoNames city locations with names, population counts, and capital flags.
   data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   radius: ({ properties }) => (properties.capital ? 8 : 3.5),

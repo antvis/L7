@@ -30,6 +30,8 @@ const data = await fetch('https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAA
 await map.addLayer({
   id: 'point',
   type: 'point',
+  stroke: '#172842',
+  strokeWidth: 1,
   data: {
     ...data,
     features: data.features.filter(({ properties }) => properties.kind === 'Major airport'),
