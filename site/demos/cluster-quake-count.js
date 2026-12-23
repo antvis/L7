@@ -15,16 +15,16 @@ const map = new Map({
     }),
 });
 
-await map.addLayer({
+const cluster = await map.addLayer({
   id: 'cluster',
   type: 'cluster',
   // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
   data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
   clusterRadius: 34,
-  radius: ({ properties }) => (properties.isCluster ? 6 + Math.sqrt(properties.pointCount) : 3),
+  radius: ({ properties }) => (properties.isCluster ? Math.min(30, 10 + Math.sqrt(properties.pointCount)) : 3.4),
   fill: ({ properties }) => (properties.isCluster ? '#85e6bd' : '#ffcf7d'),
-  stroke: '#203440',
-  strokeWidth: ({ properties }) => (properties.isCluster ? 1.7 : 1),
+  stroke: ({ properties }) => (properties.isCluster ? '#e4fff2' : '#32291d'),
+  strokeWidth: ({ properties }) => (properties.isCluster ? 1.5 : 1),
 
   onClick: ({ x, y, properties }) => {
     const coordinates = map.unproject([x / devicePixelRatio, y / devicePixelRatio]);
@@ -42,4 +42,25 @@ await map.addComponent({
   coordinates: [-152, 62],
   content: '',
   visible: false,
+});
+
+let labelZoom = Math.floor(map.getZoom());
+await map.addLayer({
+  id: 'cluster-counts',
+  type: 'text',
+  data: cluster.getClusters(labelZoom),
+  text: ({ properties }) => String(properties.pointCount),
+  fontSize: 11,
+  fontWeight: 'bold',
+  fill: '#14342d',
+  collision: true,
+  collisionPriority: { field: 'pointCount' },
+  pickable: false,
+});
+
+map.subscribeView(({ camera }) => {
+  const zoom = Math.floor(camera.zoom);
+  if (zoom === labelZoom) return;
+  labelZoom = zoom;
+  void map.setData('cluster-counts', cluster.getClusters(zoom));
 });

@@ -2,7 +2,7 @@ import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import Supercluster from 'supercluster';
 import type { Viewport, WebMercatorViewport } from '../../engine';
-import type { DataTable } from '../../source';
+import type { DataTable, FeatureCollection } from '../../source';
 import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import {
   extractPositions,
@@ -119,8 +119,7 @@ export class ClusterLayer implements Layer {
 
   draw(renderPass: RenderPass, viewport: Viewport): void {
     const vp = viewport as WebMercatorViewport;
-    // supercluster stores original points at the maxZoom + 1 level; higher levels reuse this data.
-    const zoom = Math.max(0, Math.min(this.maxZoom + 1, Math.floor(vp.zoom)));
+    const zoom = this.clusterZoom(vp.zoom);
     if (zoom !== this.clusteredZoom) this.applyClusters(zoom);
     const model = this.model;
     if (!model) return;
@@ -139,16 +138,32 @@ export class ClusterLayer implements Layer {
     return this.features[index].properties;
   }
 
+  /** Cluster centers and their properties at a map zoom, for overlays such as count labels. */
+  getClusters(zoom: number): FeatureCollection {
+    const level = this.clusterZoom(zoom);
+    const features = level === this.clusteredZoom ? this.features : this.readClusters(level);
+    return {
+      type: 'FeatureCollection',
+      features: features.flatMap(({ geometry, properties }) => properties?.isCluster ? [{
+        geometry: { type: 'Point', coordinates: [...geometry.coordinates] },
+        properties: { ...properties },
+      }] : []),
+    };
+  }
+
   destroy(): void {
     this.modelResources.destroy();
     this.model = null;
     this.device = null;
   }
 
-  /** Gets clusters at the given zoom and rebuilds render data. */
-  private applyClusters(zoom: number): void {
-    this.clusteredZoom = zoom;
-    this.features = (this.index.getClusters(WORLD_BBOX, zoom) as unknown as Feature[]).map(
+  private clusterZoom(zoom: number): number {
+    // Supercluster stores unclustered points at maxZoom + 1.
+    return Math.max(0, Math.min(this.maxZoom + 1, Math.floor(zoom)));
+  }
+
+  private readClusters(zoom: number): Feature[] {
+    return (this.index.getClusters(WORLD_BBOX, zoom) as unknown as Feature[]).map(
       (feature) => {
         const properties = feature.properties ?? {};
         const rest = { ...properties };
@@ -167,6 +182,12 @@ export class ClusterLayer implements Layer {
         };
       },
     );
+  }
+
+  /** Rebuilds the render data for the current cluster zoom. */
+  private applyClusters(zoom: number): void {
+    this.clusteredZoom = zoom;
+    this.features = this.readClusters(zoom);
     const n = this.features.length;
     this.positions = new Float32Array(n * 2);
     for (let i = 0; i < n; i++) {

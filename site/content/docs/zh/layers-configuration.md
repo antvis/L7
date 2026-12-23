@@ -542,6 +542,8 @@ await map.addLayer({
 
 注意：`pointCount` 只在聚合簇上有值，未聚合点上为 `undefined`。映射 `pointCount` 时务必设置 `fallback`，否则会抛出页面级错误 `Cannot map field "pointCount"; set fallback or scale.unknown`。
 
+要在聚合圆内显示数量，可将 `cluster.getClusters(zoom)` 的结果作为 `text` 图层的数据。结果只包含聚合圆心，每个要素带有 `pointCount` 属性。
+
 [打开点聚合图层示例](/examples/cluster-airports/)。
 
 ## `bitmap`

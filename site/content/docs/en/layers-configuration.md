@@ -542,6 +542,8 @@ Clusters have `isCluster: true` and a `pointCount`. Unclustered points retain th
 
 Note: `pointCount` is only defined on clusters and is `undefined` on unclustered points. Always set a `fallback` when mapping it, otherwise a page-level error `Cannot map field "pointCount"; set fallback or scale.unknown` is thrown.
 
+To place count labels over clusters, use `cluster.getClusters(zoom)` as the data for a `text` layer. The result contains only cluster centers, with `pointCount` on each feature.
+
 [Open the cluster layer example](/examples/cluster-airports/).
 
 ## `bitmap`

@@ -10,12 +10,12 @@ import { isMagenta, setupBrowserTests } from './utils';
 describe.sequential('rendered pixels', () => {
   const runtime = setupBrowserTests();
 
-  test('rebuilds cluster strokes when points expand and includes the stroke in picking', async () => {
+  test('refreshes cluster labels and strokes when points expand', async () => {
     const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
     try {
       const map = await runtime.openMap(page, { type: 'none', center: [0, 0], zoom: 0 });
       await map.evaluate(async (map) => {
-        await map.addLayer({
+        const cluster = await map.addLayer({
           id: 'clusters', type: 'cluster', maxClusterZoom: 1, pickable: true, radius: 10, fill: '#0000ff',
           stroke: ({ properties }) => properties.isCluster ? '#ff0000' : '#00ff00',
           strokeWidth: { field: 'pointCount', scale: { type: 'threshold', domain: [2], range: [4, 10] }, fallback: 2 },
@@ -26,14 +26,34 @@ describe.sequential('rendered pixels', () => {
             })),
           },
         });
+        await map.addLayer({
+          id: 'counts', type: 'text', data: cluster.getClusters(0), pickable: false,
+          text: ({ properties }) => String(properties.pointCount), fontWeight: 'bold', fontSize: 11, fill: '#ff00ff',
+        });
+        let labelZoom = 0;
+        map.subscribeView(({ camera }) => {
+          const zoom = Math.floor(camera.zoom);
+          if (zoom === labelZoom) return;
+          labelZoom = zoom;
+          void map.setData('counts', cluster.getClusters(zoom));
+        });
       });
       const capture = async () => PNG.sync.read(await page.locator('canvas').screenshot());
       const colorAt = (image: PNG, x: number, y: number) => {
         const offset = (y * image.width + x) * 4;
         return [...image.data.subarray(offset, offset + 3)];
       };
+      const hasCountLabel = (image: PNG) => {
+        for (let y = 145; y <= 155; y++) {
+          for (let x = 195; x <= 205; x++) {
+            const [r, g, b] = colorAt(image, x, y);
+            if (r > 100 && g < 40 && b > 100) return true;
+          }
+        }
+        return false;
+      };
       const clustered = await capture();
-      expect(colorAt(clustered, 200, 150)).toEqual([0, 0, 255]);
+      expect(hasCountLabel(clustered)).toBe(true);
       expect(colorAt(clustered, 213, 150)).toEqual([255, 0, 0]);
       expect(await map.evaluate((map) => map.pick([213, 150])?.properties?.pointCount)).toBe(2);
 
@@ -42,6 +62,7 @@ describe.sequential('rendered pixels', () => {
         await map.exportImage();
       });
       const expanded = await capture();
+      expect(hasCountLabel(expanded)).toBe(false);
       expect(colorAt(expanded, 210, 150)).toEqual([0, 255, 0]);
       expect(await map.evaluate((map) => map.pick([210, 150])?.properties?.isCluster)).toBe(false);
     } finally {
