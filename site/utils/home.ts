@@ -23,7 +23,7 @@ export function home(locale: Locale): string {
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-map" id="preview" data-hero-map role="region" aria-label="${t.mapTitle}"></div>
       <div class="hero-intro container">
-        <a class="release-pill" href="${github}/releases/tag/v3.0.0"><span aria-hidden="true"></span>${t.release} <span aria-hidden="true">→</span></a>
+        <a class="release-pill" href="${github}"><span aria-hidden="true"></span>${t.release} <span aria-hidden="true">→</span></a>
         <h1 id="hero-title">
           <span class="hero-title-line" lang="en">
             <span class="hero-version">L7 3.0</span>
