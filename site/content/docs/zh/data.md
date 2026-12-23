@@ -36,6 +36,8 @@
 
 单几何和多几何的混用规则，以及空集合的处理方式，见 [GeoJSON 几何类型](/documentation/data/geojson/#查看坐标和几何)。
 
+> L7 不校验输入坐标的合法性，`NaN`、非数值等脏数据会原样进入渲染管线，到渲染阶段才报错。请在上游保证数据质量。
+
 ```javascript
 await map.addLayer({
   id: 'point-data',
