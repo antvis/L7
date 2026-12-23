@@ -185,7 +185,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tbody></table>
 </div><h3 id="geojson"><a class="docs-heading-link" href="#geojson">GeoJSON</a></h3><p><code>data</code> 接收 GeoJSON 对象、URL、UTF-8 字节或 <code>DataTable</code>。点用 <code>point</code>，线用 <code>line</code>，面用 <code>polygon</code>。输入的几何和图层必须匹配。</p>
 <p>单几何和多几何的混用规则，以及空集合的处理方式，见 <a href="/zh/documentation/data/geojson/#%E6%9F%A5%E7%9C%8B%E5%9D%90%E6%A0%87%E5%92%8C%E5%87%A0%E4%BD%95">GeoJSON 几何类型</a>。</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
+<aside class="docs-callout"><span aria-hidden="true">i</span><div><p>L7 不校验输入坐标的合法性，<code>NaN</code>、非数值等脏数据会原样进入渲染管线，到渲染阶段才报错。请在上游保证数据质量。</p>
+</div></aside><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
@@ -267,6 +268,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 `data` 接收 GeoJSON 对象、URL、UTF-8 字节或 `DataTable`。点用 `point`，线用 `line`，面用 `polygon`。输入的几何和图层必须匹配。
 
 单几何和多几何的混用规则，以及空集合的处理方式，见 [GeoJSON 几何类型](/documentation/data/geojson/#查看坐标和几何)。
+
+&gt; L7 不校验输入坐标的合法性，`NaN`、非数值等脏数据会原样进入渲染管线，到渲染阶段才报错。请在上游保证数据质量。
 
 ```javascript
 await map.addLayer({

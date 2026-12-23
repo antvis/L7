@@ -36,6 +36,8 @@ The `model` layer always requires its extension, including for in-memory meshes.
 
 See [supported GeoJSON geometry](https://l7.antv.vision/documentation/data/geojson/index.md#check-coordinates-and-geometry) for mixed single and multi geometries and empty collections.
 
+> L7 does not validate input coordinates. Invalid values such as `NaN` or non-numeric coordinates pass through to rendering and only surface as rendering errors — validate data quality upstream.
+
 ```javascript
 await map.addLayer({
   id: 'point-data',
