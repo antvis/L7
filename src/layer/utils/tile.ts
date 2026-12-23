@@ -1,4 +1,4 @@
-import { GlobeViewport, type RenderViewport } from '../../engine';
+import { GlobeViewport, WebMercatorViewport, type RenderViewport } from '../../engine';
 import type { Point } from './geometry';
 import { buildImageQuad } from './quad';
 
@@ -61,13 +61,10 @@ export function visibleTiles(viewport: RenderViewport, maxZoom = 22, worldCopies
   let east = -Infinity;
   let south = Infinity;
   let north = -Infinity;
-  for (const [px, py] of [
-    [0, 0],
-    [viewport.width, 0],
-    [0, viewport.height],
-    [viewport.width, viewport.height],
-  ]) {
-    const [lng, lat] = viewport.unproject([px, py]);
+  const corners = viewport instanceof WebMercatorViewport
+    ? viewport.groundCorners()
+    : viewportCorners(viewport);
+  for (const [lng, lat] of corners) {
     west = Math.min(west, lng);
     east = Math.max(east, lng);
     south = Math.min(south, Math.max(-MERCATOR_MAX_LAT, Math.min(MERCATOR_MAX_LAT, lat)));
@@ -104,8 +101,17 @@ export function visibleTiles(viewport: RenderViewport, maxZoom = 22, worldCopies
   return tiles;
 }
 
+function viewportCorners(viewport: RenderViewport): [number, number][] {
+  return [
+    viewport.unproject([0, 0]),
+    viewport.unproject([viewport.width, 0]),
+    viewport.unproject([0, viewport.height]),
+    viewport.unproject([viewport.width, viewport.height]),
+  ];
+}
+
 export function visibleRasterTiles(viewport: RenderViewport, maxZoom: number): Tile[] {
-  if (!(viewport instanceof GlobeViewport)) return visibleTiles(viewport, maxZoom, true);
+  if (!(viewport instanceof GlobeViewport)) return visibleTiles(viewport, maxZoom, true, 256);
   // Globe camera zoom is based on the viewport size, matching screen pixels to tile pixels via the equatorial circumference.
   const worldPixels = 2 * Math.PI * viewport.radius;
   const z = Math.max(0, Math.min(Math.floor(maxZoom), Math.round(Math.log2(worldPixels / XYZ_TILE_SIZE))));

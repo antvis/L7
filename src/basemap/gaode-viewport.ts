@@ -71,6 +71,15 @@ export class GaodeViewport extends WebMercatorViewport {
       : super.project(lngLat);
   }
 
+  override groundCorners(): number[][] {
+    return [
+      this.unproject([0, 0]),
+      this.unproject([this.width, 0]),
+      this.unproject([0, this.height]),
+      this.unproject([this.width, this.height]),
+    ];
+  }
+
   override unproject(pixel: [number, number]): [number, number] {
     const mercator = super.unproject(pixel);
     const lngLat = this.map.containerToLngLat?.([pixel[0] / this.dpr, pixel[1] / this.dpr]);
