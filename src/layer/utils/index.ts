@@ -35,6 +35,9 @@ export { OVER_BLEND } from './blend';
 export type { Point } from './geometry';
 export { extractPositions, readPaths, readPolygons } from './geometry';
 
+export type { Bounds, CoordinateTree } from './bounds';
+export { coordinateBounds } from './bounds';
+
 export { densifyArc, densifyPath } from './geodesic';
 
 export type { CellStats, AggregatedCell } from './aggregate';

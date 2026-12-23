@@ -2,7 +2,8 @@ import { describe, it, expect, vi } from 'vitest';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { PolygonLayer } from '../../../../src/layer/polygon/polygon-layer';
 import { tableFromGeoJSON } from '../../../../src/source/geojson';
-import { CartesianViewport } from '../../../../src/engine';
+import { CartesianViewport, GlobeViewport, WebMercatorViewport } from '../../../../src/engine';
+import { GaodeViewport } from '../../../../src/basemap/gaode-viewport';
 import type { Viewport } from '../../../../src/engine/camera';
 
 vi.mock('../../../../src/layer/utils', async (importOriginal) => ({
@@ -144,5 +145,63 @@ describe('PolygonLayer', () => {
       layer.destroy();
       device.destroy();
     }
+  });
+
+  it('包围盒预裁剪在倾斜旋转、经度环绕、球面跨日界线与不可逆视口下拾取一致', () => {
+    const layer = new PolygonLayer(tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [
+        { type: 'Feature', geometry: { type: 'Polygon', coordinates: [square(120, 30, 0.2)] } },
+        { type: 'Feature', geometry: { type: 'Polygon', coordinates: [square(120.05, 30.05, 0.2)] } },
+        { type: 'Feature', geometry: { type: 'Polygon', coordinates: [square(179, 10, 2)] } },
+        { type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[175, -5], [-175, -5], [-175, 5], [175, 5], [175, -5]]] } },
+      ],
+    }));
+
+    const rotated = new WebMercatorViewport({ longitude: 120.1, latitude: 30.1, zoom: 11, bearing: 35, pitch: 0 }, 800, 600, 2);
+    expect(layer.pick(rotated.project([120.02, 30.02]), rotated)).toBe(0);
+    expect(layer.pick(rotated.project([120.1, 30.1]), rotated)).toBe(1);
+    expect(layer.pick(rotated.project([121, 31]), rotated)).toBeNull();
+
+    const pitched = new WebMercatorViewport({ longitude: 120.1, latitude: 30.1, zoom: 11, bearing: 35, pitch: 55 }, 800, 600, 2);
+    expect(layer.pick(pitched.project([120.02, 30.02]), pitched)).toBe(0);
+    expect(layer.pick(pitched.project([120.1, 30.1]), pitched)).toBe(1);
+    expect(layer.pick(pitched.project([121, 31]), pitched)).toBeNull();
+
+    const steepLayer = new PolygonLayer(tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [
+        { type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[-20, -70], [20, -70], [20, 70], [-20, 70], [-20, -70]]] } },
+      ],
+    }));
+    const steep = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 4, bearing: 0, pitch: 65 }, 800, 600, 1);
+    expect(steepLayer.pick([265, 5], steep)).toBe(0);
+
+    const wrapped = new WebMercatorViewport({ longitude: -179.5, latitude: 11, zoom: 5, bearing: 0, pitch: 0 }, 800, 600, 1, true);
+    expect(layer.pick(wrapped.project([-179.5, 11]), wrapped)).toBe(2);
+    const unwrapped = new WebMercatorViewport({ longitude: -179.5, latitude: 11, zoom: 5, bearing: 0, pitch: 0 }, 800, 600, 1, false);
+    expect(layer.pick(unwrapped.project([-179.5, 11]), unwrapped)).toBeNull();
+
+    const globe = new GlobeViewport({ longitude: 180, latitude: 0, zoom: 1, bearing: 0, pitch: 0 }, 400, 400, 1);
+    expect(layer.pick(globe.project([179, 0]), globe)).toBe(3);
+    expect(layer.pick(globe.project([-179, 0]), globe)).toBe(3);
+    expect(layer.pick([2, 2], globe)).toBeNull();
+
+    const nonInvertible: Viewport = { ...identityViewport, unproject: () => [NaN, NaN] };
+    expect(new PolygonLayer(data).pick([5, 5], nonInvertible)).toBe(0);
+
+    const nonlinear: Viewport = {
+      ...identityViewport,
+      project: ([x, y]) => [x, y + x * x / 2],
+      unproject: ([x, y]) => [x, y - x * x / 2],
+    };
+    expect(new PolygonLayer(data).pick([5, 30], nonlinear)).toBe(0);
+
+    const gaode = new GaodeViewport(
+      { containerToLngLat: () => ({ lng: 0, lat: 0 }) },
+      { longitude: 120.1, latitude: 30.1, zoom: 11, bearing: 0, pitch: 0 },
+      800, 600, 1,
+    );
+    expect(layer.pick(gaode.project([120.02, 30.02]), gaode)).toBe(0);
   });
 });
