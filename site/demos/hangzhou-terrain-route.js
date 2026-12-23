@@ -1,8 +1,11 @@
 import { Map } from '@antv/l7';
 
+const dataUrl = 'https://cdn.jsdelivr.net/gh/antvis/L7@6bd2d6b92661ba4d17b353fb17e1c7215dd8f4f0/site/public/example-data';
 const [{ geometry }, dem] = await Promise.all([
-  fetch('/example-data/hangzhou-roadbook-track.geojson').then((response) => response.json()),
-  fetch('/example-data/hangzhou-roadbook-dem.json').then((response) => response.json()),
+  // West Lake hiking track used for distance-based playback.
+  fetch(`${dataUrl}/hangzhou-roadbook-track.geojson`).then((response) => response.json()),
+  // WGS84 elevation grid converted from the supplied West Lake DEM.
+  fetch('https://mdn.alipayobjects.com/afts/file/rjLHRYNpyV4AAAAAYEAAAAgAetugAQFr').then((response) => response.json()),
 ]);
 const coordinates = geometry.coordinates;
 const elevationScale = 3;
@@ -49,7 +52,8 @@ await map.addLayer({
   type: 'terrain',
   data: dem,
   elevationScale,
-  image: '/example-data/hangzhou-roadbook-satellite.webp',
+  // Regional satellite image converted from the supplied GeoTIFF using the elevation grid bounds.
+  image: 'https://mdn.alipayobjects.com/afts/file/qIB7S6veP2EAAAAAgCAAAAgAetugAQFr',
 });
 
 const [west, south, east, north] = dem.bounds;
@@ -128,7 +132,7 @@ container.insertAdjacentHTML('beforeend', `
       <defs><clipPath id="route-avatar-clip"><circle cy="-22" r="14"/></clipPath></defs>
       <path d="M-5 -10H5L0 0Z" fill="#75d0ff" stroke="#071a36" stroke-width="1.5"/>
       <circle cy="-22" r="15" fill="#254b6a" stroke="#071a36" stroke-width="4"/>
-      <image href="/example-data/hangzhou-roadbook-avatar.webp" x="-14" y="-36" width="28" height="28" clip-path="url(#route-avatar-clip)"/>
+      <image href="${dataUrl}/hangzhou-roadbook-avatar.webp" x="-14" y="-36" width="28" height="28" clip-path="url(#route-avatar-clip)"/>
       <circle cy="-22" r="14" fill="none" stroke="#75d0ff" stroke-width="2"/>
     </g>
   </svg>

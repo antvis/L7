@@ -25,6 +25,7 @@ const naturalEarth = ['Natural Earth', 'https://www.naturalearthdata.com/downloa
 const openFreeMap = ['OpenFreeMap', 'https://openfreemap.org/'];
 /** @type {[string, string]} */
 const tiandituDistrictSource = ['天地图 · Tianditu', 'https://cloudcenter.tianditu.gov.cn/administrativeDivision/'];
+const hangzhouRoadbookData = 'https://cdn.jsdelivr.net/gh/antvis/L7@6bd2d6b92661ba4d17b353fb17e1c7215dd8f4f0/site/public/example-data';
 /** @type {Record<'province' | 'city' | 'county', [string, string]>} */
 const tiandituDistrictFiles = {
   province: ['Province GeoJSON', 'https://jsdelivr.topthink.com/npm/@lzxue/l7-tianditu-data@0.2.0/provinces.json'],
@@ -163,16 +164,15 @@ export const exampleCatalog = [
   {
     id: 'hangzhou-terrain-route', category: 'scene', size: [800, 500], background: '#08182a',
     topic: { zh: '3D 场景', en: '3D scenes' },
-    attribution: '© <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri World Imagery</a> · Copernicus DEM',
     data: { sources: [
-      ['Esri World Imagery', 'https://www.esri.com/'],
-      ['Copernicus DEM GLO-30', 'https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model'],
       ['Pexels portrait', 'https://www.pexels.com/photo/6273841/'],
     ], files: [
-      '/example-data/hangzhou-roadbook-satellite.webp',
-      '/example-data/hangzhou-roadbook-dem.json',
-      '/example-data/hangzhou-roadbook-track.geojson',
-      '/example-data/hangzhou-roadbook-avatar.webp',
+      ['West Lake satellite imagery (WebP)', 'https://mdn.alipayobjects.com/afts/file/qIB7S6veP2EAAAAAgCAAAAgAetugAQFr'],
+      ['West Lake elevation grid (DEM JSON)', 'https://mdn.alipayobjects.com/afts/file/rjLHRYNpyV4AAAAAYEAAAAgAetugAQFr'],
+      ['Original West Lake satellite imagery (GeoTIFF)', 'https://mdn.alipayobjects.com/afts/file/gjTITL2NcFAAAAAAgIAAAAgAetugAQFr'],
+      ['Original West Lake elevation data (GeoTIFF)', 'https://mdn.alipayobjects.com/afts/file/vmn-QrHzKgEAAAAAgRAAAAgAetugAQFr'],
+      ['West Lake hiking track (GeoJSON)', `${hangzhouRoadbookData}/hangzhou-roadbook-track.geojson`],
+      ['Hiker marker portrait (WebP)', `${hangzhouRoadbookData}/hangzhou-roadbook-avatar.webp`],
     ] },
     copy: {
       zh: ['西湖标毅线 · 3D 路书', '在西湖区域卫星影像和 DEM 构成的三维地形上，按累计距离回放从老和云起到吴山大观的步行轨迹。'],
