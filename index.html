@@ -31,7 +31,7 @@
     <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
     <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
     <script type="module" crossorigin src="/assets/shell-Bw_qvg4K.js"></script>
-    <script type="module" crossorigin src="/assets/index-BS-5Vktr.js"></script>
+    <script type="module" crossorigin src="/assets/index-DfZty2Gj.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
     <script>window.dataLayer = window.dataLayer || [];
@@ -40,6 +40,217 @@ gtag('js', new Date());
 gtag('config', 'G-VNKSY21YXT');</script>
   </head>
   <body>
-    <div id="site"></div>
+    <div id="site"><a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/documentation/advanced/api/">API</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/documentation/advanced/api/">API</a><a href="/documentation/skill/">Skill</a><a href="/examples/">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header><main id="main" class="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-map" id="preview" data-hero-map role="region" aria-label="Global routes"></div>
+      <div class="hero-intro container">
+        <a class="release-pill" href="/blog/#v3"><span aria-hidden="true"></span>L7 3.0 is coming <span aria-hidden="true">→</span></a>
+        <h1 id="hero-title">
+          <span class="hero-title-line" lang="en">
+            <span class="hero-version">L7 3.0</span>
+            <span class="hero-slogan">Bring Geospatial Data to Life</span>
+          </span>
+          <span>Geospatial Visualization Engine</span>
+        </h1>
+        <p>In L7, L stands for Location and 7 represents the seven continents, reflecting its ability to provide visual analytics for location data worldwide. Build interactive maps and explore spatial data on the web with AntV’s open-source engine.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="/examples/">Explore examples <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="/documentation/quickstart/">Quick start <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+    <section id="features" class="features container" aria-labelledby="features-title">
+      <h2 class="section-title" id="features-title">From spatial data<br />to interactive maps</h2>
+      <div class="feature-grid">
+        <article class="feature-card" data-feature="basemaps">
+          <h3>Basemaps in China</h3>
+          <p>Overlay your data on AMap or Tianditu basemaps.</p>
+          <img class="feature-art" src="/features/basemaps.svg" width="440" height="220" alt="" loading="lazy" decoding="async" />
+          <a class="card-link" href="/documentation/basemaps/" aria-label="Basemaps in China"><span aria-hidden="true">↗</span></a>
+        </article><article class="feature-card" data-feature="data">
+          <h3>Multiple spatial data sources</h3>
+          <p>Load GeoJSON and vector or raster tiles, read COG imagery and LiDAR point clouds directly, and combine them on one map.</p>
+          <img class="feature-art" src="/features/data.svg" width="440" height="220" alt="" loading="lazy" decoding="async" />
+          <a class="card-link" href="/documentation/data/" aria-label="Multiple spatial data sources"><span aria-hidden="true">↗</span></a>
+        </article><article class="feature-card" data-feature="layers">
+          <h3>Combine basemaps and layers</h3>
+          <p>Choose a street, satellite, or terrain basemap. Overlay points, lines, and polygons, animate wind, or replay vehicle routes.</p>
+          <img class="feature-art" src="/features/layers.svg" width="440" height="220" alt="" loading="lazy" decoding="async" />
+          <a class="card-link" href="/documentation/layers/" aria-label="Combine basemaps and layers"><span aria-hidden="true">↗</span></a>
+        </article><article class="feature-card" data-feature="analysis">
+          <h3>Spatial analysis</h3>
+          <p>Buffer, clip, and spatially join GeoJSON, or summarize points by area. Display the results on a map.</p>
+          <img class="feature-art" src="/features/analysis.svg" width="440" height="220" alt="" loading="lazy" decoding="async" />
+          <a class="card-link" href="/documentation/analysis/" aria-label="Spatial analysis"><span aria-hidden="true">↗</span></a>
+        </article><article class="feature-card" data-feature="layers/3d">
+          <h3>Terrain and 3D data</h3>
+          <p>Build terrain from elevation data and drape satellite imagery over it. Place glTF models or display point clouds from laser scans.</p>
+          <img class="feature-art" src="/features/layers-3d.svg" width="440" height="220" alt="" loading="lazy" decoding="async" />
+          <a class="card-link" href="/documentation/layers/3d/" aria-label="Terrain and 3D data"><span aria-hidden="true">↗</span></a>
+        </article><article class="feature-card" data-feature="advanced/picking">
+          <h3>Picking and controls</h3>
+          <p>Click or hover to read a feature’s attributes and show its name or value in a popup. Add zoom buttons and a scale bar to the map.</p>
+          <img class="feature-art" src="/features/advanced-picking.svg" width="440" height="220" alt="" loading="lazy" decoding="async" />
+          <a class="card-link" href="/documentation/advanced/picking/" aria-label="Picking and controls"><span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+    <section class="data-section container" aria-labelledby="data-title">
+      <div>
+        <h2 class="section-title" id="data-title">Connect your spatial data</h2>
+        <p>Combine vector features, raster imagery, and 3D data in the same scene.</p>
+        <a class="text-link" href="/documentation/data/formats/">Explore data sources <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="format-grid" aria-label="Connect your spatial data">
+        <a href="/documentation/data/formats/#geojson">GeoJSON</a><a href="/documentation/data/formats/#mvt">MVT</a><a href="/documentation/data/formats/#xyz">XYZ</a><a href="/documentation/data/formats/#cog">COG</a><a href="/documentation/data/formats/#gltf-glb">glTF</a><a href="/documentation/data/formats/#ply-las-laz">PLY</a><a href="/documentation/data/formats/#ply-las-laz">LAS</a><a href="/documentation/data/formats/#ply-las-laz">LAZ</a>
+      </div>
+    </section>
+    <section class="integration" aria-labelledby="integration-title">
+      <div class="container integration-inner">
+        <div>
+          <h2 class="section-title" id="integration-title">Start with a single layer</h2>
+          <p>Configure a map and add a layer. The first example plots points in a built-in view.</p>
+          <a class="text-link" href="/documentation/quickstart/">Quick start <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="code-panel">
+          <div class="panel-title">main.ts</div>
+          <pre class="shiki github-dark" tabindex="0"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> { Map } </span><span style="color:#F97583">from</span><span style="color:#9ECBFF"> '@antv/l7'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> map</span><span style="color:#F97583"> =</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> Map</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#E1E4E8">  container: </span><span style="color:#9ECBFF">'map'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">  map: { type: </span><span style="color:#9ECBFF">'none'</span><span style="color:#E1E4E8">, center: [</span><span style="color:#79B8FF">120.2</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">30.3</span><span style="color:#E1E4E8">], zoom: </span><span style="color:#79B8FF">6</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">await</span><span style="color:#E1E4E8"> map.</span><span style="color:#B392F0">addLayer</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#E1E4E8">  id: </span><span style="color:#9ECBFF">'places'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">  type: </span><span style="color:#9ECBFF">'point'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">  data: {</span></span>
+<span class="line"><span style="color:#E1E4E8">    type: </span><span style="color:#9ECBFF">'FeatureCollection'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">    features: [{</span></span>
+<span class="line"><span style="color:#E1E4E8">      type: </span><span style="color:#9ECBFF">'Feature'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">      geometry: { type: </span><span style="color:#9ECBFF">'Point'</span><span style="color:#E1E4E8">, coordinates: [</span><span style="color:#79B8FF">120.2</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">30.3</span><span style="color:#E1E4E8">] },</span></span>
+<span class="line"><span style="color:#E1E4E8">    }],</span></span>
+<span class="line"><span style="color:#E1E4E8">  },</span></span>
+<span class="line"><span style="color:#E1E4E8">  fill: </span><span style="color:#9ECBFF">'#47d7f4'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+        </div>
+      </div>
+    </section>
+    <section class="architecture container" aria-labelledby="architecture-title">
+      <h2 class="section-title" id="architecture-title">Architecture</h2>
+      <p class="arch-intro">L7 turns spatial data into interactive map layers. It renders with luma.gl and can sync its camera with a third-party basemap.</p>
+      <svg viewBox="0 0 1000 600" role="img" aria-label="L7 3.0 Geospatial visualization engine" font-family="var(--font-body)">
+    <rect x="160" y="16" width="680" height="76" rx="8" fill="var(--surface-raised)" stroke="var(--border)" stroke-width="1" />
+    <text x="180" y="44" fill="var(--text)" font-size="14" font-weight="550">Your application</text>
+    <text x="500" y="72" text-anchor="middle" fill="var(--muted)" font-size="12.5">React · Vue · AI assistants (Agent Skill · MCP)</text>
+    <path d="M 480 92 V 130 M 476 125 L 480 130 L 484 125" fill="none" stroke="var(--muted)" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="494" y="116" fill="var(--muted)" font-size="12">Create a map and add layers</text>
+    <rect x="80" y="134" width="840" height="204" rx="8" fill="var(--architecture-tint, rgba(198, 221, 213, 0.06))" stroke="#4d8a76" />
+    <text x="104" y="172" fill="var(--text)" font-size="18" font-weight="550">L7 3.0</text>
+    <text x="188" y="172" fill="var(--muted)" font-size="12.5">Geospatial visualization engine</text>
+    <g>
+    <rect x="100" y="192" width="152" height="118" rx="8" fill="var(--background)" stroke="var(--border)" stroke-width="1" />
+    <svg x="168" y="204" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--architecture-icon, #77b09d)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
+    <text x="176" y="240" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="550">Map</text>
+    <text x="176" y="261" text-anchor="middle" fill="var(--muted)" font-size="12">Views and camera</text>
+    <path d="M 116 272 H 236" stroke="var(--border)" stroke-width="0.75" />
+    <text x="176" y="293" text-anchor="middle" fill="var(--muted)" font-size="12">Mercator · XY · Globe</text>
+  </g>
+    <g>
+    <rect x="262" y="192" width="152" height="118" rx="8" fill="var(--background)" stroke="var(--border)" stroke-width="1" />
+    <svg x="330" y="204" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--architecture-icon, #77b09d)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg>
+    <text x="338" y="240" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="550">Data</text>
+    <text x="338" y="261" text-anchor="middle" fill="var(--muted)" font-size="12">Files, tiles and tables</text>
+    <path d="M 278 272 H 398" stroke="var(--border)" stroke-width="0.75" />
+    <text x="338" y="293" text-anchor="middle" fill="var(--muted)" font-size="12">GeoJSON · MVT · COG</text>
+  </g>
+    <g>
+    <rect x="424" y="192" width="152" height="118" rx="8" fill="var(--background)" stroke="var(--border)" stroke-width="1" />
+    <svg x="492" y="204" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--architecture-icon, #77b09d)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
+    <text x="500" y="240" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="550">Layers</text>
+    <text x="500" y="261" text-anchor="middle" fill="var(--muted)" font-size="12">Vector, raster and 3D</text>
+    <path d="M 440 272 H 560" stroke="var(--border)" stroke-width="0.75" />
+    <text x="500" y="293" text-anchor="middle" fill="var(--muted)" font-size="12">Point · Trips · Terrain</text>
+  </g>
+    <g>
+    <rect x="586" y="192" width="152" height="118" rx="8" fill="var(--background)" stroke="var(--border)" stroke-width="1" />
+    <svg x="654" y="204" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--architecture-icon, #77b09d)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/></svg>
+    <text x="662" y="240" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="550">Analysis</text>
+    <text x="662" y="261" text-anchor="middle" fill="var(--muted)" font-size="12">Spatial operations</text>
+    <path d="M 602 272 H 722" stroke="var(--border)" stroke-width="0.75" />
+    <text x="662" y="293" text-anchor="middle" fill="var(--muted)" font-size="12">Buffer · Clip · Spatial join</text>
+  </g>
+    <g>
+    <rect x="748" y="192" width="152" height="118" rx="8" fill="var(--background)" stroke="var(--border)" stroke-width="1" />
+    <svg x="816" y="204" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--architecture-icon, #77b09d)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-9l-4 4v-4H4V5Z"/><path d="M8 9h8m-8 3h5"/></svg>
+    <text x="824" y="240" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="550">Components</text>
+    <text x="824" y="261" text-anchor="middle" fill="var(--muted)" font-size="12">Map UI and controls</text>
+    <path d="M 764 272 H 884" stroke="var(--border)" stroke-width="0.75" />
+    <text x="824" y="293" text-anchor="middle" fill="var(--muted)" font-size="12">Control · Popup · Scale</text>
+  </g>
+    <path d="M 480 338 V 376 M 476 371 L 480 376 L 484 371" fill="none" stroke="var(--muted)" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="494" y="362" fill="var(--muted)" font-size="12">WebGL 2 rendering</text>
+    <rect x="160" y="380" width="680" height="64" rx="8" fill="var(--surface-raised)" stroke="var(--border)" stroke-width="1" />
+    <text x="180" y="418" fill="var(--text)" font-size="14" font-weight="550">luma.gl</text>
+    <text x="256" y="418" fill="var(--muted)" font-size="12.5">GPU rendering engine</text>
+    <rect x="160" y="496" width="680" height="76" rx="8" fill="none" stroke="var(--border)" stroke-dasharray="4 4" />
+    <text x="180" y="524" fill="var(--text)" font-size="14" font-weight="550">Basemap SDKs (optional)</text>
+    <text x="500" y="552" text-anchor="middle" fill="var(--muted)" font-size="12.5">MapLibre · Mapbox · AMap · Tianditu · Baidu · Tencent · Google</text>
+    <g fill="none" stroke="var(--muted)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 920 236 H 952 V 534 H 846" stroke-dasharray="4 4" />
+      <path d="M 852 530 L 846 534 L 852 538 M 925 232 L 920 236 L 925 240" />
+    </g>
+    <text transform="rotate(-90 966 385)" x="966" y="385" text-anchor="middle" fill="var(--muted)" font-size="12">Camera sync</text>
+  </svg>
+    </section>
+  </main><footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a><p>Geospatial Visualization Engine</p></div>
+        <nav aria-label="Developers">
+          <h2>Developers</h2>
+          <ul><li><a href="/documentation/">Documentation</a></li><li><a href="/documentation/quickstart/">Quick start</a></li><li><a href="/llms.txt">llms.txt</a></li></ul>
+        </nav><nav aria-label="Community">
+          <h2>Community</h2>
+          <ul><li><a href="https://github.com/antvis/L7">GitHub</a></li><li><a href="https://github.com/antvis/L7/issues">Issues</a></li><li><a href="https://github.com/antvis/L7/discussions">Discussions</a></li></ul>
+        </nav><nav aria-label="Related">
+          <h2>Related</h2>
+          <ul><li><a href="https://g2.antv.antgroup.com/">G2</a></li><li><a href="https://g6.antv.antgroup.com/">G6</a></li><li><a href="https://ava.antv.antgroup.com/">AVA</a></li><li><a href="https://infographic.antv.vision/">Infographic</a></li></ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">AntV · L7 · <span lang="en">Bring Geospatial Data to Life</span></div>
+    </div>
+  </footer></div>
   </body>
 </html>
