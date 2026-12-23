@@ -534,6 +534,8 @@ await map.addLayer({
 
 Clusters have `isCluster: true` and a `pointCount`. Unclustered points retain their original properties. For example, use `radius: { field: 'pointCount', fallback: 5 }` to size a cluster by its point count.
 
+Note: `pointCount` is only defined on clusters and is `undefined` on unclustered points. Always set a `fallback` when mapping it, otherwise a page-level error `Cannot map field "pointCount"; set fallback or scale.unknown` is thrown.
+
 [Open the cluster layer example](/examples/cluster-airports/).
 
 ## `bitmap`

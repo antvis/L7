@@ -12,6 +12,16 @@ const gfsTemperatureData = {
   },
 };
 
+/** @satisfies {NonNullable<import('./examples.mjs').Example['data']>} */
+const drawHeartArrowData = {
+  sources: [['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary']],
+  files: ['/example-data/draw-heart-arrow.geojson'],
+  note: {
+    zh: '一箭穿心为手工绘制的示意图形，使用与高德底图一致的 GCJ-02 坐标。',
+    en: 'The heart and arrow are hand-drawn sample features in GCJ-02 coordinates to match the AMap basemap.',
+  },
+};
+
 /** @type {import('./examples.mjs').Example[]} */
 export const additionalExamples = [
   {
@@ -1125,6 +1135,36 @@ export const additionalExamples = [
     copy: {
       zh: ['暂停与恢复轨迹回放', '用 updateLayer 在固定时刻与循环播放之间切换。'],
       en: ['Pause and resume trip playback', 'Use updateLayer to switch between a fixed timestamp and looping playback.'],
+    },
+  },
+  {
+    id: 'draw-basic', category: 'component', size: [800, 480], background: '#e8f1f3',
+    requiresAMap: true,
+    topic: { zh: '地图绘制', en: 'Map drawing' },
+    data: drawHeartArrowData,
+    copy: {
+      zh: ['交互绘制与测量', '用工具栏绘制点、线、面、矩形和圆，支持点击或拖拽创建、节点上限与连续绘制，实时显示距离、面积和 GeoJSON 状态。'],
+      en: ['Interactive drawing and measurement', 'Draw points, lines, polygons, rectangles, and circles from the toolbar with click or drag creation, vertex limits, and continuous drawing, plus live distance, area, and GeoJSON state.'],
+    },
+  },
+  {
+    id: 'draw-editing', category: 'component', size: [800, 480], background: '#e8f1f3',
+    requiresAMap: true,
+    topic: { zh: '地图绘制', en: 'Map drawing' },
+    data: drawHeartArrowData,
+    copy: {
+      zh: ['编辑已有图形', '导入 MultiPoint、MultiLineString 和 MultiPolygon，拖拽图形与节点、中点插点、右键删点；Shift 多选与框选，撤销重做与快捷键。'],
+      en: ['Editing existing shapes', 'Import MultiPoint, MultiLineString, and MultiPolygon, drag features and vertices, insert or delete vertices, with Shift multi-select, box selection, undo, redo, and shortcuts.'],
+    },
+  },
+  {
+    id: 'draw-programmatic', category: 'component', size: [800, 480], background: '#e8f1f3',
+    requiresAMap: true,
+    topic: { zh: '地图绘制', en: 'Map drawing' },
+    data: drawHeartArrowData,
+    copy: {
+      zh: ['编程式绘制与高级控制', '隐藏工具栏，通过 API 绘制并导出 GeoJSON；演示吸附、可绘制范围围栏、圆边数和图形数量上限。'],
+      en: ['Programmatic drawing and advanced control', 'Hide the toolbar, draw and export GeoJSON through the API, with snapping, a drawable bounds fence, circle steps, and feature limits.'],
     },
   },
   {

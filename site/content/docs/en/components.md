@@ -1,6 +1,6 @@
 # Component overview
 
-Components are DOM elements above the map. Use them for controls and information rather than rendering data. They do not appear in PNG exports.
+Components add controls, information, and editing tools to the map. Controls, popups, markers, and scale bars are DOM overlays and do not appear in PNG exports. Draw uses layers to render geometries.
 
 ## Choose a component
 
@@ -10,6 +10,7 @@ Components are DOM elements above the map. Use them for controls and information
 | [`popup`](/documentation/components/configuration/#popup) | Text or DOM content anchored at a map coordinate | Show landmark information or details about a selected feature |
 | [`marker`](/documentation/components/configuration/#marker) | A pin or custom DOM anchored at a map coordinate | Show or drag a few key locations; use a point or icon layer for many features |
 | [`scale`](/documentation/components/configuration/#scale) | The ground distance represented on screen | Help readers estimate distances |
+| [`draw`](/documentation/components/configuration/#draw) | Drawing toolbar and editable shapes | Create, edit, or measure geometries on the map |
 
 ## Work with components
 

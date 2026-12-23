@@ -1,7 +1,7 @@
 ---
 name: antv-l7
 description: >-
-  Build and debug interactive maps, expose map tools with WebMCP, or analyze GeoJSON with AntV L7 3.x.
+  Build and debug interactive maps, draw and edit GeoJSON features, expose map tools with WebMCP, or analyze GeoJSON with AntV L7 3.x.
   Use when the task calls for L7, or when the user needs an interactive
   geographic map and has not chosen another engine.
 ---
@@ -19,7 +19,7 @@ For measurements, spatial queries, or data transformations, read [Spatial analys
 
 ## Bundled references
 
-Read only the chapters relevant to the task. Each chapter links to its source documentation for detailed defaults and provider-specific options. In the L7 checkout use `site/content/docs/{en,zh}/`; otherwise consult the [bilingual Markdown index](https://l7.antv.vision/llms.txt) only when the bundled material is insufficient.
+Read only the chapters relevant to the task. Each chapter links to its source documentation for detailed defaults and provider-specific options. In the L7 checkout use `site/content/docs/{en,zh}/`; otherwise consult the [bilingual Markdown index](https://l7.antv.vision/llms.txt) only when the bundled material is insufficient. For quick lookup, the site's API reference (Map, layer, and component configuration tables) starts at [l7.antv.vision/documentation/advanced/api](https://l7.antv.vision/documentation/advanced/api/).
 
 | Chapter | Use it for |
 | --- | --- |
@@ -28,6 +28,6 @@ Read only the chapters relevant to the task. Each chapter links to its source do
 | [Data](references/data.md) | GeoJSON, CSV, tiles, images, file formats, loader dependencies |
 | [Spatial analysis](references/analysis.md) | Operator selection, GeoJSON outputs, and displaying analysis results |
 | [Layers](references/layers.md) | Choose layer types, including S2 cells, update layers, and map data to styles |
-| [Components](references/components.md) | Controls, scale bars, popups, and draggable markers |
+| [Components](references/components.md) | Controls, scale bars, popups, draggable markers, and the drawing editor |
 | [Advanced usage](references/advanced.md) | Picking, tooltips, selection, serializable layers, and WebMCP |
 | [Migration and troubleshooting](references/troubleshooting.md) | Blank or misaligned maps, loading errors, and 2.x migration |

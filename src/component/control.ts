@@ -1,4 +1,3 @@
-import type { CameraState } from '../engine';
 import type { Map } from '../map';
 import { BaseComponent } from './base';
 import { POSITION } from './utils';
@@ -49,7 +48,6 @@ export class Control extends BaseComponent<ControlConfig> {
     private readonly map: Map,
     overlay: HTMLElement,
     config: ControlConfig,
-    initialCamera: CameraState,
   ) {
     super(config);
     this.builtInButtons = {
@@ -63,9 +61,7 @@ export class Control extends BaseComponent<ControlConfig> {
       },
       'reset-view': {
         id: 'reset-view', label: 'Reset view', icon: '', iconClass: 'l7-control-reset-icon',
-        onClick: ({ map }) => map.setCamera(map.getCamera().globeOffset
-          ? { globeOffset: [0, 0], ...initialCamera }
-          : initialCamera),
+        onClick: ({ map }) => map.resetView(),
       },
     };
     this.host.className = 'l7-control-host';

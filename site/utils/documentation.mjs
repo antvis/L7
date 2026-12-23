@@ -100,6 +100,7 @@ function renderPage(page, chapters, highlighter) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <link rel="alternate" type="text/markdown" href="${siteUrl}${page.href}index.md">
   ${seo}
   <link rel="stylesheet" href="/docs.css">
   <script type="module" src="/utils/docs.ts"></script>
@@ -150,7 +151,7 @@ function renderPage(page, chapters, highlighter) {
 function markdownForIndex(page) {
   return page.source.replace(/\]\((\/(?:documentation|examples|blog)\/[^)\s]*)(?=[)\s])/g, (_, href) => {
     const url = new URL(localized(page.root, href), siteUrl);
-    if (href.startsWith('/documentation/') && url.pathname.endsWith('/')) url.pathname += 'index.md';
+    if ((href.startsWith('/documentation/') || href.startsWith('/examples/')) && url.pathname.endsWith('/')) url.pathname += 'index.md';
     return `](${url.href}`;
   }) + '\n';
 }
@@ -185,8 +186,8 @@ function renderIndex(chaptersByLocale) {
       lines.push(`- [${page.title}](${siteUrl}${page.href}index.md): ${summary}${detail}`);
     }
     lines.push(zh
-      ? `- [在线示例](${siteUrl}/zh/examples/): 可运行的地图和可编辑的示例代码。`
-      : `- [Live examples](${siteUrl}/examples/): Runnable maps and editable source code.`);
+      ? `- [在线示例](${siteUrl}/zh/examples/index.md): 可运行的地图和可编辑的示例代码。`
+      : `- [Live examples](${siteUrl}/examples/index.md): Runnable maps and editable source code.`);
   }
   return lines.join('\n') + '\n';
 }

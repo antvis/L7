@@ -5,13 +5,71 @@ import { exampleCatalog, exampleCategories, exampleCopy } from '../content/examp
 import { navigation } from '../content/navigation.mjs';
 import { header, href } from './header.mjs';
 import { escapeHtml } from './html.mjs';
-import { renderSeo } from './seo.mjs';
+import { renderSeo, siteUrl } from './seo.mjs';
 
 const locales = ['en', 'zh'];
 const languages = { en: 'en', zh: 'zh-CN' };
 
 function exampleHref(locale, example) {
   return href(locale, 'examples') + (example ? example.id + '/' : '');
+}
+
+async function loadExampleSource(demos, example) {
+  const file = resolve(demos, example.id + '.' + (example.source ?? 'js'));
+  if (example.source === 'ts') {
+    const { outputFiles } = await build({
+      entryPoints: [file],
+      bundle: true,
+      external: ['@antv/l7'],
+      format: 'esm',
+      target: 'es2022',
+      write: false,
+    });
+    return outputFiles[0].text;
+  }
+  return readFile(file, 'utf8');
+}
+
+function markdownForExample(locale, example, source) {
+  const t = exampleCopy[locale];
+  const [title, description] = example.copy[locale];
+  const category = t.categories[example.category];
+  const lang = example.source ?? 'js';
+  return [
+    `# ${title}`,
+    '',
+    description,
+    '',
+    `${locale === 'zh' ? '分类' : 'Category'}: ${category}`,
+    `${t.runOnline}: ${siteUrl}${exampleHref(locale, example)}`,
+    '',
+    '```' + lang,
+    source.replace(/\n$/, ''),
+    '```',
+    '',
+  ].join('\n');
+}
+
+function renderExamplesIndex(locale) {
+  const t = exampleCopy[locale];
+  const zh = locale === 'zh';
+  const lines = [
+    zh ? '# L7 在线示例' : '# L7 Live Examples',
+    '',
+    zh
+      ? `共 ${exampleCatalog.length} 个可运行的地图示例，每个示例附完整可复制的源码。`
+      : `${exampleCatalog.length} runnable map examples, each with complete copyable source code.`,
+    '',
+  ];
+  for (const category of exampleCategories) {
+    lines.push(`## ${t.categories[category]}`, '');
+    for (const example of exampleCatalog.filter((item) => item.category === category)) {
+      const [title, description] = example.copy[locale];
+      lines.push(`- [${title}](${siteUrl}${exampleHref(locale, example)}index.md): ${description}`);
+    }
+    lines.push('');
+  }
+  return lines.join('\n') + '\n';
 }
 
 function exampleNavigation(locale, example) {
@@ -154,6 +212,7 @@ function renderPage(locale, example, source) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <link rel="alternate" type="text/markdown" href="${siteUrl}${exampleHref(locale, example)}index.md">
   ${seo}
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/examples.css">
@@ -207,13 +266,37 @@ export function generateExamples(root) {
         const page = entries.get(id);
         if (page) return render(page, (file) => this.addWatchFile(file));
       },
+      async generateBundle() {
+        for (const locale of locales) {
+          this.emitFile({ type: 'asset', fileName: exampleHref(locale).slice(1) + 'index.md', source: renderExamplesIndex(locale) });
+        }
+        for (const page of pages) {
+          if (!page.example) continue;
+          const source = await loadExampleSource(demos, page.example);
+          this.emitFile({ type: 'asset', fileName: page.path.slice(1) + 'index.md', source: markdownForExample(page.locale, page.example, source) });
+        }
+      },
       configureServer(server) {
         server.watcher.on('change', (file) => {
           if (file.startsWith(demos + '/') && /\.[jt]s$/.test(file)) server.ws.send({ type: 'full-reload' });
         });
         server.middlewares.use(async (req, res, next) => {
           if (req.method !== 'GET' && req.method !== 'HEAD') return next();
-          const path = new URL(req.url, 'http://localhost').pathname.replace(/(?:\/index\.html|\/?$)/, '/');
+          const url = new URL(req.url, 'http://localhost');
+          if (url.pathname.endsWith('.md')) {
+            const page = routes.get(url.pathname.replace(/\/index\.md$/, '/'));
+            if (!page) return next();
+            try {
+              res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+              res.end(page.example
+                ? markdownForExample(page.locale, page.example, await loadExampleSource(demos, page.example))
+                : renderExamplesIndex(page.locale));
+            } catch (error) {
+              next(error);
+            }
+            return;
+          }
+          const path = url.pathname.replace(/(?:\/index\.html|\/?$)/, '/');
           const page = routes.get(path);
           if (!page) return next();
           try {

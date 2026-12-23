@@ -881,7 +881,12 @@ describe('Map API', () => {
     const map = createMap();
     const listener = vi.fn();
     expect(() => map.subscribeView(listener)).toThrow('Viewport is not ready; await map.ready');
+    expect(() => map.getViewport()).toThrow('Viewport is not ready; await map.ready');
     await map.ready;
+    const viewport = map.getViewport();
+    expect(viewport).toMatchObject({ width: 800, height: 600, dpr: 2 });
+    const [x, y] = map.project(map.getCenter())!;
+    expect(viewport.project(map.getCenter())).toEqual([2 * x, 2 * y]);
     expect(listener).not.toHaveBeenCalled();
     const unsubscribe = map.subscribeView(listener);
     expect(listener).toHaveBeenLastCalledWith(expect.objectContaining({
@@ -892,6 +897,7 @@ describe('Map API', () => {
     expect(listener).toHaveBeenCalledOnce();
     map.setZoom(3);
     expect(listener).toHaveBeenCalledTimes(2);
+    expect(map.getViewport()).not.toBe(viewport);
     unsubscribe();
     map.setZoom(4);
     expect(listener).toHaveBeenCalledTimes(2);
