@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 import { describe, expect, test } from 'vitest';
+import type { Position } from '../../src';
 import { setupBrowserTests } from './utils';
 
 describe('time-based and 3D picking', () => {
@@ -12,7 +13,7 @@ describe('time-based and 3D picking', () => {
       type: 'cartesian', metersPerUnit, zoom: Math.log2(4 * metersPerUnit), pitch: 45, bearing: 20,
     });
     const results = await map.evaluate(async (map, edge) => {
-      const ring = [[-edge, -edge], [edge, -edge], [edge, edge], [-edge, edge], [-edge, -edge]];
+      const ring: Position[] = [[-edge, -edge], [edge, -edge], [edge, edge], [-edge, edge], [-edge, -edge]];
       await map.addLayer({
         type: 'polygon', id: 'surfaces', pickable: true,
         elevation: { field: 'height' },
