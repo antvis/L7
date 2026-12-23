@@ -66,6 +66,20 @@ describe('WebMercatorViewport', () => {
     expect(elevated[1]).toBeLessThan(ground[1]);
   });
 
+  it('视野越过地平线时，地面覆盖范围止于远裁剪面', () => {
+    const viewport = new WebMercatorViewport(camera({ zoom: 15, pitch: 85, bearing: 22 }), 1280, 720);
+    const pixels = viewport.groundCorners().map(([longitude, latitude]) => viewport.project([longitude, latitude]));
+    const [bottomLeft, bottomRight, topRight, topLeft] = pixels;
+
+    expect(bottomLeft[1]).toBeCloseTo(720);
+    expect(bottomRight[1]).toBeCloseTo(720);
+    expect(topLeft[0]).toBeCloseTo(0);
+    expect(topRight[0]).toBeCloseTo(1280);
+    expect(topLeft[1]).toBeCloseTo(topRight[1]);
+    expect(topLeft[1]).toBeGreaterThan(0);
+    expect(topLeft[1]).toBeLessThan(360);
+  });
+
   it('跨日期变更线时投影到最近的世界副本', () => {
     const viewport = new WebMercatorViewport(camera({ longitude: 179, latitude: 0, zoom: 2 }), 800, 600);
     const [x] = viewport.project([-179, 0]);

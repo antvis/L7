@@ -121,6 +121,7 @@ describe('visibleRasterTiles', () => {
     const tiles = visibleRasterTiles(viewport, 18);
     const [longitude, latitude] = viewport.unproject([640, 310]);
     expect(tiles.length).toBeLessThanOrEqual(256);
+    expect(tiles[0].z).toBeLessThan(viewport.zoom);
     expect(tiles.some(({ z, x, y }) => {
       const [[west, north], , [east, south]] = tileCorners(z, x, y);
       return longitude >= west && longitude <= east && latitude >= south && latitude <= north;
