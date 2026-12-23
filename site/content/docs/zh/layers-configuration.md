@@ -445,7 +445,7 @@ await map.addLayer({
 | `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
 | `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
 
-`weight` 读取原始点属性；`fill` 和拾取读取聚合后的 `count`（点数）和 `weightSum`（权重和）。例如，按每个网格内的城市人口总数分档着色：
+`weight` 读取原始点属性。`fill`、`stroke`、`strokeWidth` 的访问器以及拾取读取聚合后的 `count`（点数）和 `weightSum`（权重和）。例如，按每个网格内的城市人口总数分档着色：
 
 ```typescript
 await map.updateLayer('grid-example', {
@@ -495,7 +495,7 @@ await map.addLayer({
 | `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
 | `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
 
-例如，设置 `weight: { field: 'visits', fallback: 1 }` 可在聚合输入点时计入访问次数。
+`fill`、`stroke` 和 `strokeWidth` 的访问器读取六边形聚合后的 `count` 和 `weightSum`。例如，设置 `weight: { field: 'visits', fallback: 1 }` 可在聚合输入点时计入访问次数。
 
 [打开六边形聚合图层示例](/examples/hexbin-earthquakes/)。
 

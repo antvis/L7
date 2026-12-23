@@ -445,7 +445,7 @@ await map.addLayer({
 | `onClick` | `(info: PickInfo) => void` | - | Invoked when a feature is clicked. |
 | `onHover` | `(info: PickInfo \| null) => void` | - | Receives the hit, or `null` when the pointer leaves. |
 
-`weight` reads the original point; `fill` and picking read the cell's `count` and `weightSum`. For example, shade each cell by its total city population:
+`weight` reads the original point. The `fill`, `stroke`, and `strokeWidth` accessors and picking use the cell's `count` and `weightSum`. For example, shade each cell by its total city population:
 
 ```typescript
 await map.updateLayer('grid-example', {
@@ -495,7 +495,7 @@ await map.addLayer({
 | `onClick` | `(info: PickInfo) => void` | - | Invoked when a feature is clicked. |
 | `onHover` | `(info: PickInfo \| null) => void` | - | Receives the hit, or `null` when the pointer leaves. |
 
-For example, use `weight: { field: 'visits', fallback: 1 }` to use visit counts when aggregating input points.
+The `fill`, `stroke`, and `strokeWidth` accessors use the hexagon’s `count` and `weightSum`. For example, use `weight: { field: 'visits', fallback: 1 }` to use visit counts when aggregating input points.
 
 [Open the hexagon layer example](/examples/hexbin-earthquakes/).
 

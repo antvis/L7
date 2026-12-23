@@ -322,20 +322,24 @@ export type WindLayerSpec = Omit<
 
 export type GridLayerSpec = Omit<
   SerializableInteraction<GridLayerConfig>,
-  'data' | 'weight' | 'fill'
+  'data' | 'weight' | 'fill' | 'stroke' | 'strokeWidth'
 > & {
   data: SerializableDataInput;
   weight?: SerializableAccessorValue<number>;
   fill?: SerializableAccessorValue<ColorValue>;
+  stroke?: SerializableAccessorValue<ColorValue>;
+  strokeWidth?: SerializableAccessorValue<number>;
 };
 
 export type HexagonLayerSpec = Omit<
   SerializableInteraction<HexagonLayerConfig>,
-  'data' | 'weight' | 'fill'
+  'data' | 'weight' | 'fill' | 'stroke' | 'strokeWidth'
 > & {
   data: SerializableDataInput;
   weight?: SerializableAccessorValue<number>;
   fill?: SerializableAccessorValue<ColorValue>;
+  stroke?: SerializableAccessorValue<ColorValue>;
+  strokeWidth?: SerializableAccessorValue<number>;
 };
 
 export type ClusterLayerSpec = Omit<

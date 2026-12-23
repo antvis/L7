@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, expectTypeOf, it } from 'vitest';
+import type { GridLayerSpec, HexagonLayerSpec, PolygonLayerSpec } from '../../../src';
 import { createLayer, LAYER_TYPES, type LayerConfig } from '../../../src/layer/factory';
 import { ArcLayer } from '../../../src/layer/arc';
 import { WindLayer } from '../../../src/layer/wind';
@@ -53,6 +54,13 @@ const lines = {
 };
 
 describe('canonical LayerConfig factory', () => {
+  it('matches polygon outline types in serializable grid and hexagon specs', () => {
+    type OutlineOptions = 'stroke' | 'strokeWidth';
+    type PolygonOutline = Pick<PolygonLayerSpec, OutlineOptions>;
+    expectTypeOf<Pick<GridLayerSpec, OutlineOptions>>().toEqualTypeOf<PolygonOutline>();
+    expectTypeOf<Pick<HexagonLayerSpec, OutlineOptions>>().toEqualTypeOf<PolygonOutline>();
+  });
+
   it.each(['point', 'column'] as const)('%s 拒绝 Polygon 几何', async (type) => {
     await expect(createLayer({
       id: 'wrong-geometry', type,
