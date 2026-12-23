@@ -77,7 +77,7 @@ describe('PointLayer', () => {
       layer.build({ device, viewport: renderViewport, invalidate });
       now.mockReturnValue(500);
       layer.draw(pass, renderViewport);
-      expect((draw.mock.contexts[0] as Model).props.uniforms).toMatchObject({
+      expect((draw.mock.contexts[0] as unknown as { props: { uniforms: Record<string, unknown> } }).props.uniforms).toMatchObject({
         u_pulse_scale: 2, u_pulse_opacity: 0.5,
       });
       expect(layer.pick([17, 10], identityViewport)).toBe(0);

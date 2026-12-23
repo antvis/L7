@@ -1,6 +1,6 @@
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { afterEach, beforeEach, describe, expect, it, test, vi } from 'vitest';
-import type { CameraProvider, StandaloneBasemap } from '../../src/basemap';
+import type { CameraProvider, GlobeLightingOptions, StandaloneBasemap } from '../../src/basemap';
 import { WebGLRenderer, GlobeSurface } from '../../src/engine';
 import { LineLayer } from '../../src/layer/line';
 import type { FeatureCollection } from '../../src/source';
@@ -8,13 +8,14 @@ import { Map as L7Map, type MapOptions } from '../../src/map';
 import { setupBrowserTests } from '../visual/utils';
 
 class TestElement extends EventTarget {
-  readonly style = { position: '', cssText: '', setProperty: vi.fn() };
+  readonly style = { position: '', cssText: '', left: '', setProperty: vi.fn() };
   readonly dataset: Record<string, string> = {};
   readonly children: (TestElement | string)[] = [];
   className = '';
   hidden = false;
   disabled = false;
   textContent = '';
+  href = '';
   readonly setAttribute = vi.fn();
   readonly hasAttribute = () => false;
   readonly removeAttribute = vi.fn();
@@ -211,13 +212,16 @@ describe('Map API', () => {
     expect(warn).not.toHaveBeenCalled();
 
     const tiles = '/tiles/{z}/{x}/{y}';
-    const layer = await map.addLayer(type === 'mvt'
-      ? { id: 'tiles', type, data: { tiles } }
-      : { id: 'tiles', type, data: tiles });
+    const layer = type === 'mvt'
+      ? await map.addLayer({ id: 'tiles', type: 'mvt', data: { tiles } })
+      : type === 'raster-tile'
+        ? await map.addLayer({ id: 'tiles', type: 'raster-tile', data: tiles })
+        : await map.addLayer({ id: 'tiles', type: 'terrain-tile', data: tiles });
     expect(map.getLayer('tiles')).toBe(layer);
     expect(warn).toHaveBeenCalledWith(`[l7] ${type} layer "tiles" requires a geographic view; Cartesian views are not supported`);
     const updated = '/updated/{z}/{x}/{y}';
-    await map.updateLayer('tiles', { data: type === 'mvt' ? { tiles: updated } : updated });
+    if (type === 'mvt') await map.updateLayer('tiles', { data: { tiles: updated } });
+    else await map.updateLayer('tiles', { data: updated });
     expect(warn).toHaveBeenCalledOnce();
   });
 
@@ -648,14 +652,14 @@ describe('Map API', () => {
   });
 
   it('球面光照配置初始化读取，setLighting 更新并转发到球面渲染器', async () => {
-    const initial = { sun: [90, 0], ambient: 0.06, softness: 0.12 } as const;
+    const initial: GlobeLightingOptions = { sun: [90, 0], ambient: 0.06, softness: 0.12 };
     const map = createMap({ type: 'globe', center: [0, 0], lighting: initial });
     await map.ready;
     expect(map.getLighting()).toEqual(initial);
     map.setZoom(0);
 
     const forward = vi.spyOn(GlobeSurface.prototype, 'setLighting');
-    const updated = { sun: [-90, 45] };
+    const updated: GlobeLightingOptions = { sun: [-90, 45] };
     map.setLighting(updated);
     expect(map.getLighting()).toBe(updated);
     expect(forward).toHaveBeenCalledWith(updated);

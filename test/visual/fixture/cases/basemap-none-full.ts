@@ -9,12 +9,14 @@ export function createCase(): VisualCase {
     backgroundColor: '#e6f0f5',
     wrapLongitude: false,
     interactive: true,
+    boxZoom: true,
     dragPan: true,
     dragRotate: false,
     scrollZoom: true,
     doubleClickZoom: false,
     touchZoomRotate: true,
     touchPitch: false,
+    keyboard: true,
     cooperativeGestures: true,
   } satisfies Required<NoneBasemap>;
   return {

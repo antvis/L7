@@ -33,7 +33,7 @@ interface TilePlacement {
   source: Tile;
 }
 
-type RasterTileImage = HTMLImageElement | ImageBitmap;
+type RasterTileImage = HTMLImageElement | ImageBitmap | { width: number; height: number; pixels: Uint8Array };
 
 export interface RasterTileOptions extends BaseLayerOptions {
   /** XYZ tile URL template, an array of templates, or a custom image loader. */

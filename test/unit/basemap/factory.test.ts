@@ -11,6 +11,7 @@ import { TencentCameraProvider } from '../../../src/basemap/tencent';
 import { GlobeViewport, WebMercatorViewport } from '../../../src/engine';
 import { maplibreLike } from '../fixtures/utils';
 import { getBasemapContainer } from '../../../src/utils/basemap';
+import type { GlobeLightingOptions, MapInput } from '../../../src/basemap';
 
 // 高德形状：旋转是 getRotation 而非 getBearing，事件为 mapmove 系
 const amapLike = () => ({
@@ -139,19 +140,21 @@ describe('独立无底图视图', () => {
   });
 
   it('globe 配置透传光照，非球面视图忽略光照', async () => {
-    const lighting = { sun: [90, 0], ambient: 0.1, softness: 0.2 } as const;
+    const lighting: GlobeLightingOptions = { sun: [90, 0], ambient: 0.1, softness: 0.2 };
     const globe = await resolveBasemap({} as HTMLElement, { type: 'globe', lighting });
     expect(globe.lighting).toEqual(lighting);
     expect(globe.lighting).toBe(lighting);
 
-    const none = await resolveBasemap({} as HTMLElement, {
-      ...({ type: 'none', lighting } as never),
-    });
+    const none = await resolveBasemap(
+      {} as HTMLElement,
+      { type: 'none', lighting } as unknown as MapInput,
+    );
     expect(none.lighting).toBeUndefined();
 
-    const cartesian = await resolveBasemap({} as HTMLElement, {
-      ...({ type: 'cartesian', lighting } as never),
-    });
+    const cartesian = await resolveBasemap(
+      {} as HTMLElement,
+      { type: 'cartesian', lighting } as unknown as MapInput,
+    );
     expect(cartesian.lighting).toBeUndefined();
   });
 });

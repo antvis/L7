@@ -104,6 +104,7 @@
     "size": "limit-size",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "test:types": "tsc -p tsconfig.test.json",
     "test:watch": "vitest",
     "lint": "eslint src test"
   },

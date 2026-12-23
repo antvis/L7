@@ -29,6 +29,7 @@ export function createCase(): VisualCase {
           }),
         },
         pickable: true,
+        featureId: (_, index) => `sensor-${index}`,
         shape: 'diamond',
         radius: { field: 'level', scale: { type: 'linear', domain: [0, 4], range: [7, 20] } },
         fill: {
@@ -37,6 +38,10 @@ export function createCase(): VisualCase {
         },
         stroke: '#263c52',
         strokeWidth: 3,
+        glow: { radius: 5, color: '#69d8c4', opacity: 0.32 },
+        pulse: { duration: 1_000_000, radiusScale: 1 },
+        hover: { fill: '#ffffff', stroke: '#263c52' },
+        selection: { fill: '#ffd56f', stroke: '#5e3b20' },
       } satisfies FullLayerConfig<'point'>,
     ],
   };

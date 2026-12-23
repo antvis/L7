@@ -12,8 +12,8 @@ function createViewport(): GlobeViewport {
 
 function lightingContexts(draw: ReturnType<typeof vi.spyOn>): Record<string, unknown>[] {
   return draw.mock.contexts
-    .filter((context) => 'u_sun_direction' in (context as { props: { uniforms: Record<string, unknown> } }).props.uniforms)
-    .map((context) => (context as { props: { uniforms: Record<string, unknown> } }).props.uniforms);
+    .filter((context: unknown) => 'u_sun_direction' in (context as { props: { uniforms: Record<string, unknown> } }).props.uniforms)
+    .map((context: unknown) => (context as { props: { uniforms: Record<string, unknown> } }).props.uniforms);
 }
 
 describe('GlobeSurface', () => {

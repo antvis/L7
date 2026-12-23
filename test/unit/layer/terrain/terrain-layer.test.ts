@@ -33,7 +33,7 @@ describe('TerrainLayer', () => {
       expect(texture).toHaveBeenCalledWith(expect.objectContaining({ data: new Uint8Array([255, 0, 0, 255]) }));
       layer.draw(pass, view);
       expect(draw).toHaveBeenCalledOnce();
-      expect(draw.mock.contexts[0].props).toMatchObject({
+      expect((draw.mock.contexts[0] as unknown as { props: Record<string, unknown> }).props).toMatchObject({
         uniforms: { u_elevation_scale: 2, u_has_image: 1 },
       });
       layer.destroy();

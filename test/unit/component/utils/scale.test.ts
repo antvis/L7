@@ -32,6 +32,7 @@ describe('scale measurement', () => {
     const viewport = new CartesianViewport(camera, 800, 600, 2, 1);
     const stretched = {
       ...viewport,
+      project: viewport.project.bind(viewport),
       unproject: ([x, y]: [number, number]): [number, number] => [x / 2, y],
     };
     expect(measureScale(stretched, 100, 'metric')).toEqual({ length: 100, label: '100 m' });
@@ -52,6 +53,10 @@ describe('scale measurement', () => {
     const viewport = new CartesianViewport(camera, 800, 600, 2, 1);
     expect(measureScale(viewport, 0, 'metric')).toBeNull();
     expect(measureScale(viewport, Infinity, 'metric')).toBeNull();
-    expect(measureScale({ ...viewport, unproject: () => [NaN, NaN] }, 100, 'metric')).toBeNull();
+    expect(measureScale({
+      ...viewport,
+      project: viewport.project.bind(viewport),
+      unproject: () => [NaN, NaN],
+    }, 100, 'metric')).toBeNull();
   });
 });

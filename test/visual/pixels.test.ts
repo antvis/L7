@@ -71,9 +71,9 @@ describe.sequential('rendered pixels', () => {
           strokeWidth: 6, strokeLinecap: 'round', glow: { radius: 4 },
           data: { type: 'FeatureCollection', features: [50, -130].map((longitude, index) => ({
             id: index, properties: { end: '#0ff' },
-            geometry: { type: 'LineString', coordinates: [
+            geometry: { type: 'LineString' as const, coordinates: [
               [longitude, 0, 0], [longitude, 0, 200_000], [longitude, 0, 2_000_000],
-            ] },
+            ] as [number, number, number][] },
           })) },
         });
       });
@@ -131,7 +131,7 @@ describe.sequential('rendered pixels', () => {
           fill: '#fff', collision: true, pickable: true, collisionPriority: { field: 'priority' },
           background: { color: '#2038ab', padding: [16, 9], borderRadius: 5, borderWidth: 2, borderColor: '#0ff' },
           data: { type: 'FeatureCollection', features: [0, 25].map((x, index) => ({
-            geometry: { type: 'Point', coordinates: [x, 0] },
+            geometry: { type: 'Point' as const, coordinates: [x, 0] as [number, number] },
             properties: { label: 'I', priority: 1 - index },
           })) },
         });
@@ -276,7 +276,7 @@ describe.sequential('rendered pixels', () => {
         const geometry: Geometry = type === 'column' ? { type: 'Point', coordinates: [12, 1] } : {
           type: 'Polygon', coordinates: [[[10, -1], [14, -1], [14, 3], [10, 3], [10, -1]]],
         };
-        const options = { id: 'building', elevation: 400_000, fill: '#ff00ff', pickable: true,
+        const options = { id: 'building', elevation: 400_000, fill: '#ff00ff' as const, pickable: true,
           data: { type: 'FeatureCollection' as const, features: [{ geometry }] } };
         await map.addLayer(type === 'column' ? { ...options, type, radius: 195_000 } : { ...options, type });
       }, type);
@@ -534,7 +534,7 @@ describe.sequential('rendered pixels', () => {
         await map.addLayer({ id: 'mixed-dash', type: 'line', stroke: '#ff00ff', strokeWidth: 6,
           strokeDasharray: (_, index) => index ? null : [8, 12], pickable: true,
           data: { type: 'FeatureCollection', features: [130, 155].map((y) => ({
-            geometry: { type: 'LineString', coordinates: [point(70, y), point(230, y)] },
+            geometry: { type: 'LineString' as const, coordinates: [point(70, y), point(230, y)] },
           })) } });
         await new Promise(requestAnimationFrame);
         await new Promise(requestAnimationFrame);
@@ -1332,7 +1332,7 @@ describe.sequential('rendered pixels', () => {
             { position: 0.65, color: '#00f' },
           ],
           data: { type: 'FeatureCollection', features: longitudes.map((x, i) => ({
-            geometry: { type: 'Point', coordinates: [x, 0] },
+            geometry: { type: 'Point' as const, coordinates: [x, 0] as [number, number] },
             properties: { weight: [0.05, 0.25, 0.43, 1][i] },
           })) },
         });
@@ -1388,7 +1388,7 @@ describe.sequential('rendered pixels', () => {
         await map.addLayer({
           id: 'masked', type: 'point', fill: '#ff00ff', radius: 5, pickable: true,
           data: { type: 'FeatureCollection', features: coordinates.map((coordinates) => ({
-            geometry: { type: 'Point', coordinates },
+            geometry: { type: 'Point' as const, coordinates },
           })) },
         });
         await map.addLayer({
@@ -1446,7 +1446,7 @@ describe.sequential('rendered pixels', () => {
           id: 'wind', type: 'wind', stroke: '#ff00ff', strokeWidth: 4, particleCount: 240,
           data: { type: 'FeatureCollection', features: [-18, 18].flatMap((longitude) =>
             [-18, 18].map((latitude) => ({
-              geometry: { type: 'Point' as const, coordinates: [longitude, latitude] },
+              geometry: { type: 'Point' as const, coordinates: [longitude, latitude] as [number, number] },
               properties: { u: 5, v: 1 },
             }))) },
         });

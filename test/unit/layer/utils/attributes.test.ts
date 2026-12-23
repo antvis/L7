@@ -7,6 +7,7 @@ import {
   resolveFloats,
   resolveValuesFrom,
   type ScaleSpec,
+  type AccessorValue,
 } from '../../../../src/layer/utils/attributes';
 
 const data = tableFromGeoJSON({
@@ -203,11 +204,12 @@ describe('值映射（deck.gl accessor 模式）', () => {
   });
 
   it('拒绝会被静默忽略的 identity domain/range', () => {
+    const invalid = {
+      field: 'v',
+      scale: { range: [0, 1] },
+    } as unknown as AccessorValue<number>;
     expect(() =>
-      resolveAccessor(data, {
-        field: 'v',
-        scale: { range: [0, 1] },
-      }),
+      resolveAccessor(data, invalid),
     ).toThrow('scale.type');
   });
 

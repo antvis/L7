@@ -282,10 +282,11 @@ describe('summarize-nearby', () => {
       expect(actual.minWeight).toBe(expected[i].minWeight);
       expect(actual.maxWeight).toBe(expected[i].maxWeight);
       expect(actual.total).toBeCloseTo(expected[i].total, 10);
-      if (expected[i].avgWeight === null) {
+      const avgWeight = expected[i].avgWeight;
+      if (avgWeight === null) {
         expect(actual.avgWeight).toBeNull();
       } else {
-        expect(actual.avgWeight).toBeCloseTo(expected[i].avgWeight, 10);
+        expect(actual.avgWeight).toBeCloseTo(avgWeight, 10);
       }
     }
 

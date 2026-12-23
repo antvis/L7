@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { setupBrowserTests } from '../../visual/utils';
+import type { CustomControlButton } from '../../../src';
 
 describe.sequential('Control', () => {
   const runtime = setupBrowserTests();
@@ -32,17 +33,18 @@ describe.sequential('Control', () => {
         container.addEventListener('click', () => { container.dataset.clicked = 'true'; });
         const icon = document.createElement('b');
         icon.textContent = 'Shanghai';
+        const city = {
+          id: 'city', label: '定位到上海', icon,
+          onClick(context) {
+            container.dataset.callback = `${context.map === map}:${context.event.type}:${this.id}:${Object.keys(context).sort().join(',')}`;
+            context.map.setCenter([121.47, 31.23]);
+          },
+        } satisfies CustomControlButton;
         await map.addComponent({
           id: 'tools', type: 'control',
           buttons: [
             ['zoom-in', 'zoom-out'],
-            ['reset-view', {
-              id: 'city', label: '定位到上海', icon,
-              onClick(context) {
-                container.dataset.callback = `${context.map === map}:${context.event.type}:${this.id}:${Object.keys(context).sort().join(',')}`;
-                context.map.setCenter([121.47, 31.23]);
-              },
-            }],
+            ['reset-view', city],
           ],
         });
         return map;

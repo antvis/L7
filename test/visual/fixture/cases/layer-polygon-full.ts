@@ -24,6 +24,8 @@ export function createCase(): VisualCase {
     maxVisibleZoom: 6,
     pickable: true,
     featureId: (_: unknown, i: number) => `parcel-${i}`,
+    hover: { fill: '#8bd4ef' as const, stroke: '#ffffff' as const },
+    selection: { fill: '#f3bf63' as const, stroke: '#6b421e' as const },
   };
   return {
     camera,
