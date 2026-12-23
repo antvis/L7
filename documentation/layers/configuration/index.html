@@ -1571,6 +1571,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </tbody></table>
 </div><p>Clusters have <code>isCluster: true</code> and a <code>pointCount</code>. Unclustered points retain their original properties. For example, use <code>radius: { field: &#39;pointCount&#39;, fallback: 5 }</code> to size a cluster by its point count.</p>
+<p>Note: <code>pointCount</code> is only defined on clusters and is <code>undefined</code> on unclustered points. Always set a <code>fallback</code> when mapping it, otherwise a page-level error <code>Cannot map field &quot;pointCount&quot;; set fallback or scale.unknown</code> is thrown.</p>
 <p><a href="/examples/cluster-airports/">Open the cluster layer example</a>.</p>
 <h2 id="bitmap"><a class="docs-heading-link" href="#bitmap"><code>bitmap</code></a></h2><p>Place a single image within map bounds or at four explicit corners.</p>
 <p><strong>Minimal example</strong></p>
@@ -3349,6 +3350,8 @@ await map.addLayer({
 | `onHover` | `(info: PickInfo \| null) =&gt; void` | - | Receives the hit, or `null` when the pointer leaves. |
 
 Clusters have `isCluster: true` and a `pointCount`. Unclustered points retain their original properties. For example, use `radius: { field: &#39;pointCount&#39;, fallback: 5 }` to size a cluster by its point count.
+
+Note: `pointCount` is only defined on clusters and is `undefined` on unclustered points. Always set a `fallback` when mapping it, otherwise a page-level error `Cannot map field &quot;pointCount&quot;; set fallback or scale.unknown` is thrown.
 
 [Open the cluster layer example](/examples/cluster-airports/).
 

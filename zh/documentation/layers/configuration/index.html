@@ -1571,6 +1571,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </tbody></table>
 </div><p>簇的 <code>isCluster</code> 为 <code>true</code>，<code>pointCount</code> 是簇内原始点的数量；未聚合的点保留原始属性。例如，用 <code>radius: { field: &#39;pointCount&#39;, fallback: 5 }</code> 按点数调整簇的半径。</p>
+<p>注意：<code>pointCount</code> 只在聚合簇上有值，未聚合点上为 <code>undefined</code>。映射 <code>pointCount</code> 时务必设置 <code>fallback</code>，否则会抛出页面级错误 <code>Cannot map field &quot;pointCount&quot;; set fallback or scale.unknown</code>。</p>
 <p><a href="/zh/examples/cluster-airports/">打开点聚合图层示例</a>。</p>
 <h2 id="bitmap"><a class="docs-heading-link" href="#bitmap"><code>bitmap</code></a></h2><p>将单张图片放入地图范围，或通过四个角点对齐。</p>
 <p><strong>最简案例</strong></p>
@@ -3349,6 +3350,8 @@ await map.addLayer({
 | `onHover` | `(info: PickInfo \| null) =&gt; void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
 
 簇的 `isCluster` 为 `true`，`pointCount` 是簇内原始点的数量；未聚合的点保留原始属性。例如，用 `radius: { field: &#39;pointCount&#39;, fallback: 5 }` 按点数调整簇的半径。
+
+注意：`pointCount` 只在聚合簇上有值，未聚合点上为 `undefined`。映射 `pointCount` 时务必设置 `fallback`，否则会抛出页面级错误 `Cannot map field &quot;pointCount&quot;; set fallback or scale.unknown`。
 
 [打开点聚合图层示例](/examples/cluster-airports/)。
 

@@ -534,6 +534,8 @@ await map.addLayer({
 
 簇的 `isCluster` 为 `true`，`pointCount` 是簇内原始点的数量；未聚合的点保留原始属性。例如，用 `radius: { field: 'pointCount', fallback: 5 }` 按点数调整簇的半径。
 
+注意：`pointCount` 只在聚合簇上有值，未聚合点上为 `undefined`。映射 `pointCount` 时务必设置 `fallback`，否则会抛出页面级错误 `Cannot map field "pointCount"; set fallback or scale.unknown`。
+
 [打开点聚合图层示例](https://l7.antv.vision/zh/examples/cluster-airports/index.md)。
 
 ## `bitmap`
