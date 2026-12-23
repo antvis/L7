@@ -12,9 +12,11 @@ import type { FeatureHighlight, FeatureState, FeatureStyleOptions, Layer, LayerC
 import {
   buildPolygonMesh,
   containsProjectedPolygon,
+  coordinateBounds,
   resolveAccessor,
   resolveColors,
   resolveFloats,
+  type Bounds,
   type ColorValue,
   type AccessorValue,
 } from '../utils';
@@ -35,6 +37,8 @@ import { LineLayer } from '../line';
 import type { ScreenPair } from '../utils/symbol-layout';
 import type { PolygonMesh } from '../utils/polygon';
 import { meshPickPoint, meshTriangleDepth, meshVertexClip } from '../utils/mesh-pick';
+
+const EMPTY_BOUNDS: Bounds = [Infinity, Infinity, -Infinity, -Infinity];
 
 const VERTEX = `#version 300 es
 in vec4 a_pos;
@@ -222,14 +226,14 @@ export class PolygonLayer implements Layer {
     if (outline != null) return outline;
     if (this.polygons.length === 0) return null;
     const prototype = Object.getPrototypeOf(viewport);
-    const builtin =
-      prototype === WebMercatorViewport.prototype ||
+    const canPreFilter =
+      (prototype === WebMercatorViewport.prototype && (viewport as WebMercatorViewport).pitch === 0) ||
       prototype === CartesianViewport.prototype ||
       prototype === GlobeViewport.prototype;
     let x = 0;
     let y = 0;
     let useBounds = false;
-    if (builtin) {
+    if (canPreFilter) {
       [x, y] = viewport.unproject(pixel);
       const finite = Number.isFinite(x) && Number.isFinite(y);
       if (viewport.projection === 'globe' && !finite) return null;
@@ -250,7 +254,7 @@ export class PolygonLayer implements Layer {
         const maxX = bounds[o + 2];
         if (!wraps) {
           if (x + 1e-9 < minX || x - 1e-9 > maxX) continue;
-        } else if (maxX - minX <= 180) {
+        } else if (maxX - minX < 180) {
           const lng = x + 360 * Math.round(((minX + maxX) / 2 - x) / 360);
           if (lng + 1e-9 < minX || lng - 1e-9 > maxX) continue;
         }
@@ -268,22 +272,7 @@ export class PolygonLayer implements Layer {
     if (this.bboxes) return this.bboxes;
     const bounds = new Float64Array(this.polygons.length * 4);
     for (let f = 0; f < this.polygons.length; f++) {
-      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      for (const polygon of this.polygons[f]) {
-        for (const ring of polygon) {
-          for (const [x, y] of ring) {
-            if (x < minX) minX = x;
-            if (y < minY) minY = y;
-            if (x > maxX) maxX = x;
-            if (y > maxY) maxY = y;
-          }
-        }
-      }
-      const o = f * 4;
-      bounds[o] = minX;
-      bounds[o + 1] = minY;
-      bounds[o + 2] = maxX;
-      bounds[o + 3] = maxY;
+      bounds.set(coordinateBounds(this.polygons[f]) ?? EMPTY_BOUNDS, f * 4);
     }
     return (this.bboxes = bounds);
   }

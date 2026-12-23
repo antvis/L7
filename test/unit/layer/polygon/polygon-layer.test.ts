@@ -158,10 +158,24 @@ describe('PolygonLayer', () => {
       ],
     }));
 
+    const rotated = new WebMercatorViewport({ longitude: 120.1, latitude: 30.1, zoom: 11, bearing: 35, pitch: 0 }, 800, 600, 2);
+    expect(layer.pick(rotated.project([120.02, 30.02]), rotated)).toBe(0);
+    expect(layer.pick(rotated.project([120.1, 30.1]), rotated)).toBe(1);
+    expect(layer.pick(rotated.project([121, 31]), rotated)).toBeNull();
+
     const pitched = new WebMercatorViewport({ longitude: 120.1, latitude: 30.1, zoom: 11, bearing: 35, pitch: 55 }, 800, 600, 2);
     expect(layer.pick(pitched.project([120.02, 30.02]), pitched)).toBe(0);
     expect(layer.pick(pitched.project([120.1, 30.1]), pitched)).toBe(1);
     expect(layer.pick(pitched.project([121, 31]), pitched)).toBeNull();
+
+    const steepLayer = new PolygonLayer(tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [
+        { type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[-20, -70], [20, -70], [20, 70], [-20, 70], [-20, -70]]] } },
+      ],
+    }));
+    const steep = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 4, bearing: 0, pitch: 65 }, 800, 600, 1);
+    expect(steepLayer.pick([265, 5], steep)).toBe(0);
 
     const wrapped = new WebMercatorViewport({ longitude: -179.5, latitude: 11, zoom: 5, bearing: 0, pitch: 0 }, 800, 600, 1, true);
     expect(layer.pick(wrapped.project([-179.5, 11]), wrapped)).toBe(2);
