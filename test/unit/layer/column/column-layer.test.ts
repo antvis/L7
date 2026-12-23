@@ -57,13 +57,55 @@ describe('ColumnLayer', () => {
     expect(column.pick(corner, viewport)).toBeNull();
   });
 
+  it.each([
+    { shape: 'square', stroke: undefined, edgeVertices: 72 },
+    { shape: 'cylinder', stroke: { field: 'edge' }, edgeVertices: 192 },
+  ] as const)('draws and releases the $shape outline with its fill model', ({ shape, stroke, edgeVertices }) => {
+    const data = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [{
+        geometry: { type: 'Point', coordinates: [116, 39] },
+        properties: { edge: '#ff0000', width: 3 },
+      }],
+    });
+    const layer = new ColumnLayer(data, { id: 'column', shape, stroke, strokeWidth: { field: 'width' }, elevationScale: 2 });
+    const device = new NullDevice({});
+    const viewport = new CartesianViewport(camera, 400, 300, 1);
+    const pass = device.beginRenderPass({});
+    const draw = vi.spyOn(Model.prototype, 'draw');
+    const destroy = vi.spyOn(Model.prototype, 'destroy');
+    try {
+      layer.build({ device, viewport, invalidate: vi.fn() });
+      layer.draw(pass, viewport);
+      const [fill, outline] = draw.mock.contexts as Model[];
+      expect(fill.id).toBe('column');
+      expect(outline.id).toBe('column-stroke');
+      expect(outline.vertexCount).toBe(edgeVertices);
+      expect(outline.instanceCount).toBe(1);
+      const uniformsOf = (model: Model) => (model as Model & { props: { uniforms: Record<string, number> } }).props.uniforms;
+      expect(uniformsOf(outline)).toBe(uniformsOf(fill));
+      expect(uniformsOf(outline).u_elevation_scale).toBe(2);
+
+      layer.destroy();
+      expect(destroy.mock.contexts).toEqual(expect.arrayContaining([fill, outline]));
+      layer.draw(pass, viewport);
+      expect(draw).toHaveBeenCalledTimes(2);
+    } finally {
+      draw.mockRestore();
+      destroy.mockRestore();
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
   it('仅在构建成功后绘制，销毁后不再提交模型', () => {
     const device = new NullDevice({});
     const viewport = new CartesianViewport(camera, 400, 300, 1);
     const context = { device, viewport, invalidate: () => {} };
     const pass = device.beginRenderPass({});
     const draw = vi.spyOn(Model.prototype, 'draw');
-    const layer = new ColumnLayer(data, { fill: '#ff0000' });
+    const layer = new ColumnLayer(data, { fill: '#ff0000', stroke: '#ffffff', strokeWidth: 0 });
     const empty = new ColumnLayer(tableFromGeoJSON({ type: 'FeatureCollection', features: [] }));
     try {
       layer.draw(pass, viewport);

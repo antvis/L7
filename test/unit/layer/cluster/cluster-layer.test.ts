@@ -128,6 +128,79 @@ describe('ClusterLayer（supercluster）', () => {
     }
   });
 
+  it('returns independent cluster centers for labels at the requested zoom', () => {
+    const layer = new ClusterLayer(data, { maxClusterZoom: 1 });
+    const first = layer.getClusters(0.5);
+    expect(first.features).toHaveLength(1);
+    expect(first.features[0]).toMatchObject({
+      geometry: { type: 'Point', coordinates: [expect.closeTo(100, 4), 0] },
+      properties: { isCluster: true, pointCount: 10 },
+    });
+    const nextLevel = layer.getClusters(1);
+    expect(nextLevel.features[0].properties).toMatchObject({ pointCount: 10 });
+    expect(layer.getClusters(2)).toEqual({ type: 'FeatureCollection', features: [] });
+    expect(layer.getFeatureProperties(0)).toMatchObject({ pointCount: 10 });
+    first.features[0].properties!.pointCount = 99;
+    expect(layer.getClusters(0).features[0].properties?.pointCount).toBe(10);
+  });
+
+  it.each([
+    { stroke: undefined },
+    { stroke: { field: 'edge', fallback: '#ffffff' } },
+  ] as const)('resolves and rebuilds stroke buffers for both clusters and leaves ($stroke)', ({ stroke }) => {
+    const points = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [100, 101].map((longitude) => ({
+        geometry: { type: 'Point', coordinates: [longitude, 0] },
+        properties: { edge: '#ff0000', name: 'airport' },
+      })),
+    });
+    const strokeWidth = vi.fn(({ properties }) => properties.isCluster ? 12 : 2);
+    const layer = new ClusterLayer(points, { maxClusterZoom: 1, radius: 5, stroke, strokeWidth });
+    const camera = { longitude: 100, latitude: 0, zoom: 0, bearing: 0, pitch: 0 };
+    const viewport = new WebMercatorViewport(camera, 400, 300);
+    const expanded = new WebMercatorViewport({ ...camera, zoom: 2 }, 400, 300);
+    const device = new NullDevice({});
+    const pass = device.beginRenderPass({});
+    const createBuffer = vi.spyOn(device, 'createBuffer');
+    try {
+      layer.build({ device, viewport, invalidate: vi.fn() });
+      expect(createBuffer).toHaveBeenCalledTimes(5);
+      expect(strokeWidth.mock.calls[0][0].properties).toMatchObject({ isCluster: true, pointCount: 2 });
+      const [x, y] = viewport.project([100.5, 0]);
+      expect(layer.pick([x + 10, y], viewport)).toBe(0);
+      expect(layer.pick([x + 13, y], viewport)).toBeNull();
+
+      layer.draw(pass, expanded);
+      expect(createBuffer).toHaveBeenCalledTimes(10);
+      expect(strokeWidth.mock.calls.slice(1).map(([datum]) => datum.properties)).toEqual([
+        expect.objectContaining({ isCluster: false, name: 'airport' }),
+        expect.objectContaining({ isCluster: false, name: 'airport' }),
+      ]);
+      expect(layer.getClusters(2).features).toEqual([]);
+    } finally {
+      pass.end();
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
+  it('does not allocate stroke buffers for an empty cluster layer', () => {
+    const empty = tableFromGeoJSON({ type: 'FeatureCollection', features: [] });
+    const layer = new ClusterLayer(empty, { strokeWidth: 2 });
+    const device = new NullDevice({});
+    const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 400, 300);
+    const createBuffer = vi.spyOn(device, 'createBuffer');
+    try {
+      layer.build({ device, viewport, invalidate: vi.fn() });
+      expect(createBuffer).not.toHaveBeenCalled();
+      expect(layer.getClusters(0).features).toEqual([]);
+    } finally {
+      layer.destroy();
+      device.destroy();
+    }
+  });
+
   it('visible: false 不参与渲染', () => {
     expect(new ClusterLayer(data, { visible: false }).visible).toBe(false);
   });
