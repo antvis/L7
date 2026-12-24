@@ -322,29 +322,35 @@ export type WindLayerSpec = Omit<
 
 export type GridLayerSpec = Omit<
   SerializableInteraction<GridLayerConfig>,
-  'data' | 'weight' | 'fill'
+  'data' | 'weight' | 'fill' | 'stroke' | 'strokeWidth'
 > & {
   data: SerializableDataInput;
   weight?: SerializableAccessorValue<number>;
   fill?: SerializableAccessorValue<ColorValue>;
+  stroke?: SerializableAccessorValue<ColorValue>;
+  strokeWidth?: SerializableAccessorValue<number>;
 };
 
 export type HexagonLayerSpec = Omit<
   SerializableInteraction<HexagonLayerConfig>,
-  'data' | 'weight' | 'fill'
+  'data' | 'weight' | 'fill' | 'stroke' | 'strokeWidth'
 > & {
   data: SerializableDataInput;
   weight?: SerializableAccessorValue<number>;
   fill?: SerializableAccessorValue<ColorValue>;
+  stroke?: SerializableAccessorValue<ColorValue>;
+  strokeWidth?: SerializableAccessorValue<number>;
 };
 
 export type ClusterLayerSpec = Omit<
   SerializableInteraction<ClusterLayerConfig>,
-  'data' | 'radius' | 'fill'
+  'data' | 'radius' | 'fill' | 'stroke' | 'strokeWidth'
 > & {
   data: SerializableDataInput;
   radius?: SerializableAccessorValue<number>;
   fill?: SerializableAccessorValue<ColorValue>;
+  stroke?: SerializableAccessorValue<ColorValue>;
+  strokeWidth?: SerializableAccessorValue<number>;
 };
 
 export type BitmapLayerSpec = BitmapLayerConfig;
@@ -418,12 +424,14 @@ export type TripsLayerSpec = Omit<
 
 export type ColumnLayerSpec = Omit<
   SerializableInteraction<ColumnLayerConfig>,
-  'data' | 'elevation' | 'radius' | 'fill'
+  'data' | 'elevation' | 'radius' | 'fill' | 'stroke' | 'strokeWidth'
 > & {
   data: SerializableDataInput;
   elevation?: SerializableAccessorValue<number>;
   radius?: SerializableAccessorValue<number>;
   fill?: SerializableAccessorValue<ColorValue>;
+  stroke?: SerializableAccessorValue<ColorValue>;
+  strokeWidth?: SerializableAccessorValue<number>;
 };
 
 export type SerializableTerrainData = Omit<TerrainData, 'elevations'> & {

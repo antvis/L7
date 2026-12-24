@@ -31,6 +31,8 @@ const features = csv
 await map.addLayer({
   id: 'point',
   type: 'point',
+  stroke: '#302419',
+  strokeWidth: 0.8,
   data: { type: 'FeatureCollection', features },
   radius: { field: 'population', scale: { type: 'sqrt', range: [2, 13] } },
   fill: '#ffd880',

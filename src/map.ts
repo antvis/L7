@@ -39,6 +39,7 @@ import {
   type Viewport,
 } from './engine';
 import {
+  type ClusterLayerConfig,
   type CogLayerConfig,
   type FeatureState,
   type LayerConfig,
@@ -50,6 +51,7 @@ import {
   type PickInfo,
   type TerrainTileLayerConfig,
 } from './layer';
+import type { ClusterLayer } from './layer/cluster';
 import type { CogLayer } from './layer/cog';
 import { RasterTileLayer } from './layer/raster-tile';
 import type { TerrainTileLayer } from './layer/terrain-tile';
@@ -597,6 +599,7 @@ export class Map {
   }
 
   /** Adds a layer: built serially in call order; returns the layer instance and propagates errors to the caller. */
+  addLayer(config: ClusterLayerConfig): Promise<Layer & Pick<ClusterLayer, 'getClusters'>>;
   addLayer(config: CogLayerConfig): Promise<Layer & Pick<CogLayer, 'queryPixel'>>;
   addLayer(config: TerrainTileLayerConfig): Promise<Layer & Pick<TerrainTileLayer, 'setElevationScale' | 'queryElevation' | 'projectOnTerrain'>>;
   addLayer(layer: Layer, display?: LayerDisplayOptions): Promise<Layer>;

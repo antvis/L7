@@ -229,13 +229,30 @@ export function generateExamples(root) {
   const demos = resolve(root, 'demos');
   const pages = locales.flatMap((locale) => [
     { locale, path: exampleHref(locale) },
-    ...exampleCatalog.map((example) => ({ locale, path: exampleHref(locale, example), example })),
+    ...exampleCatalog.flatMap((example) => [
+      { locale, path: exampleHref(locale, example), example },
+      ...(example.aliases ?? []).map((alias) => ({ locale, path: exampleHref(locale) + alias + '/', example, alias: true })),
+    ]),
   ]);
   const routes = new Map(pages.map((page) => [page.path, page]));
   const entries = new Map(pages.map((page) => [resolve(root, '.' + page.path, 'index.html'), page]));
 
-  async function render({ locale, example }, watch) {
+  async function render({ locale, example, alias }, watch) {
     if (!example) return renderPage(locale, null);
+    if (alias) {
+      const target = exampleHref(locale, example);
+      const title = escapeHtml(example.copy[locale][0]);
+      return `<!doctype html>
+<html lang="${languages[locale]}">
+<head>
+  <meta charset="UTF-8">
+  <title>${title}</title>
+  <link rel="canonical" href="${siteUrl}${target}">
+  <meta http-equiv="refresh" content="0; url=${target}">
+</head>
+<body><a href="${target}">${title}</a></body>
+</html>`;
+    }
     const file = resolve(demos, example.id + '.' + (example.source ?? 'js'));
     watch?.(file);
     if (example.source === 'ts') {
@@ -256,7 +273,7 @@ export function generateExamples(root) {
 
   return {
     input: [...entries.keys()],
-    paths: [...routes.keys()],
+    paths: pages.filter((page) => !('alias' in page)).map((page) => page.path),
     plugin: {
       name: 'l7-examples',
       resolveId(id) {

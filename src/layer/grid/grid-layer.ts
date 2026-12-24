@@ -1,7 +1,7 @@
 import type { DataTable } from '../../source';
-import { CellLayer, type CellOptions } from '../cell-layer';
+import { CellLayer, type CellOptions, type CellStrokeOptions } from '../cell-layer';
 
-export interface GridOptions extends CellOptions {
+export interface GridOptions extends CellOptions, CellStrokeOptions {
   /** Grid cell edge length (Mercator meters), defaults to 50000 */
   cellSizeMeters?: number;
 }

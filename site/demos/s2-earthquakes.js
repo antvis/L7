@@ -22,5 +22,7 @@ await map.addLayer({
       range: ['#e0d98b', '#f4bf61', '#f79a48', '#eb6f35', '#d9403d'],
     },
   },
+  stroke: '#503624',
+  strokeWidth: 1,
   hover: { fill: '#fff4dc' },
 });

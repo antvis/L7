@@ -1,8 +1,8 @@
 import type { DataTable } from '../../source';
-import { CellLayer, type CellOptions } from '../cell-layer';
+import { CellLayer, type CellOptions, type CellStrokeOptions } from '../cell-layer';
 import { hexKey, hexCenter, hexCorners } from './hex';
 
-export interface HexagonOptions extends CellOptions {
+export interface HexagonOptions extends CellOptions, CellStrokeOptions {
   /** Hexagon circumradius (Mercator projected meters), defaults to 50000. */
   radius?: number;
 }

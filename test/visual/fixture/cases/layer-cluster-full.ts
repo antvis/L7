@@ -49,6 +49,8 @@ export function createCase(): VisualCase {
           scale: { type: 'threshold', domain: [30, 70], range: ['#28608b', '#448c6a', '#b44c63'] },
           fallback: '#d8a145',
         },
+        stroke: '#143849',
+        strokeWidth: { field: 'pointCount', scale: { type: 'threshold', domain: [50], range: [1, 2] }, fallback: 1 },
       } satisfies FullLayerConfig<'cluster'>,
     ],
   };

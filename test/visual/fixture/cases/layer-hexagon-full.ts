@@ -38,6 +38,8 @@ export function createCase(): VisualCase {
           field: 'weightSum',
           scale: { type: 'quantize', domain: [2, 70], range: ['#aadac7', '#40a890', '#215313'] },
         },
+        stroke: '#284f49',
+        strokeWidth: 1,
       } satisfies FullLayerConfig<'hexagon'>,
     ],
   };

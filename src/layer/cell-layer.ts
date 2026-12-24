@@ -2,7 +2,9 @@ import type { Device, RenderPass } from '@luma.gl/core';
 import { Model } from '@luma.gl/engine';
 import type { Viewport } from '../engine';
 import type { DataTable } from '../source';
+import { tableFromGeoJSON } from '../source/geojson';
 import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from './layer';
+import { LineLayer } from './line';
 import {
   aggregateCells,
   buildCellVertices,
@@ -51,6 +53,13 @@ export interface CellOptions extends PickableLayerOptions {
   weight?: AccessorValue<number>;
 }
 
+export interface CellStrokeOptions {
+  /** Outline color, defaults to black. Accessors receive aggregate cell statistics. */
+  stroke?: AccessorValue<ColorValue>;
+  /** Outline width in CSS pixels, defaults to 0. Accessors receive aggregate cell statistics. */
+  strokeWidth?: AccessorValue<number>;
+}
+
 interface CellLayout {
   key(x: number, y: number): string;
   ring(key: string): Point[];
@@ -66,12 +75,13 @@ export class CellLayer implements Layer {
   onClick?: (info: PickInfo) => void;
   private readonly cells: AggregatedCell[];
   private readonly colors: Float32Array;
+  private readonly outline?: LineLayer;
   private device: Device | null = null;
   private globe = false;
   private readonly resources = new ResourceTracker();
   private model: Model | null = null;
 
-  constructor(data: DataTable, options: CellOptions, defaultId: string, layout: CellLayout) {
+  constructor(data: DataTable, options: CellOptions & CellStrokeOptions, defaultId: string, layout: CellLayout) {
     this.id = resolveLayerId(options, defaultId);
     this.data = data;
     this.visible = resolveVisible(options);
@@ -84,17 +94,32 @@ export class CellLayer implements Layer {
       layout.key,
       layout.ring,
     );
+    const opacity = resolveOpacity(options);
     this.colors = resolveColorsFrom(
       (i) => this.cells[i].stats,
       this.cells.length,
       options.fill ?? '#1890ff',
-      resolveOpacity(options),
+      opacity,
     );
+    if (options.strokeWidth !== undefined && options.strokeWidth !== 0 && this.cells.length > 0) {
+      const outlines = tableFromGeoJSON({
+        type: 'FeatureCollection',
+        features: this.cells.map(({ ring, stats }) => ({
+          type: 'Feature',
+          geometry: { type: 'LineString', coordinates: [...ring, ring[0]] },
+          properties: stats,
+        })),
+      });
+      this.outline = new LineLayer(outlines, {
+        id: `${this.id}-outline`, opacity, stroke: options.stroke ?? '#000000', strokeWidth: options.strokeWidth,
+      });
+    }
   }
 
-  build({ device, viewport }: LayerContext): void {
-    this.device = device;
-    this.buildModel(device, viewport.projection === 'globe');
+  build(context: LayerContext): void {
+    this.device = context.device;
+    this.buildModel(context.device, context.viewport.projection === 'globe');
+    this.outline?.build(context);
   }
 
   private buildModel(device: Device, globe: boolean): void {
@@ -129,6 +154,7 @@ export class CellLayer implements Layer {
     (model as Model & { props: { uniforms: Record<string, unknown> } }).props.uniforms =
       projectionUniforms(viewport);
     model.draw(renderPass);
+    this.outline?.draw(renderPass, viewport);
   }
 
   pick(pixel: [number, number], viewport: Viewport): number | null {
@@ -140,6 +166,7 @@ export class CellLayer implements Layer {
   }
 
   destroy(): void {
+    this.outline?.destroy();
     this.resources.destroy();
     this.device = null;
     this.model = null;

@@ -206,7 +206,7 @@ await map.addLayer({
 
 挤出面的拾取覆盖顶面和侧墙。Globe 中跨日期变更线的面沿短经度方向连接，孔洞与外环一起展开。
 
-[打开面图层示例](/examples/polygon-extruded-buildings/)。
+[打开面图层示例](/examples/polygon-extrusion-toggle/)。
 
 ## `s2`
 
@@ -327,7 +327,7 @@ await map.addLayer({
 
 沿线模式将文字作为单行放在路径中央。锚点的纵向值决定基线与路径的对齐方式，偏移按路径的局部方向计算。
 
-[打开文字图层示例](/examples/text-capital-labels/)。
+[打开点标注示例](/examples/text-capital-labels/) · [打开沿线标注示例](/examples/text-river-labels/)。
 
 ## `mask`
 
@@ -359,7 +359,7 @@ await map.addLayer({
 | `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
 | `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
 
-[打开遮罩图层示例](/examples/mask-spotlight/)。
+[打开遮罩图层示例](/examples/mask-california/)。
 
 ## `heatmap`
 
@@ -407,7 +407,7 @@ await map.updateLayer('heatmap-example', {
 });
 ```
 
-[打开停靠点示例](/examples/heatmap-basic/) · [打开等距色带示例](/examples/heatmap-quake-weight/)。
+[打开色带色标示例](/examples/heatmap-basic/) · [打开等距色带示例](/examples/heatmap-quake-frequency/)。
 
 ## `grid`
 
@@ -434,6 +434,8 @@ await map.addLayer({
 | `cellSizeMeters` | `number` | `50000` | 墨卡托米制边长。分析城市数据时可从 `1000` 米试起。 |
 | `weight` | `AccessorValue<number>` | `1` | 原始点权重。 |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 按单元格 `count`、`weightSum` 取色。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | 单元格描边颜色。 |
+| `strokeWidth` | `AccessorValue<number>` | `0` | 单元格描边宽度，单位为 CSS 像素。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -443,7 +445,7 @@ await map.addLayer({
 | `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
 | `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
 
-`weight` 读取原始点属性；`fill` 和拾取读取聚合后的 `count`（点数）和 `weightSum`（权重和）。例如，按每个网格内的城市人口总数分档着色：
+`weight` 读取原始点属性。`fill`、`stroke`、`strokeWidth` 的访问器以及拾取读取聚合后的 `count`（点数）和 `weightSum`（权重和）。例如，按每个网格内的城市人口总数分档着色：
 
 ```typescript
 await map.updateLayer('grid-example', {
@@ -482,6 +484,8 @@ await map.addLayer({
 | `radius` | `number` | `50000` | 六边形外接圆半径，单位为墨卡托投影米，不是地面距离。 |
 | `weight` | `AccessorValue<number>` | `1` | 原始点权重。 |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 按单元格 `count`、`weightSum` 取色。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | 单元格描边颜色。 |
+| `strokeWidth` | `AccessorValue<number>` | `0` | 单元格描边宽度，单位为 CSS 像素。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -491,7 +495,7 @@ await map.addLayer({
 | `onClick` | `(info: PickInfo) => void` | - | 点击命中要素时调用。 |
 | `onHover` | `(info: PickInfo \| null) => void` | - | 接收悬停命中结果；指针移出要素时收到 `null`。 |
 
-例如，设置 `weight: { field: 'visits', fallback: 1 }` 可在聚合输入点时计入访问次数。
+`fill`、`stroke` 和 `strokeWidth` 的访问器读取六边形聚合后的 `count` 和 `weightSum`。例如，设置 `weight: { field: 'visits', fallback: 1 }` 可在聚合输入点时计入访问次数。
 
 [打开六边形聚合图层示例](/examples/hexbin-earthquakes/)。
 
@@ -523,6 +527,8 @@ await map.addLayer({
 | `minPoints` | `number` | `2` | 构成一个簇的最少点数。 |
 | `maxClusterZoom` | `number` | `16` | 聚类的最高级别。继续放大时沿用该级别的聚类结果。 |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 填充颜色，可读取 `isCluster` 和 `pointCount`。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | 聚合簇和未聚合点的描边颜色，读取与 `fill` 相同的属性。 |
+| `strokeWidth` | `AccessorValue<number>` | `0` | 描边宽度，单位为 CSS 像素。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -535,6 +541,8 @@ await map.addLayer({
 簇的 `isCluster` 为 `true`，`pointCount` 是簇内原始点的数量；未聚合的点保留原始属性。例如，用 `radius: { field: 'pointCount', fallback: 5 }` 按点数调整簇的半径。
 
 注意：`pointCount` 只在聚合簇上有值，未聚合点上为 `undefined`。映射 `pointCount` 时务必设置 `fallback`，否则会抛出页面级错误 `Cannot map field "pointCount"; set fallback or scale.unknown`。
+
+要在聚合圆内显示数量，可将 `cluster.getClusters(zoom)` 的结果作为 `text` 图层的数据。结果只包含聚合圆心，每个要素带有 `pointCount` 属性。
 
 [打开点聚合图层示例](/examples/cluster-airports/)。
 
@@ -774,6 +782,8 @@ await map.addLayer({
 | `transitions.elevationScale` | `{ duration: number; from?: number }` | - | 可选 `{ duration: number, from?: number }`。设置 `from` 时，首次绘制从该倍率过渡到 `elevationScale`。通过 `map.updateLayer` 修改倍率时，从当前画面中的倍率继续过渡。周期以毫秒计。 |
 | `radius` | `AccessorValue<number>` | `50` | 方形底面从中心到边的距离，或圆形底面的半径，单位为米。 |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | 填充色。 |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | 可见边线的颜色。方柱绘制顶部、底部和竖边，圆柱绘制顶部和底部的圆周。 |
+| `strokeWidth` | `AccessorValue<number>` | `0` | 边线宽度，单位为 CSS 像素。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -824,7 +834,7 @@ map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 | `minVisibleZoom` | `number` | 无下限 | 最低可见缩放级别，包含端点。 |
 | `maxVisibleZoom` | `number` | 无上限 | 最高可见缩放级别，包含端点。 |
 
-[打开地形图层示例](/examples/terrain-relief-texture/)。
+[打开地形图层示例](/examples/terrain-elevation-scale/)。
 
 ## `terrain-tile`
 
@@ -874,7 +884,7 @@ map.setPitch(45);
 
 `terrain.projectOnTerrain(coordinates: [number, number], offset?: number): [number, number] | null` 将渲染地表上的锚点投影成相对地图容器的 CSS 像素。可选高度偏移 `offset` 以米计，默认为 `0`。方法会计入渲染时的高程倍率，对应瓦片未绘制时返回 `null`。
 
-[打开地形瓦片图层示例](/examples/hangzhou-terrain-route/)。
+[打开地形瓦片图层示例](/examples/terrain-relief-texture/)。
 
 ## `model`
 

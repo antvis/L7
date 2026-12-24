@@ -16,6 +16,8 @@ const map = new Map({
 const airports = {
   id: 'airports',
   type: 'point',
+  stroke: '#172842',
+  strokeWidth: 1,
   // OurAirports point data with airport names, codes, and categories.
   data: 'https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr',
   radius: 5,

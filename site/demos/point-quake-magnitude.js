@@ -18,6 +18,8 @@ const map = new Map({
 await map.addLayer({
   id: 'point',
   type: 'point',
+  stroke: '#251b2b',
+  strokeWidth: 0.8,
   // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
   data: 'https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr',
   radius: {

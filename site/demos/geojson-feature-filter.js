@@ -24,6 +24,8 @@ const largeCities = {
 await map.addLayer({
   id: 'point',
   type: 'point',
+  stroke: '#251b2b',
+  strokeWidth: 1,
   data: largeCities,
   radius: 6,
   fill: '#ff9c6b',
