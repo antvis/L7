@@ -113,77 +113,42 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 
 ### Map
 
-[`Map`](https://l7.antv.vision/zh/documentation/map/) 是创建 L7 地图的入口，负责初始化视图、管理图层和组件。地图创建后，可以直接更新图层数据和样式，也可以用 `fitBounds` 对准数据范围、用 `flyTo` 飞到目标位置、用 `pick` 拾取要素，或用 `exportImage` 导出 PNG。
+用 [Map](https://l7.antv.vision/zh/documentation/map/) 创建地图、调整视角，把数据图层和交互工具放在一起。
 
 ### 底图
 
-[底图](https://l7.antv.vision/zh/documentation/basemaps/) 提供街道、卫星影像或地形等参考背景。L7 支持 **7+ 种业界常用的底图服务与 SDK**，图层会随底图相机同步移动。如果只想突出业务数据，也可以不接入底图 SDK，直接使用内置视图。
+L7 支持 [7+ 种常用底图服务与 SDK](https://l7.antv.vision/zh/documentation/basemaps/)。可以选择街道、卫星影像或地形底图，也可以用内置视图展示全球航线或室内平面图。
 
 > [!WARNING]
-> **国内底图合规支持：** L7 支持接入高德地图、百度地图和腾讯地图的 SDK，也能通过 MapLibre 接入天地图，方便国内项目选用符合自身合规要求的底图并叠加业务数据。接入底图不等于应用已合规；公开发布前仍需核对服务授权、署名和适用的审图要求。
-
-- **内置视图：** 无底图的 Web 墨卡托视图（`none`）、适合室内图的局部 XY 平面（`cartesian`），以及适合全球数据的交互式地球（`globe`）。
-- **其他接入方式：** 支持 MapLibre GL JS、Mapbox GL JS 和 Google 地图。也可以通过 MapLibre 接入自定义 XYZ 瓦片，或用 `CameraProvider` 对接应用自己的相机。
+> **国内底图合规支持：** 可接入高德地图、天地图、百度地图和腾讯地图。公开发布前请核对服务授权、署名及适用的审图要求。
 
 <p>
-  <a href="https://l7.antv.vision/zh/examples/camera-globe-cities/"><img src="./site/public/examples/camera-globe-cities.webp" width="360" alt="球面视图中的美国州界和城市连线" /></a>
   <a href="https://l7.antv.vision/zh/examples/tianditu-terrain/"><img src="./site/public/examples/tianditu-terrain.webp" width="360" alt="带城市与山脉注记的天地图地形底图" /></a>
 </p>
 
 ### 数据
 
-L7 支持 [10+ 种 GIS 业界常用数据格式](https://l7.antv.vision/zh/documentation/data/)，可在同一张地图上叠加矢量要素、影像、高程和三维数据。同一份 GeoArrow 列式表可以跨图层复用；大范围数据可以按瓦片加载，随地图平移和缩放更新。
+L7 支持 [10+ 种 GIS 业界常用数据格式](https://l7.antv.vision/zh/documentation/data/)，可以把站点、区域边界、遥感影像和三维模型叠加在同一张地图上。
 
-- **矢量要素与瓦片：** GeoJSON 对象、URL 或 UTF-8 字节，基于 GeoArrow 的 `DataTable`，以及 MVT 矢量瓦片（PBF）。
-- **影像与高程：** 带地理定位的 PNG、JPEG，XYZ 栅格瓦片，云优化 GeoTIFF（COG），以及 DEM COG、高程网格和 Terrarium 高程瓦片。
-- **三维数据：** glTF、GLB 模型及内存网格，PLY、LAS、LAZ 文件及内存点云。影像和三维文件的解析器可按需加载。
+- **矢量：** GeoJSON、GeoArrow（`DataTable`）、MVT（PBF）。
+- **影像与高程：** PNG、JPEG、XYZ 栅格瓦片、云优化 GeoTIFF（COG）、DEM COG、高程网格、Terrarium 高程瓦片。
+- **三维：** glTF、GLB、PLY、LAS、LAZ，以及内存网格和点云。
 
 ### 空间分析
 
-L7 提供 [22+ 个空间分析算子](https://l7.antv.vision/zh/documentation/analysis/)，用来回答「离得多远」「落在哪个区域」「哪里最密集」等问题。算子以 GeoJSON 为输入，可脱离地图在浏览器或 Node.js 中运行，结果也可以交给对应的图层展示。
-
-- **测量与缓冲：** 计算距离、线长和面积，或在要素周围生成缓冲区。
-- **空间查询与连接：** 查找最近点，判断包含或相交关系，按空间关系关联属性。
-- **裁剪与叠加：** 按边界裁剪，求面的交集或差集，或者合并多边形。
-- **统计与聚类：** 按行政区或指定半径汇总点位，按方格或蜂窝聚合，或用 DBSCAN 识别点簇。
-- **密度、插值与等值线：** 估算点密度，用反距离加权（IDW）估算未知点的值，或从规则网格提取等值线。
-
-沿用快速开始中的地图，为鹿特丹港绘制 25 公里缓冲区：
-
-```js
-import { buffer } from '@antv/l7/analysis';
-
-const port = {
-  type: 'FeatureCollection',
-  features: [{
-    type: 'Feature',
-    geometry: { type: 'Point', coordinates: [4.14, 51.95] },
-    properties: {},
-  }],
-};
-
-const { data } = await buffer({ source: { data: port }, distance: 25_000 });
-
-await map.addLayer({ id: 'port-buffers', type: 'polygon', data, fill: '#13a88c', opacity: 0.35 });
-```
+L7 提供 [22+ 项空间分析功能](https://l7.antv.vision/zh/documentation/analysis/)，可以查找最近的站点、统计各区域的事件数量，或找出热点，再把结果画到地图上。
 
 ### 图层
 
-[图层](https://l7.antv.vision/zh/documentation/layers/) 决定数据在地图上怎么画。L7 内置 **23+ 种图层**，可以自由叠加，用数据字段驱动颜色、大小和高度，并在支持拾取的图层中响应点击或悬停。
-
-- **要素与标注：** 点、线、大圆弧线、面、S2 格网、图标、文字及遮罩。
-- **聚合：** 热力图、方格、蜂窝，以及随缩放变化的点聚类。
-- **影像与瓦片：** 地理配准图片、栅格瓦片、MVT 矢量瓦片和 COG 影像。
-- **三维与动画：** 三维柱、地形、地形瓦片、模型和点云，以及轨迹回放与风场粒子动画。
+L7 内置 [23+ 种图层](https://l7.antv.vision/zh/documentation/layers/)。可以标出站点、路线和区域，用热力图看分布，也可以展示三维地形、回放车辆轨迹或绘制动态风场。
 
 <p>
   <a href="https://l7.antv.vision/zh/examples/scene-nyc-taxi-buildings/"><img src="./site/public/examples/scene-nyc-taxi-buildings.webp" width="360" alt="纽约出租车轨迹叠加在三维建筑上" /></a>
-  <a href="https://l7.antv.vision/zh/examples/scene-typhoon-yagi-replay/"><img src="./site/public/examples/scene-typhoon-yagi-replay.webp" width="360" alt="台风摩羯路径回放" /></a>
 </p>
 
 ### 组件
 
-[组件](https://l7.antv.vision/zh/documentation/components/) 为地图提供操作入口和交互工具。通过 `map.addComponent` 添加控件（`control`）以缩放、复位或执行自定义操作，用比例尺（`scale`）显示实际距离，用标记（`marker`）突出地点，或用弹窗（`popup`）展示要素详情。绘制组件（`draw`）还支持绘制和编辑图形、测量距离与面积、吸附顶点和边、撤销重做及导出 GeoJSON。
+用[地图组件](https://l7.antv.vision/zh/documentation/components/)添加缩放按钮、比例尺和地点弹窗，也可以让用户在地图上圈选区域、测量距离和面积。
 
 <p>
   <a href="https://l7.antv.vision/zh/examples/draw-basic/"><img src="./site/public/examples/draw-basic.webp" width="360" alt="地图上的绘制工具栏、交互图形和测量结果" /></a>

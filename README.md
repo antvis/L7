@@ -113,77 +113,42 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 
 ### Map
 
-[`Map`](https://l7.antv.vision/documentation/map/) is the entry point for an L7 map. It initializes the view, manages layers and components, and lets you update data and styles without rebuilding the map. Use `fitBounds` to frame your data, `flyTo` to animate the camera, `pick` to find features under the pointer, and `exportImage` to export a PNG.
+Use [Map](https://l7.antv.vision/documentation/map/) to create a map, set the view, and bring your data layers and interactive tools together.
 
 ### Basemaps
 
-A [basemap](https://l7.antv.vision/documentation/basemaps/) gives your data geographic context, such as streets, satellite imagery, or terrain. L7 supports **7+ widely used basemap services and SDKs** and keeps its layers in sync with the basemap camera. You can also draw a map using a built-in view without a basemap SDK.
+L7 supports [7+ widely used basemap services and SDKs](https://l7.antv.vision/documentation/basemaps/). Choose a street, satellite, or terrain basemap, or use a built-in view for global routes or indoor floor plans.
 
 > [!WARNING]
-> **Basemap compliance in China:** L7 connects to the AMap, Baidu Maps, and Tencent Maps SDKs and supports Tianditu through MapLibre. Projects in China can choose a basemap that meets their requirements and overlay their own data. Integrating a basemap does not make an application compliant on its own. Before publishing, check the service terms, attribution, and any applicable map review requirements.
-
-- **Built-in views:** Web Mercator without a basemap (`none`), a local XY plane for floor plans (`cartesian`), and an interactive globe for global data (`globe`).
-- **Other integrations:** MapLibre GL JS, Mapbox GL JS, and Google Maps. You can also use custom XYZ tiles through MapLibre or supply your own `CameraProvider`.
+> **Basemap compliance in China:** L7 supports AMap, Tianditu, Baidu Maps, and Tencent Maps. Before publishing, check the service terms, attribution, and any applicable map review requirements.
 
 <p>
-  <a href="https://l7.antv.vision/examples/camera-globe-cities/"><img src="./site/public/examples/camera-globe-cities.webp" width="360" alt="U.S. state boundaries and city routes on the globe" /></a>
   <a href="https://l7.antv.vision/examples/tianditu-terrain/"><img src="./site/public/examples/tianditu-terrain.webp" width="360" alt="Tianditu terrain basemap with city and mountain labels" /></a>
 </p>
 
 ### Data
 
-L7 supports [10+ widely used GIS data formats](https://l7.antv.vision/documentation/data/), so you can combine vector features, imagery, elevation, and 3D data on the same map. You can reuse a GeoArrow-backed `DataTable` across layers or load large datasets by tile as the user pans and zooms.
+L7 supports [10+ widely used GIS data formats](https://l7.antv.vision/documentation/data/), so you can combine locations, boundaries, satellite imagery, and 3D models on the same map.
 
-- **Features and vector tiles:** GeoJSON objects, URLs, or UTF-8 bytes; GeoArrow-backed `DataTable`; Mapbox Vector Tiles (MVT/PBF).
-- **Imagery and elevation:** Georeferenced PNG/JPEG, XYZ raster tiles, Cloud Optimized GeoTIFF (COG), DEM COG, elevation grids, and Terrarium elevation tiles.
-- **3D data:** glTF/GLB models and in-memory meshes, plus PLY/LAS/LAZ files and in-memory point clouds. File parsers for imagery and 3D data can be loaded as needed.
+- **Vector:** GeoJSON, GeoArrow (`DataTable`), and Mapbox Vector Tiles (MVT/PBF).
+- **Imagery and elevation:** PNG, JPEG, XYZ raster tiles, Cloud Optimized GeoTIFF (COG), DEM COG, elevation grids, and Terrarium elevation tiles.
+- **3D:** glTF, GLB, PLY, LAS, LAZ, and in-memory meshes and point clouds.
 
 ### Spatial analysis
 
-L7 includes [22+ spatial analysis operations](https://l7.antv.vision/documentation/analysis/) for GeoJSON. They run independently of the map in browsers or Node.js, and you can draw their results with the corresponding layers.
-
-- **Measurement and buffers:** Measure distance, length, and area, or build a buffer around a feature.
-- **Spatial queries and joins:** Find the nearest point, test containment or intersection, and attach attributes using spatial relationships.
-- **Clipping and overlay:** Clip to a boundary, compute intersections and differences, or merge polygons.
-- **Statistics and clustering:** Summarize points within an area or radius, aggregate into square or hexagonal bins, and find clusters with DBSCAN.
-- **Density, interpolation, and contours:** Estimate point density, interpolate values with inverse distance weighting (IDW), or extract contour lines from a regular grid.
-
-Using the map from Quick start, draw a 25 km buffer around the Port of Rotterdam:
-
-```js
-import { buffer } from '@antv/l7/analysis';
-
-const port = {
-  type: 'FeatureCollection',
-  features: [{
-    type: 'Feature',
-    geometry: { type: 'Point', coordinates: [4.14, 51.95] },
-    properties: {},
-  }],
-};
-
-const { data } = await buffer({ source: { data: port }, distance: 25_000 });
-
-await map.addLayer({ id: 'port-buffers', type: 'polygon', data, fill: '#13a88c', opacity: 0.35 });
-```
+Use [22+ spatial analysis tools](https://l7.antv.vision/documentation/analysis/) to find the nearest station, count events by district, or identify hotspots, then show the results on the map.
 
 ### Layers
 
-[Layers](https://l7.antv.vision/documentation/layers/) turn data into marks on the map. L7 has **23+ built-in layer types** that you can combine, style from data fields, and, where supported, make interactive on click or hover.
-
-- **Features and labels:** Points, lines, great-circle arcs, polygons, S2 cells, icons, text, and masks.
-- **Aggregation:** Heatmaps, square grids, hexbins, and point clusters that change with zoom.
-- **Imagery and tiles:** Georeferenced images, raster tiles, MVT vector tiles, and COG imagery.
-- **3D and animation:** Columns, terrain, terrain tiles, models, and point clouds, plus animated trip playback and wind particles.
+Choose from [23+ built-in layer types](https://l7.antv.vision/documentation/layers/) to map places, routes, and regions, show distributions with heatmaps, display 3D terrain, replay vehicle trips, or animate wind.
 
 <p>
   <a href="https://l7.antv.vision/examples/scene-nyc-taxi-buildings/"><img src="./site/public/examples/scene-nyc-taxi-buildings.webp" width="360" alt="New York City taxi trips over 3D buildings" /></a>
-  <a href="https://l7.antv.vision/examples/scene-typhoon-yagi-replay/"><img src="./site/public/examples/scene-typhoon-yagi-replay.webp" width="360" alt="Replay of Typhoon Yagi's track" /></a>
 </p>
 
 ### Components
 
-[Components](https://l7.antv.vision/documentation/components/) add controls and interactive tools to the map. Use `map.addComponent` to add zoom, reset, or custom buttons with `control`, show distances with `scale`, and highlight locations or feature details with `marker` and `popup`. The `draw` component lets users draw and edit shapes, measure distance and area, snap to vertices and edges, undo or redo edits, and export GeoJSON.
+Add [map components](https://l7.antv.vision/documentation/components/) such as zoom controls, scale bars, and popups. Let users draw shapes and measure distances and areas right on the map.
 
 <p>
   <a href="https://l7.antv.vision/examples/draw-basic/"><img src="./site/public/examples/draw-basic.webp" width="360" alt="Interactive drawing toolbar with shapes and measurements on the map" /></a>
