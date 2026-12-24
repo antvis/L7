@@ -113,6 +113,21 @@ describe('visibleTiles', () => {
 });
 
 describe('visibleRasterTiles', () => {
+  it('includes the visible ground above the center when the upper corners cross the horizon', () => {
+    const viewport = new Viewport(
+      { longitude: 116.3971, latitude: 39.918, zoom: 15, bearing: 22, pitch: 85 },
+      1280, 720,
+    );
+    const tiles = visibleRasterTiles(viewport, 18);
+    const [longitude, latitude] = viewport.unproject([640, 310]);
+    expect(tiles.length).toBeLessThanOrEqual(256);
+    expect(tiles[0].z).toBeLessThan(viewport.zoom);
+    expect(tiles.some(({ z, x, y }) => {
+      const [[west, north], , [east, south]] = tileCorners(z, x, y);
+      return longitude >= west && longitude <= east && latitude >= south && latitude <= north;
+    })).toBe(true);
+  });
+
   it('球面按设备像素选择影像层级，并保留矢量瓦片的相机层级', () => {
     const camera = { longitude: -100, latitude: 40, zoom: 0.1, bearing: 0, pitch: 0 };
     const viewport = new GlobeViewport(camera, 800, 480, 1);

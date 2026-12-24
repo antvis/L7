@@ -61,10 +61,10 @@ await map.addComponent({
       icon: 'Palace',
       onClick: async () => {
         if (map.getProjection() === 'globe') {
-          const { longitude, latitude } = map.getCamera();
-          if (Math.hypot(longitude - palace.longitude, latitude - palace.latitude) > 0.01) {
+          const { longitude, latitude, pitch } = map.getCamera();
+          if (pitch > 0 || Math.hypot(longitude - palace.longitude, latitude - palace.latitude) > 0.01) {
             const centered = await map.flyTo({
-              longitude: palace.longitude, latitude: palace.latitude, duration: Math.min(800, duration),
+              longitude: palace.longitude, latitude: palace.latitude, pitch: 0, duration: Math.min(800, duration),
             });
             if (!centered) return;
           }
@@ -76,7 +76,13 @@ await map.addComponent({
       id: 'earth',
       label: 'Return to globe',
       icon: 'Globe',
-      onClick: () => map.flyTo({ ...globe, duration }),
+      onClick: async () => {
+        if (map.getProjection() === 'mercator' && map.getPitch() > 0) {
+          const leveled = await map.flyTo({ pitch: 0, duration: Math.min(450, duration) });
+          if (!leveled) return;
+        }
+        return map.flyTo({ ...globe, duration });
+      },
     },
   ],
 });

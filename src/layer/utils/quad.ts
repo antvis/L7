@@ -89,7 +89,12 @@ in vec2 a_uv;
 out vec2 v_uv;
 ${PROJECT_GLSL}
 void main(void) {
+#ifdef RASTER_TILE
+  // Preserve perspective-correct UVs and clip the ground at the camera's far plane.
+  gl_Position = projectPosition(a_pos, 0.0);
+#else
   gl_Position = screenToNdc(projectToScreen(a_pos));
+#endif
   v_uv = a_uv;
 }
 `;
@@ -98,7 +103,8 @@ const QUAD_VERTEX = `#version 300 es${QUAD_VERTEX_BODY}`;
 
 // The tile column has fixed its world copy, so corners keep continuous longitudes.
 export const RASTER_TILE_VERTEX = `#version 300 es
-#define PROJECT_UNWRAPPED${QUAD_VERTEX_BODY}`;
+#define PROJECT_UNWRAPPED
+#define RASTER_TILE${QUAD_VERTEX_BODY}`;
 
 // A geographic TIFF's rows are evenly spaced in latitude. Interpolating its V
 // coordinate across a Mercator quad would place rows at the wrong latitudes.

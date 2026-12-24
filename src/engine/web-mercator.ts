@@ -95,6 +95,11 @@ export class WebMercatorViewport {
     return [x, y];
   }
 
+  /** Ground footprint, bounded by the far plane when the view crosses the horizon. */
+  groundCorners(): number[][] {
+    return this.viewport.getBoundingRegion();
+  }
+
   unproject(pixel: [number, number]): [number, number] {
     const [longitude, latitude] = this.viewport.unproject(pixel, { targetZ: 0 });
     return [longitude, latitude];

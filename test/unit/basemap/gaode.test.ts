@@ -1,10 +1,10 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { GaodeCameraProvider, type GaodeInstance } from '../../../src/basemap/gaode';
 import { resolveBasemap } from '../../../src/basemap/factory';
 import type { CameraState } from '../../../src/engine/camera';
 import { WebMercatorViewport } from '../../../src/engine';
 import { projectionUniforms } from '../../../src/layer/utils/shader';
-import type { GaodeCustomCoords } from '../../../src/basemap/gaode-viewport';
+import { GaodeViewport, type GaodeCustomCoords } from '../../../src/basemap/gaode-viewport';
 
 /** 可触发事件的高德形状假实例 */
 class FakeAMap implements GaodeInstance {
@@ -154,6 +154,32 @@ describe('GaodeCameraProvider', () => {
     const viewport = new GaodeCameraProvider(fake).createViewport(1760, 950, 1);
 
     expect(viewport.unproject([1760, 475])).toEqual([259, 35]);
+  });
+
+  it('地面覆盖范围使用高德的 CSS 像素反投影', () => {
+    const fake = new FakeAMap();
+    fake.state.pitch = 45;
+    const unproject = vi.spyOn(fake, 'containerToLngLat').mockImplementation(([x, y]) => ({
+      lng: 116 + x / 1000,
+      lat: 40 - y / 1000,
+    }));
+    const viewport = new GaodeCameraProvider(fake).createViewport(800, 600, 2);
+
+    expect(viewport.groundCorners()).toEqual([
+      [116, 40], [116.4, 40], [116, 39.7], [116.4, 39.7],
+    ]);
+    expect(unproject.mock.calls).toEqual([
+      [[0, 0]], [[400, 0]], [[0, 300]], [[400, 300]],
+    ]);
+  });
+
+  it('高德未提供反投影接口时使用 Web Mercator 计算地面范围', () => {
+    const camera = { longitude: 116.39, latitude: 39.9, zoom: 11, bearing: 30, pitch: 45 };
+    const mercator = new WebMercatorViewport(camera, 800, 600, 2);
+    const viewport = new GaodeViewport({}, camera, 800, 600, 2);
+    const corners: [number, number][] = [[0, 0], [800, 0], [0, 600], [800, 600]];
+
+    expect(viewport.groundCorners()).toEqual(corners.map((pixel) => mercator.unproject(pixel)));
   });
 
   it('customCoords 三维坐标生成有限矩阵，并复用高德屏幕投影', () => {
