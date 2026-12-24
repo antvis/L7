@@ -166,6 +166,7 @@ L7 内置 [23+ 种图层](https://l7.antv.vision/zh/documentation/layers/)。可
 - [Ant Design Charts](https://github.com/ant-design/ant-design-charts) — React 图表库，使用 L7 实现地图可视化。
 - [DataEase](https://github.com/dataease/dataease) — 用于数据分析和制作仪表板的开源 BI 工具。
 - [L7 PowerGrid](https://william-xue.github.io/L7-PowerGrid/) — 广东模拟电网交互地图，展示 10,000 个厂站及其连接关系，支持拖动厂站。
+- [3D 月球地图](https://moon.hust.cc/) — 基于 L7 3.0 球面视图的交互式月球地图，展示 NASA 影像、LOLA 高程数据，以及阿波罗和月球号任务的着陆点。
 
 ## ⚖️ 开源协议
 
