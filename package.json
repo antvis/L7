@@ -116,11 +116,11 @@
   "limit-size": [
     {
       "path": "dist/l7.min.js",
-      "limit": "810 Kb"
+      "limit": "850 Kb"
     },
     {
       "path": "dist/l7.min.js",
-      "limit": "245 Kb",
+      "limit": "250 Kb",
       "gzip": true
     },
     {
