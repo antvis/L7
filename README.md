@@ -168,6 +168,8 @@ Share what you've built with L7!
 - [L7 PowerGrid](https://william-xue.github.io/L7-PowerGrid/) — An interactive map of 10,000 simulated power grid sites and their connections in Guangdong.
 - [3D Moon Map](https://moon.hust.cc/) — An interactive 3D moon map built with the L7 3.0 globe, rendering NASA imagery and LOLA elevation data with Apollo and Luna landing sites.
 
+Submit a PR to share your project, and we'll recommend standout projects to the AntV community.
+
 ## ⚖️ License
 
 [MIT](https://github.com/antvis/L7/blob/master/LICENSE.md)

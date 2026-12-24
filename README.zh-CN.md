@@ -168,6 +168,8 @@ L7 内置 [23+ 种图层](https://l7.antv.vision/zh/documentation/layers/)。可
 - [L7 PowerGrid](https://william-xue.github.io/L7-PowerGrid/) — 广东模拟电网交互地图，展示 10,000 个厂站及其连接关系，支持拖动厂站。
 - [3D 月球地图](https://moon.hust.cc/) — 基于 L7 3.0 球面视图的交互式月球地图，展示 NASA 影像、LOLA 高程数据，以及阿波罗和月球号任务的着陆点。
 
+欢迎提交 PR，我们会把好的项目推荐给 AntV 的社区用户。
+
 ## ⚖️ 开源协议
 
 [MIT](https://github.com/antvis/L7/blob/master/LICENSE.md)
