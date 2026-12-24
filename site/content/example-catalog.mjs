@@ -472,7 +472,7 @@ export const additionalExamples = [
   },
   {
     id: 'dem-geotiff', category: 'data', size: [800, 480], background: '#152927',
-    topic: { zh: '高程数据', en: 'Elevation data' },
+    topic: { zh: '栅格数据', en: 'Raster data' },
     attribution: 'Copernicus DEM GLO-30 · Imagery © Esri',
     data: {
       sources: [['Copernicus DEM GLO-30', 'https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM']],
