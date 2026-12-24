@@ -98,6 +98,9 @@ await map.addLayer({
 
 ## 🤖 Using in AI
 
+> [!TIP]
+> L7 has done extensive optimization for AI Agent friendliness and performs excellently in terms of generation accuracy across various tasks. It is highly recommended—install the Skill and use AI to quickly build your own map application.
+
 Install the L7 3.x skill in your project directory.
 
 ```sh
@@ -106,69 +109,56 @@ npx skills add https://github.com/antvis/L7/tree/v3/skills/antv-l7
 
 Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a popup on click.”
 
-## 📋 Supported basemaps, layers, and data sources
+## 📖 Get to know L7
 
-| Category | Name | Use and notes |
-| --- | --- | --- |
-| Basemap | No basemap (`none`) | Draw your own layers in the built-in Web Mercator view. |
-| Basemap | Cartesian view (`cartesian`) | Draw floor plans, site maps, and other data in local `[x, y]` coordinates. |
-| Basemap | Globe (`globe`) | Show global distributions and long-distance routes on an interactive globe. |
-| Basemap | MapLibre GL JS | Display street or satellite basemaps from a MapLibre style. |
-| Basemap | Mapbox GL JS | Display Mapbox styles with a Mapbox access token. |
-| Basemap | AMap | Use the AMap SDK with an application key. The basemap uses GCJ-02 coordinates. |
-| Basemap | Tianditu | Use `tdtStyle` with MapLibre and a Tianditu token to display vector, imagery, or terrain basemaps with labels. |
-| Basemap | Custom XYZ tiles | Configure your own raster tile source in MapLibre for offline or internal basemaps. |
-| Layer | Point (`point`) | Plot stations, events, or other point locations with optional pulse animation. |
-| Layer | Line (`line`) | Draw roads, rivers, and elevated paths, with optional end colors, outer glow, and height transitions. |
-| Layer | Arc (`arc`) | Connect locations along great-circle paths, with optional arc height in Mercator and Globe. |
-| Layer | Polygon (`polygon`) | Fill boundaries or extrude building footprints from `Z=0` to `elevation` (meters). |
-| Layer | S2 cells (`s2`) | Style and pick cells from precomputed S2 Cell IDs in Mercator or Globe. |
-| Layer | Icon (`icon`) | Mark locations with a single icon image or an icon atlas. |
-| Layer | Text (`text`) | Label locations with names, values, or other attributes, with optional point label backgrounds. |
-| Layer | Mask (`mask`) | Clip target layers to the inside or outside of a polygon. |
-| Layer | Heatmap (`heatmap`) | Reveal hotspots by coloring point density or weighted density. |
-| Layer | Grid (`grid`) | Aggregate point counts or weights in square cells. |
-| Layer | Hexagon (`hexagon`) | Aggregate point counts or weights in hexagonal cells. |
-| Layer | Cluster (`cluster`) | Group nearby points into clusters that change with zoom. |
-| Layer | Bitmap (`bitmap`) | Overlay a single georeferenced image. |
-| Layer | Raster tile (`raster-tile`) | Overlay XYZ imagery or other raster tiles. |
-| Layer | Vector tile (`mvt`) | Style and pick features from Mapbox Vector Tiles. |
-| Layer | COG (`cog`) | Display imagery directly from a Cloud Optimized GeoTIFF. |
-| Layer | Column (`column`) | Compare values with square columns or cylinders. Set `elevation` and `radius` in meters, with optional height transitions. |
-| Layer | Terrain (`terrain`) | Build a surface from elevation data and optionally drape imagery over it. |
-| Layer | Terrain tiles (`terrain-tile`) | Load elevation tiles as the camera moves in the built-in Globe and Web Mercator views, with optional satellite imagery draped over the surface. |
-| Layer | Model (`model`) | Place 3D models at geographic locations. |
-| Layer | Point cloud (`point-cloud`) | Display LiDAR scans and other 3D point clouds. |
-| Layer | Trips (`trips`) | Replay timestamped vehicle or flight paths. |
-| Layer | Wind (`wind`) | Animate particles to show wind speed and direction from gridded samples. |
-| Data source | GeoJSON | Supply point, line, or polygon features as a `FeatureCollection`, URL, or UTF-8 `Uint8Array`. |
-| Data source | L7 `DataTable` (GeoArrow) | Use `tableFromGeoJSON` to convert GeoJSON to an Arrow-backed table and share it across layers. |
-| Data source | PNG, JPEG, and other images | Supply an image URL with geographic bounds or corner coordinates for `bitmap`, or use an image as a `terrain` texture. |
-| Data source | XYZ raster tiles | Supply a tile URL template with `{z}`, `{x}`, and `{y}` for `raster-tile`. |
-| Data source | MVT vector tiles (PBF) | Supply a tile URL template as `data.tiles`. Pass the same `data` object to multiple layers to share loaded tiles. Use `sourceLayer` to select layers within a tile. |
-| Data source | COG imagery (WGS84) | Supply a Cloud Optimized GeoTIFF URL or decoded RGBA pixels for `cog`. |
-| Data source | DEM COG (WGS84) and elevation grids | Supply a DEM COG URL or a regular elevation grid for `terrain`. |
-| Data source | Terrarium elevation tiles (PNG) | Supply an XYZ URL template to `terrain-tile` as `data`. Optionally supply an imagery template on the same XYZ grid as `image`. |
-| Data source | glTF, GLB, and in-memory meshes | Supply a model URL or mesh data and a geographic anchor for `model`. |
-| Data source | PLY, LAS, LAZ, and in-memory point clouds | Supply a point cloud URL or point coordinates with optional colors, and a geographic anchor for `point-cloud`. |
+### Map
 
-## 🌍 Examples
+Use [Map](https://l7.antv.vision/documentation/map/) to create a map, set the view, and bring your data layers and interactive tools together.
 
-<table width="100%">
-  <tr>
-    <td align="center" width="33%"><a href="https://l7.antv.vision/examples/hexbin-earthquakes/"><img src="./site/public/examples/hexbin-earthquakes.webp" alt="Hexagonal cells in Alaska colored by earthquake count" /><br /><strong>Earthquake hexbins</strong></a></td>
-    <td align="center" width="33%"><a href="https://l7.antv.vision/examples/wind-pacific/"><img src="./site/public/examples/wind-pacific.webp" alt="Particles showing wind speed and direction over the North Pacific" /><br /><strong>North Pacific wind</strong></a></td>
-    <td align="center" width="33%"><a href="https://l7.antv.vision/examples/terrain-relief-texture/"><img src="./site/public/examples/terrain-relief-texture.webp" alt="Shaded relief showing mountain ridges in the Alps" /><br /><strong>Terrain in the Alps</strong></a></td>
-  </tr>
-</table>
+### Basemaps
 
-<div align="center">
+L7 supports [7+ widely used basemap services and SDKs](https://l7.antv.vision/documentation/basemaps/). Choose a street, satellite, or terrain basemap, or use a built-in view for global routes or indoor floor plans.
 
-[Browse all live examples](https://l7.antv.vision/examples/) · [Migrate from L7 2.x](https://l7.antv.vision/documentation/migration/)
+> [!WARNING]
+> **Basemap compliance in China:** L7 supports AMap, Tianditu, Baidu Maps, and Tencent Maps. Before publishing, check the service terms, attribution, and any applicable map review requirements.
 
-</div>
+<p>
+  <a href="https://l7.antv.vision/examples/camera-globe-cities/"><img src="./site/public/examples/camera-globe-cities.webp" width="360" alt="U.S. state boundaries and city routes on the globe" /></a>
+  <a href="https://l7.antv.vision/examples/tianditu-terrain/"><img src="./site/public/examples/tianditu-terrain.webp" width="360" alt="Tianditu terrain basemap with city and mountain labels" /></a>
+</p>
+
+### Data
+
+L7 supports [10+ widely used GIS data formats](https://l7.antv.vision/documentation/data/), so you can combine locations, boundaries, satellite imagery, and 3D models on the same map.
+
+- **Vector:** GeoJSON, GeoArrow (`DataTable`), and Mapbox Vector Tiles (MVT/PBF).
+- **Imagery and elevation:** PNG, JPEG, XYZ raster tiles, Cloud Optimized GeoTIFF (COG), DEM COG, elevation grids, and Terrarium elevation tiles.
+- **3D:** glTF, GLB, PLY, LAS, LAZ, and in-memory meshes and point clouds.
+
+### Spatial analysis
+
+Use [22+ spatial analysis tools](https://l7.antv.vision/documentation/analysis/) to find the nearest station, count events by district, or identify hotspots, then show the results on the map.
+
+### Layers
+
+Choose from [23+ built-in layer types](https://l7.antv.vision/documentation/layers/) to map places, routes, and regions, show distributions with heatmaps, display 3D terrain, replay vehicle trips, or animate wind.
+
+<p>
+  <a href="https://l7.antv.vision/examples/scene-nyc-taxi-buildings/"><img src="./site/public/examples/scene-nyc-taxi-buildings.webp" width="360" alt="New York City taxi trips over 3D buildings" /></a>
+  <a href="https://l7.antv.vision/examples/scene-typhoon-yagi-replay/"><img src="./site/public/examples/scene-typhoon-yagi-replay.webp" width="360" alt="Replay of Typhoon Yagi's track" /></a>
+</p>
+
+### Components
+
+Add [map components](https://l7.antv.vision/documentation/components/) such as zoom controls, scale bars, and popups. Let users draw shapes and measure distances and areas right on the map.
+
+<p>
+  <a href="https://l7.antv.vision/examples/draw-basic/"><img src="./site/public/examples/draw-basic.webp" width="360" alt="Interactive drawing toolbar with shapes and measurements on the map" /></a>
+</p>
 
 ## 🧩 Who uses L7?
+
+Share what you've built with L7!
 
 - [PrettyMaps](https://prettymaps.hust.cc/) — An online map-making tool.
 - [Imperial China Atlas](https://l7.antv.vision/maps/jiangshan/) — An interactive atlas of historical territories, from the Warring States to the Republic of China era.
@@ -177,6 +167,8 @@ Try asking your coding agent, “Use `$antv-l7` to plot this GeoJSON and show a 
 - [DataEase](https://github.com/dataease/dataease) — An open-source BI tool for data analysis and dashboard creation.
 - [L7 PowerGrid](https://william-xue.github.io/L7-PowerGrid/) — An interactive map of 10,000 simulated power grid sites and their connections in Guangdong.
 - [3D Moon Map](https://moon.hust.cc/) — An interactive 3D moon map built with the L7 3.0 globe, rendering NASA imagery and LOLA elevation data with Apollo and Luna landing sites.
+
+Submit a PR to share your project, and we'll recommend standout projects to the AntV community.
 
 ## ⚖️ License
 
