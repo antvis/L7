@@ -206,7 +206,7 @@ For example, use `elevation: { field: 'heightMeters', fallback: 0 }` to set top 
 
 Picking uses the roofs and walls of extruded polygons. In Globe, edges crossing the antimeridian follow the shorter longitude span, and holes are unwrapped together with the outer ring.
 
-[Open the polygon layer example](https://l7.antv.vision/examples/polygon-extruded-buildings/index.md).
+[Open the polygon layer example](https://l7.antv.vision/examples/polygon-extrusion-toggle/index.md).
 
 ## `s2`
 
@@ -327,7 +327,7 @@ Symbols in the same collision group with the same GeoJSON feature ID and point c
 
 Line placement centers one line of text along the path. The vertical anchor sets its baseline relative to the path. Offsets follow the local path direction.
 
-[Open the text layer example](https://l7.antv.vision/examples/text-capital-labels/index.md).
+[Open the point label example](https://l7.antv.vision/examples/text-capital-labels/index.md) · [Open the line label example](https://l7.antv.vision/examples/text-river-labels/index.md).
 
 ## `mask`
 
@@ -359,7 +359,7 @@ await map.addLayer({
 | `minVisibleZoom` | `number` | No lower limit | Inclusive minimum visible zoom. |
 | `maxVisibleZoom` | `number` | No upper limit | Inclusive maximum visible zoom. |
 
-[Open the mask layer example](https://l7.antv.vision/examples/mask-spotlight/index.md).
+[Open the mask layer example](https://l7.antv.vision/examples/mask-california/index.md).
 
 ## `heatmap`
 
@@ -407,7 +407,7 @@ await map.updateLayer('heatmap-example', {
 });
 ```
 
-[Open the color stop example](https://l7.antv.vision/examples/heatmap-basic/index.md) · [Open the evenly spaced ramp example](https://l7.antv.vision/examples/heatmap-quake-weight/index.md).
+[Open the color stop example](https://l7.antv.vision/examples/heatmap-basic/index.md) · [Open the evenly spaced ramp example](https://l7.antv.vision/examples/heatmap-quake-frequency/index.md).
 
 ## `grid`
 
@@ -434,6 +434,8 @@ await map.addLayer({
 | `cellSizeMeters` | `number` | `50000` | Cell side in Mercator meters. Try `1000` for city-scale data. |
 | `weight` | `AccessorValue<number>` | `1` | Input point weight. |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Colors cells by `count` or `weightSum`. |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | Cell outline color. |
+| `strokeWidth` | `AccessorValue<number>` | `0` | Cell outline width in CSS pixels. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -443,7 +445,7 @@ await map.addLayer({
 | `onClick` | `(info: PickInfo) => void` | - | Invoked when a feature is clicked. |
 | `onHover` | `(info: PickInfo \| null) => void` | - | Receives the hit, or `null` when the pointer leaves. |
 
-`weight` reads the original point; `fill` and picking read the cell's `count` and `weightSum`. For example, shade each cell by its total city population:
+`weight` reads the original point. The `fill`, `stroke`, and `strokeWidth` accessors and picking use the cell's `count` and `weightSum`. For example, shade each cell by its total city population:
 
 ```typescript
 await map.updateLayer('grid-example', {
@@ -482,6 +484,8 @@ await map.addLayer({
 | `radius` | `number` | `50000` | Hexagon circumradius in projected Mercator meters, not ground distance. |
 | `weight` | `AccessorValue<number>` | `1` | Input point weight. |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Colors cells by `count` or `weightSum`. |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | Cell outline color. |
+| `strokeWidth` | `AccessorValue<number>` | `0` | Cell outline width in CSS pixels. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -491,7 +495,7 @@ await map.addLayer({
 | `onClick` | `(info: PickInfo) => void` | - | Invoked when a feature is clicked. |
 | `onHover` | `(info: PickInfo \| null) => void` | - | Receives the hit, or `null` when the pointer leaves. |
 
-For example, use `weight: { field: 'visits', fallback: 1 }` to use visit counts when aggregating input points.
+The `fill`, `stroke`, and `strokeWidth` accessors use the hexagon’s `count` and `weightSum`. For example, use `weight: { field: 'visits', fallback: 1 }` to use visit counts when aggregating input points.
 
 [Open the hexagon layer example](https://l7.antv.vision/examples/hexbin-earthquakes/index.md).
 
@@ -523,6 +527,8 @@ await map.addLayer({
 | `minPoints` | `number` | `2` | Minimum points per cluster. |
 | `maxClusterZoom` | `number` | `16` | Highest zoom for clustering. Zooming in further reuses the result from that level. |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Fill color. Can read `isCluster` or `pointCount`. |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | Outline color for clusters and unclustered points. Uses the same properties as `fill`. |
+| `strokeWidth` | `AccessorValue<number>` | `0` | Outline width in CSS pixels. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -535,6 +541,8 @@ await map.addLayer({
 Clusters have `isCluster: true` and a `pointCount`. Unclustered points retain their original properties. For example, use `radius: { field: 'pointCount', fallback: 5 }` to size a cluster by its point count.
 
 Note: `pointCount` is only defined on clusters and is `undefined` on unclustered points. Always set a `fallback` when mapping it, otherwise a page-level error `Cannot map field "pointCount"; set fallback or scale.unknown` is thrown.
+
+To place count labels over clusters, use `cluster.getClusters(zoom)` as the data for a `text` layer. The result contains only cluster centers, with `pointCount` on each feature.
 
 [Open the cluster layer example](https://l7.antv.vision/examples/cluster-airports/index.md).
 
@@ -774,6 +782,8 @@ await map.addLayer({
 | `transitions.elevationScale` | `{ duration: number; from?: number }` | - | Optional `{ duration: number, from?: number }`. Set `from` to animate from that multiplier on first draw. Updates via `map.updateLayer` transition from the last drawn multiplier. Duration is in milliseconds. |
 | `radius` | `AccessorValue<number>` | `50` | Distance from the center of a square base to an edge, or radius of a circular base, in meters. |
 | `fill` | `AccessorValue<ColorValue>` | `#1890ff` | Fill color. |
+| `stroke` | `AccessorValue<ColorValue>` | `#000000` | Color of the visible edges. Square columns draw rim and corner edges; cylinders draw the top and base rims. |
+| `strokeWidth` | `AccessorValue<number>` | `0` | Edge width in CSS pixels. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -824,7 +834,7 @@ map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 | `minVisibleZoom` | `number` | No lower limit | Inclusive minimum visible zoom. |
 | `maxVisibleZoom` | `number` | No upper limit | Inclusive maximum visible zoom. |
 
-[Open the terrain layer example](https://l7.antv.vision/examples/terrain-relief-texture/index.md).
+[Open the terrain layer example](https://l7.antv.vision/examples/terrain-elevation-scale/index.md).
 
 ## `terrain-tile`
 
@@ -874,7 +884,7 @@ map.setPitch(45);
 
 `terrain.projectOnTerrain(coordinates: [number, number], offset?: number): [number, number] | null` projects an anchor on the rendered surface to CSS pixels relative to the map container. The optional height offset is in meters and defaults to `0`. It uses the displayed elevation scale and returns `null` when a rendered tile is not available.
 
-[Open the terrain tile layer example](https://l7.antv.vision/examples/hangzhou-terrain-route/index.md).
+[Open the terrain tile layer example](https://l7.antv.vision/examples/terrain-relief-texture/index.md).
 
 ## `model`
 

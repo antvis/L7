@@ -1,18 +1,26 @@
 # 方格汇总城市人口
 
-将城市人口作为权重，显示各方格的权重总和。
+按方格汇总城市人口。点击方格查看该格的城市人口合计。
 
 分类: 图层
 在线运行: https://l7.antv.vision/zh/examples/grid-city-population/
 
 ```js
-import { Map, tdtStyle } from '@antv/l7';
+import { Map } from '@antv/l7';
 
-// 生产环境请切换为自己的 Key。
-const token = 'b72aa81ac2b3cae941d1eb213499e15e';
-
+const format = new Intl.NumberFormat('en');
+let popup;
 const map = new Map({
   container: 'map',
+  onClick: ({ coordinate, pickInfo }) => {
+    if (!popup) return;
+    if (!coordinate || !pickInfo) {
+      popup.update({ visible: false });
+      return;
+    }
+    const population = format.format(pickInfo.properties.weightSum);
+    popup.update({ coordinates: coordinate, content: `Total city population: ${population}`, visible: true });
+  },
   map: (container) =>
     new window.AMap.Map(container, {
       center: [112, 31],
@@ -20,6 +28,10 @@ const map = new Map({
       viewMode: '2D',
       mapStyle: 'amap://styles/whitesmoke',
     }),
+});
+
+popup = await map.addComponent({
+  id: 'cell-details', type: 'popup', coordinates: [0, 0], content: '', visible: false,
 });
 
 await map.addLayer({
@@ -37,5 +49,8 @@ await map.addLayer({
       range: ['#426b8c', '#62a3b3', '#f0a67a', '#ffe496'],
     },
   },
+  stroke: '#324d62',
+  strokeWidth: 1,
+  pickable: true,
 });
 ```

@@ -716,7 +716,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tbody></table>
 </div><p>For example, use <code>elevation: { field: &#39;heightMeters&#39;, fallback: 0 }</code> to set top elevation in meters in an extruded view.</p>
 <p>Picking uses the roofs and walls of extruded polygons. In Globe, edges crossing the antimeridian follow the shorter longitude span, and holes are unwrapped together with the outer ring.</p>
-<p><a href="/examples/polygon-extruded-buildings/">Open the polygon layer example</a>.</p>
+<p><a href="/examples/polygon-extrusion-toggle/">Open the polygon layer example</a>.</p>
 <h2 id="s2"><a class="docs-heading-link" href="#s2"><code>s2</code></a></h2><p>Draw precomputed S2 cells directly from tabular data. Each row supplies one cell ID; this layer does not aggregate points or compute a region covering.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'s2-coverage'</span><span style="color:#24292E">,</span></span>
@@ -1057,7 +1057,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </div><p>For example, use <code>text: { field: &#39;name&#39;, fallback: &#39;&#39; }</code> to label each feature with its name.</p>
 <p>Symbols in the same collision group with the same GeoJSON feature ID and point coordinates are placed as a unit. The pair uses the highest priority among its symbols. See <a href="/examples/icon-text-airports/">Airport icons and codes</a>.</p>
 <p>Line placement centers one line of text along the path. The vertical anchor sets its baseline relative to the path. Offsets follow the local path direction.</p>
-<p><a href="/examples/text-capital-labels/">Open the text layer example</a>.</p>
+<p><a href="/examples/text-capital-labels/">Open the point label example</a> · <a href="/examples/text-river-labels/">Open the line label example</a>.</p>
 <h2 id="mask"><a class="docs-heading-link" href="#mask"><code>mask</code></a></h2><p>Clip selected L7 layers to a region or darken the area outside it.</p>
 <p><strong>Minimal example</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -1141,7 +1141,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Inclusive maximum visible zoom.</td>
 </tr>
 </tbody></table>
-</div><p><a href="/examples/mask-spotlight/">Open the mask layer example</a>.</p>
+</div><p><a href="/examples/mask-california/">Open the mask layer example</a>.</p>
 <h2 id="heatmap"><a class="docs-heading-link" href="#heatmap"><code>heatmap</code></a></h2><p>Show relative point density as a smooth color field.</p>
 <p><strong>Minimal example</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -1240,7 +1240,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">    { position: </span><span style="color:#005CC5">0.3</span><span style="color:#24292E">, color: </span><span style="color:#032F62">'#2a9d8f'</span><span style="color:#24292E"> },</span></span>
 <span class="line"><span style="color:#24292E">    { position: </span><span style="color:#005CC5">1</span><span style="color:#24292E">, color: </span><span style="color:#032F62">'#e76f51'</span><span style="color:#24292E"> },</span></span>
 <span class="line"><span style="color:#24292E">  ],</span></span>
-<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><a href="/examples/heatmap-basic/">Open the color stop example</a> · <a href="/examples/heatmap-quake-weight/">Open the evenly spaced ramp example</a>.</p>
+<span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p><a href="/examples/heatmap-basic/">Open the color stop example</a> · <a href="/examples/heatmap-quake-frequency/">Open the evenly spaced ramp example</a>.</p>
 <h2 id="grid"><a class="docs-heading-link" href="#grid"><code>grid</code></a></h2><p>Aggregate points into square cells and color them by count or weight.</p>
 <p><strong>Minimal example</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -1295,6 +1295,18 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Colors cells by <code>count</code> or <code>weightSum</code>.</td>
 </tr>
 <tr>
+<td><code>stroke</code></td>
+<td><code>AccessorValue&lt;ColorValue&gt;</code></td>
+<td><code>#000000</code></td>
+<td>Cell outline color.</td>
+</tr>
+<tr>
+<td><code>strokeWidth</code></td>
+<td><code>AccessorValue&lt;number&gt;</code></td>
+<td><code>0</code></td>
+<td>Cell outline width in CSS pixels.</td>
+</tr>
+<tr>
 <td><code>visible</code></td>
 <td><code>boolean</code></td>
 <td><code>true</code></td>
@@ -1343,7 +1355,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Receives the hit, or <code>null</code> when the pointer leaves.</td>
 </tr>
 </tbody></table>
-</div><p><code>weight</code> reads the original point; <code>fill</code> and picking read the cell&#39;s <code>count</code> and <code>weightSum</code>. For example, shade each cell by its total city population:</p>
+</div><p><code>weight</code> reads the original point. The <code>fill</code>, <code>stroke</code>, and <code>strokeWidth</code> accessors and picking use the cell&#39;s <code>count</code> and <code>weightSum</code>. For example, shade each cell by its total city population:</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">updateLayer</span><span style="color:#24292E">(</span><span style="color:#032F62">'grid-example'</span><span style="color:#24292E">, {</span></span>
 <span class="line"><span style="color:#24292E">  weight: { field: </span><span style="color:#032F62">'population'</span><span style="color:#24292E">, fallback: </span><span style="color:#005CC5">0</span><span style="color:#24292E"> },</span></span>
 <span class="line"><span style="color:#24292E">  fill: {</span></span>
@@ -1405,6 +1417,18 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Colors cells by <code>count</code> or <code>weightSum</code>.</td>
 </tr>
 <tr>
+<td><code>stroke</code></td>
+<td><code>AccessorValue&lt;ColorValue&gt;</code></td>
+<td><code>#000000</code></td>
+<td>Cell outline color.</td>
+</tr>
+<tr>
+<td><code>strokeWidth</code></td>
+<td><code>AccessorValue&lt;number&gt;</code></td>
+<td><code>0</code></td>
+<td>Cell outline width in CSS pixels.</td>
+</tr>
+<tr>
 <td><code>visible</code></td>
 <td><code>boolean</code></td>
 <td><code>true</code></td>
@@ -1453,7 +1477,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Receives the hit, or <code>null</code> when the pointer leaves.</td>
 </tr>
 </tbody></table>
-</div><p>For example, use <code>weight: { field: &#39;visits&#39;, fallback: 1 }</code> to use visit counts when aggregating input points.</p>
+</div><p>The <code>fill</code>, <code>stroke</code>, and <code>strokeWidth</code> accessors use the hexagon’s <code>count</code> and <code>weightSum</code>. For example, use <code>weight: { field: &#39;visits&#39;, fallback: 1 }</code> to use visit counts when aggregating input points.</p>
 <p><a href="/examples/hexbin-earthquakes/">Open the hexagon layer example</a>.</p>
 <h2 id="cluster"><a class="docs-heading-link" href="#cluster"><code>cluster</code></a></h2><p>Group nearby points at lower zooms and reveal individual points as you zoom in.</p>
 <p><strong>Minimal example</strong></p>
@@ -1522,6 +1546,18 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Fill color. Can read <code>isCluster</code> or <code>pointCount</code>.</td>
 </tr>
 <tr>
+<td><code>stroke</code></td>
+<td><code>AccessorValue&lt;ColorValue&gt;</code></td>
+<td><code>#000000</code></td>
+<td>Outline color for clusters and unclustered points. Uses the same properties as <code>fill</code>.</td>
+</tr>
+<tr>
+<td><code>strokeWidth</code></td>
+<td><code>AccessorValue&lt;number&gt;</code></td>
+<td><code>0</code></td>
+<td>Outline width in CSS pixels.</td>
+</tr>
+<tr>
 <td><code>visible</code></td>
 <td><code>boolean</code></td>
 <td><code>true</code></td>
@@ -1572,6 +1608,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tbody></table>
 </div><p>Clusters have <code>isCluster: true</code> and a <code>pointCount</code>. Unclustered points retain their original properties. For example, use <code>radius: { field: &#39;pointCount&#39;, fallback: 5 }</code> to size a cluster by its point count.</p>
 <p>Note: <code>pointCount</code> is only defined on clusters and is <code>undefined</code> on unclustered points. Always set a <code>fallback</code> when mapping it, otherwise a page-level error <code>Cannot map field &quot;pointCount&quot;; set fallback or scale.unknown</code> is thrown.</p>
+<p>To place count labels over clusters, use <code>cluster.getClusters(zoom)</code> as the data for a <code>text</code> layer. The result contains only cluster centers, with <code>pointCount</code> on each feature.</p>
 <p><a href="/examples/cluster-airports/">Open the cluster layer example</a>.</p>
 <h2 id="bitmap"><a class="docs-heading-link" href="#bitmap"><code>bitmap</code></a></h2><p>Place a single image within map bounds or at four explicit corners.</p>
 <p><strong>Minimal example</strong></p>
@@ -2091,6 +2128,18 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Fill color.</td>
 </tr>
 <tr>
+<td><code>stroke</code></td>
+<td><code>AccessorValue&lt;ColorValue&gt;</code></td>
+<td><code>#000000</code></td>
+<td>Color of the visible edges. Square columns draw rim and corner edges; cylinders draw the top and base rims.</td>
+</tr>
+<tr>
+<td><code>strokeWidth</code></td>
+<td><code>AccessorValue&lt;number&gt;</code></td>
+<td><code>0</code></td>
+<td>Edge width in CSS pixels.</td>
+</tr>
+<tr>
 <td><code>visible</code></td>
 <td><code>boolean</code></td>
 <td><code>true</code></td>
@@ -2235,7 +2284,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Inclusive maximum visible zoom.</td>
 </tr>
 </tbody></table>
-</div><p><a href="/examples/terrain-relief-texture/">Open the terrain layer example</a>.</p>
+</div><p><a href="/examples/terrain-elevation-scale/">Open the terrain layer example</a>.</p>
 <h2 id="terrain-tile"><a class="docs-heading-link" href="#terrain-tile"><code>terrain-tile</code></a></h2><p>Stream Terrarium XYZ elevation tiles as terrain meshes in the built-in Mercator or Globe view.</p>
 <p><strong>Minimal example</strong></p>
 <p>Replace the URL with a Terrarium tile source that the browser can access. Tilt the camera to see the relief.</p>
@@ -2342,7 +2391,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </div><h3 id="setelevationscale"><a class="docs-heading-link" href="#setelevationscale"><code>setElevationScale</code></a></h3><p><code>terrain.setElevationScale(scale: number): void</code> changes the elevation multiplier in place. Set it to <code>0</code> for flat imagery.</p>
 <h3 id="queryelevation"><a class="docs-heading-link" href="#queryelevation"><code>queryElevation</code></a></h3><p><code>terrain.queryElevation(coordinates: [number, number]): number | null</code> takes <code>[longitude, latitude]</code> and returns the raw elevation in meters from the currently rendered mesh. It returns <code>null</code> when no rendered tile covers the position. It does not apply the multiplier or vertical reference or request tiles.</p>
 <h3 id="projectonterrain"><a class="docs-heading-link" href="#projectonterrain"><code>projectOnTerrain</code></a></h3><p><code>terrain.projectOnTerrain(coordinates: [number, number], offset?: number): [number, number] | null</code> projects an anchor on the rendered surface to CSS pixels relative to the map container. The optional height offset is in meters and defaults to <code>0</code>. It uses the displayed elevation scale and returns <code>null</code> when a rendered tile is not available.</p>
-<p><a href="/examples/hangzhou-terrain-route/">Open the terrain tile layer example</a>.</p>
+<p><a href="/examples/terrain-relief-texture/">Open the terrain tile layer example</a>.</p>
 <h2 id="model"><a class="docs-heading-link" href="#model"><code>model</code></a></h2><p>Anchor a glTF, GLB, or in-memory 3D model at a map location. Import <code>@antv/l7/loaders/model</code> before adding the layer, including for in-memory meshes.</p>
 <p><strong>Minimal example</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@antv/l7/loaders/model'</span><span style="color:#24292E">;</span></span>
@@ -3023,7 +3072,7 @@ For example, use `elevation: { field: &#39;heightMeters&#39;, fallback: 0 }` to 
 
 Picking uses the roofs and walls of extruded polygons. In Globe, edges crossing the antimeridian follow the shorter longitude span, and holes are unwrapped together with the outer ring.
 
-[Open the polygon layer example](/examples/polygon-extruded-buildings/).
+[Open the polygon layer example](/examples/polygon-extrusion-toggle/).
 
 ## `s2`
 
@@ -3144,7 +3193,7 @@ Symbols in the same collision group with the same GeoJSON feature ID and point c
 
 Line placement centers one line of text along the path. The vertical anchor sets its baseline relative to the path. Offsets follow the local path direction.
 
-[Open the text layer example](/examples/text-capital-labels/).
+[Open the point label example](/examples/text-capital-labels/) · [Open the line label example](/examples/text-river-labels/).
 
 ## `mask`
 
@@ -3176,7 +3225,7 @@ await map.addLayer({
 | `minVisibleZoom` | `number` | No lower limit | Inclusive minimum visible zoom. |
 | `maxVisibleZoom` | `number` | No upper limit | Inclusive maximum visible zoom. |
 
-[Open the mask layer example](/examples/mask-spotlight/).
+[Open the mask layer example](/examples/mask-california/).
 
 ## `heatmap`
 
@@ -3224,7 +3273,7 @@ await map.updateLayer(&#39;heatmap-example&#39;, {
 });
 ```
 
-[Open the color stop example](/examples/heatmap-basic/) · [Open the evenly spaced ramp example](/examples/heatmap-quake-weight/).
+[Open the color stop example](/examples/heatmap-basic/) · [Open the evenly spaced ramp example](/examples/heatmap-quake-frequency/).
 
 ## `grid`
 
@@ -3251,6 +3300,8 @@ await map.addLayer({
 | `cellSizeMeters` | `number` | `50000` | Cell side in Mercator meters. Try `1000` for city-scale data. |
 | `weight` | `AccessorValue&lt;number&gt;` | `1` | Input point weight. |
 | `fill` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | Colors cells by `count` or `weightSum`. |
+| `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#000000` | Cell outline color. |
+| `strokeWidth` | `AccessorValue&lt;number&gt;` | `0` | Cell outline width in CSS pixels. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -3260,7 +3311,7 @@ await map.addLayer({
 | `onClick` | `(info: PickInfo) =&gt; void` | - | Invoked when a feature is clicked. |
 | `onHover` | `(info: PickInfo \| null) =&gt; void` | - | Receives the hit, or `null` when the pointer leaves. |
 
-`weight` reads the original point; `fill` and picking read the cell&#39;s `count` and `weightSum`. For example, shade each cell by its total city population:
+`weight` reads the original point. The `fill`, `stroke`, and `strokeWidth` accessors and picking use the cell&#39;s `count` and `weightSum`. For example, shade each cell by its total city population:
 
 ```typescript
 await map.updateLayer(&#39;grid-example&#39;, {
@@ -3299,6 +3350,8 @@ await map.addLayer({
 | `radius` | `number` | `50000` | Hexagon circumradius in projected Mercator meters, not ground distance. |
 | `weight` | `AccessorValue&lt;number&gt;` | `1` | Input point weight. |
 | `fill` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | Colors cells by `count` or `weightSum`. |
+| `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#000000` | Cell outline color. |
+| `strokeWidth` | `AccessorValue&lt;number&gt;` | `0` | Cell outline width in CSS pixels. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -3308,7 +3361,7 @@ await map.addLayer({
 | `onClick` | `(info: PickInfo) =&gt; void` | - | Invoked when a feature is clicked. |
 | `onHover` | `(info: PickInfo \| null) =&gt; void` | - | Receives the hit, or `null` when the pointer leaves. |
 
-For example, use `weight: { field: &#39;visits&#39;, fallback: 1 }` to use visit counts when aggregating input points.
+The `fill`, `stroke`, and `strokeWidth` accessors use the hexagon’s `count` and `weightSum`. For example, use `weight: { field: &#39;visits&#39;, fallback: 1 }` to use visit counts when aggregating input points.
 
 [Open the hexagon layer example](/examples/hexbin-earthquakes/).
 
@@ -3340,6 +3393,8 @@ await map.addLayer({
 | `minPoints` | `number` | `2` | Minimum points per cluster. |
 | `maxClusterZoom` | `number` | `16` | Highest zoom for clustering. Zooming in further reuses the result from that level. |
 | `fill` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | Fill color. Can read `isCluster` or `pointCount`. |
+| `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#000000` | Outline color for clusters and unclustered points. Uses the same properties as `fill`. |
+| `strokeWidth` | `AccessorValue&lt;number&gt;` | `0` | Outline width in CSS pixels. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -3352,6 +3407,8 @@ await map.addLayer({
 Clusters have `isCluster: true` and a `pointCount`. Unclustered points retain their original properties. For example, use `radius: { field: &#39;pointCount&#39;, fallback: 5 }` to size a cluster by its point count.
 
 Note: `pointCount` is only defined on clusters and is `undefined` on unclustered points. Always set a `fallback` when mapping it, otherwise a page-level error `Cannot map field &quot;pointCount&quot;; set fallback or scale.unknown` is thrown.
+
+To place count labels over clusters, use `cluster.getClusters(zoom)` as the data for a `text` layer. The result contains only cluster centers, with `pointCount` on each feature.
 
 [Open the cluster layer example](/examples/cluster-airports/).
 
@@ -3591,6 +3648,8 @@ await map.addLayer({
 | `transitions.elevationScale` | `{ duration: number; from?: number }` | - | Optional `{ duration: number, from?: number }`. Set `from` to animate from that multiplier on first draw. Updates via `map.updateLayer` transition from the last drawn multiplier. Duration is in milliseconds. |
 | `radius` | `AccessorValue&lt;number&gt;` | `50` | Distance from the center of a square base to an edge, or radius of a circular base, in meters. |
 | `fill` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | Fill color. |
+| `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#000000` | Color of the visible edges. Square columns draw rim and corner edges; cylinders draw the top and base rims. |
+| `strokeWidth` | `AccessorValue&lt;number&gt;` | `0` | Edge width in CSS pixels. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -3641,7 +3700,7 @@ map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 | `minVisibleZoom` | `number` | No lower limit | Inclusive minimum visible zoom. |
 | `maxVisibleZoom` | `number` | No upper limit | Inclusive maximum visible zoom. |
 
-[Open the terrain layer example](/examples/terrain-relief-texture/).
+[Open the terrain layer example](/examples/terrain-elevation-scale/).
 
 ## `terrain-tile`
 
@@ -3691,7 +3750,7 @@ map.setPitch(45);
 
 `terrain.projectOnTerrain(coordinates: [number, number], offset?: number): [number, number] | null` projects an anchor on the rendered surface to CSS pixels relative to the map container. The optional height offset is in meters and defaults to `0`. It uses the displayed elevation scale and returns `null` when a rendered tile is not available.
 
-[Open the terrain tile layer example](/examples/hangzhou-terrain-route/).
+[Open the terrain tile layer example](/examples/terrain-relief-texture/).
 
 ## `model`
 

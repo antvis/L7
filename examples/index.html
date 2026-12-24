@@ -31,8 +31,8 @@
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
-  <script type="module" crossorigin src="/assets/shell-Bw_qvg4K.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-je1fC8hS.js"></script>
+  <script type="module" crossorigin src="/assets/shell-B83lNqBa.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-CeFH3ia-.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -74,7 +74,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
   <main id="main" class="listing container" data-example-gallery>
     <div class="example-gallery-heading">
       <h1>Examples</h1>
-      <p class="example-count">164 examples</p>
+      <p class="example-count">157 examples</p>
     </div>
     <div class="example-filters" role="group" aria-label="Example categories" hidden>
       <button type="button" data-example-filter="all" aria-pressed="true">All</button><button type="button" data-example-filter="scene" aria-pressed="false">Map scenes</button><button type="button" data-example-filter="basemap" aria-pressed="false">Basemaps</button><button type="button" data-example-filter="data" aria-pressed="false">Data</button><button type="button" data-example-filter="layer" aria-pressed="false">Layers</button><button type="button" data-example-filter="component" aria-pressed="false">Components</button>
@@ -136,12 +136,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
               <p>Replay Typhoon Yagi in 2024 to see the storm center and maximum sustained wind along its historical track.</p>
             </div>
           </a>
-        </article><article class="example-card" data-example-category="scene">
+        </article><article class="example-card" data-example-category="layer">
           <a href="/examples/terrain-relief-texture/">
             <img src="/examples/terrain-relief-texture.webp" alt="" width="800" height="500" loading="lazy">
             <div class="example-copy">
               <h2>Mont Blanc in 3D with Geovis satellite imagery <span aria-hidden="true">↗</span></h2>
-              <p>Elevation from Mapzen terrain tiles draped with Geovis satellite imagery; switch between 2D and 3D at the current view to explore Mont Blanc’s glaciers, ridges, and valleys.</p>
+              <p>Elevation from Mapzen terrain tiles draped with Geovis satellite imagery; switch between 2D and 3D at the current view to explore Mont Blanc’s glaciers, ridges, and valleys. Click the map in 2D view to sample elevation.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="scene">
@@ -732,24 +732,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <a href="/examples/mask-california/">
             <img src="/examples/mask-california.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>Earthquakes within California <span aria-hidden="true">↗</span></h2>
-              <p>Clip earthquake markers to the California state polygon.</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
-          <a href="/examples/mask-exclude-lakes/">
-            <img src="/examples/mask-exclude-lakes.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>Exclude points over lakes <span aria-hidden="true">↗</span></h2>
-              <p>Use an inverse lake mask to clip ports that fall over water.</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
-          <a href="/examples/mask-spotlight/">
-            <img src="/examples/mask-spotlight.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>Earthquake spotlight <span aria-hidden="true">↗</span></h2>
-              <p>Dim the area outside California to emphasize the points inside.</p>
+              <h2>Clip satellite imagery to California <span aria-hidden="true">↗</span></h2>
+              <p>Use the state boundary to mask satellite imagery. Turn clipping off to see the full image.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -793,6 +777,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
+          <a href="/examples/text-river-labels/">
+            <img src="/examples/text-river-labels.webp" alt="" width="800" height="480" loading="lazy">
+            <div class="example-copy">
+              <h2>Label rivers along their paths <span aria-hidden="true">↗</span></h2>
+              <p>Place names along the Mississippi and its tributaries. Zoom to see labels on short segments or overlapping paths drop out.</p>
+            </div>
+          </a>
+        </article><article class="example-card" data-example-category="layer">
           <a href="/examples/text-airport-codes/">
             <img src="/examples/text-airport-codes.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
@@ -804,16 +796,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <a href="/examples/heatmap-quake-frequency/">
             <img src="/examples/heatmap-quake-frequency.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>Alaska earthquake density <span aria-hidden="true">↗</span></h2>
-              <p>Map the density of Alaska earthquakes by counting each event equally.</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
-          <a href="/examples/heatmap-quake-weight/">
-            <img src="/examples/heatmap-quake-weight.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>Magnitude-weighted earthquakes <span aria-hidden="true">↗</span></h2>
-              <p>Weight the earthquake heatmap by magnitude to emphasize strong-event concentrations.</p>
+              <h2>Compare Alaska earthquake heatmaps <span aria-hidden="true">↗</span></h2>
+              <p>Compare event counts and magnitude weighting with the same color ramp. Counting gives each event a weight of 1. Magnitude weighting divides magnitude by 3.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -828,16 +812,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <a href="/examples/heatmap-grid-3d/">
             <img src="/examples/heatmap-grid-3d.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>Grid 3D heatmap <span aria-hidden="true">↗</span></h2>
+              <h2>NYC taxi trip-count columns <span aria-hidden="true">↗</span></h2>
               <p>Bin NYC taxi tracks into square cells where color and column height both follow the count. Click a column to see its trip count.</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
-          <a href="/examples/heatmap-hexagon/">
-            <img src="/examples/heatmap-hexagon.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>Hexagon 3D heatmap <span aria-hidden="true">↗</span></h2>
-              <p>Aggregate global earthquakes into hexagons where color and height both encode event counts.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -845,7 +821,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/grid-ports.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
               <h2>Coastal port grid <span aria-hidden="true">↗</span></h2>
-              <p>Use equal-size square cells and color them by port count.</p>
+              <p>Color square cells by port count. Click a cell to see its count.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -853,23 +829,15 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/grid-city-population.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
               <h2>City population by grid cell <span aria-hidden="true">↗</span></h2>
-              <p>Sum city populations within each grid cell and map the total.</p>
+              <p>Sum city populations within each grid cell. Click a cell to see its total.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
           <a href="/examples/hexbin-earthquakes/">
             <img src="/examples/hexbin-earthquakes.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>Earthquake hexagons <span aria-hidden="true">↗</span></h2>
-              <p>Count Alaska earthquakes within hexagonal bins.</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
-          <a href="/examples/hexbin-airports/">
-            <img src="/examples/hexbin-airports.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>Airport hexagon density <span aria-hidden="true">↗</span></h2>
-              <p>Bin East Asian airports into hexagons and identify the densest areas.</p>
+              <h2>Earthquakes by hexagon <span aria-hidden="true">↗</span></h2>
+              <p>Switch between Alaska and the western Pacific to compare two grid sizes. Both views use the same color scale for earthquake counts.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -921,19 +889,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
-          <a href="/examples/polygon-extruded-buildings/">
-            <img src="/examples/polygon-extruded-buildings.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>Extruded Manhattan buildings <span aria-hidden="true">↗</span></h2>
-              <p>Extrude building footprints by their recorded heights.</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
           <a href="/examples/polygon-extrusion-toggle/">
             <img src="/examples/polygon-extrusion-toggle.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>Flat and extruded footprints <span aria-hidden="true">↗</span></h2>
-              <p>Switch the same building footprints between flat fills and height extrusion.</p>
+              <h2>Manhattan footprints and extrusions <span aria-hidden="true">↗</span></h2>
+              <p>Switch between flat footprints and extruded buildings. Both views use the same color scale for recorded heights.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -1021,31 +981,23 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/trips-taxi-replay.webp" alt="" width="780" height="480" loading="lazy">
             <div class="example-copy">
               <h2>NYC taxi playback <span aria-hidden="true">↗</span></h2>
-              <p>Replay 10,000 taxi tracks on a dark MapLibre basemap using 996 original trips and staggered replays of the same routes. Warm and cool trails distinguish vendors.</p>
+              <p>Replay 10,000 taxi tracks on a dark AMap basemap using 996 original trips and staggered replays of the same routes. Warm and cool trails distinguish vendors.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
           <a href="/examples/trips-scrubber/">
             <img src="/examples/trips-scrubber.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>Scrub taxi timestamps <span aria-hidden="true">↗</span></h2>
-              <p>Change playback time with map buttons to inspect different segments from the same data.</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
-          <a href="/examples/wind-atlantic/">
-            <img src="/examples/wind-atlantic.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>Atlantic wind <span aria-hidden="true">↗</span></h2>
-              <p>Advect particles over the Atlantic basin with real-time wind components.</p>
+              <h2>Scrub and replay taxi tracks <span aria-hidden="true">↗</span></h2>
+              <p>Freeze the tracks at 9 or 20 minutes, or loop through the same GeoArrow trajectories.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
           <a href="/examples/wind-pacific/">
             <img src="/examples/wind-pacific.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>Pacific wind speeds <span aria-hidden="true">↗</span></h2>
-              <p>Vary particle color and width with real-time wind speeds across the Pacific basin.</p>
+              <h2>Eastern Pacific wind speeds <span aria-hidden="true">↗</span></h2>
+              <p>Animate a wind snapshot over the eastern Pacific and vary particle color and width by wind speed at 10 m.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -1132,8 +1084,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <a href="/examples/layer-visibility/">
             <img src="/examples/layer-visibility.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>Toggle geographic overlays <span aria-hidden="true">↗</span></h2>
-              <p>Toggle the river and lake layers independently.</p>
+              <h2>Toggle Great Lakes overlays <span aria-hidden="true">↗</span></h2>
+              <p>Toggle lakes and rivers independently to compare the Great Lakes with the surrounding river network.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -1164,16 +1116,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <a href="/examples/layer-class-point/">
             <img src="/examples/layer-class-point.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>GeoArrow scatterplot <span aria-hidden="true">↗</span></h2>
-              <p>Pass a GeoArrow table to a point layer and size points by city properties.</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
-          <a href="/examples/layer-class-trips/">
-            <img src="/examples/layer-class-trips.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>Pause and resume trip playback <span aria-hidden="true">↗</span></h2>
-              <p>Use updateLayer to switch between a fixed timestamp and looping playback.</p>
+              <h2>City populations with GeoArrow <span aria-hidden="true">↗</span></h2>
+              <p>Plot capitals and cities of at least one million around Europe from a GeoArrow table. Size the circles by population and hover for city details.</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="component">

@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <link rel="alternate" type="text/markdown" href="https://l7.antv.vision/zh/examples/heatmap-quake-frequency/index.md">
-  <title>阿拉斯加地震频率 · L7 示例</title>
-  <meta name="description" content="以简单计数绘制阿拉斯加地震热力图。">
+  <title>阿拉斯加地震热力对比 · L7 示例</title>
+  <meta name="description" content="用同一色带比较事件计数与震级加权。计数时每次地震权重为 1，加权时为震级除以 3。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/zh/examples/heatmap-quake-frequency/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/heatmap-quake-frequency/">
@@ -17,22 +17,22 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="阿拉斯加地震频率 · L7 示例">
-  <meta property="og:description" content="以简单计数绘制阿拉斯加地震热力图。">
+  <meta property="og:title" content="阿拉斯加地震热力对比 · L7 示例">
+  <meta property="og:description" content="用同一色带比较事件计数与震级加权。计数时每次地震权重为 1，加权时为震级除以 3。">
   <meta property="og:url" content="https://l7.antv.vision/zh/examples/heatmap-quake-frequency/">
   <meta property="og:image" content="https://l7.antv.vision/examples/heatmap-quake-frequency.webp">
-  <meta property="og:image:alt" content="阿拉斯加地震频率">
+  <meta property="og:image:alt" content="阿拉斯加地震热力对比">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="阿拉斯加地震频率 · L7 示例">
-  <meta name="twitter:description" content="以简单计数绘制阿拉斯加地震热力图。">
+  <meta name="twitter:title" content="阿拉斯加地震热力对比 · L7 示例">
+  <meta name="twitter:description" content="用同一色带比较事件计数与震级加权。计数时每次地震权重为 1，加权时为震级除以 3。">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/heatmap-quake-frequency.webp">
-  <meta name="twitter:image:alt" content="阿拉斯加地震频率">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"示例","item":"https://l7.antv.vision/zh/examples/"},{"@type":"ListItem","position":3,"name":"阿拉斯加地震频率","item":"https://l7.antv.vision/zh/examples/heatmap-quake-frequency/"}]}</script>
+  <meta name="twitter:image:alt" content="阿拉斯加地震热力对比">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"示例","item":"https://l7.antv.vision/zh/examples/"},{"@type":"ListItem","position":3,"name":"阿拉斯加地震热力对比","item":"https://l7.antv.vision/zh/examples/heatmap-quake-frequency/"}]}</script>
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
-  <script type="module" crossorigin src="/assets/shell-Bw_qvg4K.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-je1fC8hS.js"></script>
+  <script type="module" crossorigin src="/assets/shell-B83lNqBa.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-CeFH3ia-.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -94,14 +94,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/zh/examples/scene-germany-fuel-prices/">德国油价区域差异回放</a></li><li><a href="/zh/examples/scene-typhoon-yagi-replay/">台风摩羯路径回放</a></li><li><a href="/zh/examples/scene-nyc-taxi-glow/">纽约出租车轨迹光点图</a></li><li><a href="/zh/examples/scene-china-migration-glow/">城市迁徙弧线图</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>3D 场景</h2>
-          <ul>
-            <li><a href="/zh/examples/terrain-relief-texture/">勃朗峰三维地形与卫星影像</a></li><li><a href="/zh/examples/hangzhou-terrain-route/">西湖标毅线 · 3D 路书</a></li><li><a href="/zh/examples/model-animated-ant/">加载 3D 模型</a></li><li><a href="/zh/examples/scene-nyc-taxi-buildings/">纽约出租车与 3D 楼群</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
           <h2>地球</h2>
           <ul>
             <li><a href="/zh/examples/globe-to-city/">从球面地图飞到北京故宫</a></li><li><a href="/zh/examples/scene-moon/">月球</a></li><li><a href="/zh/examples/scene-night-lights-flights/">全球夜光与 3D 航线</a></li><li><a href="/zh/examples/scene-neon-globe/">霓虹城市地球</a></li><li><a href="/zh/examples/scene-night-lights-population/">全球卫星影像与城市人口</a></li><li><a href="/zh/examples/population-bars-3d/">夜光地球与人口圆柱</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>3D 场景</h2>
+          <ul>
+            <li><a href="/zh/examples/hangzhou-terrain-route/">西湖标毅线 · 3D 路书</a></li><li><a href="/zh/examples/model-animated-ant/">加载 3D 模型</a></li><li><a href="/zh/examples/scene-nyc-taxi-buildings/">纽约出租车与 3D 楼群</a></li>
           </ul>
         </div>
       </div>
@@ -194,6 +194,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <summary>图层</summary>
       <div class="example-sidebar-children">
         <div class="example-sidebar-topic">
+          <h2>地形</h2>
+          <ul>
+            <li><a href="/zh/examples/terrain-relief-texture/">勃朗峰三维地形与卫星影像</a></li><li><a href="/zh/examples/terrain-elevation-scale/">地形高程倍率</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
           <h2>影像与瓦片</h2>
           <ul>
             <li><a href="/zh/examples/scene-west-lake-watercolor/">杭州西湖浏览图</a></li><li><a href="/zh/examples/bitmap-opacity/">调整影像透明度</a></li><li><a href="/zh/examples/raster-tile-overzoom/">栅格瓦片超采样</a></li><li><a href="/zh/examples/raster-tile-wmts/">WMTS 栅格瓦片</a></li><li><a href="/zh/examples/mvt-hydrography-style/">矢量瓦片水系样式</a></li><li><a href="/zh/examples/mvt-city-picking/">拾取矢量瓦片城市</a></li><li><a href="/zh/examples/cog-overlay/">COG 山体阴影叠加</a></li>
@@ -201,27 +206,37 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>线与弧线</h2>
           <ul>
-            <li><a href="/zh/examples/scene-world-river-glow/">全球河网</a></li><li><a href="/zh/examples/line-river-rank/">北美河流等级</a></li><li><a href="/zh/examples/line-beijing-subway-dash/">北京地铁虚线</a></li><li><a href="/zh/examples/arc-pacific/">跨太平洋大圆弧</a></li><li><a href="/zh/examples/arc-atlantic/">跨大西洋机场连线</a></li>
+            <li><a href="/zh/examples/scene-world-river-glow/">全球河网</a></li><li><a href="/zh/examples/line-river-rank/">北美河流等级</a></li><li><a href="/zh/examples/line-beijing-subway-dash/">北京地铁虚线</a></li><li><a href="/zh/examples/arc-pacific/">跨太平洋大圆弧</a></li><li><a href="/zh/examples/arc-atlantic/">跨大西洋机场连线</a></li><li><a href="/zh/examples/arcs/">大圆航线</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>散点</h2>
           <ul>
-            <li><a href="/zh/examples/scene-world-population-bubbles/">全球城市人口气泡图</a></li><li><a href="/zh/examples/point-major-airports/">欧洲机场分布</a></li><li><a href="/zh/examples/point-coastal-ports/">欧洲港口散点</a></li><li><a href="/zh/examples/point-quake-magnitude/">地震震级散点</a></li><li><a href="/zh/examples/layer-class-point/">GeoArrow 散点图</a></li>
+            <li><a href="/zh/examples/scene-world-population-bubbles/">全球城市人口气泡图</a></li><li><a href="/zh/examples/point-major-airports/">欧洲机场分布</a></li><li><a href="/zh/examples/point-coastal-ports/">欧洲港口散点</a></li><li><a href="/zh/examples/point-quake-magnitude/">地震震级散点</a></li><li><a href="/zh/examples/layer-class-point/">GeoArrow 城市人口图</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>面与掩膜</h2>
           <ul>
-            <li><a href="/zh/examples/polygon-lakes/">北美五大湖</a></li><li><a href="/zh/examples/polygon-us-density/">美国州人口密度</a></li><li><a href="/zh/examples/mask-california/">州界内的地震</a></li><li><a href="/zh/examples/mask-exclude-lakes/">排除湖面上的点</a></li><li><a href="/zh/examples/mask-spotlight/">地震分布聚光灯</a></li>
+            <li><a href="/zh/examples/polygon-lakes/">北美五大湖</a></li><li><a href="/zh/examples/polygon-us-density/">美国州人口密度</a></li><li><a href="/zh/examples/mask-california/">按加州州界裁剪卫星影像</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>图标与文字</h2>
           <ul>
-            <li><a href="/zh/examples/icon-airport-symbols/">机场剪影图标</a></li><li><a href="/zh/examples/icon-airport-atlas/">机场图标图集</a></li><li><a href="/zh/examples/icon-text-airports/">机场图标与代码</a></li><li><a href="/zh/examples/text-capital-labels/">欧洲首都标注</a></li><li><a href="/zh/examples/text-population-labels/">按人口调整字号</a></li><li><a href="/zh/examples/text-airport-codes/">机场三字代码</a></li>
+            <li><a href="/zh/examples/icon-airport-symbols/">机场剪影图标</a></li><li><a href="/zh/examples/icon-airport-atlas/">机场图标图集</a></li><li><a href="/zh/examples/icon-text-airports/">机场图标与代码</a></li><li><a href="/zh/examples/text-capital-labels/">欧洲首都标注</a></li><li><a href="/zh/examples/text-population-labels/">按人口调整字号</a></li><li><a href="/zh/examples/text-river-labels/">沿河流标注名称</a></li><li><a href="/zh/examples/text-airport-codes/">机场三字代码</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>热力图</h2>
           <ul>
-            <li><a href="/zh/examples/heatmap-quake-frequency/" aria-current="page">阿拉斯加地震频率</a></li><li><a href="/zh/examples/heatmap-quake-weight/">震级加权的密度</a></li><li><a href="/zh/examples/heatmap-basic/">全球地震热力图</a></li><li><a href="/zh/examples/heatmap-grid-3d/">网格 3D 热力图</a></li><li><a href="/zh/examples/heatmap-hexagon/">蜂窝 3D 热力图</a></li><li><a href="/zh/examples/grid-ports/">沿海港口方格</a></li><li><a href="/zh/examples/grid-city-population/">方格汇总城市人口</a></li><li><a href="/zh/examples/hexbin-earthquakes/">地震六边形聚合</a></li><li><a href="/zh/examples/hexbin-airports/">机场六边形密度</a></li><li><a href="/zh/examples/cluster-airports/">机场点聚合</a></li><li><a href="/zh/examples/cluster-quake-count/">可点击的地震聚合</a></li>
+            <li><a href="/zh/examples/heatmap-quake-frequency/" aria-current="page">阿拉斯加地震热力对比</a></li><li><a href="/zh/examples/heatmap-basic/">全球地震热力图</a></li><li><a href="/zh/examples/density/">城市人口热力图</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>3D 场景</h2>
+          <ul>
+            <li><a href="/zh/examples/heatmap-grid-3d/">纽约出租车轨迹计数柱</a></li><li><a href="/zh/examples/column-building-heights/">纽约建筑高度柱图</a></li><li><a href="/zh/examples/column-earthquake-depth/">阿拉斯加地震深度柱</a></li><li><a href="/zh/examples/polygon-extrusion-toggle/">曼哈顿建筑平面与挤出</a></li><li><a href="/zh/examples/model-airport-aircraft/">机场上的飞机模型</a></li><li><a href="/zh/examples/model-rotation/">调整三维模型方位</a></li><li><a href="/zh/examples/point-cloud-lod/">按距离调节点云细节</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>空间聚合</h2>
+          <ul>
+            <li><a href="/zh/examples/grid-ports/">沿海港口方格</a></li><li><a href="/zh/examples/grid-city-population/">方格汇总城市人口</a></li><li><a href="/zh/examples/hexbin-earthquakes/">地震六边形聚合</a></li><li><a href="/zh/examples/cluster-airports/">机场点聚合</a></li><li><a href="/zh/examples/cluster-quake-count/">可点击的地震聚合</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>S2 格网</h2>
@@ -229,14 +244,9 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/zh/examples/s2-san-francisco/">旧金山 S2 格网挤出</a></li><li><a href="/zh/examples/s2-earthquakes/">球面 S2 地震格网</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>3D 场景</h2>
-          <ul>
-            <li><a href="/zh/examples/column-building-heights/">纽约建筑高度柱图</a></li><li><a href="/zh/examples/column-earthquake-depth/">阿拉斯加地震深度柱</a></li><li><a href="/zh/examples/polygon-extruded-buildings/">曼哈顿建筑挤出</a></li><li><a href="/zh/examples/polygon-extrusion-toggle/">建筑平面与立体切换</a></li><li><a href="/zh/examples/terrain-elevation-scale/">地形高程倍率</a></li><li><a href="/zh/examples/model-airport-aircraft/">机场上的飞机模型</a></li><li><a href="/zh/examples/model-rotation/">调整三维模型方位</a></li><li><a href="/zh/examples/point-cloud-lod/">按距离调节点云细节</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
           <h2>动画</h2>
           <ul>
-            <li><a href="/zh/examples/trips-taxi-replay/">纽约出租车回放</a></li><li><a href="/zh/examples/trips-scrubber/">轨迹时间节点</a></li><li><a href="/zh/examples/wind-atlantic/">大西洋风场</a></li><li><a href="/zh/examples/wind-pacific/">太平洋风速色阶</a></li><li><a href="/zh/examples/layer-class-trips/">暂停与恢复轨迹回放</a></li>
+            <li><a href="/zh/examples/trips-taxi-replay/">纽约出租车回放</a></li><li><a href="/zh/examples/trips-scrubber/">出租车轨迹时间节点与播放</a></li><li><a href="/zh/examples/wind-pacific/">东太平洋风速色阶</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>数据驱动样式</h2>
@@ -246,17 +256,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>拾取与更新</h2>
           <ul>
-            <li><a href="/zh/examples/pick-airport-click/">点击查询机场</a></li><li><a href="/zh/examples/pick-manual/">手动拾取湖泊</a></li><li><a href="/zh/examples/layer-data-filter/">按震级替换图层数据</a></li><li><a href="/zh/examples/layer-visibility/">切换地理图层显隐</a></li><li><a href="/zh/examples/layer-lifecycle/">添加与移除机场图层</a></li><li><a href="/zh/examples/layer-update-color/">实时更新图层颜色</a></li>
+            <li><a href="/zh/examples/pick-airport-click/">点击查询机场</a></li><li><a href="/zh/examples/pick-manual/">手动拾取湖泊</a></li><li><a href="/zh/examples/layer-data-filter/">按震级替换图层数据</a></li><li><a href="/zh/examples/layer-visibility/">切换五大湖水系图层显隐</a></li><li><a href="/zh/examples/layer-lifecycle/">添加与移除机场图层</a></li><li><a href="/zh/examples/layer-update-color/">实时更新图层颜色</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>图层管理</h2>
           <ul>
             <li><a href="/zh/examples/layer-order-zoom/">五大湖图层排序与缩放显隐</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
-          
-          <ul>
-            <li><a href="/zh/examples/arcs/">大圆航线</a></li><li><a href="/zh/examples/density/">城市人口热力图</a></li>
           </ul>
         </div>
       </div>
@@ -304,10 +309,16 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <div>
             <div class="example-title">
               <span class="example-category">图层</span>
-              <h1>阿拉斯加地震频率</h1>
+              <h1>阿拉斯加地震热力对比</h1>
             </div>
-            <p class="example-description">以简单计数绘制阿拉斯加地震热力图。</p>
-            
+            <p class="example-description">用同一色带比较事件计数与震级加权。计数时每次地震权重为 1，加权时为震级除以 3。</p>
+            <details class="example-data">
+    <summary>数据来源与下载</summary>
+    <ul><li><a href="https://earthquake.usgs.gov/earthquakes/search/">USGS earthquake catalog</a></li><li><a href="https://www.naturalearthdata.com/downloads/">Natural Earth</a></li></ul>
+    
+    <p>以 / 开头的本地文件需要按所示路径放入项目的 public 目录。</p>
+    <ul><li><a href="https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr" download><code>earthquakes.geojson</code></a></li><li><a href="/world-land.geojson" download><code>/world-land.geojson</code></a></li></ul>
+  </details>
           </div>
           <div class="example-heading-actions">
             <button class="example-action example-primary" type="button" data-example-code aria-expanded="false" aria-controls="example-editor" hidden>
@@ -318,7 +329,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="阿拉斯加地震频率" data-example-frame style="background-color: #101e30" data-requires-amap tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="阿拉斯加地震热力对比" data-example-frame style="background-color: #0c1e32" data-attribution="USGS · Natural Earth" tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">正在加载地图…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -333,30 +344,73 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
 
-// Adapted from MapLibre GL JS Heatmap: https://maplibre.org/maplibre-gl-js/docs/examples/create-a-heatmap-layer/
-
+const container = document.getElementById(&#39;map&#39;);
 const map = new Map({
-  container: &#39;map&#39;,
-  map: (container) =&gt;
-    new window.AMap.Map(container, {
-      center: [-151, 62],
-      zoom: 4.75,
-      viewMode: &#39;2D&#39;,
-      zooms: [4, 20],
-      showOversea: true,
-      mapStyle: &#39;amap://styles/dark&#39;,
-    }),
+  container,
+  map: { type: &#39;none&#39;, wrapLongitude: false, backgroundColor: &#39;#0c1e32&#39; },
 });
+await map.ready;
+map.fitBounds([[-169, 51], [-132, 67]], { padding: 18 });
 
 await map.addLayer({
-  id: &#39;heatmap&#39;,
-  type: &#39;heatmap&#39;,
-  // USGS snapshot of M2.5+ earthquakes with location, depth, and magnitude.
-  data: &#39;https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr&#39;,
-  radius: 24,
-  intensity: 0.08,
-  colorRamp: [&#39;#16436400&#39;, &#39;#3476ab&#39;, &#39;#71d5ce&#39;, &#39;#fee891&#39;, &#39;#fa826a&#39;],
+  id: &#39;land&#39;, type: &#39;polygon&#39;, data: &#39;/world-land.geojson&#39;,
+  fill: &#39;#233b50&#39;, stroke: &#39;#436073&#39;, strokeWidth: 0.8,
 });
+
+// USGS snapshot of M2.5+ earthquakes with location, depth and magnitude.
+const heatmap = {
+  id: &#39;earthquakes&#39;, type: &#39;heatmap&#39;,
+  data: &#39;https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAAAAWnAAAAgAetugAQFr&#39;,
+  weight: 1,
+  radius: 24,
+  intensity: 0.1,
+  colorRamp: [&#39;#15365200&#39;, &#39;#408aca&#39;, &#39;#66dfd0&#39;, &#39;#fff49b&#39;, &#39;#f68464&#39;],
+};
+await map.addLayer(heatmap);
+
+const toolbar = document.createElement(&#39;div&#39;);
+toolbar.setAttribute(&#39;role&#39;, &#39;group&#39;);
+toolbar.setAttribute(&#39;aria-label&#39;, &#39;Earthquake weighting&#39;);
+toolbar.style.cssText = &#39;position:absolute;z-index:3;top:12px;left:12px;display:flex;gap:4px;padding:4px;border-radius:7px;background:#0c1e32ef;font:13px system-ui&#39;;
+const modes = [
+  { label: &#39;Event count&#39;, weight: 1 },
+  { label: &#39;Magnitude weighted&#39;, weight: ({ properties }) =&gt; Math.max(0, properties.magnitude) / 3 },
+];
+const buttons = modes.map(({ label, weight }, index) =&gt; {
+  const button = document.createElement(&#39;button&#39;);
+  button.type = &#39;button&#39;;
+  button.textContent = label;
+  button.style.cssText = &#39;padding:6px 9px;border:0;border-radius:4px;font:inherit;cursor:pointer&#39;;
+  const activate = (active) =&gt; {
+    button.setAttribute(&#39;aria-pressed&#39;, String(active));
+    button.style.background = active ? &#39;#89e4dd&#39; : &#39;transparent&#39;;
+    button.style.color = active ? &#39;#0c2530&#39; : &#39;#d9e9f3&#39;;
+  };
+  activate(index === 0);
+  button.addEventListener(&#39;click&#39;, async () =&gt; {
+    if (button.getAttribute(&#39;aria-pressed&#39;) === &#39;true&#39;) return;
+    for (const item of buttons) item.button.disabled = true;
+    try {
+      await map.updateLayer(&#39;earthquakes&#39;, { weight });
+      for (const item of buttons) item.activate(item.button === button);
+    } finally {
+      for (const item of buttons) item.button.disabled = false;
+    }
+  });
+  toolbar.append(button);
+  return { button, activate };
+});
+container.append(toolbar);
+
+const legend = document.createElement(&#39;div&#39;);
+legend.style.cssText = &#39;position:absolute;z-index:3;right:12px;bottom:24px;width:146px;padding:7px 9px;border-radius:5px;background:#0c1e32ef;color:#d9e9f3;font:12px system-ui;pointer-events:none&#39;;
+const ramp = document.createElement(&#39;div&#39;);
+ramp.style.cssText = `height:5px;border-radius:3px;background:linear-gradient(90deg,${heatmap.colorRamp.join(&#39;,&#39;)})`;
+const labels = document.createElement(&#39;div&#39;);
+labels.style.cssText = &#39;display:flex;justify-content:space-between;margin-top:4px&#39;;
+labels.innerHTML = &#39;&lt;span&gt;Lower intensity&lt;/span&gt;&lt;span&gt;Higher&lt;/span&gt;&#39;;
+legend.append(ramp, labels);
+container.append(legend);
 </code></pre>
             </div>
             <output class="example-feedback" data-example-feedback aria-live="polite"></output>

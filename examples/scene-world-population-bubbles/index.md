@@ -57,6 +57,8 @@ for (const [index, [minVisibleZoom]] of pointTiers.entries()) {
       field: 'population',
       scale: { type: 'sqrt', domain, range: ['#34b6b7', '#74dfad', '#cef8d6'], clamp: true },
     },
+    stroke: '#102a38',
+    strokeWidth: 0.8,
     opacity: 0.68,
     onClick: ({ featureIndex, properties }) => {
       void map.updateComponent('city-details', {

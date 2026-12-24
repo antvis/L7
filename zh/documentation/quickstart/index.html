@@ -119,7 +119,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#24292E">  fill: </span><span style="color:#032F62">'#1677ff'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>添加 <code>model</code> 图层前请<a href="/zh/documentation/data/#%E6%8C%89%E9%9C%80%E5%90%AF%E7%94%A8%E6%96%87%E4%BB%B6%E8%A7%A3%E6%9E%90%E5%99%A8">加载模型扩展</a>，内存网格也一样。<code>cog</code>、<code>terrain</code> 和 <code>point-cloud</code> 只在传入文件 URL 时需要解析器。如果用 <code>&lt;script&gt;</code> 加载 <code>l7.min.js</code>，请另加载相应的 UMD 文件。</p>
 <h2 id="不用构建工具"><a class="docs-heading-link" href="#不用构建工具">不用构建工具</a></h2><p>没有 npm 构建环境（如数据演示、教学场景）时，用 <code>&lt;script&gt;</code> 直接引入 UMD 产物，再把上文代码里的 <code>import { Map } from &#39;@antv/l7&#39;</code> 换成 <code>const { Map } = L7</code>：</p>
-<div class="docs-code-block"><div class="docs-code-toolbar"><span>html</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">script</span><span style="color:#6F42C1"> src</span><span style="color:#24292E">=</span><span style="color:#032F62">"https://unpkg.com/@antv/l7@3.0.0-rc.1/dist/l7.min.js"</span><span style="color:#24292E">>&#x3C;/</span><span style="color:#22863A">script</span><span style="color:#24292E">></span></span></code></pre></div><p>也可以使用 jsdelivr：<code>https://cdn.jsdelivr.net/npm/@antv/l7@3.0.0-rc.1/dist/l7.min.js</code>。版本号以 npm 上的最新 3.x 为准。<code>model</code> 等文件解析器需另引对应的 <code>l7-loaders-*.min.js</code>。</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>html</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">script</span><span style="color:#6F42C1"> src</span><span style="color:#24292E">=</span><span style="color:#032F62">"https://unpkg.com/@antv/l7@latest/dist/l7.min.js"</span><span style="color:#24292E">>&#x3C;/</span><span style="color:#22863A">script</span><span style="color:#24292E">></span></span></code></pre></div><p>也可以使用 jsDelivr：<code>https://cdn.jsdelivr.net/npm/@antv/l7@latest/dist/l7.min.js</code>。两个地址都跟随 npm 的 <code>latest</code> 标签。<code>model</code> 等文件解析器需另引对应的 <code>l7-loaders-*.min.js</code>。</p>
 </article>
       <nav class="docs-pagination" aria-label="文档章节"><a href="/zh/documentation/"><span>上一页</span><strong>认识 L7</strong></a><a href="/zh/documentation/skill/" class="docs-next"><span>下一页</span><strong>Agent Skill</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 文档</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
@@ -195,10 +195,10 @@ await map.addLayer({
 没有 npm 构建环境（如数据演示、教学场景）时，用 `&lt;script&gt;` 直接引入 UMD 产物，再把上文代码里的 `import { Map } from &#39;@antv/l7&#39;` 换成 `const { Map } = L7`：
 
 ```html
-&lt;script src=&quot;https://unpkg.com/@antv/l7@3.0.0-rc.1/dist/l7.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@antv/l7@latest/dist/l7.min.js&quot;&gt;&lt;/script&gt;
 ```
 
-也可以使用 jsdelivr：`https://cdn.jsdelivr.net/npm/@antv/l7@3.0.0-rc.1/dist/l7.min.js`。版本号以 npm 上的最新 3.x 为准。`model` 等文件解析器需另引对应的 `l7-loaders-*.min.js`。</textarea>
+也可以使用 jsDelivr：`https://cdn.jsdelivr.net/npm/@antv/l7@latest/dist/l7.min.js`。两个地址都跟随 npm 的 `latest` 标签。`model` 等文件解析器需另引对应的 `l7-loaders-*.min.js`。</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="本页内容">

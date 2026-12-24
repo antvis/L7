@@ -31,8 +31,8 @@
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
-  <script type="module" crossorigin src="/assets/shell-Bw_qvg4K.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-je1fC8hS.js"></script>
+  <script type="module" crossorigin src="/assets/shell-B83lNqBa.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-CeFH3ia-.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -94,14 +94,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/zh/examples/scene-germany-fuel-prices/">德国油价区域差异回放</a></li><li><a href="/zh/examples/scene-typhoon-yagi-replay/">台风摩羯路径回放</a></li><li><a href="/zh/examples/scene-nyc-taxi-glow/">纽约出租车轨迹光点图</a></li><li><a href="/zh/examples/scene-china-migration-glow/">城市迁徙弧线图</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>3D 场景</h2>
-          <ul>
-            <li><a href="/zh/examples/terrain-relief-texture/">勃朗峰三维地形与卫星影像</a></li><li><a href="/zh/examples/hangzhou-terrain-route/">西湖标毅线 · 3D 路书</a></li><li><a href="/zh/examples/model-animated-ant/">加载 3D 模型</a></li><li><a href="/zh/examples/scene-nyc-taxi-buildings/">纽约出租车与 3D 楼群</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
           <h2>地球</h2>
           <ul>
             <li><a href="/zh/examples/globe-to-city/">从球面地图飞到北京故宫</a></li><li><a href="/zh/examples/scene-moon/">月球</a></li><li><a href="/zh/examples/scene-night-lights-flights/">全球夜光与 3D 航线</a></li><li><a href="/zh/examples/scene-neon-globe/">霓虹城市地球</a></li><li><a href="/zh/examples/scene-night-lights-population/">全球卫星影像与城市人口</a></li><li><a href="/zh/examples/population-bars-3d/">夜光地球与人口圆柱</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>3D 场景</h2>
+          <ul>
+            <li><a href="/zh/examples/hangzhou-terrain-route/">西湖标毅线 · 3D 路书</a></li><li><a href="/zh/examples/model-animated-ant/">加载 3D 模型</a></li><li><a href="/zh/examples/scene-nyc-taxi-buildings/">纽约出租车与 3D 楼群</a></li>
           </ul>
         </div>
       </div>
@@ -194,6 +194,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <summary>图层</summary>
       <div class="example-sidebar-children">
         <div class="example-sidebar-topic">
+          <h2>地形</h2>
+          <ul>
+            <li><a href="/zh/examples/terrain-relief-texture/">勃朗峰三维地形与卫星影像</a></li><li><a href="/zh/examples/terrain-elevation-scale/">地形高程倍率</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
           <h2>影像与瓦片</h2>
           <ul>
             <li><a href="/zh/examples/scene-west-lake-watercolor/">杭州西湖浏览图</a></li><li><a href="/zh/examples/bitmap-opacity/">调整影像透明度</a></li><li><a href="/zh/examples/raster-tile-overzoom/">栅格瓦片超采样</a></li><li><a href="/zh/examples/raster-tile-wmts/">WMTS 栅格瓦片</a></li><li><a href="/zh/examples/mvt-hydrography-style/">矢量瓦片水系样式</a></li><li><a href="/zh/examples/mvt-city-picking/">拾取矢量瓦片城市</a></li><li><a href="/zh/examples/cog-overlay/">COG 山体阴影叠加</a></li>
@@ -201,27 +206,37 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>线与弧线</h2>
           <ul>
-            <li><a href="/zh/examples/scene-world-river-glow/">全球河网</a></li><li><a href="/zh/examples/line-river-rank/">北美河流等级</a></li><li><a href="/zh/examples/line-beijing-subway-dash/">北京地铁虚线</a></li><li><a href="/zh/examples/arc-pacific/">跨太平洋大圆弧</a></li><li><a href="/zh/examples/arc-atlantic/">跨大西洋机场连线</a></li>
+            <li><a href="/zh/examples/scene-world-river-glow/">全球河网</a></li><li><a href="/zh/examples/line-river-rank/">北美河流等级</a></li><li><a href="/zh/examples/line-beijing-subway-dash/">北京地铁虚线</a></li><li><a href="/zh/examples/arc-pacific/">跨太平洋大圆弧</a></li><li><a href="/zh/examples/arc-atlantic/">跨大西洋机场连线</a></li><li><a href="/zh/examples/arcs/">大圆航线</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>散点</h2>
           <ul>
-            <li><a href="/zh/examples/scene-world-population-bubbles/">全球城市人口气泡图</a></li><li><a href="/zh/examples/point-major-airports/">欧洲机场分布</a></li><li><a href="/zh/examples/point-coastal-ports/">欧洲港口散点</a></li><li><a href="/zh/examples/point-quake-magnitude/">地震震级散点</a></li><li><a href="/zh/examples/layer-class-point/">GeoArrow 散点图</a></li>
+            <li><a href="/zh/examples/scene-world-population-bubbles/">全球城市人口气泡图</a></li><li><a href="/zh/examples/point-major-airports/">欧洲机场分布</a></li><li><a href="/zh/examples/point-coastal-ports/">欧洲港口散点</a></li><li><a href="/zh/examples/point-quake-magnitude/">地震震级散点</a></li><li><a href="/zh/examples/layer-class-point/">GeoArrow 城市人口图</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>面与掩膜</h2>
           <ul>
-            <li><a href="/zh/examples/polygon-lakes/">北美五大湖</a></li><li><a href="/zh/examples/polygon-us-density/">美国州人口密度</a></li><li><a href="/zh/examples/mask-california/">州界内的地震</a></li><li><a href="/zh/examples/mask-exclude-lakes/">排除湖面上的点</a></li><li><a href="/zh/examples/mask-spotlight/">地震分布聚光灯</a></li>
+            <li><a href="/zh/examples/polygon-lakes/">北美五大湖</a></li><li><a href="/zh/examples/polygon-us-density/">美国州人口密度</a></li><li><a href="/zh/examples/mask-california/">按加州州界裁剪卫星影像</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>图标与文字</h2>
           <ul>
-            <li><a href="/zh/examples/icon-airport-symbols/">机场剪影图标</a></li><li><a href="/zh/examples/icon-airport-atlas/">机场图标图集</a></li><li><a href="/zh/examples/icon-text-airports/">机场图标与代码</a></li><li><a href="/zh/examples/text-capital-labels/">欧洲首都标注</a></li><li><a href="/zh/examples/text-population-labels/">按人口调整字号</a></li><li><a href="/zh/examples/text-airport-codes/">机场三字代码</a></li>
+            <li><a href="/zh/examples/icon-airport-symbols/">机场剪影图标</a></li><li><a href="/zh/examples/icon-airport-atlas/">机场图标图集</a></li><li><a href="/zh/examples/icon-text-airports/">机场图标与代码</a></li><li><a href="/zh/examples/text-capital-labels/">欧洲首都标注</a></li><li><a href="/zh/examples/text-population-labels/">按人口调整字号</a></li><li><a href="/zh/examples/text-river-labels/">沿河流标注名称</a></li><li><a href="/zh/examples/text-airport-codes/">机场三字代码</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>热力图</h2>
           <ul>
-            <li><a href="/zh/examples/heatmap-quake-frequency/">阿拉斯加地震频率</a></li><li><a href="/zh/examples/heatmap-quake-weight/">震级加权的密度</a></li><li><a href="/zh/examples/heatmap-basic/">全球地震热力图</a></li><li><a href="/zh/examples/heatmap-grid-3d/">网格 3D 热力图</a></li><li><a href="/zh/examples/heatmap-hexagon/">蜂窝 3D 热力图</a></li><li><a href="/zh/examples/grid-ports/">沿海港口方格</a></li><li><a href="/zh/examples/grid-city-population/">方格汇总城市人口</a></li><li><a href="/zh/examples/hexbin-earthquakes/">地震六边形聚合</a></li><li><a href="/zh/examples/hexbin-airports/">机场六边形密度</a></li><li><a href="/zh/examples/cluster-airports/">机场点聚合</a></li><li><a href="/zh/examples/cluster-quake-count/">可点击的地震聚合</a></li>
+            <li><a href="/zh/examples/heatmap-quake-frequency/">阿拉斯加地震热力对比</a></li><li><a href="/zh/examples/heatmap-basic/">全球地震热力图</a></li><li><a href="/zh/examples/density/">城市人口热力图</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>3D 场景</h2>
+          <ul>
+            <li><a href="/zh/examples/heatmap-grid-3d/">纽约出租车轨迹计数柱</a></li><li><a href="/zh/examples/column-building-heights/">纽约建筑高度柱图</a></li><li><a href="/zh/examples/column-earthquake-depth/">阿拉斯加地震深度柱</a></li><li><a href="/zh/examples/polygon-extrusion-toggle/">曼哈顿建筑平面与挤出</a></li><li><a href="/zh/examples/model-airport-aircraft/">机场上的飞机模型</a></li><li><a href="/zh/examples/model-rotation/">调整三维模型方位</a></li><li><a href="/zh/examples/point-cloud-lod/">按距离调节点云细节</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>空间聚合</h2>
+          <ul>
+            <li><a href="/zh/examples/grid-ports/">沿海港口方格</a></li><li><a href="/zh/examples/grid-city-population/">方格汇总城市人口</a></li><li><a href="/zh/examples/hexbin-earthquakes/">地震六边形聚合</a></li><li><a href="/zh/examples/cluster-airports/">机场点聚合</a></li><li><a href="/zh/examples/cluster-quake-count/">可点击的地震聚合</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>S2 格网</h2>
@@ -229,14 +244,9 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/zh/examples/s2-san-francisco/">旧金山 S2 格网挤出</a></li><li><a href="/zh/examples/s2-earthquakes/">球面 S2 地震格网</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>3D 场景</h2>
-          <ul>
-            <li><a href="/zh/examples/column-building-heights/">纽约建筑高度柱图</a></li><li><a href="/zh/examples/column-earthquake-depth/">阿拉斯加地震深度柱</a></li><li><a href="/zh/examples/polygon-extruded-buildings/">曼哈顿建筑挤出</a></li><li><a href="/zh/examples/polygon-extrusion-toggle/">建筑平面与立体切换</a></li><li><a href="/zh/examples/terrain-elevation-scale/">地形高程倍率</a></li><li><a href="/zh/examples/model-airport-aircraft/">机场上的飞机模型</a></li><li><a href="/zh/examples/model-rotation/">调整三维模型方位</a></li><li><a href="/zh/examples/point-cloud-lod/">按距离调节点云细节</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
           <h2>动画</h2>
           <ul>
-            <li><a href="/zh/examples/trips-taxi-replay/">纽约出租车回放</a></li><li><a href="/zh/examples/trips-scrubber/">轨迹时间节点</a></li><li><a href="/zh/examples/wind-atlantic/">大西洋风场</a></li><li><a href="/zh/examples/wind-pacific/">太平洋风速色阶</a></li><li><a href="/zh/examples/layer-class-trips/">暂停与恢复轨迹回放</a></li>
+            <li><a href="/zh/examples/trips-taxi-replay/">纽约出租车回放</a></li><li><a href="/zh/examples/trips-scrubber/">出租车轨迹时间节点与播放</a></li><li><a href="/zh/examples/wind-pacific/">东太平洋风速色阶</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>数据驱动样式</h2>
@@ -246,17 +256,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>拾取与更新</h2>
           <ul>
-            <li><a href="/zh/examples/pick-airport-click/">点击查询机场</a></li><li><a href="/zh/examples/pick-manual/">手动拾取湖泊</a></li><li><a href="/zh/examples/layer-data-filter/">按震级替换图层数据</a></li><li><a href="/zh/examples/layer-visibility/">切换地理图层显隐</a></li><li><a href="/zh/examples/layer-lifecycle/" aria-current="page">添加与移除机场图层</a></li><li><a href="/zh/examples/layer-update-color/">实时更新图层颜色</a></li>
+            <li><a href="/zh/examples/pick-airport-click/">点击查询机场</a></li><li><a href="/zh/examples/pick-manual/">手动拾取湖泊</a></li><li><a href="/zh/examples/layer-data-filter/">按震级替换图层数据</a></li><li><a href="/zh/examples/layer-visibility/">切换五大湖水系图层显隐</a></li><li><a href="/zh/examples/layer-lifecycle/" aria-current="page">添加与移除机场图层</a></li><li><a href="/zh/examples/layer-update-color/">实时更新图层颜色</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>图层管理</h2>
           <ul>
             <li><a href="/zh/examples/layer-order-zoom/">五大湖图层排序与缩放显隐</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
-          
-          <ul>
-            <li><a href="/zh/examples/arcs/">大圆航线</a></li><li><a href="/zh/examples/density/">城市人口热力图</a></li>
           </ul>
         </div>
       </div>
@@ -349,6 +354,8 @@ const map = new Map({
 const airports = {
   id: &#39;airports&#39;,
   type: &#39;point&#39;,
+  stroke: &#39;#172842&#39;,
+  strokeWidth: 1,
   // OurAirports point data with airport names, codes, and categories.
   data: &#39;https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr&#39;,
   radius: 5,

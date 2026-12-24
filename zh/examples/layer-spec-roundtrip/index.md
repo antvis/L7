@@ -24,6 +24,8 @@ const map = new Map({
 const config = {
   id: 'airports',
   type: 'point',
+  stroke: '#172842',
+  strokeWidth: 1,
   fill: {
     field: 'kind',
     scale: {

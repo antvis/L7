@@ -40,6 +40,8 @@ const nearby = {
 await map.addLayer({
   id: 'ports',
   type: 'point',
+  stroke: '#142933',
+  strokeWidth: 1,
   data: nearby,
   radius: 4,
   fill: '#8ee8e3',

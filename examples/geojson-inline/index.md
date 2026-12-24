@@ -45,6 +45,8 @@ const data = {
 await map.addLayer({
   id: 'point',
   type: 'point',
+  stroke: '#513b29',
+  strokeWidth: 1,
   data,
   radius: 10,
   fill: '#f4b970',

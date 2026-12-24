@@ -1,6 +1,6 @@
-# Toggle geographic overlays
+# Toggle Great Lakes overlays
 
-Toggle the river and lake layers independently.
+Toggle lakes and rivers independently to compare the Great Lakes with the surrounding river network.
 
 Category: Layers
 Run online: https://l7.antv.vision/examples/layer-visibility/
@@ -9,56 +9,60 @@ Run online: https://l7.antv.vision/examples/layer-visibility/
 import { Map } from '@antv/l7';
 
 // Adapted from Leaflet Layer groups: https://leafletjs.com/examples/layers-control/
+const container = document.getElementById('map');
+const bounds = [[-96, 40], [-74, 51]];
+
+// Regional subset of Natural Earth river centerlines and Great Lakes shorelines.
+const { features } = await fetch('/example-data/great-lakes-hydrography.geojson')
+  .then((response) => response.json());
+const rivers = features.filter(({ properties }) => properties.kind === 'river');
+const lakes = features.filter(({ properties }) => properties.kind === 'lake');
 
 const map = new Map({
-  container: 'map',
-  map: (container) =>
-    new window.AMap.Map(container, {
-      center: [-88, 45],
-      zoom: 5,
-      viewMode: '2D',
-      zooms: [3.5, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/whitesmoke',
-    }),
+  container,
+  map: { type: 'none', backgroundColor: '#e0edf2' },
 });
+await map.ready;
+map.fitBounds(bounds, { padding: 22 });
 
+await map.addLayer({
+  id: 'land', type: 'polygon', data: '/world-land.geojson', fill: '#f5f5e9',
+});
 await map.addLayer({
   id: 'rivers',
   type: 'line',
-  // Natural Earth river and lake centerlines with names and scale ranks.
-  data: 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson',
-  stroke: '#237eac',
-  strokeWidth: 2.4,
+  data: { type: 'FeatureCollection', features: rivers },
+  stroke: '#458caa',
+  strokeWidth: 1.4,
 });
-
 await map.addLayer({
   id: 'lakes',
   type: 'polygon',
-  // HydroLAKES polygons for the 3,000 largest lakes, with area in km².
-  data: 'https://mdn.alipayobjects.com/afts/file/xIEoQJfoxOsAAAAAgNAAAAgAetugAQFr',
-  fill: '#58a5c7',
+  data: { type: 'FeatureCollection', features: lakes },
+  fill: '#3c829e',
+  stroke: '#2e6b86',
+  strokeWidth: 0.8,
 });
 
-const buttons = ['rivers', 'lakes'].map((id) => {
+const names = { rivers: 'Rivers', lakes: 'Lakes' };
+const buttons = Object.entries(names).map(([id, name]) => {
   let visible = true;
   return {
     id,
-    label: `Toggle ${id}`,
-    icon: id,
+    label: `Toggle ${name.toLowerCase()}`,
+    icon: name,
     async onClick({ map }) {
       visible = !visible;
       await map.updateLayer(id, { visible });
     },
   };
 });
-
 await map.addComponent({
   id: 'tools',
   type: 'control',
   position: 'top-right',
   offsetX: -14,
   offsetY: 14,
-  buttons: buttons,
+  buttons,
 });
 ```

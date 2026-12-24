@@ -32,6 +32,8 @@ const table = tableFromGeoJSON({
 await map.addLayer({
   id: 'point',
   type: 'point',
+  stroke: '#2c2738',
+  strokeWidth: 1,
   data: table,
   radius: 8,
   fill: '#db7f50',

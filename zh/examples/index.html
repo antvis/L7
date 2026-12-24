@@ -31,8 +31,8 @@
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
-  <script type="module" crossorigin src="/assets/shell-Bw_qvg4K.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-je1fC8hS.js"></script>
+  <script type="module" crossorigin src="/assets/shell-B83lNqBa.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-CeFH3ia-.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -74,7 +74,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
   <main id="main" class="listing container" data-example-gallery>
     <div class="example-gallery-heading">
       <h1>示例</h1>
-      <p class="example-count">共 164 个案例</p>
+      <p class="example-count">共 157 个案例</p>
     </div>
     <div class="example-filters" role="group" aria-label="示例分类" hidden>
       <button type="button" data-example-filter="all" aria-pressed="true">全部</button><button type="button" data-example-filter="scene" aria-pressed="false">场景地图</button><button type="button" data-example-filter="basemap" aria-pressed="false">底图</button><button type="button" data-example-filter="data" aria-pressed="false">数据</button><button type="button" data-example-filter="layer" aria-pressed="false">图层</button><button type="button" data-example-filter="component" aria-pressed="false">组件</button>
@@ -136,12 +136,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
               <p>沿历史最佳路径回放 2024 年台风摩羯，查看台风中心的位置和最大持续风速。</p>
             </div>
           </a>
-        </article><article class="example-card" data-example-category="scene">
+        </article><article class="example-card" data-example-category="layer">
           <a href="/zh/examples/terrain-relief-texture/">
             <img src="/examples/terrain-relief-texture.webp" alt="" width="800" height="500" loading="lazy">
             <div class="example-copy">
               <h2>勃朗峰三维地形与卫星影像 <span aria-hidden="true">↗</span></h2>
-              <p>高程用 Mapzen 地形瓦片，影像用星图地球卫星瓦片，在当前视角切换二维与三维，观察勃朗峰的冰川、山脊和山谷。</p>
+              <p>高程用 Mapzen 地形瓦片，影像用星图地球卫星瓦片，在当前视角切换二维与三维，观察勃朗峰的冰川、山脊和山谷。在 2D 视图点击地图可查询高程。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="scene">
@@ -732,24 +732,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <a href="/zh/examples/mask-california/">
             <img src="/examples/mask-california.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>州界内的地震 <span aria-hidden="true">↗</span></h2>
-              <p>用加州多边形裁剪散点，只绘制州界内的地震。</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
-          <a href="/zh/examples/mask-exclude-lakes/">
-            <img src="/examples/mask-exclude-lakes.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>排除湖面上的点 <span aria-hidden="true">↗</span></h2>
-              <p>用湖泊面作为反向遮罩，从港口散点中排除湖面上的点。</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
-          <a href="/zh/examples/mask-spotlight/">
-            <img src="/examples/mask-spotlight.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>地震分布聚光灯 <span aria-hidden="true">↗</span></h2>
-              <p>在加州以外覆盖半透明暗色，突出州内的点。</p>
+              <h2>按加州州界裁剪卫星影像 <span aria-hidden="true">↗</span></h2>
+              <p>用加州州界作为掩膜，只显示州内的卫星影像。关闭裁剪可查看完整影像。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -793,6 +777,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
+          <a href="/zh/examples/text-river-labels/">
+            <img src="/examples/text-river-labels.webp" alt="" width="800" height="480" loading="lazy">
+            <div class="example-copy">
+              <h2>沿河流标注名称 <span aria-hidden="true">↗</span></h2>
+              <p>在密西西比河及其支流上沿河道排布名称。缩放地图可观察短河段和重叠标签自动隐藏。</p>
+            </div>
+          </a>
+        </article><article class="example-card" data-example-category="layer">
           <a href="/zh/examples/text-airport-codes/">
             <img src="/examples/text-airport-codes.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
@@ -804,16 +796,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <a href="/zh/examples/heatmap-quake-frequency/">
             <img src="/examples/heatmap-quake-frequency.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>阿拉斯加地震频率 <span aria-hidden="true">↗</span></h2>
-              <p>以简单计数绘制阿拉斯加地震热力图。</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
-          <a href="/zh/examples/heatmap-quake-weight/">
-            <img src="/examples/heatmap-quake-weight.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>震级加权的密度 <span aria-hidden="true">↗</span></h2>
-              <p>加权计算地震热力图，突出强震集中区。</p>
+              <h2>阿拉斯加地震热力对比 <span aria-hidden="true">↗</span></h2>
+              <p>用同一色带比较事件计数与震级加权。计数时每次地震权重为 1，加权时为震级除以 3。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -828,16 +812,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <a href="/zh/examples/heatmap-grid-3d/">
             <img src="/examples/heatmap-grid-3d.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>网格 3D 热力图 <span aria-hidden="true">↗</span></h2>
+              <h2>纽约出租车轨迹计数柱 <span aria-hidden="true">↗</span></h2>
               <p>把纽约出租车轨迹聚合到方格中，颜色和柱高都随数量变化。点击柱体查看该网格的轨迹数。</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
-          <a href="/zh/examples/heatmap-hexagon/">
-            <img src="/examples/heatmap-hexagon.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>蜂窝 3D 热力图 <span aria-hidden="true">↗</span></h2>
-              <p>全球地震按六边形聚合，颜色与高度同时表达各格的事件数量。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -845,7 +821,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/grid-ports.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
               <h2>沿海港口方格 <span aria-hidden="true">↗</span></h2>
-              <p>在等大小网格内用色阶展示港口计数。</p>
+              <p>用色阶展示每格的港口数。点击方格查看具体数量。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -853,7 +829,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/grid-city-population.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
               <h2>方格汇总城市人口 <span aria-hidden="true">↗</span></h2>
-              <p>将城市人口作为权重，显示各方格的权重总和。</p>
+              <p>按方格汇总城市人口。点击方格查看该格的城市人口合计。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -861,15 +837,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/hexbin-earthquakes.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
               <h2>地震六边形聚合 <span aria-hidden="true">↗</span></h2>
-              <p>以六边形网格统计阿拉斯加地震的数量。</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
-          <a href="/zh/examples/hexbin-airports/">
-            <img src="/examples/hexbin-airports.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>机场六边形密度 <span aria-hidden="true">↗</span></h2>
-              <p>对东亚机场进行六边形聚合，识别机场集中区。</p>
+              <p>切换阿拉斯加和西太平洋两个区域，以不同大小的六边形网格汇总事件，使用同一色阶读出每格数量。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -921,19 +889,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
-          <a href="/zh/examples/polygon-extruded-buildings/">
-            <img src="/examples/polygon-extruded-buildings.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>曼哈顿建筑挤出 <span aria-hidden="true">↗</span></h2>
-              <p>按真实楼高将建筑轮廓挤出。</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
           <a href="/zh/examples/polygon-extrusion-toggle/">
             <img src="/examples/polygon-extrusion-toggle.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>建筑平面与立体切换 <span aria-hidden="true">↗</span></h2>
-              <p>使用同一套建筑轮廓，在平面填色和高度挤出间切换。</p>
+              <h2>曼哈顿建筑平面与挤出 <span aria-hidden="true">↗</span></h2>
+              <p>切换平面轮廓与按楼高挤出的建筑，两个视图用同一色阶表示真实楼高。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -1021,31 +981,23 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <img src="/examples/trips-taxi-replay.webp" alt="" width="780" height="480" loading="lazy">
             <div class="example-copy">
               <h2>纽约出租车回放 <span aria-hidden="true">↗</span></h2>
-              <p>在 MapLibre 夜间底图上播放 10,000 条出租车轨迹，包含 996 条原始轨迹及同路线的错时回放。暖色和冷色尾迹区分运营方。</p>
+              <p>在高德深色底图上播放 10,000 条出租车轨迹，包含 996 条原始轨迹及同路线的错时回放。暖色和冷色尾迹区分运营方。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
           <a href="/zh/examples/trips-scrubber/">
             <img src="/examples/trips-scrubber.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>轨迹时间节点 <span aria-hidden="true">↗</span></h2>
-              <p>用地图按钮切换时间，在同一段数据上比较不同轨迹片段。</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
-          <a href="/zh/examples/wind-atlantic/">
-            <img src="/examples/wind-atlantic.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>大西洋风场 <span aria-hidden="true">↗</span></h2>
-              <p>实时风速驱动海面粒子，覆盖整个大西洋盆地。</p>
+              <h2>出租车轨迹时间节点与播放 <span aria-hidden="true">↗</span></h2>
+              <p>切换到第 9 或第 20 分钟冻结轨迹，也可以循环播放同一组 GeoArrow 轨迹。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
           <a href="/zh/examples/wind-pacific/">
             <img src="/examples/wind-pacific.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>太平洋风速色阶 <span aria-hidden="true">↗</span></h2>
-              <p>实时风速改变粒子颜色和宽度，覆盖整个太平洋盆地。</p>
+              <h2>东太平洋风速色阶 <span aria-hidden="true">↗</span></h2>
+              <p>用东太平洋风场快照驱动粒子，按地面以上 10 米风速调整颜色和宽度。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -1132,8 +1084,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <a href="/zh/examples/layer-visibility/">
             <img src="/examples/layer-visibility.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>切换地理图层显隐 <span aria-hidden="true">↗</span></h2>
-              <p>分别开关河流和湖泊图层，保持其他图层可见。</p>
+              <h2>切换五大湖水系图层显隐 <span aria-hidden="true">↗</span></h2>
+              <p>分别开关五大湖及周边河流，对比湖面与河网。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="layer">
@@ -1164,16 +1116,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <a href="/zh/examples/layer-class-point/">
             <img src="/examples/layer-class-point.webp" alt="" width="800" height="480" loading="lazy">
             <div class="example-copy">
-              <h2>GeoArrow 散点图 <span aria-hidden="true">↗</span></h2>
-              <p>将 GeoArrow 表传入点图层配置，按城市属性设置点大小。</p>
-            </div>
-          </a>
-        </article><article class="example-card" data-example-category="layer">
-          <a href="/zh/examples/layer-class-trips/">
-            <img src="/examples/layer-class-trips.webp" alt="" width="800" height="480" loading="lazy">
-            <div class="example-copy">
-              <h2>暂停与恢复轨迹回放 <span aria-hidden="true">↗</span></h2>
-              <p>用 updateLayer 在固定时刻与循环播放之间切换。</p>
+              <h2>GeoArrow 城市人口图 <span aria-hidden="true">↗</span></h2>
+              <p>从 GeoArrow 表绘制欧洲及周边的首都与百万人口城市，用点大小表示人口，悬停查看城市信息。</p>
             </div>
           </a>
         </article><article class="example-card" data-example-category="component">

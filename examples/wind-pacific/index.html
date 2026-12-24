@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <link rel="alternate" type="text/markdown" href="https://l7.antv.vision/examples/wind-pacific/index.md">
-  <title>Pacific wind speeds · L7 Examples</title>
-  <meta name="description" content="Vary particle color and width with real-time wind speeds across the Pacific basin.">
+  <title>Eastern Pacific wind speeds · L7 Examples</title>
+  <meta name="description" content="Animate a wind snapshot over the eastern Pacific and vary particle color and width by wind speed at 10 m.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/examples/wind-pacific/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/wind-pacific/">
@@ -17,22 +17,22 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:title" content="Pacific wind speeds · L7 Examples">
-  <meta property="og:description" content="Vary particle color and width with real-time wind speeds across the Pacific basin.">
+  <meta property="og:title" content="Eastern Pacific wind speeds · L7 Examples">
+  <meta property="og:description" content="Animate a wind snapshot over the eastern Pacific and vary particle color and width by wind speed at 10 m.">
   <meta property="og:url" content="https://l7.antv.vision/examples/wind-pacific/">
   <meta property="og:image" content="https://l7.antv.vision/examples/wind-pacific.webp">
-  <meta property="og:image:alt" content="Pacific wind speeds">
+  <meta property="og:image:alt" content="Eastern Pacific wind speeds">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pacific wind speeds · L7 Examples">
-  <meta name="twitter:description" content="Vary particle color and width with real-time wind speeds across the Pacific basin.">
+  <meta name="twitter:title" content="Eastern Pacific wind speeds · L7 Examples">
+  <meta name="twitter:description" content="Animate a wind snapshot over the eastern Pacific and vary particle color and width by wind speed at 10 m.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/wind-pacific.webp">
-  <meta name="twitter:image:alt" content="Pacific wind speeds">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Pacific wind speeds","item":"https://l7.antv.vision/examples/wind-pacific/"}]}</script>
+  <meta name="twitter:image:alt" content="Eastern Pacific wind speeds">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Eastern Pacific wind speeds","item":"https://l7.antv.vision/examples/wind-pacific/"}]}</script>
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
-  <script type="module" crossorigin src="/assets/shell-Bw_qvg4K.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-je1fC8hS.js"></script>
+  <script type="module" crossorigin src="/assets/shell-B83lNqBa.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-CeFH3ia-.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -94,14 +94,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/examples/scene-germany-fuel-prices/">Germany fuel price replay</a></li><li><a href="/examples/scene-typhoon-yagi-replay/">Typhoon Yagi track replay</a></li><li><a href="/examples/scene-nyc-taxi-glow/">New York taxi trails</a></li><li><a href="/examples/scene-china-migration-glow/">City migration arcs</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>3D scenes</h2>
-          <ul>
-            <li><a href="/examples/terrain-relief-texture/">Mont Blanc in 3D with Geovis satellite imagery</a></li><li><a href="/examples/hangzhou-terrain-route/">West Lake Hiking Route · 3D Roadbook</a></li><li><a href="/examples/model-animated-ant/">Load a 3D model</a></li><li><a href="/examples/scene-nyc-taxi-buildings/">NYC taxi trails and 3D buildings</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
           <h2>Globe</h2>
           <ul>
             <li><a href="/examples/globe-to-city/">Fly from the globe to the Forbidden City</a></li><li><a href="/examples/scene-moon/">The Moon</a></li><li><a href="/examples/scene-night-lights-flights/">Nighttime Earth and 3D flight routes</a></li><li><a href="/examples/scene-neon-globe/">Neon city globe</a></li><li><a href="/examples/scene-night-lights-population/">Satellite imagery and city populations</a></li><li><a href="/examples/population-bars-3d/">Nighttime Earth and population cylinders</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>3D scenes</h2>
+          <ul>
+            <li><a href="/examples/hangzhou-terrain-route/">West Lake Hiking Route · 3D Roadbook</a></li><li><a href="/examples/model-animated-ant/">Load a 3D model</a></li><li><a href="/examples/scene-nyc-taxi-buildings/">NYC taxi trails and 3D buildings</a></li>
           </ul>
         </div>
       </div>
@@ -194,6 +194,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <summary>Layers</summary>
       <div class="example-sidebar-children">
         <div class="example-sidebar-topic">
+          <h2>Terrain</h2>
+          <ul>
+            <li><a href="/examples/terrain-relief-texture/">Mont Blanc in 3D with Geovis satellite imagery</a></li><li><a href="/examples/terrain-elevation-scale/">Terrain elevation scale</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
           <h2>Imagery and tiles</h2>
           <ul>
             <li><a href="/examples/scene-west-lake-watercolor/">An illustrated guide to Hangzhou’s West Lake</a></li><li><a href="/examples/bitmap-opacity/">Adjust image opacity</a></li><li><a href="/examples/raster-tile-overzoom/">Raster tile overzoom</a></li><li><a href="/examples/raster-tile-wmts/">WMTS raster tiles</a></li><li><a href="/examples/mvt-hydrography-style/">Style vector-tile hydrography</a></li><li><a href="/examples/mvt-city-picking/">Pick cities in vector tiles</a></li><li><a href="/examples/cog-overlay/">COG shaded relief overlay</a></li>
@@ -201,27 +206,37 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>Lines and arcs</h2>
           <ul>
-            <li><a href="/examples/scene-world-river-glow/">Global river networks</a></li><li><a href="/examples/line-river-rank/">North American river hierarchy</a></li><li><a href="/examples/line-beijing-subway-dash/">Dashed Beijing subway lines</a></li><li><a href="/examples/arc-pacific/">Pacific great circles</a></li><li><a href="/examples/arc-atlantic/">North Atlantic airport links</a></li>
+            <li><a href="/examples/scene-world-river-glow/">Global river networks</a></li><li><a href="/examples/line-river-rank/">North American river hierarchy</a></li><li><a href="/examples/line-beijing-subway-dash/">Dashed Beijing subway lines</a></li><li><a href="/examples/arc-pacific/">Pacific great circles</a></li><li><a href="/examples/arc-atlantic/">North Atlantic airport links</a></li><li><a href="/examples/arcs/">Great-circle routes</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Points</h2>
           <ul>
-            <li><a href="/examples/scene-world-population-bubbles/">World city population bubbles</a></li><li><a href="/examples/point-major-airports/">European airports</a></li><li><a href="/examples/point-coastal-ports/">European ports</a></li><li><a href="/examples/point-quake-magnitude/">Earthquake magnitude</a></li><li><a href="/examples/layer-class-point/">GeoArrow scatterplot</a></li>
+            <li><a href="/examples/scene-world-population-bubbles/">World city population bubbles</a></li><li><a href="/examples/point-major-airports/">European airports</a></li><li><a href="/examples/point-coastal-ports/">European ports</a></li><li><a href="/examples/point-quake-magnitude/">Earthquake magnitude</a></li><li><a href="/examples/layer-class-point/">City populations with GeoArrow</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Polygons and masks</h2>
           <ul>
-            <li><a href="/examples/polygon-lakes/">North American Great Lakes</a></li><li><a href="/examples/polygon-us-density/">US population density</a></li><li><a href="/examples/mask-california/">Earthquakes within California</a></li><li><a href="/examples/mask-exclude-lakes/">Exclude points over lakes</a></li><li><a href="/examples/mask-spotlight/">Earthquake spotlight</a></li>
+            <li><a href="/examples/polygon-lakes/">North American Great Lakes</a></li><li><a href="/examples/polygon-us-density/">US population density</a></li><li><a href="/examples/mask-california/">Clip satellite imagery to California</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Icons and text</h2>
           <ul>
-            <li><a href="/examples/icon-airport-symbols/">Airport symbols</a></li><li><a href="/examples/icon-airport-atlas/">Airport sprite atlas</a></li><li><a href="/examples/icon-text-airports/">Airport icons and codes</a></li><li><a href="/examples/text-capital-labels/">European capital labels</a></li><li><a href="/examples/text-population-labels/">Population-sized labels</a></li><li><a href="/examples/text-airport-codes/">Airport codes</a></li>
+            <li><a href="/examples/icon-airport-symbols/">Airport symbols</a></li><li><a href="/examples/icon-airport-atlas/">Airport sprite atlas</a></li><li><a href="/examples/icon-text-airports/">Airport icons and codes</a></li><li><a href="/examples/text-capital-labels/">European capital labels</a></li><li><a href="/examples/text-population-labels/">Population-sized labels</a></li><li><a href="/examples/text-river-labels/">Label rivers along their paths</a></li><li><a href="/examples/text-airport-codes/">Airport codes</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Heatmaps</h2>
           <ul>
-            <li><a href="/examples/heatmap-quake-frequency/">Alaska earthquake density</a></li><li><a href="/examples/heatmap-quake-weight/">Magnitude-weighted earthquakes</a></li><li><a href="/examples/heatmap-basic/">Global earthquake heatmap</a></li><li><a href="/examples/heatmap-grid-3d/">Grid 3D heatmap</a></li><li><a href="/examples/heatmap-hexagon/">Hexagon 3D heatmap</a></li><li><a href="/examples/grid-ports/">Coastal port grid</a></li><li><a href="/examples/grid-city-population/">City population by grid cell</a></li><li><a href="/examples/hexbin-earthquakes/">Earthquake hexagons</a></li><li><a href="/examples/hexbin-airports/">Airport hexagon density</a></li><li><a href="/examples/cluster-airports/">Airport clusters</a></li><li><a href="/examples/cluster-quake-count/">Clickable earthquake clusters</a></li>
+            <li><a href="/examples/heatmap-quake-frequency/">Compare Alaska earthquake heatmaps</a></li><li><a href="/examples/heatmap-basic/">Global earthquake heatmap</a></li><li><a href="/examples/density/">City population heatmap</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>3D scenes</h2>
+          <ul>
+            <li><a href="/examples/heatmap-grid-3d/">NYC taxi trip-count columns</a></li><li><a href="/examples/column-building-heights/">NYC building height columns</a></li><li><a href="/examples/column-earthquake-depth/">Alaska earthquake depth columns</a></li><li><a href="/examples/polygon-extrusion-toggle/">Manhattan footprints and extrusions</a></li><li><a href="/examples/model-airport-aircraft/">Aircraft model at an airport</a></li><li><a href="/examples/model-rotation/">Rotate a 3D model</a></li><li><a href="/examples/point-cloud-lod/">Point cloud level of detail</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Spatial aggregation</h2>
+          <ul>
+            <li><a href="/examples/grid-ports/">Coastal port grid</a></li><li><a href="/examples/grid-city-population/">City population by grid cell</a></li><li><a href="/examples/hexbin-earthquakes/">Earthquakes by hexagon</a></li><li><a href="/examples/cluster-airports/">Airport clusters</a></li><li><a href="/examples/cluster-quake-count/">Clickable earthquake clusters</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>S2 cells</h2>
@@ -229,14 +244,9 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/examples/s2-san-francisco/">Extruded S2 cells in San Francisco</a></li><li><a href="/examples/s2-earthquakes/">Earthquakes by S2 cell on the globe</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>3D scenes</h2>
-          <ul>
-            <li><a href="/examples/column-building-heights/">NYC building height columns</a></li><li><a href="/examples/column-earthquake-depth/">Alaska earthquake depth columns</a></li><li><a href="/examples/polygon-extruded-buildings/">Extruded Manhattan buildings</a></li><li><a href="/examples/polygon-extrusion-toggle/">Flat and extruded footprints</a></li><li><a href="/examples/terrain-elevation-scale/">Terrain elevation scale</a></li><li><a href="/examples/model-airport-aircraft/">Aircraft model at an airport</a></li><li><a href="/examples/model-rotation/">Rotate a 3D model</a></li><li><a href="/examples/point-cloud-lod/">Point cloud level of detail</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
           <h2>Animation</h2>
           <ul>
-            <li><a href="/examples/trips-taxi-replay/">NYC taxi playback</a></li><li><a href="/examples/trips-scrubber/">Scrub taxi timestamps</a></li><li><a href="/examples/wind-atlantic/">Atlantic wind</a></li><li><a href="/examples/wind-pacific/" aria-current="page">Pacific wind speeds</a></li><li><a href="/examples/layer-class-trips/">Pause and resume trip playback</a></li>
+            <li><a href="/examples/trips-taxi-replay/">NYC taxi playback</a></li><li><a href="/examples/trips-scrubber/">Scrub and replay taxi tracks</a></li><li><a href="/examples/wind-pacific/" aria-current="page">Eastern Pacific wind speeds</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Data-driven styling</h2>
@@ -246,17 +256,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>Picking and updates</h2>
           <ul>
-            <li><a href="/examples/pick-airport-click/">Click an airport</a></li><li><a href="/examples/pick-manual/">Pick a lake manually</a></li><li><a href="/examples/layer-data-filter/">Filter a layer by magnitude</a></li><li><a href="/examples/layer-visibility/">Toggle geographic overlays</a></li><li><a href="/examples/layer-lifecycle/">Add and remove an airport layer</a></li><li><a href="/examples/layer-update-color/">Update layer colors</a></li>
+            <li><a href="/examples/pick-airport-click/">Click an airport</a></li><li><a href="/examples/pick-manual/">Pick a lake manually</a></li><li><a href="/examples/layer-data-filter/">Filter a layer by magnitude</a></li><li><a href="/examples/layer-visibility/">Toggle Great Lakes overlays</a></li><li><a href="/examples/layer-lifecycle/">Add and remove an airport layer</a></li><li><a href="/examples/layer-update-color/">Update layer colors</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Layer management</h2>
           <ul>
             <li><a href="/examples/layer-order-zoom/">Great Lakes layer order and zoom visibility</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
-          
-          <ul>
-            <li><a href="/examples/arcs/">Great-circle routes</a></li><li><a href="/examples/density/">City population heatmap</a></li>
           </ul>
         </div>
       </div>
@@ -304,10 +309,16 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <div>
             <div class="example-title">
               <span class="example-category">Layers</span>
-              <h1>Pacific wind speeds</h1>
+              <h1>Eastern Pacific wind speeds</h1>
             </div>
-            <p class="example-description">Vary particle color and width with real-time wind speeds across the Pacific basin.</p>
-            
+            <p class="example-description">Animate a wind snapshot over the eastern Pacific and vary particle color and width by wind speed at 10 m.</p>
+            <details class="example-data">
+    <summary>Data sources and downloads</summary>
+    <ul><li><a href="https://open-meteo.com/">Open-Meteo</a></li><li><a href="https://www.naturalearthdata.com/downloads/">Natural Earth</a></li></ul>
+    
+    <p>Save local files whose paths start with / at the shown paths in your project’s public directory.</p>
+    <ul><li><a href="https://mdn.alipayobjects.com/afts/file/1g7TTJPf7ZcAAAAAgBAAAAgAetugAQFr" download><code>Eastern Pacific wind snapshot</code></a></li><li><a href="/world-land.geojson" download><code>/world-land.geojson</code></a></li></ul>
+  </details>
           </div>
           <div class="example-heading-actions">
             <button class="example-action example-primary" type="button" data-example-code aria-expanded="false" aria-controls="example-editor" hidden>
@@ -318,7 +329,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="Pacific wind speeds" data-example-frame style="background-color: #172538" data-requires-amap tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="Eastern Pacific wind speeds" data-example-frame style="background-color: #0a1d30" data-attribution="Open-Meteo · Natural Earth" tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">Loading the map…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -334,38 +345,57 @@ gtag('config', 'G-VNKSY21YXT');</script>
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
 
 // Adapted from Mapbox WebGL Wind: https://github.com/mapbox/webgl-wind
+const container = document.getElementById(&#39;map&#39;);
+const speedBreaks = [5, 10, 15];
+const speedColors = [&#39;#66bde8&#39;, &#39;#69e2cd&#39;, &#39;#ffd184&#39;, &#39;#ff8a76&#39;];
 
 const map = new Map({
-  container: &#39;map&#39;,
-  map: (container) =&gt;
-    new window.AMap.Map(container, {
-      center: [-115, 5],
-      zoom: 2.6,
-      viewMode: &#39;2D&#39;,
-      zooms: [2.3, 20],
-      showOversea: true,
-      mapStyle: &#39;amap://styles/dark&#39;,
-    }),
+  container,
+  map: { type: &#39;none&#39;, backgroundColor: &#39;#0a1d30&#39; },
 });
+await map.ready;
+map.fitBounds([[-155, -38], [-78, 43]], { padding: 14 });
 
+await map.addLayer({
+  id: &#39;land&#39;, type: &#39;polygon&#39;, data: &#39;/world-land.geojson&#39;,
+  fill: &#39;#213749&#39;, stroke: &#39;#4b6a7e&#39;, strokeWidth: 0.8,
+});
 await map.addLayer({
   id: &#39;wind&#39;,
   type: &#39;wind&#39;,
-  // Open-Meteo snapshot of 10 m winds on a 1° Pacific grid.
+  // Open-Meteo snapshot of 10 m winds on a 1° eastern Pacific grid.
   data: &#39;https://mdn.alipayobjects.com/afts/file/1g7TTJPf7ZcAAAAAgBAAAAgAetugAQFr&#39;,
   stroke: {
     field: &#39;speed&#39;,
-    scale: {
-      type: &#39;threshold&#39;,
-      domain: [8, 15, 22],
-      range: [&#39;#62c3c0&#39;, &#39;#ace3a8&#39;, &#39;#f4cf85&#39;, &#39;#ff8b74&#39;],
-    },
+    scale: { type: &#39;threshold&#39;, domain: speedBreaks, range: speedColors },
   },
   strokeWidth: { field: &#39;speed&#39;, scale: { type: &#39;linear&#39;, range: [0.8, 2.6] } },
   particleCount: 1400,
   trailLengthPixels: 18,
   speedFactor: 21_000,
 });
+
+const speedLabels = [
+  `&lt;${speedBreaks[0]}`,
+  `${speedBreaks[0]}–&lt;${speedBreaks[1]}`,
+  `${speedBreaks[1]}–&lt;${speedBreaks[2]}`,
+  `≥${speedBreaks[2]}`,
+];
+const legend = document.createElement(&#39;div&#39;);
+legend.style.cssText = &#39;position:absolute;z-index:3;left:12px;bottom:18px;padding:8px 10px;border-radius:6px;background:#0a1d30f2;color:#e5f0f3;font:12px/1.5 system-ui;pointer-events:none&#39;;
+const label = document.createElement(&#39;div&#39;);
+label.textContent = &#39;Wind speed at 10 m (m/s)&#39;;
+legend.append(label);
+const bins = document.createElement(&#39;div&#39;);
+bins.style.cssText = &#39;display:flex;gap:9px&#39;;
+for (const [index, binLabel] of speedLabels.entries()) {
+  const bin = document.createElement(&#39;span&#39;);
+  bin.style.borderTop = `2px solid ${speedColors[index]}`;
+  bin.textContent = binLabel;
+  bins.append(bin);
+}
+legend.append(bins);
+container.append(legend);
 </code></pre>
             </div>
             <output class="example-feedback" data-example-feedback aria-live="polite"></output>

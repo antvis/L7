@@ -1,6 +1,6 @@
 # NYC taxi playback
 
-Replay 10,000 taxi tracks on a dark MapLibre basemap using 996 original trips and staggered replays of the same routes. Warm and cool trails distinguish vendors.
+Replay 10,000 taxi tracks on a dark AMap basemap using 996 original trips and staggered replays of the same routes. Warm and cool trails distinguish vendors.
 
 Category: Layers
 Run online: https://l7.antv.vision/examples/trips-taxi-replay/

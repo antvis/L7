@@ -29,6 +29,8 @@ const data = await fetch('https://mdn.alipayobjects.com/afts/file/DudiSZh6nzwAAA
 await map.addLayer({
   id: 'events',
   type: 'point',
+  stroke: '#251b2b',
+  strokeWidth: 0.8,
   data,
   radius: {
     field: 'magnitude',

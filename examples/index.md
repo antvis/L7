@@ -1,6 +1,6 @@
 # L7 Live Examples
 
-164 runnable map examples, each with complete copyable source code.
+157 runnable map examples, each with complete copyable source code.
 
 ## Map scenes
 
@@ -11,7 +11,6 @@
 - [State boundaries in the contiguous US](https://l7.antv.vision/examples/scene-us-states/index.md): Explore the 48 contiguous states and Washington, DC, colored by US Census region. Hover for details, click to highlight, and click empty space to clear the selection.
 - [Germany fuel price replay](https://l7.antv.vision/examples/scene-germany-fuel-prices/index.md): Replay simulated daily fuel price differences by two-digit postal area. Select an area to compare its price with the national average.
 - [Typhoon Yagi track replay](https://l7.antv.vision/examples/scene-typhoon-yagi-replay/index.md): Replay Typhoon Yagi in 2024 to see the storm center and maximum sustained wind along its historical track.
-- [Mont Blanc in 3D with Geovis satellite imagery](https://l7.antv.vision/examples/terrain-relief-texture/index.md): Elevation from Mapzen terrain tiles draped with Geovis satellite imagery; switch between 2D and 3D at the current view to explore Mont Blanc’s glaciers, ridges, and valleys.
 - [Fly from the globe to the Forbidden City](https://l7.antv.vision/examples/globe-to-city/index.md): Select Palace to fly from the satellite globe to an overhead view of the Forbidden City in Beijing.
 - [The Moon](https://l7.antv.vision/examples/scene-moon/index.md): Render the Moon with the globe view: a NASA global mosaic draped on the sphere. Drag to explore the surface.
 - [West Lake Hiking Route · 3D Roadbook](https://l7.antv.vision/examples/hangzhou-terrain-route/index.md): Replay the hiking track from Laoheyunqi to Wushan View by distance on terrain built from a regional satellite image and elevation grid.
@@ -86,6 +85,7 @@
 
 ## Layers
 
+- [Mont Blanc in 3D with Geovis satellite imagery](https://l7.antv.vision/examples/terrain-relief-texture/index.md): Elevation from Mapzen terrain tiles draped with Geovis satellite imagery; switch between 2D and 3D at the current view to explore Mont Blanc’s glaciers, ridges, and valleys. Click the map in 2D view to sample elevation.
 - [An illustrated guide to Hangzhou’s West Lake](https://l7.antv.vision/examples/scene-west-lake-watercolor/index.md): Hover over the Ten Scenes of West Lake and Baochu Pagoda at their AMap locations. The watercolor illustration is aligned approximately to the street map.
 - [Global river networks](https://l7.antv.vision/examples/scene-world-river-glow/index.md): Explore global river networks drawn from Natural Earth centerlines. Zoom in to follow individual rivers.
 - [World city population bubbles](https://l7.antv.vision/examples/scene-world-population-bubbles/index.md): Compare city populations from GeoNames by bubble size and color. Zoom in to see more cities and labels, or select a bubble for the exact population.
@@ -98,32 +98,27 @@
 - [Pacific great circles](https://l7.antv.vision/examples/arc-pacific/index.md): Connect Haneda to Pacific Rim airports along great circles.
 - [North Atlantic airport links](https://l7.antv.vision/examples/arc-atlantic/index.md): See great circles from London Heathrow in a Mercator view.
 - [US population density](https://l7.antv.vision/examples/polygon-us-density/index.md): Use custom breaks to map US state population-density classes.
-- [Earthquakes within California](https://l7.antv.vision/examples/mask-california/index.md): Clip earthquake markers to the California state polygon.
-- [Exclude points over lakes](https://l7.antv.vision/examples/mask-exclude-lakes/index.md): Use an inverse lake mask to clip ports that fall over water.
-- [Earthquake spotlight](https://l7.antv.vision/examples/mask-spotlight/index.md): Dim the area outside California to emphasize the points inside.
+- [Clip satellite imagery to California](https://l7.antv.vision/examples/mask-california/index.md): Use the state boundary to mask satellite imagery. Turn clipping off to see the full image.
 - [Airport symbols](https://l7.antv.vision/examples/icon-airport-symbols/index.md): Place plane silhouettes at major European airports.
 - [Airport sprite atlas](https://l7.antv.vision/examples/icon-airport-atlas/index.md): Choose a marker from a single sprite atlas using airport rank.
 - [Airport icons and codes](https://l7.antv.vision/examples/icon-text-airports/index.md): Place icons and airport codes together, giving major airports priority. Click an icon or label to see the airport name.
 - [European capital labels](https://l7.antv.vision/examples/text-capital-labels/index.md): Filter capital cities and label them with their names.
 - [Population-sized labels](https://l7.antv.vision/examples/text-population-labels/index.md): Give cities with greater populations larger type.
+- [Label rivers along their paths](https://l7.antv.vision/examples/text-river-labels/index.md): Place names along the Mississippi and its tributaries. Zoom to see labels on short segments or overlapping paths drop out.
 - [Airport codes](https://l7.antv.vision/examples/text-airport-codes/index.md): Label major airport locations with their three-letter IATA codes.
-- [Alaska earthquake density](https://l7.antv.vision/examples/heatmap-quake-frequency/index.md): Map the density of Alaska earthquakes by counting each event equally.
-- [Magnitude-weighted earthquakes](https://l7.antv.vision/examples/heatmap-quake-weight/index.md): Weight the earthquake heatmap by magnitude to emphasize strong-event concentrations.
+- [Compare Alaska earthquake heatmaps](https://l7.antv.vision/examples/heatmap-quake-frequency/index.md): Compare event counts and magnitude weighting with the same color ramp. Counting gives each event a weight of 1. Magnitude weighting divides magnitude by 3.
 - [Global earthquake heatmap](https://l7.antv.vision/examples/heatmap-basic/index.md): A smooth gradient heatmap weighted by magnitude, draped on the globe to reveal seismic belts.
-- [Grid 3D heatmap](https://l7.antv.vision/examples/heatmap-grid-3d/index.md): Bin NYC taxi tracks into square cells where color and column height both follow the count. Click a column to see its trip count.
-- [Hexagon 3D heatmap](https://l7.antv.vision/examples/heatmap-hexagon/index.md): Aggregate global earthquakes into hexagons where color and height both encode event counts.
-- [Coastal port grid](https://l7.antv.vision/examples/grid-ports/index.md): Use equal-size square cells and color them by port count.
-- [City population by grid cell](https://l7.antv.vision/examples/grid-city-population/index.md): Sum city populations within each grid cell and map the total.
-- [Earthquake hexagons](https://l7.antv.vision/examples/hexbin-earthquakes/index.md): Count Alaska earthquakes within hexagonal bins.
-- [Airport hexagon density](https://l7.antv.vision/examples/hexbin-airports/index.md): Bin East Asian airports into hexagons and identify the densest areas.
+- [NYC taxi trip-count columns](https://l7.antv.vision/examples/heatmap-grid-3d/index.md): Bin NYC taxi tracks into square cells where color and column height both follow the count. Click a column to see its trip count.
+- [Coastal port grid](https://l7.antv.vision/examples/grid-ports/index.md): Color square cells by port count. Click a cell to see its count.
+- [City population by grid cell](https://l7.antv.vision/examples/grid-city-population/index.md): Sum city populations within each grid cell. Click a cell to see its total.
+- [Earthquakes by hexagon](https://l7.antv.vision/examples/hexbin-earthquakes/index.md): Switch between Alaska and the western Pacific to compare two grid sizes. Both views use the same color scale for earthquake counts.
 - [Airport clusters](https://l7.antv.vision/examples/cluster-airports/index.md): Zoom to see nearby airports merge into and split out of clusters.
 - [Extruded S2 cells in San Francisco](https://l7.antv.vision/examples/s2-san-francisco/index.md): Use color and height to compare values in the deck.gl San Francisco S2 sample. Values are illustrative, not measured statistics.
 - [Earthquakes by S2 cell on the globe](https://l7.antv.vision/examples/s2-earthquakes/index.md): Explore USGS earthquakes pre-aggregated into level-5 S2 cells. Color shows the event count; hover a cell for its maximum magnitude.
 - [Clickable earthquake clusters](https://l7.antv.vision/examples/cluster-quake-count/index.md): Click a cluster to read the number of earthquake events it contains.
 - [NYC building height columns](https://l7.antv.vision/examples/column-building-heights/index.md): Compare the Manhattan skyline using columns at building centers.
 - [Alaska earthquake depth columns](https://l7.antv.vision/examples/column-earthquake-depth/index.md): Use column height for focal depth and color for magnitude.
-- [Extruded Manhattan buildings](https://l7.antv.vision/examples/polygon-extruded-buildings/index.md): Extrude building footprints by their recorded heights.
-- [Flat and extruded footprints](https://l7.antv.vision/examples/polygon-extrusion-toggle/index.md): Switch the same building footprints between flat fills and height extrusion.
+- [Manhattan footprints and extrusions](https://l7.antv.vision/examples/polygon-extrusion-toggle/index.md): Switch between flat footprints and extruded buildings. Both views use the same color scale for recorded heights.
 - [Terrain elevation scale](https://l7.antv.vision/examples/terrain-elevation-scale/index.md): Switch between natural and exaggerated elevation to study ridgelines.
 - [Aircraft model at an airport](https://l7.antv.vision/examples/model-airport-aircraft/index.md): Anchor a Boeing 747 model scaled in meters at Shanghai Pudong International Airport.
 - [Rotate a 3D model](https://l7.antv.vision/examples/model-rotation/index.md): Change a model’s heading with map buttons to see it from different angles.
@@ -134,10 +129,9 @@
 - [Style vector-tile hydrography](https://l7.antv.vision/examples/mvt-hydrography-style/index.md): Set separate stroke widths and fills for rivers and lakes from vector tiles.
 - [Pick cities in vector tiles](https://l7.antv.vision/examples/mvt-city-picking/index.md): Hover a city to see its name. Click to select it, then click again to clear the selection.
 - [COG shaded relief overlay](https://l7.antv.vision/examples/cog-overlay/index.md): Overlay a translucent COG of shaded relief on a standalone map.
-- [NYC taxi playback](https://l7.antv.vision/examples/trips-taxi-replay/index.md): Replay 10,000 taxi tracks on a dark MapLibre basemap using 996 original trips and staggered replays of the same routes. Warm and cool trails distinguish vendors.
-- [Scrub taxi timestamps](https://l7.antv.vision/examples/trips-scrubber/index.md): Change playback time with map buttons to inspect different segments from the same data.
-- [Atlantic wind](https://l7.antv.vision/examples/wind-atlantic/index.md): Advect particles over the Atlantic basin with real-time wind components.
-- [Pacific wind speeds](https://l7.antv.vision/examples/wind-pacific/index.md): Vary particle color and width with real-time wind speeds across the Pacific basin.
+- [NYC taxi playback](https://l7.antv.vision/examples/trips-taxi-replay/index.md): Replay 10,000 taxi tracks on a dark AMap basemap using 996 original trips and staggered replays of the same routes. Warm and cool trails distinguish vendors.
+- [Scrub and replay taxi tracks](https://l7.antv.vision/examples/trips-scrubber/index.md): Freeze the tracks at 9 or 20 minutes, or loop through the same GeoArrow trajectories.
+- [Eastern Pacific wind speeds](https://l7.antv.vision/examples/wind-pacific/index.md): Animate a wind snapshot over the eastern Pacific and vary particle color and width by wind speed at 10 m.
 - [Linear focal-depth colors](https://l7.antv.vision/examples/style-linear-depth/index.md): Interpolate colors continuously between shallow and deep earthquakes.
 - [Population-proportional circles](https://l7.antv.vision/examples/style-sqrt-population/index.md): Map population to radius with a square-root scale so circle area reflects population.
 - [Log-scaled city populations](https://l7.antv.vision/examples/style-log-population/index.md): Compress the population range so small and very large cities remain visible.
@@ -148,12 +142,11 @@
 - [Click an airport](https://l7.antv.vision/examples/pick-airport-click/index.md): Click a major airport to see its name and IATA code.
 - [Pick a lake manually](https://l7.antv.vision/examples/pick-manual/index.md): Explore 3,000 lakes worldwide. Double-click the water to look up a lake with map.pick.
 - [Filter a layer by magnitude](https://l7.antv.vision/examples/layer-data-filter/index.md): Use setData to switch between all events and earthquakes of magnitude 3 or above.
-- [Toggle geographic overlays](https://l7.antv.vision/examples/layer-visibility/index.md): Toggle the river and lake layers independently.
+- [Toggle Great Lakes overlays](https://l7.antv.vision/examples/layer-visibility/index.md): Toggle lakes and rivers independently to compare the Great Lakes with the surrounding river network.
 - [Great Lakes layer order and zoom visibility](https://l7.antv.vision/examples/layer-order-zoom/index.md): Use Swap to change whether lakes or states are drawn on top. Switch between zoom 4 and 5 to see lakes appear from zoom 5.
 - [Add and remove an airport layer](https://l7.antv.vision/examples/layer-lifecycle/index.md): Query a layer by ID and use one button to add or remove it.
 - [Update layer colors](https://l7.antv.vision/examples/layer-update-color/index.md): Keep the port data and use updateLayer to change color and radius.
-- [GeoArrow scatterplot](https://l7.antv.vision/examples/layer-class-point/index.md): Pass a GeoArrow table to a point layer and size points by city properties.
-- [Pause and resume trip playback](https://l7.antv.vision/examples/layer-class-trips/index.md): Use updateLayer to switch between a fixed timestamp and looping playback.
+- [City populations with GeoArrow](https://l7.antv.vision/examples/layer-class-point/index.md): Plot capitals and cities of at least one million around Europe from a GeoArrow table. Size the circles by population and hover for city details.
 - [Great-circle routes](https://l7.antv.vision/examples/arcs/index.md): Draw color-coded geodesic routes from Shanghai to cities around the world.
 - [City population heatmap](https://l7.antv.vision/examples/density/index.md): Map Natural Earth cities with a population-weighted heatmap.
 

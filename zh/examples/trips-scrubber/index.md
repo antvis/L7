@@ -1,35 +1,33 @@
-# 轨迹时间节点
+# 出租车轨迹时间节点与播放
 
-用地图按钮切换时间，在同一段数据上比较不同轨迹片段。
+切换到第 9 或第 20 分钟冻结轨迹，也可以循环播放同一组 GeoArrow 轨迹。
 
 分类: 图层
 在线运行: https://l7.antv.vision/zh/examples/trips-scrubber/
 
 ```js
-import { Map } from '@antv/l7';
+import { Map, tableFromGeoJSON } from '@antv/l7';
 
 // Adapted from deck.gl TripsLayer: https://deck.gl/docs/api-reference/geo-layers/trips-layer
 
 const map = new Map({
   container: 'map',
-  map: (container) =>
-    new window.AMap.Map(container, {
-      center: [-73.98, 40.73],
-      zoom: 12.4,
-      viewMode: '2D',
-      zooms: [6, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/dark',
-    }),
+  map: { type: 'none', center: [-73.98, 40.73], zoom: 12.4, backgroundColor: '#0c1e32' },
+});
+
+await map.addLayer({
+  id: 'boroughs', type: 'polygon', data: '/example-data/nyc-borough-boundaries.geojson',
+  fill: '#20354a', stroke: '#456178', strokeWidth: 1,
 });
 
 // Sampled NYC taxi routes from deck.gl with rebased timestamps.
-const data = 'https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr';
+const routes = await fetch('https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr')
+  .then((response) => response.json());
 await map.addLayer({
   id: 'streets',
   type: 'line',
-  data,
-  stroke: '#314561',
+  data: routes,
+  stroke: '#3e6177',
   strokeWidth: 1,
   opacity: 0.7,
 });
@@ -37,8 +35,9 @@ await map.addLayer({
 await map.addLayer({
   id: 'trips',
   type: 'trips',
-  data,
+  data: tableFromGeoJSON(routes),
   currentTime: 540,
+  speed: 18,
   strokeWidth: 4,
   stroke: '#ffd178',
   trailDuration: 140,
@@ -53,15 +52,21 @@ await map.addComponent({
   buttons: [
     {
       id: 'early',
-      label: '9 minutes',
-      icon: '09 min',
+      label: 'Pause at 9 minutes',
+      icon: '9 min',
       onClick: ({ map }) => map.updateLayer('trips', { currentTime: 540 }),
     },
     {
       id: 'later',
-      label: '20 minutes',
+      label: 'Pause at 20 minutes',
       icon: '20 min',
       onClick: ({ map }) => map.updateLayer('trips', { currentTime: 1200 }),
+    },
+    {
+      id: 'play',
+      label: 'Play loop',
+      icon: 'Play',
+      onClick: ({ map }) => map.updateLayer('trips', { currentTime: undefined }),
     },
   ],
 });

@@ -1,6 +1,6 @@
 # L7 在线示例
 
-共 164 个可运行的地图示例，每个示例附完整可复制的源码。
+共 157 个可运行的地图示例，每个示例附完整可复制的源码。
 
 ## 场景地图
 
@@ -11,7 +11,6 @@
 - [美国本土州界](https://l7.antv.vision/zh/examples/scene-us-states/index.md): 按美国人口普查局的四大区域着色。悬停查看名称和区域，点击高亮州界，点击空白处取消选中。
 - [德国油价区域差异回放](https://l7.antv.vision/zh/examples/scene-germany-fuel-prices/index.md): 播放各两位邮编区的每日油价差异，点击分区查看当天相对全国均值的价差。油价为模拟数据。
 - [台风摩羯路径回放](https://l7.antv.vision/zh/examples/scene-typhoon-yagi-replay/index.md): 沿历史最佳路径回放 2024 年台风摩羯，查看台风中心的位置和最大持续风速。
-- [勃朗峰三维地形与卫星影像](https://l7.antv.vision/zh/examples/terrain-relief-texture/index.md): 高程用 Mapzen 地形瓦片，影像用星图地球卫星瓦片，在当前视角切换二维与三维，观察勃朗峰的冰川、山脊和山谷。
 - [从球面地图飞到北京故宫](https://l7.antv.vision/zh/examples/globe-to-city/index.md): 点击「故宫」，从卫星地球飞到北京故宫，在平面视图中俯瞰宫城。
 - [月球](https://l7.antv.vision/zh/examples/scene-moon/index.md): 用球面视图渲染月球：一张 NASA 全月影像铺在球面上，拖动即可环游月面。
 - [西湖标毅线 · 3D 路书](https://l7.antv.vision/zh/examples/hangzhou-terrain-route/index.md): 在西湖区域卫星影像和 DEM 构成的三维地形上，按累计距离回放从老和云起到吴山大观的步行轨迹。
@@ -86,6 +85,7 @@
 
 ## 图层
 
+- [勃朗峰三维地形与卫星影像](https://l7.antv.vision/zh/examples/terrain-relief-texture/index.md): 高程用 Mapzen 地形瓦片，影像用星图地球卫星瓦片，在当前视角切换二维与三维，观察勃朗峰的冰川、山脊和山谷。在 2D 视图点击地图可查询高程。
 - [杭州西湖浏览图](https://l7.antv.vision/zh/examples/scene-west-lake-watercolor/index.md): 将西湖手绘水彩叠加在高德街道底图上，悬停查看按高德坐标标注的西湖十景与保俶塔。插画为近似配准，湖岸与道路不完全重合。
 - [全球河网](https://l7.antv.vision/zh/examples/scene-world-river-glow/index.md): 用 Natural Earth 河流中心线绘制全球河网，放大可查看各地河流的走向。
 - [全球城市人口气泡图](https://l7.antv.vision/zh/examples/scene-world-population-bubbles/index.md): 用气泡大小和颜色对比 GeoNames 样本中的城市人口。放大可显示更多城市和人口标注，点击气泡可查看完整人口数。
@@ -98,32 +98,27 @@
 - [跨太平洋大圆弧](https://l7.antv.vision/zh/examples/arc-pacific/index.md): 连接东京羽田和环太平洋机场，比较球面最短路径。
 - [跨大西洋机场连线](https://l7.antv.vision/zh/examples/arc-atlantic/index.md): 在墨卡托视图中查看伦敦希思罗出发的大圆弧。
 - [美国州人口密度](https://l7.antv.vision/zh/examples/polygon-us-density/index.md): 使用自定义阈值区分美国各州的人口密度。
-- [州界内的地震](https://l7.antv.vision/zh/examples/mask-california/index.md): 用加州多边形裁剪散点，只绘制州界内的地震。
-- [排除湖面上的点](https://l7.antv.vision/zh/examples/mask-exclude-lakes/index.md): 用湖泊面作为反向遮罩，从港口散点中排除湖面上的点。
-- [地震分布聚光灯](https://l7.antv.vision/zh/examples/mask-spotlight/index.md): 在加州以外覆盖半透明暗色，突出州内的点。
+- [按加州州界裁剪卫星影像](https://l7.antv.vision/zh/examples/mask-california/index.md): 用加州州界作为掩膜，只显示州内的卫星影像。关闭裁剪可查看完整影像。
 - [机场剪影图标](https://l7.antv.vision/zh/examples/icon-airport-symbols/index.md): 在欧洲主要机场位置放置飞机图标。
 - [机场图标图集](https://l7.antv.vision/zh/examples/icon-airport-atlas/index.md): 根据机场等级从同一张图集选择标记。
 - [机场图标与代码](https://l7.antv.vision/zh/examples/icon-text-airports/index.md): 图标和机场代码成组避让，优先保留主要机场。单击图标或文字查看机场名称。
 - [欧洲首都标注](https://l7.antv.vision/zh/examples/text-capital-labels/index.md): 筛选首都并读取名称字段，用文字图层标注。
 - [按人口调整字号](https://l7.antv.vision/zh/examples/text-population-labels/index.md): 让人口较多城市以更大的字显示。
+- [沿河流标注名称](https://l7.antv.vision/zh/examples/text-river-labels/index.md): 在密西西比河及其支流上沿河道排布名称。缩放地图可观察短河段和重叠标签自动隐藏。
 - [机场三字代码](https://l7.antv.vision/zh/examples/text-airport-codes/index.md): 在主要机场位置标出 IATA 三字代码。
-- [阿拉斯加地震频率](https://l7.antv.vision/zh/examples/heatmap-quake-frequency/index.md): 以简单计数绘制阿拉斯加地震热力图。
-- [震级加权的密度](https://l7.antv.vision/zh/examples/heatmap-quake-weight/index.md): 加权计算地震热力图，突出强震集中区。
+- [阿拉斯加地震热力对比](https://l7.antv.vision/zh/examples/heatmap-quake-frequency/index.md): 用同一色带比较事件计数与震级加权。计数时每次地震权重为 1，加权时为震级除以 3。
 - [全球地震热力图](https://l7.antv.vision/zh/examples/heatmap-basic/index.md): 以震级为权重的平滑渐变热力图，铺在球面上观察地震活跃带。
-- [网格 3D 热力图](https://l7.antv.vision/zh/examples/heatmap-grid-3d/index.md): 把纽约出租车轨迹聚合到方格中，颜色和柱高都随数量变化。点击柱体查看该网格的轨迹数。
-- [蜂窝 3D 热力图](https://l7.antv.vision/zh/examples/heatmap-hexagon/index.md): 全球地震按六边形聚合，颜色与高度同时表达各格的事件数量。
-- [沿海港口方格](https://l7.antv.vision/zh/examples/grid-ports/index.md): 在等大小网格内用色阶展示港口计数。
-- [方格汇总城市人口](https://l7.antv.vision/zh/examples/grid-city-population/index.md): 将城市人口作为权重，显示各方格的权重总和。
-- [地震六边形聚合](https://l7.antv.vision/zh/examples/hexbin-earthquakes/index.md): 以六边形网格统计阿拉斯加地震的数量。
-- [机场六边形密度](https://l7.antv.vision/zh/examples/hexbin-airports/index.md): 对东亚机场进行六边形聚合，识别机场集中区。
+- [纽约出租车轨迹计数柱](https://l7.antv.vision/zh/examples/heatmap-grid-3d/index.md): 把纽约出租车轨迹聚合到方格中，颜色和柱高都随数量变化。点击柱体查看该网格的轨迹数。
+- [沿海港口方格](https://l7.antv.vision/zh/examples/grid-ports/index.md): 用色阶展示每格的港口数。点击方格查看具体数量。
+- [方格汇总城市人口](https://l7.antv.vision/zh/examples/grid-city-population/index.md): 按方格汇总城市人口。点击方格查看该格的城市人口合计。
+- [地震六边形聚合](https://l7.antv.vision/zh/examples/hexbin-earthquakes/index.md): 切换阿拉斯加和西太平洋两个区域，以不同大小的六边形网格汇总事件，使用同一色阶读出每格数量。
 - [机场点聚合](https://l7.antv.vision/zh/examples/cluster-airports/index.md): 缩放地图，观察邻近机场合并和拆分。
 - [旧金山 S2 格网挤出](https://l7.antv.vision/zh/examples/s2-san-francisco/index.md): 使用 deck.gl 的旧金山 S2 样本，以颜色和高度显示示例指标。数值仅供演示，不代表实际统计。
 - [球面 S2 地震格网](https://l7.antv.vision/zh/examples/s2-earthquakes/index.md): 在地球上查看预聚合到 S2 第 5 级格网的 USGS 地震记录。颜色表示格内地震次数，拾取可查看最大震级。
 - [可点击的地震聚合](https://l7.antv.vision/zh/examples/cluster-quake-count/index.md): 点击聚合点查看该簇的地震数量。
 - [纽约建筑高度柱图](https://l7.antv.vision/zh/examples/column-building-heights/index.md): 在楼宇中心绘制高度柱，比较曼哈顿天际线。
 - [阿拉斯加地震深度柱](https://l7.antv.vision/zh/examples/column-earthquake-depth/index.md): 柱高表示震源深度，颜色表示震级。
-- [曼哈顿建筑挤出](https://l7.antv.vision/zh/examples/polygon-extruded-buildings/index.md): 按真实楼高将建筑轮廓挤出。
-- [建筑平面与立体切换](https://l7.antv.vision/zh/examples/polygon-extrusion-toggle/index.md): 使用同一套建筑轮廓，在平面填色和高度挤出间切换。
+- [曼哈顿建筑平面与挤出](https://l7.antv.vision/zh/examples/polygon-extrusion-toggle/index.md): 切换平面轮廓与按楼高挤出的建筑，两个视图用同一色阶表示真实楼高。
 - [地形高程倍率](https://l7.antv.vision/zh/examples/terrain-elevation-scale/index.md): 在自然高程和夸张高程间切换，观察山脊形态。
 - [机场上的飞机模型](https://l7.antv.vision/zh/examples/model-airport-aircraft/index.md): 按米制比例把波音 747 模型锚定到上海浦东国际机场。
 - [调整三维模型方位](https://l7.antv.vision/zh/examples/model-rotation/index.md): 用地图按钮更改模型方位，查看同一模型的不同角度。
@@ -134,10 +129,9 @@
 - [矢量瓦片水系样式](https://l7.antv.vision/zh/examples/mvt-hydrography-style/index.md): 分别为矢量瓦片中的河流和湖泊设置线宽与填充。
 - [拾取矢量瓦片城市](https://l7.antv.vision/zh/examples/mvt-city-picking/index.md): 悬停城市点查看名称，点击选中，再点一次取消选择。
 - [COG 山体阴影叠加](https://l7.antv.vision/zh/examples/cog-overlay/index.md): 在独立地图上半透明叠加阿尔卑斯山的 COG 阴影影像。
-- [纽约出租车回放](https://l7.antv.vision/zh/examples/trips-taxi-replay/index.md): 在 MapLibre 夜间底图上播放 10,000 条出租车轨迹，包含 996 条原始轨迹及同路线的错时回放。暖色和冷色尾迹区分运营方。
-- [轨迹时间节点](https://l7.antv.vision/zh/examples/trips-scrubber/index.md): 用地图按钮切换时间，在同一段数据上比较不同轨迹片段。
-- [大西洋风场](https://l7.antv.vision/zh/examples/wind-atlantic/index.md): 实时风速驱动海面粒子，覆盖整个大西洋盆地。
-- [太平洋风速色阶](https://l7.antv.vision/zh/examples/wind-pacific/index.md): 实时风速改变粒子颜色和宽度，覆盖整个太平洋盆地。
+- [纽约出租车回放](https://l7.antv.vision/zh/examples/trips-taxi-replay/index.md): 在高德深色底图上播放 10,000 条出租车轨迹，包含 996 条原始轨迹及同路线的错时回放。暖色和冷色尾迹区分运营方。
+- [出租车轨迹时间节点与播放](https://l7.antv.vision/zh/examples/trips-scrubber/index.md): 切换到第 9 或第 20 分钟冻结轨迹，也可以循环播放同一组 GeoArrow 轨迹。
+- [东太平洋风速色阶](https://l7.antv.vision/zh/examples/wind-pacific/index.md): 用东太平洋风场快照驱动粒子，按地面以上 10 米风速调整颜色和宽度。
 - [连续色表示震源深度](https://l7.antv.vision/zh/examples/style-linear-depth/index.md): 在浅源与深源地震之间连续映射颜色。
 - [按人口比例绘制气泡](https://l7.antv.vision/zh/examples/style-sqrt-population/index.md): 对人口取平方根映射半径，使气泡面积反映人口。
 - [城市人口对数比例尺](https://l7.antv.vision/zh/examples/style-log-population/index.md): 压缩人口跨度，让小城市与超大城市同时可读。
@@ -148,12 +142,11 @@
 - [点击查询机场](https://l7.antv.vision/zh/examples/pick-airport-click/index.md): 点击任一主要机场，查看名称和 IATA 代码。
 - [手动拾取湖泊](https://l7.antv.vision/zh/examples/pick-manual/index.md): 浏览全球 3,000 个湖泊，双击水面，通过 map.pick 查询湖泊名称。
 - [按震级替换图层数据](https://l7.antv.vision/zh/examples/layer-data-filter/index.md): 用 setData 切换全部震源和 3 级以上地震。
-- [切换地理图层显隐](https://l7.antv.vision/zh/examples/layer-visibility/index.md): 分别开关河流和湖泊图层，保持其他图层可见。
+- [切换五大湖水系图层显隐](https://l7.antv.vision/zh/examples/layer-visibility/index.md): 分别开关五大湖及周边河流，对比湖面与河网。
 - [五大湖图层排序与缩放显隐](https://l7.antv.vision/zh/examples/layer-order-zoom/index.md): 用 Swap 交换湖面和州界图层的叠放顺序。切换到 4 或 5 级，观察湖面从 5 级起显示。
 - [添加与移除机场图层](https://l7.antv.vision/zh/examples/layer-lifecycle/index.md): 通过 getLayer 查询图层，在同一按钮中切换添加与移除。
 - [实时更新图层颜色](https://l7.antv.vision/zh/examples/layer-update-color/index.md): 保留港口数据，用 updateLayer 更换颜色与半径。
-- [GeoArrow 散点图](https://l7.antv.vision/zh/examples/layer-class-point/index.md): 将 GeoArrow 表传入点图层配置，按城市属性设置点大小。
-- [暂停与恢复轨迹回放](https://l7.antv.vision/zh/examples/layer-class-trips/index.md): 用 updateLayer 在固定时刻与循环播放之间切换。
+- [GeoArrow 城市人口图](https://l7.antv.vision/zh/examples/layer-class-point/index.md): 从 GeoArrow 表绘制欧洲及周边的首都与百万人口城市，用点大小表示人口，悬停查看城市信息。
 - [大圆航线](https://l7.antv.vision/zh/examples/arcs/index.md): 以不同颜色绘制上海与各地城市之间的测地线。
 - [城市人口热力图](https://l7.antv.vision/zh/examples/density/index.md): 以人口为权重，展示 Natural Earth 城市的分布。
 

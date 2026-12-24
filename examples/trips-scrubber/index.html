@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <link rel="alternate" type="text/markdown" href="https://l7.antv.vision/examples/trips-scrubber/index.md">
-  <title>Scrub taxi timestamps · L7 Examples</title>
-  <meta name="description" content="Change playback time with map buttons to inspect different segments from the same data.">
+  <title>Scrub and replay taxi tracks · L7 Examples</title>
+  <meta name="description" content="Freeze the tracks at 9 or 20 minutes, or loop through the same GeoArrow trajectories.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/examples/trips-scrubber/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/trips-scrubber/">
@@ -17,22 +17,22 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:title" content="Scrub taxi timestamps · L7 Examples">
-  <meta property="og:description" content="Change playback time with map buttons to inspect different segments from the same data.">
+  <meta property="og:title" content="Scrub and replay taxi tracks · L7 Examples">
+  <meta property="og:description" content="Freeze the tracks at 9 or 20 minutes, or loop through the same GeoArrow trajectories.">
   <meta property="og:url" content="https://l7.antv.vision/examples/trips-scrubber/">
   <meta property="og:image" content="https://l7.antv.vision/examples/trips-scrubber.webp">
-  <meta property="og:image:alt" content="Scrub taxi timestamps">
+  <meta property="og:image:alt" content="Scrub and replay taxi tracks">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Scrub taxi timestamps · L7 Examples">
-  <meta name="twitter:description" content="Change playback time with map buttons to inspect different segments from the same data.">
+  <meta name="twitter:title" content="Scrub and replay taxi tracks · L7 Examples">
+  <meta name="twitter:description" content="Freeze the tracks at 9 or 20 minutes, or loop through the same GeoArrow trajectories.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/trips-scrubber.webp">
-  <meta name="twitter:image:alt" content="Scrub taxi timestamps">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Scrub taxi timestamps","item":"https://l7.antv.vision/examples/trips-scrubber/"}]}</script>
+  <meta name="twitter:image:alt" content="Scrub and replay taxi tracks">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Scrub and replay taxi tracks","item":"https://l7.antv.vision/examples/trips-scrubber/"}]}</script>
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
-  <script type="module" crossorigin src="/assets/shell-Bw_qvg4K.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-je1fC8hS.js"></script>
+  <script type="module" crossorigin src="/assets/shell-B83lNqBa.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-CeFH3ia-.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -94,14 +94,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/examples/scene-germany-fuel-prices/">Germany fuel price replay</a></li><li><a href="/examples/scene-typhoon-yagi-replay/">Typhoon Yagi track replay</a></li><li><a href="/examples/scene-nyc-taxi-glow/">New York taxi trails</a></li><li><a href="/examples/scene-china-migration-glow/">City migration arcs</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>3D scenes</h2>
-          <ul>
-            <li><a href="/examples/terrain-relief-texture/">Mont Blanc in 3D with Geovis satellite imagery</a></li><li><a href="/examples/hangzhou-terrain-route/">West Lake Hiking Route · 3D Roadbook</a></li><li><a href="/examples/model-animated-ant/">Load a 3D model</a></li><li><a href="/examples/scene-nyc-taxi-buildings/">NYC taxi trails and 3D buildings</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
           <h2>Globe</h2>
           <ul>
             <li><a href="/examples/globe-to-city/">Fly from the globe to the Forbidden City</a></li><li><a href="/examples/scene-moon/">The Moon</a></li><li><a href="/examples/scene-night-lights-flights/">Nighttime Earth and 3D flight routes</a></li><li><a href="/examples/scene-neon-globe/">Neon city globe</a></li><li><a href="/examples/scene-night-lights-population/">Satellite imagery and city populations</a></li><li><a href="/examples/population-bars-3d/">Nighttime Earth and population cylinders</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>3D scenes</h2>
+          <ul>
+            <li><a href="/examples/hangzhou-terrain-route/">West Lake Hiking Route · 3D Roadbook</a></li><li><a href="/examples/model-animated-ant/">Load a 3D model</a></li><li><a href="/examples/scene-nyc-taxi-buildings/">NYC taxi trails and 3D buildings</a></li>
           </ul>
         </div>
       </div>
@@ -194,6 +194,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <summary>Layers</summary>
       <div class="example-sidebar-children">
         <div class="example-sidebar-topic">
+          <h2>Terrain</h2>
+          <ul>
+            <li><a href="/examples/terrain-relief-texture/">Mont Blanc in 3D with Geovis satellite imagery</a></li><li><a href="/examples/terrain-elevation-scale/">Terrain elevation scale</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
           <h2>Imagery and tiles</h2>
           <ul>
             <li><a href="/examples/scene-west-lake-watercolor/">An illustrated guide to Hangzhou’s West Lake</a></li><li><a href="/examples/bitmap-opacity/">Adjust image opacity</a></li><li><a href="/examples/raster-tile-overzoom/">Raster tile overzoom</a></li><li><a href="/examples/raster-tile-wmts/">WMTS raster tiles</a></li><li><a href="/examples/mvt-hydrography-style/">Style vector-tile hydrography</a></li><li><a href="/examples/mvt-city-picking/">Pick cities in vector tiles</a></li><li><a href="/examples/cog-overlay/">COG shaded relief overlay</a></li>
@@ -201,27 +206,37 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>Lines and arcs</h2>
           <ul>
-            <li><a href="/examples/scene-world-river-glow/">Global river networks</a></li><li><a href="/examples/line-river-rank/">North American river hierarchy</a></li><li><a href="/examples/line-beijing-subway-dash/">Dashed Beijing subway lines</a></li><li><a href="/examples/arc-pacific/">Pacific great circles</a></li><li><a href="/examples/arc-atlantic/">North Atlantic airport links</a></li>
+            <li><a href="/examples/scene-world-river-glow/">Global river networks</a></li><li><a href="/examples/line-river-rank/">North American river hierarchy</a></li><li><a href="/examples/line-beijing-subway-dash/">Dashed Beijing subway lines</a></li><li><a href="/examples/arc-pacific/">Pacific great circles</a></li><li><a href="/examples/arc-atlantic/">North Atlantic airport links</a></li><li><a href="/examples/arcs/">Great-circle routes</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Points</h2>
           <ul>
-            <li><a href="/examples/scene-world-population-bubbles/">World city population bubbles</a></li><li><a href="/examples/point-major-airports/">European airports</a></li><li><a href="/examples/point-coastal-ports/">European ports</a></li><li><a href="/examples/point-quake-magnitude/">Earthquake magnitude</a></li><li><a href="/examples/layer-class-point/">GeoArrow scatterplot</a></li>
+            <li><a href="/examples/scene-world-population-bubbles/">World city population bubbles</a></li><li><a href="/examples/point-major-airports/">European airports</a></li><li><a href="/examples/point-coastal-ports/">European ports</a></li><li><a href="/examples/point-quake-magnitude/">Earthquake magnitude</a></li><li><a href="/examples/layer-class-point/">City populations with GeoArrow</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Polygons and masks</h2>
           <ul>
-            <li><a href="/examples/polygon-lakes/">North American Great Lakes</a></li><li><a href="/examples/polygon-us-density/">US population density</a></li><li><a href="/examples/mask-california/">Earthquakes within California</a></li><li><a href="/examples/mask-exclude-lakes/">Exclude points over lakes</a></li><li><a href="/examples/mask-spotlight/">Earthquake spotlight</a></li>
+            <li><a href="/examples/polygon-lakes/">North American Great Lakes</a></li><li><a href="/examples/polygon-us-density/">US population density</a></li><li><a href="/examples/mask-california/">Clip satellite imagery to California</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Icons and text</h2>
           <ul>
-            <li><a href="/examples/icon-airport-symbols/">Airport symbols</a></li><li><a href="/examples/icon-airport-atlas/">Airport sprite atlas</a></li><li><a href="/examples/icon-text-airports/">Airport icons and codes</a></li><li><a href="/examples/text-capital-labels/">European capital labels</a></li><li><a href="/examples/text-population-labels/">Population-sized labels</a></li><li><a href="/examples/text-airport-codes/">Airport codes</a></li>
+            <li><a href="/examples/icon-airport-symbols/">Airport symbols</a></li><li><a href="/examples/icon-airport-atlas/">Airport sprite atlas</a></li><li><a href="/examples/icon-text-airports/">Airport icons and codes</a></li><li><a href="/examples/text-capital-labels/">European capital labels</a></li><li><a href="/examples/text-population-labels/">Population-sized labels</a></li><li><a href="/examples/text-river-labels/">Label rivers along their paths</a></li><li><a href="/examples/text-airport-codes/">Airport codes</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Heatmaps</h2>
           <ul>
-            <li><a href="/examples/heatmap-quake-frequency/">Alaska earthquake density</a></li><li><a href="/examples/heatmap-quake-weight/">Magnitude-weighted earthquakes</a></li><li><a href="/examples/heatmap-basic/">Global earthquake heatmap</a></li><li><a href="/examples/heatmap-grid-3d/">Grid 3D heatmap</a></li><li><a href="/examples/heatmap-hexagon/">Hexagon 3D heatmap</a></li><li><a href="/examples/grid-ports/">Coastal port grid</a></li><li><a href="/examples/grid-city-population/">City population by grid cell</a></li><li><a href="/examples/hexbin-earthquakes/">Earthquake hexagons</a></li><li><a href="/examples/hexbin-airports/">Airport hexagon density</a></li><li><a href="/examples/cluster-airports/">Airport clusters</a></li><li><a href="/examples/cluster-quake-count/">Clickable earthquake clusters</a></li>
+            <li><a href="/examples/heatmap-quake-frequency/">Compare Alaska earthquake heatmaps</a></li><li><a href="/examples/heatmap-basic/">Global earthquake heatmap</a></li><li><a href="/examples/density/">City population heatmap</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>3D scenes</h2>
+          <ul>
+            <li><a href="/examples/heatmap-grid-3d/">NYC taxi trip-count columns</a></li><li><a href="/examples/column-building-heights/">NYC building height columns</a></li><li><a href="/examples/column-earthquake-depth/">Alaska earthquake depth columns</a></li><li><a href="/examples/polygon-extrusion-toggle/">Manhattan footprints and extrusions</a></li><li><a href="/examples/model-airport-aircraft/">Aircraft model at an airport</a></li><li><a href="/examples/model-rotation/">Rotate a 3D model</a></li><li><a href="/examples/point-cloud-lod/">Point cloud level of detail</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Spatial aggregation</h2>
+          <ul>
+            <li><a href="/examples/grid-ports/">Coastal port grid</a></li><li><a href="/examples/grid-city-population/">City population by grid cell</a></li><li><a href="/examples/hexbin-earthquakes/">Earthquakes by hexagon</a></li><li><a href="/examples/cluster-airports/">Airport clusters</a></li><li><a href="/examples/cluster-quake-count/">Clickable earthquake clusters</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>S2 cells</h2>
@@ -229,14 +244,9 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/examples/s2-san-francisco/">Extruded S2 cells in San Francisco</a></li><li><a href="/examples/s2-earthquakes/">Earthquakes by S2 cell on the globe</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>3D scenes</h2>
-          <ul>
-            <li><a href="/examples/column-building-heights/">NYC building height columns</a></li><li><a href="/examples/column-earthquake-depth/">Alaska earthquake depth columns</a></li><li><a href="/examples/polygon-extruded-buildings/">Extruded Manhattan buildings</a></li><li><a href="/examples/polygon-extrusion-toggle/">Flat and extruded footprints</a></li><li><a href="/examples/terrain-elevation-scale/">Terrain elevation scale</a></li><li><a href="/examples/model-airport-aircraft/">Aircraft model at an airport</a></li><li><a href="/examples/model-rotation/">Rotate a 3D model</a></li><li><a href="/examples/point-cloud-lod/">Point cloud level of detail</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
           <h2>Animation</h2>
           <ul>
-            <li><a href="/examples/trips-taxi-replay/">NYC taxi playback</a></li><li><a href="/examples/trips-scrubber/" aria-current="page">Scrub taxi timestamps</a></li><li><a href="/examples/wind-atlantic/">Atlantic wind</a></li><li><a href="/examples/wind-pacific/">Pacific wind speeds</a></li><li><a href="/examples/layer-class-trips/">Pause and resume trip playback</a></li>
+            <li><a href="/examples/trips-taxi-replay/">NYC taxi playback</a></li><li><a href="/examples/trips-scrubber/" aria-current="page">Scrub and replay taxi tracks</a></li><li><a href="/examples/wind-pacific/">Eastern Pacific wind speeds</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Data-driven styling</h2>
@@ -246,17 +256,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>Picking and updates</h2>
           <ul>
-            <li><a href="/examples/pick-airport-click/">Click an airport</a></li><li><a href="/examples/pick-manual/">Pick a lake manually</a></li><li><a href="/examples/layer-data-filter/">Filter a layer by magnitude</a></li><li><a href="/examples/layer-visibility/">Toggle geographic overlays</a></li><li><a href="/examples/layer-lifecycle/">Add and remove an airport layer</a></li><li><a href="/examples/layer-update-color/">Update layer colors</a></li>
+            <li><a href="/examples/pick-airport-click/">Click an airport</a></li><li><a href="/examples/pick-manual/">Pick a lake manually</a></li><li><a href="/examples/layer-data-filter/">Filter a layer by magnitude</a></li><li><a href="/examples/layer-visibility/">Toggle Great Lakes overlays</a></li><li><a href="/examples/layer-lifecycle/">Add and remove an airport layer</a></li><li><a href="/examples/layer-update-color/">Update layer colors</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Layer management</h2>
           <ul>
             <li><a href="/examples/layer-order-zoom/">Great Lakes layer order and zoom visibility</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
-          
-          <ul>
-            <li><a href="/examples/arcs/">Great-circle routes</a></li><li><a href="/examples/density/">City population heatmap</a></li>
           </ul>
         </div>
       </div>
@@ -304,10 +309,16 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <div>
             <div class="example-title">
               <span class="example-category">Layers</span>
-              <h1>Scrub taxi timestamps</h1>
+              <h1>Scrub and replay taxi tracks</h1>
             </div>
-            <p class="example-description">Change playback time with map buttons to inspect different segments from the same data.</p>
-            
+            <p class="example-description">Freeze the tracks at 9 or 20 minutes, or loop through the same GeoArrow trajectories.</p>
+            <details class="example-data">
+    <summary>Data sources and downloads</summary>
+    <ul><li><a href="https://github.com/visgl/deck.gl-data/tree/master/examples/trips">deck.gl sample trips</a></li><li><a href="https://www.arcgis.com/home/item.html?id=b453651e5be94d7f954cbf1642bdf6ef">NYC borough boundaries</a></li></ul>
+    
+    <p>Save local files whose paths start with / at the shown paths in your project’s public directory.</p>
+    <ul><li><a href="https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr" download><code>Sampled NYC routes</code></a></li><li><a href="/example-data/nyc-borough-boundaries.geojson" download><code>/example-data/nyc-borough-boundaries.geojson</code></a></li></ul>
+  </details>
           </div>
           <div class="example-heading-actions">
             <button class="example-action example-primary" type="button" data-example-code aria-expanded="false" aria-controls="example-editor" hidden>
@@ -318,7 +329,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="Scrub taxi timestamps" data-example-frame style="background-color: #1c1b2a" data-requires-amap tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="Scrub and replay taxi tracks" data-example-frame style="background-color: #1c1b2a" data-attribution="NYC Department of City Planning · deck.gl sample trips" tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">Loading the map…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -331,30 +342,28 @@ gtag('config', 'G-VNKSY21YXT');</script>
               </div>
             </div>
             <div class="example-editor-code" id="example-source">
-              <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
+              <pre><code data-example-source>import { Map, tableFromGeoJSON } from &#39;@antv/l7&#39;;
 
 // Adapted from deck.gl TripsLayer: https://deck.gl/docs/api-reference/geo-layers/trips-layer
 
 const map = new Map({
   container: &#39;map&#39;,
-  map: (container) =&gt;
-    new window.AMap.Map(container, {
-      center: [-73.98, 40.73],
-      zoom: 12.4,
-      viewMode: &#39;2D&#39;,
-      zooms: [6, 20],
-      showOversea: true,
-      mapStyle: &#39;amap://styles/dark&#39;,
-    }),
+  map: { type: &#39;none&#39;, center: [-73.98, 40.73], zoom: 12.4, backgroundColor: &#39;#0c1e32&#39; },
+});
+
+await map.addLayer({
+  id: &#39;boroughs&#39;, type: &#39;polygon&#39;, data: &#39;/example-data/nyc-borough-boundaries.geojson&#39;,
+  fill: &#39;#20354a&#39;, stroke: &#39;#456178&#39;, strokeWidth: 1,
 });
 
 // Sampled NYC taxi routes from deck.gl with rebased timestamps.
-const data = &#39;https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr&#39;;
+const routes = await fetch(&#39;https://mdn.alipayobjects.com/afts/file/3Q6PQoaMyZcAAAAAXmAAAAgAetugAQFr&#39;)
+  .then((response) =&gt; response.json());
 await map.addLayer({
   id: &#39;streets&#39;,
   type: &#39;line&#39;,
-  data,
-  stroke: &#39;#314561&#39;,
+  data: routes,
+  stroke: &#39;#3e6177&#39;,
   strokeWidth: 1,
   opacity: 0.7,
 });
@@ -362,8 +371,9 @@ await map.addLayer({
 await map.addLayer({
   id: &#39;trips&#39;,
   type: &#39;trips&#39;,
-  data,
+  data: tableFromGeoJSON(routes),
   currentTime: 540,
+  speed: 18,
   strokeWidth: 4,
   stroke: &#39;#ffd178&#39;,
   trailDuration: 140,
@@ -378,15 +388,21 @@ await map.addComponent({
   buttons: [
     {
       id: &#39;early&#39;,
-      label: &#39;9 minutes&#39;,
-      icon: &#39;09 min&#39;,
+      label: &#39;Pause at 9 minutes&#39;,
+      icon: &#39;9 min&#39;,
       onClick: ({ map }) =&gt; map.updateLayer(&#39;trips&#39;, { currentTime: 540 }),
     },
     {
       id: &#39;later&#39;,
-      label: &#39;20 minutes&#39;,
+      label: &#39;Pause at 20 minutes&#39;,
       icon: &#39;20 min&#39;,
       onClick: ({ map }) =&gt; map.updateLayer(&#39;trips&#39;, { currentTime: 1200 }),
+    },
+    {
+      id: &#39;play&#39;,
+      label: &#39;Play loop&#39;,
+      icon: &#39;Play&#39;,
+      onClick: ({ map }) =&gt; map.updateLayer(&#39;trips&#39;, { currentTime: undefined }),
     },
   ],
 });

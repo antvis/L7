@@ -43,5 +43,7 @@ await map.addLayer({
   elevation: { field: 'height' },
   radius: 12,
   fill: { field: 'height', scale: { type: 'linear', range: ['#2d769e', '#a4f5dc'] } },
+  stroke: '#c0ede5ad',
+  strokeWidth: 1,
 });
 ```

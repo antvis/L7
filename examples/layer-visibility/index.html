@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <link rel="alternate" type="text/markdown" href="https://l7.antv.vision/examples/layer-visibility/index.md">
-  <title>Toggle geographic overlays · L7 Examples</title>
-  <meta name="description" content="Toggle the river and lake layers independently.">
+  <title>Toggle Great Lakes overlays · L7 Examples</title>
+  <meta name="description" content="Toggle lakes and rivers independently to compare the Great Lakes with the surrounding river network.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/examples/layer-visibility/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/layer-visibility/">
@@ -17,22 +17,22 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
-  <meta property="og:title" content="Toggle geographic overlays · L7 Examples">
-  <meta property="og:description" content="Toggle the river and lake layers independently.">
+  <meta property="og:title" content="Toggle Great Lakes overlays · L7 Examples">
+  <meta property="og:description" content="Toggle lakes and rivers independently to compare the Great Lakes with the surrounding river network.">
   <meta property="og:url" content="https://l7.antv.vision/examples/layer-visibility/">
   <meta property="og:image" content="https://l7.antv.vision/examples/layer-visibility.webp">
-  <meta property="og:image:alt" content="Toggle geographic overlays">
+  <meta property="og:image:alt" content="Toggle Great Lakes overlays">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Toggle geographic overlays · L7 Examples">
-  <meta name="twitter:description" content="Toggle the river and lake layers independently.">
+  <meta name="twitter:title" content="Toggle Great Lakes overlays · L7 Examples">
+  <meta name="twitter:description" content="Toggle lakes and rivers independently to compare the Great Lakes with the surrounding river network.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/layer-visibility.webp">
-  <meta name="twitter:image:alt" content="Toggle geographic overlays">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Toggle geographic overlays","item":"https://l7.antv.vision/examples/layer-visibility/"}]}</script>
+  <meta name="twitter:image:alt" content="Toggle Great Lakes overlays">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Toggle Great Lakes overlays","item":"https://l7.antv.vision/examples/layer-visibility/"}]}</script>
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
-  <script type="module" crossorigin src="/assets/shell-Bw_qvg4K.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-je1fC8hS.js"></script>
+  <script type="module" crossorigin src="/assets/shell-B83lNqBa.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-CeFH3ia-.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -94,14 +94,14 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/examples/scene-germany-fuel-prices/">Germany fuel price replay</a></li><li><a href="/examples/scene-typhoon-yagi-replay/">Typhoon Yagi track replay</a></li><li><a href="/examples/scene-nyc-taxi-glow/">New York taxi trails</a></li><li><a href="/examples/scene-china-migration-glow/">City migration arcs</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>3D scenes</h2>
-          <ul>
-            <li><a href="/examples/terrain-relief-texture/">Mont Blanc in 3D with Geovis satellite imagery</a></li><li><a href="/examples/hangzhou-terrain-route/">West Lake Hiking Route · 3D Roadbook</a></li><li><a href="/examples/model-animated-ant/">Load a 3D model</a></li><li><a href="/examples/scene-nyc-taxi-buildings/">NYC taxi trails and 3D buildings</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
           <h2>Globe</h2>
           <ul>
             <li><a href="/examples/globe-to-city/">Fly from the globe to the Forbidden City</a></li><li><a href="/examples/scene-moon/">The Moon</a></li><li><a href="/examples/scene-night-lights-flights/">Nighttime Earth and 3D flight routes</a></li><li><a href="/examples/scene-neon-globe/">Neon city globe</a></li><li><a href="/examples/scene-night-lights-population/">Satellite imagery and city populations</a></li><li><a href="/examples/population-bars-3d/">Nighttime Earth and population cylinders</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>3D scenes</h2>
+          <ul>
+            <li><a href="/examples/hangzhou-terrain-route/">West Lake Hiking Route · 3D Roadbook</a></li><li><a href="/examples/model-animated-ant/">Load a 3D model</a></li><li><a href="/examples/scene-nyc-taxi-buildings/">NYC taxi trails and 3D buildings</a></li>
           </ul>
         </div>
       </div>
@@ -194,6 +194,11 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <summary>Layers</summary>
       <div class="example-sidebar-children">
         <div class="example-sidebar-topic">
+          <h2>Terrain</h2>
+          <ul>
+            <li><a href="/examples/terrain-relief-texture/">Mont Blanc in 3D with Geovis satellite imagery</a></li><li><a href="/examples/terrain-elevation-scale/">Terrain elevation scale</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
           <h2>Imagery and tiles</h2>
           <ul>
             <li><a href="/examples/scene-west-lake-watercolor/">An illustrated guide to Hangzhou’s West Lake</a></li><li><a href="/examples/bitmap-opacity/">Adjust image opacity</a></li><li><a href="/examples/raster-tile-overzoom/">Raster tile overzoom</a></li><li><a href="/examples/raster-tile-wmts/">WMTS raster tiles</a></li><li><a href="/examples/mvt-hydrography-style/">Style vector-tile hydrography</a></li><li><a href="/examples/mvt-city-picking/">Pick cities in vector tiles</a></li><li><a href="/examples/cog-overlay/">COG shaded relief overlay</a></li>
@@ -201,27 +206,37 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>Lines and arcs</h2>
           <ul>
-            <li><a href="/examples/scene-world-river-glow/">Global river networks</a></li><li><a href="/examples/line-river-rank/">North American river hierarchy</a></li><li><a href="/examples/line-beijing-subway-dash/">Dashed Beijing subway lines</a></li><li><a href="/examples/arc-pacific/">Pacific great circles</a></li><li><a href="/examples/arc-atlantic/">North Atlantic airport links</a></li>
+            <li><a href="/examples/scene-world-river-glow/">Global river networks</a></li><li><a href="/examples/line-river-rank/">North American river hierarchy</a></li><li><a href="/examples/line-beijing-subway-dash/">Dashed Beijing subway lines</a></li><li><a href="/examples/arc-pacific/">Pacific great circles</a></li><li><a href="/examples/arc-atlantic/">North Atlantic airport links</a></li><li><a href="/examples/arcs/">Great-circle routes</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Points</h2>
           <ul>
-            <li><a href="/examples/scene-world-population-bubbles/">World city population bubbles</a></li><li><a href="/examples/point-major-airports/">European airports</a></li><li><a href="/examples/point-coastal-ports/">European ports</a></li><li><a href="/examples/point-quake-magnitude/">Earthquake magnitude</a></li><li><a href="/examples/layer-class-point/">GeoArrow scatterplot</a></li>
+            <li><a href="/examples/scene-world-population-bubbles/">World city population bubbles</a></li><li><a href="/examples/point-major-airports/">European airports</a></li><li><a href="/examples/point-coastal-ports/">European ports</a></li><li><a href="/examples/point-quake-magnitude/">Earthquake magnitude</a></li><li><a href="/examples/layer-class-point/">City populations with GeoArrow</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Polygons and masks</h2>
           <ul>
-            <li><a href="/examples/polygon-lakes/">North American Great Lakes</a></li><li><a href="/examples/polygon-us-density/">US population density</a></li><li><a href="/examples/mask-california/">Earthquakes within California</a></li><li><a href="/examples/mask-exclude-lakes/">Exclude points over lakes</a></li><li><a href="/examples/mask-spotlight/">Earthquake spotlight</a></li>
+            <li><a href="/examples/polygon-lakes/">North American Great Lakes</a></li><li><a href="/examples/polygon-us-density/">US population density</a></li><li><a href="/examples/mask-california/">Clip satellite imagery to California</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Icons and text</h2>
           <ul>
-            <li><a href="/examples/icon-airport-symbols/">Airport symbols</a></li><li><a href="/examples/icon-airport-atlas/">Airport sprite atlas</a></li><li><a href="/examples/icon-text-airports/">Airport icons and codes</a></li><li><a href="/examples/text-capital-labels/">European capital labels</a></li><li><a href="/examples/text-population-labels/">Population-sized labels</a></li><li><a href="/examples/text-airport-codes/">Airport codes</a></li>
+            <li><a href="/examples/icon-airport-symbols/">Airport symbols</a></li><li><a href="/examples/icon-airport-atlas/">Airport sprite atlas</a></li><li><a href="/examples/icon-text-airports/">Airport icons and codes</a></li><li><a href="/examples/text-capital-labels/">European capital labels</a></li><li><a href="/examples/text-population-labels/">Population-sized labels</a></li><li><a href="/examples/text-river-labels/">Label rivers along their paths</a></li><li><a href="/examples/text-airport-codes/">Airport codes</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Heatmaps</h2>
           <ul>
-            <li><a href="/examples/heatmap-quake-frequency/">Alaska earthquake density</a></li><li><a href="/examples/heatmap-quake-weight/">Magnitude-weighted earthquakes</a></li><li><a href="/examples/heatmap-basic/">Global earthquake heatmap</a></li><li><a href="/examples/heatmap-grid-3d/">Grid 3D heatmap</a></li><li><a href="/examples/heatmap-hexagon/">Hexagon 3D heatmap</a></li><li><a href="/examples/grid-ports/">Coastal port grid</a></li><li><a href="/examples/grid-city-population/">City population by grid cell</a></li><li><a href="/examples/hexbin-earthquakes/">Earthquake hexagons</a></li><li><a href="/examples/hexbin-airports/">Airport hexagon density</a></li><li><a href="/examples/cluster-airports/">Airport clusters</a></li><li><a href="/examples/cluster-quake-count/">Clickable earthquake clusters</a></li>
+            <li><a href="/examples/heatmap-quake-frequency/">Compare Alaska earthquake heatmaps</a></li><li><a href="/examples/heatmap-basic/">Global earthquake heatmap</a></li><li><a href="/examples/density/">City population heatmap</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>3D scenes</h2>
+          <ul>
+            <li><a href="/examples/heatmap-grid-3d/">NYC taxi trip-count columns</a></li><li><a href="/examples/column-building-heights/">NYC building height columns</a></li><li><a href="/examples/column-earthquake-depth/">Alaska earthquake depth columns</a></li><li><a href="/examples/polygon-extrusion-toggle/">Manhattan footprints and extrusions</a></li><li><a href="/examples/model-airport-aircraft/">Aircraft model at an airport</a></li><li><a href="/examples/model-rotation/">Rotate a 3D model</a></li><li><a href="/examples/point-cloud-lod/">Point cloud level of detail</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Spatial aggregation</h2>
+          <ul>
+            <li><a href="/examples/grid-ports/">Coastal port grid</a></li><li><a href="/examples/grid-city-population/">City population by grid cell</a></li><li><a href="/examples/hexbin-earthquakes/">Earthquakes by hexagon</a></li><li><a href="/examples/cluster-airports/">Airport clusters</a></li><li><a href="/examples/cluster-quake-count/">Clickable earthquake clusters</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>S2 cells</h2>
@@ -229,14 +244,9 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <li><a href="/examples/s2-san-francisco/">Extruded S2 cells in San Francisco</a></li><li><a href="/examples/s2-earthquakes/">Earthquakes by S2 cell on the globe</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
-          <h2>3D scenes</h2>
-          <ul>
-            <li><a href="/examples/column-building-heights/">NYC building height columns</a></li><li><a href="/examples/column-earthquake-depth/">Alaska earthquake depth columns</a></li><li><a href="/examples/polygon-extruded-buildings/">Extruded Manhattan buildings</a></li><li><a href="/examples/polygon-extrusion-toggle/">Flat and extruded footprints</a></li><li><a href="/examples/terrain-elevation-scale/">Terrain elevation scale</a></li><li><a href="/examples/model-airport-aircraft/">Aircraft model at an airport</a></li><li><a href="/examples/model-rotation/">Rotate a 3D model</a></li><li><a href="/examples/point-cloud-lod/">Point cloud level of detail</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
           <h2>Animation</h2>
           <ul>
-            <li><a href="/examples/trips-taxi-replay/">NYC taxi playback</a></li><li><a href="/examples/trips-scrubber/">Scrub taxi timestamps</a></li><li><a href="/examples/wind-atlantic/">Atlantic wind</a></li><li><a href="/examples/wind-pacific/">Pacific wind speeds</a></li><li><a href="/examples/layer-class-trips/">Pause and resume trip playback</a></li>
+            <li><a href="/examples/trips-taxi-replay/">NYC taxi playback</a></li><li><a href="/examples/trips-scrubber/">Scrub and replay taxi tracks</a></li><li><a href="/examples/wind-pacific/">Eastern Pacific wind speeds</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Data-driven styling</h2>
@@ -246,17 +256,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>Picking and updates</h2>
           <ul>
-            <li><a href="/examples/pick-airport-click/">Click an airport</a></li><li><a href="/examples/pick-manual/">Pick a lake manually</a></li><li><a href="/examples/layer-data-filter/">Filter a layer by magnitude</a></li><li><a href="/examples/layer-visibility/" aria-current="page">Toggle geographic overlays</a></li><li><a href="/examples/layer-lifecycle/">Add and remove an airport layer</a></li><li><a href="/examples/layer-update-color/">Update layer colors</a></li>
+            <li><a href="/examples/pick-airport-click/">Click an airport</a></li><li><a href="/examples/pick-manual/">Pick a lake manually</a></li><li><a href="/examples/layer-data-filter/">Filter a layer by magnitude</a></li><li><a href="/examples/layer-visibility/" aria-current="page">Toggle Great Lakes overlays</a></li><li><a href="/examples/layer-lifecycle/">Add and remove an airport layer</a></li><li><a href="/examples/layer-update-color/">Update layer colors</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Layer management</h2>
           <ul>
             <li><a href="/examples/layer-order-zoom/">Great Lakes layer order and zoom visibility</a></li>
-          </ul>
-        </div><div class="example-sidebar-topic">
-          
-          <ul>
-            <li><a href="/examples/arcs/">Great-circle routes</a></li><li><a href="/examples/density/">City population heatmap</a></li>
           </ul>
         </div>
       </div>
@@ -304,10 +309,16 @@ gtag('config', 'G-VNKSY21YXT');</script>
           <div>
             <div class="example-title">
               <span class="example-category">Layers</span>
-              <h1>Toggle geographic overlays</h1>
+              <h1>Toggle Great Lakes overlays</h1>
             </div>
-            <p class="example-description">Toggle the river and lake layers independently.</p>
-            
+            <p class="example-description">Toggle lakes and rivers independently to compare the Great Lakes with the surrounding river network.</p>
+            <details class="example-data">
+    <summary>Data sources and downloads</summary>
+    <ul><li><a href="https://www.naturalearthdata.com/downloads/">Natural Earth</a></li><li><a href="https://leafletjs.com/examples/layers-control/">Leaflet · Layers Control</a></li></ul>
+    
+    <p>Save local files whose paths start with / at the shown paths in your project’s public directory.</p>
+    <ul><li><a href="/example-data/great-lakes-hydrography.geojson" download><code>/example-data/great-lakes-hydrography.geojson</code></a></li><li><a href="/world-land.geojson" download><code>/world-land.geojson</code></a></li></ul>
+  </details>
           </div>
           <div class="example-heading-actions">
             <button class="example-action example-primary" type="button" data-example-code aria-expanded="false" aria-controls="example-editor" hidden>
@@ -318,7 +329,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="Toggle geographic overlays" data-example-frame style="background-color: #102828" data-requires-amap tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="Toggle Great Lakes overlays" data-example-frame style="background-color: #e0edf2" data-attribution="Natural Earth" tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">Loading the map…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -334,57 +345,61 @@ gtag('config', 'G-VNKSY21YXT');</script>
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
 
 // Adapted from Leaflet Layer groups: https://leafletjs.com/examples/layers-control/
+const container = document.getElementById(&#39;map&#39;);
+const bounds = [[-96, 40], [-74, 51]];
+
+// Regional subset of Natural Earth river centerlines and Great Lakes shorelines.
+const { features } = await fetch(&#39;/example-data/great-lakes-hydrography.geojson&#39;)
+  .then((response) =&gt; response.json());
+const rivers = features.filter(({ properties }) =&gt; properties.kind === &#39;river&#39;);
+const lakes = features.filter(({ properties }) =&gt; properties.kind === &#39;lake&#39;);
 
 const map = new Map({
-  container: &#39;map&#39;,
-  map: (container) =&gt;
-    new window.AMap.Map(container, {
-      center: [-88, 45],
-      zoom: 5,
-      viewMode: &#39;2D&#39;,
-      zooms: [3.5, 20],
-      showOversea: true,
-      mapStyle: &#39;amap://styles/whitesmoke&#39;,
-    }),
+  container,
+  map: { type: &#39;none&#39;, backgroundColor: &#39;#e0edf2&#39; },
 });
+await map.ready;
+map.fitBounds(bounds, { padding: 22 });
 
+await map.addLayer({
+  id: &#39;land&#39;, type: &#39;polygon&#39;, data: &#39;/world-land.geojson&#39;, fill: &#39;#f5f5e9&#39;,
+});
 await map.addLayer({
   id: &#39;rivers&#39;,
   type: &#39;line&#39;,
-  // Natural Earth river and lake centerlines with names and scale ranks.
-  data: &#39;https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson&#39;,
-  stroke: &#39;#237eac&#39;,
-  strokeWidth: 2.4,
+  data: { type: &#39;FeatureCollection&#39;, features: rivers },
+  stroke: &#39;#458caa&#39;,
+  strokeWidth: 1.4,
 });
-
 await map.addLayer({
   id: &#39;lakes&#39;,
   type: &#39;polygon&#39;,
-  // HydroLAKES polygons for the 3,000 largest lakes, with area in km².
-  data: &#39;https://mdn.alipayobjects.com/afts/file/xIEoQJfoxOsAAAAAgNAAAAgAetugAQFr&#39;,
-  fill: &#39;#58a5c7&#39;,
+  data: { type: &#39;FeatureCollection&#39;, features: lakes },
+  fill: &#39;#3c829e&#39;,
+  stroke: &#39;#2e6b86&#39;,
+  strokeWidth: 0.8,
 });
 
-const buttons = [&#39;rivers&#39;, &#39;lakes&#39;].map((id) =&gt; {
+const names = { rivers: &#39;Rivers&#39;, lakes: &#39;Lakes&#39; };
+const buttons = Object.entries(names).map(([id, name]) =&gt; {
   let visible = true;
   return {
     id,
-    label: `Toggle ${id}`,
-    icon: id,
+    label: `Toggle ${name.toLowerCase()}`,
+    icon: name,
     async onClick({ map }) {
       visible = !visible;
       await map.updateLayer(id, { visible });
     },
   };
 });
-
 await map.addComponent({
   id: &#39;tools&#39;,
   type: &#39;control&#39;,
   position: &#39;top-right&#39;,
   offsetX: -14,
   offsetY: 14,
-  buttons: buttons,
+  buttons,
 });
 </code></pre>
             </div>

@@ -21,15 +21,45 @@ const map = new Map({
       showOversea: true,
       mapStyle: 'amap://styles/dark',
     }),
+  tooltip: ({ properties }) => {
+    if (!properties) return null;
+    return properties.isCluster
+      ? `${properties.pointCount} airports`
+      : `${properties.name} · ${properties.code}`;
+  },
 });
 
-await map.addLayer({
+const cluster = await map.addLayer({
   id: 'cluster',
   type: 'cluster',
   // OurAirports point data with airport names, codes, and categories.
   data: 'https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr',
   clusterRadius: 34,
-  radius: ({ properties }) => (properties.isCluster ? 6 + Math.sqrt(properties.pointCount) : 3),
+  pickable: true,
+  radius: ({ properties }) => (properties.isCluster ? Math.min(30, 10 + Math.sqrt(properties.pointCount)) : 3.4),
   fill: ({ properties }) => (properties.isCluster ? '#85e6bd' : '#ffcf7d'),
+  stroke: ({ properties }) => (properties.isCluster ? '#e4fff2' : '#32291d'),
+  strokeWidth: ({ properties }) => (properties.isCluster ? 1.5 : 1),
+});
+
+let labelZoom = Math.floor(map.getZoom());
+await map.addLayer({
+  id: 'cluster-counts',
+  type: 'text',
+  data: cluster.getClusters(labelZoom),
+  text: ({ properties }) => String(properties.pointCount),
+  fontSize: 11,
+  fontWeight: 'bold',
+  fill: '#14342d',
+  collision: true,
+  collisionPriority: { field: 'pointCount' },
+  pickable: false,
+});
+
+map.subscribeView(({ camera }) => {
+  const zoom = Math.floor(camera.zoom);
+  if (zoom === labelZoom) return;
+  labelZoom = zoom;
+  void map.setData('cluster-counts', cluster.getClusters(zoom));
 });
 ```

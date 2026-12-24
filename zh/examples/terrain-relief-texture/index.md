@@ -1,17 +1,18 @@
 # 勃朗峰三维地形与卫星影像
 
-高程用 Mapzen 地形瓦片，影像用星图地球卫星瓦片，在当前视角切换二维与三维，观察勃朗峰的冰川、山脊和山谷。
+高程用 Mapzen 地形瓦片，影像用星图地球卫星瓦片，在当前视角切换二维与三维，观察勃朗峰的冰川、山脊和山谷。在 2D 视图点击地图可查询高程。
 
-分类: 场景地图
+分类: 图层
 在线运行: https://l7.antv.vision/zh/examples/terrain-relief-texture/
 
 ```js
 import { Map } from '@antv/l7';
 
+const container = document.getElementById('map');
 let obliquePitch = 47;
 
 const map = new Map({
-  container: 'map',
+  container,
   map: { type: 'none', center: [6.86, 45.84], zoom: 10.3, pitch: obliquePitch, bearing: -36 },
 });
 
@@ -26,6 +27,20 @@ const terrain = await map.addLayer({
   centerOnTerrain: true,
 });
 
+const units = new Intl.NumberFormat('en', { maximumFractionDigits: 0 });
+const popup = await map.addComponent({
+  id: 'elevation', type: 'popup', coordinates: [0, 0], content: '', visible: false, offsetY: -8,
+});
+const hint = document.createElement('div');
+hint.style.cssText = 'position:absolute;z-index:3;left:12px;bottom:18px;padding:6px 9px;border-radius:5px;background:#14252de8;color:#fff;font:12px system-ui;pointer-events:none';
+const updateHint = (topDown) => {
+  hint.textContent = topDown
+    ? 'Click the map to sample elevation'
+    : 'Switch to 2D to sample elevation';
+};
+updateHint(false);
+container.append(hint);
+
 let elevationScale = 1;
 let frame = 0;
 let is3D = true;
@@ -33,6 +48,8 @@ function switchView(next3D) {
   if (next3D === is3D) return;
   if (is3D && frame === 0) obliquePitch = map.getPitch() || obliquePitch;
   is3D = next3D;
+  popup.update({ visible: false });
+  updateHint(!is3D);
   cancelAnimationFrame(frame);
   const fromPitch = map.getPitch();
   const targetPitch = is3D ? obliquePitch : 0;
@@ -61,5 +78,17 @@ await map.addComponent({
     { id: 'oblique', label: 'Oblique view', icon: '3D', onClick: () => switchView(true) },
     { id: 'top', label: 'Top-down view', icon: '2D', onClick: () => switchView(false) },
   ],
+});
+
+container.addEventListener('click', (event) => {
+  if (is3D || frame || event.target !== container) return;
+  const { left, top } = container.getBoundingClientRect();
+  const coordinates = map.unproject([event.clientX - left, event.clientY - top]);
+  if (!coordinates) return;
+  const meters = terrain.queryElevation(coordinates);
+  const content = meters === null
+    ? 'Elevation tile is still loading'
+    : `${units.format(meters)} m`;
+  popup.update({ coordinates, content, visible: true });
 });
 ```
