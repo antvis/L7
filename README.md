@@ -123,6 +123,7 @@ L7 supports [7+ widely used basemap services and SDKs](https://l7.antv.vision/do
 > **Basemap compliance in China:** L7 supports AMap, Tianditu, Baidu Maps, and Tencent Maps. Before publishing, check the service terms, attribution, and any applicable map review requirements.
 
 <p>
+  <a href="https://l7.antv.vision/examples/camera-globe-cities/"><img src="./site/public/examples/camera-globe-cities.webp" width="360" alt="U.S. state boundaries and city routes on the globe" /></a>
   <a href="https://l7.antv.vision/examples/tianditu-terrain/"><img src="./site/public/examples/tianditu-terrain.webp" width="360" alt="Tianditu terrain basemap with city and mountain labels" /></a>
 </p>
 
@@ -144,6 +145,7 @@ Choose from [23+ built-in layer types](https://l7.antv.vision/documentation/laye
 
 <p>
   <a href="https://l7.antv.vision/examples/scene-nyc-taxi-buildings/"><img src="./site/public/examples/scene-nyc-taxi-buildings.webp" width="360" alt="New York City taxi trips over 3D buildings" /></a>
+  <a href="https://l7.antv.vision/examples/scene-typhoon-yagi-replay/"><img src="./site/public/examples/scene-typhoon-yagi-replay.webp" width="360" alt="Replay of Typhoon Yagi's track" /></a>
 </p>
 
 ### Components

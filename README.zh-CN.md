@@ -123,6 +123,7 @@ L7 支持 [7+ 种常用底图服务与 SDK](https://l7.antv.vision/zh/documentat
 > **国内底图合规支持：** 可接入高德地图、天地图、百度地图和腾讯地图。公开发布前请核对服务授权、署名及适用的审图要求。
 
 <p>
+  <a href="https://l7.antv.vision/zh/examples/camera-globe-cities/"><img src="./site/public/examples/camera-globe-cities.webp" width="360" alt="球面视图中的美国州界和城市连线" /></a>
   <a href="https://l7.antv.vision/zh/examples/tianditu-terrain/"><img src="./site/public/examples/tianditu-terrain.webp" width="360" alt="带城市与山脉注记的天地图地形底图" /></a>
 </p>
 
@@ -144,6 +145,7 @@ L7 内置 [23+ 种图层](https://l7.antv.vision/zh/documentation/layers/)。可
 
 <p>
   <a href="https://l7.antv.vision/zh/examples/scene-nyc-taxi-buildings/"><img src="./site/public/examples/scene-nyc-taxi-buildings.webp" width="360" alt="纽约出租车轨迹叠加在三维建筑上" /></a>
+  <a href="https://l7.antv.vision/zh/examples/scene-typhoon-yagi-replay/"><img src="./site/public/examples/scene-typhoon-yagi-replay.webp" width="360" alt="台风摩羯路径回放" /></a>
 </p>
 
 ### 组件
