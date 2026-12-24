@@ -22,6 +22,19 @@ const drawHeartArrowData = {
   },
 };
 
+/** @satisfies {NonNullable<import('./examples.mjs').Example['data']>} */
+const nycStationData = {
+  sources: [
+    ['MTA Subway Stations and Complexes', 'https://data.ny.gov/Transportation/MTA-Subway-Stations-and-Complexes/5f5g-n3cz'],
+    ['NYC borough boundaries · Department of City Planning', 'https://www.arcgis.com/home/item.html?id=b453651e5be94d7f954cbf1642bdf6ef'],
+  ],
+  files: ['/example-data/nyc-station-complexes.geojson', '/example-data/nyc-borough-boundaries.geojson'],
+  note: {
+    zh: '纽约地铁和斯塔滕岛铁路共 445 个站点，换乘站按站点群合并为一个点。',
+    en: 'The 445 points cover the New York City subway and Staten Island Railway. Each transfer complex counts once.',
+  },
+};
+
 /** @type {import('./examples.mjs').Example[]} */
 export const additionalExamples = [
   {
@@ -336,6 +349,24 @@ export const additionalExamples = [
     copy: {
       zh: ['序列化图层样式', '用 JSON 对颜色和大小的声明式映射进行往返转换。'],
       en: ['Round-trip a layer style', 'Serialize and restore declarative color and size mappings with JSON.'],
+    },
+  },
+  {
+    id: 'analysis-station-buffer', category: 'data', size: [800, 480], background: '#0b1c30',
+    topic: { zh: '空间分析', en: 'Spatial analysis' },
+    data: nycStationData,
+    copy: {
+      zh: ['站点缓冲区', '用 buffer 绘制纽约轨道交通站点周边 500 米的直线距离范围。切换半径观察缓冲区重叠，悬停查看站名。'],
+      en: ['Station buffers', 'Use buffer to draw a 500 m straight-line radius around each station. Change the radius to compare overlaps or hover over a station for its name.'],
+    },
+  },
+  {
+    id: 'analysis-stations-within', category: 'data', size: [800, 480], background: '#101e32',
+    topic: { zh: '空间分析', en: 'Spatial analysis' },
+    data: nycStationData,
+    copy: {
+      zh: ['按行政区统计站点', '用 summarizeWithin 统计纽约各区边界内的轨道交通站点。颜色越亮，站点越多。悬停查看各区数量。'],
+      en: ['Stations by borough', 'Use summarizeWithin to count stations inside each New York City borough. Brighter areas have more stations. Hover for exact counts.'],
     },
   },
   {

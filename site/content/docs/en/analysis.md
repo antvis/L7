@@ -4,6 +4,8 @@ Measure, buffer, clip, and summarize GeoJSON with the L7 3.0 spatial analysis AP
 
 Use `analyze` to select an operator by `type`, or import an operator by name. See the [spatial analysis operator API](/documentation/analysis/operators/) for both forms and their results.
 
+Try [station buffers](/examples/analysis-station-buffer/) and [station counts by borough](/examples/analysis-stations-within/) with New York City transit data.
+
 ## Draw a 500-meter buffer
 
 Using `places` and `map` from the [quick start](/documentation/quickstart/), buffer the West Lake point and display the result as a [polygon layer](/documentation/layers/configuration/#polygon).

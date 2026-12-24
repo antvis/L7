@@ -4,6 +4,8 @@
 
 可以用 `analyze` 按 `type` 选择算子，也可以按名称直接导入算子。两种调用方式及各算子的返回值见[空间分析算子 API](/documentation/analysis/operators/)。
 
+用纽约轨道交通数据试试[站点缓冲区](/examples/analysis-station-buffer/)和[按行政区统计站点](/examples/analysis-stations-within/)。
+
 ## 绘制 500 米缓冲区
 
 沿用[快速开始](/documentation/quickstart/)中的 `places` 和 `map`，以西湖点位为中心计算缓冲区，再用[面图层](/documentation/layers/configuration/#polygon)展示。

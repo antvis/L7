@@ -47,6 +47,7 @@ gtag('config', '${analyticsId}');`,
 };
 
 const engineId = 'virtual:l7-example-engine';
+const analysisId = 'virtual:l7-example-analysis';
 const enginePlugin = {
   name: 'l7-example-engine',
   configureServer(server) {
@@ -57,17 +58,20 @@ const enginePlugin = {
     const engine = server.moduleGraph.getModuleById('\0' + engineId);
     if (!engine) return;
     server.moduleGraph.invalidateModule(engine);
+    const analysis = server.moduleGraph.getModuleById('\0' + analysisId);
+    if (analysis) server.moduleGraph.invalidateModule(analysis);
     server.ws.send({ type: 'full-reload' });
     return [];
   },
   resolveId(id) {
-    if (id === engineId) return '\0' + id;
+    if (id === engineId || id === analysisId) return '\0' + id;
   },
   async load(id) {
-    if (id !== '\0' + engineId) return;
+    const analysis = id === '\0' + analysisId;
+    if (!analysis && id !== '\0' + engineId) return;
     const { outputFiles } = await bundle({
-      entryPoints: [resolve(localL7Source, 'index.ts')],
-      inject: ['cog', 'model', 'point-cloud'].map((name) => resolve(localL7Source, `loader/${name}.ts`)),
+      entryPoints: [resolve(localL7Source, analysis ? 'analysis/index.ts' : 'index.ts')],
+      inject: analysis ? [] : ['cog', 'model', 'point-cloud'].map((name) => resolve(localL7Source, `loader/${name}.ts`)),
       bundle: true,
       minify: true,
       write: false,
