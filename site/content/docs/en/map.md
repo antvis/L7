@@ -169,7 +169,7 @@ const layer = await map.updateLayer('sample-places', { radius: 12 });
 Replaces `data` on a configuration-based layer and returns the updated layer. The input depends on the layer type. For example, point layers accept `DataInput` and vector tiles use a URL template. Use `updateLayer(id, { image })` to replace bitmap imagery.
 
 ```typescript
-await map.setData('sample-places', '/example-data/cities.geojson');
+await map.setData('sample-places', 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr');
 ```
 
 ### `hover` and `selection`
@@ -380,7 +380,7 @@ For custom DOM overlays, add `data-l7-no-gesture` to keep input separate from bu
 
 `map.setLighting(lighting: GlobeLightingOptions | null): void`
 
-Updates the lighting of the built-in `globe` view. In `GlobeLightingOptions`, `sun` is the required sub-solar point as `[longitude, latitude]` in degrees; `ambient` sets the minimum brightness of the night side and defaults to 0.06; `softness` sets the width of the terminator transition and defaults to 0.12. Pass `null` to turn lighting off. Lighting renders only in the built-in `globe` view; other views ignore it. For the configuration form, see [basemap configuration](/documentation/basemaps-configuration/#globe-lighting); for the effect, see the [Moon example](/examples/scene-moon/).
+Updates the lighting of the built-in `globe` view. In `GlobeLightingOptions`, `sun` is the required sub-solar point as `[longitude, latitude]` in degrees; `ambient` sets the minimum brightness of the night side and defaults to 0.06; `softness` sets the width of the terminator transition and defaults to 0.12. Pass `null` to turn lighting off. Lighting renders only in the built-in `globe` view; other views ignore it. For the configuration form, see [basemap configuration](/documentation/basemaps/configuration/#globe-lighting); for the effect, see the [Moon example](/examples/scene-moon/).
 
 ```typescript
 await map.ready;

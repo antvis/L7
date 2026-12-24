@@ -69,7 +69,7 @@ Draw roads, boundaries, and paths with solid or dashed strokes.
 await map.addLayer({
   id: 'line-example',
   type: 'line',
-  data: '/example-data/rivers.geojson',
+  data: 'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson',
   strokeWidth: 2,
   strokeDasharray: [5, 5],
 });
@@ -173,7 +173,7 @@ Fill regions with optional outlines, patterns, or extruded walls.
 await map.addLayer({
   id: 'polygon-example',
   type: 'polygon',
-  data: '/example-data/countries.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/y0GdSrsXC9sAAAAAUAAAAAgAetugAQFr',
   fill: '#65a98d',
 });
 ```
@@ -239,8 +239,8 @@ Place image icons at points using one image or a sprite atlas.
 await map.addLayer({
   id: 'icon-example',
   type: 'icon',
-  data: '/example-data/airports.geojson',
-  iconUrl: '/example-data/airport-icon.png',
+  data: 'https://mdn.alipayobjects.com/afts/file/Bf0PTbEDb7EAAAAAgBAAAAgAetugAQFr',
+  iconUrl: 'https://mdn.alipayobjects.com/afts/file/851KRKe-GSkAAAAAGWAAAAgAetugAQFr',
 });
 ```
 
@@ -285,7 +285,7 @@ Place labels at points or along lines, with optional collision handling.
 await map.addLayer({
   id: 'text-example',
   type: 'text',
-  data: '/example-data/cities.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   text: { field: 'name' },
 });
 ```
@@ -339,7 +339,7 @@ Clip selected L7 layers to a region or darken the area outside it.
 await map.addLayer({
   id: 'mask-example',
   type: 'mask',
-  data: '/example-data/countries.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/y0GdSrsXC9sAAAAAUAAAAAgAetugAQFr',
 });
 ```
 
@@ -371,7 +371,7 @@ Show relative point density as a smooth color field.
 await map.addLayer({
   id: 'heatmap-example',
   type: 'heatmap',
-  data: '/example-data/cities.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   radius: 25,
 });
 ```
@@ -419,7 +419,7 @@ Aggregate points into square cells and color them by count or weight.
 await map.addLayer({
   id: 'grid-example',
   type: 'grid',
-  data: '/example-data/cities.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   cellSizeMeters: 100000,
 });
 ```
@@ -469,7 +469,7 @@ Aggregate points into fixed-size hexagons and style the resulting cells.
 await map.addLayer({
   id: 'hexagon-example',
   type: 'hexagon',
-  data: '/example-data/cities.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   radius: 100000,
 });
 ```
@@ -509,7 +509,7 @@ Group nearby points at lower zooms and reveal individual points as you zoom in.
 await map.addLayer({
   id: 'cluster-example',
   type: 'cluster',
-  data: '/example-data/cities.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
   radius: 6,
   clusterRadius: 50,
 });
@@ -556,7 +556,7 @@ Place a single image within map bounds or at four explicit corners.
 await map.addLayer({
   id: 'bitmap-example',
   type: 'bitmap',
-  image: '/example-data/alps-relief.png',
+  image: 'https://mdn.alipayobjects.com/afts/file/LVABTphrpZAAAAAAR5AAAAgAetugAQFr',
   bounds: [6.6796875, 45.583289756, 7.03125, 46.073230625],
 });
 ```
@@ -710,7 +710,7 @@ import '@antv/l7/loaders/cog';
 await map.addLayer({
   id: 'cog-example',
   type: 'cog',
-  data: '/example-data/alps-relief.tif',
+  data: 'https://mdn.alipayobjects.com/afts/file/6mT-SaNkjVcAAAAAT3AAAAgAetugAQFr',
 });
 map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 ```
@@ -744,7 +744,7 @@ Queries a decoded pixel using map coordinates. Returns zero-based `column` and `
 const raster = await map.addLayer({
   id: 'ndvi',
   type: 'cog',
-  data: '/example-data/landsat-8-vegetation.tif',
+  data: 'https://mdn.alipayobjects.com/afts/file/nxYfSZmAcsEAAAAAVIAAAAgAetugAQFr',
   analysis: { operation: 'normalizedDifference', bands: [2, 1] },
 });
 console.log(raster.queryPixel([130.565, 47.004])?.value);
@@ -803,7 +803,7 @@ Turn one elevation grid or DEM file into a textured or solid-color terrain surfa
 
 **Minimal example**
 
-Install `geotiff` and place the sample [DEM](/example-data/alps-dem.tif) and [image](/example-data/alps-relief.png) at the paths below. `fitBounds` moves the West Lake view from the quick start to the Alps.
+Install `geotiff` to load the sample [DEM](https://mdn.alipayobjects.com/afts/file/JaG-Qavs7MkAAAAAS0AAAAgAetugAQFr) and its [hillshade image](https://mdn.alipayobjects.com/afts/file/LVABTphrpZAAAAAAR5AAAAgAetugAQFr). `fitBounds` moves the West Lake view from the quick start to the Alps.
 
 ```typescript
 import '@antv/l7/loaders/cog';
@@ -811,8 +811,8 @@ import '@antv/l7/loaders/cog';
 await map.addLayer({
   id: 'terrain-example',
   type: 'terrain',
-  data: '/example-data/alps-dem.tif',
-  image: '/example-data/alps-relief.png',
+  data: 'https://mdn.alipayobjects.com/afts/file/JaG-Qavs7MkAAAAAS0AAAAgAetugAQFr',
+  image: 'https://mdn.alipayobjects.com/afts/file/LVABTphrpZAAAAAAR5AAAAgAetugAQFr',
 });
 map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 ```
@@ -898,7 +898,7 @@ import '@antv/l7/loaders/model';
 await map.addLayer({
   id: 'model-example',
   type: 'model',
-  data: '/example-data/airplane.glb',
+  data: 'https://mdn.alipayobjects.com/afts/file/_0KlToIkzzIAAAAAgBAAAAgAetugAQFr',
   coordinates: [120.148, 30.249],
 });
 ```
@@ -938,7 +938,7 @@ import '@antv/l7/loaders/point-cloud';
 await map.addLayer({
   id: 'point-cloud-example',
   type: 'point-cloud',
-  data: '/example-data/alps-cloud.ply',
+  data: 'https://mdn.alipayobjects.com/afts/file/jdYHRrJadRIAAAAARTAAAAgAetugAQFr',
   coordinates: [6.855, 45.828],
 });
 ```
@@ -1024,7 +1024,7 @@ Advect animated particles through a gridded wind field.
 await map.addLayer({
   id: 'wind-example',
   type: 'wind',
-  data: '/example-data/wind-pacific.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/1g7TTJPf7ZcAAAAAgBAAAAgAetugAQFr',
   particleCount: 800,
 });
 ```

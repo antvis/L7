@@ -18,7 +18,7 @@ export function home(locale: Locale): string {
   const t = copy[locale];
   const docs = href(locale, 'documentation');
   const examples = href(locale, 'examples');
-  const dataFormats = `${docs}data/formats/`;
+  const dataFormats = `${docs}data/`;
   return `<main id="main" class="home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-map" id="preview" data-hero-map role="region" aria-label="${t.mapTitle}"></div>
@@ -45,7 +45,7 @@ export function home(locale: Locale): string {
           <h3>${title}</h3>
           <p>${description}</p>
           <img class="feature-art" src="/features/${id.replaceAll('/', '-')}.svg" width="440" height="220" alt="" loading="lazy" decoding="async" />
-          <a class="card-link" href="${docs}${id}/" aria-label="${title}"><span aria-hidden="true">↗</span></a>
+          <a class="card-link" href="${docs}${id === 'layers/3d' ? 'layers/configuration/#terrain' : `${id}/`}" aria-label="${title}"><span aria-hidden="true">↗</span></a>
         </article>`).join('')}
       </div>
     </section>

@@ -118,7 +118,7 @@ The view starts without imagery; add a [raster tile layer](/documentation/layers
 | `touchPitch` | `boolean` | `true` | Drag both fingers vertically together to tilt. |
 | `cooperativeGestures` | `boolean` | `false` | Set `true` to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan. |
 
-Use [`map.setProjection`](/documentation/map/#setprojection) to switch to Mercator without removing layers, or [`map.flyTo`](/documentation/map/#flyto) to animate the change. [`map.project`](/documentation/map/#project) returns `null` for points on the far side. See the [interactive globe example](/examples/globe/).
+Use [`map.setProjection`](/documentation/map/#setprojection) to switch to Mercator without removing layers, or [`map.flyTo`](/documentation/map/#flyto) to animate the change. [`map.project`](/documentation/map/#project) returns `null` for points on the far side. See the [interactive globe example](/examples/globe-to-city/).
 
 ### Globe atmosphere
 
