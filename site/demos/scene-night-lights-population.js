@@ -19,7 +19,7 @@ await map.addComponent({
   coordinates: [0, 0], content: '', visible: false, offsetY: -10,
 });
 
-const numberFormat = new Intl.NumberFormat(document.documentElement.lang || undefined);
+const numberFormat = new Intl.NumberFormat('en');
 await map.addLayer({
   id: 'population-columns', type: 'column', data: cities,
   shape: 'cylinder',

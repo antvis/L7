@@ -106,18 +106,6 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'maplibre-night', category: 'basemap', size: [800, 480], background: '#101728',
-    topic: { zh: 'MapLibre', en: 'MapLibre' },
-    data: { sources: [
-      ['OpenFreeMap', 'https://openfreemap.org/'],
-      ['Natural Earth', 'https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-populated-places/'],
-    ] },
-    copy: {
-      zh: ['印度半岛城市夜间地图', '在深色底图上对比孟买、海得拉巴、班加罗尔、金奈和科钦的位置，点击金色标记查看城市名称。'],
-      en: ['Cities of peninsular India at night', 'Compare where Mumbai, Hyderabad, Bengaluru, Chennai and Kochi sit on a dark basemap. Select a gold marker to see its city name.'],
-    },
-  },
-  {
     id: 'maplibre-terrain-style', category: 'basemap', size: [800, 480], background: '#c4e2ee',
     topic: { zh: 'MapLibre', en: 'MapLibre' },
     copy: {
@@ -483,12 +471,16 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'dem-geotiff', category: 'data', size: [800, 480], background: '#111728',
-    requiresAMap: true,
-    topic: { zh: '栅格数据', en: 'Raster data' },
+    id: 'dem-geotiff', category: 'data', size: [800, 480], background: '#152927',
+    topic: { zh: '高程数据', en: 'Elevation data' },
+    attribution: 'Copernicus DEM GLO-30 · Imagery © Esri',
+    data: {
+      sources: [['Copernicus DEM GLO-30', 'https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM']],
+      files: [['Guilin–Yangshuo DEM (WGS84 COG)', 'https://mdn.alipayobjects.com/dituhuiservice/afts/file/2okqSLN_lr8AAAAAgHAAAAgAetugAQFr']],
+    },
     copy: {
-      zh: ['从 COG 生成 DEM', '将 COG 第一波段作为高程，再用影像为地表贴图。'],
-      en: ['Build terrain from a COG', 'Use the first COG band as elevation and drape the relief image over it.'],
+      zh: ['桂林–阳朔地形晕渲', '在线读取桂林–阳朔 COG 的第一波段，在同一张地图上切换三维地形和俯视晕渲。'],
+      en: ['Guilin–Yangshuo shaded relief', 'Read the first band of the Guilin–Yangshuo COG and switch between oblique terrain and overhead shaded relief on one map.'],
     },
   },
   {
@@ -955,17 +947,20 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'wind-pacific', category: 'layer', size: [800, 480], background: '#0a1d30',
-    aliases: ['wind-atlantic'],
+    id: 'wind-global', category: 'layer', size: [800, 480], background: '#101a2c',
+    aliases: ['wind-atlantic', 'wind-pacific'],
     topic: { zh: '动画', en: 'Animation' },
-    attribution: 'Open-Meteo · Natural Earth',
+    attribution: '10 m wind: NOAA / NCEP (via Leaflet Velocity) · Land: Natural Earth',
     data: {
-      sources: [['Open-Meteo', 'https://open-meteo.com/'], ['Natural Earth', 'https://www.naturalearthdata.com/downloads/']],
-      files: [['Eastern Pacific wind snapshot', 'https://mdn.alipayobjects.com/afts/file/1g7TTJPf7ZcAAAAAgBAAAAgAetugAQFr'], '/world-land.geojson'],
+      sources: [
+        ['Leaflet Velocity · NCEP global wind sample', 'https://github.com/onaci/leaflet-velocity/blob/master/demo/wind-global.json'],
+        ['Natural Earth 1:110m land', 'https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/'],
+      ],
+      files: [['Global 10 m wind snapshot (U/V grid JSON)', 'https://mdn.alipayobjects.com/afts/file/Br_GSpP08AkAAAAAa6AAAAgAetugAQFr']],
     },
     copy: {
-      zh: ['东太平洋风速色阶', '用东太平洋风场快照驱动粒子，按地面以上 10 米风速调整颜色和宽度。'],
-      en: ['Eastern Pacific wind speeds', 'Animate a wind snapshot over the eastern Pacific and vary particle color and width by wind speed at 10 m.'],
+      zh: ['全球粒子风场', '叠加全球 10 米风速着色与流动粒子。使用 NCEP 历史快照，可切换粒子与尾迹，并调整播放速度。'],
+      en: ['Global wind particles', 'Explore a historical NCEP 10 m wind snapshot. Switch between particles and fading trails, and adjust the playback speed.'],
     },
   },
   {

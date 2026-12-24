@@ -27,9 +27,6 @@ await map.addLayer({
   rotation: [0, 180, 0],
 });
 
-const zh = document.documentElement.lang.startsWith('zh') || new URL(document.baseURI).pathname.startsWith('/zh/');
-const dance = zh ? '跳舞' : 'Dance';
-const idle = zh ? '待机' : 'Idle';
 const buttonStyles = document.createElement('style');
 buttonStyles.textContent = '#map .l7-control-button:is([data-action="dance"], [data-action="idle"]) { width: auto; min-width: 48px; padding-inline: 10px; font-size: 13px; }';
 document.head.append(buttonStyles);
@@ -40,7 +37,7 @@ await map.addComponent({
   offsetX: -12,
   offsetY: 12,
   buttons: [
-    { id: 'dance', label: dance, icon: dance, onClick: () => map.updateLayer('ant-model', { animation: 'Bboy Hip Hop Move' }) },
-    { id: 'idle', label: idle, icon: idle, onClick: () => map.updateLayer('ant-model', { animation: 'Idle' }) },
+    { id: 'dance', label: 'Dance', icon: 'Dance', onClick: () => map.updateLayer('ant-model', { animation: 'Bboy Hip Hop Move' }) },
+    { id: 'idle', label: 'Idle', icon: 'Idle', onClick: () => map.updateLayer('ant-model', { animation: 'Idle' }) },
   ],
 });

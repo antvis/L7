@@ -120,8 +120,8 @@ export function advectWind(
   latitude: number,
   deltaSeconds: number,
   timeScale: number,
+  first = sampleWind(field, longitude, latitude),
 ): [number, number] | null {
-  const first = sampleWind(field, longitude, latitude);
   if (!first) return null;
   const halfStep = addMetersToLngLat(
     longitude,

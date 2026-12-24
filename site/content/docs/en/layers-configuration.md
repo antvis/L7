@@ -1041,7 +1041,7 @@ await map.addLayer({
 | `strokeWidth` | `AccessorValue<number>` | `2` | Particle width in CSS pixels. |
 | `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | Particle color. |
 | `speedFactor` | `number` | `10000` | Simulation time multiplier. It changes how fast particles move; input wind speeds still use m/s. |
-| `trailLengthPixels` | `number` | `12` | Particle trail length in CSS pixels. |
+| `trailLengthPixels` | `number` | `12` | Trail persistence at a reference screen speed. Set to `0` to show particles only. |
 | `particleCount` | `number` | `1200` | Particle count. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
@@ -1053,4 +1053,4 @@ For example, use `u: { field: 'eastward', fallback: 0 }` to read eastward wind s
 
 The grid needs at least two distinct longitudes, two distinct latitudes, and one cell with samples at all four corners. Start with fewer particles on lower-powered devices.
 
-[Open the wind layer example](/examples/wind-pacific/).
+[Open the wind layer example](/examples/wind-global/).
