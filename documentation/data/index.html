@@ -141,7 +141,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><a href="/documentation/layers/configuration/#point-cloud"><code>point-cloud</code></a></td>
 </tr>
 </tbody></table>
-</div><p>The snippets use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>. Get <code>/example-data/</code> assets from the <a href="/examples/">examples</a> and replace <code>/tiles/</code> with your tile service. Use <a href="/documentation/map/#fitbounds"><code>fitBounds</code></a> or <a href="/documentation/map/#setcenter"><code>setCenter</code></a> to view the loaded data.</p>
+</div><p>The snippets use <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>. Replace <code>/tiles/</code> with your tile service. Use <a href="/documentation/map/#fitbounds"><code>fitBounds</code></a> or <a href="/documentation/map/#setcenter"><code>setCenter</code></a> to view the loaded data.</p>
 <h3 id="optional-file-loaders"><a class="docs-heading-link" href="#optional-file-loaders">Optional file loaders</a></h3><p>Neither the main <code>@antv/l7</code> entry nor the standalone UMD bundle (<code>l7.min.js</code>) includes specialized file loaders such as <code>geotiff</code> and <code>@loaders.gl/*</code>. The glTF rendering backend is also outside the main bundle.</p>
 <p>The <code>model</code> layer always requires its extension, including for in-memory meshes. The other layers below require a loader only for matching file URLs. When using modules, install the listed dependencies and import the matching entry once before adding the layer. With UMD <code>&lt;script&gt;</code> tags, load <code>l7.min.js</code> first, then the loader file you need, and add the layer afterward. The UMD files are in <code>dist/</code> in the <code>@antv/l7</code> npm package; use files from the same version.</p>
 <div class="docs-table" tabindex="0"><table>
@@ -189,12 +189,12 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </div></aside><div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/cities.geojson'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="bitmap"><a class="docs-heading-link" href="#bitmap">Bitmap</a></h3><p><code>image</code> is the image URL, and <code>bounds</code> is <code>[west, south, east, north]</code>. Use named corners to align a rotated image.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'bitmap-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'bitmap'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'/example-data/alps-relief.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  image: </span><span style="color:#032F62">'https://mdn.alipayobjects.com/afts/file/LVABTphrpZAAAAAAR5AAAAgAetugAQFr'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  bounds: [</span><span style="color:#005CC5">6.6796875</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.583289756</span><span style="color:#24292E">, </span><span style="color:#005CC5">7.03125</span><span style="color:#24292E">, </span><span style="color:#005CC5">46.073230625</span><span style="color:#24292E">],</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="xyz"><a class="docs-heading-link" href="#xyz">XYZ</a></h3><p><code>data</code> is a URL template with <code>{z}</code>, <code>{x}</code>, and <code>{y}</code>. Use <code>minTileZoom</code> and <code>maxTileZoom</code> to match the levels available from your tile server.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -210,22 +210,24 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'cog-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cog'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-relief.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'https://mdn.alipayobjects.com/afts/file/6mT-SaNkjVcAAAAAT3AAAAgAetugAQFr'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="dem"><a class="docs-heading-link" href="#dem">DEM</a></h3><p><code>data</code> accepts a WGS84 DEM COG URL or <code>{ bounds, width, height, elevations }</code>, with elevations in meters. Use <code>image</code> to drape a texture of the same area.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'terrain-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'terrain'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-dem.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'https://mdn.alipayobjects.com/afts/file/JaG-Qavs7MkAAAAAS0AAAAgAetugAQFr'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="gltf-glb"><a class="docs-heading-link" href="#gltf-glb">glTF / GLB</a></h3><p><code>data</code> is a glTF or GLB URL. <code>coordinates</code> is <code>[longitude, latitude, altitude?]</code>. If a glTF file references external buffers or textures, preserve their relative paths when serving it.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'model-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'model'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/airplane.glb'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'https://mdn.alipayobjects.com/afts/file/_0KlToIkzzIAAAAAgBAAAAgAetugAQFr'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  coordinates: [</span><span style="color:#005CC5">120.148</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.249</span><span style="color:#24292E">],</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h3 id="ply-las-laz"><a class="docs-heading-link" href="#ply-las-laz">PLY / LAS / LAZ</a></h3><p>All three file formats use <code>point-cloud</code>. <code>data</code> is the file URL, and <code>coordinates</code> locates the file’s local origin on the map. Use <code>{ positions, colors? }</code> for in-memory data.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'point-cloud-data'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'point-cloud'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-cloud.ply'</span><span style="color:#24292E">, coordinates: [</span><span style="color:#005CC5">6.855</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.828</span><span style="color:#24292E">],</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'https://mdn.alipayobjects.com/afts/file/jdYHRrJadRIAAAAARTAAAAgAetugAQFr'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  coordinates: [</span><span style="color:#005CC5">6.855</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.828</span><span style="color:#24292E">],</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><h2 id="make-data-accessible-from-the-browser"><a class="docs-heading-link" href="#make-data-accessible-from-the-browser">Make data accessible from the browser</a></h2><p>Put local files in your application’s public assets directory. For remote URLs, verify that the server returns the expected content and allows cross-origin reads from your site (CORS). Tile templates need <code>{z}</code>, <code>{x}</code>, and <code>{y}</code>. For partial reads from a remote COG, the file server needs to support HTTP Range requests.</p>
 <p>If a GeoJSON file takes too long to download or parse, simplify the geometry, split it by region, or generate MVT tiles on a server. The <code>mvt</code> layer reads pre-generated tiles. See <a href="/documentation/data/geojson/#tablefromgeojson"><code>tableFromGeoJSON</code></a> for conversion in the browser and <a href="/documentation/faq/">troubleshooting</a> for loading problems.</p>
 </article>
@@ -248,7 +250,7 @@ Choose an L7 layer for GeoJSON, raster or vector tiles, GeoTIFF, elevation grids
 | [glTF / GLB](#gltf-glb) | 3D model | [`model`](/documentation/layers/configuration/#model) |
 | [PLY / LAS / LAZ](#ply-las-laz) | Point cloud | [`point-cloud`](/documentation/layers/configuration/#point-cloud) |
 
-The snippets use `map` from the [quick start](/documentation/quickstart/). Get `/example-data/` assets from the [examples](/examples/) and replace `/tiles/` with your tile service. Use [`fitBounds`](/documentation/map/#fitbounds) or [`setCenter`](/documentation/map/#setcenter) to view the loaded data.
+The snippets use `map` from the [quick start](/documentation/quickstart/). Replace `/tiles/` with your tile service. Use [`fitBounds`](/documentation/map/#fitbounds) or [`setCenter`](/documentation/map/#setcenter) to view the loaded data.
 
 ### Optional file loaders
 
@@ -275,7 +277,7 @@ See [supported GeoJSON geometry](/documentation/data/geojson/#check-coordinates-
 await map.addLayer({
   id: &#39;point-data&#39;,
   type: &#39;point&#39;,
-  data: &#39;/example-data/cities.geojson&#39;,
+  data: &#39;https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr&#39;,
 });
 ```
 
@@ -287,7 +289,7 @@ await map.addLayer({
 await map.addLayer({
   id: &#39;bitmap-data&#39;,
   type: &#39;bitmap&#39;,
-  image: &#39;/example-data/alps-relief.png&#39;,
+  image: &#39;https://mdn.alipayobjects.com/afts/file/LVABTphrpZAAAAAAR5AAAAgAetugAQFr&#39;,
   bounds: [6.6796875, 45.583289756, 7.03125, 46.073230625],
 });
 ```
@@ -324,7 +326,7 @@ await map.addLayer({
 await map.addLayer({
   id: &#39;cog-data&#39;,
   type: &#39;cog&#39;,
-  data: &#39;/example-data/alps-relief.tif&#39;,
+  data: &#39;https://mdn.alipayobjects.com/afts/file/6mT-SaNkjVcAAAAAT3AAAAgAetugAQFr&#39;,
 });
 ```
 
@@ -336,7 +338,7 @@ await map.addLayer({
 await map.addLayer({
   id: &#39;terrain-data&#39;,
   type: &#39;terrain&#39;,
-  data: &#39;/example-data/alps-dem.tif&#39;,
+  data: &#39;https://mdn.alipayobjects.com/afts/file/JaG-Qavs7MkAAAAAS0AAAAgAetugAQFr&#39;,
 });
 ```
 
@@ -348,7 +350,8 @@ await map.addLayer({
 await map.addLayer({
   id: &#39;model-data&#39;,
   type: &#39;model&#39;,
-  data: &#39;/example-data/airplane.glb&#39;, coordinates: [120.148, 30.249],
+  data: &#39;https://mdn.alipayobjects.com/afts/file/_0KlToIkzzIAAAAAgBAAAAgAetugAQFr&#39;,
+  coordinates: [120.148, 30.249],
 });
 ```
 
@@ -360,7 +363,8 @@ All three file formats use `point-cloud`. `data` is the file URL, and `coordinat
 await map.addLayer({
   id: &#39;point-cloud-data&#39;,
   type: &#39;point-cloud&#39;,
-  data: &#39;/example-data/alps-cloud.ply&#39;, coordinates: [6.855, 45.828],
+  data: &#39;https://mdn.alipayobjects.com/afts/file/jdYHRrJadRIAAAAARTAAAAgAetugAQFr&#39;,
+  coordinates: [6.855, 45.828],
 });
 ```
 

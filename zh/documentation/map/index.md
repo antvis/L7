@@ -169,7 +169,7 @@ const layer = await map.updateLayer('sample-places', { radius: 12 });
 替换配置式图层的 `data` 并返回更新后的图层。数据类型由图层决定，例如点图层可用 `DataInput`，矢量瓦片用 URL 模板。`bitmap` 使用 `updateLayer(id, { image })` 替换影像。
 
 ```typescript
-await map.setData('sample-places', '/example-data/cities.geojson');
+await map.setData('sample-places', 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr');
 ```
 
 ### `hover` 和 `selection`
@@ -380,7 +380,7 @@ try {
 
 `map.setLighting(lighting: GlobeLightingOptions | null): void`
 
-更新内置 `globe` 视图的光照。`GlobeLightingOptions` 的 `sun` 为必填的太阳直射点 `[经度, 纬度]`，单位为度；`ambient` 控制夜半球最低亮度，默认 0.06；`softness` 控制晨昏线过渡宽度，默认 0.12。传入 `null` 关闭光照。光照只在内置 `globe` 视图渲染，其他视图忽略。配置方式见[底图配置](https://l7.antv.vision/zh/documentation/basemaps-configuration/index.md#%E5%9C%B0%E7%90%83%E5%85%89%E7%85%A7)，效果参见[月球示例](https://l7.antv.vision/zh/examples/scene-moon/index.md)。
+更新内置 `globe` 视图的光照。`GlobeLightingOptions` 的 `sun` 为必填的太阳直射点 `[经度, 纬度]`，单位为度；`ambient` 控制夜半球最低亮度，默认 0.06；`softness` 控制晨昏线过渡宽度，默认 0.12。传入 `null` 关闭光照。光照只在内置 `globe` 视图渲染，其他视图忽略。配置方式见[底图配置](https://l7.antv.vision/zh/documentation/basemaps/configuration/index.md#%E5%9C%B0%E7%90%83%E5%85%89%E7%85%A7)，效果参见[月球示例](https://l7.antv.vision/zh/examples/scene-moon/index.md)。
 
 ```typescript
 await map.ready;

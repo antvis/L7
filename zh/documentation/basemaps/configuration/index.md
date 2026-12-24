@@ -118,7 +118,7 @@ await map.ready;
 | `touchPitch` | `boolean` | `true` | 双指同时上下滑动以倾斜。 |
 | `cooperativeGestures` | `boolean` | `false` | 设为 `true` 后，普通滚轮和单指手势用于滚动页面；Ctrl/Cmd 加滚轮缩放地图，双指拖动平移地图。 |
 
-用 [`map.setProjection`](https://l7.antv.vision/zh/documentation/map/index.md#setprojection) 切换到墨卡托投影，已有图层会保留。需要动画时用 [`map.flyTo`](https://l7.antv.vision/zh/documentation/map/index.md#flyto)。对球体背面的点调用 [`map.project`](https://l7.antv.vision/zh/documentation/map/index.md#project) 会返回 `null`。参见[交互地球示例](https://l7.antv.vision/zh/examples/globe/index.md)。
+用 [`map.setProjection`](https://l7.antv.vision/zh/documentation/map/index.md#setprojection) 切换到墨卡托投影，已有图层会保留。需要动画时用 [`map.flyTo`](https://l7.antv.vision/zh/documentation/map/index.md#flyto)。对球体背面的点调用 [`map.project`](https://l7.antv.vision/zh/documentation/map/index.md#project) 会返回 `null`。参见[交互地球示例](https://l7.antv.vision/zh/examples/globe-to-city/index.md)。
 
 ### 地球大气光环
 

@@ -398,7 +398,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>设为 <code>true</code> 后，普通滚轮和单指手势用于滚动页面；Ctrl/Cmd 加滚轮缩放地图，双指拖动平移地图。</td>
 </tr>
 </tbody></table>
-</div><p>用 <a href="/zh/documentation/map/#setprojection"><code>map.setProjection</code></a> 切换到墨卡托投影，已有图层会保留。需要动画时用 <a href="/zh/documentation/map/#flyto"><code>map.flyTo</code></a>。对球体背面的点调用 <a href="/zh/documentation/map/#project"><code>map.project</code></a> 会返回 <code>null</code>。参见<a href="/zh/examples/globe/">交互地球示例</a>。</p>
+</div><p>用 <a href="/zh/documentation/map/#setprojection"><code>map.setProjection</code></a> 切换到墨卡托投影，已有图层会保留。需要动画时用 <a href="/zh/documentation/map/#flyto"><code>map.flyTo</code></a>。对球体背面的点调用 <a href="/zh/documentation/map/#project"><code>map.project</code></a> 会返回 <code>null</code>。参见<a href="/zh/examples/globe-to-city/">交互地球示例</a>。</p>
 <h3 id="地球大气光环"><a class="docs-heading-link" href="#地球大气光环">地球大气光环</a></h3><p>内置 <code>globe</code> 支持从球缘平滑向外衰减的大气光环。设为 <code>atmosphere: true</code> 使用默认效果，也可以传入样式对象。省略或设为 <code>false</code> 时关闭。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
@@ -998,7 +998,7 @@ await map.ready;
 | `touchPitch` | `boolean` | `true` | 双指同时上下滑动以倾斜。 |
 | `cooperativeGestures` | `boolean` | `false` | 设为 `true` 后，普通滚轮和单指手势用于滚动页面；Ctrl/Cmd 加滚轮缩放地图，双指拖动平移地图。 |
 
-用 [`map.setProjection`](/documentation/map/#setprojection) 切换到墨卡托投影，已有图层会保留。需要动画时用 [`map.flyTo`](/documentation/map/#flyto)。对球体背面的点调用 [`map.project`](/documentation/map/#project) 会返回 `null`。参见[交互地球示例](/examples/globe/)。
+用 [`map.setProjection`](/documentation/map/#setprojection) 切换到墨卡托投影，已有图层会保留。需要动画时用 [`map.flyTo`](/documentation/map/#flyto)。对球体背面的点调用 [`map.project`](/documentation/map/#project) 会返回 `null`。参见[交互地球示例](/examples/globe-to-city/)。
 
 ### 地球大气光环
 

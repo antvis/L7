@@ -398,7 +398,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Set <code>true</code> to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan.</td>
 </tr>
 </tbody></table>
-</div><p>Use <a href="/documentation/map/#setprojection"><code>map.setProjection</code></a> to switch to Mercator without removing layers, or <a href="/documentation/map/#flyto"><code>map.flyTo</code></a> to animate the change. <a href="/documentation/map/#project"><code>map.project</code></a> returns <code>null</code> for points on the far side. See the <a href="/examples/globe/">interactive globe example</a>.</p>
+</div><p>Use <a href="/documentation/map/#setprojection"><code>map.setProjection</code></a> to switch to Mercator without removing layers, or <a href="/documentation/map/#flyto"><code>map.flyTo</code></a> to animate the change. <a href="/documentation/map/#project"><code>map.project</code></a> returns <code>null</code> for points on the far side. See the <a href="/examples/globe-to-city/">interactive globe example</a>.</p>
 <h3 id="globe-atmosphere"><a class="docs-heading-link" href="#globe-atmosphere">Globe atmosphere</a></h3><p>Set <code>atmosphere: true</code> on the built-in <code>globe</code> view for a halo that blends smoothly across the edge of the Earth and fades outward. Pass a style object to customize it. Omit it or set it to <code>false</code> to turn it off.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">,</span></span>
@@ -998,7 +998,7 @@ The view starts without imagery; add a [raster tile layer](/documentation/layers
 | `touchPitch` | `boolean` | `true` | Drag both fingers vertically together to tilt. |
 | `cooperativeGestures` | `boolean` | `false` | Set `true` to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan. |
 
-Use [`map.setProjection`](/documentation/map/#setprojection) to switch to Mercator without removing layers, or [`map.flyTo`](/documentation/map/#flyto) to animate the change. [`map.project`](/documentation/map/#project) returns `null` for points on the far side. See the [interactive globe example](/examples/globe/).
+Use [`map.setProjection`](/documentation/map/#setprojection) to switch to Mercator without removing layers, or [`map.flyTo`](/documentation/map/#flyto) to animate the change. [`map.project`](/documentation/map/#project) returns `null` for points on the far side. See the [interactive globe example](/examples/globe-to-city/).
 
 ### Globe atmosphere
 

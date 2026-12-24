@@ -118,7 +118,7 @@ The view starts without imagery; add a [raster tile layer](https://l7.antv.visio
 | `touchPitch` | `boolean` | `true` | Drag both fingers vertically together to tilt. |
 | `cooperativeGestures` | `boolean` | `false` | Set `true` to let ordinary wheel and one-finger gestures scroll the page. Use Ctrl/Cmd with the wheel to zoom or drag with two fingers to pan. |
 
-Use [`map.setProjection`](https://l7.antv.vision/documentation/map/index.md#setprojection) to switch to Mercator without removing layers, or [`map.flyTo`](https://l7.antv.vision/documentation/map/index.md#flyto) to animate the change. [`map.project`](https://l7.antv.vision/documentation/map/index.md#project) returns `null` for points on the far side. See the [interactive globe example](https://l7.antv.vision/examples/globe/index.md).
+Use [`map.setProjection`](https://l7.antv.vision/documentation/map/index.md#setprojection) to switch to Mercator without removing layers, or [`map.flyTo`](https://l7.antv.vision/documentation/map/index.md#flyto) to animate the change. [`map.project`](https://l7.antv.vision/documentation/map/index.md#project) returns `null` for points on the far side. See the [interactive globe example](https://l7.antv.vision/examples/globe-to-city/index.md).
 
 ### Globe atmosphere
 

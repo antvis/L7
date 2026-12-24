@@ -127,13 +127,13 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'imagery'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cog'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/alps-relief.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'https://mdn.alipayobjects.com/afts/file/6mT-SaNkjVcAAAAAT3AAAAgAetugAQFr'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">});</span></span>
 <span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">fitBounds</span><span style="color:#24292E">([[</span><span style="color:#005CC5">6.68</span><span style="color:#24292E">, </span><span style="color:#005CC5">45.58</span><span style="color:#24292E">], [</span><span style="color:#005CC5">7.04</span><span style="color:#24292E">, </span><span style="color:#005CC5">46.08</span><span style="color:#24292E">]], { padding: </span><span style="color:#005CC5">20</span><span style="color:#24292E"> });</span></span></code></pre></div><h2 id="波段运算与像元查询"><a class="docs-heading-link" href="#波段运算与像元查询">波段运算与像元查询</a></h2><p><code>analysis</code> 支持单波段取值和 <code>add</code>、<code>subtract</code>、<code>multiply</code>、<code>divide</code>、<code>normalizedDifference</code> 双波段运算，<code>domain</code> 控制色彩映射；<code>queryPixel</code> 用地图坐标读取像元值：</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> raster</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
 <span class="line"><span style="color:#24292E">  id: </span><span style="color:#032F62">'ndvi'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  type: </span><span style="color:#032F62">'cog'</span><span style="color:#24292E">,</span></span>
-<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'/example-data/landsat-8-vegetation.tif'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">  data: </span><span style="color:#032F62">'https://mdn.alipayobjects.com/afts/file/nxYfSZmAcsEAAAAAVIAAAAgAetugAQFr'</span><span style="color:#24292E">,</span></span>
 <span class="line"><span style="color:#24292E">  analysis: { operation: </span><span style="color:#032F62">'normalizedDifference'</span><span style="color:#24292E">, bands: [</span><span style="color:#005CC5">2</span><span style="color:#24292E">, </span><span style="color:#005CC5">1</span><span style="color:#24292E">] },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span>
 <span class="line"><span style="color:#24292E">console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">(raster.</span><span style="color:#6F42C1">queryPixel</span><span style="color:#24292E">([</span><span style="color:#005CC5">130.565</span><span style="color:#24292E">, </span><span style="color:#005CC5">47.004</span><span style="color:#24292E">])?.value);</span></span></code></pre></div><h2 id="栅格瓦片-大范围流式加载"><a class="docs-heading-link" href="#栅格瓦片-大范围流式加载">栅格瓦片：大范围流式加载</a></h2><p>影像服务或自建瓦片用 XYZ 模板接入；WMTS 瓦片矩阵与 XYZ 网格一致时，可在模板中映射 <code>TILEMATRIX={z}</code>、<code>TILECOL={x}</code>、<code>TILEROW={y}</code>：</p>
@@ -173,7 +173,7 @@ import &#39;@antv/l7/loaders/cog&#39;;
 await map.addLayer({
   id: &#39;imagery&#39;,
   type: &#39;cog&#39;,
-  data: &#39;/example-data/alps-relief.tif&#39;,
+  data: &#39;https://mdn.alipayobjects.com/afts/file/6mT-SaNkjVcAAAAAT3AAAAgAetugAQFr&#39;,
 });
 map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 ```
@@ -186,7 +186,7 @@ map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 const raster = await map.addLayer({
   id: &#39;ndvi&#39;,
   type: &#39;cog&#39;,
-  data: &#39;/example-data/landsat-8-vegetation.tif&#39;,
+  data: &#39;https://mdn.alipayobjects.com/afts/file/nxYfSZmAcsEAAAAAVIAAAAgAetugAQFr&#39;,
   analysis: { operation: &#39;normalizedDifference&#39;, bands: [2, 1] },
 });
 console.log(raster.queryPixel([130.565, 47.004])?.value);
