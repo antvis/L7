@@ -15,7 +15,7 @@
 | [glTF / GLB](#gltf-glb) | 三维模型 | [`model`](/documentation/layers/configuration/#model) |
 | [PLY / LAS / LAZ](#ply-las-laz) | 点云 | [`point-cloud`](/documentation/layers/configuration/#point-cloud) |
 
-代码中的 `map` 来自[快速开始](/documentation/quickstart/)。`/example-data/` 文件可从[示例站](/examples/)获取，`/tiles/` 模板换成实际服务。加载后可用 [`fitBounds`](/documentation/map/#fitbounds) 或 [`setCenter`](/documentation/map/#setcenter) 对准数据。
+代码中的 `map` 来自[快速开始](/documentation/quickstart/)。将 `/tiles/` 模板换成实际服务。加载后可用 [`fitBounds`](/documentation/map/#fitbounds) 或 [`setCenter`](/documentation/map/#setcenter) 对准数据。
 
 ### 按需启用文件解析器
 
@@ -42,7 +42,7 @@
 await map.addLayer({
   id: 'point-data',
   type: 'point',
-  data: '/example-data/cities.geojson',
+  data: 'https://mdn.alipayobjects.com/afts/file/pIokSIptS-EAAAAAgFAAAAgAetugAQFr',
 });
 ```
 
@@ -54,7 +54,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'bitmap-data',
   type: 'bitmap',
-  image: '/example-data/alps-relief.png',
+  image: 'https://mdn.alipayobjects.com/afts/file/LVABTphrpZAAAAAAR5AAAAgAetugAQFr',
   bounds: [6.6796875, 45.583289756, 7.03125, 46.073230625],
 });
 ```
@@ -91,7 +91,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'cog-data',
   type: 'cog',
-  data: '/example-data/alps-relief.tif',
+  data: 'https://mdn.alipayobjects.com/afts/file/6mT-SaNkjVcAAAAAT3AAAAgAetugAQFr',
 });
 ```
 
@@ -103,7 +103,7 @@ await map.addLayer({
 await map.addLayer({
   id: 'terrain-data',
   type: 'terrain',
-  data: '/example-data/alps-dem.tif',
+  data: 'https://mdn.alipayobjects.com/afts/file/JaG-Qavs7MkAAAAAS0AAAAgAetugAQFr',
 });
 ```
 
@@ -115,7 +115,8 @@ await map.addLayer({
 await map.addLayer({
   id: 'model-data',
   type: 'model',
-  data: '/example-data/airplane.glb', coordinates: [120.148, 30.249],
+  data: 'https://mdn.alipayobjects.com/afts/file/_0KlToIkzzIAAAAAgBAAAAgAetugAQFr',
+  coordinates: [120.148, 30.249],
 });
 ```
 
@@ -127,7 +128,8 @@ await map.addLayer({
 await map.addLayer({
   id: 'point-cloud-data',
   type: 'point-cloud',
-  data: '/example-data/alps-cloud.ply', coordinates: [6.855, 45.828],
+  data: 'https://mdn.alipayobjects.com/afts/file/jdYHRrJadRIAAAAARTAAAAgAetugAQFr',
+  coordinates: [6.855, 45.828],
 });
 ```
 

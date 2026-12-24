@@ -551,7 +551,6 @@ export const additionalExamples = [
     topic: { zh: '线与弧线', en: 'Lines and arcs' },
     data: {
       sources: [
-        ['L7 2.x · road-dark-dash', 'https://github.com/antvis/L7/blob/master/site/examples/line/path/demo/road-dark-dash.js'],
         ['AMap JS API', 'https://lbs.amap.com/api/javascript-api-v2/summary'],
       ],
     },

@@ -11,7 +11,7 @@ export function footer(locale: Locale, page: Page): string {
       [t.quickstart, docs + 'quickstart/'],
       ['llms.txt', '/llms.txt'],
     ],
-    [['GitHub', github], ['Issues', github + '/issues'], ['Discussions', github + '/discussions']],
+    [['GitHub', github], ['Issues', github + '/issues']],
     [
       ['G2', 'https://g2.antv.antgroup.com/'],
       ['G6', 'https://g6.antv.antgroup.com/'],

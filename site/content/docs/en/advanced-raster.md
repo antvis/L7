@@ -21,7 +21,7 @@ import '@antv/l7/loaders/cog';
 await map.addLayer({
   id: 'imagery',
   type: 'cog',
-  data: '/example-data/alps-relief.tif',
+  data: 'https://mdn.alipayobjects.com/afts/file/6mT-SaNkjVcAAAAAT3AAAAgAetugAQFr',
 });
 map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 ```
@@ -34,7 +34,7 @@ map.fitBounds([[6.68, 45.58], [7.04, 46.08]], { padding: 20 });
 const raster = await map.addLayer({
   id: 'ndvi',
   type: 'cog',
-  data: '/example-data/landsat-8-vegetation.tif',
+  data: 'https://mdn.alipayobjects.com/afts/file/nxYfSZmAcsEAAAAAVIAAAAgAetugAQFr',
   analysis: { operation: 'normalizedDifference', bands: [2, 1] },
 });
 console.log(raster.queryPixel([130.565, 47.004])?.value);
