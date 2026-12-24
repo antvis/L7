@@ -70,7 +70,7 @@ await map.addLayer({
 没有 npm 构建环境（如数据演示、教学场景）时，用 `<script>` 直接引入 UMD 产物，再把上文代码里的 `import { Map } from '@antv/l7'` 换成 `const { Map } = L7`：
 
 ```html
-<script src="https://unpkg.com/@antv/l7@3.0.0-rc.1/dist/l7.min.js"></script>
+<script src="https://unpkg.com/@antv/l7@latest/dist/l7.min.js"></script>
 ```
 
-也可以使用 jsdelivr：`https://cdn.jsdelivr.net/npm/@antv/l7@3.0.0-rc.1/dist/l7.min.js`。版本号以 npm 上的最新 3.x 为准。`model` 等文件解析器需另引对应的 `l7-loaders-*.min.js`。
+也可以使用 jsDelivr：`https://cdn.jsdelivr.net/npm/@antv/l7@latest/dist/l7.min.js`。两个地址都跟随 npm 的 `latest` 标签。`model` 等文件解析器需另引对应的 `l7-loaders-*.min.js`。
