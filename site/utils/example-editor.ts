@@ -123,8 +123,11 @@ export async function mountExampleEditor(locale: Locale): Promise<void> {
       feedback.textContent = '';
       try {
         const assets = await loadExampleAssets(source);
+        const analysisSource = source.includes('@antv/l7/analysis')
+          ? (await import('virtual:l7-example-analysis')).engineSource
+          : undefined;
         if (request !== run) return;
-        const html = createExampleDocument(source, engineSource, request, { ...preview, assets, locale });
+        const html = createExampleDocument(source, engineSource, request, { ...preview, assets, locale, analysisSource });
         if (preview.requiresAMap && source !== original) {
           const url = await getAMapRunnerUrl(location.origin);
           if (request !== run) return;

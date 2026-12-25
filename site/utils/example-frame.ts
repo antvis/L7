@@ -58,8 +58,9 @@ export function createExampleDocument(
   source: string,
   engineSource: string,
   run: number,
-  { background, attribution, requiresAMap, locale, assets = {} }: {
+  { background, attribution, requiresAMap, locale, assets = {}, analysisSource }: {
     background: string;
+    analysisSource?: string;
     attribution?: string;
     requiresAMap?: boolean;
     locale: 'en' | 'zh';
@@ -109,6 +110,7 @@ export function createExampleDocument(
       imports.type = 'importmap';
       imports.textContent = JSON.stringify({ imports: {
         '@antv/l7': engine,
+        ${analysisSource ? `'@antv/l7/analysis': moduleUrl(${scriptString(analysisSource)}),` : ''}
         '@antv/l7/loaders/cog': engine,
         '@antv/l7/loaders/model': engine,
         '@antv/l7/loaders/point-cloud': engine,
