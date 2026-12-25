@@ -12,15 +12,13 @@ import { Map } from '@antv/l7';
 // Typhoon Yagi track and interpolated playback frames aligned to AMap.
 const { track, frames } = await fetch('https://mdn.alipayobjects.com/afts/file/xH6GQoQyW-sAAAAAQeAAAAgAetugAQFr').then((response) => response.json());
 const last = frames.length - 1;
-const zh = document.documentElement.lang.startsWith('zh');
-const label = zh ? '最大持续风速（插值）' : 'Max sustained wind (interpolated)';
-const format = new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-GB', {
+const format = new Intl.DateTimeFormat('en-GB', {
   month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC',
 });
 const container = document.getElementById('map');
 container.innerHTML = `<div style="position:absolute;z-index:3;top:10px;left:10px;max-width:calc(100% - 32px);
   padding:4px 6px;background:white;font:12px system-ui;pointer-events:none">
-  <time></time> &middot; ${label} <b></b></div>`;
+  <time></time> &middot; Max sustained wind (interpolated) <b></b></div>`;
 
 const basemap = new window.AMap.Map(container, {
   center: [115, 17.5], zoom: 5, mapStyle: 'amap://styles/whitesmoke', viewMode: '2D',

@@ -9,8 +9,6 @@
 import { Map } from '@antv/l7';
 import '@antv/l7/loaders/cog';
 
-const locale = document.documentElement.lang || 'en';
-const format = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 let popup;
 const map = new Map({
   container: 'map',
@@ -24,8 +22,8 @@ const map = new Map({
     popup.update({
       coordinates: coordinate,
       content: cell.value == null
-        ? (locale.startsWith('zh') ? '无气温数据' : 'No temperature data')
-        : `${format.format(cell.value)} °C`,
+        ? 'No temperature data'
+        : `${cell.value.toFixed(1)} °C`,
       visible: true,
     });
   },

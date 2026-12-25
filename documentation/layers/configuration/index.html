@@ -2825,7 +2825,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>trailLengthPixels</code></td>
 <td><code>number</code></td>
 <td><code>12</code></td>
-<td>Particle trail length in CSS pixels.</td>
+<td>Trail persistence at a reference screen speed. Set to <code>0</code> to show particles only.</td>
 </tr>
 <tr>
 <td><code>particleCount</code></td>
@@ -2866,7 +2866,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tbody></table>
 </div><p>For example, use <code>u: { field: &#39;eastward&#39;, fallback: 0 }</code> to read eastward wind speed in meters per second from a different field.</p>
 <p>The grid needs at least two distinct longitudes, two distinct latitudes, and one cell with samples at all four corners. Start with fewer particles on lower-powered devices.</p>
-<p><a href="/examples/wind-pacific/">Open the wind layer example</a>.</p>
+<p><a href="/examples/wind-global/">Open the wind layer example</a>.</p>
 </article>
       <nav class="docs-pagination" aria-label="Documentation chapters"><a href="/documentation/layers/"><span>Previous</span><strong>Layer overview</strong></a><a href="/documentation/layers/style/" class="docs-next"><span>Next</span><strong>Data-driven styling</strong></a></nav>
       <footer class="docs-footer"><span>AntV · L7 Docs</span><a href="https://github.com/antvis/L7">L7 on GitHub</a></footer>
@@ -3914,7 +3914,7 @@ await map.addLayer({
 | `strokeWidth` | `AccessorValue&lt;number&gt;` | `2` | Particle width in CSS pixels. |
 | `stroke` | `AccessorValue&lt;ColorValue&gt;` | `#1890ff` | Particle color. |
 | `speedFactor` | `number` | `10000` | Simulation time multiplier. It changes how fast particles move; input wind speeds still use m/s. |
-| `trailLengthPixels` | `number` | `12` | Particle trail length in CSS pixels. |
+| `trailLengthPixels` | `number` | `12` | Trail persistence at a reference screen speed. Set to `0` to show particles only. |
 | `particleCount` | `number` | `1200` | Particle count. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
@@ -3926,7 +3926,7 @@ For example, use `u: { field: &#39;eastward&#39;, fallback: 0 }` to read eastwar
 
 The grid needs at least two distinct longitudes, two distinct latitudes, and one cell with samples at all four corners. Start with fewer particles on lower-powered devices.
 
-[Open the wind layer example](/examples/wind-pacific/).</textarea>
+[Open the wind layer example](/examples/wind-global/).</textarea>
     </main>
     <aside class="docs-toc">
       <nav aria-label="On this page">

@@ -1,6 +1,6 @@
 # L7 Live Examples
 
-159 runnable map examples, each with complete copyable source code.
+158 runnable map examples, each with complete copyable source code.
 
 ## Map scenes
 
@@ -34,7 +34,6 @@
 - [West Lake’s causeways on Tencent Maps](https://l7.antv.vision/examples/tencent-basic/index.md): Follow the Su and Bai causeways past labeled landmarks in Hangzhou’s West Lake.
 - [Golden Gate on Google Maps](https://l7.antv.vision/examples/google-maps-basic/index.md): Trace the bridge and southern waterfront on satellite imagery, where the two paths meet at the south bridgehead.
 - [MapLibre vector basemap](https://l7.antv.vision/examples/maplibre-basic/index.md): Overlay L7 city markers on the OpenFreeMap Liberty street map.
-- [Cities of peninsular India at night](https://l7.antv.vision/examples/maplibre-night/index.md): Compare where Mumbai, Hyderabad, Bengaluru, Chennai and Kochi sit on a dark basemap. Select a gold marker to see its city name.
 - [MapLibre light style](https://l7.antv.vision/examples/maplibre-terrain-style/index.md): Explore the Great Lakes on the OpenFreeMap Positron basemap.
 - [Mapbox streets basemap](https://l7.antv.vision/examples/mapbox-streets/index.md): Use a public token to load Mapbox streets and attach L7 controls.
 - [Mapbox satellite streets basemap](https://l7.antv.vision/examples/mapbox-satellite/index.md): Use a public token to load Mapbox satellite streets and attach L7 controls.
@@ -79,7 +78,7 @@
 - [GFS 0.25° temperature grid](https://l7.antv.vision/examples/raster-temperature/index.md): Global 2 m temperature from the GFS 2026-12-16 12Z cycle (0.25° grid, °C). Click the map to read the nearest cell.
 - [Landsat vegetation index and pixel query](https://l7.antv.vision/examples/raster-ndvi/index.md): Switch between NDVI, NDWI, and a band difference over AMap satellite imagery. Click the image to inspect the cell, source bands, and result.
 - [Read an elevation grid](https://l7.antv.vision/examples/dem-grid/index.md): Load a regular elevation grid into a rotatable 3D surface.
-- [Build terrain from a COG](https://l7.antv.vision/examples/dem-geotiff/index.md): Use the first COG band as elevation and drape the relief image over it.
+- [Guilin–Yangshuo shaded relief](https://l7.antv.vision/examples/dem-geotiff/index.md): Read the first band of the Guilin–Yangshuo COG and switch between oblique terrain and overhead shaded relief on one map.
 - [Load a binary glTF model](https://l7.antv.vision/examples/model-binary-gltf/index.md): Load the Khronos Avocado sample and anchor the model to geographic coordinates.
 - [Lujiazui city model](https://l7.antv.vision/examples/model-shanghai-lujiazui/index.md): Georeference a sandbox model of Lujiazui, Shanghai over a dark basemap.
 - [Load an elevation point cloud from PLY](https://l7.antv.vision/examples/point-cloud-ply/index.md): Load a colored point cloud sampled from real Alpine elevations.
@@ -133,7 +132,7 @@
 - [COG shaded relief overlay](https://l7.antv.vision/examples/cog-overlay/index.md): Overlay a translucent COG of shaded relief on a standalone map.
 - [NYC taxi playback](https://l7.antv.vision/examples/trips-taxi-replay/index.md): Replay 10,000 taxi tracks on a dark AMap basemap using 996 original trips and staggered replays of the same routes. Warm and cool trails distinguish vendors.
 - [Scrub and replay taxi tracks](https://l7.antv.vision/examples/trips-scrubber/index.md): Freeze the tracks at 9 or 20 minutes, or loop through the same GeoArrow trajectories.
-- [Eastern Pacific wind speeds](https://l7.antv.vision/examples/wind-pacific/index.md): Animate a wind snapshot over the eastern Pacific and vary particle color and width by wind speed at 10 m.
+- [Global wind particles](https://l7.antv.vision/examples/wind-global/index.md): Explore a historical NCEP 10 m wind snapshot. Switch between particles and fading trails, and adjust the playback speed.
 - [Linear focal-depth colors](https://l7.antv.vision/examples/style-linear-depth/index.md): Interpolate colors continuously between shallow and deep earthquakes.
 - [Population-proportional circles](https://l7.antv.vision/examples/style-sqrt-population/index.md): Map population to radius with a square-root scale so circle area reflects population.
 - [Log-scaled city populations](https://l7.antv.vision/examples/style-log-population/index.md): Compress the population range so small and very large cities remain visible.

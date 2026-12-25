@@ -15,7 +15,6 @@ const [cities, { arcs, hubs }] = await Promise.all([
   fetch('https://mdn.alipayobjects.com/afts/file/MGWsSLf42t0AAAAARhAAAAgAetugAQFr/original').then((response) => response.json()),
 ]);
 
-const cityNameField = document.documentElement.lang.startsWith('zh') ? 'name' : 'nameEn';
 const map = new Map({
   container: 'map',
   map: {
@@ -55,7 +54,7 @@ await map.addLayer({
 
 await map.addLayer({
   id: 'city-labels', type: 'text', data: cities,
-  text: { field: cityNameField },
+  text: { field: 'nameEn' },
   fontSize: ({ properties }) => properties.tier === 1 ? 13 : 11,
   fill: '#fff1d7', haloColor: '#101019',
   anchor: [0.5, 1], offset: [0, -7],

@@ -57,7 +57,7 @@ function showPixel(position) {
   const value = cell.value === null || cell.value === undefined ? null : cell.value;
   readout.textContent = value === null
     ? '无人居住格点'
-    : `约 ${Math.round(value).toLocaleString()} 人 / km²`;
+    : `约 ${Math.round(value).toLocaleString('zh-CN')} 人 / km²`;
   popup.update({ coordinates: position, visible: true });
 }
 ```

@@ -1,6 +1,6 @@
 # L7 在线示例
 
-共 159 个可运行的地图示例，每个示例附完整可复制的源码。
+共 158 个可运行的地图示例，每个示例附完整可复制的源码。
 
 ## 场景地图
 
@@ -34,7 +34,6 @@
 - [腾讯地图 · 西湖双堤](https://l7.antv.vision/zh/examples/tencent-basic/index.md): 沿苏堤和白堤查看西湖两岸的景点，用颜色区分两条堤线。
 - [Google 地图 · 金门海峡](https://l7.antv.vision/zh/examples/google-maps-basic/index.md): 在卫星影像上查看金门大桥与南岸滨水步道，两段路线在南桥头相接。
 - [MapLibre 矢量底图](https://l7.antv.vision/zh/examples/maplibre-basic/index.md): 在 OpenFreeMap Liberty 街道地图上叠加 L7 城市点。
-- [印度半岛城市夜间地图](https://l7.antv.vision/zh/examples/maplibre-night/index.md): 在深色底图上对比孟买、海得拉巴、班加罗尔、金奈和科钦的位置，点击金色标记查看城市名称。
 - [MapLibre 浅色风格](https://l7.antv.vision/zh/examples/maplibre-terrain-style/index.md): 在五大湖区域使用 OpenFreeMap Positron 浅色底图。
 - [Mapbox 街道底图](https://l7.antv.vision/zh/examples/mapbox-streets/index.md): 使用公开 Token 加载 Mapbox 街道样式，并接入 L7 控件。
 - [Mapbox 卫星街道底图](https://l7.antv.vision/zh/examples/mapbox-satellite/index.md): 使用公开 Token 加载 Mapbox 卫星街道样式，并接入 L7 控件。
@@ -79,7 +78,7 @@
 - [GFS 0.25° 气温格点](https://l7.antv.vision/zh/examples/raster-temperature/index.md): GFS 2026-12-16 12Z 轮次的全球 2 米气温（0.25° 网格，单位 °C），点击地图读取最近格点温度。
 - [Landsat 植被指数与像元查询](https://l7.antv.vision/zh/examples/raster-ndvi/index.md): 在高德卫星底图上切换 NDVI、NDWI 或波段差值，点击影像查看行列、波段原值和运算结果。
 - [读取高程数值网格](https://l7.antv.vision/zh/examples/dem-grid/index.md): 从规则网格读取高程，并创建可旋转的三维地表。
-- [从 COG 生成 DEM](https://l7.antv.vision/zh/examples/dem-geotiff/index.md): 将 COG 第一波段作为高程，再用影像为地表贴图。
+- [桂林–阳朔地形晕渲](https://l7.antv.vision/zh/examples/dem-geotiff/index.md): 在线读取桂林–阳朔 COG 的第一波段，在同一张地图上切换三维地形和俯视晕渲。
 - [加载 GLB 模型](https://l7.antv.vision/zh/examples/model-binary-gltf/index.md): 加载 Khronos 的 Avocado 样本，并将模型锚定到坐标。
 - [陆家嘴城市模型](https://l7.antv.vision/zh/examples/model-shanghai-lujiazui/index.md): 将上海陆家嘴沙盒模型对齐到真实坐标，叠加在暗色底图上。
 - [加载高程点云 PLY](https://l7.antv.vision/zh/examples/point-cloud-ply/index.md): 读取从阿尔卑斯山高程采样得到的 RGB 点云。
@@ -133,7 +132,7 @@
 - [COG 山体阴影叠加](https://l7.antv.vision/zh/examples/cog-overlay/index.md): 在独立地图上半透明叠加阿尔卑斯山的 COG 阴影影像。
 - [纽约出租车回放](https://l7.antv.vision/zh/examples/trips-taxi-replay/index.md): 在高德深色底图上播放 10,000 条出租车轨迹，包含 996 条原始轨迹及同路线的错时回放。暖色和冷色尾迹区分运营方。
 - [出租车轨迹时间节点与播放](https://l7.antv.vision/zh/examples/trips-scrubber/index.md): 切换到第 9 或第 20 分钟冻结轨迹，也可以循环播放同一组 GeoArrow 轨迹。
-- [东太平洋风速色阶](https://l7.antv.vision/zh/examples/wind-pacific/index.md): 用东太平洋风场快照驱动粒子，按地面以上 10 米风速调整颜色和宽度。
+- [全球粒子风场](https://l7.antv.vision/zh/examples/wind-global/index.md): 叠加全球 10 米风速着色与流动粒子。使用 NCEP 历史快照，可切换粒子与尾迹，并调整播放速度。
 - [连续色表示震源深度](https://l7.antv.vision/zh/examples/style-linear-depth/index.md): 在浅源与深源地震之间连续映射颜色。
 - [按人口比例绘制气泡](https://l7.antv.vision/zh/examples/style-sqrt-population/index.md): 对人口取平方根映射半径，使气泡面积反映人口。
 - [城市人口对数比例尺](https://l7.antv.vision/zh/examples/style-log-population/index.md): 压缩人口跨度，让小城市与超大城市同时可读。

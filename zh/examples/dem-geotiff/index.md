@@ -1,6 +1,6 @@
-# 从 COG 生成 DEM
+# 桂林–阳朔地形晕渲
 
-将 COG 第一波段作为高程，再用影像为地表贴图。
+在线读取桂林–阳朔 COG 的第一波段，在同一张地图上切换三维地形和俯视晕渲。
 
 分类: 数据
 在线运行: https://l7.antv.vision/zh/examples/dem-geotiff/
@@ -9,29 +9,36 @@
 import { Map } from '@antv/l7';
 import '@antv/l7/loaders/cog';
 
+// 在线读取桂林–阳朔 Copernicus DEM GLO-30 COG 的第一波段，高程单位为米。
+const data = 'https://mdn.alipayobjects.com/dituhuiservice/afts/file/2okqSLN_lr8AAAAAgHAAAAgAetugAQFr';
+const bounds = [[110.209861, 24.729861], [110.560139, 25.330139]];
 const map = new Map({
   container: 'map',
-  map: (container) =>
-    new window.AMap.Map(container, {
-      center: [6.85, 45.83],
-      zoom: 9.7,
-      viewMode: '3D',
-      pitch: 52,
-      rotation: -22,
-      maxPitch: 52,
-      zooms: [7, 20],
-      showOversea: true,
-      mapStyle: 'amap://styles/whitesmoke',
-    }),
+  map: { type: 'none', center: [110.385, 25.03], zoom: 8, backgroundColor: '#152927' },
 });
 
 await map.addLayer({
-  id: 'terrain',
-  type: 'terrain',
-  // Georeferenced Alpine elevation raster derived from Mapzen Terrain Tiles.
-  data: 'https://mdn.alipayobjects.com/afts/file/JaG-Qavs7MkAAAAAS0AAAAgAetugAQFr',
-  // Alpine hillshade image derived from Mapzen Terrain Tiles.
-  image: 'https://mdn.alipayobjects.com/afts/file/LVABTphrpZAAAAAAR5AAAAgAetugAQFr',
-  elevationScale: 1.6,
+  id: 'satellite', type: 'raster-tile',
+  data: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+  opacity: 0.5,
+});
+
+// 地形层直接根据网格的坡面光照计算晕渲，俯视和斜视共享同一个网格。
+await map.addLayer({
+  id: 'terrain', type: 'terrain', data, maxSize: 420,
+  elevationScale: 3.5, fill: '#b5c69b',
+});
+
+map.fitBounds(bounds, { padding: 40 });
+const overview = map.getCamera();
+const relief = { ...overview, bearing: -32, pitch: 48 };
+map.setCamera(relief);
+
+await map.addComponent({
+  id: 'views', type: 'control', position: 'top-left', offsetX: 12, offsetY: 12,
+  buttons: [
+    { id: 'relief', label: '查看三维地形', icon: '三维地形', onClick: () => map.flyTo({ ...relief, duration: 800 }) },
+    { id: 'overview', label: '查看俯视晕渲', icon: '俯视晕渲', onClick: () => map.flyTo({ ...overview, duration: 800 }) },
+  ],
 });
 ```

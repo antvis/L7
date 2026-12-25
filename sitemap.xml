@@ -110,7 +110,6 @@
   <url><loc>https://l7.antv.vision/examples/mapbox-satellite/</loc></url>
   <url><loc>https://l7.antv.vision/examples/mapbox-streets/</loc></url>
   <url><loc>https://l7.antv.vision/examples/maplibre-basic/</loc></url>
-  <url><loc>https://l7.antv.vision/examples/maplibre-night/</loc></url>
   <url><loc>https://l7.antv.vision/examples/maplibre-terrain-style/</loc></url>
   <url><loc>https://l7.antv.vision/examples/marker-globe/</loc></url>
   <url><loc>https://l7.antv.vision/examples/marker-pickup/</loc></url>
@@ -189,7 +188,7 @@
   <url><loc>https://l7.antv.vision/examples/tianditu-vector/</loc></url>
   <url><loc>https://l7.antv.vision/examples/trips-scrubber/</loc></url>
   <url><loc>https://l7.antv.vision/examples/trips-taxi-replay/</loc></url>
-  <url><loc>https://l7.antv.vision/examples/wind-pacific/</loc></url>
+  <url><loc>https://l7.antv.vision/examples/wind-global/</loc></url>
   <url><loc>https://l7.antv.vision/examples/xyz/</loc></url>
   <url><loc>https://l7.antv.vision/maps/jiangshan/</loc></url>
   <url><loc>https://l7.antv.vision/maps/sushi/</loc></url>
@@ -303,7 +302,6 @@
   <url><loc>https://l7.antv.vision/zh/examples/mapbox-satellite/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/mapbox-streets/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/maplibre-basic/</loc></url>
-  <url><loc>https://l7.antv.vision/zh/examples/maplibre-night/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/maplibre-terrain-style/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/marker-globe/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/marker-pickup/</loc></url>
@@ -382,6 +380,6 @@
   <url><loc>https://l7.antv.vision/zh/examples/tianditu-vector/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/trips-scrubber/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/trips-taxi-replay/</loc></url>
-  <url><loc>https://l7.antv.vision/zh/examples/wind-pacific/</loc></url>
+  <url><loc>https://l7.antv.vision/zh/examples/wind-global/</loc></url>
   <url><loc>https://l7.antv.vision/zh/examples/xyz/</loc></url>
 </urlset>

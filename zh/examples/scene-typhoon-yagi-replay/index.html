@@ -32,7 +32,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
   <script type="module" crossorigin src="/assets/shell-DCxHEm56.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-CKAOfTCA.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-B378blb3.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -136,7 +136,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>MapLibre</h2>
           <ul>
-            <li><a href="/zh/examples/maplibre-basic/">MapLibre 矢量底图</a></li><li><a href="/zh/examples/maplibre-night/">印度半岛城市夜间地图</a></li><li><a href="/zh/examples/maplibre-terrain-style/">MapLibre 浅色风格</a></li>
+            <li><a href="/zh/examples/maplibre-basic/">MapLibre 矢量底图</a></li><li><a href="/zh/examples/maplibre-terrain-style/">MapLibre 浅色风格</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Mapbox</h2>
@@ -191,7 +191,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>栅格数据</h2>
           <ul>
-            <li><a href="/zh/examples/bitmap-georeference/">影像四至范围</a></li><li><a href="/zh/examples/cog-file/">读取 WGS84 COG</a></li><li><a href="/zh/examples/temperature-grid/">全球气温格网</a></li><li><a href="/zh/examples/raster-night-lights/">2024 全球夜光 GeoTIFF</a></li><li><a href="/zh/examples/raster-population/">中国人口密度栅格</a></li><li><a href="/zh/examples/raster-temperature/">GFS 0.25° 气温格点</a></li><li><a href="/zh/examples/raster-ndvi/">Landsat 植被指数与像元查询</a></li><li><a href="/zh/examples/dem-grid/">读取高程数值网格</a></li><li><a href="/zh/examples/dem-geotiff/">从 COG 生成 DEM</a></li>
+            <li><a href="/zh/examples/bitmap-georeference/">影像四至范围</a></li><li><a href="/zh/examples/cog-file/">读取 WGS84 COG</a></li><li><a href="/zh/examples/temperature-grid/">全球气温格网</a></li><li><a href="/zh/examples/raster-night-lights/">2024 全球夜光 GeoTIFF</a></li><li><a href="/zh/examples/raster-population/">中国人口密度栅格</a></li><li><a href="/zh/examples/raster-temperature/">GFS 0.25° 气温格点</a></li><li><a href="/zh/examples/raster-ndvi/">Landsat 植被指数与像元查询</a></li><li><a href="/zh/examples/dem-grid/">读取高程数值网格</a></li><li><a href="/zh/examples/dem-geotiff/">桂林–阳朔地形晕渲</a></li>
           </ul>
         </div>
       </div>
@@ -251,7 +251,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>动画</h2>
           <ul>
-            <li><a href="/zh/examples/trips-taxi-replay/">纽约出租车回放</a></li><li><a href="/zh/examples/trips-scrubber/">出租车轨迹时间节点与播放</a></li><li><a href="/zh/examples/wind-pacific/">东太平洋风速色阶</a></li>
+            <li><a href="/zh/examples/trips-taxi-replay/">纽约出租车回放</a></li><li><a href="/zh/examples/trips-scrubber/">出租车轨迹时间节点与播放</a></li><li><a href="/zh/examples/wind-global/">全球粒子风场</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>数据驱动样式</h2>
@@ -353,15 +353,13 @@ gtag('config', 'G-VNKSY21YXT');</script>
 // Typhoon Yagi track and interpolated playback frames aligned to AMap.
 const { track, frames } = await fetch(&#39;https://mdn.alipayobjects.com/afts/file/xH6GQoQyW-sAAAAAQeAAAAgAetugAQFr&#39;).then((response) =&gt; response.json());
 const last = frames.length - 1;
-const zh = document.documentElement.lang.startsWith(&#39;zh&#39;);
-const label = zh ? &#39;最大持续风速（插值）&#39; : &#39;Max sustained wind (interpolated)&#39;;
-const format = new Intl.DateTimeFormat(zh ? &#39;zh-CN&#39; : &#39;en-GB&#39;, {
+const format = new Intl.DateTimeFormat(&#39;en-GB&#39;, {
   month: &#39;short&#39;, day: &#39;numeric&#39;, hour: &#39;2-digit&#39;, minute: &#39;2-digit&#39;, hourCycle: &#39;h23&#39;, timeZone: &#39;UTC&#39;,
 });
 const container = document.getElementById(&#39;map&#39;);
 container.innerHTML = `&lt;div style=&quot;position:absolute;z-index:3;top:10px;left:10px;max-width:calc(100% - 32px);
   padding:4px 6px;background:white;font:12px system-ui;pointer-events:none&quot;&gt;
-  &lt;time&gt;&lt;/time&gt; &amp;middot; ${label} &lt;b&gt;&lt;/b&gt;&lt;/div&gt;`;
+  &lt;time&gt;&lt;/time&gt; &amp;middot; Max sustained wind (interpolated) &lt;b&gt;&lt;/b&gt;&lt;/div&gt;`;
 
 const basemap = new window.AMap.Map(container, {
   center: [115, 17.5], zoom: 5, mapStyle: &#39;amap://styles/whitesmoke&#39;, viewMode: &#39;2D&#39;,

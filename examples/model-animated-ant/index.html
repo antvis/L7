@@ -32,7 +32,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
   <script type="module" crossorigin src="/assets/shell-DCxHEm56.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-CKAOfTCA.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-B378blb3.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -136,7 +136,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>MapLibre</h2>
           <ul>
-            <li><a href="/examples/maplibre-basic/">MapLibre vector basemap</a></li><li><a href="/examples/maplibre-night/">Cities of peninsular India at night</a></li><li><a href="/examples/maplibre-terrain-style/">MapLibre light style</a></li>
+            <li><a href="/examples/maplibre-basic/">MapLibre vector basemap</a></li><li><a href="/examples/maplibre-terrain-style/">MapLibre light style</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Mapbox</h2>
@@ -191,7 +191,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>Raster data</h2>
           <ul>
-            <li><a href="/examples/bitmap-georeference/">Georeference an image</a></li><li><a href="/examples/cog-file/">Load a WGS84 COG</a></li><li><a href="/examples/temperature-grid/">Global temperature grid</a></li><li><a href="/examples/raster-night-lights/">2024 global night lights GeoTIFF</a></li><li><a href="/examples/raster-population/">China population raster</a></li><li><a href="/examples/raster-temperature/">GFS 0.25° temperature grid</a></li><li><a href="/examples/raster-ndvi/">Landsat vegetation index and pixel query</a></li><li><a href="/examples/dem-grid/">Read an elevation grid</a></li><li><a href="/examples/dem-geotiff/">Build terrain from a COG</a></li>
+            <li><a href="/examples/bitmap-georeference/">Georeference an image</a></li><li><a href="/examples/cog-file/">Load a WGS84 COG</a></li><li><a href="/examples/temperature-grid/">Global temperature grid</a></li><li><a href="/examples/raster-night-lights/">2024 global night lights GeoTIFF</a></li><li><a href="/examples/raster-population/">China population raster</a></li><li><a href="/examples/raster-temperature/">GFS 0.25° temperature grid</a></li><li><a href="/examples/raster-ndvi/">Landsat vegetation index and pixel query</a></li><li><a href="/examples/dem-grid/">Read an elevation grid</a></li><li><a href="/examples/dem-geotiff/">Guilin–Yangshuo shaded relief</a></li>
           </ul>
         </div>
       </div>
@@ -251,7 +251,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div><div class="example-sidebar-topic">
           <h2>Animation</h2>
           <ul>
-            <li><a href="/examples/trips-taxi-replay/">NYC taxi playback</a></li><li><a href="/examples/trips-scrubber/">Scrub and replay taxi tracks</a></li><li><a href="/examples/wind-pacific/">Eastern Pacific wind speeds</a></li>
+            <li><a href="/examples/trips-taxi-replay/">NYC taxi playback</a></li><li><a href="/examples/trips-scrubber/">Scrub and replay taxi tracks</a></li><li><a href="/examples/wind-global/">Global wind particles</a></li>
           </ul>
         </div><div class="example-sidebar-topic">
           <h2>Data-driven styling</h2>
@@ -376,9 +376,6 @@ await map.addLayer({
   rotation: [0, 180, 0],
 });
 
-const zh = document.documentElement.lang.startsWith(&#39;zh&#39;) || new URL(document.baseURI).pathname.startsWith(&#39;/zh/&#39;);
-const dance = zh ? &#39;跳舞&#39; : &#39;Dance&#39;;
-const idle = zh ? &#39;待机&#39; : &#39;Idle&#39;;
 const buttonStyles = document.createElement(&#39;style&#39;);
 buttonStyles.textContent = &#39;#map .l7-control-button:is([data-action=&quot;dance&quot;], [data-action=&quot;idle&quot;]) { width: auto; min-width: 48px; padding-inline: 10px; font-size: 13px; }&#39;;
 document.head.append(buttonStyles);
@@ -389,8 +386,8 @@ await map.addComponent({
   offsetX: -12,
   offsetY: 12,
   buttons: [
-    { id: &#39;dance&#39;, label: dance, icon: dance, onClick: () =&gt; map.updateLayer(&#39;ant-model&#39;, { animation: &#39;Bboy Hip Hop Move&#39; }) },
-    { id: &#39;idle&#39;, label: idle, icon: idle, onClick: () =&gt; map.updateLayer(&#39;ant-model&#39;, { animation: &#39;Idle&#39; }) },
+    { id: &#39;dance&#39;, label: &#39;Dance&#39;, icon: &#39;Dance&#39;, onClick: () =&gt; map.updateLayer(&#39;ant-model&#39;, { animation: &#39;Bboy Hip Hop Move&#39; }) },
+    { id: &#39;idle&#39;, label: &#39;Idle&#39;, icon: &#39;Idle&#39;, onClick: () =&gt; map.updateLayer(&#39;ant-model&#39;, { animation: &#39;Idle&#39; }) },
   ],
 });
 </code></pre>
