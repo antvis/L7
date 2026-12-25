@@ -1,4 +1,4 @@
-import { FixedSizeList, List } from 'apache-arrow';
+import { DataType } from 'apache-arrow';
 import type { DataTable } from '../../source';
 import type { LinePosition } from '../../source/geojson';
 import { assert } from '../../utils/assert';
@@ -56,12 +56,16 @@ function readPathFeatures<T>(data: DataTable, read: (point: unknown) => T | null
   if (data.length === 0) return [];
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
   assert(geometry, 'Layer data requires a geometry column');
-  const childType = geometry.type.children[0].type;
-  assert(childType instanceof FixedSizeList || childType instanceof List, 'Expected LineString or MultiLineString geometry');
+  const childType = geometry.type.children?.[0]?.type;
+  assert(
+    DataType.isFixedSizeList(childType) || DataType.isList(childType),
+    'Expected LineString or MultiLineString geometry',
+  );
+  const isLineString = DataType.isFixedSizeList(childType);
   const out: T[][][] = [];
   for (let i = 0; i < data.length; i++) {
     const row = geometry.get(i) as Row | null;
-    if (row) out.push(childType instanceof FixedSizeList ? [readPathRow(row, read)] : readPathsRow(row, read));
+    if (row) out.push(isLineString ? [readPathRow(row, read)] : readPathsRow(row, read));
     else out.push([]);
   }
   return out;
@@ -83,9 +87,9 @@ export function readPolygons(data: DataTable): Point[][][][] {
   if (data.length === 0) return [];
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
   assert(geometry, 'Layer data requires a geometry column');
-  const childType = geometry.type.children[0].type;
-  assert(childType instanceof List, 'Expected Polygon or MultiPolygon geometry');
-  const isPolygon = childType.children[0].type instanceof FixedSizeList;
+  const childType = geometry.type.children?.[0]?.type;
+  assert(DataType.isList(childType), 'Expected Polygon or MultiPolygon geometry');
+  const isPolygon = DataType.isFixedSizeList(childType.children[0]?.type);
   const out: Point[][][][] = [];
   for (let i = 0; i < data.length; i++) {
     const row = geometry.get(i) as Row | null;
@@ -100,7 +104,7 @@ export function extractPositions(data: DataTable): Float32Array {
   if (data.length === 0) return new Float32Array(0);
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
   assert(
-    geometry?.type instanceof FixedSizeList && (geometry.type.listSize === 2 || geometry.type.listSize === 3),
+    geometry && DataType.isFixedSizeList(geometry.type) && (geometry.type.listSize === 2 || geometry.type.listSize === 3),
     'Expected Point geometry',
   );
   const out = new Float32Array(data.length * 2);
@@ -115,7 +119,7 @@ export function extractPositions(data: DataTable): Float32Array {
 
 export function extractPointElevations(data: DataTable): Float32Array | undefined {
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
-  if (!(geometry?.type instanceof FixedSizeList) || geometry.type.listSize !== 3) return undefined;
+  if (!geometry || !DataType.isFixedSizeList(geometry.type) || geometry.type.listSize !== 3) return undefined;
   const coords = geometry.getChildAt(0)!;
   return Float32Array.from({ length: data.length }, (_, index) => coords.get(index * 3 + 2) ?? 0);
 }

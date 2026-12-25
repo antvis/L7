@@ -1,4 +1,4 @@
-import { Struct } from 'apache-arrow';
+import { DataType } from 'apache-arrow';
 import type { DataTable } from '../source';
 
 const propertiesCache = new WeakMap<
@@ -24,7 +24,7 @@ export function getProperties(
     if (field.name === geometry) continue;
     const value = data.arrow.getChild(field.name)?.get(index);
     if (value === null || value === undefined) continue;
-    if (field.type instanceof Struct && field.name === 'properties') {
+    if (DataType.isStruct(field.type) && field.name === 'properties') {
       for (const [k, v] of Object.entries(value)) {
         if (k !== '__proto__' && v !== null && v !== '') out[k] = v;
       }

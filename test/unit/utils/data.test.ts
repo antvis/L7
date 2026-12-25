@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Field, Int32, Struct } from 'apache-arrow';
+import { Field, Int32, Struct, Type } from 'apache-arrow';
 import { tableFromGeoJSON } from '../../../src/source/geojson';
 import type { DataTable } from '../../../src/source/table';
 import { getProperties } from '../../../src/utils/data';
@@ -96,5 +96,35 @@ describe('getProperties', () => {
     });
 
     expect(getProperties(data, 0)).toBeNull();
+  });
+
+  it('flattens a properties Struct column from a separate apache-arrow instance', () => {
+    const real = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [0, 0] },
+          properties: { name: 'alpha', count: 3, empty: '' },
+        },
+      ],
+    });
+    const fields = real.arrow.schema.fields.map((field) =>
+      field.name === 'properties'
+        ? { name: field.name, type: { typeId: Type.Struct, children: field.type.children } }
+        : field,
+    );
+    const propsField = fields.find((field) => field.name === 'properties')!;
+    expect(propsField.type instanceof Struct).toBe(false);
+
+    const foreign: DataTable = {
+      ...real,
+      arrow: {
+        schema: { fields },
+        getChild: (name: string) => real.arrow.getChild(name),
+      } as unknown as DataTable['arrow'],
+    };
+
+    expect(getProperties(foreign, 0)).toStrictEqual({ name: 'alpha', count: 3 });
   });
 });
