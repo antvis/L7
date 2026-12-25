@@ -4,6 +4,8 @@ Measure, buffer, clip, and summarize GeoJSON with the L7 3.0 spatial analysis AP
 
 Use `analyze` to select an operator by `type`, or import an operator by name. See the [spatial analysis operator API](https://l7.antv.vision/documentation/analysis/operators/index.md) for both forms and their results.
 
+Try [station buffers](https://l7.antv.vision/examples/analysis-station-buffer/index.md) and [station counts by borough](https://l7.antv.vision/examples/analysis-stations-within/index.md) with New York City transit data.
+
 ## Draw a 500-meter buffer
 
 Using `places` and `map` from the [quick start](https://l7.antv.vision/documentation/quickstart/index.md), buffer the West Lake point and display the result as a [polygon layer](https://l7.antv.vision/documentation/layers/configuration/index.md#polygon).

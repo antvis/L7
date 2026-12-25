@@ -93,6 +93,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         <nav aria-label="On this page"><a href="#draw-a-500-meter-buffer">Draw a 500-meter buffer</a><a href="#inputs-and-results">Inputs and results</a><a href="#operator-list">Operator list</a></nav>
       </details>
       <article class="docs-prose"><p>Use <code>analyze</code> to select an operator by <code>type</code>, or import an operator by name. See the <a href="/documentation/analysis/operators/">spatial analysis operator API</a> for both forms and their results.</p>
+<p>Try <a href="/examples/analysis-station-buffer/">station buffers</a> and <a href="/examples/analysis-stations-within/">station counts by borough</a> with New York City transit data.</p>
 <h2 id="draw-a-500-meter-buffer"><a class="docs-heading-link" href="#draw-a-500-meter-buffer">Draw a 500-meter buffer</a></h2><p>Using <code>places</code> and <code>map</code> from the <a href="/documentation/quickstart/">quick start</a>, buffer the West Lake point and display the result as a <a href="/documentation/layers/configuration/#polygon">polygon layer</a>.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { analyze } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7/analysis'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
@@ -160,6 +161,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 Measure, buffer, clip, and summarize GeoJSON with the L7 3.0 spatial analysis API. Run it without a map in the browser or Node.js, or use the results as layer data.
 
 Use `analyze` to select an operator by `type`, or import an operator by name. See the [spatial analysis operator API](/documentation/analysis/operators/) for both forms and their results.
+
+Try [station buffers](/examples/analysis-station-buffer/) and [station counts by borough](/examples/analysis-stations-within/) with New York City transit data.
 
 ## Draw a 500-meter buffer
 

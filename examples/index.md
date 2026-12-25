@@ -1,6 +1,6 @@
 # L7 Live Examples
 
-157 runnable map examples, each with complete copyable source code.
+159 runnable map examples, each with complete copyable source code.
 
 ## Map scenes
 
@@ -66,6 +66,8 @@
 - [Reuse a GeoArrow table](https://l7.antv.vision/examples/arrow-reuse-table/index.md): Reuse one GeoArrow table for the markers and text labels.
 - [Load a layer specification from JSON](https://l7.antv.vision/examples/layer-spec-restore/index.md): Load a JSON layer specification containing a data source and a scale, then pass it to addLayer.
 - [Round-trip a layer style](https://l7.antv.vision/examples/layer-spec-roundtrip/index.md): Serialize and restore declarative color and size mappings with JSON.
+- [Station buffers](https://l7.antv.vision/examples/analysis-station-buffer/index.md): Use buffer to draw a 500 m straight-line radius around each station. Change the radius to compare overlaps or hover over a station for its name.
+- [Stations by borough](https://l7.antv.vision/examples/analysis-stations-within/index.md): Use summarizeWithin to count stations inside each New York City borough. Brighter areas have more stations. Hover for exact counts.
 - [Share an MVT source](https://l7.antv.vision/examples/mvt-source-layers/index.md): Draw lakes, river casings, and river lines from one OpenFreeMap vector tile source.
 - [Points from vector tiles](https://l7.antv.vision/examples/mvt-point-features/index.md): Read OpenFreeMap city points from vector tiles and color them.
 - [Georeference an image](https://l7.antv.vision/examples/bitmap-georeference/index.md): Place the Alps shaded relief image using its geographic bounds.

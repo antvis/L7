@@ -4,6 +4,8 @@
 
 可以用 `analyze` 按 `type` 选择算子，也可以按名称直接导入算子。两种调用方式及各算子的返回值见[空间分析算子 API](https://l7.antv.vision/zh/documentation/analysis/operators/index.md)。
 
+用纽约轨道交通数据试试[站点缓冲区](https://l7.antv.vision/zh/examples/analysis-station-buffer/index.md)和[按行政区统计站点](https://l7.antv.vision/zh/examples/analysis-stations-within/index.md)。
+
 ## 绘制 500 米缓冲区
 
 沿用[快速开始](https://l7.antv.vision/zh/documentation/quickstart/index.md)中的 `places` 和 `map`，以西湖点位为中心计算缓冲区，再用[面图层](https://l7.antv.vision/zh/documentation/layers/configuration/index.md#polygon)展示。

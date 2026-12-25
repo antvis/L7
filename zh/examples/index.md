@@ -1,6 +1,6 @@
 # L7 在线示例
 
-共 157 个可运行的地图示例，每个示例附完整可复制的源码。
+共 159 个可运行的地图示例，每个示例附完整可复制的源码。
 
 ## 场景地图
 
@@ -66,6 +66,8 @@
 - [共享 GeoArrow 表](https://l7.antv.vision/zh/examples/arrow-reuse-table/index.md): 同一张列式表同时供点和标签图层使用。
 - [从 JSON 恢复图层配置](https://l7.antv.vision/zh/examples/layer-spec-restore/index.md): 加载包含数据源和比例尺的 JSON 配置，并交给 addLayer。
 - [序列化图层样式](https://l7.antv.vision/zh/examples/layer-spec-roundtrip/index.md): 用 JSON 对颜色和大小的声明式映射进行往返转换。
+- [站点缓冲区](https://l7.antv.vision/zh/examples/analysis-station-buffer/index.md): 用 buffer 绘制纽约轨道交通站点周边 500 米的直线距离范围。切换半径观察缓冲区重叠，悬停查看站名。
+- [按行政区统计站点](https://l7.antv.vision/zh/examples/analysis-stations-within/index.md): 用 summarizeWithin 统计纽约各区边界内的轨道交通站点。颜色越亮，站点越多。悬停查看各区数量。
 - [共享 MVT 数据源](https://l7.antv.vision/zh/examples/mvt-source-layers/index.md): 从同一个 OpenFreeMap 矢量瓦片源绘制湖泊、水道外框和水道内线。
 - [MVT 点要素](https://l7.antv.vision/zh/examples/mvt-point-features/index.md): 读取 OpenFreeMap 矢量瓦片中的城市点并分配颜色。
 - [影像四至范围](https://l7.antv.vision/zh/examples/bitmap-georeference/index.md): 将阿尔卑斯山阴影影像贴在给定的经纬度边界上。

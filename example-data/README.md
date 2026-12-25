@@ -4,6 +4,7 @@ The files below are snapshots for the L7 example gallery. The demo code contains
 
 | Files | Source and modifications |
 | --- | --- |
+| `nyc-station-complexes.geojson` | [MTA Subway Stations and Complexes](https://data.ny.gov/Transportation/MTA-Subway-Stations-and-Complexes/5f5g-n3cz) via [Open NY](https://data.ny.gov/dataset/OPEN-NY-Terms-Of-Use/77gx-ii52), December 2026. One point per complex, including Staten Island Railway. Retains the display name, longitude and latitude. |
 | `cities.geojson`, `city-population.csv` | [GeoNames cities15000](https://download.geonames.org/export/dump/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All 34,280 cities with population ≥ 15,000, keeping name, population, and a capital flag (feature code PPLC); `city-population.csv` holds the same points sorted by population. |
 | `countries.geojson` | [Natural Earth v5.1.2](https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson), [public domain](https://www.naturalearthdata.com/about/terms-of-use/). Retains selected attributes from its countries (1:110m). Country polygons use a common MultiPolygon type. |
 | `lakes.geojson` | [HydroLAKES v1.0](https://www.hydrosheds.org/products/hydrolakes), free for scientific, educational, and other uses. The 3,000 largest lakes (≥ 10 km², up to the Caspian Sea at 377,000 km²), keeping `name` and `area` (km²); polygons simplified per lake size and coordinates rounded to 4 decimal places. |
