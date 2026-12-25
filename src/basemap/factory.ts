@@ -114,6 +114,7 @@ export type MapInput = BasemapFactory | BasemapInstance | CameraProvider | Stand
 export interface ResolvedBasemap {
   provider: CameraProvider;
   overlayZIndex?: number;
+  mountOverlay?(canvas: HTMLCanvasElement): void;
   backgroundColor?: ColorValue;
   /** External basemap instance; null when there is no basemap or a custom Provider is supplied */
   instance: unknown;
@@ -135,7 +136,11 @@ function isCameraProvider(value: unknown): value is CameraProvider {
 function wrapInstance(instance: BasemapInstance): ResolvedBasemap {
   if (isTiandituInstance(instance)) {
     // The SDK's map pane uses z-index 400, below its controls.
-    return { provider: new TiandituCameraProvider(instance), instance, ownsProvider: true, overlayZIndex: 401 };
+    const provider = new TiandituCameraProvider(instance);
+    return {
+      provider, instance, ownsProvider: true, overlayZIndex: 401,
+      mountOverlay: (canvas) => provider.mountOverlay(canvas),
+    };
   }
   let provider: CameraProvider;
   if (isGoogleInstance(instance)) provider = new GoogleCameraProvider(instance);

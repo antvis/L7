@@ -15,8 +15,8 @@ const posts = [{
   id: 'v3', slug: 'l7-3-0-preview', date: '2026-12-11', example: 'scene-china-migration-glow',
   caption: { zh: '在高德底图上绘制的城市迁徙弧线', en: 'City migration arcs drawn over an AMap basemap' },
 }, {
-  id: 'compliant-maps', slug: 'china-compliant-maps', date: '2026-12-18', example: 'tianditu-vector',
-  caption: { zh: '用天地图底图与官方省界数据绘制的合规地图', en: 'A compliant map built on a Tianditu basemap with official province boundaries' },
+  id: 'compliant-maps', slug: 'china-compliant-maps', date: '2026-12-18', example: 'tianditu-sdk',
+  caption: { zh: '在天地图 JavaScript SDK 上查看川滇及周边地震的震级与震源深度', en: 'Earthquake magnitude and depth near Sichuan and Yunnan on the Tianditu JavaScript SDK' },
 }];
 const languages = { zh: 'zh-CN', en: 'en' };
 const blogIntro = { zh: '版本动态、设计思考和地图案例。', en: 'Release updates, design notes, and map stories.' };

@@ -124,7 +124,7 @@ L7 supports [7+ widely used basemap services and SDKs](https://l7.antv.vision/do
 
 <p>
   <a href="https://l7.antv.vision/examples/camera-globe-cities/"><img src="./site/public/examples/camera-globe-cities.webp" width="360" alt="U.S. state boundaries and city routes on the globe" /></a>
-  <a href="https://l7.antv.vision/examples/tianditu-terrain/"><img src="./site/public/examples/tianditu-terrain.webp" width="360" alt="Tianditu terrain basemap with city and mountain labels" /></a>
+  <a href="https://l7.antv.vision/examples/tianditu-sdk/"><img src="./site/public/examples/tianditu-sdk.webp" width="360" alt="Sichuan–Yunnan earthquakes on the Tianditu JavaScript SDK" /></a>
 </p>
 
 ### Data

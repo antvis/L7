@@ -264,7 +264,9 @@ await map.ready;
 
 使用 SDK 默认的墨卡托投影（`EPSG:900913`），图层坐标为 `[经度, 纬度]`。L7 的缩放级别比 SDK 小 1。L7 销毁时会移除自己的监听，底图实例仍由应用管理。
 
-[天地图 SDK 示例](/examples/tianditu-sdk/)展示了点、线、面叠加和地标点击拾取。
+L7 用 CSS 变换跟随 SDK 的缩放动画，让底图与图层一起移动。
+
+[天地图 SDK 示例](/examples/tianditu-sdk/)用 L7 点图层展示震级和震源深度，用原生 `T.Marker` 标出 M7+ 地震。圆点和图钉均可点击查看地震详情。
 
 ### 通过 MapLibre GL 加载天地图瓦片
 
@@ -296,8 +298,6 @@ await map.ready;
 | `style` | `StyleSpecification` | - | 将 `tdtStyle()` 返回的 MapLibre v8 样式传给 SDK。 |
 | `center` | `[number, number]` | SDK 默认 | 可选，初始 `[经度, 纬度]`，单位为度。 |
 | `zoom` | `number` | SDK 默认 | 可选，MapLibre 的初始缩放级别；L7 使用同一级别。 |
-
-参见[天地图示例](/examples/tianditu-vector/)。
 
 ## 高德地图
 

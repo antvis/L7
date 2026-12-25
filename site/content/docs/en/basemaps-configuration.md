@@ -264,7 +264,9 @@ await map.ready;
 
 Use the SDK's default Mercator projection (`EPSG:900913`) and pass layer coordinates as `[longitude, latitude]`. L7 zoom is one level below SDK zoom. Destroying L7 removes its listeners and leaves the SDK instance under your application's control.
 
-The [Tianditu SDK example](/examples/tianditu-sdk/) overlays points, lines, and polygons and demonstrates picking by clicking a landmark.
+L7 follows the SDK’s zoom animation with a CSS transform so the basemap and overlays move together.
+
+The [Tianditu SDK example](/examples/tianditu-sdk/) uses an L7 point layer to show earthquake magnitude and depth, with native `T.Marker` markers for M7+ events. Click either symbol to inspect an event.
 
 ### Load Tianditu tiles with MapLibre GL
 
@@ -296,8 +298,6 @@ Pass `tk` and `type` to `tdtStyle()` and the remaining options to MapLibre GL.
 | `style` | `StyleSpecification` | - | Pass the MapLibre v8 style returned by `tdtStyle()` to the SDK. |
 | `center` | `[number, number]` | SDK default | Optional initial `[longitude, latitude]` in degrees. |
 | `zoom` | `number` | SDK default | Optional initial MapLibre zoom. L7 uses the same scale. |
-
-See the [Tianditu example](/examples/tianditu-vector/).
 
 ## AMap
 
