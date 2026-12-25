@@ -6,7 +6,7 @@ import * as lumaWgsl from '@luma.gl/shaders/wgsl';
 // Warning: Not intended for public use
 export { lumaCore as __lumaCore, lumaGlsl as __lumaGlsl, lumaWgsl as __lumaWgsl };
 
-export const version = '3.0.0';
+export const version = '3.0.1';
 
 export { Map } from './map';
 export { tdtStyle } from './basemap';
