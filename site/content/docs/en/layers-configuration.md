@@ -601,6 +601,7 @@ await map.addLayer({
 | `minTileZoom` | `number` | `0` | Minimum tile level. Tiles are skipped below this level. |
 | `maxTileZoom` | `number` | `20` | Maximum tile level. Its tiles can stay visible as the map zooms further in. |
 | `maxCacheSize` | `number` | `128` | Tile cache size. |
+| `tileScheme` | `'mercator' \| 'geodetic'` | `'mercator'` | Source tile grid. `geodetic` uses a 2 × 1 root grid and linear longitude and latitude, with `{x}` increasing east and `{y}` increasing south. It covers both poles and renders only in globe views. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |

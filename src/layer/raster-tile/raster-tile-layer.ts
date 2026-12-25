@@ -16,13 +16,13 @@ import {
   resolveOpacity,
   resolveVisible,
   sourceTile,
+  tileCenter,
   tileFromId,
   tileId,
   visibleRasterTiles,
   type Tile,
 } from '../utils';
 import { ResourceTracker } from '../utils/resource-tracker';
-import { tileLat } from '../utils/tile';
 
 interface TileModel {
   model: Model;
@@ -45,6 +45,8 @@ export interface RasterTileOptions extends BaseLayerOptions {
   maxTileZoom?: number;
   /** Tile cache limit (number of tiles), defaults to 128 */
   maxCacheSize?: number;
+  /** Source tile matrix: 'mercator' (default) or 'geodetic' (2x1 root grid, north-origin linear latitude, globe only). */
+  tileScheme?: 'mercator' | 'geodetic';
 }
 
 /**
@@ -60,6 +62,7 @@ export class RasterTileLayer implements Layer {
   private readonly maxZoom: number;
   private readonly opacity: number;
   private readonly cacheSize: number;
+  private readonly geodetic: boolean;
   private readonly source: TileSource<RasterTileImage | null>;
   private preloadIds: string[] = [];
   private preparedFlight?: 'waiting' | 'playing';
@@ -90,6 +93,7 @@ export class RasterTileLayer implements Layer {
     assert(!(this.maxZoom < this.minZoom), 'maxTileZoom must not be less than minTileZoom');
     this.opacity = resolveOpacity(options);
     this.cacheSize = options.maxCacheSize ?? 128;
+    this.geodetic = options.tileScheme === 'geodetic';
     this.source = new TileSource({
       maxCacheSize: this.cacheSize,
       cancelInvisibleRequests: typeof this.tileData === 'function',
@@ -112,18 +116,18 @@ export class RasterTileLayer implements Layer {
     viewports.forEach((view, index) => {
       if (Math.max(0, view.zoom) < this.minZoom) return;
       const isDestination = index === viewports.length - 1;
-      const tiles = visibleRasterTiles(view, this.maxZoom).map((tile) => {
-        const [x, y] = view.project([(tile.x + 0.5) * 360 / 2 ** tile.z - 180, tileLat(tile.y + 0.5, tile.z)]);
+      const tiles = visibleRasterTiles(view, this.maxZoom, this.geodetic).map((tile) => {
+        const [x, y] = view.project(tileCenter(tile, this.geodetic));
         const distance = (x - view.width / 2) ** 2 + (y - view.height / 2) ** 2;
         return { tile, distance };
       }).sort((a, b) => a.distance - b.distance);
       for (const { tile } of tiles) {
         if (isDestination) {
-          destination.add(tileId(sourceTile(tile)));
+          destination.add(tileId(sourceTile(tile, this.geodetic)));
         } else {
           const z = Math.max(Math.min(Math.floor(this.minZoom), tile.z), tile.z - 1);
           const ids = corridor.get(z) ?? new Set<string>();
-          ids.add(tileId(sourceTile(ancestorTile(tile, z))));
+          ids.add(tileId(sourceTile(ancestorTile(tile, z), this.geodetic)));
           corridor.set(z, ids);
         }
       }
@@ -148,8 +152,8 @@ export class RasterTileLayer implements Layer {
     if (!device) return;
     const vp = viewport as RenderViewport;
     const globe = vp.projection === 'globe';
-    const tiles = Math.max(0, vp.zoom) < this.minZoom ? [] : visibleRasterTiles(vp, this.maxZoom);
-    const sources = tiles.map(sourceTile);
+    const tiles = Math.max(0, vp.zoom) < this.minZoom ? [] : visibleRasterTiles(vp, this.maxZoom, this.geodetic);
+    const sources = tiles.map((tile) => sourceTile(tile, this.geodetic));
     const requested = new Set<string>();
     const visible = new Set(sources.map(tileId));
     const placements: TilePlacement[] = [];
@@ -286,7 +290,7 @@ export class RasterTileLayer implements Layer {
   private createModel(device: Device, tile: Tile, texture: Texture, sourceZoom: number, id: string, globe: boolean): TileModel {
     const resources = new ResourceTracker();
     try {
-      const quad = buildTileQuad(tile, globe, sourceZoom);
+      const quad = buildTileQuad(tile, globe, sourceZoom, this.geodetic);
       const model = createTexturedQuadModel(device, resources, `${this.id}-${id}`, quad, texture, RASTER_TILE_VERTEX);
       return { model, resources };
     } catch (error) {

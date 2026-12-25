@@ -1121,6 +1121,47 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
+  test('renders geodetic raster tile ancestors at both poles without a bitmap', async () => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(probe, { type: 'globe', center: [0, 65], zoom: 0.6 });
+      const requests = await map.evaluateHandle(async (map) => {
+        const requests: string[] = [];
+        await map.addLayer({
+          id: 'geodetic', type: 'raster-tile', tileScheme: 'geodetic', maxTileZoom: 1,
+          data: async ({ z, x, y }) => {
+            requests.push(`${z}/${x}/${y}`);
+            if (z !== 0) return null;
+            const image = new OffscreenCanvas(16, 16);
+            const context = image.getContext('2d')!;
+            context.fillStyle = x === 0 ? '#0000ff' : '#ff0000';
+            context.fillRect(0, 0, 16, 4);
+            context.fillStyle = '#00ff00';
+            context.fillRect(0, 4, 16, 12);
+            return image.transferToImageBitmap();
+          },
+        });
+        return requests;
+      });
+      const colors = async (points: [number, number][]) => {
+        const pixels = await map.evaluate((map, points) => points.map((point) => map.project(point)!), points);
+        const image = PNG.sync.read(await probe.locator('canvas').screenshot());
+        return pixels.map(([x, y]) => {
+          const offset = (Math.floor(y) * image.width + Math.floor(x)) * 4;
+          return [...image.data.subarray(offset, offset + 4)];
+        });
+      };
+      await expect.poll(() => colors([[-60, 88], [60, 88], [40, 56], [40, 32]])).toEqual([
+        [0, 0, 255, 255], [255, 0, 0, 255], [255, 0, 0, 255], [0, 255, 0, 255],
+      ]);
+      await map.evaluate((map) => map.setCenter([0, -65]));
+      await expect.poll(() => colors([[60, -88]])).toEqual([[0, 255, 0, 255]]);
+      expect(await requests.jsonValue()).toEqual(expect.arrayContaining(['0/0/0', '0/1/0', '1/3/0']));
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
   test('caches missing raster tiles, draws ancestor imagery and aborts removed layers', async () => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
     try {

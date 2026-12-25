@@ -601,6 +601,7 @@ await map.addLayer({
 | `minTileZoom` | `number` | `0` | 最低瓦片级别。低于此级别时不加载。 |
 | `maxTileZoom` | `number` | `20` | 最高瓦片级别。地图继续放大时可显示该级别的瓦片。 |
 | `maxCacheSize` | `number` | `128` | 缓存瓦片数。 |
+| `tileScheme` | `'mercator' \| 'geodetic'` | `'mercator'` | 瓦片源网格。`geodetic` 从 2 × 1 根网格开始，按经纬度等分，`{x}` 向东、`{y}` 向南递增。覆盖南北两极，仅在 globe 视图中绘制。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
