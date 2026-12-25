@@ -65,6 +65,15 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'tianditu-sdk', category: 'basemap', size: [800, 480], background: '#e9f5f4',
+    requiresSameOrigin: true,
+    topic: { zh: '天地图', en: 'Tianditu' },
+    copy: {
+      zh: ['天地图 JavaScript API · 北京中轴线', '在天地图 SDK 实例上叠加故宫范围、中轴线与地标，点击地标查看名称。'],
+      en: ['Beijing’s Central Axis on the Tianditu SDK', 'Overlay the Forbidden City footprint, Central Axis, and clickable landmarks on a Tianditu SDK map.'],
+    },
+  },
+  {
     id: 'tianditu-vector', category: 'basemap', size: [800, 480], background: '#e9f5f4',
     topic: { zh: '天地图', en: 'Tianditu' },
     attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',

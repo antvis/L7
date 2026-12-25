@@ -27,7 +27,7 @@ If an image or tile set is data you want to style, reorder or hide as part of th
 
 ## Connect or reuse an SDK map
 
-- **China compliance**: [Tianditu](/documentation/basemaps/configuration/#tianditu) (via MapLibre), [AMap](/documentation/basemaps/configuration/#amap), [Baidu Maps](/documentation/basemaps/configuration/#baidu-maps), and [Tencent Maps](/documentation/basemaps/configuration/#tencent-maps).
+- **China compliance**: [Tianditu](/documentation/basemaps/configuration/#tianditu) (JavaScript API or MapLibre), [AMap](/documentation/basemaps/configuration/#amap), [Baidu Maps](/documentation/basemaps/configuration/#baidu-maps), and [Tencent Maps](/documentation/basemaps/configuration/#tencent-maps).
 - **Other SDKs**: [MapLibre](/documentation/basemaps/configuration/#maplibre-gl), [Mapbox](/documentation/basemaps/configuration/#mapbox-gl-js), and [Google Maps](/documentation/basemaps/configuration/#google-maps).
 
 The China compliance label identifies domestic basemap services, not a compliance determination for your application. Before public display, check service terms and [attribution](/documentation/map/#attribution) and confirm any map review and approval-number requirements under the [Regulations on Map Management](https://www.moj.gov.cn/pub/sfbgw/zcjd/201512/t20151214_390098.html).

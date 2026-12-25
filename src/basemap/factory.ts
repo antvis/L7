@@ -7,12 +7,14 @@ import {
   isGoogleInstance,
   isMapLibreInstance,
   isTencentInstance,
+  isTiandituInstance,
 } from '../utils/basemap';
 import type { CameraProvider } from './camera-provider';
 import { MapLibreCameraProvider, type MapLibreInstance } from './maplibre';
 import { GaodeCameraProvider, type GaodeInstance } from './gaode';
 import { BaiduCameraProvider, type BaiduInstance } from './baidu';
 import { TencentCameraProvider, type TencentInstance } from './tencent';
+import { TiandituCameraProvider, type TiandituInstance } from './tianditu';
 import { GoogleCameraProvider, type GoogleInstance } from './google';
 import { StandaloneCameraProvider, type CameraLimits } from './standalone-provider';
 
@@ -104,13 +106,14 @@ export type StandaloneBasemap = NoneBasemap | CartesianBasemap | (LocalViewOptio
 });
 
 /** Supported external basemap SDK instances. */
-export type BasemapInstance = MapLibreInstance | GaodeInstance | BaiduInstance | TencentInstance | GoogleInstance;
+export type BasemapInstance = MapLibreInstance | GaodeInstance | BaiduInstance | TencentInstance | GoogleInstance | TiandituInstance;
 
 /** Input for the Map's map field. */
 export type MapInput = BasemapFactory | BasemapInstance | CameraProvider | StandaloneBasemap;
 
 export interface ResolvedBasemap {
   provider: CameraProvider;
+  overlayZIndex?: number;
   backgroundColor?: ColorValue;
   /** External basemap instance; null when there is no basemap or a custom Provider is supplied */
   instance: unknown;
@@ -130,6 +133,10 @@ function isCameraProvider(value: unknown): value is CameraProvider {
 
 /** Wraps a basemap instance: dispatches to the matching provider by shape. */
 function wrapInstance(instance: BasemapInstance): ResolvedBasemap {
+  if (isTiandituInstance(instance)) {
+    // The SDK's map pane uses z-index 400, below its controls.
+    return { provider: new TiandituCameraProvider(instance), instance, ownsProvider: true, overlayZIndex: 401 };
+  }
   let provider: CameraProvider;
   if (isGoogleInstance(instance)) provider = new GoogleCameraProvider(instance);
   else if (isBaiduInstance(instance)) provider = new BaiduCameraProvider(instance);

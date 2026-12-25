@@ -248,9 +248,25 @@ await map.ready;
 
 ## 天地图
 
-**国内合规**。需要在面向国内的地图中使用带注记的街道、影像或地貌底图时，可通过 MapLibre GL 接入天地图，再叠加 L7 图层。
+### 接入天地图 JavaScript API
 
-**最简案例**
+已有天地图应用可以直接把初始化完成的 `T.Map` 实例交给 L7，也可以通过工厂函数在 L7 提供的容器内创建实例。先按[官方指南](https://lbs.tianditu.gov.cn/api/js4.0/guide.html)加载带开发者密钥的 JavaScript API 4.0。
+
+```javascript
+import { Map } from '@antv/l7';
+
+const basemap = new T.Map(document.getElementById('map'));
+basemap.centerAndZoom(new T.LngLat(116.391, 39.916), 14);
+
+const map = new Map({ map: basemap });
+await map.ready;
+```
+
+使用 SDK 默认的墨卡托投影（`EPSG:900913`），图层坐标为 `[经度, 纬度]`。L7 的缩放级别比 SDK 小 1。L7 销毁时会移除自己的监听，底图实例仍由应用管理。
+
+[天地图 SDK 示例](/examples/tianditu-sdk/)展示了点、线、面叠加和地标点击拾取。
+
+### 通过 MapLibre GL 加载天地图瓦片
 
 安装 `maplibre-gl`，准备天地图开发者密钥。
 

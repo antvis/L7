@@ -248,9 +248,25 @@ await map.ready;
 
 ## Tianditu
 
-**China compliance**. Use Tianditu through MapLibre GL when a map for China needs street tiles, imagery, or raster relief with labels beneath the L7 layers.
+### Connect the Tianditu JavaScript API
 
-**Minimal example**
+Pass an initialized `T.Map` directly to L7, or construct it in a factory using the container supplied by L7. Load the JavaScript API 4.0 with your developer key as described in the [official guide](https://lbs.tianditu.gov.cn/api/js4.0/guide.html).
+
+```javascript
+import { Map } from '@antv/l7';
+
+const basemap = new T.Map(document.getElementById('map'));
+basemap.centerAndZoom(new T.LngLat(116.391, 39.916), 14);
+
+const map = new Map({ map: basemap });
+await map.ready;
+```
+
+Use the SDK's default Mercator projection (`EPSG:900913`) and pass layer coordinates as `[longitude, latitude]`. L7 zoom is one level below SDK zoom. Destroying L7 removes its listeners and leaves the SDK instance under your application's control.
+
+The [Tianditu SDK example](/examples/tianditu-sdk/) overlays points, lines, and polygons and demonstrates picking by clicking a landmark.
+
+### Load Tianditu tiles with MapLibre GL
 
 Install `maplibre-gl` and provide a Tianditu developer key.
 

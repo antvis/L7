@@ -27,7 +27,7 @@ await map.ready;
 
 ## 接入或复用 SDK 底图
 
-- **国内合规**：[天地图](/documentation/basemaps/configuration/#天地图)（通过 MapLibre 接入）、[高德地图](/documentation/basemaps/configuration/#高德地图)、[百度地图](/documentation/basemaps/configuration/#百度地图)、[腾讯地图](/documentation/basemaps/configuration/#腾讯地图)。
+- **国内合规**：[天地图](/documentation/basemaps/configuration/#天地图)（JavaScript API 或 MapLibre）、[高德地图](/documentation/basemaps/configuration/#高德地图)、[百度地图](/documentation/basemaps/configuration/#百度地图)、[腾讯地图](/documentation/basemaps/configuration/#腾讯地图)。
 - **其他 SDK**：[MapLibre](/documentation/basemaps/configuration/#maplibre-gl)、[Mapbox](/documentation/basemaps/configuration/#mapbox-gl-js)、[Google 地图](/documentation/basemaps/configuration/#google-地图)。
 
 「国内合规」标记提示可选的国内底图服务，不等于对应用合规性的认定。公开展示前，请核对服务授权和[署名要求](/documentation/map/#版权信息)，并按[《地图管理条例》](https://www.moj.gov.cn/pub/sfbgw/zcjd/201512/t20151214_390098.html)确认适用的地图审核和审图号要求。
