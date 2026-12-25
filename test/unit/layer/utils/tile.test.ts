@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildTileQuad, sourceTile, tileCorners, visibleRasterTiles, visibleTiles } from '../../../../src/layer/utils/tile';
+import { buildTileQuad, sourceTile, tileCorners, tileLat, visibleRasterTiles, visibleTiles } from '../../../../src/layer/utils/tile';
 import { GlobeViewport, type WebMercatorViewport } from '../../../../src/engine';
 import { WebMercatorViewport as Viewport } from '../../../../src/engine/web-mercator';
 
@@ -138,5 +138,49 @@ describe('visibleRasterTiles', () => {
     expect(levels(visibleRasterTiles(highDpi, 20))).toEqual([4]);
     expect(levels(visibleRasterTiles(highDpi, 1))).toEqual([1]);
     expect(levels(visibleTiles(viewport, 20))).toEqual([0]);
+  });
+});
+
+describe('geodetic tiles (EPSG:4326)', () => {
+  const camera = { longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 };
+
+  it('uses two 180-degree root tiles and wraps by the full column count', () => {
+    expect(tileCorners(0, 0, 0, true)).toEqual([[-180, 90], [0, 90], [0, -90], [-180, -90]]);
+    expect(tileCorners(0, 1, 0, true)).toEqual([[0, 90], [180, 90], [180, -90], [0, -90]]);
+    expect(sourceTile({ z: 0, x: -1, y: 0 }, true)).toEqual({ z: 0, x: 1, y: 0 });
+    expect(sourceTile({ z: 5, x: 64, y: 31 }, true)).toEqual({ z: 5, x: 0, y: 31 });
+  });
+
+  it('samples linear latitude and the correct quadrant of the eastern parent', () => {
+    const quad = buildTileQuad({ z: 1, x: 3, y: 1 }, true, 0, true);
+    expect([...quad.positions.slice(0, 2)]).toEqual([90, 0]);
+    expect([...quad.uvs.slice(0, 2)]).toEqual([0.5, 0.5]);
+    const middle = quad.uvs.findIndex((v, index) => index % 2 === 1 && v === 0.75);
+    expect(quad.positions[middle]).toBe(-45);
+    expect(tileLat(1, 1, true)).toBe(0);
+  });
+
+  it('selects the level by the 512-pixel root width and keeps both sides of the antimeridian', () => {
+    const view = new GlobeViewport({ ...camera, longitude: 180, zoom: 5.5 }, 128, 128);
+    const tiles = visibleRasterTiles(view, 20, true);
+    expect(new Set(tiles.map(({ z }) => z))).toEqual(new Set([5]));
+    expect(tiles).toEqual(expect.arrayContaining([{ z: 5, x: 63, y: 15 }, { z: 5, x: 0, y: 15 }]));
+    expect(visibleRasterTiles(view, 20)[0].z).toBe(6);
+  });
+
+  it.each([90, -90])('keeps a complete polar row within budget at latitude %i', (latitude) => {
+    const view = new GlobeViewport({ ...camera, latitude, zoom: 20 }, 256, 256);
+    const tiles = visibleRasterTiles(view, 20, true);
+    const z = tiles[0].z;
+    expect(z).toBeLessThan(20);
+    expect(tiles.length).toBeLessThanOrEqual(256);
+    expect(new Set(tiles.map(({ x }) => x)).size).toBe(2 ** (z + 1));
+    expect(tiles.every((tile) => tile.z === z && tile.y === (latitude > 0 ? 0 : 2 ** z - 1))).toBe(true);
+  });
+
+  it('does not select geographic imagery in a planar view', () => {
+    const view = new Viewport(camera, 256, 256);
+    expect(visibleRasterTiles(view, 0, true)).toEqual([]);
+    expect(visibleRasterTiles(view, 0)).not.toHaveLength(0);
   });
 });

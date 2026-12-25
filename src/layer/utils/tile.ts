@@ -11,14 +11,23 @@ export interface Tile {
 
 const MERCATOR_MAX_LAT = 85.05112878;
 const XYZ_TILE_SIZE = 256;
+const RASTER_TILE_BUDGET = 256;
+
+function tileColumns(z: number, geodetic: boolean): number {
+  return 2 ** (z + (geodetic ? 1 : 0));
+}
+
+export function tileCenter({ z, x, y }: Tile, geodetic = false): Point {
+  return [((x + 0.5) / tileColumns(z, geodetic)) * 360 - 180, tileLat(y + 0.5, z, geodetic)];
+}
 
 /** Tile corner longitudes/latitudes: [top-left, top-right, bottom-right, bottom-left] (same convention as buildImageQuad). */
-export function tileCorners(z: number, x: number, y: number): [Point, Point, Point, Point] {
-  const n = 2 ** z;
-  const west = (x / n) * 360 - 180;
-  const east = ((x + 1) / n) * 360 - 180;
-  const north = tileLat(y, z);
-  const south = tileLat(y + 1, z);
+export function tileCorners(z: number, x: number, y: number, geodetic = false): [Point, Point, Point, Point] {
+  const columns = tileColumns(z, geodetic);
+  const west = (x / columns) * 360 - 180;
+  const east = ((x + 1) / columns) * 360 - 180;
+  const north = tileLat(y, z, geodetic);
+  const south = tileLat(y + 1, z, geodetic);
   return [
     [west, north],
     [east, north],
@@ -27,13 +36,13 @@ export function tileCorners(z: number, x: number, y: number): [Point, Point, Poi
   ];
 }
 
-/** Samples the sphere texture by Mercator row so UVs within the tile match the source image. */
+/** Samples the sphere texture by tile row so UVs within the tile match the source image. */
 export function buildTileQuad(
-  { z, x, y }: Tile, globe: boolean, sourceZoom = z,
+  { z, x, y }: Tile, globe: boolean, sourceZoom = z, geodetic = false,
 ): ReturnType<typeof buildImageQuad> {
-  const corners = tileCorners(z, x, y);
+  const corners = tileCorners(z, x, y, geodetic);
   const divisions = 2 ** Math.max(0, 6 - z);
-  const quad = globe ? buildImageQuad(corners, divisions, (v) => tileLat(y + v, z)) : buildImageQuad(corners);
+  const quad = globe ? buildImageQuad(corners, divisions, (v) => tileLat(y + v, z, geodetic)) : buildImageQuad(corners);
   if (sourceZoom < z) {
     const scale = 2 ** (z - sourceZoom);
     const column = wrapColumn(x, scale);
@@ -110,22 +119,24 @@ function viewportCorners(viewport: RenderViewport): [number, number][] {
   ];
 }
 
-export function visibleRasterTiles(viewport: RenderViewport, maxZoom: number): Tile[] {
-  if (!(viewport instanceof GlobeViewport)) return visibleTiles(viewport, maxZoom, true, 256);
-  // Globe camera zoom is based on the viewport size, matching screen pixels to tile pixels via the equatorial circumference.
+export function visibleRasterTiles(viewport: RenderViewport, maxZoom: number, geodetic = false): Tile[] {
+  if (!(viewport instanceof GlobeViewport)) return geodetic ? [] : visibleTiles(viewport, maxZoom, true, RASTER_TILE_BUDGET);
   const worldPixels = 2 * Math.PI * viewport.radius;
-  const z = Math.max(0, Math.min(Math.floor(maxZoom), Math.round(Math.log2(worldPixels / XYZ_TILE_SIZE))));
-  const tiles = visibleGlobeTiles(viewport, z);
-  if (!viewport.mercator?.wrapLongitude) return tiles;
-  const n = 2 ** z;
-  const center = viewport.mercator.centerWorld[0] * n / 512;
-  return tiles.map((tile) => ({ ...tile, x: tile.x - Math.round((tile.x + 0.5 - center) / n) * n }));
+  const rootPixels = tileColumns(0, geodetic) * XYZ_TILE_SIZE;
+  const z = Math.max(0, Math.min(Math.floor(maxZoom), Math.round(Math.log2(worldPixels / rootPixels))));
+  const tiles = visibleGlobeTiles(viewport, z, geodetic, geodetic ? RASTER_TILE_BUDGET : Infinity);
+  const mercator = viewport.mercator;
+  if (!mercator?.wrapLongitude) return tiles;
+  return tiles.map((tile) => {
+    const columns = tileColumns(tile.z, geodetic);
+    const center = mercator.centerWorld[0] * columns / 512;
+    return { ...tile, x: tile.x - Math.round((tile.x + 0.5 - center) / columns) * columns };
+  });
 }
 
-function visibleGlobeTiles(viewport: GlobeViewport, targetZoom: number): Tile[] {
-  const tiles: Tile[] = [];
-  const visit = (z: number, x: number, y: number): void => {
-    const [northwest, , southeast] = tileCorners(z, x, y);
+function visibleGlobeTiles(viewport: GlobeViewport, targetZoom: number, geodetic = false, maxTiles = Infinity): Tile[] {
+  const isVisible = ({ z, x, y }: Tile): boolean => {
+    const [northwest, , southeast] = tileCorners(z, x, y, geodetic);
     const [west, north] = northwest;
     const [east, south] = southeast;
     const latitude = (north + south) / 2;
@@ -133,24 +144,34 @@ function visibleGlobeTiles(viewport: GlobeViewport, targetZoom: number): Tile[] 
     // Bounds the angular distance first along the center parallel, then along meridians, covering the whole tile including its curved edges.
     const angle = (north - south + (east - west) * Math.cos(latitude * Math.PI / 180)) * Math.PI / 360;
     const chord = 2 * Math.sin(Math.min(Math.PI, angle) / 2) + 1e-12;
-    if (viewport.projectDepth(center) > 1 + chord) return;
+    if (viewport.projectDepth(center) > 1 + chord) return false;
     const [px, py] = viewport.projectGlobe(center);
     const radius = chord * viewport.radius;
-    if (px + radius < 0 || px - radius > viewport.width || py + radius < 0 || py - radius > viewport.height) return;
-    if (z === targetZoom) {
-      tiles.push({ z, x, y });
-      return;
-    }
-    for (let dy = 0; dy < 2; dy++) {
-      for (let dx = 0; dx < 2; dx++) visit(z + 1, x * 2 + dx, y * 2 + dy);
-    }
+    return px + radius >= 0 && px - radius <= viewport.width && py + radius >= 0 && py - radius <= viewport.height;
   };
-  visit(0, 0, 0);
+
+  let tiles = Array.from({ length: tileColumns(0, geodetic) }, (_, x) => ({ z: 0, x, y: 0 })).filter(isVisible);
+  for (let z = 1; z <= targetZoom && tiles.length; z++) {
+    const children: Tile[] = [];
+    for (const { x, y } of tiles) {
+      for (let dy = 0; dy < 2; dy++) {
+        for (let dx = 0; dx < 2; dx++) {
+          const tile = { z, x: x * 2 + dx, y: y * 2 + dy };
+          if (!isVisible(tile)) continue;
+          // Keep the previous level's complete coverage instead of dropping part of a polar row.
+          if (children.length === maxTiles) return tiles;
+          children.push(tile);
+        }
+      }
+    }
+    tiles = children;
+  }
   return tiles;
 }
 
-/** Top latitude of a tile row (standard Web Mercator formula). */
-export function tileLat(y: number, z: number): number {
+/** Top latitude of a tile row: standard Web Mercator formula, or linear EPSG:4326 latitude when geodetic. */
+export function tileLat(y: number, z: number, geodetic = false): number {
+  if (geodetic) return 90 - ((y / 2 ** z) * 180);
   return (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / 2 ** z))) * 180) / Math.PI;
 }
 
@@ -170,8 +191,8 @@ export function tileFromId(id: string): Tile {
 }
 
 /** World copies share the image of the corresponding standard XYZ column. */
-export function sourceTile(tile: Tile): Tile {
-  return { ...tile, x: wrapColumn(tile.x, 2 ** tile.z) };
+export function sourceTile(tile: Tile, geodetic = false): Tile {
+  return { ...tile, x: wrapColumn(tile.x, tileColumns(tile.z, geodetic)) };
 }
 
 function wrapColumn(x: number, n: number): number {

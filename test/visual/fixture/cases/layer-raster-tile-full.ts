@@ -30,6 +30,7 @@ export function createCase(): VisualCase {
         minTileZoom: 0,
         maxTileZoom: 0,
         maxCacheSize: 6,
+        tileScheme: 'mercator',
       } satisfies FullLayerConfig<'raster-tile'>,
     ],
     async afterAdd(map) {
