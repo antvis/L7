@@ -94,7 +94,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       </details>
       <article class="docs-prose"><p>选型见<a href="/zh/documentation/layers/#%E9%80%89%E6%8B%A9%E5%9B%BE%E5%B1%82">图层总览</a>，案例沿用<a href="/zh/documentation/quickstart/">快速开始</a>中的 <code>map</code>。</p>
 <p><span id="accessorvalue"></span> 表格中标为 <code>AccessorValue&lt;T&gt;</code> 的字段可接受 <code>T</code> 类型的常量、常量通道 <code>{ value: T }</code>、<code>({ properties, index }) =&gt; value</code> 函数，或字段通道 <code>{ field, scale?, fallback? }</code>。通道不能同时包含 <code>value</code> 和 <code>field</code>。常量和字段通道的值符合 JSON 格式时可序列化。比例尺选型见<a href="/zh/documentation/layers/style/">数据驱动样式</a>。</p>
-<p><span id="colorvalue"></span> <code>ColorValue</code> 支持两种写法：十六进制字符串 <code>#rgb</code>、<code>#rrggbb</code>、<code>#rrggbbaa</code>（如 <code>&#39;#1890ff80&#39;</code>，末两位是不透明度）；或 <code>[r, g, b, a]</code> 元组（如 <code>[0, 0.5, 1, 0.5]</code>，四个通道都取 <code>0</code> 到 <code>1</code>）。不支持颜色名称或 <code>rgb()</code>、<code>rgba()</code> 字符串。</p>
+<p><span id="colorvalue"></span> <code>ColorValue</code> 支持两种写法：十六进制字符串 <code>#rgb</code>、<code>#rrggbb</code>、<code>#rrggbbaa</code>（如 <code>&#39;#1890ff80&#39;</code>，末两位是不透明度）；或 <code>[r, g, b, a]</code> 元组（如 <code>[0, 0.5, 1, 0.5]</code>，四个通道都取 <code>0</code> 到 <code>1</code>）。不支持颜色名称或 <code>rgb()</code>、<code>rgba()</code> 字符串，传入会抛错；需要透明时用 <code>&#39;#00000000&#39;</code> 或 <code>[0, 0, 0, 0]</code>。</p>
 <h2 id="point"><a class="docs-heading-link" href="#point"><code>point</code></a></h2><p>将位置绘制为屏幕尺寸固定的圆形、方形或菱形标记。</p>
 <p><strong>最简案例</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -2872,7 +2872,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 
 &lt;span id=&quot;accessorvalue&quot;&gt;&lt;/span&gt; 表格中标为 `AccessorValue&lt;T&gt;` 的字段可接受 `T` 类型的常量、常量通道 `{ value: T }`、`({ properties, index }) =&gt; value` 函数，或字段通道 `{ field, scale?, fallback? }`。通道不能同时包含 `value` 和 `field`。常量和字段通道的值符合 JSON 格式时可序列化。比例尺选型见[数据驱动样式](/documentation/layers/style/)。
 
-&lt;span id=&quot;colorvalue&quot;&gt;&lt;/span&gt; `ColorValue` 支持两种写法：十六进制字符串 `#rgb`、`#rrggbb`、`#rrggbbaa`（如 `&#39;#1890ff80&#39;`，末两位是不透明度）；或 `[r, g, b, a]` 元组（如 `[0, 0.5, 1, 0.5]`，四个通道都取 `0` 到 `1`）。不支持颜色名称或 `rgb()`、`rgba()` 字符串。
+&lt;span id=&quot;colorvalue&quot;&gt;&lt;/span&gt; `ColorValue` 支持两种写法：十六进制字符串 `#rgb`、`#rrggbb`、`#rrggbbaa`（如 `&#39;#1890ff80&#39;`，末两位是不透明度）；或 `[r, g, b, a]` 元组（如 `[0, 0.5, 1, 0.5]`，四个通道都取 `0` 到 `1`）。不支持颜色名称或 `rgb()`、`rgba()` 字符串，传入会抛错；需要透明时用 `&#39;#00000000&#39;` 或 `[0, 0, 0, 0]`。
 
 ## `point`
 

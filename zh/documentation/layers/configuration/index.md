@@ -6,7 +6,7 @@
 
 <span id="accessorvalue"></span> 表格中标为 `AccessorValue<T>` 的字段可接受 `T` 类型的常量、常量通道 `{ value: T }`、`({ properties, index }) => value` 函数，或字段通道 `{ field, scale?, fallback? }`。通道不能同时包含 `value` 和 `field`。常量和字段通道的值符合 JSON 格式时可序列化。比例尺选型见[数据驱动样式](https://l7.antv.vision/zh/documentation/layers/style/index.md)。
 
-<span id="colorvalue"></span> `ColorValue` 支持两种写法：十六进制字符串 `#rgb`、`#rrggbb`、`#rrggbbaa`（如 `'#1890ff80'`，末两位是不透明度）；或 `[r, g, b, a]` 元组（如 `[0, 0.5, 1, 0.5]`，四个通道都取 `0` 到 `1`）。不支持颜色名称或 `rgb()`、`rgba()` 字符串。
+<span id="colorvalue"></span> `ColorValue` 支持两种写法：十六进制字符串 `#rgb`、`#rrggbb`、`#rrggbbaa`（如 `'#1890ff80'`，末两位是不透明度）；或 `[r, g, b, a]` 元组（如 `[0, 0.5, 1, 0.5]`，四个通道都取 `0` 到 `1`）。不支持颜色名称或 `rgb()`、`rgba()` 字符串，传入会抛错；需要透明时用 `'#00000000'` 或 `[0, 0, 0, 0]`。
 
 ## `point`
 

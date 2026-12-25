@@ -6,7 +6,7 @@ Use the [layer overview](https://l7.antv.vision/documentation/layers/index.md#ch
 
 <span id="accessorvalue"></span> A field typed as `AccessorValue<T>` accepts a plain constant `T`, a constant channel `{ value: T }`, a function `({ properties, index }) => value`, or a field channel `{ field, scale?, fallback? }`. A channel cannot contain both `value` and `field`. Constants and field channels can be serialized when their values are valid JSON. See [data-driven styling](https://l7.antv.vision/documentation/layers/style/index.md) for scale choices.
 
-<span id="colorvalue"></span> `ColorValue` accepts a hex string (`#rgb`, `#rrggbb`, or `#rrggbbaa`, such as `'#1890ff80'` with alpha in the last two digits) or an `[r, g, b, a]` tuple with each channel from `0` to `1`, such as `[0, 0.5, 1, 0.5]`. Named colors and `rgb()` or `rgba()` strings are not supported.
+<span id="colorvalue"></span> `ColorValue` accepts a hex string (`#rgb`, `#rrggbb`, or `#rrggbbaa`, such as `'#1890ff80'` with alpha in the last two digits) or an `[r, g, b, a]` tuple with each channel from `0` to `1`, such as `[0, 0.5, 1, 0.5]`. Named colors and `rgb()` or `rgba()` strings are not supported and throw an error; use `'#00000000'` or `[0, 0, 0, 0]` for transparent.
 
 ## `point`
 
