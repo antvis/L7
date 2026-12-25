@@ -1042,7 +1042,7 @@ await map.addLayer({
 | `strokeWidth` | `AccessorValue<number>` | `2` | 粒子宽度，单位为 CSS 像素。 |
 | `stroke` | `AccessorValue<ColorValue>` | `#1890ff` | 粒子颜色。 |
 | `speedFactor` | `number` | `10000` | 模拟时间倍率，只改变粒子的运动速度，输入风速仍用 m/s。 |
-| `trailLengthPixels` | `number` | `12` | 粒子尾迹长度，单位为 CSS 像素。 |
+| `trailLengthPixels` | `number` | `12` | 以参考屏幕速度换算尾迹的渐隐时间。设为 `0` 时只显示粒子。 |
 | `particleCount` | `number` | `1200` | 粒子数量。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
@@ -1054,4 +1054,4 @@ await map.addLayer({
 
 风场至少需要两条不同经度、两条不同纬度，以及一个四角都有样本的网格单元。设备性能有限时，可先用较少粒子。
 
-[打开风场图层示例](/examples/wind-pacific/)。
+[打开风场图层示例](/examples/wind-global/)。
