@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { NullDevice } from '@luma.gl/core/test-utils';
 import { CartesianViewport, WebMercatorViewport } from '../../../src/engine';
-import type { Layer, LayerContext } from '../../../src/layer';
+import type { Layer, LayerContext, PointLayerConfig } from '../../../src/layer';
 import { LayerManager } from '../../../src/runtime';
-import type { TileLoader } from '../../../src/source';
+import type { FeatureCollection, TileLoader } from '../../../src/source';
 import { makeMvtTile } from '../fixtures/utils';
 
 const context = {
@@ -219,5 +219,101 @@ describe('LayerManager', () => {
     await expect(result).rejects.toBeDefined();
     expect(buildSignal?.aborted).toBe(true);
     expect(layer.destroy).toHaveBeenCalledTimes(1);
+  });
+
+  it('reuses the resolved DataTable on style updates and replaces it when data changes', async () => {
+    const device = new NullDevice({});
+    const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
+    const invalidate = vi.fn();
+    const manager = new LayerManager({ ready: async () => {}, context: () => ({ device, viewport, invalidate }), invalidate });
+    const geojson: FeatureCollection = {
+      type: 'FeatureCollection',
+      features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [0, 0] }, properties: { v: 1 } }],
+    };
+    const nextGeojson: FeatureCollection = {
+      type: 'FeatureCollection',
+      features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [1, 1] }, properties: { v: 2 } }],
+    };
+    const input: PointLayerConfig = { id: 'points', type: 'point', data: geojson, fill: '#1890ff' };
+    try {
+      const added = await manager.add(input);
+      expect(input.data).toBe(geojson);
+
+      const restyled = await manager.update('points', { fill: '#ff0000' });
+      expect(restyled.data).toBe(added.data);
+
+      const replaced = await manager.update('points', { data: nextGeojson });
+      expect(replaced.data).not.toBe(added.data);
+
+      const restyledAgain = await manager.update('points', { opacity: 0.5 });
+      expect(restyledAgain.data).toBe(replaced.data);
+    } finally {
+      manager.destroy();
+      device.destroy();
+    }
+  });
+
+  it('does not re-fetch URL data on style updates, and caches the new DataTable after data replacement', async () => {
+    const device = new NullDevice({});
+    const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
+    const invalidate = vi.fn();
+    const manager = new LayerManager({ ready: async () => {}, context: () => ({ device, viewport, invalidate }), invalidate });
+    const fetchMock = vi.fn(async (url: string | URL | Request) => new Response(JSON.stringify({
+      type: 'FeatureCollection',
+      features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: String(url).includes('v2') ? [1, 1] : [0, 0] } }],
+    }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      const added = await manager.add({ id: 'remote', type: 'point', data: 'https://example.com/v1.geojson', fill: '#1890ff' });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+
+      const restyled = await manager.update('remote', { fill: '#00ff00' });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(restyled.data).toBe(added.data);
+
+      const replaced = await manager.update('remote', { data: 'https://example.com/v2.geojson' });
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(replaced.data).not.toBe(added.data);
+
+      const restyledAgain = await manager.update('remote', { radius: 8 });
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(restyledAgain.data).toBe(replaced.data);
+
+      const refreshed = await manager.update('remote', { data: 'https://example.com/v2.geojson' });
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+      expect(refreshed.data).not.toBe(replaced.data);
+    } finally {
+      vi.unstubAllGlobals();
+      manager.destroy();
+      device.destroy();
+    }
+  });
+
+  it('preserves raw S2 row data across style and data updates', async () => {
+    const device = new NullDevice({});
+    const viewport = new WebMercatorViewport({ longitude: 0, latitude: 0, zoom: 0, bearing: 0, pitch: 0 }, 512, 512);
+    const invalidate = vi.fn();
+    const manager = new LayerManager({ ready: async () => {}, context: () => ({ device, viewport, invalidate }), invalidate });
+    try {
+      const added = await manager.add({
+        id: 'cells',
+        type: 's2',
+        field: 's2',
+        data: [{ s2: '8085800400000001', v: 1 }],
+        fill: '#1890ff',
+      });
+      expect(added.data?.length).toBe(1);
+
+      const restyled = await manager.update('cells', { fill: '#ff0000' });
+      expect(restyled.data?.length).toBe(1);
+
+      const replaced = await manager.update('cells', {
+        data: [{ s2: '1', v: 2 }, { s2: '3', v: 3 }],
+      });
+      expect(replaced.data?.length).toBe(2);
+    } finally {
+      manager.destroy();
+      device.destroy();
+    }
   });
 });
