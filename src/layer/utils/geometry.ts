@@ -56,7 +56,7 @@ function readPathFeatures<T>(data: DataTable, read: (point: unknown) => T | null
   if (data.length === 0) return [];
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
   assert(geometry, 'Layer data requires a geometry column');
-  const childType = DataType.isList(geometry.type) ? geometry.type.children[0]?.type : undefined;
+  const childType = geometry.type.children?.[0]?.type;
   assert(
     DataType.isFixedSizeList(childType) || DataType.isList(childType),
     'Expected LineString or MultiLineString geometry',
@@ -87,7 +87,7 @@ export function readPolygons(data: DataTable): Point[][][][] {
   if (data.length === 0) return [];
   const geometry = data.arrow.getChild(data.geometryColumn ?? 'geometry');
   assert(geometry, 'Layer data requires a geometry column');
-  const childType = DataType.isList(geometry.type) ? geometry.type.children[0]?.type : undefined;
+  const childType = geometry.type.children?.[0]?.type;
   assert(DataType.isList(childType), 'Expected Polygon or MultiPolygon geometry');
   const isPolygon = DataType.isFixedSizeList(childType.children[0]?.type);
   const out: Point[][][][] = [];

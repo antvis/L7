@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FixedSizeList, Int32, List, tableFromArrays } from 'apache-arrow';
+import { FixedSizeList, Int32, List, Type, tableFromArrays } from 'apache-arrow';
 import {
   extractPointElevations,
   extractPositions,
@@ -34,10 +34,11 @@ function detachDataType(type: {
   };
 }
 
-function withForeignGeometryType(data: DataTable): DataTable {
+function withForeignGeometryType(data: DataTable, outerTypeId?: number): DataTable {
   const columnName = data.geometryColumn ?? 'geometry';
   const column = data.arrow.getChild(columnName)!;
-  const foreignType = detachDataType(column.type as Parameters<typeof detachDataType>[0]);
+  const detached = detachDataType(column.type as Parameters<typeof detachDataType>[0]);
+  const foreignType = outerTypeId === undefined ? detached : { ...detached, typeId: outerTypeId };
   expect(foreignType instanceof FixedSizeList).toBe(false);
   expect(foreignType instanceof List).toBe(false);
   return {
@@ -146,5 +147,20 @@ describe('geometry utilities (DataType guards)', () => {
     expect(() => readPaths(nonNested)).toThrow('Expected LineString or MultiLineString geometry');
     expect(() => readPolygons(nonNested)).toThrow('Expected Polygon or MultiPolygon geometry');
     expect(() => extractPositions(nonNested)).toThrow('Expected Point geometry');
+  });
+
+  it('preserves outer LargeList compatibility for readPaths and readPolygons', () => {
+    const line = withForeignGeometryType(tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [{ type: 'Feature', geometry: { type: 'LineString', coordinates: [[0, 0], [1, 1]] } }],
+    }), Type.LargeList);
+    expect(readPaths(line)).toEqual([[[[0, 0], [1, 1]]]]);
+
+    const ring: Point[] = [[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]];
+    const polygon = withForeignGeometryType(tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] } }],
+    }), Type.LargeList);
+    expect(readPolygons(polygon)).toEqual([[[ring]]]);
   });
 });
