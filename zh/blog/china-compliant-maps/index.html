@@ -19,13 +19,13 @@
   <meta property="og:title" content="在中国做一张合规的地图：从底图到数据的四条路 · AntV L7">
   <meta property="og:description" content="底图、边界数据、坐标系、审图号——把「地图合规」拆成四件可以逐件检查的事。每件事都给出 L7 3.0 的做法和可以直接跑的代码，照着做，小白也能画出一张经得起检查的中国地图。">
   <meta property="og:url" content="https://l7.antv.vision/zh/blog/china-compliant-maps/">
-  <meta property="og:image" content="https://l7.antv.vision/examples/tianditu-vector.webp">
-  <meta property="og:image:alt" content="用天地图底图与官方省界数据绘制的合规地图">
+  <meta property="og:image" content="https://l7.antv.vision/examples/tianditu-sdk.webp">
+  <meta property="og:image:alt" content="在天地图 JavaScript SDK 上查看川滇及周边地震的震级与震源深度">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="在中国做一张合规的地图：从底图到数据的四条路 · AntV L7">
   <meta name="twitter:description" content="底图、边界数据、坐标系、审图号——把「地图合规」拆成四件可以逐件检查的事。每件事都给出 L7 3.0 的做法和可以直接跑的代码，照着做，小白也能画出一张经得起检查的中国地图。">
-  <meta name="twitter:image" content="https://l7.antv.vision/examples/tianditu-vector.webp">
-  <meta name="twitter:image:alt" content="用天地图底图与官方省界数据绘制的合规地图">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/tianditu-sdk.webp">
+  <meta name="twitter:image:alt" content="在天地图 JavaScript SDK 上查看川滇及周边地震的震级与震源深度">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://l7.antv.vision/zh/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://l7.antv.vision/zh/blog/"},{"@type":"ListItem","position":3,"name":"在中国做一张合规的地图：从底图到数据的四条路","item":"https://l7.antv.vision/zh/blog/china-compliant-maps/"}]}</script>
   <script type="module" crossorigin src="/assets/index-NG2XdQNj.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
@@ -78,8 +78,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
         
       </header>
       <figure class="blog-cover">
-        <img src="/examples/tianditu-vector.webp" alt="用天地图底图与官方省界数据绘制的合规地图" width="800" height="500">
-        <figcaption><a href="/zh/examples/tianditu-vector/">查看示例：用天地图底图与官方省界数据绘制的合规地图 <span aria-hidden="true">&nearr;</span></a></figcaption>
+        <img src="/examples/tianditu-sdk.webp" alt="在天地图 JavaScript SDK 上查看川滇及周边地震的震级与震源深度" width="800" height="500">
+        <figcaption><a href="/zh/examples/tianditu-sdk/">查看示例：在天地图 JavaScript SDK 上查看川滇及周边地震的震级与震源深度 <span aria-hidden="true">&nearr;</span></a></figcaption>
       </figure>
       <div class="docs-prose"><p>先说一个常见的场景。产品说：「把全国三百家门店画到地图上，下周上线。」你打开编辑器，装个地图库，贴一段代码，点位出来了——半天搞定 demo。但上线前的评审会上，第一个问题往往不是技术问题：这张图，合规吗？</p>
 <p>地图合规在中国不是玄学，它是一组可以逐项检查的具体事情。这篇文章把它们拆开，每一条都告诉你怎么查、怎么改。所有代码都基于 L7 3.0，复制进去改个 Key 就能跑。</p>

@@ -1,6 +1,6 @@
 # L7 Live Examples
 
-158 runnable map examples, each with complete copyable source code.
+157 runnable map examples, each with complete copyable source code.
 
 ## Map scenes
 
@@ -28,8 +28,7 @@
 - [AMap streets](https://l7.antv.vision/examples/amap-basic/index.md): Explore the streets and landmarks of Shanghai with L7 zoom controls.
 - [AMap dark blue](https://l7.antv.vision/examples/amap-dark-blue/index.md): Switch to the dark blue style around Hangzhou’s West Lake.
 - [AMap whitesmoke](https://l7.antv.vision/examples/amap-whitesmoke/index.md): Explore the coastline, roads, and place names around Shenzhen Bay in the whitesmoke style.
-- [Tianditu vector basemap](https://l7.antv.vision/examples/tianditu-vector/index.md): Overlay L7 city markers on Tianditu vector tiles and labels.
-- [Tianditu terrain basemap](https://l7.antv.vision/examples/tianditu-terrain/index.md): Locate cities relative to mountain ranges with terrain tiles and labels.
+- [Sichuan–Yunnan earthquakes on the Tianditu SDK](https://l7.antv.vision/examples/tianditu-sdk/index.md): Explore USGS earthquakes by magnitude and depth, filter by magnitude, and select native Tianditu markers for M7+ events.
 - [Beijing’s Central Axis on Baidu Maps](https://l7.antv.vision/examples/baidu-basic/index.md): Follow the Central Axis from Jingshan to Yongdingmen with labeled landmarks and a simplified Forbidden City footprint.
 - [West Lake’s causeways on Tencent Maps](https://l7.antv.vision/examples/tencent-basic/index.md): Follow the Su and Bai causeways past labeled landmarks in Hangzhou’s West Lake.
 - [Golden Gate on Google Maps](https://l7.antv.vision/examples/google-maps-basic/index.md): Trace the bridge and southern waterfront on satellite imagery, where the two paths meet at the south bridgehead.

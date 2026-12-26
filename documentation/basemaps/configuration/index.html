@@ -90,7 +90,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
       <p class="docs-description">Configure L7&#39;s Mercator, Cartesian, and globe views, or connect MapLibre, Mapbox, Tianditu, AMap, Baidu Maps, Tencent Maps, or Google Maps as a basemap.</p>
       <details class="docs-inline-toc">
         <summary>On this page</summary>
-        <nav aria-label="On this page"><a href="#no-basemap-mercator">No basemap (Mercator)</a><a href="#cartesian-view">Cartesian view</a><a href="#place-and-frame-a-floor-plan" class="docs-toc-nested">Place and frame a floor plan</a><a href="#globe-view">Globe view</a><a href="#globe-atmosphere" class="docs-toc-nested">Globe atmosphere</a><a href="#globe-lighting" class="docs-toc-nested">Globe lighting</a><a href="#desktop-and-mobile-gestures">Desktop and mobile gestures</a><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-js">Mapbox GL JS</a><a href="#tianditu">Tianditu</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a><a href="#amap">AMap</a><a href="#baidu-maps">Baidu Maps</a><a href="#tencent-maps">Tencent Maps</a><a href="#google-maps">Google Maps</a></nav>
+        <nav aria-label="On this page"><a href="#no-basemap-mercator">No basemap (Mercator)</a><a href="#cartesian-view">Cartesian view</a><a href="#place-and-frame-a-floor-plan" class="docs-toc-nested">Place and frame a floor plan</a><a href="#globe-view">Globe view</a><a href="#globe-atmosphere" class="docs-toc-nested">Globe atmosphere</a><a href="#globe-lighting" class="docs-toc-nested">Globe lighting</a><a href="#desktop-and-mobile-gestures">Desktop and mobile gestures</a><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-js">Mapbox GL JS</a><a href="#tianditu">Tianditu</a><a href="#connect-the-tianditu-javascript-api" class="docs-toc-nested">Connect the Tianditu JavaScript API</a><a href="#load-tianditu-tiles-with-maplibre-gl" class="docs-toc-nested">Load Tianditu tiles with MapLibre GL</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a><a href="#amap">AMap</a><a href="#baidu-maps">Baidu Maps</a><a href="#tencent-maps">Tencent Maps</a><a href="#google-maps">Google Maps</a></nav>
       </details>
       <article class="docs-prose"><p>Give the <code>#map</code> container a height before running the examples. SDK tables cover only options relevant to L7 integration. See <a href="/documentation/basemaps/">Basemaps</a> for instance reuse and teardown.</p>
 <h2 id="no-basemap-mercator"><a class="docs-heading-link" href="#no-basemap-mercator">No basemap (Mercator)</a></h2><p>Use Web Mercator without a background map. Choose it for thematic maps, data-only views, or prototypes that do not need a basemap SDK. Omitting <code>map</code> selects this view.</p>
@@ -605,9 +605,17 @@ gtag('config', 'G-VNKSY21YXT');</script>
 </tr>
 </tbody></table>
 </div><p><a href="/examples/mapbox-streets/">Mapbox streets example</a>.</p>
-<h2 id="tianditu"><a class="docs-heading-link" href="#tianditu">Tianditu</a></h2><p><strong>China compliance</strong>. Use Tianditu through MapLibre GL when a map for China needs street tiles, imagery, or raster relief with labels beneath the L7 layers.</p>
-<p><strong>Minimal example</strong></p>
-<p>Install <code>maplibre-gl</code> and provide a Tianditu developer key.</p>
+<h2 id="tianditu"><a class="docs-heading-link" href="#tianditu">Tianditu</a></h2><h3 id="connect-the-tianditu-javascript-api"><a class="docs-heading-link" href="#connect-the-tianditu-javascript-api">Connect the Tianditu JavaScript API</a></h3><p>Pass an initialized <code>T.Map</code> directly to L7, or construct it in a factory using the container supplied by L7. Load the JavaScript API 4.0 with your developer key as described in the <a href="https://lbs.tianditu.gov.cn/api/js4.0/guide.html">official guide</a>.</p>
+<div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> basemap</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#005CC5"> T</span><span style="color:#24292E">.</span><span style="color:#6F42C1">Map</span><span style="color:#24292E">(document.</span><span style="color:#6F42C1">getElementById</span><span style="color:#24292E">(</span><span style="color:#032F62">'map'</span><span style="color:#24292E">));</span></span>
+<span class="line"><span style="color:#24292E">basemap.</span><span style="color:#6F42C1">centerAndZoom</span><span style="color:#24292E">(</span><span style="color:#D73A49">new</span><span style="color:#005CC5"> T</span><span style="color:#24292E">.</span><span style="color:#6F42C1">LngLat</span><span style="color:#24292E">(</span><span style="color:#005CC5">116.391</span><span style="color:#24292E">, </span><span style="color:#005CC5">39.916</span><span style="color:#24292E">), </span><span style="color:#005CC5">14</span><span style="color:#24292E">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ map: basemap });</span></span>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p>Use the SDK&#39;s default Mercator projection (<code>EPSG:900913</code>) and pass layer coordinates as <code>[longitude, latitude]</code>. L7 zoom is one level below SDK zoom. Destroying L7 removes its listeners and leaves the SDK instance under your application&#39;s control.</p>
+<p>L7 follows the SDK’s zoom animation with a CSS transform so the basemap and overlays move together.</p>
+<p>The <a href="/examples/tianditu-sdk/">Tianditu SDK example</a> uses an L7 point layer to show earthquake magnitude and depth, with native <code>T.Marker</code> markers for M7+ events. Click either symbol to inspect an event.</p>
+<h3 id="load-tianditu-tiles-with-maplibre-gl"><a class="docs-heading-link" href="#load-tianditu-tiles-with-maplibre-gl">Load Tianditu tiles with MapLibre GL</a></h3><p>Install <code>maplibre-gl</code> and provide a Tianditu developer key.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map, tdtStyle } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map </span><span style="color:#D73A49">as</span><span style="color:#24292E"> MapLibreMap } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'maplibre-gl'</span><span style="color:#24292E">;</span></span>
 <span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'maplibre-gl/dist/maplibre-gl.css'</span><span style="color:#24292E">;</span></span>
@@ -664,8 +672,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Optional initial MapLibre zoom. L7 uses the same scale.</td>
 </tr>
 </tbody></table>
-</div><p>See the <a href="/examples/tianditu-vector/">Tianditu example</a>.</p>
-<h2 id="amap"><a class="docs-heading-link" href="#amap">AMap</a></h2><p><strong>China compliance</strong>. Use AMap streets and place names as context for store locations, traffic, or city operations in China, or add L7 overlays to an existing AMap application.</p>
+</div><h2 id="amap"><a class="docs-heading-link" href="#amap">AMap</a></h2><p><strong>China compliance</strong>. Use AMap streets and place names as context for store locations, traffic, or city operations in China, or add L7 overlays to an existing AMap application.</p>
 <p><strong>Minimal example</strong></p>
 <p>Load the AMap JS API with the official <a href="https://www.npmjs.com/package/@amap/amap-jsapi-loader"><code>@amap/amap-jsapi-loader</code></a> package.</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>javascript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
@@ -1128,9 +1135,27 @@ await map.ready;
 
 ## Tianditu
 
-**China compliance**. Use Tianditu through MapLibre GL when a map for China needs street tiles, imagery, or raster relief with labels beneath the L7 layers.
+### Connect the Tianditu JavaScript API
 
-**Minimal example**
+Pass an initialized `T.Map` directly to L7, or construct it in a factory using the container supplied by L7. Load the JavaScript API 4.0 with your developer key as described in the [official guide](https://lbs.tianditu.gov.cn/api/js4.0/guide.html).
+
+```javascript
+import { Map } from &#39;@antv/l7&#39;;
+
+const basemap = new T.Map(document.getElementById(&#39;map&#39;));
+basemap.centerAndZoom(new T.LngLat(116.391, 39.916), 14);
+
+const map = new Map({ map: basemap });
+await map.ready;
+```
+
+Use the SDK&#39;s default Mercator projection (`EPSG:900913`) and pass layer coordinates as `[longitude, latitude]`. L7 zoom is one level below SDK zoom. Destroying L7 removes its listeners and leaves the SDK instance under your application&#39;s control.
+
+L7 follows the SDK’s zoom animation with a CSS transform so the basemap and overlays move together.
+
+The [Tianditu SDK example](/examples/tianditu-sdk/) uses an L7 point layer to show earthquake magnitude and depth, with native `T.Marker` markers for M7+ events. Click either symbol to inspect an event.
+
+### Load Tianditu tiles with MapLibre GL
 
 Install `maplibre-gl` and provide a Tianditu developer key.
 
@@ -1160,8 +1185,6 @@ Pass `tk` and `type` to `tdtStyle()` and the remaining options to MapLibre GL.
 | `style` | `StyleSpecification` | - | Pass the MapLibre v8 style returned by `tdtStyle()` to the SDK. |
 | `center` | `[number, number]` | SDK default | Optional initial `[longitude, latitude]` in degrees. |
 | `zoom` | `number` | SDK default | Optional initial MapLibre zoom. L7 uses the same scale. |
-
-See the [Tianditu example](/examples/tianditu-vector/).
 
 ## AMap
 
@@ -1302,7 +1325,7 @@ Bearing and pitch depend on the SDK rendering mode. See the [Google Maps example
     <aside class="docs-toc">
       <nav aria-label="On this page">
         <p><span aria-hidden="true">≡</span> On this page</p>
-        <a href="#no-basemap-mercator">No basemap (Mercator)</a><a href="#cartesian-view">Cartesian view</a><a href="#place-and-frame-a-floor-plan" class="docs-toc-nested">Place and frame a floor plan</a><a href="#globe-view">Globe view</a><a href="#globe-atmosphere" class="docs-toc-nested">Globe atmosphere</a><a href="#globe-lighting" class="docs-toc-nested">Globe lighting</a><a href="#desktop-and-mobile-gestures">Desktop and mobile gestures</a><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-js">Mapbox GL JS</a><a href="#tianditu">Tianditu</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a><a href="#amap">AMap</a><a href="#baidu-maps">Baidu Maps</a><a href="#tencent-maps">Tencent Maps</a><a href="#google-maps">Google Maps</a>
+        <a href="#no-basemap-mercator">No basemap (Mercator)</a><a href="#cartesian-view">Cartesian view</a><a href="#place-and-frame-a-floor-plan" class="docs-toc-nested">Place and frame a floor plan</a><a href="#globe-view">Globe view</a><a href="#globe-atmosphere" class="docs-toc-nested">Globe atmosphere</a><a href="#globe-lighting" class="docs-toc-nested">Globe lighting</a><a href="#desktop-and-mobile-gestures">Desktop and mobile gestures</a><a href="#maplibre-gl">MapLibre GL</a><a href="#mapbox-gl-js">Mapbox GL JS</a><a href="#tianditu">Tianditu</a><a href="#connect-the-tianditu-javascript-api" class="docs-toc-nested">Connect the Tianditu JavaScript API</a><a href="#load-tianditu-tiles-with-maplibre-gl" class="docs-toc-nested">Load Tianditu tiles with MapLibre GL</a><a href="#tdtstyle" class="docs-toc-nested">tdtStyle</a><a href="#amap">AMap</a><a href="#baidu-maps">Baidu Maps</a><a href="#tencent-maps">Tencent Maps</a><a href="#google-maps">Google Maps</a>
       </nav>
       <a class="docs-help-link" href="https://github.com/antvis/L7/issues">Have a question? <span aria-hidden="true">↗</span></a>
     </aside>

@@ -1,0 +1,498 @@
+<!doctype html>
+<html class="inner-site example-preview-page" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="/antv.svg">
+  <link rel="alternate" type="text/markdown" href="https://l7.antv.vision/examples/tianditu-sdk/index.md">
+  <title>Sichuan–Yunnan earthquakes on the Tianditu SDK · L7 Examples</title>
+  <meta name="description" content="Explore USGS earthquakes by magnitude and depth, filter by magnitude, and select native Tianditu markers for M7+ events.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link  rel="canonical" href="https://l7.antv.vision/examples/tianditu-sdk/">
+  <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/tianditu-sdk/">
+  <link  rel="alternate" hreflang="zh-CN" href="https://l7.antv.vision/zh/examples/tianditu-sdk/">
+  <link  rel="alternate" hreflang="x-default" href="https://l7.antv.vision/examples/tianditu-sdk/">
+  <meta property="og:site_name" content="AntV L7">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Sichuan–Yunnan earthquakes on the Tianditu SDK · L7 Examples">
+  <meta property="og:description" content="Explore USGS earthquakes by magnitude and depth, filter by magnitude, and select native Tianditu markers for M7+ events.">
+  <meta property="og:url" content="https://l7.antv.vision/examples/tianditu-sdk/">
+  <meta property="og:image" content="https://l7.antv.vision/examples/tianditu-sdk.webp">
+  <meta property="og:image:alt" content="Sichuan–Yunnan earthquakes on the Tianditu SDK">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sichuan–Yunnan earthquakes on the Tianditu SDK · L7 Examples">
+  <meta name="twitter:description" content="Explore USGS earthquakes by magnitude and depth, filter by magnitude, and select native Tianditu markers for M7+ events.">
+  <meta name="twitter:image" content="https://l7.antv.vision/examples/tianditu-sdk.webp">
+  <meta name="twitter:image:alt" content="Sichuan–Yunnan earthquakes on the Tianditu SDK">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"Sichuan–Yunnan earthquakes on the Tianditu SDK","item":"https://l7.antv.vision/examples/tianditu-sdk/"}]}</script>
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+  <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
+  <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
+  <script type="module" crossorigin src="/assets/shell-DCxHEm56.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BEho6My9.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
+  <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
+  <script>window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-VNKSY21YXT');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="L7 · Home">
+    <img src="/antv.svg" width="38" height="34" alt="" />
+    <span>L7</span>
+  </a>
+        <nav class="desktop-nav" aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/documentation/advanced/api/">API</a><a href="/documentation/skill/">Skill</a><a href="/examples/" aria-current="page">Examples</a><a href="/blog/">Blog</a></nav>
+        <div class="header-actions">
+          <a class="header-icon" href="/zh/examples/tianditu-sdk/" lang="zh-CN" hreflang="zh" aria-label="切换到中文" title="切换到中文">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+          </a>
+          <a class="header-icon" href="https://github.com/antvis/L7" aria-label="L7 on GitHub" title="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.59 9.59 0 0 1 5.01 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+            </svg>
+          </a>
+          <details class="mobile-nav">
+            <summary aria-label="Navigation menu"><span aria-hidden="true"></span></summary>
+            <nav aria-label="Main navigation"><a href="/documentation/">Documentation</a><a href="/documentation/advanced/api/">API</a><a href="/documentation/skill/">Skill</a><a href="/examples/" aria-current="page">Examples</a><a href="/blog/">Blog</a></nav>
+          </details>
+          <a class="header-version" href="https://l7-2.x.antv.vision/" target="_blank" rel="noopener">L7 2.x</a>
+        </div>
+      </div>
+    </header>
+  <main id="main" class="example-layout">
+    <aside class="example-sidebar">
+      <div class="example-sidebar-top">
+        <a class="example-back" href="/examples/"><span aria-hidden="true">←</span> All examples</a>
+        <button class="example-action example-switcher" type="button" aria-expanded="true" aria-controls="example-navigation" hidden>
+          Switch example <span aria-hidden="true">⌄</span>
+        </button>
+      </div>
+      <nav id="example-navigation" aria-label="Switch example">
+        <details class="example-sidebar-group">
+      <summary>Map scenes</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>Administrative maps</h2>
+          <ul>
+            <li><a href="/examples/scene-administrative-divisions/">China administrative divisions</a></li><li><a href="/examples/scene-zhejiang-province/">Zhejiang administrative map</a></li><li><a href="/examples/scene-hangzhou-districts/">Hangzhou’s county-level divisions</a></li><li><a href="/examples/scene-xihu-district/">Xihu District, Hangzhou</a></li><li><a href="/examples/scene-us-states/">State boundaries in the contiguous US</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Animated maps</h2>
+          <ul>
+            <li><a href="/examples/scene-germany-fuel-prices/">Germany fuel price replay</a></li><li><a href="/examples/scene-typhoon-yagi-replay/">Typhoon Yagi track replay</a></li><li><a href="/examples/scene-nyc-taxi-glow/">New York taxi trails</a></li><li><a href="/examples/scene-china-migration-glow/">City migration arcs</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Globe</h2>
+          <ul>
+            <li><a href="/examples/globe-to-city/">Fly from the globe to the Forbidden City</a></li><li><a href="/examples/scene-moon/">The Moon</a></li><li><a href="/examples/scene-night-lights-flights/">Nighttime Earth and 3D flight routes</a></li><li><a href="/examples/scene-neon-globe/">Neon city globe</a></li><li><a href="/examples/scene-night-lights-population/">Satellite imagery and city populations</a></li><li><a href="/examples/population-bars-3d/">Nighttime Earth and population cylinders</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>3D scenes</h2>
+          <ul>
+            <li><a href="/examples/hangzhou-terrain-route/">West Lake Hiking Route · 3D Roadbook</a></li><li><a href="/examples/model-animated-ant/">Load a 3D model</a></li><li><a href="/examples/scene-nyc-taxi-buildings/">NYC taxi trails and 3D buildings</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group" open>
+      <summary>Basemaps</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>AMap</h2>
+          <ul>
+            <li><a href="/examples/amap-basic/">AMap streets</a></li><li><a href="/examples/amap-dark-blue/">AMap dark blue</a></li><li><a href="/examples/amap-whitesmoke/">AMap whitesmoke</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Tianditu</h2>
+          <ul>
+            <li><a href="/examples/tianditu-sdk/" aria-current="page">Sichuan–Yunnan earthquakes on the Tianditu SDK</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Baidu Maps</h2>
+          <ul>
+            <li><a href="/examples/baidu-basic/">Beijing’s Central Axis on Baidu Maps</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Tencent Maps</h2>
+          <ul>
+            <li><a href="/examples/tencent-basic/">West Lake’s causeways on Tencent Maps</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Google Maps</h2>
+          <ul>
+            <li><a href="/examples/google-maps-basic/">Golden Gate on Google Maps</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>MapLibre</h2>
+          <ul>
+            <li><a href="/examples/maplibre-basic/">MapLibre vector basemap</a></li><li><a href="/examples/maplibre-terrain-style/">MapLibre light style</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Mapbox</h2>
+          <ul>
+            <li><a href="/examples/mapbox-streets/">Mapbox streets basemap</a></li><li><a href="/examples/mapbox-satellite/">Mapbox satellite streets basemap</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Standalone view</h2>
+          <ul>
+            <li><a href="/examples/basemap-none/">No basemap</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Camera</h2>
+          <ul>
+            <li><a href="/examples/camera-fit-bounds/">Fit the Great Lakes</a></li><li><a href="/examples/camera-bookmarks/">European city bookmarks</a></li><li><a href="/examples/camera-orientation/">Harbor orientation</a></li><li><a href="/examples/camera-zoom/">Zoom across US cities</a></li><li><a href="/examples/camera-responsive/">Responsive map sizes</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Views and coordinates</h2>
+          <ul>
+            <li><a href="/examples/camera-coordinate-readout/">Pointer coordinates</a></li><li><a href="/examples/camera-screen-projection/">Project a location</a></li><li><a href="/examples/camera-globe-cities/">U.S. state boundaries on the globe</a></li><li><a href="/examples/camera-planar-distance/">Local metric view</a></li><li><a href="/examples/camera-dateline/">Wrap the date line</a></li><li><a href="/examples/floor-plan/">Indoor exhibition map</a></li><li><a href="/examples/indoor-hysan-place/">Hong Kong mall indoor map</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          
+          <ul>
+            <li><a href="/examples/xyz/">XYZ raster basemap</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group">
+      <summary>Data</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>GeoJSON</h2>
+          <ul>
+            <li><a href="/examples/geojson-url/">Load GeoJSON from a URL</a></li><li><a href="/examples/geojson-inline/">Inline port GeoJSON</a></li><li><a href="/examples/geojson-multiline/">Merge river lines</a></li><li><a href="/examples/geojson-feature-filter/">Filter major cities</a></li><li><a href="/examples/geojson-bounds/">Fit selected data</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Tables and columnar data</h2>
+          <ul>
+            <li><a href="/examples/csv-city-population/">City population from CSV</a></li><li><a href="/examples/json-row-data/">JSON rows to GeoJSON</a></li><li><a href="/examples/arrow-urban-labels/">City labels from GeoArrow</a></li><li><a href="/examples/arrow-reuse-table/">Reuse a GeoArrow table</a></li><li><a href="/examples/layer-spec-restore/">Load a layer specification from JSON</a></li><li><a href="/examples/layer-spec-roundtrip/">Round-trip a layer style</a></li><li><a href="/examples/geoarrow/">GeoJSON to GeoArrow</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Spatial analysis</h2>
+          <ul>
+            <li><a href="/examples/analysis-station-buffer/">Station buffers</a></li><li><a href="/examples/analysis-stations-within/">Stations by borough</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Specialized formats</h2>
+          <ul>
+            <li><a href="/examples/mvt-source-layers/">Share an MVT source</a></li><li><a href="/examples/mvt-point-features/">Points from vector tiles</a></li><li><a href="/examples/scene-china-aqi-glow/">China AQI heatmap</a></li><li><a href="/examples/model-binary-gltf/">Load a binary glTF model</a></li><li><a href="/examples/model-shanghai-lujiazui/">Lujiazui city model</a></li><li><a href="/examples/point-cloud-ply/">Load an elevation point cloud from PLY</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Raster data</h2>
+          <ul>
+            <li><a href="/examples/bitmap-georeference/">Georeference an image</a></li><li><a href="/examples/cog-file/">Load a WGS84 COG</a></li><li><a href="/examples/temperature-grid/">Global temperature grid</a></li><li><a href="/examples/raster-night-lights/">2024 global night lights GeoTIFF</a></li><li><a href="/examples/raster-population/">China population raster</a></li><li><a href="/examples/raster-temperature/">GFS 0.25° temperature grid</a></li><li><a href="/examples/raster-ndvi/">Landsat vegetation index and pixel query</a></li><li><a href="/examples/dem-grid/">Read an elevation grid</a></li><li><a href="/examples/dem-geotiff/">Guilin–Yangshuo shaded relief</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group">
+      <summary>Layers</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>Terrain</h2>
+          <ul>
+            <li><a href="/examples/terrain-relief-texture/">Mont Blanc in 3D with Geovis satellite imagery</a></li><li><a href="/examples/terrain-elevation-scale/">Terrain elevation scale</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Imagery and tiles</h2>
+          <ul>
+            <li><a href="/examples/scene-west-lake-watercolor/">An illustrated guide to Hangzhou’s West Lake</a></li><li><a href="/examples/bitmap-opacity/">Adjust image opacity</a></li><li><a href="/examples/raster-tile-overzoom/">Raster tile overzoom</a></li><li><a href="/examples/raster-tile-wmts/">WMTS raster tiles</a></li><li><a href="/examples/mvt-hydrography-style/">Style vector-tile hydrography</a></li><li><a href="/examples/mvt-city-picking/">Pick cities in vector tiles</a></li><li><a href="/examples/cog-overlay/">COG shaded relief overlay</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Lines and arcs</h2>
+          <ul>
+            <li><a href="/examples/scene-world-river-glow/">Global river networks</a></li><li><a href="/examples/line-river-rank/">North American river hierarchy</a></li><li><a href="/examples/line-beijing-subway-dash/">Dashed Beijing subway lines</a></li><li><a href="/examples/arc-pacific/">Pacific great circles</a></li><li><a href="/examples/arc-atlantic/">North Atlantic airport links</a></li><li><a href="/examples/arcs/">Great-circle routes</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Points</h2>
+          <ul>
+            <li><a href="/examples/scene-world-population-bubbles/">World city population bubbles</a></li><li><a href="/examples/point-major-airports/">European airports</a></li><li><a href="/examples/point-coastal-ports/">European ports</a></li><li><a href="/examples/point-quake-magnitude/">Earthquake magnitude</a></li><li><a href="/examples/layer-class-point/">City populations with GeoArrow</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Polygons and masks</h2>
+          <ul>
+            <li><a href="/examples/polygon-lakes/">North American Great Lakes</a></li><li><a href="/examples/polygon-us-density/">US population density</a></li><li><a href="/examples/mask-california/">Clip satellite imagery to California</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Icons and text</h2>
+          <ul>
+            <li><a href="/examples/icon-airport-symbols/">Airport symbols</a></li><li><a href="/examples/icon-airport-atlas/">Airport sprite atlas</a></li><li><a href="/examples/icon-text-airports/">Airport icons and codes</a></li><li><a href="/examples/text-capital-labels/">European capital labels</a></li><li><a href="/examples/text-population-labels/">Population-sized labels</a></li><li><a href="/examples/text-river-labels/">Label rivers along their paths</a></li><li><a href="/examples/text-airport-codes/">Airport codes</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Heatmaps</h2>
+          <ul>
+            <li><a href="/examples/heatmap-quake-frequency/">Compare Alaska earthquake heatmaps</a></li><li><a href="/examples/heatmap-basic/">Global earthquake heatmap</a></li><li><a href="/examples/density/">City population heatmap</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>3D scenes</h2>
+          <ul>
+            <li><a href="/examples/heatmap-grid-3d/">NYC taxi trip-count columns</a></li><li><a href="/examples/column-building-heights/">NYC building height columns</a></li><li><a href="/examples/column-earthquake-depth/">Alaska earthquake depth columns</a></li><li><a href="/examples/polygon-extrusion-toggle/">Manhattan footprints and extrusions</a></li><li><a href="/examples/model-airport-aircraft/">Aircraft model at an airport</a></li><li><a href="/examples/model-rotation/">Rotate a 3D model</a></li><li><a href="/examples/point-cloud-lod/">Point cloud level of detail</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Spatial aggregation</h2>
+          <ul>
+            <li><a href="/examples/grid-ports/">Coastal port grid</a></li><li><a href="/examples/grid-city-population/">City population by grid cell</a></li><li><a href="/examples/hexbin-earthquakes/">Earthquakes by hexagon</a></li><li><a href="/examples/cluster-airports/">Airport clusters</a></li><li><a href="/examples/cluster-quake-count/">Clickable earthquake clusters</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>S2 cells</h2>
+          <ul>
+            <li><a href="/examples/s2-san-francisco/">Extruded S2 cells in San Francisco</a></li><li><a href="/examples/s2-earthquakes/">Earthquakes by S2 cell on the globe</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Animation</h2>
+          <ul>
+            <li><a href="/examples/trips-taxi-replay/">NYC taxi playback</a></li><li><a href="/examples/trips-scrubber/">Scrub and replay taxi tracks</a></li><li><a href="/examples/wind-global/">Global wind particles</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Data-driven styling</h2>
+          <ul>
+            <li><a href="/examples/style-linear-depth/">Linear focal-depth colors</a></li><li><a href="/examples/style-sqrt-population/">Population-proportional circles</a></li><li><a href="/examples/style-log-population/">Log-scaled city populations</a></li><li><a href="/examples/style-ordinal-continent/">Categorical continents</a></li><li><a href="/examples/style-field-fallback/">Airport label fallbacks</a></li><li><a href="/examples/style-function-capitals/">Highlight capitals with an accessor</a></li><li><a href="/examples/style-threshold-magnitude/">Earthquake magnitude thresholds</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Picking and updates</h2>
+          <ul>
+            <li><a href="/examples/pick-airport-click/">Click an airport</a></li><li><a href="/examples/pick-manual/">Pick a lake manually</a></li><li><a href="/examples/layer-data-filter/">Filter a layer by magnitude</a></li><li><a href="/examples/layer-visibility/">Toggle Great Lakes overlays</a></li><li><a href="/examples/layer-lifecycle/">Add and remove an airport layer</a></li><li><a href="/examples/layer-update-color/">Update layer colors</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Layer management</h2>
+          <ul>
+            <li><a href="/examples/layer-order-zoom/">Great Lakes layer order and zoom visibility</a></li>
+          </ul>
+        </div>
+      </div>
+    </details><details class="example-sidebar-group">
+      <summary>Components</summary>
+      <div class="example-sidebar-children">
+        <div class="example-sidebar-topic">
+          <h2>Map drawing</h2>
+          <ul>
+            <li><a href="/examples/draw-basic/">Interactive drawing and measurement</a></li><li><a href="/examples/draw-editing/">Editing existing shapes</a></li><li><a href="/examples/draw-programmatic/">Programmatic drawing and advanced control</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Map tools</h2>
+          <ul>
+            <li><a href="/examples/map-export-png/">Export a map of European airports</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Map controls</h2>
+          <ul>
+            <li><a href="/examples/control-zoom/">Zoom controls</a></li><li><a href="/examples/control-reset/">Reset the initial view</a></li><li><a href="/examples/control-vertical-groups/">Vertical control groups</a></li><li><a href="/examples/control-custom-position/">Custom location button</a></li><li><a href="/examples/control-update-position/">Move a toolbar</a></li><li><a href="/examples/component-lifecycle/">Add and remove a scale bar</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Popups</h2>
+          <ul>
+            <li><a href="/examples/popup-landmark/">Landmark popup</a></li><li><a href="/examples/popup-dom-content/">Popup information card</a></li><li><a href="/examples/popup-switch-places/">Move a reusable popup</a></li><li><a href="/examples/popup-close-reopen/">Reopen a closed popup</a></li><li><a href="/examples/popup-globe-visibility/">Globe popup visibility</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Markers</h2>
+          <ul>
+            <li><a href="/examples/marker-pickup/">Draggable pickup point</a></li><li><a href="/examples/marker-globe/">City markers on the globe</a></li>
+          </ul>
+        </div><div class="example-sidebar-topic">
+          <h2>Scale bars</h2>
+          <ul>
+            <li><a href="/examples/scale-metric/">Metric scale bar</a></li><li><a href="/examples/scale-dual-units/">Metric and imperial scales</a></li><li><a href="/examples/scale-vertical/">Vertical scale bar</a></li><li><a href="/examples/scale-switch-unit/">Switch scale units</a></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+      </nav>
+    </aside>
+    <article class="example-workbench">
+      <div class="example-preview">
+        <div class="example-heading">
+          <div>
+            <div class="example-title">
+              <span class="example-category">Basemaps</span>
+              <h1>Sichuan–Yunnan earthquakes on the Tianditu SDK</h1>
+            </div>
+            <p class="example-description">Explore USGS earthquakes by magnitude and depth, filter by magnitude, and select native Tianditu markers for M7+ events.</p>
+            
+          </div>
+          <div class="example-heading-actions">
+            <button class="example-action example-primary" type="button" data-example-code aria-expanded="false" aria-controls="example-editor" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>
+              <span>Show code</span>
+            </button>
+          </div>
+        </div>
+        <div class="example-stage">
+          <div class="example-map-surface">
+            <iframe sandbox="allow-scripts" title="Sichuan–Yunnan earthquakes on the Tianditu SDK" data-example-frame style="background-color: #e9f5f4" data-requires-same-origin tabindex="-1"></iframe>
+            <p class="example-map-status" data-example-status role="status">Loading the map…</p>
+          </div>
+          <div class="example-editor" id="example-editor" hidden>
+            <div class="example-editor-toolbar">
+              <span id="example-editor-filename">tianditu-sdk.js</span>
+              <div class="example-editor-actions">
+                <button class="example-action" type="button" data-example-reset disabled>Restore original</button>
+                <button class="example-action" type="button" data-example-copy>Copy code</button>
+                <button class="example-action example-primary" type="button" data-example-run disabled>Run</button>
+              </div>
+            </div>
+            <div class="example-editor-code" id="example-source">
+              <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
+
+// 生产环境请切换为自己的天地图 JavaScript API 密钥。
+const token = &#39;b72aa81ac2b3cae941d1eb213499e15e&#39;;
+const T = window.T?.Map ? window.T : await new Promise((resolve, reject) =&gt; {
+  const script = document.createElement(&#39;script&#39;);
+  script.onload = () =&gt; {
+    if (window.T?.Map) resolve(window.T);
+    else reject(new Error(&#39;天地图 JavaScript API 初始化失败。&#39;));
+  };
+  script.onerror = () =&gt; reject(new Error(&#39;天地图 JavaScript API 加载失败。&#39;));
+  script.src = `https://api.tianditu.gov.cn/api?v=4.0&amp;tk=${token}`;
+  document.head.append(script);
+});
+
+const container = document.getElementById(&#39;map&#39;);
+const basemap = new T.Map(container);
+basemap.centerAndZoom(new T.LngLat(102.3, 30.1), 6);
+basemap.enableScrollWheelZoom();
+const map = new Map({ map: basemap });
+
+const colors = [&#39;#e65a36&#39;, &#39;#8a53be&#39;, &#39;#156fa4&#39;];
+const depthBreaks = [20, 40];
+const majorMagnitude = 7;
+
+const panel = document.createElement(&#39;aside&#39;);
+panel.innerHTML = `
+  &lt;style&gt;
+    .tianditu-quakes { position: absolute; z-index: 1000; top: 12px; left: 12px;
+      padding: 12px 14px; border: 1px solid #e7e1d9; border-radius: 8px; background: #fffdfa;
+      color: #25242b; box-shadow: 0 3px 14px #2b23331c; font: 12px/1.45 system-ui, sans-serif; }
+    .tianditu-quakes strong { display: block; font-size: 16px; }
+    .tianditu-quakes p { margin: 3px 0 8px; }
+    .tianditu-quakes span, .tianditu-quakes a { color: #51505a; }
+    .tianditu-quakes i { display: inline-block; width: 8px; height: 8px; margin-right: 4px;
+      border-radius: 50%; }
+    .tianditu-quakes label { display: block; margin-top: 8px; }
+    .tianditu-quakes select { margin-left: 6px; }
+  &lt;/style&gt;
+  &lt;strong&gt;川滇及周边地震&lt;/strong&gt;
+  &lt;p&gt;&lt;span&gt;2000–2024 · &lt;/span&gt;&lt;a href=&quot;https://earthquake.usgs.gov/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;USGS&lt;/a&gt;&lt;/p&gt;
+  &lt;div&gt;震源深度（km）&lt;/div&gt;
+  &lt;div&gt;
+    &lt;i style=&quot;background:${colors[0]}&quot;&gt;&lt;/i&gt;&amp;lt;20
+    &amp;ensp;&lt;i style=&quot;background:${colors[1]}&quot;&gt;&lt;/i&gt;20–&amp;lt;40
+    &amp;ensp;&lt;i style=&quot;background:${colors[2]}&quot;&gt;&lt;/i&gt;≥40
+  &lt;/div&gt;
+  &lt;p&gt;圆大小表示震级 · 图钉标出 M7+&lt;/p&gt;
+  &lt;label&gt;最低震级&lt;select disabled&gt;
+    &lt;option value=&quot;4.5&quot;&gt;M4.5&lt;/option&gt;
+    &lt;option value=&quot;5.5&quot;&gt;M5.5&lt;/option&gt;
+    &lt;option value=&quot;6&quot;&gt;M6.0&lt;/option&gt;
+  &lt;/select&gt;&lt;/label&gt;
+  &lt;span role=&quot;status&quot;&gt;正在加载地震数据…&lt;/span&gt;`;
+panel.className = &#39;tianditu-quakes&#39;;
+container.append(panel);
+
+const status = panel.querySelector(&#39;[role=&quot;status&quot;]&#39;);
+const minimum = panel.querySelector(&#39;select&#39;);
+// USGS earthquake catalog, 2000–2024, M4.5+, within 97.5–107.5°E and 25.5–34.1°N.
+const query = new URLSearchParams({
+  format: &#39;geojson&#39;,
+  starttime: &#39;2000-01-01&#39;,
+  endtime: &#39;2025-01-01&#39;,
+  minlatitude: &#39;25.5&#39;,
+  maxlatitude: &#39;34.1&#39;,
+  minlongitude: &#39;97.5&#39;,
+  maxlongitude: &#39;107.5&#39;,
+  minmagnitude: &#39;4.5&#39;,
+  eventtype: &#39;earthquake&#39;,
+  orderby: &#39;time&#39;,
+  limit: &#39;1000&#39;,
+});
+const data = await fetch(`https://earthquake.usgs.gov/fdsnws/event/1/query?${query}`)
+  .then((response) =&gt; {
+    if (!response.ok) throw new Error(`USGS 请求失败（${response.status}）`);
+    return response.json();
+  })
+  .catch((error) =&gt; {
+    status.textContent = &#39;地震数据加载失败。&#39;;
+    throw error;
+  });
+
+const events = data.features
+  .map(({ properties: { mag, place, time }, geometry: { coordinates: [lng, lat, depth] } }) =&gt; ({
+    type: &#39;Feature&#39;,
+    geometry: { type: &#39;Point&#39;, coordinates: [lng, lat] },
+    properties: { mag, place, time, depth },
+  }))
+  .sort((a, b) =&gt; a.properties.mag - b.properties.mag);
+
+const dateFormat = new Intl.DateTimeFormat(&#39;zh-CN&#39;, {
+  dateStyle: &#39;medium&#39;, timeZone: &#39;Asia/Shanghai&#39;,
+});
+function showEarthquake(properties, coordinates) {
+  const content = document.createElement(&#39;div&#39;);
+  const heading = document.createElement(&#39;strong&#39;);
+  const details = document.createElement(&#39;div&#39;);
+  heading.textContent = `M${properties.mag.toFixed(1)} · ${properties.place}`;
+  details.textContent = `${dateFormat.format(properties.time)}（北京时间） · 震源深度 ${properties.depth.toFixed(1)} km`;
+  content.append(heading, details);
+  basemap.openInfoWindow(new T.InfoWindow(content), new T.LngLat(...coordinates));
+}
+
+const frame = (magnitude) =&gt; ({
+  type: &#39;FeatureCollection&#39;,
+  features: events.filter(({ properties }) =&gt; properties.mag &gt;= magnitude),
+});
+
+await map.addLayer({
+  id: &#39;earthquakes&#39;,
+  type: &#39;point&#39;,
+  data: frame(4.5),
+  radius: { field: &#39;mag&#39;, scale: { type: &#39;linear&#39;, domain: [4.5, 8], range: [3, 17], clamp: true } },
+  fill: { field: &#39;depth&#39;, scale: { type: &#39;threshold&#39;, domain: depthBreaks, range: colors } },
+  opacity: 0.72,
+  stroke: &#39;#fff8ee&#39;,
+  strokeWidth: 0.8,
+  pickable: true,
+  onClick: ({ coordinate, properties }) =&gt; {
+    if (coordinate &amp;&amp; properties) showEarthquake(properties, coordinate);
+  },
+});
+
+for (const { geometry: { coordinates }, properties } of events) {
+  if (properties.mag &lt; majorMagnitude) continue;
+  const title = `M${properties.mag.toFixed(1)} · ${properties.place}`;
+  const marker = new T.Marker(new T.LngLat(...coordinates), { title });
+  marker.addEventListener(&#39;click&#39;, () =&gt; showEarthquake(properties, coordinates));
+  basemap.addOverLay(marker);
+}
+
+status.textContent = `共 ${events.length} 次地震`;
+minimum.disabled = false;
+minimum.addEventListener(&#39;change&#39;, async () =&gt; {
+  const visible = frame(Number(minimum.value));
+  basemap.closeInfoWindow();
+  minimum.disabled = true;
+  try {
+    await map.setData(&#39;earthquakes&#39;, visible);
+    status.textContent = `共 ${visible.features.length} 次地震`;
+  } finally {
+    minimum.disabled = false;
+  }
+});
+</code></pre>
+            </div>
+            <output class="example-feedback" data-example-feedback aria-live="polite"></output>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

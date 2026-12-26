@@ -1,6 +1,6 @@
 # L7 在线示例
 
-共 158 个可运行的地图示例，每个示例附完整可复制的源码。
+共 157 个可运行的地图示例，每个示例附完整可复制的源码。
 
 ## 场景地图
 
@@ -28,8 +28,7 @@
 - [高德街道底图](https://l7.antv.vision/zh/examples/amap-basic/index.md): 浏览上海的街道与地标，使用 L7 控件缩放地图。
 - [高德深蓝底图](https://l7.antv.vision/zh/examples/amap-dark-blue/index.md): 在杭州西湖一带使用深蓝地图样式。
 - [高德浅色底图](https://l7.antv.vision/zh/examples/amap-whitesmoke/index.md): 用浅色地图样式浏览深圳湾的海岸线、道路与地名。
-- [天地图矢量底图](https://l7.antv.vision/zh/examples/tianditu-vector/index.md): 加载天地图矢量瓦片与配套注记，叠加 L7 城市散点。
-- [天地图地形底图](https://l7.antv.vision/zh/examples/tianditu-terrain/index.md): 使用地形瓦片和注记查看城市与山脉的相对位置。
+- [天地图 JavaScript API · 川滇地震](https://l7.antv.vision/zh/examples/tianditu-sdk/index.md): 用圆大小表示震级、颜色表示震源深度，以天地图原生标记突出 M7+ 地震，支持按震级筛选。
 - [百度地图 · 北京中轴线](https://l7.antv.vision/zh/examples/baidu-basic/index.md): 沿中轴线从景山看到永定门，叠加地标、文字标注和故宫范围示意。
 - [腾讯地图 · 西湖双堤](https://l7.antv.vision/zh/examples/tencent-basic/index.md): 沿苏堤和白堤查看西湖两岸的景点，用颜色区分两条堤线。
 - [Google 地图 · 金门海峡](https://l7.antv.vision/zh/examples/google-maps-basic/index.md): 在卫星影像上查看金门大桥与南岸滨水步道，两段路线在南桥头相接。
