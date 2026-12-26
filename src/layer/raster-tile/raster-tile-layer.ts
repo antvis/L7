@@ -45,7 +45,7 @@ export interface RasterTileOptions extends BaseLayerOptions {
   maxTileZoom?: number;
   /** Tile cache limit (number of tiles), defaults to 128 */
   maxCacheSize?: number;
-  /** Source tile matrix: 'mercator' (default) or 'geodetic' (2x1 root grid, north-origin linear latitude, globe only). */
+  /** Source tile matrix: 'mercator' (default) or 'geodetic' (2x1 root grid, north-origin linear latitude, globe and Cartesian). */
   tileScheme?: 'mercator' | 'geodetic';
 }
 

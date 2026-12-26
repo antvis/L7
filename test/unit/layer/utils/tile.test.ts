@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { buildTileQuad, sourceTile, tileCorners, tileLat, visibleRasterTiles, visibleTiles } from '../../../../src/layer/utils/tile';
-import { GlobeViewport, type WebMercatorViewport } from '../../../../src/engine';
+import { CartesianViewport, GlobeViewport, type WebMercatorViewport } from '../../../../src/engine';
 import { WebMercatorViewport as Viewport } from '../../../../src/engine/web-mercator';
 
 // zoom 0 视口假体：unproject 四角固定，覆盖全球
@@ -178,7 +178,38 @@ describe('geodetic tiles (EPSG:4326)', () => {
     expect(tiles.every((tile) => tile.z === z && tile.y === (latitude > 0 ? 0 : 2 ** z - 1))).toBe(true);
   });
 
-  it('does not select geographic imagery in a planar view', () => {
+  it('selects the wider Cartesian grid at the offset zoom without repeating the world', () => {
+    const view = new CartesianViewport({ ...camera, longitude: 179, latitude: 88, zoom: 2 }, 64, 32, 1);
+    expect(visibleRasterTiles(view, 20, true)).toEqual([
+      { z: 3, x: 14, y: 0 }, { z: 3, x: 14, y: 1 },
+      { z: 3, x: 15, y: 0 }, { z: 3, x: 15, y: 1 },
+    ]);
+    expect(visibleRasterTiles(view, 0, true)).toEqual([{ z: 0, x: 0, y: 0 }, { z: 0, x: 1, y: 0 }]);
+    expect(visibleRasterTiles(view, 20)).toEqual([]);
+  });
+
+  it.each([[89, 2], [-89, 509]])('selects linear Cartesian rows at latitude %i', (latitude, y) => {
+    const view = new CartesianViewport({ ...camera, latitude, zoom: 8 }, 128, 128, 1);
+    const tiles = visibleRasterTiles(view, 20, true);
+    expect(tiles).toContainEqual({ z: 9, x: 512, y });
+    expect(tiles.every((tile) => Math.abs(tile.y - y) <= 2)).toBe(true);
+  });
+
+  it('lowers the Cartesian tile level within budget while retaining the geodetic grid', () => {
+    const view = new CartesianViewport({ ...camera, zoom: 8 }, 20_000, 20_000, 1);
+    const tiles = visibleRasterTiles(view, 20, true);
+    expect(tiles.length).toBeLessThanOrEqual(256);
+    const { z } = tiles[0];
+    expect(z).toBeLessThan(9);
+    expect(tiles).toContainEqual({ z, x: 2 ** z, y: 2 ** (z - 1) });
+  });
+
+  it('skips Cartesian views entirely outside the tile grid', () => {
+    const view = new CartesianViewport({ ...camera, latitude: 90.3, zoom: 8 }, 128, 128, 1);
+    expect(visibleRasterTiles(view, 20, true)).toEqual([]);
+  });
+
+  it('does not select geodetic imagery in a Web Mercator view', () => {
     const view = new Viewport(camera, 256, 256);
     expect(visibleRasterTiles(view, 0, true)).toEqual([]);
     expect(visibleRasterTiles(view, 0)).not.toHaveLength(0);

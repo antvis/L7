@@ -1162,6 +1162,93 @@ describe.sequential('rendered pixels', () => {
     }
   }, 30_000);
 
+  test('requests and draws geodetic raster tiles in a Cartesian view', async () => {
+    const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(probe, { type: 'cartesian', center: [0, 0], zoom: 2 });
+      const requests = await map.evaluateHandle(async (map) => {
+        const requests: string[] = [];
+        await map.addLayer({
+          id: 'geodetic', type: 'raster-tile', tileScheme: 'geodetic',
+          data: async ({ z, x, y }) => {
+            requests.push(`${z}/${x}/${y}`);
+            if (z !== 3) return null;
+            const pixels = new Uint8Array(x < 8 ? [0, 0, 255, 255] : [255, 0, 0, 255]);
+            return { width: 1, height: 1, pixels };
+          },
+        });
+        return requests;
+      });
+      const points = await map.evaluate((map) => [map.project([-12, 12])!, map.project([12, -12])!]);
+      await expect.poll(async () => {
+        const image = PNG.sync.read(await probe.locator('canvas').screenshot());
+        return points.map(([x, y]) => {
+          const offset = (Math.floor(y) * image.width + Math.floor(x)) * 4;
+          return [...image.data.subarray(offset, offset + 4)];
+        });
+      }).toEqual([[0, 0, 255, 255], [255, 0, 0, 255]]);
+      expect(await requests.jsonValue()).toEqual(expect.arrayContaining(['3/7/3', '3/8/4']));
+      await map.evaluate((map) => map.destroy());
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
+  test('switches the Moon demo between tiled globe and flat views', async () => {
+    const probe = await runtime.browser.newPage({ viewport: { width: 400, height: 300 }, deviceScaleFactor: 1 });
+    try {
+      const source = await readFile(new URL('../../site/demos/scene-moon.js', import.meta.url), 'utf8');
+      const script = source.replace('@antv/l7', runtime.moduleUrl)
+        .replace('const map = new Map', 'const map = window.moonDemo = new Map');
+      const demoUrl = `${runtime.baseUrl}/runtime-moon-demo`;
+      await probe.route(demoUrl, (route) => route.fulfill({
+        contentType: 'text/html',
+        body: `<style>body{margin:0;background:#0b0b0d}#map{height:100vh}</style><div id="map"></div><script type="module">${script}</script>`,
+      }));
+      const tile = new PNG({ width: 1, height: 1 });
+      tile.data.set([22, 180, 105, 255]);
+      const image = PNG.sync.write(tile);
+      const requests: string[] = [];
+      await probe.route('https://moon-tiles.hust.cc/8k/**', (route) => {
+        requests.push(new URL(route.request().url()).pathname);
+        return route.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: image });
+      });
+      await probe.goto(demoUrl);
+      const flat = probe.getByRole('button', { name: 'Switch to flat view' });
+      const globe = probe.getByRole('button', { name: 'Switch to globe view' });
+      const view = () => probe.evaluate(() => {
+        const { moonDemo } = window as Window & { moonDemo?: import('../../src').Map };
+        if (!moonDemo) throw new Error('Moon demo has not initialized');
+        return { projection: moonDemo.getProjection(), camera: moonDemo.getCamera() };
+      });
+      const color = async (x: number, y: number) => {
+        const png = PNG.sync.read(await probe.locator('canvas').screenshot());
+        const offset = (y * png.width + x) * 4;
+        return [...png.data.subarray(offset, offset + 4)];
+      };
+      await flat.waitFor();
+      await expect.poll(() => color(200, 150)).toEqual([22, 180, 105, 255]);
+      expect(await color(50, 85)).toEqual([11, 11, 13, 255]);
+      await probe.getByRole('button', { name: 'Zoom in' }).click();
+      const initialGlobe = await view();
+      expect(initialGlobe.projection).toBe('globe');
+
+      await flat.press('Enter');
+      await globe.waitFor();
+      expect((await view()).projection).toBe('cartesian');
+      expect(await globe.evaluate((button) => document.activeElement === button)).toBe(true);
+      await expect.poll(() => color(50, 85)).toEqual([22, 180, 105, 255]);
+      expect(requests).toEqual(expect.arrayContaining(['/8k/0/0/0.jpg', '/8k/0/1/0.jpg']));
+
+      await globe.click();
+      await flat.waitFor();
+      expect(await view()).toEqual(initialGlobe);
+      expect(await probe.locator('canvas').count()).toBe(1);
+    } finally {
+      await probe.close();
+    }
+  }, 30_000);
+
   test('caches missing raster tiles, draws ancestor imagery and aborts removed layers', async () => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: 1 });
     try {
