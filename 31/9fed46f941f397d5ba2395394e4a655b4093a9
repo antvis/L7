@@ -1,0 +1,16 @@
+site/content/docs/en/draw-configuration.md
+  h_4477cf8be95af6 71-72,250,270,278-283,299
+site/content/docs/zh/draw-configuration.md
+  h_4477cf8be95af6 71-72,250,270,278-283,299
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "319fed46f941f397d5ba2395394e4a655b4093a9",
+  "prompts": {},
+  "humans": {
+    "h_4477cf8be95af6": {
+      "author": "炎熊 <oujinhui.ojh@antgroup.com>"
+    }
+  }
+}

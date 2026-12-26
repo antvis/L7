@@ -1,0 +1,35 @@
+site/content/docs/zh/map.md
+  s_e29f1bef727cd1::t_95e73de7fbe4c8 308-310
+site/content/docs/en/map.md
+  s_e29f1bef727cd1::t_95e73de7fbe4c8 308-310
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "df984a09c92293bf94cea023b7586aaf017a3a40",
+  "prompts": {},
+  "sessions": {
+    "s_e29f1bef727cd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29b63-a032-7261-b2b8-42c876247fec",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_2bfa7a3dc747b2": 11,
+    "t_402c3ba2bf273f": 11,
+    "t_510373b7df221e": 13,
+    "t_57e9698de32808": 16,
+    "t_57ed6539263078": 11,
+    "t_5f188ddc70893c": 17,
+    "t_620e00313080d9": 11,
+    "t_73aa45836d54b6": 11,
+    "t_95e73de7fbe4c8": 8,
+    "t_bb0a605ac30223": 18,
+    "t_cde600b078c111": 19,
+    "t_d43554e01e2425": 20
+  }
+}

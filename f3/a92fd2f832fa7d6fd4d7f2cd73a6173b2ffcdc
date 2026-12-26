@@ -1,0 +1,32 @@
+site/demos/scene-nyc-taxi-glow.js
+  s_4cc7abc3536fda::t_e713c539539108 36-42,55
+  s_4cc7abc3536fda::t_492a7dae9cef95 43-54
+site/public/example-data/nyc-borough-boundaries.geojson
+  s_4cc7abc3536fda::t_0f0faeae0a1681 1
+site/content/examples.mjs
+  s_4cc7abc3536fda::t_739dfa7ed730a4 285,289,294,299-300
+  s_4cc7abc3536fda::t_c40989726f23c4 288,292-293,295-296
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "f3a92fd2f832fa7d6fd4d7f2cd73a6173b2ffcdc",
+  "prompts": {},
+  "sessions": {
+    "s_4cc7abc3536fda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bba-2e05-7192-8b95-c461fa6029ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0f0faeae0a1681": 25,
+    "t_492a7dae9cef95": 25,
+    "t_739dfa7ed730a4": 25,
+    "t_c40989726f23c4": 25,
+    "t_e713c539539108": 25
+  }
+}

@@ -1,0 +1,51 @@
+src/index.ts
+  s_9118220def9ad3::t_44d74fadb2bcaa 1,4
+  s_9118220def9ad3::t_f4244b9c7f0c83 3,5
+  s_9118220def9ad3::t_1b46d7b17cd50b 2
+site/utils/example-frame.ts
+  s_9118220def9ad3::t_ce15cfc1fb2025 59,107,111-114
+vite.umd.mjs
+  s_9118220def9ad3::t_4462aed30c492d 8-17,21,29
+site/vite-env.d.ts
+  s_9118220def9ad3::t_ce15cfc1fb2025 2
+site/utils/example-editor.ts
+  s_9118220def9ad3::t_ce15cfc1fb2025 106,127
+site/vite.mjs
+  s_9118220def9ad3::t_ce15cfc1fb2025 68-80
+test/visual/umd-loaders.test.ts
+  s_9118220def9ad3::t_99d8a84f26facc 14,39,107,118
+  s_9118220def9ad3::t_44e7524e7cb1fb 54,60,63,65,68-77,102-106,108-117,119
+  s_9118220def9ad3::t_ee0e665b6ae300 120-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "b6d4481da1a9572c4a4c967013c28519fcd7e11e",
+  "prompts": {},
+  "sessions": {
+    "s_9118220def9ad3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cad-3e7c-70b1-a3df-a10b1893000f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_25b157f3a7042b": 13,
+    "t_2e983cc7d66a67": 15,
+    "t_37ed2127540c8d": 13,
+    "t_4462aed30c492d": 57,
+    "t_44d74fadb2bcaa": 61,
+    "t_44e7524e7cb1fb": 56,
+    "t_4a7104fa63c17f": 15,
+    "t_99d8a84f26facc": 68,
+    "t_ce15cfc1fb2025": 66,
+    "t_e82d83e7af1156": 13,
+    "t_f267c8b51b95cd": 13,
+    "t_f4244b9c7f0c83": 61,
+    "t_f440b6ccd55f49": 15,
+    "t_f65e09ab7b575f": 19
+  }
+}

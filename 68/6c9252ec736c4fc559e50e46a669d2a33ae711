@@ -1,0 +1,99 @@
+test/visual/fixture/cases/layer-line-full.ts
+  s_c6567d24ee2dbe::t_02750158caaeef 50,59,63-64
+test/visual/fixture/cases/layer-model-full.ts
+  s_c6567d24ee2dbe::t_02750158caaeef 27
+test/visual/mvt-audit.test.ts
+  s_c6567d24ee2dbe::t_7a46e688f17558 42
+  s_c6567d24ee2dbe::t_12ea8120b1d80d 43-44,47,56
+test/unit/layer/line/line-layer.test.ts
+  s_c6567d24ee2dbe::t_90141e9f9126b0 53-61,74,123
+test/visual/fixture/cases/basemap-none-full.ts
+  s_c6567d24ee2dbe::t_02750158caaeef 12,19
+test/visual/fixture/cases/layer-text-full.ts
+  s_c6567d24ee2dbe::t_02750158caaeef 38-44
+test/visual/fixture/cases/layer-mvt-full.ts
+  s_c6567d24ee2dbe::t_02750158caaeef 101,106-107
+test/visual/fixture/cases/layer-point-full.ts
+  s_c6567d24ee2dbe::t_02750158caaeef 32,41-44
+test/unit/basemap/gaode.test.ts
+  s_c6567d24ee2dbe::t_17882a6f158f4d 7,13,165
+test/unit/map.test.ts
+  s_c6567d24ee2dbe::t_2f560b19202f14 3,11,18,215-219,223-224,655,662
+test/unit/index.test.ts
+  s_c6567d24ee2dbe::t_17882a6f158f4d 3,15,20
+test/unit/analysis/ops/summarize-nearby.test.ts
+  s_c6567d24ee2dbe::t_17882a6f158f4d 285-286,289
+test/visual/fixture/cases/layer-point-cloud-solid-full.ts
+  s_c6567d24ee2dbe::t_02750158caaeef 29
+test/visual/fixture/cases/layer-point-cloud-full.ts
+  s_c6567d24ee2dbe::t_02750158caaeef 19
+test/unit/component/control.test.ts
+  s_c6567d24ee2dbe::t_17882a6f158f4d 3,36-42,47
+test/unit/layer/model/model-layer.test.ts
+  s_c6567d24ee2dbe::t_910f84f913ca95 213-215
+  s_c6567d24ee2dbe::t_90141e9f9126b0 95,116-118,125,177,210-212
+  s_c6567d24ee2dbe::t_d4ddfa70f228b5 216
+test/unit/engine/globe-surface.test.ts
+  s_c6567d24ee2dbe::t_17882a6f158f4d 15-16
+tsconfig.test.json
+  s_c6567d24ee2dbe::t_feeedc09e438a5 1-10
+test/unit/component/utils/scale.test.ts
+  s_c6567d24ee2dbe::t_17882a6f158f4d 35,56-60
+test/unit/layer/terrain/terrain-layer.test.ts
+  s_c6567d24ee2dbe::t_90141e9f9126b0 36
+test/visual/fixture/cases/layer-terrain-tile-full.ts
+  s_c6567d24ee2dbe::t_02750158caaeef 58
+test/visual/fixture/cases/layer-arc-full.ts
+  s_c6567d24ee2dbe::t_02750158caaeef 33,35,39-41
+test/visual/fixture/cases/component-popup-full.ts
+  s_c6567d24ee2dbe::t_02750158caaeef 28
+test/visual/fixture/cases/layer-polygon-full.ts
+  s_c6567d24ee2dbe::t_d4f03ec1492b22 27-28
+test/visual/pixels.test.ts
+  s_c6567d24ee2dbe::t_7a46e688f17558 74,134,279,537,1335,1391,1449
+  s_c6567d24ee2dbe::t_85124f7971bbd5 76
+test/visual/fixture/cases/basemap-globe-full.ts
+  s_c6567d24ee2dbe::t_02750158caaeef 12,19,21-23
+test/unit/layer/utils/attributes.test.ts
+  s_c6567d24ee2dbe::t_90141e9f9126b0 10,207-210,212
+test/unit/source/geojson.test.ts
+  s_c6567d24ee2dbe::t_2f560b19202f14 5,76,79,106,108-109
+test/unit/layer/point/point-layer.test.ts
+  s_c6567d24ee2dbe::t_90141e9f9126b0 80
+src/layer/raster-tile/raster-tile-layer.ts
+  s_c6567d24ee2dbe::t_90141e9f9126b0 36
+test/visual/fixture/cases/layer-s2-basic.ts
+  s_c6567d24ee2dbe::t_02750158caaeef 8
+test/unit/basemap/factory.test.ts
+  s_c6567d24ee2dbe::t_17882a6f158f4d 14,143,148-151,154-157
+test/unit/layer/utils/cog.test.ts
+  s_c6567d24ee2dbe::t_90141e9f9126b0 33
+  s_c6567d24ee2dbe::t_d4ddfa70f228b5 38
+test/visual/fixture/cases/layer-cog-full.ts
+  s_c6567d24ee2dbe::t_02750158caaeef 20
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_c6567d24ee2dbe::t_90141e9f9126b0 8,187
+package.json
+  s_c6567d24ee2dbe::t_feeedc09e438a5 107
+test/visual/fixture/cases/layer-display-full.ts
+  s_c6567d24ee2dbe::t_02750158caaeef 18,24-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "686c9252ec736c4fc559e50e46a669d2a33ae711",
+  "prompts": {},
+  "sessions": {
+    "s_c6567d24ee2dbe": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bf6-5b18-7263-a2ac-70b0a048b8ba",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_1113e663d7109e": 110
+  }
+}

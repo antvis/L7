@@ -1,0 +1,45 @@
+test/visual/picking-audit.test.ts
+  s_0a8e23f0ee52ff::t_730197e62eac16 25-30,33,39,41-42
+site/content/docs/zh/basemaps-configuration.md
+  s_0a8e23f0ee52ff::t_fde500cc10d85b 80-81
+src/basemap/standalone-provider.ts
+  s_0a8e23f0ee52ff::t_730197e62eac16 1,16,25,37-45,147
+src/map.ts
+  s_0a8e23f0ee52ff::t_730197e62eac16 32,387-393
+  s_0a8e23f0ee52ff::t_449b7f37c0bf44 394-395
+site/demos/indoor-hysan-place.js
+  s_0a8e23f0ee52ff::t_730197e62eac16 59
+site/content/docs/en/basemaps-configuration.md
+  s_0a8e23f0ee52ff::t_730197e62eac16 80
+  s_0a8e23f0ee52ff::t_c388a70f6822b6 81
+test/unit/basemap/factory.test.ts
+  s_0a8e23f0ee52ff::t_730197e62eac16 114-115,131-133
+site/content/docs/en/map.md
+  s_0a8e23f0ee52ff::t_fde500cc10d85b 66,521-528
+  s_0a8e23f0ee52ff::t_082d0b667eaea8 529-530
+site/content/docs/zh/map.md
+  s_0a8e23f0ee52ff::t_fde500cc10d85b 66,521-528
+  s_0a8e23f0ee52ff::t_a3c6bf07016871 529-530
+src/basemap/factory.ts
+  s_0a8e23f0ee52ff::t_730197e62eac16 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "47d905f4f24e25b6d99997299326fae1e898cf4e",
+  "prompts": {},
+  "sessions": {
+    "s_0a8e23f0ee52ff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29c87-da1e-7de3-934a-6ca525049a5f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_730197e62eac16": 12,
+    "t_fde500cc10d85b": 12
+  }
+}

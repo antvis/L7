@@ -1,0 +1,14 @@
+test/visual/draw-interaction.test.ts
+  h_4477cf8be95af6 32,55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "87044b73dbd9a7da12ec8e0d0ac936853c1808b3",
+  "prompts": {},
+  "humans": {
+    "h_4477cf8be95af6": {
+      "author": "炎熊 <oujinhui.ojh@antgroup.com>"
+    }
+  }
+}

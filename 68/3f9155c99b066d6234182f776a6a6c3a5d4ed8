@@ -1,0 +1,49 @@
+src/map.ts
+  s_4cc7abc3536fda::t_b68ebb08cba049 470
+src/basemap/tianditu.ts
+  s_4cc7abc3536fda::t_5c3e18db2e2d6b 1-74
+test/unit/basemap/tianditu.test.ts
+  s_4cc7abc3536fda::t_b68ebb08cba049 36
+  s_4cc7abc3536fda::t_66f4c169076556 1-35,37-73
+src/index.ts
+  s_4cc7abc3536fda::t_5c3e18db2e2d6b 73
+src/basemap/index.ts
+  s_4cc7abc3536fda::t_5c3e18db2e2d6b 10
+src/utils/basemap.ts
+  s_4cc7abc3536fda::t_5c3e18db2e2d6b 7,64-70,74
+src/basemap/factory.ts
+  s_4cc7abc3536fda::t_5c3e18db2e2d6b 10,17,109
+  s_4cc7abc3536fda::t_b68ebb08cba049 116,136-139
+site/content/docs/en/basemaps-configuration.md
+  s_4cc7abc3536fda::t_1f85f531500d22 251,253-269
+site/content/docs/en/basemaps.md
+  s_4cc7abc3536fda::t_f7d7ab78faa149 30
+site/content/docs/zh/basemaps-configuration.md
+  s_4cc7abc3536fda::t_9104ed142baac6 251,253-269
+site/content/docs/zh/basemaps.md
+  s_4cc7abc3536fda::t_d5507ec4243d85 30
+site/content/example-catalog.mjs
+  s_4cc7abc3536fda::t_4c7cce13327606 67-75
+site/demos/tianditu-sdk.js
+  s_4cc7abc3536fda::t_abcd3e20e483d1 1-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "683f9155c99b066d6234182f776a6a6c3a5d4ed8",
+  "prompts": {},
+  "sessions": {
+    "s_4cc7abc3536fda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bba-2e05-7192-8b95-c461fa6029ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_5c3e18db2e2d6b": 95,
+    "t_b68ebb08cba049": 95
+  }
+}

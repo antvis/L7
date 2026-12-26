@@ -1,0 +1,50 @@
+site/public/example-data/README.md
+  s_1f8b60eea126ca::t_8c0cadf898abb8 18
+site/demos/indoor-hysan-place.js
+  s_a09092e0473463::t_a96d12171ff16c 130-146
+  s_1f8b60eea126ca::t_5092c96b49551b 5,7,9,12
+site/public/example-data/hysan-units.geojson
+  s_1f8b60eea126ca::t_82afc7fa252412 1
+site/public/example-data/hysan-occupants.geojson
+  s_1f8b60eea126ca::t_82afc7fa252412 1
+site/public/example-data/hysan-amenities.geojson
+  s_1f8b60eea126ca::t_82afc7fa252412 1
+site/content/examples.mjs
+  s_1f8b60eea126ca::t_2f73d9bf81fd73 396
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "f4d7dbd070a38f0060919b6f3f9dedada19d27c8",
+  "prompts": {},
+  "sessions": {
+    "s_1f8b60eea126ca": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "54c95c67-b514-4daf-ae77-3545ea14f396",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_a09092e0473463": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "3190d23b-4e9d-49f9-a813-207958def040",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0ac556e4c818b9": 3,
+    "t_1a7704c182136e": 11,
+    "t_22a96791b347bb": 11,
+    "t_2f73d9bf81fd73": 3,
+    "t_5092c96b49551b": 3,
+    "t_82afc7fa252412": 3,
+    "t_8c0cadf898abb8": 3,
+    "t_a06800d4d59b03": 12,
+    "t_a96d12171ff16c": 1,
+    "t_f1d7c60c4a31ba": 11
+  }
+}

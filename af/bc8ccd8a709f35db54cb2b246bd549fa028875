@@ -1,0 +1,22 @@
+site/demos/scene-us-states.js
+  s_1f4d1ddac1d8a0::t_246323db4ac42c 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "afbc8ccd8a709f35db54cb2b246bd549fa028875",
+  "prompts": {},
+  "sessions": {
+    "s_1f4d1ddac1d8a0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a297fe-3a98-7e51-aec3-65188ef531b5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_246323db4ac42c": 3
+  }
+}

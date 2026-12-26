@@ -1,0 +1,40 @@
+src/webmcp/tools/run-spatial-analysis.ts
+  s_0c626dd5298db5::t_150c9c5211d97c 1,3,6,14-15,19,22-28
+src/webmcp/register.ts
+  s_0c626dd5298db5::t_150c9c5211d97c 53,62
+site/content/docs/zh/advanced-webmcp.md
+  s_5a2bbfd0cc30ae::t_49832f9ec2dff6 81,83-84
+site/content/docs/en/advanced-webmcp.md
+  s_5a2bbfd0cc30ae::t_49832f9ec2dff6 81
+  s_0c626dd5298db5::t_cc3acdbd97341d 83-84
+test/unit/webmcp.test.ts
+  s_0c626dd5298db5::t_fc1ab80236c4dd 16-24,36,157,162,228-233,235,237,239,243-257
+  s_5a2bbfd0cc30ae::t_49832f9ec2dff6 258,349,351-356
+  s_0c626dd5298db5::t_2690de7d8822c0 259
+src/webmcp/types.ts
+  s_0c626dd5298db5::t_150c9c5211d97c 1,23-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "c6ce0fd207a912377b60e049343024325190c706",
+  "prompts": {},
+  "sessions": {
+    "s_0c626dd5298db5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2978d-a553-7551-90dc-6fc7ff93d21e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_5a2bbfd0cc30ae": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2978f-0279-7600-bc46-7bcbf57c8471",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+site/content/docs/zh/migration.md
+  s_49c86c45ada916::t_db21a9f6f772aa 12
+site/content/docs/en/migration.md
+  s_49c86c45ada916::t_db21a9f6f772aa 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "c075134a8ec2106b7fa6c178521d69d5767a295d",
+  "prompts": {},
+  "sessions": {
+    "s_49c86c45ada916": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29b49-e5c8-7f01-ae45-abe0a1241cc4",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_1e10956afae3d7": 1,
+    "t_b1c5292cfb8a0f": 1,
+    "t_db21a9f6f772aa": 3
+  }
+}

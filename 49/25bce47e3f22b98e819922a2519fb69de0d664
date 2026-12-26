@@ -1,0 +1,77 @@
+test/unit/component/draw/renderer.test.ts
+  s_c6567d24ee2dbe::t_0db669eddab68f 5,30-31
+  s_c6567d24ee2dbe::t_876ac877553a13 21,122
+  s_c6567d24ee2dbe::t_92688fc7bcd63d 2-4,6,8-11,13-15,19,22-24,26-27,58-121,123
+  s_c6567d24ee2dbe::t_b51dcc65d7c8cc 28-29
+site/content/docs/en/components-configuration.md
+  s_f43da717c26ce4::t_7f16c538205f8b 3,139-150
+test/unit/component/draw/draw.test.ts
+  s_c6567d24ee2dbe::t_cb2fb0db4891f8 176-178
+  s_c6567d24ee2dbe::t_28fd3ee5e9b162 181-183
+  s_c6567d24ee2dbe::t_1f75727cfd427e 88,97,361-364,380,385
+  s_c6567d24ee2dbe::t_876ac877553a13 73-74
+  s_c6567d24ee2dbe::t_58166186e4c3ec 1-72,75-84,86-87,89-96,98-122,125-151,277-312,314-344,358,360,365-379,381-384,386-395,397-402,404-419,421-444,448
+  s_c6567d24ee2dbe::t_1c9f4babbe6831 179-180,184-191,193-223,345,347-357
+  s_c6567d24ee2dbe::t_0db669eddab68f 154-174,225-246,248-275
+  s_c6567d24ee2dbe::t_5d3e7f7aa8db2a 445-447
+test/visual/fixture/cases/component-draw-basic.ts
+  s_c6567d24ee2dbe::t_d9204f1e9521d9 1-32
+site/content/docs/en/components.md
+  s_f43da717c26ce4::t_7f16c538205f8b 3,13
+site/content/chapters.json
+  s_f43da717c26ce4::t_7f16c538205f8b 8
+site/content/docs/en/map.md
+  s_f43da717c26ce4::t_7f16c538205f8b 262
+skills/antv-l7/references/components.md
+  s_f43da717c26ce4::t_7f16c538205f8b 64
+site/content/docs/zh/components-configuration.md
+  s_f43da717c26ce4::t_7f16c538205f8b 3,139-150
+site/content/docs/zh/components.md
+  s_f43da717c26ce4::t_7f16c538205f8b 3,13
+test/visual/draw-interaction.test.ts
+  s_c6567d24ee2dbe::t_78cca4e50d3b77 1-1060
+site/content/docs/zh/map.md
+  s_f43da717c26ce4::t_7f16c538205f8b 262
+package.json
+  s_c6567d24ee2dbe::t_f68c02d964b776 191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "4925bce47e3f22b98e819922a2519fb69de0d664",
+  "prompts": {},
+  "sessions": {
+    "s_c6567d24ee2dbe": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bf6-5b18-7263-a2ac-70b0a048b8ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_f43da717c26ce4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29cb4-c26a-7481-80c9-e8e3f55cc3a7",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0db669eddab68f": 43,
+    "t_1c9f4babbe6831": 43,
+    "t_1f75727cfd427e": 43,
+    "t_28fd3ee5e9b162": 43,
+    "t_43af838696b1be": 2,
+    "t_58166186e4c3ec": 43,
+    "t_5d3e7f7aa8db2a": 43,
+    "t_78cca4e50d3b77": 43,
+    "t_7f16c538205f8b": 1,
+    "t_876ac877553a13": 43,
+    "t_92688fc7bcd63d": 43,
+    "t_cb2fb0db4891f8": 43,
+    "t_d9204f1e9521d9": 41,
+    "t_dfdbf25b22d3ca": 43
+  }
+}

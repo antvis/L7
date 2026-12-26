@@ -1,0 +1,23 @@
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_69df91ea5a4fd1::t_8657d8e2474981 12-39
+test/unit/layer/raster-tile/raster-tile-layer.test.ts
+  s_69df91ea5a4fd1::t_aff549e9866242 90-122
+test/unit/map.test.ts
+  s_69df91ea5a4fd1::t_d4c941142bdf02 338-360
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b6ba7c7a1f509034405df3a39d67bc96e129f6e5",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+site/demos/scene-typhoon-yagi-replay.js
+  s_135371f977aeee::t_3914e665422388 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "204744cfed2f5ec3f2f09abd784898f0b9bad0ab",
+  "prompts": {},
+  "sessions": {
+    "s_135371f977aeee": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "6c653c5a-f6c3-4565-89fa-f26b9aed13be",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

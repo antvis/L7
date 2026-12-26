@@ -1,0 +1,88 @@
+site/content/docs/zh/layers-configuration.md
+  s_69df91ea5a4fd1::t_dc6d80ac0e8369 681
+  s_69df91ea5a4fd1::t_453c0dfdd240ac 679
+site/demos/temperature-grid.js
+  s_69df91ea5a4fd1::t_e99fb335372fd0 8-11
+  s_69df91ea5a4fd1::t_4a3af1fc364ede 2,4,16-22
+site/demos/raster-temperature.js
+  s_69df91ea5a4fd1::t_a85b966d04699d 6
+  s_69df91ea5a4fd1::t_105a669f90f694 25
+src/layer/utils/quad.ts
+  s_69df91ea5a4fd1::t_5ed5125380895f 104-106,108-126,128,130-132,141-143,167,170,191,196,213,218
+  s_69df91ea5a4fd1::t_6ff64bac907cd1 107,144,212,214
+  s_69df91ea5a4fd1::t_2791b08c13ac4b 6,127,129,133-140
+src/layer/utils/cog.ts
+  s_69df91ea5a4fd1::t_7e76a4c9400c85 55
+  s_69df91ea5a4fd1::t_453c0dfdd240ac 52,71,73,102,104
+  s_69df91ea5a4fd1::t_56dcb9f885f261 57-59
+src/layer/cog/cog-layer.ts
+  s_69df91ea5a4fd1::t_6ff64bac907cd1 4,114,117,119,134-136,138-140,145-148
+  s_69df91ea5a4fd1::t_5ed5125380895f 12-13,121,127-129,137,141-142,144
+  s_69df91ea5a4fd1::t_453c0dfdd240ac 34-35,61,79,95,106
+  s_69df91ea5a4fd1::t_2791b08c13ac4b 3,26,38-39,63,69,81,120,122-126,143,159,162-163,165
+src/layer/utils/gcj02.ts
+  s_69df91ea5a4fd1::t_2791b08c13ac4b 1-40
+site/content/docs/en/layers-configuration.md
+  s_69df91ea5a4fd1::t_453c0dfdd240ac 679
+  s_69df91ea5a4fd1::t_dc6d80ac0e8369 680
+test/unit/layer/cog/cog-layer.test.ts
+  s_69df91ea5a4fd1::t_dc6d80ac0e8369 3,76-88
+  s_69df91ea5a4fd1::t_01cce86ef0dd90 89-91
+site/demos/raster-night-lights.js
+  s_69df91ea5a4fd1::t_453c0dfdd240ac 23
+  s_69df91ea5a4fd1::t_a85b966d04699d 5-6,22
+site/content/example-catalog.mjs
+  s_69df91ea5a4fd1::t_105a669f90f694 457
+  s_69df91ea5a4fd1::t_a85b966d04699d 427
+  s_69df91ea5a4fd1::t_4b1ec42eb7783c 442
+  s_69df91ea5a4fd1::t_e99fb335372fd0 362,371,466,483,492
+  s_69df91ea5a4fd1::t_4a3af1fc364ede 393,396,398,401-402
+src/layer/utils/index.ts
+  s_69df91ea5a4fd1::t_5ed5125380895f 83
+site/public/example-data/README.md
+  s_69df91ea5a4fd1::t_4a3af1fc364ede 36
+site/demos/raster-population.js
+  s_69df91ea5a4fd1::t_2791b08c13ac4b 27
+  s_69df91ea5a4fd1::t_4b1ec42eb7783c 26
+test/visual/pixels.test.ts
+  s_69df91ea5a4fd1::t_a5dd820e064c6f 14-19,21-39
+  s_69df91ea5a4fd1::t_8ccb6ecd34213a 20
+  s_69df91ea5a4fd1::t_105a669f90f694 40-62
+test/unit/layer/utils/cog.test.ts
+  s_69df91ea5a4fd1::t_453c0dfdd240ac 1,29,41-42
+site/content/examples.mjs
+  s_69df91ea5a4fd1::t_e99fb335372fd0 396
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "040e70c2cc6903420d2c2a461ed076d64d611805",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_105a669f90f694": 107,
+    "t_2791b08c13ac4b": 107,
+    "t_453c0dfdd240ac": 106,
+    "t_4a3af1fc364ede": 108,
+    "t_4b1ec42eb7783c": 97,
+    "t_56dcb9f885f261": 106,
+    "t_5ed5125380895f": 107,
+    "t_6907e80fbc4488": 99,
+    "t_6ff64bac907cd1": 100,
+    "t_7e76a4c9400c85": 106,
+    "t_8ccb6ecd34213a": 100,
+    "t_a5dd820e064c6f": 100,
+    "t_a85b966d04699d": 102,
+    "t_dc6d80ac0e8369": 107,
+    "t_e99fb335372fd0": 111
+  }
+}

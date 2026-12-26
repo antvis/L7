@@ -1,0 +1,25 @@
+src/layer/utils/point-sprite.ts
+  s_b0455ad1b31629::t_100cce53925028 81-82
+  s_b0455ad1b31629::t_9bdf6a963a54ec 44-49
+  s_b0455ad1b31629::t_9a824a83ad7c92 58,60
+  s_b0455ad1b31629::t_91d14af4b9061a 26-28
+  s_b0455ad1b31629::t_5e7281843d7a48 83,96-108
+src/layer/point/point-layer.ts
+  s_b0455ad1b31629::t_d58efe80350e97 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "8b0e48de37726e4a4708723b457d064419d9d3c4",
+  "prompts": {},
+  "sessions": {
+    "s_b0455ad1b31629": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "b156fe59-4f80-41c2-9570-14bcdba8a9d4",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

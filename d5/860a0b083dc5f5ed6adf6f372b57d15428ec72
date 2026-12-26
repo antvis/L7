@@ -1,0 +1,29 @@
+site/content/docs/zh/layers-configuration.md
+  s_5446540fb15a37::t_86549df05e2ebe 448,498
+site/content/docs/en/layers-configuration.md
+  s_5446540fb15a37::t_86549df05e2ebe 448,498
+src/layer/factory.ts
+  s_5446540fb15a37::t_b8a6c82bdfdbf5 325,330-331,336,341-342
+test/unit/layer/factory.test.ts
+  s_5446540fb15a37::t_86549df05e2ebe 1-2,57-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "d5860a0b083dc5f5ed6adf6f372b57d15428ec72",
+  "prompts": {},
+  "sessions": {
+    "s_5446540fb15a37": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0da-248f-7660-b89a-3e2ec0137f8a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_86549df05e2ebe": 13,
+    "t_b8a6c82bdfdbf5": 13
+  }
+}

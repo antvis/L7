@@ -1,0 +1,33 @@
+site/content/docs/en/layers-configuration.md
+  s_0c7cad07e816db::t_0371d2fc4da5ce 604
+site/content/docs/zh/layers-configuration.md
+  s_0c7cad07e816db::t_9e4f61c5193341 604
+src/layer/raster-tile/raster-tile-layer.ts
+  s_0c7cad07e816db::t_a179cffa7ff898 19,48-49,65,96,119-120,126,130,155-156,293
+src/layer/utils/index.ts
+  s_0c7cad07e816db::t_dad6c0fc3201a6 86
+src/layer/utils/tile.ts
+  s_0c7cad07e816db::t_fa337b342cc3b2 14-22,25-30,39,41,43,45,122-123,125-134,137-139,147,150,152-168,172-174,194-195
+test/unit/layer/utils/tile.test.ts
+  s_0c7cad07e816db::t_5e6d353f244c1a 2,143-186
+test/visual/fixture/cases/layer-raster-tile-full.ts
+  s_0c7cad07e816db::t_334f3fb0459209 33
+test/visual/pixels.test.ts
+  s_0c7cad07e816db::t_f424c9ac68491e 1124-1164
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "de03874d90244c48b90c1c46443ef1b6e761dee5",
+  "prompts": {},
+  "sessions": {
+    "s_0c7cad07e816db": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2aac1-a95e-74a2-ae23-afcc1e9a1b33",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

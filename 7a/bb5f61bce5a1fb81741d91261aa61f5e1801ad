@@ -1,0 +1,27 @@
+test/unit/layer/cluster/cluster-layer.test.ts
+  s_5446540fb15a37::t_d2aee8443b04e8 131-149,151-187
+  s_5446540fb15a37::t_01847b2f98120b 188-203
+  s_5446540fb15a37::t_99deed42dd1a03 150
+test/unit/layer/column/column-layer.test.ts
+  s_5446540fb15a37::t_d2aee8443b04e8 60-101,108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "7abb5f61bce5a1fb81741d91261aa61f5e1801ad",
+  "prompts": {},
+  "sessions": {
+    "s_5446540fb15a37": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0da-248f-7660-b89a-3e2ec0137f8a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_01847b2f98120b": 19,
+    "t_d2aee8443b04e8": 19
+  }
+}

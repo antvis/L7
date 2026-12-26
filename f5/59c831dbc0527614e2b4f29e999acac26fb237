@@ -1,0 +1,22 @@
+test/visual/picking-audit.test.ts
+  s_4568022e62fe03::t_0081eeddbeb16a 4,16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "f559c831dbc0527614e2b4f29e999acac26fb237",
+  "prompts": {},
+  "sessions": {
+    "s_4568022e62fe03": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0db-4b55-7110-acaa-0ddf36be5f20",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0081eeddbeb16a": 1
+  }
+}

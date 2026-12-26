@@ -1,0 +1,28 @@
+src/component/control.ts
+  s_a93d2a26fe746d::t_94eb502a6a1290 46,81-87,114,124,144
+test/unit/component/control.test.ts
+  s_a93d2a26fe746d::t_06d411b1c19ae8 168-176
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "56ff4aff69e2dc1e504364a9f657027b5ffcfe27",
+  "prompts": {},
+  "sessions": {
+    "s_a93d2a26fe746d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29793-acab-71c0-9919-011455f1c1a7",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_06d411b1c19ae8": 1,
+    "t_3a4491531eb200": 1,
+    "t_6fcb9e4e4e887a": 1,
+    "t_94eb502a6a1290": 1,
+    "t_d189b75efdba17": 1
+  }
+}

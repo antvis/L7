@@ -1,0 +1,173 @@
+test/unit/layer/raster-tile/raster-tile-layer.test.ts
+  s_4cc7abc3536fda::t_4aa5c0f1437873 123-151
+site/public/example-data/hangzhou-roadbook-dem.json
+  s_0a8e23f0ee52ff::t_115d0a6406d63f 1
+site/demos/population-bars-3d.js
+  s_4cc7abc3536fda::t_f0cc08ff0a206e 38-43
+  s_4cc7abc3536fda::t_3ff961e9d2df11 44-48
+site/content/example-catalog.mjs
+  s_4cc7abc3536fda::t_7c524af5e34df6 573,582,591,600,663,672,680,700,715,730,739,748,757,766,807
+site/demos/scene-china-migration-glow.js
+  s_4cc7abc3536fda::t_8430a100393c9b 50,59-61
+  s_4cc7abc3536fda::t_06df13deb54c69 3-7,24-25,35,47,53-55,64-68,72-73,75-82,84-86,88-90,92-93,95,103-105,110-111,117
+  s_4cc7abc3536fda::t_13a133187b7c23 87,91,94,96-102
+  s_4cc7abc3536fda::t_bb9e7f9707290f 27
+  s_4cc7abc3536fda::t_0eeb9d8c71691f 10,12-19,38-43,62,69-71,74,83,106-109,112-116,118-119
+  s_4cc7abc3536fda::t_8780f496ad79b3 63
+src/source/tile-source.ts
+  s_4cc7abc3536fda::t_6943b06c9f8176 52,54
+site/demos/scene-world-population-bubbles.js
+  s_4cc7abc3536fda::t_785120d5c6d4f5 18-19
+  s_4cc7abc3536fda::t_0eeb9d8c71691f 27-31,34-73
+  s_4cc7abc3536fda::t_a4ac032900bbee 32-33
+site/content/examples.mjs
+  s_4cc7abc3536fda::t_3e40aea67ed01f 164,178-179
+  s_4cc7abc3536fda::t_584b83154c83c4 285,327-329
+  s_4cc7abc3536fda::t_74333fc9c7bc47 106
+  s_4cc7abc3536fda::t_fccea4cdd4ca0d 147-148
+  s_4cc7abc3536fda::t_b41e8ffc4eee01 346,348-349
+  s_4cc7abc3536fda::t_8c8df416aa1478 172-174,176
+  s_4cc7abc3536fda::t_7ea9c7c081037f 170,175
+  s_4cc7abc3536fda::t_522845e8974af6 240
+  s_4cc7abc3536fda::t_7c524af5e34df6 365
+  s_4cc7abc3536fda::t_1a0d5693e6b115 232,235,241,268,270,288,294-295,318-320,322-323,344-345,353,355,363
+  s_4cc7abc3536fda::t_4495b401297af9 166,168-169,171
+  s_4cc7abc3536fda::t_c576bcf25d31cb 150-151,333-334,339-340
+src/map.ts
+  s_4cc7abc3536fda::t_ae058c1cb212f9 48,294-301
+  s_4cc7abc3536fda::t_e038a974313c65 302-303
+site/demos/scene-germany-fuel-prices.js
+  s_4cc7abc3536fda::t_74333fc9c7bc47 11-24,72,100-108,110-115
+  s_4cc7abc3536fda::t_8b955e5ca9a188 27,29,44-49,53-64,87-89,92-95
+  s_4cc7abc3536fda::t_2e3e4ce38ca977 117-123
+  s_4cc7abc3536fda::t_1b7fa0f780f4b2 98
+site/public/example-data/hangzhou-roadbook-track.geojson
+  s_0a8e23f0ee52ff::t_115d0a6406d63f 1
+src/basemap/standalone-provider.ts
+  s_4cc7abc3536fda::t_da877adb4e6b6f 108
+  s_4cc7abc3536fda::t_a86774e70267f4 1,95-107,109-121
+  s_4cc7abc3536fda::t_a0fef99d3bb602 122-124
+site/demos/polygon-lakes.js
+  s_4cc7abc3536fda::t_785120d5c6d4f5 37-38
+site/demos/scene-nyc-taxi-glow.js
+  s_4cc7abc3536fda::t_8624b1c4910377 39
+site/demos/scene-administrative-divisions.js
+  s_4cc7abc3536fda::t_bdeac0d63f9f16 32
+src/layer/raster-tile/raster-tile-layer.ts
+  s_4cc7abc3536fda::t_63673587d0b7cb 3,25,115-120,171-172,177-178
+  s_4cc7abc3536fda::t_4290199ce077a5 65,109,173-176,211
+  s_4cc7abc3536fda::t_4effe685576973 110-111,114,121-128,132,142,169
+  s_4cc7abc3536fda::t_8517a6676e2229 131,133-141
+  s_4cc7abc3536fda::t_271286e3929166 62,64,92,94,107-108,112-113,129-130,143-145,170,183-185,210
+site/demos/scene-us-states.js
+  s_4cc7abc3536fda::t_785120d5c6d4f5 21-37,48,68-83
+  s_4cc7abc3536fda::t_288f9410987f5f 84-85
+site/demos/globe-to-city.js
+  s_4cc7abc3536fda::t_fccea4cdd4ca0d 3,6-8,11-12,14-31,34,41,47,50,73-75
+  s_4cc7abc3536fda::t_3712ae26762750 44
+  s_4cc7abc3536fda::t_40e78f3159578b 81-85
+  s_4cc7abc3536fda::t_f6f2f575fb6ef4 4-5,63-72
+  s_4cc7abc3536fda::t_b7926cd3d3e6bd 9-10,13,32-33,43,45-46,48,60-62
+site/demos/hangzhou-terrain-route.js
+  s_4cc7abc3536fda::t_3d216553fa7f0b 9-18,20,52,79-86,91,93,100-102,105-106,108,110-113,115,123-124,126-128,134,148-153,158,160-162,175-176,214,222-223,225-227,288
+  s_4cc7abc3536fda::t_2a3cbc0794dcc8 19
+  s_4cc7abc3536fda::t_38c004e36738ce 23-26,74-77,129-133,189,191-194,196-208,216,218-219,276,279,286-287
+  s_4cc7abc3536fda::t_86c119fe5b635a 92,94-95,97-98,103-104,107,109,114,118-122,125,154-157
+  s_4cc7abc3536fda::t_0914edf8de5e5e 159,224,255
+  s_4cc7abc3536fda::t_9e7c91096c00b3 174
+  s_4cc7abc3536fda::t_b017cc1d7dd242 4-7,48,50-51,53,56-73,167
+  s_4cc7abc3536fda::t_dfc0efe79c2477 78
+  s_4cc7abc3536fda::t_f80b42b8b1012d 163-164
+site/demos/scene-world-river-glow.js
+  s_4cc7abc3536fda::t_1a0d5693e6b115 1,5,7,11-12,16-22
+  s_4cc7abc3536fda::t_30d99138466f1c 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "6bd2d6b92661ba4d17b353fb17e1c7215dd8f4f0",
+  "prompts": {},
+  "sessions": {
+    "s_0a8e23f0ee52ff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29c87-da1e-7de3-934a-6ca525049a5f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    },
+    "s_4cc7abc3536fda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bba-2e05-7192-8b95-c461fa6029ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_00dffb1e6b87f7": 23,
+    "t_06df13deb54c69": 12,
+    "t_0914edf8de5e5e": 14,
+    "t_0eeb9d8c71691f": 10,
+    "t_115d0a6406d63f": 7,
+    "t_13a133187b7c23": 13,
+    "t_1a0d5693e6b115": 20,
+    "t_1b7fa0f780f4b2": 22,
+    "t_1b8a8f1789564d": 1,
+    "t_2686890891a8b5": 23,
+    "t_271286e3929166": 20,
+    "t_2a3cbc0794dcc8": 14,
+    "t_2e3e4ce38ca977": 8,
+    "t_30d99138466f1c": 20,
+    "t_32bd8032201a0b": 13,
+    "t_3712ae26762750": 20,
+    "t_38c004e36738ce": 17,
+    "t_3d216553fa7f0b": 14,
+    "t_3e40aea67ed01f": 16,
+    "t_3ff961e9d2df11": 20,
+    "t_40e78f3159578b": 20,
+    "t_4290199ce077a5": 20,
+    "t_4495b401297af9": 13,
+    "t_4650649c59bc64": 8,
+    "t_483539cf27a76a": 7,
+    "t_4aa5c0f1437873": 20,
+    "t_4dfa3dcd572026": 8,
+    "t_4effe685576973": 20,
+    "t_522845e8974af6": 20,
+    "t_584b83154c83c4": 21,
+    "t_63673587d0b7cb": 20,
+    "t_6943b06c9f8176": 20,
+    "t_74333fc9c7bc47": 8,
+    "t_74ea449ef79625": 9,
+    "t_785120d5c6d4f5": 9,
+    "t_7c524af5e34df6": 21,
+    "t_7ea9c7c081037f": 17,
+    "t_8430a100393c9b": 20,
+    "t_8517a6676e2229": 20,
+    "t_8624b1c4910377": 20,
+    "t_86c119fe5b635a": 16,
+    "t_8b955e5ca9a188": 22,
+    "t_8c8df416aa1478": 13,
+    "t_9a8772c1c2c001": 7,
+    "t_9e2f716b86c840": 13,
+    "t_9e7c91096c00b3": 13,
+    "t_a4ac032900bbee": 10,
+    "t_a86774e70267f4": 20,
+    "t_abcef75f5ef69d": 7,
+    "t_ae058c1cb212f9": 20,
+    "t_b017cc1d7dd242": 13,
+    "t_b41e8ffc4eee01": 10,
+    "t_b7926cd3d3e6bd": 12,
+    "t_b8f2053d4d499c": 10,
+    "t_bb9e7f9707290f": 10,
+    "t_bdeac0d63f9f16": 6,
+    "t_c483a6d9a0e522": 7,
+    "t_c57ef5a8c381d0": 3,
+    "t_da877adb4e6b6f": 20,
+    "t_eceb0ffd0385f6": 1,
+    "t_f0cc08ff0a206e": 20,
+    "t_f6f2f575fb6ef4": 20,
+    "t_fccea4cdd4ca0d": 20
+  }
+}

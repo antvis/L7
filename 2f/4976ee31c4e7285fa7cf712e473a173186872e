@@ -1,0 +1,33 @@
+site/content/docs/en/basemaps-configuration.md
+  s_0a8e23f0ee52ff::t_478c4a58c7afc3 70
+site/content/docs/zh/basemaps-configuration.md
+  s_0a8e23f0ee52ff::t_9e9df01326545d 70
+src/basemap/factory.ts
+  s_0a8e23f0ee52ff::t_9e45209fff600c 1,76-77
+src/basemap/standalone-provider.ts
+  s_0a8e23f0ee52ff::t_035c94ecaf0ec1 24,33-41,146
+src/engine/cartesian-viewport.ts
+  s_0a8e23f0ee52ff::t_d4450d25a8b852 5-9,25,31,35-54
+src/engine/index.ts
+  s_0a8e23f0ee52ff::t_1b979c66286d34 3
+test/unit/basemap/factory.test.ts
+  s_0a8e23f0ee52ff::t_4d493b507db264 11,110-134
+test/visual/picking-audit.test.ts
+  s_0a8e23f0ee52ff::t_81ff5b10e98ba3 9-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "2f4976ee31c4e7285fa7cf712e473a173186872e",
+  "prompts": {},
+  "sessions": {
+    "s_0a8e23f0ee52ff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29c87-da1e-7de3-934a-6ca525049a5f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  }
+}

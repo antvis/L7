@@ -1,0 +1,40 @@
+site/demos/scene-xihu-district.js
+  s_7076ab2cf1ae8d::t_91028bfb409600 3-6,10,14-23,25-27,38
+  s_7076ab2cf1ae8d::t_bf634e9af4283e 24
+site/content/docs/en/data-china-administrative-geojson.md
+  s_7076ab2cf1ae8d::t_91028bfb409600 9
+site/content/docs/zh/data-china-administrative-geojson.md
+  s_7076ab2cf1ae8d::t_91028bfb409600 9
+site/demos/scene-zhejiang-province.js
+  s_7076ab2cf1ae8d::t_91028bfb409600 3-6,10,13-24,26-28,39
+  s_7076ab2cf1ae8d::t_89fa831981f1d9 25
+site/demos/scene-administrative-divisions.js
+  s_7076ab2cf1ae8d::t_91028bfb409600 3-6,10,17-21,23-33
+  s_7076ab2cf1ae8d::t_fe45c6d0cbbb3a 22,34
+site/content/examples.mjs
+  s_7076ab2cf1ae8d::t_91028bfb409600 26-34,40,42,44-45,50,52,54-55,60,62,64-65,70,72,74-75
+site/README.md
+  s_7076ab2cf1ae8d::t_91028bfb409600 31
+site/demos/scene-hangzhou-districts.js
+  s_7076ab2cf1ae8d::t_91028bfb409600 3-6,10,14-24,26-28,39
+  s_7076ab2cf1ae8d::t_40252308a665f5 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ea96741dfbbc379e3ebafe9eb7773ddddcde8caa",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_91028bfb409600": 55
+  }
+}

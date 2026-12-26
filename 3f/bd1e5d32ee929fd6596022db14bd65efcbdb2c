@@ -1,0 +1,20 @@
+site/content/example-catalog.mjs
+  h_4477cf8be95af6 1054-1055,1062-1063,1070-1071
+site/demos/draw-basic.js
+  h_4477cf8be95af6 28-32
+site/demos/draw-editing.js
+  h_4477cf8be95af6 12,16-19,22-23,26-27,46-55
+site/demos/draw-programmatic.js
+  h_4477cf8be95af6 12-26,30-37,46,48-49,53,58-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "3fbd1e5d32ee929fd6596022db14bd65efcbdb2c",
+  "prompts": {},
+  "humans": {
+    "h_4477cf8be95af6": {
+      "author": "炎熊 <oujinhui.ojh@antgroup.com>"
+    }
+  }
+}

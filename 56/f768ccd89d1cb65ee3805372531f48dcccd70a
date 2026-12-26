@@ -1,0 +1,50 @@
+site/content/docs/en/layers-configuration.md
+  s_e2dfd44e11e6ab::t_94aab41603c179 233-234
+site/content/docs/zh/layers-configuration.md
+  s_e2dfd44e11e6ab::t_71a322f723b657 234
+  s_e2dfd44e11e6ab::t_94aab41603c179 233
+src/map.ts
+  s_e2dfd44e11e6ab::t_7807ed159390c3 529-533
+site/utils/example-pages.mjs
+  s_e2dfd44e11e6ab::t_7807ed159390c3 178,200
+test/unit/layer/icon/icon-layer.test.ts
+  s_e2dfd44e11e6ab::t_94aab41603c179 46-47,60
+site/content/docs/en/map.md
+  s_e2dfd44e11e6ab::t_94aab41603c179 109,111,114,117
+  s_e2dfd44e11e6ab::t_1d215bf725efd2 118
+src/runtime/layer-manager.ts
+  s_e2dfd44e11e6ab::t_7807ed159390c3 42,49,67
+site/vite.mjs
+  s_e2dfd44e11e6ab::t_7807ed159390c3 36
+site/demos/icon-airport-atlas.js
+  s_e2dfd44e11e6ab::t_7807ed159390c3 22
+test/unit/runtime/layer-manager.test.ts
+  s_e2dfd44e11e6ab::t_94aab41603c179 68-86
+test/visual/fixture/cases/layer-icon-full.ts
+  s_e2dfd44e11e6ab::t_7807ed159390c3 48,63
+src/layer/icon/icon-layer.ts
+  s_e2dfd44e11e6ab::t_7807ed159390c3 77-79,106,125,127-128,130,168
+site/content/docs/zh/map.md
+  s_e2dfd44e11e6ab::t_94aab41603c179 109,111,114,117
+  s_e2dfd44e11e6ab::t_cba6374321dbfd 118
+test/visual/fixture/cases/layer-icon-basic.ts
+  s_e2dfd44e11e6ab::t_7807ed159390c3 48
+test/visual/pixels.test.ts
+  s_e2dfd44e11e6ab::t_7807ed159390c3 415
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "56f768ccd89d1cb65ee3805372531f48dcccd70a",
+  "prompts": {},
+  "sessions": {
+    "s_e2dfd44e11e6ab": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2979e-c9d9-7e50-9973-531531dcba11",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+src/layer/arc/arc-layer.ts
+  s_5a2bbfd0cc30ae::t_4ce3757c96808e 31
+src/layer/heatmap/heatmap-layer.ts
+  s_955ae217f93d49::t_0299e82f99c53b 19-20,146-151,158,183-188,192,200
+src/layer/line/line-layer.ts
+  s_5a2bbfd0cc30ae::t_ebdd3f97c136b5 274-276,289
+src/layer/polygon/polygon-layer.ts
+  s_5a2bbfd0cc30ae::t_c0e7e10add10e0 4,124,129
+src/layer/polygon/triangulate.ts
+  s_5a2bbfd0cc30ae::t_9e6dc21cbfb595 4-9,11-12,20,23,26
+src/layer/utils/attributes.ts
+  s_5a2bbfd0cc30ae::t_6f89c06ee043d7 314-326,342,351-354
+src/layer/utils/polygon.ts
+  s_5a2bbfd0cc30ae::t_971532ed431813 3,114-115,117,119-121,123
+test/unit/layer/heatmap/heatmap-layer.test.ts
+  s_955ae217f93d49::t_006e96229b4890 64
+test/unit/layer/polygon/triangulate.test.ts
+  s_5a2bbfd0cc30ae::t_60e731862e170a 1-3,13,15-17,20-25
+test/unit/layer/utils/attributes.test.ts
+  s_5a2bbfd0cc30ae::t_5639ea79c57468 243,254-255
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "5e9dff45e3411defb6bbced1f85673f947012fce",
+  "prompts": {},
+  "sessions": {
+    "s_5a2bbfd0cc30ae": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2978f-0279-7600-bc46-7bcbf57c8471",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_955ae217f93d49": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a297b5-5309-7411-ae1a-e51cbc3d0aff",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

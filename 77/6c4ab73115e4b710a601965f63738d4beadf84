@@ -1,0 +1,177 @@
+site/content/docs/en/api-components.md
+  s_7076ab2cf1ae8d::t_c0a3bb2ef419ae 95
+site/content/docs/en/api-layers.md
+  s_7076ab2cf1ae8d::t_c0a3bb2ef419ae 13,58-61
+  s_7076ab2cf1ae8d::t_77b0a8215f78c6 68-70,93
+  s_7076ab2cf1ae8d::t_33b0aeede6081e 62-63
+site/content/docs/zh/api-components.md
+  s_7076ab2cf1ae8d::t_c0a3bb2ef419ae 95
+src/layer/factory.ts
+  s_7076ab2cf1ae8d::t_0755b71bec13ab 234,241,363-364,371-372
+test/visual/pixels.test.ts
+  s_7076ab2cf1ae8d::t_1b44b2e86c5126 209-247
+  s_7076ab2cf1ae8d::t_91c183d12c5c06 255,269-275,284-285,294,296,301-302,317,320-322,526
+  s_7076ab2cf1ae8d::t_293071babc2a61 523-525
+site/content/docs/en/api-layer-types.md
+  s_7076ab2cf1ae8d::t_77b0a8215f78c6 331,340-342
+site/demos/scene-zhejiang-province.js
+  s_7076ab2cf1ae8d::t_c0a3bb2ef419ae 29-40,57
+  s_7076ab2cf1ae8d::t_4c3e0af86a312c 3-13,17,20-28,41-56,68
+src/layer/cluster/cluster-layer.ts
+  s_7076ab2cf1ae8d::t_8474658c367b54 23,123
+src/runtime/feature-interaction.ts
+  s_7076ab2cf1ae8d::t_9a618908b325e7 19-70,85,87,91
+  s_7076ab2cf1ae8d::t_31e2c135e36bd5 16-18
+  s_7076ab2cf1ae8d::t_5641de41af0cd7 71-73,82-84
+  s_7076ab2cf1ae8d::t_e1c9a97e36d4aa 86
+  s_7076ab2cf1ae8d::t_b59a32609863a9 88-90
+  s_7076ab2cf1ae8d::t_e81054011c0d94 92
+src/map.ts
+  s_7076ab2cf1ae8d::t_45d2e7c76dd40e 48-55,68-71,137,308-313,456,507-508,602-611,619-620,622,626-627,630
+  s_7076ab2cf1ae8d::t_9a618908b325e7 87,98-99,415-418,434-453,455,457,475,538,555-563,566-600,614-615,618,621,633-634
+  s_7076ab2cf1ae8d::t_14c44470f3bc31 454
+  s_7076ab2cf1ae8d::t_e59252972c7225 458
+  s_7076ab2cf1ae8d::t_b85a3599944645 628
+test/unit/layer/point/pick.test.ts
+  s_7076ab2cf1ae8d::t_d318dd35814e8b 2,14,18-19,23,27,32-33
+src/layer/polygon/polygon-layer.ts
+  s_7076ab2cf1ae8d::t_8474658c367b54 207-209,217,224-225
+  s_7076ab2cf1ae8d::t_45d2e7c76dd40e 230
+  s_7076ab2cf1ae8d::t_fc21909d967f09 226-227
+  s_7076ab2cf1ae8d::t_b211d536f61866 231-233
+site/demos/scene-us-states.js
+  s_7076ab2cf1ae8d::t_91c183d12c5c06 44
+  s_7076ab2cf1ae8d::t_c0a3bb2ef419ae 49-52
+  s_7076ab2cf1ae8d::t_25460f1981e71a 53-54
+site/content/docs/zh/api-map.md
+  s_7076ab2cf1ae8d::t_77b0a8215f78c6 11-14
+src/layer/point/point-layer.ts
+  s_7076ab2cf1ae8d::t_8474658c367b54 23,131,136-139
+  s_7076ab2cf1ae8d::t_0755b71bec13ab 4,25,27,50-53,67-69,73,82,85,111,114,132,134-135,140-144,146,151,156-158
+  s_7076ab2cf1ae8d::t_f22810b6ccec60 5
+  s_7076ab2cf1ae8d::t_a5aa26d800ad2f 133
+  s_7076ab2cf1ae8d::t_ff40fbc943d35f 145
+  s_7076ab2cf1ae8d::t_e24f8a0d700696 147-150
+site/demos/scene-hangzhou-districts.js
+  s_7076ab2cf1ae8d::t_c0a3bb2ef419ae 30-41,58
+  s_7076ab2cf1ae8d::t_715e1fbe2a62b0 3-14,18,22-29,42-57,69
+site/demos/scene-xihu-district.js
+  s_7076ab2cf1ae8d::t_c0a3bb2ef419ae 29-40,58
+  s_7076ab2cf1ae8d::t_69322528ce8e04 3-14,18,22-28,41-57,69
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_7076ab2cf1ae8d::t_fe0ee7a2fa2d40 41,57-60,66-71,82-86
+  s_7076ab2cf1ae8d::t_13b5d11bbb8724 72-81
+site/content/docs/zh/api-layer-types.md
+  s_7076ab2cf1ae8d::t_77b0a8215f78c6 331,340-342
+test/unit/fixtures/utils/mvt-tile.ts
+  s_7076ab2cf1ae8d::t_fe0ee7a2fa2d40 3,9-12,21
+src/layer/utils/mvt.ts
+  s_7076ab2cf1ae8d::t_0755b71bec13ab 22,41-46,49,52,60,63,70,73
+site/demos/scene-administrative-divisions.js
+  s_7076ab2cf1ae8d::t_c0a3bb2ef419ae 37-48,56,73
+  s_7076ab2cf1ae8d::t_1f473cea4549aa 3-21,25,32-36,49-55,57-72,74
+src/layer/utils/feature-styles.ts
+  s_7076ab2cf1ae8d::t_8474658c367b54 30-33
+src/layer/line/line-layer.ts
+  s_7076ab2cf1ae8d::t_8474658c367b54 350,367-368
+  s_7076ab2cf1ae8d::t_337654774dd5fe 369-370
+site/content/docs/zh/advanced-picking.md
+  s_7076ab2cf1ae8d::t_c0a3bb2ef419ae 5-11,13-16
+  s_7076ab2cf1ae8d::t_5b14a14fe4c8ba 17-18
+  s_7076ab2cf1ae8d::t_77b0a8215f78c6 54,56
+  s_7076ab2cf1ae8d::t_0beff902bba981 12
+test/unit/layer/utils/mvt.test.ts
+  s_7076ab2cf1ae8d::t_fe0ee7a2fa2d40 26-33
+src/layer/layer.ts
+  s_7076ab2cf1ae8d::t_8474658c367b54 111-112
+  s_7076ab2cf1ae8d::t_45d2e7c76dd40e 24-27,71-72,110
+src/layer/point/pick.ts
+  s_7076ab2cf1ae8d::t_0755b71bec13ab 14,21
+  s_7076ab2cf1ae8d::t_88be61e922f6a6 19-20,33
+  s_7076ab2cf1ae8d::t_8474658c367b54 4,8,15
+src/runtime/layer-manager.ts
+  s_7076ab2cf1ae8d::t_8474658c367b54 21,95
+site/content/docs/en/advanced-picking.md
+  s_7076ab2cf1ae8d::t_5b14a14fe4c8ba 17-18
+  s_7076ab2cf1ae8d::t_c0a3bb2ef419ae 5-11,13-16
+  s_7076ab2cf1ae8d::t_77b0a8215f78c6 54,56
+  s_7076ab2cf1ae8d::t_331c58baed1ad9 12
+src/index.ts
+  s_7076ab2cf1ae8d::t_45d2e7c76dd40e 7
+  s_7076ab2cf1ae8d::t_c6353e3a2cc14a 8,45
+test/unit/map.test.ts
+  s_7076ab2cf1ae8d::t_1b44b2e86c5126 5,260
+  s_7076ab2cf1ae8d::t_22915afe2a473f 178-179,207,219,235,239,245-259,261-301
+  s_7076ab2cf1ae8d::t_e195d7fe3289aa 711-726,729-734,736-737,739-742,744-747
+  s_7076ab2cf1ae8d::t_cd9a29b4cb227c 727-728,735,738,743
+  s_7076ab2cf1ae8d::t_fe0ee7a2fa2d40 143-175,186,435-442,444-446
+  s_7076ab2cf1ae8d::t_4bf149f12be003 176-177
+  s_7076ab2cf1ae8d::t_44a471d623529d 180-185
+  s_7076ab2cf1ae8d::t_b288eda40a25fb 187-189,204-206
+  s_7076ab2cf1ae8d::t_00cbe1bfb1b9e8 208-210,216-218
+  s_7076ab2cf1ae8d::t_0642f8f50e4855 220-222,232-234
+  s_7076ab2cf1ae8d::t_10c042717e38b1 236-238
+  s_7076ab2cf1ae8d::t_8a0f1d36e8ec45 240-244
+  s_7076ab2cf1ae8d::t_efcefed7e17cfe 302
+site/content/docs/en/api-map.md
+  s_7076ab2cf1ae8d::t_77b0a8215f78c6 11-14
+src/layer/utils/point-sprite.ts
+  s_7076ab2cf1ae8d::t_0755b71bec13ab 45
+src/layer/mvt/mvt-layer.ts
+  s_7076ab2cf1ae8d::t_0755b71bec13ab 3,34-35,44-45,62-63,128-151,154-161,164-165,180,206-207,209-210,225-226,241
+  s_7076ab2cf1ae8d::t_e222e9f763d7d4 5,152-153,242
+site/content/docs/zh/api-layers.md
+  s_7076ab2cf1ae8d::t_c0a3bb2ef419ae 13,58-61
+  s_7076ab2cf1ae8d::t_77b0a8215f78c6 68-70,93
+  s_7076ab2cf1ae8d::t_0cdc6260d64cca 62-63
+site/README.md
+  s_7076ab2cf1ae8d::t_425248c962f6a3 31
+site/content/docs/en/data-china-administrative-geojson.md
+  s_7076ab2cf1ae8d::t_eca7914b170afd 9
+site/content/docs/zh/data-china-administrative-geojson.md
+  s_7076ab2cf1ae8d::t_ec4ea8c246b160 9
+site/content/examples.mjs
+  s_7076ab2cf1ae8d::t_1b927911fe53f8 26-34,40,42,44-45,50,52,54-55,60,62,64-65,70,72,74-75,90-91
+src/component/popup.ts
+  s_7076ab2cf1ae8d::t_7a60140bfb37b8 12-13,53
+src/layer/index.ts
+  s_7076ab2cf1ae8d::t_bcf9c95c5d7d83 9
+src/runtime/index.ts
+  s_7076ab2cf1ae8d::t_75773cad6beb56 1
+test/unit/layer/utils/feature-styles.test.ts
+  s_7076ab2cf1ae8d::t_b7888f48378ef4 28-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "776c4ab73115e4b710a601965f63738d4beadf84",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0755b71bec13ab": 76,
+    "t_1b44b2e86c5126": 82,
+    "t_22915afe2a473f": 82,
+    "t_45d2e7c76dd40e": 76,
+    "t_5b14a14fe4c8ba": 82,
+    "t_697efdb29e1066": 82,
+    "t_77b0a8215f78c6": 76,
+    "t_8474658c367b54": 82,
+    "t_88be61e922f6a6": 82,
+    "t_91c183d12c5c06": 76,
+    "t_9a618908b325e7": 82,
+    "t_c0a3bb2ef419ae": 78,
+    "t_cd9a29b4cb227c": 82,
+    "t_d318dd35814e8b": 82,
+    "t_e195d7fe3289aa": 82,
+    "t_fe0ee7a2fa2d40": 76
+  }
+}

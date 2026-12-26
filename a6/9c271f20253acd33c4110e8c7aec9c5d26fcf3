@@ -1,0 +1,23 @@
+src/layer/mvt/mvt-layer.ts
+  s_7076ab2cf1ae8d::t_f3d1ea699ae05e 3,10,28,58-62,81-84,103-107,109-110,136-139,144,157,161-179,181-186,190-223,226-260
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_7076ab2cf1ae8d::t_b6d98ee055bd85 2,8-9,15-18,22,67,75-82,98,111-241
+test/visual/mvt-audit.test.ts
+  s_7076ab2cf1ae8d::t_c93001ad04a6b3 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a69c271f20253acd33c4110e8c7aec9c5d26fcf3",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  }
+}

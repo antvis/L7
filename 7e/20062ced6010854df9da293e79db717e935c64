@@ -1,0 +1,105 @@
+site/README.md
+  s_7076ab2cf1ae8d::t_a0711129b06863 31
+site/content/docs/en/advanced-picking.md
+  s_7076ab2cf1ae8d::t_d783f2108988cd 5-18,54,56
+site/content/docs/en/api-components.md
+  s_7076ab2cf1ae8d::t_ae369d88dfaa32 95
+site/content/docs/en/api-layer-types.md
+  s_7076ab2cf1ae8d::t_2294fad956926d 355,364-366
+site/content/docs/en/api-layers.md
+  s_7076ab2cf1ae8d::t_7c124e8b6b4ba0 13,58-63,68-70,93
+site/content/docs/en/api-map.md
+  s_7076ab2cf1ae8d::t_49186e1be26f58 11-14
+site/content/docs/en/data-china-administrative-geojson.md
+  s_7076ab2cf1ae8d::t_f77888789b3d59 9
+site/content/docs/zh/advanced-picking.md
+  s_7076ab2cf1ae8d::t_07cebbea3bb5b8 5-18,54,56
+site/content/docs/zh/api-components.md
+  s_7076ab2cf1ae8d::t_3788ad4b53b9fc 95
+site/content/docs/zh/api-layer-types.md
+  s_7076ab2cf1ae8d::t_c094a8f8fad709 355,364-366
+site/content/docs/zh/api-layers.md
+  s_7076ab2cf1ae8d::t_a8e23291b56391 13,58-63,68-70,93
+site/content/docs/zh/api-map.md
+  s_7076ab2cf1ae8d::t_3108891df276bc 11-14
+site/content/docs/zh/data-china-administrative-geojson.md
+  s_7076ab2cf1ae8d::t_4a77e9dabb4209 9
+site/content/examples.mjs
+  s_7076ab2cf1ae8d::t_719f39d9626bd7 26-34,40,42,44-45,50,52,54-55,60,62,64-65,70,72,74-75,90-91
+site/demos/scene-administrative-divisions.js
+  s_7076ab2cf1ae8d::t_6d2383c711c40b 3-21,25,32-74
+site/demos/scene-hangzhou-districts.js
+  s_7076ab2cf1ae8d::t_f802bfbc39e4f8 3-13,17,21-57,68
+site/demos/scene-us-states.js
+  s_7076ab2cf1ae8d::t_99795a7d779419 44,49-54
+site/demos/scene-xihu-district.js
+  s_7076ab2cf1ae8d::t_81631d01afa044 3-13,17,21-57,68
+site/demos/scene-zhejiang-province.js
+  s_7076ab2cf1ae8d::t_1fae7649d1023d 3-12,16,19-56,67
+src/component/popup.ts
+  s_7076ab2cf1ae8d::t_be169806fe0d3a 12-13,53
+src/index.ts
+  s_7076ab2cf1ae8d::t_dd5da5c29a2be8 7-8,45
+src/layer/cluster/cluster-layer.ts
+  s_7076ab2cf1ae8d::t_940d5953c5bbe3 23,123
+src/layer/factory.ts
+  s_7076ab2cf1ae8d::t_6f1169dd36fcc6 234,241,365-366,374-375
+src/layer/index.ts
+  s_7076ab2cf1ae8d::t_4da36f3628e076 9
+src/layer/layer.ts
+  s_7076ab2cf1ae8d::t_1d43ba248c015d 24-27,77-78,118-120,123-124
+src/layer/line/line-layer.ts
+  s_7076ab2cf1ae8d::t_87bda4d6f6cb96 6,386,403-406,412-416
+src/layer/mvt/mvt-layer.ts
+  s_7076ab2cf1ae8d::t_b5a45aa16df596 3,5,36-37,46-47,67-68,87-88,141-174,177-178,201,278,299-303
+src/layer/point/pick.ts
+  s_7076ab2cf1ae8d::t_a772e505f2a317 4,8,14-15,20-22,35
+src/layer/point/point-layer.ts
+  s_7076ab2cf1ae8d::t_b8e52fd37cf2d0 4-5,23,26,28,52-55,70-72,76,85,88,116,120,137-157,162-164
+src/layer/polygon/polygon-layer.ts
+  s_7076ab2cf1ae8d::t_55149886723264 5,215-217,225,259-262,265-271
+src/layer/utils/feature-styles.ts
+  s_7076ab2cf1ae8d::t_0442ab150e833b 7-11,16-17,30-33,50,52,70,73,86-89,91,93
+src/layer/utils/mvt.ts
+  s_7076ab2cf1ae8d::t_90fc09be8c3f7e 22,41-46,49,52,60,63,70,73
+src/layer/utils/point-sprite.ts
+  s_7076ab2cf1ae8d::t_5bb2a1cde371cd 52
+src/map.ts
+  s_7076ab2cf1ae8d::t_8142ca5008a529 45,58-65,78-81,97,111-112,150,354-359,460-463,507-531,548,593-594,608-609,625,642-650,653-687,689-698,701-702,705-709,713-715,717,720-721
+src/runtime/feature-interaction.ts
+  s_7076ab2cf1ae8d::t_8366a0faeaa009 1-92
+src/runtime/index.ts
+  s_7076ab2cf1ae8d::t_9893caa184caf8 1
+src/runtime/layer-manager.ts
+  s_7076ab2cf1ae8d::t_fa739286e5ba96 21,95
+test/unit/fixtures/utils/mvt-tile.ts
+  s_7076ab2cf1ae8d::t_bcd2c0a357775a 3,9-12,21
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_7076ab2cf1ae8d::t_a424c27d41a695 80,99-102,108-128
+test/unit/layer/point/pick.test.ts
+  s_7076ab2cf1ae8d::t_51821936b9a1fe 2,14,18-19,23,27,32-33
+test/unit/layer/utils/feature-styles.test.ts
+  s_7076ab2cf1ae8d::t_2a1d379bbce2fd 28-50
+test/unit/layer/utils/mvt.test.ts
+  s_7076ab2cf1ae8d::t_a52ffbe394d59d 26-33
+test/unit/map.test.ts
+  s_7076ab2cf1ae8d::t_ab10c4b9807507 5,143-302,435-442,444-446,809-845
+test/visual/pixels.test.ts
+  s_7076ab2cf1ae8d::t_e45a75822ee4de 343-381,389,403-409,418-419,428,430,435-436,451,454-456,664,667-670,689-702,720
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7e20062ced6010854df9da293e79db717e935c64",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  }
+}

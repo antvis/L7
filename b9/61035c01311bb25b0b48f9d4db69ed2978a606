@@ -1,0 +1,19 @@
+test/visual/utils/browser.ts
+  s_69df91ea5a4fd1::t_b0edd8a58941f9 1,3-4,10-12,15,25-27,30-37,48-52,56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b961035c01311bb25b0b48f9d4db69ed2978a606",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  }
+}

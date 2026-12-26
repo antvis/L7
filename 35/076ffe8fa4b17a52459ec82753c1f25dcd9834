@@ -1,0 +1,25 @@
+site/content/examples.mjs
+  s_6ca98d26db58b3::t_fb2d02487c02f6 157-164
+  s_6ca98d26db58b3::t_f36ec9c1e84ce3 156
+site/demos/scene-dotted-globe.js
+  s_6ca98d26db58b3::t_4f0c70e2b619da 1-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "35076ffe8fa4b17a52459ec82753c1f25dcd9834",
+  "prompts": {},
+  "sessions": {
+    "s_6ca98d26db58b3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b20a-df42-7922-b473-0b2892c86217",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_fb2d02487c02f6": 7
+  }
+}

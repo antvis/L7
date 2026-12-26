@@ -1,0 +1,22 @@
+test/unit/utils/map-annotations.test.ts
+  s_69df91ea5a4fd1::t_8e75f24de76a40 1-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8dd815183b5bbfcbefbde3488480cf81dcc888fa",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_8e75f24de76a40": 21
+  }
+}

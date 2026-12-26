@@ -1,0 +1,124 @@
+test/unit/layer/point-cloud/point-cloud-layer.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-96
+test/unit/utils/camera.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-31
+test/unit/runtime/layer-manager.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-120
+test/unit/layer/utils/line-stroke.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-59
+test/visual/fixture/cases/globe.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-34
+test/visual/fixture/cases/mask-outside.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-5
+test/visual/fixture/cases/mask.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1,3-4
+test/visual/fixture/cases/point-cloud.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-22
+README.zh-CN.md
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 8
+test/visual/fixture/cases/scale.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-24
+test/visual/fixture/cases/wind.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-47
+test/visual/fixture/index.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 10,13-16
+  s_69df91ea5a4fd1::t_0d1fef6817a588 17
+test/visual/fixture/cases/control.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-21
+test/visual/fixture/utils/wait.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-7
+test/visual/README.md
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-20
+test/visual/fixture/utils/index.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-2
+test/visual/screenshot.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-31
+test/unit/component/utils/index.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1
+test/unit/component/utils/scale.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-50
+test/unit/component/index.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1
+test/visual/fixture/cases/point.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-23
+test/visual/utils/index.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-3
+.github/workflows/build.yml
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 35-44
+test/visual/fixture/cases/mvt.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-21
+test/visual/fixture/cases/index.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1,7-9,16-17,19-21,23-25,29,32-34,37,39-40,43-46,48-64
+test/visual/fixture/cases/popup.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-25
+test/unit/layer/utils/symbol-layout.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-29
+test/readme.md
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-5
+test/visual/fixture/utils/mask.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-62
+test/visual/pixels.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-879
+test/unit/layer/utils/geodesic.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-57
+test/visual/utils/browser.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-38
+test/visual/utils/pixels.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-6
+vitest.config.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 7-11
+test/visual/fixture/cases/control-read-only.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-20
+test/unit/map.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-135
+test/visual/fixture/cases/types.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1,6
+test/unit/utils/viewport.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-23
+package.json
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 66,126
+test/unit/layer/point-cloud/index.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1
+test/unit/layer/utils/trips.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-15
+README.md
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 8
+test/visual/utils/browser-tests.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-47
+test/unit/layer/utils/tile.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-100
+test/visual/fixture/cases/mask-spotlight.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-5
+test/unit/runtime/frame-scheduler.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-70
+test/visual/fixture/cases/raster-tile.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-39
+test/unit/layer/utils/path.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-29
+test/unit/runtime/index.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1
+test/unit/layer/utils/attributes.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 6,9,20-95
+  s_69df91ea5a4fd1::t_6fcdfd90e76ddf 96-97
+test/unit/component/component.test.ts
+  s_69df91ea5a4fd1::t_75a4ad05f1e1f7 1-380
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bb9cd6738871062e07144be8ed15c8959ade1e1a",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_75a4ad05f1e1f7": 19
+  }
+}

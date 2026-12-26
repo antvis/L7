@@ -1,0 +1,67 @@
+test/unit/map.test.ts
+  s_7076ab2cf1ae8d::t_3da06e8c76d138 7,89,93,98-105,185-204,206-220,222-223,225,232-234,251,260,272-273,275-278,281,284-285,299-300,306,308-331,334-335,338-341,343-352,359-360,366-369,376,386,911
+src/layer/factory.ts
+  s_7076ab2cf1ae8d::t_3da06e8c76d138 1,48-55,60,66,71,124
+site/content/docs/zh/api-layers.md
+  s_7076ab2cf1ae8d::t_3da06e8c76d138 57,59
+site/content/docs/en/api-layers.md
+  s_7076ab2cf1ae8d::t_3da06e8c76d138 57,59
+site/content/docs/en/advanced-picking.md
+  s_7076ab2cf1ae8d::t_3da06e8c76d138 7,10-16,22,61
+site/content/docs/zh/advanced-picking.md
+  s_7076ab2cf1ae8d::t_3da06e8c76d138 7,10-16,22,61
+site/content/docs/zh/api-map.md
+  s_7076ab2cf1ae8d::t_3da06e8c76d138 11
+site/demos/scene-hangzhou-districts.js
+  s_7076ab2cf1ae8d::t_294fad91ca9273 17
+site/demos/scene-us-states.js
+  s_7076ab2cf1ae8d::t_294fad91ca9273 23
+site/demos/scene-xihu-district.js
+  s_7076ab2cf1ae8d::t_294fad91ca9273 17
+site/demos/scene-zhejiang-province.js
+  s_7076ab2cf1ae8d::t_294fad91ca9273 16
+src/map.ts
+  s_7076ab2cf1ae8d::t_3da06e8c76d138 45,78-79,99-100,122,466,587-588,621,626,648-650,657-678,706
+test/visual/utils/browser-tests.ts
+  s_7076ab2cf1ae8d::t_3da06e8c76d138 4,23,34-38,41
+src/runtime/feature-interaction.ts
+  s_7076ab2cf1ae8d::t_3da06e8c76d138 9-11,14-15,18-19,22-23,27,32-35,43
+site/content/docs/en/api-map.md
+  s_7076ab2cf1ae8d::t_3da06e8c76d138 11
+site/demos/scene-administrative-divisions.js
+  s_7076ab2cf1ae8d::t_294fad91ca9273 25
+skills/antv-l7/references/styling-and-interaction.md
+  s_7076ab2cf1ae8d::t_3da06e8c76d138 71-93
+src/runtime/layer-manager.ts
+  s_7076ab2cf1ae8d::t_3da06e8c76d138 8,11,17,24,60-63,73-84,112,114,118,127,162-167
+  s_7076ab2cf1ae8d::t_969321ce45e051 168
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "72e3dd1affc97992684ef049c16b505e9880d61a",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_01cec821a05d10": 178,
+    "t_03b58b19c71952": 176,
+    "t_18143d6da45b38": 180,
+    "t_294fad91ca9273": 186,
+    "t_3da06e8c76d138": 186,
+    "t_61673ed762122b": 178,
+    "t_68c065c6065291": 176,
+    "t_8d7cec956cbf2d": 176,
+    "t_bdbed357a2c0df": 176,
+    "t_c69c865132e348": 176,
+    "t_e524904d6e1da1": 176
+  }
+}

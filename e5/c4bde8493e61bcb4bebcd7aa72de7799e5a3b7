@@ -1,0 +1,59 @@
+site/content/docs/zh/layers-configuration.md
+  s_477459b7dbe100::t_2bfa7a3dc747b2 368,377-389
+test/visual/pixels.test.ts
+  s_477459b7dbe100::t_402c3ba2bf273f 1321-1356
+site/demos/heatmap-basic.js
+  s_477459b7dbe100::t_2bfa7a3dc747b2 16-23
+test/unit/layer/heatmap/ramp.test.ts
+  s_b99232c4fc61ae::t_aa6de7e069b322 38
+  s_477459b7dbe100::t_402c3ba2bf273f 5-12,19-23,25-30,32-36
+  s_477459b7dbe100::t_d43554e01e2425 24,31,37
+site/content/docs/en/layers-configuration.md
+  s_477459b7dbe100::t_2bfa7a3dc747b2 368,377-389
+src/layer/heatmap/index.ts
+  s_477459b7dbe100::t_2bfa7a3dc747b2 3
+src/index.ts
+  s_477459b7dbe100::t_2bfa7a3dc747b2 84
+src/layer/index.ts
+  s_477459b7dbe100::t_2bfa7a3dc747b2 17
+skills/antv-l7/references/layers.md
+  s_477459b7dbe100::t_2bfa7a3dc747b2 68
+src/layer/heatmap/ramp.ts
+  s_477459b7dbe100::t_2bfa7a3dc747b2 5-10,22
+  s_477459b7dbe100::t_d43554e01e2425 25,27-43,45,47-51
+src/layer/heatmap/heatmap-layer.ts
+  s_477459b7dbe100::t_2bfa7a3dc747b2 16,63-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "e5c4bde8493e61bcb4bebcd7aa72de7799e5a3b7",
+  "prompts": {},
+  "sessions": {
+    "s_477459b7dbe100": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29b48-d50c-7a23-a412-9ad1df19306b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_b99232c4fc61ae": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29b49-b346-7171-8606-eb1b010017d8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0c57937388b3a3": 13,
+    "t_102c8f701207ee": 13,
+    "t_5c1cd868d2a7a1": 13,
+    "t_904fe0bacaf80d": 13,
+    "t_a1917493a6ded3": 13,
+    "t_aa6de7e069b322": 13,
+    "t_aee3f9b621792f": 13
+  }
+}

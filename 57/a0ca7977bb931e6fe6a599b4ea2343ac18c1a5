@@ -1,0 +1,35 @@
+test/unit/map.test.ts
+  s_c6019fca050936::t_6fcb9e4e4e887a 628-648
+src/basemap/factory.ts
+  s_c6019fca050936::t_d189b75efdba17 17,146,150,176
+src/map.ts
+  s_c6019fca050936::t_d189b75efdba17 81-86,166-167
+  s_c6019fca050936::t_1c217d4c1f5a9b 397-398
+test/unit/runtime/standalone-navigation.test.ts
+  s_c6019fca050936::t_6fcb9e4e4e887a 44-47,49,67-76
+  s_c6019fca050936::t_8003b133db6b99 77
+src/runtime/standalone-navigation.ts
+  s_c6019fca050936::t_d189b75efdba17 305,312,371
+src/basemap/standalone-provider.ts
+  s_c6019fca050936::t_6fcb9e4e4e887a 28,57-58,82-84
+  s_c6019fca050936::t_d189b75efdba17 7-12,25,55-56,59,70,109-118,121,126-130
+  s_c6019fca050936::t_9fed84410d5e8d 60
+src/utils/camera.ts
+  s_c6019fca050936::t_634e6472828ecc 92,111-113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "57a0ca7977bb931e6fe6a599b4ea2343ac18c1a5",
+  "prompts": {},
+  "sessions": {
+    "s_c6019fca050936": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29794-eb20-7432-90a6-aa4ee8755d52",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+site/content/docs/en/draw-configuration.md
+  h_4477cf8be95af6 47,129
+site/content/docs/en/draw.md
+  h_4477cf8be95af6 79,106,122,151,177,212
+site/content/docs/zh/draw-configuration.md
+  h_4477cf8be95af6 47,129
+site/content/docs/zh/draw.md
+  h_4477cf8be95af6 79,106,122,151,177,212
+site/content/example-catalog.mjs
+  h_4477cf8be95af6 1062-1063,1070-1071
+site/demos/draw-basic.js
+  h_4477cf8be95af6 7-8,20-25,28-30,34-37,43,52
+site/demos/draw-editing.js
+  h_4477cf8be95af6 16,19-23,26-39
+site/demos/draw-programmatic.js
+  h_4477cf8be95af6 15-21,24,28-32,36-42,46
+test/unit/component/draw.test.ts
+  h_4477cf8be95af6 247-899
+test/unit/draw/history.test.ts
+  h_4477cf8be95af6 45-51
+test/unit/draw/index.test.ts
+  h_4477cf8be95af6 1-3,5-6,9-11
+test/unit/draw/store.test.ts
+  h_4477cf8be95af6 64-90
+test/unit/draw/utils/constraints.test.ts
+  h_4477cf8be95af6 2-3,181-253
+test/unit/draw/utils/geometry.test.ts
+  h_4477cf8be95af6 3,7,16-17,128-339
+test/unit/draw/utils/measurement.test.ts
+  h_4477cf8be95af6 7-8
+test/unit/draw/utils/snapping.test.ts
+  h_4477cf8be95af6 2-3,176-240
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "2ebcaa5de8d2bcc7fcb1033c55eedbabe1e86650",
+  "prompts": {},
+  "humans": {
+    "h_4477cf8be95af6": {
+      "author": "炎熊 <oujinhui.ojh@antgroup.com>"
+    }
+  }
+}

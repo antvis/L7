@@ -1,0 +1,24 @@
+README.zh-CN.md
+  s_93f42426f6651d::t_789036bd786cbd 126,148
+README.md
+  s_93f42426f6651d::t_789036bd786cbd 126,148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "1cb1c62bcbfa24a17904d6fe4fd61151bd604551",
+  "prompts": {},
+  "sessions": {
+    "s_93f42426f6651d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a5ce-4f04-7380-a2af-089bf5b30d63",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_789036bd786cbd": 12
+  }
+}

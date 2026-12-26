@@ -1,0 +1,34 @@
+site/content/docs/zh/layers-configuration.md
+  s_5446540fb15a37::t_e3dffb6a2f2931 545-546
+test/visual/pixels.test.ts
+  s_5446540fb15a37::t_e3dffb6a2f2931 13,18,29-39,46-54,56,65
+site/content/docs/en/layers-configuration.md
+  s_5446540fb15a37::t_e3dffb6a2f2931 545-546
+site/demos/cluster-airports.js
+  s_5446540fb15a37::t_37050bf3de1acd 18,24,26-48
+site/demos/cluster-quake-count.js
+  s_5446540fb15a37::t_7be65b08eb8065 18,24,26-27,46-66
+src/layer/cluster/cluster-layer.ts
+  s_5446540fb15a37::t_451d2752fce8f6 5,122,141-153,160-166,185-190
+src/map.ts
+  s_5446540fb15a37::t_13f68c7267bfb5 42,54,602
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "ebb337d500f7f11c41bd731ec61fb2a6961a722b",
+  "prompts": {},
+  "sessions": {
+    "s_5446540fb15a37": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0da-248f-7660-b89a-3e2ec0137f8a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_e3dffb6a2f2931": 17
+  }
+}

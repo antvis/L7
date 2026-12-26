@@ -1,0 +1,722 @@
+.github/workflows/publish.yml
+  h_4477cf8be95af6 36-40
+.gitignore
+  h_4477cf8be95af6 59
+README.md
+  h_4477cf8be95af6 27-28,53-55,172-173,176-177
+README.zh-CN.md
+  h_4477cf8be95af6 27-28,53-55,172-173,176
+package.json
+  h_4477cf8be95af6 3,52-69,119-127
+site/README.md
+  h_4477cf8be95af6 21
+site/content/blog-ancient-china-atlas.en.md
+  h_4477cf8be95af6 1-66
+site/content/blog-ancient-china-atlas.zh.md
+  h_4477cf8be95af6 1-66
+site/content/blog-china-compliant-maps.en.md
+  h_4477cf8be95af6 1-143
+site/content/blog-china-compliant-maps.zh.md
+  h_4477cf8be95af6 1-143
+site/content/blog-l7-3-0-preview.en.md
+  h_4477cf8be95af6 73
+site/content/blog-l7-3-0-preview.zh.md
+  h_4477cf8be95af6 73
+site/content/chapters.json
+  h_4477cf8be95af6 6,9
+site/content/docs/en/advanced-webmcp.md
+  h_4477cf8be95af6 1-82
+site/content/docs/en/analysis-operators.md
+  h_4477cf8be95af6 1-406
+site/content/docs/en/analysis.md
+  h_4477cf8be95af6 1-77
+site/content/docs/en/basemaps-configuration.md
+  h_4477cf8be95af6 52,99,106,136-154,290,294-299,303,320,328,332-334,337,354,391,395-398,400,418
+site/content/docs/en/data.md
+  h_4477cf8be95af6 13,86
+site/content/docs/en/layers-configuration.md
+  h_4477cf8be95af6 370,583,609,677,679
+site/content/docs/en/map.md
+  h_4477cf8be95af6 43,271-274,348-369,483,485,489
+site/content/docs/en/overview.md
+  h_4477cf8be95af6 9,12-17
+site/content/docs/en/skill.md
+  h_4477cf8be95af6 3,13,22-29
+site/content/docs/zh/advanced-webmcp.md
+  h_4477cf8be95af6 1-82
+site/content/docs/zh/analysis-operators.md
+  h_4477cf8be95af6 1-406
+site/content/docs/zh/analysis.md
+  h_4477cf8be95af6 1-77
+site/content/docs/zh/basemaps-configuration.md
+  h_4477cf8be95af6 52,99,106,136-154,290,294-299,303,320,328,332-334,337,354,391,395-398,400,418
+site/content/docs/zh/data.md
+  h_4477cf8be95af6 13,86
+site/content/docs/zh/layers-configuration.md
+  h_4477cf8be95af6 370,583,609,677,679
+site/content/docs/zh/map.md
+  h_4477cf8be95af6 43,271-274,348-369,483,485,489
+site/content/docs/zh/overview.md
+  h_4477cf8be95af6 9,12-17
+site/content/docs/zh/skill.md
+  h_4477cf8be95af6 3,22-29
+site/content/example-catalog.mjs
+  h_4477cf8be95af6 3-14,343,346-347,353,356-357,363,372,386,389-390,395-410,413,415-419,422-423,427,429,432,434-442,444-449,451-452,457,464-468,478,487,694,697-698,709,724,788,797,806,815,824,833,835-836,842,851,875-884,888,898,901-902,919-920,1027-1028,1059,1137
+site/content/examples.mjs
+  h_4477cf8be95af6 18,91,107,123,132,145,150,156-164,167-168,171-172,174-175,180,197,211,225-243,247,250,253,283-302,305-306,313,328,339,349,359,370-371,383-384,396-397,425,451,474
+site/content/index.ts
+  h_4477cf8be95af6 21-22,53-55,73-74,103-105,123-124
+site/demos/arc-pacific.js
+  h_4477cf8be95af6 30
+site/demos/arrow-reuse-table.js
+  h_4477cf8be95af6 16
+site/demos/arrow-urban-labels.js
+  h_4477cf8be95af6 16
+site/demos/basemap-none.js
+  h_4477cf8be95af6 11
+site/demos/bitmap-georeference.js
+  h_4477cf8be95af6 21
+site/demos/bitmap-opacity.js
+  h_4477cf8be95af6 19
+site/demos/camera-bookmarks.js
+  h_4477cf8be95af6 19
+site/demos/camera-dateline.js
+  h_4477cf8be95af6 18
+site/demos/camera-fit-bounds.js
+  h_4477cf8be95af6 19
+site/demos/camera-globe-cities.js
+  h_4477cf8be95af6 20,24,51,57-58,61-67
+site/demos/camera-orientation.js
+  h_4477cf8be95af6 22
+site/demos/camera-planar-distance.js
+  h_4477cf8be95af6 19
+site/demos/camera-responsive.js
+  h_4477cf8be95af6 19
+site/demos/camera-zoom.js
+  h_4477cf8be95af6 19
+site/demos/cluster-airports.js
+  h_4477cf8be95af6 21
+site/demos/cluster-quake-count.js
+  h_4477cf8be95af6 21
+site/demos/cog-file.js
+  h_4477cf8be95af6 22
+site/demos/cog-overlay.js
+  h_4477cf8be95af6 20
+site/demos/column-building-heights.js
+  h_4477cf8be95af6 5
+site/demos/column-earthquake-depth.js
+  h_4477cf8be95af6 3
+site/demos/component-lifecycle.js
+  h_4477cf8be95af6 19
+site/demos/control-custom-position.js
+  h_4477cf8be95af6 21
+site/demos/control-update-position.js
+  h_4477cf8be95af6 19
+site/demos/control-vertical-groups.js
+  h_4477cf8be95af6 19
+site/demos/control-zoom.js
+  h_4477cf8be95af6 19
+site/demos/csv-city-population.js
+  h_4477cf8be95af6 16
+site/demos/dem-geotiff.js
+  h_4477cf8be95af6 23,25
+site/demos/dem-grid.js
+  h_4477cf8be95af6 19
+site/demos/density.js
+  h_4477cf8be95af6 1-4,29
+site/demos/floor-plan.js
+  h_4477cf8be95af6 3
+site/demos/geojson-bounds.js
+  h_4477cf8be95af6 16
+site/demos/geojson-feature-filter.js
+  h_4477cf8be95af6 16
+site/demos/geojson-multiline.js
+  h_4477cf8be95af6 16
+site/demos/geojson-url.js
+  h_4477cf8be95af6 19
+site/demos/globe-to-city.js
+  h_4477cf8be95af6 25,32,34
+site/demos/grid-city-population.js
+  h_4477cf8be95af6 1-4,20
+site/demos/grid-ports.js
+  h_4477cf8be95af6 21
+site/demos/hangzhou-terrain-route.js
+  h_4477cf8be95af6 4,35,37-38
+site/demos/heatmap-basic.js
+  h_4477cf8be95af6 5,11
+site/demos/heatmap-grid-3d.js
+  h_4477cf8be95af6 6
+site/demos/heatmap-hexagon.js
+  h_4477cf8be95af6 20
+site/demos/heatmap-quake-frequency.js
+  h_4477cf8be95af6 21
+site/demos/heatmap-quake-weight.js
+  h_4477cf8be95af6 19
+site/demos/hexbin-airports.js
+  h_4477cf8be95af6 1-4,21
+site/demos/hexbin-earthquakes.js
+  h_4477cf8be95af6 21
+site/demos/icon-airport-atlas.js
+  h_4477cf8be95af6 19,21,27
+site/demos/icon-airport-symbols.js
+  h_4477cf8be95af6 5,28
+site/demos/icon-text-airports.js
+  h_4477cf8be95af6 3,13,16,18-27,47
+site/demos/indoor-hysan-place.js
+  h_4477cf8be95af6 3-9,12,19-22,75,78-79,84-86,105-110,130-146,152-157
+site/demos/json-row-data.js
+  h_4477cf8be95af6 21
+site/demos/layer-class-point.js
+  h_4477cf8be95af6 16
+site/demos/layer-class-trips.js
+  h_4477cf8be95af6 16
+site/demos/layer-data-filter.js
+  h_4477cf8be95af6 18
+site/demos/layer-lifecycle.js
+  h_4477cf8be95af6 19
+site/demos/layer-order-zoom.js
+  h_4477cf8be95af6 4,23
+site/demos/layer-spec-restore.js
+  h_4477cf8be95af6 16,18
+site/demos/layer-spec-roundtrip.js
+  h_4477cf8be95af6 23-24,29-33,38
+site/demos/layer-update-color.js
+  h_4477cf8be95af6 18
+site/demos/layer-visibility.js
+  h_4477cf8be95af6 21,30
+site/demos/line-beijing-subway-dash.js
+  h_4477cf8be95af6 19
+site/demos/line-river-rank.js
+  h_4477cf8be95af6 19-21
+site/demos/line-rivers.js
+  h_4477cf8be95af6 3,6-24
+site/demos/map-export-png.js
+  h_4477cf8be95af6 14
+site/demos/maplibre-basic.js
+  h_4477cf8be95af6 22
+site/demos/maplibre-terrain-style.js
+  h_4477cf8be95af6 22
+site/demos/mask-california.js
+  h_4477cf8be95af6 21,31
+site/demos/mask-exclude-lakes.js
+  h_4477cf8be95af6 19,28
+site/demos/mask-spotlight.js
+  h_4477cf8be95af6 19,29
+site/demos/model-airport-aircraft.js
+  h_4477cf8be95af6 10,25,27
+site/demos/model-animated-ant.js
+  h_4477cf8be95af6 22
+site/demos/model-binary-gltf.js
+  h_4477cf8be95af6 10,25,27
+site/demos/model-rotation.js
+  h_4477cf8be95af6 10,25,27
+site/demos/model-shanghai-lujiazui.js
+  h_4477cf8be95af6 29
+site/demos/mvt-city-picking.js
+  h_4477cf8be95af6 3-4,8-9,15,25-27,30-32
+site/demos/mvt-hydrography-style.js
+  h_4477cf8be95af6 3-4,13,23-25
+site/demos/mvt-point-features.js
+  h_4477cf8be95af6 7-8,10,16-17,23-25
+site/demos/mvt-source-layers.js
+  h_4477cf8be95af6 12,18-19,25-27
+site/demos/pick-airport-click.js
+  h_4477cf8be95af6 27
+site/demos/pick-manual.js
+  h_4477cf8be95af6 3-11,13-50,61-62,66,71-83
+site/demos/point-cloud-lod.js
+  h_4477cf8be95af6 23
+site/demos/point-cloud-ply.js
+  h_4477cf8be95af6 25
+site/demos/point-coastal-ports.js
+  h_4477cf8be95af6 19
+site/demos/point-major-airports.js
+  h_4477cf8be95af6 8
+site/demos/point-quake-magnitude.js
+  h_4477cf8be95af6 21
+site/demos/polygon-extruded-buildings.js
+  h_4477cf8be95af6 24
+site/demos/polygon-extrusion-toggle.js
+  h_4477cf8be95af6 22
+site/demos/polygon-lakes.js
+  h_4477cf8be95af6 3
+site/demos/polygon-us-density.js
+  h_4477cf8be95af6 22
+site/demos/population-bars-3d.js
+  h_4477cf8be95af6 3-21,25-35,41-42,44,49
+site/demos/popup-close-reopen.js
+  h_4477cf8be95af6 19
+site/demos/popup-dom-content.js
+  h_4477cf8be95af6 19
+site/demos/popup-globe-visibility.js
+  h_4477cf8be95af6 11,19
+site/demos/popup-landmark.js
+  h_4477cf8be95af6 21
+site/demos/popup-switch-places.js
+  h_4477cf8be95af6 19
+site/demos/raster-ndvi.js
+  h_4477cf8be95af6 24
+site/demos/raster-night-lights.js
+  h_4477cf8be95af6 2-6,12-13,15,20-31
+site/demos/raster-population.js
+  h_4477cf8be95af6 1-54
+site/demos/raster-temperature.js
+  h_4477cf8be95af6 1-51
+site/demos/raster-tile-overzoom.js
+  h_4477cf8be95af6 19
+site/demos/raster-tile-wmts.js
+  h_4477cf8be95af6 1-34
+site/demos/scale-dual-units.js
+  h_4477cf8be95af6 19
+site/demos/scale-metric.js
+  h_4477cf8be95af6 21
+site/demos/scale-switch-unit.js
+  h_4477cf8be95af6 19
+site/demos/scale-vertical.js
+  h_4477cf8be95af6 19
+site/demos/scene-administrative-divisions.js
+  h_4477cf8be95af6 4
+site/demos/scene-china-aqi-glow.js
+  h_4477cf8be95af6 16-19,27-31
+site/demos/scene-china-migration-glow.js
+  h_4477cf8be95af6 3
+site/demos/scene-germany-fuel-prices.js
+  h_4477cf8be95af6 4,6,27-28,30,39
+site/demos/scene-hangzhou-districts.js
+  h_4477cf8be95af6 4
+site/demos/scene-moon.js
+  h_4477cf8be95af6 1-26
+site/demos/scene-neon-globe.js
+  h_4477cf8be95af6 3,5,7,9
+site/demos/scene-night-lights-flights.js
+  h_4477cf8be95af6 4,6,21
+site/demos/scene-night-lights-population.js
+  h_4477cf8be95af6 3,12
+site/demos/scene-nyc-taxi-buildings.js
+  h_4477cf8be95af6 1-167
+site/demos/scene-nyc-taxi-glow.js
+  h_4477cf8be95af6 3-9,47,50-52,55-75,77-107
+site/demos/scene-typhoon-yagi-replay.js
+  h_4477cf8be95af6 4,18
+site/demos/scene-us-states.js
+  h_4477cf8be95af6 14,45-48
+site/demos/scene-west-lake-watercolor.js
+  h_4477cf8be95af6 37-38,50,58,70
+site/demos/scene-world-population-bubbles.js
+  h_4477cf8be95af6 3,9-11,15-22
+site/demos/scene-world-river-glow.js
+  h_4477cf8be95af6 3
+site/demos/scene-xihu-district.js
+  h_4477cf8be95af6 4
+site/demos/scene-zhejiang-province.js
+  h_4477cf8be95af6 4
+site/demos/shipxy-image.js
+  h_4477cf8be95af6 16,32
+site/demos/style-field-fallback.js
+  h_4477cf8be95af6 3
+site/demos/style-function-capitals.js
+  h_4477cf8be95af6 19
+site/demos/style-linear-depth.js
+  h_4477cf8be95af6 19
+site/demos/style-log-population.js
+  h_4477cf8be95af6 19
+site/demos/style-ordinal-continent.js
+  h_4477cf8be95af6 20
+site/demos/style-sqrt-population.js
+  h_4477cf8be95af6 19
+site/demos/style-threshold-magnitude.js
+  h_4477cf8be95af6 19
+site/demos/temperature-grid.js
+  h_4477cf8be95af6 2,4-6,9-27,30,32-39,43-56
+site/demos/terrain-elevation-scale.js
+  h_4477cf8be95af6 3
+site/demos/terrain-relief-texture.js
+  h_4477cf8be95af6 13,15
+site/demos/text-airport-codes.js
+  h_4477cf8be95af6 3
+site/demos/text-capital-labels.js
+  h_4477cf8be95af6 3
+site/demos/text-population-labels.js
+  h_4477cf8be95af6 1-4,8
+site/demos/tianditu-terrain.js
+  h_4477cf8be95af6 21
+site/demos/tianditu-vector.js
+  h_4477cf8be95af6 21
+site/demos/trips-scrubber.js
+  h_4477cf8be95af6 18
+site/demos/trips-taxi-replay.js
+  h_4477cf8be95af6 1,18-50,52-56,59-60,63-66,68-78
+site/demos/wind-atlantic.js
+  h_4477cf8be95af6 21
+site/demos/wind-pacific.js
+  h_4477cf8be95af6 21
+site/demos/xyz.js
+  h_4477cf8be95af6 19
+site/docs.css
+  h_4477cf8be95af6 359-366,434-444
+site/layout.css
+  h_4477cf8be95af6 3
+site/maps/jiangshan/index.html
+  h_4477cf8be95af6 1-109
+site/maps/jiangshan/index.ts
+  h_4477cf8be95af6 1-355
+site/maps/jiangshan/snapshots.json
+  h_4477cf8be95af6 1-19
+site/maps/jiangshan/style.css
+  h_4477cf8be95af6 1-137
+site/maps/jiangshan/utils/index.ts
+  h_4477cf8be95af6 1-43
+site/maps/sushi/README.md
+  h_4477cf8be95af6 1-16
+site/maps/sushi/data/README.md
+  h_4477cf8be95af6 1-35
+site/maps/sushi/data/life-stages.json
+  h_4477cf8be95af6 1-270
+site/maps/sushi/data/life-years.md
+  h_4477cf8be95af6 1-73
+site/maps/sushi/data/works.geojson
+  h_4477cf8be95af6 1-566
+site/maps/sushi/index.html
+  h_4477cf8be95af6 1-182
+site/maps/sushi/index.ts
+  h_4477cf8be95af6 1-344
+site/maps/sushi/map-view.ts
+  h_4477cf8be95af6 1-189
+site/maps/sushi/style.css
+  h_4477cf8be95af6 1-308
+site/maps/sushi/traveler.ts
+  h_4477cf8be95af6 1-98
+site/maps/sushi/utils/index.ts
+  h_4477cf8be95af6 1-173
+site/package.json
+  h_4477cf8be95af6 24-25
+site/public/atlas-data/LICENSE.txt
+  h_4477cf8be95af6 1-674
+site/public/atlas-data/NOTICE.md
+  h_4477cf8be95af6 1-9
+site/public/atlas-data/periods/s_beisong_b1.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_donghan.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_dongjin_c.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_ming_b0.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_nanbei_b.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_nansong_a.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_qin.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_qing_e.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_roc.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_sanguo.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_sui.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_tang_a5.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_wudai_d.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_xihan_b.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_xijin_a.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_yuan.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/periods/s_zhanguo_a.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/physical.geojson
+  h_4477cf8be95af6 1
+site/public/atlas-data/territories.geojson
+  h_4477cf8be95af6 1
+site/public/example-data/README.md
+  h_4477cf8be95af6 3,11,18,36-38
+site/public/example-data/hysan-amenities.geojson
+  h_4477cf8be95af6 1
+site/public/example-data/hysan-occupants.geojson
+  h_4477cf8be95af6 1
+site/public/example-data/hysan-units.geojson
+  h_4477cf8be95af6 1
+site/public/features/analysis.svg
+  h_4477cf8be95af6 3-4,6-10,12-15,17-27,29
+site/styles.css
+  h_4477cf8be95af6 171,230-239,274
+site/tsconfig.json
+  h_4477cf8be95af6 7-10,15
+site/utils/architecture.mjs
+  h_4477cf8be95af6 1-113
+site/utils/blog.mjs
+  h_4477cf8be95af6 11-14,17-19,29-30,64,68,113-114
+site/utils/documentation.mjs
+  h_4477cf8be95af6 7,70-74
+site/utils/example-frame.ts
+  h_4477cf8be95af6 2
+site/utils/example-pages.mjs
+  h_4477cf8be95af6 71,73,75-77
+site/utils/export-atlas.mjs
+  h_4477cf8be95af6 1-106
+site/utils/home.ts
+  h_4477cf8be95af6 3,16,75-79
+site/vite.mjs
+  h_4477cf8be95af6 29-30,120-124
+skills/antv-l7/SKILL.md
+  h_4477cf8be95af6 4-6,13-14,29,32
+skills/antv-l7/references/advanced.md
+  h_4477cf8be95af6 15-18
+skills/antv-l7/references/analysis.md
+  h_4477cf8be95af6 1-29
+skills/antv-l7/references/basemaps.md
+  h_4477cf8be95af6 20-21,23
+src/analysis/README.md
+  h_4477cf8be95af6 1,3-6,20-34,55
+src/analysis/analyze.ts
+  h_4477cf8be95af6 25,34,37,40,42-43,45-46,48-49,52-53,55-70,73,75-76,79,82,85,87-88,90-91,94
+src/analysis/index.ts
+  h_4477cf8be95af6 2-25
+src/analysis/ops/area.ts
+  h_4477cf8be95af6 2-3,9,13-14
+src/analysis/ops/bin.ts
+  h_4477cf8be95af6 1-2,8,14-18
+src/analysis/ops/buffer.ts
+  h_4477cf8be95af6 2-3,9,14-15
+src/analysis/ops/clip.ts
+  h_4477cf8be95af6 3-4,37,42-46,69
+src/analysis/ops/cluster.ts
+  h_4477cf8be95af6 2-3,9,14-17
+src/analysis/ops/contains.ts
+  h_4477cf8be95af6 1-2,8,13-14
+src/analysis/ops/contour.ts
+  h_4477cf8be95af6 2-3,18,24-26
+src/analysis/ops/density.ts
+  h_4477cf8be95af6 1-2,8,14-18,20-22,28
+src/analysis/ops/difference.ts
+  h_4477cf8be95af6 1-2,8,13-17
+src/analysis/ops/dissolve.ts
+  h_4477cf8be95af6 1-2,8,13-16
+src/analysis/ops/distance.ts
+  h_4477cf8be95af6 1-2,8,13-16,19
+src/analysis/ops/filter-within.ts
+  h_4477cf8be95af6 1-2,8,13-19,21
+src/analysis/ops/interpolate.ts
+  h_4477cf8be95af6 1-2,8,14-19
+src/analysis/ops/intersection.ts
+  h_4477cf8be95af6 1-2,8,13-17
+src/analysis/ops/intersects.ts
+  h_4477cf8be95af6 1-2,8,13-14
+src/analysis/ops/length.ts
+  h_4477cf8be95af6 2-3,9,13-14
+src/analysis/ops/nearest.ts
+  h_4477cf8be95af6 1-2,8,13-17,19-21,24
+src/analysis/ops/spatial-join.ts
+  h_4477cf8be95af6 1-2,8,14-16
+src/analysis/ops/summarize-nearby.ts
+  h_4477cf8be95af6 1-2,8,15-19,21,23,25
+src/analysis/ops/summarize-within.ts
+  h_4477cf8be95af6 1-2,8,14-21
+src/analysis/ops/union.ts
+  h_4477cf8be95af6 1-2,8,12-15
+src/analysis/ops/within.ts
+  h_4477cf8be95af6 1-2,8,13-14
+src/analysis/types.ts
+  h_4477cf8be95af6 50-53
+src/analysis/utils/data.ts
+  h_4477cf8be95af6 4-8,11-25,33,35-38,40-43,47-49,53-54,69,73-82,85,88,96,101-104
+src/analysis/utils/index.ts
+  h_4477cf8be95af6 1,6
+src/analysis/utils/overlay.ts
+  h_4477cf8be95af6 4-5
+src/analysis/utils/sphere-index.ts
+  h_4477cf8be95af6 1-356
+src/basemap/factory.ts
+  h_4477cf8be95af6 87-96,102-103,121,178
+src/basemap/index.ts
+  h_4477cf8be95af6 3
+src/engine/globe-surface.ts
+  h_4477cf8be95af6 3,5,41-62,64-65,71-72,98-126,129
+src/engine/globe-viewport.ts
+  h_4477cf8be95af6 18,48,59-69
+src/index.ts
+  h_4477cf8be95af6 6,54
+src/layer/cell-layer.ts
+  h_4477cf8be95af6 28,33,112,115
+src/layer/cluster/cluster-layer.ts
+  h_4477cf8be95af6 113-114
+src/layer/cog/cog-layer.ts
+  h_4477cf8be95af6 3,11-12,28,32-33,57,73,88,99,107,110,112-117,122-136
+src/layer/factory.ts
+  h_4477cf8be95af6 374
+src/layer/heatmap/ramp.ts
+  h_4477cf8be95af6 17-20
+src/layer/mask/mask-layer.ts
+  h_4477cf8be95af6 40,43,81,110,113,115,118,124-125,160
+src/layer/mvt/mvt-layer.ts
+  h_4477cf8be95af6 36-37,203-209
+src/layer/polygon/polygon-layer.ts
+  h_4477cf8be95af6 34,40,101,152,156,160,164-165,180,184,199,233-235
+src/layer/polygon/triangulate.ts
+  h_4477cf8be95af6 5,7,12-16,22
+src/layer/terrain-tile/terrain-tile-layer.ts
+  h_4477cf8be95af6 17,50,112,120-122,144,174-175,199,220-225
+src/layer/trips/trips-layer.ts
+  h_4477cf8be95af6 26,56,63-92,97-111,116-119,127-128
+src/layer/utils/aggregate.ts
+  h_4477cf8be95af6 69,78,81,116-117
+src/layer/utils/cog.ts
+  h_4477cf8be95af6 33-34,36,49,52,54-56,59-60,63,68,70,99,101
+src/layer/utils/index.ts
+  h_4477cf8be95af6 83
+src/layer/utils/mesh-pick.ts
+  h_4477cf8be95af6 17-19,21-22,28-30,38,53
+src/layer/utils/mvt.ts
+  h_4477cf8be95af6 23,32-34
+src/layer/utils/polygon.ts
+  h_4477cf8be95af6 1-2,6,9,19-22,24,41-58,65,94,99-101,106-114,116,118,132-137,150,152-157,191,193
+src/layer/utils/quad.ts
+  h_4477cf8be95af6 103-132,155,158,179,184,200-202,206
+src/layer/utils/raster.ts
+  h_4477cf8be95af6 2,8-9,39-40,46-58
+src/layer/utils/shader.ts
+  h_4477cf8be95af6 1-2,6-8,21-23,30-34,36,38-39,44-63,77-81,83-87,91,109,118-125,140-154,162,164-165
+src/layer/utils/terrain-model.ts
+  h_4477cf8be95af6 133,145-147
+src/layer/utils/terrain-tile.ts
+  h_4477cf8be95af6 114-128,140-144,146-147
+src/layer/utils/trips-picking.ts
+  h_4477cf8be95af6 1,4-13,21-24,26-28,30-58,62,69-70,74
+src/map.ts
+  h_4477cf8be95af6 7,115,345-364,366-369,422,469,490-492,667,728,735
+src/runtime/standalone-navigation.ts
+  h_4477cf8be95af6 102
+src/source/geojson.ts
+  h_4477cf8be95af6 110-117
+src/utils/dom.ts
+  h_4477cf8be95af6 21
+src/utils/gcj02.ts
+  h_4477cf8be95af6 1-19
+src/utils/index.ts
+  h_4477cf8be95af6 2
+src/webmcp/index.ts
+  h_4477cf8be95af6 1-2
+src/webmcp/register.ts
+  h_4477cf8be95af6 1-94
+src/webmcp/tools/describe-data.ts
+  h_4477cf8be95af6 1-10
+src/webmcp/tools/get-view.ts
+  h_4477cf8be95af6 1-7
+src/webmcp/tools/index.ts
+  h_4477cf8be95af6 1-11
+src/webmcp/tools/list-layers.ts
+  h_4477cf8be95af6 1-12
+src/webmcp/tools/query-data.ts
+  h_4477cf8be95af6 1-18
+src/webmcp/tools/run-spatial-analysis.ts
+  h_4477cf8be95af6 1-22
+src/webmcp/tools/set-basemap-preset.ts
+  h_4477cf8be95af6 1-13
+src/webmcp/tools/set-layer-filter.ts
+  h_4477cf8be95af6 1-14
+src/webmcp/tools/set-layer-style.ts
+  h_4477cf8be95af6 1-17
+src/webmcp/tools/set-layer-visibility.ts
+  h_4477cf8be95af6 1-15
+src/webmcp/tools/set-view.ts
+  h_4477cf8be95af6 1-38
+src/webmcp/tools/show-popup.ts
+  h_4477cf8be95af6 1-13
+src/webmcp/types.ts
+  h_4477cf8be95af6 1-51
+src/webmcp/utils/index.ts
+  h_4477cf8be95af6 1-134
+test/unit/analysis/index.test.ts
+  h_4477cf8be95af6 4,6-12,14-40
+test/unit/analysis/ops/density.test.ts
+  h_4477cf8be95af6 1,3,6-42,45-76
+test/unit/analysis/ops/nearest.test.ts
+  h_4477cf8be95af6 1,4,7-31,49-231
+test/unit/analysis/ops/summarize-nearby.test.ts
+  h_4477cf8be95af6 1,4,8-56,81-301
+test/unit/analysis/utils/data.test.ts
+  h_4477cf8be95af6 1,78-141
+test/unit/basemap/factory.test.ts
+  h_4477cf8be95af6 122-138
+test/unit/basemap/gaode.test.ts
+  h_4477cf8be95af6 6,126-146
+test/unit/component/base.test.ts
+  h_4477cf8be95af6 15
+test/unit/component/control.test.ts
+  h_4477cf8be95af6 27,136
+test/unit/component/popup.test.ts
+  h_4477cf8be95af6 17,78
+test/unit/component/scale.test.ts
+  h_4477cf8be95af6 17
+test/unit/engine/globe-surface.test.ts
+  h_4477cf8be95af6 5-17,52-105
+test/unit/fixtures/utils/mvt-tile.ts
+  h_4477cf8be95af6 3-7,17,21-31,42
+test/unit/index.test.ts
+  h_4477cf8be95af6 20
+test/unit/layer/cluster/cluster-layer.test.ts
+  h_4477cf8be95af6 88-115
+test/unit/layer/cog/cog-layer.test.ts
+  h_4477cf8be95af6 2-4,8,78-171
+test/unit/layer/heatmap/heatmap-layer.test.ts
+  h_4477cf8be95af6 34-45
+test/unit/layer/mvt/mvt-layer.test.ts
+  h_4477cf8be95af6 277-336
+test/unit/layer/terrain-tile/terrain-tile-layer.test.ts
+  h_4477cf8be95af6 3,8-9,16-20,108-152,206-329
+test/unit/layer/trips/trips-layer.test.ts
+  h_4477cf8be95af6 83-140
+test/unit/layer/utils/aggregate.test.ts
+  h_4477cf8be95af6 54,60,67
+test/unit/layer/utils/cog.test.ts
+  h_4477cf8be95af6 1,25,30,42-43,51-101
+test/unit/layer/utils/mvt.test.ts
+  h_4477cf8be95af6 27-36,44-68
+test/unit/layer/utils/polygon.test.ts
+  h_4477cf8be95af6 10,12-13,20-22
+test/unit/layer/utils/raster.test.ts
+  h_4477cf8be95af6 2,14-35
+test/unit/layer/utils/terrain-tile.test.ts
+  h_4477cf8be95af6 27,30-32,34-35
+test/unit/layer/utils/trips-picking.test.ts
+  h_4477cf8be95af6 42-68
+test/unit/map.test.ts
+  h_4477cf8be95af6 4,133-143,610-627,713-742
+test/unit/runtime/standalone-navigation.test.ts
+  h_4477cf8be95af6 49-52
+test/unit/source/geojson.test.ts
+  h_4477cf8be95af6 1,14-31
+test/unit/utils/gcj02.test.ts
+  h_4477cf8be95af6 1-8
+test/unit/webmcp.test.ts
+  h_4477cf8be95af6 1-438
+test/visual/fixture/cases/basemap-globe-moon.ts
+  h_4477cf8be95af6 1-24
+test/visual/mvt-audit.test.ts
+  h_4477cf8be95af6 1,5,10-38
+test/visual/pixels.test.ts
+  h_4477cf8be95af6 14-62,101-124,1142-1155,1159,1161-1166,1240-1273,1505-1507,1522,1895
+test/visual/terrain-roadbook.test.ts
+  h_4477cf8be95af6 12,20
+test/visual/umd-loaders.test.ts
+  h_4477cf8be95af6 12
+test/visual/utils/browser-tests.ts
+  h_4477cf8be95af6 7,31,44
+tsup.config.ts
+  h_4477cf8be95af6 7,14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "3df9a1c854044eac3b729460e09a431657ff8470",
+  "prompts": {},
+  "humans": {
+    "h_4477cf8be95af6": {
+      "author": "炎熊 <oujinhui.ojh@antgroup.com>"
+    }
+  }
+}

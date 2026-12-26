@@ -1,0 +1,86 @@
+src/component/draw/controls.ts
+  s_c6567d24ee2dbe::t_f176cdae4c2ada 1-10,21-51,53-92,94-95,98-107,109-167
+  s_c6567d24ee2dbe::t_12e176e675c00e 11-16,19-20,93,96
+  s_c6567d24ee2dbe::t_d60c53dcd96cb3 17-18,52,97,108
+src/component/draw/utils/constraints.ts
+  s_c6567d24ee2dbe::t_d60c53dcd96cb3 306,313-314,320-321,325-326
+  s_c6567d24ee2dbe::t_12e176e675c00e 309,328,333
+test/unit/component/draw/renderer.test.ts
+  s_c6567d24ee2dbe::t_1d70b28f111ca3 25,31-32
+  s_c6567d24ee2dbe::t_a13396c7253d34 1-24,26-30,33-45
+src/component/draw/editor.ts
+  s_c6567d24ee2dbe::t_c20651c5584675 67
+  s_c6567d24ee2dbe::t_12e176e675c00e 142,146,616
+  s_c6567d24ee2dbe::t_d60c53dcd96cb3 150,421,456
+  s_c6567d24ee2dbe::t_7484a915923dc1 1-66,68-141,143-145,147-149,151-420,422-455,457-615,617-626
+src/component/draw/store.ts
+  s_c6567d24ee2dbe::t_12e176e675c00e 15,34,59,76
+  s_c6567d24ee2dbe::t_d60c53dcd96cb3 84
+src/component/draw/utils/icons.ts
+  s_c6567d24ee2dbe::t_12e176e675c00e 18
+site/demos/draw-editing.js
+  s_c6567d24ee2dbe::t_12e176e675c00e 30
+src/component/draw/utils/data.ts
+  s_c6567d24ee2dbe::t_c20651c5584675 1-3,13-22
+test/unit/component/draw/utils/constraints.test.ts
+  s_c6567d24ee2dbe::t_91d6d03246764b 28,74,83-84,86-87,89-90,99-101,114,129,136,160-166,177,179,219,221,229,249
+test/unit/component/draw/editor.test.ts
+  s_c6567d24ee2dbe::t_a13396c7253d34 1-81
+src/component/draw/utils/geometry.ts
+  s_c6567d24ee2dbe::t_12e176e675c00e 26,28,106,138
+site/demos/draw-programmatic.js
+  s_c6567d24ee2dbe::t_12e176e675c00e 26,47-49,56
+test/unit/component/draw/store.test.ts
+  s_c6567d24ee2dbe::t_b81620f7c2427f 33,80,82-83
+src/component/draw/utils/index.ts
+  s_c6567d24ee2dbe::t_c20651c5584675 1,29
+src/component/draw/interaction.ts
+  s_c6567d24ee2dbe::t_d60c53dcd96cb3 404,418,430
+  s_c6567d24ee2dbe::t_fc7d9f646ef4f7 1-47,49-71,76-144,156-157,164-169,171-187,190-204,206-232,234-291,293-301,303-337,340-383,386-403,405-417,419-424,429,432,434-438,440-541,543-548,551-562,564-572,574-578,580-604
+  s_c6567d24ee2dbe::t_e74dcbcd5be985 48,72-75,145-155,158-163,170,188-189,205,233,292,302,338-339,384-385,425-428,431,433,439,542,549-550,563,573,579
+site/demos/draw-basic.js
+  s_c6567d24ee2dbe::t_12e176e675c00e 27
+src/component/draw/renderer.ts
+  s_c6567d24ee2dbe::t_e74dcbcd5be985 33-34,49
+  s_c6567d24ee2dbe::t_d60c53dcd96cb3 323
+  s_c6567d24ee2dbe::t_f176cdae4c2ada 1-32,35-48,50-322,324-342
+test/unit/component/draw/draw.test.ts
+  s_c6567d24ee2dbe::t_e82e9dffdd36ed 75-76
+  s_c6567d24ee2dbe::t_b81620f7c2427f 74,305,380,386,507,531,552,579-581,817,885,904
+  s_c6567d24ee2dbe::t_358bda5ff3132e 430-499
+src/component/draw/draw.ts
+  s_c6567d24ee2dbe::t_1824c161e64771 4-8,13-16,20,24-36,38-60,64-66,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,187-193,199-203,206-212,215,217-218,221-223,226-231
+  s_c6567d24ee2dbe::t_12e176e675c00e 23
+src/component/draw/utils/snapping.ts
+  s_c6567d24ee2dbe::t_12e176e675c00e 71,131
+src/component/draw/utils/hit-testing.ts
+  s_c6567d24ee2dbe::t_fc7d9f646ef4f7 1-66
+src/component/draw/utils/measurement.ts
+  s_c6567d24ee2dbe::t_12e176e675c00e 47,62
+src/component/draw/types.ts
+  s_c6567d24ee2dbe::t_12e176e675c00e 41,43,45,47,57,65,67,109,126,174,176,178,185,187
+  s_c6567d24ee2dbe::t_c20651c5584675 15-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "d7923694d307498be6fed76f16987fed9a0a1ff0",
+  "prompts": {},
+  "sessions": {
+    "s_c6567d24ee2dbe": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bf6-5b18-7263-a2ac-70b0a048b8ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_12e176e675c00e": 38,
+    "t_91d6d03246764b": 38,
+    "t_b81620f7c2427f": 38,
+    "t_d60c53dcd96cb3": 36,
+    "t_e82e9dffdd36ed": 38
+  }
+}
