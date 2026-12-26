@@ -154,6 +154,15 @@ export const exampleCatalog = [
     },
   },
   {
+    id: 'scene-dotted-globe', category: 'scene', size: [660, 650], background: '#ffffff',
+    topic: { zh: '地球', en: 'Globe' },
+    data: { sources: [naturalEarth], files: ['/world-land.geojson'] },
+    copy: {
+      zh: ['点阵地球', '将 Natural Earth 陆地轮廓绘成浅蓝色点阵贴图。拖动地球，观察点阵如何随球面转动。'],
+      en: ['Dotted globe', 'Natural Earth land is drawn as a pale blue dot texture. Drag the globe to see the dots rotate with its surface.'],
+    },
+  },
+  {
     id: 'scene-moon', category: 'scene', size: [800, 500], background: '#0b0b0d',
     topic: { zh: '地球', en: 'Globe' },
     attribution: 'Moon imagery: <a href="https://svs.gsfc.nasa.gov/4720/" target="_blank" rel="noopener">NASA LRO LROC WAC global mosaic</a> (public domain)',
