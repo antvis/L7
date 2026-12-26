@@ -70,6 +70,7 @@ export type {
   GaodeInstance,
   BaiduInstance,
   TencentInstance,
+  TiandituInstance,
   GoogleInstance,
 } from './basemap';
 export type { CameraProvider } from './basemap';

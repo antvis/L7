@@ -124,7 +124,7 @@ L7 支持 [7+ 种常用底图服务与 SDK](https://l7.antv.vision/zh/documentat
 
 <p>
   <a href="https://l7.antv.vision/zh/examples/camera-globe-cities/"><img src="./site/public/examples/camera-globe-cities.webp" width="360" alt="球面视图中的美国州界和城市连线" /></a>
-  <a href="https://l7.antv.vision/zh/examples/tianditu-terrain/"><img src="./site/public/examples/tianditu-terrain.webp" width="360" alt="带城市与山脉注记的天地图地形底图" /></a>
+  <a href="https://l7.antv.vision/zh/examples/tianditu-sdk/"><img src="./site/public/examples/tianditu-sdk.webp" width="360" alt="天地图 JavaScript API 上的川滇地震" /></a>
 </p>
 
 ### 数据

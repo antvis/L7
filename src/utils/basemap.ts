@@ -4,6 +4,7 @@ import type { GaodeInstance } from '../basemap/gaode';
 import type { GoogleInstance } from '../basemap/google';
 import type { MapLibreInstance } from '../basemap/maplibre';
 import type { TencentInstance } from '../basemap/tencent';
+import type { TiandituInstance } from '../basemap/tianditu';
 
 /** The full method surface of the maplibre shape (matches the MapLibreInstance declaration; everything the adapter consumes). */
 const MAPLIBRE_METHODS = [
@@ -60,10 +61,17 @@ export function isGoogleInstance(value: unknown): value is GoogleInstance {
   ]);
 }
 
+export function isTiandituInstance(value: unknown): value is TiandituInstance {
+  return hasMethods(value, [
+    'getContainer', 'getCode', 'getCenter', 'getZoom', 'centerAndZoom',
+    'checkResize', 'addEventListener', 'removeEventListener',
+  ]);
+}
+
 /** Whether the instance provides the required camera and event methods. */
 export function isBasemapInstance(value: unknown): value is BasemapInstance {
   return isTencentInstance(value) || isMapLibreInstance(value) || isGaodeInstance(value)
-    || isBaiduInstance(value) || isGoogleInstance(value);
+    || isBaiduInstance(value) || isGoogleInstance(value) || isTiandituInstance(value);
 }
 
 export function getBasemapContainer(instance: BasemapInstance): HTMLElement {

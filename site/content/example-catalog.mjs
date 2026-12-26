@@ -65,21 +65,13 @@ export const additionalExamples = [
     },
   },
   {
-    id: 'tianditu-vector', category: 'basemap', size: [800, 480], background: '#e9f5f4',
+    id: 'tianditu-sdk', category: 'basemap', size: [800, 480], background: '#e9f5f4',
+    aliases: ['tianditu-vector', 'tianditu-terrain'],
+    requiresSameOrigin: true,
     topic: { zh: '天地图', en: 'Tianditu' },
-    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
     copy: {
-      zh: ['天地图矢量底图', '加载天地图矢量瓦片与配套注记，叠加 L7 城市散点。'],
-      en: ['Tianditu vector basemap', 'Overlay L7 city markers on Tianditu vector tiles and labels.'],
-    },
-  },
-  {
-    id: 'tianditu-terrain', category: 'basemap', size: [800, 480], background: '#dde9f1',
-    topic: { zh: '天地图', en: 'Tianditu' },
-    attribution: '© <a href="https://www.tianditu.gov.cn/" target="_blank" rel="noopener">天地图</a>',
-    copy: {
-      zh: ['天地图地形底图', '使用地形瓦片和注记查看城市与山脉的相对位置。'],
-      en: ['Tianditu terrain basemap', 'Locate cities relative to mountain ranges with terrain tiles and labels.'],
+      zh: ['天地图 JavaScript API · 川滇地震', '用圆大小表示震级、颜色表示震源深度，以天地图原生标记突出 M7+ 地震，支持按震级筛选。'],
+      en: ['Sichuan–Yunnan earthquakes on the Tianditu SDK', 'Explore USGS earthquakes by magnitude and depth, filter by magnitude, and select native Tianditu markers for M7+ events.'],
     },
   },
   {

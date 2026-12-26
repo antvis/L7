@@ -248,9 +248,27 @@ await map.ready;
 
 ## 天地图
 
-**国内合规**。需要在面向国内的地图中使用带注记的街道、影像或地貌底图时，可通过 MapLibre GL 接入天地图，再叠加 L7 图层。
+### 接入天地图 JavaScript API
 
-**最简案例**
+已有天地图应用可以直接把初始化完成的 `T.Map` 实例交给 L7，也可以通过工厂函数在 L7 提供的容器内创建实例。先按[官方指南](https://lbs.tianditu.gov.cn/api/js4.0/guide.html)加载带开发者密钥的 JavaScript API 4.0。
+
+```javascript
+import { Map } from '@antv/l7';
+
+const basemap = new T.Map(document.getElementById('map'));
+basemap.centerAndZoom(new T.LngLat(116.391, 39.916), 14);
+
+const map = new Map({ map: basemap });
+await map.ready;
+```
+
+使用 SDK 默认的墨卡托投影（`EPSG:900913`），图层坐标为 `[经度, 纬度]`。L7 的缩放级别比 SDK 小 1。L7 销毁时会移除自己的监听，底图实例仍由应用管理。
+
+L7 用 CSS 变换跟随 SDK 的缩放动画，让底图与图层一起移动。
+
+[天地图 SDK 示例](/examples/tianditu-sdk/)用 L7 点图层展示震级和震源深度，用原生 `T.Marker` 标出 M7+ 地震。圆点和图钉均可点击查看地震详情。
+
+### 通过 MapLibre GL 加载天地图瓦片
 
 安装 `maplibre-gl`，准备天地图开发者密钥。
 
@@ -280,8 +298,6 @@ await map.ready;
 | `style` | `StyleSpecification` | - | 将 `tdtStyle()` 返回的 MapLibre v8 样式传给 SDK。 |
 | `center` | `[number, number]` | SDK 默认 | 可选，初始 `[经度, 纬度]`，单位为度。 |
 | `zoom` | `number` | SDK 默认 | 可选，MapLibre 的初始缩放级别；L7 使用同一级别。 |
-
-参见[天地图示例](/examples/tianditu-vector/)。
 
 ## 高德地图
 

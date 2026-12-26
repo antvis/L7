@@ -467,7 +467,9 @@ export class Map {
     }
 
     // Some SDKs clear the container during initialization, so the canvas is mounted after the basemap factory completes.
+    if (basemap.overlayZIndex !== undefined) this.canvas.style.zIndex = String(basemap.overlayZIndex);
     this.container.appendChild(this.canvas);
+    basemap.mountOverlay?.(this.canvas);
     [this.canvas.width, this.canvas.height] = this.canvasSize();
     const renderer = await WebGLRenderer.create(this.canvas, basemap.backgroundColor);
     if (this.destroyed) {

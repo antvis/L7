@@ -7,6 +7,7 @@ export type { MapLibreInstance } from './maplibre';
 export type { GaodeInstance } from './gaode';
 export type { BaiduInstance } from './baidu';
 export type { TencentInstance } from './tencent';
+export type { TiandituInstance } from './tianditu';
 export type { GoogleInstance } from './google';
 export { tdtStyle } from './tdt';
 export { StandaloneCameraProvider } from './standalone-provider';
