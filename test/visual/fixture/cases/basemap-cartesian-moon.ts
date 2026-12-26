@@ -2,7 +2,6 @@ import type { VisualCase } from '../types';
 
 export function createCase(): VisualCase {
   const camera = { center: [0, 0] as [number, number], zoom: 1 };
-  let mosaic: Promise<ImageBitmap> | undefined;
 
   return {
     camera,
@@ -11,19 +10,17 @@ export function createCase(): VisualCase {
       {
         id: 'moon',
         type: 'raster-tile',
+        // Local copies of the z=1 tiles from https://moon-tiles.hust.cc/8k/.
+        data: '/moon-tiles/{z}/{x}/{y}.jpg',
         tileScheme: 'geodetic',
-        maxTileZoom: 0,
-        async data({ x }) {
-          // Split the local NASA mosaic into the two square geodetic root tiles.
-          mosaic ??= fetch('/moon-lroc.jpg').then((response) => response.blob()).then((blob) => createImageBitmap(blob));
-          const image = await mosaic;
-          const size = image.height;
-          return createImageBitmap(image, x * size, 0, size, size);
-        },
+        minTileZoom: 1,
+        maxTileZoom: 1,
       },
     ],
     async afterAdd(map) {
-      const coordinates: [number, number][] = [[-90, 88], [90, 88], [-90, -88], [90, -88]];
+      const coordinates = [-135, -45, 45, 135].flatMap((longitude): [number, number][] => [
+        [longitude, 88], [longitude, -88],
+      ]);
       const points = coordinates.map((coordinate) =>
         map.project(coordinate)!.map((value) => Math.floor(value * window.devicePixelRatio)),
       );
@@ -39,7 +36,7 @@ export function createCase(): VisualCase {
         if (ready) return;
         await new Promise(requestAnimationFrame);
       }
-      throw new Error('The Cartesian Moon tiles did not render in both hemispheres near the poles');
+      throw new Error('Not all eight Cartesian Moon tiles rendered near the poles');
     },
   };
 }
