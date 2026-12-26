@@ -1,0 +1,22 @@
+test/visual/fixture/cases/basemap-cartesian-moon.ts
+  s_7316cd75a3e28a::t_db0ce986c7900b 13-14,16-17,21-23,39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "80aba85736e1b35a97698e63fe568d807a17c461",
+  "prompts": {},
+  "sessions": {
+    "s_7316cd75a3e28a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b20e-ef62-7f22-a767-80bde398c82a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_db0ce986c7900b": 17
+  }
+}
