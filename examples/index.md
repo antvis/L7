@@ -1,6 +1,6 @@
 # L7 Live Examples
 
-157 runnable map examples, each with complete copyable source code.
+158 runnable map examples, each with complete copyable source code.
 
 ## Map scenes
 
@@ -12,6 +12,7 @@
 - [Germany fuel price replay](https://l7.antv.vision/examples/scene-germany-fuel-prices/index.md): Replay simulated daily fuel price differences by two-digit postal area. Select an area to compare its price with the national average.
 - [Typhoon Yagi track replay](https://l7.antv.vision/examples/scene-typhoon-yagi-replay/index.md): Replay Typhoon Yagi in 2024 to see the storm center and maximum sustained wind along its historical track.
 - [Fly from the globe to the Forbidden City](https://l7.antv.vision/examples/globe-to-city/index.md): Select Palace to fly from the satellite globe to an overhead view of the Forbidden City in Beijing.
+- [Dotted globe](https://l7.antv.vision/examples/scene-dotted-globe/index.md): Natural Earth land is drawn as a pale blue dot texture. Drag the globe to see the dots rotate with its surface.
 - [The Moon](https://l7.antv.vision/examples/scene-moon/index.md): Render the Moon with the globe view: a NASA global mosaic draped on the sphere. Drag to explore the surface.
 - [West Lake Hiking Route · 3D Roadbook](https://l7.antv.vision/examples/hangzhou-terrain-route/index.md): Replay the hiking track from Laoheyunqi to Wushan View by distance on terrain built from a regional satellite image and elevation grid.
 - [Nighttime Earth and 3D flight routes](https://l7.antv.vision/examples/scene-night-lights-flights/index.md): Explore 30 major cities, 24 aviation hubs, and 600 flight routes over 2024 nighttime lights. Drag to rotate the globe. Highlights travel along the arcs, and longer routes arch higher above the surface.

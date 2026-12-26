@@ -1,6 +1,6 @@
 # L7 在线示例
 
-共 157 个可运行的地图示例，每个示例附完整可复制的源码。
+共 158 个可运行的地图示例，每个示例附完整可复制的源码。
 
 ## 场景地图
 
@@ -12,6 +12,7 @@
 - [德国油价区域差异回放](https://l7.antv.vision/zh/examples/scene-germany-fuel-prices/index.md): 播放各两位邮编区的每日油价差异，点击分区查看当天相对全国均值的价差。油价为模拟数据。
 - [台风摩羯路径回放](https://l7.antv.vision/zh/examples/scene-typhoon-yagi-replay/index.md): 沿历史最佳路径回放 2024 年台风摩羯，查看台风中心的位置和最大持续风速。
 - [从球面地图飞到北京故宫](https://l7.antv.vision/zh/examples/globe-to-city/index.md): 点击「故宫」，从卫星地球飞到北京故宫，在平面视图中俯瞰宫城。
+- [点阵地球](https://l7.antv.vision/zh/examples/scene-dotted-globe/index.md): 将 Natural Earth 陆地轮廓绘成浅蓝色点阵贴图。拖动地球，观察点阵如何随球面转动。
 - [月球](https://l7.antv.vision/zh/examples/scene-moon/index.md): 用球面视图渲染月球：一张 NASA 全月影像铺在球面上，拖动即可环游月面。
 - [西湖标毅线 · 3D 路书](https://l7.antv.vision/zh/examples/hangzhou-terrain-route/index.md): 在西湖区域卫星影像和 DEM 构成的三维地形上，按累计距离回放从老和云起到吴山大观的步行轨迹。
 - [全球夜光与 3D 航线](https://l7.antv.vision/zh/examples/scene-night-lights-flights/index.md): 在 2024 年夜光地球上查看 30 个重点城市、24 个航空枢纽和 600 条航线。拖动地球浏览航线，光带沿弧线移动，弧线抬升幅度随航程增加。
