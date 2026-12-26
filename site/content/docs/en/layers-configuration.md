@@ -601,7 +601,7 @@ await map.addLayer({
 | `minTileZoom` | `number` | `0` | Minimum tile level. Tiles are skipped below this level. |
 | `maxTileZoom` | `number` | `20` | Maximum tile level. Its tiles can stay visible as the map zooms further in. |
 | `maxCacheSize` | `number` | `128` | Tile cache size. |
-| `tileScheme` | `'mercator' \| 'geodetic'` | `'mercator'` | Source tile grid. `geodetic` uses a 2 × 1 root grid and linear longitude and latitude, with `{x}` increasing east and `{y}` increasing south. It covers both poles and renders only in globe views. |
+| `tileScheme` | `'mercator' \| 'geodetic'` | `'mercator'` | Source tile grid. `geodetic` uses a 2 × 1 root grid and linear longitude and latitude, with `{x}` increasing east and `{y}` increasing south. It covers both poles in `globe` and `cartesian` views. In `cartesian`, longitude and latitude are used directly as X and Y, without wrapping. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -624,6 +624,8 @@ await map.addLayer({
 ```
 
 For a WMTS matrix set that uses the same grid and zoom levels as XYZ, set `TILEMATRIX={z}`, `TILECOL={x}`, and `TILEROW={y}` in the URL template. See [WMTS raster tiles](/examples/raster-tile-wmts/) and [raster tile overzoom](/examples/raster-tile-overzoom/).
+
+The [Moon example](/examples/scene-moon/) shows the same geodetic tiles in globe and Cartesian views.
 
 ## `mvt`
 

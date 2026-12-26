@@ -98,7 +98,7 @@ const map = new Map({ container: 'map', map: { type: 'globe', center: [120.15, 3
 await map.ready;
 ```
 
-The view starts without imagery; add a [raster tile layer](/documentation/layers/configuration/#raster-tile) to see the surface. The globe is not limited to Earth: drape a full Moon mosaic with a [bitmap layer](/documentation/layers/configuration/#bitmap) to render the Moon; see the [Moon example](/examples/scene-moon/). The globe view supports a `lighting` option: pass the sub-solar point as [longitude, latitude] to render day/night shading with a soft terminator, updatable at runtime via `map.setLighting()`.
+The view starts without imagery; add a [raster tile layer](/documentation/layers/configuration/#raster-tile) to see the surface. The globe is not limited to Earth: the [Moon example](/examples/scene-moon/) uses geodetic tiles to render the lunar surface. The globe view supports a `lighting` option: pass the sub-solar point as [longitude, latitude] to render day/night shading with a soft terminator, updatable at runtime via `map.setLighting()`.
 
 **Configuration**
 
@@ -152,7 +152,7 @@ const map = new Map({
 | `ambient` | `number` | `0.06` | Minimum brightness of the night side, from 0 to 1. |
 | `softness` | `number` | `0.12` | Width of the terminator transition, at least 0.01. Larger values soften the terminator. |
 
-Call `map.setLighting(null)` to turn lighting off. Lighting renders only in the built-in `globe` view; other views ignore it. See the [Moon example](/examples/scene-moon/).
+Call `map.setLighting(null)` to turn lighting off. Lighting renders only in the built-in `globe` view; other views ignore it.
 
 ## Desktop and mobile gestures
 

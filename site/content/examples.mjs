@@ -165,10 +165,10 @@ export const exampleCatalog = [
   {
     id: 'scene-moon', category: 'scene', size: [800, 500], background: '#0b0b0d',
     topic: { zh: '地球', en: 'Globe' },
-    attribution: 'Moon imagery: <a href="https://svs.gsfc.nasa.gov/4720/" target="_blank" rel="noopener">NASA LRO LROC WAC global mosaic</a> (public domain)',
+    attribution: 'Moon imagery: <a href="https://moon-tiles.hust.cc/8k/3/11/4.jpg" target="_blank" rel="noopener">8K Moon tiles</a>',
     copy: {
-      zh: ['月球', '用球面视图渲染月球：一张 NASA 全月影像铺在球面上，拖动即可环游月面。'],
-      en: ['The Moon', 'Render the Moon with the globe view: a NASA global mosaic draped on the sphere. Drag to explore the surface.'],
+      zh: ['月球', '用 8K 经纬度瓦片渲染月面，可在球面和平面视图之间切换。'],
+      en: ['The Moon', 'Explore 8K geodetic Moon imagery in globe and flat views.'],
     },
   },
   {
