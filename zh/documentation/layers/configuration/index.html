@@ -1739,7 +1739,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>tileScheme</code></td>
 <td><code>&#39;mercator&#39; | &#39;geodetic&#39;</code></td>
 <td><code>&#39;mercator&#39;</code></td>
-<td>瓦片源网格。<code>geodetic</code> 从 2 × 1 根网格开始，按经纬度等分，<code>{x}</code> 向东、<code>{y}</code> 向南递增。覆盖南北两极，仅在 globe 视图中绘制。</td>
+<td>瓦片源网格。<code>geodetic</code> 从 2 × 1 根网格开始，按经纬度等分，<code>{x}</code> 向东、<code>{y}</code> 向南递增。在 <code>globe</code> 和 <code>cartesian</code> 视图中覆盖南北两极；在 <code>cartesian</code> 中，经纬度直接作为 X、Y 坐标，不重复世界副本。</td>
 </tr>
 <tr>
 <td><code>visible</code></td>
@@ -1783,6 +1783,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#D73A49">    return</span><span style="color:#6F42C1"> createImageBitmap</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#24292E"> response.</span><span style="color:#6F42C1">blob</span><span style="color:#24292E">());</span></span>
 <span class="line"><span style="color:#24292E">  },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>如果 WMTS 瓦片矩阵集与 XYZ 的网格和层级编号一致，可在 URL 模板中设置 <code>TILEMATRIX={z}</code>、<code>TILECOL={x}</code> 和 <code>TILEROW={y}</code>。参见 <a href="/zh/examples/raster-tile-wmts/">WMTS 栅格瓦片</a>和<a href="/zh/examples/raster-tile-overzoom/">栅格瓦片超采样</a>。</p>
+<p><a href="/zh/examples/scene-moon/">月球示例</a>在球面和平面（<code>cartesian</code>）视图中使用同一套经纬度瓦片。</p>
 <h2 id="mvt"><a class="docs-heading-link" href="#mvt"><code>mvt</code></a></h2><p>绘制并拾取 PBF 瓦片中的点、线和面。</p>
 <p><strong>最简案例</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -3473,7 +3474,7 @@ await map.addLayer({
 | `minTileZoom` | `number` | `0` | 最低瓦片级别。低于此级别时不加载。 |
 | `maxTileZoom` | `number` | `20` | 最高瓦片级别。地图继续放大时可显示该级别的瓦片。 |
 | `maxCacheSize` | `number` | `128` | 缓存瓦片数。 |
-| `tileScheme` | `&#39;mercator&#39; \| &#39;geodetic&#39;` | `&#39;mercator&#39;` | 瓦片源网格。`geodetic` 从 2 × 1 根网格开始，按经纬度等分，`{x}` 向东、`{y}` 向南递增。覆盖南北两极，仅在 globe 视图中绘制。 |
+| `tileScheme` | `&#39;mercator&#39; \| &#39;geodetic&#39;` | `&#39;mercator&#39;` | 瓦片源网格。`geodetic` 从 2 × 1 根网格开始，按经纬度等分，`{x}` 向东、`{y}` 向南递增。在 `globe` 和 `cartesian` 视图中覆盖南北两极；在 `cartesian` 中，经纬度直接作为 X、Y 坐标，不重复世界副本。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -3496,6 +3497,8 @@ await map.addLayer({
 ```
 
 如果 WMTS 瓦片矩阵集与 XYZ 的网格和层级编号一致，可在 URL 模板中设置 `TILEMATRIX={z}`、`TILECOL={x}` 和 `TILEROW={y}`。参见 [WMTS 栅格瓦片](/examples/raster-tile-wmts/)和[栅格瓦片超采样](/examples/raster-tile-overzoom/)。
+
+[月球示例](/examples/scene-moon/)在球面和平面（`cartesian`）视图中使用同一套经纬度瓦片。
 
 ## `mvt`
 

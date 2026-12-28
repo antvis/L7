@@ -383,7 +383,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#6F42C1">  release</span><span style="color:#24292E">();</span></span>
 <span class="line"><span style="color:#24292E">}</span></span></code></pre></div><p>自定义 DOM 覆盖物可添加 <code>data-l7-no-gesture</code>，将覆盖物的输入与内置地图手势分开。</p>
 <h3 id="setlighting"><a class="docs-heading-link" href="#setlighting"><code>setLighting</code></a></h3><p><code>map.setLighting(lighting: GlobeLightingOptions | null): void</code></p>
-<p>更新内置 <code>globe</code> 视图的光照。<code>GlobeLightingOptions</code> 的 <code>sun</code> 为必填的太阳直射点 <code>[经度, 纬度]</code>，单位为度；<code>ambient</code> 控制夜半球最低亮度，默认 0.06；<code>softness</code> 控制晨昏线过渡宽度，默认 0.12。传入 <code>null</code> 关闭光照。光照只在内置 <code>globe</code> 视图渲染，其他视图忽略。配置方式见<a href="/zh/documentation/basemaps/configuration/#%E5%9C%B0%E7%90%83%E5%85%89%E7%85%A7">底图配置</a>，效果参见<a href="/zh/examples/scene-moon/">月球示例</a>。</p>
+<p>更新内置 <code>globe</code> 视图的光照。<code>GlobeLightingOptions</code> 的 <code>sun</code> 为必填的太阳直射点 <code>[经度, 纬度]</code>，单位为度；<code>ambient</code> 控制夜半球最低亮度，默认 0.06；<code>softness</code> 控制晨昏线过渡宽度，默认 0.12。传入 <code>null</code> 关闭光照。光照只在内置 <code>globe</code> 视图渲染，其他视图忽略。配置方式见<a href="/zh/documentation/basemaps/configuration/#%E5%9C%B0%E7%90%83%E5%85%89%E7%85%A7">底图配置</a>。</p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span>
 <span class="line"><span style="color:#24292E">map.</span><span style="color:#6F42C1">setLighting</span><span style="color:#24292E">({ sun: [</span><span style="color:#005CC5">90</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#24292E">] });</span></span></code></pre></div><h3 id="getlighting"><a class="docs-heading-link" href="#getlighting"><code>getLighting</code></a></h3><p><code>map.getLighting(): GlobeLightingOptions | null</code></p>
 <p>读取当前光照配置，未设置时返回 <code>null</code>。</p>
@@ -821,7 +821,7 @@ try {
 
 `map.setLighting(lighting: GlobeLightingOptions | null): void`
 
-更新内置 `globe` 视图的光照。`GlobeLightingOptions` 的 `sun` 为必填的太阳直射点 `[经度, 纬度]`，单位为度；`ambient` 控制夜半球最低亮度，默认 0.06；`softness` 控制晨昏线过渡宽度，默认 0.12。传入 `null` 关闭光照。光照只在内置 `globe` 视图渲染，其他视图忽略。配置方式见[底图配置](/documentation/basemaps/configuration/#地球光照)，效果参见[月球示例](/examples/scene-moon/)。
+更新内置 `globe` 视图的光照。`GlobeLightingOptions` 的 `sun` 为必填的太阳直射点 `[经度, 纬度]`，单位为度；`ambient` 控制夜半球最低亮度，默认 0.06；`softness` 控制晨昏线过渡宽度，默认 0.12。传入 `null` 关闭光照。光照只在内置 `globe` 视图渲染，其他视图忽略。配置方式见[底图配置](/documentation/basemaps/configuration/#地球光照)。
 
 ```typescript
 await map.ready;

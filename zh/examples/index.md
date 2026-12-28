@@ -13,7 +13,7 @@
 - [台风摩羯路径回放](https://l7.antv.vision/zh/examples/scene-typhoon-yagi-replay/index.md): 沿历史最佳路径回放 2024 年台风摩羯，查看台风中心的位置和最大持续风速。
 - [从球面地图飞到北京故宫](https://l7.antv.vision/zh/examples/globe-to-city/index.md): 点击「故宫」，从卫星地球飞到北京故宫，在平面视图中俯瞰宫城。
 - [点阵地球](https://l7.antv.vision/zh/examples/scene-dotted-globe/index.md): 将 Natural Earth 陆地轮廓绘成浅蓝色点阵贴图。拖动地球，观察点阵如何随球面转动。
-- [月球](https://l7.antv.vision/zh/examples/scene-moon/index.md): 用球面视图渲染月球：一张 NASA 全月影像铺在球面上，拖动即可环游月面。
+- [月球](https://l7.antv.vision/zh/examples/scene-moon/index.md): 用 8K 经纬度瓦片渲染月面，可在球面和平面视图之间切换。
 - [西湖标毅线 · 3D 路书](https://l7.antv.vision/zh/examples/hangzhou-terrain-route/index.md): 在西湖区域卫星影像和 DEM 构成的三维地形上，按累计距离回放从老和云起到吴山大观的步行轨迹。
 - [全球夜光与 3D 航线](https://l7.antv.vision/zh/examples/scene-night-lights-flights/index.md): 在 2024 年夜光地球上查看 30 个重点城市、24 个航空枢纽和 600 条航线。拖动地球浏览航线，光带沿弧线移动，弧线抬升幅度随航程增加。
 - [霓虹城市地球](https://l7.antv.vision/zh/examples/scene-neon-globe/index.md): 用城市人口驱动沿地表向外伸出的渐变光柱。移动鼠标高亮国界，点击城市标注查看选中样式。

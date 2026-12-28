@@ -308,7 +308,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: { type: </span><span style="color:#032F62">'globe'</span><span style="color:#24292E">, center: [</span><span style="color:#005CC5">120.15</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">] } });</span></span>
-<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p>The view starts without imagery; add a <a href="/documentation/layers/configuration/#raster-tile">raster tile layer</a> to see the surface. The globe is not limited to Earth: drape a full Moon mosaic with a <a href="/documentation/layers/configuration/#bitmap">bitmap layer</a> to render the Moon; see the <a href="/examples/scene-moon/">Moon example</a>. The globe view supports a <code>lighting</code> option: pass the sub-solar point as [longitude, latitude] to render day/night shading with a soft terminator, updatable at runtime via <code>map.setLighting()</code>.</p>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p>The view starts without imagery; add a <a href="/documentation/layers/configuration/#raster-tile">raster tile layer</a> to see the surface. The globe is not limited to Earth: the <a href="/examples/scene-moon/">Moon example</a> uses geodetic tiles to render the lunar surface. The globe view supports a <code>lighting</code> option: pass the sub-solar point as [longitude, latitude] to render day/night shading with a soft terminator, updatable at runtime via <code>map.setLighting()</code>.</p>
 <p><strong>Configuration</strong></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -437,7 +437,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>Width of the terminator transition, at least 0.01. Larger values soften the terminator.</td>
 </tr>
 </tbody></table>
-</div><p>Call <code>map.setLighting(null)</code> to turn lighting off. Lighting renders only in the built-in <code>globe</code> view; other views ignore it. See the <a href="/examples/scene-moon/">Moon example</a>.</p>
+</div><p>Call <code>map.setLighting(null)</code> to turn lighting off. Lighting renders only in the built-in <code>globe</code> view; other views ignore it.</p>
 <h2 id="desktop-and-mobile-gestures"><a class="docs-heading-link" href="#desktop-and-mobile-gestures">Desktop and mobile gestures</a></h2><p><code>none</code> (Mercator without a basemap), <code>cartesian</code> (planar coordinates), and <code>globe</code> (standalone globe) share the same gestures. All interactions below are enabled by default. Set individual options to <code>false</code> in the <code>map</code> configuration, or set <code>interactive: false</code> to disable them all.</p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -985,7 +985,7 @@ const map = new Map({ container: &#39;map&#39;, map: { type: &#39;globe&#39;, ce
 await map.ready;
 ```
 
-The view starts without imagery; add a [raster tile layer](/documentation/layers/configuration/#raster-tile) to see the surface. The globe is not limited to Earth: drape a full Moon mosaic with a [bitmap layer](/documentation/layers/configuration/#bitmap) to render the Moon; see the [Moon example](/examples/scene-moon/). The globe view supports a `lighting` option: pass the sub-solar point as [longitude, latitude] to render day/night shading with a soft terminator, updatable at runtime via `map.setLighting()`.
+The view starts without imagery; add a [raster tile layer](/documentation/layers/configuration/#raster-tile) to see the surface. The globe is not limited to Earth: the [Moon example](/examples/scene-moon/) uses geodetic tiles to render the lunar surface. The globe view supports a `lighting` option: pass the sub-solar point as [longitude, latitude] to render day/night shading with a soft terminator, updatable at runtime via `map.setLighting()`.
 
 **Configuration**
 
@@ -1039,7 +1039,7 @@ const map = new Map({
 | `ambient` | `number` | `0.06` | Minimum brightness of the night side, from 0 to 1. |
 | `softness` | `number` | `0.12` | Width of the terminator transition, at least 0.01. Larger values soften the terminator. |
 
-Call `map.setLighting(null)` to turn lighting off. Lighting renders only in the built-in `globe` view; other views ignore it. See the [Moon example](/examples/scene-moon/).
+Call `map.setLighting(null)` to turn lighting off. Lighting renders only in the built-in `globe` view; other views ignore it.
 
 ## Desktop and mobile gestures
 

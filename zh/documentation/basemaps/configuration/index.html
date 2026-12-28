@@ -308,7 +308,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="已复制"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">复制</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Map } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@antv/l7'</span><span style="color:#24292E">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> map</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> Map</span><span style="color:#24292E">({ container: </span><span style="color:#032F62">'map'</span><span style="color:#24292E">, map: { type: </span><span style="color:#032F62">'globe'</span><span style="color:#24292E">, center: [</span><span style="color:#005CC5">120.15</span><span style="color:#24292E">, </span><span style="color:#005CC5">30.25</span><span style="color:#24292E">] } });</span></span>
-<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p>初始视图没有影像，可添加<a href="/zh/documentation/layers/configuration/#raster-tile">栅格瓦片图层</a>来显示地表。球面不限于地球：用<a href="/zh/documentation/layers/configuration/#bitmap">位图图层</a>铺一张全月球影像即可渲染月球，参见<a href="/zh/examples/scene-moon/">月球示例</a>。globe 视图支持 <code>lighting</code> 配置：传入太阳直射点经纬度即可渲染昼夜明暗与晨昏线，运行时可用 <code>map.setLighting()</code> 更新。</p>
+<span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.ready;</span></span></code></pre></div><p>初始视图没有影像，可添加<a href="/zh/documentation/layers/configuration/#raster-tile">栅格瓦片图层</a>来显示地表。球面不限于地球：<a href="/zh/examples/scene-moon/">月球示例</a>使用经纬度瓦片渲染月面。globe 视图支持 <code>lighting</code> 配置：传入太阳直射点经纬度即可渲染昼夜明暗与晨昏线，运行时可用 <code>map.setLighting()</code> 更新。</p>
 <p><strong>配置</strong></p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -437,7 +437,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td>晨昏线过渡宽度，最小 0.01，越大晨昏线越柔和。</td>
 </tr>
 </tbody></table>
-</div><p>用 <code>map.setLighting(null)</code> 关闭光照。光照只在内置 <code>globe</code> 视图渲染，其他视图忽略该配置。参见<a href="/zh/examples/scene-moon/">月球示例</a>。</p>
+</div><p>用 <code>map.setLighting(null)</code> 关闭光照。光照只在内置 <code>globe</code> 视图渲染，其他视图忽略该配置。</p>
 <h2 id="桌面和移动端手势"><a class="docs-heading-link" href="#桌面和移动端手势">桌面和移动端手势</a></h2><p><code>none</code>（无底图 Mercator）、<code>cartesian</code>（平面坐标）和 <code>globe</code>（独立地球）使用同一套手势。默认启用下表各项，可在 <code>map</code> 配置中分别设为 <code>false</code>，或用 <code>interactive: false</code> 关闭全部手势。</p>
 <div class="docs-table" tabindex="0"><table>
 <thead>
@@ -985,7 +985,7 @@ const map = new Map({ container: &#39;map&#39;, map: { type: &#39;globe&#39;, ce
 await map.ready;
 ```
 
-初始视图没有影像，可添加[栅格瓦片图层](/documentation/layers/configuration/#raster-tile)来显示地表。球面不限于地球：用[位图图层](/documentation/layers/configuration/#bitmap)铺一张全月球影像即可渲染月球，参见[月球示例](/examples/scene-moon/)。globe 视图支持 `lighting` 配置：传入太阳直射点经纬度即可渲染昼夜明暗与晨昏线，运行时可用 `map.setLighting()` 更新。
+初始视图没有影像，可添加[栅格瓦片图层](/documentation/layers/configuration/#raster-tile)来显示地表。球面不限于地球：[月球示例](/examples/scene-moon/)使用经纬度瓦片渲染月面。globe 视图支持 `lighting` 配置：传入太阳直射点经纬度即可渲染昼夜明暗与晨昏线，运行时可用 `map.setLighting()` 更新。
 
 **配置**
 
@@ -1039,7 +1039,7 @@ const map = new Map({
 | `ambient` | `number` | `0.06` | 夜半球最低亮度，范围 0 到 1。 |
 | `softness` | `number` | `0.12` | 晨昏线过渡宽度，最小 0.01，越大晨昏线越柔和。 |
 
-用 `map.setLighting(null)` 关闭光照。光照只在内置 `globe` 视图渲染，其他视图忽略该配置。参见[月球示例](/examples/scene-moon/)。
+用 `map.setLighting(null)` 关闭光照。光照只在内置 `globe` 视图渲染，其他视图忽略该配置。
 
 ## 桌面和移动端手势
 

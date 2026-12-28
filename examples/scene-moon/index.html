@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="/antv.svg">
   <link rel="alternate" type="text/markdown" href="https://l7.antv.vision/examples/scene-moon/index.md">
   <title>The Moon · L7 Examples</title>
-  <meta name="description" content="Render the Moon with the globe view: a NASA global mosaic draped on the sphere. Drag to explore the surface.">
+  <meta name="description" content="Explore 8K geodetic Moon imagery in globe and flat views.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link  rel="canonical" href="https://l7.antv.vision/examples/scene-moon/">
   <link  rel="alternate" hreflang="en" href="https://l7.antv.vision/examples/scene-moon/">
@@ -18,13 +18,13 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="The Moon · L7 Examples">
-  <meta property="og:description" content="Render the Moon with the globe view: a NASA global mosaic draped on the sphere. Drag to explore the surface.">
+  <meta property="og:description" content="Explore 8K geodetic Moon imagery in globe and flat views.">
   <meta property="og:url" content="https://l7.antv.vision/examples/scene-moon/">
   <meta property="og:image" content="https://l7.antv.vision/examples/scene-moon.webp">
   <meta property="og:image:alt" content="The Moon">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The Moon · L7 Examples">
-  <meta name="twitter:description" content="Render the Moon with the globe view: a NASA global mosaic draped on the sphere. Drag to explore the surface.">
+  <meta name="twitter:description" content="Explore 8K geodetic Moon imagery in globe and flat views.">
   <meta name="twitter:image" content="https://l7.antv.vision/examples/scene-moon.webp">
   <meta name="twitter:image:alt" content="The Moon">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://l7.antv.vision/"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://l7.antv.vision/examples/"},{"@type":"ListItem","position":3,"name":"The Moon","item":"https://l7.antv.vision/examples/scene-moon/"}]}</script>
@@ -32,7 +32,7 @@
   <script type="module" crossorigin src="/assets/preload-helper-BXl3LOEh.js"></script>
   <script type="module" crossorigin src="/assets/header-DrEFB2UF.js"></script>
   <script type="module" crossorigin src="/assets/shell-DCxHEm56.js"></script>
-  <script type="module" crossorigin src="/assets/example-page-BEho6My9.js"></script>
+  <script type="module" crossorigin src="/assets/example-page-BOS99s0o.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/example-page-CIaSFyx6.css">
   <link rel="stylesheet" crossorigin href="/assets/styles-BL_gFxor.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNKSY21YXT"></script>
@@ -316,7 +316,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
               <span class="example-category">Map scenes</span>
               <h1>The Moon</h1>
             </div>
-            <p class="example-description">Render the Moon with the globe view: a NASA global mosaic draped on the sphere. Drag to explore the surface.</p>
+            <p class="example-description">Explore 8K geodetic Moon imagery in globe and flat views.</p>
             
           </div>
           <div class="example-heading-actions">
@@ -328,7 +328,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
         </div>
         <div class="example-stage">
           <div class="example-map-surface">
-            <iframe sandbox="allow-scripts" title="The Moon" data-example-frame style="background-color: #0b0b0d" data-attribution="Moon imagery: &lt;a href=&quot;https://svs.gsfc.nasa.gov/4720/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;NASA LRO LROC WAC global mosaic&lt;/a&gt; (public domain)" tabindex="-1"></iframe>
+            <iframe sandbox="allow-scripts" title="The Moon" data-example-frame style="background-color: #0b0b0d" data-attribution="Moon imagery: &lt;a href=&quot;https://moon-tiles.hust.cc/8k/3/11/4.jpg&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;8K Moon tiles&lt;/a&gt;" tabindex="-1"></iframe>
             <p class="example-map-status" data-example-status role="status">Loading the map…</p>
           </div>
           <div class="example-editor" id="example-editor" hidden>
@@ -343,30 +343,50 @@ gtag('config', 'G-VNKSY21YXT');</script>
             <div class="example-editor-code" id="example-source">
               <pre><code data-example-source>import { Map } from &#39;@antv/l7&#39;;
 
-// 演示用近似：朔望月内太阳直射经度随月相循环（新月时直射点在月球背面 180°）。
-// 精确直射点可用天文库（如 astronomy-engine）按 UTC 时间计算。
-function moonSubSolarPoint(date = new Date()) {
-  const SYNODIC = 29.530588853 * 86400000;
-  const NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);
-  const phase = ((((date.getTime() - NEW_MOON) % SYNODIC) + SYNODIC) % SYNODIC) / SYNODIC;
-  return [180 - phase * 360, 0];
+const bounds = [[-180, -90], [180, 90]];
+const views = {
+  globe: { type: &#39;globe&#39;, zoom: -0.2 },
+  cartesian: { type: &#39;cartesian&#39;, maxBounds: bounds },
+};
+const cameras = {};
+const zh = document.documentElement.lang.startsWith(&#39;zh&#39;);
+
+// Cartesian is a separate basemap, so each view keeps its own camera.
+async function showView(type, focus = false) {
+  const map = new Map({
+    container: &#39;map&#39;,
+    map: { center: [0, 0], ...views[type] },
+  });
+  await map.ready;
+  if (cameras[type]) map.setCamera(cameras[type]);
+  else if (type === &#39;cartesian&#39;) map.fitBounds(bounds, { padding: 24 });
+
+  await map.addLayer({
+    id: &#39;moon&#39;, type: &#39;raster-tile&#39;,
+    // Use a new cache key for tiles cached before CORS was enabled.
+    data: &#39;https://moon-tiles.hust.cc/8k/{z}/{x}/{y}.jpg?v=cors-1&#39;,
+    tileScheme: &#39;geodetic&#39;,
+    maxTileZoom: 5,
+  });
+
+  const next = type === &#39;globe&#39; ? &#39;cartesian&#39; : &#39;globe&#39;;
+  const labels = zh ? { cartesian: &#39;切换到平面视图&#39;, globe: &#39;切换到球面视图&#39; }
+    : { cartesian: &#39;Switch to flat view&#39;, globe: &#39;Switch to globe view&#39; };
+  await map.addComponent({
+    id: &#39;view-controls&#39;, type: &#39;control&#39;, position: &#39;top-right&#39;, offsetX: -14, offsetY: 14,
+    buttons: [&#39;zoom-in&#39;, &#39;zoom-out&#39;, {
+      id: &#39;projection&#39;, label: labels[next], icon: &#39;⇄&#39;,
+      onClick: ({ event }) =&gt; {
+        cameras[type] = map.getCamera();
+        map.destroy();
+        return showView(next, event.detail === 0);
+      },
+    }],
+  });
+  if (focus) map.getContainer().querySelector(&#39;[data-action=&quot;projection&quot;]&#39;).focus();
 }
 
-const map = new Map({
-  container: &#39;map&#39;,
-  map: {
-    type: &#39;globe&#39;, center: [0, 0], zoom: -0.2,
-    atmosphere: { color: &#39;#9aa0a6&#39;, thickness: 0.03, opacity: 0.4 },
-    lighting: { sun: moonSubSolarPoint(), ambient: 0.06, softness: 0.12 },
-  },
-});
-
-await map.addLayer({
-  id: &#39;moon&#39;, type: &#39;bitmap&#39;,
-  // NASA LRO LROC WAC global mosaic (public domain), 1K copy in site/public.
-  image: &#39;/example-data/moon-lroc-1k.jpg&#39;,
-  bounds: [-180, -90, 180, 90],
-});
+await showView(&#39;globe&#39;);
 </code></pre>
             </div>
             <output class="example-feedback" data-example-feedback aria-live="polite"></output>

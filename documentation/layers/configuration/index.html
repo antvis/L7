@@ -1739,7 +1739,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <td><code>tileScheme</code></td>
 <td><code>&#39;mercator&#39; | &#39;geodetic&#39;</code></td>
 <td><code>&#39;mercator&#39;</code></td>
-<td>Source tile grid. <code>geodetic</code> uses a 2 × 1 root grid and linear longitude and latitude, with <code>{x}</code> increasing east and <code>{y}</code> increasing south. It covers both poles and renders only in globe views.</td>
+<td>Source tile grid. <code>geodetic</code> uses a 2 × 1 root grid and linear longitude and latitude, with <code>{x}</code> increasing east and <code>{y}</code> increasing south. It covers both poles in <code>globe</code> and <code>cartesian</code> views. In <code>cartesian</code>, longitude and latitude are used directly as X and Y, without wrapping.</td>
 </tr>
 <tr>
 <td><code>visible</code></td>
@@ -1783,6 +1783,7 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <span class="line"><span style="color:#D73A49">    return</span><span style="color:#6F42C1"> createImageBitmap</span><span style="color:#24292E">(</span><span style="color:#D73A49">await</span><span style="color:#24292E"> response.</span><span style="color:#6F42C1">blob</span><span style="color:#24292E">());</span></span>
 <span class="line"><span style="color:#24292E">  },</span></span>
 <span class="line"><span style="color:#24292E">});</span></span></code></pre></div><p>For a WMTS matrix set that uses the same grid and zoom levels as XYZ, set <code>TILEMATRIX={z}</code>, <code>TILECOL={x}</code>, and <code>TILEROW={y}</code> in the URL template. See <a href="/examples/raster-tile-wmts/">WMTS raster tiles</a> and <a href="/examples/raster-tile-overzoom/">raster tile overzoom</a>.</p>
+<p>The <a href="/examples/scene-moon/">Moon example</a> shows the same geodetic tiles in globe and Cartesian views.</p>
 <h2 id="mvt"><a class="docs-heading-link" href="#mvt"><code>mvt</code></a></h2><p>Render and pick tiled vector points, lines, and polygons from a PBF source.</p>
 <p><strong>Minimal example</strong></p>
 <div class="docs-code-block"><div class="docs-code-toolbar"><span>typescript</span><button class="docs-copy" type="button" data-copy="code" data-copied="Copied"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span aria-live="polite">Copy</span></button></div><pre class="shiki github-light" tabindex="0"><code><span class="line"><span style="color:#D73A49">await</span><span style="color:#24292E"> map.</span><span style="color:#6F42C1">addLayer</span><span style="color:#24292E">({</span></span>
@@ -3473,7 +3474,7 @@ await map.addLayer({
 | `minTileZoom` | `number` | `0` | Minimum tile level. Tiles are skipped below this level. |
 | `maxTileZoom` | `number` | `20` | Maximum tile level. Its tiles can stay visible as the map zooms further in. |
 | `maxCacheSize` | `number` | `128` | Tile cache size. |
-| `tileScheme` | `&#39;mercator&#39; \| &#39;geodetic&#39;` | `&#39;mercator&#39;` | Source tile grid. `geodetic` uses a 2 × 1 root grid and linear longitude and latitude, with `{x}` increasing east and `{y}` increasing south. It covers both poles and renders only in globe views. |
+| `tileScheme` | `&#39;mercator&#39; \| &#39;geodetic&#39;` | `&#39;mercator&#39;` | Source tile grid. `geodetic` uses a 2 × 1 root grid and linear longitude and latitude, with `{x}` increasing east and `{y}` increasing south. It covers both poles in `globe` and `cartesian` views. In `cartesian`, longitude and latitude are used directly as X and Y, without wrapping. |
 | `visible` | `boolean` | `true` | Hidden layers do not render or participate in picking. |
 | `opacity` | `number` | `1` | Opacity from `0` to `1`. |
 | `zIndex` | `number` | `0` | Higher values draw above lower values. Later additions win ties. |
@@ -3496,6 +3497,8 @@ await map.addLayer({
 ```
 
 For a WMTS matrix set that uses the same grid and zoom levels as XYZ, set `TILEMATRIX={z}`, `TILECOL={x}`, and `TILEROW={y}` in the URL template. See [WMTS raster tiles](/examples/raster-tile-wmts/) and [raster tile overzoom](/examples/raster-tile-overzoom/).
+
+The [Moon example](/examples/scene-moon/) shows the same geodetic tiles in globe and Cartesian views.
 
 ## `mvt`
 
