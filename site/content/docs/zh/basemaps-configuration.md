@@ -98,7 +98,7 @@ const map = new Map({ container: 'map', map: { type: 'globe', center: [120.15, 3
 await map.ready;
 ```
 
-初始视图没有影像，可添加[栅格瓦片图层](/documentation/layers/configuration/#raster-tile)来显示地表。球面不限于地球：用[位图图层](/documentation/layers/configuration/#bitmap)铺一张全月球影像即可渲染月球，参见[月球示例](/examples/scene-moon/)。globe 视图支持 `lighting` 配置：传入太阳直射点经纬度即可渲染昼夜明暗与晨昏线，运行时可用 `map.setLighting()` 更新。
+初始视图没有影像，可添加[栅格瓦片图层](/documentation/layers/configuration/#raster-tile)来显示地表。球面不限于地球：[月球示例](/examples/scene-moon/)使用经纬度瓦片渲染月面。globe 视图支持 `lighting` 配置：传入太阳直射点经纬度即可渲染昼夜明暗与晨昏线，运行时可用 `map.setLighting()` 更新。
 
 **配置**
 
@@ -152,7 +152,7 @@ const map = new Map({
 | `ambient` | `number` | `0.06` | 夜半球最低亮度，范围 0 到 1。 |
 | `softness` | `number` | `0.12` | 晨昏线过渡宽度，最小 0.01，越大晨昏线越柔和。 |
 
-用 `map.setLighting(null)` 关闭光照。光照只在内置 `globe` 视图渲染，其他视图忽略该配置。参见[月球示例](/examples/scene-moon/)。
+用 `map.setLighting(null)` 关闭光照。光照只在内置 `globe` 视图渲染，其他视图忽略该配置。
 
 ## 桌面和移动端手势
 

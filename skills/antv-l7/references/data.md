@@ -18,6 +18,8 @@
 
 Use application-served assets instead of assuming `/example-data/` exists. For remote assets, check HTTP responses and CORS. Remote COG sources should support HTTP Range requests.
 
+For a 2 x 1 root grid with linear longitude and latitude (EPSG:4326), use `tileScheme: 'geodetic'` with a `globe` or `cartesian` view. In `cartesian`, longitude and latitude are used directly as X and Y, without world copies. Keep the default scheme for Web Mercator XYZ sources. See the [Moon example](https://l7.antv.vision/examples/scene-moon/).
+
 ### Optional loaders
 
 For the inputs below, install the matching peer dependencies and import the entry once before adding the layer. The model entry also enables rendering, so it is required for in-memory meshes. Other decoded inputs do not need a loader. With the standalone UMD bundle, load the matching script from the same version after `l7.min.js`.

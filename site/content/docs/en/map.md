@@ -380,7 +380,7 @@ For custom DOM overlays, add `data-l7-no-gesture` to keep input separate from bu
 
 `map.setLighting(lighting: GlobeLightingOptions | null): void`
 
-Updates the lighting of the built-in `globe` view. In `GlobeLightingOptions`, `sun` is the required sub-solar point as `[longitude, latitude]` in degrees; `ambient` sets the minimum brightness of the night side and defaults to 0.06; `softness` sets the width of the terminator transition and defaults to 0.12. Pass `null` to turn lighting off. Lighting renders only in the built-in `globe` view; other views ignore it. For the configuration form, see [basemap configuration](/documentation/basemaps/configuration/#globe-lighting); for the effect, see the [Moon example](/examples/scene-moon/).
+Updates the lighting of the built-in `globe` view. In `GlobeLightingOptions`, `sun` is the required sub-solar point as `[longitude, latitude]` in degrees; `ambient` sets the minimum brightness of the night side and defaults to 0.06; `softness` sets the width of the terminator transition and defaults to 0.12. Pass `null` to turn lighting off. Lighting renders only in the built-in `globe` view; other views ignore it. See [basemap configuration](/documentation/basemaps/configuration/#globe-lighting).
 
 ```typescript
 await map.ready;

@@ -65,7 +65,12 @@ export function visibleTiles(viewport: RenderViewport, maxZoom = 22, worldCopies
   const z = Math.max(0, Math.min(maxZoom, Math.floor(viewport.zoom) + zoomOffset));
   if (viewport instanceof GlobeViewport) return visibleGlobeTiles(viewport, z);
   if (viewport.projection) return [];
-  const n = 2 ** z;
+  return visiblePlanarTiles(viewport, z, worldCopies, maxTiles);
+}
+
+function visiblePlanarTiles(viewport: RenderViewport, z: number, worldCopies: boolean, maxTiles: number, geodetic = false): Tile[] {
+  const rowCount = 2 ** z;
+  const columnCount = tileColumns(z, geodetic);
   let west = Infinity;
   let east = -Infinity;
   let south = Infinity;
@@ -76,32 +81,31 @@ export function visibleTiles(viewport: RenderViewport, maxZoom = 22, worldCopies
   for (const [lng, lat] of corners) {
     west = Math.min(west, lng);
     east = Math.max(east, lng);
-    south = Math.min(south, Math.max(-MERCATOR_MAX_LAT, Math.min(MERCATOR_MAX_LAT, lat)));
-    north = Math.max(north, Math.max(-MERCATOR_MAX_LAT, Math.min(MERCATOR_MAX_LAT, lat)));
+    south = Math.min(south, lat);
+    north = Math.max(north, lat);
   }
-  const y0 = Math.max(0, Math.floor(latToRow(north, n)) - 1);
-  const y1 = Math.min(n - 1, Math.floor(latToRow(south, n)) + 1);
-  let x0 = Math.floor(((west + 180) / 360) * n) - 1;
-  let x1 = Math.floor(((east + 180) / 360) * n) + 1;
-  if (Number.isFinite(maxTiles)) {
-    if (viewport.wrapLongitude === false) {
-      x0 = Math.max(0, x0);
-      x1 = Math.min(n - 1, x1);
-    }
-    if ((x1 - x0 + 1) * (y1 - y0 + 1) > maxTiles) {
-      if (z > 0) return visibleTiles(viewport, z - 1, worldCopies, maxTiles, zoomOffset);
-      const centerColumn = Math.floor(viewport.centerWorld[0] / 512);
-      x0 = Math.max(x0, centerColumn - Math.floor(maxTiles / 2));
-      x1 = Math.min(x1, x0 + maxTiles - 1);
-    }
+  if (geodetic && (east <= -180 || west >= 180 || north <= -90 || south >= 90)) return [];
+  const y0 = Math.max(0, Math.floor(latToRow(north, rowCount, geodetic)) - 1);
+  const y1 = Math.min(rowCount - 1, Math.floor(latToRow(south, rowCount, geodetic)) + 1);
+  let x0 = Math.floor(((west + 180) / 360) * columnCount) - 1;
+  let x1 = Math.floor(((east + 180) / 360) * columnCount) + 1;
+  if (geodetic || (Number.isFinite(maxTiles) && viewport.wrapLongitude === false)) {
+    x0 = Math.max(0, x0);
+    x1 = Math.min(columnCount - 1, x1);
+  }
+  if (Number.isFinite(maxTiles) && (x1 - x0 + 1) * (y1 - y0 + 1) > maxTiles) {
+    if (z > 0) return visiblePlanarTiles(viewport, Math.max(0, z - 1), worldCopies, maxTiles, geodetic);
+    const centerColumn = Math.floor(viewport.centerWorld[0] / 512);
+    x0 = Math.max(x0, centerColumn - Math.floor(maxTiles / 2));
+    x1 = Math.min(x1, x0 + maxTiles - 1);
   }
   const columns = new Set<number>();
-  if (worldCopies) {
+  if (worldCopies || geodetic) {
     for (let x = x0; x <= x1; x++) columns.add(x);
   } else if (east - west >= 360) {
-    for (let x = 0; x < n; x++) columns.add(x);
+    for (let x = 0; x < columnCount; x++) columns.add(x);
   } else {
-    for (let x = x0; x <= x1; x++) columns.add(wrapColumn(x, n));
+    for (let x = x0; x <= x1; x++) columns.add(wrapColumn(x, columnCount));
   }
   const tiles: Tile[] = [];
   for (const x of columns) {
@@ -120,7 +124,12 @@ function viewportCorners(viewport: RenderViewport): [number, number][] {
 }
 
 export function visibleRasterTiles(viewport: RenderViewport, maxZoom: number, geodetic = false): Tile[] {
-  if (!(viewport instanceof GlobeViewport)) return geodetic ? [] : visibleTiles(viewport, maxZoom, true, RASTER_TILE_BUDGET);
+  if (!(viewport instanceof GlobeViewport)) {
+    if (!geodetic) return visibleTiles(viewport, maxZoom, true, RASTER_TILE_BUDGET);
+    if (viewport.projection !== 'cartesian') return [];
+    const z = Math.max(0, Math.min(Math.floor(maxZoom), Math.floor(viewport.zoom) + 1));
+    return visiblePlanarTiles(viewport, z, false, RASTER_TILE_BUDGET, true);
+  }
   const worldPixels = 2 * Math.PI * viewport.radius;
   const rootPixels = tileColumns(0, geodetic) * XYZ_TILE_SIZE;
   const z = Math.max(0, Math.min(Math.floor(maxZoom), Math.round(Math.log2(worldPixels / rootPixels))));
@@ -176,8 +185,9 @@ export function tileLat(y: number, z: number, geodetic = false): number {
 }
 
 /** Latitude → tile row coordinate (continuous). */
-function latToRow(lat: number, n: number): number {
-  const latR = (lat * Math.PI) / 180;
+function latToRow(lat: number, n: number, geodetic: boolean): number {
+  if (geodetic) return ((90 - lat) / 180) * n;
+  const latR = (Math.max(-MERCATOR_MAX_LAT, Math.min(MERCATOR_MAX_LAT, lat)) * Math.PI) / 180;
   return ((1 - Math.asinh(Math.tan(latR)) / Math.PI) / 2) * n;
 }
 

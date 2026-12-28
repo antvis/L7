@@ -601,7 +601,7 @@ await map.addLayer({
 | `minTileZoom` | `number` | `0` | 最低瓦片级别。低于此级别时不加载。 |
 | `maxTileZoom` | `number` | `20` | 最高瓦片级别。地图继续放大时可显示该级别的瓦片。 |
 | `maxCacheSize` | `number` | `128` | 缓存瓦片数。 |
-| `tileScheme` | `'mercator' \| 'geodetic'` | `'mercator'` | 瓦片源网格。`geodetic` 从 2 × 1 根网格开始，按经纬度等分，`{x}` 向东、`{y}` 向南递增。覆盖南北两极，仅在 globe 视图中绘制。 |
+| `tileScheme` | `'mercator' \| 'geodetic'` | `'mercator'` | 瓦片源网格。`geodetic` 从 2 × 1 根网格开始，按经纬度等分，`{x}` 向东、`{y}` 向南递增。在 `globe` 和 `cartesian` 视图中覆盖南北两极；在 `cartesian` 中，经纬度直接作为 X、Y 坐标，不重复世界副本。 |
 | `visible` | `boolean` | `true` | 隐藏图层不参与渲染和拾取。 |
 | `opacity` | `number` | `1` | 透明度，取值 `0` 到 `1`。 |
 | `zIndex` | `number` | `0` | 越大越靠上。同值时后添加的图层靠上。 |
@@ -624,6 +624,8 @@ await map.addLayer({
 ```
 
 如果 WMTS 瓦片矩阵集与 XYZ 的网格和层级编号一致，可在 URL 模板中设置 `TILEMATRIX={z}`、`TILECOL={x}` 和 `TILEROW={y}`。参见 [WMTS 栅格瓦片](/examples/raster-tile-wmts/)和[栅格瓦片超采样](/examples/raster-tile-overzoom/)。
+
+[月球示例](/examples/scene-moon/)在球面和平面（`cartesian`）视图中使用同一套经纬度瓦片。
 
 ## `mvt`
 
