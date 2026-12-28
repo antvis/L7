@@ -36,16 +36,24 @@
 .example-action:disabled { opacity: 0.5; cursor: default; }
 
 .example-grid {
+  --example-columns: 3;
   --photo-gap: 10px;
-  columns: 3;
-  column-gap: var(--photo-gap);
+  display: grid;
+  grid-template-columns: repeat(var(--example-columns), minmax(0, 1fr));
+  gap: var(--photo-gap);
+  align-items: start;
 }
-.example-card {
-  display: inline-block;
-  width: 100%;
-  margin-bottom: var(--photo-gap);
-  break-inside: avoid;
-  vertical-align: top;
+.example-grid[data-masonry] {
+  --example-card-width: calc((100% - (var(--example-columns) - 1) * var(--photo-gap)) / var(--example-columns));
+  display: block;
+  position: relative;
+  height: var(--masonry-height);
+}
+.example-grid[data-masonry] .example-card {
+  position: absolute;
+  width: var(--example-card-width);
+  inset-inline-start: calc(var(--masonry-column) * (var(--example-card-width) + var(--photo-gap)));
+  inset-block-start: var(--masonry-offset);
 }
 .example-card[hidden] { display: none; }
 .example-card a {
@@ -266,7 +274,7 @@
 .example-feedback:empty { display: none; }
 
 @media (max-width: 1000px) {
-  .example-grid { columns: 2; }
+  .example-grid { --example-columns: 2; }
   .example-editor { inset: 0; width: auto; border-inline-start: 0; }
 }
 
@@ -293,6 +301,6 @@
 }
 
 @media (max-width: 540px) {
-  .example-grid { columns: 1; }
+  .example-grid { --example-columns: 1; }
   .example-filters { margin-block: 20px 16px; }
 }
