@@ -28,6 +28,13 @@ export type FeatureCollection = {
   features: Feature[];
 };
 
+// GeoJSON sources may include unlocated features (RFC 7946 §3.2).
+type UnlocatedFeature = Omit<Feature, 'geometry'> & { geometry: null };
+export type SourceFeatureCollection = {
+  type: 'FeatureCollection';
+  features: (Feature | UnlocatedFeature)[];
+};
+
 // GeoArrow layout: Point = FS2; LineString = List<FS2>;
 // MultiLineString / Polygon share List<List<FS2>>; MultiPolygon = List<List<List<FS2>>>
 const XY = new FixedSizeList(2, new Field('xy', new Float64()));
@@ -55,13 +62,14 @@ function arrowTypeFor(type: Geometry['type']) {
 }
 
 /** GeoJSON FeatureCollection → GeoArrow columnar storage (geometry + properties). */
-export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
+export function tableFromGeoJSON(geojson: SourceFeatureCollection): DataTable {
   assert(
     geojson?.type === 'FeatureCollection' && Array.isArray(geojson.features),
     "Expected a GeoJSON FeatureCollection: { type: 'FeatureCollection', features }",
     TypeError,
   );
   const features = geojson.features.flatMap((feature, index): Feature[] => {
+    if (feature.geometry === null) return [];
     const { geometry } = feature;
     assert(geometry.coordinates !== null, `features[${index}].geometry.coordinates must not be null`, TypeError);
     return geometry.type === 'MultiPoint'
@@ -112,5 +120,5 @@ export const geojsonLoader: Loader = async (input) => {
   } else {
     text = new TextDecoder().decode(input);
   }
-  return tableFromGeoJSON(JSON.parse(text) as FeatureCollection);
+  return tableFromGeoJSON(JSON.parse(text) as SourceFeatureCollection);
 };
