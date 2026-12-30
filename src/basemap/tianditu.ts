@@ -31,13 +31,13 @@ export interface TiandituInstance {
 
 export class TiandituCameraProvider implements CameraProvider {
   private readonly listeners = new Set<(state: CameraState) => void>();
-  private readonly events = ['move', 'moveend', 'zoomend', 'resize'];
+  private readonly events = ['move', 'moveend', 'resize'];
   private readonly resizeObserver: ResizeObserver;
   private canvas?: HTMLCanvasElement;
   private zoomFrom?: CameraState;
   private readonly onZoom = ({ center, zoom }: TiandituZoomEvent): void => {
     const canvas = this.canvas;
-    if (!canvas || zoom === this.map.getZoom()) return;
+    if (!canvas || (!this.zoomFrom && zoom === this.map.getZoom())) return;
 
     const from = this.zoomFrom ??= this.getCameraState();
     const [currentX, currentY] = lngLatToWorld([from.longitude, from.latitude]);
@@ -50,6 +50,10 @@ export class TiandituCameraProvider implements CameraProvider {
     canvas.style.transformOrigin = '0 0';
     canvas.style.transition = 'transform 250ms cubic-bezier(0, 0, 0.25, 1)';
     canvas.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+  };
+  private readonly onZoomEnd = (): void => {
+    if (this.zoomFrom) this.clearZoom();
+    this.emitCameraState();
   };
   private readonly onChange = (): void => {
     const from = this.zoomFrom;
@@ -65,13 +69,9 @@ export class TiandituCameraProvider implements CameraProvider {
         canvas.style.translate = `${(fromX - x) * worldScale}px ${(y - fromY) * worldScale}px`;
         return;
       }
-      this.zoomFrom = undefined;
-      canvas.style.transition = '';
-      canvas.style.transform = '';
-      canvas.style.translate = '';
+      this.clearZoom();
     }
-    const state = this.getCameraState();
-    for (const listener of this.listeners) listener(state);
+    this.emitCameraState();
   };
 
   constructor(readonly map: TiandituInstance) {
@@ -80,6 +80,20 @@ export class TiandituCameraProvider implements CameraProvider {
     this.resizeObserver = new ResizeObserver(() => map.checkResize());
     this.resizeObserver.observe(map.getContainer());
     for (const event of this.events) map.addEventListener(event, this.onChange);
+    map.addEventListener('zoomend', this.onZoomEnd);
+  }
+
+  private clearZoom(): void {
+    this.zoomFrom = undefined;
+    if (!this.canvas) return;
+    this.canvas.style.transition = '';
+    this.canvas.style.transform = '';
+    this.canvas.style.translate = '';
+  }
+
+  private emitCameraState(): void {
+    const state = this.getCameraState();
+    for (const listener of this.listeners) listener(state);
   }
 
   mountOverlay(canvas: HTMLCanvasElement): void {
@@ -119,10 +133,11 @@ export class TiandituCameraProvider implements CameraProvider {
 
   destroy(): void {
     this.resizeObserver.disconnect();
+    this.clearZoom();
+    for (const event of this.events) this.map.removeEventListener(event, this.onChange);
+    this.map.removeEventListener('zoomend', this.onZoomEnd);
     if (this.canvas) this.map.removeEventListener('Ge', this.onZoom);
     this.canvas = undefined;
-    this.zoomFrom = undefined;
-    for (const event of this.events) this.map.removeEventListener(event, this.onChange);
     this.listeners.clear();
   }
 }

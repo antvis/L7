@@ -71,3 +71,75 @@ it('rejects the SDK’s geographic projection rather than drawing misaligned ove
   await expect(resolveBasemap(basemap.getContainer(), basemap)).rejects.toThrow('EPSG:900913');
   expect(basemap.addEventListener).not.toHaveBeenCalled();
 });
+
+it('recovers overlay transforms and camera notifications when a zoom returns to its starting level', () => {
+  vi.stubGlobal('ResizeObserver', vi.fn(function () {
+    return { observe: vi.fn(), disconnect: vi.fn() };
+  }));
+  let center = { lng: 116.391, lat: 39.916 };
+  let zoom = 14;
+  const basemap = {
+    ...tiandituLike(),
+    getCenter: () => center,
+    getZoom: () => zoom,
+  };
+  const canvas = {
+    clientWidth: 400,
+    clientHeight: 300,
+    style: { transformOrigin: '', transition: '', transform: '', translate: '' },
+  } as unknown as HTMLCanvasElement;
+  const provider = new TiandituCameraProvider(basemap);
+  const listener = vi.fn();
+  provider.onCameraChange(listener);
+  provider.mountOverlay(canvas);
+
+  const callFor = (name: string) =>
+    basemap.addEventListener.mock.calls.find(([event]) => event === name)![1] as (event?: unknown) => void;
+  const onGe = callFor('Ge');
+  const onMove = callFor('move');
+  const onZoomEnd = callFor('zoomend');
+
+  // Ignore no-op Ge events when no zoom transition is active.
+  onGe({ center, zoom: 14 });
+  expect(canvas.style.transform).toBe('');
+
+  // Start zooming from 14 -> 15, then pan inertia arrives before reversing back to 14.
+  onGe({ center, zoom: 15 });
+  expect(canvas.style.transform).toContain('scale(2)');
+  expect(provider.getCameraState().zoom).toBe(13);
+
+  center = { lng: 116.5, lat: 39.95 };
+  onMove();
+  expect(canvas.style.translate).not.toBe('');
+  expect(listener).not.toHaveBeenCalled();
+
+  onGe({ center, zoom: 14 });
+  expect(canvas.style.transform).toContain('scale(1)');
+
+  // Finishing at the original zoom must clear the CSS zoom state and resume camera updates.
+  onZoomEnd();
+  expect(canvas.style.transition).toBe('');
+  expect(canvas.style.transform).toBe('');
+  expect(canvas.style.translate).toBe('');
+  expect(listener).toHaveBeenCalledTimes(1);
+
+  // Subsequent normal zoom commits on move, and standalone zoomend still emits state.
+  onGe({ center, zoom: 15 });
+  zoom = 15;
+  onMove();
+  expect(canvas.style.transform).toBe('');
+  expect(listener).toHaveBeenCalledTimes(2);
+  expect(provider.getCameraState()).toEqual({
+    longitude: 116.5, latitude: 39.95, zoom: 14, bearing: 0, pitch: 0,
+  });
+
+  center = { lng: 117, lat: 40 };
+  onZoomEnd();
+  expect(listener).toHaveBeenCalledTimes(3);
+  expect(provider.getCameraState()).toEqual({
+    longitude: 117, latitude: 40, zoom: 14, bearing: 0, pitch: 0,
+  });
+
+  provider.destroy();
+  expect(basemap.removeEventListener.mock.calls).toEqual(basemap.addEventListener.mock.calls);
+});
