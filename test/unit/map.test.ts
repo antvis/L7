@@ -225,6 +225,16 @@ describe('Map API', () => {
     expect(warn).toHaveBeenCalledOnce();
   });
 
+  it('does not warn when adding a geodetic raster-tile layer to a Cartesian view', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    map = new L7Map({
+      container: container as unknown as HTMLElement,
+      map: { type: 'cartesian', center: [0, 0], zoom: 0, interactive: false },
+    });
+    await map.addLayer({ id: 'moon', type: 'raster-tile', data: '/tiles/{z}/{x}/{y}.jpg', tileScheme: 'geodetic' });
+    expect(warn).not.toHaveBeenCalled();
+  });
+
   it('经纬度视图添加瓦片图层时不警告', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const map = createMap();

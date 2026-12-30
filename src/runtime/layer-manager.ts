@@ -60,7 +60,9 @@ export class LayerManager {
       }
       const config = custom ? undefined : this.cacheResolvedData(layerOrConfig, layer);
       if (
-        (config?.type === 'raster-tile' || config?.type === 'mvt' || config?.type === 'terrain-tile') &&
+        ((config?.type === 'raster-tile' && config.tileScheme !== 'geodetic') ||
+          config?.type === 'mvt' ||
+          config?.type === 'terrain-tile') &&
         this.options.context().viewport.projection === 'cartesian'
       ) {
         console.warn(`[l7] ${config.type} layer "${layer.id}" requires a geographic view; Cartesian views are not supported`);
