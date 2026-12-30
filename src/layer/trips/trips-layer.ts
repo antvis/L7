@@ -115,7 +115,7 @@ void main(void) {
   float along = mix(start, end, a_corner.x);
   vec2 from = a_corner.x == 0.0 ? incoming : dir;
   vec2 to = a_corner.x == 0.0 ? dir : outgoing;
-  vec2 offset = lineJoin(from, to, unitDir, radius);
+  vec2 offset = lineJoin(from, to, unitDir, radius, lengthPx, a_corner.y);
   vec2 pos = s + unitDir * along + a_corner.y * offset;
   gl_Position = screenToNdc(vec3(pos, mix(startScreen.z, endScreen.z, a_corner.x)));
   v_color = a_color;
