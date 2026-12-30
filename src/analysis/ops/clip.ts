@@ -1,32 +1,83 @@
 import { booleanPointInPolygon } from '@turf/boolean-point-in-polygon';
-import { lineSplit } from '@turf/line-split';
 import type { AnalysisFeature, AnalysisOptions, PolygonFeature, Position } from '../types';
 import { polygons, readPair, result } from '../utils';
 
+/** Sorted fractions of the segment at which it meets a mask edge. */
+function cutsAlong([ax, ay]: Position, [bx, by]: Position, rings: Position[][]): number[] {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const west = Math.min(ax, bx);
+  const east = Math.max(ax, bx);
+  const south = Math.min(ay, by);
+  const north = Math.max(ay, by);
+  const cuts: number[] = [];
+
+  for (const ring of rings) {
+    for (let index = 1; index < ring.length; index++) {
+      const p = ring[index - 1];
+      const q = ring[index];
+      const px = p[0];
+      const py = p[1];
+      const qx = q[0];
+      const qy = q[1];
+      if ((px < west && qx < west) || (px > east && qx > east) ||
+          (py < south && qy < south) || (py > north && qy > north)) continue;
+
+      // An edge along the segment needs no cut of its own: the edges next to it meet the segment at its ends.
+      const cross = dx * (qy - py) - dy * (qx - px);
+      if (cross === 0) continue;
+
+      const cut = ((px - ax) * (qy - py) - (py - ay) * (qx - px)) / cross;
+      const edge = ((px - ax) * dy - (py - ay) * dx) / cross;
+      // Tolerate rounding where the line passes through a mask vertex. An extra cut does no harm.
+      if (Math.abs(cut - 0.5) <= 0.5 + 1e-9 && Math.abs(edge - 0.5) <= 0.5 + 1e-9) {
+        cuts.push(Math.max(0, Math.min(1, cut)));
+      }
+    }
+  }
+
+  return cuts.sort((a, b) => a - b);
+}
+
 function clippedLine(
   geometry: Extract<AnalysisFeature['geometry'], { type: 'LineString' | 'MultiLineString' }>,
-  mask: PolygonFeature,
+  mask: PolygonFeature['geometry'],
 ) {
   const paths = geometry.type === 'LineString' ? [geometry.coordinates] : geometry.coordinates;
+  const rings = mask.type === 'Polygon' ? mask.coordinates : mask.coordinates.flat();
 
-  return paths.flatMap((coordinates) => {
-    if (coordinates.length < 2) return [];
+  return paths.flatMap((path) => {
+    const parts: Position[][] = [];
+    let inside: boolean | undefined;
+    let joined = false;
 
-    const line = { type: 'LineString' as const, coordinates };
-    const parts = lineSplit(line, mask).features;
-    const candidates = parts.length ? parts.map((part) => part.geometry.coordinates) : [coordinates];
+    for (let index = 1; index < path.length; index++) {
+      const [ax, ay] = path[index - 1];
+      const [bx, by] = path[index];
+      if (ax === bx && ay === by) continue;
 
-    // No interior edge of a split part crosses the mask, so one midpoint is enough.
-    return candidates.flatMap((part) => {
-      const [x, y] = part[0];
-      const next = part.find(([px, py]) => px !== x || py !== y);
-      if (!next) return [];
+      const at = (t: number): Position => (t === 1 ? [bx, by] : [ax + (bx - ax) * t, ay + (by - ay) * t]);
+      const add = (start: number, end: number) => {
+        if (end - start < 1e-12) return;
+        // The line stays on one side of the boundary until the next cut, so one midpoint is enough.
+        inside ??= booleanPointInPolygon(at((start + end) / 2), mask);
+        if (inside) {
+          if (!joined) parts.push([at(start)]);
+          parts[parts.length - 1].push(at(end));
+        }
+        joined = inside;
+      };
 
-      const midpoint: Position = [(x + next[0]) / 2, (y + next[1]) / 2];
-      if (!booleanPointInPolygon(midpoint, mask)) return [];
+      let start = 0;
+      for (const cut of cutsAlong([ax, ay], [bx, by], rings)) {
+        add(start, cut);
+        start = cut;
+        inside = undefined;
+      }
+      add(start, 1);
+    }
 
-      return [part.map(([px, py]): Position => [px, py])];
-    });
+    return parts;
   });
 }
 
@@ -47,7 +98,6 @@ export async function clip(options: AnalysisOptions<'clip'>) {
   if (!merged.length) return result([]);
 
   const maskGeometry = polygonGeometry(merged);
-  const maskFeature: PolygonFeature = { type: 'Feature', geometry: maskGeometry, properties: {} };
 
   const features = source.flatMap((feature): AnalysisFeature[] => {
     const { geometry } = feature;
@@ -58,7 +108,7 @@ export async function clip(options: AnalysisOptions<'clip'>) {
 
       case 'LineString':
       case 'MultiLineString': {
-        const paths = clippedLine(geometry, maskFeature);
+        const paths = clippedLine(geometry, maskGeometry);
         if (!paths.length) return [];
 
         return [{ ...feature, geometry: { type: 'MultiLineString', coordinates: paths } }];
