@@ -96,7 +96,8 @@ gtag('config', 'G-VNKSY21YXT');</script>
 <figure class="blog-chart">
   <img src="/l7-npm-download-trend.png" width="2560" height="900" loading="lazy" alt="2022 至 2026 年 AntV npm 下载趋势：G2（蓝线）和 G6（橙线）在后段明显上升，L7（绿线）在较低区间波动。">
   <figcaption>G2、G6 和 L7 的 npm 下载趋势。来源：<a href="https://github.com/antvis/L7/issues/2927">GitHub #2927</a> · <a href="/l7-npm-download-trend.png">查看原图</a></figcaption>
-</figure><p>更具体的问题在工程里：迭代不够连续；做一张地图要先弄清楚该从哪个包导入底图和图层；包拆得多，却没有换来相应的体积收益；一些核心实现也变得难以改动。上一轮 3.0 预览没有走到正式版，这些问题并没有随版本号消失。</p>
+</figure>
+<p>更具体的问题在工程里：迭代不够连续；做一张地图要先弄清楚该从哪个包导入底图和图层；包拆得多，却没有换来相应的体积收益；一些核心实现也变得难以改动。上一轮 3.0 预览没有走到正式版，这些问题并没有随版本号消失。</p>
 <p>链式 API 曾经让图层样式读起来很顺。但当同一个图层既要从配置加载，又要被编辑器或 AI 助手修改时，<code>.source().size().color()</code> 这样的调用序列，不像一个对象那样容易检查、保存和局部更新。我们需要改的是调用方与引擎之间的接口，而不只是再加一种图层。</p>
 <h2>L7 3.0 的五条原则</h2>
 <ol>
