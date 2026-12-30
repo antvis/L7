@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { geojsonLoader, tableFromGeoJSON, type FeatureCollection } from '../../../src/source/geojson';
+import { geojsonLoader, tableFromGeoJSON, type Feature, type FeatureCollection } from '../../../src/source/geojson';
 import { readPaths, readPolygons } from '../../../src/layer/utils/geometry';
 
 const collection: FeatureCollection = {
@@ -56,7 +56,11 @@ describe('geojsonLoader', () => {
   });
 
   it('全部要素的 geometry 为 null 时返回零行表', () => {
-    const data = tableFromGeoJSON({ type: 'FeatureCollection', features: [{ id: 'missing', geometry: null }] });
+    const input: FeatureCollection<Feature<null>> = {
+      type: 'FeatureCollection',
+      features: [{ id: 'missing', geometry: null }],
+    };
+    const data = tableFromGeoJSON(input);
     expect(data.length).toBe(0);
     expect(data.geometryColumn).toBeUndefined();
     expect(data.featureIds).toBeUndefined();

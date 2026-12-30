@@ -16,24 +16,20 @@ export type Geometry =
   | { type: 'Polygon'; coordinates: Position[][] }
   | { type: 'MultiPolygon'; coordinates: Position[][][] };
 
-export type Feature = {
+export type Feature<G extends Geometry | null = Geometry> = {
   type?: 'Feature';
   id?: FeatureId;
-  geometry: Geometry;
+  geometry: G;
   properties?: Record<string, unknown> | null;
 };
 
-export type FeatureCollection = {
+export type FeatureCollection<F extends Feature<Geometry | null> = Feature> = {
   type: 'FeatureCollection';
-  features: Feature[];
+  features: F[];
 };
 
 // GeoJSON sources may include unlocated features (RFC 7946 §3.2).
-type UnlocatedFeature = Omit<Feature, 'geometry'> & { geometry: null };
-export type SourceFeatureCollection = {
-  type: 'FeatureCollection';
-  features: (Feature | UnlocatedFeature)[];
-};
+export type SourceFeatureCollection = FeatureCollection<Feature | Feature<null>>;
 
 // GeoArrow layout: Point = FS2; LineString = List<FS2>;
 // MultiLineString / Polygon share List<List<FS2>>; MultiPolygon = List<List<List<FS2>>>
