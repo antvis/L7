@@ -1,0 +1,22 @@
+skills/antv-l7/references/layers.md
+  s_e2dfd44e11e6ab::t_83f82efd74775a 25,45-46,95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "5833c10f8d3b5243efc77e7016921ad9e18fe9e1",
+  "prompts": {},
+  "sessions": {
+    "s_e2dfd44e11e6ab": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2979e-c9d9-7e50-9973-531531dcba11",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_83f82efd74775a": 7
+  }
+}

@@ -1,0 +1,23 @@
+test/visual/pixels.test.ts
+  s_2885aa5daa1fbc::t_5abbfffac1de16 1-784,787-788,791,793,795,811,863,875-879,883,923-924,926-927
+  s_2885aa5daa1fbc::t_a9f0bb5f0e846d 789,882
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "96c4fb524e79b02e30f004704a10cf97a9bca27f",
+  "prompts": {},
+  "sessions": {
+    "s_2885aa5daa1fbc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a263cc-5ab6-76a3-8efd-3a8b6e7fd8c8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_5abbfffac1de16": 1
+  }
+}

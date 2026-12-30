@@ -1,0 +1,29 @@
+test/unit/layer/utils/tile.test.ts
+  s_4cc7abc3536fda::t_accb886b61ae5e 124
+test/unit/basemap/gaode.test.ts
+  s_4cc7abc3536fda::t_accb886b61ae5e 1,159-173
+  s_4cc7abc3536fda::t_021e9ae60bbc0c 7,174-183
+  s_4cc7abc3536fda::t_bf09ce4211dafc 184
+test/unit/engine/web-mercator.test.ts
+  s_4cc7abc3536fda::t_accb886b61ae5e 69-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "6cc8d3ec2bb78a5923aff26f23548bb44c8991f2",
+  "prompts": {},
+  "sessions": {
+    "s_4cc7abc3536fda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bba-2e05-7192-8b95-c461fa6029ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_021e9ae60bbc0c": 69,
+    "t_accb886b61ae5e": 69
+  }
+}

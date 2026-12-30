@@ -1,0 +1,33 @@
+site/content/docs/en/api-layer-types.md
+  s_5aa8b4a1e3b3a5::t_751a669db89aad 51,61,74
+site/content/docs/zh/api-layer-types.md
+  s_5aa8b4a1e3b3a5::t_ec39ce8a05fd23 51,61,74
+site/demos/line-beijing-subway-dash.js
+  s_5aa8b4a1e3b3a5::t_9dea3c4741f889 21
+skills/antv-l7/references/layers.md
+  s_5aa8b4a1e3b3a5::t_9306fde27b907f 47
+skills/antv-l7/references/styling-and-interaction.md
+  s_5aa8b4a1e3b3a5::t_483a96300c5bb6 5,23-26
+src/layer/line/line-layer.ts
+  s_5aa8b4a1e3b3a5::t_b85d11bb244f15 96-97,151-152,154
+test/unit/layer/line/line-layer.test.ts
+  s_5aa8b4a1e3b3a5::t_3451275e7dfd82 91,99-100
+test/visual/examples.test.ts
+  s_5aa8b4a1e3b3a5::t_4e8eb9a386956f 80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "761d4d168db50b9e414c7a3ff7bfa59bc89225fe",
+  "prompts": {},
+  "sessions": {
+    "s_5aa8b4a1e3b3a5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25e2f-9703-7680-b9b5-096f580bc6f0",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

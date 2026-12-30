@@ -1,0 +1,53 @@
+examples/src/demos/layer/line.jsx
+  s_967e08db261029::t_f834a3130c7602 3
+examples/src/demos/map/point-maplibre.jsx
+  s_967e08db261029::t_f834a3130c7602 3-4
+examples/src/demos/map/point-tdt.jsx
+  s_967e08db261029::t_f834a3130c7602 3-4
+examples/src/demos/layer/heatmap.jsx
+  s_967e08db261029::t_f834a3130c7602 3-4,6
+examples/src/demos/layer/polygon.jsx
+  s_967e08db261029::t_f834a3130c7602 3
+examples/src/demos/layer/text.jsx
+  s_967e08db261029::t_f834a3130c7602 3,20
+examples/src/demos/layer/index.js
+  s_967e08db261029::t_f834a3130c7602 1-11
+examples/src/App.jsx
+  s_967e08db261029::t_f834a3130c7602 2-17
+examples/src/demos/layer/bitmap.jsx
+  s_967e08db261029::t_f834a3130c7602 3
+examples/src/demos/layer/hexagon.jsx
+  s_967e08db261029::t_f834a3130c7602 3-4,9
+examples/src/demos/index.js
+  s_967e08db261029::t_f834a3130c7602 1-14
+examples/src/demos/layer/cluster.jsx
+  s_967e08db261029::t_f834a3130c7602 3-4,9
+examples/src/demos/layer/mask.jsx
+  s_967e08db261029::t_f834a3130c7602 3,22
+examples/src/demos/map/index.js
+  s_967e08db261029::t_f834a3130c7602 1-3
+examples/src/demos/layer/icon.jsx
+  s_967e08db261029::t_f834a3130c7602 3-4,35
+examples/src/demos/layer/grid.jsx
+  s_967e08db261029::t_f834a3130c7602 3-4,9
+examples/src/demos/layer/raster-tile.jsx
+  s_967e08db261029::t_f834a3130c7602 3
+examples/src/demos/map/point-gaode.jsx
+  s_967e08db261029::t_f834a3130c7602 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "f32447d3c138624fac042ec74ff28749f198df3e",
+  "prompts": {},
+  "sessions": {
+    "s_967e08db261029": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23bd2-5de6-75e3-8a0f-eb39835ea31d",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

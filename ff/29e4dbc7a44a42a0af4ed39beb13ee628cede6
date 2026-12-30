@@ -1,0 +1,66 @@
+site/demos/raster-population.js
+  s_69df91ea5a4fd1::t_286728a3f09c5c 4,26-27
+test/unit/layer/cog/cog-layer.test.ts
+  s_69df91ea5a4fd1::t_0cc8bd5d4a293e 78,83
+  s_69df91ea5a4fd1::t_286728a3f09c5c 76
+test/unit/analysis/index.test.ts
+  s_69df91ea5a4fd1::t_286728a3f09c5c 5-9
+site/content/docs/zh/data.md
+  s_69df91ea5a4fd1::t_6cc76be28abe02 13,86
+src/layer/utils/raster.ts
+  s_69df91ea5a4fd1::t_5777ebf3ae3a61 39,46,48,51-55,57
+src/layer/utils/cog.ts
+  s_69df91ea5a4fd1::t_305f3ca4f60322 33-34,36,59-60
+  s_69df91ea5a4fd1::t_6cc76be28abe02 63
+src/layer/utils/shader.ts
+  s_69df91ea5a4fd1::t_14749072f2caf8 30-33,36
+  s_69df91ea5a4fd1::t_0cc8bd5d4a293e 6-8
+src/layer/cog/cog-layer.ts
+  s_69df91ea5a4fd1::t_b8f9e1d770ff39 125,127,131
+  s_69df91ea5a4fd1::t_286728a3f09c5c 28,114,147,150,152
+src/analysis/index.ts
+  s_69df91ea5a4fd1::t_286728a3f09c5c 2
+site/content/docs/en/layers-configuration.md
+  s_69df91ea5a4fd1::t_286728a3f09c5c 677
+site/content/docs/en/data.md
+  s_69df91ea5a4fd1::t_6cc76be28abe02 13,86
+src/layer/utils/quad.ts
+  s_69df91ea5a4fd1::t_286728a3f09c5c 127
+  s_69df91ea5a4fd1::t_14749072f2caf8 112,126
+  s_69df91ea5a4fd1::t_14cd2187d4be81 108,113,120
+site/content/docs/zh/layers-configuration.md
+  s_69df91ea5a4fd1::t_286728a3f09c5c 677
+src/analysis/utils/index.ts
+  s_69df91ea5a4fd1::t_286728a3f09c5c 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "ff29e4dbc7a44a42a0af4ed39beb13ee628cede6",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0099686f806b97": 124,
+    "t_07afc719797eba": 124,
+    "t_0cc8bd5d4a293e": 124,
+    "t_14749072f2caf8": 124,
+    "t_14cd2187d4be81": 124,
+    "t_253c2d5eea8fbd": 124,
+    "t_286728a3f09c5c": 126,
+    "t_28adcc711dfb55": 124,
+    "t_305f3ca4f60322": 124,
+    "t_5777ebf3ae3a61": 124,
+    "t_6cc76be28abe02": 126,
+    "t_b8f9e1d770ff39": 124,
+    "t_fcb724343fcf0b": 124
+  }
+}

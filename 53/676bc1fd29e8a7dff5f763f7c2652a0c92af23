@@ -1,0 +1,75 @@
+src/layer/factory.ts
+  s_9118220def9ad3::t_f8066f769cc22e 2,30,534-536
+site/content/docs/en/layers-configuration.md
+  s_9118220def9ad3::t_20096e182e7256 842
+test/visual/picking-audit.test.ts
+  s_9118220def9ad3::t_df6a10cfdbea6a 1,41-42
+site/content/docs/zh/quickstart.md
+  s_9118220def9ad3::t_20096e182e7256 66
+skills/antv-l7/references/data.md
+  s_9118220def9ad3::t_20096e182e7256 23,25,28
+test/unit/layer/factory.test.ts
+  s_9118220def9ad3::t_aeb022e4eb8607 8,198
+site/content/docs/zh/data.md
+  s_9118220def9ad3::t_20096e182e7256 22,24,30
+src/loader/registry.ts
+  s_9118220def9ad3::t_f8066f769cc22e 1-2,9
+test/visual/fixture/cases/layer-model-basic.ts
+  s_9118220def9ad3::t_aeb022e4eb8607 2
+test/visual/umd-loaders.test.ts
+  s_9118220def9ad3::t_f8066f769cc22e 26-29,51,74-76
+site/content/docs/en/quickstart.md
+  s_9118220def9ad3::t_20096e182e7256 66
+site/content/docs/zh/layers-configuration.md
+  s_9118220def9ad3::t_20096e182e7256 842
+test/visual/fixture/cases/layer-model-full.ts
+  s_9118220def9ad3::t_aeb022e4eb8607 1
+site/content/docs/en/data.md
+  s_9118220def9ad3::t_20096e182e7256 22,24,30
+package.json
+  s_9118220def9ad3::t_aeb022e4eb8607 117
+  s_9118220def9ad3::t_b28a07fcd0be4e 113
+src/loader/model.ts
+  s_9118220def9ad3::t_f8066f769cc22e 3,6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "53676bc1fd29e8a7dff5f763f7c2652a0c92af23",
+  "prompts": {},
+  "sessions": {
+    "s_9118220def9ad3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cad-3e7c-70b1-a3df-a10b1893000f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_20096e182e7256": 7,
+    "t_26cd24989ee096": 4,
+    "t_28186afe04adeb": 6,
+    "t_2e144acbdb1f61": 5,
+    "t_3a619d08ce693c": 2,
+    "t_4338f9d559a5e5": 3,
+    "t_4aa208567c0c71": 4,
+    "t_605c95e6948d30": 3,
+    "t_6c9dcbd16a14a6": 3,
+    "t_70ca09855a045e": 6,
+    "t_7b20ab1fba718e": 3,
+    "t_7b6e297ec50b39": 5,
+    "t_7c6eddfb597fb7": 2,
+    "t_91d9efb1a11f0e": 6,
+    "t_aeb022e4eb8607": 7,
+    "t_b28a07fcd0be4e": 8,
+    "t_bb9568c8c4c868": 2,
+    "t_c3863e81f42d1c": 5,
+    "t_d2946e68296838": 2,
+    "t_dd8c229e0991c8": 3,
+    "t_df6a10cfdbea6a": 8,
+    "t_f61f39d5dcec15": 5,
+    "t_f8066f769cc22e": 5
+  }
+}

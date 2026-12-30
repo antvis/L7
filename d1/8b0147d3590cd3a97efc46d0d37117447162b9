@@ -1,0 +1,34 @@
+site/content/docs/zh/api-components.md
+  s_77d93bc197f8db::t_feda86cadc6bd3 20
+  s_77d93bc197f8db::t_f28feb81836568 21
+site/content/docs/zh/components.md
+  s_77d93bc197f8db::t_feda86cadc6bd3 3
+site/content/docs/en/api-components.md
+  s_77d93bc197f8db::t_feda86cadc6bd3 20
+  s_77d93bc197f8db::t_67a25dd5087091 21
+site/content/docs/en/components.md
+  s_77d93bc197f8db::t_feda86cadc6bd3 3
+site/content/docs/en/migration.md
+  s_77d93bc197f8db::t_f39846e4afaf91 31
+site/content/docs/zh/migration.md
+  s_77d93bc197f8db::t_2dcc7271be1f6f 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "d18b0147d3590cd3a97efc46d0d37117447162b9",
+  "prompts": {},
+  "sessions": {
+    "s_77d93bc197f8db": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27814-726c-7e02-91f1-d65ccdd8b988",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_feda86cadc6bd3": 1
+  }
+}

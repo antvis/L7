@@ -1,0 +1,20 @@
+site/content/docs/en/skill.md
+  h_4477cf8be95af6 3
+site/content/docs/zh/skill.md
+  h_4477cf8be95af6 3
+skills/antv-l7/SKILL.md
+  h_4477cf8be95af6 5-7,29
+skills/antv-l7/references/components.md
+  h_4477cf8be95af6 3,8,32-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "b60b9f9ae70fba2cab8384644215a79a9445208e",
+  "prompts": {},
+  "humans": {
+    "h_4477cf8be95af6": {
+      "author": "炎熊 <oujinhui.ojh@antgroup.com>"
+    }
+  }
+}

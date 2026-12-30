@@ -1,0 +1,117 @@
+test/unit/component/draw/store.test.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 2-3
+site/utils/documentation.mjs
+  s_c6567d24ee2dbe::t_3b4bfa09981637 207-208,250-261,275-279
+test/unit/component/draw/history.test.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 2-3
+test/unit/component/draw/utils/snapping.test.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 2-3
+src/component/draw/index.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 1
+test/unit/component/draw/utils/constraints.test.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 2-3
+src/component/draw/utils/geometry.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 1,37-69
+src/map.ts
+  s_c6567d24ee2dbe::t_a3277e50ed5d4c 302
+  s_c6567d24ee2dbe::t_592edc3a340d9c 38,252,288-296,298-299
+  s_c6567d24ee2dbe::t_45428ea14172d8 22,62-64,66,126,242,249-250,263,268
+  s_c6567d24ee2dbe::t_d415a636731fee 60-61,65,67,241,246,262,266
+  s_c6567d24ee2dbe::t_b2af9c24536d0d 251,253-257
+  s_c6567d24ee2dbe::t_a85ce61960e923 300-301
+src/component/draw/utils/index.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 1,12,17,19,21,27-28
+site/content/docs/zh/draw.md
+  s_c6567d24ee2dbe::t_a3277e50ed5d4c 16,416,495-498
+  s_c6567d24ee2dbe::t_9b08e0f948df0f 3,7,9-11,14,18,20,22,69-79,82,84-94,96-98,101-151,153,155,157-164,166,168-212,215,217,219-226,228,230-236,241,243-250,252,254-288,290,292,295-296,298-299,305,307-313,315,317,319-324,326,329-330,334,337-364,366,368-374,379-415,417-494,499-506
+  s_c6567d24ee2dbe::t_2fe71f3746fd17 15
+src/component/scale.ts
+  s_c6567d24ee2dbe::t_592edc3a340d9c 28,34-37,41
+  s_c6567d24ee2dbe::t_d415a636731fee 2
+src/component/draw/utils/icons.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 1
+src/component/draw/utils/constraints.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 1
+site/content/docs/zh/map.md
+  s_c6567d24ee2dbe::t_a3277e50ed5d4c 434,447-449
+  s_c6567d24ee2dbe::t_3b4bfa09981637 66,262,430-433,435-446,450-462
+  s_c6567d24ee2dbe::t_eb6c56240de941 463
+site/content/docs/en/draw.md
+  s_c6567d24ee2dbe::t_e0c086afa164d1 169-173,381
+  s_c6567d24ee2dbe::t_01e683f953a1f2 3,7,9-11,14,18,20,22,24-32,34,38,40,42-44,46,48,50,52,54-59,61,63,65-75,77-80,82-132,134,136-168,174,177,179-194,196,198,200-207,209-219,222,224-231,233,235,239-252,257,259-269,271,273,276-277,279-280,286,288,290-294,296,298,300-307,310-311,315,318-345,347,349-355,360-380,382-396,398-473,475,479-485
+  s_c6567d24ee2dbe::t_a3277e50ed5d4c 16,397,474,476-478
+src/component/control.ts
+  s_c6567d24ee2dbe::t_592edc3a340d9c 64
+skills/antv-l7/references/components.md
+  s_c6567d24ee2dbe::t_3b4bfa09981637 64
+test/unit/map.test.ts
+  s_c6567d24ee2dbe::t_a3277e50ed5d4c 858,860-863,874
+src/component/draw/utils/snapping.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 1
+src/component/draw/draw.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 2-8,21,23,25,27,36,42,45-46,48,52,169-171,595-596
+  s_c6567d24ee2dbe::t_351b959d53a8fc 1,139,181,188,195,201,214,545-546,592-594
+src/component/draw/store.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 1
+test/unit/component/draw/utils/measurement.test.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 7-8
+src/component/draw/utils/data.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 1-10
+test/unit/component/draw/draw.test.ts
+  s_c6567d24ee2dbe::t_e0c086afa164d1 45
+  s_c6567d24ee2dbe::t_67c313df1dd293 2-3
+  s_c6567d24ee2dbe::t_351b959d53a8fc 8-33
+src/component/draw/history.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 1
+src/component/draw/types.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 1-3
+src/component/draw/utils/measurement.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 1
+src/component/draw/utils/styles.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 1-11
+test/unit/component/draw/index.test.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 2-3,5-6
+src/component/index.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 38
+site/content/chapters.json
+  s_c6567d24ee2dbe::t_3b4bfa09981637 8
+site/content/docs/en/map.md
+  s_c6567d24ee2dbe::t_a3277e50ed5d4c 434,447-449
+  s_c6567d24ee2dbe::t_3b4bfa09981637 66,262,430-433,435-446,450-462
+  s_c6567d24ee2dbe::t_ff45aba676177b 463
+test/unit/component/draw/utils/geometry.test.ts
+  s_c6567d24ee2dbe::t_67c313df1dd293 16-17
+src/component/base.ts
+  s_c6567d24ee2dbe::t_592edc3a340d9c 20
+  s_c6567d24ee2dbe::t_b2af9c24536d0d 19
+  s_c6567d24ee2dbe::t_c2b1452d853813 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "fa7bbaa6afbcfebf3e2bfd2269b6e4a0e8bf7dbd",
+  "prompts": {},
+  "sessions": {
+    "s_c6567d24ee2dbe": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bf6-5b18-7263-a2ac-70b0a048b8ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_01e683f953a1f2": 11,
+    "t_351b959d53a8fc": 21,
+    "t_3b4bfa09981637": 23,
+    "t_45428ea14172d8": 18,
+    "t_592edc3a340d9c": 20,
+    "t_67c313df1dd293": 11,
+    "t_9b08e0f948df0f": 19,
+    "t_a3277e50ed5d4c": 24,
+    "t_b2af9c24536d0d": 16,
+    "t_d415a636731fee": 13,
+    "t_e0c086afa164d1": 14
+  }
+}

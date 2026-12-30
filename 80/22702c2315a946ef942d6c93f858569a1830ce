@@ -1,0 +1,22 @@
+site/demos/scene-china-aqi-glow.js
+  s_69df91ea5a4fd1::t_5f913fa1e94f2c 28-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "8022702c2315a946ef942d6c93f858569a1830ce",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_5f913fa1e94f2c": 141
+  }
+}

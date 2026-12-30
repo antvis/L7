@@ -1,0 +1,22 @@
+test/visual/fixture/cases/layer-raster-tile-geodetic.ts
+  s_0c7cad07e816db::t_72b01711fed341 1-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "c7cff92c9104c99455cef2818d113456fc181126",
+  "prompts": {},
+  "sessions": {
+    "s_0c7cad07e816db": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2aac1-a95e-74a2-ae23-afcc1e9a1b33",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_72b01711fed341": 12
+  }
+}

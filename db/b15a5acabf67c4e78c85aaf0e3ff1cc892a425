@@ -1,0 +1,213 @@
+skills/antv-l7/references/basemaps.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 20-21,23
+site/content/docs/zh/basemaps-configuration.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 270,274-279,283,300,308,312-314,317,334,371,375-378,380,398
+site/public/atlas-data/periods/s_xijin_a.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+src/analysis/ops/area.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 2-3,9,13-14
+src/analysis/ops/intersection.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-2,8,13-17
+src/analysis/ops/intersects.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-2,8,13-14
+README.zh-CN.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 52-54,171
+site/layout.css
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 3
+site/utils/blog.mjs
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 11-14,17-19,29-30,64,68,113-114
+site/content/blog-china-compliant-maps.en.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-143
+src/analysis/ops/filter-within.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-2,8,13-19,21
+src/analysis/ops/union.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-2,8,12-15
+src/analysis/types.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 50-53
+src/analysis/analyze.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 25,34,37,40,42-43,45-46,48-49,52-53,55-70,73,75-76,79,82,85,87-88,90-91,94
+site/public/atlas-data/periods/s_nanbei_b.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+src/analysis/utils/overlay.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 4-5
+site/content/docs/zh/analysis-operators.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-406
+site/tsconfig.json
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 7-10,15
+src/analysis/ops/spatial-join.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-2,8,14-16
+site/content/docs/en/analysis-operators.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-406
+site/public/atlas-data/periods/s_beisong_b1.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+site/public/atlas-data/periods/s_xihan_b.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+site/public/atlas-data/periods/s_yuan.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+site/content/blog-ancient-china-atlas.zh.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-66
+src/analysis/ops/difference.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-2,8,13-17
+site/content/blog-l7-3-0-preview.zh.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 73
+site/package.json
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 24-25
+site/utils/documentation.mjs
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 7,70-73
+  s_69df91ea5a4fd1::t_406e34285ab09a 74
+site/content/docs/zh/analysis.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-77
+src/analysis/ops/dissolve.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-2,8,13-16
+site/public/atlas-data/periods/s_sui.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+src/analysis/ops/contains.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-2,8,13-14
+site/content/blog-china-compliant-maps.zh.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-143
+src/analysis/ops/within.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-2,8,13-14
+test/unit/analysis/index.test.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 4,7-8,10-14,21-46
+  s_69df91ea5a4fd1::t_efe3ef5503c6f2 6,9,15-17
+site/README.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 21
+site/public/atlas-data/periods/s_dongjin_c.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+site/public/atlas-data/periods/s_roc.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+site/content/docs/en/skill.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 3,13,22-25
+  s_69df91ea5a4fd1::t_790fc303cf75a0 26-27
+site/content/chapters.json
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 6
+site/public/atlas-data/periods/s_sanguo.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+site/public/atlas-data/periods/s_tang_a5.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+src/analysis/README.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1,3-6,20-34,55
+site/content/docs/zh/overview.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 9,12-16
+  s_69df91ea5a4fd1::t_9378a0760cbc28 17
+src/analysis/ops/summarize-nearby.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-2,8,15-19
+src/analysis/ops/contour.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 2-3,18,24-26
+site/maps/jiangshan/index.html
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-105
+site/public/atlas-data/periods/s_nansong_a.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+site/content/blog-l7-3-0-preview.en.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 73
+src/analysis/ops/bin.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-2,8,14-18
+site/public/atlas-data/territories.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+README.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 52-54,171
+site/content/docs/zh/skill.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 3,22-25
+  s_69df91ea5a4fd1::t_6661c8591a1617 26-27
+skills/antv-l7/SKILL.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 4-6,13-14,29
+site/docs.css
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 359-366,434-444
+skills/antv-l7/references/analysis.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-29
+src/analysis/ops/distance.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1,8,13
+site/public/atlas-data/periods/s_donghan.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+site/public/atlas-data/periods/s_qin.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+src/analysis/index.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 2-25
+site/maps/jiangshan/snapshots.json
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-19
+src/analysis/ops/summarize-within.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-2,8,14-21
+src/analysis/ops/clip.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 3-4,37,42-46,69
+site/content/docs/en/analysis.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-77
+src/analysis/ops/cluster.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 2-3,9,14-17
+site/utils/home.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 3,16,75-78
+  s_69df91ea5a4fd1::t_b01cb0384fbc42 79
+site/maps/jiangshan/index.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-353
+site/public/atlas-data/LICENSE.txt
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-674
+site/public/atlas-data/physical.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+site/public/features/analysis.svg
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-30
+site/content/docs/en/basemaps-configuration.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 270,274-279,283,300,308,312-314,317,334,371,375-378,380,398
+site/vite.mjs
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 29-30,120-124
+site/content/blog-ancient-china-atlas.en.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-66
+site/public/atlas-data/periods/s_ming_b0.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+site/public/atlas-data/periods/s_zhanguo_a.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+src/analysis/ops/density.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-2,8,14-18
+site/content/docs/en/overview.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 9,12-16
+  s_69df91ea5a4fd1::t_cde33bf1394fc1 17
+src/analysis/ops/buffer.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 2-3,9,14-15
+src/analysis/ops/length.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 2-3,9,13-14
+src/analysis/utils/index.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+src/analysis/utils/data.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 101-104
+site/public/atlas-data/periods/s_qing_e.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+site/styles.css
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 171,230-239,274
+site/utils/architecture.mjs
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-113
+src/analysis/ops/interpolate.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-2,8,14-19
+src/analysis/ops/nearest.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-2,8,13-16
+site/public/atlas-data/NOTICE.md
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-9
+site/public/atlas-data/periods/s_wudai_d.geojson
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1
+site/maps/jiangshan/utils/index.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-43
+site/content/index.ts
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 21-22,53-55,73-74,103-105,123-124
+site/utils/export-atlas.mjs
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-106
+site/maps/jiangshan/style.css
+  s_69df91ea5a4fd1::t_5ac570e641f1f6 1-132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "dbb15a5acabf67c4e78c85aaf0e3ff1cc892a425",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_5ac570e641f1f6": 143,
+    "t_5b7154c18ac7cc": 143,
+    "t_efe3ef5503c6f2": 143
+  }
+}

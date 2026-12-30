@@ -1,0 +1,91 @@
+test/visual/mvt-audit.test.ts
+  s_b0455ad1b31629::t_9736d1215a7e26 20
+site/demos/mvt-city-picking.js
+  s_b0455ad1b31629::t_e026fff224b20e 28
+src/layer/factory.ts
+  s_77d26f91165909::t_74403d72b35d5e 373,376-390
+site/demos/mvt-hydrography-style.js
+  s_b0455ad1b31629::t_a639373524e019 26-27
+src/layer/mvt/mvt-layer.ts
+  s_57d29b73c3c141::t_c4b30abf9fa155 302
+  s_57d29b73c3c141::t_6e8080ef012448 285
+  s_b0455ad1b31629::t_ae20fe593cdcf3 86-90
+  s_b0455ad1b31629::t_3c9e0deace6f11 6-8
+  s_b0455ad1b31629::t_6dd7211c692426 42,44,46
+  s_b0455ad1b31629::t_2598f11fee0a55 279,286,293,301
+  s_57d29b73c3c141::t_bfc751e3154ce4 294
+  s_57d29b73c3c141::t_82f34eb1a3577e 41,43,45
+skills/antv-l7/references/layers.md
+  s_b0455ad1b31629::t_8e3d3e5e2421a6 80
+site/content/docs/en/layers-configuration.md
+  s_b0455ad1b31629::t_f01b25607e6d8c 613-615
+  s_b0455ad1b31629::t_988811d3fc199b 627
+  s_b0455ad1b31629::t_9589165ecdc393 596
+site/content/docs/en/layers-style.md
+  s_b0455ad1b31629::t_c3841613e5cc61 17
+test/visual/pixels.test.ts
+  s_77d26f91165909::t_79b23a1c52942c 890-891
+site/demos/mvt-point-features.js
+  s_b0455ad1b31629::t_04c0b06ad5f90d 26
+site/demos/mvt-source-layers.js
+  s_b0455ad1b31629::t_102246d0326825 28-29
+test/visual/fixture/cases/layer-mvt-basic.ts
+  s_b0455ad1b31629::t_9d50be5f8e8ae6 17-19
+site/content/docs/zh/layers-style.md
+  s_b0455ad1b31629::t_e180f64e5e87d5 17
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_b0455ad1b31629::t_b0bf7bbeb1fbcd 23
+  s_b0455ad1b31629::t_1df9a2ad3befeb 140
+  s_b0455ad1b31629::t_b03a131fb7e697 82
+site/content/docs/zh/layers-configuration.md
+  s_b0455ad1b31629::t_d30a203c86d6f9 613-615
+  s_b0455ad1b31629::t_2fb9e9150a09fc 627
+  s_b0455ad1b31629::t_641e05a607f305 596
+test/visual/fixture/cases/layer-mvt-full.ts
+  s_b0455ad1b31629::t_dd229b7633d5f1 105-107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "a6439ab4b617ac95fbf723b8e967ebb061d15fd6",
+  "prompts": {},
+  "sessions": {
+    "s_57d29b73c3c141": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "22af6f9f-f8b5-4800-8e5c-e8052ad4f0d0",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_77d26f91165909": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "b55dc9a7-911a-4870-8058-eb04ea2c971e",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_b0455ad1b31629": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "b156fe59-4f80-41c2-9570-14bcdba8a9d4",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_2d7cb5402b3cf5": 16,
+    "t_2fb9e9150a09fc": 16,
+    "t_641e05a607f305": 16,
+    "t_8e3d3e5e2421a6": 16,
+    "t_9589165ecdc393": 16,
+    "t_988811d3fc199b": 16,
+    "t_c3841613e5cc61": 16,
+    "t_d30a203c86d6f9": 16,
+    "t_e026fff224b20e": 14,
+    "t_e180f64e5e87d5": 16,
+    "t_f01b25607e6d8c": 16
+  }
+}

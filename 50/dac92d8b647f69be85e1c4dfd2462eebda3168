@@ -1,0 +1,44 @@
+src/component/draw/draw.ts
+  s_c6567d24ee2dbe::t_80a6a9e5e412be 99
+src/component/draw/index.ts
+  s_c6567d24ee2dbe::t_80a6a9e5e412be 3
+src/component/draw/editor.ts
+  s_c6567d24ee2dbe::t_5bebbb46078224 36
+  s_c6567d24ee2dbe::t_80a6a9e5e412be 5,215,476,480
+  s_c6567d24ee2dbe::t_4f98e852a9eeb3 37
+src/component/draw/interaction.ts
+  s_c6567d24ee2dbe::t_80a6a9e5e412be 487-490
+src/component/draw/controls.ts
+  s_c6567d24ee2dbe::t_80a6a9e5e412be 24,151-152
+src/index.ts
+  s_c6567d24ee2dbe::t_80a6a9e5e412be 32
+src/component/draw/types.ts
+  s_c6567d24ee2dbe::t_80a6a9e5e412be 204-217,221
+src/component/index.ts
+  s_c6567d24ee2dbe::t_80a6a9e5e412be 14
+test/visual/draw-interaction.test.ts
+  s_c6567d24ee2dbe::t_4f647dd9fe3944 90,773
+test/visual/utils/browser-tests.ts
+  s_c6567d24ee2dbe::t_4f647dd9fe3944 1,23-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "50dac92d8b647f69be85e1c4dfd2462eebda3168",
+  "prompts": {},
+  "sessions": {
+    "s_c6567d24ee2dbe": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bf6-5b18-7263-a2ac-70b0a048b8ba",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_4f647dd9fe3944": 106,
+    "t_5bebbb46078224": 106,
+    "t_80a6a9e5e412be": 106
+  }
+}

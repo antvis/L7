@@ -1,0 +1,91 @@
+src/layer/raster-tile/raster-tile-layer.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 5,77,86
+src/layer/factory.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 1,463,532
+src/layer/point-cloud/point-cloud-layer.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 4,96
+src/layer/utils/quad.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 4,32,44
+src/layer/utils/model-scene.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 8,39,48
+src/source/geojson.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 2,56,62,69,79
+src/basemap/standalone-provider.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 3,21,33,50
+src/layer/utils/trips.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 1,17
+src/layer/utils/cog.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 3,54
+src/map.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 47,129,178,180,186,208,210-211,229,244,249,255-256,262,293-294,335,468,516,606
+src/utils/dom.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 1,12
+src/layer/utils/raster.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 1,35
+src/basemap/maplibre.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 2,64
+src/layer/utils/icon.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 1,28-29
+src/layer/text/text-layer.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 5,179
+src/layer/wind/utils.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 2,58
+src/layer/cog/cog-layer.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 4,85,88
+src/layer/mask/mask-layer.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 5,91,98
+src/layer/icon/icon-layer.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 5,128-129,137
+src/basemap/factory.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 3,133,151
+src/layer/heatmap/ramp.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 2,17
+src/layer/utils/geometry.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 4,58,60,85,87,102
+src/layer/line/line-layer.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 6,232
+src/basemap/gaode.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 2,80
+src/basemap/google.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 2,74
+src/layer/utils/point-cloud.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 2,127,133,161,177
+src/layer/mvt/mvt-layer.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 4,196
+src/layer/model/model-layer.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 3,45,48
+src/layer/trips/trips-layer.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 5,230,233
+src/layer/utils/model.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 3,26
+src/runtime/layer-manager.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 10,43,45,50,55,93,95,103,114,120
+src/utils/color.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 1,8,14,17
+src/utils/index.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 1
+src/layer/utils/attributes.ts
+  s_4a296bf2a206f0::t_77ca9f20074ba8 2,119,138,143,156,195,205,213,219,227,238,243,245,253,284,347
+src/utils/assert.ts
+  s_4a296bf2a206f0::t_de6eadf6c2122d 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "fd43349c59616be08d00b53d0a712201c7ac67ea",
+  "prompts": {},
+  "sessions": {
+    "s_4a296bf2a206f0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27daa-fb38-79e3-bcbc-a325dd6dc18b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_77ca9f20074ba8": 3,
+    "t_de6eadf6c2122d": 3
+  }
+}

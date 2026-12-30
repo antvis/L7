@@ -1,0 +1,173 @@
+src/layer/wind/utils.ts
+  s_9d8824a0fe2df5::t_bd9049366a5118 3,5-10,13-38,40-45,48-61,67-81,132-137
+  s_9d8824a0fe2df5::t_3df5177294058e 4,11-12,39,46-47,62-66,82-90,93-131
+  s_9d8824a0fe2df5::t_e6fb251a967457 1-2
+  s_1e4297c9b20675::t_bdd8d09a723b56 91-92
+examples/src/demos/layer/arc.jsx
+  s_9d8824a0fe2df5::t_ffc35c0add3374 1-74
+src/layer/utils/shader.ts
+  s_1e4297c9b20675::t_71d77b7734b3b3 16,18,20
+examples/src/App.jsx
+  s_9d8824a0fe2df5::t_5b30ef04be7e20 3,26
+  s_9d8824a0fe2df5::t_bca4ac6ba49d5d 18,29
+src/layer/cluster/cluster-layer.ts
+  s_1e4297c9b20675::t_c1aaefebcaf3fc 24,68,106,131,177,184,196-198,201
+docs/L7-3.0-内容路线图.md
+  s_9d8824a0fe2df5::t_bca4ac6ba49d5d 26,35
+src/layer/utils/index.ts
+  s_1e4297c9b20675::t_a68dd9f05137ba 39-40
+src/layer/mask/mask-layer.ts
+  s_1e4297c9b20675::t_b3d684253572d0 16,78,100-101,109,136
+  s_1e4297c9b20675::t_783f9e1ed51903 76,90-93,118-119,122
+src/map.ts
+  s_1e4297c9b20675::t_63542ca13ca68b 46,179-188,249-250
+src/layer/utils/geodesic.ts
+  s_1e4297c9b20675::t_a68dd9f05137ba 1-2,4-6,8-14,17,21-23
+src/layer/text/text-layer.ts
+  s_1e4297c9b20675::t_301d83b9986a57 24,102,129,135,141,179,196-197,199-201,205,223
+  s_1e4297c9b20675::t_8184eb6eed2322 23,160,164-165,168-169
+  s_1e4297c9b20675::t_c954ecbc72c347 27,170-174,184,186-187,189-191,193-194,198
+src/layer/raster-tile/raster-tile-layer.ts
+  s_1e4297c9b20675::t_6bcee963ed5372 191-221
+  s_1e4297c9b20675::t_3ffe1e59049a1f 17-22,36,49,51,54-56,59,84,93,104,119-124,126-130,136,140-141,146,148-149,152,155-156,158-163,173,180,182,186-190,222-229,232-237
+test/layer/utils/resource-tracker.test.ts
+  s_1e4297c9b20675::t_c05b0f1d81b953 1-14
+src/layer/bitmap/bitmap-layer.ts
+  s_1e4297c9b20675::t_301d83b9986a57 18,37,49-52,58-59,70-71,75,94
+src/engine/web-mercator.ts
+  s_1e4297c9b20675::t_71d77b7734b3b3 5,50,52-53,75,78
+src/layer/index.ts
+  s_9d8824a0fe2df5::t_f6f7febe4993be 10,16,45,59
+test/index.test.ts
+  s_9d8824a0fe2df5::t_8dc64ccd29218e 3,8,20-21
+docs/L7-Layer-Config.md
+  s_9d8824a0fe2df5::t_3df5177294058e 71
+  s_9d8824a0fe2df5::t_6ff213747f4aee 85-86
+  s_9d8824a0fe2df5::t_bca4ac6ba49d5d 147
+test/layer/utils/attributes.test.ts
+  s_1e4297c9b20675::t_c05b0f1d81b953 3-8,118-127
+  s_1e4297c9b20675::t_eb8ac0656eefb2 128
+src/layer/utils/aggregate.ts
+  s_1e4297c9b20675::t_71d77b7734b3b3 6,10,14
+package.json
+  s_1e4297c9b20675::t_2499585392ea4a 40-41,44
+src/layer/heatmap/heatmap-layer.ts
+  s_1e4297c9b20675::t_9b011d8186d76b 17,84-85,104-107,110,121-122,135,173-174,178-179,188,192,194
+examples/src/demos/layer/wind.jsx
+  s_9d8824a0fe2df5::t_bca4ac6ba49d5d 1-7,10-32,34,39-45
+  s_9d8824a0fe2df5::t_3df5177294058e 36
+  s_9d8824a0fe2df5::t_7ccb1f5368d901 8-9
+  s_9d8824a0fe2df5::t_bd9049366a5118 33,35,37-38
+src/layer/text/atlas.ts
+  s_1e4297c9b20675::t_8184eb6eed2322 1,7-11,39,55-62,64,66,76,78-86,90-95,109-120
+  s_1e4297c9b20675::t_2b80ab2f2a9b0f 121
+.github/workflows/surge-preview.yml
+  s_e37ac8dabf8514::t_fce433ddc17d85 1-47
+src/layer/grid/grid-layer.ts
+  s_1e4297c9b20675::t_b3d684253572d0 12,70,108-109,120-121,124,144
+src/index.ts
+  s_9d8824a0fe2df5::t_f6f7febe4993be 43,46,68,82,96,99
+src/layer/utils/resource-tracker.ts
+  s_1e4297c9b20675::t_63542ca13ca68b 1-20
+src/layer/point/point-layer.ts
+  s_1e4297c9b20675::t_b3d684253572d0 24,44,68-69,82-84,87,103
+test/engine/web-mercator.test.ts
+  s_1e4297c9b20675::t_ec8e50ffc10ba3 50-60
+test/layer/mask/mask-layer.test.ts
+  s_1e4297c9b20675::t_c05b0f1d81b953 45-54
+src/layer/icon/icon-layer.ts
+  s_1e4297c9b20675::t_09dad8052783f1 25,76,90,110,112,114-115,117-118,120-123
+  s_1e4297c9b20675::t_301d83b9986a57 22,77,94,96-98,104-105,127,143
+test/layer/factory.test.ts
+  s_9d8824a0fe2df5::t_8dc64ccd29218e 3-4,38,67,74,78-91
+  s_9d8824a0fe2df5::t_cc966d55f90514 92-93
+test/layer/arc/arc-layer.test.ts
+  s_9d8824a0fe2df5::t_8dc64ccd29218e 1-41
+src/layer/utils/attributes.ts
+  s_1e4297c9b20675::t_f951bd6fb5c47a 114,116-117,120-123,125,150-169,236,238-239,262,304,306
+src/layer/layer.ts
+  s_1e4297c9b20675::t_63542ca13ca68b 51
+src/layer/raster-tile/tile.ts
+  s_1e4297c9b20675::t_ec8e50ffc10ba3 43-44
+  s_1e4297c9b20675::t_71d77b7734b3b3 50-57,59
+test/layer/raster-tile/tile.test.ts
+  s_1e4297c9b20675::t_ec8e50ffc10ba3 4,42-51
+  s_1e4297c9b20675::t_e199bdb10a9bcf 52
+src/layer/wind/index.ts
+  s_9d8824a0fe2df5::t_f6f7febe4993be 1-2
+src/layer/wind/wind-layer.ts
+  s_9d8824a0fe2df5::t_bd9049366a5118 1-18,28-72,75-86,88,90-94,96-122,124-155,157-160,163-164,167-168,171-184,187-188,190-194,196-208,210-229,245-258,264-266
+  s_9d8824a0fe2df5::t_3df5177294058e 19-26,87,89,95,156,230-244,259-263
+  s_1e4297c9b20675::t_f0c93536b6298d 27,123,161-162,165-166,169-170,185-186,189,195,209
+  s_9d8824a0fe2df5::t_45f4887e6245db 73-74
+src/layer/factory.ts
+  s_9d8824a0fe2df5::t_f6f7febe4993be 4,7,40,55-59,105,125,191-201,263,286,294-295
+  s_9d8824a0fe2df5::t_c97fea86bce8cb 296
+test/layer/text/atlas.test.ts
+  s_1e4297c9b20675::t_c05b0f1d81b953 2,27-34
+  s_1e4297c9b20675::t_405f4088fcd432 35-36
+examples/src/demos/layer/index.js
+  s_9d8824a0fe2df5::t_bca4ac6ba49d5d 13
+  s_9d8824a0fe2df5::t_5b30ef04be7e20 1
+src/layer/arc/arc-layer.ts
+  s_9d8824a0fe2df5::t_f6f7febe4993be 1-13
+test/layer/wind/utils.test.ts
+  s_9d8824a0fe2df5::t_3df5177294058e 1-51
+src/layer/line/line-layer.ts
+  s_1e4297c9b20675::t_f2db5691d4e392 27,81-82,103-106,108,117-128,142,144-145,147-148,150-151,155-157
+  s_1e4297c9b20675::t_b3d684253572d0 24,83,136-137,153-154,160,188
+  s_1e4297c9b20675::t_a68dd9f05137ba 23
+src/layer/arc/index.ts
+  s_9d8824a0fe2df5::t_f6f7febe4993be 1-2
+src/utils/data.ts
+  s_1e4297c9b20675::t_f951bd6fb5c47a 4-8,14-20,35-37
+test/layer/icon/icon-layer.test.ts
+  s_1e4297c9b20675::t_09dad8052783f1 24,26-28
+src/layer/hexagon/hexagon-layer.ts
+  s_1e4297c9b20675::t_b3d684253572d0 29,71,104-105,116-117,120,140
+test/layer/line/arc.test.ts
+  s_1e4297c9b20675::t_a68dd9f05137ba 2,22-35
+src/layer/utils/image.ts
+  s_1e4297c9b20675::t_63542ca13ca68b 2,5-18,20-28
+docs/L7-API.md
+  s_9d8824a0fe2df5::t_bca4ac6ba49d5d 167,179,249-250
+test/layer/wind/wind-layer.test.ts
+  s_9d8824a0fe2df5::t_8dc64ccd29218e 1-42
+examples/src/demos/index.js
+  s_9d8824a0fe2df5::t_bca4ac6ba49d5d 15
+  s_9d8824a0fe2df5::t_5b30ef04be7e20 3
+src/layer/polygon/polygon-layer.ts
+  s_1e4297c9b20675::t_b3d684253572d0 22,61,98-99,110-111,114,152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "6faf9ca99d86cb7e53ba86cb575f7079459119cf",
+  "prompts": {},
+  "sessions": {
+    "s_1e4297c9b20675": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ea2-42e4-7dd2-9a8d-d6b6cd98619b",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_9d8824a0fe2df5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ea2-6b07-7b92-84dd-d4ca50d392a1",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_e37ac8dabf8514": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ea8-e59f-7fb1-927d-c8498c011b1d",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

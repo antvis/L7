@@ -1,0 +1,50 @@
+site/content/index.ts
+  s_6a014a092053bc::t_464a2596a927a4 1
+site/utils/shell.mjs
+  s_6a014a092053bc::t_f77e4137c1ab91 1-2,5
+site/utils/example-page.ts
+  s_6a014a092053bc::t_f77e4137c1ab91 2
+site/utils/blog.mjs
+  s_6a014a092053bc::t_f77e4137c1ab91 93
+site/utils/home.mjs
+  s_6a014a092053bc::t_f77e4137c1ab91 1,16
+site/vite.mjs
+  s_6a014a092053bc::t_69d731a758f757 18
+  s_6a014a092053bc::t_35764dde46933d 11,27-35,98
+site/index.html
+  s_6a014a092053bc::t_35764dde46933d 12
+site/utils/home-pages.mjs
+  s_6a014a092053bc::t_35764dde46933d 1-35
+site/zh/index.html
+  s_6a014a092053bc::t_35764dde46933d 12
+site/content/copy.mjs
+  s_6a014a092053bc::t_464a2596a927a4 1-104
+site/utils/index.ts
+  s_6a014a092053bc::t_eba69711a17ec9 1
+site/index.ts
+  s_6a014a092053bc::t_35764dde46933d 1,11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "a132e2b6a956b6349e189d819a36959f790cfa2d",
+  "prompts": {},
+  "sessions": {
+    "s_6a014a092053bc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a071-922d-7440-bda3-7a158995d7b7",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_35764dde46933d": 2,
+    "t_464a2596a927a4": 2,
+    "t_69d731a758f757": 2,
+    "t_7127795f71fe69": 110,
+    "t_eba69711a17ec9": 2,
+    "t_f77e4137c1ab91": 2
+  }
+}

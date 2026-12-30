@@ -1,0 +1,186 @@
+site/public/example-data/mississippi-river-network.geojson
+  s_5446540fb15a37::t_b45384e2a102d3 1-9,11,14
+  s_5446540fb15a37::t_97aff3ece02d23 10,12-13
+test/visual/fixture/cases/layer-grid-full.ts
+  s_5446540fb15a37::t_1c4d4dcd5e4611 40-41
+site/demos/text-river-labels.js
+  s_5446540fb15a37::t_510cf00aaf8a5c 4,10,36
+  s_5446540fb15a37::t_b45384e2a102d3 3,6-9,11-14,17-27,29-32,34-35,37-41
+  s_5446540fb15a37::t_9c22c034be64fc 28,33
+site/demos/trips-scrubber.js
+  s_5446540fb15a37::t_b45384e2a102d3 1,7-12,16-17,21-22,30,32,57-58,61
+  s_5446540fb15a37::t_7519e32c4b254b 47-48,53,59-60,62
+src/layer/grid/grid-layer.ts
+  s_5446540fb15a37::t_1c4d4dcd5e4611 2,4
+site/demos/polygon-extrusion-toggle.js
+  s_5446540fb15a37::t_b45384e2a102d3 3-5,8-13,22,35,41,46-49,51-61
+  s_5446540fb15a37::t_fd593f6aa44fc2 50
+site/content/example-catalog.mjs
+  s_5446540fb15a37::t_e066fb13e563ca 652,654-658,660-661,743,746-752,755-756,829,832,835,837-838,945,947-948,953-954
+  s_5446540fb15a37::t_21d41a76644d02 684,712,720-721,727,736,745,762,803,844,958,961-965,967-968,1071,1113,1115-1118,1121-1122
+  s_5446540fb15a37::t_b4471fed8a6c93 686-687
+  s_5446540fb15a37::t_c5eab66c054a53 1064-1070
+  s_5446540fb15a37::t_04cb18624c9e97 590-591,593-599,602-603,744,959
+  s_5446540fb15a37::t_9ebf4cb54f815e 729-730,738-739
+  s_5446540fb15a37::t_baa9de3351df86 674-675,677-683
+  s_5446540fb15a37::t_df4ed752933a9f 831
+  s_5446540fb15a37::t_d744792b719836 833-834
+  s_5446540fb15a37::t_c17c2d797a97e6 949-950
+site/demos/terrain-relief-texture.js
+  s_5446540fb15a37::t_b45384e2a102d3 3,7,23-29,32-35,43-44,74-81,84-85
+  s_5446540fb15a37::t_7bf6528a2e0ab2 22,30-31,82-83
+test/unit/layer/hexagon/hexagon-layer.test.ts
+  s_5446540fb15a37::t_cd091e995dc949 1,35-42
+  s_5446540fb15a37::t_194d08353ad1fa 43-44
+site/demos/hexbin-earthquakes.js
+  s_5446540fb15a37::t_b45384e2a102d3 7-9,12-16,19-23,25,27-28,31-41,43,45-48,50-60
+  s_5446540fb15a37::t_fccc75fb9f2441 29-30
+  s_5446540fb15a37::t_03190fc79eda2f 5
+  s_5446540fb15a37::t_6329e8a8c23abc 10-11,49
+site/demos/s2-earthquakes.js
+  s_5446540fb15a37::t_ce6ef246998c54 25-26
+src/layer/hexagon/hexagon-layer.ts
+  s_5446540fb15a37::t_fccc75fb9f2441 2,5
+site/content/docs/en/layers-configuration.md
+  s_5446540fb15a37::t_e066fb13e563ca 209,330
+  s_5446540fb15a37::t_1c4d4dcd5e4611 437-438
+  s_5446540fb15a37::t_21d41a76644d02 831,881
+  s_5446540fb15a37::t_c483d23e22a3be 362
+  s_5446540fb15a37::t_b4471fed8a6c93 410,487-488
+test/visual/fixture/cases/layer-hexagon-full.ts
+  s_5446540fb15a37::t_03190fc79eda2f 41-42
+site/demos/mask-california.js
+  s_5446540fb15a37::t_0a8e1859241dcf 3,5-6,8-17,20-21,24-38,41-50,52-64,66
+  s_5446540fb15a37::t_593442aa771bae 51
+site/utils/example-pages.mjs
+  s_5446540fb15a37::t_baa9de3351df86 232-235,240,242-255,276
+site/content/docs/zh/layers-configuration.md
+  s_5446540fb15a37::t_b4471fed8a6c93 410
+  s_5446540fb15a37::t_1c4d4dcd5e4611 437-438
+  s_5446540fb15a37::t_c483d23e22a3be 362
+  s_5446540fb15a37::t_e066fb13e563ca 209,330
+  s_5446540fb15a37::t_21d41a76644d02 831,881
+  s_5446540fb15a37::t_cd091e995dc949 487-488
+site/content/examples.mjs
+  s_5446540fb15a37::t_21d41a76644d02 134-135,142-143,419,439
+  s_5446540fb15a37::t_baa9de3351df86 9
+site/demos/grid-ports.js
+  s_5446540fb15a37::t_a46da876c8d02e 6,9-15,17-18,30-31,51
+  s_5446540fb15a37::t_1c4d4dcd5e4611 48-49
+  s_5446540fb15a37::t_05de87ceef56f8 5,16,32-33
+src/layer/cell-layer.ts
+  s_5446540fb15a37::t_fccc75fb9f2441 5,7,56-62,78,84,97,102,104-116,119-122,157,169
+site/demos/grid-city-population.js
+  s_5446540fb15a37::t_1c4d4dcd5e4611 44-45
+  s_5446540fb15a37::t_a46da876c8d02e 1,4,7-13,15,25-26,46
+  s_5446540fb15a37::t_68f11bc8498e3c 3,14,27-28
+site/public/example-data/great-lakes-hydrography.geojson
+  s_5446540fb15a37::t_45b453fcca5a97 1-46
+site/demos/layer-visibility.js
+  s_5446540fb15a37::t_c5eab66c054a53 7-11,26-28,33
+  s_5446540fb15a37::t_4cc08c217bbcbf 21
+  s_5446540fb15a37::t_3dc036ac568491 4-6,14-15,17-18,20,22,34-36,39-40,44-45,58
+site/demos/layer-class-point.js
+  s_5446540fb15a37::t_21d41a76644d02 3-18,21-23,25-26,28-31,37-42,44-59,63
+  s_5446540fb15a37::t_0a79560a30bc4e 19,60-62
+  s_5446540fb15a37::t_62d80df6a4c95d 35-36
+site/demos/heatmap-grid-3d.js
+  s_5446540fb15a37::t_f41fa71d37b8a0 38,41-48,50-51,65,85
+  s_5446540fb15a37::t_b15b3fa5f5b1dc 37,49
+site/demos/wind-pacific.js
+  s_5446540fb15a37::t_91f3b736f4f4ca 47,50
+  s_5446540fb15a37::t_21d41a76644d02 4-6,9-10,12-13,15-18,22,26,33-42,44-46,48-49,51-54
+  s_5446540fb15a37::t_b4e176cca03d2f 43
+site/public/example-data/README.md
+  s_5446540fb15a37::t_b45384e2a102d3 14
+  s_5446540fb15a37::t_45b453fcca5a97 13
+site/demos/heatmap-quake-frequency.js
+  s_5446540fb15a37::t_baa9de3351df86 3,5-6,8-9,12-18,20,22,24-28,30-31,34-57,59-61,63,65-66,68-69
+  s_5446540fb15a37::t_fccc75fb9f2441 23,64
+  s_5446540fb15a37::t_727cdeb4e05c36 62
+  s_5446540fb15a37::t_95643fc9db9a05 29,32-33,67
+site/demos/arrow-reuse-table.js
+  s_5446540fb15a37::t_9331c5ef0e6769 27-28
+site/demos/csv-city-population.js
+  s_5446540fb15a37::t_fc966bd773aee2 34-35
+site/demos/geoarrow.js
+  s_5446540fb15a37::t_e19b818d476643 55-56
+site/demos/geojson-bounds.js
+  s_5446540fb15a37::t_4f6cc41f4ca4bf 40-41
+site/demos/geojson-feature-filter.js
+  s_5446540fb15a37::t_89f6bb220094fb 27-28
+site/demos/geojson-inline.js
+  s_5446540fb15a37::t_4a2823852aafa8 40-41
+site/demos/geojson-url.js
+  s_5446540fb15a37::t_cd0a03e69aac1d 19-20
+site/demos/layer-data-filter.js
+  s_5446540fb15a37::t_d14b5fa8724b13 24-25
+site/demos/layer-lifecycle.js
+  s_5446540fb15a37::t_d264c385a2e547 19-20
+site/demos/layer-spec-roundtrip.js
+  s_5446540fb15a37::t_4803be909126e2 19-20
+site/demos/layer-update-color.js
+  s_5446540fb15a37::t_bf8ff7ebfa0021 35-36
+site/demos/mvt-point-features.js
+  s_5446540fb15a37::t_4c7e898d0278cb 25
+site/demos/pick-airport-click.js
+  s_5446540fb15a37::t_6881db3b8e9b39 33-34
+site/demos/point-coastal-ports.js
+  s_5446540fb15a37::t_30497f7e527605 19-20
+site/demos/point-quake-magnitude.js
+  s_5446540fb15a37::t_13f66351a7940c 21-22
+site/demos/scene-world-population-bubbles.js
+  s_5446540fb15a37::t_236783d0260ad9 52-53
+site/demos/style-function-capitals.js
+  s_5446540fb15a37::t_b689c01c6f41ec 19-20
+site/demos/style-linear-depth.js
+  s_5446540fb15a37::t_da1b04496e8b6a 19-20
+site/demos/style-log-population.js
+  s_5446540fb15a37::t_9e6e2cca5f1ecb 19-20
+site/demos/style-sqrt-population.js
+  s_5446540fb15a37::t_014fc580a82519 19-20
+site/demos/style-threshold-magnitude.js
+  s_5446540fb15a37::t_0e0e2aa504447a 19-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "bc0f88567f519d1ee5f924cc3476948567ef2fba",
+  "prompts": {},
+  "sessions": {
+    "s_5446540fb15a37": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0da-248f-7660-b89a-3e2ec0137f8a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_03190fc79eda2f": 6,
+    "t_04cb18624c9e97": 5,
+    "t_0a79560a30bc4e": 11,
+    "t_0a8e1859241dcf": 5,
+    "t_1c4d4dcd5e4611": 7,
+    "t_21d41a76644d02": 2,
+    "t_45b453fcca5a97": 2,
+    "t_4cc08c217bbcbf": 2,
+    "t_510cf00aaf8a5c": 3,
+    "t_727cdeb4e05c36": 5,
+    "t_91f3b736f4f4ca": 2,
+    "t_9ebf4cb54f815e": 9,
+    "t_a46da876c8d02e": 9,
+    "t_b4471fed8a6c93": 6,
+    "t_b45384e2a102d3": 3,
+    "t_b5f314e082bc9d": 5,
+    "t_baa9de3351df86": 3,
+    "t_c483d23e22a3be": 5,
+    "t_c5eab66c054a53": 2,
+    "t_cd091e995dc949": 6,
+    "t_ce6ef246998c54": 8,
+    "t_e066fb13e563ca": 3,
+    "t_f41fa71d37b8a0": 9,
+    "t_fccc75fb9f2441": 6
+  }
+}

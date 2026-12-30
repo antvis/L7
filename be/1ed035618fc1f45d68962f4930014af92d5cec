@@ -1,0 +1,26 @@
+site/utils/header.mjs
+  s_5a2bd9a75f733d::t_2e0b6040eea668 51
+site/header.css
+  s_5a2bd9a75f733d::t_6aff646f512e51 37,44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "be1ed035618fc1f45d68962f4930014af92d5cec",
+  "prompts": {},
+  "sessions": {
+    "s_5a2bd9a75f733d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24e8d-88e7-7163-83b9-7f3047da1de2",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_2e0b6040eea668": 3,
+    "t_6aff646f512e51": 2,
+    "t_b6502e9de7f021": 1
+  }
+}

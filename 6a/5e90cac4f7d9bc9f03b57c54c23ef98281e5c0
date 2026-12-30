@@ -1,0 +1,34 @@
+test/unit/layer/arc/arc-layer.test.ts
+  s_69df91ea5a4fd1::t_0998c4a933dba4 5
+test/unit/source/geojson.test.ts
+  s_69df91ea5a4fd1::t_0998c4a933dba4 58-66
+test/unit/layer/utils/mesh-pick.test.ts
+  s_69df91ea5a4fd1::t_0998c4a933dba4 1-29
+test/unit/engine/globe-viewport.test.ts
+  s_69df91ea5a4fd1::t_0998c4a933dba4 1-17
+test/unit/layer/polygon/polygon-layer.test.ts
+  s_69df91ea5a4fd1::t_0998c4a933dba4 5,92-118
+  s_69df91ea5a4fd1::t_fe10ec663fd31d 119-120
+test/unit/layer/utils/geodesic.test.ts
+  s_69df91ea5a4fd1::t_0998c4a933dba4 58-102
+  s_69df91ea5a4fd1::t_03e1afe9c19a9b 2,103-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6a5e90cac4f7d9bc9f03b57c54c23ef98281e5c0",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0998c4a933dba4": 49
+  }
+}

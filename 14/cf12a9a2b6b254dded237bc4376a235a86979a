@@ -1,0 +1,16 @@
+src/draw/utils/measurement.ts
+  h_4477cf8be95af6 1-82
+test/unit/draw/measurement.test.ts
+  h_4477cf8be95af6 1-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "14cf12a9a2b6b254dded237bc4376a235a86979a",
+  "prompts": {},
+  "humans": {
+    "h_4477cf8be95af6": {
+      "author": "炎熊 <oujinhui.ojh@antgroup.com>"
+    }
+  }
+}

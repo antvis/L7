@@ -1,0 +1,33 @@
+examples/src/demos/layer/line.jsx
+  s_350f96b0a92c16::t_96682d1eaa64f9 3,27
+examples/src/demos/layer/arc.jsx
+  s_350f96b0a92c16::t_96682d1eaa64f9 3,44
+examples/src/demos/layer/polygon.jsx
+  s_350f96b0a92c16::t_96682d1eaa64f9 3,27
+examples/src/demos/layer/index.js
+  s_350f96b0a92c16::t_97ea8c85ec6098 11
+examples/src/demos/index.js
+  s_350f96b0a92c16::t_97ea8c85ec6098 12
+examples/src/demos/layer/wind.jsx
+  s_350f96b0a92c16::t_96682d1eaa64f9 3,24
+examples/src/demos/layer/point.jsx
+  s_350f96b0a92c16::t_97ea8c85ec6098 1-81
+examples/src/App.jsx
+  s_350f96b0a92c16::t_97ea8c85ec6098 12,31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "993fde2ccef8f566bd24dada6d584b83295c35f9",
+  "prompts": {},
+  "sessions": {
+    "s_350f96b0a92c16": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ee0-c282-72c3-9c1b-420e3b92f50b",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

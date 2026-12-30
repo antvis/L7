@@ -1,0 +1,24 @@
+site/demos/cluster-quake-count.js
+  s_5446540fb15a37::t_913706a2f0467b 5-8,20,34-40,50
+site/demos/cluster-airports.js
+  s_5446540fb15a37::t_913706a2f0467b 16-21,30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "b3b0906fc3769b93f59f8245d74f6f38c80a46b9",
+  "prompts": {},
+  "sessions": {
+    "s_5446540fb15a37": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0da-248f-7660-b89a-3e2ec0137f8a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_913706a2f0467b": 18
+  }
+}

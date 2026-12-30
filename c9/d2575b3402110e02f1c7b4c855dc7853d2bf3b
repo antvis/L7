@@ -1,0 +1,18 @@
+src/component/draw.ts
+  h_4477cf8be95af6 932-938
+src/component/utils/styles.ts
+  h_4477cf8be95af6 22
+test/unit/component/draw.test.ts
+  h_4477cf8be95af6 246-272
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "c9d2575b3402110e02f1c7b4c855dc7853d2bf3b",
+  "prompts": {},
+  "humans": {
+    "h_4477cf8be95af6": {
+      "author": "炎熊 <oujinhui.ojh@antgroup.com>"
+    }
+  }
+}

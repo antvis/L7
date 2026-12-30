@@ -1,0 +1,19 @@
+docs/L7-3.0-内容路线图.md
+  s_53bae524e017b8::t_37f8978709327e 26-27,30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "c7aba4256b0448c26ff39252508e73b24abc560f",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

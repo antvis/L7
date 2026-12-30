@@ -1,0 +1,24 @@
+site/vite.mjs
+  s_a43a7929e55ccc::t_634e771034a468 106,128,131-146
+site/utils/home-ssr.ts
+  s_a43a7929e55ccc::t_634e771034a468 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "99a8dbd116b2c329ef6c38b5273c29e1cc847f82",
+  "prompts": {},
+  "sessions": {
+    "s_a43a7929e55ccc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a094-fe42-7ea1-bd49-5ef2053b3d5a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_634e771034a468": 4
+  }
+}

@@ -1,0 +1,22 @@
+test/unit/map.test.ts
+  s_69df91ea5a4fd1::t_12eb5ee27dc704 338-370
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d11f314ec95cb1d129ce22b9d906091fa0272acd",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_12eb5ee27dc704": 43
+  }
+}

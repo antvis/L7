@@ -1,0 +1,105 @@
+src/layer/column/column-layer.ts
+  s_69df91ea5a4fd1::t_52dd1b8319c668 21,50-52,54,59,72,78
+site/public/example-data/README.md
+  s_69df91ea5a4fd1::t_05a635c885c5b6 7-11
+test/unit/layer/column/column-layer.test.ts
+  s_69df91ea5a4fd1::t_7b335b66b0bec8 50-53,56-59
+  s_69df91ea5a4fd1::t_662dc1c5fd0864 54-55
+test/unit/layer/line/line-layer.test.ts
+  s_69df91ea5a4fd1::t_7b335b66b0bec8 88-109
+site/demos/scene-night-lights-population.js
+  s_69df91ea5a4fd1::t_2dc3b112d3aaff 20
+  s_69df91ea5a4fd1::t_3062f1c1d5e1e4 33
+  s_69df91ea5a4fd1::t_05a635c885c5b6 3,10-12
+  s_69df91ea5a4fd1::t_52dd1b8319c668 6,23,25,28
+  s_69df91ea5a4fd1::t_9efa18db148d23 1-2,4-5,7-9,13-19,21-22,26-27,29-32,34-37,39,42
+  s_69df91ea5a4fd1::t_59a599afb445ba 24,40-41
+site/content/examples.mjs
+  s_69df91ea5a4fd1::t_05a635c885c5b6 171,181,184,187-188,190-191
+  s_69df91ea5a4fd1::t_2dc3b112d3aaff 165-170,172-173,176-179,182-183,186
+  s_69df91ea5a4fd1::t_e3f1cb25bc6d4f 162,164,174-175,180,185
+src/layer/utils/column.ts
+  s_69df91ea5a4fd1::t_52dd1b8319c668 20-44
+src/layer/line/line-layer.ts
+  s_69df91ea5a4fd1::t_52dd1b8319c668 54-57,135-137,148-151,169-172,183-184,212-213,229,297,302,327-330,353,369,385,409-414
+test/visual/pixels.test.ts
+  s_69df91ea5a4fd1::t_bb777766077a0b 974,977,991-992
+site/demos/scene-night-lights-flights.js
+  s_69df91ea5a4fd1::t_9efa18db148d23 1-3,6-7,9-10,12-15,17-22,27-41,43-47,52
+  s_69df91ea5a4fd1::t_05a635c885c5b6 4-5,16
+  s_69df91ea5a4fd1::t_2dc3b112d3aaff 8,42
+  s_69df91ea5a4fd1::t_52dd1b8319c668 23-26
+  s_69df91ea5a4fd1::t_47ed8604b715a3 11,48-51
+README.md
+  s_69df91ea5a4fd1::t_872056a619d533 135
+README.zh-CN.md
+  s_69df91ea5a4fd1::t_fa070f7d77f1e4 135
+site/content/docs/en/api-layer-types.md
+  s_69df91ea5a4fd1::t_7fea23b54646e0 55,83,439,441
+site/content/docs/en/basemaps.md
+  s_69df91ea5a4fd1::t_30e119f7db4401 55-56,63
+site/content/docs/en/layers-3d.md
+  s_69df91ea5a4fd1::t_e949f15ab888b9 7
+site/content/docs/zh/api-layer-types.md
+  s_69df91ea5a4fd1::t_077ece8800f09d 55,83,439-441
+site/content/docs/zh/basemaps.md
+  s_69df91ea5a4fd1::t_0c6b02b1865eba 55-56,63
+site/content/docs/zh/layers-3d.md
+  s_69df91ea5a4fd1::t_7eea9d72c6f32b 7
+site/utils/seo.mjs
+  s_69df91ea5a4fd1::t_4b62d602906841 11,15
+src/basemap/factory.ts
+  s_69df91ea5a4fd1::t_546f101a5fb1c0 75,146
+src/basemap/standalone-provider.ts
+  s_69df91ea5a4fd1::t_bf43d9714e539e 28-29,115
+src/component/control.ts
+  s_69df91ea5a4fd1::t_fd40d0615e8265 65-67
+src/engine/camera.ts
+  s_69df91ea5a4fd1::t_cddd8fe1a4d490 8-9
+src/engine/globe-viewport.ts
+  s_69df91ea5a4fd1::t_49923b66ae43f0 23,47-48,50
+src/layer/heatmap/heatmap-layer.ts
+  s_69df91ea5a4fd1::t_6e2b4912ae9925 161-162,165-166
+src/layer/heatmap/ramp.ts
+  s_69df91ea5a4fd1::t_ab04b0e70fa73a 31,35
+src/layer/terrain-tile/terrain-tile-layer.ts
+  s_69df91ea5a4fd1::t_40a55d6e2eb03a 105
+src/runtime/standalone-navigation.ts
+  s_69df91ea5a4fd1::t_c58db1fef9adf2 8,110-112,216-228
+src/utils/camera.ts
+  s_69df91ea5a4fd1::t_14b98848a7af9a 68-70,72-73,100-101,115-117
+test/unit/runtime/standalone-navigation.test.ts
+  s_69df91ea5a4fd1::t_79cb1d622ed95c 35,37,39-40,71-85
+test/visual/fixture/cases/layer-arc-full.ts
+  s_69df91ea5a4fd1::t_85a0c16da3d439 37
+test/visual/fixture/cases/layer-column-full.ts
+  s_69df91ea5a4fd1::t_cb9f3c33266d19 12
+test/visual/fixture/cases/layer-line-full.ts
+  s_69df91ea5a4fd1::t_f164ddaa07ba68 61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ff05636e08fb9851e72bf7afab6d5183faa2bf66",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_05a635c885c5b6": 64,
+    "t_2dc3b112d3aaff": 57,
+    "t_3062f1c1d5e1e4": 65,
+    "t_3757cafdc8e20e": 59,
+    "t_52dd1b8319c668": 58,
+    "t_7b335b66b0bec8": 58,
+    "t_9efa18db148d23": 57,
+    "t_bb777766077a0b": 63
+  }
+}

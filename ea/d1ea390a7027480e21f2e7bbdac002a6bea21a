@@ -1,0 +1,53 @@
+site/content/docs/en/data.md
+  s_9118220def9ad3::t_73689efc35f82b 22,24,30
+site/content/docs/zh/data.md
+  s_9118220def9ad3::t_73689efc35f82b 22,24,30
+src/loader/model.ts
+  s_9118220def9ad3::t_73689efc35f82b 3-4,7
+test/visual/umd-loaders.test.ts
+  s_9118220def9ad3::t_f8066f769cc22e 26-29
+  s_9118220def9ad3::t_b14d9d578b3e94 30-32,54,77-79,89-93
+src/layer/utils/model-scene.ts
+  s_9118220def9ad3::t_73689efc35f82b 2-3,30-32,52,107,126
+  s_9118220def9ad3::t_b0868d484bc2a8 33-35
+src/loader/registry.ts
+  s_9118220def9ad3::t_73689efc35f82b 1-4,11-15
+  s_9118220def9ad3::t_f8066f769cc22e 5
+package.json
+  s_9118220def9ad3::t_c0ffae3e371119 113,117
+site/content/docs/en/layers-configuration.md
+  s_9118220def9ad3::t_864665bfc3e30f 842
+site/content/docs/en/quickstart.md
+  s_9118220def9ad3::t_361b71aaf5e15f 66
+site/content/docs/zh/layers-configuration.md
+  s_9118220def9ad3::t_90042db1f90352 842
+site/content/docs/zh/quickstart.md
+  s_9118220def9ad3::t_c90e9789c12344 66
+skills/antv-l7/references/data.md
+  s_9118220def9ad3::t_809a2b5a3bd293 23,25,28
+test/visual/fixture/cases/layer-model-basic.ts
+  s_9118220def9ad3::t_46f7fd1346525d 2
+test/visual/fixture/cases/layer-model-full.ts
+  s_9118220def9ad3::t_505de9e5c26314 1
+test/visual/picking-audit.test.ts
+  s_9118220def9ad3::t_ba5304ef10139d 1,41-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "ead1ea390a7027480e21f2e7bbdac002a6bea21a",
+  "prompts": {},
+  "sessions": {
+    "s_9118220def9ad3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cad-3e7c-70b1-a3df-a10b1893000f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_73689efc35f82b": 19
+  }
+}

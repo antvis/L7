@@ -1,0 +1,71 @@
+README.md
+  s_9d536ecb025ee8::t_96d3dadaf782a3 123,135
+README.zh-CN.md
+  s_9d536ecb025ee8::t_1c9603aa46f193 123,135
+site/content/docs/en/api-layer-types.md
+  s_9d536ecb025ee8::t_ce219713a6853f 100-101,398-399,407-408
+site/content/docs/en/layers-3d.md
+  s_9d536ecb025ee8::t_6e2e511bef1a57 7,16-17
+site/content/docs/en/layers-style.md
+  s_9d536ecb025ee8::t_94ba9dc845e0bc 11-12
+site/content/docs/en/layers-vector.md
+  s_9d536ecb025ee8::t_85d95dda7323a9 12
+site/content/docs/zh/api-layer-types.md
+  s_9d536ecb025ee8::t_51b40762952b86 100-101,398-399,407-408
+site/content/docs/zh/layers-3d.md
+  s_9d536ecb025ee8::t_3394ceb7d95bf1 7,16-17
+site/content/docs/zh/layers-style.md
+  s_9d536ecb025ee8::t_5dd879e8b85600 11-12
+site/content/docs/zh/layers-vector.md
+  s_9d536ecb025ee8::t_130cf3c9008c73 12
+site/demos/column-building-heights.js
+  s_9d536ecb025ee8::t_b6922dc7e10f8f 36-37
+site/demos/column-earthquake-depth.js
+  s_9d536ecb025ee8::t_a01691f6c24a74 30-31
+site/demos/json-row-data.js
+  s_9d536ecb025ee8::t_71c36524045d0f 39-40
+site/demos/polygon-extruded-buildings.js
+  s_9d536ecb025ee8::t_6378d659670fb4 27
+site/demos/polygon-extrusion-toggle.js
+  s_9d536ecb025ee8::t_f3b162f548664d 25
+skills/antv-l7/references/layers.md
+  s_9d536ecb025ee8::t_bc1588593a8f48 48,57
+src/layer/column/column-layer.ts
+  s_9d536ecb025ee8::t_1b825937c3505f 48-51,78-79
+src/layer/factory.ts
+  s_9d536ecb025ee8::t_281b3db62ad432 267,273,384,387-388
+src/layer/polygon/polygon-layer.ts
+  s_9d536ecb025ee8::t_a1f5a7dca96efd 73-75,110,116
+test/unit/layer/column/column-layer.test.ts
+  s_9d536ecb025ee8::t_2dde13f38c6b57 16,20-21,25
+test/unit/layer/factory.test.ts
+  s_9d536ecb025ee8::t_23e8c8374dc9e9 150-151
+test/unit/layer/polygon/polygon-layer.test.ts
+  s_9d536ecb025ee8::t_abaad89405e783 111-113
+test/visual/fixture/cases/data-geoarrow-table.ts
+  s_9d536ecb025ee8::t_7cd85a05696d67 21-22
+test/visual/fixture/cases/layer-column-basic.ts
+  s_9d536ecb025ee8::t_f91dc77364aa92 31-32
+test/visual/fixture/cases/layer-column-full.ts
+  s_9d536ecb025ee8::t_5bbfd4115b0239 28-29
+test/visual/fixture/cases/layer-polygon-basic.ts
+  s_9d536ecb025ee8::t_f2a10a5d1d6631 44
+test/visual/fixture/cases/layer-polygon-full.ts
+  s_9d536ecb025ee8::t_65779673b5a4ff 36,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c1548c77216a59584062ad9152cb268c076f0642",
+  "prompts": {},
+  "sessions": {
+    "s_9d536ecb025ee8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a267f8-200f-7df3-9bc6-109928daa301",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

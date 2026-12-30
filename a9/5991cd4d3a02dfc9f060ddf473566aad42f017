@@ -1,0 +1,53 @@
+site/content/example-catalog.mjs
+  s_e06187e440d460::t_e660f9e7b8499e 15-24,1146,1148,1156,1158,1166,1168
+site/demos/draw-programmatic.js
+  s_e06187e440d460::t_14d9432c1413b2 13,26,46-50,56,58,75,85
+  s_e06187e440d460::t_1937d5938afdde 3,6-8,32,36-37
+  s_e06187e440d460::t_0191a7e1bd4443 54
+site/public/example-data/README.md
+  s_e06187e440d460::t_e660f9e7b8499e 38
+site/demos/draw-editing.js
+  s_e06187e440d460::t_14d9432c1413b2 20,30,36-37,43
+  s_e06187e440d460::t_1937d5938afdde 3,6,10,14,31-32
+  s_e06187e440d460::t_0191a7e1bd4443 7-9,38
+site/demos/draw-basic.js
+  s_e06187e440d460::t_1937d5938afdde 3,6,10,14,20-23
+  s_e06187e440d460::t_14d9432c1413b2 24-27,47,65
+  s_e06187e440d460::t_0191a7e1bd4443 7-9
+  s_e06187e440d460::t_a3d666c18a00d1 36-44,46,48,50
+site/public/example-data/draw-heart-arrow.geojson
+  s_e06187e440d460::t_e660f9e7b8499e 1-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "a95991cd4d3a02dfc9f060ddf473566aad42f017",
+  "prompts": {},
+  "sessions": {
+    "s_e06187e440d460": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29c4f-2887-72b2-a175-6a2cae6c13a0",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0191a7e1bd4443": 1,
+    "t_14d9432c1413b2": 4,
+    "t_1824c161e64771": 34,
+    "t_1937d5938afdde": 1,
+    "t_1d70b28f111ca3": 34,
+    "t_358bda5ff3132e": 29,
+    "t_7484a915923dc1": 34,
+    "t_767b57304c5514": 29,
+    "t_a13396c7253d34": 34,
+    "t_a3d666c18a00d1": 1,
+    "t_c20651c5584675": 34,
+    "t_e660f9e7b8499e": 1,
+    "t_e74dcbcd5be985": 34,
+    "t_f176cdae4c2ada": 34,
+    "t_fc7d9f646ef4f7": 34
+  }
+}

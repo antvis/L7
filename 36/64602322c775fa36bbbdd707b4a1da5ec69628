@@ -1,0 +1,21 @@
+examples/index.html
+  s_424b3b4e6e0f6d::t_e6671a48c99073 5
+examples/src/App.jsx
+  s_424b3b4e6e0f6d::t_e6671a48c99073 65,67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "3664602322c775fa36bbbdd707b4a1da5ec69628",
+  "prompts": {},
+  "sessions": {
+    "s_424b3b4e6e0f6d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23f7c-5d7e-7bc1-a584-36a2ca551712",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

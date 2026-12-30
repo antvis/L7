@@ -1,0 +1,28 @@
+site/demos/hangzhou-terrain-route.js
+  s_4cc7abc3536fda::t_883385f0b67e61 3,10-18,122,125,136,138,140,144,147-148,159,166,235
+site/demos/scene-world-population-bubbles.js
+  s_4cc7abc3536fda::t_883385f0b67e61 27-28
+site/demos/scene-germany-fuel-prices.js
+  s_4cc7abc3536fda::t_883385f0b67e61 13-23,25,28,38,82,100-101
+site/demos/globe-to-city.js
+  s_4cc7abc3536fda::t_883385f0b67e61 60-61,77-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "1c54e47d2c178493c5eb2367852db51ed4801a71",
+  "prompts": {},
+  "sessions": {
+    "s_4cc7abc3536fda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bba-2e05-7192-8b95-c461fa6029ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_883385f0b67e61": 36
+  }
+}

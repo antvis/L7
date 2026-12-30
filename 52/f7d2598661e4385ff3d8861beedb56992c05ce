@@ -1,0 +1,49 @@
+.github/workflows/build.yml
+  s_120bb6fbfbc456::t_c97821e76748c2 13-17,20-22,38-45
+.gitignore
+  s_120bb6fbfbc456::t_f140525c0b20e6 19
+test/visual/examples.test.ts
+  s_120bb6fbfbc456::t_18b2d0d3dce6cb 72-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "52f7d2598661e4385ff3d8861beedb56992c05ce",
+  "prompts": {},
+  "sessions": {
+    "s_120bb6fbfbc456": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25da9-dd5b-7b30-83c8-2f2317f26465",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_02161b7e897874": 13,
+    "t_0e89b6eb7bee8a": 13,
+    "t_1e675cabe3f99d": 13,
+    "t_21b63b25b63e90": 16,
+    "t_2d2733411ae8c2": 13,
+    "t_30cb40c918a0ae": 13,
+    "t_3d0f9bd4a08200": 13,
+    "t_4c1cc8905a3035": 19,
+    "t_4ed47b611056f5": 15,
+    "t_57908785a2c48e": 15,
+    "t_63158a07e21dc1": 17,
+    "t_70157867ecfbe8": 15,
+    "t_85b572b7612075": 19,
+    "t_8cb4232a5bf6bb": 18,
+    "t_981e4ce2d4c7c7": 19,
+    "t_9a9d99563bba43": 13,
+    "t_9d5daa7cc130b8": 18,
+    "t_d747f2d88af039": 15,
+    "t_d7aa5756cc5952": 18,
+    "t_e0534c2f39a21e": 15,
+    "t_e38e02bd01cda0": 18,
+    "t_ea200d666e33f3": 13,
+    "t_f64af7fd2aa1d9": 17,
+    "t_ffb2f37e3e9676": 13
+  }
+}

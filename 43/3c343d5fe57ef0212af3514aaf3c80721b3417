@@ -1,0 +1,26 @@
+test/unit/basemap/standalone-provider.test.ts
+  s_4cc7abc3536fda::t_c6b4218688cc4b 60,80-98
+  s_4cc7abc3536fda::t_8b7af6a23e9d80 99-100
+test/visual/pixels.test.ts
+  s_4cc7abc3536fda::t_224a20d71791d3 1077-1102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "433c343d5fe57ef0212af3514aaf3c80721b3417",
+  "prompts": {},
+  "sessions": {
+    "s_4cc7abc3536fda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bba-2e05-7192-8b95-c461fa6029ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_224a20d71791d3": 28,
+    "t_c6b4218688cc4b": 28
+  }
+}

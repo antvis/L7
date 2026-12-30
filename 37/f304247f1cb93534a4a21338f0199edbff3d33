@@ -1,0 +1,24 @@
+test/unit/component/marker.test.ts
+  s_44e7e70914cdb0::t_4d655d144d7341 1-3,6-187
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "37f304247f1cb93534a4a21338f0199edbff3d33",
+  "prompts": {},
+  "sessions": {
+    "s_44e7e70914cdb0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29795-9098-7270-95f0-d99f2d15c595",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": null
+    }
+  },
+  "trace_turns": {
+    "t_3e7abc5bb8d3eb": 26,
+    "t_4d655d144d7341": 27,
+    "t_f525aa5365aa6d": 25
+  }
+}

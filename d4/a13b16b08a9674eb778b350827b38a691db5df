@@ -1,0 +1,72 @@
+site/content/docs/en/data-china-city-coordinates.md
+  s_4876a2b39c6445::t_340d70cc430403 18-20,24-26,30-42,46-58,62-75,79-94,98-108,112-126,130-132,136-150,154-166,170-187,191-201,205-217,221-238,242-260,264-278,282-297,301-323,327-342,346-351,355-357,361-383,387-397,401-418,422-430,434-445,449-464,468-477,481-487,491-506,510-533,537-539,543-545
+  s_4876a2b39c6445::t_def2d12bdfb6a3 7,11-12
+  s_4876a2b39c6445::t_0e1a24e29eacab 3-6,8-10,13-17,21-23,27-29,43-45,59-61,76-78,95-97,109-111,127-129,133-135,151-153,167-169,188-190,202-204,218-220,239-241,261-263,279-281,298-300,324-326,343-345,352-354,358-360,384-386,398-400,419-421,431-433,446-448,465-467,478-480,488-490,507-509,534-536,540-541
+  s_4876a2b39c6445::t_9981ff34942953 1-2,542
+src/layer/utils/attributes.ts
+  s_4876a2b39c6445::t_e6d9a11a4ff7b8 205,214,221,225-227,230,235
+  s_4876a2b39c6445::t_c8a970044591eb 65,237
+site/content/docs/zh/data-china-city-coordinates.md
+  s_4876a2b39c6445::t_0e1a24e29eacab 3,10,13-17,21-23,27-29,43-45,59-61,76-78,95-97,109-111,127-129,133-135,151-153,167-169,188-190,202-204,218-220,239-241,261-263,279-281,298-300,324-326,343-345,352-354,358-360,384-386,398-400,419-421,431-433,446-448,465-467,478-480,488-490,507,509,534-536,540-541
+  s_4876a2b39c6445::t_def2d12bdfb6a3 7,11-12
+  s_4876a2b39c6445::t_340d70cc430403 18-20,24-26,30-42,46-58,62-75,79-94,98-108,112-126,130-132,136-150,154-166,170-187,191-201,205-217,221-238,242-260,264-278,282-297,301-323,327-342,346-351,355-357,361-383,387-397,401-418,422-430,434-445,449-464,468-477,481-487,491-506,510-533,537-539,543-545
+  s_4876a2b39c6445::t_8b6a4b9dda70ca 1-2,4-6,8-9,508,542
+test/unit/layer/utils/attributes.test.ts
+  s_66081e42c04c10::t_62a5f45c9e004a 57-68,105
+site/content/chapters.json
+  s_66081e42c04c10::t_d1a157bd2edfcb 3
+site/content/docs/en/data-china-administrative-geojson.md
+  s_4876a2b39c6445::t_75254f00fbbb30 1-53
+site/content/docs/en/data.md
+  s_4876a2b39c6445::t_1280dd9988bffb 30-31
+site/content/docs/en/layers-style.md
+  s_4876a2b39c6445::t_e7b42e1e23e813 58
+site/content/docs/zh/data-china-administrative-geojson.md
+  s_4876a2b39c6445::t_9afa1099d818c2 1-53
+site/content/docs/zh/data.md
+  s_4876a2b39c6445::t_0b913912031d39 30-31
+site/content/docs/zh/layers-style.md
+  s_4876a2b39c6445::t_b60d836642469c 58
+skills/antv-l7/references/styling-and-interaction.md
+  s_86f888d19f438f::t_00c28096edb158 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d4a13b16b08a9674eb778b350827b38a691db5df",
+  "prompts": {},
+  "sessions": {
+    "s_4876a2b39c6445": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26812-10f6-7da2-bc95-67c169e21172",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_66081e42c04c10": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2680f-b4ab-79d1-82e2-200eb62f7428",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_86f888d19f438f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26825-a80c-7c10-8dc9-847653f98f56",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0e1a24e29eacab": 8,
+    "t_21dbadfd36b9ee": 8,
+    "t_340d70cc430403": 13,
+    "t_62a5f45c9e004a": 9,
+    "t_def2d12bdfb6a3": 12,
+    "t_e6d9a11a4ff7b8": 7
+  }
+}

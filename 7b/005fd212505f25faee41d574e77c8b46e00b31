@@ -1,0 +1,33 @@
+site/public/example-data/typhoon-yagi.geojson
+  s_35fa08182402fc::t_b4ba6b3b4d3860 1-35
+site/public/example-data/typhoon-yagi-playback.json
+  s_35fa08182402fc::t_45db7e7fb3c534 1-342
+site/content/examples.mjs
+  s_35fa08182402fc::t_d7022d46b0900f 95-110
+site/demos/scene-germany-fuel-prices.js
+  s_35fa08182402fc::t_5a4523ea84ee8c 12,14,23-24,27-30,32-33,36,44-45,60,74-77,79
+site/demos/scene-typhoon-yagi-replay.js
+  s_35fa08182402fc::t_95b0f34358a9ee 1-71
+site/public/example-data/README.md
+  s_35fa08182402fc::t_bc8609c8d47f44 16-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7b005fd212505f25faee41d574e77c8b46e00b31",
+  "prompts": {},
+  "sessions": {
+    "s_35fa08182402fc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25a4d-3931-7013-9ea0-c7785c954653",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_45db7e7fb3c534": 20,
+    "t_b4ba6b3b4d3860": 12
+  }
+}

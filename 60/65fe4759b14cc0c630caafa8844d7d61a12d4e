@@ -1,0 +1,38 @@
+src/index.ts
+  s_53bae524e017b8::t_8fc057af133ae5 5-11
+src/source/index.ts
+  s_53bae524e017b8::t_bb9faf0dd5b1a7 2
+docs/L7-API.md
+  s_53bae524e017b8::t_51df6d8eb25b47 167
+  s_53bae524e017b8::t_4aacae07952aae 194,197,199-205,208
+  s_53bae524e017b8::t_b0be6f617de6f8 78,83,86
+  s_53bae524e017b8::t_a1ea507d6f6c86 121
+  s_53bae524e017b8::t_3ae5d53f277748 178
+  s_53bae524e017b8::t_019c6d937059d6 106,108
+  s_53bae524e017b8::t_c3abed282d7802 209
+src/basemap/maplibre.ts
+  s_53bae524e017b8::t_2913426ba9eb12 27
+  s_53bae524e017b8::t_41bddf5e23ffd2 5-7,9
+src/layer/index.ts
+  s_53bae524e017b8::t_52f502a37a0cda 1-2,4
+src/basemap/index.ts
+  s_53bae524e017b8::t_41e070b4ab70a7 3
+src/basemap/factory.ts
+  s_53bae524e017b8::t_e3f0991ef081c7 3,20,30,40-41,57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "6065fe4759b14cc0c630caafa8844d7d61a12d4e",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+site/content/example-catalog.mjs
+  s_5446540fb15a37::t_e779423f8feadc 475
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "92eb6630b4fcd441852e0f1a690595db919aac32",
+  "prompts": {},
+  "sessions": {
+    "s_5446540fb15a37": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0da-248f-7660-b89a-3e2ec0137f8a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_e779423f8feadc": 34
+  }
+}

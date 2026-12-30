@@ -1,0 +1,30 @@
+README.md
+  h_63dffd5e80151f 164
+README.zh-CN.md
+  h_63dffd5e80151f 164
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d444ca8378d6c65bb5e6c36b59bc3568be2e9b15",
+  "prompts": {},
+  "humans": {
+    "h_63dffd5e80151f": {
+      "author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0380b631ccaba4": 1,
+    "t_2c20c68fba7a8e": 1,
+    "t_35241cef330502": 1,
+    "t_39e698cc34739e": 1,
+    "t_578d7975bd8095": 4,
+    "t_680035de5bff02": 2,
+    "t_718a6bc602ea2d": 1,
+    "t_7efa3643239562": 1,
+    "t_8472002842a98e": 1,
+    "t_a46a66ea15ad38": 1,
+    "t_a614da14a65530": 1,
+    "t_af6872a518321a": 2
+  }
+}

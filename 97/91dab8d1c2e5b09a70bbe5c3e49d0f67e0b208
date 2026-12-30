@@ -1,0 +1,793 @@
+site/public/atlas-data/periods/s_wudai_d.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+src/analysis/README.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-56
+site/maps/jiangshan/snapshots.json
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-19
+site/layout.css
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3
+skills/antv-l7/references/advanced.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 15-18
+site/demos/scene-night-lights-flights.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 4,6,21
+site/demos/style-function-capitals.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+test/unit/analysis/ops/spatial-join.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-28
+site/demos/style-log-population.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+site/utils/blog.mjs
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 11-14,17-19,29-30,64,68,113-114
+src/basemap/factory.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 87-96,102-103,121,178
+test/unit/map.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 4,133-143,610-627,713-741
+  s_1ec113c1b2b4f7::t_0620129cb7f3b4 742
+test/unit/runtime/standalone-navigation.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 49-52
+site/demos/pick-airport-click.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,29
+site/public/atlas-data/periods/s_ming_b0.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+src/webmcp/tools/set-layer-style.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-17
+test/unit/utils/gcj02.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-8
+src/layer/utils/raster.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,8-9,39-40,46-58
+site/content/docs/en/basemaps-configuration.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 52,99,106,136-154,290,294-299,303,320,328,332-334,337,354,391,395-398,400,418
+site/demos/point-cloud-ply.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,10-11,13,15-17,19,26
+src/analysis/ops/summarize-within.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-27
+src/analysis/types.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-62
+site/demos/trips-taxi-replay.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-2,9-36,40-72,74-78,81-82,85-88,90-100
+site/demos/heatmap-grid-3d.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-2,7,9-15,19-29
+test/unit/analysis/ops/length.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-22
+src/webmcp/tools/set-basemap-preset.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-13
+test/unit/analysis/ops/clip.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-42
+site/demos/geojson-bounds.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,18
+src/analysis/ops/contour.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-61
+site/demos/scale-vertical.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21-22
+src/layer/mvt/mvt-layer.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 36-37,203-209
+site/public/atlas-data/periods/s_beisong_b1.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+test/unit/analysis/ops/within.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-39
+site/demos/style-ordinal-continent.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,22
+site/styles.css
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 171,230-239,274
+src/layer/terrain-tile/terrain-tile-layer.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 17,50,112,120-122,144,174-175,199,220-225
+skills/antv-l7/references/basemaps.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 20-21,23
+src/layer/trips/trips-layer.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 26,56,63-92,97-111,116-119,127-128
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 277-336
+src/analysis/utils/grid.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-52
+site/demos/line-river-rank.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21-23
+site/demos/point-major-airports.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9,16-24
+site/demos/scale-switch-unit.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+site/maps/jiangshan/index.html
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-109
+src/layer/utils/cog.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 33-34,36,49,52,54-56,59-60,63,68,70,99,101
+test/unit/layer/cog/cog-layer.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2-4,8,78-170
+  s_1ec113c1b2b4f7::t_b30601321bde3d 171
+test/unit/analysis/ops/intersects.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-13
+src/webmcp/index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-2
+site/demos/column-building-heights.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,6,19-20,22,24-26,28
+test/unit/analysis/ops/contains.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-25
+site/public/atlas-data/territories.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+site/public/atlas-data/periods/s_tang_a5.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+site/maps/sushi/data/works.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-566
+src/analysis/utils/spatial.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-50
+site/demos/tianditu-vector.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 21
+site/maps/sushi/index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-344
+src/analysis/utils/overlay.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-20
+site/demos/scene-nyc-taxi-buildings.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-167
+test/unit/analysis/ops/density.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-77
+src/analysis/ops/summarize-nearby.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-30
+src/analysis/ops/buffer.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-26
+site/public/atlas-data/periods/s_sanguo.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+site/demos/camera-bookmarks.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+site/demos/globe-to-city.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 25,32,34
+site/demos/scene-china-migration-glow.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3
+site/maps/sushi/README.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-16
+src/webmcp/tools/show-popup.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-13
+site/package.json
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 24-25
+site/utils/example-frame.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2
+site/demos/model-binary-gltf.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,10-11,13,15-17,19,26
+site/public/atlas-data/periods/s_qing_e.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+src/webmcp/tools/set-view.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-38
+src/analysis/analyze.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-99
+site/demos/layer-visibility.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,23-24,32
+site/content/blog-ancient-china-atlas.en.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-66
+src/map.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 7,112,333-352,354-357,410,457,478-480,655,716,723
+site/demos/json-row-data.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12,14-16,18,22
+test/visual/fixture/cases/basemap-globe-moon.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-24
+site/demos/mvt-point-features.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 7-8,10,16-17,23-25
+site/demos/scene-night-lights-population.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,12
+site/demos/pick-manual.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3-11,13-50,61-62,66,71-83
+site/demos/scene-world-river-glow.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,4-5,14-22
+site/content/docs/zh/overview.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 9,12-16
+  s_1ec113c1b2b4f7::t_371db9f462b35e 17
+site/content/docs/zh/map.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 43,271-274,348-369,483,485,489
+src/analysis/ops/intersection.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-34
+site/content/docs/en/advanced-webmcp.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-82
+site/content/docs/en/data.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 13,86
+site/content/docs/en/analysis-operators.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-406
+test/unit/analysis/ops/difference.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-22
+site/content/docs/zh/data.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 13,86
+package.json
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,51-70,117-126,137-147,151
+site/demos/icon-text-airports.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,13,16,18-27,47
+site/demos/layer-update-color.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,20
+site/demos/density.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-5,10-11,13-15,30
+test/unit/analysis/ops/summarize-within.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-27
+test/unit/layer/cluster/cluster-layer.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 88-115
+site/demos/scene-neon-globe.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,5,7,9
+site/demos/scene-administrative-divisions.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 4
+site/demos/model-animated-ant.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 22
+src/analysis/ops/union.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-23
+test/unit/analysis/ops/union.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-19
+site/demos/layer-order-zoom.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,5,9-26,33
+test/unit/component/popup.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 17,78
+src/webmcp/tools/set-layer-filter.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-14
+src/webmcp/utils/index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-134
+test/unit/analysis/ops/filter-within.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-34
+site/demos/popup-landmark.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,23
+test/unit/layer/utils/mvt.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 27-36,44-68
+test/unit/analysis/index.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-41
+site/maps/sushi/utils/index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-173
+README.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 27-28,53-55,172-173,176-177
+site/content/blog-ancient-china-atlas.zh.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-66
+test/unit/analysis/ops/area.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-21
+site/demos/arrow-reuse-table.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,18
+test/unit/layer/utils/raster.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,14-35
+site/public/atlas-data/periods/s_donghan.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+site/public/atlas-data/periods/s_nanbei_b.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+site/utils/home.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,16,75-78
+  s_1ec113c1b2b4f7::t_dd13e46f50cd90 79
+site/vite.mjs
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 29-30,120-124
+src/layer/utils/trips-picking.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1,4-13,21-24,26-28,30-58,62,69-70,74
+test/unit/analysis/fixtures.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-55
+site/demos/point-coastal-ports.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+README.zh-CN.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 27-28,53-55,172-173,176
+src/layer/cluster/cluster-layer.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 113-114
+site/demos/raster-temperature.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-51
+test/unit/webmcp.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-438
+.gitignore
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 59
+site/demos/control-update-position.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21-22
+site/demos/control-zoom.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+site/demos/scene-us-states.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,15,25-33,47-50
+test/unit/layer/utils/cog.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1,25,30,42-43,51-101
+src/engine/globe-surface.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,5,41-62,64-65,71-72,98-126,129
+test/unit/layer/trips/trips-layer.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 83-140
+test/unit/analysis/utils/data.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-142
+site/demos/popup-switch-places.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+site/demos/grid-ports.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,23
+site/content/docs/zh/basemaps-configuration.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 52,99,106,136-154,290,294-299,303,320,328,332-334,337,354,391,395-398,400,418
+site/demos/model-shanghai-lujiazui.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,14-15,17,19-21,23,30
+test/unit/index.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 20
+test/unit/basemap/factory.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 122-138
+test/unit/analysis/ops/interpolate.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-27
+site/demos/camera-responsive.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+src/analysis/ops/distance.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-24
+site/content/examples.mjs
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 18,91,107,123,132,145,150,156-164,167-168,171-172,174-175,180,197,211,225-243,247,250,253,282-301,304-305,312,327,338,348,358,369-370,382-383,395-396,424,450,473
+site/demos/mvt-hydrography-style.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3-4,13,23-25
+src/analysis/ops/spatial-join.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-31
+site/content/docs/zh/analysis-operators.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-406
+site/demos/bitmap-opacity.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+site/demos/arc-pacific.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 30
+site/content/docs/zh/layers-configuration.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 370,583,609,677,679
+src/analysis/ops/length.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-29
+src/layer/utils/mvt.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 23,32-34
+src/layer/utils/quad.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 103-132,155,158,179,184,200-202,206
+src/layer/cog/cog-layer.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,11-12,28,32-33,57,73,88,99,107,110,112-117,122-136
+site/demos/csv-city-population.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,18
+src/analysis/ops/cluster.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-40
+site/demos/mask-exclude-lakes.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21,30
+site/public/atlas-data/periods/s_roc.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+site/public/atlas-data/periods/s_dongjin_c.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+site/content/docs/en/map.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 43,271-274,348-369,483,485,489
+test/unit/basemap/gaode.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 6,126-144
+  s_1ec113c1b2b4f7::t_9bb2a1fbc1cd65 145-146
+site/maps/jiangshan/style.css
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-137
+site/utils/export-atlas.mjs
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-106
+site/utils/architecture.mjs
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-113
+test/visual/pixels.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 43-91,1171-1184,1188,1190-1195,1534-1536,1551,1924
+site/demos/scene-zhejiang-province.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 4
+site/demos/style-threshold-magnitude.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+src/engine/globe-viewport.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 18,48,59-67
+  s_1ec113c1b2b4f7::t_2bc0dc55fa1a4e 68-69
+test/unit/analysis/ops/bin.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-61
+site/maps/sushi/traveler.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-98
+.github/workflows/publish.yml
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 36-40
+site/demos/scale-metric.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,23
+site/demos/style-linear-depth.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+site/demos/camera-fit-bounds.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+site/public/example-data/README.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,36-38
+site/demos/wind-atlantic.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,23
+site/demos/text-airport-codes.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,4,16-17,19-23
+site/public/atlas-data/periods/s_yuan.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+test/unit/layer/heatmap/heatmap-layer.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 34-45
+src/analysis/ops/interpolate.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-60
+site/public/features/analysis.svg
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-30
+site/demos/mask-california.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,23,33
+site/demos/cluster-airports.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,23
+site/maps/sushi/data/life-stages.json
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-270
+site/demos/xyz.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 19
+site/demos/scene-xihu-district.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 4
+site/demos/cog-overlay.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,8-9,11-15,22
+site/demos/layer-data-filter.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,20
+site/demos/line-beijing-subway-dash.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 19
+src/layer/utils/terrain-tile.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 114-128,140-144,146-147
+src/webmcp/tools/describe-data.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-10
+site/maps/sushi/data/life-years.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-73
+site/demos/maplibre-basic.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 22
+test/unit/analysis/ops/cluster.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-26
+site/demos/mvt-city-picking.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3-4,8-9,15,25-27,30-32
+site/demos/tianditu-terrain.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 21
+site/public/atlas-data/periods/s_nansong_a.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+src/webmcp/tools/query-data.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-18
+site/demos/cluster-quake-count.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,23
+site/demos/basemap-none.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 11
+site/demos/component-lifecycle.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21-22
+site/demos/dem-geotiff.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,8-9,11,13-15,17,24,26
+src/analysis/ops/dissolve.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-39
+src/layer/utils/index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 83
+src/analysis/ops/within.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-21
+src/layer/utils/shader.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-2,6-8,21-23,30-33,36,48-62,91,109,140-154,162,164-165
+  s_1ec113c1b2b4f7::t_a61a62c9a339c3 118-121
+  s_1ec113c1b2b4f7::t_b65202a3de4e06 79
+  s_ee38c51237b3f3::t_5a0fc71b75e625 63
+vite.umd.mjs
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 6
+site/public/atlas-data/periods/s_xihan_b.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+site/content/docs/en/skill.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,13,22-28
+  s_1ec113c1b2b4f7::t_dfabb3fb15f521 29
+site/demos/shipxy-image.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 16,32
+src/source/geojson.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 110-117
+test/unit/analysis/ops/dissolve.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-28
+site/demos/bitmap-georeference.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,23
+site/demos/text-population-labels.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-5,9,15-16,18-20
+site/demos/popup-dom-content.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+test/visual/terrain-roadbook.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 12,20
+site/demos/geojson-multipolygon.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,18
+site/maps/sushi/style.css
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-308
+site/demos/scene-germany-fuel-prices.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,5,7,39-44
+site/demos/layer-spec-roundtrip.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,36
+site/demos/scene-china-aqi-glow.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 16-19,27-31
+site/demos/scene-hangzhou-districts.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 4
+site/demos/scene-typhoon-yagi-replay.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 4
+src/analysis/ops/index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-22
+site/demos/raster-night-lights.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-32
+site/demos/heatmap-quake-frequency.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,23
+site/demos/layer-spec-restore.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,18,20
+site/demos/popup-globe-visibility.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 11,19
+src/layer/utils/terrain-model.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 133,145-147
+site/demos/control-vertical-groups.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+site/demos/scene-moon.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-26
+site/demos/maplibre-terrain-style.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 22
+site/demos/polygon-extruded-buildings.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12,14-16,18,25
+site/content/docs/zh/skill.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,22-28
+  s_1ec113c1b2b4f7::t_b6e40140ea4f82 29
+site/public/atlas-data/periods/s_sui.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+site/demos/icon-airport-atlas.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21,23
+site/demos/polygon-lakes.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,4,17-25
+src/webmcp/tools/run-spatial-analysis.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-22
+site/content/docs/en/layers-configuration.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 370,583,609,677,679
+test/unit/analysis/ops/contour.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-39
+src/analysis/ops/contains.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-21
+site/README.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 21
+site/demos/geojson-feature-filter.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,18
+site/demos/wind-pacific.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,23
+skills/antv-l7/SKILL.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 4-6,13-14,29,32
+site/demos/camera-globe-cities.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 20,24,51,57-58,61-67
+src/layer/factory.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 374
+src/layer/heatmap/ramp.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 17-20
+src/runtime/standalone-navigation.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 102
+test/unit/layer/terrain-tile/terrain-tile-layer.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,8-9,16-20,108-152,206-328
+  s_1ec113c1b2b4f7::t_5b6c1d70be3bd8 329
+site/content/index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 21-22,53-55,73-74,103-105,123-124
+site/demos/model-airport-aircraft.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,10-11,13,15-17,19,26
+site/public/atlas-data/physical.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+site/content/docs/en/overview.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 9,12-16
+  s_1ec113c1b2b4f7::t_a7965dba39591f 17
+site/demos/point-cloud-lod.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,8-9,11,13-15,17,24
+site/public/atlas-data/NOTICE.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-9
+site/content/docs/en/analysis.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-77
+src/analysis/ops/filter-within.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-22
+site/demos/hangzhou-terrain-route.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 4,35,37-38
+site/public/atlas-data/periods/s_zhanguo_a.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+site/demos/mask-spotlight.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21,31
+site/demos/raster-ndvi.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 24
+site/demos/geojson-multiline.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,18-19
+site/demos/polygon-extrusion-toggle.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10,12-14,16,23
+src/utils/gcj02.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-19
+site/demos/camera-zoom.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+site/demos/trips-scrubber.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,20
+src/analysis/ops/bin.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-39
+test/unit/component/scale.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 17
+site/utils/documentation.mjs
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 7,70-73
+  s_1ec113c1b2b4f7::t_12aa34f319cded 74
+src/utils/index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2
+test/unit/source/geojson.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1,14-31
+tsup.config.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 6-7,14
+src/analysis/ops/difference.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-27
+site/content/docs/zh/advanced-webmcp.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-82
+site/public/atlas-data/LICENSE.txt
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-674
+src/analysis/index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-26
+skills/antv-l7/references/analysis.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-29
+site/content/blog-l7-3-0-preview.en.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 73
+site/demos/hexbin-airports.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-5,10-11,13-15,22
+test/unit/analysis/ops/intersection.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-15
+site/content/chapters.json
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 6,9
+site/demos/scene-nyc-taxi-glow.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,4-10,38-62,67,70-72,75-95,97-127
+site/demos/layer-lifecycle.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+site/maps/jiangshan/index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-355
+src/analysis/utils/index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-6
+src/utils/dom.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 21
+site/maps/sushi/index.html
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-182
+site/demos/raster-tile-overzoom.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+test/unit/component/base.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 15
+test/unit/analysis/ops/nearest.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-232
+site/demos/camera-orientation.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10,12-14,16,23
+site/demos/heatmap-hexagon.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-19,25
+src/basemap/index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3
+test/visual/umd-loaders.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 12
+test/visual/utils/browser-tests.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 7,31,44
+src/analysis/utils/stats.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-48
+site/demos/line-rivers.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,4-5,7-25,31-39
+src/analysis/utils/predicates.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-28
+site/demos/layer-class-trips.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,18
+site/demos/point-quake-magnitude.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,23
+site/demos/raster-population.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-54
+src/webmcp/tools/get-view.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-7
+src/analysis/ops/clip.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-76
+src/webmcp/register.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-94
+site/public/atlas-data/periods/s_xijin_a.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+src/analysis/ops/area.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-24
+site/demos/camera-dateline.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 18
+site/demos/temperature-grid.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,4-6,9-27,30,32-39,43-56
+site/demos/cog-file.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,10-11,13-17,24
+src/analysis/ops/intersects.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-21
+test/unit/analysis/ops/summarize-nearby.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-302
+site/demos/terrain-elevation-scale.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,4,10-11,13,15-17,19
+test/unit/layer/utils/trips-picking.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 42-68
+src/analysis/utils/sphere-index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-356
+site/demos/popup-close-reopen.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+test/unit/fixtures/utils/mvt-tile.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3-7,17,21-31,42
+site/content/blog-china-compliant-maps.en.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-143
+site/maps/sushi/map-view.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-189
+site/content/docs/zh/analysis.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-77
+site/maps/jiangshan/utils/index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-43
+site/public/atlas-data/periods/s_qin.geojson
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1
+src/webmcp/tools/list-layers.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-12
+src/webmcp/types.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-51
+test/unit/analysis/ops/distance.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-12
+site/demos/heatmap-basic.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 5,11
+site/demos/layer-class-point.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,18
+site/demos/raster-tile-wmts.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-34
+site/demos/polygon-us-density.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,24
+site/demos/mvt-source-layers.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 12,18-19,25-27
+src/webmcp/tools/index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-11
+site/demos/scale-dual-units.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+site/demos/map-export-png.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,4-23,25,27
+site/demos/hexbin-earthquakes.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,23
+site/demos/scene-west-lake-watercolor.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 37-38,50,58,70
+site/demos/population-bars-3d.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3-21,25-35,41-42,44,49
+src/analysis/ops/density.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-33
+site/demos/grid-city-population.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-5,10-11,13-15,22
+site/demos/terrain-relief-texture.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 13,15
+site/content/example-catalog.mjs
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3-14,352,355-356,362,365-366,372,381,395,398-399,404-419,422,424-428,431-432,436,438,441,443-447,450-461,466,473-477,487,496,702,705-706,716,730,794,803,812,821,830,839,848,857,881-890,894,904,907-908,924-925,1032-1033,1064,1117
+site/content/blog-china-compliant-maps.zh.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-143
+site/demos/text-capital-labels.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,4,10-11,13-17
+site/utils/example-pages.mjs
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 71,73,75-77
+src/index.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 6,28
+site/demos/column-earthquake-depth.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,4,10-11,13,15-17,19
+site/demos/dem-grid.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10,12-14,16,20
+site/docs.css
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 359-366,434-444
+test/unit/layer/utils/terrain-tile.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 27,30-32,34-35
+site/demos/indoor-hysan-place.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3-4,6,8,19-22,75,78-79,84-86,105-110,163-168
+src/webmcp/tools/set-layer-visibility.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-15
+site/demos/control-custom-position.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,9-10,12-16,23
+site/demos/arrow-urban-labels.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,18
+site/demos/camera-planar-distance.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 19
+site/demos/style-field-fallback.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,4,13-14,16-20
+site/tsconfig.json
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 7-10,15
+site/demos/model-rotation.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,10-11,13,15-17,19,26
+test/unit/component/control.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 27,136
+site/demos/floor-plan.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3
+site/demos/scene-world-population-bubbles.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 3,9-11,15-21
+  s_1ec113c1b2b4f7::t_0d406d2b2686ea 22
+src/analysis/ops/nearest.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-29
+src/analysis/utils/data.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-119
+test/unit/analysis/ops/buffer.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-29
+test/unit/engine/globe-surface.test.ts
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 5-17,52-105
+site/maps/sushi/data/README.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 1-35
+site/demos/geojson-url.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+site/demos/icon-airport-symbols.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,6,12-13,15-19,30
+site/demos/style-sqrt-population.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+site/content/blog-l7-3-0-preview.zh.md
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 73
+site/demos/heatmap-quake-weight.js
+  s_1ec113c1b2b4f7::t_f90cccf5b93e41 2,7-8,10-14,21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "9791dab8d1c2e5b09a70bbe5c3e49d0f67e0b208",
+  "prompts": {},
+  "sessions": {
+    "s_1ec113c1b2b4f7": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "be34ef7e-1ad3-4f03-b942-cf4df0343ad7",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_ee38c51237b3f3": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "1ac7a40a-3bb0-41be-afae-fe0f653ea86b",
+        "model": "codefuse_official_channel/Kimi-K3.1-Pro:glink_domestic"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_1e53358e708d79": 1,
+    "t_36141745d63c64": 1,
+    "t_41e12d54e5427b": 1,
+    "t_5bd923f4f32ba4": 1,
+    "t_5db9a677ec2155": 1,
+    "t_68df78f2095d51": 1,
+    "t_6a526641d6c594": 1,
+    "t_a61a62c9a339c3": 1,
+    "t_ad4192bf95813c": 1,
+    "t_b65202a3de4e06": 1,
+    "t_d50d518e252861": 1,
+    "t_e4ec74d3d43e0f": 1,
+    "t_f90cccf5b93e41": 1
+  }
+}

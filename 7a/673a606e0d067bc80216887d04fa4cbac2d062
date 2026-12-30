@@ -1,0 +1,32 @@
+package.json
+  s_9118220def9ad3::t_2c47c351dbb8a8 133
+test/unit/index.test.ts
+  s_9118220def9ad3::t_61ccc86afd0556 24
+src/index.ts
+  s_9118220def9ad3::t_2c47c351dbb8a8 2-7
+vite.umd.mjs
+  s_9118220def9ad3::t_dc0f541dbbdfd3 6
+  s_9118220def9ad3::t_2c47c351dbb8a8 7-11,19-20
+  s_9118220def9ad3::t_98f7762744082f 4-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "7a673a606e0d067bc80216887d04fa4cbac2d062",
+  "prompts": {},
+  "sessions": {
+    "s_9118220def9ad3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cad-3e7c-70b1-a3df-a10b1893000f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_2c47c351dbb8a8": 78,
+    "t_61ccc86afd0556": 80,
+    "t_dc0f541dbbdfd3": 78
+  }
+}

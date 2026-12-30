@@ -1,0 +1,176 @@
+site/content/docs/zh/data-formats.md
+  s_69df91ea5a4fd1::t_ab08590c33bfd5 36-37
+  s_69df91ea5a4fd1::t_b423dfde5be789 34-35
+src/layer/utils/feature-styles.ts
+  s_69df91ea5a4fd1::t_6df43dce972816 12,41,58-59,62,70
+  s_69df91ea5a4fd1::t_9e95b467865355 1-8,11,13-16,18-20,22-24,26-30,32-40,52-54,57,63-69,71-73,75-87
+  s_69df91ea5a4fd1::t_8b1c18d5bdab1b 55-56,60-61
+  s_69df91ea5a4fd1::t_c1bbe0cc6fad71 9-10,17,21,25,31,42-51,74
+site/content/examples.mjs
+  s_69df91ea5a4fd1::t_c6a01aa167cdd3 16,34,36-44
+  s_69df91ea5a4fd1::t_b9dee638ef94a1 35
+src/index.ts
+  s_69df91ea5a4fd1::t_9adff231296be2 34,42-43
+site/utils/example-pages.mjs
+  s_69df91ea5a4fd1::t_c6a01aa167cdd3 3,198,200-212,230
+src/layer/layer.ts
+  s_69df91ea5a4fd1::t_ab54a89219fac5 5,95
+  s_69df91ea5a4fd1::t_20acd8896298b1 97
+  s_69df91ea5a4fd1::t_c62e238ee98c27 3-4,19-20,56-65,103-105
+  s_69df91ea5a4fd1::t_102ca2baeb7bf6 96
+src/source/table.ts
+  s_69df91ea5a4fd1::t_c62e238ee98c27 3-4,10
+site/demos/scene-administrative-divisions.ts
+  s_69df91ea5a4fd1::t_fa7a8401b14bff 1-240,242-258,260-344,347-405
+  s_69df91ea5a4fd1::t_b9dee638ef94a1 259
+  s_69df91ea5a4fd1::t_d212145f74b4b0 241,345-346
+src/layer/utils/line-stroke.ts
+  s_69df91ea5a4fd1::t_c280a4c5a5b1f6 19-22,41-42,123,156-170,173-175,177-199
+  s_69df91ea5a4fd1::t_2e19d26883ab76 59,62-63,66-70
+  s_69df91ea5a4fd1::t_72d729375b891f 149-154,176
+  s_69df91ea5a4fd1::t_0ee8fb781f0bf0 44-48,129
+  s_69df91ea5a4fd1::t_b88900a672061e 43
+src/layer/polygon/polygon-layer.ts
+  s_69df91ea5a4fd1::t_2bf616fde3863d 215
+  s_69df91ea5a4fd1::t_589de82c630db3 112
+  s_69df91ea5a4fd1::t_9e95b467865355 5,27,53,63,89,98,111,138,158,163-165,181,208,216-223,227,235,237
+  s_69df91ea5a4fd1::t_1f678165440b03 2,18,29,46-50,54-57,59,69-72,93-95,113-115,135,139-151,170-171,197-200,233-234
+  s_69df91ea5a4fd1::t_164bc5510aaaa6 4,9,28,66-68,92,117-132,136,153,202,224-226,231
+site/demos/utils/index.ts
+  s_69df91ea5a4fd1::t_d212145f74b4b0 162,178-187
+  s_69df91ea5a4fd1::t_c6a01aa167cdd3 1-94,102-161,163-176,188-190
+  s_69df91ea5a4fd1::t_4e10363a2713fa 95-101
+  s_69df91ea5a4fd1::t_e8c3646d34b4c7 177
+test/unit/layer/icon/icon-layer.test.ts
+  s_69df91ea5a4fd1::t_4f4c0de659e124 32,34
+src/layer/text/text-layer.ts
+  s_69df91ea5a4fd1::t_4f4c0de659e124 374
+  s_69df91ea5a4fd1::t_9c4ab680a4b68f 25,118,155,192,195,208,396-398,414-419
+  s_69df91ea5a4fd1::t_354b1428e79cee 110-113,142-143,189-190,212,257-258,266,268,293
+  s_69df91ea5a4fd1::t_19345425dd38b8 2,46-48,53-58,116-117,121-122,154,157-161,196-197,209,217,219,300-304,336,348,359,371-373,381-383,387,391-395,420-423
+  s_69df91ea5a4fd1::t_86dbb535c71e33 204
+  s_69df91ea5a4fd1::t_164bc5510aaaa6 269,272-276,278-281,287-292
+  s_69df91ea5a4fd1::t_20acd8896298b1 119-120,150-153,193,198,242,260-264,307,309-311,345,384-386,399-403,405-412
+  s_69df91ea5a4fd1::t_7235b116c85419 8,26-27,42-44,60-63,66,114-115,144-149,156,181-184,191,194,199-201,207,220-221,244,256,259,267,270-271,282-286,299,308,312-317,322-325,334,346,358,368-370,388-390,404,413,424-483
+  s_69df91ea5a4fd1::t_589de82c630db3 35,37,202-203,205-206,277,329,341
+  s_69df91ea5a4fd1::t_950405727f9004 305-306
+site/content/docs/en/data-formats.md
+  s_69df91ea5a4fd1::t_b423dfde5be789 34-35
+  s_69df91ea5a4fd1::t_ab08590c33bfd5 36-37
+src/layer/point/pick.ts
+  s_69df91ea5a4fd1::t_634bd0ca2976a4 13,26-29
+src/layer/utils/symbol-layout.ts
+  s_69df91ea5a4fd1::t_ab54a89219fac5 2-3,11-14,16-19,76-96,102-112,115,119-125,127,129-130,132-134,136-142,147-149,156-158
+  s_69df91ea5a4fd1::t_102ca2baeb7bf6 135
+  s_69df91ea5a4fd1::t_9c4ab680a4b68f 20-29
+  s_69df91ea5a4fd1::t_354b1428e79cee 30-67
+  s_69df91ea5a4fd1::t_19345425dd38b8 68-75,97-101,113-114,116-118,145-146,159-160
+  s_69df91ea5a4fd1::t_20acd8896298b1 15,126,128,131,143-144,150-155
+test/unit/layer/text/text-layer.test.ts
+  s_69df91ea5a4fd1::t_950405727f9004 51
+  s_69df91ea5a4fd1::t_d7c3b21c9d63e5 5,38-50
+  s_69df91ea5a4fd1::t_4f4c0de659e124 29,31
+src/map.ts
+  s_69df91ea5a4fd1::t_9adff231296be2 31,43,414-424,446,450
+  s_69df91ea5a4fd1::t_2bf616fde3863d 41,359
+src/layer/utils/point-sprite.ts
+  s_69df91ea5a4fd1::t_634bd0ca2976a4 37-44
+src/layer/factory.ts
+  s_69df91ea5a4fd1::t_9adff231296be2 37,244,255,267
+  s_69df91ea5a4fd1::t_9c4ab680a4b68f 317,326
+  s_69df91ea5a4fd1::t_19345425dd38b8 331,339
+  s_69df91ea5a4fd1::t_2e19d26883ab76 238,243,249,254
+  s_69df91ea5a4fd1::t_164bc5510aaaa6 260,264-265
+src/layer/point/point-layer.ts
+  s_69df91ea5a4fd1::t_634bd0ca2976a4 27,48,57,88-92,127
+src/layer/utils/path-label.ts
+  s_69df91ea5a4fd1::t_102ca2baeb7bf6 1-3,29,31-35,37-38,42-44,46-50,52-58,79,81-84,86-100
+  s_69df91ea5a4fd1::t_0ee8fb781f0bf0 4-13,30,36,40
+  s_69df91ea5a4fd1::t_209910c605a87a 14-28,59-78,85
+  s_69df91ea5a4fd1::t_7235b116c85419 39,41,45,51,80
+test/unit/source/geojson.test.ts
+  s_69df91ea5a4fd1::t_c7852733adbd74 37-52
+  s_69df91ea5a4fd1::t_d7c3b21c9d63e5 2-3,56-79
+src/layer/line/line-layer.ts
+  s_69df91ea5a4fd1::t_0ee8fb781f0bf0 26,259
+  s_69df91ea5a4fd1::t_aca55ae87789c3 31-32,50-52,77-97,99-115,118,127-129,137-139,154-157,176-177,195-196,281-287,292-297,318,351,353,356-357
+  s_69df91ea5a4fd1::t_9adff231296be2 4-5,36,136,147,175,184,206-207,363-371,375,377
+  s_69df91ea5a4fd1::t_72d729375b891f 75-76,221-222,229,252-254,267-268,271,275,312,319,323
+  s_69df91ea5a4fd1::t_2e19d26883ab76 8,37,55,57,119,132,141,152-153,178,210-217,270,307-310,321-322,324,336,339,352
+site/README.md
+  s_69df91ea5a4fd1::t_534188dd0daf8f 17-19
+site/content/docs/en/api-layers.md
+  s_69df91ea5a4fd1::t_90ade6f6d75d7c 13,57-67
+  s_69df91ea5a4fd1::t_d443618be8fda5 68-69
+site/content/docs/zh/api-layer-types.md
+  s_69df91ea5a4fd1::t_29dc8d6753a225 30,54-56,58,80,98-99,128-130,147,158-160,162-163
+  s_69df91ea5a4fd1::t_209910c605a87a 148
+  s_69df91ea5a4fd1::t_86dbb535c71e33 165
+  s_69df91ea5a4fd1::t_ab08590c33bfd5 157,161
+  s_69df91ea5a4fd1::t_85d7d8c686240d 164
+test/unit/layer/polygon/polygon-layer.test.ts
+  s_69df91ea5a4fd1::t_d7c3b21c9d63e5 1-2,7,46-69
+  s_69df91ea5a4fd1::t_6db53244a7a74d 70
+src/layer/icon/icon-layer.ts
+  s_69df91ea5a4fd1::t_20acd8896298b1 244,248
+  s_69df91ea5a4fd1::t_2bf616fde3863d 159
+  s_69df91ea5a4fd1::t_9c4ab680a4b68f 2,25,38-40,45-50,94-96,116-119,143,154-158,160-164,192-196,201,212,224,240-243,245-247,249,256-257
+  s_69df91ea5a4fd1::t_4f4c0de659e124 176,184
+  s_69df91ea5a4fd1::t_634bd0ca2976a4 177-183
+site/demos/icon-text-airports.js
+  s_69df91ea5a4fd1::t_bf41270cf5ca7b 1-59,61
+  s_69df91ea5a4fd1::t_b423dfde5be789 60
+site/vite.mjs
+  s_69df91ea5a4fd1::t_c76c9e55108977 25
+  s_69df91ea5a4fd1::t_c6a01aa167cdd3 23-24,26-42,135-136
+test/visual/examples.test.ts
+  s_69df91ea5a4fd1::t_a56c9c045aa6e1 93-94,110,119,131-148,150-167,169-177
+  s_69df91ea5a4fd1::t_bf41270cf5ca7b 96-97,123-125,128-130,168
+  s_69df91ea5a4fd1::t_674c2f753608d5 239-299
+  s_69df91ea5a4fd1::t_c7852733adbd74 95,111,149
+  s_69df91ea5a4fd1::t_9922bb4cd66186 187-190,200-203,211,218,223,225-227,233
+  s_69df91ea5a4fd1::t_bfb2b883b8e95e 72-92,98-109,112-118,120-121,178-186,191-199,204-210,212-217,219-222,224,228-232,234-238
+  s_69df91ea5a4fd1::t_d4e998a8ad7196 122,126-127
+src/source/index.ts
+  s_69df91ea5a4fd1::t_c62e238ee98c27 1
+site/content/docs/zh/api-layers.md
+  s_69df91ea5a4fd1::t_90ade6f6d75d7c 13,57-69,84
+site/content/example-catalog.mjs
+  s_69df91ea5a4fd1::t_bf41270cf5ca7b 500-506
+  s_69df91ea5a4fd1::t_a76192c2d7a2a9 499
+src/layer/index.ts
+  s_69df91ea5a4fd1::t_9adff231296be2 8-9
+src/source/geojson.ts
+  s_69df91ea5a4fd1::t_c62e238ee98c27 3,18,61-62,64-67,70,78-79
+  s_69df91ea5a4fd1::t_4f4c0de659e124 10,49-50,56-60
+site/content/docs/en/api-layer-types.md
+  s_69df91ea5a4fd1::t_86dbb535c71e33 165
+  s_69df91ea5a4fd1::t_b423dfde5be789 30,54-56,58,80,98-99,128-130,147,158-160,162-163
+  s_69df91ea5a4fd1::t_ab08590c33bfd5 157,161
+  s_69df91ea5a4fd1::t_209910c605a87a 148
+  s_69df91ea5a4fd1::t_a34341e440f267 164
+src/layer/utils/geometry.ts
+  s_69df91ea5a4fd1::t_6df43dce972816 47-48,77-78
+  s_69df91ea5a4fd1::t_c62e238ee98c27 37,66
+  s_69df91ea5a4fd1::t_4f4c0de659e124 88-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "561f78fdf567a5ce92772d4624defd36434dd20f",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_72d729375b891f": 14,
+    "t_950405727f9004": 14
+  }
+}

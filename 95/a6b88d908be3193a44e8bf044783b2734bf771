@@ -1,0 +1,39 @@
+src/layer/wind/utils.ts
+  s_5446540fb15a37::t_5325295af69797 123
+site/demos/wind-global.js
+  s_5446540fb15a37::t_5325295af69797 1-95
+site/content/example-catalog.mjs
+  s_5446540fb15a37::t_ecb623e600bc5c 474-480,482-483,950-951,953,955-959,962-963
+site/demos/dem-geotiff.js
+  s_5446540fb15a37::t_5325295af69797 4-6,9,13-34
+site/content/docs/en/layers-configuration.md
+  s_5446540fb15a37::t_4a23dc891e3ae4 1044,1056
+test/unit/layer/wind/wind-layer.test.ts
+  s_5446540fb15a37::t_5325295af69797 2,62-63,74,87,89,105-131
+  s_5446540fb15a37::t_6a973060cbb916 132-134
+site/content/docs/zh/layers-configuration.md
+  s_5446540fb15a37::t_4a23dc891e3ae4 1044,1056
+src/layer/wind/wind-layer.ts
+  s_5446540fb15a37::t_5325295af69797 1,3,26,29-30,37-38,43,45,49-82,97,103,123-124,127-132,169-171,181,183-184,187-190,192,194,201-214,218-225,235-240,243-244,248-260,262-291,293-295,297,302-303,306,309,327-328
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "95a6b88d908be3193a44e8bf044783b2734bf771",
+  "prompts": {},
+  "sessions": {
+    "s_5446540fb15a37": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0da-248f-7660-b89a-3e2ec0137f8a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_4a23dc891e3ae4": 32,
+    "t_5325295af69797": 32,
+    "t_ecb623e600bc5c": 32
+  }
+}

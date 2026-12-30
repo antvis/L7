@@ -1,0 +1,35 @@
+site/demos/hangzhou-terrain-route.js
+  s_4cc7abc3536fda::t_5e42efdc22ec09 3,5-6,135
+  s_4cc7abc3536fda::t_861aa7c225935f 7-8,55-56
+test/visual/terrain-roadbook.test.ts
+  s_4cc7abc3536fda::t_51bb6cd575caf8 2,14-19,21-25
+  s_4cc7abc3536fda::t_fa4781c2239d7e 20,26-31
+site/content/examples.mjs
+  s_4cc7abc3536fda::t_7dc0ff1ebd3e89 170-173
+  s_4cc7abc3536fda::t_05fcbe0ff125f8 28,174-175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "08fbc5dd6d512d20549f6e3ee564b6ea60b7f39b",
+  "prompts": {},
+  "sessions": {
+    "s_4cc7abc3536fda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bba-2e05-7192-8b95-c461fa6029ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_05fcbe0ff125f8": 38,
+    "t_51bb6cd575caf8": 38,
+    "t_5e42efdc22ec09": 38,
+    "t_7dc0ff1ebd3e89": 40,
+    "t_861aa7c225935f": 40,
+    "t_cedb2a340626d1": 40,
+    "t_fa4781c2239d7e": 40
+  }
+}

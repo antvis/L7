@@ -1,0 +1,26 @@
+test/visual/pixels.test.ts
+  s_b99232c4fc61ae::t_3b2b178d6c3c44 743
+test/visual/fixture/cases/layer-s2-basic.ts
+  s_b99232c4fc61ae::t_3b2b178d6c3c44 1-24
+test/unit/layer/s2.test.ts
+  s_b99232c4fc61ae::t_3b2b178d6c3c44 4,26-59,84-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "2cde7840f8b44cef65041a8b92cbfa5761caf7d0",
+  "prompts": {},
+  "sessions": {
+    "s_b99232c4fc61ae": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29b49-b346-7171-8606-eb1b010017d8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_3b2b178d6c3c44": 31
+  }
+}

@@ -1,0 +1,21 @@
+README.md
+  s_dd1a9c4817f405::t_ce016eadcee9cb 137,149
+README.zh-CN.md
+  s_dd1a9c4817f405::t_3d069034eb758e 137,149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2b89142255dec165e7ff6b44666f6949cfc26085",
+  "prompts": {},
+  "sessions": {
+    "s_dd1a9c4817f405": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb7-e9fe-7d42-87c7-cc6a359dc442",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  }
+}

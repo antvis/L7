@@ -1,0 +1,19 @@
+test/visual/examples.test.ts
+  s_b0cb762757bb9e::t_5224249a2fe68c 58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "0671e7e361dd3a1cd458639a905e0bc47aa07fd0",
+  "prompts": {},
+  "sessions": {
+    "s_b0cb762757bb9e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a240c4-9b6f-73f3-8fef-6c062bc3bdb8",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

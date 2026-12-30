@@ -1,0 +1,49 @@
+site/demos/scene-world-river-glow.js
+  s_4cc7abc3536fda::t_54b8fbdd91da7d 16
+site/content/examples.mjs
+  s_4cc7abc3536fda::t_ddbaa2de936b91 144,226
+site/demos/mvt-hydrography-style.js
+  s_4cc7abc3536fda::t_280b22e9ed68a7 11
+site/content/example-catalog.mjs
+  s_4cc7abc3536fda::t_f25cadecadaf57 385
+  s_4cc7abc3536fda::t_ddbaa2de936b91 1205,1214
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "de3d9c1c564536f9eb3b1c975366cd3db0cbdeb4",
+  "prompts": {},
+  "sessions": {
+    "s_4cc7abc3536fda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bba-2e05-7192-8b95-c461fa6029ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_128c09895dc20f": 11,
+    "t_16fc0c24323d76": 9,
+    "t_280b22e9ed68a7": 2,
+    "t_3f3936e67e4fbc": 8,
+    "t_4d53552daf86f8": 6,
+    "t_54b8fbdd91da7d": 2,
+    "t_70a85be415ce90": 20,
+    "t_83088e3ef64b4c": 14,
+    "t_8cca3ce9c7718c": 7,
+    "t_96db425d0e0f10": 19,
+    "t_a2fb6f02d77c0a": 13,
+    "t_b795d85d0e81c7": 21,
+    "t_bc904cea7a4b6e": 12,
+    "t_c727a76d81b4a8": 17,
+    "t_dae0c099c88763": 22,
+    "t_ddbaa2de936b91": 1,
+    "t_de9a352ead45a1": 2,
+    "t_e62e7a4991d0c3": 7,
+    "t_ee068b990190db": 6,
+    "t_f25cadecadaf57": 2,
+    "t_f64f1b88488504": 10
+  }
+}

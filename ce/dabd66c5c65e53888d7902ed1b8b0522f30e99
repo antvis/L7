@@ -1,0 +1,43 @@
+examples/src/demos/scatter-gaode.jsx
+  s_53bae524e017b8::t_92e9ecc320d493 1-20
+examples/src/demos/scatter-tdt.jsx
+  s_53bae524e017b8::t_2f3476713be013 1-19
+examples/src/demos/line-fill.jsx
+  s_53bae524e017b8::t_dae7f0b30acb75 1-64
+examples/src/basemaps.js
+  s_53bae524e017b8::t_2d899e8c3747c2 1-39
+examples/package.json
+  s_53bae524e017b8::t_579034d72c8b88 11-13,16-18
+examples/index.html
+  s_53bae524e017b8::t_589f9bd85b52aa 5,8-9
+examples/src/use-map.js
+  s_53bae524e017b8::t_3755fa675dfbe7 1-16
+examples/vite.config.js
+  s_53bae524e017b8::t_02d70f4e1272d6 2-3,6
+examples/src/demos/scatter-maplibre.jsx
+  s_53bae524e017b8::t_fc59ed775f298d 1-23
+examples/src/index.css
+  s_53bae524e017b8::t_4d5b2717ceb123 1
+examples/src/main.jsx
+  s_53bae524e017b8::t_2fde0886704e86 1-5
+examples/src/data.js
+  s_53bae524e017b8::t_f8687dfc6d82a0 1-13
+examples/src/App.jsx
+  s_53bae524e017b8::t_3f786b0770b8fe 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "cedabd66c5c65e53888d7902ed1b8b0522f30e99",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

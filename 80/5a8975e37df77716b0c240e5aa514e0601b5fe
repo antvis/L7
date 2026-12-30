@@ -1,0 +1,92 @@
+site/demos/mvt-city-picking.js
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 24
+skills/antv-l7/references/layers.md
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 82
+test/unit/runtime/layer-manager.test.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 3,6,72,88-113,161,164
+site/content/example-catalog.mjs
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 346-347
+site/content/docs/en/layers-configuration.md
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 594,606-607,609-613,630,632-634,637-640,646-649,652
+  s_6a4ba69c2819ba::t_6fc21f4907c119 653
+site/demos/mvt-source-layers.js
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 19-22,25,27-29,32-40
+test/unit/map.test.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 177-180,183-184
+test/visual/pixels.test.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 885-892,894,1041-1049
+README.md
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 146
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 4,11,24,51,69-138,149,170,189-191,210,256,295,329,351,377,413
+src/layer/utils/index.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 67-68
+src/layer/mvt/mvt-layer.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 3-4,9,15,18,20,31-32,34-35,38-39,57-59,89,94,101-102,104,167-168,179-182,187,219,237,250-257
+  s_6a4ba69c2819ba::t_12370bbde916da 258-259
+src/map.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 465
+test/visual/mvt-audit.test.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 19
+test/visual/fixture/cases/layer-mvt-full.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 99
+src/layer/utils/mvt.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 12-14,17-21,24,26,28-36,38-49,51-75
+README.zh-CN.md
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 146
+site/demos/mvt-point-features.js
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 22
+test/visual/fixture/cases/layer-mvt-basic.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 13
+site/content/docs/zh/layers-configuration.md
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 594,606-607,609-613,630,632-634,637-640,646-649,652
+  s_6a4ba69c2819ba::t_96c0b09873fa76 653
+src/layer/factory.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 19,375
+src/runtime/layer-manager.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 13,171-177
+  s_6a4ba69c2819ba::t_5d68f9c4d45b1a 178-179
+src/layer/mvt/index.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 2
+src/layer/index.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 27
+site/demos/mvt-hydrography-style.js
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 22
+site/content/docs/en/map.md
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 159
+site/content/docs/en/data.md
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 74,80
+test/unit/layer/utils/mvt.test.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 2,6-7,13-14,16-21,26-28,37,43-56,58,74-76
+skills/antv-l7/references/advanced.md
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 8
+skills/antv-l7/references/data.md
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 15
+src/index.ts
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 87
+site/content/docs/zh/map.md
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 159
+site/content/docs/zh/data.md
+  s_6a4ba69c2819ba::t_6fc69c6a6fa595 74,80
+src/layer/mvt/mvt-source.ts
+  s_6a4ba69c2819ba::t_7b6ce4ca568a4a 1-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "805a8975e37df77716b0c240e5aa514e0601b5fe",
+  "prompts": {},
+  "sessions": {
+    "s_6a4ba69c2819ba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29816-7fd5-7dc2-9f29-ce97e530f515",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_6fc69c6a6fa595": 21
+  }
+}

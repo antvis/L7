@@ -1,0 +1,139 @@
+test/unit/layer/polygon/polygon-layer.test.ts
+  s_69df91ea5a4fd1::t_5f04310f49cd38 7,111-124
+  s_69df91ea5a4fd1::t_c217353bb4e7fa 125
+test/unit/fixtures/index.ts
+  s_69df91ea5a4fd1::t_1ceb223dd12871 1
+test/unit/layer/bitmap-layer.test.ts
+  s_69df91ea5a4fd1::t_264e5f11ab1065 36,43,47,49
+  s_69df91ea5a4fd1::t_1ceb223dd12871 1-35,37-39,44-46,48,50-60
+  s_69df91ea5a4fd1::t_8d0e6e66d96a4d 40-42
+test/unit/layer/cog/cog-layer.test.ts
+  s_69df91ea5a4fd1::t_a4522b8478f333 1,3,5-15,30-44,46-90
+  s_69df91ea5a4fd1::t_8b84fcfe0dd119 45
+test/unit/layer/mask/mask-layer.test.ts
+  s_69df91ea5a4fd1::t_d36f08d48eeda1 1-4,34,78,80-111,113-120
+  s_69df91ea5a4fd1::t_0faa940a95f68a 79
+  s_69df91ea5a4fd1::t_004670459fd33b 112
+test/unit/layer/utils/quad.test.ts
+  s_69df91ea5a4fd1::t_ccff9a20f87a9c 38-54
+test/unit/basemap/factory.test.ts
+  s_69df91ea5a4fd1::t_657becc6172abe 19,30,292-297,300,316,340
+  s_69df91ea5a4fd1::t_eab345ffcdc9f4 73-81,196-217,219-222,240-250,259-261,273-284,331-339,341-342
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_69df91ea5a4fd1::t_8b84fcfe0dd119 47,77
+  s_69df91ea5a4fd1::t_3eba3af4c86de4 2-3,5,12-33,63-76,78-112
+test/unit/layer/raster-tile/raster-tile-layer.test.ts
+  s_69df91ea5a4fd1::t_d3fdff34f926df 50,69,77-79,81
+  s_69df91ea5a4fd1::t_c3af56d227824e 1-2,5,51-68,70-76,80,82-86
+  s_69df91ea5a4fd1::t_1ceb223dd12871 7
+  s_69df91ea5a4fd1::t_02ddc2653c458d 87-89
+test/unit/fixtures/mock-image.ts
+  s_69df91ea5a4fd1::t_1ceb223dd12871 1-13
+test/unit/layer/line/line-layer.test.ts
+  s_69df91ea5a4fd1::t_0883c11ac4b0b4 107,114,166-167
+  s_69df91ea5a4fd1::t_0eab6e2e9ccdae 5,106,108-110,112-113,115,117-152
+  s_69df91ea5a4fd1::t_604a099e1e7c25 111,116
+  s_69df91ea5a4fd1::t_d3ad7dbe690ab5 1-4,153-165,168-188
+test/unit/layer/utils/line-stroke.test.ts
+  s_69df91ea5a4fd1::t_1650b94f7c7ee9 59-114
+test/unit/layer/text/text-layer.test.ts
+  s_69df91ea5a4fd1::t_3e2d00b276a5af 7-8,62-66,170-182,185-202
+  s_69df91ea5a4fd1::t_604a099e1e7c25 183-184
+  s_69df91ea5a4fd1::t_0faa940a95f68a 3,12,20,40-41,43-49,140-142,144-149,156-159,162-169
+  s_69df91ea5a4fd1::t_b29d5b6049b4e7 5,143,150-155,160-161
+test/unit/layer/trips/trips-layer.test.ts
+  s_69df91ea5a4fd1::t_9cac9a8a044013 3,19-20,23,27-78
+test/unit/layer/utils/image.test.ts
+  s_69df91ea5a4fd1::t_eab345ffcdc9f4 8-24
+  s_69df91ea5a4fd1::t_1ceb223dd12871 3
+test/unit/map-api.test.ts
+  s_69df91ea5a4fd1::t_8d05823b06a43c 69-77,335-403
+  s_69df91ea5a4fd1::t_59d02e77bc1c70 1-8,30-68,78-104,106-154,404-405
+  s_69df91ea5a4fd1::t_8b84fcfe0dd119 167-170,172-173
+  s_69df91ea5a4fd1::t_ef53744d4f99ba 9-29,176-259
+  s_69df91ea5a4fd1::t_fbd979d45a2eee 105,155-164,166,174-175,260-274
+  s_69df91ea5a4fd1::t_3eba3af4c86de4 165
+  s_69df91ea5a4fd1::t_5f04310f49cd38 171,275-334
+test/unit/layer/icon/icon-layer.test.ts
+  s_69df91ea5a4fd1::t_6898848ce09310 1,33,78,91,97
+  s_69df91ea5a4fd1::t_ccff9a20f87a9c 3,68-77,79-90,92-96,98,102-112
+  s_69df91ea5a4fd1::t_ff58223eea39f7 99-101
+  s_69df91ea5a4fd1::t_cb484fae7570ed 35,113
+test/unit/layer/point/pick.test.ts
+  s_69df91ea5a4fd1::t_ccff9a20f87a9c 2-4,6-7,43-50,55-60,62-63,65,68,70-72,74-87,89-94
+  s_69df91ea5a4fd1::t_ff58223eea39f7 51-54,69
+  s_69df91ea5a4fd1::t_657becc6172abe 61
+  s_69df91ea5a4fd1::t_6898848ce09310 1,19-20,64,66-67,73,88
+  s_69df91ea5a4fd1::t_6f320fb7f13434 95
+test/unit/layer/wind/wind-layer.test.ts
+  s_69df91ea5a4fd1::t_657becc6172abe 34-37
+  s_69df91ea5a4fd1::t_6898848ce09310 33,38,59-103
+  s_69df91ea5a4fd1::t_9e2bd8206685f9 104-105
+test/unit/layer/column/column-layer.test.ts
+  s_69df91ea5a4fd1::t_d36f08d48eeda1 1-4,17,31-77
+test/unit/layer/factory.test.ts
+  s_69df91ea5a4fd1::t_ff58223eea39f7 146,151
+  s_69df91ea5a4fd1::t_2f70439e30c8f2 2,10-22,34-40,109-126
+  s_69df91ea5a4fd1::t_b9b363bf6e64d4 127-128
+test/unit/layer/cluster/cluster-layer.test.ts
+  s_69df91ea5a4fd1::t_657becc6172abe 40
+  s_69df91ea5a4fd1::t_ff58223eea39f7 1-3,51-85
+  s_69df91ea5a4fd1::t_c999aeaf59fe20 86-87
+test/unit/layer/grid/grid-layer.test.ts
+  s_69df91ea5a4fd1::t_657becc6172abe 49
+  s_69df91ea5a4fd1::t_ff58223eea39f7 1-4,50-89
+  s_69df91ea5a4fd1::t_4f0407a91effba 90
+test/unit/layer/terrain/terrain-tile-layer.test.ts
+  s_69df91ea5a4fd1::t_5f04310f49cd38 4,28-29,46-47,70-75
+test/unit/runtime/standalone-navigation.test.ts
+  s_69df91ea5a4fd1::t_4fa29e2c674691 147-220
+test/unit/layer/heatmap/heatmap-layer.test.ts
+  s_69df91ea5a4fd1::t_9cac9a8a044013 1-3,14-15,21,33-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b2e0b01caa482dd33bd7a31c1a7b97466d6addbc",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0883c11ac4b0b4": 32,
+    "t_0eab6e2e9ccdae": 32,
+    "t_0faa940a95f68a": 35,
+    "t_1650b94f7c7ee9": 34,
+    "t_1ceb223dd12871": 35,
+    "t_264e5f11ab1065": 35,
+    "t_2f70439e30c8f2": 38,
+    "t_3e2d00b276a5af": 32,
+    "t_3eba3af4c86de4": 33,
+    "t_4fa29e2c674691": 34,
+    "t_59d02e77bc1c70": 33,
+    "t_5f04310f49cd38": 38,
+    "t_604a099e1e7c25": 32,
+    "t_657becc6172abe": 38,
+    "t_6898848ce09310": 38,
+    "t_8b84fcfe0dd119": 33,
+    "t_8d05823b06a43c": 34,
+    "t_9cac9a8a044013": 35,
+    "t_a4522b8478f333": 33,
+    "t_b29d5b6049b4e7": 35,
+    "t_c3af56d227824e": 35,
+    "t_ccff9a20f87a9c": 38,
+    "t_d36f08d48eeda1": 35,
+    "t_d3ad7dbe690ab5": 32,
+    "t_d3fdff34f926df": 35,
+    "t_eab345ffcdc9f4": 38,
+    "t_ef53744d4f99ba": 38,
+    "t_fbd979d45a2eee": 33,
+    "t_ff58223eea39f7": 38
+  }
+}

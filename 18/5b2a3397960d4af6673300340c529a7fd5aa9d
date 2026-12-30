@@ -1,0 +1,286 @@
+site/demos/camera-dateline.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 19
+site/demos/scene-china-aqi-glow.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 9
+site/demos/scene-world-population-bubbles.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 3
+site/demos/floor-plan.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 3
+site/demos/scene-world-river-glow.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 4
+site/demos/mask-spotlight.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22,31
+site/demos/map-export-png.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 14,26
+site/demos/camera-zoom.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/control-custom-position.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/popup-close-reopen.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/camera-globe-cities.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 23,49,57
+site/demos/control-update-position.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/icon-airport-symbols.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 6,30
+site/demos/arrow-urban-labels.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 19
+site/demos/camera-fit-bounds.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/model-animated-ant.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/mvt-source-layers.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/layer-visibility.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24,32
+site/demos/grid-ports.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/text-population-labels.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 9
+site/demos/raster-ndvi.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/heatmap-quake-weight.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/heatmap-grid-3d.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 7
+site/demos/text-capital-labels.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 4
+site/demos/wind-atlantic.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/layer-data-filter.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 21
+site/demos/shipxy-image.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 31
+site/demos/geojson-url.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/layer-update-color.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 21
+site/demos/tianditu-vector.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 21
+site/demos/temperature-grid.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 7
+site/demos/csv-city-population.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 19
+site/demos/model-binary-gltf.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 27
+site/demos/popup-landmark.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/popup-dom-content.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/point-coastal-ports.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/style-field-fallback.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 4
+site/demos/style-log-population.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/camera-bookmarks.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/dem-grid.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 21
+site/demos/scene-us-states.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 15
+site/demos/polygon-extrusion-toggle.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/icon-airport-atlas.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22-23
+site/demos/wind-pacific.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/line-rivers.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 4
+site/demos/globe-to-city.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 25
+site/demos/model-rotation.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 27
+site/demos/cog-overlay.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 23
+site/demos/arrow-reuse-table.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 19
+site/demos/hexbin-earthquakes.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/indoor-hysan-place.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 4-6
+site/demos/density.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 30
+site/demos/mvt-city-picking.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 5
+site/demos/trips-scrubber.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 21
+site/demos/style-sqrt-population.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/camera-responsive.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/cluster-airports.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/camera-orientation.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/polygon-us-density.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 25
+site/demos/polygon-lakes.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 4
+site/demos/trips-taxi-replay.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 21
+site/demos/terrain-elevation-scale.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 4
+site/demos/bitmap-georeference.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/hexbin-airports.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/icon-text-airports.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 3,20,45
+site/demos/layer-class-trips.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 19
+site/public/example-data/README.md
+  s_7076ab2cf1ae8d::t_592ed46c49cf4e 3
+  s_7076ab2cf1ae8d::t_86fffb1c98ed95 19,27
+site/content/examples.mjs
+  s_7076ab2cf1ae8d::t_110af0aa99245d 87,103,119,146,159,180,183,213,223,238,248,257,266,277,289-290,302-303
+site/demos/mask-california.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24,33
+site/demos/geojson-feature-filter.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 19
+site/demos/layer-spec-roundtrip.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 37
+site/demos/mvt-point-features.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 20
+site/demos/scale-vertical.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/scene-typhoon-yagi-replay.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 4
+test/visual/terrain-roadbook.test.ts
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/style-function-capitals.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/hangzhou-terrain-route.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 4
+site/demos/heatmap-basic.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 11
+site/demos/point-quake-magnitude.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/geojson-bounds.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 19
+site/demos/raster-tile-overzoom.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/geojson-multipolygon.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 19
+site/demos/column-earthquake-depth.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 4
+site/demos/scene-germany-fuel-prices.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 5-6
+site/content/example-catalog.mjs
+  s_7076ab2cf1ae8d::t_110af0aa99245d 355,369,383,399,605,619,633,923,971
+site/demos/mvt-hydrography-style.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 5
+site/demos/polygon-extruded-buildings.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 26
+site/demos/popup-switch-places.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/maplibre-terrain-style.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 23
+site/demos/grid-city-population.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/style-threshold-magnitude.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/basemap-none.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 11
+site/demos/line-river-rank.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/pick-airport-click.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 30
+site/demos/point-cloud-lod.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 25
+site/demos/layer-class-point.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 19
+site/demos/mask-exclude-lakes.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22,30
+site/demos/scene-west-lake-watercolor.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 48
+site/demos/line-beijing-subway-dash.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 19
+site/demos/point-major-airports.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 9
+site/demos/scene-nyc-taxi-glow.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 4
+site/demos/layer-spec-restore.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 19-20
+site/demos/bitmap-opacity.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/column-building-heights.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 6
+site/demos/dem-geotiff.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 25-26
+site/demos/scene-china-migration-glow.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 3
+site/demos/cog-file.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 25
+site/demos/control-vertical-groups.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/json-row-data.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 23
+site/demos/pick-manual.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 31
+site/demos/text-airport-codes.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 4
+site/demos/tianditu-terrain.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 21
+site/demos/heatmap-quake-frequency.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/scale-switch-unit.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/geojson-multiline.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 19
+site/demos/scale-dual-units.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/camera-planar-distance.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 19
+site/demos/model-shanghai-lujiazui.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 31
+site/demos/control-zoom.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/style-ordinal-continent.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 23
+site/demos/layer-order-zoom.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 5,32
+site/demos/population-bars-3d.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 7
+site/demos/model-airport-aircraft.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 27
+site/demos/component-lifecycle.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/layer-lifecycle.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/heatmap-hexagon.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 26
+site/demos/cluster-quake-count.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/maplibre-basic.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 23
+site/demos/scale-metric.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 24
+site/demos/popup-globe-visibility.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 18
+site/demos/style-linear-depth.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 22
+site/demos/point-cloud-ply.js
+  s_7076ab2cf1ae8d::t_110af0aa99245d 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "185b2a3397960d4af6673300340c529a7fd5aa9d",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_110af0aa99245d": 168,
+    "t_592ed46c49cf4e": 168
+  }
+}

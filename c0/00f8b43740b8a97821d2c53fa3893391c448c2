@@ -1,0 +1,38 @@
+eslint.config.js
+  s_53bae524e017b8::t_5e87fe4c3c66c4 1-8
+src/index.ts
+  s_53bae524e017b8::t_4170c9d224f010 2-9
+src/layer/layer.ts
+  s_53bae524e017b8::t_fa53aceb483200 1-24
+package.json
+  s_53bae524e017b8::t_97df46f33f17c5 24-33
+  s_53bae524e017b8::t_b200ae2658adbf 36-37,40,42-45
+src/engine/camera.ts
+  s_53bae524e017b8::t_db2a12b3bea314 1-16
+src/source/loader.ts
+  s_53bae524e017b8::t_c652db42fab97f 1-7
+src/engine/renderer.ts
+  s_53bae524e017b8::t_361b5deab1f8b4 1-9
+src/basemap/camera-provider.ts
+  s_53bae524e017b8::t_2d661807d909bb 1-11
+src/source/table.ts
+  s_53bae524e017b8::t_ecbfb9aee57807 1-9
+src/spec/spec.ts
+  s_53bae524e017b8::t_2047e2382d5d9f 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "c000f8b43740b8a97821d2c53fa3893391c448c2",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

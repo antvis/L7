@@ -1,0 +1,40 @@
+site/public/example-data/germany-postal-regions.geojson
+  s_35fa08182402fc::t_630d3f39c95cb6 1-95
+site/content/examples.mjs
+  s_35fa08182402fc::t_8c4af00d819653 80,82,89-90,93-94
+  s_35fa08182402fc::t_582e7335674eb5 83-87
+  s_35fa08182402fc::t_9cf4264d9afe38 79,81,88,91-92
+site/public/example-data/germany-fuel-prices.json
+  s_35fa08182402fc::t_a075ba9eb1b34c 1-24
+site/demos/scene-germany-fuel-prices.js
+  s_35fa08182402fc::t_8c4af00d819653 1-3,11,14,17-18,20,23-24,27,29,40,42,44,48,51-53,62,65,67-68,76,82-84,90-91,93,95-97,103-107,109,113-114
+  s_35fa08182402fc::t_e624b7bd759541 4-10,12-13,15-16,19,21-22,25-26,28,30-39,41,43,45-47,49-50,54-61,63-64,66,69-75,77-81,85-89,92,94,98-102,108,110-112,115-122
+site/public/example-data/README.md
+  s_35fa08182402fc::t_240fe20100a0c6 14-15
+site/utils/example-editor.ts
+  s_35fa08182402fc::t_21dffca742bdfe 118
+site/utils/example-frame.ts
+  s_35fa08182402fc::t_652013d38fd56c 46,50,57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0644f6f71b9a6e097fc84a96049947f1e90cc31b",
+  "prompts": {},
+  "sessions": {
+    "s_35fa08182402fc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25a4d-3931-7013-9ea0-c7785c954653",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_582e7335674eb5": 4,
+    "t_630d3f39c95cb6": 4,
+    "t_8c4af00d819653": 3,
+    "t_a075ba9eb1b34c": 6
+  }
+}

@@ -1,0 +1,21 @@
+site/content/examples.mjs
+  s_60790c9409fbd0::t_66528a8a26a7d0 35-36,38,40-41
+site/demos/scene-administrative-divisions.js
+  s_60790c9409fbd0::t_1dafb1e43dd3ff 1-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9e1848691b11d7c7ebf712c3a580227832359337",
+  "prompts": {},
+  "sessions": {
+    "s_60790c9409fbd0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26473-892f-7781-ad5b-a3b932469b44",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

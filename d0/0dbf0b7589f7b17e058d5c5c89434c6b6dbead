@@ -1,0 +1,31 @@
+docs/L7-3.0-重构方案.md
+  s_53bae524e017b8::t_1d9e1fe21b57ea 104
+src/layer/pick-index.ts
+  s_53bae524e017b8::t_8cccb96e5100a3 1-76
+src/layer/scatter-layer.ts
+  s_53bae524e017b8::t_4164ce9e11640e 7
+  s_53bae524e017b8::t_2755f6ec4a614e 112-115
+  s_53bae524e017b8::t_f7911b9c032e08 64,70-71
+src/map.ts
+  s_53bae524e017b8::t_3ed6a55317d5e8 42-43
+  s_53bae524e017b8::t_839eaec1ca09ef 152
+  s_53bae524e017b8::t_bac894ac12c226 166-189,201,204
+test/layer/pick-index.test.ts
+  s_53bae524e017b8::t_e48105070ab445 1-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "d00dbf0b7589f7b17e058d5c5c89434c6b6dbead",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

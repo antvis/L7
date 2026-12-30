@@ -1,0 +1,19 @@
+package.json
+  s_e4754505953ed0::t_a8136eee4ca043 136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "45478d7f4266f667cb4dcb45cb6fa9fdd36a8927",
+  "prompts": {},
+  "sessions": {
+    "s_e4754505953ed0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25e62-48d9-7041-8cd4-19be5945648c",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

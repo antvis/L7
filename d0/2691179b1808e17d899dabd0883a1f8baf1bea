@@ -1,0 +1,57 @@
+site/content/docs/en/basemaps-configuration.md
+  s_69df91ea5a4fd1::t_9c0ea323f13883 52
+site/demos/scene-china-aqi-glow.js
+  s_69df91ea5a4fd1::t_69d9af9c85d564 13-20
+site/content/docs/zh/basemaps-configuration.md
+  s_69df91ea5a4fd1::t_9c0ea323f13883 52
+site/content/example-catalog.mjs
+  s_69df91ea5a4fd1::t_69d9af9c85d564 389,398-399
+  s_69df91ea5a4fd1::t_2fa1eb1d754db8 405,407-409
+  s_69df91ea5a4fd1::t_575ad8d750be07 412-413
+  s_69df91ea5a4fd1::t_b8da92be3a8342 5
+site/content/examples.mjs
+  s_69df91ea5a4fd1::t_13bf110ee75a05 217-234
+  s_69df91ea5a4fd1::t_0571c910457e3b 159,162,165-166
+  s_69df91ea5a4fd1::t_4c8c984b7bbb06 216
+test/visual/terrain-roadbook.test.ts
+  s_69df91ea5a4fd1::t_0571c910457e3b 22,24
+site/demos/temperature-grid.js
+  s_69df91ea5a4fd1::t_575ad8d750be07 4-6,9-23,30,52-55
+  s_69df91ea5a4fd1::t_2fa1eb1d754db8 43-51,56
+site/demos/hangzhou-terrain-route.js
+  s_69df91ea5a4fd1::t_0571c910457e3b 37-38
+site/demos/population-bars-3d.js
+  s_69df91ea5a4fd1::t_5a455faad65122 49
+  s_69df91ea5a4fd1::t_45292be0142f5e 3-4,6-21,41-42,44
+  s_69df91ea5a4fd1::t_13bf110ee75a05 5,25-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "d02691179b1808e17d899dabd0883a1f8baf1bea",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0571c910457e3b": 135,
+    "t_13bf110ee75a05": 134,
+    "t_2fa1eb1d754db8": 136,
+    "t_45292be0142f5e": 133,
+    "t_575ad8d750be07": 137,
+    "t_5a455faad65122": 129,
+    "t_69d9af9c85d564": 139,
+    "t_96967fee837453": 138,
+    "t_9c0ea323f13883": 130,
+    "t_b8da92be3a8342": 136,
+    "t_ed026584dda3be": 132,
+    "t_fe25774e120cd2": 133
+  }
+}

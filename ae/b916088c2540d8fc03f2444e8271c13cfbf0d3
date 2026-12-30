@@ -1,0 +1,27 @@
+vitest.config.ts
+  s_53bae524e017b8::t_da42051339ba94 1-8
+tsup.config.ts
+  s_53bae524e017b8::t_d5694b87e070b8 1-10
+package.json
+  s_53bae524e017b8::t_f63c681ac5f2b1 11-13,17-18,22-24,27-29
+src/index.test.ts
+  s_53bae524e017b8::t_7df05060abcb06 1-8
+package-lock.json
+  s_53bae524e017b8::t_e493d0409f000c 1-2076
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "aeb916088c2540d8fc03f2444e8271c13cfbf0d3",
+  "prompts": {},
+  "sessions": {
+    "s_53bae524e017b8": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "856e57af-55dc-4431-84fa-58d5ead1f230",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "逍为 <xiaowei.wzw@antgroup.com>"
+    }
+  }
+}

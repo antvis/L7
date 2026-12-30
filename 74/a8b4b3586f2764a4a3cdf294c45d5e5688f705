@@ -1,0 +1,43 @@
+site/content/docs/en/basemaps-configuration.md
+  s_7316cd75a3e28a::t_f876753e6d5c94 101,155
+site/content/docs/en/layers-configuration.md
+  s_7316cd75a3e28a::t_577a72bbff0e09 604,628-629
+site/content/docs/en/map.md
+  s_7316cd75a3e28a::t_362650a28f9bab 383
+site/content/docs/zh/basemaps-configuration.md
+  s_7316cd75a3e28a::t_e399bf93fcb935 101,155
+site/content/docs/zh/layers-configuration.md
+  s_7316cd75a3e28a::t_8a4c3ec33b482c 604,628-629
+site/content/docs/zh/map.md
+  s_7316cd75a3e28a::t_2abb14819f3266 383
+site/content/examples.mjs
+  s_7316cd75a3e28a::t_ef2e275778c1da 168,170-171
+site/demos/scene-moon.js
+  s_7316cd75a3e28a::t_bc12cbea7c702c 3-19,21-44,46
+skills/antv-l7/references/data.md
+  s_7316cd75a3e28a::t_9511e9b543355c 21-22
+src/layer/raster-tile/raster-tile-layer.ts
+  s_7316cd75a3e28a::t_d07bfe6f03bf08 48
+src/layer/utils/tile.ts
+  s_7316cd75a3e28a::t_fe6bc4c3f69b61 68-73,84-85,87-100,103,106,108,127-132,188-190
+test/unit/layer/utils/tile.test.ts
+  s_7316cd75a3e28a::t_3acbb8f3cc70d5 3,181-212
+test/visual/pixels.test.ts
+  s_7316cd75a3e28a::t_bd29d04417c840 1165-1251
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "74a8b4b3586f2764a4a3cdf294c45d5e5688f705",
+  "prompts": {},
+  "sessions": {
+    "s_7316cd75a3e28a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b20e-ef62-7f22-a767-80bde398c82a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

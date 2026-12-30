@@ -1,0 +1,22 @@
+test/visual/terrain-roadbook.test.ts
+  s_4cc7abc3536fda::t_43425123c80c42 2,14-19,31-33,38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "0aa1c0f5e20125e8b2bf50c4ff4fdcf213efaaa1",
+  "prompts": {},
+  "sessions": {
+    "s_4cc7abc3536fda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bba-2e05-7192-8b95-c461fa6029ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_43425123c80c42": 28
+  }
+}

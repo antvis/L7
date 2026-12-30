@@ -1,0 +1,16 @@
+test/visual/mvt-audit.test.ts
+  h_4477cf8be95af6 37
+test/visual/pixels.test.ts
+  h_4477cf8be95af6 38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "8b2ff9a5790898235655ad8b7ff68585399815b8",
+  "prompts": {},
+  "humans": {
+    "h_4477cf8be95af6": {
+      "author": "炎熊 <oujinhui.ojh@antgroup.com>"
+    }
+  }
+}

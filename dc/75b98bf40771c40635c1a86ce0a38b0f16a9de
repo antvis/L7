@@ -1,0 +1,41 @@
+src/layer/heatmap/heatmap-layer.ts
+  s_ecb6b48c65cc40::t_9691900551faf4 2,19,35,42,46-48,51,59,68,97,142,145-146,149-150,152,154,159,163-164,176-180,183,187
+src/layer/heatmap/ramp.ts
+  s_ecb6b48c65cc40::t_9691900551faf4 27-28,30-31,35-38
+site/content/docs/en/api-layer-types.md
+  s_ecb6b48c65cc40::t_9691900551faf4 188
+site/content/docs/en/layers-aggregation.md
+  s_ecb6b48c65cc40::t_9691900551faf4 9,36-37
+site/content/docs/zh/api-layer-types.md
+  s_ecb6b48c65cc40::t_9691900551faf4 188
+site/content/docs/zh/layers-aggregation.md
+  s_ecb6b48c65cc40::t_9691900551faf4 9,36-37
+site/demos/density.js
+  s_ecb6b48c65cc40::t_9691900551faf4 36
+site/demos/heatmap-quake-frequency.js
+  s_ecb6b48c65cc40::t_085ddb6535098d 26
+site/demos/heatmap-quake-weight.js
+  s_ecb6b48c65cc40::t_f33d308532541d 25
+test/visual/fixture/cases/heatmap.ts
+  s_ecb6b48c65cc40::t_efc1fc328d0411 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dc75b98bf40771c40635c1a86ce0a38b0f16a9de",
+  "prompts": {},
+  "sessions": {
+    "s_ecb6b48c65cc40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262ae-4c0e-7b00-a3d7-711e74219872",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_70bdc7e6abcd26": 23,
+    "t_9691900551faf4": 23
+  }
+}

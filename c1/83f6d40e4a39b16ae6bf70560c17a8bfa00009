@@ -1,0 +1,26 @@
+test/unit/basemap/standalone-provider.test.ts
+  s_4cc7abc3536fda::t_10571dfdc4e921 117,122-126
+test/unit/layer/raster-tile/raster-tile-layer.test.ts
+  s_4cc7abc3536fda::t_66bea4cc0620cf 5,79-81,155-186,216
+  s_4cc7abc3536fda::t_4e89a27294152d 217
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "c183f6d40e4a39b16ae6bf70560c17a8bfa00009",
+  "prompts": {},
+  "sessions": {
+    "s_4cc7abc3536fda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bba-2e05-7192-8b95-c461fa6029ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_10571dfdc4e921": 34,
+    "t_66bea4cc0620cf": 34
+  }
+}

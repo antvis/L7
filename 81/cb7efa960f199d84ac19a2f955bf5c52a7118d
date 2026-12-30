@@ -1,0 +1,71 @@
+src/layer/utils/attributes.ts
+  s_fcc965270a40d6::t_4e6948f546ce26 1,161,166,205,214-215,219-235,246-259
+examples/src/demos/component/index.ts
+  s_fcc965270a40d6::t_4d88f235d8021e 1
+src/component/utils/styles.ts
+  s_fcc965270a40d6::t_e25ff955d16617 8,10-11,19-20
+  s_fcc965270a40d6::t_75c92a25c2d076 3-4,15-18
+  s_fcc965270a40d6::t_64f727e3842af1 6-7,9,12-14
+src/component/index.ts
+  s_fcc965270a40d6::t_ae1545fa256461 5
+  s_fcc965270a40d6::t_75c92a25c2d076 1-4,6-12
+test/visual/examples.test.ts
+  s_fcc965270a40d6::t_ae1545fa256461 187-188,210-211,265
+  s_fcc965270a40d6::t_64f727e3842af1 201-203,215-216,222-231,235-243
+  s_fcc965270a40d6::t_6089f242ffea00 158,168,178-186,189,194,200,206-209,212-214,217-221,232-234,246-254,257,260-264,266-269
+src/map.ts
+  s_fcc965270a40d6::t_f9854583737ee9 8-12,45,61-64,133-141,144-145,148-153,156-161,257,488-491,560
+  s_fcc965270a40d6::t_4e6948f546ce26 31,262,277,280
+src/component/utils/dom.ts
+  s_fcc965270a40d6::t_75c92a25c2d076 1-13
+examples/src/index.css
+  s_fcc965270a40d6::t_8f41b8c7329b58 17-34
+src/component/control.ts
+  s_fcc965270a40d6::t_75c92a25c2d076 1,3,5-6,11-20,22-26,28-32,35-48,50,53,55-66,68-73,75-87,91-93,95-101,103-116,118-120,122-123,128,135-136,138-188
+  s_fcc965270a40d6::t_64f727e3842af1 7-9,27,49,51-52,54,117
+  s_fcc965270a40d6::t_6089f242ffea00 102
+  s_fcc965270a40d6::t_ae1545fa256461 21,33-34,67,74,88-90,94,121,124-127,129-134,137
+examples/src/utils/layer-panel.ts
+  s_fcc965270a40d6::t_2b12c5d3b408cb 20-22,24,27-31
+  s_fcc965270a40d6::t_8f41b8c7329b58 1,4-11,23
+src/component/utils/index.ts
+  s_fcc965270a40d6::t_75c92a25c2d076 1
+L7-2x-3x-capability-matrix.md
+  s_fcc965270a40d6::t_4e6948f546ce26 78-79,81-82
+  s_fcc965270a40d6::t_f9854583737ee9 80
+examples/src/demos/index.js
+  s_fcc965270a40d6::t_4d88f235d8021e 36
+src/index.ts
+  s_fcc965270a40d6::t_f9854583737ee9 6-7,9-10,12-13
+  s_fcc965270a40d6::t_ae1545fa256461 8
+examples/src/demos/component/controls.jsx
+  s_fcc965270a40d6::t_f5f9cfdd211d5a 19,51
+  s_fcc965270a40d6::t_64f727e3842af1 1,4,8-11,27-28,31-32,37,42-44,55,57,63-64,69
+  s_fcc965270a40d6::t_bfbedcbff316d5 7,12,20,30,34,56,58
+  s_fcc965270a40d6::t_84adeb14a2b6d9 13-18,38-41,45-50,52-54
+  s_fcc965270a40d6::t_4d88f235d8021e 2,5,21-24,29,61,66-68,70
+  s_fcc965270a40d6::t_686998d6f89e1c 3,6,25-26,33,35-36,59-60,62,65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "81cb7efa960f199d84ac19a2f955bf5c52a7118d",
+  "prompts": {},
+  "sessions": {
+    "s_fcc965270a40d6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a243aa-32fc-7393-b04a-2f4eecf06332",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_2b12c5d3b408cb": 18,
+    "t_64f727e3842af1": 18,
+    "t_84adeb14a2b6d9": 19,
+    "t_8f41b8c7329b58": 17,
+    "t_f5f9cfdd211d5a": 19
+  }
+}

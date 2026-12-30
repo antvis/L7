@@ -1,0 +1,39 @@
+site/maps/jiangshan/utils/index.ts
+  s_0ee55843004cb9::t_840f57c5465500 9-12
+  s_0ee55843004cb9::t_d5686ad80d1021 1-8,13-17
+site/vite.mjs
+  s_0ee55843004cb9::t_d5686ad80d1021 120-123
+site/maps/jiangshan/index.ts
+  s_0ee55843004cb9::t_d5686ad80d1021 1-2,4,31-32,45,47-49,72,160,176-187,289,324-325,327
+  s_0ee55843004cb9::t_b05e07611ba835 33-34,326
+  s_0ee55843004cb9::t_1035ccf6d0e800 328
+site/maps/jiangshan/index.html
+  s_0ee55843004cb9::t_d5686ad80d1021 49-52,62-65
+site/maps/jiangshan/style.css
+  s_0ee55843004cb9::t_d5686ad80d1021 29,35,49-51,110,121-123
+  s_0ee55843004cb9::t_b05e07611ba835 33-34
+  s_0ee55843004cb9::t_eeeea411e859bb 124-125
+site/tsconfig.json
+  s_0ee55843004cb9::t_d5686ad80d1021 7-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "2302afda904c3dfed5383579ade3968b4b6b3239",
+  "prompts": {},
+  "sessions": {
+    "s_0ee55843004cb9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28768-137a-7733-8762-aa3822eed824",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_840f57c5465500": 41,
+    "t_b05e07611ba835": 40,
+    "t_d5686ad80d1021": 38
+  }
+}

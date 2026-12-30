@@ -1,0 +1,59 @@
+site/demos/indoor-hysan-place.js
+  s_dd1a9c4817f405::t_c5542149c3081e 3,9-17,25,81
+  s_dd1a9c4817f405::t_ada1a75d44a86b 78,104-112,116-117,170
+site/demos/geojson-bounds.js
+  s_dd1a9c4817f405::t_ada1a75d44a86b 28
+site/demos/globe-to-city.js
+  s_dd1a9c4817f405::t_988b179b5377a8 31,34
+  s_dd1a9c4817f405::t_ada1a75d44a86b 32
+site/demos/heatmap-grid-3d.js
+  s_dd1a9c4817f405::t_ada1a75d44a86b 1,7-11,13-16,19-34
+  s_dd1a9c4817f405::t_940553dbafcbd8 12,17-18
+site/demos/hangzhou-terrain-route.js
+  s_dd1a9c4817f405::t_ada1a75d44a86b 66-68
+  s_dd1a9c4817f405::t_a3c71e14acf95a 31-37,98
+site/demos/icon-airport-atlas.js
+  s_dd1a9c4817f405::t_ada1a75d44a86b 25-26
+site/demos/temperature-grid.js
+  s_dd1a9c4817f405::t_ada1a75d44a86b 18
+  s_dd1a9c4817f405::t_c5542149c3081e 11
+src/map.ts
+  s_dd1a9c4817f405::t_5be377920d06c1 699-706,708,721-724,735,739
+site/demos/scene-china-aqi-glow.js
+  s_dd1a9c4817f405::t_ada1a75d44a86b 25-27,35-36,44-45
+  s_dd1a9c4817f405::t_c5542149c3081e 39-41
+site/demos/scene-china-migration-glow.js
+  s_dd1a9c4817f405::t_ada1a75d44a86b 45,54
+test/unit/map.test.ts
+  s_dd1a9c4817f405::t_c8d74001ecd8cf 176-198
+site/content/examples.mjs
+  s_dd1a9c4817f405::t_988b179b5377a8 146,149
+site/demos/layer-spec-roundtrip.js
+  s_dd1a9c4817f405::t_ada1a75d44a86b 25,30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "127ea1cc11c5e3c759575eb8ae7f5f192d35ee76",
+  "prompts": {},
+  "sessions": {
+    "s_dd1a9c4817f405": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb7-e9fe-7d42-87c7-cc6a359dc442",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_47182291372a67": 54,
+    "t_5be377920d06c1": 54,
+    "t_940553dbafcbd8": 54,
+    "t_988b179b5377a8": 54,
+    "t_ada1a75d44a86b": 54,
+    "t_c5542149c3081e": 54,
+    "t_c8d74001ecd8cf": 54,
+    "t_f05939322889f8": 54
+  }
+}

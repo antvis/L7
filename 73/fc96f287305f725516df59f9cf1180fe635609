@@ -1,0 +1,94 @@
+src/webmcp/register.ts
+  s_bb1eef64ee2892::t_cd9f0848ae42c2 1-47
+src/webmcp/index.ts
+  s_bb1eef64ee2892::t_89de13c279cdda 1-2
+site/content/chapters.json
+  s_bb1eef64ee2892::t_de0221b81659e4 9
+tsup.config.ts
+  s_bb1eef64ee2892::t_89de13c279cdda 7
+src/webmcp/tools/describe-data.ts
+  s_bb1eef64ee2892::t_58b8ca8025a4f4 1-10
+src/webmcp/tools/set-basemap-preset.ts
+  s_bb1eef64ee2892::t_58b8ca8025a4f4 1-13
+README.zh-CN.md
+  s_bb1eef64ee2892::t_de0221b81659e4 27-28
+site/content/docs/en/advanced-webmcp.md
+  s_bb1eef64ee2892::t_281ddf674fef31 1-82
+skills/antv-l7/SKILL.md
+  s_bb1eef64ee2892::t_281ddf674fef31 4,32
+site/content/docs/en/skill.md
+  s_bb1eef64ee2892::t_281ddf674fef31 28-29
+src/webmcp/tools/set-layer-filter.ts
+  s_bb1eef64ee2892::t_58b8ca8025a4f4 1-14
+src/webmcp/tools/show-popup.ts
+  s_bb1eef64ee2892::t_58b8ca8025a4f4 1-13
+site/content/docs/zh/advanced-webmcp.md
+  s_bb1eef64ee2892::t_281ddf674fef31 1-82
+src/webmcp/tools/query-data.ts
+  s_bb1eef64ee2892::t_58b8ca8025a4f4 1-18
+README.md
+  s_bb1eef64ee2892::t_de0221b81659e4 27-28
+test/unit/webmcp.test.ts
+  s_bb1eef64ee2892::t_e0e9057f7194b6 121-122
+  s_bb1eef64ee2892::t_9a69502de9b812 1-120,123-154
+src/webmcp/utils/index.ts
+  s_bb1eef64ee2892::t_58b8ca8025a4f4 1,4,6-28,36,60
+  s_bb1eef64ee2892::t_0203b640088cdc 2-3,5,29-35,37-59,61-134
+site/content/docs/zh/skill.md
+  s_bb1eef64ee2892::t_281ddf674fef31 28-29
+skills/antv-l7/references/advanced.md
+  s_bb1eef64ee2892::t_281ddf674fef31 15-18
+src/webmcp/tools/list-layers.ts
+  s_bb1eef64ee2892::t_58b8ca8025a4f4 1-12
+src/webmcp/types.ts
+  s_bb1eef64ee2892::t_89de13c279cdda 1-41
+  s_bb1eef64ee2892::t_58b8ca8025a4f4 42-51
+site/content/docs/zh/map.md
+  s_bb1eef64ee2892::t_de0221b81659e4 272
+  s_bb1eef64ee2892::t_8e3e27f78b24ff 270-271,273
+site/content/docs/en/map.md
+  s_bb1eef64ee2892::t_de0221b81659e4 272
+  s_bb1eef64ee2892::t_8e3e27f78b24ff 270-271,273
+src/webmcp/tools/set-layer-visibility.ts
+  s_bb1eef64ee2892::t_58b8ca8025a4f4 1-15
+src/webmcp/tools/get-view.ts
+  s_bb1eef64ee2892::t_58b8ca8025a4f4 1-7
+src/webmcp/tools/set-view.ts
+  s_bb1eef64ee2892::t_58b8ca8025a4f4 1-38
+src/webmcp/tools/index.ts
+  s_bb1eef64ee2892::t_58b8ca8025a4f4 1-11
+package.json
+  s_bb1eef64ee2892::t_89de13c279cdda 61-70
+src/webmcp/tools/run-spatial-analysis.ts
+  s_bb1eef64ee2892::t_58b8ca8025a4f4 1-22
+src/webmcp/tools/set-layer-style.ts
+  s_bb1eef64ee2892::t_58b8ca8025a4f4 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "73fc96f287305f725516df59f9cf1180fe635609",
+  "prompts": {},
+  "sessions": {
+    "s_bb1eef64ee2892": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28874-2179-7953-b111-1e72c40f8056",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0203b640088cdc": 29,
+    "t_281ddf674fef31": 41,
+    "t_58b8ca8025a4f4": 30,
+    "t_7cfab1867747ea": 29,
+    "t_89de13c279cdda": 29,
+    "t_8e3e27f78b24ff": 33,
+    "t_9a69502de9b812": 29,
+    "t_cd9f0848ae42c2": 32,
+    "t_de0221b81659e4": 37,
+    "t_e0e9057f7194b6": 33
+  }
+}

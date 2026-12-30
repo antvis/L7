@@ -1,0 +1,21 @@
+src/utils/basemap.ts
+  s_55ecbb833f66ea::t_b750497392bcce 65-66
+test/unit/basemap/factory.test.ts
+  s_55ecbb833f66ea::t_fac22da5f746af 10,47-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "cc1c0094ea384f546056cba86e9a8e5bc2239f33",
+  "prompts": {},
+  "sessions": {
+    "s_55ecbb833f66ea": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29794-7fa9-7a00-b4d8-3e5743c20bb9",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

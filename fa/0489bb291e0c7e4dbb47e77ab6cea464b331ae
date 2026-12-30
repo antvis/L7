@@ -1,0 +1,25 @@
+test/unit/layer/utils/attributes.test.ts
+  s_3089bf6efb253e::t_1e5416b3b62c36 6,9,20-97
+test/unit/layer/utils/geodesic.test.ts
+  s_3089bf6efb253e::t_82c47eb6731904 2-3,38-57
+test/unit/layer/utils/line-stroke.test.ts
+  s_3089bf6efb253e::t_23c77404b1eb9c 1-59
+test/unit/layer/utils/path.test.ts
+  s_3089bf6efb253e::t_2038d2ab7cb41c 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fa0489bb291e0c7e4dbb47e77ab6cea464b331ae",
+  "prompts": {},
+  "sessions": {
+    "s_3089bf6efb253e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26319-3cfb-7003-9e2c-a532f1d0fa02",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

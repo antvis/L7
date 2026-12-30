@@ -1,0 +1,14 @@
+site/demos/draw-programmatic.js
+  h_4477cf8be95af6 19-20,22-30,43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "a1fdbf99046d6d27fbdb40ad4064d0794ea624dd",
+  "prompts": {},
+  "humans": {
+    "h_4477cf8be95af6": {
+      "author": "炎熊 <oujinhui.ojh@antgroup.com>"
+    }
+  }
+}

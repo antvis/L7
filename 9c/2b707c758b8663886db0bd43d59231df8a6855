@@ -1,0 +1,39 @@
+test/unit/runtime/layer-manager.test.ts
+  s_702e751c324b9b::t_f9f15d26bef4b5 6,109
+  s_702e751c324b9b::t_f2c9eb05b4ddd3 89,94-97,103-106,110-114
+src/layer/mvt/mvt-layer.ts
+  s_702e751c324b9b::t_0e5396b23b7e2b 171,175-181,185-191,193,265-270
+test/unit/layer/utils/mvt.test.ts
+  s_702e751c324b9b::t_f9f15d26bef4b5 1,36-56
+  s_702e751c324b9b::t_687831d0c2f996 57-58
+src/runtime/layer-manager.ts
+  s_702e751c324b9b::t_0e5396b23b7e2b 142-144
+src/layer/mvt/mvt-source.ts
+  s_702e751c324b9b::t_0e5396b23b7e2b 55
+src/layer/utils/mvt.ts
+  s_702e751c324b9b::t_0e5396b23b7e2b 46
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_702e751c324b9b::t_f2c9eb05b4ddd3 69,78-79,84,94-96,112,115
+  s_702e751c324b9b::t_f9f15d26bef4b5 147-177
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "9c2b707c758b8663886db0bd43d59231df8a6855",
+  "prompts": {},
+  "sessions": {
+    "s_702e751c324b9b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29886-9260-76f2-8809-bd8ce3b42e39",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0e5396b23b7e2b": 2,
+    "t_f2c9eb05b4ddd3": 3,
+    "t_f9f15d26bef4b5": 2
+  }
+}

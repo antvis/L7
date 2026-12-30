@@ -1,0 +1,31 @@
+vite.umd.mjs
+  s_521edbe58a157c::t_ba50ee48fbfbdf 1-5,10-17
+  s_521edbe58a157c::t_9d029319195917 6-9
+.github/workflows/build.yml
+  s_521edbe58a157c::t_ba50ee48fbfbdf 32-34
+package.json
+  s_521edbe58a157c::t_ba50ee48fbfbdf 11-14,27-28,33-34,37-38,41-43,50
+  s_521edbe58a157c::t_63d6ebe6721f2a 18,35,39
+  s_521edbe58a157c::t_9efff9fde81f4e 36
+  s_521edbe58a157c::t_7d192db653b35a 40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e697ebf0e0e5b25237bd39e797e5fe7222a0c14f",
+  "prompts": {},
+  "sessions": {
+    "s_521edbe58a157c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24b44-d39d-7cd2-8bf2-8a4c4695a542",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_739d2a4e34065d": 4,
+    "t_9d029319195917": 5
+  }
+}

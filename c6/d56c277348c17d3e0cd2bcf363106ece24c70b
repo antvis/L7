@@ -1,0 +1,19 @@
+site/demos/indoor-hysan-place.js
+  s_0a8e23f0ee52ff::t_342edbbcf7796f 13-14,17-39,46,99,101,107-108,142-146,151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "c6d56c277348c17d3e0cd2bcf363106ece24c70b",
+  "prompts": {},
+  "sessions": {
+    "s_0a8e23f0ee52ff": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29c87-da1e-7de3-934a-6ca525049a5f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  }
+}

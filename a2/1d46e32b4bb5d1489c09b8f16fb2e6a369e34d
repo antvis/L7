@@ -1,0 +1,24 @@
+site/public/example-data/sf-s2cells.json
+  s_b99232c4fc61ae::t_d3b80bb36805e3 1
+site/public/example-data/usgs-earthquakes-s2.json
+  s_b99232c4fc61ae::t_d3b80bb36805e3 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "a21d46e32b4bb5d1489c09b8f16fb2e6a369e34d",
+  "prompts": {},
+  "sessions": {
+    "s_b99232c4fc61ae": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29b49-b346-7171-8606-eb1b010017d8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_d3b80bb36805e3": 37
+  }
+}

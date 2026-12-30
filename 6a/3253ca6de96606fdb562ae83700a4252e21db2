@@ -1,0 +1,51 @@
+site/content/docs/zh/basemaps-configuration.md
+  s_42c43dc4dc832c::t_862d310888fcfa 121
+site/content/docs/en/data.md
+  s_42c43dc4dc832c::t_862d310888fcfa 18,45,57,94,106,118-119,131-132
+site/content/docs/zh/map.md
+  s_42c43dc4dc832c::t_862d310888fcfa 172,383
+site/utils/home.ts
+  s_42c43dc4dc832c::t_862d310888fcfa 21,48
+site/content/docs/zh/data.md
+  s_42c43dc4dc832c::t_862d310888fcfa 18,45,57,94,106,118-119,131-132
+site/content/docs/en/advanced-raster.md
+  s_42c43dc4dc832c::t_862d310888fcfa 24,37
+site/content/docs/zh/advanced-raster.md
+  s_42c43dc4dc832c::t_862d310888fcfa 24,37
+site/utils/shell.ts
+  s_42c43dc4dc832c::t_bb813c293e9b7d 14
+site/content/docs/en/data-china-administrative-geojson.md
+  s_42c43dc4dc832c::t_bb813c293e9b7d 13
+site/content/docs/zh/data-china-administrative-geojson.md
+  s_42c43dc4dc832c::t_bb813c293e9b7d 13
+site/content/docs/zh/layers-configuration.md
+  s_42c43dc4dc832c::t_0a243b9046549a 72,176,242-243,288,342,374,422,472,512,559,713,747,806,814-815,901,941,1027
+site/content/docs/en/map.md
+  s_42c43dc4dc832c::t_862d310888fcfa 172,383
+site/content/docs/en/basemaps-configuration.md
+  s_42c43dc4dc832c::t_862d310888fcfa 121
+site/content/docs/en/layers-configuration.md
+  s_42c43dc4dc832c::t_0a243b9046549a 72,176,242-243,288,342,374,422,472,512,559,713,747,806,814-815,901,941,1027
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "6a3253ca6de96606fdb562ae83700a4252e21db2",
+  "prompts": {},
+  "sessions": {
+    "s_42c43dc4dc832c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a78a-3f2d-7bb2-88d7-e766cb0af30e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0a243b9046549a": 2,
+    "t_4de4bbedd429c7": 4,
+    "t_862d310888fcfa": 2,
+    "t_bb813c293e9b7d": 2
+  }
+}

@@ -1,0 +1,35 @@
+test/visual/fixture/cases/layer-cog-full.ts
+  s_7076ab2cf1ae8d::t_a065fd4604d676 22
+test/visual/fixture/cases/layer-model-full.ts
+  s_7076ab2cf1ae8d::t_fc6bd4599d1447 32
+test/visual/fixture/cases/layer-mvt-basic.ts
+  s_7076ab2cf1ae8d::t_048fc15d5e08b3 5
+test/visual/fixture/cases/layer-point-cloud-full.ts
+  s_7076ab2cf1ae8d::t_d9676adf51f3e1 23
+test/visual/fixture/cases/layer-terrain-full.ts
+  s_7076ab2cf1ae8d::t_c62889279c7be6 22-23
+test/visual/fixture/hangzhou-terrain-route.geojson
+  s_7076ab2cf1ae8d::t_99639bef8c67cd 1-50
+test/visual/pixels.test.ts
+  s_7076ab2cf1ae8d::t_436e21fcbe43e7 646,1261
+test/visual/terrain-roadbook.test.ts
+  s_7076ab2cf1ae8d::t_fdc2214bbe257f 16,22,24-25
+test/visual/umd-loaders.test.ts
+  s_7076ab2cf1ae8d::t_eea141f471a986 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "885601503969cda7b0354345b9f429fc49fb9b77",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  }
+}

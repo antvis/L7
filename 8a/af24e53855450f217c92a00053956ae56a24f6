@@ -1,0 +1,55 @@
+site/content/docs/en/basemaps-configuration.md
+  s_4cc7abc3536fda::t_24093434e8e1a2 269
+  s_4cc7abc3536fda::t_3acf36b2589517 267-268
+src/basemap/tianditu.ts
+  s_4cc7abc3536fda::t_3f7f8448e66abe 37,39,42-53,55-72,85-90,92,122-124
+  s_4cc7abc3536fda::t_5ef4672f6ca7e5 40
+  s_4cc7abc3536fda::t_b38cccadb1dda5 1,11-15,26,28,36,38,41
+site/content/docs/zh/basemaps-configuration.md
+  s_4cc7abc3536fda::t_24093434e8e1a2 269
+  s_4cc7abc3536fda::t_54baa981457ee8 267-268
+site/utils/blog.mjs
+  s_4cc7abc3536fda::t_24093434e8e1a2 19
+  s_4cc7abc3536fda::t_3c312c72cbb7ca 18
+README.zh-CN.md
+  s_4cc7abc3536fda::t_24093434e8e1a2 127
+site/demos/tianditu-sdk.js
+  s_4cc7abc3536fda::t_24093434e8e1a2 16-18,22-70,74-82,91-93,95-103,105,107-109,111,113-118,121,125-144
+  s_4cc7abc3536fda::t_6f2e76f5f18b3c 71-72,84-90
+test/visual/tianditu.test.ts
+  s_4cc7abc3536fda::t_e4380f34811006 14-28,35-52,75-76
+  s_4cc7abc3536fda::t_5ef4672f6ca7e5 29-34,59-74
+  s_4cc7abc3536fda::t_f7177d9980c0c4 1-13,53-58,77-88
+site/content/example-catalog.mjs
+  s_4cc7abc3536fda::t_24093434e8e1a2 73-74
+  s_4cc7abc3536fda::t_73d79b18413e77 69
+README.md
+  s_4cc7abc3536fda::t_24093434e8e1a2 127
+src/basemap/factory.ts
+  s_4cc7abc3536fda::t_a88a5727cb2eb5 117,139-143
+src/map.ts
+  s_4cc7abc3536fda::t_bb6e708e68d629 472
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "8aaf24e53855450f217c92a00053956ae56a24f6",
+  "prompts": {},
+  "sessions": {
+    "s_4cc7abc3536fda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bba-2e05-7192-8b95-c461fa6029ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_24093434e8e1a2": 101,
+    "t_3f7f8448e66abe": 100,
+    "t_5ef4672f6ca7e5": 100,
+    "t_6f2e76f5f18b3c": 101,
+    "t_e4380f34811006": 100
+  }
+}

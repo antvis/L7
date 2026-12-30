@@ -1,0 +1,19 @@
+test/unit/basemap/factory.test.ts
+  s_7076ab2cf1ae8d::t_54bca7b14cf2f0 9-10,72-134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0669f6c517157c67c3fc0506b0ef775a3cc89bb9",
+  "prompts": {},
+  "sessions": {
+    "s_7076ab2cf1ae8d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25eb1-d525-7c03-92dd-f91dae5220ac",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  }
+}

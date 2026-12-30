@@ -1,0 +1,29 @@
+test/visual/umd-loaders.test.ts
+  s_9118220def9ad3::t_f8066f769cc22e 26-29
+  s_9118220def9ad3::t_b14d9d578b3e94 30-32,54,77-79,89-93
+src/loader/registry.ts
+  s_9118220def9ad3::t_f8066f769cc22e 1-2
+  s_9118220def9ad3::t_deef750ac7921d 7
+src/layer/model/model-layer.ts
+  s_9118220def9ad3::t_e5a90bf93e511e 3,8,61-62,65
+src/layer/utils/model-scene.ts
+  s_9118220def9ad3::t_b0868d484bc2a8 1-2,31-33
+src/loader/model.ts
+  s_9118220def9ad3::t_0d43269f04de15 1,4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "263c3e4fee3ffb405d432c61d3dc78ac66c4b3de",
+  "prompts": {},
+  "sessions": {
+    "s_9118220def9ad3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28cad-3e7c-70b1-a3df-a10b1893000f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

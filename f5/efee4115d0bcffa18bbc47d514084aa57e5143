@@ -1,0 +1,51 @@
+src/layer/utils/shader.ts
+  s_1ec113c1b2b4f7::t_9a12cf0ef2a586 79
+  s_1ec113c1b2b4f7::t_42d2f9ca316fbf 32,62,118-121,153
+  s_1ec113c1b2b4f7::t_89b178ed64be70 30-31
+  s_1ec113c1b2b4f7::t_82643a6afac9aa 33
+  s_1ec113c1b2b4f7::t_a1f1209536c55b 59-61
+  s_1ec113c1b2b4f7::t_3b79eee45d0cdb 63
+  s_1ec113c1b2b4f7::t_a5cc2bff0b19ca 150-152
+  s_1ec113c1b2b4f7::t_11efcf7ec68f1f 154
+site/demos/component-lifecycle.js
+  s_1ec113c1b2b4f7::t_f1b55fec54fe87 2,7-8,10-14,21-22
+site/demos/control-update-position.js
+  s_1ec113c1b2b4f7::t_f3e08b053d5131 2,7-8,10-14,21-22
+site/demos/geojson-multiline.js
+  s_1ec113c1b2b4f7::t_e744ce4f9884e9 2,7-8,10-14,18-19
+site/demos/layer-visibility.js
+  s_1ec113c1b2b4f7::t_d7e1241149e565 2,9-10,12-16,23-24,32
+site/demos/line-river-rank.js
+  s_1ec113c1b2b4f7::t_b43eb5d2bafd72 2,7-8,10-14,21-23
+site/demos/line-rivers.js
+  s_1ec113c1b2b4f7::t_4e4515e23aab9f 2,4-5,7-25,31-39
+site/demos/scale-vertical.js
+  s_1ec113c1b2b4f7::t_ede0e7f57add5b 2,7-8,10-14,21-22
+site/demos/scene-world-river-glow.js
+  s_1ec113c1b2b4f7::t_9e13d07a4464db 2,4-5,14-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "f5efee4115d0bcffa18bbc47d514084aa57e5143",
+  "prompts": {},
+  "sessions": {
+    "s_1ec113c1b2b4f7": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "be34ef7e-1ad3-4f03-b942-cf4df0343ad7",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_42d2f9ca316fbf": 6,
+    "t_6736c49acf9ccc": 6,
+    "t_879afb53f24720": 6,
+    "t_896b73396269df": 6,
+    "t_9a12cf0ef2a586": 6,
+    "t_cea54db4a35016": 6,
+    "t_ececd317e23932": 6
+  }
+}

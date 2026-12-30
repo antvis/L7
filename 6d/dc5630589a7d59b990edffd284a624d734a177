@@ -1,0 +1,45 @@
+test/layer/utils/image.test.ts
+  s_1e4297c9b20675::t_ecba2b0f093c82 1-31
+src/layer/wind/wind-layer.ts
+  s_9d8824a0fe2df5::t_e400a58e364bf3 34,57,118,128,150,174-177,188,196,223,239-240,243-244,255,267,271,288-291
+  s_9d8824a0fe2df5::t_31f8fbe4f39791 235-238,263-266,292
+test/layer/raster-tile/raster-tile-layer.test.ts
+  s_1e4297c9b20675::t_fc85b6b3cd24bc 1-3,6-19,38-55
+  s_1e4297c9b20675::t_554d5675bcd1c4 56
+src/layer/wind/utils.ts
+  s_1e4297c9b20675::t_e3d32f244ca88d 38-59
+test/layer/wind/utils.test.ts
+  s_1e4297c9b20675::t_e3d32f244ca88d 45-52,54,58-66
+  s_1e4297c9b20675::t_84ab1d9715b55b 53
+  s_1e4297c9b20675::t_0c0c1c4be3971d 67
+test/layer/wind/wind-layer.test.ts
+  s_1e4297c9b20675::t_e3d32f244ca88d 15,18-27
+test/layer/factory.test.ts
+  s_1e4297c9b20675::t_85ddfa9721f333 83-91
+src/layer/text/text-layer.ts
+  s_1e4297c9b20675::t_a1cd68d8e46561 59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "6ddc5630589a7d59b990edffd284a624d734a177",
+  "prompts": {},
+  "sessions": {
+    "s_1e4297c9b20675": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ea2-42e4-7dd2-9a8d-d6b6cd98619b",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_9d8824a0fe2df5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23ea2-6b07-7b92-84dd-d4ca50d392a1",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

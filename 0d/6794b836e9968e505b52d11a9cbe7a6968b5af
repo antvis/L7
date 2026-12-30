@@ -1,0 +1,41 @@
+site/demos/pick-manual.js
+  s_2fd2df70bbed67::t_c898677c6422eb 87
+test/visual/pixels.test.ts
+  s_2fd2df70bbed67::t_c898677c6422eb 802,825,827,835
+src/layer/point/pick.ts
+  s_2fd2df70bbed67::t_c898677c6422eb 5,18,25-26
+src/layer/point/point-layer.ts
+  s_2fd2df70bbed67::t_c898677c6422eb 162
+test/unit/layer/point/point-layer.test.ts
+  s_2fd2df70bbed67::t_838acc409b7618 23,59-66
+  s_2fd2df70bbed67::t_679d3d43592155 67-68
+site/content/docs/zh/layers-configuration.md
+  s_2fd2df70bbed67::t_d2cd1a52e8a39a 37-38,491,612-614,946,988
+site/content/docs/en/layers-configuration.md
+  s_2fd2df70bbed67::t_d2cd1a52e8a39a 37-38,491,612-614,946,988
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "0d6794b836e9968e505b52d11a9cbe7a6968b5af",
+  "prompts": {},
+  "sessions": {
+    "s_2fd2df70bbed67": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a297b3-3b5a-76f0-8831-24063bc06781",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_1bb3680e8a4c1e": 6,
+    "t_353301f7060e9b": 6,
+    "t_5e7576781ff7a3": 6,
+    "t_838acc409b7618": 3,
+    "t_af7f301e32c1ec": 6,
+    "t_c898677c6422eb": 3,
+    "t_d2cd1a52e8a39a": 3
+  }
+}

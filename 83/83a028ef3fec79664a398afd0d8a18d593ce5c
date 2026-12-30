@@ -1,0 +1,22 @@
+site/demos/heatmap-grid-3d.js
+  s_f776e8cc366c3e::t_bb0dcddda17f99 77-78,80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "8383a028ef3fec79664a398afd0d8a18d593ce5c",
+  "prompts": {},
+  "sessions": {
+    "s_f776e8cc366c3e": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "2f4bb858-713a-44d5-a290-44641ea990c2",
+        "model": "codefuse_official_channel/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_bb0dcddda17f99": 9
+  }
+}

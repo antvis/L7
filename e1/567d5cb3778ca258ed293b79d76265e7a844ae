@@ -1,0 +1,21 @@
+test/unit/map.test.ts
+  s_3c83607555d849::t_bde3e1684e5493 149
+test/visual/pixels.test.ts
+  s_3c83607555d849::t_afbc1d4db9e837 344
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "e1567d5cb3778ca258ed293b79d76265e7a844ae",
+  "prompts": {},
+  "sessions": {
+    "s_3c83607555d849": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278e0-36fa-7c12-8901-d49aec2f7f98",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

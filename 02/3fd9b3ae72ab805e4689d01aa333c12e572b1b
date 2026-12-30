@@ -1,0 +1,29 @@
+test/unit/index.test.ts
+  s_dc378358558357::t_55ac8a0eaf22ab 3,12,15,17,20
+  s_dc378358558357::t_c2c2d288cecb80 24
+site/content/docs/en/map.md
+  s_dc378358558357::t_55ac8a0eaf22ab 236
+site/content/docs/zh/map.md
+  s_dc378358558357::t_55ac8a0eaf22ab 236
+src/map.ts
+  s_dc378358558357::t_55ac8a0eaf22ab 217-221
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "023fd9b3ae72ab805e4689d01aa333c12e572b1b",
+  "prompts": {},
+  "sessions": {
+    "s_dc378358558357": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a298be-49d4-76e2-8267-4f47a12346d0",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_55ac8a0eaf22ab": 1
+  }
+}

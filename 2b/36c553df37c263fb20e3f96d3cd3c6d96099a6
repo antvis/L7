@@ -1,0 +1,38 @@
+site/examples.css
+  s_66aaf4bdbcf209::t_0776dcade9772c 54-55,58,64-66,78-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "2b36c553df37c263fb20e3f96d3cd3c6d96099a6",
+  "prompts": {},
+  "sessions": {
+    "s_66aaf4bdbcf209": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ba37-8113-74e2-bce9-0077a546cabd",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0776dcade9772c": 4,
+    "t_0c4879521ac94d": 8,
+    "t_1bbef86dfb045c": 1,
+    "t_27477911b17771": 3,
+    "t_289cbbaa022d56": 3,
+    "t_34d049bf178a7a": 1,
+    "t_7dbc35391344b4": 1,
+    "t_90a079869ee5a1": 6,
+    "t_92904e195fd74a": 2,
+    "t_a84f48313795f9": 3,
+    "t_aa0f2963eadbd3": 2,
+    "t_d2863d252c1914": 10,
+    "t_dc7821bc06d615": 1,
+    "t_e5de711151a1d9": 5,
+    "t_f1b41bafb6625e": 3,
+    "t_f6e8ca35c6ef21": 5,
+    "t_ff8cc2d308123b": 3
+  }
+}

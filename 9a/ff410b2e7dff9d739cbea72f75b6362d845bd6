@@ -1,0 +1,82 @@
+site/demos/model-rotation.js
+  s_5a4fcefaefabda::t_4d1de827e1677d 27
+  s_5a4fcefaefabda::t_f608d3a48a9f06 10
+site/content/example-catalog.mjs
+  s_5a4fcefaefabda::t_e34427898fd2a9 835-836
+site/demos/model-binary-gltf.js
+  s_5a4fcefaefabda::t_cc15c1720fc13e 27
+  s_5a4fcefaefabda::t_e50244995f716a 10
+site/demos/grid-city-population.js
+  s_d93b9e3ddcb71f::t_8732a042026c8c 8-9,14
+site/demos/scene-germany-fuel-prices.js
+  s_ee38c51237b3f3::t_a2b3e9a9482fa5 27-28,30
+site/demos/layer-spec-roundtrip.js
+  s_73b312be31b9ed::t_26d0a69b55d13e 23-24,29-33
+site/demos/model-airport-aircraft.js
+  s_5a4fcefaefabda::t_6c9c6dee2b75fb 10
+  s_5a4fcefaefabda::t_3eb66e55b2c24d 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "9aff410b2e7dff9d739cbea72f75b6362d845bd6",
+  "prompts": {},
+  "sessions": {
+    "s_5a4fcefaefabda": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "1ea54817-e573-4f9b-925e-7b11e0fe4c53",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_73b312be31b9ed": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "802c88cc-e749-4ebe-8981-8303d424bdf3",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_d93b9e3ddcb71f": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "b4a6e664-5d4c-40b4-a008-8816df34f0a0",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_ee38c51237b3f3": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "1ac7a40a-3bb0-41be-afae-fe0f653ea86b",
+        "model": "codefuse_official_channel/GLM-5.3"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_1686185784c7c5": 1,
+    "t_21e6c238b75400": 5,
+    "t_25ed7efebf2177": 1,
+    "t_26d0a69b55d13e": 2,
+    "t_298c4dcc81c837": 5,
+    "t_2f17366683a8df": 1,
+    "t_3e6756d4504ecc": 1,
+    "t_490151a6c5497f": 5,
+    "t_4e6cdd04078541": 4,
+    "t_62110aae57c9f7": 4,
+    "t_8732a042026c8c": 6,
+    "t_9cdd709e48d1dd": 4,
+    "t_a02ca76ad9cc88": 4,
+    "t_a2b3e9a9482fa5": 7,
+    "t_a68fa60751d782": 6,
+    "t_ae9d7bd428ffaa": 1,
+    "t_b79dfd3bcfbeaf": 1,
+    "t_c1665dd3417fcc": 5,
+    "t_cc366538e73d9a": 5,
+    "t_e4a8aba0073ec7": 5,
+    "t_f359bc45370d16": 1,
+    "t_f46c223fe9b42e": 1
+  }
+}

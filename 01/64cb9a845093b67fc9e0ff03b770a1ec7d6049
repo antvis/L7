@@ -1,0 +1,39 @@
+test/visual/fixture/cases/layer-point-cloud-full.ts
+  s_2b36ae6af76961::t_7a4482f11c4efd 20
+site/content/docs/zh/layers-configuration.md
+  s_2b36ae6af76961::t_cba2feb8fe42f4 236-237,901,948
+site/demos/point-cloud-ply.js
+  s_2b36ae6af76961::t_7a4482f11c4efd 28
+skills/antv-l7/references/layers.md
+  s_2b36ae6af76961::t_cba2feb8fe42f4 88,92
+test/visual/fixture/cases/layer-point-cloud-basic.ts
+  s_2b36ae6af76961::t_7a4482f11c4efd 23
+src/layer/point-cloud/point-cloud-layer.ts
+  s_2b36ae6af76961::t_7a4482f11c4efd 57-58,81,98,150,189
+site/content/docs/en/layers-configuration.md
+  s_2b36ae6af76961::t_cba2feb8fe42f4 236-237,901,948
+test/visual/fixture/cases/layer-point-cloud-solid-full.ts
+  s_2b36ae6af76961::t_7a4482f11c4efd 32
+test/visual/picking-audit.test.ts
+  s_2b36ae6af76961::t_7a4482f11c4efd 53
+site/demos/point-cloud-lod.js
+  s_2b36ae6af76961::t_7a4482f11c4efd 26
+test/unit/layer/point-cloud/point-cloud-layer.test.ts
+  s_2b36ae6af76961::t_7a4482f11c4efd 8,17,27,46-48,53,62-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "0164cb9a845093b67fc9e0ff03b770a1ec7d6049",
+  "prompts": {},
+  "sessions": {
+    "s_2b36ae6af76961": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a297e2-61f9-7c53-9aac-c5cdd25c597d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+test/unit/layer/utils/line-stroke.test.ts
+  s_e2d33680a3aa0f::t_1f2b6df51c16f6 80-91
+src/layer/trips/trips-layer.ts
+  s_e2d33680a3aa0f::t_c07718ee4ae1f2 118
+src/layer/utils/line-stroke.ts
+  s_e2d33680a3aa0f::t_c07718ee4ae1f2 34,38,45-51,126,136,198-202
+test/visual/pixels.test.ts
+  s_e2d33680a3aa0f::t_1f2b6df51c16f6 794-816
+src/layer/line/line-layer.ts
+  s_e2d33680a3aa0f::t_c07718ee4ae1f2 114,148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "d3de1e8ced409a350b53d030447360a086410cc8",
+  "prompts": {},
+  "sessions": {
+    "s_e2d33680a3aa0f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c628-d688-7493-9ba3-ed920a788418",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "炎熊 <oujinhui.ojh@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_86827bcef773b8": 3
+  }
+}

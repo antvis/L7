@@ -1,0 +1,25 @@
+site/content/docs/en/data-formats.md
+  s_8d13b2cbb07dcd::t_75f47e2ddf697d 20,22,24-26,28-31
+site/content/docs/en/quickstart.md
+  s_8d13b2cbb07dcd::t_fe631099cf5184 55-56
+site/content/docs/zh/data-formats.md
+  s_8d13b2cbb07dcd::t_394a18436a4fd8 20,22,24-26,28-31
+site/content/docs/zh/quickstart.md
+  s_8d13b2cbb07dcd::t_44316acdc61325 55-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "fdd8641c3ae7c5bada9b9c0c667ee55250db8690",
+  "prompts": {},
+  "sessions": {
+    "s_8d13b2cbb07dcd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27740-5d37-7ae2-96d6-5ab3b207232d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

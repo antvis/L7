@@ -1,0 +1,83 @@
+site/utils/home.ts
+  s_2d26fd7862eb84::t_523f41c8032ee5 1,14
+README.zh-CN.md
+  s_0fe8fdbfc8ba76::t_2c98330fd75a02 1-3,6,13-16,25-31,35-36,40-41,45-48,52-54,57-58,62-67,69-74,76-78,80,84-92,96-98,100-103
+  s_0fe8fdbfc8ba76::t_be6221611977e0 23-24
+  s_0fe8fdbfc8ba76::t_4fd1633904f5df 32-33,37-38,42-43,49-50,55,59-60
+  s_0fe8fdbfc8ba76::t_ac2b0a6342be13 34,39,44,51,56,61,68,93-95,99
+  s_0fe8fdbfc8ba76::t_8044da0b93e87b 75,79,81-83
+  s_0fe8fdbfc8ba76::t_23e9050b2c4225 8
+  s_0fe8fdbfc8ba76::t_2b2ed2ac5daf77 7,9-11,17-22
+  s_0fe8fdbfc8ba76::t_a159060e61fe21 4-5
+  s_0fe8fdbfc8ba76::t_95280fb40da609 12
+site/examples.css
+  s_88e6d8ed30ba24::t_c567460952f20f 69
+site/content/examples.mjs
+  s_88e6d8ed30ba24::t_5ae5248e6cb42f 28,33,36-39,41-42,46,49-52,54-55,59,62-65,67-68
+  s_88e6d8ed30ba24::t_c39e035a20c519 165
+README.md
+  s_0fe8fdbfc8ba76::t_23e9050b2c4225 8
+  s_0fe8fdbfc8ba76::t_be6221611977e0 23-24
+  s_0fe8fdbfc8ba76::t_2b2ed2ac5daf77 7,9-11,17-22
+  s_0fe8fdbfc8ba76::t_0756c5fd1ace56 1-3,6,14-16,25-31,35-36,40-41,45-48,52-54,57-58,62-67,69-74,76-78,80,84-92,96-98,100-103
+  s_0fe8fdbfc8ba76::t_8044da0b93e87b 75,79,81-83
+  s_0fe8fdbfc8ba76::t_ac2b0a6342be13 34,39,44,51,56,61,68,93-95,99
+  s_0fe8fdbfc8ba76::t_4fd1633904f5df 32-33,37-38,42-43,49-50,55,59-60
+  s_0fe8fdbfc8ba76::t_0e2e8bfc6a161b 4-5
+  s_0fe8fdbfc8ba76::t_95c4a8f5811c39 12-13
+site/README.md
+  s_88e6d8ed30ba24::t_5ae5248e6cb42f 23
+site/utils/example-pages.mjs
+  s_88e6d8ed30ba24::t_5ae5248e6cb42f 58,153
+site/content/example-catalog.mjs
+  s_88e6d8ed30ba24::t_89d128a33acd99 112,571,579,635,731,739,747
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "44bb7e45267c7cfc11a02d53b85f6aa48d8c070e",
+  "prompts": {},
+  "sessions": {
+    "s_0fe8fdbfc8ba76": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2498a-9783-7fd1-a442-1b09ece21fc2",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_2d26fd7862eb84": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24981-8731-77e2-8504-92258200abaa",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_88e6d8ed30ba24": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a248d4-2302-7770-8689-76986a7079fe",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0756c5fd1ace56": 1,
+    "t_23e9050b2c4225": 13,
+    "t_259f461c9590e2": 1,
+    "t_2b2ed2ac5daf77": 10,
+    "t_2c98330fd75a02": 1,
+    "t_4fd1633904f5df": 5,
+    "t_523f41c8032ee5": 2,
+    "t_5ae5248e6cb42f": 12,
+    "t_6af88ce108b3ad": 1,
+    "t_8044da0b93e87b": 3,
+    "t_ac2b0a6342be13": 8,
+    "t_be6221611977e0": 12,
+    "t_c567460952f20f": 14,
+    "t_c7adb0140da5fa": 1,
+    "t_e36d416377fc38": 4
+  }
+}

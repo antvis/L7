@@ -1,0 +1,89 @@
+src/layer/heatmap/ramp.ts
+  s_ecb6b48c65cc40::t_092228dc781847 27-28,30-31,35-39
+src/layer/heatmap/heatmap-layer.ts
+  s_ecb6b48c65cc40::t_092228dc781847 2,19,35-37,41,45,49,56-75,79,81-82,90,104,110,114,122-129,139,143-145,180-181,184-187,189,191-192,197-209,213-214,226-245,248,252,258-265,268
+test/unit/map.test.ts
+  s_3089bf6efb253e::t_b417eee6e3e5cd 1-135
+test/visual/utils/browser-tests.ts
+  s_3089bf6efb253e::t_b417eee6e3e5cd 1-47
+test/visual/pixels.test.ts
+  s_3089bf6efb253e::t_b417eee6e3e5cd 1-715
+site/content/docs/en/api-layer-types.md
+  s_ecb6b48c65cc40::t_48fceeea62f3ae 188-189
+site/content/docs/en/layers-aggregation.md
+  s_3089bf6efb253e::t_97b986b7bd43ef 9,16-21
+site/content/docs/zh/api-layer-types.md
+  s_ecb6b48c65cc40::t_f90c7238e09257 188-189
+site/content/docs/zh/layers-aggregation.md
+  s_3089bf6efb253e::t_a1ae686259f6e5 9,16-21
+test/unit/component/component.test.ts
+  s_3089bf6efb253e::t_8be5792c484250 1-380
+test/unit/component/index.ts
+  s_3089bf6efb253e::t_9fbb3f0eb9912e 1
+test/unit/component/utils/index.ts
+  s_3089bf6efb253e::t_a57abc95ac57c0 1
+test/unit/component/utils/scale.test.ts
+  s_3089bf6efb253e::t_837f7f7694aea3 2-6
+test/unit/layer/heatmap/heatmap-layer.test.ts
+  s_3089bf6efb253e::t_73d9206b13edd0 29-33
+test/unit/layer/point-cloud/index.ts
+  s_3089bf6efb253e::t_3d1499580c0fc8 1
+test/unit/layer/point-cloud/point-cloud-layer.test.ts
+  s_3089bf6efb253e::t_c77affbd308cb5 4-6,12
+test/unit/runtime/frame-scheduler.test.ts
+  s_3089bf6efb253e::t_15163b4a345ac2 2
+test/unit/runtime/index.ts
+  s_3089bf6efb253e::t_9fc643ed104959 1
+test/unit/runtime/layer-manager.test.ts
+  s_3089bf6efb253e::t_890db1170d13ec 2-3
+test/visual/fixture/cases/index.ts
+  s_3089bf6efb253e::t_1fdcd738aa4191 12-13,21-23,26,28-29,32-35,37-39,42-44
+test/visual/fixture/cases/mask-outside.ts
+  s_3089bf6efb253e::t_11e70e965a7bdf 1-5
+test/visual/fixture/cases/mask-spotlight.ts
+  s_3089bf6efb253e::t_8a4f661ea96062 1-5
+test/visual/fixture/cases/mask.ts
+  s_3089bf6efb253e::t_52cc11c0450036 1,3-4
+test/visual/fixture/utils/index.ts
+  s_3089bf6efb253e::t_1c5c514c15aca4 1
+test/visual/fixture/utils/mask.ts
+  s_3089bf6efb253e::t_21c030c36aaee0 1-62
+test/visual/screenshot.test.ts
+  s_3089bf6efb253e::t_afea9320981fb6 1-31
+test/visual/utils/browser.ts
+  s_3089bf6efb253e::t_36078cb45c1af7 1-38
+test/visual/utils/index.ts
+  s_3089bf6efb253e::t_f9619e42ce0615 1-3
+test/visual/utils/pixels.ts
+  s_3089bf6efb253e::t_ccfb6b2a07df33 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c5dd19cf140d224b04fc8e2c5e179921c1ac347b",
+  "prompts": {},
+  "sessions": {
+    "s_3089bf6efb253e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26319-3cfb-7003-9e2c-a532f1d0fa02",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_ecb6b48c65cc40": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262ae-4c0e-7b00-a3d7-711e74219872",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_092228dc781847": 16,
+    "t_84c2411e0e2f19": 3,
+    "t_8bf01e41f2b840": 5,
+    "t_b417eee6e3e5cd": 6
+  }
+}

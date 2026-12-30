@@ -1,0 +1,19 @@
+test/unit/map.test.ts
+  s_2431ca5e0c90b0::t_66a5c6f5d1f8a5 98-105,185-217,232,285,299,309,319,322,386
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "a2ec1f7f7364a0f449d8887f4ed02d3f29608e84",
+  "prompts": {},
+  "sessions": {
+    "s_2431ca5e0c90b0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278e6-130e-7b63-8a52-fe136d747c83",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+site/content/docs/zh/map.md
+  s_4cc7abc3536fda::t_b603df30008552 338-339
+src/map.ts
+  s_4cc7abc3536fda::t_b37d529a517265 285
+  s_4cc7abc3536fda::t_a3ab5858e8b5c9 287-298
+site/content/docs/en/map.md
+  s_4cc7abc3536fda::t_167e2d06960213 338-339
+test/unit/layer/raster-tile/raster-tile-layer.test.ts
+  s_4cc7abc3536fda::t_319aaf53be101d 152-193
+src/engine/camera.ts
+  s_4cc7abc3536fda::t_59f6e301388e59 20-21
+test/visual/pixels.test.ts
+  s_4cc7abc3536fda::t_c394dce57d13da 1077,1089
+test/unit/basemap/standalone-provider.test.ts
+  s_4cc7abc3536fda::t_4a27f2f7ffa0e0 3,84
+  s_4cc7abc3536fda::t_b338a98180b31d 79,97-107,109
+  s_4cc7abc3536fda::t_0c5e6ea75ee5df 82,87-89,96,108,110
+site/demos/globe-to-city.js
+  s_4cc7abc3536fda::t_c60e7fbf4f8b02 80
+  s_4cc7abc3536fda::t_283b6f0e8c2b55 50
+src/basemap/standalone-provider.ts
+  s_4cc7abc3536fda::t_e9d757ea98ee3e 74,76,90
+  s_4cc7abc3536fda::t_b3a12def1529e4 72-73,75,77-89,103
+  s_4cc7abc3536fda::t_b8f697b59dfbcc 62,64,67,91,104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "a5ef5ef06398b7c68acb21b7f56fa13eaf115b13",
+  "prompts": {},
+  "sessions": {
+    "s_4cc7abc3536fda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bba-2e05-7192-8b95-c461fa6029ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0c5e6ea75ee5df": 33,
+    "t_12eb45d4f7f51b": 33,
+    "t_167e2d06960213": 34,
+    "t_319aaf53be101d": 34,
+    "t_4a27f2f7ffa0e0": 33,
+    "t_59f6e301388e59": 34,
+    "t_a3ab5858e8b5c9": 33,
+    "t_b338a98180b31d": 34,
+    "t_b37d529a517265": 34,
+    "t_b3a12def1529e4": 33,
+    "t_b603df30008552": 34,
+    "t_c394dce57d13da": 34,
+    "t_c60e7fbf4f8b02": 33,
+    "t_e9d757ea98ee3e": 34
+  }
+}

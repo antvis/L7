@@ -1,0 +1,172 @@
+site/content/docs/zh/api-layers.md
+  s_21200eef814e82::t_6e7888e0491a85 124,129
+src/runtime/layer-manager.ts
+  s_21200eef814e82::t_e0ae55f664c99b 17,27,135-136,152,159
+  s_21200eef814e82::t_fe63ff19cb8a2c 117-118,137
+  s_21200eef814e82::t_e04190e296ff3c 40,48,53,70,91
+  s_21200eef814e82::t_9bf209605010e9 1-16,18-26,28-39,41-47,49-52,54-69,71-90,92-93,100,102-106,108-116,119-134,138-151,153-158,160-162
+  s_21200eef814e82::t_9c62e32b26276d 94-99,101,107
+test/unit/frame-scheduler.test.ts
+  s_21200eef814e82::t_3afd64032cb137 5-6,9-11,28,40
+  s_21200eef814e82::t_e8dd06e896e610 33-37
+  s_21200eef814e82::t_6e7888e0491a85 1-4,7-8,12-27,29-32,38-39,41-70
+src/layer/line/line-layer.ts
+  s_21200eef814e82::t_54fb9e0cc4ea7a 2,5,136
+src/runtime/index.ts
+  s_21200eef814e82::t_e0ae55f664c99b 2
+  s_21200eef814e82::t_9bf209605010e9 1
+site/content/docs/en/api-layers.md
+  s_21200eef814e82::t_6e7888e0491a85 124,129
+src/layer/terrain/terrain-layer.ts
+  s_21200eef814e82::t_aa169f0045aeb6 2,4,94
+src/utils/basemap.ts
+  s_21200eef814e82::t_6b9b8386ae89d9 67-70
+src/layer/cluster/cluster-layer.ts
+  s_21200eef814e82::t_54fb9e0cc4ea7a 6,105
+src/source/index.ts
+  s_21200eef814e82::t_9bf209605010e9 2
+test/unit/layer/point-cloud.test.ts
+  s_21200eef814e82::t_f64c1b722c6ba5 50
+src/index.ts
+  s_21200eef814e82::t_eebc9c4845d3a3 37
+test/unit/layer/model/model-layer.test.ts
+  s_21200eef814e82::t_f64c1b722c6ba5 100,127,129,134,163,165,173
+src/map.ts
+  s_21200eef814e82::t_6b9b8386ae89d9 39,89
+  s_21200eef814e82::t_f92e9d3cc43840 330-332,335-337
+  s_21200eef814e82::t_e87f07d444f260 30,38,65-66,108-114,116-117,139,146,306,326,339,378,382,387,395,401,438,447,454-465,467
+  s_21200eef814e82::t_e9619c7e3ae9bb 308
+  s_21200eef814e82::t_efaaf1190921c8 310-318,446
+  s_21200eef814e82::t_9c62e32b26276d 466
+  s_21200eef814e82::t_49c699b7fa41cc 468
+src/layer/text/text-layer.ts
+  s_21200eef814e82::t_54fb9e0cc4ea7a 2,5,128
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_21200eef814e82::t_7b5cfb3bfaa9ae 25,35
+  s_21200eef814e82::t_b2621fcf3ac19d 1-3,7,9,17-24,26-34,36
+  s_21200eef814e82::t_2e51897bc81515 37
+src/layer/bitmap/bitmap-layer.ts
+  s_21200eef814e82::t_aa169f0045aeb6 2,4,47,49
+src/source/tile-source.ts
+  s_21200eef814e82::t_9bf209605010e9 1-2,4-18,22-41,43-46,48-53,56-57,61-62,64-77
+  s_21200eef814e82::t_1515250bbeeb5d 55,58-60
+  s_21200eef814e82::t_9c62e32b26276d 3,19-21
+  s_21200eef814e82::t_efaaf1190921c8 42,47,54,63
+test/unit/source/tile-source.test.ts
+  s_21200eef814e82::t_efaaf1190921c8 68,83
+  s_21200eef814e82::t_3afd64032cb137 1,38,49,56-58,60-61,64-65
+  s_21200eef814e82::t_7b5cfb3bfaa9ae 2
+  s_21200eef814e82::t_6e7888e0491a85 3-27,29-37,39-48,50-55,59,62-63,66-67,69-82,84-88
+  s_21200eef814e82::t_9c62e32b26276d 28
+test/unit/layer/wind/wind-layer.test.ts
+  s_21200eef814e82::t_f64c1b722c6ba5 1-3,34-35,37-42,46-52
+test/unit/basemap/factory.test.ts
+  s_21200eef814e82::t_6b9b8386ae89d9 10
+  s_21200eef814e82::t_9c62e32b26276d 184,192-193
+test/unit/layer/trips/trips-layer.test.ts
+  s_21200eef814e82::t_f64c1b722c6ba5 1-3,21-22,24-29,31,33-35
+src/layer/index.ts
+  s_21200eef814e82::t_eebc9c4845d3a3 3
+src/layer/polygon/polygon-layer.ts
+  s_21200eef814e82::t_54fb9e0cc4ea7a 2,5,89-90
+src/layer/cog/cog-layer.ts
+  s_21200eef814e82::t_aa169f0045aeb6 2,4,72,95
+src/layer/trips/trips-layer.ts
+  s_21200eef814e82::t_dc7c22cfc0f3c6 2,5,203,277,280-281,336,351
+src/layer/layer.ts
+  s_21200eef814e82::t_9bf209605010e9 5-12,69
+src/layer/heatmap/heatmap-layer.ts
+  s_21200eef814e82::t_54fb9e0cc4ea7a 5,103
+src/layer/mask/mask-layer.ts
+  s_21200eef814e82::t_aa169f0045aeb6 2,5,103,107
+src/layer/point-cloud/point-cloud-layer.ts
+  s_21200eef814e82::t_aa169f0045aeb6 1,4,97
+src/runtime/frame-scheduler.ts
+  s_21200eef814e82::t_9bf209605010e9 1-31
+src/layer/point/point-layer.ts
+  s_21200eef814e82::t_54fb9e0cc4ea7a 2,5,67
+src/layer/column/column-layer.ts
+  s_21200eef814e82::t_aa169f0045aeb6 2,5,87
+src/layer/wind/wind-layer.ts
+  s_21200eef814e82::t_dc7c22cfc0f3c6 1,5,129,164-165,212,225
+src/layer/raster-tile/tile.ts
+  s_21200eef814e82::t_50b9b990e62099 83-87
+src/layer/mvt/mvt-layer.ts
+  s_21200eef814e82::t_efaaf1190921c8 120
+  s_21200eef814e82::t_56fa90dacd325c 1,3,5,9,53,55,73-74,76-79,82-83,87-88,91-93,96,122,125-126,131-134,137,140,148-150,153,161,166,175,180,189
+  s_21200eef814e82::t_9c62e32b26276d 75
+test/visual/examples.test.ts
+  s_21200eef814e82::t_b2621fcf3ac19d 51-68,176-178,195-203,206-233
+  s_21200eef814e82::t_deb61e9cc6265e 179-194,204-205
+  s_21200eef814e82::t_77a20acbea74bd 234,236-262
+  s_21200eef814e82::t_59c11a99e26a8b 235
+src/layer/cell-layer.ts
+  s_21200eef814e82::t_54fb9e0cc4ea7a 1,5,97
+src/layer/model/model-layer.ts
+  s_21200eef814e82::t_dc7c22cfc0f3c6 1,4,31,57,59,66,76
+test/unit/layer-manager.test.ts
+  s_21200eef814e82::t_a77b1cfca2b17a 66-76
+  s_21200eef814e82::t_3afd64032cb137 33,35-38,42-44,48-49
+  s_21200eef814e82::t_6e7888e0491a85 1-32,34,39-41,45-47,50-65,77-87,89-98,100-120
+  s_21200eef814e82::t_27d2a5e8610f1b 88,99
+src/utils/index.ts
+  s_21200eef814e82::t_6b9b8386ae89d9 6
+test/unit/layer/raster-tile/raster-tile-layer.test.ts
+  s_21200eef814e82::t_b2621fcf3ac19d 59,69-70,77-81
+  s_21200eef814e82::t_77a20acbea74bd 31-58
+src/layer/icon/icon-layer.ts
+  s_21200eef814e82::t_54fb9e0cc4ea7a 2,5,119
+src/layer/raster-tile/raster-tile-layer.ts
+  s_21200eef814e82::t_50b9b990e62099 4-5,17,37,47,54,75-80,83,85,94-98,101,126,129-130,135-147,155
+  s_21200eef814e82::t_efaaf1190921c8 118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "934c89488e52b82665007a43324708c1636d8cdc",
+  "prompts": {},
+  "sessions": {
+    "s_21200eef814e82": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25396-aa88-7510-b7d6-daf63605eb9a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_1515250bbeeb5d": 7,
+    "t_27d2a5e8610f1b": 20,
+    "t_3afd64032cb137": 23,
+    "t_50b9b990e62099": 6,
+    "t_54fb9e0cc4ea7a": 6,
+    "t_56fa90dacd325c": 6,
+    "t_6b9b8386ae89d9": 12,
+    "t_6e7888e0491a85": 7,
+    "t_77a20acbea74bd": 17,
+    "t_7ae9005986ae64": 20,
+    "t_7b5cfb3bfaa9ae": 23,
+    "t_81d89ddf52d5e8": 4,
+    "t_8d97d16d5c8440": 4,
+    "t_948e909f937645": 7,
+    "t_9bf209605010e9": 6,
+    "t_9c62e32b26276d": 17,
+    "t_a77b1cfca2b17a": 17,
+    "t_aa169f0045aeb6": 6,
+    "t_b2621fcf3ac19d": 15,
+    "t_caea976e9f7cc1": 6,
+    "t_dc7c22cfc0f3c6": 6,
+    "t_deb61e9cc6265e": 15,
+    "t_e04190e296ff3c": 10,
+    "t_e0ae55f664c99b": 12,
+    "t_e87f07d444f260": 6,
+    "t_e8dd06e896e610": 7,
+    "t_e9619c7e3ae9bb": 7,
+    "t_eebc9c4845d3a3": 6,
+    "t_efaaf1190921c8": 15,
+    "t_f64c1b722c6ba5": 6,
+    "t_f92e9d3cc43840": 6,
+    "t_fe63ff19cb8a2c": 20
+  }
+}

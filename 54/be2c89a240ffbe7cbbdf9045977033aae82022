@@ -1,0 +1,86 @@
+site/content/docs/zh/components-configuration.md
+  s_44e7e70914cdb0::t_ec2816a00fba8e 3,74-80,82-95,99-105,108-111
+  s_44e7e70914cdb0::t_5e7a0e6e83ed81 81,96-98,106-107
+  s_44e7e70914cdb0::t_cc0a919c8032c0 112
+site/content/example-catalog.mjs
+  s_44e7e70914cdb0::t_5e7a0e6e83ed81 1213-1214
+  s_44e7e70914cdb0::t_f529c3f1c90cf7 1208-1212,1215-1225
+site/demos/marker-pickup.js
+  s_44e7e70914cdb0::t_f529c3f1c90cf7 1-12,14,17-18,21-22,37,41
+  s_44e7e70914cdb0::t_5e7a0e6e83ed81 13,15-16,19-20,23-25,27-36,38-40
+  s_44e7e70914cdb0::t_ce6513964da3b2 26
+site/demos/marker-globe.js
+  s_44e7e70914cdb0::t_f529c3f1c90cf7 1-25
+src/component/marker.ts
+  s_44e7e70914cdb0::t_0531f436dabf16 1-2,4,7-28,33-84,87,91-112,115-209
+  s_44e7e70914cdb0::t_48b9fa29b55cfd 3,5-6,29-32,85-86,88-90,113-114
+site/content/docs/en/migration.md
+  s_44e7e70914cdb0::t_ec2816a00fba8e 17
+site/content/docs/zh/map.md
+  s_44e7e70914cdb0::t_ec2816a00fba8e 232,234,236,244,254
+site/content/docs/en/components-configuration.md
+  s_44e7e70914cdb0::t_ec2816a00fba8e 3,74-80,82-95,99-105,108-111
+  s_44e7e70914cdb0::t_5e7a0e6e83ed81 81,96-98,106-107
+  s_44e7e70914cdb0::t_36f52a3675a5ed 112
+src/component/index.ts
+  s_44e7e70914cdb0::t_48b9fa29b55cfd 10
+src/index.ts
+  s_44e7e70914cdb0::t_48b9fa29b55cfd 19
+site/content/docs/en/map.md
+  s_44e7e70914cdb0::t_ec2816a00fba8e 232,234,236,244,254
+src/map.ts
+  s_44e7e70914cdb0::t_0531f436dabf16 13-14,21,110,217,221,228-230,235,239
+src/component/utils/marker.ts
+  s_44e7e70914cdb0::t_48b9fa29b55cfd 1-33
+site/content/docs/en/components.md
+  s_44e7e70914cdb0::t_ec2816a00fba8e 11
+skills/antv-l7/references/components.md
+  s_44e7e70914cdb0::t_5e7a0e6e83ed81 8
+  s_44e7e70914cdb0::t_ec2816a00fba8e 3,32-43
+  s_44e7e70914cdb0::t_d3f844857a8151 44
+src/component/utils/index.ts
+  s_44e7e70914cdb0::t_48b9fa29b55cfd 2
+test/unit/component/marker.test.ts
+  s_44e7e70914cdb0::t_171803c315890c 1-17,21-22,24,34-43,45-47,53-95,100-113,117-140,145-146,151-171
+  s_44e7e70914cdb0::t_9c50c6e76b826f 18-20,23,25-33,44,48-52
+  s_44e7e70914cdb0::t_4d5153bd873596 96-99,114-116,141-144,147-150
+site/content/docs/zh/components.md
+  s_44e7e70914cdb0::t_ec2816a00fba8e 11
+skills/antv-l7/SKILL.md
+  s_44e7e70914cdb0::t_ec2816a00fba8e 31
+src/component/utils/styles.ts
+  s_44e7e70914cdb0::t_0531f436dabf16 49-59
+  s_44e7e70914cdb0::t_48b9fa29b55cfd 60
+site/content/docs/zh/migration.md
+  s_44e7e70914cdb0::t_ec2816a00fba8e 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "54be2c89a240ffbe7cbbdf9045977033aae82022",
+  "prompts": {},
+  "sessions": {
+    "s_44e7e70914cdb0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29795-9098-7270-95f0-d99f2d15c595",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_0531f436dabf16": 10,
+    "t_171803c315890c": 10,
+    "t_48b9fa29b55cfd": 20,
+    "t_4d5153bd873596": 10,
+    "t_5e7a0e6e83ed81": 20,
+    "t_7a4482f11c4efd": 3,
+    "t_9c50c6e76b826f": 20,
+    "t_cba2feb8fe42f4": 3,
+    "t_ce6513964da3b2": 20,
+    "t_ec2816a00fba8e": 10,
+    "t_efa6ce0961361f": 4,
+    "t_f529c3f1c90cf7": 10
+  }
+}

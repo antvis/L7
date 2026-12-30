@@ -1,0 +1,54 @@
+site/content/docs/en/advanced-picking.md
+  s_2431ca5e0c90b0::t_9f1437e9c3601a 7,10-16,22,61
+site/content/docs/en/api-layers.md
+  s_2431ca5e0c90b0::t_9f1437e9c3601a 57,59
+site/content/docs/zh/advanced-picking.md
+  s_2431ca5e0c90b0::t_9f1437e9c3601a 7,10-16,22,61
+site/content/docs/zh/api-map.md
+  s_2431ca5e0c90b0::t_9f1437e9c3601a 11
+site/content/docs/zh/api-layers.md
+  s_2431ca5e0c90b0::t_9f1437e9c3601a 57,59
+site/content/docs/en/api-map.md
+  s_2431ca5e0c90b0::t_9f1437e9c3601a 11
+site/demos/scene-administrative-divisions.js
+  s_2431ca5e0c90b0::t_c3fd23de5be1c0 26
+site/demos/scene-hangzhou-districts.js
+  s_2431ca5e0c90b0::t_4a058e1a699214 18
+site/demos/scene-us-states.js
+  s_2431ca5e0c90b0::t_90aacae3d5c939 24
+site/demos/scene-xihu-district.js
+  s_2431ca5e0c90b0::t_7cba288c5ede4b 18
+site/demos/scene-zhejiang-province.js
+  s_2431ca5e0c90b0::t_0302125618a533 17
+src/layer/factory.ts
+  s_2431ca5e0c90b0::t_d535e353fba409 1,48-55,60,66,71,124
+src/map.ts
+  s_2431ca5e0c90b0::t_019fa8c5066f9e 45,78-79,99-100,122,466,587-588,621,626,648-650,657-678,706
+src/runtime/feature-interaction.ts
+  s_2431ca5e0c90b0::t_05fc14c142a077 9-11,14-15,18-19,22-23,27,32-35,43
+src/runtime/layer-manager.ts
+  s_2431ca5e0c90b0::t_fe6c8f36fc1642 8,11,17,24,60-63,73-84,112,114,118,127,162-168
+test/unit/map.test.ts
+  s_2431ca5e0c90b0::t_14adaefd6bd477 7,89,93,177,179,181-182,184,197-199,213,222,234-235,237-240,243,249,265,271,273-297,300-301,304-307,309-318,325-326,332-335,342,877
+test/visual/utils/browser-tests.ts
+  s_2431ca5e0c90b0::t_db5f090dab4ed5 4,23,34-38,41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "33edc97a11ac4f057367c1dbb09b4122f9dcd865",
+  "prompts": {},
+  "sessions": {
+    "s_2431ca5e0c90b0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a278e6-130e-7b63-8a52-fe136d747c83",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_9f1437e9c3601a": 20
+  }
+}

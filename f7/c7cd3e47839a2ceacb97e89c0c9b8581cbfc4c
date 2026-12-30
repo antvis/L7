@@ -1,0 +1,24 @@
+site/content/docs/en/draw-configuration.md
+  h_4477cf8be95af6 71,115
+site/content/docs/en/draw.md
+  h_4477cf8be95af6 144
+site/content/docs/zh/draw-configuration.md
+  h_4477cf8be95af6 71,115
+site/content/docs/zh/draw.md
+  h_4477cf8be95af6 144
+src/component/draw.ts
+  h_4477cf8be95af6 163,634-643,1328-1331,1350
+test/unit/component/draw.test.ts
+  h_4477cf8be95af6 328-334,337-338
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "f7c7cd3e47839a2ceacb97e89c0c9b8581cbfc4c",
+  "prompts": {},
+  "humans": {
+    "h_4477cf8be95af6": {
+      "author": "炎熊 <oujinhui.ojh@antgroup.com>"
+    }
+  }
+}

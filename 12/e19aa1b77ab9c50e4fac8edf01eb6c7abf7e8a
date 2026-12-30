@@ -1,0 +1,57 @@
+site/demos/column-earthquake-depth.js
+  s_5446540fb15a37::t_7836030146effd 32-33
+test/visual/fixture/cases/layer-column-full.ts
+  s_5446540fb15a37::t_a12d7440a2738a 35-36
+src/layer/utils/column.ts
+  s_5446540fb15a37::t_bbb6489be88436 1-7,9-17,24,30-31,44-64
+  s_5446540fb15a37::t_3cce83ab851edd 65
+site/demos/cluster-airports.js
+  s_5446540fb15a37::t_7836030146effd 26-27
+site/demos/cluster-quake-count.js
+  s_5446540fb15a37::t_7836030146effd 26-27
+src/layer/column/column-layer.ts
+  s_5446540fb15a37::t_7836030146effd 90
+  s_5446540fb15a37::t_bbb6489be88436 21,51-89,91-92,94-110,119-122,140-144,146,153-154,163-171,178-189,197,204,215-239,244,248,250-253,299
+  s_5446540fb15a37::t_da3c9c0afcf6c5 93
+site/demos/heatmap-grid-3d.js
+  s_5446540fb15a37::t_7836030146effd 85-86
+site/demos/column-building-heights.js
+  s_5446540fb15a37::t_7836030146effd 38-39
+test/visual/pixels.test.ts
+  s_5446540fb15a37::t_a12d7440a2738a 6,13-24,26-37,39-45,47-80,85-93
+  s_5446540fb15a37::t_5b248284c9769e 25,38,46,81-84,94
+site/content/docs/zh/layers-configuration.md
+  s_5446540fb15a37::t_7836030146effd 530-531,783-784
+site/content/docs/en/layers-configuration.md
+  s_5446540fb15a37::t_7836030146effd 530-531,783-784
+test/visual/fixture/cases/layer-cluster-full.ts
+  s_5446540fb15a37::t_a12d7440a2738a 52-53
+src/layer/cluster/cluster-layer.ts
+  s_5446540fb15a37::t_ed551578cb968c 45-48,67-68,89-91,133-135,177-178,183-189,198,203,209-212,219-222
+src/layer/factory.ts
+  s_5446540fb15a37::t_ed551578cb968c 347,352-353,427,433-434
+test/unit/layer/factory.test.ts
+  s_5446540fb15a37::t_99986ab5a5c8ea 2-4,59,62-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "12e19aa1b77ab9c50e4fac8edf01eb6c7abf7e8a",
+  "prompts": {},
+  "sessions": {
+    "s_5446540fb15a37": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0da-248f-7660-b89a-3e2ec0137f8a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_7836030146effd": 16,
+    "t_a12d7440a2738a": 16,
+    "t_bbb6489be88436": 16,
+    "t_ed551578cb968c": 16
+  }
+}

@@ -1,0 +1,169 @@
+examples/src/utils/visual-basemap.ts
+  s_db08940af0a61c::t_f2d35866e7ec90 1-110
+test/unit/layer/grid/grid-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-49
+test/unit/layer/hexagon/hexagon-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-38
+test/unit/basemap/gaode.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-152
+examples/src/demos/layer/grid.jsx
+  s_db08940af0a61c::t_55a38c00aa020d 5,33-35
+test/unit/layer/raster-tile/raster-tile-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-57
+test/unit/utils/color.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-30
+test/unit/layer/factory.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-150
+test/unit/layer/wind/utils.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-68
+test/issue/index.ts
+  s_db08940af0a61c::t_77a75ae5793c19 1
+test/unit/layer/text/atlas.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-36
+test/visual/examples.test.ts
+  s_db08940af0a61c::t_f2d35866e7ec90 72-74
+  s_db08940af0a61c::t_55a38c00aa020d 16-25
+  s_db08940af0a61c::t_3a78164e60c3ef 11-15,28
+  s_db08940af0a61c::t_77a75ae5793c19 1-2,5-10,29-38,40,48-71,75-82
+  s_db08940af0a61c::t_46d18a83af6308 3-4,39,41-47
+  s_db08940af0a61c::t_baf7f1f4976b2c 26-27
+test/unit/layer/utils/resource-tracker.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-14
+examples/src/demos/layer/mask.jsx
+  s_db08940af0a61c::t_ca40f068421ae5 61-63
+  s_db08940af0a61c::t_55a38c00aa020d 4
+vitest.config.ts
+  s_db08940af0a61c::t_77a75ae5793c19 6
+test/unit/layer/cluster/cluster-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-52
+test/unit/layer/text/text-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-37
+test/unit/layer/wind/wind-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-52
+test/unit/index.ts
+  s_db08940af0a61c::t_77a75ae5793c19 1
+examples/src/demos/layer/bitmap.jsx
+  s_db08940af0a61c::t_55a38c00aa020d 4,42-44
+examples/src/demos/layer/icon.jsx
+  s_db08940af0a61c::t_55a38c00aa020d 5,60-62
+test/unit/layer/utils/image.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-31
+test/unit/layer/line/distance.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-13
+test/unit/layer/terrain/terrain-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-22
+test/unit/layer/hexagon/hex.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-23
+examples/src/demos/layer/trips.jsx
+  s_db08940af0a61c::t_55a38c00aa020d 3-4,50-53
+test/unit/layer/heatmap/ramp.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-17
+test/unit/index.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-35
+test/unit/layer/polygon/polygon-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-69
+.gitignore
+  s_db08940af0a61c::t_aa24e9dc27e3d0 18
+test/unit/layer/cog/cog-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-17
+test/unit/layer/icon/icon-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-40
+test/unit/layer/line/arc.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-36
+test/unit/layer/trips/trips-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-26
+test/unit/layer/utils/cog.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-33
+test/unit/layer/utils/quad.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-37
+examples/src/demos/layer/polygon.jsx
+  s_db08940af0a61c::t_77a75ae5793c19 30-51,57
+  s_db08940af0a61c::t_f2d35866e7ec90 52-56
+examples/src/utils/visual-ready.ts
+  s_db08940af0a61c::t_55a38c00aa020d 1-3
+examples/src/demos/layer/hexagon.jsx
+  s_db08940af0a61c::t_55a38c00aa020d 5,33-35
+examples/src/demos/layer/line.jsx
+  s_db08940af0a61c::t_77a75ae5793c19 30-51,57
+  s_db08940af0a61c::t_f2d35866e7ec90 52-56
+examples/src/basemaps.js
+  s_db08940af0a61c::t_55a38c00aa020d 8,12,32
+  s_db08940af0a61c::t_77a75ae5793c19 14,35
+  s_db08940af0a61c::t_f2d35866e7ec90 4,13,33-34
+test/unit/layer/line/line-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-78
+examples/src/demos/layer/column.jsx
+  s_db08940af0a61c::t_baf7f1f4976b2c 4,47-49
+package.json
+  s_db08940af0a61c::t_e3b0b4d8938d0b 31,36-38,45
+  s_db08940af0a61c::t_26ff350e754cf2 29,33,35,39-41
+test/unit/layer/heatmap/heatmap-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-29
+test/unit/layer/mask/mask-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-55
+examples/src/demos/layer/cog.jsx
+  s_db08940af0a61c::t_55a38c00aa020d 4,61-63
+test/unit/basemap/tdt.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-27
+examples/src/demos/layer/arc.jsx
+  s_db08940af0a61c::t_f2d35866e7ec90 62-75
+test/visual/utils/screenshot.ts
+  s_db08940af0a61c::t_f2d35866e7ec90 1-85
+examples/src/data.js
+  s_db08940af0a61c::t_33ee2719b9a078 30,55
+  s_db08940af0a61c::t_cc69fdee2e7774 1-7,12,16-19,36-37,40,61-62,65
+examples/src/utils/index.ts
+  s_db08940af0a61c::t_f2d35866e7ec90 1
+  s_db08940af0a61c::t_55a38c00aa020d 2
+test/unit/layer/arc/arc-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-41
+test/unit/layer/utils/options.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-16
+test/unit/layer/column/column-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-26
+test/unit/source/geojson.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-108
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-19
+test/unit/layer/utils/attributes.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-129
+examples/src/demos/layer/cluster.jsx
+  s_db08940af0a61c::t_55a38c00aa020d 5,40-42
+examples/src/demos/layer/heatmap.jsx
+  s_db08940af0a61c::t_55a38c00aa020d 5,34-36
+test/unit/layer/point/pick.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-35
+test/unit/layer/raster-tile/tile.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-53
+test/unit/layer/polygon/triangulate.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-27
+test/unit/basemap/factory.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-52
+examples/src/demos/layer/text.jsx
+  s_db08940af0a61c::t_55a38c00aa020d 4,48-50
+test/unit/engine/web-mercator.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-70
+examples/src/demos/layer/terrain.jsx
+  s_db08940af0a61c::t_baf7f1f4976b2c 4,46-48
+test/unit/layer/utils/aggregate.test.ts
+  s_db08940af0a61c::t_e79a59b2c4d964 1-10,12-74
+  s_db08940af0a61c::t_5feb9b937f2a72 11
+test/visual/utils/index.ts
+  s_db08940af0a61c::t_119d6f0ba4ce92 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "684736089bef562258b85eded02606da8a1c4dc5",
+  "prompts": {},
+  "sessions": {
+    "s_db08940af0a61c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23f7d-c1b5-7791-9524-029b8b4f8a9b",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

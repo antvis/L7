@@ -1,0 +1,58 @@
+site/content/examples.mjs
+  s_f776e8cc366c3e::t_8e823680436e5e 313,359
+site/content/example-catalog.mjs
+  s_f776e8cc366c3e::t_45692b16021f93 708-709
+  s_f776e8cc366c3e::t_4ae8c3c0be625d 1108
+  s_f776e8cc366c3e::t_7226cfe4dd230d 681,685-689
+site/demos/geojson-multiline.js
+  s_f776e8cc366c3e::t_41881d6e8dcbbb 17
+site/demos/scene-world-river-glow.js
+  s_f776e8cc366c3e::t_e2411aff3e6ec1 4
+site/demos/line-rivers.js
+  s_f776e8cc366c3e::t_b9121c0285c033 4,6
+site/demos/layer-visibility.js
+  s_f776e8cc366c3e::t_82be9d79ad8359 22
+site/demos/heatmap-basic.js
+  s_f776e8cc366c3e::t_b471b1aea61c19 5-8,21-29
+  s_f776e8cc366c3e::t_04785d3d873b83 30
+site/demos/heatmap-grid-3d.js
+  s_f776e8cc366c3e::t_118e2dbd42a679 52-65,77-83
+site/demos/control-update-position.js
+  s_f776e8cc366c3e::t_b5e69fdf9c0b48 20
+site/demos/component-lifecycle.js
+  s_f776e8cc366c3e::t_9c4b9d2a5805de 20
+site/demos/scale-vertical.js
+  s_f776e8cc366c3e::t_8559355273aafd 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "c441109d0feefe5f54117a1b82e2b0760c9340f6",
+  "prompts": {},
+  "sessions": {
+    "s_f776e8cc366c3e": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "2f4bb858-713a-44d5-a290-44641ea990c2",
+        "model": "codefuse_official_channel/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_118e2dbd42a679": 7,
+    "t_3e9485308deeae": 7,
+    "t_41881d6e8dcbbb": 7,
+    "t_45692b16021f93": 7,
+    "t_4ae8c3c0be625d": 7,
+    "t_7226cfe4dd230d": 7,
+    "t_82be9d79ad8359": 7,
+    "t_8559355273aafd": 7,
+    "t_8e823680436e5e": 7,
+    "t_9c4b9d2a5805de": 7,
+    "t_b471b1aea61c19": 7,
+    "t_b5e69fdf9c0b48": 7,
+    "t_b9121c0285c033": 7,
+    "t_e2411aff3e6ec1": 7
+  }
+}

@@ -1,0 +1,109 @@
+src/component/utils/dom.ts
+  s_fcc965270a40d6::t_6f83ea09c79637 1-9
+src/layer/layer.ts
+  s_fcc965270a40d6::t_bf0e85a2ea7dd3 12-13
+src/basemap/camera-provider.ts
+  s_fcc965270a40d6::t_7eebc27d392d90 13-14
+src/component/index.ts
+  s_fcc965270a40d6::t_6f83ea09c79637 1-9
+src/basemap/maplibre.ts
+  s_fcc965270a40d6::t_7eebc27d392d90 2,17-18,60-65
+  s_fcc965270a40d6::t_18897a68352782 66-67
+src/component/marker.ts
+  s_fcc965270a40d6::t_8ed209a203a6b5 1-20
+src/utils/index.ts
+  s_fcc965270a40d6::t_7eebc27d392d90 6
+src/basemap/gaode.ts
+  s_fcc965270a40d6::t_7eebc27d392d90 93,97,105-106
+  s_fcc965270a40d6::t_caae73197feb47 94-96
+  s_fcc965270a40d6::t_9ed640d3dc1e16 98-104
+L7-2x-3x-capability-matrix.md
+  s_fcc965270a40d6::t_29e0fffc959dc2 78-82
+examples/src/demos/component/index.ts
+  s_fcc965270a40d6::t_364b121ad10260 1
+src/layer/utils/attributes.ts
+  s_fcc965270a40d6::t_6a24eb6ed0d30c 177-188,264,339-340,348-349,355-360,365,372-374,377
+  s_fcc965270a40d6::t_c1d8522ff6b4d6 166,171,240,249
+  s_fcc965270a40d6::t_ae6726c3a47530 1,106-110,195-211,253,323-338,341-347,350-354,361-364,366-371,375-376,378-384
+  s_fcc965270a40d6::t_49aee94f8eca37 212
+  s_fcc965270a40d6::t_edc2e65421c833 385
+src/component/control.ts
+  s_fcc965270a40d6::t_8ed209a203a6b5 1-10
+src/component/scale-control.ts
+  s_fcc965270a40d6::t_8ed209a203a6b5 1-28,30-37,39-40
+  s_fcc965270a40d6::t_9ed640d3dc1e16 29,38
+src/component/zoom-control.ts
+  s_fcc965270a40d6::t_8ed209a203a6b5 1-36
+test/visual/examples.test.ts
+  s_fcc965270a40d6::t_a269a487feb0dd 157-234,236-238,240-307
+  s_fcc965270a40d6::t_caae73197feb47 235,239
+src/map.ts
+  s_fcc965270a40d6::t_caae73197feb47 7-14,31-39,356
+  s_fcc965270a40d6::t_9ed640d3dc1e16 179-182
+  s_fcc965270a40d6::t_bf0e85a2ea7dd3 53-54,82-84,88,131-178,183-204,302,317,320,323,357-358,518,533-534,603-606
+test/unit/layer/utils/attributes.test.ts
+  s_fcc965270a40d6::t_29e0fffc959dc2 4,19-20,22-37,39-58
+  s_fcc965270a40d6::t_a269a487feb0dd 21,38
+  s_fcc965270a40d6::t_da20c5a4d01733 59-60
+src/utils/export-image.ts
+  s_fcc965270a40d6::t_7eebc27d392d90 1-10,16-72,80-83
+  s_fcc965270a40d6::t_caae73197feb47 11-15,73-79
+src/component/utils/html-in-canvas.ts
+  s_fcc965270a40d6::t_6f83ea09c79637 1-7,9-13,15-21,23-68
+  s_fcc965270a40d6::t_29e0fffc959dc2 8,14,22
+examples/src/demos/component/components.jsx
+  s_fcc965270a40d6::t_f4b0bb59b48894 1,142-180,187,189
+  s_fcc965270a40d6::t_364b121ad10260 2-34,38-39,41-42,44-72,85-86,95,97,100-104,137,139-141,181-186,188,190-196
+  s_fcc965270a40d6::t_29e0fffc959dc2 35-37,40,43
+  s_fcc965270a40d6::t_7deb2b46e23f9e 73-84,87-94,96,98-99,105-136,138
+examples/src/App.jsx
+  s_fcc965270a40d6::t_364b121ad10260 34-38,73-77,92
+src/component/utils/index.ts
+  s_fcc965270a40d6::t_6f83ea09c79637 1-4
+src/layer/index.ts
+  s_fcc965270a40d6::t_ae6726c3a47530 8
+src/component/fullscreen-control.ts
+  s_fcc965270a40d6::t_8ed209a203a6b5 1-36
+src/component/utils/styles.ts
+  s_fcc965270a40d6::t_bf0e85a2ea7dd3 23
+  s_fcc965270a40d6::t_6f83ea09c79637 1-21,24-37
+  s_fcc965270a40d6::t_caae73197feb47 22
+examples/src/index.css
+  s_fcc965270a40d6::t_7deb2b46e23f9e 3-12
+src/component/component-overlay.ts
+  s_fcc965270a40d6::t_29e0fffc959dc2 44,68
+  s_fcc965270a40d6::t_6f83ea09c79637 1-43,45-67,69-91
+src/layer/utils/index.ts
+  s_fcc965270a40d6::t_ae6726c3a47530 22,31
+examples/src/demos/index.js
+  s_fcc965270a40d6::t_364b121ad10260 36
+src/index.ts
+  s_fcc965270a40d6::t_ae6726c3a47530 32
+  s_fcc965270a40d6::t_bf0e85a2ea7dd3 5-17
+src/component/anchored-overlay.ts
+  s_fcc965270a40d6::t_caae73197feb47 2
+  s_fcc965270a40d6::t_bf0e85a2ea7dd3 16-19
+  s_fcc965270a40d6::t_8ed209a203a6b5 1,3-15,20-78
+src/component/popup.ts
+  s_fcc965270a40d6::t_bf0e85a2ea7dd3 16
+  s_fcc965270a40d6::t_caae73197feb47 23
+  s_fcc965270a40d6::t_8ed209a203a6b5 1-15,17-22,24-47
+src/component/utils/scale.ts
+  s_fcc965270a40d6::t_6f83ea09c79637 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "428dffb973cca224de17aea5d63017ae2d9b909d",
+  "prompts": {},
+  "sessions": {
+    "s_fcc965270a40d6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a243aa-32fc-7393-b04a-2f4eecf06332",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

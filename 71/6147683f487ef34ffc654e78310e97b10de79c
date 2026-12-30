@@ -1,0 +1,181 @@
+src/layer/utils/quad.ts
+  s_38de0997a9841d::t_facf98503e693e 52,58
+src/layer/point-cloud/point-cloud-layer.ts
+  s_38de0997a9841d::t_facf98503e693e 153,155-156
+src/layer/utils/point-cloud-picking.ts
+  s_38de0997a9841d::t_facf98503e693e 25
+src/layer/utils/shader.ts
+  s_38de0997a9841d::t_facf98503e693e 34,114
+test/visual/fixture/cases/data-geojson-inline.ts
+  s_38de0997a9841d::t_facf98503e693e 7
+test/unit/layer/terrain-tile/terrain-tile-layer.test.ts
+  s_38de0997a9841d::t_facf98503e693e 4,174,177
+site/demos/camera-planar-distance.js
+  s_38de0997a9841d::t_facf98503e693e 5
+test/visual/umd-loaders.test.ts
+  s_38de0997a9841d::t_facf98503e693e 1-85
+src/layer/utils/attributes.ts
+  s_38de0997a9841d::t_facf98503e693e 127-129
+test/visual/fixture/cases/basemap-globe-full.ts
+  s_38de0997a9841d::t_facf98503e693e 19
+site/demos/floor-plan.js
+  s_38de0997a9841d::t_facf98503e693e 7-14
+test/visual/fixture/cases/layer-mask-spotlight-full.ts
+  s_38de0997a9841d::t_facf98503e693e 16
+site/content/docs/zh/api-map.md
+  s_38de0997a9841d::t_facf98503e693e 30,168,181,201,281
+test/unit/layer/utils/attributes.test.ts
+  s_38de0997a9841d::t_facf98503e693e 89-128
+test/visual/fixture/cases/layer-icon-full.ts
+  s_38de0997a9841d::t_facf98503e693e 31
+site/content/docs/en/quickstart.md
+  s_38de0997a9841d::t_facf98503e693e 55-56
+src/basemap/index.ts
+  s_38de0997a9841d::t_facf98503e693e 3
+test/visual/fixture/cases/layer-heatmap-full.ts
+  s_38de0997a9841d::t_facf98503e693e 7
+test/visual/fixture/cases/component-scale-basic.ts
+  s_38de0997a9841d::t_facf98503e693e 7
+site/content/docs/zh/components.md
+  s_38de0997a9841d::t_facf98503e693e 51
+test/visual/pixels.test.ts
+  s_38de0997a9841d::t_facf98503e693e 346,414,1443-1524,1540,1579,1584,1621
+test/unit/component/base.test.ts
+  s_38de0997a9841d::t_facf98503e693e 20
+test/visual/fixture/cases/layer-polygon-full.ts
+  s_38de0997a9841d::t_facf98503e693e 30
+src/utils/data.ts
+  s_38de0997a9841d::t_facf98503e693e 29,31
+test/unit/layer/column/column-layer.test.ts
+  s_38de0997a9841d::t_facf98503e693e 4,34,38-39,52
+test/unit/layer/utils/line-stroke.test.ts
+  s_38de0997a9841d::t_facf98503e693e 2,36,45,53,63,77,87,96
+vite.umd.mjs
+  s_38de0997a9841d::t_facf98503e693e 3,7-9,17
+test/unit/component/scale.test.ts
+  s_38de0997a9841d::t_facf98503e693e 22
+README.zh-CN.md
+  s_38de0997a9841d::t_facf98503e693e 113
+test/visual/fixture/cases/layer-point-full.ts
+  s_38de0997a9841d::t_facf98503e693e 7
+site/content/docs/en/basemaps-camera.md
+  s_38de0997a9841d::t_facf98503e693e 17
+site/content/docs/zh/basemaps.md
+  s_38de0997a9841d::t_facf98503e693e 10,15,32,39-43
+site/content/docs/en/data-formats.md
+  s_38de0997a9841d::t_facf98503e693e 20,22,24-31
+README.md
+  s_38de0997a9841d::t_facf98503e693e 117
+test/unit/basemap/standalone-provider.test.ts
+  s_38de0997a9841d::t_facf98503e693e 3,35,37,43
+src/basemap/factory.ts
+  s_38de0997a9841d::t_facf98503e693e 61-74,137,145,153
+src/index.ts
+  s_38de0997a9841d::t_facf98503e693e 24
+src/engine/index.ts
+  s_38de0997a9841d::t_facf98503e693e 3
+src/layer/utils/mesh-pick.ts
+  s_38de0997a9841d::t_facf98503e693e 27-33
+src/basemap/standalone-provider.ts
+  s_38de0997a9841d::t_facf98503e693e 1,4,15,17,19-23,32,49,99-106,120-121
+test/visual/fixture/cases/data-layer-spec-roundtrip.ts
+  s_38de0997a9841d::t_facf98503e693e 30
+test/unit/layer/polygon/polygon-layer.test.ts
+  s_38de0997a9841d::t_facf98503e693e 5,102-103
+site/content/docs/zh/basemaps-camera.md
+  s_38de0997a9841d::t_facf98503e693e 17
+test/unit/layer/point-cloud/point-cloud-layer.test.ts
+  s_38de0997a9841d::t_facf98503e693e 4,43,45-46
+test/unit/layer/utils/symbol-layout.test.ts
+  s_38de0997a9841d::t_facf98503e693e 3,11
+site/content/docs/zh/data-formats.md
+  s_38de0997a9841d::t_facf98503e693e 20,22,24-31
+test/visual/picking-audit.test.ts
+  s_38de0997a9841d::t_facf98503e693e 39,56-60,62
+test/visual/fixture/cases/layer-text-full.ts
+  s_38de0997a9841d::t_facf98503e693e 15
+test/visual/fixture/cases/layer-point-cloud-basic.ts
+  s_38de0997a9841d::t_facf98503e693e 16
+site/content/docs/zh/data.md
+  s_38de0997a9841d::t_facf98503e693e 16
+src/map.ts
+  s_38de0997a9841d::t_facf98503e693e 51,67,226,232
+src/utils/camera.ts
+  s_38de0997a9841d::t_facf98503e693e 42
+src/engine/cartesian-viewport.ts
+  s_c3220f55d038f3::t_ba8143e6e223b8 1-43
+test/visual/fixture/cases/layer-point-cloud-solid-full.ts
+  s_38de0997a9841d::t_facf98503e693e 19
+src/component/utils/scale.ts
+  s_38de0997a9841d::t_facf98503e693e 16-19
+src/engine/camera.ts
+  s_38de0997a9841d::t_facf98503e693e 20,26-29
+test/visual/fixture/cases/data-geoarrow-table.ts
+  s_38de0997a9841d::t_facf98503e693e 15
+test/visual/fixture/cases/layer-mask-full.ts
+  s_38de0997a9841d::t_facf98503e693e 15
+site/content/docs/en/components.md
+  s_38de0997a9841d::t_facf98503e693e 51
+test/unit/layer/utils/quad.test.ts
+  s_38de0997a9841d::t_facf98503e693e 52
+test/unit/utils/camera.test.ts
+  s_38de0997a9841d::t_facf98503e693e 3,11,27,56,60
+test/visual/fixture/cases/data-geojson-bytes.ts
+  s_38de0997a9841d::t_facf98503e693e 34
+site/content/docs/en/data.md
+  s_38de0997a9841d::t_facf98503e693e 16
+test/unit/basemap/factory.test.ts
+  s_38de0997a9841d::t_facf98503e693e 70-89
+test/visual/fixture/cases/layer-column-full.ts
+  s_38de0997a9841d::t_facf98503e693e 7
+src/layer/bitmap/bitmap-layer.ts
+  s_38de0997a9841d::t_facf98503e693e 21,25
+test/unit/component/popup.test.ts
+  s_38de0997a9841d::t_facf98503e693e 22
+site/content/docs/en/basemaps.md
+  s_38de0997a9841d::t_facf98503e693e 10,15,32,39-43
+src/layer/utils/model-scene.ts
+  s_38de0997a9841d::t_facf98503e693e 99-100
+test/visual/fixture/cases/layer-trips-playback-full.ts
+  s_38de0997a9841d::t_facf98503e693e 7
+test/visual/fixture/cases/layer-line-full.ts
+  s_38de0997a9841d::t_facf98503e693e 37
+site/content/docs/en/api-map.md
+  s_38de0997a9841d::t_facf98503e693e 30,168,181,201,281
+site/content/docs/zh/quickstart.md
+  s_38de0997a9841d::t_facf98503e693e 55-56
+test/visual/fixture/cases/basemap-cartesian-full.ts
+  s_38de0997a9841d::t_facf98503e693e 1-92
+test/unit/utils/data.test.ts
+  s_38de0997a9841d::t_facf98503e693e 1-100
+test/unit/component/utils/scale.test.ts
+  s_38de0997a9841d::t_facf98503e693e 4,12,19,24-30,32,52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "716147683f487ef34ffc654e78310e97b10de79c",
+  "prompts": {},
+  "sessions": {
+    "s_38de0997a9841d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a273cd-3430-7ca1-98a0-4c3faa95424d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_c3220f55d038f3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27761-8200-7a60-8267-aa0997eec905",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_ba8143e6e223b8": 1,
+    "t_facf98503e693e": 31
+  }
+}

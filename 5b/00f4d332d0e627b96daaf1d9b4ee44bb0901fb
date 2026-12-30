@@ -1,0 +1,29 @@
+site/demos/globe-to-city.js
+  s_4cc7abc3536fda::t_4225420a1b76bd 64-65,67,79-85
+src/basemap/gaode-viewport.ts
+  s_4cc7abc3536fda::t_e9d20b6b99e850 74-82
+src/engine/web-mercator.ts
+  s_4cc7abc3536fda::t_bcbb624a0e5217 98-102
+src/layer/utils/quad.ts
+  s_4cc7abc3536fda::t_5273ac5aafd1be 92-95,97,106-107
+src/layer/utils/tile.ts
+  s_4cc7abc3536fda::t_216b550fe24495 1,64-67,104-112,114
+test/unit/layer/utils/tile.test.ts
+  s_4cc7abc3536fda::t_885999a3bec5a6 116-129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "5b00f4d332d0e627b96daaf1d9b4ee44bb0901fb",
+  "prompts": {},
+  "sessions": {
+    "s_4cc7abc3536fda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bba-2e05-7192-8b95-c461fa6029ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  }
+}

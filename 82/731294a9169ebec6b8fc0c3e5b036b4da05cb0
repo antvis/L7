@@ -1,0 +1,28 @@
+README.zh-CN.md
+  s_bb71ac5dbbeb82::t_fdb4461ad6b774 172
+site/maps/sushi/index.ts
+  s_bb71ac5dbbeb82::t_fdb4461ad6b774 322
+site/vite.mjs
+  s_bb71ac5dbbeb82::t_fdb4461ad6b774 117
+README.md
+  s_bb71ac5dbbeb82::t_fdb4461ad6b774 172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "82731294a9169ebec6b8fc0c3e5b036b4da05cb0",
+  "prompts": {},
+  "sessions": {
+    "s_bb71ac5dbbeb82": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287b3-2b2f-76a0-ac30-68edabc156ce",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_fdb4461ad6b774": 50
+  }
+}

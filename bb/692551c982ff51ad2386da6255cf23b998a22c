@@ -1,0 +1,23 @@
+site/content/docs/en/basemaps-configuration.md
+  s_0e69c2f1b68ae6::t_884e0a457f7d86 3,88,162,199,232,236,256
+site/content/docs/en/layers-configuration.md
+  s_0e69c2f1b68ae6::t_6a946d2d990134 640
+site/content/docs/zh/basemaps-configuration.md
+  s_0e69c2f1b68ae6::t_3c195982c66ac6 3,236,264,295
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "bb692551c982ff51ad2386da6255cf23b998a22c",
+  "prompts": {},
+  "sessions": {
+    "s_0e69c2f1b68ae6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27c7a-314d-7f71-9fe4-a3c19fa9e59b",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  }
+}

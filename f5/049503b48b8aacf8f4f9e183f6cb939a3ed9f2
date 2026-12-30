@@ -1,0 +1,27 @@
+test/unit/layer/model/model-layer.test.ts
+  s_69df91ea5a4fd1::t_30fed5dcdad2ed 5,153-181
+  s_69df91ea5a4fd1::t_a9c322fb9c1b69 182
+test/unit/layer/utils/trips-picking.test.ts
+  s_69df91ea5a4fd1::t_97ed42c21e559e 1-24,30-37,40-49
+  s_69df91ea5a4fd1::t_67ddd4a75d1f18 25-29,38-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f5049503b48b8aacf8f4f9e183f6cb939a3ed9f2",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_30fed5dcdad2ed": 43,
+    "t_97ed42c21e559e": 43
+  }
+}

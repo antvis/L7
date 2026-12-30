@@ -1,0 +1,28 @@
+site/content/docs/en/api-layer-types.md
+  s_69df91ea5a4fd1::t_3453701ee0152a 310,323-337,344
+site/content/docs/en/api-map.md
+  s_69df91ea5a4fd1::t_3453701ee0152a 130-138
+site/content/docs/zh/api-map.md
+  s_69df91ea5a4fd1::t_3453701ee0152a 130-138
+site/content/docs/zh/api-layer-types.md
+  s_69df91ea5a4fd1::t_3453701ee0152a 310,323-337,344
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e6275064785331de4e654e9917fd9a8a1a1a58b9",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3453701ee0152a": 46
+  }
+}

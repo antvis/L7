@@ -1,0 +1,214 @@
+src/analysis/ops/within.ts
+  s_1041da0e02e083::t_feea78973d072f 1-2,8,13-14
+src/analysis/ops/interpolate.ts
+  s_1041da0e02e083::t_feea78973d072f 1-2,8,14-19
+src/analysis/ops/buffer.ts
+  s_1041da0e02e083::t_e1bd478531a675 2-3,9,14-15
+src/analysis/ops/dissolve.ts
+  s_1041da0e02e083::t_0a71cbfbc24520 2,16
+  s_1041da0e02e083::t_e1bd478531a675 1,8,13-15
+skills/antv-l7/references/analysis.md
+  s_1e41ed338b71f2::t_190e3eccc39bdb 1-29
+site/content/docs/zh/analysis-operators.md
+  s_1e41ed338b71f2::t_b31280c14a8403 7,9-12,20-61,65,68,70,72-74,76-82,84,86-110,112-166,168-194,196-200,202-204,206-207,209-211,213-214,216-217,219-270,272-279,281-282,284-306,308-356,359-396,398-406
+  s_1e41ed338b71f2::t_468c1f1484d52e 3
+  s_1e41ed338b71f2::t_551ead7a7bb953 5,62-64,66-67,69,283
+  s_1e41ed338b71f2::t_48516b73704951 13-19
+  s_1e41ed338b71f2::t_c9c91b55f9b22b 1-2,4,6,8,71,75,83,85,111,167,195,201,205,208,212,215,218,271,280,307,357-358,397
+README.zh-CN.md
+  s_1e41ed338b71f2::t_016f9cf6f2ffd4 52-54
+site/content/docs/zh/skill.md
+  s_1e41ed338b71f2::t_190e3eccc39bdb 3,22-25
+  s_1e41ed338b71f2::t_8eef5d193c4263 26-27
+src/analysis/index.ts
+  s_1e41ed338b71f2::t_df756cd7fd771e 2-25
+src/analysis/README.md
+  s_1e41ed338b71f2::t_468c1f1484d52e 1,55
+  s_1041da0e02e083::t_424895a7ea41f5 3-6,20-21,23-34
+  s_1041da0e02e083::t_67c9dc2c27e5b5 22
+site/content/docs/en/analysis-operators.md
+  s_1e41ed338b71f2::t_9824486a184bef 3,7,9-12,20-61,65,68,70,72-74,76-82,84,86-110,112-166,168-194,196-200,202-204,206-207,209-211,213-214,216-217,219-270,272-279,281-282,284-306,308-356,359-396,398-406
+  s_1e41ed338b71f2::t_551ead7a7bb953 5,62-64,66-67,69
+  s_1e41ed338b71f2::t_c9c91b55f9b22b 1-2,4,6,8,71,75,83,85,111,167,195,201,205,208,212,215,218,271,280,283,307,357-358,397
+  s_1e41ed338b71f2::t_48516b73704951 13-19
+src/analysis/analyze.ts
+  s_1041da0e02e083::t_70ea4e57ea7eab 25,34,37,40,42-43,45-46,48-49,52-53,55-70,73,75-76,79,82,85,87-88,90-91,94
+src/analysis/ops/density.ts
+  s_1041da0e02e083::t_e1bd478531a675 1-2,8,14-18
+site/public/features/analysis.svg
+  s_1e41ed338b71f2::t_016f9cf6f2ffd4 3-4,6-10,12-15,17-27,29
+src/analysis/ops/intersects.ts
+  s_1041da0e02e083::t_feea78973d072f 1-2,8,13-14
+src/analysis/ops/intersection.ts
+  s_1041da0e02e083::t_feea78973d072f 1,8,13-16
+  s_1041da0e02e083::t_0a71cbfbc24520 2,17
+src/analysis/utils/data.ts
+  s_1041da0e02e083::t_70ea4e57ea7eab 101-104
+src/analysis/ops/contour.ts
+  s_1041da0e02e083::t_e1bd478531a675 2-3,18,24-26
+site/content/docs/en/skill.md
+  s_1e41ed338b71f2::t_190e3eccc39bdb 3,13,22-25
+  s_1e41ed338b71f2::t_faf13a067b0d12 26-27
+src/analysis/types.ts
+  s_1e41ed338b71f2::t_df756cd7fd771e 50-52
+  s_1e41ed338b71f2::t_6873011a283c81 53
+src/analysis/ops/clip.ts
+  s_1041da0e02e083::t_e1bd478531a675 3,37,42-43
+  s_1041da0e02e083::t_0a71cbfbc24520 4,44-46,69
+src/analysis/ops/filter-within.ts
+  s_1041da0e02e083::t_feea78973d072f 1-2,8,13-14,17
+  s_1041da0e02e083::t_424895a7ea41f5 15-16,18-19,21
+src/analysis/ops/difference.ts
+  s_1041da0e02e083::t_e1bd478531a675 1,8,13-15
+  s_1041da0e02e083::t_0a71cbfbc24520 2,16-17
+site/content/blog-l7-3-0-preview.zh.md
+  s_1e41ed338b71f2::t_468c1f1484d52e 73
+src/analysis/ops/area.ts
+  s_1041da0e02e083::t_e1bd478531a675 2-3,9,13-14
+src/analysis/ops/bin.ts
+  s_1041da0e02e083::t_e1bd478531a675 1-2,8,14-18
+site/content/chapters.json
+  s_1e41ed338b71f2::t_c9c91b55f9b22b 6
+site/content/docs/en/overview.md
+  s_79c856b838fa50::t_ba1d2cc924b087 12-17
+  s_1e41ed338b71f2::t_016f9cf6f2ffd4 9
+site/content/docs/en/analysis.md
+  s_1e41ed338b71f2::t_468c1f1484d52e 3
+  s_1e41ed338b71f2::t_551ead7a7bb953 5,33
+  s_1e41ed338b71f2::t_c9c91b55f9b22b 6
+  s_1e41ed338b71f2::t_48516b73704951 36-77
+  s_1e41ed338b71f2::t_1859ace0c95fc7 1-2,4,7-32,34-35
+site/layout.css
+  s_79c856b838fa50::t_1171089ddaf0ee 3
+src/analysis/ops/distance.ts
+  s_1041da0e02e083::t_e1bd478531a675 1,8,13
+site/docs.css
+  s_1e41ed338b71f2::t_48516b73704951 359-366
+  s_79c856b838fa50::t_1171089ddaf0ee 437
+  s_79c856b838fa50::t_78ce307c9fb49c 438,442
+  s_79c856b838fa50::t_ba1d2cc924b087 434-436,439-441,443-444
+site/utils/architecture.mjs
+  s_79c856b838fa50::t_71623ce293eaf6 95-98
+  s_79c856b838fa50::t_ba1d2cc924b087 79,91
+  s_79c856b838fa50::t_a2006f64acc7ea 1-78,80-90,92-94,99-113
+skills/antv-l7/SKILL.md
+  s_1e41ed338b71f2::t_190e3eccc39bdb 4-6,13-14,29
+src/analysis/ops/union.ts
+  s_1041da0e02e083::t_0a71cbfbc24520 2,13-15
+  s_1041da0e02e083::t_feea78973d072f 1,8,12
+site/content/blog-l7-3-0-preview.en.md
+  s_1e41ed338b71f2::t_468c1f1484d52e 73
+src/analysis/ops/spatial-join.ts
+  s_1041da0e02e083::t_feea78973d072f 1-2,8,14-16
+src/analysis/ops/cluster.ts
+  s_1041da0e02e083::t_e1bd478531a675 2-3,9,14-17
+src/analysis/ops/summarize-within.ts
+  s_1041da0e02e083::t_feea78973d072f 1-2,8,14-15,18-19
+  s_1041da0e02e083::t_424895a7ea41f5 16-17,20-21
+site/content/docs/zh/overview.md
+  s_1e41ed338b71f2::t_016f9cf6f2ffd4 9
+  s_79c856b838fa50::t_ba1d2cc924b087 12-17
+site/utils/home.ts
+  s_79c856b838fa50::t_a2006f64acc7ea 3
+site/content/docs/zh/analysis.md
+  s_1e41ed338b71f2::t_551ead7a7bb953 5,33
+  s_1e41ed338b71f2::t_48516b73704951 36-77
+  s_1e41ed338b71f2::t_c9c91b55f9b22b 6
+  s_1e41ed338b71f2::t_1859ace0c95fc7 1-2,4,7-32,34-35
+  s_1e41ed338b71f2::t_468c1f1484d52e 3
+test/unit/analysis/index.test.ts
+  s_1041da0e02e083::t_424895a7ea41f5 4,6-12,14-40
+src/analysis/ops/contains.ts
+  s_1041da0e02e083::t_e1bd478531a675 1-2,8,13-14
+README.md
+  s_1e41ed338b71f2::t_016f9cf6f2ffd4 52-54
+src/analysis/ops/length.ts
+  s_1041da0e02e083::t_feea78973d072f 2-3,9,13-14
+site/content/index.ts
+  s_1e41ed338b71f2::t_016f9cf6f2ffd4 53-55,103-105
+  s_79c856b838fa50::t_33fbdb9be1a3e0 74,124
+site/styles.css
+  s_79c856b838fa50::t_e19db3f9a80512 231
+  s_79c856b838fa50::t_1171089ddaf0ee 232-238
+  s_1e41ed338b71f2::t_016f9cf6f2ffd4 171
+site/utils/blog.mjs
+  s_b16ae18f8a0ed8::t_472cedab73c5e0 108-109
+src/analysis/ops/summarize-nearby.ts
+  s_1041da0e02e083::t_feea78973d072f 1-2,8,15-19
+src/analysis/ops/nearest.ts
+  s_1041da0e02e083::t_feea78973d072f 1-2,8,13-16
+src/analysis/utils/index.ts
+  s_1041da0e02e083::t_70ea4e57ea7eab 1
+src/analysis/utils/overlay.ts
+  s_1041da0e02e083::t_0a71cbfbc24520 4-5
+site/utils/documentation.mjs
+  s_79c856b838fa50::t_20fea2e75da429 74
+  s_79c856b838fa50::t_ba1d2cc924b087 7,70-71,73
+  s_79c856b838fa50::t_78ce307c9fb49c 72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "48c54575c0f176b35bf91bb07c219bf13fb0255e",
+  "prompts": {},
+  "sessions": {
+    "s_1041da0e02e083": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a286b4-ef06-7440-aba9-00e12e6af1a7",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_1e41ed338b71f2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a286b3-47fc-78b3-85c4-9a1458a844b0",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_79c856b838fa50": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a286b0-63a9-7f03-997d-37be40be523f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    },
+    "s_b16ae18f8a0ed8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a286cd-1361-7a31-8678-8b114b1d5738",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_016f9cf6f2ffd4": 1,
+    "t_0a71cbfbc24520": 3,
+    "t_1171089ddaf0ee": 13,
+    "t_1859ace0c95fc7": 1,
+    "t_190e3eccc39bdb": 9,
+    "t_33fbdb9be1a3e0": 2,
+    "t_424895a7ea41f5": 3,
+    "t_468c1f1484d52e": 6,
+    "t_472cedab73c5e0": 1,
+    "t_48516b73704951": 8,
+    "t_551ead7a7bb953": 3,
+    "t_67c9dc2c27e5b5": 3,
+    "t_70ea4e57ea7eab": 3,
+    "t_71623ce293eaf6": 11,
+    "t_78ce307c9fb49c": 10,
+    "t_9824486a184bef": 6,
+    "t_a2006f64acc7ea": 6,
+    "t_b31280c14a8403": 5,
+    "t_ba1d2cc924b087": 6,
+    "t_c9c91b55f9b22b": 3,
+    "t_df756cd7fd771e": 3,
+    "t_e19db3f9a80512": 14,
+    "t_e1bd478531a675": 3,
+    "t_feea78973d072f": 3
+  }
+}

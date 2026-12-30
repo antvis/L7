@@ -1,0 +1,197 @@
+test/unit/layer/raster-tile/raster-tile-layer.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 90-122
+test/unit/layer/mvt/mvt-layer.test.ts
+  s_69df91ea5a4fd1::t_63460e2fbdb842 15-18,22
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 19-21,23-45
+src/layer/utils/point-cloud.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 23,31,59,66,85
+test/unit/layer/model/model-layer.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 5,153-200
+  s_69df91ea5a4fd1::t_40e97cb3f60542 201
+test/unit/layer/line/line-layer.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 4,54-87
+src/layer/utils/point-sprite.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 9-11,20-22,24
+test/unit/layer/utils/geodesic.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 2,58-103
+  s_69df91ea5a4fd1::t_24c01e2c4c7dd4 104
+src/layer/utils/geometry.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 3,15-26,28,35-36,40,47-54,62,65,77,95,105,109,111-113,117-123
+src/layer/utils/polygon.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 3,16-50,88-89,127,150-159
+test/unit/layer/arc/arc-layer.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1-3,5,7,40-62,68-87
+test/unit/layer/utils/mesh-pick.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1-29
+site/content/docs/en/api-map.md
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 45,47-48,123-164
+  s_69df91ea5a4fd1::t_9fc85bb05c8f47 165
+test/unit/layer/utils/trips-picking.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1-49
+src/index.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 7,34-35
+README.md
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 122,137
+site/content/docs/en/layers.md
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 13
+site/demos/scene-west-lake-watercolor.js
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1-86
+src/layer/utils/terrain-tile.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 26-30,33
+test/unit/layer/polygon/polygon-layer.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 5,92-118
+  s_69df91ea5a4fd1::t_c67f7201b8620b 119-120
+src/layer/model/model-layer.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 4-5,8,27-29,38-40,74-75
+src/layer/line/line-layer.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 5,14,35,47-49,71-77,84-85,124-129,185-187,203,213-222,252,254,256-260,273,290-301,326,338,353
+site/demos/globe-to-city.js
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1-74
+src/layer/utils/path.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 3,5,8,10-11,13-14
+src/layer/utils/point-cloud-picking.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1-43
+src/layer/mvt/mvt-layer.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 32-33,53,72,146-156,158
+  s_69df91ea5a4fd1::t_63460e2fbdb842 3,157
+site/content/docs/en/api-layer-types.md
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 29,51,76-78,84-87,92,110-111,319,332-346,353,374-388,474,483-488
+src/layer/raster-tile/raster-tile-layer.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 4,35-36,38-39,56,60,73-80,88,158,160-168,190
+src/utils/viewport.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 28-51
+test/visual/pixels.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 6-7,14-145,575,595,598-609,614,663-892,908,910,1327-1370
+  s_69df91ea5a4fd1::t_5515ff1f4f328c 1371
+test/unit/layer/trips/trips-layer.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 44-45,47
+site/content/docs/zh/layers.md
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 13
+src/layer/utils/tile.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 112-116,131
+site/content/docs/zh/api-map.md
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 45,47-48,123-164
+  s_69df91ea5a4fd1::t_e989c1cec4f685 165
+src/layer/utils/model-scene.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 12,81-107,111,132-144
+  s_69df91ea5a4fd1::t_a5d33d9145da6d 145
+src/layer/utils/quad.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 120
+site/content/docs/zh/api-layer-types.md
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 29,51,76-78,84-87,92,110-111,319,332-346,353,374-388,474,483-488
+src/layer/utils/model-picking.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1-24
+src/layer/utils/trips-picking.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1-53
+site/content/docs/zh/layers-3d.md
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 43-45
+src/layer/trips/trips-layer.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 24,195-196,224,282,357,371-378,387
+test/unit/layer/terrain-tile/terrain-tile-layer.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 4,20-26,31-32,36-38,60,73-74,81-82,86,88,97,128-152,174-179
+src/layer/utils/shader.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1,14-16,23,30-44,48-50,64-68,71-72,77,81-84,100-101,103-107,109-110
+site/content/docs/zh/advanced-picking.md
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 44-45
+src/engine/index.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1,4
+src/layer/column/column-layer.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 3,5,22,69,71,93,129,134-157,159-166,168,174
+src/map.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 25,49-57,94-96,246-278,376,445,448-474,477,511,516,527-532,535-536,539-553,564-567
+test/unit/source/geojson.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 58-66
+src/basemap/standalone-provider.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1-2,8-11,27-28,30,34-90,108-114
+src/layer/point/pick.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 14,22-24
+src/layer/point-cloud/point-cloud-layer.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 3-4,15,22,51,68-69,76-78,91-93,118,140-143,166,178,180-181,186-214
+src/engine/globe-viewport.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 3-6,19-27,29,59-69,72,74,78-87
+site/content/docs/en/advanced-picking.md
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 44-45
+src/layer/point/point-layer.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 25,48,61,93,104,115,135
+src/layer/polygon/polygon-layer.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 3,5,30-31,102-103,166-167,213-214,226-252,274-275
+src/layer/terrain-tile/terrain-tile-layer.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 4,12-13,28-29,50-52,82,95-97,99-108,112-113,118,121,127,129-130,132-133,135,137-140,143,146,159-168,176,186,202,214-216,255,257-258,260,263-264
+src/layer/utils/terrain-model.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 18-19,24,26-44,46-47,90,119,132,136-137
+test/unit/map.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 278-319,380-434
+  s_69df91ea5a4fd1::t_f6302b2784e3da 435
+test/visual/picking-audit.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1-60
+site/content/docs/en/layers-3d.md
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 43-45
+src/engine/globe-surface.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 3,16,23,36,45
+src/layer/layer.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 67-72,102-103
+README.zh-CN.md
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 122,137
+test/unit/utils/camera.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 5,64-99
+  s_69df91ea5a4fd1::t_00f87fcc318b14 100
+src/layer/factory.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 256,259,354,358,365,410,419
+test/unit/layer/column/column-layer.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 32,41-42
+src/layer/utils/geodesic.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 3-4,7-9,12,14,16-18,35-95,98,107-113
+src/source/geojson.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 6-7,11-14,37-39,74-91
+src/source/index.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 2
+src/utils/camera.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 2-3,74-114
+site/demos/hangzhou-terrain-route.js
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 101-105,110-112,119,121,176-183
+test/unit/layer/point-cloud/point-cloud-layer.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 4,43-69
+src/layer/utils/mesh-pick.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1-79
+src/engine/camera.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 13-19,27,30
+src/source/tile-source.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1-10
+src/layer/utils/line-stroke.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1-2,13-22,54,56,64-66,72,85,87,135,138,214-215
+test/visual/terrain-roadbook.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1-46
+src/layer/arc/arc-layer.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 3-5,7-12,14,17-25,27,30
+test/unit/basemap/standalone-provider.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1,42,48-108
+  s_69df91ea5a4fd1::t_c38fbb5b910c4c 109
+site/content/examples.mjs
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 135-147,186-200
+test/unit/engine/globe-viewport.test.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 1-17
+src/engine/simple-viewport.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 26-27
+src/runtime/standalone-navigation.ts
+  s_69df91ea5a4fd1::t_f65f0e35cdc5d6 14,53-60,64-69,74-81,89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "07079022ba9fba7f74fcb37ae2b24a3a97808989",
+  "prompts": {},
+  "sessions": {
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_63460e2fbdb842": 55,
+    "t_f65f0e35cdc5d6": 55
+  }
+}

@@ -1,0 +1,37 @@
+test/unit/layer/utils/raster.test.ts
+  s_69df91ea5a4fd1::t_4b5bb9099381cb 2,14-35
+test/unit/layer/cog/cog-layer.test.ts
+  s_69df91ea5a4fd1::t_4b5bb9099381cb 2-3,8,93-145
+  s_367026f695ef24::t_09d97e6b4b818f 146
+test/unit/layer/utils/cog.test.ts
+  s_69df91ea5a4fd1::t_6a189d25a62014 25,51-52,54-56,58-68,73-101
+  s_69df91ea5a4fd1::t_4b5bb9099381cb 53,57,69-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "8ad3dab42273b7ec20b71b2cb7c6f092a31705dc",
+  "prompts": {},
+  "sessions": {
+    "s_367026f695ef24": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27dd0-ab8c-7062-8bad-417447a6735d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    },
+    "s_69df91ea5a4fd1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25fb4-0734-78c1-8a3b-d39b2e23c39d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_4b5bb9099381cb": 128,
+    "t_6a189d25a62014": 128
+  }
+}

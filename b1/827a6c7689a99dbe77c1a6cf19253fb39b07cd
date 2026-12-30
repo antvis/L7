@@ -1,0 +1,73 @@
+test/visual/fixture/cases/layer-heatmap-basic.ts
+  s_955ae217f93d49::t_53617260451073 39
+site/demos/cluster-quake-count.js
+  s_955ae217f93d49::t_53617260451073 23
+site/demos/cluster-airports.js
+  s_955ae217f93d49::t_53617260451073 23
+test/visual/fixture/cases/layer-heatmap-full.ts
+  s_955ae217f93d49::t_53617260451073 30
+site/content/docs/en/layers-configuration.md
+  s_955ae217f93d49::t_66f88a1d02c56b 354,365,438,449,476-477,488-489
+test/visual/pixels.test.ts
+  s_955ae217f93d49::t_53617260451073 1246,1323
+site/demos/hexbin-airports.js
+  s_955ae217f93d49::t_53617260451073 23
+test/visual/fixture/cases/layer-hexagon-full.ts
+  s_955ae217f93d49::t_53617260451073 34
+site/demos/heatmap-quake-weight.js
+  s_955ae217f93d49::t_53617260451073 22
+test/visual/fixture/cases/layer-cluster-full.ts
+  s_955ae217f93d49::t_53617260451073 39
+site/demos/heatmap-basic.js
+  s_955ae217f93d49::t_53617260451073 14
+test/unit/layer/hexagon/hexagon-layer.test.ts
+  s_955ae217f93d49::t_53617260451073 30
+test/visual/fixture/cases/layer-cluster-basic.ts
+  s_955ae217f93d49::t_53617260451073 39
+site/demos/heatmap-hexagon.js
+  s_955ae217f93d49::t_53617260451073 22
+site/demos/scene-china-aqi-glow.js
+  s_955ae217f93d49::t_53617260451073 28
+src/layer/cluster/cluster-layer.ts
+  s_955ae217f93d49::t_53617260451073 35-36,41,95
+src/layer/heatmap/heatmap-layer.ts
+  s_955ae217f93d49::t_53617260451073 57-58,96
+site/demos/density.js
+  s_955ae217f93d49::t_53617260451073 35
+site/demos/heatmap-quake-frequency.js
+  s_955ae217f93d49::t_53617260451073 23
+skills/antv-l7/references/layers.md
+  s_955ae217f93d49::t_66f88a1d02c56b 58,60-61,68
+src/layer/hexagon/hexagon-layer.ts
+  s_955ae217f93d49::t_53617260451073 6-7,13
+test/unit/layer/cluster/cluster-layer.test.ts
+  s_955ae217f93d49::t_53617260451073 39-53
+test/visual/fixture/cases/layer-hexagon-basic.ts
+  s_955ae217f93d49::t_53617260451073 39
+site/demos/hexbin-earthquakes.js
+  s_955ae217f93d49::t_53617260451073 23
+site/content/docs/zh/layers-configuration.md
+  s_955ae217f93d49::t_66f88a1d02c56b 354,365,438,449,476-477,488-489
+test/unit/layer/heatmap/heatmap-layer.test.ts
+  s_955ae217f93d49::t_53617260451073 48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "b1827a6c7689a99dbe77c1a6cf19253fb39b07cd",
+  "prompts": {},
+  "sessions": {
+    "s_955ae217f93d49": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a297b5-5309-7411-ae1a-e51cbc3d0aff",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_53617260451073": 7,
+    "t_66f88a1d02c56b": 7
+  }
+}

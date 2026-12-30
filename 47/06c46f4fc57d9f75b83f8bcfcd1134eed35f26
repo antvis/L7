@@ -1,0 +1,85 @@
+site/public/example-data/sf-bay-land.geojson
+  s_b99232c4fc61ae::t_5c1cd868d2a7a1 1
+test/unit/layer/s2.test.ts
+  s_b99232c4fc61ae::t_620e00313080d9 40-45,57-58
+  s_b99232c4fc61ae::t_73aa45836d54b6 1-39,46-56,59-71
+site/content/docs/zh/layers-configuration.md
+  s_b99232c4fc61ae::t_57ed6539263078 211-229
+  s_b99232c4fc61ae::t_510373b7df221e 230-231
+src/layer/factory.ts
+  s_b99232c4fc61ae::t_b1c5292cfb8a0f 7,78-82,171,200,302,304-306,463,499-500
+  s_b99232c4fc61ae::t_73aa45836d54b6 301,303
+  s_b99232c4fc61ae::t_7684fe080cf2f8 501
+test/unit/layer/factory.test.ts
+  s_b99232c4fc61ae::t_b1c5292cfb8a0f 12,72,115
+site/content/docs/en/layers.md
+  s_b99232c4fc61ae::t_57ed6539263078 13
+site/content/docs/en/advanced-layer-spec.md
+  s_b99232c4fc61ae::t_cbee24f216b17b 46
+site/demos/s2-san-francisco.js
+  s_b99232c4fc61ae::t_510373b7df221e 1-2,5,7,9-10,12-28
+  s_b99232c4fc61ae::t_aee3f9b621792f 4
+  s_b99232c4fc61ae::t_102c8f701207ee 3,6,8,11
+src/layer/index.ts
+  s_b99232c4fc61ae::t_b1c5292cfb8a0f 17,50,73
+site/public/example-data/usgs-earthquakes-s2.json
+  s_b99232c4fc61ae::t_904fe0bacaf80d 1-397
+test/visual/s2.test.ts
+  s_b99232c4fc61ae::t_57ed6539263078 1-46
+skills/antv-l7/references/layers.md
+  s_b99232c4fc61ae::t_cbee24f216b17b 39,47
+site/public/example-data/README.md
+  s_b99232c4fc61ae::t_510373b7df221e 3,17-19
+skills/antv-l7/SKILL.md
+  s_b99232c4fc61ae::t_cbee24f216b17b 30
+site/content/docs/zh/advanced-layer-spec.md
+  s_b99232c4fc61ae::t_cbee24f216b17b 46
+site/content/docs/zh/layers.md
+  s_b99232c4fc61ae::t_57ed6539263078 13
+README.md
+  s_b99232c4fc61ae::t_5ed09f49fbefff 124
+README.zh-CN.md
+  s_b99232c4fc61ae::t_5ed09f49fbefff 124
+src/layer/utils/s2.ts
+  s_b99232c4fc61ae::t_73aa45836d54b6 23,59
+  s_b99232c4fc61ae::t_1e10956afae3d7 1-22,24-58,60-104
+site/public/example-data/deck-gl-s2-LICENSE.txt
+  s_b99232c4fc61ae::t_0c57937388b3a3 1-21
+site/demos/s2-earthquakes.js
+  s_b99232c4fc61ae::t_102c8f701207ee 7
+  s_b99232c4fc61ae::t_510373b7df221e 1-6,8-26
+site/content/example-catalog.mjs
+  s_b99232c4fc61ae::t_510373b7df221e 776-807
+src/layer/s2/s2-layer.ts
+  s_b99232c4fc61ae::t_1e10956afae3d7 1-5,8,11-16,18-21,23,25-28,30-34
+  s_b99232c4fc61ae::t_73aa45836d54b6 6-7,9-10,17,22,24,29
+src/layer/s2/index.ts
+  s_b99232c4fc61ae::t_1e10956afae3d7 1-2
+site/content/docs/en/layers-configuration.md
+  s_b99232c4fc61ae::t_510373b7df221e 230-231
+  s_b99232c4fc61ae::t_57ed6539263078 211-229
+site/public/example-data/sf-s2cells.json
+  s_b99232c4fc61ae::t_a1917493a6ded3 1-523
+src/index.ts
+  s_b99232c4fc61ae::t_b1c5292cfb8a0f 83,128,151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "4706c46f4fc57d9f75b83f8bcfcd1134eed35f26",
+  "prompts": {},
+  "sessions": {
+    "s_b99232c4fc61ae": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29b49-b346-7171-8606-eb1b010017d8",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "hustcc <i@hust.cc>"
+    }
+  },
+  "trace_turns": {
+    "t_5ed09f49fbefff": 28,
+    "t_cbee24f216b17b": 27
+  }
+}

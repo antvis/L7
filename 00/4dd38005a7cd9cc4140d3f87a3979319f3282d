@@ -1,0 +1,22 @@
+test/visual/mvt-audit.test.ts
+  s_4cc7abc3536fda::t_923bebeda078b1 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "004dd38005a7cd9cc4140d3f87a3979319f3282d",
+  "prompts": {},
+  "sessions": {
+    "s_4cc7abc3536fda": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29bba-2e05-7192-8b95-c461fa6029ba",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "lzxue <120635640@qq.com>"
+    }
+  },
+  "trace_turns": {
+    "t_923bebeda078b1": 34
+  }
+}
