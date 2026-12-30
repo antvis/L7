@@ -58,7 +58,7 @@ export class LayerManager {
         layer.destroy();
         assert(false, 'Cannot add a layer to a destroyed map');
       }
-      const config = custom ? undefined : { ...layerOrConfig };
+      const config = custom ? undefined : this.cacheResolvedData(layerOrConfig, layer);
       if (
         (config?.type === 'raster-tile' || config?.type === 'mvt' || config?.type === 'terrain-tile') &&
         this.options.context().viewport.projection === 'cartesian'
@@ -143,7 +143,7 @@ export class LayerManager {
         layer.inheritVisibleTiles(previous);
       }
       entry.layer = layer;
-      entry.config = config;
+      entry.config = this.cacheResolvedData(config, layer);
       entry.display = { zIndex, minVisibleZoom, maxVisibleZoom };
       entry.interaction = interaction;
       previous.destroy();
@@ -187,6 +187,13 @@ export class LayerManager {
     this.buildController = null;
     for (const { layer } of this.entries) layer.destroy();
     this.entries.length = 0;
+  }
+
+  private cacheResolvedData(config: LayerConfig, layer: Layer): LayerConfig {
+    // S2Layer extends PolygonLayer (exposing a DataTable on layer.data), while S2LayerConfig.data is raw rows.
+    return layer.data && config.type !== 's2' && 'data' in config
+      ? { ...config, data: layer.data } as LayerConfig
+      : { ...config };
   }
 
   private createInteraction(layer: Layer, config?: LayerConfig): FeatureInteraction | undefined {
