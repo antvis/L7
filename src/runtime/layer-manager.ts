@@ -59,12 +59,11 @@ export class LayerManager {
         assert(false, 'Cannot add a layer to a destroyed map');
       }
       const config = custom ? undefined : this.cacheResolvedData(layerOrConfig, layer);
-      if (
-        ((config?.type === 'raster-tile' && config.tileScheme !== 'geodetic') ||
-          config?.type === 'mvt' ||
-          config?.type === 'terrain-tile') &&
-        this.options.context().viewport.projection === 'cartesian'
-      ) {
+      const requiresGeographicView =
+        (config?.type === 'raster-tile' && config.tileScheme !== 'geodetic') ||
+        config?.type === 'mvt' ||
+        config?.type === 'terrain-tile';
+      if (requiresGeographicView && this.options.context().viewport.projection === 'cartesian') {
         console.warn(`[l7] ${config.type} layer "${layer.id}" requires a geographic view; Cartesian views are not supported`);
       }
       const { zIndex, minVisibleZoom, maxVisibleZoom } = config ?? display ?? {};
