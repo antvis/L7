@@ -77,6 +77,18 @@ describe('stroke dashes and picking', () => {
     expect(hitsStrokePath(path, viewport.project([25, 5]), 8, viewport)).toBe(false);
   });
 
+  it.each(['miter', 'bevel', 'round'] as const)('keeps both sides of a short %s join pickable at full width', (join) => {
+    const viewport = new CartesianViewport(camera, 800, 600, 1);
+    const path: Point[] = [[-1, 80], [-1, 0], [0, 0], [0, -80]];
+    const pick = (point: Point) => hitsStrokePath(path, viewport.project(point), 8, viewport, undefined, 'butt', join);
+
+    for (const side of [-1, 1]) {
+      expect(pick([-1 + side * 3, 20])).toBe(true);
+      expect(pick([side * 3, -20])).toBe(true);
+      expect(pick([side * 5, -20])).toBe(false);
+    }
+  });
+
   it.each([
     ['butt', false, false], ['square', true, true], ['round', true, false],
   ] as const)('picks the visible shape of %s caps at both endpoints', (cap, center, corner) => {

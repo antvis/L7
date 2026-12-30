@@ -111,7 +111,7 @@ void main(void) {
   vec2 incoming = progress == 0.0 ? s - previous : dir;
   vec2 outgoing = progress == 0.0 ? dir : next - e;
   vec2 normal = vec2(direction.y, -direction.x) * radius;
-  vec2 offset = lineJoin(incoming, outgoing, direction, radius);
+  vec2 offset = lineJoin(incoming, outgoing, direction, radius, segmentLength, a_corner.y);
 #ifdef CUSTOM_JOIN
   if (cross2(incoming, outgoing) * a_corner.y > 0.0) offset = normal;
 #endif
@@ -145,7 +145,7 @@ void main(void) {
       vec2 normalTo = side * vec2(direction.y, -direction.x);
       float angle = atan(cross2(normalFrom, normalTo), dot(normalFrom, normalTo)) * a_corner.x;
       vec2 arc = mat2(cos(angle), sin(angle), -sin(angle), cos(angle)) * normalFrom * radius;
-      pos += a_corner.y == 0.0 ? -side * lineJoin(from, dir, direction, radius) : arc;
+      pos += a_corner.y == 0.0 ? -side * lineJoin(from, dir, direction, radius, segmentLength, -side) : arc;
     }
   }
 #endif

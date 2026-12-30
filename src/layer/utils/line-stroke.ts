@@ -31,21 +31,24 @@ float cross2(vec2 a, vec2 b) {
   return a.x * b.y - a.y * b.x;
 }
 
-vec2 lineJoin(vec2 incoming, vec2 outgoing, vec2 direction, float radius) {
+vec2 lineJoin(vec2 incoming, vec2 outgoing, vec2 direction, float radius, float segmentLength, float side) {
   vec2 normal = vec2(direction.y, -direction.x);
   float incomingLength = length(incoming);
   float outgoingLength = length(outgoing);
-  float sharedLength = min(incomingLength, outgoingLength);
-  if (sharedLength < 1e-6) return normal * radius;
+  if (min(incomingLength, outgoingLength) < 1e-6) return normal * radius;
   vec2 from = incoming / incomingLength;
   vec2 to = outgoing / outgoingLength;
   if (dot(from, to) < -0.999) return normal * radius;
   vec2 tangent = normalize(from + to);
   vec2 miter = vec2(tangent.y, -tangent.x);
   float scale = radius / max(dot(miter, vec2(to.y, -to.x)), 0.25);
-  // Keep the join within the neighboring segments, including tightly spaced vertices.
-  float limit = 0.5 * sharedLength / max(abs(dot(miter, to)), 1e-6);
-  return miter * min(scale, limit);
+  // Only the inner corner can fold back past the opposite join. Clamp its
+  // travel along this segment without narrowing either stroke.
+  float along = dot(miter, direction) * scale;
+  if (cross2(incoming, outgoing) * side < 0.0 && abs(along) > 0.5 * segmentLength) {
+    return normal * radius + direction * (sign(along) * 0.5 * segmentLength);
+  }
+  return miter * scale;
 }
 `;
 
@@ -119,9 +122,8 @@ export function updateDashDistances(
 function lineJoin(incoming: Point, outgoing: Point, direction: Point, radius: number): Point {
   const incomingLength = Math.hypot(...incoming);
   const outgoingLength = Math.hypot(...outgoing);
-  const sharedLength = Math.min(incomingLength, outgoingLength);
   const normal: Point = [direction[1] * radius, -direction[0] * radius];
-  if (sharedLength < 1e-6) return normal;
+  if (Math.min(incomingLength, outgoingLength) < 1e-6) return normal;
   const fromX = incoming[0] / incomingLength;
   const fromY = incoming[1] / incomingLength;
   const toX = outgoing[0] / outgoingLength;
@@ -131,8 +133,7 @@ function lineJoin(incoming: Point, outgoing: Point, direction: Point, radius: nu
   const x = (fromY + toY) / length;
   const y = -(fromX + toX) / length;
   const scale = radius / Math.max(x * toY - y * toX, 0.25);
-  const limit = 0.5 * sharedLength / Math.max(Math.abs(x * toX + y * toY), 1e-6);
-  return [x * Math.min(scale, limit), y * Math.min(scale, limit)];
+  return [x * scale, y * scale];
 }
 
 // The base's two vertices have the same path distance. Interpolate toward the opposite vertex.
@@ -194,6 +195,11 @@ export function hitsStrokePath(
     const normal: Point = [direction[1] * radius, -direction[0] * radius];
     const corner = (center: Point, offset: Point, turn: number, side: number): Point => {
       const v = join !== 'miter' && turn * side > 0 ? normal : offset;
+      const along = v[0] * direction[0] + v[1] * direction[1];
+      if (turn * side < 0 && Math.abs(along) > 0.5 * length) {
+        const limit = Math.sign(along) * 0.5 * length;
+        return [center[0] + side * (normal[0] + direction[0] * limit), center[1] + side * (normal[1] + direction[1] * limit)];
+      }
       return [center[0] + side * v[0], center[1] + side * v[1]];
     };
     const startMinus = corner(start, a, startTurn, -1);

@@ -791,6 +791,29 @@ describe.sequential('rendered pixels', () => {
     }
   });
 
+  test('keeps long strokes at full width on either side of a one-pixel segment', async () => {
+    const page = await runtime.browser.newPage({ deviceScaleFactor: 1 });
+    try {
+      const map = await runtime.openMap(page, { type: 'cartesian', center: [0, 0], zoom: 0 });
+      await map.evaluate(async (map) => {
+        await map.addLayer({
+          id: 'route', type: 'line', stroke: '#ff00ff', strokeWidth: 8, strokeLinecap: 'round',
+          data: { type: 'FeatureCollection', features: [{
+            geometry: { type: 'LineString', coordinates: [[-1, 80], [-1, 0], [0, 0], [0, -80]] },
+          }] },
+        });
+      });
+      const image = PNG.sync.read(await page.locator('canvas').screenshot());
+      for (const [x, y] of [[199, 130], [200, 170], [200, 210]]) {
+        expect(isMagenta(image, [x - 4, y])).toBe(true);
+        expect(isMagenta(image, [x + 3, y])).toBe(true);
+        expect(isMagenta(image, [x + 4, y])).toBe(false);
+      }
+    } finally {
+      await page.close();
+    }
+  });
+
   test.each([1, 2])('renders continuous line dashes and joined corners at DPR %i', async (dpr) => {
     const probe = await runtime.browser.newPage({ deviceScaleFactor: dpr });
     try {
