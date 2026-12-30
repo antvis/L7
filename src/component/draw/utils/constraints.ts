@@ -9,8 +9,17 @@ function samePoint(a: Position, b: Position): boolean {
   return Math.abs(a[0] - b[0]) < EPSILON && Math.abs(a[1] - b[1]) < EPSILON;
 }
 
+// Signed distance of c from the line through a and b. Comparing the raw cross
+// product with EPSILON made the collinearity test depend on the segment
+// lengths: for a shape about a meter across (1e-5 degrees), the cross product
+// of any two of its edges is near 1e-10, so corners counted as lying on
+// edges that don't reach them.
 function orientation(a: Position, b: Position, c: Position): number {
-  return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const length = Math.hypot(dx, dy);
+  if (length === 0) return 0;
+  return (dx * (c[1] - a[1]) - dy * (c[0] - a[0])) / length;
 }
 
 function onSegment(a: Position, b: Position, point: Position): boolean {
@@ -198,7 +207,9 @@ function intersectionParameters(start: Position, end: Position, otherStart: Posi
   const otherDx = otherEnd[0] - otherStart[0];
   const otherDy = otherEnd[1] - otherStart[1];
   const denominator = dx * otherDy - dy * otherDx;
-  if (Math.abs(denominator) > EPSILON) {
+  // Compare the sine of the angle between the segments, not the raw cross
+  // product, which shrinks with the square of their lengths.
+  if (Math.abs(denominator) > EPSILON * Math.hypot(dx, dy) * Math.hypot(otherDx, otherDy)) {
     const offsetX = otherStart[0] - start[0];
     const offsetY = otherStart[1] - start[1];
     const t = (offsetX * otherDy - offsetY * otherDx) / denominator;
