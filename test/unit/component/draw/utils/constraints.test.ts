@@ -249,4 +249,26 @@ describe('draw constraints', () => {
     const empty = feature({ type: 'Polygon', coordinates: [[]] });
     expect(validateFeatureConstraints(empty, { preventIntersectionWith: collection([boundary]) })).toBeUndefined();
   });
+  it('uses distances, not raw cross products, for shapes about a meter across', () => {
+    // 1e-5 degrees is about 1.1 m, so the cross product of two edges is
+    // near 1e-10 and used to fall under EPSILON.
+    const parallelogram = feature({
+      type: 'Polygon',
+      coordinates: [[
+        [116.391, 39.907], [116.39101, 39.907], [116.39103, 39.90701], [116.39102, 39.90701], [116.391, 39.907],
+      ]],
+    });
+    expect(hasSelfIntersection(parallelogram)).toBe(false);
+    expect(validateFeatureConstraints(parallelogram, { allowSelfIntersection: false })).toBeUndefined();
+
+    const at = (x: number, y: number): [number, number] => [116.391 + x * 1e-5, 39.907 + y * 1e-5];
+    const chevron = feature({
+      type: 'Polygon',
+      coordinates: [[at(0, 0), at(4, 0), at(4, 4), at(2, 1), at(0, 4), at(0, 0)]],
+    });
+    const acrossNotch = feature({ type: 'LineString', coordinates: [at(0.25, 0.25), at(2.25, 1.25)] });
+    const belowNotch = feature({ type: 'LineString', coordinates: [at(0.25, 0.25), at(3.75, 0.75)] });
+    expect(validateFeatureConstraints(acrossNotch, { containWithin: chevron.geometry })).toBe('Outside drawing area');
+    expect(validateFeatureConstraints(belowNotch, { containWithin: chevron.geometry })).toBeUndefined();
+  });
 });
