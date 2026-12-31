@@ -54,19 +54,6 @@ function arrowTypeFor(type: Geometry['type']) {
   }
 }
 
-/** Arrow only treats null as missing by default, but features can also leave a property out. */
-function propertiesVector(rows: Record<string, unknown>[]) {
-  const samples = new Map<string, unknown>();
-  for (const row of rows) {
-    for (const name of Object.keys(row)) {
-      if (!samples.has(name) && row[name] !== null && row[name] !== undefined) samples.set(name, row[name]);
-    }
-  }
-  const { type } = vectorFromArray([Object.fromEntries(samples)]);
-  const chunks = [...builderThroughIterable<DataType>({ type, nullValues: [null, undefined] })(rows)];
-  return chunks.reduce((vector, chunk) => vector.concat(chunk));
-}
-
 /** GeoJSON FeatureCollection → GeoArrow columnar storage (geometry + properties). */
 export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
   assert(
@@ -107,10 +94,16 @@ export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
     }
   }
   const geometry = vectorFromArray(coordinates, geometryType);
+  // Arrow only reads null as missing by default, but features can also leave a property out.
+  const rows = features.map((f) => f.properties ?? {});
+  const sample: Record<string, unknown> = Object.create(null);
+  for (const row of rows) for (const name of Object.keys(row)) sample[name] ??= row[name];
+  const { type: propertiesType } = vectorFromArray([sample]);
+  const [properties] = builderThroughIterable<DataType>({ type: propertiesType, nullValues: [null, undefined] })(rows);
   const arrow = tableFromArrays({
     // The runtime accepts Vector columns even though the type signature does not cover them (tableFromArrays only declares arrays)
     geometry: geometry as unknown as readonly unknown[],
-    properties: propertiesVector(features.map((f) => f.properties ?? {})) as unknown as readonly unknown[],
+    properties: properties as unknown as readonly unknown[],
   });
   const featureIds = features.some(({ id }) => id !== undefined) ? features.map(({ id }) => id) : undefined;
   return { arrow, geometryColumn: 'geometry', length: arrow.numRows, ...(featureIds && { featureIds }) };
