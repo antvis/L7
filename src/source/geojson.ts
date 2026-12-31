@@ -1,4 +1,4 @@
-import { FixedSizeList, Float64, Field, List, vectorFromArray, tableFromArrays } from 'apache-arrow';
+import { builderThroughIterable, FixedSizeList, Float64, Field, List, vectorFromArray, tableFromArrays, type DataType } from 'apache-arrow';
 import { assert } from '../utils/assert';
 import type { Loader } from './loader';
 import type { DataTable, FeatureId } from './table';
@@ -94,10 +94,16 @@ export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
     }
   }
   const geometry = vectorFromArray(coordinates, geometryType);
+  // Arrow only reads null as missing by default, but features can also leave a property out.
+  const rows = features.map((f) => f.properties ?? {});
+  const sample: Record<string, unknown> = Object.create(null);
+  for (const row of rows) for (const name of Object.keys(row)) sample[name] ??= row[name];
+  const { type: propertiesType } = vectorFromArray([sample]);
+  const [properties] = builderThroughIterable<DataType>({ type: propertiesType, nullValues: [null, undefined] })(rows);
   const arrow = tableFromArrays({
     // The runtime accepts Vector columns even though the type signature does not cover them (tableFromArrays only declares arrays)
     geometry: geometry as unknown as readonly unknown[],
-    properties: features.map((f) => f.properties ?? {}),
+    properties: properties as unknown as readonly unknown[],
   });
   const featureIds = features.some(({ id }) => id !== undefined) ? features.map(({ id }) => id) : undefined;
   return { arrow, geometryColumn: 'geometry', length: arrow.numRows, ...(featureIds && { featureIds }) };

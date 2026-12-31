@@ -98,6 +98,27 @@ describe('getProperties', () => {
     expect(getProperties(data, 0)).toBeNull();
   });
 
+  it('leaves out properties that a feature does not have', () => {
+    const properties = [
+      { size: 5, open: true, tags: [1, 2], owner: { id: 1 } },
+      { name: 'b' },
+      { name: 'c', size: undefined, owner: {} },
+      null,
+    ];
+    const data = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: properties.map((props) => ({
+        type: 'Feature', geometry: { type: 'Point', coordinates: [0, 0] }, properties: props,
+      })),
+    });
+
+    expect(getProperties(data, 0)).toMatchObject({ size: 5, open: true });
+    expect(getProperties(data, 1)).toEqual({ name: 'b' });
+    expect(Object.keys(getProperties(data, 2)!).sort()).toEqual(['name', 'owner']);
+    expect((getProperties(data, 2)!.owner as { id: unknown }).id).toBeNull();
+    expect(getProperties(data, 3)).toBeNull();
+  });
+
   it('flattens a properties Struct column from a separate apache-arrow instance', () => {
     const real = tableFromGeoJSON({
       type: 'FeatureCollection',
