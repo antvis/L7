@@ -145,6 +145,14 @@ export const additionalExamples = [
     },
   },
   {
+    id: 'china-map-paper', category: 'basemap', size: [800, 480], background: '#d4e6f3',
+    topic: { zh: '独立视图', en: 'Standalone view' },
+    copy: {
+      zh: ['中国地图（纸质风格）', '省级填色、十段线与南海诸岛小窗，双场景纯 L7 渲染，不含业务数据。'],
+      en: ['China map (paper style)', 'Province fills, the ten-dash line and a South China Sea inset, rendered with two L7 scenes.'],
+    },
+  },
+  {
     id: 'camera-fit-bounds', category: 'basemap', size: [760, 520], background: '#101e30',
     requiresAMap: true,
     topic: { zh: '相机', en: 'Camera' },
