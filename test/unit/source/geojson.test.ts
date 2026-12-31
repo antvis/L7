@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { geojsonLoader, tableFromGeoJSON, type FeatureCollection } from '../../../src/source/geojson';
+import { geojsonLoader, tableFromGeoJSON, type Feature, type FeatureCollection } from '../../../src/source/geojson';
 import { readPaths, readPolygons } from '../../../src/layer/utils/geometry';
 
 const collection: FeatureCollection = {
@@ -39,6 +39,33 @@ describe('geojsonLoader', () => {
     }
   });
 
+  it('跳过 geometry 为 null 的要素，保持多点展开后的坐标、ID 和属性对齐', async () => {
+    const input = {
+      type: 'FeatureCollection',
+      features: [
+        { id: 'missing', geometry: null, properties: { name: 'missing' } },
+        { id: 'site', geometry: { type: 'MultiPoint', coordinates: [[1, 2], [3, 4]] }, properties: { name: 'site' } },
+        { id: 0, geometry: null },
+        { id: 1, geometry: { type: 'Point', coordinates: [5, 6] }, properties: { name: 'other' } },
+      ],
+    };
+    const data = await geojsonLoader(new TextEncoder().encode(JSON.stringify(input)));
+    expect(data.featureIds).toEqual(['site', 'site', 1]);
+    expect([...data.arrow.getChild('geometry')!.getChildAt(0)!]).toEqual([1, 2, 3, 4, 5, 6]);
+    expect([...data.arrow.getChild('properties')!].map((row) => row?.name)).toEqual(['site', 'site', 'other']);
+  });
+
+  it('全部要素的 geometry 为 null 时返回零行表', () => {
+    const input: FeatureCollection<Feature<null>> = {
+      type: 'FeatureCollection',
+      features: [{ id: 'missing', geometry: null }],
+    };
+    const data = tableFromGeoJSON(input);
+    expect(data.length).toBe(0);
+    expect(data.geometryColumn).toBeUndefined();
+    expect(data.featureIds).toBeUndefined();
+  });
+
   it('tableFromGeoJSON 直接接受 GeoJSON 对象', () => {
     const data = tableFromGeoJSON(collection);
     expect(data.length).toBe(2);
@@ -58,10 +85,11 @@ describe('geojsonLoader', () => {
       ...collection,
       features: [
         collection.features[0],
+        { type: 'Feature', geometry: null },
         { type: 'Feature', geometry: { type: 'Point', coordinates: null } },
       ],
     } as unknown as FeatureCollection;
-    expect(() => tableFromGeoJSON(input)).toThrow('[l7] features[1].geometry.coordinates must not be null');
+    expect(() => tableFromGeoJSON(input)).toThrow('[l7] features[2].geometry.coordinates must not be null');
     expect(() => tableFromGeoJSON(input)).toThrow(TypeError);
   });
 
