@@ -165,6 +165,11 @@ export class CellLayer implements Layer {
     return this.cells[index].stats;
   }
 
+  /** A cell aggregates input rows, so it has no feature ID. */
+  getFeatureId(): undefined {
+    return undefined;
+  }
+
   destroy(): void {
     this.outline?.destroy();
     this.resources.destroy();

@@ -675,7 +675,9 @@ export class Map {
     }
     if (!hit) return null;
     const { layer, featureIndex } = hit;
-    const featureId = layer.getFeatureId?.(featureIndex) ?? layer.data?.featureIds?.[featureIndex];
+    const featureId = layer.getFeatureId
+      ? layer.getFeatureId(featureIndex)
+      : layer.data?.featureIds?.[featureIndex];
     return {
       layer,
       featureIndex,
