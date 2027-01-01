@@ -21,7 +21,7 @@ draw.on('change', ({ data }) => {
 
 Pass this configuration to `map.addComponent()`. Each map can have one Draw instance.
 
-| Option | Type | Default | Description |
+| Option | Type | Default | Usage and notes |
 | --- | --- | --- | --- |
 | `id` | `string` | Required | Component ID. |
 | `type` | `'draw'` | Required | Must be `'draw'`. |
@@ -138,7 +138,7 @@ The validation phase is `provisional` for draft vertices, `finish` for completin
 
 Constraints apply to drawing and editing. They do not filter imports through `data`, `add()`, or `set()`.
 
-| Field | Type | Default | Description |
+| Field | Type | Default | Usage and notes |
 | --- | --- | --- | --- |
 | `allowSelfIntersection` | `boolean` | `true` | Allow lines or polygons to intersect themselves. |
 | `minLength` | `number` | Unlimited | Minimum total line length in meters. |
@@ -158,7 +158,7 @@ draw.update({ constraints: { allowSelfIntersection: false, minArea: 1000 } });
 
 Pass an object (even `{}`) to enable a measurement. Set it to `false` or omit it to disable it.
 
-| Field | Type | Default | Description |
+| Field | Type | Default | Usage and notes |
 | --- | --- | --- | --- |
 | `distance` | `false \| DrawDistanceOptions` | Off | Line length labels. |
 | `area` | `false \| DrawAreaOptions` | Off | Area labels for polygons, rectangles, and circles. |
@@ -176,7 +176,7 @@ draw.update({
 
 #### `measure.distance`
 
-| Field | Type | Default | Description |
+| Field | Type | Default | Usage and notes |
 | --- | --- | --- | --- |
 | `showSegment` | `boolean` | `true` | Label each segment. |
 | `showTotal` | `boolean` | `false` | Label the total length. |
@@ -185,7 +185,7 @@ draw.update({
 
 #### `measure.area`
 
-| Field | Type | Default | Description |
+| Field | Type | Default | Usage and notes |
 | --- | --- | --- | --- |
 | `showWhen` | `readonly DrawMeasureState[]` | `['unselected', 'selected', 'draft']` | States that show area labels. |
 | `format` | `(squareMeters: number) => string` | Metric format | Format area labels. |
@@ -202,7 +202,7 @@ draw.update({ history: 30 });
 
 `snapping: {}` enables vertex and edge snapping. `snapping: false` disables it. Snap distances are independent of the selection hit tolerance.
 
-| Field | Type | Default | Description |
+| Field | Type | Default | Usage and notes |
 | --- | --- | --- | --- |
 | `toCoordinate` | `boolean` | `true` | Snap to vertices. |
 | `toLine` | `boolean` | `true` | Snap to edges. |
@@ -225,7 +225,7 @@ draw.update({ snapping: { toLine: false, toMidpoint: true, showGuides: true } })
 
 Use `hints: false` to hide all hints. Pass an object to override the default text.
 
-| Field | Type | Default | Description |
+| Field | Type | Default | Usage and notes |
 | --- | --- | --- | --- |
 | `draw` | `string` | `Click to start.` | Before drawing starts. |
 | `drawContinue` | `string` | `Click to add a vertex.` | While adding vertices. |
@@ -240,7 +240,7 @@ draw.update({ hints: { draw: 'Click to start.', drawFinish: 'Double-click to fin
 
 Shape `Color` fields control point fill, line color, or polygon outline. Shape `Fill` fields control polygon interiors. Sizes are in CSS pixels.
 
-| Field | Type | Default | Description |
+| Field | Type | Default | Usage and notes |
 | --- | --- | --- | --- |
 | `normalColor` | `ColorValue` | `'#1677ff'` | Color of unselected shapes. |
 | `normalFill` | `ColorValue` | `'#1677ff44'` | Fill of unselected polygons. |

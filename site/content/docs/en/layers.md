@@ -1,6 +1,6 @@
 # Layer overview
 
-Compare the 22 built-in L7 layer types, from points and heatmaps to vector tiles and terrain. Pick a layer based on what you want to draw.
+Compare the 23 built-in L7 layer types, from points and heatmaps to vector tiles and terrain. Pick a layer based on what you want to draw.
 
 ## Choose a layer
 
