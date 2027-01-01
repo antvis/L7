@@ -2,7 +2,7 @@ import { Model } from '@luma.gl/engine';
 import type { Device, RenderPass } from '@luma.gl/core';
 import Supercluster from 'supercluster';
 import type { Viewport, WebMercatorViewport } from '../../engine';
-import type { DataTable, FeatureCollection } from '../../source';
+import type { DataTable, FeatureCollection, FeatureId } from '../../source';
 import type { Layer, LayerContext, PickInfo, PickableLayerOptions } from '../layer';
 import {
   extractPositions,
@@ -25,6 +25,7 @@ import { ResourceTracker } from '../utils/resource-tracker';
 
 // Minimal read surface of supercluster cluster/leaf features
 interface Feature {
+  id?: FeatureId;
   geometry: { coordinates: [number, number] };
   properties: Record<string, unknown> | null;
 }
@@ -96,6 +97,7 @@ export class ClusterLayer implements Layer {
     for (let i = 0; i < data.length; i++) {
       features.push({
         type: 'Feature',
+        id: data.featureIds?.[i],
         geometry: { type: 'Point', coordinates: [positions[i * 2], positions[i * 2 + 1]] },
         properties: getProperties(data, i) ?? {},
       });
@@ -136,6 +138,12 @@ export class ClusterLayer implements Layer {
 
   getFeatureProperties(index: number): Record<string, unknown> | null {
     return this.features[index].properties;
+  }
+
+  /** Input ID of a single point; a cluster has none. */
+  getFeatureId(index: number): FeatureId | undefined {
+    const { id, properties } = this.features[index];
+    return properties?.isCluster ? undefined : id;
   }
 
   /** Cluster centers and their properties at a map zoom, for overlays such as count labels. */

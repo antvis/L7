@@ -131,6 +131,31 @@ describe('Map API', () => {
     expect(map.unproject([200, 150])).toBeNull();
   });
 
+  it('聚合图层拾取：单点返回自己的要素 ID，簇和单元格没有要素 ID', async () => {
+    const stations: FeatureCollection = {
+      type: 'FeatureCollection',
+      features: [[-60, 0], [-60, 0], [-60, 0], [0, 0], [60, 0]].map((coordinates, index) => ({
+        id: `station-${index}`, properties: { name: `Station ${index}` },
+        geometry: { type: 'Point', coordinates },
+      })),
+    };
+    const map = createMap();
+    const pick = (longitude: number) => map.pick(map.project([longitude, 0])!);
+
+    await map.addLayer({ id: 'cluster', type: 'cluster', data: stations, pickable: true });
+    expect(pick(0)).toMatchObject({ featureId: 'station-3', properties: { name: 'Station 3', isCluster: false } });
+    expect(pick(-60)).toMatchObject({ properties: { isCluster: true, pointCount: 3 } });
+    expect(pick(-60)).not.toHaveProperty('featureId');
+    map.removeLayer('cluster');
+
+    for (const type of ['grid', 'hexagon'] as const) {
+      await map.addLayer({ id: type, type, data: stations, pickable: true, cellSizeMeters: 500000 });
+      expect(pick(-60)).toMatchObject({ properties: { count: 3 } });
+      expect(pick(-60)).not.toHaveProperty('featureId');
+      map.removeLayer(type);
+    }
+  });
+
   it('就绪后挂载 attribution，销毁时清理', async () => {
     map = new L7Map({
       container: container as unknown as HTMLElement,

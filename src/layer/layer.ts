@@ -127,6 +127,7 @@ export interface Layer {
    * Aggregation layers return cell stats; by default non-geometric properties come from the data row.
    */
   getFeatureProperties?(index: number): Record<string, unknown> | null;
+  /** ID of the picked feature (the source of PickInfo.featureId); by default it comes from the data row. */
   getFeatureId?(index: number): FeatureId | undefined;
   /** Whether an explicit ID exists, used to restore selection after data replacement. */
   hasStableFeatureId?(id: FeatureId): boolean;
