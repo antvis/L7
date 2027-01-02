@@ -103,18 +103,25 @@ it('recovers overlay transforms and camera notifications when a zoom returns to 
   onGe({ center, zoom: 14 });
   expect(canvas.style.transform).toBe('');
 
-  // Start zooming from 14 -> 15, then pan inertia arrives before reversing back to 14.
+  // Start zooming from 14 -> 15, then pan inertia (+20px right) arrives before reversing back to 14.
   onGe({ center, zoom: 15 });
   expect(canvas.style.transform).toContain('scale(2)');
   expect(provider.getCameraState().zoom).toBe(13);
 
-  center = { lng: 116.5, lat: 39.95 };
+  center = { lng: center.lng - 20 * 360 / (256 * 2 ** 14), lat: center.lat };
   onMove();
-  expect(canvas.style.translate).not.toBe('');
+  const [translateX, translateY] = canvas.style.translate.split(' ').map(Number.parseFloat);
+  expect(translateX).toBeCloseTo(20, 4);
+  expect(translateY).toBeCloseTo(0, 4);
   expect(listener).not.toHaveBeenCalled();
 
+  // Reversing to zoom 14 at the panned center must not double-count the active CSS translate.
   onGe({ center, zoom: 14 });
-  expect(canvas.style.transform).toContain('scale(1)');
+  const match = /translate3d\(([-.\d]+)px, ([-.\d]+)px, 0\) scale\(([-.\d]+)\)/.exec(canvas.style.transform);
+  expect(match).not.toBeNull();
+  expect(Number(match![1]) + translateX).toBeCloseTo(20, 4);
+  expect(Number(match![2]) + translateY).toBeCloseTo(0, 4);
+  expect(Number(match![3])).toBeCloseTo(1, 6);
 
   // Finishing at the original zoom must clear the CSS zoom state and resume camera updates.
   onZoomEnd();
@@ -130,7 +137,7 @@ it('recovers overlay transforms and camera notifications when a zoom returns to 
   expect(canvas.style.transform).toBe('');
   expect(listener).toHaveBeenCalledTimes(2);
   expect(provider.getCameraState()).toEqual({
-    longitude: 116.5, latitude: 39.95, zoom: 14, bearing: 0, pitch: 0,
+    longitude: center.lng, latitude: center.lat, zoom: 14, bearing: 0, pitch: 0,
   });
 
   center = { lng: 117, lat: 40 };
@@ -140,6 +147,16 @@ it('recovers overlay transforms and camera notifications when a zoom returns to 
     longitude: 117, latitude: 40, zoom: 14, bearing: 0, pitch: 0,
   });
 
+  // Destroying mid-zoom must clear all active zoom CSS properties.
+  onGe({ center, zoom: 16 });
+  center = { lng: 117.01, lat: 40.01 };
+  onMove();
+  expect(canvas.style.transition).not.toBe('');
+  expect(canvas.style.transform).not.toBe('');
+  expect(canvas.style.translate).not.toBe('');
   provider.destroy();
+  expect(canvas.style.transition).toBe('');
+  expect(canvas.style.transform).toBe('');
+  expect(canvas.style.translate).toBe('');
   expect(basemap.removeEventListener.mock.calls).toEqual(basemap.addEventListener.mock.calls);
 });

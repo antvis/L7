@@ -35,6 +35,7 @@ export class TiandituCameraProvider implements CameraProvider {
   private readonly resizeObserver: ResizeObserver;
   private canvas?: HTMLCanvasElement;
   private zoomFrom?: CameraState;
+  private zoomTranslate: [number, number] = [0, 0];
   private readonly onZoom = ({ center, zoom }: TiandituZoomEvent): void => {
     const canvas = this.canvas;
     if (!canvas || (!this.zoomFrom && zoom === this.map.getZoom())) return;
@@ -44,8 +45,9 @@ export class TiandituCameraProvider implements CameraProvider {
     const [targetX, targetY] = lngLatToWorld([center.lng, center.lat]);
     const scale = 2 ** (zoom - ZOOM_OFFSET - from.zoom);
     const targetWorldScale = 2 ** (zoom - ZOOM_OFFSET);
-    const x = canvas.clientWidth / 2 * (1 - scale) - (targetX - currentX) * targetWorldScale;
-    const y = canvas.clientHeight / 2 * (1 - scale) + (targetY - currentY) * targetWorldScale;
+    const [translateX, translateY] = this.zoomTranslate;
+    const x = canvas.clientWidth / 2 * (1 - scale) - (targetX - currentX) * targetWorldScale - translateX;
+    const y = canvas.clientHeight / 2 * (1 - scale) + (targetY - currentY) * targetWorldScale - translateY;
 
     canvas.style.transformOrigin = '0 0';
     canvas.style.transition = 'transform 250ms cubic-bezier(0, 0, 0.25, 1)';
@@ -66,7 +68,10 @@ export class TiandituCameraProvider implements CameraProvider {
         const [x, y] = lngLatToWorld([lng, lat]);
         const [fromX, fromY] = lngLatToWorld([from.longitude, from.latitude]);
         const worldScale = 2 ** from.zoom;
-        canvas.style.translate = `${(fromX - x) * worldScale}px ${(y - fromY) * worldScale}px`;
+        const translateX = (fromX - x) * worldScale;
+        const translateY = (y - fromY) * worldScale;
+        this.zoomTranslate = [translateX, translateY];
+        canvas.style.translate = `${translateX}px ${translateY}px`;
         return;
       }
       this.clearZoom();
@@ -85,6 +90,7 @@ export class TiandituCameraProvider implements CameraProvider {
 
   private clearZoom(): void {
     this.zoomFrom = undefined;
+    this.zoomTranslate = [0, 0];
     if (!this.canvas) return;
     this.canvas.style.transition = '';
     this.canvas.style.transform = '';
