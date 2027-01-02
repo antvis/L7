@@ -115,13 +115,18 @@ it('recovers overlay transforms and camera notifications when a zoom returns to 
   expect(translateY).toBeCloseTo(0, 4);
   expect(listener).not.toHaveBeenCalled();
 
-  // Reversing to zoom 14 at the panned center must not double-count the active CSS translate.
-  onGe({ center, zoom: 14 });
+  // Reversing to zoom 14 at a shifted target still deducts the active CSS translate.
+  const shiftedCenter = { lng: center.lng + 10 * 360 / (256 * 2 ** 14), lat: center.lat };
+  onGe({ center: shiftedCenter, zoom: 14 });
   const match = /translate3d\(([-.\d]+)px, ([-.\d]+)px, 0\) scale\(([-.\d]+)\)/.exec(canvas.style.transform);
   expect(match).not.toBeNull();
-  expect(Number(match![1]) + translateX).toBeCloseTo(20, 4);
+  expect(Number(match![1]) + translateX).toBeCloseTo(10, 4);
   expect(Number(match![2]) + translateY).toBeCloseTo(0, 4);
   expect(Number(match![3])).toBeCloseTo(1, 6);
+
+  // Returning to the panned center at zoom 14 restores 'none' so CSS transition reversing matches the basemap.
+  onGe({ center, zoom: 14 });
+  expect(canvas.style.transform).toBe('none');
 
   // Finishing at the original zoom must clear the CSS zoom state and resume camera updates.
   onZoomEnd();

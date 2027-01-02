@@ -51,7 +51,9 @@ export class TiandituCameraProvider implements CameraProvider {
 
     canvas.style.transformOrigin = '0 0';
     canvas.style.transition = 'transform 250ms cubic-bezier(0, 0, 0.25, 1)';
-    canvas.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+    canvas.style.transform = scale === 1 && Math.hypot(x, y) < 1e-6
+      ? 'none'
+      : `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
   };
   private readonly onZoomEnd = (): void => {
     if (this.zoomFrom) this.clearZoom();
