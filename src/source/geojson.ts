@@ -1,4 +1,21 @@
-import { builderThroughIterable, FixedSizeList, Float64, Field, List, vectorFromArray, tableFromArrays, type DataType } from 'apache-arrow';
+import {
+  Bool,
+  builderThroughIterable,
+  Dictionary,
+  Field,
+  FixedSizeList,
+  Float64,
+  Int32,
+  Int64,
+  List,
+  Null,
+  Struct,
+  tableFromArrays,
+  TimestampMillisecond,
+  Utf8,
+  vectorFromArray,
+  type DataType,
+} from 'apache-arrow';
 import { assert } from '../utils/assert';
 import type { Loader } from './loader';
 import type { DataTable, FeatureId } from './table';
@@ -54,6 +71,64 @@ function arrowTypeFor(type: Geometry['type']) {
   }
 }
 
+function isDate(value: unknown): value is Date {
+  return Object.prototype.toString.call(value) === '[object Date]';
+}
+
+function isObjectRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value) && !isDate(value);
+}
+
+function isScalarSample(value: unknown): boolean {
+  return value != null && (typeof value !== 'object' || isDate(value));
+}
+
+function mergeSample(target: unknown, value: unknown): unknown {
+  if (value == null) return target;
+  if (target == null) {
+    if (isObjectRecord(value)) return mergeSample(Object.create(null), value);
+    if (Array.isArray(value)) return mergeSample([], value);
+    return value;
+  }
+  if (Array.isArray(target)) {
+    if (!Array.isArray(value)) return target;
+    if (target.length > 0 && isScalarSample(target[0])) return target;
+    let element = target[0];
+    for (const item of value) {
+      if (item == null) continue;
+      element = mergeSample(element, item);
+      if (isScalarSample(element)) break;
+    }
+    if (element !== undefined) target[0] = element;
+    return target;
+  }
+  if (isObjectRecord(target)) {
+    if (!isObjectRecord(value)) return target;
+    for (const key of Object.keys(value)) {
+      const current = target[key];
+      if (isScalarSample(current)) continue;
+      const next = mergeSample(current, value[key]);
+      if (next !== undefined) target[key] = next;
+    }
+    return target;
+  }
+  return target;
+}
+
+function inferPropertyType(value: unknown): DataType {
+  if (value == null) return new Null();
+  if (typeof value === 'number') return new Float64();
+  if (typeof value === 'string') return new Dictionary(new Utf8(), new Int32());
+  if (typeof value === 'boolean') return new Bool();
+  if (typeof value === 'bigint') return new Int64();
+  if (isDate(value)) return new TimestampMillisecond();
+  if (Array.isArray(value)) return new List(new Field('', inferPropertyType(value[0]), true));
+  if (typeof value === 'object') {
+    return new Struct(Object.entries(value).map(([key, child]) => new Field(key, inferPropertyType(child), true)));
+  }
+  throw new TypeError('Unable to infer Vector type from input values, explicit type declaration expected.');
+}
+
 /** GeoJSON FeatureCollection → GeoArrow columnar storage (geometry + properties). */
 export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
   assert(
@@ -97,8 +172,8 @@ export function tableFromGeoJSON(geojson: FeatureCollection): DataTable {
   // Arrow only reads null as missing by default, but features can also leave a property out.
   const rows = features.map((f) => f.properties ?? {});
   const sample: Record<string, unknown> = Object.create(null);
-  for (const row of rows) for (const name of Object.keys(row)) sample[name] ??= row[name];
-  const { type: propertiesType } = vectorFromArray([sample]);
+  for (const row of rows) mergeSample(sample, row);
+  const propertiesType = inferPropertyType(sample);
   const [properties] = builderThroughIterable<DataType>({ type: propertiesType, nullValues: [null, undefined] })(rows);
   const arrow = tableFromArrays({
     // The runtime accepts Vector columns even though the type signature does not cover them (tableFromArrays only declares arrays)
