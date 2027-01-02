@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { geojsonLoader, tableFromGeoJSON, type FeatureCollection } from '../../../src/source/geojson';
 import { readPaths, readPolygons } from '../../../src/layer/utils/geometry';
+import { getProperties } from '../../../src/utils/data';
 
 const collection: FeatureCollection = {
   type: 'FeatureCollection',
@@ -203,5 +204,90 @@ describe('线/面几何解析', () => {
     ]);
     const props = data.arrow.getChild('properties')!;
     expect(JSON.parse(JSON.stringify(props.get(0)))).toEqual({ name: '测试面' });
+  });
+});
+
+describe('properties schema 推断', () => {
+  const point = (properties?: Record<string, unknown> | null) => ({
+    type: 'Feature' as const,
+    geometry: { type: 'Point' as const, coordinates: [0, 0] as [number, number] },
+    properties,
+  });
+
+  it('合并异构和空嵌套对象的子字段且不修改输入对象', () => {
+    const first = Object.freeze({ meta: Object.freeze({}), deep: Object.freeze({ level: Object.freeze({ a: 1 }) }) });
+    const second = Object.freeze({ meta: Object.freeze({ a: 1 }), deep: Object.freeze({ level: Object.freeze({ b: 'x' }) }) });
+    const third = Object.freeze({ meta: Object.freeze({ b: 'y' }) });
+    const data = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [point(first), point(second), point(third), point({})],
+    });
+
+    expect(JSON.parse(JSON.stringify(getProperties(data, 0)))).toEqual({
+      meta: { a: null, b: null },
+      deep: { level: { a: 1, b: null } },
+    });
+    expect(JSON.parse(JSON.stringify(getProperties(data, 1)))).toEqual({
+      meta: { a: 1, b: null },
+      deep: { level: { a: null, b: 'x' } },
+    });
+    expect(JSON.parse(JSON.stringify(getProperties(data, 2)))).toEqual({
+      meta: { a: null, b: 'y' },
+    });
+    expect(getProperties(data, 3)).toBeNull();
+  });
+
+  it('在空数组、全 null 数组和字符串数组出现时保留后续元素和嵌套对象字段', () => {
+    const data = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [
+        point({ labels: ['x', 'y'], tags: [], empty: [], scores: [null], items: [], matrix: [] }),
+        point({ labels: ['z'], tags: ['a', 'b'], empty: [null], scores: [1, 2], items: [{ a: 1 }, { b: 'x' }], matrix: [[]] }),
+        point({ tags: ['c'], scores: [], items: [{ c: true }], matrix: [[3, 4]] }),
+      ],
+    });
+
+    expect(JSON.parse(JSON.stringify(getProperties(data, 0)))).toEqual({
+      labels: ['x', 'y'],
+      tags: [],
+      empty: [],
+      scores: [null],
+      items: [],
+      matrix: [],
+    });
+    expect(JSON.parse(JSON.stringify(getProperties(data, 1)))).toEqual({
+      labels: ['z'],
+      tags: ['a', 'b'],
+      empty: [null],
+      scores: [1, 2],
+      items: [{ a: 1, b: null, c: null }, { a: null, b: 'x', c: null }],
+      matrix: [[]],
+    });
+    expect(JSON.parse(JSON.stringify(getProperties(data, 2)))).toEqual({
+      tags: ['c'],
+      scores: [],
+      items: [{ a: null, b: null, c: true }],
+      matrix: [[3, 4]],
+    });
+  });
+
+  it('支持 Date、bigint 和混合类型回退，对不可推断值保持 TypeError', () => {
+    const timestamp = new Date('2026-01-01T00:00:00Z');
+    const data = tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [
+        point({ created: null, count: null, mixed: 1, nested: { a: 1 }, list: [1] }),
+        point({ created: timestamp, count: 42n, mixed: { ignored: true }, nested: 99, list: { ignored: true } }),
+      ],
+    });
+
+    expect(JSON.parse(JSON.stringify(getProperties(data, 0)))).toEqual({ mixed: 1, nested: { a: 1 }, list: [1] });
+    expect(getProperties(data, 1)).toMatchObject({ created: timestamp.getTime(), count: 42n, mixed: Number.NaN });
+    expect(JSON.parse(JSON.stringify(getProperties(data, 1)!.nested))).toEqual({ a: null });
+    expect(JSON.parse(JSON.stringify(getProperties(data, 1)!.list))).toEqual([]);
+    expect(() => tableFromGeoJSON({
+      type: 'FeatureCollection',
+      features: [point({ bad: () => {} })],
+    })).toThrow(TypeError);
   });
 });
