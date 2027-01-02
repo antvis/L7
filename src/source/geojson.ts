@@ -102,17 +102,15 @@ function mergeSample(target: unknown, value: unknown): unknown {
     if (element !== undefined) target[0] = element;
     return target;
   }
-  if (isObjectRecord(target)) {
-    if (!isObjectRecord(value)) return target;
-    for (const key of Object.keys(value)) {
-      const current = target[key];
-      if (isScalarSample(current)) continue;
-      const next = mergeSample(current, value[key]);
-      if (next !== undefined) target[key] = next;
-    }
-    return target;
+  if (!isObjectRecord(value)) return target;
+  const record = target as Record<string, unknown>;
+  for (const key of Object.keys(value)) {
+    const current = record[key];
+    if (isScalarSample(current)) continue;
+    const next = mergeSample(current, value[key]);
+    if (next !== undefined) record[key] = next;
   }
-  return target;
+  return record;
 }
 
 function inferPropertyType(value: unknown): DataType {

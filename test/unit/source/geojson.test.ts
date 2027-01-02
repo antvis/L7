@@ -241,8 +241,8 @@ describe('properties schema 推断', () => {
     const data = tableFromGeoJSON({
       type: 'FeatureCollection',
       features: [
-        point({ labels: ['x', 'y'], tags: [], scores: [null], items: [], matrix: [] }),
-        point({ labels: ['z'], tags: ['a', 'b'], scores: [1, 2], items: [{ a: 1 }, { b: 'x' }], matrix: [[]] }),
+        point({ labels: ['x', 'y'], tags: [], empty: [], scores: [null], items: [], matrix: [] }),
+        point({ labels: ['z'], tags: ['a', 'b'], empty: [null], scores: [1, 2], items: [{ a: 1 }, { b: 'x' }], matrix: [[]] }),
         point({ tags: ['c'], scores: [], items: [{ c: true }], matrix: [[3, 4]] }),
       ],
     });
@@ -250,6 +250,7 @@ describe('properties schema 推断', () => {
     expect(JSON.parse(JSON.stringify(getProperties(data, 0)))).toEqual({
       labels: ['x', 'y'],
       tags: [],
+      empty: [],
       scores: [null],
       items: [],
       matrix: [],
@@ -257,6 +258,7 @@ describe('properties schema 推断', () => {
     expect(JSON.parse(JSON.stringify(getProperties(data, 1)))).toEqual({
       labels: ['z'],
       tags: ['a', 'b'],
+      empty: [null],
       scores: [1, 2],
       items: [{ a: 1, b: null, c: null }, { a: null, b: 'x', c: null }],
       matrix: [[]],
@@ -274,14 +276,15 @@ describe('properties schema 推断', () => {
     const data = tableFromGeoJSON({
       type: 'FeatureCollection',
       features: [
-        point({ created: null, count: null, mixed: 1, nested: { a: 1 } }),
-        point({ created: timestamp, count: 42n, mixed: { ignored: true }, nested: 99 }),
+        point({ created: null, count: null, mixed: 1, nested: { a: 1 }, list: [1] }),
+        point({ created: timestamp, count: 42n, mixed: { ignored: true }, nested: 99, list: { ignored: true } }),
       ],
     });
 
-    expect(JSON.parse(JSON.stringify(getProperties(data, 0)))).toEqual({ mixed: 1, nested: { a: 1 } });
+    expect(JSON.parse(JSON.stringify(getProperties(data, 0)))).toEqual({ mixed: 1, nested: { a: 1 }, list: [1] });
     expect(getProperties(data, 1)).toMatchObject({ created: timestamp.getTime(), count: 42n, mixed: Number.NaN });
     expect(JSON.parse(JSON.stringify(getProperties(data, 1)!.nested))).toEqual({ a: null });
+    expect(JSON.parse(JSON.stringify(getProperties(data, 1)!.list))).toEqual([]);
     expect(() => tableFromGeoJSON({
       type: 'FeatureCollection',
       features: [point({ bad: () => {} })],
